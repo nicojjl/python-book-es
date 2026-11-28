@@ -2051,6 +2051,7 @@
   }
 
   function initMod8Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Diagrama animado: Molde Perro -> Objetos distintos (Lección 1)
     const moldBox = document.getElementById("m8-mold-diagram");
     if (moldBox) {
@@ -2463,6 +2464,7 @@
   }
 
   function initMod9Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Diagrama interactivo de rutas (Lección 1)
     const treeBox = document.getElementById("m9-path-tree");
     if (treeBox) {
@@ -2741,6 +2743,7 @@
   }
 
   function initMod10Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Semáforo de pruebas (Lección 1)
     const tlBox = document.getElementById("m10-traffic-light");
     if (tlBox) {
@@ -2992,6 +2995,7 @@
   }
 
   function initMod11Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Antes y después (Lección 1)
     const baBox = document.getElementById("m11-before-after");
     if (baBox) {
@@ -3132,6 +3136,7 @@
   }
 
   function initMod12Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Visualizador LEGB (Lección 2)
     const legbBox = document.getElementById("m12-legb-viz");
     if (legbBox) {
@@ -3268,6 +3273,7 @@
   }
 
   function initMod13Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Demo Vector (Lección 1)
     const vecBox = document.getElementById("m13-vector-demo");
     if (vecBox) {
@@ -3341,6 +3347,7 @@
   }
 
   function initMod14Widgets() {
+    const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
     // 1. Flujo try / except / else / finally (Lección 1)
     const finBox = document.getElementById("m14-finally-flow");
     if (finBox) {

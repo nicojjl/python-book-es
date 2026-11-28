@@ -436,7 +436,7 @@
                   .map(
                     (a) => `
                   <li class="judge-item">
-                    ${a.ok ? "✅" : "❌"} ${escapeHtml(a.message)}
+                    ${a.ok ? "✅" : "❌"} ${escapeHtml(a.message).replace(/`([^`]+)`/g, "<code>$1</code>")}
                   </li>`
                   )
                   .join("")}
