@@ -118,6 +118,11 @@
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
 
+[data-theme="ayu"] .code-btn.run-btn,
+[data-theme="ayu"] .complete-btn.completed {
+  color: #0f1419;
+}
+
 /* ==========================================================================
    Tipografía LaTeX y Base
    ========================================================================== */
@@ -735,6 +740,11 @@ body.sidebar-collapsed .sidebar {
 
   .content-area {
     padding: 24px 18px 48px;
+  }
+
+  .chapter-article p {
+    text-align: left;
+    hyphens: none;
   }
 
   .chapter-pager {
