@@ -3304,6 +3304,60 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 7. Simulador de modos "r", "w", "a", "x" sobre notas.txt (Lección 2)
+    const fmlBox = document.getElementById("m9-file-modes-lab");
+    if (fmlBox) {
+      const codeEl = document.getElementById("m9-fml-code");
+      const contentEl = document.getElementById("m9-fml-content");
+      const msgEl = document.getElementById("m9-fml-msg");
+      const resetBtn = document.getElementById("m9-fml-reset");
+
+      let lines = ["Línea 1"];
+      let count = 1;
+
+      const renderFML = (mode, statusHtml, borderCol) => {
+        if (mode) {
+          const expr =
+            mode === "r"
+              ? `with open("notas.txt", "r") as f:\n    print(f.read())`
+              : `with open("notas.txt", "${mode}") as f:\n    f.write("Línea ${count}\\n")`;
+          codeEl.innerHTML = highlightPython(expr);
+        } else {
+          codeEl.innerHTML = highlightPython(`# Estado inicial de notas.txt`);
+        }
+        contentEl.style.borderLeft = borderCol ? `3px solid ${borderCol}` : "";
+        contentEl.textContent = `notas.txt:\n${lines.join("\n")}`;
+        msgEl.innerHTML = statusHtml;
+      };
+
+      fmlBox.querySelectorAll("[data-fmode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const m = btn.dataset.fmode;
+          if (m === "r") {
+            renderFML("r", `<span style="color:var(--viz-copy);font-weight:600;">📖 Lectura ("r"): leyó ${lines.length} línea(s) sin alterar el archivo.</span>`, "var(--viz-copy)");
+          } else if (m === "w") {
+            count += 1;
+            lines = [`Línea ${count} (sobrescrita)`];
+            renderFML("w", `<span style="color:var(--viz-del);font-weight:600;">🔥 Escritura ("w"): borró todo el contenido previo y escribió desde cero.</span>`, "var(--viz-del)");
+          } else if (m === "a") {
+            count += 1;
+            lines.push(`Línea ${count}`);
+            renderFML("a", `<span style="color:var(--viz-add);font-weight:600;">➕ Añadir ("a"): agregó la nueva línea al final conservando las anteriores.</span>`, "var(--viz-add)");
+          } else if (m === "x") {
+            renderFML("x", `<span style="color:var(--viz-mod);font-weight:600;">🛡️ Exclusivo ("x"): FileExistsError: [Errno 17] File exists: 'notas.txt'</span>`, "var(--viz-mod)");
+          }
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        lines = ["Línea 1"];
+        count = 1;
+        renderFML(null, "Elige un modo para simular su efecto sobre notas.txt.", "");
+      });
+
+      renderFML(null, "Elige un modo para simular su efecto sobre notas.txt.", "");
+    }
   }
 
   function initMod10Widgets() {
