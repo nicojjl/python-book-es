@@ -1330,6 +1330,223 @@ body.sidebar-collapsed .sidebar {
 }
 
 /* ==========================================================================
+   Temporizador Pomodoro Compacto
+   ========================================================================== */
+.pomodoro-picker {
+  position: relative;
+}
+
+.pomodoro-toggle-btn {
+  width: auto;
+  padding: 0 7px;
+  gap: 5px;
+}
+
+.pomodoro-pill {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pomodoro-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 256px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+  z-index: 45;
+}
+
+.pomo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.pomo-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--fg);
+}
+
+.pomo-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pomo-ring-wrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 4px auto 10px;
+}
+
+.pomo-ring-bg {
+  stroke: var(--border);
+  opacity: 0.55;
+}
+
+.pomo-ring-fg {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.pomo-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pomo-phase {
+  font-size: 0.76rem;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pomo-time {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fg);
+  margin: 2px 0 6px;
+}
+
+.pomo-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.pomo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.pomo-dot.is-filled {
+  background: var(--accent);
+}
+
+.pomo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pomo-start-btn {
+  flex: 1;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="ayu"] .pomo-start-btn {
+  color: #0f1419;
+}
+
+.pomo-skip-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.pomo-skip-btn:hover,
+.pomo-preset-btn:hover {
+  background: var(--inline-code-bg);
+}
+
+.pomo-presets {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pomo-preset-btn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.pomo-custom-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.pomo-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.74rem;
+  color: var(--fg-muted);
+}
+
+.pomo-input-group input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--code-card-bg);
+  color: var(--fg);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.pomodoro-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 300px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 60;
+}
+
+/* ==========================================================================
    Acciones de Capítulo y Paginación
    ========================================================================== */
 .chapter-actions {

@@ -82,6 +82,66 @@
         <div class="topbar-title" id="topbar-title">Libro de Python</div>
 
         <div class="topbar-right">
+          <div class="pomodoro-picker">
+            <button id="pomodoro-toggle" class="icon-btn pomodoro-toggle-btn" type="button" aria-label="Temporizador Pomodoro" title="Temporizador Pomodoro">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2.5"></path>
+                <path d="M9 2h6"></path>
+              </svg>
+              <span id="pomodoro-pill" class="pomodoro-pill hidden">25:00</span>
+            </button>
+
+            <div id="pomodoro-menu" class="pomodoro-menu hidden" role="dialog" aria-label="Temporizador Pomodoro">
+              <div class="pomo-header">
+                <span class="pomo-title">Pomodoro</span>
+                <div class="pomo-header-actions">
+                  <button id="pomo-sound-btn" class="icon-btn" type="button" title="Silenciar o activar sonido" aria-label="Sonido">🔊</button>
+                  <button id="pomo-reset-btn" class="icon-btn" type="button" title="Reiniciar temporizador" aria-label="Reiniciar">↺</button>
+                </div>
+              </div>
+
+              <div class="pomo-ring-wrap">
+                <svg class="pomo-ring" viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+                  <circle class="pomo-ring-bg" cx="75" cy="75" r="64" fill="none" stroke-width="6"></circle>
+                  <circle id="pomo-ring-progress" class="pomo-ring-fg" cx="75" cy="75" r="64" fill="none" stroke-width="6" stroke-dasharray="402.12" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 75 75)"></circle>
+                </svg>
+                <div class="pomo-ring-center">
+                  <span id="pomo-phase-label" class="pomo-phase">Enfoque</span>
+                  <span id="pomo-time-display" class="pomo-time">25:00</span>
+                  <div id="pomo-dots" class="pomo-dots" aria-label="Ciclos completados">
+                    <span class="pomo-dot"></span>
+                    <span class="pomo-dot"></span>
+                    <span class="pomo-dot"></span>
+                    <span class="pomo-dot"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pomo-controls">
+                <button id="pomo-start-btn" class="pomo-start-btn" type="button">Iniciar</button>
+                <button id="pomo-skip-btn" class="pomo-skip-btn" type="button" title="Saltar a la siguiente fase" aria-label="Saltar fase">⏭</button>
+              </div>
+
+              <div class="pomo-presets">
+                <button type="button" class="pomo-preset-btn" data-pomo-min="25">25m</button>
+                <button type="button" class="pomo-preset-btn" data-pomo-min="15">15m</button>
+                <button type="button" class="pomo-preset-btn" data-pomo-min="5">5m</button>
+              </div>
+
+              <div class="pomo-custom-inputs">
+                <label class="pomo-input-group">
+                  <span>Enfoque (min)</span>
+                  <input id="pomo-focus-input" type="number" min="1" max="120" value="25" />
+                </label>
+                <label class="pomo-input-group">
+                  <span>Descanso (min)</span>
+                  <input id="pomo-break-input" type="number" min="1" max="120" value="5" />
+                </label>
+              </div>
+            </div>
+          </div>
+
           <a href="https://github.com/nicojjl/python-book-es" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Repositorio en GitHub" aria-label="Repositorio en GitHub">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
@@ -126,6 +186,8 @@
       </main>
     </div>
   </div>
+
+  <div id="pomodoro-toast" class="pomodoro-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data/mod1_part1.js"></script>
   <script src="data/mod1_part2.js"></script>
