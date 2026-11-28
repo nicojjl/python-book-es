@@ -59,6 +59,8 @@ def _analyze(source, checks_json):
     has_keyword_call = False
     has_docstring = False
     func_defs = set()
+    class_defs = set()
+    has_subclass = False
     has_subscript_assign = False
     hardcoded_prints = set()
 
@@ -68,6 +70,12 @@ def _analyze(source, checks_json):
                 imports.add(alias.name.split(".")[0])
         elif isinstance(node, ast.ImportFrom) and node.module:
             imports.add(node.module.split(".")[0])
+        elif isinstance(node, ast.ClassDef):
+            class_defs.add(node.name)
+            if len(node.bases) >= 1:
+                has_subclass = True
+            if ast.get_docstring(node) is not None:
+                has_docstring = True
         elif isinstance(node, ast.FunctionDef):
             func_defs.add(node.name)
             if node.args.vararg is not None:
@@ -202,6 +210,14 @@ def _analyze(source, checks_json):
             ok = (not chk["requireDocstring"]) or has_docstring
         elif "requireAnyImport" in chk:
             ok = (not chk["requireAnyImport"]) or (len(imports) >= 1)
+        elif "requireClasses" in chk:
+            ok = all(c in class_defs for c in chk["requireClasses"])
+        elif "requireMinClasses" in chk:
+            ok = len(class_defs) >= chk["requireMinClasses"]
+        elif "requireSubclass" in chk:
+            ok = (not chk["requireSubclass"]) or has_subclass
+        elif "requireSuper" in chk:
+            ok = (not chk["requireSuper"]) or ("super" in calls)
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

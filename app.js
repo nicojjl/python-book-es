@@ -23,6 +23,7 @@
     initMod5Widgets,
     initMod6Widgets,
     initMod7Widgets,
+    initMod8Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -507,6 +508,7 @@
     initMod5Widgets();
     initMod6Widgets();
     initMod7Widgets();
+    initMod8Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

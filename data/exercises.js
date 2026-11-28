@@ -2720,5 +2720,734 @@ mostrar_ciudad("Santiago")`,
       { requireDefaultArgs: true, message: "Mantén el parámetro con valor por defecto." },
       { requireCalls: ["print"], message: "Usa `print()`." }
     ]
+  },
+
+  "ej-9-1": {
+    id: "ej-9-1",
+    title: "Ejercicio 9-1: Restaurante",
+    description:
+      "Crea una clase <code>Restaurante</code> con <code>__init__(self, nombre_restaurante, tipo_cocina)</code>, el método <code>describir_restaurante()</code> y <code>abrir_restaurante()</code>. Crea una instancia, imprime sus dos atributos y llama a ambos métodos.",
+    filename: "ejercicio_9_1.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        # Guarda los atributos
+        pass
+
+    def describir_restaurante(self):
+        pass
+
+    def abrir_restaurante(self):
+        pass
+
+mi_restaurante = Restaurante("La Pasta", "italiana")
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+
+    def abrir_restaurante(self):
+        print(f"¡{self.nombre_restaurante} está abierto!")
+
+
+mi_restaurante = Restaurante("La Pasta", "italiana")
+print(mi_restaurante.nombre_restaurante)
+print(mi_restaurante.tipo_cocina)
+mi_restaurante.describir_restaurante()
+mi_restaurante.abrir_restaurante()`,
+    tests: [
+      { label: "Imprime atributos y llama a los métodos", inputs: [], regex: "(?=[\\s\\S]*La Pasta)(?=[\\s\\S]*italiana)[\\s\\S]+abierto" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
+      { requireDefs: ["__init__", "describir_restaurante", "abrir_restaurante"], message: "Define `__init__`, `describir_restaurante` y `abrir_restaurante`." }
+    ]
+  },
+
+  "ej-9-2": {
+    id: "ej-9-2",
+    title: "Ejercicio 9-2: Tres restaurantes",
+    description:
+      "Usando la clase <code>Restaurante</code>, crea tres instancias diferentes y llama a <code>describir_restaurante()</code> en cada una.",
+    filename: "ejercicio_9_2.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+
+# Crea 3 instancias y llama a describir_restaurante() en cada una
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+
+
+r1 = Restaurante("La Pasta", "italiana")
+r2 = Restaurante("Sakura", "japonesa")
+r3 = Restaurante("El Asador", "parrilla")
+
+r1.describir_restaurante()
+r2.describir_restaurante()
+r3.describir_restaurante()`,
+    tests: [
+      { label: "Describe 3 restaurantes en líneas distintas", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
+      { requireCalls: ["describir_restaurante"], message: "Llama a `describir_restaurante()`." }
+    ]
+  },
+
+  "ej-9-3": {
+    id: "ej-9-3",
+    title: "Ejercicio 9-3: Usuarios",
+    description:
+      "Crea una clase <code>Usuario</code> con atributos <code>nombre</code>, <code>apellido</code> y al menos otro atributo (por ejemplo, <code>ciudad</code>). Añade los métodos <code>describir_usuario()</code> y <code>saludar_usuario()</code>, y crea varias instancias.",
+    filename: "ejercicio_9_3.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido, ciudad):
+        pass
+
+    def describir_usuario(self):
+        pass
+
+    def saludar_usuario(self):
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido, ciudad):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.ciudad = ciudad
+
+    def describir_usuario(self):
+        print(f"Usuario: {self.nombre} {self.apellido}, de {self.ciudad}.")
+
+    def saludar_usuario(self):
+        print(f"¡Hola, {self.nombre}!")
+
+
+u1 = Usuario("Ana", "García", "Madrid")
+u2 = Usuario("Luis", "Pérez", "Santiago")
+
+u1.describir_usuario()
+u1.saludar_usuario()
+u2.describir_usuario()
+u2.saludar_usuario()`,
+    tests: [
+      { label: "Describe y saluda al menos a dos usuarios", inputs: [], regex: "^(?:.+\\n){3,}.+$" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario"], message: "Define la clase `Usuario`." },
+      { requireDefs: ["__init__", "describir_usuario", "saludar_usuario"], message: "Define `__init__`, `describir_usuario` y `saludar_usuario`." }
+    ]
+  },
+
+  "ej-9-4": {
+    id: "ej-9-4",
+    title: "Ejercicio 9-4: Clientes atendidos",
+    description:
+      "Añade el atributo predeterminado <code>clientes_atendidos = 0</code> a <code>Restaurante</code>. Imprime el valor inicial, modifícalo directamente, y luego implementa <code>establecer_clientes_atendidos(cantidad)</code> e <code>incrementar_clientes_atendidos(incremento)</code>.",
+    filename: "ejercicio_9_4.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+        self.clientes_atendidos = 0
+
+    def establecer_clientes_atendidos(self, cantidad):
+        pass
+
+    def incrementar_clientes_atendidos(self, incremento):
+        pass
+
+restaurante = Restaurante("La Pasta", "italiana")
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+        self.clientes_atendidos = 0
+
+    def establecer_clientes_atendidos(self, cantidad):
+        self.clientes_atendidos = cantidad
+
+    def incrementar_clientes_atendidos(self, incremento):
+        self.clientes_atendidos += incremento
+
+
+restaurante = Restaurante("La Pasta", "italiana")
+print(restaurante.clientes_atendidos)
+restaurante.clientes_atendidos = 12
+print(restaurante.clientes_atendidos)
+restaurante.establecer_clientes_atendidos(30)
+print(restaurante.clientes_atendidos)
+restaurante.incrementar_clientes_atendidos(15)
+print(restaurante.clientes_atendidos)`,
+    tests: [
+      { label: "Muestra la evolución de clientes atendidos", inputs: [], regex: "(?=[\\s\\S]*0)(?=[\\s\\S]*45)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
+      { requireDefs: ["establecer_clientes_atendidos", "incrementar_clientes_atendidos"], message: "Define ambos métodos para modificar `clientes_atendidos`." }
+    ]
+  },
+
+  "ej-9-5": {
+    id: "ej-9-5",
+    title: "Ejercicio 9-5: Intentos de inicio de sesión",
+    description:
+      "Añade <code>intentos_login = 0</code> a <code>Usuario</code>. Crea <code>incrementar_intentos_login()</code> (suma 1) y <code>reiniciar_intentos_login()</code> (pone en 0). Llama varias veces a incrementar, imprime, reinicia e imprime de nuevo.",
+    filename: "ejercicio_9_5.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.intentos_login = 0
+
+    def incrementar_intentos_login(self):
+        pass
+
+    def reiniciar_intentos_login(self):
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.intentos_login = 0
+
+    def incrementar_intentos_login(self):
+        self.intentos_login += 1
+
+    def reiniciar_intentos_login(self):
+        self.intentos_login = 0
+
+
+usuario = Usuario("Ana", "García")
+usuario.incrementar_intentos_login()
+usuario.incrementar_intentos_login()
+usuario.incrementar_intentos_login()
+print(f"Intentos: {usuario.intentos_login}")
+usuario.reiniciar_intentos_login()
+print(f"Después de reiniciar: {usuario.intentos_login}")`,
+    tests: [
+      { label: "Incrementa los intentos y luego los reinicia a 0", inputs: [], regex: "(?=[\\s\\S]*3)(?=[\\s\\S]*0)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario"], message: "Define la clase `Usuario`." },
+      { requireDefs: ["incrementar_intentos_login", "reiniciar_intentos_login"], message: "Define `incrementar_intentos_login` y `reiniciar_intentos_login`." }
+    ]
+  },
+
+  "ej-9-6": {
+    id: "ej-9-6",
+    title: "Ejercicio 9-6: Puesto de helados",
+    description:
+      "Crea una clase <code>PuestoDeHelados</code> que herede de <code>Restaurante</code>. Añade el atributo <code>sabores</code> (una lista de sabores) y el método <code>mostrar_sabores()</code>. Crea una instancia y muestra sus sabores.",
+    filename: "ejercicio_9_6.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+class PuestoDeHelados(Restaurante):
+    def __init__(self, nombre_restaurante, tipo_cocina="heladería"):
+        # Usa super().__init__(...) y define self.sabores
+        pass
+
+    def mostrar_sabores(self):
+        pass
+
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+
+class PuestoDeHelados(Restaurante):
+    def __init__(self, nombre_restaurante, tipo_cocina="heladería"):
+        super().__init__(nombre_restaurante, tipo_cocina)
+        self.sabores = ["vainilla", "chocolate", "fresa"]
+
+    def mostrar_sabores(self):
+        print(f"Sabores en {self.nombre_restaurante}:")
+        for sabor in self.sabores:
+            print(f"- {sabor}")
+
+
+puesto = PuestoDeHelados("Helados Sol")
+puesto.mostrar_sabores()`,
+    tests: [
+      { label: "Muestra los sabores del puesto de helados", inputs: [], regex: "(?=[\\s\\S]*vainilla)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante", "PuestoDeHelados"], message: "Define `Restaurante` y `PuestoDeHelados`." },
+      { requireSubclass: true, message: "`PuestoDeHelados` debe heredar de `Restaurante`." },
+      { requireSuper: true, message: "Usa `super().__init__(...)` en la clase hija." }
+    ]
+  },
+
+  "ej-9-7": {
+    id: "ej-9-7",
+    title: "Ejercicio 9-7: Administrador",
+    description:
+      "Crea una clase <code>Admin</code> que herede de <code>Usuario</code>. Añade el atributo <code>privilegios</code> (lista de cadenas como <code>'puede publicar'</code>) y el método <code>mostrar_privilegios()</code>.",
+    filename: "ejercicio_9_7.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = ["puede agregar publicaciones", "puede borrar publicaciones", "puede suspender usuarios"]
+
+    def mostrar_privilegios(self):
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = [
+            "puede agregar publicaciones",
+            "puede borrar publicaciones",
+            "puede suspender usuarios"
+        ]
+
+    def mostrar_privilegios(self):
+        print(f"Privilegios de {self.nombre}:")
+        for priv in self.privilegios:
+            print(f"- {priv}")
+
+
+admin = Admin("Carlos", "Ruiz")
+admin.mostrar_privilegios()`,
+    tests: [
+      { label: "Imprime los privilegios del administrador", inputs: [], regex: "(?=[\\s\\S]*publicaciones)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario", "Admin"], message: "Define `Usuario` y `Admin`." },
+      { requireSubclass: true, message: "`Admin` debe heredar de `Usuario`." },
+      { requireDefs: ["mostrar_privilegios"], message: "Define `mostrar_privilegios`." }
+    ]
+  },
+
+  "ej-9-8": {
+    id: "ej-9-8",
+    title: "Ejercicio 9-8: Privilegios (composición)",
+    description:
+      "Extrae los privilegios a una clase aparte llamada <code>Privilegios</code> con su método <code>mostrar_privilegios()</code>. Luego usa una instancia de <code>Privilegios</code> como atributo <code>self.privilegios</code> dentro de <code>Admin</code>.",
+    filename: "ejercicio_9_8.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede agregar publicaciones", "puede borrar publicaciones"]
+
+    def mostrar_privilegios(self):
+        for priv in self.privilegios:
+            print(f"- {priv}")
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        # Asigna una instancia de Privilegios a self.privilegios
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede agregar publicaciones", "puede borrar publicaciones"]
+
+    def mostrar_privilegios(self):
+        for priv in self.privilegios:
+            print(f"- {priv}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+
+
+admin = Admin("Elena", "Vega")
+admin.privilegios.mostrar_privilegios()`,
+    tests: [
+      { label: "Muestra los privilegios desde el objeto compuesto", inputs: [], regex: "publicaciones" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario", "Privilegios", "Admin"], message: "Define `Usuario`, `Privilegios` y `Admin`." },
+      { requireCalls: ["Privilegios", "mostrar_privilegios"], message: "Instancia `Privilegios()` en `Admin` y llama a `mostrar_privilegios()`." }
+    ]
+  },
+
+  "ej-9-9": {
+    id: "ej-9-9",
+    title: "Ejercicio 9-9: Mejora de batería",
+    description:
+      "Añade a <code>Bateria</code> el método <code>mejorar_bateria()</code> que cambie <code>tamano_bateria</code> a <code>65</code> si es menor. Crea un <code>CocheElectrico</code>, muestra su autonomía, mejora la batería y vuelve a mostrarla.",
+    filename: "ejercicio_9_9.py",
+    starterCode: `class Coche:
+    def __init__(self, fabricante, modelo, anio):
+        self.fabricante = fabricante
+        self.modelo = modelo
+        self.anio = anio
+
+class Bateria:
+    def __init__(self, tamano_bateria=40):
+        self.tamano_bateria = tamano_bateria
+
+    def obtener_autonomia(self):
+        autonomia = 240 if self.tamano_bateria == 40 else 360
+        print(f"Autonomía aproximada: {autonomia} km.")
+
+    def mejorar_bateria(self):
+        pass
+
+class CocheElectrico(Coche):
+    def __init__(self, fabricante, modelo, anio):
+        super().__init__(fabricante, modelo, anio)
+        self.bateria = Bateria()
+
+`,
+    solution: `class Coche:
+    def __init__(self, fabricante, modelo, anio):
+        self.fabricante = fabricante
+        self.modelo = modelo
+        self.anio = anio
+
+
+class Bateria:
+    def __init__(self, tamano_bateria=40):
+        self.tamano_bateria = tamano_bateria
+
+    def obtener_autonomia(self):
+        autonomia = 240 if self.tamano_bateria == 40 else 360
+        print(f"Autonomía aproximada: {autonomia} km.")
+
+    def mejorar_bateria(self):
+        if self.tamano_bateria < 65:
+            self.tamano_bateria = 65
+
+
+class CocheElectrico(Coche):
+    def __init__(self, fabricante, modelo, anio):
+        super().__init__(fabricante, modelo, anio)
+        self.bateria = Bateria()
+
+
+mi_coche = CocheElectrico("nissan", "leaf", 2024)
+mi_coche.bateria.obtener_autonomia()
+mi_coche.bateria.mejorar_bateria()
+mi_coche.bateria.obtener_autonomia()`,
+    tests: [
+      { label: "Muestra 240 km antes y 360 km después de mejorar", inputs: [], regex: "(?=[\\s\\S]*240)(?=[\\s\\S]*360)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Coche", "Bateria", "CocheElectrico"], message: "Define `Coche`, `Bateria` y `CocheElectrico`." },
+      { requireDefs: ["mejorar_bateria"], message: "Define el método `mejorar_bateria`." }
+    ]
+  },
+
+  "ej-9-10": {
+    id: "ej-9-10",
+    title: "Ejercicio 9-10: Restaurante importado",
+    description:
+      "Guarda la clase <code>Restaurante</code> en <code>restaurante.py</code> e impórtala en <code>main.py</code> para crear una instancia y llamar a <code>describir_restaurante()</code>.",
+    mainFile: "main.py",
+    starterFiles: {
+      "restaurante.py": `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+`,
+      "main.py": `# Importa Restaurante desde restaurante.py y úsala aquí
+`
+    },
+    solutionFiles: {
+      "restaurante.py": `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+`,
+      "main.py": `from restaurante import Restaurante
+
+mi_local = Restaurante("El Rincón", "mediterránea")
+mi_local.describir_restaurante()`
+    },
+    tests: [
+      { label: "Importa Restaurante y describe una instancia", inputs: [], regex: "sirve cocina" }
+    ],
+    astChecks: [
+      { requireImports: ["restaurante"], message: "Debes importar `restaurante` en `main.py`." }
+    ]
+  },
+
+  "ej-9-11": {
+    id: "ej-9-11",
+    title: "Ejercicio 9-11: Admin importado",
+    description:
+      "Guarda <code>Usuario</code>, <code>Privilegios</code> y <code>Admin</code> en <code>usuarios.py</code>. Desde <code>main.py</code>, importa <code>Admin</code>, crea una instancia y llama a <code>mostrar_privilegios()</code>.",
+    mainFile: "main.py",
+    starterFiles: {
+      "usuarios.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede publicar", "puede moderar"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `# Importa Admin desde usuarios.py y muestra sus privilegios
+`
+    },
+    solutionFiles: {
+      "usuarios.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede publicar", "puede moderar"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `from usuarios import Admin
+
+admin = Admin("Lucía", "Mora")
+admin.privilegios.mostrar_privilegios()`
+    },
+    tests: [
+      { label: "Importa Admin desde usuarios.py y muestra sus privilegios", inputs: [], regex: "puede" }
+    ],
+    astChecks: [
+      { requireImports: ["usuarios"], message: "Debes importar `usuarios` en `main.py`." }
+    ]
+  },
+
+  "ej-9-12": {
+    id: "ej-9-12",
+    title: "Ejercicio 9-12: Varios módulos",
+    description:
+      "Separa las clases en dos módulos: <code>usuario.py</code> contiene solo <code>Usuario</code>; <code>admin.py</code> importa <code>Usuario</code> y define <code>Privilegios</code> y <code>Admin</code>. Desde <code>main.py</code>, importa <code>Admin</code> y muestra sus privilegios.",
+    mainFile: "main.py",
+    starterFiles: {
+      "usuario.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+`,
+      "admin.py": `from usuario import Usuario
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede configurar sistema"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `# Importa Admin desde admin.py
+`
+    },
+    solutionFiles: {
+      "usuario.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+`,
+      "admin.py": `from usuario import Usuario
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede configurar sistema"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `from admin import Admin
+
+jefe = Admin("Mateo", "Solís")
+jefe.privilegios.mostrar_privilegios()`
+    },
+    tests: [
+      { label: "Usa la cadena usuario -> admin -> main", inputs: [], regex: "configurar" }
+    ],
+    astChecks: [
+      { requireImports: ["admin"], message: "Debes importar `admin` en `main.py`." }
+    ]
+  },
+
+  "ej-9-13": {
+    id: "ej-9-13",
+    title: "Ejercicio 9-13: Reescritura con OrderedDict",
+    description:
+      "Importa <code>OrderedDict</code> de <code>collections</code>, crea un glosario con al menos 3 términos de Python y sus definiciones, y recórrelo con un bucle para imprimir cada par.",
+    filename: "ejercicio_9_13.py",
+    starterCode: `from collections import OrderedDict
+
+glosario = OrderedDict()
+# Agrega al menos 3 términos e imprímelos con un bucle
+`,
+    solution: `from collections import OrderedDict
+
+glosario = OrderedDict()
+glosario["clase"] = "Molde o plano para crear objetos."
+glosario["instancia"] = "Objeto concreto creado a partir de una clase."
+glosario["herencia"] = "Mecanismo para que una clase hija reutilice otra padre."
+
+for termino, definicion in glosario.items():
+    print(f"{termino}: {definicion}")`,
+    tests: [
+      { label: "Imprime al menos 3 definiciones del glosario", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireImports: ["collections"], message: "Importa `OrderedDict` desde `collections`." },
+      { requireCalls: ["OrderedDict"], message: "Instancia `OrderedDict()`." }
+    ]
+  },
+
+  "ej-9-14": {
+    id: "ej-9-14",
+    title: "Ejercicio 9-14: Dados",
+    description:
+      "Crea la clase <code>Dado</code> con el atributo <code>caras=6</code> y el método <code>lanzar_dado()</code> que imprima un número aleatorio entre <code>1</code> y <code>self.caras</code> usando <code>random.randint()</code>. Lanza un dado de 6 caras 10 veces, uno de 10 caras 10 veces y uno de 20 caras 10 veces.",
+    filename: "ejercicio_9_14.py",
+    starterCode: `from random import randint
+
+class Dado:
+    def __init__(self, caras=6):
+        self.caras = caras
+
+    def lanzar_dado(self):
+        pass
+
+`,
+    solution: `from random import randint
+
+
+class Dado:
+    def __init__(self, caras=6):
+        self.caras = caras
+
+    def lanzar_dado(self):
+        print(randint(1, self.caras))
+
+
+d6 = Dado(6)
+for _ in range(10):
+    d6.lanzar_dado()
+
+d10 = Dado(10)
+for _ in range(10):
+    d10.lanzar_dado()
+
+d20 = Dado(20)
+for _ in range(10):
+    d20.lanzar_dado()`,
+    tests: [
+      { label: "Imprime 30 tiradas válidas (entre 1 y 20)", inputs: [], regex: "^(?:(?:[1-9]|1\\d|20)\\n){29}(?:[1-9]|1\\d|20)$" }
+    ],
+    astChecks: [
+      { requireImports: ["random"], message: "Importa `random` (por ejemplo `from random import randint`)." },
+      { requireClasses: ["Dado"], message: "Define la clase `Dado`." },
+      { requireCalls: ["randint"], message: "Usa `randint(1, self.caras)`." }
+    ]
+  },
+
+  "ej-9-15": {
+    id: "ej-9-15",
+    title: "Ejercicio 9-15: Módulo de la semana (proyecto libre)",
+    description:
+      "Elige cualquier módulo de la biblioteca estándar de Python (por ejemplo <code>math</code>, <code>datetime</code>, <code>statistics</code> o <code>json</code>), impórtalo, úsalo para calcular o formatear algo e imprime el resultado.",
+    filename: "ejercicio_9_15.py",
+    starterCode: `import math
+
+# Usa el módulo estándar que prefieras e imprime un resultado
+`,
+    solution: `import math
+
+radio = 5
+area = math.pi * (radio ** 2)
+print(f"Área del círculo de radio {radio}: {area:.2f}")`,
+    tests: [
+      { label: "Se ejecuta sin errores y produce salida", inputs: [], regex: "^[\\s\\S]+$" }
+    ],
+    astChecks: [
+      { requireAnyImport: true, message: "Importa al menos un módulo de la biblioteca estándar." },
+      { requireCalls: ["print"], message: "Imprime un resultado con `print()`." }
+    ]
   }
 };

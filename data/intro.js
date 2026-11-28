@@ -70,6 +70,11 @@ window.BOOK_INTRO = [
             <td>Funciones: <code>def</code>, parámetros/argumentos, <code>return</code>, listas, <code>*args</code>/<code>**kwargs</code>, módulos y estilo PEP 8.</td>
             <td>✅ Disponible</td>
           </tr>
+          <tr>
+            <td><strong>Módulo 8</strong></td>
+            <td>Clases: <code>class</code>, <code>__init__</code>, <code>self</code>, herencia, composición, módulos de clases, biblioteca estándar y estilo PEP 8.</td>
+            <td>✅ Disponible</td>
+          </tr>
         </tbody>
       </table>
     `
