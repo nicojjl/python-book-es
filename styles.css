@@ -797,6 +797,11 @@ body.sidebar-collapsed .sidebar {
   border-color: #ef4444;
 }
 
+.quiz-option.is-correct-answer {
+  color: #10b981;
+  font-weight: 700;
+}
+
 .quiz-footer {
   display: flex;
   align-items: center;

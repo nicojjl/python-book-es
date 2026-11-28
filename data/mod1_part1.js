@@ -53,15 +53,15 @@ window.MOD1_PART1 = [
       <h2>Tu primer programa</h2>
       <p>
         El ejemplo clásico para comprobar que todo funciona consiste en una única línea usando la función
-        <code>print()</code>, que envía texto a la terminal:
+        <code>print()</code>, que envía texto a la terminal. Pulsa <strong>▶ Ejecutar</strong> para correrlo
+        directamente en tu navegador:
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>hello_world.py</span><span>Solo lectura</span></div>
-        <pre><code>print("Hello Python world!")</code></pre>
+      <div class="code-playground" data-filename="hello_world.py">
+        <textarea class="code-editor" spellcheck="false">print("Hello Python world!")</textarea>
       </div>
 
-      <p>Al ejecutarlo desde la terminal, el intérprete procesa la llamada a <code>print()</code> y muestra:</p>
+      <p>En una terminal local, al ejecutar <code>python hello_world.py</code> verás exactamente la misma salida:</p>
 
       <div class="code-block">
         <div class="code-block-header"><span>Salida en terminal</span><span>Resultado</span></div>
@@ -90,15 +90,17 @@ window.MOD1_PART1 = [
         a lo largo de tu programa.
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>hello_world.py</span><span>Solo lectura</span></div>
-        <pre><code>message = "Hello Python world!"
-print(message)</code></pre>
+      <div class="code-playground" data-filename="hello_world.py">
+        <textarea class="code-editor" spellcheck="false">message = "Hello Python world!"
+print(message)
+
+message = "Hello Python Crash Course world!"
+print(message)</textarea>
       </div>
 
       <p>
-        En este ejemplo, Python asocia la cadena <code>"Hello Python world!"</code> a la variable
-        <code>message</code>. Cuando llega a <code>print(message)</code>, busca el valor asociado y lo imprime.
+        En este ejemplo, Python asocia primero la cadena <code>"Hello Python world!"</code> a <code>message</code>
+        y luego reasigna la misma etiqueta a un nuevo texto.
       </p>
 
       <h2>2.1 Nombrar y usar variables</h2>
@@ -157,16 +159,44 @@ print(message)</code></pre>
         </tbody>
       </table>
 
-      <h2>2.2 Evitar errores de nombre (<code>NameError</code>)</h2>
+      <h2>2.2 Tipado dinámico, asignación múltiple y constantes</h2>
       <p>
-        Uno de los errores más frecuentes al empezar es escribir mal el nombre de una variable o intentar
-        usarla antes de definirla. Observa este ejemplo con un error tipográfico intencional:
+        Python tiene <strong>tipado dinámico</strong>: no necesitas declarar el tipo de una variable antes de
+        usarla, y puedes inspeccionar su tipo en cualquier momento con <code>type()</code>. Al mismo tiempo es de
+        <strong>tipado fuerte</strong>: no mezcla tipos incompatibles sin una conversión explícita.
+      </p>
+      <p>
+        También permite <strong>asignación múltiple</strong> en una sola línea (<code>x, y = 1, 2</code>) y
+        representa <strong>constantes</strong> escribiendo el nombre en <code>MAYÚSCULAS</code> por convención
+        para indicar que su valor no debería cambiar.
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>error_nombre.py</span><span>Solo lectura</span></div>
-        <pre><code>message = "Hello Python Crash Course reader!"
-print(mesage)</code></pre>
+      <div class="code-playground" data-filename="tipos_y_constantes.py">
+        <textarea class="code-editor" spellcheck="false"># Tipado dinámico con type()
+dato = "Python"
+print(dato, type(dato))
+
+dato = 3.12
+print(dato, type(dato))
+
+# Asignación múltiple
+x, y, z = 10, 20, 30
+print(f"x={x}, y={y}, z={z}")
+
+# Constante por convención
+MAX_CONNECTIONS = 5000
+print("Máximo de conexiones:", MAX_CONNECTIONS)</textarea>
+      </div>
+
+      <h2>2.3 Evitar errores de nombre (<code>NameError</code>)</h2>
+      <p>
+        Uno de los errores más frecuentes al empezar es escribir mal el nombre de una variable o intentar
+        usarla antes de definirla. Ejecuta este bloque para ver el error en vivo:
+      </p>
+
+      <div class="code-playground" data-filename="error_nombre.py">
+        <textarea class="code-editor" spellcheck="false">message = "Hello Python Crash Course reader!"
+print(mesage)</textarea>
       </div>
 
       <p>Al ejecutarlo, Python detiene el programa y muestra un <strong>traceback</strong> (registro del error):</p>
@@ -193,6 +223,10 @@ NameError: name 'mesage' is not defined</code></pre>
           Asigna un mensaje a una variable llamada <code>message</code> y luego muéstralo en pantalla
           con <code>print()</code>.
         </p>
+        <div class="code-playground" data-filename="ejercicio_2_1.py">
+          <textarea class="code-editor" spellcheck="false">message = "Escribe tu mensaje aquí"
+print(message)</textarea>
+        </div>
       </div>
 
       <div class="exercise-box">
@@ -201,6 +235,13 @@ NameError: name 'mesage' is not defined</code></pre>
           Asigna un mensaje a una variable y muéstralo. Después, cambia el valor de esa misma variable
           por un mensaje nuevo y vuelve a imprimirlo para comprobar que las variables pueden reasignarse.
         </p>
+        <div class="code-playground" data-filename="ejercicio_2_2.py">
+          <textarea class="code-editor" spellcheck="false">message = "Primer mensaje"
+print(message)
+
+# Reasigna la variable debajo y vuelve a imprimirla
+</textarea>
+        </div>
       </div>
     `
   },
@@ -222,12 +263,11 @@ NameError: name 'mesage' is not defined</code></pre>
         métodos muy útiles para normalizar texto:
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>name.py</span><span>Solo lectura</span></div>
-        <pre><code>name = "ada lovelace"
-print(name.title())  # Ada Lovelace
-print(name.upper())  # ADA LOVELACE
-print(name.lower())  # ada lovelace</code></pre>
+      <div class="code-playground" data-filename="name.py">
+        <textarea class="code-editor" spellcheck="false">name = "ada lovelace"
+print(name.title())
+print(name.upper())
+print(name.lower())</textarea>
       </div>
 
       <ul>
@@ -242,73 +282,95 @@ print(name.lower())  # ada lovelace</code></pre>
         y legible son las <strong>f-strings</strong> (cadenas formateadas con una <code>f</code> delante):
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>full_name.py</span><span>Solo lectura</span></div>
-        <pre><code>first_name = "ada"
+      <div class="code-playground" data-filename="full_name.py">
+        <textarea class="code-editor" spellcheck="false">first_name = "ada"
 last_name = "lovelace"
 
 # Con operador +
 full_name_plus = first_name + " " + last_name
+print(full_name_plus)
 
-# Con f-string (recomendado en Python 3.6+)
+# Con f-string (recomendado)
 full_name = f"{first_name} {last_name}"
 message = f"¡Hola, {full_name.title()}!"
-print(message)  # ¡Hola, Ada Lovelace!</code></pre>
+print(message)</textarea>
       </div>
 
       <h2>3.3 Añadir espacios en blanco con tabulaciones y saltos de línea</h2>
       <p>
         En programación, los caracteres invisibles como tabulaciones y saltos de línea se representan con
-        secuencias de escape:
+        secuencias de escape: <code>\\t</code> inserta una tabulación y <code>\\n</code> un salto de línea.
       </p>
-      <ul>
-        <li><code>\\t</code> inserta una <strong>tabulación</strong>.</li>
-        <li><code>\\n</code> inserta un <strong>salto de línea</strong>.</li>
-      </ul>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>whitespace.py</span><span>Solo lectura</span></div>
-        <pre><code>print("Python")
+      <div class="code-playground" data-filename="whitespace.py">
+        <textarea class="code-editor" spellcheck="false">print("Python")
 print("\\tPython")
-print("Lenguajes:\\n\\tPython\\n\\tC\\n\\tJavaScript")</code></pre>
+print("Lenguajes:\\n\\tPython\\n\\tC\\n\\tJavaScript")</textarea>
       </div>
 
-      <h2>3.4 Eliminar espacios en blanco</h2>
+      <h2>3.4 Limpiar y reemplazar texto (<code>strip</code>, <code>removeprefix</code>, <code>replace</code>)</h2>
       <p>
-        Los espacios sobrantes al inicio o al final de un texto suelen causar problemas al comparar datos
-        (por ejemplo, <code>"python "</code> no es igual a <code>"python"</code>). Python ofrece tres métodos
-        para limpiarlos:
+        Los espacios sobrantes al inicio o al final suelen causar errores al comparar datos. Además de
+        <code>rstrip()</code>, <code>lstrip()</code> y <code>strip()</code>, Python 3.9+ incluye
+        <code>removeprefix()</code> y <code>removesuffix()</code> para quitar prefijos o sufijos exactos, y
+        <code>replace()</code> para sustituir fragmentos:
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>strip_demo.py</span><span>Solo lectura</span></div>
-        <pre><code>favorite_language = "  python  "
-print(favorite_language.rstrip())  # "  python" (quita derecha)
-print(favorite_language.lstrip())  # "python  " (quita izquierda)
-print(favorite_language.strip())   # "python"   (quita ambos lados)</code></pre>
+      <div class="code-playground" data-filename="limpiar_strings.py">
+        <textarea class="code-editor" spellcheck="false">favorite_language = "  python  "
+print(repr(favorite_language.rstrip()))
+print(repr(favorite_language.lstrip()))
+print(repr(favorite_language.strip()))
+
+url = "https://python.org"
+print(url.removeprefix("https://"))
+
+archivo = "reporte_final.pdf"
+print(archivo.removesuffix(".pdf"))
+
+saludo = "Hola mundo"
+print(saludo.replace("mundo", "Python"))</textarea>
       </div>
 
-      <h2>3.5 Evitar errores de sintaxis con cadenas</h2>
+      <h2>3.5 Longitud, indexación, slicing, inmutabilidad y cadenas multilínea</h2>
+      <p>
+        Cada carácter de un string ocupa una posición (índice) empezando desde <code>0</code>. Con
+        <code>len()</code> obtienes la longitud total, con <code>s[i]</code> accedes a un carácter
+        (los índices negativos cuentan desde el final) y con <code>s[inicio:fin]</code> extraes una
+        subcadena (<em>slicing</em>).
+      </p>
+      <p>
+        Los strings son <strong>inmutables</strong>: no puedes modificar un carácter individual en su sitio
+        (<code>s[0] = "A"</code> lanza <code>TypeError</code>); en su lugar creas una cadena nueva. Para textos
+        largos de varias líneas puedes usar comillas triples <code>"""..."""</code>.
+      </p>
+
+      <div class="code-playground" data-filename="slicing_y_multilinea.py">
+        <textarea class="code-editor" spellcheck="false">s = "Python"
+print("Longitud:", len(s))
+print("Primer carácter:", s[0])
+print("Último carácter:", s[-1])
+print("Primeras 4 letras:", s[0:4])
+
+poema = """Línea uno
+Línea dos
+Línea tres"""
+print(poema)</textarea>
+      </div>
+
+      <h2>3.6 Evitar errores de sintaxis con cadenas</h2>
       <p>
         Un error clásico ocurre cuando usas comillas simples para delimitar una cadena y dentro aparece un
         apóstrofo. Python interpreta el apóstrofo como el cierre de la cadena y lanza un <code>SyntaxError</code>.
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>apostrophe.py</span><span>Solo lectura</span></div>
-        <pre><code># ❌ Error: el apóstrofo cierra la cadena antes de tiempo
-# message = 'One of Python's strengths is its diverse community.'
-
-# ✅ Correcto: usar comillas dobles por fuera
+      <div class="code-playground" data-filename="apostrophe.py">
+        <textarea class="code-editor" spellcheck="false"># ✅ Correcto: usar comillas dobles por fuera si hay apóstrofo dentro
 message = "One of Python's strengths is its diverse community."
-print(message)</code></pre>
+print(message)</textarea>
       </div>
 
-      <p>
-        También recuerda revisar siempre que cada comilla de apertura tenga su comilla de cierre del mismo tipo.
-      </p>
-
-      <h2>3.6 Imprimir en Python 2 (nota histórica)</h2>
+      <h2>3.7 Imprimir en Python 2 (nota histórica)</h2>
       <div class="callout">
         <div class="callout-title">Nota histórica: Python 2 vs. Python 3</div>
         <p>
@@ -321,9 +383,12 @@ print(message)</code></pre>
       <div class="exercise-box">
         <div class="exercise-title">Ejercicio 2-3: Mensaje personal</div>
         <p>
-          Guarda el nombre de una persona en una variable e imprime un mensaje personalizado para ella,
-          por ejemplo: <em>"Hola Eric, ¿te gustaría aprender algo de Python hoy?"</em>.
+          Guarda el nombre de una persona en una variable e imprime un mensaje personalizado para ella.
         </p>
+        <div class="code-playground" data-filename="ejercicio_2_3.py">
+          <textarea class="code-editor" spellcheck="false">nombre = "Eric"
+print(f"Hola {nombre}, ¿te gustaría aprender algo de Python hoy?")</textarea>
+        </div>
       </div>
 
       <div class="exercise-box">
@@ -345,18 +410,31 @@ print(message)</code></pre>
       <div class="exercise-box">
         <div class="exercise-title">Ejercicio 2-6: Cita famosa 2</div>
         <p>
-          Repite el ejercicio anterior, pero esta vez guarda el nombre de la persona en <code>famous_person</code>,
-          construye el mensaje completo en <code>message</code> usando una f-string y luego imprímelo.
+          Repite el ejercicio anterior guardando el autor en <code>famous_person</code> y el mensaje en
+          <code>message</code> usando una f-string.
         </p>
+        <div class="code-playground" data-filename="ejercicio_2_6.py">
+          <textarea class="code-editor" spellcheck="false">famous_person = "Albert Einstein"
+quote = "A person who never made a mistake never tried anything new."
+message = f'{famous_person} once said, "{quote}"'
+print(message)</textarea>
+        </div>
       </div>
 
       <div class="exercise-box">
         <div class="exercise-title">Ejercicio 2-7: Eliminar espacios en nombres</div>
         <p>
           Guarda un nombre incluyendo espacios, tabulaciones (<code>\\t</code>) y saltos de línea (<code>\\n</code>)
-          al inicio y al final. Imprímelo tal cual y luego muestra el resultado tras aplicar <code>lstrip()</code>,
+          al inicio y al final, y muestra el resultado tras aplicar <code>lstrip()</code>,
           <code>rstrip()</code> y <code>strip()</code>.
         </p>
+        <div class="code-playground" data-filename="ejercicio_2_7.py">
+          <textarea class="code-editor" spellcheck="false">nombre = "\\t\\n  Ada Lovelace  \\n\\t"
+print("Original:", repr(nombre))
+print("lstrip:", repr(nombre.lstrip()))
+print("rstrip:", repr(nombre.rstrip()))
+print("strip:", repr(nombre.strip()))</textarea>
+        </div>
       </div>
     `
   }

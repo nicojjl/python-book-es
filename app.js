@@ -317,29 +317,38 @@
      Mini Quiz del Módulo
      ======================================================================== */
   function initQuiz() {
-    const quizEl = document.getElementById("mod1-quiz");
-    const submitBtn = document.getElementById("quiz-submit-btn");
-    const resultEl = document.getElementById("quiz-result");
-    if (!quizEl || !submitBtn || !resultEl) return;
+    document.querySelectorAll(".quiz-container").forEach((quizEl) => {
+      const submitBtn = quizEl.querySelector(".quiz-submit-btn");
+      const resultEl = quizEl.querySelector(".quiz-result");
+      if (!submitBtn || !resultEl) return;
 
-    submitBtn.addEventListener("click", () => {
-      const questions = quizEl.querySelectorAll(".quiz-question");
-      let score = 0;
+      submitBtn.addEventListener("click", () => {
+        const questions = quizEl.querySelectorAll(".quiz-question");
+        let score = 0;
 
-      questions.forEach((qEl) => {
-        const expected = qEl.dataset.answer;
-        const selected = qEl.querySelector("input[type='radio']:checked");
-        qEl.classList.remove("is-correct", "is-wrong");
+        questions.forEach((qEl) => {
+          const expected = qEl.dataset.answer;
+          const selected = qEl.querySelector("input[type='radio']:checked");
+          qEl.classList.remove("is-correct", "is-wrong");
+          qEl.querySelectorAll(".quiz-option").forEach((opt) => {
+            opt.classList.remove("is-correct-answer");
+          });
 
-        if (selected && selected.value === expected) {
-          score += 1;
-          qEl.classList.add("is-correct");
-        } else {
-          qEl.classList.add("is-wrong");
-        }
+          if (selected && selected.value === expected) {
+            score += 1;
+            qEl.classList.add("is-correct");
+          } else {
+            qEl.classList.add("is-wrong");
+            const correctInput = qEl.querySelector(`input[type='radio'][value='${expected}']`);
+            const correctLabel = correctInput?.closest(".quiz-option");
+            if (correctLabel) {
+              correctLabel.classList.add("is-correct-answer");
+            }
+          }
+        });
+
+        resultEl.textContent = `Puntuación: ${score} / ${questions.length}`;
       });
-
-      resultEl.textContent = `Puntuación: ${score} / ${questions.length}`;
     });
   }
 
