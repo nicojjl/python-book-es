@@ -709,28 +709,28 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
             <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
           </div>
           <p>${ex.description}</p>
-        </div>
-        <div class="code-playground">
-          <div class="code-header">
-            <span class="code-filename">${escapeHtml(ex.filename || "ejercicio.py")}</span>
-            <div class="code-actions">
-              <button type="button" class="code-btn copy-btn">Copiar</button>
-              <button type="button" class="code-btn reset-btn">Restablecer</button>
-              <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-              <button type="button" class="code-btn check-btn">✓ Comprobar</button>
+          <div class="code-playground">
+            <div class="code-header">
+              <span class="code-filename">${escapeHtml(ex.filename || "ejercicio.py")}</span>
+              <div class="code-actions">
+                <button type="button" class="code-btn copy-btn">Copiar</button>
+                <button type="button" class="code-btn reset-btn">Restablecer</button>
+                <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
+                <button type="button" class="code-btn check-btn">✓ Comprobar</button>
+              </div>
             </div>
+            ${
+              usesInput
+                ? `<div class="judge-inputs-bar">
+                    <label>Entradas de prueba (una por línea o separadas por coma):</label>
+                    <input type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
+                  </div>`
+                : ""
+            }
+            <textarea class="code-editor" spellcheck="false"></textarea>
+            <pre class="code-output hidden"></pre>
+            <div class="judge-report hidden"></div>
           </div>
-          ${
-            usesInput
-              ? `<div class="judge-inputs-bar">
-                  <label>Entradas de prueba (una por línea o separadas por coma):</label>
-                  <input type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
-                </div>`
-              : ""
-          }
-          <textarea class="code-editor" spellcheck="false"></textarea>
-          <pre class="code-output hidden"></pre>
-          <div class="judge-report hidden"></div>
         </div>
       `;
 

@@ -1024,6 +1024,10 @@ body.sidebar-collapsed .sidebar {
   margin: 1.45rem 0;
 }
 
+.exercise-box .code-playground {
+  margin: 14px 0 0;
+}
+
 .exercise-judge .code-header,
 .exercise-judge .code-actions {
   flex-wrap: wrap;
