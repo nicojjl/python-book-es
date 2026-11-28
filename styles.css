@@ -1655,6 +1655,32 @@ body.sidebar-collapsed .sidebar {
   margin-top: 3px;
 }
 
+/* Pestañas multi-archivo en editores (Módulo 7 Lección 6) */
+.code-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.code-tab-btn {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.code-tab-btn.is-active {
+  background: var(--bg);
+  color: var(--fg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .mem-grid {
     gap: 8px;

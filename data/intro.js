@@ -65,6 +65,11 @@ window.BOOK_INTRO = [
             <td>Entrada de usuario (<code>input()</code>), bucles <code>while</code>, banderas, <code>break</code>/<code>continue</code> y protección de bucles infinitos.</td>
             <td>✅ Disponible</td>
           </tr>
+          <tr>
+            <td><strong>Módulo 7</strong></td>
+            <td>Funciones: <code>def</code>, parámetros/argumentos, <code>return</code>, listas, <code>*args</code>/<code>**kwargs</code>, módulos y estilo PEP 8.</td>
+            <td>✅ Disponible</td>
+          </tr>
         </tbody>
       </table>
     `

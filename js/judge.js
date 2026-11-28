@@ -120,6 +120,14 @@
       const usesInput = (ex.tests || []).some((t) => (t.inputs || []).length > 0);
       const defaultInputs = usesInput ? (ex.tests[0].inputs || []).join(", ") : "";
       const isSolved = solvedSet.has(ex.id);
+      const isMulti = Boolean(ex.starterFiles && typeof ex.starterFiles === "object");
+      const fileNames = isMulti ? Object.keys(ex.starterFiles) : [ex.filename || "ejercicio.py"];
+      const mainFile = ex.mainFile || (isMulti ? fileNames[fileNames.length - 1] : fileNames[0]);
+      const solutionText = isMulti && ex.solutionFiles
+        ? Object.entries(ex.solutionFiles)
+            .map(([fn, code]) => `# === ${fn} ===\n${code}`)
+            .join("\n\n")
+        : ex.solution || "";
 
       container.innerHTML = `
         <div class="exercise-box">
@@ -130,7 +138,16 @@
           <p>${ex.description}</p>
           <div class="code-playground">
             <div class="code-header">
-              <span class="code-filename">${escapeHtml(ex.filename || "ejercicio.py")}</span>
+              ${
+                isMulti
+                  ? `<div class="code-tabs">${fileNames
+                      .map(
+                        (fn) =>
+                          `<button type="button" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${escapeHtml(fn)}">${escapeHtml(fn)}</button>`
+                      )
+                      .join("")}</div>`
+                  : `<span class="code-filename">${escapeHtml(mainFile)}</span>`
+              }
               <div class="code-actions">
                 <button type="button" class="code-btn copy-btn">Copiar</button>
                 <button type="button" class="code-btn reset-btn">Restablecer</button>
@@ -146,12 +163,17 @@
                   </div>`
                 : ""
             }
-            <textarea class="code-editor" spellcheck="false"></textarea>
+            ${fileNames
+              .map(
+                (fn) =>
+                  `<textarea class="code-editor" data-file="${escapeHtml(fn)}" spellcheck="false"></textarea>`
+              )
+              .join("")}
             <pre class="code-output hidden"></pre>
             <div class="judge-report hidden"></div>
           </div>
           ${
-            ex.solution
+            solutionText
               ? `<details class="exercise-solution">
                   <summary class="solution-toggle">Ver respuesta estándar</summary>
                   <div class="solution-body">
@@ -159,7 +181,7 @@
                       <span>Respuesta estándar</span>
                       <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
                     </div>
-                    <pre class="solution-code"><code>${highlightPython(ex.solution)}</code></pre>
+                    <pre class="solution-code"><code>${highlightPython(solutionText)}</code></pre>
                   </div>
                 </details>`
               : ""
@@ -167,7 +189,7 @@
         </div>
       `;
 
-      const textarea = container.querySelector(".code-editor");
+      const textareas = Array.from(container.querySelectorAll(".code-editor"));
       const outputEl = container.querySelector(".code-output");
       const reportEl = container.querySelector(".judge-report");
       const solvedBadge = container.querySelector(".exercise-solved-badge");
@@ -179,23 +201,59 @@
       const loadSolutionBtn = container.querySelector(".load-solution-btn");
 
       const drafts = getDraftsMap();
-      textarea.value =
-        Object.prototype.hasOwnProperty.call(drafts, ex.id)
-          ? drafts[ex.id]
-          : ex.starterCode || "";
-      const editorApi = setupHighlightedEditor(textarea);
+      let activeFile = mainFile;
+      const editors = {};
 
-      let draftTimer = null;
-      textarea.addEventListener("input", () => {
-        if (draftTimer) clearTimeout(draftTimer);
-        draftTimer = setTimeout(() => saveExerciseDraft(ex.id, textarea.value), 300);
+      textareas.forEach((ta) => {
+        const fn = ta.dataset.file;
+        const draftKey = isMulti ? `${ex.id}:${fn}` : ex.id;
+        const starter = isMulti ? ex.starterFiles[fn] : ex.starterCode || "";
+        ta.value = Object.prototype.hasOwnProperty.call(drafts, draftKey)
+          ? drafts[draftKey]
+          : starter;
+        const api = setupHighlightedEditor(ta);
+        editors[fn] = { ta, api, starter, draftKey };
+        const wrap = ta.closest(".code-editor-wrap");
+        if (wrap && fn !== activeFile) wrap.classList.add("hidden");
+
+        let draftTimer = null;
+        ta.addEventListener("input", () => {
+          if (draftTimer) clearTimeout(draftTimer);
+          draftTimer = setTimeout(() => saveExerciseDraft(draftKey, ta.value), 300);
+        });
       });
+
+      if (isMulti) {
+        container.querySelectorAll(".code-tab-btn").forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            activeFile = tabBtn.dataset.tabFile;
+            container.querySelectorAll(".code-tab-btn").forEach((b) => {
+              b.classList.toggle("is-active", b.dataset.tabFile === activeFile);
+            });
+            Object.entries(editors).forEach(([fn, ed]) => {
+              const wrap = ed.ta.closest(".code-editor-wrap");
+              if (wrap) wrap.classList.toggle("hidden", fn !== activeFile);
+              if (fn === activeFile) ed.api.sync();
+            });
+          });
+        });
+      }
 
       if (loadSolutionBtn) {
         loadSolutionBtn.addEventListener("click", () => {
-          textarea.value = ex.solution;
-          editorApi.sync();
-          saveExerciseDraft(ex.id, textarea.value);
+          if (isMulti && ex.solutionFiles) {
+            Object.entries(ex.solutionFiles).forEach(([fn, code]) => {
+              if (editors[fn]) {
+                editors[fn].ta.value = code;
+                editors[fn].api.sync();
+                saveExerciseDraft(editors[fn].draftKey, code);
+              }
+            });
+          } else {
+            editors[mainFile].ta.value = ex.solution;
+            editors[mainFile].api.sync();
+            saveExerciseDraft(editors[mainFile].draftKey, ex.solution);
+          }
           outputEl.classList.add("hidden");
           reportEl.classList.add("hidden");
         });
@@ -203,7 +261,7 @@
 
       copyBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(textarea.value);
+          await navigator.clipboard.writeText(editors[activeFile].ta.value);
           copyBtn.textContent = "Copiado";
           setTimeout(() => (copyBtn.textContent = "Copiar"), 1400);
         } catch {
@@ -212,12 +270,23 @@
       });
 
       resetBtn.addEventListener("click", () => {
-        clearExerciseDraft(ex.id);
-        textarea.value = ex.starterCode || "";
-        editorApi.sync();
+        Object.values(editors).forEach((ed) => {
+          clearExerciseDraft(ed.draftKey);
+          ed.ta.value = ed.starter;
+          ed.api.sync();
+        });
         outputEl.classList.add("hidden");
         reportEl.classList.add("hidden");
       });
+
+      const getPayloadFiles = () => {
+        if (!isMulti) return { mainCode: editors[mainFile].ta.value, files: null };
+        const files = {};
+        Object.entries(editors).forEach(([fn, ed]) => {
+          if (fn !== mainFile) files[fn] = ed.ta.value;
+        });
+        return { mainCode: editors[mainFile].ta.value, files };
+      };
 
       runBtn.addEventListener("click", async () => {
         runBtn.disabled = true;
@@ -226,7 +295,8 @@
         outputEl.textContent = "Preparando entorno Python...";
         try {
           const inputs = usesInput ? parseUserInputs(inputsField.value) : [];
-          await PyBook.runWithInlineInput(textarea.value, outputEl, inputs);
+          const { mainCode, files } = getPayloadFiles();
+          await PyBook.runWithInlineInput(mainCode, outputEl, inputs, files);
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
@@ -243,11 +313,11 @@
         reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
 
         try {
-          const code = textarea.value;
+          const { mainCode, files } = getPayloadFiles();
           const testResults = [];
 
           for (const t of ex.tests || []) {
-            const res = await runPythonCode(code, t.inputs || []);
+            const res = await runPythonCode(mainCode, t.inputs || [], { files });
             const passed = res.ok && matchTestOutput(res.rawOutput, t);
             const expectedText = Array.isArray(t.expectedNumericLines)
               ? t.expectedNumericLines.join("\n")
@@ -263,7 +333,7 @@
             });
           }
 
-          const astResults = await evaluateAstChecks(code, ex.astChecks || []);
+          const astResults = await evaluateAstChecks(mainCode, ex.astChecks || []);
           const allTestsOk = testResults.every((r) => r.passed);
           const allAstOk = astResults.every((r) => r.ok);
 

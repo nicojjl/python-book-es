@@ -2266,5 +2266,459 @@ for nombre, destino in respuestas.items():
       { requireLoops: ["while"], message: "Usa un bucle `while`." },
       { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
     ]
+  },
+
+  "ej-8-1": {
+    id: "ej-8-1",
+    title: "Ejercicio 8-1: Mensaje",
+    description:
+      "Define una función llamada <code>mostrar_mensaje()</code> que imprima una oración sobre lo que estás aprendiendo en este módulo, y llámala.",
+    filename: "ejercicio_8_1.py",
+    starterCode: `# Define mostrar_mensaje() y llámala debajo
+`,
+    solution: `def mostrar_mensaje():
+    """Muestra lo que estoy aprendiendo en este módulo."""
+    print("Estoy aprendiendo a definir y llamar funciones en Python.")
+
+mostrar_mensaje()`,
+    tests: [
+      { label: "Imprime el mensaje al llamar la función", inputs: [], regex: "^.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["mostrar_mensaje"], message: "Debes definir la función `mostrar_mensaje`." },
+      { requireCalls: ["mostrar_mensaje", "print"], message: "Debes llamar a `mostrar_mensaje()` y usar `print()`." }
+    ]
+  },
+
+  "ej-8-2": {
+    id: "ej-8-2",
+    title: "Ejercicio 8-2: Libro favorito",
+    description:
+      "Escribe una función <code>libro_favorito(titulo)</code> que imprima <code>\"Uno de mis libros favoritos es ...\"</code> y llámala pasando un título.",
+    filename: "ejercicio_8_2.py",
+    starterCode: `# Define libro_favorito(titulo) y llámala con un título
+`,
+    solution: `def libro_favorito(titulo):
+    """Imprime el título de un libro favorito."""
+    print(f"Uno de mis libros favoritos es {titulo}.")
+
+libro_favorito("Alicia en el País de las Maravillas")`,
+    tests: [
+      { label: "Imprime el mensaje con el título", inputs: [], regex: "(?i)libros favoritos" }
+    ],
+    astChecks: [
+      { requireDefs: ["libro_favorito"], message: "Define la función `libro_favorito`." },
+      { requireCalls: ["libro_favorito", "print"], message: "Llama a `libro_favorito(...)`." }
+    ]
+  },
+
+  "ej-8-3": {
+    id: "ej-8-3",
+    title: "Ejercicio 8-3: Camiseta",
+    description:
+      "Crea <code>hacer_camiseta(talla, mensaje)</code> e imprímelo. Llámala una vez con argumentos posicionales y otra con argumentos de palabra clave (<em>keyword</em>).",
+    filename: "ejercicio_8_3.py",
+    starterCode: `# Define hacer_camiseta(talla, mensaje) y llámala de ambas formas
+`,
+    solution: `def hacer_camiseta(talla, mensaje):
+    print(f"Camiseta talla {talla} con el mensaje: '{mensaje}'.")
+
+hacer_camiseta("M", "Hola Python")
+hacer_camiseta(talla="L", mensaje="Código limpio")`,
+    tests: [
+      { label: "Imprime las 2 camisetas", inputs: [], regex: "^.+\\n.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_camiseta"], message: "Define `hacer_camiseta`." },
+      { requireKeywordCall: true, message: "Incluye al menos una llamada usando argumentos de palabra clave (`talla=...`)." }
+    ]
+  },
+
+  "ej-8-4": {
+    id: "ej-8-4",
+    title: "Ejercicio 8-4: Camisetas grandes",
+    description:
+      "Modifica <code>hacer_camiseta</code> para que tenga valores por defecto <code>talla='L'</code> y <code>mensaje='Amo Python'</code>. Llámala para crear una L por defecto, una M con el mensaje por defecto y una S con otro mensaje.",
+    filename: "ejercicio_8_4.py",
+    starterCode: `# Define hacer_camiseta(talla="L", mensaje="Amo Python") y haz las 3 llamadas
+`,
+    solution: `def hacer_camiseta(talla="L", mensaje="Amo Python"):
+    print(f"Camiseta talla {talla} -> '{mensaje}'")
+
+hacer_camiseta()
+hacer_camiseta(talla="M")
+hacer_camiseta(talla="S", mensaje="Python 3")`,
+    tests: [
+      { label: "Imprime las 3 camisetas (mínimo 3 líneas)", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_camiseta"], message: "Define `hacer_camiseta`." },
+      { requireDefaultArgs: true, message: "Define valores por defecto en los parámetros." }
+    ]
+  },
+
+  "ej-8-5": {
+    id: "ej-8-5",
+    title: "Ejercicio 8-5: Ciudades",
+    description:
+      "Crea <code>describir_ciudad(ciudad, pais='Chile')</code> que imprima <code>\"&lt;ciudad&gt; está en &lt;pais&gt;.\"</code>. Llámala con 3 ciudades, al menos una con otro país.",
+    filename: "ejercicio_8_5.py",
+    starterCode: `# Define describir_ciudad(ciudad, pais="Chile") y llámala 3 veces
+`,
+    solution: `def describir_ciudad(ciudad, pais="Chile"):
+    print(f"{ciudad} está en {pais}.")
+
+describir_ciudad("Santiago")
+describir_ciudad("Valparaíso")
+describir_ciudad("Tokio", pais="Japón")`,
+    tests: [
+      { label: "Imprime 3 ciudades", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["describir_ciudad"], message: "Define `describir_ciudad`." },
+      { requireDefaultArgs: true, message: "Incluye un valor por defecto para `pais`." }
+    ]
+  },
+
+  "ej-8-6": {
+    id: "ej-8-6",
+    title: "Ejercicio 8-6: Nombres de ciudades (return)",
+    description:
+      "Escribe una función <code>ciudad_pais(ciudad, pais)</code> que <strong>devuelva</strong> con <code>return</code> una cadena formateada como <code>\"Santiago, Chile\"</code>. Llámala con 3 pares e imprime los valores devueltos.",
+    filename: "ejercicio_8_6.py",
+    starterCode: `# Define ciudad_pais(ciudad, pais) usando return e imprime 3 llamadas
+`,
+    solution: `def ciudad_pais(ciudad, pais):
+    return f"{ciudad.title()}, {pais.title()}"
+
+print(ciudad_pais("santiago", "chile"))
+print(ciudad_pais("madrid", "españa"))
+print(ciudad_pais("tokio", "japón"))`,
+    tests: [
+      { label: "Devuelve e imprime 3 pares ciudad, país", inputs: [], regex: ".*,.*\\n.*,.*\\n.*,.*" }
+    ],
+    astChecks: [
+      { requireDefs: ["ciudad_pais"], message: "Define `ciudad_pais`." },
+      { requireReturn: true, message: "Debes devolver el texto con `return`." }
+    ]
+  },
+
+  "ej-8-7": {
+    id: "ej-8-7",
+    title: "Ejercicio 8-7: Álbum",
+    description:
+      "Crea <code>hacer_album(artista, titulo, canciones=None)</code> que devuelva un diccionario con la información del álbum (incluyendo <code>canciones</code> solo si se proporciona). Imprime 3 álbumes.",
+    filename: "ejercicio_8_7.py",
+    starterCode: `# Define hacer_album(artista, titulo, canciones=None) devolviendo un dict
+`,
+    solution: `def hacer_album(artista, titulo, canciones=None):
+    album = {"artista": artista, "titulo": titulo}
+    if canciones is not None:
+        album["canciones"] = canciones
+    return album
+
+print(hacer_album("Daft Punk", "Discovery"))
+print(hacer_album("Soda Stereo", "Signos", canciones=8))
+print(hacer_album("Pink Floyd", "Animals"))`,
+    tests: [
+      { label: "Imprime 3 diccionarios de álbum", inputs: [], regex: "^(?:\\{.+\\}\\n){2}\\{.+\\}$" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_album"], message: "Define `hacer_album`." },
+      { requireDicts: true, message: "Construye y devuelve un diccionario `{}`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
+  },
+
+  "ej-8-8": {
+    id: "ej-8-8",
+    title: "Ejercicio 8-8: Álbumes de usuario",
+    description:
+      "Combina <code>hacer_album()</code> con un bucle <code>while</code> e <code>input()</code> que pida artista y título hasta que el usuario escriba <code>'q'</code>.",
+    filename: "ejercicio_8_8.py",
+    starterCode: `def hacer_album(artista, titulo):
+    return {"artista": artista, "titulo": titulo}
+
+# Usa while e input() para pedir artista y título, saliendo con 'q'
+`,
+    solution: `def hacer_album(artista, titulo):
+    return {"artista": artista, "titulo": titulo}
+
+while True:
+    artista = input("Artista (o 'q' para salir): ")
+    if artista == "q":
+        break
+    titulo = input("Título del álbum (o 'q' para salir): ")
+    if titulo == "q":
+        break
+    print(hacer_album(artista, titulo))`,
+    tests: [
+      {
+        label: "Registra Queen - Jazz y sale con q",
+        inputs: ["Queen", "Jazz", "q"],
+        regex: "(?=[\\s\\S]*Queen)[\\s\\S]*Jazz"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_album"], message: "Mantén la función `hacer_album`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "hacer_album", "print"], message: "Usa `input()`, llama a `hacer_album()` e imprime el resultado." }
+    ]
+  },
+
+  "ej-8-9": {
+    id: "ej-8-9",
+    title: "Ejercicio 8-9: Magos",
+    description:
+      "Crea una lista de magos y pásala a una función <code>mostrar_magos(magos)</code> que imprima el nombre de cada mago.",
+    filename: "ejercicio_8_9.py",
+    starterCode: `magos = ["Houdini", "Merlín", "Copperfield"]
+# Define mostrar_magos(magos) y llámala
+`,
+    solution: `def mostrar_magos(magos):
+    for mago in magos:
+        print(mago)
+
+magos = ["Houdini", "Merlín", "Copperfield"]
+mostrar_magos(magos)`,
+    tests: [
+      { label: "Imprime los 3 magos", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["mostrar_magos"], message: "Define `mostrar_magos`." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+    ]
+  },
+
+  "ej-8-10": {
+    id: "ej-8-10",
+    title: "Ejercicio 8-10: Grandes magos",
+    description:
+      "Escribe <code>hacer_grandes(magos)</code> que modifique la lista original añadiendo <code>\"el Gran \"</code> a cada nombre, y verifica con <code>mostrar_magos(magos)</code>.",
+    filename: "ejercicio_8_10.py",
+    starterCode: `magos = ["Houdini", "Merlín", "Copperfield"]
+# Define hacer_grandes(magos) modificando la lista original y muéstrala
+`,
+    solution: `def mostrar_magos(magos):
+    for mago in magos:
+        print(mago)
+
+def hacer_grandes(magos):
+    for i in range(len(magos)):
+        magos[i] = f"el Gran {magos[i]}"
+
+magos = ["Houdini", "Merlín", "Copperfield"]
+hacer_grandes(magos)
+mostrar_magos(magos)`,
+    tests: [
+      {
+        label: "Imprime los 3 magos con 'el Gran'",
+        inputs: [],
+        regex: "(?=[\\s\\S]*Gran)(?:.+\\n){2,}.+"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_grandes", "mostrar_magos"], message: "Define `hacer_grandes` y `mostrar_magos`." },
+      { requireSubscriptAssign: true, message: "Modifica la lista original por índice (`magos[i] = ...`)." }
+    ]
+  },
+
+  "ej-8-11": {
+    id: "ej-8-11",
+    title: "Ejercicio 8-11: Magos sin cambios",
+    description:
+      "Llama a <code>hacer_grandes(magos[:])</code> pasando una <strong>copia</strong> para que retorne la lista modificada sin alterar la lista original, e imprime ambas.",
+    filename: "ejercicio_8_11.py",
+    starterCode: `magos = ["Houdini", "Merlín", "Copperfield"]
+# Pasa una copia magos[:] a hacer_grandes() y muestra ambas listas
+`,
+    solution: `def mostrar_magos(magos):
+    for mago in magos:
+        print(mago)
+
+def hacer_grandes(magos):
+    for i in range(len(magos)):
+        magos[i] = f"el Gran {magos[i]}"
+    return magos
+
+magos = ["Houdini", "Merlín", "Copperfield"]
+grandes = hacer_grandes(magos[:])
+mostrar_magos(magos)
+mostrar_magos(grandes)`,
+    tests: [
+      { label: "Imprime las 6 líneas (original + grandes)", inputs: [], regex: "^(?:.+\\n){5,}.+$" }
+    ],
+    astChecks: [
+      { requireSlices: true, message: "Pasa una copia usando slicing `magos[:]`." },
+      { requireReturn: true, message: "Devuelve la nueva lista con `return`." }
+    ]
+  },
+
+  "ej-8-12": {
+    id: "ej-8-12",
+    title: "Ejercicio 8-12: Sándwiches (*args)",
+    description:
+      "Define una función con <code>*ingredientes</code> que imprima el resumen del sándwich pedido. Llámala 3 veces con distinta cantidad de argumentos.",
+    filename: "ejercicio_8_12.py",
+    starterCode: `# Define hacer_sandwich(*ingredientes) y llámala 3 veces
+`,
+    solution: `def hacer_sandwich(*ingredientes):
+    print("Sándwich con:", ", ".join(ingredientes))
+
+hacer_sandwich("jamón")
+hacer_sandwich("pollo", "queso")
+hacer_sandwich("atún", "lechuga", "tomate")`,
+    tests: [
+      { label: "Imprime los 3 pedidos", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireStarArgs: true, message: "Debes usar `*args` (ej. `*ingredientes`) en la definición." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-8-13": {
+    id: "ej-8-13",
+    title: "Ejercicio 8-13: Perfil de usuario (**kwargs)",
+    description:
+      "Define <code>construir_perfil(nombre, apellido, **info_usuario)</code> que devuelva un diccionario con todos los datos. Llámala añadiendo al menos 3 datos extra.",
+    filename: "ejercicio_8_13.py",
+    starterCode: `# Define construir_perfil(nombre, apellido, **info_usuario) y llámala
+`,
+    solution: `def construir_perfil(nombre, apellido, **info_usuario):
+    info_usuario["nombre"] = nombre
+    info_usuario["apellido"] = apellido
+    return info_usuario
+
+perfil = construir_perfil("Ada", "Lovelace", ciudad="Londres", campo="computación", lenguaje="Python")
+print(perfil)`,
+    tests: [
+      { label: "Devuelve e imprime el diccionario de perfil", inputs: [], regex: "^\\{.+\\}$" }
+    ],
+    astChecks: [
+      { requireDefs: ["construir_perfil"], message: "Define `construir_perfil`." },
+      { requireKwArgs: true, message: "Usa `**kwargs` (ej. `**info_usuario`)." },
+      { requireReturn: true, message: "Devuelve el diccionario con `return`." }
+    ]
+  },
+
+  "ej-8-14": {
+    id: "ej-8-14",
+    title: "Ejercicio 8-14: Coches (**opciones)",
+    description:
+      "Define <code>hacer_coche(fabricante, modelo, **opciones)</code> que devuelva un diccionario con el fabricante, el modelo y cualquier par clave-valor adicional.",
+    filename: "ejercicio_8_14.py",
+    starterCode: `# Define hacer_coche(fabricante, modelo, **opciones) e imprime el resultado
+`,
+    solution: `def hacer_coche(fabricante, modelo, **opciones):
+    opciones["fabricante"] = fabricante
+    opciones["modelo"] = modelo
+    return opciones
+
+coche = hacer_coche("subaru", "outback", color="azul", paquete_remolque=True)
+print(coche)`,
+    tests: [
+      { label: "Imprime el diccionario del coche con sus opciones", inputs: [], regex: "(?=[\\s\\S]*subaru)[\\s\\S]*outback" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_coche"], message: "Define `hacer_coche`." },
+      { requireKwArgs: true, message: "Usa `**opciones`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
+  },
+
+  "ej-8-15": {
+    id: "ej-8-15",
+    title: "Ejercicio 8-15: Modelos de impresión (Módulos)",
+    description:
+      "Guarda las funciones en la pestaña <code>printing_functions.py</code> e impórtalas desde <code>main.py</code> para ejecutar la impresión de modelos.",
+    mainFile: "main.py",
+    starterFiles: {
+      "printing_functions.py": `def imprimir_modelos(pendientes, completados):
+    while pendientes:
+        actual = pendientes.pop()
+        print(f"Imprimiendo modelo: {actual}")
+        completados.append(actual)
+`,
+      "main.py": `# Importa imprimir_modelos desde printing_functions y úsala
+`
+    },
+    solutionFiles: {
+      "printing_functions.py": `def imprimir_modelos(pendientes, completados):
+    while pendientes:
+        actual = pendientes.pop()
+        print(f"Imprimiendo modelo: {actual}")
+        completados.append(actual)
+`,
+      "main.py": `from printing_functions import imprimir_modelos
+
+pendientes = ["funda móvil", "robot", "dodecaedro"]
+completados = []
+imprimir_modelos(pendientes, completados)
+print("Completados:", completados)`
+    },
+    tests: [
+      { label: "Importa y ejecuta imprimir_modelos desde main.py", inputs: [], regex: "(?=[\\s\\S]*robot)[\\s\\S]*Completados" }
+    ],
+    astChecks: [
+      { requireImports: ["printing_functions"], message: "Debes importar `printing_functions` en `main.py`." },
+      { requireCalls: ["imprimir_modelos", "print"], message: "Llama a `imprimir_modelos(...)` en `main.py`." }
+    ]
+  },
+
+  "ej-8-16": {
+    id: "ej-8-16",
+    title: "Ejercicio 8-16: Importaciones",
+    description:
+      "En <code>main.py</code>, importa la función <code>saludar</code> de <code>mimodulo.py</code> usando alias (<code>import mimodulo as mm</code> o <code>from mimodulo import saludar as s</code>) y llámala.",
+    mainFile: "main.py",
+    starterFiles: {
+      "mimodulo.py": `def saludar(nombre):
+    print(f"¡Hola desde un módulo, {nombre}!")
+`,
+      "main.py": `# Importa saludar desde mimodulo (puedes probar alias con 'as') y llámala
+`
+    },
+    solutionFiles: {
+      "mimodulo.py": `def saludar(nombre):
+    print(f"¡Hola desde un módulo, {nombre}!")
+`,
+      "main.py": `from mimodulo import saludar as fn_saludar
+
+fn_saludar("Ada")`
+    },
+    tests: [
+      { label: "Ejecuta la función importada desde mimodulo", inputs: [], regex: "Hola desde un módulo" }
+    ],
+    astChecks: [
+      { requireImports: ["mimodulo"], message: "Debes importar `mimodulo` en `main.py`." }
+    ]
+  },
+
+  "ej-8-17": {
+    id: "ej-8-17",
+    title: "Ejercicio 8-17: Dar estilo a las funciones (PEP 8)",
+    description:
+      "Corrige el estilo PEP 8 de esta función: nombre en <code>snake_case</code>, docstring con triples comillas <code>\"\"\"...\"\"\"</code>, sin espacios en el valor por defecto <code>pais='Chile'</code> y 4 espacios de indentación.",
+    filename: "ejercicio_8_17.py",
+    starterCode: `def MostrarCiudad(ciudad, pais = "Chile"):
+  print(f"{ciudad} ({pais})")
+
+MostrarCiudad("Santiago")
+`,
+    solution: `def mostrar_ciudad(ciudad, pais="Chile"):
+    """Muestra una ciudad junto a su país."""
+    print(f"{ciudad} ({pais})")
+
+
+mostrar_ciudad("Santiago")`,
+    tests: [
+      { label: "Imprime la ciudad correctamente", inputs: [], regex: "Santiago" }
+    ],
+    astChecks: [
+      { requireDocstring: true, message: "Agrega un docstring `\"\"\"...\"\"\"` dentro de la función." },
+      { requireDefaultArgs: true, message: "Mantén el parámetro con valor por defecto." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
   }
 };

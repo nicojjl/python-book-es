@@ -22,6 +22,7 @@
     initMod4Widgets,
     initMod5Widgets,
     initMod6Widgets,
+    initMod7Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -334,16 +335,33 @@
   function enhanceCodePlaygrounds() {
     document.querySelectorAll(".code-playground").forEach((box) => {
       if (box.closest(".exercise-judge")) return;
-      const textarea = box.querySelector(".code-editor");
-      if (!textarea) return;
+      const textareas = Array.from(box.querySelectorAll(".code-editor"));
+      if (!textareas.length) return;
 
-      const initialCode = textarea.value;
-      const filename = box.dataset.filename || "codigo.py";
+      const isMulti = textareas.length > 1;
+      const editors = textareas.map((ta, i) => ({
+        ta,
+        file: ta.dataset.file || box.dataset.filename || `archivo_${i + 1}.py`,
+        initial: ta.value,
+        isMain: ta.dataset.main === "true" || (!isMulti && i === 0) || (isMulti && (ta.dataset.file === "main.py" || i === textareas.length - 1)),
+        api: null
+      }));
+      let activeIdx = editors.findIndex((e) => e.isMain);
+      if (activeIdx < 0) activeIdx = 0;
 
       const header = document.createElement("div");
       header.className = "code-header";
       header.innerHTML = `
-        <span class="code-filename">${escapeHtml(filename)}</span>
+        ${
+          isMulti
+            ? `<div class="code-tabs">${editors
+                .map(
+                  (ed, i) =>
+                    `<button type="button" class="code-tab-btn ${i === activeIdx ? "is-active" : ""}" data-tab-idx="${i}">${escapeHtml(ed.file)}</button>`
+                )
+                .join("")}</div>`
+            : `<span class="code-filename">${escapeHtml(editors[0].file)}</span>`
+        }
         <div class="code-actions">
           <button type="button" class="code-btn copy-btn">Copiar</button>
           <button type="button" class="code-btn reset-btn">Restablecer</button>
@@ -354,10 +372,30 @@
       const outputEl = document.createElement("pre");
       outputEl.className = "code-output hidden";
 
-      box.insertBefore(header, textarea);
+      box.insertBefore(header, textareas[0]);
       box.appendChild(outputEl);
 
-      const editorApi = setupHighlightedEditor(textarea);
+      editors.forEach((ed, i) => {
+        ed.api = setupHighlightedEditor(ed.ta);
+        const wrap = ed.ta.closest(".code-editor-wrap");
+        if (wrap && i !== activeIdx) wrap.classList.add("hidden");
+      });
+
+      if (isMulti) {
+        header.querySelectorAll(".code-tab-btn").forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            activeIdx = Number(tabBtn.dataset.tabIdx);
+            header.querySelectorAll(".code-tab-btn").forEach((b, i) => {
+              b.classList.toggle("is-active", i === activeIdx);
+            });
+            editors.forEach((ed, i) => {
+              const wrap = ed.ta.closest(".code-editor-wrap");
+              if (wrap) wrap.classList.toggle("hidden", i !== activeIdx);
+              if (i === activeIdx) ed.api.sync();
+            });
+          });
+        });
+      }
 
       const copyBtn = header.querySelector(".copy-btn");
       const resetBtn = header.querySelector(".reset-btn");
@@ -365,7 +403,7 @@
 
       copyBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(textarea.value);
+          await navigator.clipboard.writeText(editors[activeIdx].ta.value);
           copyBtn.textContent = "Copiado";
           setTimeout(() => (copyBtn.textContent = "Copiar"), 1400);
         } catch {
@@ -374,8 +412,10 @@
       });
 
       resetBtn.addEventListener("click", () => {
-        textarea.value = initialCode;
-        editorApi.sync();
+        editors.forEach((ed) => {
+          ed.ta.value = ed.initial;
+          ed.api.sync();
+        });
         outputEl.classList.add("hidden");
         outputEl.textContent = "";
       });
@@ -387,7 +427,14 @@
         outputEl.textContent = "Preparando entorno Python...";
 
         try {
-          await runWithInlineInput(textarea.value, outputEl);
+          const mainEd = editors.find((e) => e.isMain) || editors[0];
+          const files = isMulti
+            ? editors.reduce((acc, ed) => {
+                if (ed !== mainEd) acc[ed.file] = ed.ta.value;
+                return acc;
+              }, {})
+            : null;
+          await runWithInlineInput(mainEd.ta.value, outputEl, [], files);
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
@@ -459,6 +506,7 @@
     initMod4Widgets();
     initMod5Widgets();
     initMod6Widgets();
+    initMod7Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

@@ -52,6 +52,13 @@ def _analyze(source, checks_json):
     has_elif = False
     has_break = False
     has_continue = False
+    has_return = False
+    has_star_args = False
+    has_kw_args = False
+    has_default_args = False
+    has_keyword_call = False
+    has_docstring = False
+    func_defs = set()
     has_subscript_assign = False
     hardcoded_prints = set()
 
@@ -61,6 +68,18 @@ def _analyze(source, checks_json):
                 imports.add(alias.name.split(".")[0])
         elif isinstance(node, ast.ImportFrom) and node.module:
             imports.add(node.module.split(".")[0])
+        elif isinstance(node, ast.FunctionDef):
+            func_defs.add(node.name)
+            if node.args.vararg is not None:
+                has_star_args = True
+            if node.args.kwarg is not None:
+                has_kw_args = True
+            if len(node.args.defaults) >= 1:
+                has_default_args = True
+            if ast.get_docstring(node) is not None:
+                has_docstring = True
+        elif isinstance(node, ast.Return) and node.value is not None:
+            has_return = True
         elif isinstance(node, ast.Delete):
             statements.add("del")
         elif isinstance(node, ast.For):
@@ -107,6 +126,8 @@ def _analyze(source, checks_json):
         elif isinstance(node, ast.JoinedStr):
             has_fstring = True
         elif isinstance(node, ast.Call):
+            if len(node.keywords) >= 1:
+                has_keyword_call = True
             if isinstance(node.func, ast.Name):
                 calls.add(node.func.id)
                 if node.func.id == "print":
@@ -163,6 +184,24 @@ def _analyze(source, checks_json):
             ok = all(b in bool_ops for b in chk["requireBoolOps"])
         elif "requireCmpOps" in chk:
             ok = all(c in cmp_ops for c in chk["requireCmpOps"])
+        elif "requireMinDefs" in chk:
+            ok = len(func_defs) >= chk["requireMinDefs"]
+        elif "requireDefs" in chk:
+            ok = all(f in func_defs for f in chk["requireDefs"])
+        elif "requireReturn" in chk:
+            ok = (not chk["requireReturn"]) or has_return
+        elif "requireStarArgs" in chk:
+            ok = (not chk["requireStarArgs"]) or has_star_args
+        elif "requireKwArgs" in chk:
+            ok = (not chk["requireKwArgs"]) or has_kw_args
+        elif "requireDefaultArgs" in chk:
+            ok = (not chk["requireDefaultArgs"]) or has_default_args
+        elif "requireKeywordCall" in chk:
+            ok = (not chk["requireKeywordCall"]) or has_keyword_call
+        elif "requireDocstring" in chk:
+            ok = (not chk["requireDocstring"]) or has_docstring
+        elif "requireAnyImport" in chk:
+            ok = (not chk["requireAnyImport"]) or (len(imports) >= 1)
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0
@@ -172,7 +211,7 @@ def _analyze(source, checks_json):
 `;
 
 self.onmessage = async (e) => {
-  const { id, action, code, inputs, interactive, checksJson } = e.data;
+  const { id, action, code, inputs, interactive, checksJson, files } = e.data;
   try {
     const py = await getPyodide();
     self.postMessage({ id, type: "ready" });
@@ -209,9 +248,22 @@ self.onmessage = async (e) => {
     pyInputs.destroy();
     globals.set("__interactive_mode__", Boolean(interactive));
 
+    const pyFiles = py.toPy(files && typeof files === "object" ? files : {});
+    globals.set("__virtual_files__", pyFiles);
+    pyFiles.destroy();
+
     const wrapper = `
-import builtins as __builtins_mod__, sys as __sys_mod__
+import builtins as __builtins_mod__, importlib as __importlib__, sys as __sys_mod__
 __sys_mod__.modules.pop("this", None)
+if "." not in __sys_mod__.path:
+    __sys_mod__.path.insert(0, ".")
+for __fname__, __fcontent__ in __virtual_files__.items():
+    with open(__fname__, "w", encoding="utf-8") as __vf__:
+        __vf__.write(__fcontent__)
+    if __fname__.endswith(".py"):
+        __sys_mod__.modules.pop(__fname__[:-3], None)
+__importlib__.invalidate_caches()
+
 __orig_input__ = __builtins_mod__.input
 __input_iter__ = iter(__judge_inputs__)
 
