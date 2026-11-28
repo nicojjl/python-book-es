@@ -641,6 +641,175 @@ body.sidebar-collapsed .sidebar {
   color: var(--output-err);
 }
 
+/* Bloques de código solo lectura */
+.code-block {
+  margin: 1.25rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--code-card-bg);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--code-header-bg);
+  border-bottom: 1px solid var(--border);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 13px 16px;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--code-fg);
+}
+
+.code-block pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Diagrama animado (Lección 1) */
+.flow-diagram {
+  margin: 1.5rem 0;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flow-node {
+  flex: 1 1 160px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: center;
+  animation: nodePulse 3.6s ease-in-out infinite;
+}
+
+.flow-node:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+.flow-node:nth-child(5) {
+  animation-delay: 2.4s;
+}
+
+.flow-node-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.flow-node-sub {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+
+.flow-arrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  animation: arrowMove 1.4s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% { border-color: var(--border); box-shadow: none; }
+  30% { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+}
+
+@keyframes arrowMove {
+  0%, 100% { transform: translateX(0); opacity: 0.65; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+
+/* Tarjetas de ejercicios */
+.exercise-box {
+  margin: 1.35rem 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--code-card-bg);
+}
+
+.exercise-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+/* Mini Quiz */
+.quiz-container {
+  margin-top: 1.5rem;
+}
+
+.quiz-question {
+  margin-bottom: 1.25rem;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+}
+
+.quiz-question-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.quiz-question.is-correct {
+  border-color: #10b981;
+}
+
+.quiz-question.is-wrong {
+  border-color: #ef4444;
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.quiz-result {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
 /* ==========================================================================
    Acciones de Capítulo y Paginación
    ========================================================================== */

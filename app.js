@@ -314,6 +314,36 @@
   }
 
   /* ========================================================================
+     Mini Quiz del Módulo
+     ======================================================================== */
+  function initQuiz() {
+    const quizEl = document.getElementById("mod1-quiz");
+    const submitBtn = document.getElementById("quiz-submit-btn");
+    const resultEl = document.getElementById("quiz-result");
+    if (!quizEl || !submitBtn || !resultEl) return;
+
+    submitBtn.addEventListener("click", () => {
+      const questions = quizEl.querySelectorAll(".quiz-question");
+      let score = 0;
+
+      questions.forEach((qEl) => {
+        const expected = qEl.dataset.answer;
+        const selected = qEl.querySelector("input[type='radio']:checked");
+        qEl.classList.remove("is-correct", "is-wrong");
+
+        if (selected && selected.value === expected) {
+          score += 1;
+          qEl.classList.add("is-correct");
+        } else {
+          qEl.classList.add("is-wrong");
+        }
+      });
+
+      resultEl.textContent = `Puntuación: ${score} / ${questions.length}`;
+    });
+  }
+
+  /* ========================================================================
      Renderizado de Capítulo
      ======================================================================== */
   function renderChapter(chapterId) {
@@ -351,6 +381,7 @@
     }
 
     enhanceCodePlaygrounds();
+    initQuiz();
     updateProgressUI();
     closeMobileSidebar();
     window.scrollTo({ top: 0, behavior: "instant" });
