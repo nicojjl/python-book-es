@@ -10,8 +10,13 @@
     enhanceExerciseJudges,
     clearAllJudgeStorage,
     getSolvedSet,
+    clearWidgetTimers,
     initMod1FlowWidget,
+    initMod1VarsWidget,
+    initMod1StringLab,
+    initMod1DivLab,
     initMod2Widgets,
+    initMod2SortStepper,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -439,11 +444,16 @@
       els.nextLink.classList.add("hidden");
     }
 
+    clearWidgetTimers();
     enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
     initMod1FlowWidget();
+    initMod1VarsWidget();
+    initMod1StringLab();
+    initMod1DivLab();
     initMod2Widgets();
+    initMod2SortStepper();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

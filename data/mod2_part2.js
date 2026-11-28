@@ -27,6 +27,23 @@ autos.sort(reverse=True)
 print("Orden inverso:", autos)</textarea>
       </div>
 
+      <div class="interactive-widget" id="m2-sort-stepper">
+        <div class="widget-title">Visualizador animado de ordenamiento paso a paso</div>
+        <div class="demo-controls">
+          <select id="m2-stepper-dataset" class="code-btn" aria-label="Tipo de datos">
+            <option value="text">Texto: ["bmw", "audi", "toyota", "subaru"]</option>
+            <option value="nums">Números: [42, 15, 88, 7, 23]</option>
+          </select>
+          <button type="button" class="code-btn" id="m2-stepper-rev">reverse=False</button>
+          <button type="button" class="code-btn btn-viz-add" id="m2-stepper-play">▶ Animar paso a paso</button>
+          <button type="button" class="code-btn" id="m2-stepper-pause">⏸ Pausar</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m2-stepper-next">⏭ Siguiente paso</button>
+          <button type="button" class="code-btn" id="m2-stepper-reset">↺ Reiniciar</button>
+        </div>
+        <div class="list-visualizer" id="m2-stepper-cells"></div>
+        <div class="demo-code-line" id="m2-stepper-explain">Pulsa "▶ Animar paso a paso" o "⏭ Siguiente paso" para comenzar.</div>
+      </div>
+
       <h2>3.2 Ordenar una lista de forma TEMPORAL con <code>sorted()</code></h2>
       <p>
         Si quieres mostrar la lista ordenada sin alterar el orden original, usa la función

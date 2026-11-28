@@ -38,6 +38,16 @@ print("Edad:", universo_edad, "| Puntos:", puntos)
 print("abs(-7):", abs(-7), "| round(3.14159, 2):", round(3.14159, 2))</textarea>
       </div>
 
+      <div class="interactive-widget" id="m1-div-lab">
+        <div class="widget-title">Visualizador interactivo: <code>/</code> vs <code>//</code> vs <code>%</code></div>
+        <div class="slice-sliders">
+          <label>Dividendo: <strong id="m1-div-a-val">7</strong> <input type="range" id="m1-div-a" min="1" max="20" value="7" /></label>
+          <label>Divisor: <strong id="m1-div-b-val">2</strong> <input type="range" id="m1-div-b" min="1" max="10" value="2" /></label>
+        </div>
+        <div class="div-groups" id="m1-div-groups"></div>
+        <div class="div-cards" id="m1-div-cards"></div>
+      </div>
+
       <h2>4.2 Decimales (<code>float</code>)</h2>
       <p>
         Cualquier número con punto decimal es un <code>float</code>. Al operar con ellos, a veces notarás

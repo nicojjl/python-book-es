@@ -107,6 +107,19 @@ print(message)</textarea>
         y luego reasigna la misma etiqueta a un nuevo texto.
       </p>
 
+      <div class="interactive-widget" id="m1-vars-memory">
+        <div class="widget-title">Simulador animado: Variables como etiquetas en memoria</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" data-var-step="1">1. message = "Hola"</button>
+          <button type="button" class="code-btn btn-viz-mod" data-var-step="2">2. message = "Adiós"</button>
+          <button type="button" class="code-btn btn-viz-copy" data-var-step="3">3. a = 10; b = a; a = 20</button>
+          <button type="button" class="code-btn" data-var-step="reset">↺ Reiniciar</button>
+        </div>
+        <div class="mem-grid" id="m1-vars-grid"></div>
+        <div class="demo-code-line" id="m1-vars-code"></div>
+        <div class="flow-status" id="m1-vars-explain" style="margin-top: 6px;"></div>
+      </div>
+
       <h2>2.1 Nombrar y usar variables</h2>
       <p>
         Al crear variables en Python debes respetar ciertas reglas obligatorias del lenguaje y seguir
@@ -337,6 +350,24 @@ poema = """Línea uno
 Línea dos
 Línea tres"""
 print(poema)</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m1-string-lab">
+        <div class="widget-title">Laboratorio visual de Strings y Slicing</div>
+        <input type="text" class="str-lab-input" id="m1-str-input" value="  ada lovelace  " aria-label="Texto de prueba" />
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" data-str-op="strip">.strip()</button>
+          <button type="button" class="code-btn btn-viz-copy" data-str-op="title">.title()</button>
+          <button type="button" class="code-btn btn-viz-mod" data-str-op="upper">.upper()</button>
+          <button type="button" class="code-btn btn-viz-mod" data-str-op="lower">.lower()</button>
+          <button type="button" class="code-btn" data-str-op="reset">↺ Reiniciar</button>
+        </div>
+        <div class="slice-sliders">
+          <label>inicio: <strong id="m1-slice-start-val">2</strong> <input type="range" id="m1-slice-start" min="0" max="16" value="2" /></label>
+          <label>fin: <strong id="m1-slice-end-val">5</strong> <input type="range" id="m1-slice-end" min="0" max="16" value="5" /></label>
+        </div>
+        <div class="char-strip" id="m1-str-chars"></div>
+        <div class="demo-code-line" id="m1-str-code"></div>
       </div>
 
       <h2>3.6 Evitar errores de sintaxis con cadenas</h2>

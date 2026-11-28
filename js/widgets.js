@@ -4,11 +4,28 @@
   const PyBook = (window.PyBook = window.PyBook || {});
 
   let flowSimTimers = [];
+  let activeIntervals = [];
 
-  function initMod1FlowWidget() {
+  function registerTimeout(fn, ms) {
+    const id = setTimeout(fn, ms);
+    flowSimTimers.push(id);
+    return id;
+  }
+
+  function registerInterval(fn, ms) {
+    const id = setInterval(fn, ms);
+    activeIntervals.push(id);
+    return id;
+  }
+
+  function clearWidgetTimers() {
     flowSimTimers.forEach((t) => clearTimeout(t));
     flowSimTimers = [];
+    activeIntervals.forEach((i) => clearInterval(i));
+    activeIntervals = [];
+  }
 
+  function initMod1FlowWidget() {
     const diagram = document.getElementById("m1-flow-diagram");
     const simBtn = document.getElementById("m1-flow-sim-btn");
     const statusEl = document.getElementById("m1-flow-status");
@@ -28,20 +45,356 @@
     };
 
     simBtn.addEventListener("click", () => {
-      flowSimTimers.forEach((t) => clearTimeout(t));
-      flowSimTimers = [];
+      clearWidgetTimers();
       clearHighlights();
 
       [0, 1, 2].forEach((step) => {
-        const t = setTimeout(() => {
+        registerTimeout(() => {
           clearHighlights();
           nodes[step]?.classList.add("is-active");
           if (step > 0) arrows[step - 1]?.classList.add("is-active");
           statusEl.textContent = msgs[step];
         }, step * 600);
-        flowSimTimers.push(t);
       });
     });
+  }
+
+  function initMod1VarsWidget() {
+    const box = document.getElementById("m1-vars-memory");
+    if (!box) return;
+    const { escapeHtml, highlightPython } = PyBook;
+    const gridEl = document.getElementById("m1-vars-grid");
+    const codeEl = document.getElementById("m1-vars-code");
+    const explainEl = document.getElementById("m1-vars-explain");
+
+    const renderState = (rows, code, explain) => {
+      gridEl.innerHTML =
+        `<div class="mem-col-title">Etiquetas (variables)</div><div></div><div class="mem-col-title">Objetos en memoria</div>` +
+        rows
+          .map(
+            (r) => `
+          <div class="mem-var-pill ${r.varCls || ""}">${escapeHtml(r.label || "")}</div>
+          <div class="mem-arrow">${r.label ? "→" : ""}</div>
+          <div class="mem-obj-pill ${r.objCls || ""}">${escapeHtml(r.obj)}</div>`
+          )
+          .join("");
+      codeEl.innerHTML = highlightPython(code);
+      explainEl.textContent = explain;
+    };
+
+    const setInitial = () => {
+      renderState(
+        [{ label: "(sin etiquetas)", obj: "(memoria libre)", objCls: "is-unreferenced" }],
+        "# Pulsa un paso arriba para ver cómo Python crea y reasigna etiquetas",
+        "En Python, las variables son etiquetas que apuntan a objetos en memoria."
+      );
+    };
+
+    box.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-var-step]");
+      if (!btn) return;
+      const step = btn.dataset.varStep;
+
+      if (step === "1") {
+        renderState(
+          [{ label: "message", obj: '"Hola"', varCls: "is-add", objCls: "is-add" }],
+          'message = "Hola"',
+          'Se crea el objeto "Hola" en memoria y la etiqueta message apunta hacia él.'
+        );
+      } else if (step === "2") {
+        renderState(
+          [
+            { label: "", obj: '"Hola" (sin referencia)', objCls: "is-unreferenced" },
+            { label: "message", obj: '"Adiós"', varCls: "is-mod", objCls: "is-mod" }
+          ],
+          'message = "Adiós"',
+          'message deja de apuntar a "Hola" y se conecta a un nuevo objeto "Adiós".'
+        );
+      } else if (step === "3") {
+        renderState(
+          [
+            { label: "a", obj: "10", varCls: "is-add", objCls: "is-add" },
+            { label: "b", obj: "10 (mismo objeto)", varCls: "is-add", objCls: "is-add" }
+          ],
+          "a = 10\nb = a",
+          "Primero a y b apuntan exactamente al mismo objeto 10 en memoria..."
+        );
+        registerTimeout(() => {
+          renderState(
+            [
+              { label: "b", obj: "10", varCls: "is-add", objCls: "is-add" },
+              { label: "a", obj: "20 (nuevo objeto)", varCls: "is-mod", objCls: "is-mod" }
+            ],
+            "a = 10\nb = a\na = 20",
+            "...luego a salta al nuevo objeto 20, mientras b sigue apuntando a 10."
+          );
+        }, 850);
+      } else {
+        setInitial();
+      }
+    });
+
+    setInitial();
+  }
+
+  function initMod1StringLab() {
+    const box = document.getElementById("m1-string-lab");
+    if (!box) return;
+    const { escapeHtml, highlightPython } = PyBook;
+    const inputEl = document.getElementById("m1-str-input");
+    const startRange = document.getElementById("m1-slice-start");
+    const endRange = document.getElementById("m1-slice-end");
+    const startVal = document.getElementById("m1-slice-start-val");
+    const endVal = document.getElementById("m1-slice-end-val");
+    const charsEl = document.getElementById("m1-str-chars");
+    const codeEl = document.getElementById("m1-str-code");
+
+    const render = () => {
+      const txt = inputEl.value;
+      const len = txt.length;
+      startRange.max = String(len);
+      endRange.max = String(len);
+      let s = Math.min(Number(startRange.value), len);
+      let e = Math.min(Number(endRange.value), len);
+      startRange.value = String(s);
+      endRange.value = String(e);
+      startVal.textContent = String(s);
+      endVal.textContent = String(e);
+
+      charsEl.innerHTML = len
+        ? [...txt]
+            .map((ch, i) => {
+              const sliced = i >= s && i < e;
+              const glyph = ch === " " ? "␣" : escapeHtml(ch);
+              return `
+              <div class="char-cell ${sliced ? "is-sliced" : ""}">
+                <div class="list-cell-idx">[${i}]</div>
+                <div class="char-cell-glyph">${glyph}</div>
+                <div class="list-cell-neg">[${i - len}]</div>
+              </div>`;
+            })
+            .join("")
+        : `<div class="demo-code-line">"" (cadena vacía)</div>`;
+
+      const slicedText = txt.slice(s, e);
+      codeEl.innerHTML = highlightPython(
+        `texto = ${JSON.stringify(txt)}\nresultado = texto[${s}:${e}]  # -> ${JSON.stringify(slicedText)}`
+      );
+    };
+
+    box.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-str-op]");
+      if (!btn) return;
+      const op = btn.dataset.strOp;
+      if (op === "strip") inputEl.value = inputEl.value.trim();
+      else if (op === "title") {
+        inputEl.value = inputEl.value.replace(/\b\w+/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+      } else if (op === "upper") inputEl.value = inputEl.value.toUpperCase();
+      else if (op === "lower") inputEl.value = inputEl.value.toLowerCase();
+      else if (op === "reset") {
+        inputEl.value = "  ada lovelace  ";
+        startRange.value = "2";
+        endRange.value = "5";
+      }
+      render();
+    });
+
+    inputEl.addEventListener("input", render);
+    startRange.addEventListener("input", render);
+    endRange.addEventListener("input", render);
+    render();
+  }
+
+  function initMod1DivLab() {
+    const box = document.getElementById("m1-div-lab");
+    if (!box) return;
+    const aRange = document.getElementById("m1-div-a");
+    const bRange = document.getElementById("m1-div-b");
+    const aVal = document.getElementById("m1-div-a-val");
+    const bVal = document.getElementById("m1-div-b-val");
+    const groupsEl = document.getElementById("m1-div-groups");
+    const cardsEl = document.getElementById("m1-div-cards");
+
+    const render = () => {
+      const a = Number(aRange.value);
+      const b = Number(bRange.value);
+      aVal.textContent = String(a);
+      bVal.textContent = String(b);
+
+      const q = Math.floor(a / b);
+      const r = a % b;
+      const exact = Number((a / b).toFixed(4));
+
+      let html = "";
+      for (let g = 0; g < q; g++) {
+        html += `<div class="div-group-box" title="Grupo completo de ${b}">${'<span class="div-unit"></span>'.repeat(b)}</div>`;
+      }
+      if (r > 0) {
+        html += `<div class="div-rem-box" title="Resto sobrante: ${r}">${'<span class="div-unit"></span>'.repeat(r)}</div>`;
+      }
+      groupsEl.innerHTML = html;
+
+      cardsEl.innerHTML = `
+        <div class="div-card">División normal (<code>/</code>)<strong>${a} / ${b} = ${exact}</strong></div>
+        <div class="div-card">División entera (<code>//</code>)<strong>${a} // ${b} = ${q} grupos completos</strong></div>
+        <div class="div-card">Módulo / resto (<code>%</code>)<strong>${a} % ${b} = ${r} sobrante</strong></div>
+      `;
+    };
+
+    aRange.addEventListener("input", render);
+    bRange.addEventListener("input", render);
+    render();
+  }
+
+  function initMod2SortStepper() {
+    const box = document.getElementById("m2-sort-stepper");
+    if (!box) return;
+    const { escapeHtml } = PyBook;
+    const datasetSel = document.getElementById("m2-stepper-dataset");
+    const revBtn = document.getElementById("m2-stepper-rev");
+    const playBtn = document.getElementById("m2-stepper-play");
+    const pauseBtn = document.getElementById("m2-stepper-pause");
+    const nextBtn = document.getElementById("m2-stepper-next");
+    const resetBtn = document.getElementById("m2-stepper-reset");
+    const cellsEl = document.getElementById("m2-stepper-cells");
+    const explainEl = document.getElementById("m2-stepper-explain");
+
+    let reverse = false;
+    let steps = [];
+    let stepIdx = 0;
+    let intervalId = null;
+
+    const buildSteps = () => {
+      const base =
+        datasetSel.value === "nums"
+          ? [42, 15, 88, 7, 23]
+          : ["bmw", "audi", "toyota", "subaru"];
+      const arr = [...base];
+      const n = arr.length;
+      const out = [
+        {
+          arr: [...arr],
+          comparing: [],
+          swapping: false,
+          sortedFrom: n,
+          msg: `Lista inicial: ${JSON.stringify(arr)}`
+        }
+      ];
+      let comps = 0;
+      let swaps = 0;
+
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - 1 - i; j++) {
+          comps++;
+          const a = arr[j];
+          const b = arr[j + 1];
+          const shouldSwap = reverse ? a < b : a > b;
+
+          out.push({
+            arr: [...arr],
+            comparing: [j, j + 1],
+            swapping: false,
+            sortedFrom: n - i,
+            msg: shouldSwap
+              ? `Comparando ${JSON.stringify(a)} con ${JSON.stringify(b)}: ${JSON.stringify(b)} va antes → intercambian lugar.`
+              : `Comparando ${JSON.stringify(a)} con ${JSON.stringify(b)}: ya están en orden.`
+          });
+
+          if (shouldSwap) {
+            swaps++;
+            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            out.push({
+              arr: [...arr],
+              comparing: [j, j + 1],
+              swapping: true,
+              sortedFrom: n - i,
+              msg: `Intercambiados → ${JSON.stringify(arr)}`
+            });
+          }
+        }
+      }
+
+      out.push({
+        arr: [...arr],
+        comparing: [],
+        swapping: false,
+        sortedFrom: 0,
+        msg: `¡Ordenamiento completo! Comparaciones: ${comps} | Intercambios: ${swaps}`
+      });
+      steps = out;
+      stepIdx = 0;
+    };
+
+    const renderStep = () => {
+      const st = steps[stepIdx];
+      if (!st) return;
+      cellsEl.innerHTML = st.arr
+        .map((val, idx) => {
+          const isCmp = st.comparing.includes(idx);
+          const isDone = idx >= st.sortedFrom;
+          const cls = isCmp
+            ? st.swapping
+              ? "is-swapping"
+              : "is-comparing"
+            : isDone
+              ? "is-sorted"
+              : "";
+          const shown = typeof val === "string" ? `"${escapeHtml(val)}"` : String(val);
+          return `
+            <div class="list-cell sort-step-cell ${cls}">
+              <div class="list-cell-idx">[${idx}]</div>
+              <div class="list-cell-val">${shown}</div>
+            </div>`;
+        })
+        .join("");
+      explainEl.textContent = st.msg;
+    };
+
+    const stopPlay = () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+
+    const reset = () => {
+      stopPlay();
+      buildSteps();
+      renderStep();
+    };
+
+    playBtn.addEventListener("click", () => {
+      stopPlay();
+      if (stepIdx >= steps.length - 1) stepIdx = 0;
+      intervalId = registerInterval(() => {
+        if (stepIdx < steps.length - 1) {
+          stepIdx++;
+          renderStep();
+        } else {
+          stopPlay();
+        }
+      }, 700);
+    });
+
+    pauseBtn.addEventListener("click", stopPlay);
+
+    nextBtn.addEventListener("click", () => {
+      stopPlay();
+      if (stepIdx < steps.length - 1) {
+        stepIdx++;
+        renderStep();
+      }
+    });
+
+    resetBtn.addEventListener("click", reset);
+    datasetSel.addEventListener("change", reset);
+    revBtn.addEventListener("click", () => {
+      reverse = !reverse;
+      revBtn.textContent = reverse ? "reverse=True" : "reverse=False";
+      reset();
+    });
+
+    reset();
   }
 
   function initMod2Widgets() {
@@ -354,7 +707,12 @@
     });
   }
 
+  PyBook.clearWidgetTimers = clearWidgetTimers;
   PyBook.initMod1FlowWidget = initMod1FlowWidget;
+  PyBook.initMod1VarsWidget = initMod1VarsWidget;
+  PyBook.initMod1StringLab = initMod1StringLab;
+  PyBook.initMod1DivLab = initMod1DivLab;
   PyBook.initMod2Widgets = initMod2Widgets;
+  PyBook.initMod2SortStepper = initMod2SortStepper;
   PyBook.initQuiz = initQuiz;
 })();

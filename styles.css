@@ -1454,8 +1454,211 @@ body.sidebar-collapsed .sidebar {
   .list-cell,
   .flow-node,
   .flow-arrow,
-  .pomo-ring-fg {
+  .pomo-ring-fg,
+  .mem-obj-pill,
+  .char-cell,
+  .div-group-box {
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Nuevos Widgets Interactivos (Ordenamiento, Memoria, Strings, División)
+   ========================================================================== */
+.sort-step-cell.is-comparing {
+  border-color: var(--viz-mod);
+  background: var(--viz-mod-bg);
+  transform: translateY(-4px);
+}
+
+.sort-step-cell.is-swapping {
+  border-color: var(--viz-mod);
+  background: var(--viz-mod-bg);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.sort-step-cell.is-sorted {
+  border-color: var(--viz-add);
+  background: var(--viz-add-bg);
+}
+
+.mem-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px 14px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.mem-col-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+  margin-bottom: 4px;
+}
+
+.mem-var-pill,
+.mem-obj-pill {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  text-align: center;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.mem-var-pill.is-add,
+.mem-obj-pill.is-add {
+  border-color: var(--viz-add);
+  background: var(--viz-add-bg);
+}
+
+.mem-var-pill.is-mod,
+.mem-obj-pill.is-mod {
+  border-color: var(--viz-mod);
+  background: var(--viz-mod-bg);
+}
+
+.mem-obj-pill.is-unreferenced {
+  opacity: 0.42;
+  border-style: dashed;
+}
+
+.mem-arrow {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+}
+
+.str-lab-input {
+  width: 100%;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+}
+
+.char-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.char-cell {
+  min-width: 38px;
+  padding: 5px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.char-cell.is-sliced {
+  border-color: var(--viz-copy);
+  background: var(--viz-copy-bg);
+  transform: translateY(-2px);
+}
+
+.char-cell-glyph {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 3px 0;
+}
+
+.slice-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+}
+
+.slice-sliders label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.div-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  align-items: center;
+}
+
+.div-group-box {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--viz-add);
+  border-radius: 6px;
+  background: var(--viz-add-bg);
+}
+
+.div-rem-box {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border: 1px dashed var(--viz-mod);
+  border-radius: 6px;
+  background: var(--viz-mod-bg);
+}
+
+.div-unit {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--viz-add);
+}
+
+.div-rem-box .div-unit {
+  background: var(--viz-mod);
+}
+
+.div-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.div-card {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 0.84rem;
+}
+
+.div-card strong {
+  display: block;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92rem;
+  margin-top: 3px;
+}
+
+@media (max-width: 600px) {
+  .mem-grid {
+    gap: 8px;
+    font-size: 0.8rem;
   }
 }
 
