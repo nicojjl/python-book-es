@@ -908,8 +908,49 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
   }
 
   /* ========================================================================
-     Widgets Interactivos del Módulo 2
+     Widgets Interactivos del Módulo 1 y Módulo 2
      ======================================================================== */
+  let flowSimTimers = [];
+
+  function initMod1FlowWidget() {
+    flowSimTimers.forEach((t) => clearTimeout(t));
+    flowSimTimers = [];
+
+    const diagram = document.getElementById("m1-flow-diagram");
+    const simBtn = document.getElementById("m1-flow-sim-btn");
+    const statusEl = document.getElementById("m1-flow-status");
+    if (!diagram || !simBtn || !statusEl) return;
+
+    const nodes = diagram.querySelectorAll(".flow-node");
+    const arrows = diagram.querySelectorAll(".flow-arrow");
+    const msgs = [
+      "Paso 1: El intérprete abre y lee el código fuente de hello_world.py.",
+      "Paso 2: Traduce las instrucciones a bytecode y las ejecuta línea por línea.",
+      "Paso 3: La PVM envía la salida 'Hello Python world!' a la pantalla."
+    ];
+
+    const clearHighlights = () => {
+      nodes.forEach((n) => n.classList.remove("is-active"));
+      arrows.forEach((a) => a.classList.remove("is-active"));
+    };
+
+    simBtn.addEventListener("click", () => {
+      flowSimTimers.forEach((t) => clearTimeout(t));
+      flowSimTimers = [];
+      clearHighlights();
+
+      [0, 1, 2].forEach((step) => {
+        const t = setTimeout(() => {
+          clearHighlights();
+          nodes[step]?.classList.add("is-active");
+          if (step > 0) arrows[step - 1]?.classList.add("is-active");
+          statusEl.textContent = msgs[step];
+        }, step * 600);
+        flowSimTimers.push(t);
+      });
+    });
+  }
+
   function initMod2Widgets() {
     // 1. Visualizador de índices (Lección 1)
     const idxCells = document.getElementById("m2-index-cells");
@@ -925,11 +966,14 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
             <div class="list-cell-idx">[${i}]</div>
             <div class="list-cell-val">"${escapeHtml(val)}"</div>
             <div class="list-cell-neg">[${i - items.length}]</div>
+            ${i === selected ? `<div class="list-cell-selected-tag">▲ seleccionado</div>` : ""}
           </button>`
           )
           .join("");
         const neg = selected - items.length;
-        idxReadout.textContent = `bicicletas[${selected}] == bicicletas[${neg}] == "${items[selected]}"`;
+        idxReadout.innerHTML = highlightPython(
+          `bicicletas[${selected}] == bicicletas[${neg}] == "${items[selected]}"`
+        );
       };
       idxCells.addEventListener("click", (e) => {
         const cell = e.target.closest(".list-cell");
@@ -945,13 +989,16 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     if (mutBox) {
       const cellsEl = document.getElementById("m2-mutator-cells");
       const codeEl = document.getElementById("m2-mutator-code");
+      const poppedEl = document.getElementById("m2-mutator-popped");
       let frutas = ["manzana", "uva", "mango"];
-      const renderMut = (line) => {
+      let busy = false;
+
+      const renderMut = (line, animIdx = -1, animCls = "", poppedVal = null) => {
         cellsEl.innerHTML = frutas.length
           ? frutas
               .map(
                 (f, i) => `
-            <div class="list-cell">
+            <div class="list-cell ${i === animIdx ? animCls : ""}" data-mut-idx="${i}">
               <div class="list-cell-idx">[${i}]</div>
               <div class="list-cell-val">"${escapeHtml(f)}"</div>
               <div class="list-cell-neg">[${i - frutas.length}]</div>
@@ -959,37 +1006,75 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
               )
               .join("")
           : `<div class="demo-code-line">[] (lista vacía)</div>`;
-        codeEl.textContent = line;
+        codeEl.innerHTML = highlightPython(line);
+        if (poppedEl) {
+          poppedEl.innerHTML =
+            poppedVal !== null
+              ? `<span class="viz-badge is-del">Valor extraído: "${escapeHtml(poppedVal)}"</span>`
+              : "";
+        }
       };
+
+      const animateRemove = (idx, onDone) => {
+        const target = cellsEl.querySelector(`.list-cell[data-mut-idx="${idx}"]`);
+        if (!target) {
+          onDone();
+          return;
+        }
+        busy = true;
+        target.classList.add("is-removing");
+        setTimeout(() => {
+          busy = false;
+          onDone();
+        }, 240);
+      };
+
       mutBox.addEventListener("click", (e) => {
+        if (busy) return;
         const btn = e.target.closest("button[data-op]");
         if (!btn) return;
         const op = btn.dataset.op;
+
         if (op === "append") {
           frutas.push("kiwi");
-          renderMut('frutas.append("kiwi")');
+          renderMut('frutas.append("kiwi")', frutas.length - 1, "is-added");
         } else if (op === "insert") {
-          frutas.splice(Math.min(1, frutas.length), 0, "pera");
-          renderMut('frutas.insert(1, "pera")');
+          const pos = Math.min(1, frutas.length);
+          frutas.splice(pos, 0, "pera");
+          renderMut('frutas.insert(1, "pera")', pos, "is-added");
+        } else if (op === "modify") {
+          if (frutas.length) {
+            frutas[0] = "fresa";
+            renderMut('frutas[0] = "fresa"', 0, "is-updated");
+          } else {
+            renderMut("# La lista está vacía: frutas[0] daría IndexError");
+          }
         } else if (op === "pop") {
           if (frutas.length) {
-            const popped = frutas.pop();
-            renderMut(`eliminado = frutas.pop()  # -> "${popped}"`);
+            const idx = frutas.length - 1;
+            animateRemove(idx, () => {
+              const popped = frutas.pop();
+              renderMut(`eliminado = frutas.pop()  # -> "${popped}"`, -1, "", popped);
+            });
           } else {
             renderMut("# La lista está vacía: pop() daría IndexError");
           }
         } else if (op === "remove") {
           const i = frutas.indexOf("uva");
           if (i !== -1) {
-            frutas.splice(i, 1);
-            renderMut('frutas.remove("uva")');
+            animateRemove(i, () => {
+              frutas.splice(i, 1);
+              renderMut('frutas.remove("uva")');
+            });
           } else {
             renderMut('# "uva" no está en la lista: remove("uva") daría ValueError');
           }
         } else if (op === "del") {
           if (frutas.length) {
-            frutas.splice(0, 1);
-            renderMut("del frutas[0]");
+            animateRemove(0, () => {
+              frutas.splice(0, 1);
+              renderMut("del frutas[0]");
+            });
           } else {
             renderMut("# La lista está vacía: del frutas[0] daría IndexError");
           }
@@ -1004,35 +1089,60 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     // 3. Demo sort() vs sorted() (Lección 3)
     const sortBox = document.getElementById("m2-sort-demo");
     if (sortBox) {
-      const origEl = document.getElementById("m2-sort-original");
+      const origBadgeEl = document.getElementById("m2-sort-orig-badge");
+      const origCellsEl = document.getElementById("m2-sort-orig-cells");
+      const resCellsEl = document.getElementById("m2-sort-res-cells");
       const outEl = document.getElementById("m2-sort-output");
       let autos = ["bmw", "audi", "toyota", "subaru"];
-      const fmt = (arr) => `[${arr.map((x) => `"${x}"`).join(", ")}]`;
-      const updateOrig = () => {
-        origEl.textContent = `Lista original autos: ${fmt(autos)}`;
+
+      const renderRow = (el, arr, cls = "") => {
+        if (!el) return;
+        el.innerHTML = arr
+          .map(
+            (val, i) => `
+          <div class="list-cell ${cls}">
+            <div class="list-cell-idx">[${i}]</div>
+            <div class="list-cell-val">"${escapeHtml(val)}"</div>
+          </div>`
+          )
+          .join("");
       };
+
+      const renderInitial = () => {
+        if (origBadgeEl) origBadgeEl.innerHTML = "";
+        renderRow(origCellsEl, autos);
+        if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">—</div>`;
+      };
+
       sortBox.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-sort-op]");
         if (!btn) return;
         const op = btn.dataset.sortOp;
         if (op === "sorted") {
           const copy = [...autos].sort();
-          updateOrig();
-          outEl.textContent = `sorted(autos) devuelve: ${fmt(copy)} (¡la original NO cambió!)`;
+          if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-copy">Intacta</span>`;
+          renderRow(origCellsEl, autos);
+          renderRow(resCellsEl, copy, "is-copy");
+          outEl.innerHTML = highlightPython("resultado = sorted(autos)  # devuelve copia ordenada");
         } else if (op === "sort") {
           autos.sort();
-          updateOrig();
-          outEl.textContent = "autos.sort() modificó la lista original permanentemente.";
+          if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-mod">Mutada permanentemente</span>`;
+          renderRow(origCellsEl, autos, "is-updated");
+          if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">None (sort() ordena en sitio y devuelve None)</div>`;
+          outEl.innerHTML = highlightPython("resultado = autos.sort()  # resultado es None");
         } else if (op === "sort-rev") {
           autos.sort().reverse();
-          updateOrig();
-          outEl.textContent = "autos.sort(reverse=True) ordenó en reversa permanentemente.";
+          if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-mod">Mutada permanentemente</span>`;
+          renderRow(origCellsEl, autos, "is-updated");
+          if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">None (sort() ordena en sitio y devuelve None)</div>`;
+          outEl.innerHTML = highlightPython("resultado = autos.sort(reverse=True)  # resultado es None");
         } else if (op === "reset") {
           autos = ["bmw", "audi", "toyota", "subaru"];
-          updateOrig();
+          renderInitial();
           outEl.textContent = "Lista restaurada al orden original.";
         }
       });
+      renderInitial();
     }
 
     // 4. Juego "Encuentra el error de índice" (Lección 4)
@@ -1201,6 +1311,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
+    initMod1FlowWidget();
     initMod2Widgets();
     initQuiz();
     updateProgressUI();

@@ -33,20 +33,24 @@ window.MOD1_PART1 = [
         </li>
       </ol>
 
-      <div class="flow-diagram" aria-label="Flujo de ejecución de un archivo Python">
-        <div class="flow-node">
+      <div class="flow-diagram" id="m1-flow-diagram" aria-label="Flujo de ejecución de un archivo Python">
+        <div class="flow-node" data-step="0">
           <div class="flow-node-title">1. Archivo <code>hello_world.py</code></div>
           <div class="flow-node-sub">Código fuente escrito por ti</div>
         </div>
-        <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node">
+        <div class="flow-arrow" data-arrow="0" aria-hidden="true">→</div>
+        <div class="flow-node" data-step="1">
           <div class="flow-node-title">2. Intérprete Python</div>
           <div class="flow-node-sub">Lee, traduce a bytecode y ejecuta línea por línea</div>
         </div>
-        <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node">
+        <div class="flow-arrow" data-arrow="1" aria-hidden="true">→</div>
+        <div class="flow-node" data-step="2">
           <div class="flow-node-title">3. Resultado en pantalla</div>
           <div class="flow-node-sub"><code>Hello Python world!</code></div>
+        </div>
+        <div class="flow-controls">
+          <button type="button" class="code-btn" id="m1-flow-sim-btn">▶ Simular ejecución</button>
+          <span id="m1-flow-status" class="flow-status">Pulsa simular para ver el paso a paso.</span>
         </div>
       </div>
 

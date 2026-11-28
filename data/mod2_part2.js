@@ -37,12 +37,15 @@ print("Orden inverso:", autos)</textarea>
       <div class="interactive-widget" id="m2-sort-demo">
         <div class="widget-title">Demo interactiva: <code>sort()</code> vs. <code>sorted()</code></div>
         <div class="demo-controls">
-          <button type="button" class="code-btn" data-sort-op="sorted">sorted(autos)</button>
-          <button type="button" class="code-btn" data-sort-op="sort">autos.sort()</button>
-          <button type="button" class="code-btn" data-sort-op="sort-rev">autos.sort(reverse=True)</button>
+          <button type="button" class="code-btn btn-viz-copy" data-sort-op="sorted">sorted(autos)</button>
+          <button type="button" class="code-btn btn-viz-mod" data-sort-op="sort">autos.sort()</button>
+          <button type="button" class="code-btn btn-viz-mod" data-sort-op="sort-rev">autos.sort(reverse=True)</button>
           <button type="button" class="code-btn" data-sort-op="reset">↺ Reiniciar</button>
         </div>
-        <div class="demo-code-line" id="m2-sort-original">Lista original <code>autos</code>: ["bmw", "audi", "toyota", "subaru"]</div>
+        <div class="sort-row-label">Lista original <code>autos</code>: <span id="m2-sort-orig-badge"></span></div>
+        <div class="list-visualizer" id="m2-sort-orig-cells"></div>
+        <div class="sort-row-label">Resultado devuelto:</div>
+        <div class="list-visualizer" id="m2-sort-res-cells"></div>
         <div class="demo-code-line" id="m2-sort-output">Elige una operación para comparar el efecto.</div>
       </div>
 

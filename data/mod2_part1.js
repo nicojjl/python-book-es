@@ -178,17 +178,18 @@ print("Tras remove('honda'):", motos)</textarea>
       </table>
 
       <div class="interactive-widget" id="m2-mutator-demo">
-        <div class="widget-title">Demo interactiva: modifica la lista en vivo</div>
+        <div class="widget-title">Demo interactiva: modifica la lista en vivo <span id="m2-mutator-popped"></span></div>
         <div class="demo-controls">
-          <button type="button" class="code-btn" data-op="append">append("kiwi")</button>
-          <button type="button" class="code-btn" data-op="insert">insert(1, "pera")</button>
-          <button type="button" class="code-btn" data-op="pop">pop()</button>
-          <button type="button" class="code-btn" data-op="remove">remove("uva")</button>
-          <button type="button" class="code-btn" data-op="del">del frutas[0]</button>
+          <button type="button" class="code-btn btn-viz-add" data-op="append">append("kiwi")</button>
+          <button type="button" class="code-btn btn-viz-add" data-op="insert">insert(1, "pera")</button>
+          <button type="button" class="code-btn btn-viz-mod" data-op="modify">frutas[0] = "fresa"</button>
+          <button type="button" class="code-btn btn-viz-del" data-op="pop">pop()</button>
+          <button type="button" class="code-btn btn-viz-del" data-op="remove">remove("uva")</button>
+          <button type="button" class="code-btn btn-viz-del" data-op="del">del frutas[0]</button>
           <button type="button" class="code-btn" data-op="reset">↺ Reiniciar</button>
         </div>
         <div class="list-visualizer" id="m2-mutator-cells"></div>
-        <div class="demo-code-line" id="m2-mutator-code">frutas = ["manzana", "uva", "mango"]</div>
+        <div class="demo-code-line" id="m2-mutator-code"></div>
       </div>
 
       <div class="exercise-judge" data-exercise-id="ej-3-4"></div>
