@@ -2975,6 +2975,419 @@
     }
   }
 
+  function setupCheatAndPrint(dlId, printId, filename, lines) {
+    const pBtn = document.getElementById(printId);
+    if (pBtn) pBtn.addEventListener("click", () => window.print());
+    const dBtn = document.getElementById(dlId);
+    if (dBtn) {
+      dBtn.addEventListener("click", () => {
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    }
+  }
+
+  function initMod11Widgets() {
+    // 1. Antes y después (Lección 1)
+    const baBox = document.getElementById("m11-before-after");
+    if (baBox) {
+      const pairs = [
+        {
+          title: "enumerate()",
+          bad: 'frutas = ["uva", "pera"]\nfor i in range(len(frutas)):\n    print(i + 1, frutas[i])',
+          good: 'frutas = ["uva", "pera"]\nfor i, f in enumerate(frutas, start=1):\n    print(i, f)',
+          out: "1 uva\n2 pera"
+        },
+        {
+          title: "zip()",
+          bad: 'a = ["x", "y"]\nb = [1, 2]\nfor i in range(len(a)):\n    print(a[i], b[i])',
+          good: 'a = ["x", "y"]\nb = [1, 2]\nfor k, v in zip(a, b):\n    print(k, v)',
+          out: "x 1\ny 2"
+        }
+      ];
+      let idx = 0;
+      const draw = () => {
+        const p = pairs[idx];
+        baBox.innerHTML = `
+          <div class="demo-controls" style="justify-content:space-between;">
+            <strong>${escapeHtml(p.title)}</strong>
+            <button type="button" class="code-btn" id="m11-ba-next">Siguiente ejemplo →</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;">
+            <pre style="margin:0;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);overflow-x:auto;"><code>${highlightPython(p.bad)}</code></pre>
+            <pre style="margin:0;padding:8px;border:1px solid var(--viz-pos);border-radius:6px;background:var(--code-card-bg);overflow-x:auto;"><code>${highlightPython(p.good)}</code></pre>
+          </div>
+          <pre style="margin-top:8px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg);font-size:0.85em;">Salida idéntica:\n${escapeHtml(p.out)}</pre>
+        `;
+        baBox.querySelector("#m11-ba-next")?.addEventListener("click", () => {
+          idx = (idx + 1) % pairs.length;
+          draw();
+        });
+      };
+      draw();
+    }
+
+    // 2. Diagrama de Venn interactivo (Lección 2)
+    const vennBox = document.getElementById("m11-venn-viz");
+    if (vennBox) {
+      let op = "|";
+      const drawVenn = () => {
+        const rawA = (vennBox.querySelector("#m11-set-a")?.value || "1, 2, 3, 4").split(",").map((s) => s.trim()).filter(Boolean);
+        const rawB = (vennBox.querySelector("#m11-set-b")?.value || "3, 4, 5, 6").split(",").map((s) => s.trim()).filter(Boolean);
+        const A = new Set(rawA);
+        const B = new Set(rawB);
+        let res = [];
+        if (op === "|") res = [...new Set([...A, ...B])];
+        else if (op === "&") res = [...A].filter((x) => B.has(x));
+        else if (op === "-") res = [...A].filter((x) => !B.has(x));
+        else res = [...[...A].filter((x) => !B.has(x)), ...[...B].filter((x) => !A.has(x))];
+
+        if (!vennBox.querySelector("#m11-set-a")) {
+          vennBox.innerHTML = `
+            <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
+              A: <input id="m11-set-a" value="1, 2, 3, 4" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:130px;" />
+              B: <input id="m11-set-b" value="3, 4, 5, 6" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:130px;" />
+              <button type="button" class="code-btn is-active" data-vop="|">Unión (A | B)</button>
+              <button type="button" class="code-btn" data-vop="&">Intersección (A &amp; B)</button>
+              <button type="button" class="code-btn" data-vop="-">Diferencia (A - B)</button>
+              <button type="button" class="code-btn" data-vop="^">Simétrica (A ^ B)</button>
+            </div>
+            <div id="m11-venn-out" style="margin-top:8px;padding:8px;border:1px solid var(--viz-pos);border-radius:6px;background:var(--code-card-bg);font-family:monospace;"></div>
+          `;
+          vennBox.querySelectorAll("button[data-vop]").forEach((b) => {
+            b.addEventListener("click", () => {
+              op = b.dataset.vop;
+              vennBox.querySelectorAll("button[data-vop]").forEach((x) => x.classList.toggle("is-active", x.dataset.vop === op));
+              drawVenn();
+            });
+          });
+          vennBox.querySelector("#m11-set-a").addEventListener("input", drawVenn);
+          vennBox.querySelector("#m11-set-b").addEventListener("input", drawVenn);
+        }
+        const out = vennBox.querySelector("#m11-venn-out");
+        if (out) out.textContent = `Resultado (A ${op} B): {${res.join(", ")}}`;
+      };
+      drawVenn();
+    }
+
+    // 3. Juego "Convierte el bucle" (Lección 2)
+    const lgBox = document.getElementById("m11-loop-game");
+    if (lgBox) {
+      const code = 'res = []\nfor x in nums:\n    if x > 0:\n        res.append(x * 2)';
+      lgBox.innerHTML = `
+        <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>${highlightPython(code)}</code></pre>
+        <div class="demo-controls" style="gap:6px;flex-wrap:wrap;">
+          <button type="button" class="code-btn" data-lg="a">[x * 2 for x in nums if x &gt; 0]</button>
+          <button type="button" class="code-btn" data-lg="b">[x for x in nums if x * 2 &gt; 0]</button>
+        </div>
+        <div id="m11-lg-fb" style="margin-top:8px;font-size:0.9em;"></div>
+      `;
+      lgBox.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-lg]");
+        if (!b) return;
+        lgBox.querySelector("#m11-lg-fb").textContent =
+          b.dataset.lg === "a" ? "✅ ¡Exacto! Primero filtra x > 0 y luego multiplica por 2." : "❌ Eso cambiaría la condición del filtro.";
+      });
+    }
+
+    // 4. Clasificador de comandos match/case (Lección 4)
+    const matchBox = document.getElementById("m11-match-demo");
+    if (matchBox) {
+      matchBox.innerHTML = `
+        <div class="demo-controls" style="gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="m11-cmd-in" value="ir norte" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:180px;" />
+          <button type="button" class="code-btn" id="m11-cmd-run">▶ Evaluar con match</button>
+        </div>
+        <pre id="m11-cmd-out" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"></pre>
+      `;
+      matchBox.querySelector("#m11-cmd-run")?.addEventListener("click", async () => {
+        const cmd = matchBox.querySelector("#m11-cmd-in")?.value || "";
+        const py = `comando = ${JSON.stringify(cmd)}.split()\nmatch comando:\n    case ["ir", dir]:\n        print(f"Caminando hacia: {dir}")\n    case ["tomar", obj]:\n        print(f"Recogiste: {obj}")\n    case _:\n        print("Comando desconocido")`;
+        const res = await PyBook.runPythonCode(py, []);
+        matchBox.querySelector("#m11-cmd-out").textContent = res.output;
+      });
+    }
+
+    const badgesEl = document.getElementById("m11-badges-grid");
+    if (badgesEl) {
+      const c = getCompletedSet(), s = getSolvedSet();
+      const un = {
+        "m11-b1": (c.has("m11-leccion-1") && c.has("m11-leccion-2")) || (s.has("ej-e11-1") && s.has("ej-e11-3")),
+        "m11-b2": s.has("ej-e11-5"),
+        "m11-b3": c.has("m11-leccion-4") || s.has("ej-e11-8")
+      };
+      badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
+    }
+    setupCheatAndPrint("m11-cheatsheet-download", "m11-cheatsheet-print", "python_pythonico_cheat_sheet.txt", [
+      "HOJA DE TRUCOS - PYTHON PYTHONICO (MODULO 11)",
+      "enumerate(lista, start=1) | zip(a, b) | sorted(x, key=...)",
+      "[x for x in datos if x > 0] | {k: v for ...} | set: | & - ^",
+      "any() / all() | a, *resto = lista | d1 | d2 | :=",
+      "match cmd: case ('sumar', a, b): ..."
+    ]);
+  }
+
+  function initMod12Widgets() {
+    // 1. Visualizador LEGB (Lección 2)
+    const legbBox = document.getElementById("m12-legb-viz");
+    if (legbBox) {
+      const scopes = [
+        { k: "L", name: "Local (dentro de la función actual)", ex: "x = 'local'" },
+        { k: "E", name: "Enclosing (función externa que envuelve)", ex: "y = 'enclosing'" },
+        { k: "G", name: "Global (nivel del módulo)", ex: "z = 'global'" },
+        { k: "B", name: "Built-in (len, print, int...)", ex: "len([1, 2])" }
+      ];
+      let sel = 0;
+      const draw = () => {
+        legbBox.innerHTML = `
+          <div style="display:grid;gap:6px;">
+            ${scopes
+              .map(
+                (sc, i) =>
+                  `<button type="button" class="code-btn ${i === sel ? "is-active" : ""}" data-legb="${i}" style="text-align:left;"><strong>${sc.k}</strong> — ${escapeHtml(sc.name)}: <code>${escapeHtml(sc.ex)}</code></button>`
+              )
+              .join("")}
+          </div>
+        `;
+        legbBox.querySelectorAll("button[data-legb]").forEach((b) => {
+          b.addEventListener("click", () => {
+            sel = Number(b.dataset.legb);
+            draw();
+          });
+        });
+      };
+      draw();
+    }
+
+    // 2. Juego "¿Qué valor tiene x?" (Lección 2)
+    const sgBox = document.getElementById("m12-scope-game");
+    if (sgBox) {
+      sgBox.innerHTML = `
+        <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>${highlightPython('x = 10\ndef f():\n    x = 5\nf()\nprint(x)')}</code></pre>
+        <div class="demo-controls" style="gap:6px;">
+          <button type="button" class="code-btn" data-sg="10">10</button>
+          <button type="button" class="code-btn" data-sg="5">5</button>
+        </div>
+        <div id="m12-sg-fb" style="margin-top:8px;font-size:0.9em;"></div>
+      `;
+      sgBox.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-sg]");
+        if (!b) return;
+        sgBox.querySelector("#m12-sg-fb").textContent =
+          b.dataset.sg === "10" ? "✅ ¡Correcto! x = 5 es local dentro de f(), la global sigue siendo 10." : "❌ x = 5 solo vive dentro de f().";
+      });
+    }
+
+    // 3. Visualizador decorador (Lección 3)
+    const decoBox = document.getElementById("m12-deco-viz");
+    if (decoBox) {
+      const steps = [
+        "1. Llamada entra a wrapper(*args, **kwargs)",
+        "2. wrapper ejecuta código ANTES (ej. medir tiempo / log)",
+        "3. wrapper llama a la función original fn(*args, **kwargs)",
+        "4. wrapper ejecuta código DESPUÉS y devuelve el resultado"
+      ];
+      let s = 0;
+      const draw = () => {
+        decoBox.innerHTML = `
+          <div style="display:grid;gap:6px;">${steps.map((t, i) => `<div style="padding:6px 10px;border-radius:6px;border:1px solid ${i === s ? "var(--viz-pos)" : "var(--border)"};background:var(--code-card-bg);">${escapeHtml(t)}</div>`).join("")}</div>
+          <div class="demo-controls" style="margin-top:8px;"><button type="button" class="code-btn" id="m12-deco-next">Siguiente paso →</button></div>
+        `;
+        decoBox.querySelector("#m12-deco-next")?.addEventListener("click", () => {
+          s = (s + 1) % steps.length;
+          draw();
+        });
+      };
+      draw();
+    }
+
+    // 4. Demo generador pausa y reanuda (Lección 4)
+    const genBox = document.getElementById("m12-gen-viz");
+    if (genBox) {
+      let n = 0;
+      const draw = () => {
+        genBox.innerHTML = `
+          <div>Generador <code>pares()</code> pausado en <code>yield ${n * 2}</code></div>
+          <div class="demo-controls" style="margin-top:8px;"><button type="button" class="code-btn" id="m12-gen-next">next(g)</button></div>
+        `;
+        genBox.querySelector("#m12-gen-next")?.addEventListener("click", () => {
+          n += 1;
+          draw();
+        });
+      };
+      draw();
+    }
+
+    // 5. Visualizador pila factorial(5) (Lección 5)
+    const recBox = document.getElementById("m12-rec-viz");
+    if (recBox) {
+      const frames = [
+        "factorial(5) -> espera 5 * factorial(4)",
+        "factorial(4) -> espera 4 * factorial(3)",
+        "factorial(3) -> espera 3 * factorial(2)",
+        "factorial(2) -> espera 2 * factorial(1)",
+        "factorial(1) -> caso base devuelve 1 -> resultado final: 120"
+      ];
+      let d = 1;
+      const draw = () => {
+        recBox.innerHTML = `
+          <div style="display:grid;gap:4px;">${frames.slice(0, d).map((f) => `<div style="padding:5px 8px;border:1px solid var(--viz-add);border-radius:4px;background:var(--code-card-bg);font-family:monospace;">${escapeHtml(f)}</div>`).join("")}</div>
+          <div class="demo-controls" style="margin-top:8px;"><button type="button" class="code-btn" id="m12-rec-next">Avanzar pila →</button></div>
+        `;
+        recBox.querySelector("#m12-rec-next")?.addEventListener("click", () => {
+          d = d >= frames.length ? 1 : d + 1;
+          draw();
+        });
+      };
+      draw();
+    }
+
+    const badgesEl = document.getElementById("m12-badges-grid");
+    if (badgesEl) {
+      const c = getCompletedSet(), s = getSolvedSet();
+      const un = {
+        "m12-b1": c.has("m12-leccion-1") || (s.has("ej-e12-1") && s.has("ej-e12-2")),
+        "m12-b2": c.has("m12-leccion-2") || (s.has("ej-e12-3") && s.has("ej-e12-4")),
+        "m12-b3": c.has("m12-leccion-3") || (s.has("ej-e12-5") && s.has("ej-e12-6") && s.has("ej-e12-7")),
+        "m12-b4": c.has("m12-leccion-4") || (s.has("ej-e12-8") && s.has("ej-e12-9")),
+        "m12-b5": c.has("m12-leccion-5") || (s.has("ej-e12-10") && s.has("ej-e12-11"))
+      };
+      badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
+    }
+    setupCheatAndPrint("m12-cheatsheet-download", "m12-cheatsheet-print", "python_funciones_avanzadas_cheat_sheet.txt", [
+      "HOJA DE TRUCOS - FUNCIONES AVANZADAS (MODULO 12)",
+      "lambda x: x * 2 | Regla LEGB | nonlocal / closures",
+      "@functools.wraps(fn) | @lru_cache",
+      "yield (generadores perezosos) | itertools.islice",
+      "Recursividad: caso base + caso recursivo"
+    ]);
+  }
+
+  function initMod13Widgets() {
+    // 1. Demo Vector (Lección 1)
+    const vecBox = document.getElementById("m13-vector-demo");
+    if (vecBox) {
+      let out = "Elige una operación sobre v1=(2, 3) y v2=(4, 1):";
+      const draw = () => {
+        vecBox.innerHTML = `
+          <div class="demo-controls" style="gap:6px;flex-wrap:wrap;">
+            <button type="button" class="code-btn" data-vop="add">v1 + v2 → __add__</button>
+            <button type="button" class="code-btn" data-vop="mul">v1 * 3 → __mul__</button>
+            <button type="button" class="code-btn" data-vop="len">len(v1) → __len__</button>
+          </div>
+          <div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);font-family:monospace;">${escapeHtml(out)}</div>
+        `;
+        vecBox.querySelectorAll("button[data-vop]").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (b.dataset.vop === "add") out = "v1 + v2 llama v1.__add__(v2) -> Vector(6, 4)";
+            else if (b.dataset.vop === "mul") out = "v1 * 3 llama v1.__mul__(3) -> Vector(6, 9)";
+            else out = "len(v1) llama v1.__len__() -> 2";
+            draw();
+          });
+        });
+      };
+      draw();
+    }
+
+    // 2. Visualizador MRO (Lección 3)
+    const mroBox = document.getElementById("m13-mro-viz");
+    if (mroBox) {
+      mroBox.innerHTML = `
+        <div><strong>Jerarquía diamante:</strong> <code>class A</code> → <code>B(A)</code>, <code>C(A)</code> → <code>D(B, C)</code></div>
+        <div style="margin-top:8px;padding:8px;border:1px solid var(--viz-pos);border-radius:6px;background:var(--code-card-bg);font-family:monospace;">D.__mro__ = (D, B, C, A, object)</div>
+      `;
+    }
+
+    // 3. Juego MRO (Lección 3)
+    const mroGame = document.getElementById("m13-mro-game");
+    if (mroGame) {
+      mroGame.innerHTML = `
+        <div>Si <code>B</code> y <code>C</code> definen <code>saludar()</code> y <code>class D(B, C): pass</code>, ¿qué clase responde a <code>D().saludar()</code>?</div>
+        <div class="demo-controls" style="margin-top:8px;gap:6px;">
+          <button type="button" class="code-btn" data-mg="B">B</button>
+          <button type="button" class="code-btn" data-mg="C">C</button>
+        </div>
+        <div id="m13-mg-fb" style="margin-top:8px;font-size:0.9em;"></div>
+      `;
+      mroGame.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-mg]");
+        if (!b) return;
+        mroGame.querySelector("#m13-mg-fb").textContent =
+          b.dataset.mg === "B" ? "✅ ¡Correcto! En D(B, C), el MRO busca en D y luego en B antes que en C." : "❌ B aparece antes que C en el MRO.";
+      });
+    }
+
+    const badgesEl = document.getElementById("m13-badges-grid");
+    if (badgesEl) {
+      const c = getCompletedSet(), s = getSolvedSet();
+      const un = {
+        "m13-b1": c.has("m13-leccion-1") || (s.has("ej-e13-1") && s.has("ej-e13-2")),
+        "m13-b2": c.has("m13-leccion-2") || (s.has("ej-e13-3") && s.has("ej-e13-4")),
+        "m13-b3": c.has("m13-leccion-3") || s.has("ej-e13-5"),
+        "m13-b4": c.has("m13-leccion-4") || (s.has("ej-e13-6") && s.has("ej-e13-7"))
+      };
+      badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
+    }
+    setupCheatAndPrint("m13-cheatsheet-download", "m13-cheatsheet-print", "python_poo_avanzada_cheat_sheet.txt", [
+      "HOJA DE TRUCOS - POO AVANZADA (MODULO 13)",
+      "__str__ / __repr__ / __eq__ / __len__ / __getitem__ / __add__",
+      "@property | @classmethod | @staticmethod",
+      "MRO: Clase.__mro__ | ABC + @abstractmethod | @dataclass"
+    ]);
+  }
+
+  function initMod14Widgets() {
+    // 1. Flujo try / except / else / finally (Lección 1)
+    const finBox = document.getElementById("m14-finally-flow");
+    if (finBox) {
+      let err = false;
+      const draw = () => {
+        finBox.innerHTML = `
+          <div class="demo-controls" style="gap:6px;">
+            <button type="button" class="code-btn ${!err ? "is-active" : ""}" data-ff="ok">Sin error</button>
+            <button type="button" class="code-btn ${err ? "is-active" : ""}" data-ff="err">Con excepción</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <span style="padding:6px 8px;border:1px solid var(--viz-pos);border-radius:4px;">try</span>
+            <span style="padding:6px 8px;border:1px solid ${err ? "var(--viz-neg)" : "var(--border)"};opacity:${err ? 1 : 0.45};border-radius:4px;">except</span>
+            <span style="padding:6px 8px;border:1px solid ${!err ? "var(--viz-pos)" : "var(--border)"};opacity:${!err ? 1 : 0.45};border-radius:4px;">else</span>
+            <span style="padding:6px 8px;border:1px solid var(--viz-pos);border-radius:4px;font-weight:700;">finally (SIEMPRE)</span>
+          </div>
+        `;
+        finBox.querySelectorAll("button[data-ff]").forEach((b) => {
+          b.addEventListener("click", () => {
+            err = b.dataset.ff === "err";
+            draw();
+          });
+        });
+      };
+      draw();
+    }
+
+    const badgesEl = document.getElementById("m14-badges-grid");
+    if (badgesEl) {
+      const c = getCompletedSet(), s = getSolvedSet();
+      const un = {
+        "m14-b1": c.has("m14-leccion-1") || (s.has("ej-e14-1") && s.has("ej-e14-2")),
+        "m14-b2": c.has("m14-leccion-2") || (s.has("ej-e14-3") && s.has("ej-e14-4")),
+        "m14-b3": c.has("m14-leccion-3") || s.has("ej-e14-5"),
+        "m14-b4": c.has("m14-leccion-4") || (s.has("ej-e14-6") && s.has("ej-e14-7"))
+      };
+      badgesEl.querySelectorAll(".mod-badge").forEach((b) => b.classList.toggle("is-unlocked", Boolean(un[b.dataset.badgeId])));
+    }
+    setupCheatAndPrint("m14-cheatsheet-download", "m14-cheatsheet-print", "python_errores_datos_cheat_sheet.txt", [
+      "HOJA DE TRUCOS - ERRORES, RECURSOS Y DATOS (MODULO 14)",
+      "raise MiError('msg') | try / except / else / finally",
+      "__enter__/__exit__ | @contextmanager | contextlib.suppress",
+      "logging.basicConfig(level=logging.INFO) | logger.exception()",
+      "pathlib.Path | csv.DictReader | json.dumps(..., indent=2) | datetime"
+    ]);
+  }
+
   function initQuiz() {
     document.querySelectorAll(".quiz-container").forEach((quizEl) => {
       const submitBtn = quizEl.querySelector(".quiz-submit-btn");
@@ -3026,5 +3439,9 @@
   PyBook.initMod8Widgets = initMod8Widgets;
   PyBook.initMod9Widgets = initMod9Widgets;
   PyBook.initMod10Widgets = initMod10Widgets;
+  PyBook.initMod11Widgets = initMod11Widgets;
+  PyBook.initMod12Widgets = initMod12Widgets;
+  PyBook.initMod13Widgets = initMod13Widgets;
+  PyBook.initMod14Widgets = initMod14Widgets;
   PyBook.initQuiz = initQuiz;
 })();

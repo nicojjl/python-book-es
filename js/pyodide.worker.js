@@ -46,8 +46,22 @@ def _analyze(source, checks_json):
     has_list = False
     has_dict = False
     has_tuple = False
+    has_set = False
     has_listcomp = False
+    has_dictcomp = False
+    has_setcomp = False
+    has_genexp = False
     has_slice = False
+    has_match = False
+    has_lambda = False
+    has_yield = False
+    has_decorator = False
+    decorators = set()
+    has_nonlocal = False
+    has_raise = False
+    has_finally = False
+    has_starred = False
+    has_walrus = False
     has_if = False
     has_elif = False
     has_break = False
@@ -81,8 +95,24 @@ def _analyze(source, checks_json):
                 has_subclass = True
             if ast.get_docstring(node) is not None:
                 has_docstring = True
+            for dec in node.decorator_list:
+                has_decorator = True
+                if isinstance(dec, ast.Name):
+                    decorators.add(dec.id)
+                elif isinstance(dec, ast.Call) and isinstance(dec.func, ast.Name):
+                    decorators.add(dec.func.id)
+                elif isinstance(dec, ast.Attribute):
+                    decorators.add(dec.attr)
         elif isinstance(node, ast.FunctionDef):
             func_defs.add(node.name)
+            for dec in node.decorator_list:
+                has_decorator = True
+                if isinstance(dec, ast.Name):
+                    decorators.add(dec.id)
+                elif isinstance(dec, ast.Call) and isinstance(dec.func, ast.Name):
+                    decorators.add(dec.func.id)
+                elif isinstance(dec, ast.Attribute):
+                    decorators.add(dec.attr)
             if node.args.vararg is not None:
                 has_star_args = True
             if node.args.kwarg is not None:
@@ -107,6 +137,8 @@ def _analyze(source, checks_json):
             has_try = True
             if len(node.orelse) >= 1:
                 has_try_else = True
+            if len(node.finalbody) >= 1:
+                has_finally = True
             for h in node.handlers:
                 if isinstance(h.type, ast.Name):
                     except_types.add(h.type.id)
@@ -135,6 +167,28 @@ def _analyze(source, checks_json):
             has_tuple = True
         elif isinstance(node, ast.ListComp):
             has_listcomp = True
+        elif isinstance(node, ast.DictComp):
+            has_dictcomp = True
+        elif isinstance(node, ast.SetComp):
+            has_setcomp = True
+        elif isinstance(node, ast.GeneratorExp):
+            has_genexp = True
+        elif isinstance(node, ast.Set):
+            has_set = True
+        elif isinstance(node, ast.Match):
+            has_match = True
+        elif isinstance(node, ast.Lambda):
+            has_lambda = True
+        elif isinstance(node, (ast.Yield, ast.YieldFrom)):
+            has_yield = True
+        elif isinstance(node, ast.Nonlocal):
+            has_nonlocal = True
+        elif isinstance(node, ast.Raise):
+            has_raise = True
+        elif isinstance(node, ast.Starred):
+            has_starred = True
+        elif isinstance(node, ast.NamedExpr):
+            has_walrus = True
         elif isinstance(node, ast.Slice):
             has_slice = True
         elif isinstance(node, ast.BinOp):
@@ -253,6 +307,34 @@ def _analyze(source, checks_json):
             ok = len(test_methods) >= chk["requireMinTestMethods"]
         elif "requireSetup" in chk:
             ok = (not chk["requireSetup"]) or ("setUp" in func_defs)
+        elif "requireDictComp" in chk:
+            ok = (not chk["requireDictComp"]) or has_dictcomp
+        elif "requireSetComp" in chk:
+            ok = (not chk["requireSetComp"]) or has_setcomp
+        elif "requireSet" in chk:
+            ok = (not chk["requireSet"]) or has_set or ("set" in calls)
+        elif "requireGenExp" in chk:
+            ok = (not chk["requireGenExp"]) or has_genexp
+        elif "requireMatch" in chk:
+            ok = (not chk["requireMatch"]) or has_match
+        elif "requireLambda" in chk:
+            ok = (not chk["requireLambda"]) or has_lambda
+        elif "requireYield" in chk:
+            ok = (not chk["requireYield"]) or has_yield
+        elif "requireDecorator" in chk:
+            ok = (not chk["requireDecorator"]) or has_decorator
+        elif "requireDecorators" in chk:
+            ok = all(d in decorators for d in chk["requireDecorators"])
+        elif "requireNonlocal" in chk:
+            ok = (not chk["requireNonlocal"]) or has_nonlocal
+        elif "requireRaise" in chk:
+            ok = (not chk["requireRaise"]) or has_raise
+        elif "requireFinally" in chk:
+            ok = (not chk["requireFinally"]) or has_finally
+        elif "requireStarred" in chk:
+            ok = (not chk["requireStarred"]) or has_starred
+        elif "requireWalrus" in chk:
+            ok = (not chk["requireWalrus"]) or has_walrus
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

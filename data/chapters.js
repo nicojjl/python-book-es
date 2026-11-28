@@ -106,6 +106,26 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-10",
     moduleTitle: ch.moduleTitle || "Módulo 10. Probar tu código"
+  })),
+  ...(window.MOD11_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-11",
+    moduleTitle: ch.moduleTitle || "Módulo 11. Python Pythónico"
+  })),
+  ...(window.MOD12_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-12",
+    moduleTitle: ch.moduleTitle || "Módulo 12. Funciones Avanzadas"
+  })),
+  ...(window.MOD13_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-13",
+    moduleTitle: ch.moduleTitle || "Módulo 13. POO Avanzada"
+  })),
+  ...(window.MOD14_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-14",
+    moduleTitle: ch.moduleTitle || "Módulo 14. Errores, Recursos y Datos"
   }))
 ];
 

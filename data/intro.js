@@ -85,6 +85,26 @@ window.BOOK_INTRO = [
             <td>Probar tu código: pruebas unitarias con <code>unittest</code>, <code>assert*</code>, <code>setUp()</code>, casos límite y fundamentos de TDD.</td>
             <td>✅ Disponible</td>
           </tr>
+          <tr>
+            <td><strong>Módulo 11 (Extra)</strong></td>
+            <td>Python Pythónico: <code>enumerate</code>, <code>zip</code>, comprensiones, <code>set</code>, <code>any/all</code>, desempaquetado y <code>match/case</code>.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 12 (Extra)</strong></td>
+            <td>Funciones Avanzadas: <code>lambda</code>, LEGB, closures, decoradores, generadores (<code>yield</code>) y recursividad.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 13 (Extra)</strong></td>
+            <td>POO Avanzada: métodos dunder, <code>@property</code>, <code>@classmethod</code>, herencia múltiple/MRO, <code>ABC</code> y <code>@dataclass</code>.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 14 (Extra)</strong></td>
+            <td>Errores, Recursos y Datos: excepciones personalizadas, <code>finally</code>, context managers, <code>logging</code>, <code>pathlib</code>, <code>csv</code>, <code>json</code> y <code>datetime</code>.</td>
+            <td>✅ Disponible</td>
+          </tr>
         </tbody>
       </table>
     `

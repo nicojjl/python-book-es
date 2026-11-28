@@ -26,6 +26,10 @@
     initMod8Widgets,
     initMod9Widgets,
     initMod10Widgets,
+    initMod11Widgets,
+    initMod12Widgets,
+    initMod13Widgets,
+    initMod14Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -199,49 +203,87 @@
       expandedNodes.add(activeChapter.moduleId);
     }
 
-    els.nav.innerHTML = modules
-      .map((mod) => {
-        const modExpanded = expandedNodes.has(mod.id);
-        const chaptersHtml = mod.chapters
-          .map((ch) => {
-            const headings = extractHeadings(ch.html, ch.id);
-            const hasChildren = headings.length > 0;
-            const chExpanded = expandedNodes.has(ch.id);
-            const subHtml = hasChildren
-              ? `<div class="nav-children">${headings
-                  .map(
-                    (h) =>
-                      `<a href="#${escapeHtml(ch.id)}" class="nav-sub-link" data-chapter-id="${escapeHtml(ch.id)}" data-section-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`
-                  )
-                  .join("")}</div>`
+    const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
+    const activeTrack = isIntermediateMod(activeChapter?.moduleId) ? "track-intermedio" : "track-basico";
+    expandedNodes.add(activeTrack);
+
+    const tracks = [
+      {
+        id: "track-basico",
+        title: "📁 Python - Básico",
+        mods: modules.filter((m) => !isIntermediateMod(m.id))
+      },
+      {
+        id: "track-intermedio",
+        title: "📁 Python - Intermedio",
+        mods: modules.filter((m) => isIntermediateMod(m.id))
+      }
+    ].filter((t) => t.mods.length > 0);
+
+    els.nav.innerHTML = tracks
+      .map((track) => {
+        const trackExpanded = expandedNodes.has(track.id);
+        const modsHtml = track.mods
+          .map((mod) => {
+            const modExpanded = expandedNodes.has(mod.id);
+            const chaptersHtml = mod.chapters
+              .map((ch) => {
+                const headings = extractHeadings(ch.html, ch.id);
+                const hasChildren = headings.length > 0;
+                const chExpanded = expandedNodes.has(ch.id);
+                const subHtml = hasChildren
+                  ? `<div class="nav-children">${headings
+                      .map(
+                        (h) =>
+                          `<a href="#${escapeHtml(ch.id)}" class="nav-sub-link" data-chapter-id="${escapeHtml(ch.id)}" data-section-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`
+                      )
+                      .join("")}</div>`
+                  : "";
+
+                return `
+                  <div class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(ch.id)}">
+                    <div class="nav-row ${ch.id === currentChapterId ? "active" : ""}" data-chapter-row="${escapeHtml(ch.id)}">
+                      ${
+                        hasChildren
+                          ? `<button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar lección">▸</button>`
+                          : `<span class="nav-caret-spacer" aria-hidden="true"></span>`
+                      }
+                      <a href="#${escapeHtml(ch.id)}" class="nav-label" data-id="${escapeHtml(ch.id)}">${escapeHtml(ch.title)}</a>
+                      <span class="nav-status-icon" data-chapter-status="${escapeHtml(ch.id)}" aria-hidden="true"></span>
+                    </div>
+                    ${subHtml}
+                  </div>
+                `;
+              })
+              .join("");
+
+            const extraTag = isIntermediateMod(mod.id)
+              ? `<span class="nav-extra-badge">Extra / Intermedio</span>`
               : "";
 
             return `
-              <div class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(ch.id)}">
-                <div class="nav-row ${ch.id === currentChapterId ? "active" : ""}" data-chapter-row="${escapeHtml(ch.id)}">
-                  ${
-                    hasChildren
-                      ? `<button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar lección">▸</button>`
-                      : `<span class="nav-caret-spacer" aria-hidden="true"></span>`
-                  }
-                  <a href="#${escapeHtml(ch.id)}" class="nav-label" data-id="${escapeHtml(ch.id)}">${escapeHtml(ch.title)}</a>
-                  <span class="nav-status-icon" data-chapter-status="${escapeHtml(ch.id)}" aria-hidden="true"></span>
+              <div class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(mod.id)}">
+                <div class="nav-row is-module">
+                  <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar módulo">▸</button>
+                  <button type="button" class="nav-module-btn">${escapeHtml(mod.title)} ${extraTag}</button>
+                  <span class="nav-status-icon" data-module-status="${escapeHtml(mod.id)}" aria-hidden="true"></span>
                 </div>
-                ${subHtml}
+                <div class="nav-children">
+                  ${chaptersHtml}
+                </div>
               </div>
             `;
           })
           .join("");
 
         return `
-          <div class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(mod.id)}">
-            <div class="nav-row is-module">
-              <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar módulo">▸</button>
-              <button type="button" class="nav-module-btn">${escapeHtml(mod.title)}</button>
-              <span class="nav-status-icon" data-module-status="${escapeHtml(mod.id)}" aria-hidden="true"></span>
+          <div class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(track.id)}">
+            <div class="nav-row is-module nav-track-row">
+              <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar bloque">▸</button>
+              <button type="button" class="nav-module-btn">${escapeHtml(track.title)}</button>
             </div>
             <div class="nav-children">
-              ${chaptersHtml}
+              ${modsHtml}
             </div>
           </div>
         `;
@@ -535,6 +577,10 @@
     initMod8Widgets();
     initMod9Widgets();
     initMod10Widgets();
+    if (typeof initMod11Widgets === "function") initMod11Widgets();
+    if (typeof initMod12Widgets === "function") initMod12Widgets();
+    if (typeof initMod13Widgets === "function") initMod13Widgets();
+    if (typeof initMod14Widgets === "function") initMod14Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

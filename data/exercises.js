@@ -4090,5 +4090,860 @@ unittest.main(argv=[""], exit=False)`
       { requireSetup: true, message: "Define el método `setUp(self)`." },
       { requireMinTestMethods: 2, message: "Define al menos 2 métodos `test_*`." }
     ]
+  },
+
+  "ej-e11-1": {
+    id: "ej-e11-1",
+    title: "Ejercicio E11.1: Ranking con zip y enumerate",
+    description:
+      "Dadas <code>nombres = ['Ana', 'Luis', 'Eva']</code> y <code>puntajes = [95, 88, 92]</code>, usa <code>zip()</code> y <code>enumerate(..., start=1)</code> para imprimir líneas con el formato <code>1. Ana - 95</code>.",
+    filename: "ejercicio_e11_1.py",
+    starterCode: `nombres = ["Ana", "Luis", "Eva"]
+puntajes = [95, 88, 92]
+`,
+    solution: `nombres = ["Ana", "Luis", "Eva"]
+puntajes = [95, 88, 92]
+
+for pos, (nombre, pts) in enumerate(zip(nombres, puntajes), start=1):
+    print(f"{pos}. {nombre} - {pts}")`,
+    tests: [{ label: "Imprime ranking numerado", inputs: [], regex: "(?=[\\s\\S]*1\\. Ana - 95)(?=[\\s\\S]*2\\. Luis - 88)" }],
+    astChecks: [{ requireCalls: ["enumerate", "zip"], message: "Usa `enumerate()` y `zip()`." }]
+  },
+
+  "ej-e11-2": {
+    id: "ej-e11-2",
+    title: "Ejercicio E11.2: Ordenar con criterio",
+    description:
+      "Ordena la lista de diccionarios <code>personas</code> por la clave <code>'edad'</code> usando <code>sorted(..., key=...)</code> e imprime los nombres en el orden resultante.",
+    filename: "ejercicio_e11_2.py",
+    starterCode: `personas = [{"nombre": "Luis", "edad": 30}, {"nombre": "Ana", "edad": 22}, {"nombre": "Sol", "edad": 27}]
+`,
+    solution: `personas = [{"nombre": "Luis", "edad": 30}, {"nombre": "Ana", "edad": 22}, {"nombre": "Sol", "edad": 27}]
+ordenadas = sorted(personas, key=lambda p: p["edad"])
+for p in ordenadas:
+    print(p["nombre"], p["edad"])`,
+    tests: [{ label: "Ordena de menor a mayor edad", inputs: [], regex: "Ana[\\s\\S]+Sol[\\s\\S]+Luis" }],
+    astChecks: [{ requireCalls: ["sorted"], message: "Usa `sorted()` con `key=`." }]
+  },
+
+  "ej-e11-3": {
+    id: "ej-e11-3",
+    title: "Ejercicio E11.3: Filtro de cuadrados pares",
+    description:
+      "Usa una comprensión de listas para crear los cuadrados de los números pares de <code>range(1, 21)</code> e imprímela.",
+    filename: "ejercicio_e11_3.py",
+    starterCode: `nums = list(range(1, 21))
+`,
+    solution: `nums = list(range(1, 21))
+cuadrados_pares = [n ** 2 for n in nums if n % 2 == 0]
+print(cuadrados_pares)`,
+    tests: [{ label: "Imprime cuadrados de pares", inputs: [], regex: "4, 16, 36[\\s\\S]*400" }],
+    astChecks: [{ requireListComp: true, message: "Usa una comprensión de listas." }]
+  },
+
+  "ej-e11-4": {
+    id: "ej-e11-4",
+    title: "Ejercicio E11.4: Inversor de diccionario",
+    description:
+      "Invierte las claves y valores de <code>original = {'a': 1, 'b': 2, 'c': 3}</code> usando una comprensión de diccionarios e imprímelo.",
+    filename: "ejercicio_e11_4.py",
+    starterCode: `original = {"a": 1, "b": 2, "c": 3}
+`,
+    solution: `original = {"a": 1, "b": 2, "c": 3}
+invertido = {v: k for k, v in original.items()}
+print(invertido)`,
+    tests: [{ label: "Imprime el diccionario invertido", inputs: [], regex: "1: 'a'" }],
+    astChecks: [{ requireDictComp: true, message: "Usa una comprensión de diccionarios `{v: k for ...}`." }]
+  },
+
+  "ej-e11-5": {
+    id: "ej-e11-5",
+    title: "Ejercicio E11.5: Amigos en común",
+    description:
+      "Dadas dos listas <code>amigos_a</code> y <code>amigos_b</code>, conviértelas en <code>set</code> para imprimir los amigos en común (<code>&amp;</code>) y los exclusivos (<code>^</code>).",
+    filename: "ejercicio_e11_5.py",
+    starterCode: `amigos_a = ["Ana", "Luis", "Eva"]
+amigos_b = ["Luis", "Carlos", "Eva"]
+`,
+    solution: `amigos_a = ["Ana", "Luis", "Eva"]
+amigos_b = ["Luis", "Carlos", "Eva"]
+sa, sb = set(amigos_a), set(amigos_b)
+print("Comunes:", sorted(sa & sb))
+print("Exclusivos:", sorted(sa ^ sb))`,
+    tests: [{ label: "Calcula comunes y exclusivos", inputs: [], regex: "(?=[\\s\\S]*Eva)(?=[\\s\\S]*Ana)[\\s\\S]+" }],
+    astChecks: [{ requireSet: true, message: "Usa conjuntos (`set`)." }]
+  },
+
+  "ej-e11-6": {
+    id: "ej-e11-6",
+    title: "Ejercicio E11.6: Validador con any/all",
+    description:
+      "Crea <code>es_valida(clave)</code> usando <code>any()</code> y <code>all()</code> para comprobar que tenga al menos 8 caracteres, una mayúscula y un dígito.",
+    filename: "ejercicio_e11_6.py",
+    starterCode: `def es_valida(clave):
+    pass
+
+print(es_valida("abc"))
+print(es_valida("Clave123"))
+`,
+    solution: `def es_valida(clave):
+    requisitos = [
+        len(clave) >= 8,
+        any(c.isupper() for c in clave),
+        any(c.isdigit() for c in clave)
+    ]
+    return all(requisitos)
+
+print(es_valida("abc"))
+print(es_valida("Clave123"))`,
+    tests: [{ label: "Valida contraseñas correctamente", inputs: [], regex: "False\\nTrue" }],
+    astChecks: [{ requireCalls: ["any", "all"], message: "Usa `any()` y `all()`." }]
+  },
+
+  "ej-e11-7": {
+    id: "ej-e11-7",
+    title: "Ejercicio E11.7: Intercambio y desempaquetado",
+    description:
+      "Desempaqueta <code>datos = [10, 20, 30, 40, 50]</code> en <code>primero</code>, <code>medio</code> y <code>ultimo</code> usando <code>*</code>, e imprime las tres variables.",
+    filename: "ejercicio_e11_7.py",
+    starterCode: `datos = [10, 20, 30, 40, 50]
+`,
+    solution: `datos = [10, 20, 30, 40, 50]
+primero, *medio, ultimo = datos
+print(primero, medio, ultimo)`,
+    tests: [{ label: "Desempaqueta primero, medio y último", inputs: [], regex: "10 \\[20, 30, 40\\] 50" }],
+    astChecks: [{ requireStarred: true, message: "Usa desempaquetado con `*`." }]
+  },
+
+  "ej-e11-8": {
+    id: "ej-e11-8",
+    title: "Ejercicio E11.8: Calculadora de comandos con match",
+    description:
+      "Define <code>calcular(cmd)</code> usando <code>match / case</code> sobre una tupla <code>(operacion, a, b)</code> para soportar <code>\"sumar\"</code>, <code>\"restar\"</code> y <code>\"multiplicar\"</code>.",
+    filename: "ejercicio_e11_8.py",
+    starterCode: `def calcular(cmd):
+    pass
+
+print(calcular(("sumar", 4, 5)))
+print(calcular(("multiplicar", 3, 7)))
+`,
+    solution: `def calcular(cmd):
+    match cmd:
+        case ("sumar", a, b):
+            return a + b
+        case ("restar", a, b):
+            return a - b
+        case ("multiplicar", a, b):
+            return a * b
+        case _:
+            return None
+
+print(calcular(("sumar", 4, 5)))
+print(calcular(("multiplicar", 3, 7)))`,
+    tests: [{ label: "Resuelve los comandos con match/case", inputs: [], regex: "9\\n21" }],
+    astChecks: [{ requireMatch: true, message: "Usa `match / case`." }]
+  },
+
+  "ej-e12-1": {
+    id: "ej-e12-1",
+    title: "Ejercicio E12.1: Despachador de funciones",
+    description:
+      "Crea funciones <code>sumar(a, b)</code>, <code>restar(a, b)</code> y <code>multiplicar(a, b)</code>, guárdalas en un diccionario <code>ops</code> y ejecuta la operación leída con <code>input()</code>.",
+    filename: "ejercicio_e12_1.py",
+    starterCode: `def sumar(a, b): return a + b
+def restar(a, b): return a - b
+def multiplicar(a, b): return a * b
+
+ops = {"sumar": sumar, "restar": restar, "multiplicar": multiplicar}
+op = input("Operación: ")
+print(ops[op](6, 4))
+`,
+    solution: `def sumar(a, b): return a + b
+def restar(a, b): return a - b
+def multiplicar(a, b): return a * b
+
+ops = {"sumar": sumar, "restar": restar, "multiplicar": multiplicar}
+op = input("Operación: ")
+print(ops[op](6, 4))`,
+    tests: [
+      { label: "Despacha sumar(6, 4) -> 10", inputs: ["sumar"], regex: "10" },
+      { label: "Despacha multiplicar(6, 4) -> 24", inputs: ["multiplicar"], regex: "24" }
+    ],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario de funciones." }]
+  },
+
+  "ej-e12-2": {
+    id: "ej-e12-2",
+    title: "Ejercicio E12.2: Ordenar tuplas con lambda",
+    description: "Ordena <code>pares = [(1, 9), (2, 3), (4, 1)]</code> por el segundo elemento usando <code>sorted(..., key=lambda ...)</code>.",
+    filename: "ejercicio_e12_2.py",
+    starterCode: `pares = [(1, 9), (2, 3), (4, 1)]
+`,
+    solution: `pares = [(1, 9), (2, 3), (4, 1)]
+print(sorted(pares, key=lambda t: t[1]))`,
+    tests: [{ label: "Ordena por segundo elemento", inputs: [], regex: "\\(4, 1\\), \\(2, 3\\), \\(1, 9\\)" }],
+    astChecks: [{ requireLambda: true, message: "Usa una función `lambda`." }]
+  },
+
+  "ej-e12-3": {
+    id: "ej-e12-3",
+    title: "Ejercicio E12.3: Contador con closure y nonlocal",
+    description: "Crea <code>crear_contador()</code> que devuelva una función interna que incremente un contador usando <code>nonlocal</code>.",
+    filename: "ejercicio_e12_3.py",
+    starterCode: `def crear_contador():
+    cuenta = 0
+    def inc():
+        pass
+    return inc
+
+c = crear_contador()
+print(c(), c(), c())
+`,
+    solution: `def crear_contador():
+    cuenta = 0
+    def inc():
+        nonlocal cuenta
+        cuenta += 1
+        return cuenta
+    return inc
+
+c = crear_contador()
+print(c(), c(), c())`,
+    tests: [{ label: "Incrementa 1, 2, 3", inputs: [], regex: "1 2 3" }],
+    astChecks: [{ requireNonlocal: true, message: "Usa `nonlocal`." }]
+  },
+
+  "ej-e12-4": {
+    id: "ej-e12-4",
+    title: "Ejercicio E12.4: Fábrica de saludos (closure)",
+    description: "Crea <code>crear_saludo(saludo)</code> que devuelva una función <code>saludar(nombre)</code> que recuerde el saludo.",
+    filename: "ejercicio_e12_4.py",
+    starterCode: `def crear_saludo(saludo):
+    pass
+
+hola = crear_saludo("Hola")
+print(hola("Ada"))
+`,
+    solution: `def crear_saludo(saludo):
+    def saludar(nombre):
+        return f"{saludo}, {nombre}!"
+    return saludar
+
+hola = crear_saludo("Hola")
+print(hola("Ada"))`,
+    tests: [{ label: "Devuelve 'Hola, Ada!'", inputs: [], regex: "Hola, Ada!" }],
+    astChecks: [{ requireMinDefs: 2, message: "Define la función externa y la interna (closure)." }]
+  },
+
+  "ej-e12-5": {
+    id: "ej-e12-5",
+    title: "Ejercicio E12.5: Decorador cronómetro",
+    description: "Crea un decorador <code>cronometro</code> usando <code>time.perf_counter()</code> y aplícalo con <code>@cronometro</code> a una función.",
+    filename: "ejercicio_e12_5.py",
+    starterCode: `import time
+from functools import wraps
+
+def cronometro(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        pass
+    return wrapper
+
+@cronometro
+def tarea():
+    return sum(range(1000))
+
+print(tarea())
+`,
+    solution: `import time
+from functools import wraps
+
+def cronometro(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        t0 = time.perf_counter()
+        res = fn(*args, **kwargs)
+        t1 = time.perf_counter()
+        print(f"{fn.__name__} tardó {t1 - t0:.6f}s")
+        return res
+    return wrapper
+
+@cronometro
+def tarea():
+    return sum(range(1000))
+
+print(tarea())`,
+    tests: [{ label: "Imprime tiempo positivo y resultado 499500", inputs: [], regex: "(?=[\\s\\S]*\\d+\\.\\d+)(?=[\\s\\S]*499500)[\\s\\S]+" }],
+    astChecks: [{ requireDecorator: true, message: "Aplica el decorador con `@`." }, { requireCalls: ["perf_counter"], message: "Usa `time.perf_counter()`." }]
+  },
+
+  "ej-e12-6": {
+    id: "ej-e12-6",
+    title: "Ejercicio E12.6: Decorador de registro (log)",
+    description: "Crea un decorador <code>registrar</code> que imprima el nombre de la función y sus argumentos en cada llamada.",
+    filename: "ejercicio_e12_6.py",
+    starterCode: `from functools import wraps
+
+def registrar(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        pass
+    return wrapper
+
+@registrar
+def sumar(a, b):
+    return a + b
+
+print(sumar(3, 4))
+`,
+    solution: `from functools import wraps
+
+def registrar(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        print(f"Llamando a {fn.__name__} con args={args}")
+        return fn(*args, **kwargs)
+    return wrapper
+
+@registrar
+def sumar(a, b):
+    return a + b
+
+print(sumar(3, 4))`,
+    tests: [{ label: "Registra la llamada y devuelve 7", inputs: [], regex: "(?=[\\s\\S]*sumar)(?=[\\s\\S]*7)[\\s\\S]+" }],
+    astChecks: [{ requireDecorator: true, message: "Usa `@registrar`." }, { requireStarArgs: true, message: "Usa `*args`." }]
+  },
+
+  "ej-e12-7": {
+    id: "ej-e12-7",
+    title: "Ejercicio E12.7: Fibonacci con @lru_cache",
+    description: "Implementa <code>fib(n)</code> recursivo decorado con <code>@lru_cache</code> de <code>functools</code> e imprime <code>fib(30)</code>.",
+    filename: "ejercicio_e12_7.py",
+    starterCode: `from functools import lru_cache
+`,
+    solution: `from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(30))`,
+    tests: [{ label: "Calcula fib(30) = 832040", inputs: [], regex: "832040" }],
+    astChecks: [{ requireDecorators: ["lru_cache"], message: "Decora `fib` con `@lru_cache`." }]
+  },
+
+  "ej-e12-8": {
+    id: "ej-e12-8",
+    title: "Ejercicio E12.8: Fibonacci infinito con yield e islice",
+    description: "Crea un generador infinito <code>fib_gen()</code> con <code>yield</code> y usa <code>itertools.islice</code> para imprimir los primeros 15 números.",
+    filename: "ejercicio_e12_8.py",
+    starterCode: `from itertools import islice
+`,
+    solution: `from itertools import islice
+
+def fib_gen():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+print(list(islice(fib_gen(), 15)))`,
+    tests: [{ label: "Imprime los primeros 15 de Fibonacci", inputs: [], regex: "0, 1, 1, 2, 3, 5, 8[\\s\\S]*377" }],
+    astChecks: [{ requireYield: true, message: "Usa `yield`." }, { requireCalls: ["islice"], message: "Usa `islice()`." }]
+  },
+
+  "ej-e12-9": {
+    id: "ej-e12-9",
+    title: "Ejercicio E12.9: Lector perezoso de archivos",
+    description: "Crea un generador <code>leer_lineas(ruta)</code> que abra <code>learning_python.txt</code> y produzca cada línea limpia con <code>yield</code>.",
+    filename: "ejercicio_e12_9.py",
+    useVfs: true,
+    starterCode: `def leer_lineas(ruta):
+    pass
+
+for ln in leer_lineas("learning_python.txt"):
+    print(ln)
+`,
+    solution: `def leer_lineas(ruta):
+    with open(ruta) as f:
+        for linea in f:
+            yield linea.rstrip()
+
+for ln in leer_lineas("learning_python.txt"):
+    print(ln)`,
+    tests: [{ label: "Lee las 3 líneas perezosamente", inputs: [], regex: "^(?:.+\\n){2,}.+$" }],
+    astChecks: [{ requireYield: true, message: "Usa `yield`." }, { requireWith: true, message: "Usa `with open(...)`." }]
+  },
+
+  "ej-e12-10": {
+    id: "ej-e12-10",
+    title: "Ejercicio E12.10: Potencia recursiva",
+    description: "Implementa <code>potencia(base, exp)</code> de forma recursiva (caso base <code>exp == 0</code> devuelve <code>1</code>).",
+    filename: "ejercicio_e12_10.py",
+    starterCode: `def potencia(base, exp):
+    pass
+
+print(potencia(2, 5))
+`,
+    solution: `def potencia(base, exp):
+    if exp == 0:
+        return 1
+    return base * potencia(base, exp - 1)
+
+print(potencia(2, 5))`,
+    tests: [{ label: "Calcula 2^5 = 32", inputs: [], regex: "32" }],
+    astChecks: [{ requireDefs: ["potencia"], message: "Define `potencia`." }, { requireCalls: ["potencia"], message: "Llama recursivamente a `potencia`." }]
+  },
+
+  "ej-e12-11": {
+    id: "ej-e12-11",
+    title: "Ejercicio E12.11: Aplanar listas anidadas",
+    description: "Crea una función recursiva <code>aplanar(lista)</code> que convierta <code>[1, [2, [3, 4]], 5]</code> en <code>[1, 2, 3, 4, 5]</code>.",
+    filename: "ejercicio_e12_11.py",
+    starterCode: `def aplanar(lista):
+    pass
+
+print(aplanar([1, [2, [3, 4]], 5]))
+`,
+    solution: `def aplanar(lista):
+    res = []
+    for item in lista:
+        if isinstance(item, list):
+            res.extend(aplanar(item))
+        else:
+            res.append(item)
+    return res
+
+print(aplanar([1, [2, [3, 4]], 5]))`,
+    tests: [{ label: "Aplana la lista anidada", inputs: [], regex: "\\[1, 2, 3, 4, 5\\]" }],
+    astChecks: [{ requireDefs: ["aplanar"], message: "Define `aplanar`." }, { requireCalls: ["aplanar"], message: "Llama recursivamente a `aplanar`." }]
+  },
+
+  "ej-e13-1": {
+    id: "ej-e13-1",
+    title: "Ejercicio E13.1: Fracción con dunder",
+    description: "Crea la clase <code>Fraccion(num, den)</code> con <code>__str__</code>, <code>__eq__</code> y <code>__add__</code>.",
+    filename: "ejercicio_e13_1.py",
+    starterCode: `class Fraccion:
+    def __init__(self, num, den):
+        self.num = num
+        self.den = den
+
+    def __str__(self):
+        return f"{self.num}/{self.den}"
+
+    def __eq__(self, otra):
+        return self.num * otra.den == otra.num * self.den
+
+    def __add__(self, otra):
+        pass
+
+f1 = Fraccion(1, 2)
+f2 = Fraccion(1, 4)
+print(f1 + f2)
+print(Fraccion(1, 2) == Fraccion(2, 4))
+`,
+    solution: `class Fraccion:
+    def __init__(self, num, den):
+        self.num = num
+        self.den = den
+
+    def __str__(self):
+        return f"{self.num}/{self.den}"
+
+    def __eq__(self, otra):
+        return self.num * otra.den == otra.num * self.den
+
+    def __add__(self, otra):
+        return Fraccion(self.num * otra.den + otra.num * self.den, self.den * otra.den)
+
+f1 = Fraccion(1, 2)
+f2 = Fraccion(1, 4)
+print(f1 + f2)
+print(Fraccion(1, 2) == Fraccion(2, 4))`,
+    tests: [{ label: "Suma fracciones y compara igualdad", inputs: [], regex: "(?=[\\s\\S]*6/8|3/4)(?=[\\s\\S]*True)" }],
+    astChecks: [{ requireClasses: ["Fraccion"], message: "Define `Fraccion`." }, { requireDefs: ["__str__", "__eq__", "__add__"], message: "Implementa `__str__`, `__eq__` y `__add__`." }]
+  },
+
+  "ej-e13-2": {
+    id: "ej-e13-2",
+    title: "Ejercicio E13.2: Mazo de cartas (__len__ y __getitem__)",
+    description: "Crea la clase <code>Mazo</code> con una lista de cartas, <code>__len__</code> y <code>__getitem__</code>.",
+    filename: "ejercicio_e13_2.py",
+    starterCode: `class Mazo:
+    def __init__(self, cartas):
+        self.cartas = list(cartas)
+
+    def __len__(self):
+        pass
+
+    def __getitem__(self, idx):
+        pass
+
+m = Mazo(["As", "Rey", "Reina"])
+print(len(m), m[1])
+`,
+    solution: `class Mazo:
+    def __init__(self, cartas):
+        self.cartas = list(cartas)
+
+    def __len__(self):
+        return len(self.cartas)
+
+    def __getitem__(self, idx):
+        return self.cartas[idx]
+
+m = Mazo(["As", "Rey", "Reina"])
+print(len(m), m[1])`,
+    tests: [{ label: "Soporta len() e indexación []", inputs: [], regex: "3 Rey" }],
+    astChecks: [{ requireClasses: ["Mazo"], message: "Define `Mazo`." }, { requireDefs: ["__len__", "__getitem__"], message: "Implementa `__len__` y `__getitem__`." }]
+  },
+
+  "ej-e13-3": {
+    id: "ej-e13-3",
+    title: "Ejercicio E13.3: Temperatura con @property",
+    description: "Crea <code>Temperatura(celsius)</code> con <code>@property</code> para <code>fahrenheit</code> (<code>celsius * 9/5 + 32</code>).",
+    filename: "ejercicio_e13_3.py",
+    starterCode: `class Temperatura:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+t = Temperatura(25)
+print(t.fahrenheit)
+`,
+    solution: `class Temperatura:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def fahrenheit(self):
+        return self.celsius * 9 / 5 + 32
+
+t = Temperatura(25)
+print(t.fahrenheit)`,
+    tests: [{ label: "Convierte 25°C a 77.0°F", inputs: [], regex: "77" }],
+    astChecks: [{ requireDecorators: ["property"], message: "Usa `@property`." }]
+  },
+
+  "ej-e13-4": {
+    id: "ej-e13-4",
+    title: "Ejercicio E13.4: Fecha con @classmethod",
+    description: "Crea <code>Fecha(anio, mes, dia)</code> con <code>@classmethod desde_cadena(cls, texto)</code> que acepte <code>\"2026-11-28\"</code>.",
+    filename: "ejercicio_e13_4.py",
+    starterCode: `class Fecha:
+    def __init__(self, anio, mes, dia):
+        self.anio, self.mes, self.dia = anio, mes, dia
+
+f = Fecha.desde_cadena("2026-11-28")
+print(f.dia, f.mes, f.anio)
+`,
+    solution: `class Fecha:
+    def __init__(self, anio, mes, dia):
+        self.anio, self.mes, self.dia = anio, mes, dia
+
+    @classmethod
+    def desde_cadena(cls, texto):
+        a, m, d = map(int, texto.split("-"))
+        return cls(a, m, d)
+
+f = Fecha.desde_cadena("2026-11-28")
+print(f.dia, f.mes, f.anio)`,
+    tests: [{ label: "Construye Fecha desde cadena", inputs: [], regex: "28 11 2026" }],
+    astChecks: [{ requireDecorators: ["classmethod"], message: "Usa `@classmethod`." }]
+  },
+
+  "ej-e13-5": {
+    id: "ej-e13-5",
+    title: "Ejercicio E13.5: Animales polimórficos",
+    description: "Crea clases <code>Perro</code> y <code>Gato</code> con su propio método <code>hablar()</code>, mételas en una lista y recórrela en un bucle llamando a <code>animal.hablar()</code>.",
+    filename: "ejercicio_e13_5.py",
+    starterCode: `class Perro:
+    def hablar(self): return "Guau"
+
+class Gato:
+    def hablar(self): return "Miau"
+
+`,
+    solution: `class Perro:
+    def hablar(self): return "Guau"
+
+class Gato:
+    def hablar(self): return "Miau"
+
+for animal in [Perro(), Gato()]:
+    print(animal.hablar())`,
+    tests: [{ label: "Imprime Guau y Miau polimórficamente", inputs: [], regex: "Guau\\nMiau" }],
+    astChecks: [{ requireMinClasses: 2, message: "Define al menos 2 clases." }, { requireLoops: ["for"], message: "Recorre la lista con `for`." }]
+  },
+
+  "ej-e13-6": {
+    id: "ej-e13-6",
+    title: "Ejercicio E13.6: Forma abstracta (ABC)",
+    description: "Define <code>Forma(ABC)</code> con <code>@abstractmethod def area(self)</code>, y las subclases <code>Circulo(radio)</code> y <code>Rectangulo(ancho, alto)</code>.",
+    filename: "ejercicio_e13_6.py",
+    starterCode: `from abc import ABC, abstractmethod
+import math
+`,
+    solution: `from abc import ABC, abstractmethod
+import math
+
+class Forma(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Circulo(Forma):
+    def __init__(self, radio):
+        self.radio = radio
+    def area(self):
+        return round(math.pi * self.radio ** 2, 2)
+
+class Rectangulo(Forma):
+    def __init__(self, ancho, alto):
+        self.ancho, self.alto = ancho, alto
+    def area(self):
+        return self.ancho * self.alto
+
+print(Circulo(2).area(), Rectangulo(3, 4).area())`,
+    tests: [{ label: "Calcula áreas de Círculo y Rectángulo", inputs: [], regex: "12\\.57 12" }],
+    astChecks: [{ requireDecorators: ["abstractmethod"], message: "Usa `@abstractmethod`." }, { requireSubclass: true, message: "Hereda de `Forma`." }]
+  },
+
+  "ej-e13-7": {
+    id: "ej-e13-7",
+    title: "Ejercicio E13.7: Inventario con @dataclass",
+    description: "Define un <code>@dataclass</code> <code>Producto(nombre, precio, cantidad)</code> con un método <code>total()</code> que devuelva <code>precio * cantidad</code>.",
+    filename: "ejercicio_e13_7.py",
+    starterCode: `from dataclasses import dataclass
+`,
+    solution: `from dataclasses import dataclass
+
+@dataclass
+class Producto:
+    nombre: str
+    precio: float
+    cantidad: int
+
+    def total(self):
+        return self.precio * self.cantidad
+
+p = Producto("Teclado", 25.0, 3)
+print(p, p.total())`,
+    tests: [{ label: "Calcula total = 75.0", inputs: [], regex: "75" }],
+    astChecks: [{ requireDecorators: ["dataclass"], message: "Usa `@dataclass`." }]
+  },
+
+  "ej-e14-1": {
+    id: "ej-e14-1",
+    title: "Ejercicio E14.1: Retiro seguro con SaldoInsuficiente",
+    description: "Crea la excepción personalizada <code>SaldoInsuficiente(Exception)</code> y úsala con <code>raise</code> en <code>CuentaBancaria.retirar(monto)</code>.",
+    filename: "ejercicio_e14_1.py",
+    starterCode: `class SaldoInsuficiente(Exception):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, saldo):
+        self.saldo = saldo
+
+    def retirar(self, monto):
+        pass
+
+c = CuentaBancaria(100)
+try:
+    c.retirar(250)
+except SaldoInsuficiente as e:
+    print("Error:", e)
+`,
+    solution: `class SaldoInsuficiente(Exception):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, saldo):
+        self.saldo = saldo
+
+    def retirar(self, monto):
+        if monto > self.saldo:
+            raise SaldoInsuficiente("Fondos insuficientes")
+        self.saldo -= monto
+
+c = CuentaBancaria(100)
+try:
+    c.retirar(250)
+except SaldoInsuficiente as e:
+    print("Error:", e)`,
+    tests: [{ label: "Lanza y captura SaldoInsuficiente", inputs: [], regex: "Error:" }],
+    astChecks: [{ requireSubclass: true, message: "`SaldoInsuficiente` debe heredar de `Exception`." }, { requireRaise: true, message: "Usa `raise`." }]
+  },
+
+  "ej-e14-2": {
+    id: "ej-e14-2",
+    title: "Ejercicio E14.2: Validador de edad con excepción propia",
+    description: "Crea <code>EdadInvalidaError(Exception)</code> y lánzala en <code>validar_edad(edad)</code> si <code>edad &lt; 0</code>.",
+    filename: "ejercicio_e14_2.py",
+    starterCode: `class EdadInvalidaError(Exception):
+    pass
+
+def validar_edad(edad):
+    pass
+
+try:
+    validar_edad(-5)
+except EdadInvalidaError as e:
+    print("Capturada:", e)
+`,
+    solution: `class EdadInvalidaError(Exception):
+    pass
+
+def validar_edad(edad):
+    if edad < 0:
+        raise EdadInvalidaError("La edad no puede ser negativa")
+    return edad
+
+try:
+    validar_edad(-5)
+except EdadInvalidaError as e:
+    print("Capturada:", e)`,
+    tests: [{ label: "Captura EdadInvalidaError", inputs: [], regex: "Capturada:" }],
+    astChecks: [{ requireRaise: true, message: "Usa `raise`." }, { requireExceptTypes: ["EdadInvalidaError"], message: "Captura `EdadInvalidaError`." }]
+  },
+
+  "ej-e14-3": {
+    id: "ej-e14-3",
+    title: "Ejercicio E14.3: Cronómetro con with (@contextmanager)",
+    description: "Crea un context manager <code>medir_tiempo()</code> usando <code>@contextmanager</code>, <code>yield</code> y <code>time.perf_counter()</code>.",
+    filename: "ejercicio_e14_3.py",
+    starterCode: `import time
+from contextlib import contextmanager
+
+@contextmanager
+def medir_tiempo():
+    t0 = time.perf_counter()
+    try:
+        yield
+    finally:
+        pass
+
+with medir_tiempo():
+    sum(range(1000))
+`,
+    solution: `import time
+from contextlib import contextmanager
+
+@contextmanager
+def medir_tiempo():
+    t0 = time.perf_counter()
+    try:
+        yield
+    finally:
+        print(f"Duración: {time.perf_counter() - t0:.6f}s")
+
+with medir_tiempo():
+    sum(range(1000))`,
+    tests: [{ label: "Imprime duración positiva", inputs: [], regex: "\\d+\\.\\d+" }],
+    astChecks: [{ requireDecorators: ["contextmanager"], message: "Usa `@contextmanager`." }, { requireYield: true, message: "Usa `yield`." }, { requireWith: true, message: "Usa `with medir_tiempo():`." }]
+  },
+
+  "ej-e14-4": {
+    id: "ej-e14-4",
+    title: "Ejercicio E14.4: Directorio temporal con clase",
+    description: "Implementa una clase <code>DirTemporal</code> con <code>__enter__</code> y <code>__exit__</code> que cambie y restaure el directorio con <code>os.chdir</code>.",
+    filename: "ejercicio_e14_4.py",
+    starterCode: `import os
+
+class DirTemporal:
+    def __init__(self, destino):
+        self.destino = destino
+        self.anterior = os.getcwd()
+
+    def __enter__(self):
+        os.makedirs(self.destino, exist_ok=True)
+        os.chdir(self.destino)
+        return self.destino
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        pass
+
+antes = os.getcwd()
+with DirTemporal("tmp_prueba"):
+    print("Dentro:", os.getcwd().endswith("tmp_prueba"))
+print("Restaurado:", os.getcwd() == antes)
+`,
+    solution: `import os
+
+class DirTemporal:
+    def __init__(self, destino):
+        self.destino = destino
+        self.anterior = os.getcwd()
+
+    def __enter__(self):
+        os.makedirs(self.destino, exist_ok=True)
+        os.chdir(self.destino)
+        return self.destino
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        os.chdir(self.anterior)
+
+antes = os.getcwd()
+with DirTemporal("tmp_prueba"):
+    print("Dentro:", os.getcwd().endswith("tmp_prueba"))
+print("Restaurado:", os.getcwd() == antes)`,
+    tests: [{ label: "Cambia al directorio y lo restaura al salir", inputs: [], regex: "Dentro: True\\nRestaurado: True" }],
+    astChecks: [{ requireDefs: ["__enter__", "__exit__"], message: "Define `__enter__` y `__exit__`." }, { requireWith: true, message: "Usa `with DirTemporal(...)`." }]
+  },
+
+  "ej-e14-5": {
+    id: "ej-e14-5",
+    title: "Ejercicio E14.5: Programa con logging",
+    description: "Configura <code>logging.basicConfig(level=logging.INFO, force=True)</code> y registra mensajes con <code>logging.info()</code> y <code>logging.warning()</code>.",
+    filename: "ejercicio_e14_5.py",
+    starterCode: `import logging
+`,
+    solution: `import logging
+
+logging.basicConfig(level=logging.INFO, force=True)
+logging.info("Inicio del proceso")
+logging.warning("Memoria al 80%")`,
+    tests: [{ label: "Emite logs INFO y WARNING", inputs: [], regex: "(?=[\\s\\S]*Inicio del proceso)(?=[\\s\\S]*Memoria)" }],
+    astChecks: [{ requireImports: ["logging"], message: "Importa `logging`." }, { requireCalls: ["basicConfig", "info"], message: "Usa `logging.basicConfig()` y `logging.info()`." }]
+  },
+
+  "ej-e14-6": {
+    id: "ej-e14-6",
+    title: "Ejercicio E14.6: Agenda en CSV",
+    description: "Escribe contactos en <code>agenda.csv</code> usando <code>csv.writer</code> y luego léelos con <code>csv.DictReader</code>.",
+    filename: "ejercicio_e14_6.py",
+    useVfs: true,
+    starterCode: `import csv
+`,
+    solution: `import csv
+
+with open("agenda.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["nombre", "telefono"])
+    w.writerow(["Ana", "555-1234"])
+
+with open("agenda.csv", encoding="utf-8") as f:
+    for fila in csv.DictReader(f):
+        print(fila["nombre"], fila["telefono"])`,
+    tests: [{ label: "Guarda y lee contactos desde agenda.csv", inputs: [], regex: "Ana 555-1234" }],
+    astChecks: [{ requireImports: ["csv"], message: "Importa `csv`." }, { requireCalls: ["writer", "DictReader"], message: "Usa `csv.writer` y `csv.DictReader`." }]
+  },
+
+  "ej-e14-7": {
+    id: "ej-e14-7",
+    title: "Ejercicio E14.7: Calculadora de días con datetime",
+    description: "Usa <code>datetime.date</code> para calcular cuántos días hay entre <code>date(2026, 11, 28)</code> y <code>date(2026, 12, 31)</code>.",
+    filename: "ejercicio_e14_7.py",
+    starterCode: `from datetime import date
+`,
+    solution: `from datetime import date
+
+hoy = date(2026, 11, 28)
+fin = date(2026, 12, 31)
+print((fin - hoy).days)`,
+    tests: [{ label: "Calcula 33 días", inputs: [], regex: "33" }],
+    astChecks: [{ requireImports: ["datetime"], message: "Importa `datetime`." }, { requireCalls: ["date"], message: "Usa `date()`." }]
   }
 };
