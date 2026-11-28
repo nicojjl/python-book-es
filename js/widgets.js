@@ -1127,6 +1127,137 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 7. Constructor visual de range(start, stop, step) (Lección 3)
+    const rbBox = document.getElementById("m3-range-builder");
+    if (rbBox) {
+      const startIn = document.getElementById("m3-rb-start");
+      const stopIn = document.getElementById("m3-rb-stop");
+      const stepIn = document.getElementById("m3-rb-step");
+      const codeEl = document.getElementById("m3-rb-code");
+      const cellsEl = document.getElementById("m3-rb-cells");
+      const msgEl = document.getElementById("m3-rb-msg");
+
+      const renderBuilder = () => {
+        const start = parseInt(startIn.value, 10);
+        const stop = parseInt(stopIn.value, 10);
+        const step = parseInt(stepIn.value, 10);
+        const s = Number.isNaN(start) ? 0 : start;
+        const e = Number.isNaN(stop) ? 0 : stop;
+        const p = Number.isNaN(step) ? 0 : step;
+
+        codeEl.innerHTML = highlightPython(`list(range(${s}, ${e}, ${p}))`);
+
+        if (p === 0) {
+          cellsEl.innerHTML = "";
+          msgEl.innerHTML = `<span style="color:var(--viz-del);font-weight:600;">❌ ValueError: range() arg 3 must not be zero</span>`;
+          return;
+        }
+
+        const items = [];
+        if (p > 0) {
+          for (let v = s; v < e && items.length < 30; v += p) items.push(v);
+        } else {
+          for (let v = s; v > e && items.length < 30; v += p) items.push(v);
+        }
+
+        if (items.length === 0) {
+          cellsEl.innerHTML = `<div class="list-cell"><div class="list-cell-val">[] (vacío)</div></div>`;
+          msgEl.textContent = "El rango está vacío porque start ya alcanzó o superó a stop en la dirección de step.";
+        } else {
+          cellsEl.innerHTML = items
+            .map(
+              (val, idx) => `
+            <div class="list-cell" style="border-color:var(--viz-copy);background:color-mix(in srgb, var(--viz-copy) 12%, transparent);">
+              <div class="list-cell-idx">[${idx}]</div>
+              <div class="list-cell-val">${escapeHtml(String(val))}</div>
+            </div>`
+            )
+            .join("");
+          msgEl.textContent =
+            items.length === 30
+              ? "Mostrando los primeros 30 valores generados."
+              : `Total generado: ${items.length} elemento(s).`;
+        }
+      };
+
+      [startIn, stopIn, stepIn].forEach((inp) => inp.addEventListener("input", renderBuilder));
+      renderBuilder();
+    }
+
+    // 8. Candado de Tupla vs. Lista (Lección 5)
+    const tlBox = document.getElementById("m3-tuple-lock");
+    if (tlBox) {
+      const btnList = document.getElementById("m3-tl-mode-list");
+      const btnTuple = document.getElementById("m3-tl-mode-tuple");
+      const btnMut = document.getElementById("m3-tl-mutate");
+      const btnReassign = document.getElementById("m3-tl-reassign");
+      const codeEl = document.getElementById("m3-tl-code");
+      const cellsEl = document.getElementById("m3-tl-cells");
+      const msgEl = document.getElementById("m3-tl-msg");
+
+      let mode = "tuple";
+      let vals = [200, 50];
+      let state = "idle";
+
+      const renderLock = () => {
+        const literal = mode === "tuple" ? `(${vals[0]}, ${vals[1]})` : `[${vals[0]}, ${vals[1]}]`;
+        codeEl.innerHTML = highlightPython(`dims = ${literal}  # tipo: ${mode}`);
+
+        cellsEl.innerHTML = vals
+          .map((v, i) => {
+            let border = "";
+            if (state === "mutated" && i === 0) border = "border-color:var(--viz-add);background:color-mix(in srgb, var(--viz-add) 14%, transparent);";
+            if (state === "blocked" && i === 0) border = "border-color:var(--viz-del);background:color-mix(in srgb, var(--viz-del) 14%, transparent);";
+            if (state === "reassigned") border = "border-color:var(--viz-copy);background:color-mix(in srgb, var(--viz-copy) 12%, transparent);";
+            return `
+              <div class="list-cell" style="${border}">
+                <div class="list-cell-idx">[${i}]</div>
+                <div class="list-cell-val">${escapeHtml(String(v))}</div>
+              </div>`;
+          })
+          .join("");
+
+        if (state === "mutated") {
+          msgEl.innerHTML = `<span style="color:var(--viz-add);font-weight:600;">✅ Lista mutable: dims[0] cambió a 250 en el mismo objeto.</span>`;
+        } else if (state === "blocked") {
+          msgEl.innerHTML = `<span style="color:var(--viz-del);font-weight:600;">❌ TypeError: 'tuple' object does not support item assignment</span>`;
+        } else if (state === "reassigned") {
+          msgEl.innerHTML = `<span style="color:var(--viz-add);font-weight:600;">✅ Reasignación permitida: la variable dims ahora apunta a una nueva ${mode === "tuple" ? "tupla" : "lista"} (${vals[0]}, ${vals[1]}).</span>`;
+        } else {
+          msgEl.textContent = mode === "tuple" ? "Modo Tupla (candado activo): prueba mutar dims[0] o reasignar la variable." : "Modo Lista (mutable): prueba mutar dims[0] = 250.";
+        }
+      };
+
+      btnList.addEventListener("click", () => {
+        mode = "list";
+        vals = [200, 50];
+        state = "idle";
+        renderLock();
+      });
+      btnTuple.addEventListener("click", () => {
+        mode = "tuple";
+        vals = [200, 50];
+        state = "idle";
+        renderLock();
+      });
+      btnMut.addEventListener("click", () => {
+        if (mode === "list") {
+          vals[0] = 250;
+          state = "mutated";
+        } else {
+          state = "blocked";
+        }
+        renderLock();
+      });
+      btnReassign.addEventListener("click", () => {
+        vals = [250, 50];
+        state = "reassigned";
+        renderLock();
+      });
+
+      renderLock();
+    }
   }
 
   function initMod4Widgets() {
