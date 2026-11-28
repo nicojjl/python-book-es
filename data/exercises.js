@@ -1984,5 +1984,287 @@ for nombre, meta in catalogo.items():
       { requireDicts: true, message: "Debes usar al menos un diccionario `{}`." },
       { requireCalls: ["print"], message: "Usa `print()` para mostrar la salida." }
     ]
+  },
+
+  "ej-7-1": {
+    id: "ej-7-1",
+    title: "Ejercicio 7-1: Coche de alquiler",
+    description:
+      "Pregunta al usuario qué coche quiere alquilar con <code>input()</code> y muestra un mensaje como <code>\"Déjame ver si encuentro un Subaru\"</code>.",
+    filename: "ejercicio_7_1.py",
+    starterCode: `# Usa input() para preguntar por el coche e imprime la respuesta
+`,
+    solution: `coche = input("¿Qué coche te gustaría alquilar? ")
+print(f"Déjame ver si encuentro un {coche}.")`,
+    tests: [
+      {
+        label: "Responde con el coche ingresado (Subaru)",
+        inputs: ["Subaru"],
+        regex: "(?i)subaru"
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["input", "print"], message: "Debes usar `input()` y `print()`." }
+    ]
+  },
+
+  "ej-7-2": {
+    id: "ej-7-2",
+    title: "Ejercicio 7-2: Asientos en restaurante",
+    description:
+      "Pregunta cuántas personas cenarán (<code>int(input())</code>). Si son más de 8, indica que deberán esperar por una mesa; si no, indica que la mesa está lista.",
+    filename: "ejercicio_7_2.py",
+    starterCode: `# Lee la cantidad con int(input()) y usa if-else para > 8
+`,
+    solution: `personas = int(input("¿Cuántas personas hay en tu grupo? "))
+if personas > 8:
+    print("Lo siento, deberán esperar por una mesa.")
+else:
+    print("Tu mesa está lista.")`,
+    tests: [
+      { label: "10 personas -> esperar", inputs: ["10"], regex: "(?i)esperar|no disponible" },
+      { label: "4 personas -> mesa lista", inputs: ["4"], regex: "(?i)lista" }
+    ],
+    astChecks: [
+      { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
+      { requireIf: true, message: "Usa `if-else` para comprobar si son más de 8." }
+    ]
+  },
+
+  "ej-7-3": {
+    id: "ej-7-3",
+    title: "Ejercicio 7-3: Múltiplos de diez",
+    description:
+      "Pide un número con <code>int(input())</code> e indica si es múltiplo de 10 o no usando el operador módulo (<code>%</code>).",
+    filename: "ejercicio_7_3.py",
+    starterCode: `# Pide un número con int(input()) y usa % 10 == 0
+`,
+    solution: `numero = int(input("Escribe un número: "))
+if numero % 10 == 0:
+    print(f"{numero} es múltiplo de 10.")
+else:
+    print(f"{numero} no es múltiplo de 10.")`,
+    tests: [
+      { label: "30 -> es múltiplo de 10", inputs: ["30"], regex: "(?i)30.*m[uú]ltiplo" },
+      { label: "27 -> no es múltiplo de 10", inputs: ["27"], regex: "(?i)no es m[uú]ltiplo" }
+    ],
+    astChecks: [
+      { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
+      { requireOps: ["Mod"], message: "Usa el operador `%` para comprobar el resto." }
+    ]
+  },
+
+  "ej-7-4": {
+    id: "ej-7-4",
+    title: "Ejercicio 7-4: Ingredientes de pizza",
+    description:
+      "Usa un bucle <code>while</code> para pedir ingredientes de pizza hasta que el usuario escriba <code>'quit'</code>. Imprime cada ingrediente agregado.",
+    filename: "ejercicio_7_4.py",
+    starterCode: `# Pide ingredientes en un bucle while hasta recibir 'quit'
+`,
+    solution: `ingrediente = ""
+while ingrediente != "quit":
+    ingrediente = input("Ingrediente (o 'quit' para salir): ")
+    if ingrediente != "quit":
+        print(f"Añadiendo {ingrediente} a tu pizza.")`,
+    tests: [
+      {
+        label: "Agrega pepperoni y queso y se detiene con quit",
+        inputs: ["pepperoni", "queso", "quit"],
+        regex: "(?=[\\s\\S]*pepperoni)[\\s\\S]*queso"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Debes usar un bucle `while`." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
+  },
+
+  "ej-7-5": {
+    id: "ej-7-5",
+    title: "Ejercicio 7-5: Entradas de cine",
+    description:
+      "En un bucle <code>while</code>, pide la edad (o <code>'quit'</code> para salir) e imprime el precio: gratis (&lt; 3), <code>$10</code> (3 a 12), <code>$15</code> (&gt; 12).",
+    filename: "ejercicio_7_5.py",
+    starterCode: `# Usa while para pedir edades hasta 'quit' y mostrar el precio
+`,
+    solution: `while True:
+    entrada = input("Edad (o 'quit'): ")
+    if entrada == "quit":
+        break
+    edad = int(entrada)
+    if edad < 3:
+        print("Entrada gratis ($0).")
+    elif edad <= 12:
+        print("Tu entrada cuesta $10.")
+    else:
+        print("Tu entrada cuesta $15.")`,
+    tests: [
+      {
+        label: "Edades 2, 8 y 25 -> gratis, $10 y $15",
+        inputs: ["2", "8", "25", "quit"],
+        regex: "(?=[\\s\\S]*gratis)(?=[\\s\\S]*10)[\\s\\S]*15"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireElif: true, message: "Usa `if-elif-else` para las tarifas." },
+      { requireCalls: ["input", "int", "print"], message: "Usa `input()`, `int()` y `print()`." }
+    ]
+  },
+
+  "ej-7-6": {
+    id: "ej-7-6",
+    title: "Ejercicio 7-6: Tres salidas (break y bandera)",
+    description:
+      "Resuelve el pedido de ingredientes usando un bucle <code>while True:</code> con una sentencia <code>break</code> cuando el usuario escriba <code>'quit'</code>.",
+    filename: "ejercicio_7_6.py",
+    starterCode: `# Usa while True, una bandera o break para salir con 'quit'
+`,
+    solution: `activo = True
+while activo:
+    ingrediente = input("Ingrediente (o 'quit'): ")
+    if ingrediente == "quit":
+        break
+    print(f"Añadiendo {ingrediente}.")`,
+    tests: [
+      {
+        label: "Agrega champiñones y sale con quit",
+        inputs: ["champiñones", "quit"],
+        regex: "champiñones"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireBreak: true, message: "Usa `break` para salir del bucle." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
+  },
+
+  "ej-7-7": {
+    id: "ej-7-7",
+    title: "Ejercicio 7-7: Infinito",
+    description:
+      "Prueba provocar un bucle infinito con <code>▶ Ejecutar</code> (el Web Worker lo detendrá tras 6s). Luego explica en un comentario <code>#</code> por qué es infinito y corrígelo con <code>break</code> o actualizando la variable.",
+    filename: "ejercicio_7_7.py",
+    starterCode: `x = 1
+while x <= 3:
+    print(x)
+    # Quita el '#' abajo para corregir el bucle infinito y agrega tu explicación
+    # x += 1
+`,
+    solution: `# Era infinito porque x siempre valía 1 y x <= 3 nunca pasaba a False
+x = 1
+while x <= 3:
+    print(x)
+    x += 1`,
+    tests: [
+      {
+        label: "Se ejecuta sin quedar colgado e imprime 1, 2, 3",
+        inputs: [],
+        expectedNumericLines: [1, 2, 3]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Mantén el bucle `while`." },
+      { requireComment: true, message: "Explica en un comentario `#` por qué ocurría el bucle infinito." }
+    ]
+  },
+
+  "ej-7-8": {
+    id: "ej-7-8",
+    title: "Ejercicio 7-8: Charcutería",
+    description:
+      "Tienes una lista <code>pedidos</code> con 3 sándwiches. Muévelos a <code>terminados</code> usando <code>while pedidos:</code>, <code>pop()</code> y <code>append()</code>, imprimiendo <code>\"Hice tu sándwich de ...\"</code>.",
+    filename: "ejercicio_7_8.py",
+    starterCode: `pedidos = ["atún", "pollo", "jamón"]
+terminados = []
+# Usa while pedidos, pop() y append() para preparar cada sándwich
+`,
+    solution: `pedidos = ["atún", "pollo", "jamón"]
+terminados = []
+
+while pedidos:
+    actual = pedidos.pop()
+    print(f"Hice tu sándwich de {actual}.")
+    terminados.append(actual)
+
+print("Terminados:", terminados)`,
+    tests: [
+      {
+        label: "Prepara los 3 sándwiches y muestra la lista final",
+        inputs: [],
+        regex: "(?=[\\s\\S]*atún)(?=[\\s\\S]*pollo)[\\s\\S]*jamón"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa `while`." },
+      { requireCalls: ["pop", "append", "print"], message: "Usa `pop()`, `append()` y `print()`." }
+    ]
+  },
+
+  "ej-7-9": {
+    id: "ej-7-9",
+    title: "Ejercicio 7-9: Sin pastrami",
+    description:
+      "La lista incluye <code>'pastrami'</code> tres veces. Avisa que se acabó el pastrami, elimina todas sus apariciones con <code>while 'pastrami' in pedidos:</code> y <code>remove()</code>, e imprime la lista limpia.",
+    filename: "ejercicio_7_9.py",
+    starterCode: `pedidos = ["atún", "pastrami", "pollo", "pastrami", "jamón", "pastrami"]
+# Avisa que no queda pastrami, elimínalos todos con while y remove(), e imprime pedidos
+`,
+    solution: `pedidos = ["atún", "pastrami", "pollo", "pastrami", "jamón", "pastrami"]
+print("Lo sentimos, la charcutería se quedó sin pastrami.")
+
+while "pastrami" in pedidos:
+    pedidos.remove("pastrami")
+
+print("Pedidos válidos:", pedidos)`,
+    tests: [
+      {
+        label: "La lista final no contiene pastrami",
+        inputs: [],
+        regex: "atún.*pollo.*jamón"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["remove", "print"], message: "Usa `remove()` y `print()`." }
+    ]
+  },
+
+  "ej-7-10": {
+    id: "ej-7-10",
+    title: "Ejercicio 7-10: Vacaciones soñadas",
+    description:
+      "Crea una encuesta con un bucle <code>while</code> y un diccionario: pregunta nombre y destino con <code>input()</code>, pregunta si desea continuar (<code>'si'</code>/<code>'no'</code>) y al final imprime los resultados.",
+    filename: "ejercicio_7_10.py",
+    starterCode: `respuestas = {}
+# Usa while, input() y un diccionario para guardar nombre -> destino
+`,
+    solution: `respuestas = {}
+activo = True
+
+while activo:
+    nombre = input("¿Cómo te llamas? ")
+    destino = input("¿A dónde irías de vacaciones? ")
+    respuestas[nombre] = destino
+    seguir = input("¿Otra persona? (si/no) ")
+    if seguir.lower() == "no":
+        activo = False
+
+for nombre, destino in respuestas.items():
+    print(f"{nombre} iría a {destino}.")`,
+    tests: [
+      {
+        label: "Registra Ana -> Japón y muestra el resultado",
+        inputs: ["Ana", "Japón", "no"],
+        regex: "(?=[\\s\\S]*Ana)[\\s\\S]*Japón"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
   }
 };

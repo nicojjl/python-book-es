@@ -1,0 +1,283 @@
+/* Web Worker para ejecutar Pyodide de forma aislada y cancelable */
+importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+
+let pyodideInstance = null;
+let pyodideReadyPromise = null;
+
+async function getPyodide() {
+  if (pyodideInstance) return pyodideInstance;
+  if (!pyodideReadyPromise) {
+    pyodideReadyPromise = self.loadPyodide().then((py) => {
+      pyodideInstance = py;
+      return py;
+    });
+  }
+  return pyodideReadyPromise;
+}
+
+const AST_ANALYZER_PY = `
+import ast, io, json, tokenize
+
+def _analyze(source, checks_json):
+    checks = json.loads(checks_json)
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as e:
+        return json.dumps([{"ok": False, "message": f"Error de sintaxis en línea {e.lineno}: {e.msg}"}])
+
+    has_comment = False
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+            if tok.type == tokenize.COMMENT:
+                has_comment = True
+                break
+    except tokenize.TokenError:
+        pass
+
+    ops = set()
+    calls = set()
+    imports = set()
+    statements = set()
+    loops = set()
+    var_counts = {}
+    bool_ops = set()
+    cmp_ops = set()
+    has_fstring = False
+    has_list = False
+    has_dict = False
+    has_tuple = False
+    has_listcomp = False
+    has_slice = False
+    has_if = False
+    has_elif = False
+    has_break = False
+    has_continue = False
+    has_subscript_assign = False
+    hardcoded_prints = set()
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                imports.add(alias.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            imports.add(node.module.split(".")[0])
+        elif isinstance(node, ast.Delete):
+            statements.add("del")
+        elif isinstance(node, ast.For):
+            loops.add("for")
+        elif isinstance(node, ast.While):
+            loops.add("while")
+        elif isinstance(node, ast.Break):
+            has_break = True
+        elif isinstance(node, ast.Continue):
+            has_continue = True
+        elif isinstance(node, ast.If):
+            has_if = True
+            if node.orelse and len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
+                has_elif = True
+        elif isinstance(node, ast.BoolOp):
+            bool_ops.add(type(node.op).__name__)
+        elif isinstance(node, ast.Compare):
+            for op in node.ops:
+                cmp_ops.add(type(op).__name__)
+        elif isinstance(node, ast.List):
+            has_list = True
+        elif isinstance(node, ast.Dict):
+            has_dict = True
+        elif isinstance(node, ast.Tuple):
+            has_tuple = True
+        elif isinstance(node, ast.ListComp):
+            has_listcomp = True
+        elif isinstance(node, ast.Slice):
+            has_slice = True
+        elif isinstance(node, ast.BinOp):
+            ops.add(type(node.op).__name__)
+        elif isinstance(node, ast.AugAssign):
+            ops.add(type(node.op).__name__)
+            if isinstance(node.target, ast.Name):
+                var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    var_counts[t.id] = var_counts.get(t.id, 0) + 1
+                elif isinstance(t, ast.Subscript):
+                    has_subscript_assign = True
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
+        elif isinstance(node, ast.JoinedStr):
+            has_fstring = True
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                calls.add(node.func.id)
+                if node.func.id == "print":
+                    for arg in node.args:
+                        if isinstance(arg, ast.Constant):
+                            hardcoded_prints.add(arg.value)
+            elif isinstance(node.func, ast.Attribute):
+                calls.add(node.func.attr)
+
+    results = []
+    for chk in checks:
+        ok = True
+        if "requireOps" in chk:
+            ok = any(op in ops for op in chk["requireOps"])
+        elif "requireCalls" in chk:
+            ok = all(c in calls for c in chk["requireCalls"])
+        elif "requireVars" in chk:
+            ok = all(var_counts.get(v, 0) >= 1 for v in chk["requireVars"])
+        elif "requireReassignVars" in chk:
+            ok = all(var_counts.get(v, 0) >= 2 for v in chk["requireReassignVars"])
+        elif "requireMinVars" in chk:
+            ok = len(var_counts) >= chk["requireMinVars"]
+        elif "requireFString" in chk:
+            ok = (not chk["requireFString"]) or has_fstring
+        elif "requireComment" in chk:
+            ok = (not chk["requireComment"]) or has_comment
+        elif "requireImports" in chk:
+            ok = all(m in imports for m in chk["requireImports"])
+        elif "requireLists" in chk:
+            ok = (not chk["requireLists"]) or has_list
+        elif "requireDicts" in chk:
+            ok = (not chk["requireDicts"]) or has_dict
+        elif "requireSubscriptAssign" in chk:
+            ok = (not chk["requireSubscriptAssign"]) or has_subscript_assign
+        elif "requireStatements" in chk:
+            ok = all(s in statements for s in chk["requireStatements"])
+        elif "requireLoops" in chk:
+            ok = all(lp in loops for lp in chk["requireLoops"])
+        elif "requireTuples" in chk:
+            ok = (not chk["requireTuples"]) or has_tuple
+        elif "requireListComp" in chk:
+            ok = (not chk["requireListComp"]) or has_listcomp
+        elif "requireSlices" in chk:
+            ok = (not chk["requireSlices"]) or has_slice
+        elif "requireIf" in chk:
+            ok = (not chk["requireIf"]) or has_if
+        elif "requireElif" in chk:
+            ok = (not chk["requireElif"]) or has_elif
+        elif "requireBreak" in chk:
+            ok = (not chk["requireBreak"]) or has_break
+        elif "requireContinue" in chk:
+            ok = (not chk["requireContinue"]) or has_continue
+        elif "requireBoolOps" in chk:
+            ok = all(b in bool_ops for b in chk["requireBoolOps"])
+        elif "requireCmpOps" in chk:
+            ok = all(c in cmp_ops for c in chk["requireCmpOps"])
+        elif "forbidHardcoded" in chk:
+            forbidden = set(chk["forbidHardcoded"])
+            ok = len(hardcoded_prints.intersection(forbidden)) == 0
+        results.append({"ok": ok, "message": chk.get("message", "Regla AST")})
+
+    return json.dumps(results)
+`;
+
+self.onmessage = async (e) => {
+  const { id, action, code, inputs, interactive, checksJson } = e.data;
+  try {
+    const py = await getPyodide();
+    self.postMessage({ id, type: "ready" });
+
+    if (action === "init") {
+      self.postMessage({ id, ok: true });
+      return;
+    }
+
+    if (action === "ast") {
+      const globals = py.toPy({
+        __user_code__: code,
+        __checks_json__: checksJson || "[]"
+      });
+      try {
+        await py.runPythonAsync(`${AST_ANALYZER_PY}\n__ast_report__ = _analyze(__user_code__, __checks_json__)`, { globals });
+        const report = JSON.parse(globals.get("__ast_report__"));
+        self.postMessage({ id, ok: true, report });
+      } finally {
+        globals.destroy();
+      }
+      return;
+    }
+
+    const logs = [];
+    py.setStdout({ batched: (t) => logs.push(t) });
+    py.setStderr({ batched: (t) => logs.push(t) });
+
+    const globals = py.toPy({ __name__: "__main__" });
+    globals.set("__judge_code__", code);
+    const inputList = Array.isArray(inputs) ? inputs : [];
+    const pyInputs = py.toPy(inputList);
+    globals.set("__judge_inputs__", pyInputs);
+    pyInputs.destroy();
+    globals.set("__interactive_mode__", Boolean(interactive));
+
+    const wrapper = `
+import builtins as __builtins_mod__, sys as __sys_mod__
+__sys_mod__.modules.pop("this", None)
+__orig_input__ = __builtins_mod__.input
+__input_iter__ = iter(__judge_inputs__)
+
+class __NeedInputSignal__(BaseException):
+    def __init__(self, prompt):
+        self.prompt = prompt
+
+def __judge_input__(prompt=""):
+    try:
+        val = next(__input_iter__)
+        if prompt:
+            print(f"{prompt}{val}")
+        return val
+    except StopIteration:
+        if __interactive_mode__:
+            raise __NeedInputSignal__(str(prompt))
+        raise EOFError("El programa pidió más entradas con input() de las esperadas.")
+
+__builtins_mod__.input = __judge_input__
+__need_prompt__ = None
+try:
+    _ns = {"__name__": "__main__"}
+    exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)
+except __NeedInputSignal__ as sig:
+    __need_prompt__ = sig.prompt
+finally:
+    __builtins_mod__.input = __orig_input__
+`;
+
+    try {
+      await py.runPythonAsync(wrapper, { globals });
+      const needPrompt = globals.get("__need_prompt__");
+      if (needPrompt !== null && needPrompt !== undefined) {
+        self.postMessage({
+          id,
+          ok: true,
+          needInput: true,
+          prompt: String(needPrompt),
+          rawOutput: logs.join("\n")
+        });
+      } else {
+        const rawOutput = logs.join("\n");
+        self.postMessage({
+          id,
+          ok: true,
+          needInput: false,
+          rawOutput,
+          output: logs.length ? rawOutput : "(Ejecución completada sin salida)"
+        });
+      }
+    } catch (err) {
+      self.postMessage({
+        id,
+        ok: false,
+        rawOutput: logs.join("\n"),
+        output: err.message || String(err)
+      });
+    } finally {
+      globals.destroy();
+    }
+  } catch (err) {
+    self.postMessage({
+      id,
+      ok: false,
+      rawOutput: "",
+      output: err.message || String(err)
+    });
+  }
+};

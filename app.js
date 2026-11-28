@@ -7,6 +7,7 @@
     highlightPython,
     setupHighlightedEditor,
     runPythonCode,
+    runWithInlineInput,
     enhanceExerciseJudges,
     clearAllJudgeStorage,
     getSolvedSet,
@@ -20,6 +21,7 @@
     initMod3Widgets,
     initMod4Widgets,
     initMod5Widgets,
+    initMod6Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -385,11 +387,7 @@
         outputEl.textContent = "Preparando entorno Python...";
 
         try {
-          const result = await runPythonCode(textarea.value);
-          outputEl.textContent = result.output;
-          if (!result.ok) {
-            outputEl.classList.add("has-error");
-          }
+          await runWithInlineInput(textarea.value, outputEl);
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
@@ -460,6 +458,7 @@
     initMod3Widgets();
     initMod4Widgets();
     initMod5Widgets();
+    initMod6Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

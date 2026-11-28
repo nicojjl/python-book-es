@@ -62,8 +62,8 @@ window.BOOK_INTRO = [
           </tr>
           <tr>
             <td><strong>Módulo 6</strong></td>
-            <td>Clases (POO), archivos, excepciones y pruebas automatizadas.</td>
-            <td>🗓️ Planificado</td>
+            <td>Entrada de usuario (<code>input()</code>), bucles <code>while</code>, banderas, <code>break</code>/<code>continue</code> y protección de bucles infinitos.</td>
+            <td>✅ Disponible</td>
           </tr>
         </tbody>
       </table>

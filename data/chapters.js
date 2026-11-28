@@ -56,6 +56,16 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-5",
     moduleTitle: ch.moduleTitle || "Módulo 5. Diccionarios y Anidamiento"
+  })),
+  ...(window.MOD6_PART1 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-6",
+    moduleTitle: ch.moduleTitle || "Módulo 6. input() y Bucles while"
+  })),
+  ...(window.MOD6_PART2 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-6",
+    moduleTitle: ch.moduleTitle || "Módulo 6. input() y Bucles while"
   }))
 ];
 
