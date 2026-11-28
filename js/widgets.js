@@ -2466,6 +2466,79 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 9. Trampa del default mutable (Lección 2)
+    const mdlBox = document.getElementById("m7-mutable-default-lab");
+    if (mdlBox) {
+      const btnBad = document.getElementById("m7-mdl-bad");
+      const btnGood = document.getElementById("m7-mdl-good");
+      const btnCallA = document.getElementById("m7-mdl-call-a");
+      const btnCallB = document.getElementById("m7-mdl-call-b");
+      const btnReset = document.getElementById("m7-mdl-reset");
+      const codeEl = document.getElementById("m7-mdl-code");
+      const outEl = document.getElementById("m7-mdl-out");
+
+      let mode = "bad";
+      let sharedList = [];
+      let history = [];
+
+      const renderMDL = () => {
+        const snippet =
+          mode === "bad"
+            ? `def agregar(x, lista=[]):\n    lista.append(x)\n    return lista`
+            : `def agregar(x, lista=None):\n    if lista is None:\n        lista = []\n    lista.append(x)\n    return lista`;
+        codeEl.innerHTML = highlightPython(snippet);
+
+        if (history.length === 0) {
+          outEl.textContent = "Pulsa 'Llamar agregar(\"a\")' o 'Llamar agregar(\"b\")' para comparar ambos modos.";
+        } else {
+          const color = mode === "bad" ? "var(--viz-del)" : "var(--viz-add)";
+          const note =
+            mode === "bad"
+              ? "⚠️ La misma lista en memoria sigue acumulando elementos entre llamadas."
+              : "✅ Cada llamada con lista=None crea una lista nueva e independiente.";
+          outEl.innerHTML =
+            history
+              .map(
+                (h) =>
+                  `<div><code>agregar('${escapeHtml(h.arg)}')</code> → <strong style="color:${color};">[${h.res.map((v) => `'${escapeHtml(v)}'`).join(", ")}]</strong></div>`
+              )
+              .join("") + `<div style="margin-top:4px;font-size:0.84rem;color:${color};">${note}</div>`;
+        }
+      };
+
+      const callFn = (arg) => {
+        if (mode === "bad") {
+          sharedList.push(arg);
+          history.push({ arg, res: [...sharedList] });
+        } else {
+          history.push({ arg, res: [arg] });
+        }
+        renderMDL();
+      };
+
+      btnBad.addEventListener("click", () => {
+        mode = "bad";
+        sharedList = [];
+        history = [];
+        renderMDL();
+      });
+      btnGood.addEventListener("click", () => {
+        mode = "good";
+        sharedList = [];
+        history = [];
+        renderMDL();
+      });
+      btnCallA.addEventListener("click", () => callFn("a"));
+      btnCallB.addEventListener("click", () => callFn("b"));
+      btnReset.addEventListener("click", () => {
+        sharedList = [];
+        history = [];
+        renderMDL();
+      });
+
+      renderMDL();
+    }
   }
 
   function initMod8Widgets() {
