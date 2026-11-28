@@ -2952,6 +2952,79 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 8. Atributo de clase mutable vs atributo de instancia (Lección 2)
+    const cviBox = document.getElementById("m8-class-vs-inst-lab");
+    if (cviBox) {
+      const btnBad = document.getElementById("m8-cvi-bad");
+      const btnGood = document.getElementById("m8-cvi-good");
+      const btnAdd = document.getElementById("m8-cvi-add");
+      const btnReset = document.getElementById("m8-cvi-reset");
+      const codeEl = document.getElementById("m8-cvi-code");
+      const cardsEl = document.getElementById("m8-cvi-cards");
+
+      const trucosPool = ["sentarse", "rodar", "dar la pata", "saltar"];
+      let mode = "bad";
+      let t1 = [];
+      let t2 = [];
+      let step = 0;
+
+      const renderCVI = () => {
+        const snippet =
+          mode === "bad"
+            ? `class Perro:\n    trucos = []  # Compartido por todas las instancias\n\nperro1 = Perro()\nperro2 = Perro()`
+            : `class Perro:\n    def __init__(self):\n        self.trucos = []  # Lista propia por instancia\n\nperro1 = Perro()\nperro2 = Perro()`;
+        codeEl.innerHTML = highlightPython(snippet);
+
+        const c1 = mode === "bad" && t1.length ? "var(--viz-del)" : "var(--viz-add)";
+        const c2 = mode === "bad" && t2.length ? "var(--viz-del)" : "var(--viz-add)";
+        const status2 =
+          mode === "bad" && t2.length
+            ? `<div style="font-size:0.8rem;color:var(--viz-del);margin-top:4px;">⚠️ Contaminado por compartir la lista de clase</div>`
+            : `<div style="font-size:0.8rem;color:var(--viz-add);margin-top:4px;">✅ Aislado con su propia lista</div>`;
+
+        cardsEl.innerHTML = `
+          <div class="div-card" style="border-color:${c1};">
+            <strong>perro1.trucos</strong>
+            <div style="margin-top:6px;"><code>[${t1.map((x) => `'${escapeHtml(x)}'`).join(", ")}]</code></div>
+          </div>
+          <div class="div-card" style="border-color:${c2};">
+            <strong>perro2.trucos</strong>
+            <div style="margin-top:6px;"><code>[${t2.map((x) => `'${escapeHtml(x)}'`).join(", ")}]</code></div>
+            ${status2}
+          </div>`;
+      };
+
+      btnBad.addEventListener("click", () => {
+        mode = "bad";
+        t1 = [];
+        t2 = [];
+        step = 0;
+        renderCVI();
+      });
+      btnGood.addEventListener("click", () => {
+        mode = "good";
+        t1 = [];
+        t2 = [];
+        step = 0;
+        renderCVI();
+      });
+      btnAdd.addEventListener("click", () => {
+        const truco = trucosPool[step % trucosPool.length];
+        step += 1;
+        t1.push(truco);
+        if (mode === "bad") t2.push(truco);
+        renderCVI();
+      });
+      btnReset.addEventListener("click", () => {
+        t1 = [];
+        t2 = [];
+        step = 0;
+        renderCVI();
+      });
+
+      renderCVI();
+    }
   }
 
   function initMod9Widgets() {
