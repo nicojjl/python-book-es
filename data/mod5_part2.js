@@ -6,14 +6,23 @@ window.MOD5_PART2 = [
     html: `
       <h1>Lección 4 — Anidamiento</h1>
       <p>
-        En programas reales, las estructuras de datos se combinan: puedes guardar diccionarios dentro de una
-        lista, listas dentro de un diccionario o incluso diccionarios dentro de otro diccionario.
+        Los datos del mundo real rara vez caben en un diccionario plano de un solo nivel. Piensa en la base de datos de un
+        videojuego con treinta naves enemigas en pantalla (cada una con su color, velocidad y coordenadas), en un pedido de
+        restaurante donde cada plato incluye una lista variable de ingredientes, o en un sistema de usuarios donde cada
+        identificador único apunta a su propio perfil completo.
+      </p>
+      <p>
+        Para modelar esa complejidad en Python combinamos listas y diccionarios unos dentro de otros —una técnica llamada
+        <strong>anidamiento</strong> (<em>nesting</em>)—, eligiendo la estructura adecuada según cómo vayamos a buscar,
+        modificar y clonar la información.
       </p>
 
-      <h2>4.1 Una lista de diccionarios</h2>
+      <h2>4.1 Cómo elegir el modelo de datos correcto y lista de diccionarios</h2>
       <p>
-        Útil cuando tienes muchos objetos del mismo tipo (por ejemplo una flota de 30 alienígenas generada
-        con <code>for</code> + <code>range()</code>, modificando luego solo un segmento con slicing e <code>if</code>):
+        Antes de escribir llaves o corchetes, hazte una pregunta de arquitectura: <em>"¿Necesito buscar cada registro por un
+        ID único o solo recorrer una colección secuencial?"</em> Si tienes muchos objetos similares sin clave única de
+        búsqueda (por ejemplo, una flota de enemigos), usa una <strong>lista de diccionarios</strong>. Además, puedes
+        combinar slicing y <code>for</code> para modificar selectivamente solo los primeros registros.
       </p>
 
       <div class="code-playground" data-filename="aliens_fleet.py">
@@ -28,40 +37,53 @@ for alien in aliens[:3]:
         alien["velocidad"] = "media"
 
 print("Total alienígenas:", len(aliens))
-print("Primeros 4:", aliens[:4])</textarea>
+for a in aliens[:4]:
+    print(a)</textarea>
       </div>
 
-      <h2>4.2 Una lista en un diccionario</h2>
       <p>
-        Útil cuando una clave necesita asociarse a varios valores (una pizza con varios ingredientes o una
-        persona con varios lenguajes favoritos), recorriéndolos con bucles anidados:
+        En las líneas 1 a 3 creamos treinta diccionarios independientes en memoria dentro de la lista <code>aliens</code>
+        (usando <code>_</code> como convención cuando no necesitamos el número de iteración). En la línea 5 tomamos un
+        slice <code>aliens[:3]</code>: aunque el slice crea una lista temporal nueva de tres elementos, cada elemento sigue
+        apuntando a los mismos diccionarios reales de los índices <code>0</code>, <code>1</code> y <code>2</code>.
+      </p>
+      <p>
+        Por eso, al cambiar <code>alien["color"] = "amarillo"</code> dentro del bucle, los tres primeros alienígenas de la
+        flota original quedan actualizados, mientras que del índice <code>3</code> en adelante permanecen verdes.
       </p>
 
-      <div class="code-playground" data-filename="pizza_dict.py">
+      <h2>4.2 Diccionario de listas vs. diccionario de diccionarios y lectura segura</h2>
+      <p>
+        Cuando una entidad tiene un atributo con múltiples valores (como los ingredientes de una pizza), guarda una
+        <strong>lista dentro de un diccionario</strong>. En cambio, cuando cada registro tiene un identificador único y
+        varios campos propios (como usuarios por su <code>username</code>), usa un <strong>diccionario de
+        diccionarios</strong>. Para leer niveles profundos sin arriesgar un <code>KeyError</code>, encadena
+        <code>.get()</code> pasando <code>{}</code> como respaldo intermedio.
+      </p>
+
+      <div class="code-playground" data-filename="nested_safe_read.py">
         <textarea class="code-editor" spellcheck="false">pizza = {
     "masa": "gruesa",
     "ingredientes": ["champiñones", "queso extra"],
 }
-print(f"Pediste una pizza de masa {pizza['masa']} con:")
-for ing in pizza["ingredientes"]:
-    print(" -", ing)</textarea>
-      </div>
+print(f"Pizza masa {pizza['masa']} con:", ", ".join(pizza["ingredientes"]))
 
-      <h2>4.3 Un diccionario en un diccionario</h2>
-      <p>
-        Útil para registros indexados por un identificador único (como nombre de usuario), donde cada usuario
-        tiene su propio diccionario de datos:
-      </p>
-
-      <div class="code-playground" data-filename="many_users.py">
-        <textarea class="code-editor" spellcheck="false">usuarios = {
-    "aeinstein": {"nombre": "albert", "apellido": "einstein", "ubicacion": "princeton"},
-    "mcurie": {"nombre": "marie", "apellido": "curie", "ubicacion": "parís"},
+usuarios = {
+    "aeinstein": {"nombre": "albert", "ubicacion": "princeton"},
+    "mcurie": {"nombre": "marie", "ubicacion": "parís"},
 }
-for username, info in usuarios.items():
-    completo = f"{info['nombre']} {info['apellido']}"
-    print(f"Usuario: {username} | {completo.title()} ({info['ubicacion'].title()})")</textarea>
+
+ubic_einstein = usuarios.get("aeinstein", {}).get("ubicacion", "N/A")
+ubic_desconocido = usuarios.get("x", {}).get("ubicacion", "N/A")
+print("Einstein:", ubic_einstein, "| Desconocido:", ubic_desconocido)</textarea>
       </div>
+
+      <p>
+        Observa la línea 13: <code>usuarios.get("x", {})</code> no encuentra la clave <code>"x"</code> y devuelve un
+        diccionario vacío temporal <code>{}</code> en lugar de <code>None</code>. Gracias a eso, la segunda llamada
+        <code>.get("ubicacion", "N/A")</code> nunca lanza <code>AttributeError: 'NoneType' object has no attribute
+        'get'</code> y retorna limpiamente <code>"N/A"</code>.
+      </p>
 
       <div class="interactive-widget" id="m5-nest-tree">
         <div class="widget-title">Visualizador de anidamiento: cajas dentro de cajas</div>
@@ -84,6 +106,55 @@ for username, info in usuarios.items():
         </details>
       </div>
 
+      <h2>4.3 Copia superficial (<code>.copy()</code>) vs. copia profunda (<code>copy.deepcopy()</code>)</h2>
+      <p>
+        Aquí se esconde uno de los bugs más sutiles en estructuras anidadas. El método <code>.copy()</code> de un
+        diccionario (igual que <code>[:]</code> en las listas) realiza únicamente una <strong>copia superficial</strong>
+        (<em>shallow copy</em>): duplica el diccionario exterior, pero los diccionarios o listas internos siguen
+        compartiendo la misma referencia en memoria.
+      </p>
+
+      <div class="code-block"><pre><code>original = {"aeinstein": {"ubicacion": "princeton"}}
+superficial = original.copy()
+superficial["aeinstein"]["ubicacion"] = "zurich"
+
+print(original["aeinstein"]["ubicacion"])
+# ¡Imprime "zurich"! Mutar la copia superficial corrompió al original.</code></pre></div>
+
+      <p>
+        Aunque <code>superficial</code> y <code>original</code> son dos objetos distintos en el primer nivel, la clave
+        <code>"aeinstein"</code> en ambos apunta exactamente al mismo diccionario interno. Para clonar de forma
+        completamente independiente todos los niveles internos, debes importar el módulo estándar <code>copy</code> y usar
+        <code>copy.deepcopy()</code>:
+      </p>
+
+      <div class="code-playground" data-filename="deepcopy_demo.py">
+        <textarea class="code-editor" spellcheck="false">import copy
+
+original = {
+    "aeinstein": {"ubicacion": "princeton", "premios": ["nobel"]},
+}
+
+clon_total = copy.deepcopy(original)
+clon_total["aeinstein"]["ubicacion"] = "zurich"
+clon_total["aeinstein"]["premios"].append("copley")
+
+print("Original intacto:", original)
+print("Clon modificado:", clon_total)</textarea>
+      </div>
+
+      <p>
+        En la línea 7, <code>copy.deepcopy(original)</code> recorre recursivamente toda la estructura y crea copias nuevas
+        tanto del diccionario externo como de los diccionarios y listas internas. Así puedes modificar
+        <code>"ubicacion"</code> y hacer <code>.append()</code> sobre <code>"premios"</code> en <code>clon_total</code> sin
+        tocar ni un bit de <code>original</code>.
+      </p>
+      <p>
+        Reserva <code>.copy()</code> únicamente para diccionarios planos cuyos valores sean inmutables (números, cadenas,
+        tuplas), y recurre siempre a <code>copy.deepcopy()</code> cuando tus registros contengan listas o diccionarios
+        anidados que vayas a editar por separado.
+      </p>
+
       <table>
         <thead>
           <tr><th>Estructura</th><th>Cuándo elegirla</th><th>Ejemplo real</th></tr>
@@ -104,6 +175,33 @@ for username, info in usuarios.items():
           <button type="button" class="code-btn btn-viz-copy" id="m5-nav-next">Siguiente →</button>
         </div>
         <div id="m5-nav-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Trampa al multiplicar diccionarios: <code>[{}] * 3</code></div>
+        <p>
+          Nunca crees una lista de diccionarios escribiendo <code>aliens = [{"color": "verde"}] * 3</code>. Eso coloca
+          <strong>tres referencias al mismo diccionario</strong>: cambiar <code>aliens[0]["color"]</code> cambiará los
+          tres a la vez. Usa siempre un bucle o comprensión: <code>[{"color": "verde"} for _ in range(3)]</code>.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Mantén uniforme la estructura de los diccionarios internos</div>
+        <p>
+          En un diccionario de diccionarios, procura que todos los registros internos compartan las mismas claves (por
+          ejemplo <code>nombre</code>, <code>apellido</code>, <code>ubicacion</code>) para simplificar tus bucles
+          <code>for</code> sin llenar el código de excepciones.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">No abuses de la profundidad de anidamiento</div>
+        <p>
+          Si necesitas cuatro o cinco niveles seguidos como <code>datos["a"]["b"]["c"][0]["d"]</code>, tu código se vuelve
+          frágil y difícil de leer para el resto del equipo. Divide el modelo usando clases o funciones auxiliares claras
+          (que veremos en el Módulo 8) para encapsular cada nivel de datos con nombres explícitos.
+        </p>
       </div>
 
       <div class="exercise-judge" data-exercise-id="ej-6-7"></div>
