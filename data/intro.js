@@ -47,8 +47,8 @@ window.BOOK_INTRO = [
           </tr>
           <tr>
             <td><strong>Módulo 3</strong></td>
-            <td>Trabajar con listas: bucles <code>for</code>, <code>range()</code>, slicing y tuplas.</td>
-            <td>🗓️ Planificado</td>
+            <td>Trabajar con listas: bucles <code>for</code>, <code>range()</code>, slicing, tuplas y estilo PEP 8.</td>
+            <td>✅ Disponible</td>
           </tr>
           <tr>
             <td><strong>Módulo 4</strong></td>

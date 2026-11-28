@@ -26,6 +26,16 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-2",
     moduleTitle: ch.moduleTitle || "Módulo 2. Listas"
+  })),
+  ...(window.MOD3_PART1 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-3",
+    moduleTitle: ch.moduleTitle || "Módulo 3. Bucles, Rangos y Tuplas"
+  })),
+  ...(window.MOD3_PART2 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-3",
+    moduleTitle: ch.moduleTitle || "Módulo 3. Bucles, Rangos y Tuplas"
   }))
 ];
 

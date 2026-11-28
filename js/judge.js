@@ -105,9 +105,13 @@ def _analyze(source, checks_json):
     calls = set()
     imports = set()
     statements = set()
+    loops = set()
     var_counts = {}
     has_fstring = False
     has_list = False
+    has_tuple = False
+    has_listcomp = False
+    has_slice = False
     has_subscript_assign = False
     hardcoded_prints = set()
 
@@ -119,8 +123,18 @@ def _analyze(source, checks_json):
             imports.add(node.module.split(".")[0])
         elif isinstance(node, ast.Delete):
             statements.add("del")
+        elif isinstance(node, ast.For):
+            loops.add("for")
+        elif isinstance(node, ast.While):
+            loops.add("while")
         elif isinstance(node, ast.List):
             has_list = True
+        elif isinstance(node, ast.Tuple):
+            has_tuple = True
+        elif isinstance(node, ast.ListComp):
+            has_listcomp = True
+        elif isinstance(node, ast.Slice):
+            has_slice = True
         elif isinstance(node, ast.BinOp):
             ops.add(type(node.op).__name__)
         elif isinstance(node, ast.AugAssign):
@@ -172,6 +186,14 @@ def _analyze(source, checks_json):
             ok = (not chk["requireSubscriptAssign"]) or has_subscript_assign
         elif "requireStatements" in chk:
             ok = all(s in statements for s in chk["requireStatements"])
+        elif "requireLoops" in chk:
+            ok = all(lp in loops for lp in chk["requireLoops"])
+        elif "requireTuples" in chk:
+            ok = (not chk["requireTuples"]) or has_tuple
+        elif "requireListComp" in chk:
+            ok = (not chk["requireListComp"]) or has_listcomp
+        elif "requireSlices" in chk:
+            ok = (not chk["requireSlices"]) or has_slice
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0
