@@ -2,6 +2,33 @@
  * Definición de ejercicios autocorregibles (casos de prueba + reglas AST anti-trampa).
  */
 window.BOOK_EXERCISES = {
+  "ej-2-1": {
+    id: "ej-2-1",
+    title: "Ejercicio 2-1: Mensaje simple",
+    description:
+      "Asigna un mensaje a una variable llamada <code>message</code> y luego muéstralo en pantalla con <code>print()</code>.",
+    filename: "ejercicio_2_1.py",
+    starterCode: `# Asigna un texto a la variable message e imprímelo
+`,
+    tests: [
+      {
+        label: "Imprime al menos 1 línea no vacía",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireVars: ["message"],
+        message: "Debes definir la variable `message`."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar el mensaje."
+      }
+    ]
+  },
+
   "ej-2-2": {
     id: "ej-2-2",
     title: "Ejercicio 2-2: Mensajes simples (Variables)",
@@ -37,6 +64,82 @@ print(message)
     ]
   },
 
+  "ej-2-3": {
+    id: "ej-2-3",
+    title: "Ejercicio 2-3: Mensaje personal",
+    description:
+      "Guarda el nombre de una persona en una variable e imprime un mensaje personalizado usando una <strong>f-string</strong>.",
+    filename: "ejercicio_2_3.py",
+    starterCode: `nombre = "Eric"
+# Construye e imprime un saludo personalizado usando una f-string
+`,
+    tests: [
+      {
+        label: "Imprime un saludo en 1 línea no vacía",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireFString: true,
+        message: "Debes construir el saludo usando una f-string (ej. `f\"Hola {nombre}...\"`)."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes mostrar el mensaje con `print()`."
+      }
+    ]
+  },
+
+  "ej-2-4": {
+    id: "ej-2-4",
+    title: "Ejercicio 2-4: Mayúsculas y minúsculas en nombres",
+    description:
+      "Guarda el nombre de una persona en una variable y muéstralo en 3 líneas distintas usando <code>lower()</code>, <code>upper()</code> y <code>title()</code>.",
+    filename: "ejercicio_2_4.py",
+    starterCode: `nombre = "ada lovelace"
+# Imprime el nombre usando .lower(), .upper() y .title()
+`,
+    tests: [
+      {
+        label: "Imprime 3 líneas distintas (minúsculas, mayúsculas y título)",
+        inputs: [],
+        regex: "^.+\\n.+\\n.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["lower", "upper", "title", "print"],
+        message: "Debes usar los métodos `lower()`, `upper()`, `title()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-2-5": {
+    id: "ej-2-5",
+    title: "Ejercicio 2-5: Cita famosa",
+    description:
+      "Encuentra una cita de una persona que admires e imprímela en una línea incluyendo las comillas alrededor de la cita en la salida.",
+    filename: "ejercicio_2_5.py",
+    starterCode: `# Imprime una cita famosa incluyendo comillas alrededor de la frase
+`,
+    tests: [
+      {
+        label: "Imprime 1 línea con comillas alrededor de la cita",
+        inputs: [],
+        regex: '.*["\u201c\u201d].+["\u201c\u201d].*'
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar la cita."
+      }
+    ]
+  },
+
   "ej-2-6": {
     id: "ej-2-6",
     title: "Ejercicio 2-6: Cita famosa 2 (Strings y f-strings)",
@@ -67,6 +170,100 @@ quote = "A person who never made a mistake never tried anything new."
       {
         requireCalls: ["print"],
         message: "Debes mostrar el resultado usando `print()`."
+      }
+    ]
+  },
+
+  "ej-2-7": {
+    id: "ej-2-7",
+    title: "Ejercicio 2-7: Eliminar espacios en nombres",
+    description:
+      "Guarda un nombre incluyendo espacios, tabulaciones (<code>\\t</code>) y saltos de línea (<code>\\n</code>) al inicio y al final. Imprímelo tal cual y luego muestra el resultado tras aplicar <code>lstrip()</code>, <code>rstrip()</code> y <code>strip()</code> (al menos 4 líneas).",
+    filename: "ejercicio_2_7.py",
+    starterCode: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
+# Imprime el valor original y luego aplicando .lstrip(), .rstrip() y .strip()
+`,
+    tests: [
+      {
+        label: "Imprime al menos 4 líneas (original, lstrip, rstrip y strip)",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["lstrip", "rstrip", "strip", "print"],
+        message: "Debes aplicar `lstrip()`, `rstrip()`, `strip()` e imprimir los resultados con `print()`."
+      }
+    ]
+  },
+
+  "ej-2-8": {
+    id: "ej-2-8",
+    title: "Ejercicio 2-8: El número ocho (Operaciones aritméticas)",
+    description:
+      "Escribe 4 llamadas a <code>print()</code> que produzcan el número <code>8</code> en cuatro líneas usando una suma (<code>+</code>), una resta (<code>-</code>), una multiplicación (<code>*</code>) y una división (<code>/</code> o <code>//</code>).",
+    filename: "ejercicio_2_8.py",
+    starterCode: `# Imprime cuatro operaciones (+, -, *, / o //) que den 8
+`,
+    tests: [
+      {
+        label: "Cuatro líneas con el valor 8 (acepta 8 o 8.0)",
+        inputs: [],
+        expectedNumericLines: [8, 8, 8, 8]
+      }
+    ],
+    astChecks: [
+      {
+        requireOps: ["Add"],
+        message: "Debes incluir al menos una suma (`+`)."
+      },
+      {
+        requireOps: ["Sub"],
+        message: "Debes incluir al menos una resta (`-`)."
+      },
+      {
+        requireOps: ["Mult"],
+        message: "Debes incluir al menos una multiplicación (`*`)."
+      },
+      {
+        requireOps: ["Div", "FloorDiv"],
+        message: "Debes incluir al menos una división (`/` o `//`)."
+      },
+      {
+        forbidHardcoded: [8, "8"],
+        message: "No hagas trampa con `print(8)` o `print(\"8\")`; usa operaciones aritméticas."
+      }
+    ]
+  },
+
+  "ej-2-9": {
+    id: "ej-2-9",
+    title: "Ejercicio 2-9: Número favorito",
+    description:
+      "Guarda tu número favorito en una variable. Luego, usando una <strong>f-string</strong>, crea un mensaje que revele cuál es tu número favorito e imprímelo.",
+    filename: "ejercicio_2_9.py",
+    starterCode: `# Guarda tu número favorito en una variable e imprímelo con una f-string
+`,
+    tests: [
+      {
+        label: "Imprime un mensaje con al menos un dígito",
+        inputs: [],
+        regex: ".*\\d+.*"
+      }
+    ],
+    astChecks: [
+      {
+        requireMinVars: 1,
+        message: "Debes guardar tu número favorito en al menos una variable."
+      },
+      {
+        requireFString: true,
+        message: "Debes mostrar el mensaje usando una f-string."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar el mensaje."
       }
     ]
   },
@@ -108,41 +305,56 @@ quote = "A person who never made a mistake never tried anything new."
     ]
   },
 
-  "ej-2-8": {
-    id: "ej-2-8",
-    title: "Ejercicio 2-8: El número ocho (Operaciones aritméticas)",
+  "ej-2-10": {
+    id: "ej-2-10",
+    title: "Ejercicio 2-10: Agregar comentarios a mis programas",
     description:
-      "Escribe 4 llamadas a <code>print()</code> que produzcan el número <code>8</code> en cuatro líneas usando una suma (<code>+</code>), una resta (<code>-</code>), una multiplicación (<code>*</code>) y una división (<code>/</code> o <code>//</code>).",
-    filename: "ejercicio_2_8.py",
-    starterCode: `# Imprime cuatro operaciones (+, -, *, / o //) que den 8
+      "Escribe un pequeño programa que imprima un resultado e incluya al menos un comentario <code>#</code> útil explicando qué hace o por qué.",
+    filename: "ejercicio_2_10.py",
+    starterCode: `# Escribe tu comentario aquí y luego imprime un resultado
 `,
     tests: [
       {
-        label: "Cuatro líneas con el valor 8 (acepta 8 o 8.0)",
+        label: "Imprime al menos 1 línea no vacía",
         inputs: [],
-        expectedNumericLines: [8, 8, 8, 8]
+        regex: "^.+$"
       }
     ],
     astChecks: [
       {
-        requireOps: ["Add"],
-        message: "Debes incluir al menos una suma (`+`)."
+        requireComment: true,
+        message: "Debes incluir al menos un comentario `#` real en tu código."
       },
       {
-        requireOps: ["Sub"],
-        message: "Debes incluir al menos una resta (`-`)."
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar una salida."
+      }
+    ]
+  },
+
+  "ej-2-11": {
+    id: "ej-2-11",
+    title: "Ejercicio 2-11: El Zen de Python",
+    description:
+      "Ejecuta <code>import this</code> para ver los 19 principios completos y deja un comentario <code>#</code> con los 2 o 3 principios que más te gusten.",
+    filename: "ejercicio_2_11.py",
+    starterCode: `# Importa el módulo this y escribe abajo tus principios favoritos
+`,
+    tests: [
+      {
+        label: "Imprime el texto oficial de El Zen de Python",
+        inputs: [],
+        regex: "The Zen of Python"
+      }
+    ],
+    astChecks: [
+      {
+        requireImports: ["this"],
+        message: "Debes importar el módulo `this` (`import this`)."
       },
       {
-        requireOps: ["Mult"],
-        message: "Debes incluir al menos una multiplicación (`*`)."
-      },
-      {
-        requireOps: ["Div", "FloorDiv"],
-        message: "Debes incluir al menos una división (`/` o `//`)."
-      },
-      {
-        forbidHardcoded: [8, "8"],
-        message: "No hagas trampa con `print(8)` o `print(\"8\")`; usa operaciones aritméticas."
+        requireComment: true,
+        message: "Debes dejar al menos un comentario `#` con tus principios favoritos."
       }
     ]
   }

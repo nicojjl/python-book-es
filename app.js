@@ -338,8 +338,8 @@
     }
 
     const wrapper = hasCustomInputs
-      ? `import builtins as __builtins_mod__\n__orig_input__ = __builtins_mod__.input\n__input_iter__ = iter(__judge_inputs__)\ndef __judge_input__(prompt=""):\n    try:\n        return next(__input_iter__)\n    except StopIteration:\n        raise EOFError("El programa pidió más entradas con input() de las esperadas.")\n__builtins_mod__.input = __judge_input__\ntry:\n    _ns = {"__name__": "__main__"}\n    exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)\nfinally:\n    __builtins_mod__.input = __orig_input__\n`
-      : `_ns = {"__name__": "__main__"}\nexec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)\n`;
+      ? `import builtins as __builtins_mod__, sys as __sys_mod__\n__sys_mod__.modules.pop("this", None)\n__orig_input__ = __builtins_mod__.input\n__input_iter__ = iter(__judge_inputs__)\ndef __judge_input__(prompt=""):\n    try:\n        return next(__input_iter__)\n    except StopIteration:\n        raise EOFError("El programa pidió más entradas con input() de las esperadas.")\n__builtins_mod__.input = __judge_input__\ntry:\n    _ns = {"__name__": "__main__"}\n    exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)\nfinally:\n    __builtins_mod__.input = __orig_input__\n`
+      : `import sys as __sys_mod__\n__sys_mod__.modules.pop("this", None)\n_ns = {"__name__": "__main__"}\nexec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)\n`;
 
     try {
       await py.runPythonAsync(wrapper, { globals });
@@ -569,7 +569,7 @@
     });
 
     const analyzer = `
-import ast, json
+import ast, io, json, tokenize
 
 def _analyze(source, checks_json):
     checks = json.loads(checks_json)
@@ -578,14 +578,29 @@ def _analyze(source, checks_json):
     except SyntaxError as e:
         return json.dumps([{"ok": False, "message": f"Error de sintaxis en línea {e.lineno}: {e.msg}"}])
 
+    has_comment = False
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+            if tok.type == tokenize.COMMENT:
+                has_comment = True
+                break
+    except tokenize.TokenError:
+        pass
+
     ops = set()
     calls = set()
+    imports = set()
     var_counts = {}
     has_fstring = False
     hardcoded_prints = set()
 
     for node in ast.walk(tree):
-        if isinstance(node, ast.BinOp):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                imports.add(alias.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            imports.add(node.module.split(".")[0])
+        elif isinstance(node, ast.BinOp):
             ops.add(type(node.op).__name__)
         elif isinstance(node, ast.AugAssign):
             ops.add(type(node.op).__name__)
@@ -620,8 +635,14 @@ def _analyze(source, checks_json):
             ok = all(var_counts.get(v, 0) >= 1 for v in chk["requireVars"])
         elif "requireReassignVars" in chk:
             ok = all(var_counts.get(v, 0) >= 2 for v in chk["requireReassignVars"])
+        elif "requireMinVars" in chk:
+            ok = len(var_counts) >= chk["requireMinVars"]
         elif "requireFString" in chk:
             ok = (not chk["requireFString"]) or has_fstring
+        elif "requireComment" in chk:
+            ok = (not chk["requireComment"]) or has_comment
+        elif "requireImports" in chk:
+            ok = all(m in imports for m in chk["requireImports"])
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

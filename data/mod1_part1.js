@@ -217,17 +217,7 @@ NameError: name 'mesage' is not defined</code></pre>
         <li><strong>Tipo y descripción del error:</strong> <code>NameError: name 'mesage' is not defined</code> significa que Python buscó una variable llamada <code>mesage</code>, pero no existe porque arriba se definió como <code>message</code>.</li>
       </ol>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-1: Mensaje simple</div>
-        <p>
-          Asigna un mensaje a una variable llamada <code>message</code> y luego muéstralo en pantalla
-          con <code>print()</code>.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_1.py">
-          <textarea class="code-editor" spellcheck="false">message = "Escribe tu mensaje aquí"
-print(message)</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-1"></div>
 
       <div class="exercise-judge" data-exercise-id="ej-2-2"></div>
     `
@@ -367,50 +357,15 @@ print(message)</textarea>
         </p>
       </div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-3: Mensaje personal</div>
-        <p>
-          Guarda el nombre de una persona en una variable e imprime un mensaje personalizado para ella.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_3.py">
-          <textarea class="code-editor" spellcheck="false">nombre = "Eric"
-print(f"Hola {nombre}, ¿te gustaría aprender algo de Python hoy?")</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-3"></div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-4: Mayúsculas y minúsculas en nombres</div>
-        <p>
-          Guarda el nombre de una persona en una variable y luego muéstralo en minúsculas, en mayúsculas
-          y en formato título usando <code>lower()</code>, <code>upper()</code> y <code>title()</code>.
-        </p>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-4"></div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-5: Cita famosa</div>
-        <p>
-          Encuentra una cita de una persona que admires e imprímela junto a su autor, asegurándote de
-          incluir las comillas alrededor de la cita en la salida.
-        </p>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-5"></div>
 
       <div class="exercise-judge" data-exercise-id="ej-2-6"></div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-7: Eliminar espacios en nombres</div>
-        <p>
-          Guarda un nombre incluyendo espacios, tabulaciones (<code>\\t</code>) y saltos de línea (<code>\\n</code>)
-          al inicio y al final, y muestra el resultado tras aplicar <code>lstrip()</code>,
-          <code>rstrip()</code> y <code>strip()</code>.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_7.py">
-          <textarea class="code-editor" spellcheck="false">nombre = "\\t\\n  Ada Lovelace  \\n\\t"
-print("Original:", repr(nombre))
-print("lstrip:", repr(nombre.lstrip()))
-print("rstrip:", repr(nombre.rstrip()))
-print("strip:", repr(nombre.strip()))</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-7"></div>
     `
   }
 ];

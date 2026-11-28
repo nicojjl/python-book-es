@@ -97,17 +97,7 @@ print(resultado, type(resultado))</textarea>
 
       <div class="exercise-judge" data-exercise-id="ej-2-8"></div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-9: Número favorito</div>
-        <p>
-          Guarda tu número favorito en una variable. Luego, usando esa variable, crea un mensaje que revele
-          cuál es tu número favorito e imprímelo.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_9.py">
-          <textarea class="code-editor" spellcheck="false">favorite_number = 7
-print(f"Mi número favorito es el {favorite_number}.")</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-9"></div>
 
       <div class="exercise-judge" data-exercise-id="ej-suma-input"></div>
     `
@@ -170,20 +160,7 @@ print(aplicar_descuento(100, 15))
 print("Docstring:", aplicar_descuento.__doc__)</textarea>
       </div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-10: Agregar comentarios a mis programas</div>
-        <p>
-          Elige dos de los programas que escribiste en ejercicios anteriores y agrégales al menos un comentario
-          útil a cada uno (por ejemplo, tu nombre, la fecha y una breve descripción de lo que resuelve).
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_10.py">
-          <textarea class="code-editor" spellcheck="false"># Autor: Estudiante | Fecha: 2026
-# Calcula el total de una compra aplicando IVA del 19%
-subtotal = 1000
-total = subtotal * 1.19
-print(f"Total con IVA: {total}")</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-10"></div>
     `
   },
   {
@@ -308,20 +285,7 @@ print(math.pi)  # vive dentro del espacio de nombres math</code></pre></div>
         </li>
       </ol>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-11: El Zen de Python</div>
-        <p>
-          Ejecuta <code>import this</code>, lee los 19 principios completos y escribe como comentario cuáles 2 o 3
-          te parecen más útiles y por qué.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_11.py">
-          <textarea class="code-editor" spellcheck="false">import this
-
-# Mis principios favoritos:
-# 1. "La legibilidad cuenta." porque...
-</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-11"></div>
     `
   },
   {
