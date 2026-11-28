@@ -1427,7 +1427,7 @@ for usuario in usuarios:
       {
         label: "Imprime 5 saludos incluyendo el mensaje especial para admin",
         inputs: [],
-        regex: "(?=.*admin)(?:.+\\n){4,}.+"
+        regex: "(?=[\\s\\S]*admin)(?:.+\\n){4,}.+"
       }
     ],
     astChecks: [
