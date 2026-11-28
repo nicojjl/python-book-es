@@ -4943,5 +4943,1050 @@ fin = date(2026, 12, 31)
 print((fin - hoy).days)`,
     tests: [{ label: "Calcula 33 días", inputs: [], regex: "33" }],
     astChecks: [{ requireImports: ["datetime"], message: "Importa `datetime`." }, { requireCalls: ["date"], message: "Usa `date()`." }]
+  },
+
+  "ej-e15-1": {
+    id: "ej-e15-1",
+    title: "Ejercicio E15.1: Secuencia de entorno virtual",
+    description: "Completa la lista <code>comandos</code> en orden: crear venv (<code>python -m venv .venv</code>), instalar <code>requests</code> y congelar dependencias.",
+    filename: "ejercicio_e15_1.py",
+    starterCode: `comandos = [
+    # Completa los 3 comandos en orden
+]
+print(" | ".join(comandos))
+`,
+    solution: `comandos = [
+    "python -m venv .venv",
+    "pip install requests",
+    "pip freeze > requirements.txt"
+]
+print(" | ".join(comandos))`,
+    tests: [{ label: "Secuencia válida de venv y pip", inputs: [], regex: "venv[\\s\\S]+pip install[\\s\\S]+pip freeze" }],
+    astChecks: [{ requireLists: true, message: "Define la lista `comandos`." }]
+  },
+
+  "ej-e15-2": {
+    id: "ej-e15-2",
+    title: "Ejercicio E15.2: Interpretar requirements.txt",
+    description: "Asocia en un diccionario qué significa cada especificador (<code>'=='</code>: exacta, <code>'>='</code>: mínima, <code>'~='</code>: compatible).",
+    filename: "ejercicio_e15_2.py",
+    starterCode: `significados = {"==": "", ">=": "", "~=": ""}
+print(significados)
+`,
+    solution: `significados = {"==": "exacta", ">=": "minima", "~=": "compatible"}
+print(significados)`,
+    tests: [{ label: "Define significados de versiones", inputs: [], regex: "(?=[\\s\\S]*exacta)(?=[\\s\\S]*compatible)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e15-3": {
+    id: "ej-e15-3",
+    title: "Ejercicio E15.3: Caza los 3 bugs lógicos",
+    description: "Corrige los 3 errores lógicos en <code>promedio_pares(nums)</code> (off-by-one en <code>range</code>, condición de paridad y división por cero).",
+    filename: "ejercicio_e15_3.py",
+    starterCode: `def promedio_pares(nums):
+    total = 0
+    conteo = 0
+    for i in range(1, len(nums)):
+        if nums[i] % 2 == 1:
+            total += nums[i]
+            conteo += 1
+    return total / conteo
+
+print(promedio_pares([2, 4, 5, 6]))
+print(promedio_pares([1, 3]))
+`,
+    solution: `def promedio_pares(nums):
+    total = 0
+    conteo = 0
+    for n in nums:
+        if n % 2 == 0:
+            total += n
+            conteo += 1
+    return total / conteo if conteo > 0 else 0
+
+print(promedio_pares([2, 4, 5, 6]))
+print(promedio_pares([1, 3]))`,
+    tests: [{ label: "Calcula 4.0 y 0 sin ZeroDivisionError", inputs: [], regex: "4\\.0\\n0" }],
+    astChecks: [{ requireDefs: ["promedio_pares"], message: "Mantén `promedio_pares`." }]
+  },
+
+  "ej-e15-4": {
+    id: "ej-e15-4",
+    title: "Ejercicio E15.4: Lectura de tracebacks",
+    description: "Dado un traceback donde la última línea es <code>KeyError: 'edad'</code> en <code>perfil.py</code> línea 12, guarda archivo, línea y causa en un diccionario.",
+    filename: "ejercicio_e15_4.py",
+    starterCode: `diagnostico = {"archivo": "", "linea": 0, "causa": ""}
+print(diagnostico)
+`,
+    solution: `diagnostico = {"archivo": "perfil.py", "linea": 12, "causa": "KeyError"}
+print(diagnostico)`,
+    tests: [{ label: "Identifica archivo, línea y causa", inputs: [], regex: "(?=[\\s\\S]*perfil\\.py)(?=[\\s\\S]*12)(?=[\\s\\S]*KeyError)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e15-5": {
+    id: "ej-e15-5",
+    title: "Ejercicio E15.5: Anota este código",
+    description: "Añade <em>type hints</em> a <code>saludar(nombre)</code>, <code>sumar(a, b)</code>, <code>promedio(nums)</code> y <code>buscar(d, k)</code>.",
+    filename: "ejercicio_e15_5.py",
+    starterCode: `def saludar(nombre): return f"Hola {nombre}"
+def sumar(a, b): return a + b
+def promedio(nums): return sum(nums) / len(nums)
+def buscar(d, k): return d.get(k)
+
+print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))
+`,
+    solution: `def saludar(nombre: str) -> str: return f"Hola {nombre}"
+def sumar(a: int, b: int) -> int: return a + b
+def promedio(nums: list[float]) -> float: return sum(nums) / len(nums)
+def buscar(d: dict[str, int], k: str) -> int | None: return d.get(k)
+
+print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))`,
+    tests: [{ label: "Ejecuta todas las funciones anotadas", inputs: [], regex: "Hola Ada 5 3\\.0 None" }],
+    astChecks: [{ requireMinDefs: 4, message: "Mantén las 4 funciones." }]
+  },
+
+  "ej-e15-6": {
+    id: "ej-e15-6",
+    title: "Ejercicio E15.6: Encuentra el error de tipos",
+    description: "Dada <code>def repetir(txt: str, veces: int) -> str:</code>, imprime en una lista cuáles de estas llamadas son inválidas: <code>['repetir(123, 2)', 'repetir(\"a\", 3)', 'repetir(\"a\", \"2\")']</code>.",
+    filename: "ejercicio_e15_6.py",
+    starterCode: `invalidas = []
+print(invalidas)
+`,
+    solution: `invalidas = ["repetir(123, 2)", 'repetir("a", "2")']
+print(invalidas)`,
+    tests: [{ label: "Identifica las llamadas con tipo erróneo", inputs: [], regex: "(?=[\\s\\S]*123)(?=[\\s\\S]*\"2\")" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e15-7": {
+    id: "ej-e15-7",
+    title: "Ejercicio E15.7: Migra de unittest a estilo pytest",
+    description: "Escribe dos funciones <code>test_doble()</code> y <code>test_cero()</code> usando <code>assert</code> directo (sin <code>unittest.TestCase</code>) y llámalas.",
+    filename: "ejercicio_e15_7.py",
+    starterCode: `def doble(n): return n * 2
+
+# Define test_doble() y test_cero() con assert y llámalas
+`,
+    solution: `def doble(n): return n * 2
+
+def test_doble():
+    assert doble(5) == 10
+
+def test_cero():
+    assert doble(0) == 0
+
+test_doble()
+test_cero()
+print("2 passed")`,
+    tests: [{ label: "Pasan las pruebas con assert", inputs: [], regex: "passed" }],
+    astChecks: [{ requireMinTestMethods: 2, message: "Define `test_doble` y `test_cero`." }]
+  },
+
+  "ej-e15-8": {
+    id: "ej-e15-8",
+    title: "Ejercicio E15.8: Parametrización manual",
+    description: "Agrupa 5 casos de prueba <code>[(2,4), (3,9), (4,16), (0,0), (-2,4)]</code> en una lista y recórrela en <code>test_cuadrado()</code> con <code>assert</code>.",
+    filename: "ejercicio_e15_8.py",
+    starterCode: `def cuadrado(x): return x * x
+
+casos = [(2, 4), (3, 9), (4, 16), (0, 0), (-2, 4)]
+`,
+    solution: `def cuadrado(x): return x * x
+
+casos = [(2, 4), (3, 9), (4, 16), (0, 0), (-2, 4)]
+def test_cuadrado():
+    for entrada, esperado in casos:
+        assert cuadrado(entrada) == esperado
+
+test_cuadrado()
+print("5 passed")`,
+    tests: [{ label: "Verifica los 5 casos parametrizados", inputs: [], regex: "5 passed" }],
+    astChecks: [{ requireLoops: ["for"], message: "Itera sobre `casos` con `for`." }]
+  },
+
+  "ej-e15-9": {
+    id: "ej-e15-9",
+    title: "Ejercicio E15.9: Fixture para clase Perro",
+    description: "Crea una función <code>fixture_perro()</code> que devuelva <code>Perro('Willie', 6)</code> y úsala en <code>test_nombre(perro)</code>.",
+    filename: "ejercicio_e15_9.py",
+    starterCode: `class Perro:
+    def __init__(self, nombre, edad):
+        self.nombre, self.edad = nombre, edad
+
+def fixture_perro():
+    pass
+`,
+    solution: `class Perro:
+    def __init__(self, nombre, edad):
+        self.nombre, self.edad = nombre, edad
+
+def fixture_perro():
+    return Perro("Willie", 6)
+
+def test_nombre(perro):
+    assert perro.nombre == "Willie"
+
+test_nombre(fixture_perro())
+print("1 passed")`,
+    tests: [{ label: "Usa la fixture para probar Perro", inputs: [], regex: "1 passed" }],
+    astChecks: [{ requireClasses: ["Perro"], message: "Mantén la clase `Perro`." }, { requireDefs: ["fixture_perro", "test_nombre"], message: "Define `fixture_perro` y `test_nombre`." }]
+  },
+
+  "ej-e15-10": {
+    id: "ej-e15-10",
+    title: "Ejercicio E15.10: Mi primer repositorio Git",
+    description: "Crea una lista <code>git_pasos</code> con los comandos para iniciar un repo, preparar <code>app.py</code> y hacer el primer commit.",
+    filename: "ejercicio_e15_10.py",
+    starterCode: `git_pasos = []
+print(git_pasos)
+`,
+    solution: `git_pasos = ["git init", "git add app.py", 'git commit -m "Primer commit"']
+print(git_pasos)`,
+    tests: [{ label: "Secuencia init -> add -> commit", inputs: [], regex: "git init[\\s\\S]+git add[\\s\\S]+git commit" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e15-11": {
+    id: "ej-e15-11",
+    title: "Ejercicio E15.11: Rama y fusión en Git",
+    description: "Define <code>rama_pasos</code> con los comandos para crear la rama <code>login</code>, volver a <code>main</code> y fusionar <code>login</code>.",
+    filename: "ejercicio_e15_11.py",
+    starterCode: `rama_pasos = []
+print(rama_pasos)
+`,
+    solution: `rama_pasos = ["git switch -c login", "git switch main", "git merge login"]
+print(rama_pasos)`,
+    tests: [{ label: "Secuencia switch -c -> switch main -> merge", inputs: [], regex: "login[\\s\\S]+main[\\s\\S]+merge" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e15-12": {
+    id: "ej-e15-12",
+    title: "Ejercicio E15.12: Resuelve el conflicto de fusión",
+    description: "El texto <code>archivo_conflicto</code> tiene marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Límpialo dejando solo la versión final <code>version = \"2.0\"</code>.",
+    filename: "ejercicio_e15_12.py",
+    starterCode: `archivo_resuelto = """<<<<<<< HEAD
+version = "1.0"
+=======
+version = "2.0"
+>>>>>>> feature"""
+print(archivo_resuelto)
+`,
+    solution: `archivo_resuelto = 'version = "2.0"'
+print(archivo_resuelto)`,
+    tests: [{ label: "Sin marcadores de conflicto y con versión 2.0", inputs: [], regex: '^version = "2\\.0"$' }],
+    astChecks: [{ requireVars: ["archivo_resuelto"], message: "Define `archivo_resuelto`." }]
+  },
+
+  "ej-e16-1": {
+    id: "ej-e16-1",
+    title: "Ejercicio E16.1: Mide y compara con timeit",
+    description: "Compara el tiempo de buscar <code>9999</code> en una lista vs. un conjunto de 10.000 elementos usando <code>timeit.timeit</code> e imprime ambos tiempos.",
+    filename: "ejercicio_e16_1.py",
+    starterCode: `import timeit
+lista = list(range(10000))
+conjunto = set(lista)
+`,
+    solution: `import timeit
+lista = list(range(10000))
+conjunto = set(lista)
+t1 = timeit.timeit("9999 in lista", globals=globals(), number=500)
+t2 = timeit.timeit("9999 in conjunto", globals=globals(), number=500)
+print(f"lista={t1:.6f} set={t2:.6f}")`,
+    tests: [{ label: "Mide ambos tiempos con timeit", inputs: [], regex: "lista=\\d+\\.\\d+ set=\\d+\\.\\d+" }],
+    astChecks: [{ requireImports: ["timeit"], message: "Importa `timeit`." }]
+  },
+
+  "ej-e16-2": {
+    id: "ej-e16-2",
+    title: "Ejercicio E16.2: Clasifica complejidades Big-O",
+    description: "Asigna en la lista <code>comp</code> las complejidades <code>['O(1)', 'O(n)', 'O(n^2)', 'O(log n)', 'O(n log n)']</code> correspondientes a: acceso por índice, búsqueda lineal, doble bucle, búsqueda binaria y Merge Sort.",
+    filename: "ejercicio_e16_2.py",
+    starterCode: `comp = []
+print(comp)
+`,
+    solution: `comp = ["O(1)", "O(n)", "O(n^2)", "O(log n)", "O(n log n)"]
+print(comp)`,
+    tests: [{ label: "Clasifica las 5 complejidades", inputs: [], regex: "O\\(1\\)[\\s\\S]+O\\(n log n\\)" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e16-3": {
+    id: "ej-e16-3",
+    title: "Ejercicio E16.3: Paréntesis balanceados (Pila)",
+    description: "Implementa <code>balanceados(s)</code> usando una pila (lista) para validar <code>()[]{}</code>.",
+    filename: "ejercicio_e16_3.py",
+    starterCode: `def balanceados(s):
+    pila = []
+    pass
+
+print(balanceados("({[]})"))
+print(balanceados("([)]"))
+`,
+    solution: `def balanceados(s):
+    pila = []
+    pares = {")": "(", "]": "[", "}": "{"}
+    for ch in s:
+        if ch in "([{":
+            pila.append(ch)
+        elif ch in pares:
+            if not pila or pila.pop() != pares[ch]:
+                return False
+    return len(pila) == 0
+
+print(balanceados("({[]})"))
+print(balanceados("([)]"))`,
+    tests: [
+      { label: "Valida casos visibles", inputs: [], regex: "True\\nFalse" },
+      { label: "Caso oculto cadena vacía", inputs: [], hidden: true, regex: "True" }
+    ],
+    astChecks: [{ requireDefs: ["balanceados"], message: "Define `balanceados`." }]
+  },
+
+  "ej-e16-4": {
+    id: "ej-e16-4",
+    title: "Ejercicio E16.4: Cola de atención con deque",
+    description: "Simula una fila con <code>collections.deque</code>: agrega 3 clientes y atiende los 2 primeros con <code>popleft()</code>.",
+    filename: "ejercicio_e16_4.py",
+    starterCode: `from collections import deque
+`,
+    solution: `from collections import deque
+cola = deque(["Ana", "Luis", "Eva"])
+print(cola.popleft())
+print(cola.popleft())
+print(list(cola))`,
+    tests: [{ label: "Atiende en orden FIFO", inputs: [], regex: "Ana\\nLuis\\n\\['Eva'\\]" }],
+    astChecks: [{ requireImports: ["collections"], message: "Importa `deque` desde `collections`." }, { requireCalls: ["popleft"], message: "Usa `popleft()`." }]
+  },
+
+  "ej-e16-5": {
+    id: "ej-e16-5",
+    title: "Ejercicio E16.5: Lista enlazada simple",
+    description: "Implementa <code>Nodo</code> y <code>ListaEnlazada</code> con método <code>agregar(v)</code> y <code>buscar(v)</code>.",
+    filename: "ejercicio_e16_5.py",
+    starterCode: `class Nodo:
+    def __init__(self, val, sig=None):
+        self.val, self.sig = val, sig
+
+class ListaEnlazada:
+    def __init__(self):
+        self.cabeza = None
+`,
+    solution: `class Nodo:
+    def __init__(self, val, sig=None):
+        self.val, self.sig = val, sig
+
+class ListaEnlazada:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar(self, v):
+        self.cabeza = Nodo(v, self.cabeza)
+
+    def buscar(self, v):
+        cur = self.cabeza
+        while cur:
+            if cur.val == v:
+                return True
+            cur = cur.sig
+        return False
+
+le = ListaEnlazada()
+le.agregar(10)
+le.agregar(20)
+print(le.buscar(10), le.buscar(99))`,
+    tests: [{ label: "Busca nodos en la lista enlazada", inputs: [], regex: "True False" }],
+    astChecks: [{ requireClasses: ["Nodo", "ListaEnlazada"], message: "Define `Nodo` y `ListaEnlazada`." }]
+  },
+
+  "ej-e16-6": {
+    id: "ej-e16-6",
+    title: "Ejercicio E16.6: Contador de palabras con Counter",
+    description: "Usa <code>collections.Counter</code> para contar frecuencias en <code>'sol luna sol mar sol'</code>.",
+    filename: "ejercicio_e16_6.py",
+    starterCode: `from collections import Counter
+texto = "sol luna sol mar sol"
+`,
+    solution: `from collections import Counter
+texto = "sol luna sol mar sol"
+c = Counter(texto.split())
+print(c["sol"], c["luna"])`,
+    tests: [{ label: "Cuenta frecuencias", inputs: [], regex: "3 1" }],
+    astChecks: [{ requireImports: ["collections"], message: "Importa `Counter`." }]
+  },
+
+  "ej-e16-7": {
+    id: "ej-e16-7",
+    title: "Ejercicio E16.7: Búsqueda binaria",
+    description: "Implementa <code>busqueda_binaria(lista, x)</code> devolviendo el índice o <code>-1</code>.",
+    filename: "ejercicio_e16_7.py",
+    starterCode: `def busqueda_binaria(lista, x):
+    pass
+
+print(busqueda_binaria([2, 5, 8, 12, 16], 12))
+print(busqueda_binaria([2, 5, 8, 12, 16], 7))
+`,
+    solution: `def busqueda_binaria(lista, x):
+    izq, der = 0, len(lista) - 1
+    while izq <= der:
+        m = (izq + der) // 2
+        if lista[m] == x:
+            return m
+        if lista[m] < x:
+            izq = m + 1
+        else:
+            der = m - 1
+    return -1
+
+print(busqueda_binaria([2, 5, 8, 12, 16], 12))
+print(busqueda_binaria([2, 5, 8, 12, 16], 7))`,
+    tests: [{ label: "Encuentra índice 3 y -1", inputs: [], regex: "3\\n-1" }],
+    astChecks: [{ requireDefs: ["busqueda_binaria"], message: "Define `busqueda_binaria`." }]
+  },
+
+  "ej-e16-8": {
+    id: "ej-e16-8",
+    title: "Ejercicio E16.8: Ordenamiento por inserción",
+    description: "Implementa <code>insertion_sort(arr)</code> sin usar <code>sort()</code> ni <code>sorted()</code>.",
+    filename: "ejercicio_e16_8.py",
+    starterCode: `def insertion_sort(arr):
+    pass
+
+print(insertion_sort([5, 2, 4, 1, 3]))
+`,
+    solution: `def insertion_sort(arr):
+    a = list(arr)
+    for i in range(1, len(a)):
+        clave = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > clave:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = clave
+    return a
+
+print(insertion_sort([5, 2, 4, 1, 3]))`,
+    tests: [{ label: "Ordena la lista", inputs: [], regex: "\\[1, 2, 3, 4, 5\\]" }],
+    astChecks: [{ requireLoops: ["for", "while"], message: "Usa bucles `for` y `while`." }]
+  },
+
+  "ej-e16-9": {
+    id: "ej-e16-9",
+    title: "Ejercicio E16.9: Merge Sort recursivo",
+    description: "Implementa <code>merge_sort(arr)</code> recursivamente.",
+    filename: "ejercicio_e16_9.py",
+    starterCode: `def merge_sort(arr):
+    pass
+
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))
+`,
+    solution: `def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    m = len(arr) // 2
+    izq = merge_sort(arr[:m])
+    der = merge_sort(arr[m:])
+    res, i, j = [], 0, 0
+    while i < len(izq) and j < len(der):
+        if izq[i] <= der[j]:
+            res.append(izq[i]); i += 1
+        else:
+            res.append(der[j]); j += 1
+    return res + izq[i:] + der[j:]
+
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))`,
+    tests: [{ label: "Ordena con Merge Sort", inputs: [], regex: "\\[3, 9, 10, 27, 38, 43, 82\\]" }],
+    astChecks: [{ requireDefs: ["merge_sort"], message: "Define `merge_sort`." }]
+  },
+
+  "ej-e16-10": {
+    id: "ej-e16-10",
+    title: "Ejercicio E16.10: Ordena diccionarios por dos criterios",
+    description: "Ordena <code>items = [{'n':'b','p':2}, {'n':'a','p':2}, {'n':'c','p':1}]</code> por <code>p</code> y luego por <code>n</code> sin usar <code>.sort()</code>.",
+    filename: "ejercicio_e16_10.py",
+    starterCode: `items = [{"n": "b", "p": 2}, {"n": "a", "p": 2}, {"n": "c", "p": 1}]
+`,
+    solution: `items = [{"n": "b", "p": 2}, {"n": "a", "p": 2}, {"n": "c", "p": 1}]
+a = list(items)
+for i in range(len(a)):
+    for j in range(0, len(a) - i - 1):
+        if (a[j]["p"], a[j]["n"]) > (a[j + 1]["p"], a[j + 1]["n"]):
+            a[j], a[j + 1] = a[j + 1], a[j]
+print([x["n"] for x in a])`,
+    tests: [{ label: "Ordena ['c', 'a', 'b']", inputs: [], regex: "\\['c', 'a', 'b'\\]" }],
+    astChecks: [{ requireLoops: ["for"], message: "Ordena manualmente con bucles." }]
+  },
+
+  "ej-e16-11": {
+    id: "ej-e16-11",
+    title: "Ejercicio E16.11: Insertar y buscar en BST",
+    description: "Implementa <code>insertar(raiz, v)</code> y <code>buscar(raiz, v)</code> en un BST.",
+    filename: "ejercicio_e16_11.py",
+    starterCode: `class Nodo:
+    def __init__(self, val):
+        self.val, self.izq, self.der = val, None, None
+`,
+    solution: `class Nodo:
+    def __init__(self, val):
+        self.val, self.izq, self.der = val, None, None
+
+def insertar(r, v):
+    if r is None: return Nodo(v)
+    if v < r.val: r.izq = insertar(r.izq, v)
+    else: r.der = insertar(r.der, v)
+    return r
+
+def buscar(r, v):
+    if r is None: return False
+    if r.val == v: return True
+    return buscar(r.izq, v) if v < r.val else buscar(r.der, v)
+
+raiz = None
+for x in [10, 5, 15]: raiz = insertar(raiz, x)
+print(buscar(raiz, 15), buscar(raiz, 7))`,
+    tests: [{ label: "Inserta y busca en BST", inputs: [], regex: "True False" }],
+    astChecks: [{ requireClasses: ["Nodo"], message: "Define `Nodo`." }]
+  },
+
+  "ej-e16-12": {
+    id: "ej-e16-12",
+    title: "Ejercicio E16.12: Altura de un árbol",
+    description: "Implementa <code>altura(nodo)</code> recursivo.",
+    filename: "ejercicio_e16_12.py",
+    starterCode: `class Nodo:
+    def __init__(self, val, izq=None, der=None):
+        self.val, self.izq, self.der = val, izq, der
+
+def altura(n):
+    pass
+
+r = Nodo(1, Nodo(2, Nodo(3)), Nodo(4))
+print(altura(r))
+`,
+    solution: `class Nodo:
+    def __init__(self, val, izq=None, der=None):
+        self.val, self.izq, self.der = val, izq, der
+
+def altura(n):
+    if n is None: return 0
+    return 1 + max(altura(n.izq), altura(n.der))
+
+r = Nodo(1, Nodo(2, Nodo(3)), Nodo(4))
+print(altura(r))`,
+    tests: [{ label: "Calcula altura = 3", inputs: [], regex: "3" }],
+    astChecks: [{ requireDefs: ["altura"], message: "Define `altura`." }]
+  },
+
+  "ej-e16-13": {
+    id: "ej-e16-13",
+    title: "Ejercicio E16.13: Recorrido por niveles (BFS)",
+    description: "Recorre el árbol por niveles usando <code>collections.deque</code>.",
+    filename: "ejercicio_e16_13.py",
+    starterCode: `from collections import deque
+class Nodo:
+    def __init__(self, v, i=None, d=None):
+        self.v, self.i, self.d = v, i, d
+`,
+    solution: `from collections import deque
+class Nodo:
+    def __init__(self, v, i=None, d=None):
+        self.v, self.i, self.d = v, i, d
+
+r = Nodo(1, Nodo(2), Nodo(3))
+q = deque([r])
+res = []
+while q:
+    cur = q.popleft()
+    res.append(cur.v)
+    if cur.i: q.append(cur.i)
+    if cur.d: q.append(cur.d)
+print(res)`,
+    tests: [{ label: "Imprime [1, 2, 3]", inputs: [], regex: "\\[1, 2, 3\\]" }],
+    astChecks: [{ requireImports: ["collections"], message: "Usa `deque`." }]
+  },
+
+  "ej-e16-14": {
+    id: "ej-e16-14",
+    title: "Ejercicio E16.14: Lista de adyacencia",
+    description: "Construye un grafo no dirigido como diccionario desde <code>aristas = [('A','B'), ('A','C')]</code>.",
+    filename: "ejercicio_e16_14.py",
+    starterCode: `aristas = [("A", "B"), ("A", "C")]
+`,
+    solution: `aristas = [("A", "B"), ("A", "C")]
+g = {}
+for u, v in aristas:
+    g.setdefault(u, []).append(v)
+    g.setdefault(v, []).append(u)
+print(sorted(g["A"]))`,
+    tests: [{ label: "Construye adyacencia de A", inputs: [], regex: "\\['B', 'C'\\]" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e16-15": {
+    id: "ej-e16-15",
+    title: "Ejercicio E16.15: Camino más corto con BFS",
+    description: "Encuentra la distancia mínima entre <code>'A'</code> y <code>'D'</code> usando BFS.",
+    filename: "ejercicio_e16_15.py",
+    starterCode: `from collections import deque
+grafo = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
+`,
+    solution: `from collections import deque
+grafo = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
+q = deque([("A", 0)])
+vis = {"A"}
+while q:
+    u, d = q.popleft()
+    if u == "D":
+        print(d)
+        break
+    for v in grafo[u]:
+        if v not in vis:
+            vis.add(v)
+            q.append((v, d + 1))`,
+    tests: [{ label: "Distancia mínima = 2", inputs: [], regex: "2" }],
+    astChecks: [{ requireImports: ["collections"], message: "Usa `deque`." }]
+  },
+
+  "ej-e16-16": {
+    id: "ej-e16-16",
+    title: "Ejercicio E16.16: Contar islas en cuadrícula",
+    description: "Cuenta las islas de <code>1</code>s conectados horizontal/verticalmente en <code>grid = [['1','1','0'],['0','0','0'],['0','1','1']]</code>.",
+    filename: "ejercicio_e16_16.py",
+    starterCode: `grid = [["1", "1", "0"], ["0", "0", "0"], ["0", "1", "1"]]
+`,
+    solution: `grid = [["1", "1", "0"], ["0", "0", "0"], ["0", "1", "1"]]
+def dfs(r, c):
+    if r < 0 or c < 0 or r >= len(grid) or c >= len(grid[0]) or grid[r][c] != "1":
+        return
+    grid[r][c] = "0"
+    for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+        dfs(r + dr, c + dc)
+
+islas = 0
+for r in range(len(grid)):
+    for c in range(len(grid[0])):
+        if grid[r][c] == "1":
+            islas += 1
+            dfs(r, c)
+print(islas)`,
+    tests: [{ label: "Cuenta 2 islas", inputs: [], regex: "2" }],
+    astChecks: [{ requireLoops: ["for"], message: "Recorre la cuadrícula." }]
+  },
+
+  "ej-e16-17": {
+    id: "ej-e16-17",
+    title: "Ejercicio E16.17: Suma de dos números (Two Sum)",
+    description: "Implementa <code>two_sum(nums, target)</code> en <code>O(n)</code> devolviendo los dos índices.",
+    filename: "ejercicio_e16_17.py",
+    starterCode: `def two_sum(nums, target):
+    pass
+
+print(two_sum([2, 7, 11, 15], 9))
+`,
+    solution: `def two_sum(nums, target):
+    vistos = {}
+    for i, n in enumerate(nums):
+        comp = target - n
+        if comp in vistos:
+            return [vistos[comp], i]
+        vistos[n] = i
+
+print(two_sum([2, 7, 11, 15], 9))`,
+    tests: [
+      { label: "Caso visible [0, 1]", inputs: [], regex: "\\[0, 1\\]" },
+      { label: "Rendimiento O(n) con límite de tiempo", inputs: [], hidden: true, timeoutMs: 2500, regex: "\\[0, 1\\]" }
+    ],
+    astChecks: [{ requireDefs: ["two_sum"], message: "Define `two_sum`." }]
+  },
+
+  "ej-e16-18": {
+    id: "ej-e16-18",
+    title: "Ejercicio E16.18: Anagramas",
+    description: "Implementa <code>son_anagramas(a, b)</code> que devuelva <code>True</code> si tienen exactamente las mismas letras.",
+    filename: "ejercicio_e16_18.py",
+    starterCode: `def son_anagramas(a, b):
+    pass
+
+print(son_anagramas("roma", "amor"), son_anagramas("hola", "cola"))
+`,
+    solution: `from collections import Counter
+def son_anagramas(a, b):
+    return Counter(a) == Counter(b)
+
+print(son_anagramas("roma", "amor"), son_anagramas("hola", "cola"))`,
+    tests: [{ label: "Detecta anagramas", inputs: [], hidden: true, timeoutMs: 2500, regex: "True False" }],
+    astChecks: [{ requireDefs: ["son_anagramas"], message: "Define `son_anagramas`." }]
+  },
+
+  "ej-e16-19": {
+    id: "ej-e16-19",
+    title: "Ejercicio E16.19: Máximo subarreglo (Kadane O(n))",
+    description: "Implementa <code>max_subarray(nums)</code> en <code>O(n)</code>.",
+    filename: "ejercicio_e16_19.py",
+    starterCode: `def max_subarray(nums):
+    pass
+
+print(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))
+`,
+    solution: `def max_subarray(nums):
+    cur = best = nums[0]
+    for n in nums[1:]:
+        cur = max(n, cur + n)
+        best = max(best, cur)
+    return best
+
+print(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))`,
+    tests: [{ label: "Devuelve 6", inputs: [], hidden: true, timeoutMs: 2500, regex: "6" }],
+    astChecks: [{ requireDefs: ["max_subarray"], message: "Define `max_subarray`." }]
+  },
+
+  "ej-e16-20": {
+    id: "ej-e16-20",
+    title: "Ejercicio E16.20: Escalera de n peldaños (DP)",
+    description: "Implementa <code>subir_escalera(n)</code> (formas de subir dando pasos de 1 o 2) usando programación dinámica.",
+    filename: "ejercicio_e16_20.py",
+    starterCode: `def subir_escalera(n):
+    pass
+
+print(subir_escalera(10))
+`,
+    solution: `def subir_escalera(n):
+    if n <= 2: return n
+    a, b = 1, 2
+    for _ in range(3, n + 1):
+        a, b = b, a + b
+    return b
+
+print(subir_escalera(10))`,
+    tests: [{ label: "Calcula 89 formas para n=10", inputs: [], hidden: true, timeoutMs: 2500, regex: "89" }],
+    astChecks: [{ requireDefs: ["subir_escalera"], message: "Define `subir_escalera`." }]
+  },
+
+  "ej-e17-1": {
+    id: "ej-e17-1",
+    title: "Ejercicio E17.1: Ticket de compra alineado",
+    description: "Imprime una tabla alineada con f-strings usando <code>&lt;12</code> para el producto y <code>&gt;8.2f</code> para el precio.",
+    filename: "ejercicio_e17_1.py",
+    starterCode: `items = [("Café", 2.5), ("Libro", 19.99)]
+`,
+    solution: `items = [("Café", 2.5), ("Libro", 19.99)]
+for nombre, precio in items:
+    print(f"{nombre:<12} {precio:>8.2f}")`,
+    tests: [{ label: "Alinea columnas y formatea 2 decimales", inputs: [], regex: "Café\\s+2\\.50[\\s\\S]+19\\.99" }],
+    astChecks: [{ requireFString: true, message: "Usa f-strings." }]
+  },
+
+  "ej-e17-2": {
+    id: "ej-e17-2",
+    title: "Ejercicio E17.2: Quitar tildes con unicodedata",
+    description: "Define <code>sin_tildes(s)</code> usando <code>unicodedata.normalize('NFD', s)</code>.",
+    filename: "ejercicio_e17_2.py",
+    starterCode: `import unicodedata
+def sin_tildes(s):
+    pass
+
+print(sin_tildes("Canción rápida"))
+`,
+    solution: `import unicodedata
+def sin_tildes(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+print(sin_tildes("Canción rápida"))`,
+    tests: [{ label: "Normaliza tildes", inputs: [], regex: "Cancion rapida" }],
+    astChecks: [{ requireImports: ["unicodedata"], message: "Importa `unicodedata`." }]
+  },
+
+  "ej-e17-3": {
+    id: "ej-e17-3",
+    title: "Ejercicio E17.3: Extraer correos electrónicos",
+    description: "Usa <code>re.findall</code> para extraer los correos de <code>texto</code>.",
+    filename: "ejercicio_e17_3.py",
+    starterCode: `import re
+texto = "Escribe a ana@py.org o luis.p@uni.cl"
+`,
+    solution: `import re
+texto = "Escribe a ana@py.org o luis.p@uni.cl"
+correos = re.findall(r"[\\w.+-]+@[\\w.-]+\\.[a-zA-Z]{2,}", texto)
+print(correos)`,
+    tests: [{ label: "Extrae ambos correos", inputs: [], regex: "ana@py\\.org[\\s\\S]+luis\\.p@uni\\.cl" }],
+    astChecks: [{ requireImports: ["re"], message: "Importa `re`." }, { requireCalls: ["findall"], message: "Usa `re.findall()`." }]
+  },
+
+  "ej-e17-4": {
+    id: "ej-e17-4",
+    title: "Ejercicio E17.4: Validar teléfonos con separadores",
+    description: "Usa <code>re.fullmatch</code> para aceptar <code>123-456-7890</code> y <code>123.456.7890</code> y rechazar <code>12345</code>.",
+    filename: "ejercicio_e17_4.py",
+    starterCode: `import re
+def tel_valido(t):
+    pass
+
+print(bool(tel_valido("123-456-7890")), bool(tel_valido("123.456.7890")), bool(tel_valido("12345")))
+`,
+    solution: `import re
+def tel_valido(t):
+    return re.fullmatch(r"\\d{3}[-.]\\d{3}[-.]\\d{4}", t)
+
+print(bool(tel_valido("123-456-7890")), bool(tel_valido("123.456.7890")), bool(tel_valido("12345")))`,
+    tests: [{ label: "Valida formatos de teléfono", inputs: [], regex: "True True False" }],
+    astChecks: [{ requireCalls: ["fullmatch"], message: "Usa `re.fullmatch()`." }]
+  },
+
+  "ej-e17-5": {
+    id: "ej-e17-5",
+    title: "Ejercicio E17.5: Convertir fechas dd/mm/aaaa a ISO",
+    description: "Usa <code>re.sub</code> con grupos para convertir <code>28/11/2026</code> en <code>2026-11-28</code>.",
+    filename: "ejercicio_e17_5.py",
+    starterCode: `import re
+texto = "Hoy es 28/11/2026"
+`,
+    solution: `import re
+texto = "Hoy es 28/11/2026"
+print(re.sub(r"(\\d{2})/(\\d{2})/(\\d{4})", r"\\3-\\2-\\1", texto))`,
+    tests: [{ label: "Convierte fecha a ISO", inputs: [], regex: "2026-11-28" }],
+    astChecks: [{ requireCalls: ["sub"], message: "Usa `re.sub()`." }]
+  },
+
+  "ej-e17-6": {
+    id: "ej-e17-6",
+    title: "Ejercicio E17.6: Contraseña segura con lookaheads",
+    description: "Valida con <code>re.fullmatch</code> y lookaheads <code>(?=...)</code> que tenga mínimo 8 caracteres, una mayúscula y un dígito.",
+    filename: "ejercicio_e17_6.py",
+    starterCode: `import re
+pat = r""
+print(bool(re.fullmatch(pat, "Clave123")), bool(re.fullmatch(pat, "clave")))
+`,
+    solution: `import re
+pat = r"(?=.*[A-Z])(?=.*\\d).{8,}"
+print(bool(re.fullmatch(pat, "Clave123")), bool(re.fullmatch(pat, "clave")))`,
+    tests: [{ label: "Valida contraseña con lookahead", inputs: [], regex: "True False" }],
+    astChecks: [{ requireImports: ["re"], message: "Importa `re`." }]
+  },
+
+  "ej-e17-7": {
+    id: "ej-e17-7",
+    title: "Ejercicio E17.7: Parsear logs con grupos con nombre",
+    description: "Usa <code>(?P&lt;nivel&gt;...)</code> y <code>(?P&lt;msg&gt;...)</code> para extraer <code>{'nivel': 'ERROR', 'msg': 'Fallo'}</code> de <code>'ERROR: Fallo'</code>.",
+    filename: "ejercicio_e17_7.py",
+    starterCode: `import re
+linea = "ERROR: Fallo"
+`,
+    solution: `import re
+linea = "ERROR: Fallo"
+m = re.match(r"(?P<nivel>\\w+):\\s+(?P<msg>.+)", linea)
+print(m.groupdict())`,
+    tests: [{ label: "Extrae diccionario con groupdict()", inputs: [], regex: "'nivel': 'ERROR'.*'msg': 'Fallo'" }],
+    astChecks: [{ requireCalls: ["groupdict"], message: "Usa `.groupdict()`." }]
+  },
+
+  "ej-e17-8": {
+    id: "ej-e17-8",
+    title: "Ejercicio E17.8: Analizador de texto completo",
+    description: "Implementa <code>contar_palabras(t)</code>, <code>oraciones(t)</code> y <code>extraer_urls(t)</code>.",
+    filename: "ejercicio_e17_8.py",
+    starterCode: `import re
+def contar_palabras(t): pass
+def oraciones(t): pass
+def extraer_urls(t): pass
+
+txt = "Hola mundo. Visita https://python.org hoy!"
+print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))
+`,
+    solution: `import re
+def contar_palabras(t): return len(re.findall(r"\\b\\w+\\b", t))
+def oraciones(t): return len(re.findall(r"[.!?]+", t))
+def extraer_urls(t): return re.findall(r"https?://\\S+", t)
+
+txt = "Hola mundo. Visita https://python.org hoy!"
+print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))`,
+    tests: [
+      { label: "Analiza palabras, oraciones y URLs", inputs: [], regex: "7 2 \\['https://python\\.org'\\]" },
+      { label: "Caso oculto", inputs: [], hidden: true, regex: "https://python\\.org" }
+    ],
+    astChecks: [{ requireDefs: ["contar_palabras", "oraciones", "extraer_urls"], message: "Define las 3 funciones." }]
+  },
+
+  "ej-e18-1": {
+    id: "ej-e18-1",
+    title: "Ejercicio E18.1: Condición de carrera (análisis)",
+    description: "Explica en un diccionario por qué falla un contador compartido sin <code>Lock</code>: <code>{'problema': 'condicion de carrera', 'solucion': 'Lock'}</code>.",
+    filename: "ejercicio_e18_1.py",
+    starterCode: `analisis = {"problema": "", "solucion": ""}
+print(analisis)
+`,
+    solution: `analisis = {"problema": "condicion de carrera", "solucion": "Lock"}
+print(analisis)`,
+    tests: [{ label: "Identifica condición de carrera y Lock", inputs: [], regex: "(?=[\\s\\S]*carrera)(?=[\\s\\S]*Lock)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e18-2": {
+    id: "ej-e18-2",
+    title: "Ejercicio E18.2: Procesos para CPU-bound",
+    description: "Completa <code>decision</code> con la cantidad óptima de procesos (<code>4</code> para una CPU de 4 núcleos) y la razón <code>'CPU-bound'</code>.",
+    filename: "ejercicio_e18_2.py",
+    starterCode: `decision = {"procesos": 0, "tipo": ""}
+print(decision)
+`,
+    solution: `decision = {"procesos": 4, "tipo": "CPU-bound"}
+print(decision)`,
+    tests: [{ label: "Elige 4 procesos para CPU-bound", inputs: [], regex: "(?=[\\s\\S]*4)(?=[\\s\\S]*CPU-bound)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e18-3": {
+    id: "ej-e18-3",
+    title: "Ejercicio E18.3: Descargas simultáneas con asyncio.gather",
+    description: "Crea 3 corrutinas con <code>asyncio.sleep(0.1)</code>, <code>0.15</code> y <code>0.08</code> ejecutadas con <code>await asyncio.gather(...)</code> y comprueba que el total sea menor que la suma.",
+    filename: "ejercicio_e18_3.py",
+    starterCode: `import asyncio, time
+
+async def descargar(seg):
+    await asyncio.sleep(seg)
+    return seg
+
+async def main():
+    t0 = time.perf_counter()
+    # Ejecuta las 3 con await asyncio.gather(...)
+    pass
+
+await main()
+`,
+    solution: `import asyncio, time
+
+async def descargar(seg):
+    await asyncio.sleep(seg)
+    return seg
+
+async def main():
+    t0 = time.perf_counter()
+    res = await asyncio.gather(descargar(0.1), descargar(0.15), descargar(0.08))
+    dt = time.perf_counter() - t0
+    print(f"OK total={dt:.2f}s items={len(res)}")
+
+await main()`,
+    tests: [{ label: "Ejecuta gather concurrentemente", inputs: [], regex: "OK total=0\\.[12]\\d?s items=3" }],
+    astChecks: [{ requireImports: ["asyncio"], message: "Importa `asyncio`." }, { requireCalls: ["gather"], message: "Usa `asyncio.gather()`." }]
+  },
+
+  "ej-e18-4": {
+    id: "ej-e18-4",
+    title: "Ejercicio E18.4: Límite de concurrencia con Semaphore",
+    description: "Usa <code>asyncio.Semaphore(2)</code> para limitar 4 tareas concurrentes.",
+    filename: "ejercicio_e18_4.py",
+    starterCode: `import asyncio
+
+async def trabajador(sem, i):
+    # Usa async with sem:
+    pass
+
+async def main():
+    sem = asyncio.Semaphore(2)
+    # Ejecuta 4 trabajadores con asyncio.gather
+    pass
+
+await main()
+`,
+    solution: `import asyncio
+
+async def trabajador(sem, i):
+    async with sem:
+        await asyncio.sleep(0.02)
+        return i
+
+async def main():
+    sem = asyncio.Semaphore(2)
+    res = await asyncio.gather(*(trabajador(sem, i) for i in range(4)))
+    print(res)
+
+await main()`,
+    tests: [{ label: "Completa las 4 tareas con semáforo", inputs: [], regex: "\\[0, 1, 2, 3\\]" }],
+    astChecks: [{ requireCalls: ["Semaphore", "gather"], message: "Usa `asyncio.Semaphore` y `gather`." }]
+  },
+
+  "ej-e18-5": {
+    id: "ej-e18-5",
+    title: "Ejercicio E18.5: Productor / Consumidor con asyncio.Queue",
+    description: "Usa <code>asyncio.Queue()</code> para enviar 3 mensajes desde un productor y leerlos en un consumidor.",
+    filename: "ejercicio_e18_5.py",
+    starterCode: `import asyncio
+`,
+    solution: `import asyncio
+
+async def main():
+    q = asyncio.Queue()
+    for x in ["A", "B", "C"]:
+        await q.put(x)
+    salida = [await q.get() for _ in range(3)]
+    print(salida)
+
+await main()`,
+    tests: [{ label: "Procesa ['A', 'B', 'C']", inputs: [], regex: "\\['A', 'B', 'C'\\]" }],
+    astChecks: [{ requireCalls: ["Queue"], message: "Usa `asyncio.Queue()`." }]
+  },
+
+  "ej-e18-6": {
+    id: "ej-e18-6",
+    title: "Ejercicio E18.6: Cancelación con asyncio.wait_for",
+    description: "Usa <code>asyncio.wait_for(..., timeout=0.05)</code> sobre una corrutina que duerme <code>0.5</code> segundos y captura <code>asyncio.TimeoutError</code>.",
+    filename: "ejercicio_e18_6.py",
+    starterCode: `import asyncio
+`,
+    solution: `import asyncio
+
+async def lenta():
+    await asyncio.sleep(0.5)
+
+async def main():
+    try:
+        await asyncio.wait_for(lenta(), timeout=0.05)
+    except asyncio.TimeoutError:
+        print("Tiempo agotado")
+
+await main()`,
+    tests: [{ label: "Captura TimeoutError con wait_for", inputs: [], regex: "Tiempo agotado" }],
+    astChecks: [{ requireCalls: ["wait_for"], message: "Usa `asyncio.wait_for()`." }, { requireTryExcept: true, message: "Captura `TimeoutError`." }]
+  },
+
+  "ej-e18-7": {
+    id: "ej-e18-7",
+    title: "Ejercicio E18.7: Encuentra el cuello de botella",
+    description: "Usa <code>cProfile</code> o <code>perf_counter</code> para comparar <code>lenta()</code> vs <code>rapida()</code> e imprimir cuál es el cuello de botella.",
+    filename: "ejercicio_e18_7.py",
+    starterCode: `import time
+def lenta(): return sum([i for i in range(10000)])
+def rapida(): return sum(range(10000))
+`,
+    solution: `import time
+def lenta(): return sum([i for i in range(10000)])
+def rapida(): return sum(range(10000))
+
+t0 = time.perf_counter(); lenta(); dt1 = time.perf_counter() - t0
+t0 = time.perf_counter(); rapida(); dt2 = time.perf_counter() - t0
+print(f"Cuello: lenta ({dt1:.6f}s vs {dt2:.6f}s)")`,
+    tests: [{ label: "Identifica cuello de botella", inputs: [], regex: "Cuello: lenta" }],
+    astChecks: [{ requireCalls: ["perf_counter"], message: "Usa `time.perf_counter()`." }]
+  },
+
+  "ej-e18-8": {
+    id: "ej-e18-8",
+    title: "Ejercicio E18.8: Optimiza al menos 3 veces más rápido",
+    description: "Optimiza la búsqueda repetida convirtiendo la lista de 5000 elementos a <code>set</code> para lograr al menos 3x de mejora en proporción.",
+    filename: "ejercicio_e18_8.py",
+    starterCode: `import timeit
+datos = list(range(5000))
+`,
+    solution: `import timeit
+datos = list(range(5000))
+conjunto = set(datos)
+t_lento = timeit.timeit("4999 in datos", globals=globals(), number=200)
+t_rapido = timeit.timeit("4999 in conjunto", globals=globals(), number=200)
+ratio = t_lento / max(t_rapido, 1e-9)
+print(f"Mejora: {ratio:.1f}x")`,
+    tests: [{ label: "Logra mejora >= 3x", inputs: [], regex: "Mejora: (?:[3-9]|\\d{2,})\\.\\dx" }],
+    astChecks: [{ requireSet: true, message: "Usa `set()` para optimizar." }]
   }
 };

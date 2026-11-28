@@ -368,19 +368,32 @@
           const testResults = [];
 
           for (const t of ex.tests || []) {
-            const res = await runPythonCode(mainCode, t.inputs || [], { files });
+            const res = await runPythonCode(mainCode, t.inputs || [], {
+              files,
+              timeoutMs: t.timeoutMs
+            });
             const passed = res.ok && matchTestOutput(res.rawOutput, t);
-            const expectedText = Array.isArray(t.expectedNumericLines)
-              ? t.expectedNumericLines.join("\n")
-              : Array.isArray(t.expectedLines)
-                ? t.expectedLines.join("\n")
-                : t.expectedOutput ?? "(2 líneas distintas no vacías)";
+            const expectedText = t.hidden
+              ? "(Caso oculto)"
+              : Array.isArray(t.expectedNumericLines)
+                ? t.expectedNumericLines.join("\n")
+                : Array.isArray(t.expectedLines)
+                  ? t.expectedLines.join("\n")
+                  : t.expectedOutput ?? "(Salida esperada)";
             testResults.push({
-              label: t.label,
+              label: t.hidden ? `${t.label} [Oculto]` : t.label,
               passed,
-              inputs: t.inputs || [],
+              inputs: t.hidden ? [] : t.inputs || [],
               expected: expectedText,
-              actual: res.ok ? res.rawOutput.trim() || "(sin salida)" : res.output
+              actual: t.hidden
+                ? passed
+                  ? "OK"
+                  : res.ok
+                    ? "Salida incorrecta en caso oculto"
+                    : res.output
+                : res.ok
+                  ? res.rawOutput.trim() || "(sin salida)"
+                  : res.output
             });
           }
 

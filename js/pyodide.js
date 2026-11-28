@@ -169,6 +169,7 @@
 
   async function runPythonCode(code, inputs = null, options = {}) {
     const interactive = Boolean(options.interactive);
+    const timeoutMs = Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : EXEC_TIMEOUT_MS;
     const res = await callWorker(
       {
         action: "run",
@@ -177,12 +178,20 @@
         interactive,
         files: options.files || null
       },
-      EXEC_TIMEOUT_MS
+      timeoutMs
     );
     if (options.syncVfs && res && res.vfsSnapshot) {
       saveVfsSnapshot(res.vfsSnapshot);
     }
     return res;
+  }
+
+  async function runDebugTrace(code) {
+    return callWorker({ action: "debug_trace", code }, 10000);
+  }
+
+  async function runTypeCheck(code) {
+    return callWorker({ action: "typecheck", code }, 10000);
   }
 
   async function runAstCheck(code, astChecks) {
@@ -302,4 +311,6 @@
   PyBook.resetVfsFiles = resetVfsFiles;
   PyBook.renderVfsPanel = renderVfsPanel;
   PyBook.renderUnittestPanel = renderUnittestPanel;
+  PyBook.runDebugTrace = runDebugTrace;
+  PyBook.runTypeCheck = runTypeCheck;
 })();

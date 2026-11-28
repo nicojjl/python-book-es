@@ -2212,3 +2212,45 @@ body.sidebar-collapsed .sidebar {
   color: var(--accent);
   vertical-align: middle;
 }
+
+/* Bloques de Simulación, Solo lectura y Componentes M15-M18 */
+.sim-badge, .readonly-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.sim-badge { background: var(--viz-mod); color: #fff; }
+.readonly-badge { background: var(--fg-muted); color: #fff; }
+
+.sim-terminal {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #111827;
+  color: #f8fafc;
+  padding: 10px 12px;
+  font-family: monospace;
+  font-size: 0.86rem;
+}
+.sim-term-log { max-height: 180px; overflow-y: auto; white-space: pre-wrap; margin-bottom: 8px; }
+.sim-term-row { display: flex; gap: 6px; align-items: center; }
+.sim-term-prompt { color: #34d399; font-weight: 700; white-space: nowrap; }
+.sim-term-input {
+  flex: 1; background: transparent; border: none; border-bottom: 1px solid #475569;
+  color: #f8fafc; font-family: monospace; font-size: 0.86rem; outline: none; padding: 3px 4px;
+}
+
+.algo-bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--code-card-bg); }
+.algo-bar {
+  flex: 1; display: flex; align-items: flex-end; justify-content: center;
+  border-radius: 4px 4px 0 0; color: #fff; font-size: 0.78rem; font-weight: 700; padding-bottom: 4px;
+  background: var(--accent); transition: height 0.15s ease, background 0.15s ease;
+}
+.algo-bar.is-cmp { background: var(--viz-mod); }
+.algo-bar.is-swap { background: var(--viz-neg); }
+.algo-bar.is-done { background: var(--viz-pos); }
+
+.rx-highlight { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-family: monospace; white-space: pre-wrap; line-height: 1.6; }
+.rx-match { background: rgba(29, 78, 216, 0.22); border-bottom: 2px solid var(--accent); border-radius: 2px; padding: 0 2px; }

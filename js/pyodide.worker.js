@@ -369,6 +369,87 @@ self.onmessage = async (e) => {
       return;
     }
 
+    if (action === "debug_trace") {
+      const globals = py.toPy({ __dbg_code__: code });
+      const tracePy = `
+import json, sys
+__steps__ = []
+def __tracer__(frame, event, arg):
+    if frame.f_code.co_filename == "<debug>" and event in ("line", "call", "return"):
+        if len(__steps__) >= 150:
+            return None
+        locs = {k: repr(v) for k, v in frame.f_locals.items() if not k.startswith("__")}
+        __steps__.append({
+            "event": event,
+            "line": frame.f_lineno,
+            "func": frame.f_code.co_name,
+            "locals": locs
+        })
+    return __tracer__
+
+__ns__ = {"__name__": "__main__"}
+sys.settrace(__tracer__)
+try:
+    exec(compile(__dbg_code__, "<debug>", "exec"), __ns__)
+except Exception as e:
+    __steps__.append({"event": "error", "line": 0, "func": "<error>", "locals": {"Error": str(e)}})
+finally:
+    sys.settrace(None)
+__trace_json__ = json.dumps(__steps__)
+`;
+      try {
+        await py.runPythonAsync(tracePy, { globals });
+        const steps = JSON.parse(globals.get("__trace_json__"));
+        self.postMessage({ id, ok: true, steps });
+      } finally {
+        globals.destroy();
+      }
+      return;
+    }
+
+    if (action === "typecheck") {
+      const globals = py.toPy({ __tc_code__: code });
+      const tcPy = `
+import ast, json
+__issues__ = []
+try:
+    tree = ast.parse(__tc_code__)
+    fn_sigs = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef):
+            ann = {}
+            for a in node.args.args:
+                if isinstance(a.annotation, ast.Name):
+                    ann[a.arg] = a.annotation.id
+            ret = node.returns.id if isinstance(node.returns, ast.Name) else None
+            fn_sigs[node.name] = (ann, ret, [a.arg for a in node.args.args])
+            if ret and ret != "None":
+                has_ret = any(isinstance(n, ast.Return) and n.value is not None for n in ast.walk(node))
+                if not has_ret:
+                    __issues__.append(f"Línea {node.lineno}: '{node.name}' declara -> {ret} pero no tiene return.")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in fn_sigs:
+            ann, _, param_names = fn_sigs[node.func.id]
+            for idx, arg in enumerate(node.args):
+                if idx < len(param_names) and param_names[idx] in ann and isinstance(arg, ast.Constant):
+                    exp_t = ann[param_names[idx]]
+                    got_t = type(arg.value).__name__
+                    if exp_t in ("int", "str", "float", "bool") and exp_t != got_t:
+                        __issues__.append(f"Línea {node.lineno}: argumento '{param_names[idx]}' espera {exp_t}, recibió {got_t} ({arg.value!r}).")
+except SyntaxError as e:
+    __issues__.append(f"SyntaxError línea {e.lineno}: {e.msg}")
+__tc_json__ = json.dumps(__issues__)
+`;
+      try {
+        await py.runPythonAsync(tcPy, { globals });
+        const issues = JSON.parse(globals.get("__tc_json__"));
+        self.postMessage({ id, ok: true, issues });
+      } finally {
+        globals.destroy();
+      }
+      return;
+    }
+
     const logs = [];
     py.setStdout({ batched: (t) => logs.push(t) });
     py.setStderr({ batched: (t) => logs.push(t) });

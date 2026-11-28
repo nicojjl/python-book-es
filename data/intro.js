@@ -105,6 +105,26 @@ window.BOOK_INTRO = [
             <td>Errores, Recursos y Datos: excepciones personalizadas, <code>finally</code>, context managers, <code>logging</code>, <code>pathlib</code>, <code>csv</code>, <code>json</code> y <code>datetime</code>.</td>
             <td>✅ Disponible</td>
           </tr>
+          <tr>
+            <td><strong>Módulo 15 (Profesional)</strong></td>
+            <td>Herramientas del Desarrollador: <code>venv</code>, <code>pip</code>, depurador visual, <em>type hints</em>, <code>pytest</code> y simulador Git.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 16 (Profesional)</strong></td>
+            <td>Algoritmos y Estructuras de Datos: Big-O, pilas, colas, listas enlazadas, árboles, grafos, animaciones y banco de entrevistas.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 17 (Profesional)</strong></td>
+            <td>Regex y Texto: formato avanzado, Unicode, módulo <code>re</code>, probador de regex y analizador de texto.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 18 (Experto)</strong></td>
+            <td>Concurrencia y Rendimiento: GIL, simulación de hilos/procesos, <code>asyncio</code> real, <code>cProfile</code> y <code>tracemalloc</code>.</td>
+            <td>✅ Disponible</td>
+          </tr>
         </tbody>
       </table>
     `

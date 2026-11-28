@@ -126,6 +126,26 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-14",
     moduleTitle: ch.moduleTitle || "Módulo 14. Errores, Recursos y Datos"
+  })),
+  ...(window.MOD15_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-15",
+    moduleTitle: ch.moduleTitle || "Módulo 15. Herramientas del Desarrollador"
+  })),
+  ...(window.MOD16_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-16",
+    moduleTitle: ch.moduleTitle || "Módulo 16. Algoritmos y Estructuras"
+  })),
+  ...(window.MOD17_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-17",
+    moduleTitle: ch.moduleTitle || "Módulo 17. Regex y Procesamiento de Texto"
+  })),
+  ...(window.MOD18_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-18",
+    moduleTitle: ch.moduleTitle || "Módulo 18. Concurrencia y Rendimiento"
   }))
 ];
 
