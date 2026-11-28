@@ -80,6 +80,11 @@ window.BOOK_INTRO = [
             <td>Archivos y Excepciones: lectura/escritura en sistema virtual, rutas, <code>try/except/else</code>, <code>pass</code> y persistencia con JSON.</td>
             <td>✅ Disponible</td>
           </tr>
+          <tr>
+            <td><strong>Módulo 10</strong></td>
+            <td>Probar tu código: pruebas unitarias con <code>unittest</code>, <code>assert*</code>, <code>setUp()</code>, casos límite y fundamentos de TDD.</td>
+            <td>✅ Disponible</td>
+          </tr>
         </tbody>
       </table>
     `

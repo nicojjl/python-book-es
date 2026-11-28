@@ -248,6 +248,11 @@ def _analyze(source, checks_json):
             ok = (not chk["requirePass"]) or has_pass
         elif "requireExceptTypes" in chk:
             ok = all(t in except_types for t in chk["requireExceptTypes"])
+        elif "requireMinTestMethods" in chk:
+            test_methods = [f for f in func_defs if f.startswith("test_")]
+            ok = len(test_methods) >= chk["requireMinTestMethods"]
+        elif "requireSetup" in chk:
+            ok = (not chk["requireSetup"]) or ("setUp" in func_defs)
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

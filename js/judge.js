@@ -309,6 +309,12 @@
         }
       }
 
+      const utPanelEl = ex.useUnittest ? document.createElement("div") : null;
+      if (utPanelEl) {
+        utPanelEl.className = "unittest-panel hidden";
+        reportEl.parentNode.insertBefore(utPanelEl, reportEl);
+      }
+
       const getPayloadFiles = () => {
         const baseVfs = ex.useVfs && typeof PyBook.getVfsFiles === "function" ? PyBook.getVfsFiles() : {};
         if (!isMulti) {
@@ -332,7 +338,10 @@
         try {
           const inputs = usesInput ? parseUserInputs(inputsField.value) : [];
           const { mainCode, files } = getPayloadFiles();
-          await PyBook.runWithInlineInput(mainCode, outputEl, inputs, files, Boolean(ex.useVfs));
+          const res = await PyBook.runWithInlineInput(mainCode, outputEl, inputs, files, Boolean(ex.useVfs));
+          if (utPanelEl && typeof PyBook.renderUnittestPanel === "function") {
+            PyBook.renderUnittestPanel(utPanelEl, res?.rawOutput || res?.output || "");
+          }
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);

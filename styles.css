@@ -2125,3 +2125,72 @@ body.sidebar-collapsed .sidebar {
   overflow: auto;
   white-space: pre-wrap;
 }
+
+/* Panel amigable de resultados unittest (Módulo 10) */
+.unittest-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-card-bg);
+}
+
+.ut-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ut-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+
+.ut-badge.is-ok {
+  background: var(--viz-pos);
+  color: #fff;
+}
+
+.ut-badge.is-bad {
+  background: var(--viz-neg);
+  color: #fff;
+}
+
+.ut-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ut-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-family: monospace;
+  color: #fff;
+}
+
+.ut-dot.ut-pass {
+  background: var(--viz-pos);
+}
+
+.ut-dot.ut-fail,
+.ut-dot.ut-err {
+  background: var(--viz-neg);
+}
+
+.ut-hint {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--viz-neg);
+}

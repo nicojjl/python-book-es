@@ -25,6 +25,7 @@
     initMod7Widgets,
     initMod8Widgets,
     initMod9Widgets,
+    initMod10Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -385,6 +386,13 @@
         PyBook.renderVfsPanel(vfsPanel);
       }
 
+      const useUnittest = box.dataset.unittest === "true";
+      const utPanel = useUnittest ? document.createElement("div") : null;
+      if (utPanel) {
+        utPanel.className = "unittest-panel hidden";
+        box.appendChild(utPanel);
+      }
+
       editors.forEach((ed, i) => {
         ed.api = setupHighlightedEditor(ed.ta);
         const wrap = ed.ta.closest(".code-editor-wrap");
@@ -448,7 +456,10 @@
                 baseVfs ? { ...baseVfs } : {}
               )
             : baseVfs;
-          await runWithInlineInput(mainEd.ta.value, outputEl, [], files, useVfs);
+          const res = await runWithInlineInput(mainEd.ta.value, outputEl, [], files, useVfs);
+          if (utPanel && typeof PyBook.renderUnittestPanel === "function") {
+            PyBook.renderUnittestPanel(utPanel, res?.rawOutput || res?.output || "");
+          }
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
@@ -523,6 +534,7 @@
     initMod7Widgets();
     initMod8Widgets();
     initMod9Widgets();
+    initMod10Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

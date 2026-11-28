@@ -96,6 +96,16 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-9",
     moduleTitle: ch.moduleTitle || "Módulo 9. Archivos y Excepciones"
+  })),
+  ...(window.MOD10_PART1 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-10",
+    moduleTitle: ch.moduleTitle || "Módulo 10. Probar tu código"
+  })),
+  ...(window.MOD10_PART2 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-10",
+    moduleTitle: ch.moduleTitle || "Módulo 10. Probar tu código"
   }))
 ];
 

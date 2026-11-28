@@ -3908,5 +3908,187 @@ saludar_usuario()`,
       { requireImports: ["json"], message: "Importa `json`." },
       { requireDefs: ["obtener_nombre_guardado", "obtener_nombre_nuevo", "saludar_usuario"], message: "Define las 3 funciones refactorizadas." }
     ]
+  },
+
+  "ej-11-1": {
+    id: "ej-11-1",
+    title: "Ejercicio 11-1: Ciudad, país",
+    description:
+      "En <code>ciudades.py</code>, define <code>obtener_ciudad_pais(ciudad, pais)</code> que devuelva una cadena como <code>\"Santiago, Chile\"</code>. En <code>test_ciudades.py</code>, escribe una prueba unitaria <code>test_ciudad_pais</code> con <code>unittest</code> que verifique ese resultado.",
+    mainFile: "test_ciudades.py",
+    useUnittest: true,
+    starterFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais):
+    return f"{ciudad}, {pais}".title()
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        # Llama a obtener_ciudad_pais("santiago", "chile") y usa self.assertEqual
+        pass
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    solutionFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais):
+    return f"{ciudad}, {pais}".title()
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        res = obtener_ciudad_pais("santiago", "chile")
+        self.assertEqual(res, "Santiago, Chile")
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    tests: [
+      { label: "Ejecuta unittest y pasa al menos 1 prueba (OK)", inputs: [], regex: "(?=[\\s\\S]*Ran [1-9]\\d* test)(?=[\\s\\S]*\\bOK\\b)" }
+    ],
+    astChecks: [
+      { requireImports: ["unittest", "ciudades"], message: "Importa `unittest` y `ciudades` en `test_ciudades.py`." },
+      { requireMinTestMethods: 1, message: "Define al menos un método `test_*`." },
+      { requireCalls: ["assertEqual"], message: "Usa `self.assertEqual(...)`." }
+    ]
+  },
+
+  "ej-11-2": {
+    id: "ej-11-2",
+    title: "Ejercicio 11-2: Población (parámetro opcional)",
+    description:
+      "Haz que <code>obtener_ciudad_pais(ciudad, pais, poblacion=None)</code> acepte opcionalmente <code>poblacion</code> (ej. <code>\"Santiago, Chile - población 5000000\"</code>). En <code>test_ciudades.py</code>, escribe dos pruebas: <code>test_ciudad_pais</code> y <code>test_ciudad_pais_poblacion</code>, y verifica que ambas pasan.",
+    mainFile: "test_ciudades.py",
+    useUnittest: true,
+    starterFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais, poblacion=None):
+    # Si hay poblacion, devuelve "Ciudad, Pais - población X"
+    pass
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        self.assertEqual(obtener_ciudad_pais("santiago", "chile"), "Santiago, Chile")
+
+    def test_ciudad_pais_poblacion(self):
+        # Verifica el caso con poblacion=5000000
+        pass
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    solutionFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais, poblacion=None):
+    base = f"{ciudad}, {pais}".title()
+    if poblacion is not None:
+        return f"{base} - población {poblacion}"
+    return base
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        self.assertEqual(obtener_ciudad_pais("santiago", "chile"), "Santiago, Chile")
+
+    def test_ciudad_pais_poblacion(self):
+        res = obtener_ciudad_pais("santiago", "chile", poblacion=5000000)
+        self.assertEqual(res, "Santiago, Chile - población 5000000")
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    tests: [
+      { label: "Pasan las 2 pruebas unitarias (Ran 2 tests ... OK)", inputs: [], regex: "(?=[\\s\\S]*Ran [2-9]\\d* test)(?=[\\s\\S]*\\bOK\\b)" }
+    ],
+    astChecks: [
+      { requireImports: ["unittest", "ciudades"], message: "Importa `unittest` y `ciudades`." },
+      { requireMinTestMethods: 2, message: "Define al menos 2 métodos `test_*`." },
+      { requireCalls: ["assertEqual"], message: "Usa `self.assertEqual(...)`." }
+    ]
+  },
+
+  "ej-11-3": {
+    id: "ej-11-3",
+    title: "Ejercicio 11-3: Empleado",
+    description:
+      "En <code>empleado.py</code>, crea la clase <code>Empleado(nombre, apellido, salario_anual)</code> con el método <code>dar_aumento(aumento=5000)</code>. En <code>test_empleado.py</code>, usa <code>setUp()</code> para crear un empleado y escribe 2 métodos de prueba: aumento por defecto y aumento personalizado.",
+    mainFile: "test_empleado.py",
+    useUnittest: true,
+    starterFiles: {
+      "empleado.py": `class Empleado:
+    def __init__(self, nombre, apellido, salario_anual):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.salario_anual = salario_anual
+
+    def dar_aumento(self, aumento=5000):
+        # Suma el aumento a self.salario_anual
+        pass
+`,
+      "test_empleado.py": `import unittest
+from empleado import Empleado
+
+
+class TestEmpleado(unittest.TestCase):
+    def setUp(self):
+        self.emp = Empleado("Ana", "López", 40000)
+
+    def test_dar_aumento_por_defecto(self):
+        pass
+
+    def test_dar_aumento_personalizado(self):
+        pass
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    solutionFiles: {
+      "empleado.py": `class Empleado:
+    def __init__(self, nombre, apellido, salario_anual):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.salario_anual = salario_anual
+
+    def dar_aumento(self, aumento=5000):
+        self.salario_anual += aumento
+`,
+      "test_empleado.py": `import unittest
+from empleado import Empleado
+
+
+class TestEmpleado(unittest.TestCase):
+    def setUp(self):
+        self.emp = Empleado("Ana", "López", 40000)
+
+    def test_dar_aumento_por_defecto(self):
+        self.emp.dar_aumento()
+        self.assertEqual(self.emp.salario_anual, 45000)
+
+    def test_dar_aumento_personalizado(self):
+        self.emp.dar_aumento(10000)
+        self.assertEqual(self.emp.salario_anual, 50000)
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    tests: [
+      { label: "Pasan ambas pruebas usando setUp() (OK)", inputs: [], regex: "(?=[\\s\\S]*Ran [2-9]\\d* test)(?=[\\s\\S]*\\bOK\\b)" }
+    ],
+    astChecks: [
+      { requireImports: ["unittest", "empleado"], message: "Importa `unittest` y `empleado`." },
+      { requireSetup: true, message: "Define el método `setUp(self)`." },
+      { requireMinTestMethods: 2, message: "Define al menos 2 métodos `test_*`." }
+    ]
   }
 };

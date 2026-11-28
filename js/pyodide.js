@@ -250,6 +250,50 @@
     }
   }
 
+  function renderUnittestPanel(panelEl, rawOutput) {
+    if (!panelEl) return;
+    const { escapeHtml } = PyBook;
+    const text = String(rawOutput || "");
+    const lines = text.split(/\r?\n/);
+    const statusLine = lines.find((ln) => /^[.FE]+$/.test(ln.trim())) || "";
+    const ranMatch = text.match(/Ran\s+(\d+)\s+test/);
+    const ranCount = ranMatch ? Number(ranMatch[1]) : statusLine.length;
+    const isOk = /\bOK\b/.test(text) && !/\bFAILED\b/.test(text);
+
+    const pillsHtml = statusLine
+      ? statusLine
+          .trim()
+          .split("")
+          .map((ch) => {
+            if (ch === ".") return `<span class="ut-dot ut-pass" title="Prueba pasada">.</span>`;
+            if (ch === "F") return `<span class="ut-dot ut-fail" title="Fallo de aserción (Failure)">F</span>`;
+            return `<span class="ut-dot ut-err" title="Error de ejecución (Error)">E</span>`;
+          })
+          .join("")
+      : "";
+
+    let hintEs = "";
+    if (!isOk) {
+      if (/AssertionError:/.test(text)) {
+        hintEs = "Fallo (F): el valor devuelto por tu función/clase no coincide con el esperado en assert*.";
+      } else if (/TypeError:|NameError:|AttributeError:|ImportError:/.test(text)) {
+        hintEs = "Error (E): el código lanzó una excepción antes de poder comprobar el resultado.";
+      } else {
+        hintEs = "Revisa el detalle debajo para corregir el código y volver a ejecutar.";
+      }
+    }
+
+    panelEl.classList.remove("hidden");
+    panelEl.innerHTML = `
+      <div class="ut-header">
+        <span>🧪 Resultados de <code>unittest</code> (${ranCount} prueba${ranCount === 1 ? "" : "s"})</span>
+        <span class="ut-badge ${isOk ? "is-ok" : "is-bad"}">${isOk ? "OK ✓" : "CON FALLOS ✗"}</span>
+      </div>
+      ${pillsHtml ? `<div class="ut-dots">${pillsHtml}</div>` : ""}
+      ${hintEs ? `<div class="ut-hint">${escapeHtml(hintEs)}</div>` : ""}
+    `;
+  }
+
   PyBook.ensurePyodide = ensurePyodide;
   PyBook.runPythonCode = runPythonCode;
   PyBook.runAstCheck = runAstCheck;
@@ -257,4 +301,5 @@
   PyBook.getVfsFiles = getVfsFiles;
   PyBook.resetVfsFiles = resetVfsFiles;
   PyBook.renderVfsPanel = renderVfsPanel;
+  PyBook.renderUnittestPanel = renderUnittestPanel;
 })();
