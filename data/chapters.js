@@ -46,6 +46,16 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-4",
     moduleTitle: ch.moduleTitle || "Módulo 4. Sentencias if"
+  })),
+  ...(window.MOD5_PART1 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-5",
+    moduleTitle: ch.moduleTitle || "Módulo 5. Diccionarios y Anidamiento"
+  })),
+  ...(window.MOD5_PART2 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-5",
+    moduleTitle: ch.moduleTitle || "Módulo 5. Diccionarios y Anidamiento"
   }))
 ];
 

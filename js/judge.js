@@ -111,6 +111,7 @@ def _analyze(source, checks_json):
     cmp_ops = set()
     has_fstring = False
     has_list = False
+    has_dict = False
     has_tuple = False
     has_listcomp = False
     has_slice = False
@@ -142,6 +143,8 @@ def _analyze(source, checks_json):
                 cmp_ops.add(type(op).__name__)
         elif isinstance(node, ast.List):
             has_list = True
+        elif isinstance(node, ast.Dict):
+            has_dict = True
         elif isinstance(node, ast.Tuple):
             has_tuple = True
         elif isinstance(node, ast.ListComp):
@@ -195,6 +198,8 @@ def _analyze(source, checks_json):
             ok = all(m in imports for m in chk["requireImports"])
         elif "requireLists" in chk:
             ok = (not chk["requireLists"]) or has_list
+        elif "requireDicts" in chk:
+            ok = (not chk["requireDicts"]) or has_dict
         elif "requireSubscriptAssign" in chk:
             ok = (not chk["requireSubscriptAssign"]) or has_subscript_assign
         elif "requireStatements" in chk:

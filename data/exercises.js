@@ -1588,5 +1588,401 @@ else:
       { requireIf: true, message: "Debes incluir al menos una sentencia `if`." },
       { requireCalls: ["print"], message: "Usa `print()` para mostrar el resultado." }
     ]
+  },
+
+  "ej-6-1": {
+    id: "ej-6-1",
+    title: "Ejercicio 6-1: Persona",
+    description:
+      "Crea un diccionario para guardar información de una persona (<code>nombre</code>, <code>apellido</code>, <code>edad</code> y <code>ciudad</code>) e imprime cada dato por separado.",
+    filename: "ejercicio_6_1.py",
+    starterCode: `# Crea el diccionario persona e imprime sus 4 valores
+`,
+    solution: `persona = {
+    "nombre": "Ada",
+    "apellido": "Lovelace",
+    "edad": 36,
+    "ciudad": "Londres",
+}
+print(persona["nombre"])
+print(persona["apellido"])
+print(persona["edad"])
+print(persona["ciudad"])`,
+    tests: [
+      {
+        label: "Imprime al menos 4 líneas con los datos de la persona",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Debes crear un diccionario con `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar cada dato." }
+    ]
+  },
+
+  "ej-6-2": {
+    id: "ej-6-2",
+    title: "Ejercicio 6-2: Números favoritos",
+    description:
+      "Crea un diccionario con 5 nombres de personas como claves y su número favorito como valor. Imprime el nombre y número de cada una.",
+    filename: "ejercicio_6_2.py",
+    starterCode: `# Crea un diccionario con 5 personas y su número favorito e imprímelos
+`,
+    solution: `numeros_favoritos = {
+    "ana": 7,
+    "luis": 12,
+    "sofia": 3,
+    "carlos": 42,
+    "elena": 9,
+}
+for nombre, numero in numeros_favoritos.items():
+    print(f"El número favorito de {nombre.title()} es {numero}.")`,
+    tests: [
+      {
+        label: "Imprime 5 líneas con nombres y números",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Debes definir un diccionario `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar los resultados." }
+    ]
+  },
+
+  "ej-6-3": {
+    id: "ej-6-3",
+    title: "Ejercicio 6-3: Glosario",
+    description:
+      "Guarda 5 términos de programación y sus definiciones en un diccionario llamado <code>glosario</code> e imprime cada término con su significado bien formateado.",
+    filename: "ejercicio_6_3.py",
+    starterCode: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    # Agrega 4 términos más e imprime cada par
+}
+`,
+    solution: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    "lista": "Colección ordenada y mutable de elementos.",
+    "tupla": "Colección ordenada e inmutable de elementos.",
+    "diccionario": "Colección de pares clave-valor.",
+    "bucle": "Estructura que repite un bloque de código.",
+}
+for palabra, definicion in glosario.items():
+    print(f"{palabra.title()}:\\n  {definicion}")`,
+    tests: [
+      {
+        label: "Imprime las definiciones de los 5 términos (mínimo 5 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-6-4": {
+    id: "ej-6-4",
+    title: "Ejercicio 6-4: Glosario 2",
+    description:
+      "Reescribe el glosario usando un bucle <code>for</code> sobre <code>glosario.items()</code> para recorrer automáticamente todas las claves y definiciones.",
+    filename: "ejercicio_6_4.py",
+    starterCode: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    "lista": "Colección ordenada y mutable.",
+    "tupla": "Colección ordenada e inmutable.",
+    "diccionario": "Estructura de pares clave-valor.",
+    "set": "Colección de elementos únicos.",
+}
+# Recorre glosario.items() con un bucle for
+`,
+    solution: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    "lista": "Colección ordenada y mutable.",
+    "tupla": "Colección ordenada e inmutable.",
+    "diccionario": "Estructura de pares clave-valor.",
+    "set": "Colección de elementos únicos.",
+}
+for termino, significado in glosario.items():
+    print(f"{termino}: {significado}")`,
+    tests: [
+      {
+        label: "Imprime los 5 términos con bucle for",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireCalls: ["items", "print"], message: "Usa `.items()` y `print()`." }
+    ]
+  },
+
+  "ej-6-5": {
+    id: "ej-6-5",
+    title: "Ejercicio 6-5: Ríos",
+    description:
+      "Crea un diccionario con 3 ríos y su país. Recórrelo con <code>items()</code> para imprimir una oración por río, luego recorre <code>keys()</code> y finalmente <code>values()</code>.",
+    filename: "ejercicio_6_5.py",
+    starterCode: `rios = {
+    "nilo": "egipto",
+    "amazonas": "brasil",
+    "danubio": "alemania",
+}
+# 1) Imprime oración con items()  2) Ríos con keys()  3) Países con values()
+`,
+    solution: `rios = {
+    "nilo": "egipto",
+    "amazonas": "brasil",
+    "danubio": "alemania",
+}
+for rio, pais in rios.items():
+    print(f"El {rio.title()} corre por {pais.title()}.")
+for rio in rios.keys():
+    print("Río:", rio.title())
+for pais in rios.values():
+    print("País:", pais.title())`,
+    tests: [
+      {
+        label: "Imprime las 3 secciones (9 líneas en total)",
+        inputs: [],
+        regex: "^(?:.+\\n){8,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." },
+      { requireCalls: ["items", "keys", "values", "print"], message: "Usa `.items()`, `.keys()`, `.values()` y `print()`." }
+    ]
+  },
+
+  "ej-6-6": {
+    id: "ej-6-6",
+    title: "Ejercicio 6-6: Encuesta",
+    description:
+      "Tienes un diccionario <code>lenguajes_favoritos</code> y una lista <code>personas</code>. Recorre la lista con <code>for</code>: si la persona ya está en el diccionario agradécele; si falta, invítala a responder.",
+    filename: "ejercicio_6_6.py",
+    starterCode: `lenguajes_favoritos = {
+    "jen": "python",
+    "sarah": "c",
+    "edward": "rust",
+}
+personas = ["jen", "ana", "sarah", "luis"]
+# Recorre personas e imprime un mensaje distinto según ya respondió o no
+`,
+    solution: `lenguajes_favoritos = {
+    "jen": "python",
+    "sarah": "c",
+    "edward": "rust",
+}
+personas = ["jen", "ana", "sarah", "luis"]
+
+for persona in personas:
+    if persona in lenguajes_favoritos:
+        print(f"¡Gracias por responder la encuesta, {persona.title()}!")
+    else:
+        print(f"{persona.title()}, te invitamos a responder la encuesta.")`,
+    tests: [
+      {
+        label: "Imprime un mensaje para cada una de las 4 personas",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa el diccionario `lenguajes_favoritos`." },
+      { requireLists: true, message: "Usa la lista `personas`." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." },
+      { requireIf: true, message: "Usa `if-else` para decidir el mensaje." }
+    ]
+  },
+
+  "ej-6-7": {
+    id: "ej-6-7",
+    title: "Ejercicio 6-7: Personas (Lista de diccionarios)",
+    description:
+      "Crea 3 diccionarios de personas, guárdalos en una lista llamada <code>personas</code>, recórrela con <code>for</code> e imprime toda la información de cada una.",
+    filename: "ejercicio_6_7.py",
+    starterCode: `# Crea 3 diccionarios, guárdalos en la lista personas e imprímelos con for
+`,
+    solution: `personas = [
+    {"nombre": "Ada", "apellido": "Lovelace", "ciudad": "Londres"},
+    {"nombre": "Alan", "apellido": "Turing", "ciudad": "Manchester"},
+    {"nombre": "Grace", "apellido": "Hopper", "ciudad": "Nueva York"},
+]
+for p in personas:
+    print(f"{p['nombre']} {p['apellido']} vive en {p['ciudad']}.")`,
+    tests: [
+      {
+        label: "Imprime la información de las 3 personas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Usa una lista `[]`." },
+      { requireDicts: true, message: "Usa diccionarios `{}` dentro de la lista." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+    ]
+  },
+
+  "ej-6-8": {
+    id: "ej-6-8",
+    title: "Ejercicio 6-8: Mascotas",
+    description:
+      "Crea varios diccionarios de mascotas (con <code>tipo</code> y <code>dueno</code>), guárdalos en una lista <code>mascotas</code> y recórrela para imprimir sus datos.",
+    filename: "ejercicio_6_8.py",
+    starterCode: `# Crea una lista de diccionarios de mascotas con tipo y dueño
+`,
+    solution: `mascotas = [
+    {"tipo": "perro", "dueno": "Carlos"},
+    {"tipo": "gato", "dueno": "Lucía"},
+    {"tipo": "loro", "dueno": "Mateo"},
+]
+for m in mascotas:
+    print(f"Mascota: {m['tipo']} | Dueño: {m['dueno']}")`,
+    tests: [
+      {
+        label: "Imprime los datos de al menos 3 mascotas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Usa una lista `[]`." },
+      { requireDicts: true, message: "Usa diccionarios `{}`." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+    ]
+  },
+
+  "ej-6-9": {
+    id: "ej-6-9",
+    title: "Ejercicio 6-9: Lugares favoritos",
+    description:
+      "Crea un diccionario <code>lugares_favoritos</code> donde cada clave sea una persona y su valor sea una <strong>lista</strong> de lugares. Recórrelo con bucles anidados e imprime todo.",
+    filename: "ejercicio_6_9.py",
+    starterCode: `lugares_favoritos = {
+    "ana": ["kioto", "roma"],
+    "luis": ["patagonia", "islandia"],
+}
+# Usa bucles for anidados para imprimir cada persona y sus lugares
+`,
+    solution: `lugares_favoritos = {
+    "ana": ["kioto", "roma"],
+    "luis": ["patagonia", "islandia"],
+    "sofia": ["parís", "praga"],
+}
+for persona, lugares in lugares_favoritos.items():
+    print(f"Lugares favoritos de {persona.title()}:")
+    for lugar in lugares:
+        print(f"  - {lugar.title()}")`,
+    tests: [
+      {
+        label: "Imprime personas y lugares con bucles anidados (mínimo 6 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLists: true, message: "Usa listas `[]` como valores." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." }
+    ]
+  },
+
+  "ej-6-10": {
+    id: "ej-6-10",
+    title: "Ejercicio 6-10: Números favoritos 2",
+    description:
+      "Amplía el ejercicio 6-2 para que cada persona tenga una <strong>lista</strong> de varios números favoritos dentro del diccionario, e imprímelos todos.",
+    filename: "ejercicio_6_10.py",
+    starterCode: `numeros_favoritos = {
+    "ana": [7, 14],
+    "luis": [3, 9, 27],
+}
+# Recorre el diccionario y sus listas para imprimir los números de cada persona
+`,
+    solution: `numeros_favoritos = {
+    "ana": [7, 14],
+    "luis": [3, 9, 27],
+    "sofia": [5, 10],
+}
+for nombre, nums in numeros_favoritos.items():
+    print(f"{nombre.title()}: {nums}")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 personas con sus listas de números",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLists: true, message: "Cada persona debe tener una lista `[]` de números." },
+      { requireLoops: ["for"], message: "Usa `for`." }
+    ]
+  },
+
+  "ej-6-11": {
+    id: "ej-6-11",
+    title: "Ejercicio 6-11: Ciudades (Diccionario de diccionarios)",
+    description:
+      "Crea un diccionario <code>ciudades</code> con 3 ciudades como claves; cada valor debe ser otro diccionario con <code>pais</code>, <code>poblacion</code> y <code>dato</code>. Imprime toda la información.",
+    filename: "ejercicio_6_11.py",
+    starterCode: `ciudades = {
+    "santiago": {"pais": "Chile", "poblacion": "6.3 millones", "dato": "Está junto a la cordillera de los Andes."},
+    # Agrega 2 ciudades más y recórrelas con items()
+}
+`,
+    solution: `ciudades = {
+    "santiago": {"pais": "Chile", "poblacion": "6.3 millones", "dato": "Está junto a la cordillera de los Andes."},
+    "tokio": {"pais": "Japón", "poblacion": "14 millones", "dato": "Tiene la estación de tren más transitada del mundo."},
+    "madrid": {"pais": "España", "poblacion": "3.3 millones", "dato": "Alberga el Museo del Prado."},
+}
+for ciudad, info in ciudades.items():
+    print(f"{ciudad.title()} ({info['pais']}): {info['poblacion']} - {info['dato']}")`,
+    tests: [
+      {
+        label: "Imprime los datos de las 3 ciudades",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa diccionarios anidados `{}`." },
+      { requireLoops: ["for"], message: "Recorre `ciudades.items()` con `for`." },
+      { requireCalls: ["items", "print"], message: "Usa `.items()` y `print()`." }
+    ]
+  },
+
+  "ej-6-12": {
+    id: "ej-6-12",
+    title: "Ejercicio 6-12: Extensiones (Proyecto libre con diccionarios)",
+    description:
+      "Amplía cualquiera de los ejercicios de diccionarios añadiendo nuevas claves, otra estructura anidada o un formato de salida más rico.",
+    filename: "ejercicio_6_12.py",
+    starterCode: `# Escribe tu propia extensión usando al menos un diccionario e imprime el resultado
+`,
+    solution: `catalogo = {
+    "python": {"nivel": "principiante", "anio": 1991},
+    "rust": {"nivel": "avanzado", "anio": 2015},
+}
+for nombre, meta in catalogo.items():
+    print(f"{nombre.title()} -> Nivel: {meta['nivel']}, Año: {meta['anio']}")`,
+    tests: [
+      {
+        label: "Se ejecuta sin errores e imprime al menos una línea",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Debes usar al menos un diccionario `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar la salida." }
+    ]
   }
 };

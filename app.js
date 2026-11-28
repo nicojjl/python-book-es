@@ -19,6 +19,7 @@
     initMod2SortStepper,
     initMod3Widgets,
     initMod4Widgets,
+    initMod5Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -458,6 +459,7 @@
     initMod2SortStepper();
     initMod3Widgets();
     initMod4Widgets();
+    initMod5Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

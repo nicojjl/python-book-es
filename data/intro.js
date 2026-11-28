@@ -57,8 +57,8 @@ window.BOOK_INTRO = [
           </tr>
           <tr>
             <td><strong>Módulo 5</strong></td>
-            <td>Entrada de usuario, bucles <code>while</code> y funciones.</td>
-            <td>🗓️ Planificado</td>
+            <td>Diccionarios: pares clave-valor, <code>get()</code>, recorridos, conjuntos y anidamiento.</td>
+            <td>✅ Disponible</td>
           </tr>
           <tr>
             <td><strong>Módulo 6</strong></td>
