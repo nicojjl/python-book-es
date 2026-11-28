@@ -6,6 +6,7 @@
   const STORAGE_THEME = "pybook_theme";
   const STORAGE_PROGRESS = "pybook_progress";
   const STORAGE_SOLVED = "pybook_solved_exercises";
+  const STORAGE_DRAFTS = "pybook_exercise_drafts";
   const expandedNodes = new Set();
   let pendingSectionId = null;
 
@@ -30,7 +31,8 @@
     progressSummary: document.getElementById("progress-summary"),
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
-    runtimeStatus: document.getElementById("runtime-status")
+    runtimeStatus: document.getElementById("runtime-status"),
+    exercisesCounter: document.getElementById("exercises-counter")
   };
 
   let currentChapterId = chapters[0]?.id || "portada";
@@ -141,6 +143,15 @@
         chIcon.innerHTML = buildStatusIcon(ratio);
       }
     });
+
+    if (els.exercisesCounter) {
+      const totalEx = Object.keys(window.BOOK_EXERCISES || {}).length;
+      const solvedSet = getSolvedSet();
+      const solvedCount = Object.keys(window.BOOK_EXERCISES || {}).filter((id) =>
+        solvedSet.has(id)
+      ).length;
+      els.exercisesCounter.textContent = `Ejercicios: ${solvedCount}/${totalEx}`;
+    }
   }
 
   /* ========================================================================
@@ -275,6 +286,7 @@
       try {
         localStorage.removeItem(STORAGE_PROGRESS);
         localStorage.removeItem(STORAGE_SOLVED);
+        localStorage.removeItem(STORAGE_DRAFTS);
       } catch {
         // Ignorar si el almacenamiento está restringido
       }
@@ -550,6 +562,36 @@
     } catch {
       // Ignorar si el almacenamiento está restringido
     }
+    updateProgressUI();
+  }
+
+  function getDraftsMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DRAFTS);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveExerciseDraft(exId, code) {
+    try {
+      const drafts = getDraftsMap();
+      drafts[exId] = code;
+      localStorage.setItem(STORAGE_DRAFTS, JSON.stringify(drafts));
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
+  }
+
+  function clearExerciseDraft(exId) {
+    try {
+      const drafts = getDraftsMap();
+      delete drafts[exId];
+      localStorage.setItem(STORAGE_DRAFTS, JSON.stringify(drafts));
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
   }
 
   function parseUserInputs(raw) {
@@ -774,13 +816,24 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
       const checkBtn = container.querySelector(".check-btn");
       const loadSolutionBtn = container.querySelector(".load-solution-btn");
 
-      textarea.value = ex.starterCode || "";
+      const drafts = getDraftsMap();
+      textarea.value =
+        Object.prototype.hasOwnProperty.call(drafts, ex.id)
+          ? drafts[ex.id]
+          : ex.starterCode || "";
       const editorApi = setupHighlightedEditor(textarea);
+
+      let draftTimer = null;
+      textarea.addEventListener("input", () => {
+        if (draftTimer) clearTimeout(draftTimer);
+        draftTimer = setTimeout(() => saveExerciseDraft(ex.id, textarea.value), 300);
+      });
 
       if (loadSolutionBtn) {
         loadSolutionBtn.addEventListener("click", () => {
           textarea.value = ex.solution;
           editorApi.sync();
+          saveExerciseDraft(ex.id, textarea.value);
           outputEl.classList.add("hidden");
           reportEl.classList.add("hidden");
         });
@@ -797,6 +850,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
       });
 
       resetBtn.addEventListener("click", () => {
+        clearExerciseDraft(ex.id);
         textarea.value = ex.starterCode || "";
         editorApi.sync();
         outputEl.classList.add("hidden");
@@ -1476,6 +1530,21 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     let cycles = 0;
     let timerId = null;
     let toastTimer = null;
+    let audioCtx = null;
+
+    const unlockAudio = () => {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    };
 
     const fmtTime = (sec) => {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -1483,12 +1552,14 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
       return `${m}:${s}`;
     };
 
-    const playChime = () => {
+    const playChime = async () => {
       if (!cfg.soundEnabled) return;
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        if (ctx.state === "suspended") {
+          await ctx.resume();
+        }
         const now = ctx.currentTime;
         [523.25, 659.25].forEach((freq, i) => {
           const osc = ctx.createOscillator();
@@ -1592,6 +1663,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     document.addEventListener("click", () => menuEl.classList.add("hidden"));
 
     startBtn.addEventListener("click", () => {
+      unlockAudio();
       if (running) {
         stopInterval();
         renderUI();

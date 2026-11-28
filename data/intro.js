@@ -1,0 +1,72 @@
+/**
+ * Portada del libro: Bienvenida, cómo usarlo y hoja de ruta.
+ */
+window.BOOK_INTRO = [
+  {
+    id: "portada",
+    title: "Bienvenida y Hoja de Ruta",
+    isSub: false,
+    moduleId: "intro",
+    moduleTitle: "Introducción",
+    html: `
+      <h1>El Lenguaje de Programación Python</h1>
+      <p>
+        Bienvenido a este libro interactivo en español para aprender <strong>Python 3</strong> desde cero
+        con explicaciones claras, tipografía técnica estilo LaTeX y práctica inmediata sin instalar nada
+        en tu computadora.
+      </p>
+
+      <h2>Cómo aprovechar este libro</h2>
+      <ul>
+        <li><strong>Bloques editables con Python 3 real:</strong> cada ejemplo de código corre directamente en tu navegador gracias a Pyodide. Modifica valores, prueba variantes y pulsa <code>▶ Ejecutar</code>.</li>
+        <li><strong>Juez automático anti-trampa:</strong> todos los ejercicios verifican tanto los casos de prueba (<code>stdout</code> / <code>input()</code>) como la estructura real de tu código mediante análisis AST.</li>
+        <li><strong>Respuestas estándar ocultas:</strong> si te quedas atascado, despliega <em>Ver respuesta estándar</em> dentro del recuadro del ejercicio para comparar o cargarla en el editor.</li>
+        <li><strong>Temporizador Pomodoro:</strong> usa el reloj del topbar para estudiar en bloques de enfoque y descanso sin perder el ritmo.</li>
+        <li><strong>Atajos de teclado:</strong> usa <code>←</code> y <code>→</code> para cambiar de sección, <code>S</code> o <code>/</code> para abrir el buscador y <code>Esc</code> para cerrar menús desplegables.</li>
+      </ul>
+
+      <h2>Hoja de ruta del libro</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Módulo</th>
+            <th>Contenido</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Módulo 1</strong></td>
+            <td>Fundamentos de Python: ejecución, variables, strings, números, comentarios y El Zen de Python.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 2</strong></td>
+            <td>Listas: índices positivos/negativos, modificación, ordenamiento, <code>IndexError</code> y hoja de trucos.</td>
+            <td>✅ Disponible</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 3</strong></td>
+            <td>Trabajar con listas: bucles <code>for</code>, <code>range()</code>, slicing y tuplas.</td>
+            <td>🗓️ Planificado</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 4</strong></td>
+            <td>Condicionales <code>if</code>, operadores lógicos y diccionarios.</td>
+            <td>🗓️ Planificado</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 5</strong></td>
+            <td>Entrada de usuario, bucles <code>while</code> y funciones.</td>
+            <td>🗓️ Planificado</td>
+          </tr>
+          <tr>
+            <td><strong>Módulo 6</strong></td>
+            <td>Clases (POO), archivos, excepciones y pruebas automatizadas.</td>
+            <td>🗓️ Planificado</td>
+          </tr>
+        </tbody>
+      </table>
+    `
+  }
+];

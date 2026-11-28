@@ -2,6 +2,11 @@
  * Índice maestro de capítulos y módulos del libro.
  */
 window.BOOK_CHAPTERS = [
+  ...(window.BOOK_INTRO || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "intro",
+    moduleTitle: ch.moduleTitle || "Introducción"
+  })),
   ...(window.MOD1_PART1 || []).map((ch) => ({
     ...ch,
     moduleId: ch.moduleId || "mod-1",

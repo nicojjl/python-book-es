@@ -49,6 +49,24 @@ print("Orden inverso:", autos)</textarea>
         <div class="demo-code-line" id="m2-sort-output">Elige una operación para comparar el efecto.</div>
       </div>
 
+      <div class="callout warning">
+        <div class="callout-title">Trampa clásica: <code>autos = autos.sort()</code></div>
+        <p>
+          Como <code>sort()</code> ordena la lista en su sitio, devuelve <code>None</code>. Si escribes
+          <code>autos = autos.sort()</code>, ¡perderás tu lista y <code>autos</code> pasará a valer
+          <code>None</code>! Cuando quieras asignar el resultado a una variable, usa <code>sorted(autos)</code>:
+        </p>
+        <div class="code-playground" data-filename="trampa_sort.py">
+          <textarea class="code-editor" spellcheck="false">autos = ["bmw", "audi", "toyota"]
+copia_ordenada = sorted(autos)
+print("sorted() devuelve:", copia_ordenada)
+
+resultado = autos.sort()
+print("sort() devuelve:", resultado)
+print("autos ordenada en sitio:", autos)</textarea>
+        </div>
+      </div>
+
       <h2>3.3 Imprimir una lista en orden inverso con <code>reverse()</code></h2>
       <p>
         El método <code>lista.reverse()</code> invierte el orden actual de los elementos. Importante:
@@ -113,6 +131,37 @@ IndexError: list index out of range</code></pre>
         antes de la línea del error usando <code>print(lista, len(lista))</code>: si <code>len(lista)</code>
         es <code>3</code>, los únicos índices positivos válidos son <code>0</code>, <code>1</code> y <code>2</code>.
       </p>
+
+      <h2>Provocar el error y evitarlo de forma segura</h2>
+      <p>
+        Ejecuta primero este bloque para observar el traceback real de un <code>IndexError</code> en Pyodide:
+      </p>
+
+      <div class="code-playground" data-filename="provocar_index_error.py">
+        <textarea class="code-editor" spellcheck="false">motos = ["honda", "yamaha", "suzuki"]
+print("Longitud:", len(motos))
+print(motos[3])  # Índice 3 no existe (máximo válido: 2)</textarea>
+      </div>
+
+      <p>
+        Para evitarlo en código real, comprueba que la lista no esté vacía (<code>if lista:</code>) y verifica
+        el rango usando <code>len(lista)</code>:
+      </p>
+
+      <div class="code-playground" data-filename="evitar_index_error.py">
+        <textarea class="code-editor" spellcheck="false">motos = []
+if motos:
+    print("Última moto:", motos[-1])
+else:
+    print("La lista está vacía, no hay último elemento.")
+
+colores = ["rojo", "verde", "azul"]
+indice = 3
+if indice < len(colores):
+    print(colores[indice])
+else:
+    print(f"Índice {indice} fuera de rango (len={len(colores)})")</textarea>
+      </div>
 
       <div class="interactive-widget" id="m2-index-game">
         <div class="widget-title">Juego: ¿Funciona o da <code>IndexError</code>?</div>

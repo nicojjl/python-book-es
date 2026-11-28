@@ -192,6 +192,25 @@ print("Tras remove('honda'):", motos)</textarea>
         <div class="demo-code-line" id="m2-mutator-code"></div>
       </div>
 
+      <h2>2.4 Copiar una lista vs. aliasing (<code>copy()</code>)</h2>
+      <p>
+        Si haces <code>b = a</code>, <strong>no</strong> estás creando una lista nueva: ambas variables
+        apuntan al mismo objeto en memoria (<em>aliasing</em>), por lo que modificar <code>b</code> también
+        cambia <code>a</code>. Para obtener una copia independiente usa <code>a.copy()</code>:
+      </p>
+
+      <div class="code-playground" data-filename="aliasing_vs_copia.py">
+        <textarea class="code-editor" spellcheck="false">a = [1, 2, 3]
+b = a          # Alias: apuntan a la misma lista
+b.append(4)
+print("a tras modificar alias b:", a)
+
+c = a.copy()   # Copia real e independiente
+c.append(99)
+print("a intacta:", a)
+print("c independiente:", c)</textarea>
+      </div>
+
       <div class="exercise-judge" data-exercise-id="ej-3-4"></div>
       <div class="exercise-judge" data-exercise-id="ej-3-5"></div>
       <div class="exercise-judge" data-exercise-id="ej-3-6"></div>
