@@ -144,8 +144,10 @@
     const inputEl = document.getElementById("m1-str-input");
     const startRange = document.getElementById("m1-slice-start");
     const endRange = document.getElementById("m1-slice-end");
+    const stepSelect = document.getElementById("m1-slice-step");
     const startVal = document.getElementById("m1-slice-start-val");
     const endVal = document.getElementById("m1-slice-end-val");
+    const stepVal = document.getElementById("m1-slice-step-val");
     const charsEl = document.getElementById("m1-str-chars");
     const codeEl = document.getElementById("m1-str-code");
 
@@ -156,15 +158,31 @@
       endRange.max = String(len);
       let s = Math.min(Number(startRange.value), len);
       let e = Math.min(Number(endRange.value), len);
+      const step = stepSelect ? Number(stepSelect.value) : 1;
       startRange.value = String(s);
       endRange.value = String(e);
       startVal.textContent = String(s);
       endVal.textContent = String(e);
+      if (stepVal) stepVal.textContent = String(step);
+
+      const pickedIndices = new Set();
+      let slicedText = "";
+      if (step === -1) {
+        for (let i = len - 1; i >= 0; i--) {
+          pickedIndices.add(i);
+          slicedText += txt[i];
+        }
+      } else {
+        for (let i = s; i < e; i += step) {
+          pickedIndices.add(i);
+          slicedText += txt[i];
+        }
+      }
 
       charsEl.innerHTML = len
         ? [...txt]
             .map((ch, i) => {
-              const sliced = i >= s && i < e;
+              const sliced = pickedIndices.has(i);
               const glyph = ch === " " ? "␣" : escapeHtml(ch);
               return `
               <div class="char-cell ${sliced ? "is-sliced" : ""}">
@@ -176,9 +194,9 @@
             .join("")
         : `<div class="demo-code-line">"" (cadena vacía)</div>`;
 
-      const slicedText = txt.slice(s, e);
+      const sliceExpr = step === 1 ? `[${s}:${e}]` : step === -1 ? `[::-1]` : `[${s}:${e}:${step}]`;
       codeEl.innerHTML = highlightPython(
-        `texto = ${JSON.stringify(txt)}\nresultado = texto[${s}:${e}]  # -> ${JSON.stringify(slicedText)}`
+        `texto = ${JSON.stringify(txt)}\nresultado = texto${sliceExpr}  # -> ${JSON.stringify(slicedText)}`
       );
     };
 
@@ -195,6 +213,7 @@
         inputEl.value = "  ada lovelace  ";
         startRange.value = "2";
         endRange.value = "5";
+        if (stepSelect) stepSelect.value = "1";
       }
       render();
     });
@@ -202,6 +221,7 @@
     inputEl.addEventListener("input", render);
     startRange.addEventListener("input", render);
     endRange.addEventListener("input", render);
+    if (stepSelect) stepSelect.addEventListener("change", render);
     render();
   }
 
@@ -244,6 +264,53 @@
     aRange.addEventListener("input", render);
     bRange.addEventListener("input", render);
     render();
+  }
+
+  function initMod1IeeeLab() {
+    const box = document.getElementById("m1-ieee-lab");
+    if (!box) return;
+    const { escapeHtml } = PyBook;
+    box.innerHTML = `
+      <div class="widget-title">Comparador IEEE 754: <code>0.1 + 0.2</code> vs. <code>math.isclose()</code></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;">
+        <div style="padding:10px;border:1px solid var(--viz-del);border-radius:6px;background:var(--code-card-bg);">
+          <div style="font-weight:700;color:var(--viz-del);"><code>0.1 + 0.2 == 0.3</code> → <code>False</code></div>
+          <div style="font-size:0.86em;margin-top:4px;">Valor binario real: <code>0.30000000000000004</code></div>
+        </div>
+        <div style="padding:10px;border:1px solid var(--viz-add);border-radius:6px;background:var(--code-card-bg);">
+          <div style="font-weight:700;color:var(--viz-add);"><code>math.isclose(0.1 + 0.2, 0.3)</code> → <code>True</code></div>
+          <div style="font-size:0.86em;margin-top:4px;">Tolera la mínima imprecisión binaria (${escapeHtml("1e-9")}).</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function initMod1CommentsToggle() {
+    const box = document.getElementById("m1-comments-toggle");
+    if (!box) return;
+    const { highlightPython } = PyBook;
+    let mode = "bad";
+    const draw = () => {
+      const isBad = mode === "bad";
+      const code = isBad
+        ? "x = 100  # Asigna 100 a x\ny = x * 1.19  # Multiplica x por 1.19"
+        : "# Tarifa base sin IVA ni recargos (tabla 2026)\nprecio_base = 100\ntotal_con_iva = precio_base * 1.19";
+      box.innerHTML = `
+        <div class="widget-title">Comparador: Comentarios redundantes vs. código autoexplicativo</div>
+        <div class="demo-controls" style="gap:8px;margin-bottom:8px;">
+          <button type="button" class="code-btn ${isBad ? "is-active" : ""}" data-cm="bad">Mal comentado ❌</button>
+          <button type="button" class="code-btn ${!isBad ? "is-active" : ""}" data-cm="good">Autoexplicativo ✅</button>
+        </div>
+        <pre style="margin:0;padding:10px;border:2px solid ${isBad ? "var(--viz-del)" : "var(--viz-add)"};border-radius:6px;background:var(--code-card-bg);overflow-x:auto;"><code>${highlightPython(code)}</code></pre>
+      `;
+      box.querySelectorAll("button[data-cm]").forEach((b) => {
+        b.addEventListener("click", () => {
+          mode = b.dataset.cm;
+          draw();
+        });
+      });
+    };
+    draw();
   }
 
   function initMod2SortStepper() {
@@ -3436,6 +3503,8 @@
   PyBook.initMod1VarsWidget = initMod1VarsWidget;
   PyBook.initMod1StringLab = initMod1StringLab;
   PyBook.initMod1DivLab = initMod1DivLab;
+  PyBook.initMod1IeeeLab = initMod1IeeeLab;
+  PyBook.initMod1CommentsToggle = initMod1CommentsToggle;
   PyBook.initMod2Widgets = initMod2Widgets;
   PyBook.initMod2SortStepper = initMod2SortStepper;
   PyBook.initMod3Widgets = initMod3Widgets;

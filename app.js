@@ -16,6 +16,8 @@
     initMod1VarsWidget,
     initMod1StringLab,
     initMod1DivLab,
+    initMod1IeeeLab,
+    initMod1CommentsToggle,
     initMod2Widgets,
     initMod2SortStepper,
     initMod3Widgets,
@@ -585,6 +587,8 @@
     initMod1VarsWidget();
     initMod1StringLab();
     initMod1DivLab();
+    if (typeof initMod1IeeeLab === "function") initMod1IeeeLab();
+    if (typeof initMod1CommentsToggle === "function") initMod1CommentsToggle();
     initMod2Widgets();
     initMod2SortStepper();
     initMod3Widgets();
