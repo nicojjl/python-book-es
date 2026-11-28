@@ -3449,5 +3449,464 @@ print(f"Área del círculo de radio {radio}: {area:.2f}")`,
       { requireAnyImport: true, message: "Importa al menos un módulo de la biblioteca estándar." },
       { requireCalls: ["print"], message: "Imprime un resultado con `print()`." }
     ]
+  },
+
+  "ej-10-1": {
+    id: "ej-10-1",
+    title: "Ejercicio 10-1: Aprendiendo Python",
+    description:
+      "Lee el archivo precargado <code>learning_python.txt</code> (3 líneas) e imprime su contenido de <strong>3 formas</strong>: leyendo todo con <code>read()</code>, recorriendo con <code>for linea in f</code> y guardando en una lista con <code>readlines()</code>.",
+    filename: "ejercicio_10_1.py",
+    useVfs: true,
+    starterCode: `archivo = "learning_python.txt"
+
+# 1. Leer todo el archivo con read()
+with open(archivo) as f:
+    pass
+
+# 2. Recorrer línea por línea
+
+# 3. Guardar con readlines() y recorrer fuera del with
+`,
+    solution: `archivo = "learning_python.txt"
+
+with open(archivo) as f:
+    print(f.read().rstrip())
+
+with open(archivo) as f:
+    for linea in f:
+        print(linea.rstrip())
+
+with open(archivo) as f:
+    lineas = f.readlines()
+
+for linea in lineas:
+    print(linea.rstrip())`,
+    tests: [
+      { label: "Imprime las 3 líneas tres veces (9 líneas en total)", inputs: [], regex: "^(?:.+\\n){8,}.+$" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)` para abrir el archivo." },
+      { requireCalls: ["open", "read", "readlines"], message: "Usa `open()`, `read()` y `readlines()`." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." }
+    ]
+  },
+
+  "ej-10-2": {
+    id: "ej-10-2",
+    title: "Ejercicio 10-2: Aprendiendo C",
+    description:
+      "Lee <code>learning_python.txt</code> línea por línea y usa <code>replace(\"Python\", \"C\")</code> para reemplazar la palabra <code>Python</code> por <code>C</code> antes de imprimir cada línea.",
+    filename: "ejercicio_10_2.py",
+    useVfs: true,
+    starterCode: `with open("learning_python.txt") as f:
+    for linea in f:
+        # Reemplaza "Python" por "C" e imprime
+        pass
+`,
+    solution: `with open("learning_python.txt") as f:
+    for linea in f:
+        print(linea.rstrip().replace("Python", "C"))`,
+    tests: [
+      { label: "Reemplaza Python por C en las 3 líneas", inputs: [], regex: "(?=[\\s\\S]*En C puedes)(?:.+\\n){2,}.+" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireCalls: ["replace"], message: "Usa el método `.replace()`." }
+    ]
+  },
+
+  "ej-10-3": {
+    id: "ej-10-3",
+    title: "Ejercicio 10-3: Invitado",
+    description:
+      "Pide el nombre al usuario con <code>input()</code> y escríbelo en el archivo <code>guest.txt</code> usando el modo <code>'w'</code>. Luego lee <code>guest.txt</code> e imprímelo para verificar.",
+    filename: "ejercicio_10_3.py",
+    useVfs: true,
+    starterCode: `nombre = input("¿Cómo te llamas? ")
+# Escribe el nombre en guest.txt y luego léelo para imprimirlo
+`,
+    solution: `nombre = input("¿Cómo te llamas? ")
+with open("guest.txt", "w") as f:
+    f.write(nombre + "\\n")
+
+with open("guest.txt") as f:
+    print(f.read().rstrip())`,
+    tests: [
+      { label: "Guarda y muestra el nombre del invitado", inputs: ["Sofía"], regex: "Sofía" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireCalls: ["input", "write"], message: "Usa `input()` y `write()`." }
+    ]
+  },
+
+  "ej-10-4": {
+    id: "ej-10-4",
+    title: "Ejercicio 10-4: Libro de invitados",
+    description:
+      "Escribe un bucle <code>while</code> que pida nombres al usuario hasta que escriba <code>'q'</code>. Por cada nombre, imprime un saludo y añádelo (uno por línea) a <code>guest_book.txt</code>.",
+    filename: "ejercicio_10_4.py",
+    useVfs: true,
+    starterCode: `while True:
+    nombre = input("Nombre (o 'q' para salir): ")
+    if nombre == "q":
+        break
+    # Saluda y agrega el nombre a guest_book.txt
+`,
+    solution: `while True:
+    nombre = input("Nombre (o 'q' para salir): ")
+    if nombre == "q":
+        break
+    print(f"¡Bienvenido, {nombre}!")
+    with open("guest_book.txt", "a") as f:
+        f.write(f"{nombre}\\n")`,
+    tests: [
+      { label: "Saluda a cada invitado y termina con 'q'", inputs: ["Ana", "Luis", "q"], regex: "(?=[\\s\\S]*Ana)(?=[\\s\\S]*Luis)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "write"], message: "Usa `input()` y `write()`." }
+    ]
+  },
+
+  "ej-10-5": {
+    id: "ej-10-5",
+    title: "Ejercicio 10-5: Encuesta de programación",
+    description:
+      "Crea un bucle <code>while</code> que pregunte por qué le gusta programar a varias personas (hasta escribir <code>'q'</code>) y guarde cada respuesta en <code>encuesta.txt</code> usando el modo <code>'a'</code>.",
+    filename: "ejercicio_10_5.py",
+    useVfs: true,
+    starterCode: `while True:
+    razon = input("¿Por qué te gusta programar? ('q' para salir): ")
+    if razon == "q":
+        break
+    # Guarda la respuesta en encuesta.txt con modo 'a'
+`,
+    solution: `while True:
+    razon = input("¿Por qué te gusta programar? ('q' para salir): ")
+    if razon == "q":
+        break
+    with open("encuesta.txt", "a") as f:
+        f.write(f"{razon}\\n")
+    print("Respuesta guardada.")`,
+    tests: [
+      { label: "Registra varias respuestas hasta escribir 'q'", inputs: ["Es creativo", "Automatiza tareas", "q"], regex: "guardada" }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireWith: true, message: "Usa `with open(..., 'a')`." }
+    ]
+  },
+
+  "ej-10-6": {
+    id: "ej-10-6",
+    title: "Ejercicio 10-6: Suma segura",
+    description:
+      "Pide dos números con <code>input()</code> y muestra su suma. Usa <code>try-except ValueError</code> para mostrar un mensaje amigable si el usuario escribe texto en lugar de un número.",
+    filename: "ejercicio_10_6.py",
+    starterCode: `try:
+    a = int(input("Primer número: "))
+    b = int(input("Segundo número: "))
+except ValueError:
+    print("Por favor escribe solo números.")
+else:
+    print(a + b)
+`,
+    solution: `try:
+    a = int(input("Primer número: "))
+    b = int(input("Segundo número: "))
+except ValueError:
+    print("Por favor escribe solo números.")
+else:
+    print(f"La suma es: {a + b}")`,
+    tests: [
+      { label: "Suma dos números válidos", inputs: ["7", "5"], regex: "12" },
+      { label: "Maneja ValueError si se ingresa texto", inputs: ["hola", "5"], regex: "(?i)número|error|válido" }
+    ],
+    astChecks: [
+      { requireTryExcept: true, message: "Usa un bloque `try-except`." },
+      { requireExceptTypes: ["ValueError"], message: "Captura específicamente `ValueError`." }
+    ]
+  },
+
+  "ej-10-7": {
+    id: "ej-10-7",
+    title: "Ejercicio 10-7: Calculadora de suma",
+    description:
+      "Envuelve el ejercicio anterior en un bucle <code>while</code> para que siga pidiendo números hasta que el usuario escriba <code>'q'</code>, sin romperse ante <code>ValueError</code>.",
+    filename: "ejercicio_10_7.py",
+    starterCode: `while True:
+    a_txt = input("Primer número ('q' para salir): ")
+    if a_txt == "q":
+        break
+    b_txt = input("Segundo número ('q' para salir): ")
+    if b_txt == "q":
+        break
+    # Convierte a int dentro de try-except ValueError
+`,
+    solution: `while True:
+    a_txt = input("Primer número ('q' para salir): ")
+    if a_txt == "q":
+        break
+    b_txt = input("Segundo número ('q' para salir): ")
+    if b_txt == "q":
+        break
+    try:
+        resultado = int(a_txt) + int(b_txt)
+    except ValueError:
+        print("Entrada inválida: escribe números.")
+    else:
+        print(f"Suma: {resultado}")`,
+    tests: [
+      { label: "Se recupera de ValueError y luego suma correctamente", inputs: ["abc", "2", "4", "6", "q"], regex: "(?=[\\s\\S]*inválida|número)(?=[\\s\\S]*10)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireExceptTypes: ["ValueError"], message: "Captura `ValueError`." }
+    ]
+  },
+
+  "ej-10-8": {
+    id: "ej-10-8",
+    title: "Ejercicio 10-8: Gatos y perros",
+    description:
+      "Lee los archivos precargados <code>cats.txt</code>, <code>dogs.txt</code> y un tercero inexistente <code>peces.txt</code>. Imprime el contenido de los que existan y muestra un mensaje amigable cuando ocurra <code>FileNotFoundError</code>.",
+    filename: "ejercicio_10_8.py",
+    useVfs: true,
+    starterCode: `archivos = ["cats.txt", "dogs.txt", "peces.txt"]
+
+for nombre in archivos:
+    # Abre con try-except FileNotFoundError
+    pass
+`,
+    solution: `archivos = ["cats.txt", "dogs.txt", "peces.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre) as f:
+            print(f.read().rstrip())
+    except FileNotFoundError:
+        print(f"No se encontró el archivo {nombre}.")`,
+    tests: [
+      { label: "Muestra gatos, perros y avisa por peces.txt", inputs: [], regex: "(?=[\\s\\S]*Michi)(?=[\\s\\S]*Willie)(?=[\\s\\S]*peces\\.txt)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+    ]
+  },
+
+  "ej-10-9": {
+    id: "ej-10-9",
+    title: "Ejercicio 10-9: Gatos y perros silenciosos",
+    description:
+      "Repite el ejercicio anterior sobre <code>[\"cats.txt\", \"peces.txt\", \"dogs.txt\"]</code>, pero usando <code>pass</code> dentro de <code>except FileNotFoundError</code> para fallar en silencio.",
+    filename: "ejercicio_10_9.py",
+    useVfs: true,
+    starterCode: `archivos = ["cats.txt", "peces.txt", "dogs.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre) as f:
+            print(f.read().rstrip())
+    except FileNotFoundError:
+        # Falla en silencio
+        pass
+`,
+    solution: `archivos = ["cats.txt", "peces.txt", "dogs.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre) as f:
+            print(f.read().rstrip())
+    except FileNotFoundError:
+        pass`,
+    tests: [
+      { label: "Imprime gatos y perros sin mencionar peces.txt", inputs: [], regex: "^(?![\\s\\S]*peces)(?=[\\s\\S]*Michi)(?=[\\s\\S]*Willie)[\\s\\S]+$" }
+    ],
+    astChecks: [
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." },
+      { requirePass: true, message: "Usa `pass` dentro del `except`." }
+    ]
+  },
+
+  "ej-10-10": {
+    id: "ej-10-10",
+    title: "Ejercicio 10-10: Palabras comunes",
+    description:
+      "Lee el archivo precargado <code>alicia.txt</code>, convierte su contenido a minúsculas con <code>lower()</code> y cuenta cuántas veces aparece la palabra <code>\"de\"</code> usando <code>count()</code>.",
+    filename: "ejercicio_10_10.py",
+    useVfs: true,
+    starterCode: `with open("alicia.txt", encoding="utf-8") as f:
+    texto = f.read()
+
+# Cuenta cuántas veces aparece "de" usando lower().count(...)
+`,
+    solution: `with open("alicia.txt", encoding="utf-8") as f:
+    texto = f.read()
+
+cantidad = texto.lower().count("de")
+print(f"La secuencia 'de' aparece {cantidad} veces.")`,
+    tests: [
+      { label: "Imprime la cantidad encontrada en alicia.txt", inputs: [], regex: "\\d+" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireCalls: ["lower", "count"], message: "Usa `.lower()` y `.count()`." }
+    ]
+  },
+
+  "ej-10-11": {
+    id: "ej-10-11",
+    title: "Ejercicio 10-11: Número favorito (JSON)",
+    description:
+      "En <code>guardar_num.py</code>, define una función que guarde un número en <code>numero_favorito.json</code> usando <code>json.dump()</code>. En <code>main.py</code>, pide el número con <code>input()</code>, guárdalo llamando a tu función, y luego léelo con <code>json.load()</code> para imprimir <code>\"¡Sé cuál es tu número favorito! Es ...\"</code>.",
+    mainFile: "main.py",
+    useVfs: true,
+    starterFiles: {
+      "guardar_num.py": `import json
+
+def guardar_numero(numero, archivo="numero_favorito.json"):
+    # Guarda numero con json.dump()
+    pass
+`,
+      "main.py": `import json
+from guardar_num import guardar_numero
+
+num = input("¿Cuál es tu número favorito? ")
+guardar_numero(num)
+
+# Ahora lee numero_favorito.json con json.load() e imprímelo
+`
+    },
+    solutionFiles: {
+      "guardar_num.py": `import json
+
+def guardar_numero(numero, archivo="numero_favorito.json"):
+    with open(archivo, "w") as f:
+        json.dump(numero, f)
+`,
+      "main.py": `import json
+from guardar_num import guardar_numero
+
+num = input("¿Cuál es tu número favorito? ")
+guardar_numero(num)
+
+with open("numero_favorito.json") as f:
+    cargado = json.load(f)
+print(f"¡Sé cuál es tu número favorito! Es {cargado}.")`
+    },
+    tests: [
+      { label: "Guarda y recupera el número favorito desde JSON", inputs: ["42"], regex: "(?=[\\s\\S]*42)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireImports: ["json", "guardar_num"], message: "Importa `json` y `guardar_num` en `main.py`." },
+      { requireCalls: ["load"], message: "Usa `json.load()` para recuperar el número." }
+    ]
+  },
+
+  "ej-10-12": {
+    id: "ej-10-12",
+    title: "Ejercicio 10-12: Número favorito recordado",
+    description:
+      "Escribe un programa que intente cargar el número desde <code>fav_recordado.json</code>. Si existe (<code>else</code>), muéstralo; si lanza <code>FileNotFoundError</code>, pídelo con <code>input()</code> y guárdalo con <code>json.dump()</code>.",
+    filename: "ejercicio_10_12.py",
+    useVfs: true,
+    starterCode: `import json
+
+archivo = "fav_recordado.json"
+# Usa try / except FileNotFoundError / else
+`,
+    solution: `import json
+
+archivo = "fav_recordado.json"
+try:
+    with open(archivo) as f:
+        numero = json.load(f)
+except FileNotFoundError:
+    numero = input("¿Cuál es tu número favorito? ")
+    with open(archivo, "w") as f:
+        json.dump(numero, f)
+    print(f"Guardado: {numero}")
+else:
+    print(f"¡Sé cuál es tu número favorito! Es {numero}.")`,
+    tests: [
+      { label: "Pide y guarda si no existe el archivo JSON", inputs: ["7"], regex: "7" }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireTryElse: true, message: "Incluye el bloque `else`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+    ]
+  },
+
+  "ej-10-13": {
+    id: "ej-10-13",
+    title: "Ejercicio 10-13: Verificar usuario (refactorizado)",
+    description:
+      "Refactoriza el programa de recordar usuario en las funciones <code>obtener_nombre_guardado()</code>, <code>obtener_nombre_nuevo()</code> y <code>saludar_usuario()</code>. Si hay un usuario guardado, pregunta si es esa persona (<code>s/n</code>); si responde <code>'n'</code>, pide un nombre nuevo y guárdalo.",
+    filename: "ejercicio_10_13.py",
+    useVfs: true,
+    starterCode: `import json
+
+def obtener_nombre_guardado():
+    try:
+        with open("usuario_verif.json") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+
+def obtener_nombre_nuevo():
+    nombre = input("¿Cómo te llamas? ")
+    with open("usuario_verif.json", "w") as f:
+        json.dump(nombre, f)
+    return nombre
+
+def saludar_usuario():
+    # Verifica si el nombre guardado corresponde al usuario actual
+    pass
+
+saludar_usuario()
+`,
+    solution: `import json
+
+def obtener_nombre_guardado():
+    try:
+        with open("usuario_verif.json") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+
+
+def obtener_nombre_nuevo():
+    nombre = input("¿Cómo te llamas? ")
+    with open("usuario_verif.json", "w") as f:
+        json.dump(nombre, f)
+    return nombre
+
+
+def saludar_usuario():
+    usuario = obtener_nombre_guardado()
+    if usuario:
+        resp = input(f"¿Eres {usuario}? (s/n): ")
+        if resp.lower() == "s":
+            print(f"¡Bienvenido de nuevo, {usuario}!")
+            return
+    usuario = obtener_nombre_nuevo()
+    print(f"¡Te recordaré cuando vuelvas, {usuario}!")
+
+
+saludar_usuario()`,
+    tests: [
+      { label: "Solicita y guarda el usuario nuevo", inputs: ["Elena"], regex: "Elena" }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireDefs: ["obtener_nombre_guardado", "obtener_nombre_nuevo", "saludar_usuario"], message: "Define las 3 funciones refactorizadas." }
+    ]
   }
 };

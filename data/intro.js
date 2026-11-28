@@ -75,6 +75,11 @@ window.BOOK_INTRO = [
             <td>Clases: <code>class</code>, <code>__init__</code>, <code>self</code>, herencia, composición, módulos de clases, biblioteca estándar y estilo PEP 8.</td>
             <td>✅ Disponible</td>
           </tr>
+          <tr>
+            <td><strong>Módulo 9</strong></td>
+            <td>Archivos y Excepciones: lectura/escritura en sistema virtual, rutas, <code>try/except/else</code>, <code>pass</code> y persistencia con JSON.</td>
+            <td>✅ Disponible</td>
+          </tr>
         </tbody>
       </table>
     `

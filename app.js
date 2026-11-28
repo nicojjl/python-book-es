@@ -24,6 +24,7 @@
     initMod6Widgets,
     initMod7Widgets,
     initMod8Widgets,
+    initMod9Widgets,
     initQuiz,
     initPomodoro
   } = PyBook;
@@ -376,6 +377,14 @@
       box.insertBefore(header, textareas[0]);
       box.appendChild(outputEl);
 
+      const useVfs = box.dataset.vfs === "true";
+      if (useVfs && typeof PyBook.renderVfsPanel === "function") {
+        const vfsPanel = document.createElement("div");
+        vfsPanel.className = "vfs-panel";
+        box.appendChild(vfsPanel);
+        PyBook.renderVfsPanel(vfsPanel);
+      }
+
       editors.forEach((ed, i) => {
         ed.api = setupHighlightedEditor(ed.ta);
         const wrap = ed.ta.closest(".code-editor-wrap");
@@ -429,13 +438,17 @@
 
         try {
           const mainEd = editors.find((e) => e.isMain) || editors[0];
+          const baseVfs = useVfs && typeof PyBook.getVfsFiles === "function" ? PyBook.getVfsFiles() : null;
           const files = isMulti
-            ? editors.reduce((acc, ed) => {
-                if (ed !== mainEd) acc[ed.file] = ed.ta.value;
-                return acc;
-              }, {})
-            : null;
-          await runWithInlineInput(mainEd.ta.value, outputEl, [], files);
+            ? editors.reduce(
+                (acc, ed) => {
+                  if (ed !== mainEd) acc[ed.file] = ed.ta.value;
+                  return acc;
+                },
+                baseVfs ? { ...baseVfs } : {}
+              )
+            : baseVfs;
+          await runWithInlineInput(mainEd.ta.value, outputEl, [], files, useVfs);
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
@@ -509,6 +522,7 @@
     initMod6Widgets();
     initMod7Widgets();
     initMod8Widgets();
+    initMod9Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

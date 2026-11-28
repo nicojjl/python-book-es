@@ -52,6 +52,11 @@ def _analyze(source, checks_json):
     has_elif = False
     has_break = False
     has_continue = False
+    has_try = False
+    has_try_else = False
+    has_with = False
+    has_pass = False
+    except_types = set()
     has_return = False
     has_star_args = False
     has_kw_args = False
@@ -98,6 +103,21 @@ def _analyze(source, checks_json):
             has_break = True
         elif isinstance(node, ast.Continue):
             has_continue = True
+        elif isinstance(node, ast.Try):
+            has_try = True
+            if len(node.orelse) >= 1:
+                has_try_else = True
+            for h in node.handlers:
+                if isinstance(h.type, ast.Name):
+                    except_types.add(h.type.id)
+                elif isinstance(h.type, ast.Tuple):
+                    for elt in h.type.elts:
+                        if isinstance(elt, ast.Name):
+                            except_types.add(elt.id)
+        elif isinstance(node, ast.With):
+            has_with = True
+        elif isinstance(node, ast.Pass):
+            has_pass = True
         elif isinstance(node, ast.If):
             has_if = True
             if node.orelse and len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
@@ -218,6 +238,16 @@ def _analyze(source, checks_json):
             ok = (not chk["requireSubclass"]) or has_subclass
         elif "requireSuper" in chk:
             ok = (not chk["requireSuper"]) or ("super" in calls)
+        elif "requireTryExcept" in chk:
+            ok = (not chk["requireTryExcept"]) or has_try
+        elif "requireTryElse" in chk:
+            ok = (not chk["requireTryElse"]) or has_try_else
+        elif "requireWith" in chk:
+            ok = (not chk["requireWith"]) or has_with
+        elif "requirePass" in chk:
+            ok = (not chk["requirePass"]) or has_pass
+        elif "requireExceptTypes" in chk:
+            ok = all(t in except_types for t in chk["requireExceptTypes"])
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0
@@ -269,11 +299,14 @@ self.onmessage = async (e) => {
     pyFiles.destroy();
 
     const wrapper = `
-import builtins as __builtins_mod__, importlib as __importlib__, sys as __sys_mod__
+import builtins as __builtins_mod__, importlib as __importlib__, os as __os_mod__, sys as __sys_mod__
 __sys_mod__.modules.pop("this", None)
 if "." not in __sys_mod__.path:
     __sys_mod__.path.insert(0, ".")
 for __fname__, __fcontent__ in __virtual_files__.items():
+    __parent__ = __os_mod__.path.dirname(__fname__)
+    if __parent__:
+        __os_mod__.makedirs(__parent__, exist_ok=True)
     with open(__fname__, "w", encoding="utf-8") as __vf__:
         __vf__.write(__fcontent__)
     if __fname__.endswith(".py"):
@@ -307,18 +340,35 @@ except __NeedInputSignal__ as sig:
     __need_prompt__ = sig.prompt
 finally:
     __builtins_mod__.input = __orig_input__
+
+__vfs_snapshot__ = {}
+for __root__, __dirs__, __fnames__ in __os_mod__.walk("."):
+    __dirs__[:] = [d for d in __dirs__ if not d.startswith(".") and d != "__pycache__"]
+    for __fn__ in __fnames__:
+        if __fn__.endswith((".txt", ".json", ".csv")):
+            __rel__ = __os_mod__.path.relpath(__os_mod__.path.join(__root__, __fn__), ".").replace("\\\\", "/")
+            try:
+                with open(__rel__, "r", encoding="utf-8", errors="replace") as __rf__:
+                    __txt__ = __rf__.read(4000)
+                __vfs_snapshot__[__rel__] = __txt__
+            except Exception:
+                pass
 `;
 
     try {
       await py.runPythonAsync(wrapper, { globals });
       const needPrompt = globals.get("__need_prompt__");
+      const vfsProxy = globals.get("__vfs_snapshot__");
+      const vfsSnapshot = vfsProxy ? vfsProxy.toJs({ dict_converter: Object.fromEntries }) : null;
+      if (vfsProxy) vfsProxy.destroy();
       if (needPrompt !== null && needPrompt !== undefined) {
         self.postMessage({
           id,
           ok: true,
           needInput: true,
           prompt: String(needPrompt),
-          rawOutput: logs.join("\n")
+          rawOutput: logs.join("\n"),
+          vfsSnapshot
         });
       } else {
         const rawOutput = logs.join("\n");
@@ -327,7 +377,8 @@ finally:
           ok: true,
           needInput: false,
           rawOutput,
-          output: logs.length ? rawOutput : "(Ejecución completada sin salida)"
+          output: logs.length ? rawOutput : "(Ejecución completada sin salida)",
+          vfsSnapshot
         });
       }
     } catch (err) {

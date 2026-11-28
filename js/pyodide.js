@@ -4,6 +4,98 @@
   const PyBook = (window.PyBook = window.PyBook || {});
 
   const EXEC_TIMEOUT_MS = 6000;
+  const STORAGE_VFS = "pybook_vfs_v1";
+  const DEFAULT_VFS_FILES = {
+    "pi_digits.txt": "3.1415926535\n  8979323846\n  2643383279\n",
+    "learning_python.txt":
+      "En Python puedes guardar datos en listas y diccionarios.\nEn Python puedes automatizar tareas repetitivas con bucles.\nEn Python puedes organizar tu código en funciones y clases.\n",
+    "cats.txt": "Michi\nPelusa\nBigotes\n",
+    "dogs.txt": "Willie\nLucy\nRex\n",
+    "alicia.txt":
+      "Alicia empezaba ya a cansarse de estar sentada con su hermana a la orilla del río sin tener nada que hacer.\nDe vez en cuando echaba una ojeada al libro que su hermana estaba leyendo, pero no tenía dibujos ni diálogos.\n",
+    "text_files/saludo.txt": "Hola desde una subcarpeta virtual.\n",
+    "numeros.json": "[2, 3, 5, 7, 11, 13]"
+  };
+
+  function getVfsFiles() {
+    try {
+      const raw = localStorage.getItem(STORAGE_VFS);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          return { ...DEFAULT_VFS_FILES, ...parsed };
+        }
+      }
+    } catch {
+      // Ignorar si localStorage está bloqueado
+    }
+    return { ...DEFAULT_VFS_FILES };
+  }
+
+  function saveVfsSnapshot(snapshot) {
+    if (!snapshot || typeof snapshot !== "object") return;
+    try {
+      const current = getVfsFiles();
+      const merged = { ...current, ...snapshot };
+      localStorage.setItem(STORAGE_VFS, JSON.stringify(merged));
+    } catch {
+      // Ignorar si localStorage está lleno o bloqueado
+    }
+    window.dispatchEvent(new CustomEvent("pybook:vfs-updated"));
+  }
+
+  function resetVfsFiles() {
+    try {
+      localStorage.removeItem(STORAGE_VFS);
+    } catch {
+      // Ignorar
+    }
+    window.dispatchEvent(new CustomEvent("pybook:vfs-updated"));
+  }
+
+  function renderVfsPanel(panelEl) {
+    if (!panelEl) return;
+    const { escapeHtml } = PyBook;
+    const draw = () => {
+      if (!panelEl.isConnected) {
+        window.removeEventListener("pybook:vfs-updated", draw);
+        return;
+      }
+      const files = getVfsFiles();
+      const names = Object.keys(files).sort();
+      const activeName = panelEl.dataset.activeFile && files[panelEl.dataset.activeFile] !== undefined
+        ? panelEl.dataset.activeFile
+        : names[0] || "";
+      panelEl.dataset.activeFile = activeName;
+      const preview = activeName ? files[activeName] : "";
+      panelEl.innerHTML = `
+        <div class="vfs-panel-header">
+          <span>📁 Sistema de archivos virtual (Pyodide)</span>
+          <button type="button" class="code-btn vfs-reset-btn">Reiniciar archivos</button>
+        </div>
+        <div class="vfs-file-chips">
+          ${names
+            .map(
+              (n) =>
+                `<button type="button" class="code-btn vfs-chip ${n === activeName ? "is-active" : ""}" data-vfs-name="${escapeHtml(n)}">${escapeHtml(n)}</button>`
+            )
+            .join("")}
+        </div>
+        <pre class="vfs-preview">${escapeHtml(preview || "(archivo vacío)")}</pre>
+      `;
+      panelEl.querySelector(".vfs-reset-btn")?.addEventListener("click", () => {
+        resetVfsFiles();
+      });
+      panelEl.querySelectorAll(".vfs-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          panelEl.dataset.activeFile = chip.dataset.vfsName;
+          draw();
+        });
+      });
+    };
+    draw();
+    window.addEventListener("pybook:vfs-updated", draw);
+  }
   let worker = null;
   let reqSeq = 0;
   const pending = new Map();
@@ -77,7 +169,7 @@
 
   async function runPythonCode(code, inputs = null, options = {}) {
     const interactive = Boolean(options.interactive);
-    return callWorker(
+    const res = await callWorker(
       {
         action: "run",
         code,
@@ -87,6 +179,10 @@
       },
       EXEC_TIMEOUT_MS
     );
+    if (options.syncVfs && res && res.vfsSnapshot) {
+      saveVfsSnapshot(res.vfsSnapshot);
+    }
+    return res;
   }
 
   async function runAstCheck(code, astChecks) {
@@ -104,7 +200,7 @@
     return res.report || [];
   }
 
-  async function runWithInlineInput(code, outputEl, initialInputs = [], files = null) {
+  async function runWithInlineInput(code, outputEl, initialInputs = [], files = null, syncVfs = false) {
     const { escapeHtml } = PyBook;
     const collected = Array.isArray(initialInputs) ? [...initialInputs] : [];
 
@@ -112,7 +208,7 @@
     if (existingPrompt) existingPrompt.remove();
 
     while (true) {
-      const res = await runPythonCode(code, collected, { interactive: true, files });
+      const res = await runPythonCode(code, collected, { interactive: true, files, syncVfs });
       if (!res.needInput) {
         outputEl.textContent = res.output;
         if (!res.ok) outputEl.classList.add("has-error");
@@ -158,4 +254,7 @@
   PyBook.runPythonCode = runPythonCode;
   PyBook.runAstCheck = runAstCheck;
   PyBook.runWithInlineInput = runWithInlineInput;
+  PyBook.getVfsFiles = getVfsFiles;
+  PyBook.resetVfsFiles = resetVfsFiles;
+  PyBook.renderVfsPanel = renderVfsPanel;
 })();

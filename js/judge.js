@@ -5,6 +5,26 @@
 
   const STORAGE_SOLVED = "pybook_solved_exercises";
   const STORAGE_DRAFTS = "pybook_exercise_drafts";
+  const STORAGE_USED_SOLUTION = "pybook_used_solution_v1";
+
+  function getUsedSolutionSet() {
+    try {
+      const raw = localStorage.getItem(STORAGE_USED_SOLUTION);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function markSolutionUsed(exId) {
+    const used = getUsedSolutionSet();
+    used.add(exId);
+    try {
+      localStorage.setItem(STORAGE_USED_SOLUTION, JSON.stringify([...used]));
+    } catch {
+      // Ignorar
+    }
+  }
 
   function getSolvedSet() {
     try {
@@ -241,6 +261,7 @@
 
       if (loadSolutionBtn) {
         loadSolutionBtn.addEventListener("click", () => {
+          markSolutionUsed(ex.id);
           if (isMulti && ex.solutionFiles) {
             Object.entries(ex.solutionFiles).forEach(([fn, code]) => {
               if (editors[fn]) {
@@ -279,9 +300,24 @@
         reportEl.classList.add("hidden");
       });
 
+      const vfsPanelEl = ex.useVfs ? document.createElement("div") : null;
+      if (vfsPanelEl) {
+        vfsPanelEl.className = "vfs-panel";
+        reportEl.parentNode.appendChild(vfsPanelEl);
+        if (typeof PyBook.renderVfsPanel === "function") {
+          PyBook.renderVfsPanel(vfsPanelEl);
+        }
+      }
+
       const getPayloadFiles = () => {
-        if (!isMulti) return { mainCode: editors[mainFile].ta.value, files: null };
-        const files = {};
+        const baseVfs = ex.useVfs && typeof PyBook.getVfsFiles === "function" ? PyBook.getVfsFiles() : {};
+        if (!isMulti) {
+          return {
+            mainCode: editors[mainFile].ta.value,
+            files: ex.useVfs ? baseVfs : null
+          };
+        }
+        const files = { ...baseVfs };
         Object.entries(editors).forEach(([fn, ed]) => {
           if (fn !== mainFile) files[fn] = ed.ta.value;
         });
@@ -296,7 +332,7 @@
         try {
           const inputs = usesInput ? parseUserInputs(inputsField.value) : [];
           const { mainCode, files } = getPayloadFiles();
-          await PyBook.runWithInlineInput(mainCode, outputEl, inputs, files);
+          await PyBook.runWithInlineInput(mainCode, outputEl, inputs, files, Boolean(ex.useVfs));
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
@@ -392,6 +428,7 @@
   }
 
   PyBook.getSolvedSet = getSolvedSet;
+  PyBook.getUsedSolutionSet = getUsedSolutionSet;
   PyBook.markExerciseSolved = markExerciseSolved;
   PyBook.clearAllJudgeStorage = clearAllJudgeStorage;
   PyBook.evaluateAstChecks = evaluateAstChecks;

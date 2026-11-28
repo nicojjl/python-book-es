@@ -2080,3 +2080,48 @@ body.sidebar-collapsed .sidebar {
     text-align: left;
   }
 }
+
+/* Panel de sistema de archivos virtual (Módulo 9) */
+.vfs-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-card-bg);
+}
+
+.vfs-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.vfs-file-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.vfs-chip.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.vfs-preview {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 0.84rem;
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
