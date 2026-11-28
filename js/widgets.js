@@ -1359,7 +1359,7 @@
                 (k) => `
               <div class="mem-var-pill ${k === hlKey ? hlCls : ""}">"${escapeHtml(k)}"</div>
               <div class="mem-arrow">→</div>
-              <div class="mem-obj-pill ${k === hlKey ? hlCls : ""}">${JSON.stringify(dict[k])}</div>`
+              <div class="mem-obj-pill ${k === hlKey ? hlCls : ""}">${escapeHtml(JSON.stringify(dict[k]))}</div>`
               )
               .join("")
           : `<div class="demo-code-line">{} (diccionario vacío)</div>`;

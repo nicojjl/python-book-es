@@ -1581,7 +1581,7 @@ else:
       {
         label: "Se ejecuta sin errores e imprime al menos una línea",
         inputs: [],
-        regex: "^.+$"
+        regex: "^[\\s\\S]+$"
       }
     ],
     astChecks: [
@@ -1977,7 +1977,7 @@ for nombre, meta in catalogo.items():
       {
         label: "Se ejecuta sin errores e imprime al menos una línea",
         inputs: [],
-        regex: "^.+$"
+        regex: "^[\\s\\S]+$"
       }
     ],
     astChecks: [
