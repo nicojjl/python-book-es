@@ -4,6 +4,7 @@
   const chapters = window.BOOK_CHAPTERS || [];
   const STORAGE_THEME = "pybook_theme";
   const STORAGE_PROGRESS = "pybook_progress";
+  const STORAGE_SOLVED = "pybook_solved_exercises";
 
   const els = {
     nav: document.getElementById("chapter-nav"),
@@ -194,7 +195,7 @@
     }
   }
 
-  async function runPythonCode(code) {
+  async function runPythonCode(code, inputs = null) {
     const py = await ensurePyodide();
     const logs = [];
 
@@ -206,15 +207,31 @@
     });
 
     const globals = py.toPy({ __name__: "__main__" });
+    const hasCustomInputs = Array.isArray(inputs);
+    if (hasCustomInputs) {
+      const pyInputs = py.toPy(inputs);
+      globals.set("__judge_inputs__", pyInputs);
+      pyInputs.destroy();
+    }
+
+    const wrapper = hasCustomInputs
+      ? `import builtins as __builtins_mod__\n__orig_input__ = __builtins_mod__.input\n__input_iter__ = iter(__judge_inputs__)\ndef __judge_input__(prompt=""):\n    try:\n        return next(__input_iter__)\n    except StopIteration:\n        raise EOFError("El programa pidió más entradas con input() de las esperadas.")\n__builtins_mod__.input = __judge_input__\ntry:\n${code
+          .split("\n")
+          .map((line) => "    " + line)
+          .join("\n") || "    pass"}\nfinally:\n    __builtins_mod__.input = __orig_input__\n`
+      : code;
+
     try {
-      await py.runPythonAsync(code, { globals });
+      await py.runPythonAsync(wrapper, { globals });
       return {
         ok: true,
+        rawOutput: logs.join("\n"),
         output: logs.length ? logs.join("\n") : "(Ejecución completada sin salida)"
       };
     } catch (err) {
       return {
         ok: false,
+        rawOutput: logs.join("\n"),
         output: err.message || String(err)
       };
     } finally {
@@ -314,6 +331,322 @@
   }
 
   /* ========================================================================
+     Juez Local de Ejercicios (Pyodide + AST)
+     ======================================================================== */
+  function getSolvedSet() {
+    try {
+      const raw = localStorage.getItem(STORAGE_SOLVED);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function markExerciseSolved(exId) {
+    const solved = getSolvedSet();
+    solved.add(exId);
+    try {
+      localStorage.setItem(STORAGE_SOLVED, JSON.stringify([...solved]));
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
+  }
+
+  function parseUserInputs(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.includes("\n")) {
+      return trimmed.split(/\r?\n/);
+    }
+    return trimmed.split(",").map((s) => s.trim());
+  }
+
+  async function evaluateAstChecks(code, astChecks) {
+    const py = await ensurePyodide();
+    const globals = py.toPy({
+      __user_code__: code,
+      __checks_json__: JSON.stringify(astChecks || [])
+    });
+
+    const analyzer = `
+import ast, json
+
+def _analyze(source, checks_json):
+    checks = json.loads(checks_json)
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as e:
+        return json.dumps([{"ok": False, "message": f"Error de sintaxis en línea {e.lineno}: {e.msg}"}])
+
+    ops = set()
+    calls = set()
+    var_counts = {}
+    has_fstring = False
+    hardcoded_prints = set()
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.BinOp):
+            ops.add(type(node.op).__name__)
+        elif isinstance(node, ast.AugAssign):
+            ops.add(type(node.op).__name__)
+            if isinstance(node.target, ast.Name):
+                var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    var_counts[t.id] = var_counts.get(t.id, 0) + 1
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
+        elif isinstance(node, ast.JoinedStr):
+            has_fstring = True
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                calls.add(node.func.id)
+                if node.func.id == "print":
+                    for arg in node.args:
+                        if isinstance(arg, ast.Constant):
+                            hardcoded_prints.add(arg.value)
+            elif isinstance(node.func, ast.Attribute):
+                calls.add(node.func.attr)
+
+    results = []
+    for chk in checks:
+        ok = True
+        if "requireOps" in chk:
+            ok = any(op in ops for op in chk["requireOps"])
+        elif "requireCalls" in chk:
+            ok = all(c in calls for c in chk["requireCalls"])
+        elif "requireVars" in chk:
+            ok = all(var_counts.get(v, 0) >= 1 for v in chk["requireVars"])
+        elif "requireReassignVars" in chk:
+            ok = all(var_counts.get(v, 0) >= 2 for v in chk["requireReassignVars"])
+        elif "requireFString" in chk:
+            ok = (not chk["requireFString"]) or has_fstring
+        elif "forbidHardcoded" in chk:
+            forbidden = set(chk["forbidHardcoded"])
+            ok = len(hardcoded_prints.intersection(forbidden)) == 0
+        results.append({"ok": ok, "message": chk.get("message", "Regla AST")})
+
+    return json.dumps(results)
+
+__ast_report__ = _analyze(__user_code__, __checks_json__)
+`;
+
+    try {
+      await py.runPythonAsync(analyzer, { globals });
+      return JSON.parse(globals.get("__ast_report__"));
+    } finally {
+      globals.destroy();
+    }
+  }
+
+  function matchTestOutput(actualRaw, test) {
+    const actual = actualRaw.replace(/\r\n/g, "\n").trim();
+    if (Array.isArray(test.expectedLines)) {
+      const actualLines = actual ? actual.split("\n").map((l) => l.trim()) : [];
+      const expected = test.expectedLines.map((l) => String(l).trim());
+      return (
+        actualLines.length === expected.length &&
+        expected.every((val, i) => actualLines[i] === val)
+      );
+    }
+    if (test.regex) {
+      return new RegExp(test.regex).test(actual);
+    }
+    return actual === String(test.expectedOutput ?? "").trim();
+  }
+
+  function enhanceExerciseJudges() {
+    const exercises = window.BOOK_EXERCISES || {};
+    const solvedSet = getSolvedSet();
+
+    document.querySelectorAll(".exercise-judge").forEach((container) => {
+      const exId = container.dataset.exerciseId;
+      const ex = exercises[exId];
+      if (!ex) return;
+
+      const usesInput = (ex.tests || []).some((t) => (t.inputs || []).length > 0);
+      const defaultInputs = usesInput ? (ex.tests[0].inputs || []).join(", ") : "";
+      const isSolved = solvedSet.has(ex.id);
+
+      container.innerHTML = `
+        <div class="exercise-box">
+          <div class="exercise-header-row">
+            <div class="exercise-title">${escapeHtml(ex.title)}</div>
+            <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
+          </div>
+          <p>${ex.description}</p>
+        </div>
+        <div class="code-playground">
+          <div class="code-header">
+            <span class="code-filename">${escapeHtml(ex.filename || "ejercicio.py")}</span>
+            <div class="code-actions">
+              <button type="button" class="code-btn copy-btn">Copiar</button>
+              <button type="button" class="code-btn reset-btn">Restablecer</button>
+              <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
+              <button type="button" class="code-btn check-btn">✓ Comprobar</button>
+            </div>
+          </div>
+          ${
+            usesInput
+              ? `<div class="judge-inputs-bar">
+                  <label>Entradas de prueba (una por línea o separadas por coma):</label>
+                  <input type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
+                </div>`
+              : ""
+          }
+          <textarea class="code-editor" spellcheck="false"></textarea>
+          <pre class="code-output hidden"></pre>
+          <div class="judge-report hidden"></div>
+        </div>
+      `;
+
+      const textarea = container.querySelector(".code-editor");
+      const outputEl = container.querySelector(".code-output");
+      const reportEl = container.querySelector(".judge-report");
+      const solvedBadge = container.querySelector(".exercise-solved-badge");
+      const inputsField = container.querySelector(".judge-inputs-field");
+      const copyBtn = container.querySelector(".copy-btn");
+      const resetBtn = container.querySelector(".reset-btn");
+      const runBtn = container.querySelector(".run-btn");
+      const checkBtn = container.querySelector(".check-btn");
+
+      textarea.value = ex.starterCode || "";
+      autoResizeTextarea(textarea);
+
+      textarea.addEventListener("input", () => autoResizeTextarea(textarea));
+      textarea.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = textarea.selectionStart;
+          const end = textarea.selectionEnd;
+          textarea.value =
+            textarea.value.substring(0, start) + "    " + textarea.value.substring(end);
+          textarea.selectionStart = textarea.selectionEnd = start + 4;
+          autoResizeTextarea(textarea);
+        }
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(textarea.value);
+          copyBtn.textContent = "Copiado";
+          setTimeout(() => (copyBtn.textContent = "Copiar"), 1400);
+        } catch {
+          copyBtn.textContent = "Error";
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        textarea.value = ex.starterCode || "";
+        autoResizeTextarea(textarea);
+        outputEl.classList.add("hidden");
+        reportEl.classList.add("hidden");
+      });
+
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        runBtn.textContent = "Ejecutando...";
+        outputEl.classList.remove("hidden", "has-error");
+        outputEl.textContent = "Preparando entorno Python...";
+        try {
+          const inputs = usesInput ? parseUserInputs(inputsField.value) : null;
+          const res = await runPythonCode(textarea.value, inputs);
+          outputEl.textContent = res.output;
+          if (!res.ok) outputEl.classList.add("has-error");
+        } catch (err) {
+          outputEl.classList.add("has-error");
+          outputEl.textContent = err.message || String(err);
+        } finally {
+          runBtn.disabled = false;
+          runBtn.textContent = "▶ Ejecutar";
+        }
+      });
+
+      checkBtn.addEventListener("click", async () => {
+        checkBtn.disabled = true;
+        checkBtn.textContent = "Comprobando...";
+        reportEl.classList.remove("hidden");
+        reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
+
+        try {
+          const code = textarea.value;
+          const testResults = [];
+
+          for (const t of ex.tests || []) {
+            const res = await runPythonCode(code, t.inputs || []);
+            const passed = res.ok && matchTestOutput(res.rawOutput, t);
+            const expectedText = Array.isArray(t.expectedLines)
+              ? t.expectedLines.join("\n")
+              : t.expectedOutput ?? "(2 líneas no vacías)";
+            testResults.push({
+              label: t.label,
+              passed,
+              inputs: t.inputs || [],
+              expected: expectedText,
+              actual: res.ok ? res.rawOutput.trim() || "(sin salida)" : res.output
+            });
+          }
+
+          const astResults = await evaluateAstChecks(code, ex.astChecks || []);
+          const allTestsOk = testResults.every((r) => r.passed);
+          const allAstOk = astResults.every((r) => r.ok);
+
+          if (allTestsOk && allAstOk) {
+            markExerciseSolved(ex.id);
+            solvedBadge.classList.remove("hidden");
+          }
+
+          reportEl.innerHTML = `
+            <div class="judge-section">
+              <div class="judge-section-title">1. Resultados (Casos de prueba)</div>
+              <ul class="judge-list">
+                ${testResults
+                  .map(
+                    (r) => `
+                  <li class="judge-item">
+                    <div>${r.passed ? "✅" : "❌"} ${escapeHtml(r.label)}</div>
+                    ${
+                      r.passed
+                        ? ""
+                        : `<div class="judge-item-details">${
+                            r.inputs.length
+                              ? `Entrada: ${escapeHtml(r.inputs.join(", "))}\n`
+                              : ""
+                          }Esperado: ${escapeHtml(r.expected)}\nObtenido: ${escapeHtml(r.actual)}</div>`
+                    }
+                  </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>
+            <div class="judge-section">
+              <div class="judge-section-title">2. Revisión de código (Anti-trampa)</div>
+              <ul class="judge-list">
+                ${astResults
+                  .map(
+                    (a) => `
+                  <li class="judge-item">
+                    ${a.ok ? "✅" : "❌"} ${escapeHtml(a.message)}
+                  </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          `;
+        } catch (err) {
+          reportEl.innerHTML = `<div class="judge-item">❌ Error al evaluar: ${escapeHtml(
+            err.message || String(err)
+          )}</div>`;
+        } finally {
+          checkBtn.disabled = false;
+          checkBtn.textContent = "✓ Comprobar";
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
      Mini Quiz del Módulo
      ======================================================================== */
   function initQuiz() {
@@ -390,6 +723,7 @@
     }
 
     enhanceCodePlaygrounds();
+    enhanceExerciseJudges();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

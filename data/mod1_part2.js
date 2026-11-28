@@ -95,19 +95,7 @@ print(resultado, type(resultado))</textarea>
         </p>
       </div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-8: El número ocho</div>
-        <p>
-          Escribe operaciones de suma, resta, multiplicación y división que den como resultado el número
-          <code>8</code>.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_8.py">
-          <textarea class="code-editor" spellcheck="false">print(5 + 3)
-print(10 - 2)
-print(4 * 2)
-print(16 // 2)</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-8"></div>
 
       <div class="exercise-box">
         <div class="exercise-title">Ejercicio 2-9: Número favorito</div>
@@ -120,6 +108,8 @@ print(16 // 2)</textarea>
 print(f"Mi número favorito es el {favorite_number}.")</textarea>
         </div>
       </div>
+
+      <div class="exercise-judge" data-exercise-id="ej-suma-input"></div>
     `
   },
   {

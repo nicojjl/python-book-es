@@ -229,20 +229,7 @@ print(message)</textarea>
         </div>
       </div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-2: Mensajes simples</div>
-        <p>
-          Asigna un mensaje a una variable y muéstralo. Después, cambia el valor de esa misma variable
-          por un mensaje nuevo y vuelve a imprimirlo para comprobar que las variables pueden reasignarse.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_2.py">
-          <textarea class="code-editor" spellcheck="false">message = "Primer mensaje"
-print(message)
-
-# Reasigna la variable debajo y vuelve a imprimirla
-</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-2"></div>
     `
   },
   {
@@ -407,19 +394,7 @@ print(f"Hola {nombre}, ¿te gustaría aprender algo de Python hoy?")</textarea>
         </p>
       </div>
 
-      <div class="exercise-box">
-        <div class="exercise-title">Ejercicio 2-6: Cita famosa 2</div>
-        <p>
-          Repite el ejercicio anterior guardando el autor en <code>famous_person</code> y el mensaje en
-          <code>message</code> usando una f-string.
-        </p>
-        <div class="code-playground" data-filename="ejercicio_2_6.py">
-          <textarea class="code-editor" spellcheck="false">famous_person = "Albert Einstein"
-quote = "A person who never made a mistake never tried anything new."
-message = f'{famous_person} once said, "{quote}"'
-print(message)</textarea>
-        </div>
-      </div>
+      <div class="exercise-judge" data-exercise-id="ej-2-6"></div>
 
       <div class="exercise-box">
         <div class="exercise-title">Ejercicio 2-7: Eliminar espacios en nombres</div>
