@@ -10,6 +10,8 @@ window.BOOK_EXERCISES = {
     filename: "ejercicio_2_1.py",
     starterCode: `# Asigna un texto a la variable message e imprímelo
 `,
+    solution: `message = "¡Hola, mundo de Python!"
+print(message)`,
     tests: [
       {
         label: "Imprime al menos 1 línea no vacía",
@@ -40,6 +42,11 @@ print(message)
 
 # Reasigna la variable message y vuelve a imprimirla
 `,
+    solution: `message = "Primer mensaje desde Python"
+print(message)
+
+message = "Segundo mensaje actualizado"
+print(message)`,
     tests: [
       {
         label: "Imprime 2 líneas distintas al reasignar message",
@@ -73,6 +80,8 @@ print(message)
     starterCode: `nombre = "Eric"
 # Construye e imprime un saludo personalizado usando una f-string
 `,
+    solution: `nombre = "Eric"
+print(f"Hola {nombre}, ¿te gustaría aprender algo de Python hoy?")`,
     tests: [
       {
         label: "Imprime un saludo en 1 línea no vacía",
@@ -101,6 +110,10 @@ print(message)
     starterCode: `nombre = "ada lovelace"
 # Imprime el nombre usando .lower(), .upper() y .title()
 `,
+    solution: `nombre = "ada lovelace"
+print(nombre.lower())
+print(nombre.upper())
+print(nombre.title())`,
     tests: [
       {
         label: "Imprime 3 líneas distintas (minúsculas, mayúsculas y título)",
@@ -125,6 +138,7 @@ print(message)
     filename: "ejercicio_2_5.py",
     starterCode: `# Imprime una cita famosa incluyendo comillas alrededor de la frase
 `,
+    solution: `print('Albert Einstein once said, "A person who never made a mistake never tried anything new."')`,
     tests: [
       {
         label: "Imprime 1 línea con comillas alrededor de la cita",
@@ -150,6 +164,10 @@ print(message)
 quote = "A person who never made a mistake never tried anything new."
 # Construye message usando una f-string e imprímela
 `,
+    solution: `famous_person = "Albert Einstein"
+quote = "A person who never made a mistake never tried anything new."
+message = f'{famous_person} once said, "{quote}"'
+print(message)`,
     tests: [
       {
         label: "Formato exacto de la cita",
@@ -183,6 +201,11 @@ quote = "A person who never made a mistake never tried anything new."
     starterCode: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
 # Imprime el valor original y luego aplicando .lstrip(), .rstrip() y .strip()
 `,
+    solution: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
+print("Original:", repr(nombre))
+print("lstrip:", repr(nombre.lstrip()))
+print("rstrip:", repr(nombre.rstrip()))
+print("strip:", repr(nombre.strip()))`,
     tests: [
       {
         label: "Imprime al menos 4 líneas (original, lstrip, rstrip y strip)",
@@ -206,6 +229,10 @@ quote = "A person who never made a mistake never tried anything new."
     filename: "ejercicio_2_8.py",
     starterCode: `# Imprime cuatro operaciones (+, -, *, / o //) que den 8
 `,
+    solution: `print(5 + 3)
+print(10 - 2)
+print(4 * 2)
+print(16 // 2)`,
     tests: [
       {
         label: "Cuatro líneas con el valor 8 (acepta 8 o 8.0)",
@@ -245,6 +272,8 @@ quote = "A person who never made a mistake never tried anything new."
     filename: "ejercicio_2_9.py",
     starterCode: `# Guarda tu número favorito en una variable e imprímelo con una f-string
 `,
+    solution: `favorite_number = 7
+print(f"Mi número favorito es el {favorite_number}.")`,
     tests: [
       {
         label: "Imprime un mensaje con al menos un dígito",
@@ -277,6 +306,9 @@ quote = "A person who never made a mistake never tried anything new."
     starterCode: `# Lee dos números enteros con int(input())
 # Súmalos con + e imprime únicamente el resultado
 `,
+    solution: `a = int(input())
+b = int(input())
+print(a + b)`,
     tests: [
       {
         label: "Caso 1: 5 + 6 = 11",
@@ -313,6 +345,10 @@ quote = "A person who never made a mistake never tried anything new."
     filename: "ejercicio_2_10.py",
     starterCode: `# Escribe tu comentario aquí y luego imprime un resultado
 `,
+    solution: `# Calcula el precio final aplicando 19% de IVA
+subtotal = 1000
+total = subtotal * 1.19
+print(f"Total con IVA: {total}")`,
     tests: [
       {
         label: "Imprime al menos 1 línea no vacía",
@@ -340,6 +376,11 @@ quote = "A person who never made a mistake never tried anything new."
     filename: "ejercicio_2_11.py",
     starterCode: `# Importa el módulo this y escribe abajo tus principios favoritos
 `,
+    solution: `import this
+
+# Principios favoritos:
+# 1. "La legibilidad cuenta." porque el código se lee más veces de las que se escribe.
+# 2. "Simple es mejor que complejo." porque facilita mantener los programas.`,
     tests: [
       {
         label: "Imprime el texto oficial de El Zen de Python",

@@ -731,6 +731,20 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
             <pre class="code-output hidden"></pre>
             <div class="judge-report hidden"></div>
           </div>
+          ${
+            ex.solution
+              ? `<details class="exercise-solution">
+                  <summary class="solution-toggle">Ver respuesta estándar</summary>
+                  <div class="solution-body">
+                    <div class="solution-header">
+                      <span>Respuesta estándar</span>
+                      <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
+                    </div>
+                    <pre class="solution-code"><code>${highlightPython(ex.solution)}</code></pre>
+                  </div>
+                </details>`
+              : ""
+          }
         </div>
       `;
 
@@ -743,9 +757,19 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
       const resetBtn = container.querySelector(".reset-btn");
       const runBtn = container.querySelector(".run-btn");
       const checkBtn = container.querySelector(".check-btn");
+      const loadSolutionBtn = container.querySelector(".load-solution-btn");
 
       textarea.value = ex.starterCode || "";
       const editorApi = setupHighlightedEditor(textarea);
+
+      if (loadSolutionBtn) {
+        loadSolutionBtn.addEventListener("click", () => {
+          textarea.value = ex.solution;
+          editorApi.sync();
+          outputEl.classList.add("hidden");
+          reportEl.classList.add("hidden");
+        });
+      }
 
       copyBtn.addEventListener("click", async () => {
         try {

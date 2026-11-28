@@ -1135,6 +1135,74 @@ body.sidebar-collapsed .sidebar {
   white-space: pre-wrap;
 }
 
+/* Respuesta estándar desplegable */
+.exercise-solution {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+  overflow: hidden;
+}
+
+.solution-toggle {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.solution-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.solution-toggle::before {
+  content: "▸ ";
+  color: var(--accent);
+}
+
+.exercise-solution[open] > .solution-toggle::before {
+  content: "▾ ";
+}
+
+.solution-toggle:hover {
+  color: var(--fg);
+}
+
+.solution-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--code-header-bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.solution-code {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--code-fg);
+}
+
+.solution-code code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
 /* ==========================================================================
    Acciones de Capítulo y Paginación
    ========================================================================== */
