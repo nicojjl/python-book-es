@@ -590,8 +590,11 @@ def _analyze(source, checks_json):
     ops = set()
     calls = set()
     imports = set()
+    statements = set()
     var_counts = {}
     has_fstring = False
+    has_list = False
+    has_subscript_assign = False
     hardcoded_prints = set()
 
     for node in ast.walk(tree):
@@ -600,6 +603,10 @@ def _analyze(source, checks_json):
                 imports.add(alias.name.split(".")[0])
         elif isinstance(node, ast.ImportFrom) and node.module:
             imports.add(node.module.split(".")[0])
+        elif isinstance(node, ast.Delete):
+            statements.add("del")
+        elif isinstance(node, ast.List):
+            has_list = True
         elif isinstance(node, ast.BinOp):
             ops.add(type(node.op).__name__)
         elif isinstance(node, ast.AugAssign):
@@ -610,6 +617,8 @@ def _analyze(source, checks_json):
             for t in node.targets:
                 if isinstance(t, ast.Name):
                     var_counts[t.id] = var_counts.get(t.id, 0) + 1
+                elif isinstance(t, ast.Subscript):
+                    has_subscript_assign = True
         elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
             var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
         elif isinstance(node, ast.JoinedStr):
@@ -643,6 +652,12 @@ def _analyze(source, checks_json):
             ok = (not chk["requireComment"]) or has_comment
         elif "requireImports" in chk:
             ok = all(m in imports for m in chk["requireImports"])
+        elif "requireLists" in chk:
+            ok = (not chk["requireLists"]) or has_list
+        elif "requireSubscriptAssign" in chk:
+            ok = (not chk["requireSubscriptAssign"]) or has_subscript_assign
+        elif "requireStatements" in chk:
+            ok = all(s in statements for s in chk["requireStatements"])
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0
@@ -893,6 +908,212 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
   }
 
   /* ========================================================================
+     Widgets Interactivos del Módulo 2
+     ======================================================================== */
+  function initMod2Widgets() {
+    // 1. Visualizador de índices (Lección 1)
+    const idxCells = document.getElementById("m2-index-cells");
+    const idxReadout = document.getElementById("m2-index-readout");
+    if (idxCells && idxReadout) {
+      const items = ["trek", "cannondale", "redline", "specialized"];
+      let selected = 0;
+      const renderIdx = () => {
+        idxCells.innerHTML = items
+          .map(
+            (val, i) => `
+          <button type="button" class="list-cell ${i === selected ? "is-selected" : ""}" data-idx="${i}">
+            <div class="list-cell-idx">[${i}]</div>
+            <div class="list-cell-val">"${escapeHtml(val)}"</div>
+            <div class="list-cell-neg">[${i - items.length}]</div>
+          </button>`
+          )
+          .join("");
+        const neg = selected - items.length;
+        idxReadout.textContent = `bicicletas[${selected}] == bicicletas[${neg}] == "${items[selected]}"`;
+      };
+      idxCells.addEventListener("click", (e) => {
+        const cell = e.target.closest(".list-cell");
+        if (!cell) return;
+        selected = Number(cell.dataset.idx);
+        renderIdx();
+      });
+      renderIdx();
+    }
+
+    // 2. Demo de modificación en vivo (Lección 2)
+    const mutBox = document.getElementById("m2-mutator-demo");
+    if (mutBox) {
+      const cellsEl = document.getElementById("m2-mutator-cells");
+      const codeEl = document.getElementById("m2-mutator-code");
+      let frutas = ["manzana", "uva", "mango"];
+      const renderMut = (line) => {
+        cellsEl.innerHTML = frutas.length
+          ? frutas
+              .map(
+                (f, i) => `
+            <div class="list-cell">
+              <div class="list-cell-idx">[${i}]</div>
+              <div class="list-cell-val">"${escapeHtml(f)}"</div>
+              <div class="list-cell-neg">[${i - frutas.length}]</div>
+            </div>`
+              )
+              .join("")
+          : `<div class="demo-code-line">[] (lista vacía)</div>`;
+        codeEl.textContent = line;
+      };
+      mutBox.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-op]");
+        if (!btn) return;
+        const op = btn.dataset.op;
+        if (op === "append") {
+          frutas.push("kiwi");
+          renderMut('frutas.append("kiwi")');
+        } else if (op === "insert") {
+          frutas.splice(Math.min(1, frutas.length), 0, "pera");
+          renderMut('frutas.insert(1, "pera")');
+        } else if (op === "pop") {
+          if (frutas.length) {
+            const popped = frutas.pop();
+            renderMut(`eliminado = frutas.pop()  # -> "${popped}"`);
+          } else {
+            renderMut("# La lista está vacía: pop() daría IndexError");
+          }
+        } else if (op === "remove") {
+          const i = frutas.indexOf("uva");
+          if (i !== -1) {
+            frutas.splice(i, 1);
+            renderMut('frutas.remove("uva")');
+          } else {
+            renderMut('# "uva" no está en la lista: remove("uva") daría ValueError');
+          }
+        } else if (op === "del") {
+          if (frutas.length) {
+            frutas.splice(0, 1);
+            renderMut("del frutas[0]");
+          } else {
+            renderMut("# La lista está vacía: del frutas[0] daría IndexError");
+          }
+        } else if (op === "reset") {
+          frutas = ["manzana", "uva", "mango"];
+          renderMut('frutas = ["manzana", "uva", "mango"]');
+        }
+      });
+      renderMut('frutas = ["manzana", "uva", "mango"]');
+    }
+
+    // 3. Demo sort() vs sorted() (Lección 3)
+    const sortBox = document.getElementById("m2-sort-demo");
+    if (sortBox) {
+      const origEl = document.getElementById("m2-sort-original");
+      const outEl = document.getElementById("m2-sort-output");
+      let autos = ["bmw", "audi", "toyota", "subaru"];
+      const fmt = (arr) => `[${arr.map((x) => `"${x}"`).join(", ")}]`;
+      const updateOrig = () => {
+        origEl.textContent = `Lista original autos: ${fmt(autos)}`;
+      };
+      sortBox.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-sort-op]");
+        if (!btn) return;
+        const op = btn.dataset.sortOp;
+        if (op === "sorted") {
+          const copy = [...autos].sort();
+          updateOrig();
+          outEl.textContent = `sorted(autos) devuelve: ${fmt(copy)} (¡la original NO cambió!)`;
+        } else if (op === "sort") {
+          autos.sort();
+          updateOrig();
+          outEl.textContent = "autos.sort() modificó la lista original permanentemente.";
+        } else if (op === "sort-rev") {
+          autos.sort().reverse();
+          updateOrig();
+          outEl.textContent = "autos.sort(reverse=True) ordenó en reversa permanentemente.";
+        } else if (op === "reset") {
+          autos = ["bmw", "audi", "toyota", "subaru"];
+          updateOrig();
+          outEl.textContent = "Lista restaurada al orden original.";
+        }
+      });
+    }
+
+    // 4. Juego "Encuentra el error de índice" (Lección 4)
+    const gameBox = document.getElementById("m2-index-game");
+    if (gameBox) {
+      const promptEl = document.getElementById("m2-game-prompt");
+      const fbEl = document.getElementById("m2-game-feedback");
+      const nextBtn = document.getElementById("m2-game-next");
+      const cases = [
+        { code: 'colores = ["rojo", "verde", "azul"]  ->  colores[3]', ans: "err", why: "IndexError: los índices válidos son 0, 1 y 2." },
+        { code: 'colores = ["rojo", "verde", "azul"]  ->  colores[-1]', ans: "ok", why: 'Funciona: devuelve "azul" (el último elemento).' },
+        { code: "vacia = []  ->  vacia[-1]", ans: "err", why: "IndexError: una lista vacía no tiene ni siquiera elemento [-1]." },
+        { code: 'nums = [10, 20, 30, 40]  ->  nums[-4]', ans: "ok", why: "Funciona: -4 apunta al primer elemento (10)." }
+      ];
+      let cur = 0;
+      const showCase = () => {
+        promptEl.textContent = cases[cur].code;
+        fbEl.textContent = "";
+      };
+      gameBox.addEventListener("click", (e) => {
+        const gBtn = e.target.closest("button[data-guess]");
+        if (!gBtn) return;
+        const right = gBtn.dataset.guess === cases[cur].ans;
+        fbEl.textContent = `${right ? "✅ ¡Correcto!" : "❌ Casi..."} ${cases[cur].why}`;
+      });
+      nextBtn.addEventListener("click", () => {
+        cur = (cur + 1) % cases.length;
+        showCase();
+      });
+      showCase();
+    }
+
+    // 5. Insignias y Cheat Sheet (Resumen del Módulo 2)
+    const badgesEl = document.getElementById("m2-badges");
+    if (badgesEl) {
+      const completed = getCompletedSet();
+      const solved = getSolvedSet();
+      const unlocked = {
+        dueno: completed.has("m2-leccion-1") && completed.has("m2-leccion-2"),
+        organizador: completed.has("m2-leccion-3"),
+        cazador: solved.has("ej-3-11")
+      };
+      badgesEl.querySelectorAll(".mod-badge").forEach((b) => {
+        b.classList.toggle("is-unlocked", Boolean(unlocked[b.dataset.badge]));
+      });
+    }
+
+    const printBtn = document.getElementById("m2-print-cheat");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+
+    const dlBtn = document.getElementById("m2-download-cheat");
+    if (dlBtn) {
+      dlBtn.addEventListener("click", () => {
+        const txt = [
+          "HOJA DE TRUCOS - LISTAS EN PYTHON (MODULO 2)",
+          "============================================",
+          "lista[0] / lista[-1]         -> Acceder al primero / ultimo",
+          "lista[i] = valor             -> Modificar elemento por indice",
+          "lista.append(valor)          -> Agregar al final",
+          "lista.insert(i, valor)       -> Insertar en posicion i",
+          "del lista[i]                 -> Eliminar por indice sin devolver",
+          "lista.pop([i])               -> Eliminar y devolver elemento",
+          "lista.remove(valor)          -> Eliminar primera coincidencia",
+          "lista.sort([reverse=True])   -> Ordenar permanentemente",
+          "sorted(lista)                -> Devolver copia ordenada",
+          "lista.reverse()              -> Invertir orden permanentemente",
+          "len(lista)                   -> Cantidad de elementos"
+        ].join("\n");
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "python_listas_cheat_sheet.txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    }
+  }
+
+  /* ========================================================================
      Mini Quiz del Módulo
      ======================================================================== */
   function initQuiz() {
@@ -980,6 +1201,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
+    initMod2Widgets();
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();

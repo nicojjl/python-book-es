@@ -1204,6 +1204,132 @@ body.sidebar-collapsed .sidebar {
 }
 
 /* ==========================================================================
+   Widgets interactivos del Módulo 2 (Listas)
+   ========================================================================== */
+.interactive-widget {
+  margin: 1.35rem 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+}
+
+.widget-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+  color: var(--fg);
+}
+
+.list-visualizer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.list-cell {
+  min-width: 84px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  animation: cellPop 0.25s ease;
+}
+
+.list-cell:hover {
+  border-color: var(--accent);
+}
+
+.list-cell.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.list-cell-idx,
+.list-cell-neg {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--fg-muted);
+}
+
+.list-cell-val {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin: 4px 0;
+}
+
+@keyframes cellPop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.demo-code-line {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.84rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  margin-top: 8px;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 1rem 0 1.4rem;
+}
+
+.mod-badge {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-card-bg);
+  opacity: 0.65;
+}
+
+.mod-badge.is-unlocked {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mod-badge-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+
+.mod-badge-desc {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+}
+
+@media print {
+  .sidebar, .topbar, .chapter-actions, .chapter-pager, .quiz-container {
+    display: none !important;
+  }
+  .content-area {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+/* ==========================================================================
    Acciones de Capítulo y Paginación
    ========================================================================== */
 .chapter-actions {

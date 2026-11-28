@@ -398,5 +398,384 @@ print(f"Total con IVA: {total}")`,
         message: "Debes dejar al menos un comentario `#` con tus principios favoritos."
       }
     ]
+  },
+
+  "ej-3-1": {
+    id: "ej-3-1",
+    title: "Ejercicio 3-1: Nombres",
+    description:
+      "Guarda los nombres de al menos 3 amigos en una lista llamada <code>names</code> e imprime cada nombre accediendo a cada elemento por su índice.",
+    filename: "ejercicio_3_1.py",
+    starterCode: `# Crea la lista names con 3 nombres e imprime cada uno por índice
+`,
+    solution: `names = ["Lucía", "Mateo", "Sofía"]
+print(names[0])
+print(names[1])
+print(names[2])`,
+    tests: [
+      {
+        label: "Imprime al menos 3 líneas no vacías",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes crear una lista con corchetes `[]`."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar cada nombre."
+      }
+    ]
+  },
+
+  "ej-3-2": {
+    id: "ej-3-2",
+    title: "Ejercicio 3-2: Saludos",
+    description:
+      "Partiendo de la lista <code>names</code>, imprime un saludo personalizado para cada amigo usando una <strong>f-string</strong>.",
+    filename: "ejercicio_3_2.py",
+    starterCode: `names = ["Lucía", "Mateo", "Sofía"]
+# Imprime un saludo personalizado con f-string para cada persona
+`,
+    solution: `names = ["Lucía", "Mateo", "Sofía"]
+print(f"¡Hola, {names[0]}! Qué gusto verte.")
+print(f"¡Hola, {names[1]}! Qué gusto verte.")
+print(f"¡Hola, {names[2]}! Qué gusto verte.")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 saludos distintos",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes usar una lista `[]` con los nombres."
+      },
+      {
+        requireFString: true,
+        message: "Debes construir los saludos usando f-strings."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes mostrar los saludos con `print()`."
+      }
+    ]
+  },
+
+  "ej-3-3": {
+    id: "ej-3-3",
+    title: "Ejercicio 3-3: Tu propia lista",
+    description:
+      "Crea una lista con al menos 3 medios de transporte favoritos e imprime una frase para cada uno usando f-strings (por ejemplo: <em>\"Me gustaría tener una moto Honda\"</em>).",
+    filename: "ejercicio_3_3.py",
+    starterCode: `# Crea tu lista de transportes favoritos e imprime una frase para cada uno
+`,
+    solution: `transportes = ["moto Honda", "bicicleta de ruta", "tren bala"]
+print(f"Me gustaría tener una {transportes[0]}.")
+print(f"Disfruto viajar en {transportes[1]}.")
+print(f"Algún día quiero subir a un {transportes[2]}.")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 frases distintas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes definir una lista con corchetes `[]`."
+      },
+      {
+        requireFString: true,
+        message: "Debes usar f-strings para construir cada mensaje."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar los mensajes."
+      }
+    ]
+  },
+
+  "ej-3-4": {
+    id: "ej-3-4",
+    title: "Ejercicio 3-4: Lista de invitados",
+    description:
+      "Crea una lista con al menos 3 personas a las que te gustaría invitar a cenar e imprime una invitación para cada una.",
+    filename: "ejercicio_3_4.py",
+    starterCode: `# Crea la lista invitados con 3 nombres e imprime una invitación para cada uno
+`,
+    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+print(f"Hola {invitados[0]}, te invito a cenar esta noche.")
+print(f"Hola {invitados[1]}, te invito a cenar esta noche.")
+print(f"Hola {invitados[2]}, te invito a cenar esta noche.")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 invitaciones",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes crear una lista con tus invitados."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes imprimir las invitaciones con `print()`."
+      }
+    ]
+  },
+
+  "ej-3-5": {
+    id: "ej-3-5",
+    title: "Ejercicio 3-5: Cambiar la lista de invitados",
+    description:
+      "Uno de tus invitados no puede asistir. Imprime su nombre explicando que no irá, reemplázalo modificando la lista por índice (<code>invitados[i] = ...</code>) y vuelve a imprimir las 3 invitaciones.",
+    filename: "ejercicio_3_5.py",
+    starterCode: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+# Indica quién no puede asistir, reemplázalo por índice e imprime las nuevas invitaciones
+`,
+    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+print(f"{invitados[1]} no podrá asistir a la cena.")
+invitados[1] = "Margaret Hamilton"
+print(f"Hola {invitados[0]}, sigues invitado a cenar.")
+print(f"Hola {invitados[1]}, te invito a cenar.")
+print(f"Hola {invitados[2]}, sigues invitado a cenar.")`,
+    tests: [
+      {
+        label: "Imprime el aviso y las 3 nuevas invitaciones (mínimo 4 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes partir de una lista `[]`."
+      },
+      {
+        requireSubscriptAssign: true,
+        message: "Debes reemplazar al invitado modificando un índice (`lista[i] = nuevo_valor`)."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar el aviso y las invitaciones."
+      }
+    ]
+  },
+
+  "ej-3-6": {
+    id: "ej-3-6",
+    title: "Ejercicio 3-6: Más invitados",
+    description:
+      "Encontraste una mesa más grande. Partiendo de 3 invitados, usa <code>insert()</code> (al inicio y en medio) y <code>append()</code> (al final) para añadir 3 personas más, e imprime las 6 invitaciones.",
+    filename: "ejercicio_3_6.py",
+    starterCode: `invitados = ["Ada Lovelace", "Margaret Hamilton", "Grace Hopper"]
+# Usa insert() dos veces y append() una vez, luego imprime las 6 invitaciones
+`,
+    solution: `invitados = ["Ada Lovelace", "Margaret Hamilton", "Grace Hopper"]
+invitados.insert(0, "Tim Berners-Lee")
+invitados.insert(2, "Katherine Johnson")
+invitados.append("Guido van Rossum")
+
+for persona in invitados:
+    print(f"Hola {persona}, tenemos mesa más grande para cenar.")`,
+    tests: [
+      {
+        label: "Imprime al menos 6 líneas con las invitaciones",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["insert", "append", "print"],
+        message: "Debes usar `insert()`, `append()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-3-7": {
+    id: "ej-3-7",
+    title: "Ejercicio 3-7: Reducir la lista de invitados",
+    description:
+      "Solo caben 2 personas en la mesa. Usa <code>pop()</code> para quitar invitados uno a uno disculpándote con cada excluido hasta dejar 2, y al final usa <code>del</code> para vaciar la lista e imprimir <code>[]</code>.",
+    filename: "ejercicio_3_7.py",
+    starterCode: `invitados = ["Tim Berners-Lee", "Ada Lovelace", "Katherine Johnson", "Margaret Hamilton"]
+# Usa pop() para disculparte hasta dejar 2 invitados
+# Luego vacía la lista con del e imprime invitados
+`,
+    solution: `invitados = ["Tim Berners-Lee", "Ada Lovelace", "Katherine Johnson", "Margaret Hamilton"]
+print(f"Lo siento {invitados.pop()}, no queda espacio en la mesa.")
+print(f"Lo siento {invitados.pop()}, no queda espacio en la mesa.")
+print(f"{invitados[0]}, sigues invitado.")
+print(f"{invitados[1]}, sigues invitado.")
+del invitados[0]
+del invitados[0]
+print(invitados)`,
+    tests: [
+      {
+        label: "Disculpas, confirmaciones y lista final vacía []",
+        inputs: [],
+        regex: "(?:.+\\n){3,}\\[\\]$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["pop", "print"],
+        message: "Debes usar `pop()` para retirar invitados y `print()`."
+      },
+      {
+        requireStatements: ["del"],
+        message: "Debes usar la sentencia `del` para vaciar los elementos restantes de la lista."
+      }
+    ]
+  },
+
+  "ej-3-8": {
+    id: "ej-3-8",
+    title: "Ejercicio 3-8: Conocer el mundo",
+    description:
+      "Crea una lista con 5 lugares que quieras visitar. Muestra su orden original, temporal con <code>sorted()</code>, confirma que no cambió, usa <code>reverse()</code> dos veces para volver al original y ordena con <code>sort()</code>.",
+    filename: "ejercicio_3_8.py",
+    starterCode: `lugares = ["Kioto", "Islandia", "Patagonia", "Noruega", "Roma"]
+# Usa sorted(), reverse() y sort() imprimiendo la lista después de cada paso
+`,
+    solution: `lugares = ["Kioto", "Islandia", "Patagonia", "Noruega", "Roma"]
+print("Original:", lugares)
+print("Temporal sorted:", sorted(lugares))
+print("Sigue igual:", lugares)
+lugares.reverse()
+print("Invertida:", lugares)
+lugares.reverse()
+print("Vuelve al original:", lugares)
+lugares.sort()
+print("Orden permanente:", lugares)`,
+    tests: [
+      {
+        label: "Imprime al menos 6 pasos mostrando la lista",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes definir una lista con 5 lugares."
+      },
+      {
+        requireCalls: ["sorted", "reverse", "sort", "print"],
+        message: "Debes usar `sorted()`, `reverse()`, `sort()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-3-9": {
+    id: "ej-3-9",
+    title: "Ejercicio 3-9: Invitados a cenar",
+    description:
+      "Usa <code>len()</code> sobre una lista de invitados para imprimir un mensaje indicando cuántas personas estás invitando.",
+    filename: "ejercicio_3_9.py",
+    starterCode: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+# Usa len(invitados) en un mensaje con print()
+`,
+    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+print(f"Estoy invitando a {len(invitados)} personas a cenar.")`,
+    tests: [
+      {
+        label: "Imprime la cantidad de invitados",
+        inputs: [],
+        regex: ".*\\d+.*"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes usar una lista `[]`."
+      },
+      {
+        requireCalls: ["len", "print"],
+        message: "Debes usar `len()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-3-10": {
+    id: "ej-3-10",
+    title: "Ejercicio 3-10: Cada función",
+    description:
+      "Crea una lista (por ejemplo de idiomas, países o montañas) y practica TODAS las operaciones vistas: <code>append</code>, <code>insert</code>, <code>del</code>, <code>pop</code>, <code>remove</code>, <code>sort</code>, <code>sorted</code>, <code>reverse</code> y <code>len</code>.",
+    filename: "ejercicio_3_10.py",
+    starterCode: `elementos = ["Python", "Rust", "C++", "JavaScript"]
+# Practica append, insert, del, pop, remove, sort, sorted, reverse y len
+`,
+    solution: `elementos = ["Python", "Rust", "C++", "JavaScript"]
+elementos.append("Go")
+elementos.insert(0, "TypeScript")
+del elementos[2]
+quitado = elementos.pop()
+elementos.remove("C++")
+print("Temporal:", sorted(elementos))
+elementos.sort()
+elementos.reverse()
+print("Final:", elementos)
+print("Total:", len(elementos), "| Pop:", quitado)`,
+    tests: [
+      {
+        label: "Imprime al menos 3 líneas con los resultados",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["append", "insert", "pop", "remove", "sort", "sorted", "reverse", "len", "print"],
+        message: "Debes usar todas las funciones/métodos: append, insert, pop, remove, sort, sorted, reverse, len y print."
+      },
+      {
+        requireStatements: ["del"],
+        message: "Debes incluir también la sentencia `del`."
+      }
+    ]
+  },
+
+  "ej-3-11": {
+    id: "ej-3-11",
+    title: "Ejercicio 3-11: Error intencional",
+    description:
+      "El código inicial tiene un <code>IndexError</code> intencional. Ejecútalo para leer el traceback, y luego corrígelo usando un índice válido (por ejemplo <code>-1</code>) para imprimir el último elemento.",
+    filename: "ejercicio_3_11.py",
+    starterCode: `colores = ["rojo", "verde", "azul"]
+# Índice 3 provoca IndexError; ejecútalo para verlo y luego corrígelo
+print(colores[3])`,
+    solution: `colores = ["rojo", "verde", "azul"]
+# El índice -1 siempre accede al último elemento si la lista no está vacía
+print(colores[-1])`,
+    tests: [
+      {
+        label: "Se ejecuta sin IndexError e imprime un elemento",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes mantener la lista `colores`."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes imprimir el elemento corregido con `print()`."
+      }
+    ]
   }
 };

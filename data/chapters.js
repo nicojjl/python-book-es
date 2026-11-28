@@ -11,6 +11,16 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-1",
     moduleTitle: ch.moduleTitle || "Módulo 1. Fundamentos de Python"
+  })),
+  ...(window.MOD2_PART1 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-2",
+    moduleTitle: ch.moduleTitle || "Módulo 2. Listas"
+  })),
+  ...(window.MOD2_PART2 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-2",
+    moduleTitle: ch.moduleTitle || "Módulo 2. Listas"
   }))
 ];
 
