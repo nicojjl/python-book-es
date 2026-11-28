@@ -18,15 +18,15 @@ window.MOD15_DATA = [
         El flujo estándar en tu computador es: crear el entorno con <code>python -m venv .venv</code>, activarlo (en Windows: <code>.venv\\Scripts\\activate</code>; en Linux/macOS: <code>source .venv/bin/activate</code>), instalar paquetes con <code>pip install paquete</code>, listar con <code>pip list</code> y congelar versiones exactas en <code>requirements.txt</code> mediante <code>pip freeze &gt; requirements.txt</code>.
       </p>
       <div class="callout">
-        <div class="callout-title">Versiones fijas (<code>==</code>) vs. rangos (<code>&gt;=</code>, <code>~=</code>)</div>
-        <p>En aplicaciones finales usa <code>==</code> para garantizar reproducibilidad exacta; en librerías reutilizables usa rangos compatibles como <code>~=2.31.0</code>.</p>
+        <div class="callout-title"><code>requirements.txt</code> vs. <code>pyproject.toml</code></div>
+        <p><code>requirements.txt</code> lista las dependencias exactas (ideal con <code>==</code> para desplegar aplicaciones reproducibles). <code>pyproject.toml</code> es el estándar moderno (PEP 518/621) para declarar metadatos del paquete, rangos compatibles (<code>&gt;=</code>, <code>~=</code>) y configuración de herramientas como <code>pytest</code> o <code>ruff</code>.</p>
       </div>
 
       <div id="m15-venv-term" class="viz-card"></div>
 
       <h2>1.2 Estructura de proyecto y <code>micropip</code> en el navegador</h2>
       <p>
-        Un proyecto profesional separa su código fuente en <code>src/</code>, sus pruebas en <code>tests/</code>, documenta en <code>README.md</code>, configura metadatos en <code>pyproject.toml</code> y excluye <code>.venv/</code> y <code>__pycache__/</code> en <code>.gitignore</code>.
+        Un proyecto profesional separa su código fuente en <code>src/</code>, sus pruebas en <code>tests/</code>, documenta en <code>README.md</code> y excluye <code>.venv/</code> y <code>__pycache__/</code> en <code>.gitignore</code>.
         Dentro del navegador (Pyodide), el equivalente a <code>pip</code> es <code>micropip</code> (solo compatible con paquetes Python puros o compilados para WebAssembly).
       </p>
       <div id="m15-proj-tree" class="viz-card"></div>
@@ -55,8 +55,26 @@ for linea in req_txt.splitlines():
       <h2>2.1 Leer tracebacks avanzados y errores lógicos típicos</h2>
       <p>
         Un <em>traceback</em> se lee <strong>de abajo hacia arriba</strong>: la última línea indica el tipo de excepción y mensaje, y las anteriores muestran la ruta exacta de llamadas (<em>call stack</em>). Cuando veas <code>During handling of the above exception...</code>, significa que ocurrió una excepción encadenada dentro de un <code>except</code>.
-        Los errores lógicos más frecuentes que no lanzan excepción son: <em>off-by-one</em> (empezar en índice 1 o errar por 1), mutabilidad compartida, comparar <code>float</code> con <code>==</code> y mutar una lista mientras la recorres con <code>for</code>.
+        Los errores lógicos más frecuentes que no lanzan excepción son: <em>off-by-one</em> (empezar en índice 1 o errar por 1), mutabilidad compartida, comparar <code>float</code> con <code>==</code> y mutar una lista mientras se recorre con <code>for</code>.
       </p>
+      <div class="callout">
+        <div class="callout-title">Límites de <code>print()</code> vs. aserciones y depurador</div>
+        <p>Poner <code>print()</code> rápidos sirve para inspeccionar una variable puntual, pero olvidar quitarlos ensucia la salida y no te permite pausar el flujo. Combinar <code>assert</code> temporales con un depurador paso a paso acelera la búsqueda.</p>
+      </div>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="depurar_paso_a_paso.py" spellcheck="false"># Ejemplo: detectar un error off-by-one usando print y assert
+def calcular_descuento(precios):
+    total = 0
+    for i in range(len(precios)):  # Corrige range(1, ...) -> range(len(...))
+        print(f"[debug] i={i}, precio={precios[i]}")
+        total += precios[i]
+    return total * 0.9
+
+res = calcular_descuento([100, 200])
+assert res == 270.0, f"Esperado 270.0, obtenido {res}"
+print("Depuración exitosa:", res)</textarea>
+      </div>
 
       <h2>2.2 El depurador <code>pdb</code> y el Depurador Visual</h2>
       <p>
@@ -93,12 +111,16 @@ for linea in req_txt.splitlines():
       </div>
 
       <div class="code-playground">
-        <textarea class="code-editor" data-file="type_hints_demo.py" spellcheck="false">from typing import Callable
+        <textarea class="code-editor" data-file="type_hints_demo.py" spellcheck="false">from typing import Callable, Literal
 
 def procesar(valores: list[int], fn: Callable[[int], int]) -> list[int]:
     return [fn(v) for v in valores]
 
-print(procesar([1, 2, 3], lambda n: n * 10))</textarea>
+def mover(direccion: Literal["norte", "sur"]) -> str:
+    return f"Moviendo hacia {direccion}"
+
+print(procesar([1, 2, 3], lambda n: n * 10))
+print(mover("norte"))</textarea>
       </div>
 
       <h2>3.2 Verificador de tipos simplificado (AST)</h2>
@@ -118,27 +140,38 @@ print(procesar([1, 2, 3], lambda n: n * 10))</textarea>
         Aunque <code>unittest</code> viene incluido en Python, en la industria el estándar dominante es <strong><code>pytest</code></strong> porque elimina el código repetitivo: no necesitas heredar de <code>TestCase</code> ni recordar <code>self.assertEqual</code>; basta con funciones <code>test_*</code> y el <code>assert</code> nativo de Python.
       </p>
 
-      <h2>4.1 <code>assert</code> simple, <code>pytest.raises</code>, fixtures y parametrización</h2>
-      <ul>
-        <li><strong><code>pytest.raises(Error):</code></strong> verifica que se lance la excepción esperada.</li>
-        <li><strong><code>@pytest.fixture:</code></strong> reemplaza a <code>setUp()</code> inyectando datos frescos por nombre de parámetro.</li>
-        <li><strong><code>@pytest.mark.parametrize:</code></strong> ejecuta una misma función de prueba con decenas de casos sin duplicar código.</li>
-        <li><strong>Organización:</strong> carpeta <code>tests/</code>, archivos <code>test_*.py</code> y <code>conftest.py</code> para fixtures compartidas.</li>
-      </ul>
+      <h2>4.1 <code>assert</code> simple y <code>pytest.raises</code></h2>
+      <p>
+        Cuando un <code>assert a == b</code> falla en <code>pytest</code>, la herramienta inspecciona el AST y te muestra exactamente qué valía <code>a</code> y qué valía <code>b</code>. Para comprobar excepciones se usa <code>with pytest.raises(ValueError):</code>.
+      </p>
+
+      <h2>4.2 Fixtures (<code>@pytest.fixture</code>) y parametrización (<code>@pytest.mark.parametrize</code>)</h2>
+      <p>
+        Una <strong>fixture</strong> reemplaza a <code>setUp()</code> inyectando datos frescos por nombre de parámetro en cada test que la pida.
+        Por su parte, <code>@pytest.mark.parametrize("entrada,esperado", [(2, 4), (3, 9)])</code> evita copiar y pegar la misma prueba 5 veces. En proyectos reales, las fixtures compartidas viven en <code>tests/conftest.py</code>.
+      </p>
+      <div class="callout">
+        <div class="callout-title">Organización profesional de pruebas</div>
+        <p>Coloca tus pruebas en una carpeta <code>tests/</code> con archivos <code>test_*.py</code>; así <code>pytest</code> descubre y ejecuta toda la suite automáticamente con un solo comando.</p>
+      </div>
 
       <div id="m15-pytest-demo" class="viz-card"></div>
 
-      <div class="code-playground" data-unittest="true">
-        <textarea class="code-editor" data-file="comparacion_pytest.py" spellcheck="false"># Equivalente ejecutable en Pyodide usando assert directo
-def sumar(a: int, b: int) -> int:
-    return a + b
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="comparacion_pytest.py" spellcheck="false"># Simulación ejecutable del estilo pytest (fixture + parametrize)
+def crear_carrito():
+    return ["libro"]
 
-def test_sumar():
-    assert sumar(2, 3) == 5
-    assert sumar(-1, 1) == 0
+def test_agregar_item():
+    carrito = crear_carrito()
+    carrito.append("lápiz")
+    assert len(carrito) == 2
 
-test_sumar()
-print("2 passed (simulación estilo pytest)")</textarea>
+for entrada, esperado in [(2, 4), (3, 9), (-2, 4)]:
+    assert entrada * entrada == esperado
+
+test_agregar_item()
+print("4 passed (simulación estilo pytest)")</textarea>
       </div>
 
       <div class="exercise-mount" data-exercise-id="ej-e15-7"></div>
@@ -156,12 +189,20 @@ print("2 passed (simulación estilo pytest)")</textarea>
         <strong>Git</strong> es el sistema de control de versiones más usado del mundo. Piénsalo como guardar "partidas" de tu proyecto con una etiqueta y una descripción, pudiendo volver atrás o trabajar en paralelo sin pisar el código de nadie.
       </p>
 
-      <h2>5.1 Las 3 áreas, ramas y remotos</h2>
+      <h2>5.1 El flujo diario: <code>status → add → commit → push</code></h2>
       <p>
-        Un archivo pasa por tres áreas: <strong>directorio de trabajo</strong> → <code>git add</code> → <strong>área de preparación (staging)</strong> → <code>git commit</code> → <strong>repositorio</strong>.
-        Con <code>git switch -c rama</code> creas una línea paralela de trabajo, y con <code>git merge rama</code> la integras de vuelta (resolviendo conflictos si dos personas editaron la misma línea).
-        Para colaborar usas remotos en GitHub: <code>clone</code>, <code>push</code>, <code>pull</code>, <code>fork</code> y <em>Pull Request</em>. Recuerda incluir siempre un <code>.gitignore</code> para no subir <code>.venv</code>, <code>__pycache__</code> ni contraseñas.
+        Un archivo viaja por tres áreas: <strong>directorio de trabajo</strong> (tus ediciones) → <code>git add archivo</code> → <strong>área de preparación (staging)</strong> → <code>git commit -m "mensaje claro"</code> → <strong>repositorio local</strong>.
+        Usa <code>git status</code> constantemente para ver qué cambió, <code>git diff</code> para revisar líneas y <code>git push origin main</code> para subir tus commits a GitHub (o <code>git pull</code> para descargar cambios del equipo).
       </p>
+
+      <h2>5.2 Ramas, conflictos de fusión y <code>.gitignore</code></h2>
+      <p>
+        Con <code>git switch -c feature</code> creas una rama paralela sin tocar <code>main</code>, y con <code>git merge feature</code> la integras de vuelta (resolviendo los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> si dos personas editaron la misma línea).
+      </p>
+      <div class="callout">
+        <div class="callout-title">Regla de oro de <code>.gitignore</code></div>
+        <p>Nunca subas a GitHub la carpeta <code>.venv/</code>, <code>__pycache__/</code> ni archivos <code>.env</code> con contraseñas o claves API.</p>
+      </div>
 
       <div id="m15-git-sim" class="viz-card"></div>
 

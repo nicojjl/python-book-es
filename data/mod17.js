@@ -12,13 +12,21 @@ window.MOD17_DATA = [
         Más allá de <code>split()</code> y <code>replace()</code>, Python incluye métodos potentes como <code>partition()</code>, <code>translate()</code>, <code>casefold()</code> (mejor que <code>lower()</code> para idiomas internacionales) y una mini-lengua de formato en f-strings (<code>f"{x:&gt;10.2f}"</code>, <code>f"{n:,}"</code>).
       </p>
 
-      <h2>1.1 Formato avanzado, Unicode y módulos de texto</h2>
+      <h2>1.1 Formato avanzado y <code>str</code> vs. <code>bytes</code> (UTF-8)</h2>
       <p>
-        En Python 3, <code>str</code> es texto Unicode y <code>bytes</code> es una secuencia cruda de bytes; entre ambos conviertes con <code>.encode("utf-8")</code> y <code>.decode("utf-8")</code>. Cuando ves caracteres rotos como <code>"Ã±"</code>, es un texto UTF-8 decodificado erróneamente como Latin-1.
-        Con <code>unicodedata.normalize("NFD", s)</code> puedes separar tildes para quitarlas, y con <code>textwrap</code>, <code>string</code> y <code>difflib</code> formatear párrafos o comparar textos.
+        En Python 3, <code>str</code> es texto Unicode y <code>bytes</code> es una secuencia cruda de bytes para archivos o red. Conviertes de texto a bytes con <code>texto.encode("utf-8")</code> y de bytes a texto con <code>datos.decode("utf-8")</code>.
       </p>
+      <div class="callout">
+        <div class="callout-title">Por qué ocurre <code>UnicodeDecodeError</code> o texto roto ("Ã±")</div>
+        <p>Si guardas texto en UTF-8 y lo lees con otra codificación (como Latin-1 o CP1252), aparecen caracteres rotos o <code>UnicodeDecodeError</code>. Especifica siempre <code>encoding="utf-8"</code> al abrir archivos.</p>
+      </div>
 
       <div id="m17-format-lab" class="viz-card"></div>
+
+      <h2>1.2 Normalización Unicode, <code>textwrap</code> y <code>difflib</code></h2>
+      <p>
+        Con <code>unicodedata.normalize("NFD", s)</code> puedes separar las tildes de las letras base para eliminarlas limpiamente en búsquedas. Además, <code>textwrap</code> ajusta párrafos largos y <code>difflib</code> calcula similitud entre cadenas.
+      </p>
 
       <div class="code-playground">
         <textarea class="code-editor" data-file="texto_unicode.py" spellcheck="false">import unicodedata, difflib
@@ -27,6 +35,8 @@ def quitar_tildes(s):
     nfd = unicodedata.normalize("NFD", s)
     return "".join(c for c in nfd if unicodedata.category(c) != "Mn")
 
+crudo = "Español".encode("utf-8")
+print("Bytes UTF-8:", crudo, "| Decodificado:", crudo.decode("utf-8"))
 print(quitar_tildes("Programación en Español: pingüino"))
 print("Similitud:", round(difflib.SequenceMatcher(None, "python", "pyton").ratio(), 2))</textarea>
       </div>
@@ -45,14 +55,26 @@ print("Similitud:", round(difflib.SequenceMatcher(None, "python", "pyton").ratio
         Las <strong>expresiones regulares</strong> describen patrones de texto mediante un lenguaje compacto. Son ideales para validar formatos (correos, fechas, logs) o extraer datos; pero <strong>no las uses para analizar HTML complejo</strong> (para eso existen parsers dedicados).
       </p>
 
-      <h2>2.1 Metacaracteres, cuantificadores, grupos y banderas</h2>
-      <ul>
-        <li><strong>Funciones:</strong> <code>re.search</code>, <code>re.match</code>, <code>re.fullmatch</code>, <code>re.findall</code>, <code>re.finditer</code>, <code>re.sub</code>, <code>re.split</code>, <code>re.compile</code>.</li>
-        <li><strong>Clases:</strong> <code>.</code>, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>\\b</code>, <code>^</code>, <code>$</code>, <code>[abc]</code>, <code>[^abc]</code>.</li>
-        <li><strong>Cuantificadores:</strong> <code>*</code>, <code>+</code>, <code>?</code>, <code>{n,m}</code>; perezosos con <code>*?</code> o <code>+?</code>.</li>
-        <li><strong>Grupos y lookarounds:</strong> <code>(...)</code>, con nombre <code>(?P&lt;nombre&gt;...)</code>, no capturantes <code>(?:...)</code>, lookahead positivo <code>(?=...)</code> y banderas (<code>IGNORECASE</code>, <code>MULTILINE</code>, <code>VERBOSE</code>).</li>
-      </ul>
+      <h2>2.1 Raw strings (<code>r"..."</code>), cuantificadores y grupos</h2>
+      <p>
+        Escribe siempre tus patrones con cadenas crudas <code>r"..."</code> para que Python no interprete <code>\\d</code> o <code>\\n</code> antes de entregárselos al motor <code>re</code>.
+      </p>
+      <table>
+        <thead><tr><th>Patrón</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td><code>*</code> / <code>+</code> / <code>?</code></td><td>0+, 1+, 0 o 1 repetición (voraz)</td><td><code>r"\\d+"</code></td></tr>
+          <tr><td><code>*?</code> / <code>+?</code></td><td>Versión perezosa (mínimo posible)</td><td><code>r"&lt;.*?&gt;"</code></td></tr>
+          <tr><td><code>(...)</code> / <code>(?:...)</code></td><td>Grupo capturante / no capturante</td><td><code>r"(\\d{2})/(\\d{4})"</code></td></tr>
+          <tr><td><code>(?P&lt;nom&gt;...)</code></td><td>Grupo con nombre (<code>m.groupdict()</code>)</td><td><code>r"(?P&lt;user&gt;\\w+)@"</code></td></tr>
+          <tr><td><code>(?=...)</code></td><td>Lookahead positivo (no consume texto)</td><td><code>r"\\.(?=\\s|$)"</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <div class="callout-title">Trampa clásica: olvidar escapar el punto <code>.</code></div>
+        <p>En regex, un punto sin barra (<code>.</code>) significa "cualquier carácter". Si quieres buscar un punto literal (como en <code>python.org</code> o fin de oración), escribe <code>\\.</code>.</p>
+      </div>
 
+      <h2>2.2 Probador interactivo de Regex</h2>
       <div class="demo-controls" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
         <button type="button" class="code-btn" data-rx-preset="\\b\\d{2}/\\d{2}/\\d{4}\\b">Fechas dd/mm/aaaa</button>
         <button type="button" class="code-btn" data-rx-preset="#[A-Za-z0-9_]+">Hashtags</button>
@@ -87,7 +109,14 @@ print(iso)</textarea>
         Combinemos <code>Counter</code> (Módulo 16), <code>re</code> y el sistema de archivos virtual (<code>alicia.txt</code>) para construir un analizador completo de palabras, frecuencias, oraciones, URLs y hashtags.
       </p>
 
-      <h2>3.1 Analizador con gráfico de barras en HTML/CSS</h2>
+      <h2>3.1 Desglose paso a paso del analizador</h2>
+      <ul>
+        <li><strong>Paso 1 (Tokenizar palabras):</strong> <code>re.findall(r"\\b\\w+\\b", texto.lower())</code> extrae palabras sin signos de puntuación.</li>
+        <li><strong>Paso 2 (Filtrar palabras vacías y contar):</strong> quitamos artículos/preposiciones (<code>de</code>, <code>la</code>, <code>el</code>...) y aplicamos <code>Counter(...).most_common(5)</code>.</li>
+        <li><strong>Paso 3 (Contar oraciones y URLs):</strong> usamos <code>r"[.!?]+(?=\\s|$)"</code> para no contar puntos internos de dominios como <code>python.org</code>.</li>
+      </ul>
+
+      <h2>3.2 Ejecución sobre <code>alicia.txt</code></h2>
       <div class="code-playground" data-vfs="true">
         <textarea class="code-editor" data-file="analizador_demo.py" spellcheck="false">import re
 from collections import Counter
@@ -98,7 +127,8 @@ with open("alicia.txt", encoding="utf-8") as f:
 palabras = re.findall(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+", txt.lower())
 vacias = {"de", "la", "a", "y", "el", "en", "que", "su", "con", "no", "sin"}
 top = Counter(p for p in palabras if p not in vacias).most_common(5)
-print("Total palabras:", len(palabras), "| Top 5:", top)</textarea>
+oraciones = len(re.findall(r"[.!?]+(?=\\s|$)", txt))
+print("Palabras:", len(palabras), "| Oraciones:", oraciones, "| Top 5:", top)</textarea>
       </div>
 
       <div class="exercise-mount" data-exercise-id="ej-e17-8"></div>

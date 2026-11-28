@@ -12,12 +12,20 @@ window.MOD18_DATA = [
         <strong>Concurrencia</strong> significa gestionar varias tareas alternando entre ellas (como un cocinero que pone agua a hervir y mientras corta verduras). <strong>Paralelismo</strong> es ejecutar tareas literalmente al mismo instante en varios núcleos de CPU (varios cocineros).
       </p>
 
-      <h2>1.1 I/O-bound vs. CPU-bound, el GIL y tabla de decisión</h2>
+      <h2>1.1 I/O-bound vs. CPU-bound</h2>
+      <p>
+        Antes de elegir una herramienta, identifica qué frena a tu programa:
+      </p>
       <ul>
-        <li><strong>I/O-bound (E/S):</strong> el programa espera por red, disco o base de datos.</li>
-        <li><strong>CPU-bound:</strong> el programa realiza cálculos intensivos sin parar.</li>
-        <li><strong>El GIL (Global Interpreter Lock):</strong> es un cerrojo interno de CPython que permite ejecutar bytecode de Python en un solo hilo a la vez (existen builds experimentales sin GIL en Python 3.13+, pero el estándar clásico sigue usando GIL). Por eso, para CPU-bound se usan <strong>procesos</strong> y para I/O-bound se usan <strong>hilos</strong> o <strong><code>asyncio</code></strong>.</li>
+        <li><strong>Tareas limitadas por E/S (I/O-bound):</strong> el programa pasa la mayor parte del tiempo esperando red, disco o bases de datos.</li>
+        <li><strong>Tareas limitadas por CPU (CPU-bound):</strong> el procesador calcula sin descanso (compresión, cifrado, cálculo numérico).</li>
       </ul>
+
+      <h2>1.2 El GIL y tabla de decisión</h2>
+      <p>
+        El <strong>GIL (Global Interpreter Lock)</strong> es un cerrojo interno de CPython que permite ejecutar bytecode de Python en un solo hilo a la vez (existen builds experimentales sin GIL en Python 3.13+, pero el estándar clásico sigue usando GIL).
+        ¿Por qué importa? Porque el GIL <strong>sí se libera</strong> cuando un hilo espera por red o disco (E/S), pero <strong>no</strong> cuando hace cálculos en CPU. Por eso, para CPU-bound necesitas <strong>procesos</strong> y para I/O-bound te sirven <strong>hilos</strong> o <strong><code>asyncio</code></strong>.
+      </p>
 
       <table>
         <thead><tr><th>Tipo de tarea</th><th>Herramienta recomendada</th><th>¿Esquiva el GIL?</th></tr></thead>
@@ -102,27 +110,40 @@ if __name__ == "__main__":
       <h1>Módulo 18 (Extra / Experto) · Lección 4: <code>asyncio</code> (Se ejecuta de verdad)</h1>
       <p>
         <code>asyncio</code> ejecuta múltiples <strong>corrutinas</strong> (<code>async def</code>) en un único hilo mediante un bucle de eventos cooperativo: cada vez que una corrutina encuentra <code>await asyncio.sleep(...)</code>, cede el turno a otra tarea sin bloquear el programa.
-        Con <code>asyncio.gather()</code>, <code>create_task()</code> y <code>TaskGroup</code> lanzas tareas concurrentes; con <code>asyncio.wait_for()</code> pones límites de tiempo; con <code>asyncio.Semaphore(n)</code> limitas concurrencia y con <code>asyncio.Queue</code> implementas productor/consumidor.
+      </p>
+
+      <h2>4.1 Corrutinas, <code>gather()</code>, semáforos y <code>wait_for()</code></h2>
+      <p>
+        Con <code>asyncio.gather()</code>, <code>create_task()</code> y <code>TaskGroup</code> lanzas tareas concurrentes; con <code>asyncio.wait_for()</code> pones límites de tiempo; con <code>asyncio.Semaphore(n)</code> limitas cuántas tareas corren a la vez y con <code>asyncio.Queue</code> implementas productor/consumidor.
       </p>
       <div class="callout">
         <div class="callout-title">Errores típicos en <code>asyncio</code></div>
         <p>1) Olvidar <code>await</code> produce <code>RuntimeWarning: coroutine was never awaited</code>. 2) Usar <code>time.sleep()</code> dentro de una corrutina congela todo el bucle de eventos; usa siempre <code>await asyncio.sleep()</code>.</p>
       </div>
 
-      <div id="m18-async-demo" class="viz-card"></div>
-
+      <h2>4.2 Comparación real: Secuencial vs. <code>asyncio.gather()</code></h2>
+      <p>
+        Ejecuta este bloque en Pyodide y observa cómo 3 esperas de 0.1s tardan ~0.3s en secuencial, pero apenas ~0.1s con <code>asyncio.gather()</code>:
+      </p>
       <div class="code-playground">
-        <textarea class="code-editor" data-file="asyncio_real.py" spellcheck="false">import asyncio
+        <textarea class="code-editor" data-file="secuencial_vs_gather.py" spellcheck="false">import asyncio, time
 
-async def tarea(nombre, seg):
-    print(f"Inicio {nombre}")
+async def descarga(nombre, seg):
     await asyncio.sleep(seg)
-    print(f"Fin {nombre}")
     return nombre
 
-res = await asyncio.gather(tarea("A", 0.1), tarea("B", 0.05))
-print("Resultados:", res)</textarea>
+t0 = time.perf_counter()
+await descarga("A", 0.1)
+await descarga("B", 0.1)
+await descarga("C", 0.1)
+print(f"Secuencial: {time.perf_counter() - t0:.2f}s")
+
+t1 = time.perf_counter()
+res = await asyncio.gather(descarga("A", 0.1), descarga("B", 0.1), descarga("C", 0.1))
+print(f"gather():   {time.perf_counter() - t1:.2f}s -> {res}")</textarea>
       </div>
+
+      <div id="m18-async-demo" class="viz-card"></div>
 
       <div class="exercise-mount" data-exercise-id="ej-e18-3"></div>
       <div class="exercise-mount" data-exercise-id="ej-e18-4"></div>
@@ -138,6 +159,10 @@ print("Resultados:", res)</textarea>
       <h1>Módulo 18 (Extra / Experto) · Lección 5: Medir y optimizar</h1>
       <p>
         <strong>Regla de oro:</strong> nunca optimices a ciegas sin medir primero.
+      </p>
+
+      <h2>5.1 Perfilado con <code>cProfile</code> y memoria con <code>tracemalloc</code></h2>
+      <p>
         Para tiempo usa <code>timeit</code> / <code>time.perf_counter()</code>; para encontrar cuellos de botella por función usa <code>cProfile</code> y <code>pstats</code> (<code>ncalls</code>, <code>tottime</code>, <code>cumtime</code>); y para memoria usa <code>tracemalloc</code> y <code>sys.getsizeof()</code>.
         Las mayores ganancias vienen de elegir la estructura correcta (<code>set</code>/<code>dict</code> en vez de listas), usar comprensiones/generadores, <code>"".join(...)</code> en vez de <code>+=</code> en bucles, <code>@lru_cache</code>, <code>__slots__</code> y, para cálculo numérico masivo, salir a NumPy, Cython o Numba.
       </p>
@@ -162,7 +187,7 @@ pr.print_stats(sort="tottime")</textarea>
       <div class="exercise-mount" data-exercise-id="ej-e18-7"></div>
       <div class="exercise-mount" data-exercise-id="ej-e18-8"></div>
 
-      <h2>Proyecto Final: Descargador concurrente simulado</h2>
+      <h2>5.2 Proyecto Final: Descargador concurrente simulado</h2>
       <div class="code-playground">
         <textarea class="code-editor" data-file="descargador_final.py" spellcheck="false">import asyncio, logging
 

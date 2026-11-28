@@ -5785,7 +5785,8 @@ print(m.groupdict())`,
   "ej-e17-8": {
     id: "ej-e17-8",
     title: "Ejercicio E17.8: Analizador de texto completo",
-    description: "Implementa <code>contar_palabras(t)</code>, <code>oraciones(t)</code> y <code>extraer_urls(t)</code>.",
+    description:
+      "Implementa <code>contar_palabras(t)</code>, <code>oraciones(t)</code> y <code>extraer_urls(t)</code>. <em>Trampa real de regex:</em> si buscas solo <code>[.!?]+</code>, contarás también el punto interno de <code>python.org</code>; usa un lookahead <code>(?=\\s|$)</code> para exigir espacio o fin de texto tras el signo.",
     filename: "ejercicio_e17_8.py",
     starterCode: `import re
 def contar_palabras(t): pass
@@ -5797,7 +5798,7 @@ print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))
 `,
     solution: `import re
 def contar_palabras(t): return len(re.findall(r"\\b\\w+\\b", t))
-def oraciones(t): return len(re.findall(r"[.!?]+", t))
+def oraciones(t): return len(re.findall(r"[.!?]+(?=\\s|$)", t))
 def extraer_urls(t): return re.findall(r"https?://\\S+", t)
 
 txt = "Hola mundo. Visita https://python.org hoy!"

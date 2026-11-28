@@ -12,9 +12,14 @@ window.MOD16_DATA = [
         Medir un algoritmo en segundos exactos depende de tu CPU o navegador. La notación <strong>Big-O</strong> mide cómo <strong>crece</strong> el número de operaciones (tiempo o memoria) cuando crece el tamaño de los datos <code>n</code>: <code>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ)</code>.
       </p>
 
-      <h2>1.1 Curvas de crecimiento y cómo leer código</h2>
+      <h2>1.1 Por qué importa $O(n^2)$ vs. $O(n \log n)$ vs. $O(1)$</h2>
       <p>
-        Un acceso por índice (<code>lista[i]</code>) o buscar en un <code>set</code>/<code>dict</code> es <code>O(1)</code>. Un bucle simple sobre <code>n</code> elementos es <code>O(n)</code>. Dos bucles anidados son <code>O(n²)</code>. Dividir el problema a la mitad en cada paso (como búsqueda binaria) es <code>O(log n)</code>.
+        Con 10 elementos casi cualquier algoritmo parece instantáneo. Pero si <code>n = 100.000</code>: un algoritmo $O(1)$ hace ~1 operación, $O(n \log n)$ hace ~1.7 millones, y $O(n^2)$ hace <strong>10.000 millones</strong> de operaciones (colapsando el programa).
+      </p>
+
+      <h2>1.2 Complejidad de las estructuras que ya conoces</h2>
+      <p>
+        Un acceso por índice (<code>lista[i]</code>) o buscar en un <code>set</code>/<code>dict</code> es <code>O(1)</code>. Un bucle simple sobre <code>n</code> elementos es <code>O(n)</code>. Dos bucles anidados son <code>O(n²)</code>. Dividir el problema a la mitad en cada paso (búsqueda binaria) es <code>O(log n)</code>.
       </p>
       <div class="callout">
         <div class="callout-title">Trampa común: <code>x in lista</code> vs. <code>x in conjunto</code></div>
@@ -50,12 +55,20 @@ print(f"Lista: {t_lista:.5f}s | Set: {t_set:.5f}s")</textarea>
         Elegir la estructura correcta determina la velocidad de tu programa:
       </p>
 
-      <h2>2.1 Pilas (LIFO), Colas (FIFO) y <code>deque</code></h2>
-      <ul>
-        <li><strong>Pila (LIFO — último en entrar, primero en salir):</strong> usa <code>list</code> con <code>append()</code> y <code>pop()</code> (ideal para deshacer acciones o validar paréntesis).</li>
-        <li><strong>Cola (FIFO — primero en entrar, primero en salir):</strong> usa <code>collections.deque</code> con <code>append()</code> y <code>popleft()</code> en <code>O(1)</code>; nunca uses <code>list.pop(0)</code>.</li>
-        <li><strong>Listas enlazadas, tablas hash y heaps (<code>heapq</code>):</strong> los nodos enlazados apuntan al siguiente; los diccionarios usan una función <code>hash()</code> para mapear claves a cubetas; y <code>heapq</code> mantiene el mínimo siempre en el índice <code>0</code>.</li>
-      </ul>
+      <h2>2.1 Pilas (LIFO) vs. Colas (FIFO) con <code>collections.deque</code></h2>
+      <p>
+        Una <strong>pila (LIFO)</strong> saca siempre el último elemento en entrar usando <code>list.append()</code> y <code>list.pop()</code> en <code>O(1)</code>.
+        Para una <strong>cola (FIFO)</strong>, <code>list.pop(0)</code> es <code>O(n)</code> porque obliga a mover toda la lista en memoria; en cambio, <code>collections.deque</code> está implementado como bloques doblemente enlazados, logrando <code>append()</code> y <code>popleft()</code> en <strong><code>O(1)</code></strong> real.
+      </p>
+
+      <h2>2.2 Listas enlazadas, tablas hash y heaps</h2>
+      <p>
+        Las <strong>listas enlazadas</strong> conectan nodos mediante referencias (<code>self.sig</code>); los <strong>diccionarios</strong> usan tablas hash (<code>hash(clave)</code> → cubeta); y <code>heapq</code> mantiene siempre el elemento mínimo en el índice <code>0</code> para colas de prioridad.
+      </p>
+      <div class="callout">
+        <div class="callout-title">Error típico: usar <code>list.pop(0)</code> en colas o BFS</div>
+        <p>Si tu cola tiene 50.000 elementos y usas <code>list.pop(0)</code> dentro de un bucle, tu algoritmo se vuelve $O(n^2)$ sin que te des cuenta. Usa siempre <code>collections.deque</code>.</p>
+      </div>
 
       <div id="m16-linear-viz" class="viz-card"></div>
 
@@ -86,11 +99,19 @@ print("Menor prioridad:", heapq.heappop(prioridades))</textarea>
       <h1>Módulo 16 (Extra / Profesional) · Lección 3: Búsqueda y ordenamiento</h1>
       <p>
         La <strong>búsqueda binaria</strong> (<code>O(log n)</code>) descarta la mitad del arreglo en cada paso (en Python existe el módulo estándar <code>bisect</code>), pero exige que la lista esté previamente ordenada.
-        Para ordenar, algoritmos simples como Burbuja, Selección e Inserción tardan <code>O(n²)</code>, mientras que <strong>Merge Sort</strong> y <strong>Quicksort</strong> logran <code>O(n log n)</code> mediante divide y vencerás.
-        En producción usa siempre <code>sorted()</code> / <code>.sort()</code>, que implementan <strong>Timsort</strong> (estable y altamente optimizado en C).
       </p>
 
-      <h2>3.1 Animador paso a paso de ordenamiento</h2>
+      <h2>3.1 Algoritmos $O(n^2)$ vs. $O(n \log n)$ y Timsort</h2>
+      <p>
+        Algoritmos simples como Burbuja, Selección e Inserción tardan <code>O(n²)</code>, mientras que <strong>Merge Sort</strong> y <strong>Quicksort</strong> logran <code>O(n log n)</code> mediante divide y vencerás.
+        En producción usa siempre <code>sorted()</code> / <code>.sort()</code>, que implementan <strong>Timsort</strong> (estable y altamente optimizado en C).
+      </p>
+      <div class="callout">
+        <div class="callout-title">Trampa en entrevistas: búsqueda binaria con rango infinito</div>
+        <p>Si olvidas actualizar <code>izq = medio + 1</code> o <code>der = medio - 1</code>, tu <code>while izq &lt;= der:</code> caerá en un bucle infinito cuando el elemento no exista.</p>
+      </div>
+
+      <h2>3.2 Animador paso a paso de ordenamiento</h2>
       <div id="m16-sort-anim" class="viz-card"></div>
 
       <div class="code-playground">
@@ -115,11 +136,19 @@ print("Posición para insertar 35:", pos)</textarea>
       <h1>Módulo 16 (Extra / Profesional) · Lección 4: Árboles y BST</h1>
       <p>
         Un árbol representa jerarquías (raíz, hijos, hojas, altura). En un <strong>Árbol Binario de Búsqueda (BST)</strong>, todo hijo izquierdo es menor que su nodo padre y todo hijo derecho es mayor.
+      </p>
+
+      <h2>4.1 Recorridos recursivos y por niveles</h2>
+      <p>
         Sus recorridos clásicos son: <strong>inorden</strong> (izq → raíz → der, devuelve valores ordenados), <strong>preorden</strong>, <strong>postorden</strong> y <strong>por niveles</strong> (usando una cola <code>deque</code>).
         Si insertas datos ya ordenados en un BST simple, se degenera en una lista de altura <code>n</code>; por eso existen árboles autobalanceados como AVL o Rojo-Negro.
       </p>
+      <div class="callout">
+        <div class="callout-title">Error típico en árboles: olvidar el caso base <code>if nodo is None:</code></div>
+        <p>Toda función recursiva sobre un árbol debe comprobar primero si <code>nodo is None</code> antes de leer <code>nodo.izq</code> o <code>nodo.der</code>, o lanzará <code>AttributeError</code>.</p>
+      </div>
 
-      <h2>4.1 Explorador interactivo de BST</h2>
+      <h2>4.2 Explorador interactivo de BST</h2>
       <div id="m16-bst-viz" class="viz-card"></div>
 
       <div class="code-playground">
@@ -153,10 +182,22 @@ inorden(raiz)</textarea>
       <h1>Módulo 16 (Extra / Profesional) · Lección 5: Grafos</h1>
       <p>
         Un grafo modela relaciones arbitrarias mediante <strong>nodos</strong> y <strong>aristas</strong> (dirigidas o no, con o sin pesos), representándose normalmente como un diccionario de <strong>listas de adyacencia</strong>.
-        La búsqueda en anchura (<strong>BFS</strong>, con <code>deque</code>) encuentra el camino más corto en grafos sin pesos; la búsqueda en profundidad (<strong>DFS</strong>, con pila o recursión) explora cada rama hasta el fondo. En grafos con pesos positivos se usa <strong>Dijkstra</strong> con <code>heapq</code>.
       </p>
 
-      <h2>5.1 Visualizador BFS vs. DFS</h2>
+      <h2>5.1 BFS (cola FIFO) vs. DFS (pila / recursión)</h2>
+      <table>
+        <thead><tr><th>Algoritmo</th><th>Estructura</th><th>Uso principal</th></tr></thead>
+        <tbody>
+          <tr><td><strong>BFS</strong> (Anchura)</td><td>Cola FIFO (<code>deque</code>)</td><td>Camino más corto en grafos sin pesos; exploración capa por capa.</td></tr>
+          <tr><td><strong>DFS</strong> (Profundidad)</td><td>Pila o recursividad</td><td>Detectar ciclos, recorrer componentes conexos (islas) y backtracking.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <div class="callout-title">Error crítico en grafos: olvidar el conjunto <code>visitados</code></div>
+        <p>Si un grafo tiene ciclos (ej. A ↔ B) y no marcas cada nodo en un <code>set</code> <strong>al encolarlo</strong>, entrarás en un bucle infinito.</p>
+      </div>
+
+      <h2>5.2 Visualizador BFS vs. DFS</h2>
       <div id="m16-graph-viz" class="viz-card"></div>
 
       <div class="code-playground">
