@@ -6,14 +6,48 @@ window.MOD6_PART2 = [
     html: `
       <h1>Lección 3 — Usar un bucle <code>while</code> con listas y diccionarios</h1>
       <p>
-        Un bucle <code>for</code> es ideal para recorrer una lista sin modificar su tamaño, pero si necesitas
-        <strong>agregar o eliminar elementos mientras avanzas</strong>, usa un bucle <code>while</code>.
+        Imagina que estás limpiando una cola de usuarios pendientes por verificar, o filtrando una lista de mascotas donde
+        necesitas borrar todas las apariciones de <code>"gato"</code>. Tu primer instinto podría ser escribir un bucle
+        <code>for</code> que recorra la lista y llame a <code>.remove()</code> o <code>.pop()</code> en cada
+        coincidencia. Sin embargo, si haces eso en producción, descubrirás un bug desconcertante: ¡algunos elementos
+        quedan sin borrarse aunque cumplan la condición!
+      </p>
+      <p>
+        A diferencia del bucle <code>for</code> (diseñado para recorrer colecciones de tamaño estable), el bucle
+        <code>while</code> brilla cuando necesitas <strong>agregar, mover o eliminar elementos</strong> de una lista
+        mientras procesas su contenido, o llenar diccionarios dinámicamente desde respuestas del usuario.
       </p>
 
-      <h2>3.1 Mover elementos de una lista a otra</h2>
+      <h2>3.1 Por qué NO debes borrar ni agregar elementos dentro de un <code>for</code></h2>
       <p>
-        El patrón estándar combina <code>while lista_origen:</code> con <code>pop()</code> y
-        <code>append()</code> hasta vaciar la lista de origen:
+        Cuando ejecutas <code>for mascota in mascotas:</code>, Python mantiene un contador interno oculto que avanza paso
+        a paso: índice <code>0</code>, índice <code>1</code>, índice <code>2</code>... Si en el índice <code>1</code>
+        eliminas un elemento, todos los elementos a la derecha se recorren una casilla hacia la izquierda en memoria, pero
+        el contador del <code>for</code> igual avanza al índice <code>2</code>, saltándose sin piedad al elemento que cayó
+        en la posición <code>1</code>:
+      </p>
+
+      <div class="code-block"><pre><code># BUG SILENCIOSO: borrar dentro de un bucle for
+mascotas = ["perro", "gato", "gato", "pez"]
+for m in mascotas:
+    if m == "gato":
+        mascotas.remove(m)
+
+print(mascotas)
+# Resultado real: ['perro', 'gato', 'pez'] -> ¡Sobrevivió un "gato"!
+# En i=1 borró el primer "gato"; el segundo "gato" cayó a i=1, pero el for avanzó a i=2 ("pez").</code></pre></div>
+
+      <p>
+        Este desfase de índices no lanza ninguna excepción ni traceback: simplemente deja datos basura en tu lista. Por
+        esa razón, la regla en Python es tajante: nunca modifiques la longitud de una lista mientras la recorres con un
+        <code>for</code> directo sobre la propia colección original.
+      </p>
+
+      <h2>3.2 Mover elementos con seguridad usando <code>while lista_origen:</code> y <code>.pop()</code></h2>
+      <p>
+        Cuando quieres vaciar una cola de elementos pendientes e ir transfiriéndolos a una lista de procesados, la
+        combinación idiomática es <code>while sin_confirmar:</code> (que es <code>True</code> mientras quede al menos un
+        elemento) junto con <code>.pop()</code> y <code>.append()</code>.
       </p>
 
       <div class="code-playground" data-filename="confirmed_users.py">
@@ -25,8 +59,21 @@ while sin_confirmar:
     print(f"Verificando usuario: {usuario.title()}")
     confirmados.append(usuario)
 
+print("Pendientes:", sin_confirmar)
 print("Confirmados:", confirmados)</textarea>
       </div>
+
+      <p>
+        En la línea 4, <code>while sin_confirmar:</code> aprovecha la evaluación booleana de listas: mientras no esté
+        vacía, entra al cuerpo. En la línea 5, <code>.pop()</code> extrae el último elemento (<code>"candace"</code>) en
+        tiempo constante $O(1)$ y reduce el tamaño de <code>sin_confirmar</code> en uno.
+      </p>
+      <p>
+        Luego la línea 7 agrega ese usuario a <code>confirmados</code>. Tras tres vueltas, <code>sin_confirmar</code> queda
+        vacía (<code>[]</code>), la condición del <code>while</code> evalúa a <code>False</code> y el bucle termina con
+        exactitud. Si necesitabas respetar el orden de llegada (primero en entrar, primero en salir), usarías
+        <code>.pop(0)</code> (o <code>collections.deque.popleft()</code> en colas grandes).
+      </p>
 
       <div class="interactive-widget" id="m6-conveyor-demo">
         <div class="widget-title">Demo interactiva "Cinta transportadora"</div>
@@ -40,24 +87,34 @@ print("Confirmados:", confirmados)</textarea>
         <div class="list-visualizer" id="m6-conv-dst"></div>
       </div>
 
-      <h2>3.2 Eliminar todas las apariciones de un valor</h2>
+      <h2>3.3 Eliminar todas las apariciones con <code>while valor in lista:</code></h2>
       <p>
-        <strong>¿Por qué NO debes borrar elementos de una lista dentro de un bucle <code>for</code>?</strong>
-        Porque Python avanza por índice interno (<code>0, 1, 2...</code>): cuando eliminas el elemento en la posición <code>1</code>, el elemento siguiente se desplaza a la posición <code>1</code>, y el bucle pasa a la <code>2</code>, ¡saltándose elementos sin revisarlos!
-        Por eso, usar <code>while "gato" in mascotas: mascotas.remove("gato")</code> resuelve el problema limpiamente hasta que no quede ninguno:
+        El método <code>lista.remove(valor)</code> elimina únicamente la <em>primera</em> coincidencia que encuentra. Para
+        purgar todas las apariciones de un valor sin sufrir el desfase de índices del <code>for</code>, simplemente
+        envuélvelo en un <code>while valor in lista:</code>.
       </p>
 
       <div class="code-playground" data-filename="pets.py">
         <textarea class="code-editor" spellcheck="false">mascotas = ["perro", "gato", "perro", "pez", "gato", "conejo", "gato"]
+
 while "gato" in mascotas:
     mascotas.remove("gato")
-print(mascotas)</textarea>
+
+print("Lista limpia:", mascotas)</textarea>
       </div>
 
-      <h2>3.3 Llenar un diccionario y validar entradas con <code>.strip().lower()</code></h2>
       <p>
-        Conectando con el Módulo 5, puedes usar una bandera y <code>input()</code> dentro de un <code>while</code>.
-        Al validar respuestas de texto del usuario, normaliza siempre con <code>.strip().lower()</code> para evitar que espacios accidentales o mayúsculas (<code>" NO "</code>) rompan la comparación:
+        En cada iteración, Python vuelve a preguntar <code>"gato" in mascotas</code> desde el principio. Mientras exista
+        al menos un <code>"gato"</code>, ejecuta <code>.remove("gato")</code>; cuando borra el último, la condición pasa a
+        <code>False</code> y el bucle se detiene. Para listas enormes de millones de elementos, una comprensión de listas
+        como <code>[m for m in mascotas if m != "gato"]</code> logra lo mismo en una sola pasada $O(n)$ en lugar de
+        buscar repetidamente.
+      </p>
+
+      <h2>3.4 Llenar un diccionario de encuesta validando respuestas</h2>
+      <p>
+        También puedes combinar un <code>while</code> con una bandera booleana y validación de entrada para construir un
+        diccionario con respuestas limpias de múltiples participantes:
       </p>
 
       <div class="code-playground" data-filename="mountain_poll.py">
@@ -66,16 +123,63 @@ encuesta_activa = True
 
 while encuesta_activa:
     nombre = input("¿Cómo te llamas? ").strip()
-    montana = input("¿Qué montaña te gustaría escalar algún día? ").strip()
-    respuestas[nombre] = montana
+    montana = input("¿Qué montaña te gustaría escalar? ").strip()
+    if nombre and montana:
+        respuestas[nombre] = montana
+
     repetir = input("¿Alguien más responderá? (si/no) ").strip().lower()
     while repetir not in ("si", "sí", "no"):
-        repetir = input("Responde 'si' o 'no': ").strip().lower()
+        repetir = input("Por favor responde 'si' o 'no': ").strip().lower()
     if repetir == "no":
         encuesta_activa = False
 
 for nombre, montana in respuestas.items():
-    print(f"{nombre} quisiera escalar {montana}.")</textarea>
+    print(f"{nombre.title()} quisiera escalar {montana.title()}.")</textarea>
+      </div>
+
+      <p>
+        Observa las capas de protección de este programa: primero sanitizamos <code>nombre</code> y <code>montana</code>
+        con <code>.strip()</code> y verificamos <code>if nombre and montana:</code> antes de guardar en el diccionario
+        para no registrar entradas vacías.
+      </p>
+      <p>
+        Luego, el bucle interno <code>while repetir not in ("si", "sí", "no"):</code> actúa como guardián: si el usuario
+        teclea <code>"tal vez"</code> o pulsa Enter sin texto, vuelve a preguntar hasta recibir una respuesta válida antes
+        de decidir si apaga la bandera <code>encuesta_activa = False</code>.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">No olvides actualizar la lista dentro de <code>while lista:</code></div>
+        <p>
+          Si lees elementos con <code>lista[0]</code> dentro de <code>while lista:</code> sin hacer <code>.pop()</code> ni
+          vaciarla, la lista nunca perderá elementos y tendrás un bucle infinito instantáneo.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Diferencia de rendimiento: <code>while x in l: l.remove(x)</code> vs. comprensión</div>
+        <p>
+          Cada llamada a <code>in</code> y <code>remove()</code> recorre la lista desde el inicio ($O(n)$), por lo que en
+          listas muy largas el <code>while</code> toma tiempo $O(n^2)$. Para listas grandes, prefiere
+          <code>mascotas = [m for m in mascotas if m != "gato"]</code>.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Claves repetidas en la encuesta sobrescriben la respuesta anterior</div>
+        <p>
+          Si dos personas se llaman igual (por ejemplo <code>"Ana"</code>) y usas <code>respuestas[nombre] = montana</code>,
+          la segunda sobrescribirá a la primera. En sistemas reales usarías un identificador único o una lista de valores.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Alternativa segura si necesitas usar <code>for</code> para filtrar</div>
+        <p>
+          Si alguna vez necesitas iterar con <code>for</code> mientras decides qué borrar del original, itera sobre una
+          copia superficial (<code>for m in mascotas[:]:</code>) para mantener intactos los índices del recorrido, o
+          construye una lista nueva filtrada con una comprensión.
+        </p>
       </div>
 
       <div class="exercise-judge" data-exercise-id="ej-7-8"></div>

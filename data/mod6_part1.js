@@ -6,47 +6,112 @@ window.MOD6_PART1 = [
     html: `
       <h1>Lección 1 — Cómo funciona la función <code>input()</code></h1>
       <p>
-        Hasta ahora tus programas usaban valores escritos directamente en el código. Con <code>input()</code>
-        el programa se detiene, muestra un mensaje (<em>prompt</em>) y espera a que el usuario escriba algo.
-        Aquí en el libro, cuando pulses <strong>▶ Ejecutar</strong> sobre un bloque con <code>input()</code>,
-        aparecerá un cuadro de entrada interactivo junto a la salida.
+        Todos los programas que construiste en los módulos anteriores tenían sus datos escritos a fuego dentro del archivo
+        <code>.py</code>. Si querías saludar a otra persona o probar una edad distinta, tenías que editar el código
+        fuente a mano y volver a ejecutarlo. Pero ninguna aplicación real —desde un cajero automático hasta un instalador
+        en consola o un juego de preguntas— funciona así: los programas reales se detienen, escuchan al usuario y
+        reaccionan a lo que escribe en tiempo real.
+      </p>
+      <p>
+        En Python, la puerta de entrada interactiva desde el teclado es la función integrada <code>input()</code>. Aunque
+        parece sencilla, esconde un detalle técnico fundamental sobre el tipo de dato que devuelve y sobre cómo debemos
+        sanitizar y convertir cada respuesta antes de operarla.
       </p>
 
-      <h2>1.1 Escribir indicaciones claras (<em>prompts</em>)</h2>
+      <h2>1.1 Cómo bloquea <code>input()</code>, prompts multilínea y sanitización</h2>
       <p>
-        Termina siempre tu mensaje con un espacio (<code>"¿Cómo te llamas? "</code>) para separar la
-        pregunta de la respuesta. Si el mensaje es largo, constrúyelo en varias líneas usando <code>+=</code>:
+        Cuando Python llega a <code>input(prompt)</code>, muestra el texto del argumento <em>prompt</em> en pantalla y
+        <strong>bloquea la ejecución del programa</strong> por completo hasta que el usuario presiona la tecla
+        <code>Enter</code>. En ese instante, todo lo tecleado antes de <code>Enter</code> se empaqueta en una cadena de
+        texto (<code>str</code>) y se asigna a la variable de la izquierda. En este libro interactivo, al pulsar
+        <strong>▶ Ejecutar</strong> en un bloque con <code>input()</code>, aparecerá un cuadro de entrada junto a la
+        salida.
       </p>
 
       <div class="code-playground" data-filename="greeter.py">
         <textarea class="code-editor" spellcheck="false">prompt = "Si nos dices tu nombre, podemos personalizar los mensajes.\\n"
 prompt += "¿Cómo te llamas? "
 
-nombre = input(prompt)
-print(f"¡Hola, {nombre}!")</textarea>
+nombre = input(prompt).strip()
+print(f"¡Hola, {nombre.title()}!")</textarea>
       </div>
 
-      <h2>1.2 Usar <code>int()</code> para aceptar entrada numérica</h2>
       <p>
-        <code>input()</code> <strong>siempre devuelve texto (<code>str</code>)</strong>, incluso si el usuario
-        escribe <code>25</code>. Si intentas comparar texto con un número (<code>edad &gt;= 18</code>), Python
-        lanzará <code>TypeError</code>. La solución es convertir con <code>int(input(...))</code>. (Si el
-        usuario escribe letras en lugar de dígitos, Python lanzará <code>ValueError</code> indicando que no
-        puede convertir esas letras a entero).
+        En las líneas 1 y 2 construimos un mensaje claro en dos partes usando <code>+=</code>. El salto de línea
+        <code>\\n</code> separa la explicación introductoria de la pregunta final, y el espacio al final de
+        <code>"¿Cómo te llamas? "</code> evita que el cursor del usuario quede pegado al signo de interrogación en una
+        terminal real.
+      </p>
+      <p>
+        Fíjate en la línea 4: encadenamos <code>.strip()</code> directamente sobre el resultado de <code>input(prompt)</code>.
+        Los usuarios con frecuencia dejan espacios accidentales antes o después de escribir (<code>"  ana  "</code>);
+        sanitizar de inmediato con <code>.strip()</code> —y con <code>.lower()</code> cuando comparamos comandos— evita
+        bugs misteriosos en validaciones posteriores.
+      </p>
+
+      <h2>1.2 Conversión con <code>int()</code> / <code>float()</code> y los errores <code>TypeError</code> y <code>ValueError</code></h2>
+      <p>
+        Esta es la regla de oro de <code>input()</code>: <strong>siempre devuelve un <code>str</code></strong>, incluso
+        si el usuario escribe dígitos como <code>25</code> o <code>175</code>. Si intentas comparar directamente esa cadena
+        con un entero, Python detiene la ejecución con un <code>TypeError</code>; y si intentas convertir letras como
+        <code>"veinte"</code> a número con <code>int()</code>, lanzará un <code>ValueError</code>:
+      </p>
+
+      <div class="code-block"><pre><code># Caso A: olvidar convertir str a int antes de comparar
+edad = input("Edad: ")     # Usuario escribe "20" -> edad es str
+if edad >= 18:             # TypeError: '&gt;=' not supported between instances of 'str' and 'int'
+    print("Mayor")
+
+# Caso B: pasar texto no numérico a int()
+altura = int(input("Altura: "))  # Usuario escribe "veinte"
+# ValueError: invalid literal for int() with base 10: 'veinte'</code></pre></div>
+
+      <p>
+        Para realizar comparaciones numéricas o aritmética, debes convertir explícitamente la cadena mediante
+        <code>int(...)</code> para enteros o <code>float(...)</code> para decimales, como en este control de acceso a una
+        montaña rusa:
       </p>
 
       <div class="code-playground" data-filename="rollercoaster.py">
-        <textarea class="code-editor" spellcheck="false">altura = int(input("¿Cuánto mides en cm? "))
-if altura >= 120:
+        <textarea class="code-editor" spellcheck="false">altura_cm = int(input("¿Cuánto mides en cm? "))
+
+if altura_cm >= 120:
     print("¡Tienes altura suficiente para subir!")
 else:
-    print("Podrás subir cuando crezcas un poco más.")</textarea>
+    faltan = 120 - altura_cm
+    print(f"Podrás subir cuando crezcas {faltan} cm más.")</textarea>
       </div>
 
-      <h2>1.3 El operador módulo (<code>%</code>)</h2>
       <p>
-        El operador módulo devuelve el <strong>resto</strong> de una división (<code>7 % 3 = 1</code>). Su uso
-        clásico es comprobar si un número es par o impar (<code>numero % 2 == 0</code>).
+        En la línea 1 se evalúa primero la llamada interna <code>input(...)</code>. Una vez que el usuario pulsa
+        <code>Enter</code>, la cadena resultante (por ejemplo <code>"115"</code>) pasa directo a <code>int("115")</code>,
+        que construye el entero <code>115</code> en memoria y lo guarda en <code>altura_cm</code>. Recién entonces la línea
+        3 puede evaluar <code>115 &gt;= 120</code> sin lanzar <code>TypeError</code>, y la línea 6 puede restar
+        <code>120 - 115</code>.
+      </p>
+
+      <h2>1.3 Usos prácticos del operador módulo (<code>%</code>)</h2>
+      <p>
+        Al validar entradas numéricas, el operador módulo <code>%</code> resulta enormemente útil: devuelve únicamente el
+        <strong>resto</strong> de la división entera (<code>7 % 3</code> vale <code>1</code>). Además de comprobar paridad
+        (<code>n % 2 == 0</code>), sirve para detectar múltiplos de cualquier número (como turnos cada 5 rondas con
+        <code>ronda % 5 == 0</code>) o crear índices cíclicos que vuelven a cero al llegar al final de una lista
+        (<code>indice % len(lista)</code>).
+      </p>
+
+      <div class="code-playground" data-filename="even_or_odd.py">
+        <textarea class="code-editor" spellcheck="false">numero = int(input("Ingresa un número entero: "))
+
+if numero % 2 == 0:
+    print(f"El número {numero} es PAR.")
+else:
+    print(f"El número {numero} es IMPAR (resto {numero % 2}).")</textarea>
+      </div>
+
+      <p>
+        En la línea 3, Python divide <code>numero</code> entre <code>2</code> y toma el residuo. Si el número es par, el
+        residuo es exactamente <code>0</code>, por lo que <code>0 == 0</code> resulta <code>True</code>. Si es impar, el
+        residuo es <code>1</code> y ejecuta la rama <code>else:</code>.
       </p>
 
       <div class="interactive-widget" id="m6-mod-calc">
@@ -59,13 +124,46 @@ else:
         <div class="div-cards" id="m6-mod-cards"></div>
       </div>
 
-      <h2>1.4 Aceptar entrada en Python 2.7 (nota histórica)</h2>
+      <h2>1.4 Nota histórica: <code>raw_input()</code> en Python 2.7</h2>
+      <p>
+        Si alguna vez lees código heredado de Python 2.7, verás la función <code>raw_input()</code>. En aquella versión
+        antigua, <code>input()</code> evaluaba lo que escribía el usuario como código Python ejecutable (un grave riesgo
+        de seguridad), mientras que <code>raw_input()</code> leía texto plano. En Python 3, <code>raw_input()</code> se
+        eliminó y <code>input()</code> adoptó su comportamiento seguro devolviendo siempre <code>str</code>.
+      </p>
+
       <div class="callout">
-        <div class="callout-title">Nota histórica: <code>raw_input()</code> vs. <code>input()</code></div>
+        <div class="callout-title">No uses <code>int()</code> sobre una cadena con decimales como <code>"3.14"</code></div>
         <p>
-          En Python 2.7 se usaba <code>raw_input()</code> para leer texto, mientras que <code>input()</code>
-          evaluaba el texto como código Python. En <strong>Python 3</strong> solo existe <code>input()</code>
-          y siempre devuelve una cadena de texto segura.
+          <code>int("3.14")</code> lanza <code>ValueError</code> porque el punto decimal no es un dígito entero. Si el
+          usuario puede escribir decimales, usa <code>float(input(...))</code> (o <code>int(float(texto))</code> si luego
+          necesitas truncarlo).
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">El usuario puede pulsar Enter sin escribir nada</div>
+        <p>
+          Si el usuario presiona <code>Enter</code> en blanco, <code>input()</code> devuelve la cadena vacía
+          <code>""</code>. Comprueba <code>if not entrada:</code> o valida con <code>.isdigit()</code> antes de llamar a
+          <code>int(entrada)</code>.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Cuidado con <code>%</code> en números negativos</div>
+        <p>
+          En Python, el operador <code>%</code> siempre devuelve un resultado con el mismo signo que el divisor
+          (<code>-7 % 3</code> devuelve <code>2</code>, no <code>-1</code> como en C o Java). Tenlo presente al programar
+          relojes o índices circulares hacia atrás.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Nunca evalúes la entrada del usuario con <code>eval(input())</code></div>
+        <p>
+          Aunque parezca un atajo cómodo para aceptar números o listas, <code>eval()</code> ejecuta cualquier código
+          Python arbitrario que escriba el usuario, abriendo una vulnerabilidad crítica en aplicaciones reales.
         </p>
       </div>
 
@@ -81,18 +179,50 @@ else:
     html: `
       <h1>Lección 2 — Introducción a los bucles <code>while</code></h1>
       <p>
-        Mientras que <code>for</code> recorre una colección finita, el bucle <code>while</code> repite un
-        bloque <strong>MIENTRAS</strong> una condición sea verdadera. Analogía: <em>"mientras tengas hambre,
-        sigue comiendo"</em>.
+        El bucle <code>for</code> es perfecto cuando sabes de antemano sobre qué colección finita vas a iterar: diez
+        usuarios, cien números de <code>range()</code> o los productos de un carrito. Pero ¿qué ocurre cuando no tienes
+        idea de cuántas vueltas dará el programa? Piensa en un menú interactivo que debe seguir pidiendo comandos hasta que
+        el jugador escriba <code>"salir"</code>, o en un motor de videojuego que sigue dibujando fotogramas mientras la
+        partida siga activa y el jugador conserve vidas.
+      </p>
+      <p>
+        Para esa <strong>iteración indefinida</strong> controlada por una condición viva, Python ofrece el bucle
+        <code>while</code>.
       </p>
 
-      <h2>2.1 El bucle <code>while</code> en acción</h2>
-      <div class="code-playground" data-filename="counting.py">
+      <h2>2.1 Diferencia entre <code>for</code> y <code>while</code>, y el patrón centinela</h2>
+      <p>
+        Un bucle <code>for</code> recorre una colección definida elemento por elemento. Un bucle <code>while</code>, en
+        cambio, evalúa una condición booleana antes de cada vuelta: <strong>mientras</strong> la condición sea
+        <code>True</code>, ejecuta el cuerpo y vuelve arriba a reevaluarla; en cuanto pasa a <code>False</code>, sale del
+        bucle.
+      </p>
+
+      <div class="code-playground" data-filename="counting_and_sentinel.py">
         <textarea class="code-editor" spellcheck="false">numero = 1
 while numero <= 5:
-    print(numero)
-    numero += 1</textarea>
+    print("Contando:", numero)
+    numero += 1
+
+mensaje = ""
+while mensaje != "salir":
+    mensaje = input("Escribe algo (o 'salir' para terminar): ").strip().lower()
+    if mensaje != "salir":
+        print("Eco:", mensaje)</textarea>
       </div>
+
+      <p>
+        En las líneas 1 a 4, inicializamos <code>numero = 1</code> antes del bucle para que <code>numero &lt;= 5</code>
+        pueda evaluarse en la primera entrada. En cada vuelta se imprime el valor y <code>numero += 1</code> acerca la
+        variable hacia el límite de salida; cuando <code>numero</code> llega a <code>6</code>, la condición pasa a
+        <code>False</code> y el bucle concluye.
+      </p>
+      <p>
+        Las líneas 6 a 10 muestran el clásico <strong>patrón de valor centinela</strong>: definimos
+        <code>mensaje = ""</code> de partida y repetimos mientras sea distinto de la palabra clave <code>"salir"</code>.
+        El <code>if mensaje != "salir":</code> interno evita que el programa imprima el eco de la propia palabra de
+        despedida antes de cerrar.
+      </p>
 
       <div class="flow-diagram" id="m6-flow-while" aria-label="Flujo de ejecución del bucle while">
         <div class="flow-node" data-w-step="0">
@@ -115,47 +245,92 @@ while numero <= 5:
         </div>
       </div>
 
-      <h2>2.2 Dejar que el usuario decida cuándo salir</h2>
+      <h2>2.2 Bandera booleana (<code>activo = True</code>) para múltiples condiciones de salida</h2>
       <p>
-        Inicializa la variable de control antes del bucle (ej. <code>mensaje = ""</code>) para que Python
-        pueda evaluar <code>while mensaje != "salir":</code> en la primera vuelta.
+        Cuando un bucle puede detenerse por varios motivos distintos (el usuario escribe <code>"salir"</code>, se agotan
+        los intentos o se queda sin energía), meter todas esas comparaciones en el encabezado del <code>while</code> lo
+        vuelve ilegible. La solución profesional es usar una <strong>bandera booleana</strong> (<em>flag</em>) llamada
+        <code>activo = True</code>.
       </p>
 
-      <h2>2.3 Usar una bandera (<em>flag</em>)</h2>
+      <div class="code-playground" data-filename="flag_loop.py">
+        <textarea class="code-editor" spellcheck="false">activo = True
+intentos = 0
+
+while activo:
+    texto = input("Comando (o 'salir'): ").strip().lower()
+    intentos += 1
+    if texto == "salir":
+        activo = False
+        print("Cerrando sesión por petición del usuario.")
+    elif intentos >= 3:
+        activo = False
+        print("Límite de 3 comandos alcanzado.")
+    else:
+        print(f"Ejecutando comando #{intentos}: {texto}")</textarea>
+      </div>
+
       <p>
-        Cuando hay varias condiciones que pueden detener un programa (como en un videojuego), usa una
-        variable booleana <code>activo = True</code> y corre <code>while activo:</code>; cualquiera de los
-        eventos puede cambiar <code>activo = False</code>.
+        Aquí el encabezado <code>while activo:</code> permanece limpio y expresivo. Cualquiera de los eventos internos
+        (escribir <code>"salir"</code> o llegar a 3 intentos) cambia <code>activo = False</code>, permitiendo terminar la
+        vuelta actual de forma ordenada y detener el bucle al volver a evaluar la condición.
       </p>
 
-      <h2>2.4 Usar <code>break</code> para salir de un bucle</h2>
+      <h2>2.3 <code>break</code> vs. <code>continue</code> y el peligro del bucle infinito</h2>
       <p>
-        La sentencia <code>break</code> termina inmediatamente el bucle actual sin ejecutar el resto del
-        bloque (también funciona dentro de bucles <code>for</code>).
+        Además de cambiar una bandera, dispones de dos saltos de control inmediatos (válidos también en bucles
+        <code>for</code>): <code>break</code> abandona el bucle por completo al instante, mientras que
+        <code>continue</code> interrumpe únicamente la iteración actual y regresa directo arriba para evaluar la siguiente
+        vuelta.
       </p>
 
-      <h2>2.5 Usar <code>continue</code> en un bucle</h2>
+      <div class="code-playground" data-filename="break_continue.py">
+        <textarea class="code-editor" spellcheck="false">n = 0
+while n < 6:
+    n += 1
+    if n == 3:
+        continue   # Salta solo el 3 y vuelve al while
+    if n == 5:
+        break      # Corta el bucle por completo al llegar a 5
+    print("Procesado:", n)</textarea>
+      </div>
+
       <p>
-        <code>continue</code> salta el resto de la vuelta actual y regresa al inicio del bucle para evaluar la
-        siguiente iteración (útil para imprimir solo impares, saltando los pares).
+        Observa con atención el orden de las líneas 3 y 4: <code>n += 1</code> está <strong>antes</strong> del
+        <code>continue</code>. Cuando <code>n</code> vale <code>3</code>, <code>continue</code> salta el resto de la
+        vuelta (omitiendo imprimir <code>3</code>) y vuelve a <code>while n &lt; 6:</code>. En la siguiente vuelta
+        <code>n</code> pasa a <code>4</code>, se imprime <code>4</code>, y al llegar a <code>5</code> el <code>break</code>
+        termina todo el bucle sin imprimir <code>5</code> ni <code>6</code>.
       </p>
 
-      <table>
-        <thead>
-          <tr><th>Sentencia</th><th>Efecto inmediato</th><th>Cuándo usarla</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>break</code></td><td>Abandona el bucle por completo</td><td>Cuando encuentras lo buscado o el usuario pide salir.</td></tr>
-          <tr><td><code>continue</code></td><td>Salta a la siguiente iteración</td><td>Cuando quieres omitir ciertos elementos sin parar el bucle.</td></tr>
-        </tbody>
-      </table>
+      <div class="interactive-widget" id="m6-break-continue-lab">
+        <div class="widget-title">Simulador visual: <code>break</code> vs. <code>continue</code> sobre <code>n = 1..6</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-del" id="m6-bc-break">Modo: if n == 3: break</button>
+          <button type="button" class="code-btn btn-viz-mod" id="m6-bc-cont">Modo: if n == 3: continue</button>
+        </div>
+        <div class="demo-code-line" id="m6-bc-code"></div>
+        <div class="list-visualizer" id="m6-bc-cells"></div>
+        <div id="m6-bc-msg" style="font-size:0.88rem;margin-top:6px;"></div>
+      </div>
 
-      <h2>2.6 Evitar bucles infinitos</h2>
+      <h2>2.4 Error deliberado: <code>continue</code> antes de incrementar el contador (bucle infinito)</h2>
       <p>
-        Si la condición nunca pasa a <code>False</code> (por ejemplo al olvidar <code>x += 1</code>), tendrás
-        un <strong>bucle infinito</strong>. En una terminal local se detiene con <code>Ctrl+C</code>. En esta
-        web, Pyodide corre dentro de un <strong>Web Worker</strong> con límite de tiempo: si un programa tarda
-        demasiado, se corta automáticamente con un aviso amigable.
+        Si por descuido colocas <code>n += 1</code> <em>después</em> de un <code>continue</code>, la variable queda
+        congelada para siempre en el mismo valor, creando un <strong>bucle infinito</strong>:
+      </p>
+
+      <div class="code-block"><pre><code>n = 0
+while n &lt; 6:
+    if n == 3:
+        continue   # ¡TRAMPA! Salta n += 1 para siempre
+    print(n)
+    n += 1         # Nunca se alcanza cuando n == 3</code></pre></div>
+
+      <p>
+        En una terminal local detienes un bucle infinito con <code>Ctrl+C</code>. Aquí en el libro, Pyodide ejecuta tu
+        código dentro de un <strong>Web Worker</strong> aislado con límite de tiempo: si un bucle infinito no termina en
+        pocos segundos, el navegador cancela el trabajador automáticamente sin congelar la pestaña y te muestra un aviso.
       </p>
 
       <div class="interactive-widget" id="m6-while-sim">
@@ -174,6 +349,41 @@ while numero <= 5:
         <div class="demo-code-line" id="m6-lg-code" style="white-space: pre-wrap;"></div>
         <div class="demo-controls" id="m6-lg-opts" style="margin-top: 10px;"></div>
         <div id="m6-lg-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Verifica siempre la "condición de progreso" en cada <code>while</code></div>
+        <p>
+          Antes de pulsar Ejecutar, localiza la línea dentro del <code>while</code> que modifica la variable de control
+          (<code>x += 1</code>, <code>lista.pop()</code> o <code>activo = False</code>) y asegúrate de que sea
+          alcanzable en todas las ramas.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title"><code>while True:</code> con <code>break</code> vs. bandera <code>activo</code></div>
+        <p>
+          Escribir <code>while True:</code> combinado con un <code>if ...: break</code> es muy común cuando la condición de
+          salida solo se conoce a mitad del bloque (por ejemplo tras llamar a <code>input()</code>), evitando inicializar
+          variables ficticias antes del bucle.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title"><code>break</code> solo rompe el bucle más interno</div>
+        <p>
+          Si tienes un <code>while</code> dentro de otro bucle y ejecutas <code>break</code> en el interno, únicamente
+          sales de ese bucle interior; el bucle exterior continuará su ejecución normal.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Cuidado al comparar <code>while x != 10:</code> con pasos de 2</div>
+        <p>
+          Si empiezas en <code>x = 1</code> y sumas <code>x += 2</code> (1, 3, 5, 7, 9, 11...), <code>x</code> nunca
+          valdrá exactamente <code>10</code> y el bucle será infinito. Usa desigualdades seguras como
+          <code>while x &lt; 10:</code>.
+        </p>
       </div>
 
       <div class="exercise-judge" data-exercise-id="ej-7-4"></div>

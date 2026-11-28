@@ -2109,6 +2109,69 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 7. Simulador visual break vs continue (Lección 2)
+    const bcBox = document.getElementById("m6-break-continue-lab");
+    if (bcBox) {
+      const btnBreak = document.getElementById("m6-bc-break");
+      const btnCont = document.getElementById("m6-bc-cont");
+      const codeEl = document.getElementById("m6-bc-code");
+      const cellsEl = document.getElementById("m6-bc-cells");
+      const msgEl = document.getElementById("m6-bc-msg");
+
+      let mode = "break";
+
+      const renderBC = () => {
+        const kw = mode === "break" ? "break" : "continue";
+        codeEl.innerHTML = highlightPython(`for n in range(1, 7):\n    if n == 3:\n        ${kw}\n    print(n)`);
+
+        const nums = [1, 2, 3, 4, 5, 6];
+        cellsEl.innerHTML = nums
+          .map((n) => {
+            let style = "";
+            let tag = "impreso";
+            if (mode === "break") {
+              if (n < 3) {
+                style = "border-color:var(--viz-add);background:color-mix(in srgb, var(--viz-add) 14%, transparent);";
+              } else if (n === 3) {
+                style = "border-color:var(--viz-del);background:color-mix(in srgb, var(--viz-del) 16%, transparent);";
+                tag = "break (detiene)";
+              } else {
+                style = "opacity:0.4;";
+                tag = "sin visitar";
+              }
+            } else {
+              if (n === 3) {
+                style = "border-color:var(--viz-mod);background:color-mix(in srgb, var(--viz-mod) 16%, transparent);";
+                tag = "continue (salta)";
+              } else {
+                style = "border-color:var(--viz-add);background:color-mix(in srgb, var(--viz-add) 14%, transparent);";
+              }
+            }
+            return `
+              <div class="list-cell" style="${style}">
+                <div class="list-cell-idx">n=${n}</div>
+                <div class="list-cell-val">${escapeHtml(tag)}</div>
+              </div>`;
+          })
+          .join("");
+
+        msgEl.innerHTML =
+          mode === "break"
+            ? `<span style="color:var(--viz-del);font-weight:600;">Salida: 1, 2 — al llegar a n=3, break corta todo el bucle y 4, 5, 6 nunca se visitan.</span>`
+            : `<span style="color:var(--viz-add);font-weight:600;">Salida: 1, 2, 4, 5, 6 — continue omite únicamente el 3 y sigue con el resto.</span>`;
+      };
+
+      btnBreak.addEventListener("click", () => {
+        mode = "break";
+        renderBC();
+      });
+      btnCont.addEventListener("click", () => {
+        mode = "continue";
+        renderBC();
+      });
+      renderBC();
+    }
   }
 
   function initMod7Widgets() {
