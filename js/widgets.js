@@ -1534,6 +1534,118 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 7. Evaluador de tablas de verdad + cortocircuito (Lección 2)
+    const tlBox = document.getElementById("m4-truth-lab");
+    if (tlBox) {
+      const btnA = document.getElementById("m4-tl-a");
+      const btnB = document.getElementById("m4-tl-b");
+      const opSel = document.getElementById("m4-tl-op");
+      const outEl = document.getElementById("m4-tl-out");
+      let valA = true;
+      let valB = true;
+
+      const renderTruthLab = () => {
+        const op = opSel.value;
+        btnA.textContent = `A: ${valA ? "True" : "False"}`;
+        btnA.className = `code-btn ${valA ? "btn-viz-add" : "btn-viz-del"}`;
+        btnB.textContent = `B: ${valB ? "True" : "False"}`;
+        btnB.className = `code-btn ${valB ? "btn-viz-add" : "btn-viz-del"}`;
+        btnB.disabled = op === "not";
+        btnB.style.opacity = op === "not" ? "0.45" : "1";
+
+        let res = false;
+        let shortCircuit = false;
+        let expr = "";
+        if (op === "and") {
+          res = valA && valB;
+          shortCircuit = !valA;
+          expr = `${valA ? "True" : "False"} and ${valB ? "True" : "False"}`;
+        } else if (op === "or") {
+          res = valA || valB;
+          shortCircuit = valA;
+          expr = `${valA ? "True" : "False"} or ${valB ? "True" : "False"}`;
+        } else {
+          res = !valA;
+          expr = `not ${valA ? "True" : "False"}`;
+        }
+
+        const color = res ? "var(--viz-add)" : "var(--viz-del)";
+        const scBadge = shortCircuit
+          ? ` <span style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:600;border:1px solid var(--viz-copy);color:var(--viz-copy);">⚡ Cortocircuito: B no se evaluó</span>`
+          : "";
+        outEl.innerHTML = `${highlightPython(expr)} → <strong style="color:${color};">${res ? "True" : "False"}</strong>${scBadge}`;
+      };
+
+      btnA.addEventListener("click", () => {
+        valA = !valA;
+        renderTruthLab();
+      });
+      btnB.addEventListener("click", () => {
+        valB = !valB;
+        renderTruthLab();
+      });
+      opSel.addEventListener("change", renderTruthLab);
+      renderTruthLab();
+    }
+
+    // 8. Ruteador animado if-elif-else vs múltiples if (Lección 3)
+    const brBox = document.getElementById("m4-branch-router");
+    if (brBox) {
+      const ageSlider = document.getElementById("m4-br-age");
+      const ageVal = document.getElementById("m4-br-age-val");
+      const panelsEl = document.getElementById("m4-br-panels");
+
+      const renderRouter = () => {
+        const edad = parseInt(ageSlider.value, 10);
+        ageVal.textContent = String(edad);
+
+        const elifBranches = [
+          { code: "if edad < 18:", label: "Menor", match: edad < 18 },
+          { code: "elif edad < 65:", label: "Adulto", match: edad >= 18 && edad < 65 },
+          { code: "else:", label: "Senior", match: edad >= 65 }
+        ];
+        let hitElif = false;
+        const elifHtml = elifBranches
+          .map((b) => {
+            if (hitElif) {
+              return `<div style="padding:4px 8px;opacity:0.45;"><code>${escapeHtml(b.code)}</code> → saltada</div>`;
+            }
+            if (b.match) {
+              hitElif = true;
+              return `<div style="padding:4px 8px;border-left:3px solid var(--viz-add);background:color-mix(in srgb, var(--viz-add) 12%, transparent);"><code>${escapeHtml(b.code)}</code> → <strong style="color:var(--viz-add);">✅ Ejecuta (${escapeHtml(b.label)})</strong></div>`;
+            }
+            return `<div style="padding:4px 8px;border-left:3px solid var(--viz-del);"><code>${escapeHtml(b.code)}</code> → False</div>`;
+          })
+          .join("");
+
+        const multiIfs = [
+          { code: "if edad >= 18:", label: "Puede votar", match: edad >= 18 },
+          { code: "if edad >= 21:", label: "Licencia pro", match: edad >= 21 },
+          { code: "if edad >= 65:", label: "Descuento senior", match: edad >= 65 }
+        ];
+        const multiHtml = multiIfs
+          .map((b) =>
+            b.match
+              ? `<div style="padding:4px 8px;border-left:3px solid var(--viz-add);background:color-mix(in srgb, var(--viz-add) 12%, transparent);"><code>${escapeHtml(b.code)}</code> → <strong style="color:var(--viz-add);">✅ Ejecuta (${escapeHtml(b.label)})</strong></div>`
+              : `<div style="padding:4px 8px;border-left:3px solid var(--viz-del);"><code>${escapeHtml(b.code)}</code> → False</div>`
+          )
+          .join("");
+
+        panelsEl.innerHTML = `
+          <div class="div-card">
+            <strong>Cadena <code>if-elif-else</code> (exclusiva)</strong>
+            <div style="margin-top:6px;font-size:0.82rem;">${elifHtml}</div>
+          </div>
+          <div class="div-card">
+            <strong>Múltiples <code>if</code> (acumulativos)</strong>
+            <div style="margin-top:6px;font-size:0.82rem;">${multiHtml}</div>
+          </div>`;
+      };
+
+      ageSlider.addEventListener("input", renderRouter);
+      renderRouter();
+    }
   }
 
   function initMod5Widgets() {
