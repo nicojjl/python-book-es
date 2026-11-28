@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libro de Python</title>
+  <meta name="description" content="Frontend interactivo para libro de Python con tipografía LaTeX." />
+
+  <!-- Tipografía LaTeX (Computer Modern Serif) y monoespaciada técnica -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar izquierdo -->
+    <aside id="sidebar" class="sidebar" aria-label="Índice del libro">
+      <div class="sidebar-header">
+        <a href="#portada" class="brand-link">
+          <span class="brand-title">Libro de Python</span>
+        </a>
+        <span id="progress-summary" class="progress-summary">0% (0/0)</span>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Cerrar índice" title="Cerrar índice">✕</button>
+      </div>
+
+      <div class="sidebar-progress-track">
+        <div id="progress-bar" class="sidebar-progress-fill"></div>
+      </div>
+
+      <nav id="chapter-nav" class="chapter-nav"></nav>
+
+      <div class="sidebar-footer">
+        <span id="runtime-status" class="runtime-status">Python 3 Interactivo</span>
+        <button id="reset-progress-btn" class="reset-link" type="button">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <!-- Overlay para móviles -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Contenedor principal -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn" aria-label="Mostrar u ocultar índice" title="Mostrar u ocultar índice (S)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="theme-picker">
+            <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+            </button>
+            <div id="theme-menu" class="theme-menu hidden" role="menu">
+              <button class="theme-option" data-theme-value="paper" role="menuitem">📜 Papel (Por defecto)</button>
+              <button class="theme-option" data-theme-value="light" role="menuitem">☀️ Claro</button>
+              <button class="theme-option" data-theme-value="coal" role="menuitem">🌑 Oscuro</button>
+              <button class="theme-option" data-theme-value="ayu" role="menuitem">🌌 Noche</button>
+            </div>
+          </div>
+
+          <button id="search-toggle" class="icon-btn" aria-label="Buscar" title="Buscar (S /)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="topbar-title" id="topbar-title">Libro de Python</div>
+
+        <div class="topbar-right">
+          <a href="https://github.com/nicojjl/python-book-es" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Repositorio en GitHub" aria-label="Repositorio en GitHub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Buscador desplegable -->
+      <div id="search-bar" class="search-bar hidden">
+        <div class="search-inner">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar en el libro..."
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results"></div>
+        </div>
+      </div>
+
+      <!-- Área de lectura -->
+      <main id="main-content" class="content-area">
+        <article id="chapter-article" class="chapter-article"></article>
+
+        <div class="chapter-actions">
+          <button id="mark-complete-btn" class="complete-btn" type="button">
+            ✓ Marcar como completado
+          </button>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Navegación entre secciones">
+          <a id="prev-chapter" class="pager-link prev hidden" href="#">
+            <span class="pager-dir">← Anterior</span>
+            <span class="pager-title" id="prev-title"></span>
+          </a>
+          <a id="next-chapter" class="pager-link next hidden" href="#">
+            <span class="pager-dir">Siguiente →</span>
+            <span class="pager-title" id="next-title"></span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="data/chapters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
