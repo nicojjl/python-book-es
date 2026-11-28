@@ -38,11 +38,20 @@
      ======================================================================== */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(STORAGE_THEME, theme);
+    try {
+      localStorage.setItem(STORAGE_THEME, theme);
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
   }
 
   function initTheme() {
-    const saved = localStorage.getItem(STORAGE_THEME) || "paper";
+    let saved = "paper";
+    try {
+      saved = localStorage.getItem(STORAGE_THEME) || "paper";
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
     applyTheme(saved);
 
     els.themeToggle.addEventListener("click", (e) => {
@@ -75,7 +84,11 @@
   }
 
   function saveCompletedSet(set) {
-    localStorage.setItem(STORAGE_PROGRESS, JSON.stringify([...set]));
+    try {
+      localStorage.setItem(STORAGE_PROGRESS, JSON.stringify([...set]));
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
   }
 
   function updateProgressUI() {
@@ -137,7 +150,11 @@
     els.sidebarOverlay.addEventListener("click", closeMobileSidebar);
 
     els.resetProgressBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_PROGRESS);
+      try {
+        localStorage.removeItem(STORAGE_PROGRESS);
+      } catch {
+        // Ignorar si el almacenamiento está restringido
+      }
       updateProgressUI();
     });
   }
@@ -188,8 +205,9 @@
       batched: (text) => logs.push(text)
     });
 
+    const globals = py.toPy({ __name__: "__main__" });
     try {
-      await py.runPythonAsync(code);
+      await py.runPythonAsync(code, { globals });
       return {
         ok: true,
         output: logs.length ? logs.join("\n") : "(Ejecución completada sin salida)"
@@ -199,6 +217,8 @@
         ok: false,
         output: err.message || String(err)
       };
+    } finally {
+      globals.destroy();
     }
   }
 
@@ -339,6 +359,15 @@
   /* ========================================================================
      Búsqueda
      ======================================================================== */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function stripHtml(html) {
     const tmp = document.createElement("div");
     tmp.innerHTML = html;
@@ -381,14 +410,14 @@
         ? matches
             .map(
               ({ ch, snippet }) => `
-            <a class="search-result-item" href="#${ch.id}">
-              <div class="search-result-title">${ch.title}</div>
-              <div class="search-result-snippet">${snippet}</div>
+            <a class="search-result-item" href="#${escapeHtml(ch.id)}">
+              <div class="search-result-title">${escapeHtml(ch.title)}</div>
+              <div class="search-result-snippet">${escapeHtml(snippet)}</div>
             </a>
           `
             )
             .join("")
-        : `<div class="search-result-snippet">Sin resultados para "${q}".</div>`;
+        : `<div class="search-result-snippet">Sin resultados para "${escapeHtml(q)}".</div>`;
     });
 
     els.searchResults.addEventListener("click", (e) => {
@@ -398,11 +427,31 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        els.searchBar.classList.add("hidden");
+        els.themeMenu.classList.add("hidden");
+        if (document.activeElement === els.searchInput) {
+          els.searchInput.blur();
+        }
+        return;
+      }
+
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
       if (e.key === "/" || e.key === "s" || e.key === "S") {
         e.preventDefault();
         els.searchBar.classList.remove("hidden");
         els.searchInput.focus();
+      } else if (e.key === "ArrowLeft" && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        const idx = chapters.findIndex((c) => c.id === currentChapterId);
+        if (idx > 0) {
+          window.location.hash = `#${chapters[idx - 1].id}`;
+        }
+      } else if (e.key === "ArrowRight" && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        const idx = chapters.findIndex((c) => c.id === currentChapterId);
+        if (idx >= 0 && idx < chapters.length - 1) {
+          window.location.hash = `#${chapters[idx + 1].id}`;
+        }
       }
     });
   }
