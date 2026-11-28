@@ -1,7 +1,27 @@
 /**
- * Índice maestro de capítulos del libro.
+ * Índice maestro de capítulos y módulos del libro.
  */
 window.BOOK_CHAPTERS = [
-  ...(window.MOD1_PART1 || []),
-  ...(window.MOD1_PART2 || [])
+  ...(window.MOD1_PART1 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-1",
+    moduleTitle: ch.moduleTitle || "Módulo 1. Fundamentos de Python"
+  })),
+  ...(window.MOD1_PART2 || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-1",
+    moduleTitle: ch.moduleTitle || "Módulo 1. Fundamentos de Python"
+  }))
 ];
+
+window.BOOK_MODULES = window.BOOK_CHAPTERS.reduce((modules, ch) => {
+  const modId = ch.moduleId || "general";
+  const modTitle = ch.moduleTitle || "Contenido";
+  let mod = modules.find((m) => m.id === modId);
+  if (!mod) {
+    mod = { id: modId, title: modTitle, chapters: [] };
+    modules.push(mod);
+  }
+  mod.chapters.push(ch);
+  return modules;
+}, []);

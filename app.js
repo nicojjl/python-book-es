@@ -2,9 +2,12 @@
   "use strict";
 
   const chapters = window.BOOK_CHAPTERS || [];
+  const modules = window.BOOK_MODULES || [];
   const STORAGE_THEME = "pybook_theme";
   const STORAGE_PROGRESS = "pybook_progress";
   const STORAGE_SOLVED = "pybook_solved_exercises";
+  const expandedNodes = new Set();
+  let pendingSectionId = null;
 
   const els = {
     nav: document.getElementById("chapter-nav"),
@@ -92,6 +95,18 @@
     }
   }
 
+  function buildStatusIcon(ratio) {
+    if (ratio >= 1) {
+      return `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    if (ratio > 0) {
+      const c = 37.7;
+      const offset = (c * (1 - ratio)).toFixed(2);
+      return `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--sidebar-muted)" stroke-width="1.5" opacity="0.28"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round" transform="rotate(-90 8 8)"/></svg>`;
+    }
+    return `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.32"/></svg>`;
+  }
+
   function updateProgressUI() {
     const completed = getCompletedSet();
     const total = chapters.length || 1;
@@ -107,10 +122,23 @@
       ? "✓ Completado"
       : "✓ Marcar como completado";
 
-    document.querySelectorAll(".nav-item").forEach((item) => {
-      const check = item.querySelector(".nav-check");
-      if (check) {
-        check.textContent = completed.has(item.dataset.id) ? "✓" : "";
+    modules.forEach((mod) => {
+      const modCount = mod.chapters.filter((c) => completed.has(c.id)).length;
+      const modRatio = mod.chapters.length ? modCount / mod.chapters.length : 0;
+      const modIcon = els.nav.querySelector(`.nav-status-icon[data-module-status="${mod.id}"]`);
+      if (modIcon) {
+        modIcon.classList.toggle("is-done", modRatio >= 1);
+        modIcon.classList.toggle("is-partial", modRatio > 0 && modRatio < 1);
+        modIcon.innerHTML = buildStatusIcon(modRatio);
+      }
+    });
+
+    chapters.forEach((ch) => {
+      const ratio = completed.has(ch.id) ? 1 : 0;
+      const chIcon = els.nav.querySelector(`.nav-status-icon[data-chapter-status="${ch.id}"]`);
+      if (chIcon) {
+        chIcon.classList.toggle("is-done", ratio >= 1);
+        chIcon.innerHTML = buildStatusIcon(ratio);
       }
     });
   }
@@ -118,16 +146,68 @@
   /* ========================================================================
      Sidebar y Navegación
      ======================================================================== */
+  function extractHeadings(html, chapterId) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    return Array.from(tmp.querySelectorAll("h2")).map((h2, idx) => ({
+      id: h2.id || `sec-${chapterId}-${idx + 1}`,
+      text: (h2.textContent || "").trim()
+    }));
+  }
+
   function renderSidebar() {
-    els.nav.innerHTML = chapters
-      .map(
-        (ch) => `
-      <a href="#${ch.id}" class="nav-item ${ch.isSub ? "is-sub" : ""}" data-id="${ch.id}">
-        <span>${ch.title}</span>
-        <span class="nav-check" aria-hidden="true"></span>
-      </a>
-    `
-      )
+    const activeChapter = chapters.find((c) => c.id === currentChapterId) || chapters[0];
+    if (activeChapter?.moduleId) {
+      expandedNodes.add(activeChapter.moduleId);
+    }
+
+    els.nav.innerHTML = modules
+      .map((mod) => {
+        const modExpanded = expandedNodes.has(mod.id);
+        const chaptersHtml = mod.chapters
+          .map((ch) => {
+            const headings = extractHeadings(ch.html, ch.id);
+            const hasChildren = headings.length > 0;
+            const chExpanded = expandedNodes.has(ch.id);
+            const subHtml = hasChildren
+              ? `<div class="nav-children">${headings
+                  .map(
+                    (h) =>
+                      `<a href="#${escapeHtml(ch.id)}" class="nav-sub-link" data-chapter-id="${escapeHtml(ch.id)}" data-section-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`
+                  )
+                  .join("")}</div>`
+              : "";
+
+            return `
+              <div class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(ch.id)}">
+                <div class="nav-row ${ch.id === currentChapterId ? "active" : ""}" data-chapter-row="${escapeHtml(ch.id)}">
+                  ${
+                    hasChildren
+                      ? `<button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar lección">▸</button>`
+                      : `<span class="nav-caret-spacer" aria-hidden="true"></span>`
+                  }
+                  <a href="#${escapeHtml(ch.id)}" class="nav-label" data-id="${escapeHtml(ch.id)}">${escapeHtml(ch.title)}</a>
+                  <span class="nav-status-icon" data-chapter-status="${escapeHtml(ch.id)}" aria-hidden="true"></span>
+                </div>
+                ${subHtml}
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(mod.id)}">
+            <div class="nav-row is-module">
+              <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar módulo">▸</button>
+              <button type="button" class="nav-module-btn">${escapeHtml(mod.title)}</button>
+              <span class="nav-status-icon" data-module-status="${escapeHtml(mod.id)}" aria-hidden="true"></span>
+            </div>
+            <div class="nav-children">
+              ${chaptersHtml}
+            </div>
+          </div>
+        `;
+      })
       .join("");
   }
 
@@ -136,7 +216,48 @@
     els.sidebarOverlay.classList.add("hidden");
   }
 
+  function scrollToSection(sectionId) {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
   function initSidebarControls() {
+    els.nav.addEventListener("click", (e) => {
+      const caret = e.target.closest(".nav-toggle-caret");
+      const modBtn = e.target.closest(".nav-module-btn");
+      if (caret || modBtn) {
+        e.preventDefault();
+        const group = (caret || modBtn).closest(".nav-group");
+        const nodeId = group?.dataset.nodeId;
+        if (nodeId) {
+          if (expandedNodes.has(nodeId)) {
+            expandedNodes.delete(nodeId);
+            group.classList.remove("is-expanded");
+          } else {
+            expandedNodes.add(nodeId);
+            group.classList.add("is-expanded");
+          }
+        }
+        return;
+      }
+
+      const subLink = e.target.closest(".nav-sub-link");
+      if (subLink) {
+        e.preventDefault();
+        const chId = subLink.dataset.chapterId;
+        const secId = subLink.dataset.sectionId;
+        if (chId === currentChapterId) {
+          scrollToSection(secId);
+          closeMobileSidebar();
+        } else {
+          pendingSectionId = secId;
+          window.location.hash = `#${chId}`;
+        }
+      }
+    });
+
     els.sidebarToggle.addEventListener("click", () => {
       if (window.innerWidth <= 900) {
         const opening = !document.body.classList.contains("sidebar-open-mobile");
@@ -776,11 +897,20 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
 
     currentChapterId = chapter.id;
     els.article.innerHTML = chapter.html;
+    els.article.querySelectorAll("h2").forEach((h2, idx) => {
+      if (!h2.id) h2.id = `sec-${chapter.id}-${idx + 1}`;
+    });
     els.topbarTitle.textContent = chapter.title;
     document.title = `${chapter.title} — Libro de Python`;
 
-    document.querySelectorAll(".nav-item").forEach((item) => {
-      item.classList.toggle("active", item.dataset.id === chapter.id);
+    if (chapter.moduleId && !expandedNodes.has(chapter.moduleId)) {
+      expandedNodes.add(chapter.moduleId);
+      const modGroup = els.nav.querySelector(`.nav-group[data-node-id="${chapter.moduleId}"]`);
+      if (modGroup) modGroup.classList.add("is-expanded");
+    }
+
+    els.nav.querySelectorAll(".nav-row[data-chapter-row]").forEach((row) => {
+      row.classList.toggle("active", row.dataset.chapterRow === chapter.id);
     });
 
     const prev = chapters[safeIdx - 1];
@@ -808,7 +938,13 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (pendingSectionId) {
+      const targetSec = pendingSectionId;
+      pendingSectionId = null;
+      scrollToSection(targetSec);
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 
   /* ========================================================================
