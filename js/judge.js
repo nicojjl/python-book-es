@@ -107,11 +107,15 @@ def _analyze(source, checks_json):
     statements = set()
     loops = set()
     var_counts = {}
+    bool_ops = set()
+    cmp_ops = set()
     has_fstring = False
     has_list = False
     has_tuple = False
     has_listcomp = False
     has_slice = False
+    has_if = False
+    has_elif = False
     has_subscript_assign = False
     hardcoded_prints = set()
 
@@ -127,6 +131,15 @@ def _analyze(source, checks_json):
             loops.add("for")
         elif isinstance(node, ast.While):
             loops.add("while")
+        elif isinstance(node, ast.If):
+            has_if = True
+            if node.orelse and len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
+                has_elif = True
+        elif isinstance(node, ast.BoolOp):
+            bool_ops.add(type(node.op).__name__)
+        elif isinstance(node, ast.Compare):
+            for op in node.ops:
+                cmp_ops.add(type(op).__name__)
         elif isinstance(node, ast.List):
             has_list = True
         elif isinstance(node, ast.Tuple):
@@ -194,6 +207,14 @@ def _analyze(source, checks_json):
             ok = (not chk["requireListComp"]) or has_listcomp
         elif "requireSlices" in chk:
             ok = (not chk["requireSlices"]) or has_slice
+        elif "requireIf" in chk:
+            ok = (not chk["requireIf"]) or has_if
+        elif "requireElif" in chk:
+            ok = (not chk["requireElif"]) or has_elif
+        elif "requireBoolOps" in chk:
+            ok = all(b in bool_ops for b in chk["requireBoolOps"])
+        elif "requireCmpOps" in chk:
+            ok = all(c in cmp_ops for c in chk["requireCmpOps"])
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

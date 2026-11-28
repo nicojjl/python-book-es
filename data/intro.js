@@ -52,8 +52,8 @@ window.BOOK_INTRO = [
           </tr>
           <tr>
             <td><strong>Módulo 4</strong></td>
-            <td>Condicionales <code>if</code>, operadores lógicos y diccionarios.</td>
-            <td>🗓️ Planificado</td>
+            <td>Condicionales <code>if</code>, operadores lógicos, <code>in</code>/<code>not in</code> y estilo PEP 8.</td>
+            <td>✅ Disponible</td>
           </tr>
           <tr>
             <td><strong>Módulo 5</strong></td>
