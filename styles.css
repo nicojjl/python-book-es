@@ -29,6 +29,13 @@
   --callout-border: #b8561c;
   --table-header-bg: #eae7df;
   --shadow: 0 8px 24px rgba(38, 36, 34, 0.12);
+  --tok-keyword: #9e3f14;
+  --tok-string: #2c6e49;
+  --tok-builtin: #1d5b9b;
+  --tok-number: #8b4513;
+  --tok-comment: #78716a;
+  --tok-func: #6b3fa0;
+  --tok-op: #57534e;
 }
 
 [data-theme="light"] {
@@ -58,6 +65,13 @@
   --callout-border: #0969da;
   --table-header-bg: #f6f8fa;
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --tok-keyword: #cf222e;
+  --tok-string: #0a3069;
+  --tok-builtin: #0550ae;
+  --tok-number: #953800;
+  --tok-comment: #6e7781;
+  --tok-func: #8250df;
+  --tok-op: #24292f;
 }
 
 [data-theme="coal"] {
@@ -87,6 +101,13 @@
   --callout-border: #60a5fa;
   --table-header-bg: #1e2227;
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --tok-keyword: #f472b6;
+  --tok-string: #86efac;
+  --tok-builtin: #60a5fa;
+  --tok-number: #fbbf24;
+  --tok-comment: #7c8594;
+  --tok-func: #c084fc;
+  --tok-op: #94a3b8;
 }
 
 [data-theme="ayu"] {
@@ -116,6 +137,13 @@
   --callout-border: #ffb454;
   --table-header-bg: #18202a;
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --tok-keyword: #ff8f40;
+  --tok-string: #aad94c;
+  --tok-builtin: #59c2ff;
+  --tok-number: #d2a6ff;
+  --tok-comment: #6c7689;
+  --tok-func: #ffb454;
+  --tok-op: #f29668;
 }
 
 [data-theme="ayu"] .code-btn.run-btn,
@@ -610,20 +638,65 @@ body.sidebar-collapsed .sidebar {
   cursor: wait;
 }
 
+.code-editor-wrap {
+  position: relative;
+  background: var(--code-card-bg);
+  overflow: hidden;
+}
+
+.code-highlight,
 .code-editor {
   width: 100%;
-  display: block;
+  margin: 0;
   border: none;
-  outline: none;
-  resize: vertical;
   padding: 14px 16px;
-  background: var(--code-card-bg);
-  color: var(--code-fg);
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 0.85rem;
   line-height: 1.55;
   tab-size: 4;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
+
+.code-highlight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--code-fg);
+}
+
+.code-highlight code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+}
+
+.code-editor {
+  position: relative;
+  z-index: 1;
+  display: block;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--code-fg);
+  overflow: auto;
+}
+
+.tok-keyword { color: var(--tok-keyword); font-weight: 600; }
+.tok-string { color: var(--tok-string); }
+.tok-builtin { color: var(--tok-builtin); }
+.tok-number { color: var(--tok-number); }
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+.tok-func { color: var(--tok-func); }
+.tok-op { color: var(--tok-op); }
 
 .code-output {
   background: var(--output-bg);

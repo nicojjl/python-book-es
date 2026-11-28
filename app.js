@@ -238,9 +238,104 @@
     }
   }
 
+  const PYTHON_TOKEN_RE =
+    /(#[^\n]*)|((?:[fFrRbB]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|\b(and|as|assert|break|case|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|match|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield)\b|\b(print|input|int|float|str|bool|len|type|range|round|abs|sum|min|max|list|dict|set|tuple|enumerate|zip|sorted|open)\b|\b(\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?)\b|\b([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|(==|!=|<=|>=|\/\/|\*\*|\+=|-=|\*=|\/=|[+\-*/%=<>])/g;
+
+  function highlightPython(code) {
+    const src = String(code || "");
+    PYTHON_TOKEN_RE.lastIndex = 0;
+    let out = "";
+    let lastIndex = 0;
+    let match;
+
+    while ((match = PYTHON_TOKEN_RE.exec(src)) !== null) {
+      if (match.index > lastIndex) {
+        out += escapeHtml(src.slice(lastIndex, match.index));
+      }
+
+      let cls = "";
+      if (match[1] !== undefined) cls = "tok-comment";
+      else if (match[2] !== undefined) cls = "tok-string";
+      else if (match[3] !== undefined) cls = "tok-keyword";
+      else if (match[4] !== undefined) cls = "tok-builtin";
+      else if (match[5] !== undefined) cls = "tok-number";
+      else if (match[6] !== undefined) cls = "tok-func";
+      else if (match[7] !== undefined) cls = "tok-op";
+
+      out += `<span class="${cls}">${escapeHtml(match[0])}</span>`;
+      lastIndex = PYTHON_TOKEN_RE.lastIndex;
+    }
+
+    if (lastIndex < src.length) {
+      out += escapeHtml(src.slice(lastIndex));
+    }
+    if (src.endsWith("\n")) {
+      out += "\n";
+    }
+    return out;
+  }
+
   function autoResizeTextarea(textarea) {
     textarea.style.height = "auto";
     textarea.style.height = `${Math.max(textarea.scrollHeight, 72)}px`;
+  }
+
+  function setupHighlightedEditor(textarea) {
+    const wrap = document.createElement("div");
+    wrap.className = "code-editor-wrap";
+
+    const pre = document.createElement("pre");
+    pre.className = "code-highlight";
+    pre.setAttribute("aria-hidden", "true");
+
+    const codeEl = document.createElement("code");
+    pre.appendChild(codeEl);
+
+    textarea.parentNode.insertBefore(wrap, textarea);
+    wrap.appendChild(pre);
+    wrap.appendChild(textarea);
+
+    const syncScroll = () => {
+      pre.scrollTop = textarea.scrollTop;
+      pre.scrollLeft = textarea.scrollLeft;
+    };
+
+    const sync = () => {
+      codeEl.innerHTML = highlightPython(textarea.value);
+      autoResizeTextarea(textarea);
+      syncScroll();
+    };
+
+    textarea.addEventListener("input", sync);
+    textarea.addEventListener("scroll", syncScroll);
+    textarea.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        textarea.value =
+          textarea.value.substring(0, start) +
+          "    " +
+          textarea.value.substring(end);
+        textarea.selectionStart = textarea.selectionEnd = start + 4;
+        sync();
+      }
+    });
+
+    sync();
+    return { sync };
+  }
+
+  function enhanceCodeBlocks() {
+    document.querySelectorAll(".code-block").forEach((block) => {
+      const header = block.querySelector(".code-block-header");
+      const codeEl = block.querySelector("pre code");
+      if (!codeEl) return;
+      const firstLabel = header?.querySelector("span")?.textContent.trim() || "";
+      if (firstLabel.endsWith(".py")) {
+        codeEl.innerHTML = highlightPython(codeEl.textContent);
+      }
+    });
   }
 
   function enhanceCodePlaygrounds() {
@@ -268,22 +363,7 @@
       box.insertBefore(header, textarea);
       box.appendChild(outputEl);
 
-      autoResizeTextarea(textarea);
-
-      textarea.addEventListener("input", () => autoResizeTextarea(textarea));
-      textarea.addEventListener("keydown", (e) => {
-        if (e.key === "Tab") {
-          e.preventDefault();
-          const start = textarea.selectionStart;
-          const end = textarea.selectionEnd;
-          textarea.value =
-            textarea.value.substring(0, start) +
-            "    " +
-            textarea.value.substring(end);
-          textarea.selectionStart = textarea.selectionEnd = start + 4;
-          autoResizeTextarea(textarea);
-        }
-      });
+      const editorApi = setupHighlightedEditor(textarea);
 
       const copyBtn = header.querySelector(".copy-btn");
       const resetBtn = header.querySelector(".reset-btn");
@@ -301,7 +381,7 @@
 
       resetBtn.addEventListener("click", () => {
         textarea.value = initialCode;
-        autoResizeTextarea(textarea);
+        editorApi.sync();
         outputEl.classList.add("hidden");
         outputEl.textContent = "";
       });
@@ -523,20 +603,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
       const checkBtn = container.querySelector(".check-btn");
 
       textarea.value = ex.starterCode || "";
-      autoResizeTextarea(textarea);
-
-      textarea.addEventListener("input", () => autoResizeTextarea(textarea));
-      textarea.addEventListener("keydown", (e) => {
-        if (e.key === "Tab") {
-          e.preventDefault();
-          const start = textarea.selectionStart;
-          const end = textarea.selectionEnd;
-          textarea.value =
-            textarea.value.substring(0, start) + "    " + textarea.value.substring(end);
-          textarea.selectionStart = textarea.selectionEnd = start + 4;
-          autoResizeTextarea(textarea);
-        }
-      });
+      const editorApi = setupHighlightedEditor(textarea);
 
       copyBtn.addEventListener("click", async () => {
         try {
@@ -550,7 +617,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
 
       resetBtn.addEventListener("click", () => {
         textarea.value = ex.starterCode || "";
-        autoResizeTextarea(textarea);
+        editorApi.sync();
         outputEl.classList.add("hidden");
         reportEl.classList.add("hidden");
       });
@@ -735,6 +802,7 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
       els.nextLink.classList.add("hidden");
     }
 
+    enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
     initQuiz();
