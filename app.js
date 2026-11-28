@@ -153,10 +153,11 @@
     els.resetProgressBtn.addEventListener("click", () => {
       try {
         localStorage.removeItem(STORAGE_PROGRESS);
+        localStorage.removeItem(STORAGE_SOLVED);
       } catch {
         // Ignorar si el almacenamiento está restringido
       }
-      updateProgressUI();
+      renderChapter(currentChapterId);
     });
   }
 
@@ -207,6 +208,7 @@
     });
 
     const globals = py.toPy({ __name__: "__main__" });
+    globals.set("__judge_code__", code);
     const hasCustomInputs = Array.isArray(inputs);
     if (hasCustomInputs) {
       const pyInputs = py.toPy(inputs);
@@ -215,11 +217,8 @@
     }
 
     const wrapper = hasCustomInputs
-      ? `import builtins as __builtins_mod__\n__orig_input__ = __builtins_mod__.input\n__input_iter__ = iter(__judge_inputs__)\ndef __judge_input__(prompt=""):\n    try:\n        return next(__input_iter__)\n    except StopIteration:\n        raise EOFError("El programa pidió más entradas con input() de las esperadas.")\n__builtins_mod__.input = __judge_input__\ntry:\n${code
-          .split("\n")
-          .map((line) => "    " + line)
-          .join("\n") || "    pass"}\nfinally:\n    __builtins_mod__.input = __orig_input__\n`
-      : code;
+      ? `import builtins as __builtins_mod__\n__orig_input__ = __builtins_mod__.input\n__input_iter__ = iter(__judge_inputs__)\ndef __judge_input__(prompt=""):\n    try:\n        return next(__input_iter__)\n    except StopIteration:\n        raise EOFError("El programa pidió más entradas con input() de las esperadas.")\n__builtins_mod__.input = __judge_input__\ntry:\n    _ns = {"__name__": "__main__"}\n    exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)\nfinally:\n    __builtins_mod__.input = __orig_input__\n`
+      : `_ns = {"__name__": "__main__"}\nexec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)\n`;
 
     try {
       await py.runPythonAsync(wrapper, { globals });
@@ -442,8 +441,20 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
 
   function matchTestOutput(actualRaw, test) {
     const actual = actualRaw.replace(/\r\n/g, "\n").trim();
+    const actualLines = actual ? actual.split("\n").map((l) => l.trim()) : [];
+
+    if (test.requireDistinctLines && new Set(actualLines).size !== actualLines.length) {
+      return false;
+    }
+    if (Array.isArray(test.expectedNumericLines)) {
+      return (
+        actualLines.length === test.expectedNumericLines.length &&
+        test.expectedNumericLines.every(
+          (val, i) => actualLines[i] !== "" && Number(actualLines[i]) === Number(val)
+        )
+      );
+    }
     if (Array.isArray(test.expectedLines)) {
-      const actualLines = actual ? actual.split("\n").map((l) => l.trim()) : [];
       const expected = test.expectedLines.map((l) => String(l).trim());
       return (
         actualLines.length === expected.length &&
@@ -576,9 +587,11 @@ __ast_report__ = _analyze(__user_code__, __checks_json__)
           for (const t of ex.tests || []) {
             const res = await runPythonCode(code, t.inputs || []);
             const passed = res.ok && matchTestOutput(res.rawOutput, t);
-            const expectedText = Array.isArray(t.expectedLines)
-              ? t.expectedLines.join("\n")
-              : t.expectedOutput ?? "(2 líneas no vacías)";
+            const expectedText = Array.isArray(t.expectedNumericLines)
+              ? t.expectedNumericLines.join("\n")
+              : Array.isArray(t.expectedLines)
+                ? t.expectedLines.join("\n")
+                : t.expectedOutput ?? "(2 líneas distintas no vacías)";
             testResults.push({
               label: t.label,
               passed,

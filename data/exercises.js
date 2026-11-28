@@ -17,7 +17,8 @@ print(message)
       {
         label: "Imprime 2 líneas distintas al reasignar message",
         inputs: [],
-        regex: "^.+\\n.+$"
+        regex: "^.+\\n.+$",
+        requireDistinctLines: true
       }
     ],
     astChecks: [
@@ -44,8 +45,8 @@ print(message)
     filename: "ejercicio_2_6.py",
     starterCode: `famous_person = "Albert Einstein"
 quote = "A person who never made a mistake never tried anything new."
-message = f'{famous_person} once said, "{quote}"'
-print(message)`,
+# Construye message usando una f-string e imprímela
+`,
     tests: [
       {
         label: "Formato exacto de la cita",
@@ -76,9 +77,9 @@ print(message)`,
     description:
       "Lee dos números enteros usando <code>input()</code>, conviértelos con <code>int()</code>, súmalos con <code>+</code> e imprime únicamente el resultado.",
     filename: "ejercicio_suma.py",
-    starterCode: `a = int(input())
-b = int(input())
-print(a + b)`,
+    starterCode: `# Lee dos números enteros con int(input())
+# Súmalos con + e imprime únicamente el resultado
+`,
     tests: [
       {
         label: "Caso 1: 5 + 6 = 11",
@@ -113,15 +114,13 @@ print(a + b)`,
     description:
       "Escribe 4 llamadas a <code>print()</code> que produzcan el número <code>8</code> en cuatro líneas usando una suma (<code>+</code>), una resta (<code>-</code>), una multiplicación (<code>*</code>) y una división (<code>/</code> o <code>//</code>).",
     filename: "ejercicio_2_8.py",
-    starterCode: `print(5 + 3)
-print(10 - 2)
-print(4 * 2)
-print(16 // 2)`,
+    starterCode: `# Imprime cuatro operaciones (+, -, *, / o //) que den 8
+`,
     tests: [
       {
-        label: "Cuatro líneas con el valor 8",
+        label: "Cuatro líneas con el valor 8 (acepta 8 o 8.0)",
         inputs: [],
-        expectedLines: ["8", "8", "8", "8"]
+        expectedNumericLines: [8, 8, 8, 8]
       }
     ],
     astChecks: [
