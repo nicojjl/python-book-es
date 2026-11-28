@@ -660,6 +660,51 @@
       renderInitial();
     }
 
+    // 5. Detector de límite seguro (Lección 4)
+    const boundsBox = document.getElementById("m2-bounds-lab");
+    if (boundsBox) {
+      const items = ["python", "rust", "go"];
+      let idx = 0;
+      const drawBounds = () => {
+        const len = items.length;
+        const valid = idx >= -len && idx < len;
+        const realIdx = idx < 0 ? len + idx : idx;
+        boundsBox.innerHTML = `
+          <div class="widget-title">Detector de límite seguro (<code>-len &lt;= i &lt; len</code>)</div>
+          <div class="slice-sliders">
+            <label>Índice <code>i</code> = <strong>${idx}</strong>
+              <input type="range" id="m2-bounds-slider" min="-5" max="5" value="${idx}" />
+            </label>
+          </div>
+          <div class="list-visualizer">
+            ${items
+              .map((val, pos) => {
+                const hit = valid && pos === realIdx;
+                return `
+                <div class="list-cell" style="${hit ? "border-color:var(--viz-add);box-shadow:0 0 0 2px var(--viz-add);" : ""}">
+                  <div class="list-cell-idx">[${pos}]</div>
+                  <div class="list-cell-val">"${escapeHtml(val)}"</div>
+                  <div class="list-cell-neg">[${pos - len}]</div>
+                </div>`;
+              })
+              .join("")}
+          </div>
+          <div class="demo-code-line" style="margin-top:8px;color:${valid ? "var(--viz-add)" : "var(--viz-del)"};font-weight:700;">
+            ${
+              valid
+                ? `✅ lenguajes[${idx}] -> "${escapeHtml(items[realIdx])}" (rango válido: -3 a 2)`
+                : `❌ IndexError: list index out of range (i=${idx} fuera de -3..2)`
+            }
+          </div>
+        `;
+        boundsBox.querySelector("#m2-bounds-slider")?.addEventListener("input", (e) => {
+          idx = Number(e.target.value);
+          drawBounds();
+        });
+      };
+      drawBounds();
+    }
+
     // 4. Juego "Encuentra el error de índice" (Lección 4)
     const gameBox = document.getElementById("m2-index-game");
     if (gameBox) {
