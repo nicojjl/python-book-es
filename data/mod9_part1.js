@@ -9,7 +9,7 @@ window.MOD9_PART1 = [
     html: `
       <h1>Módulo 9 · Lección 1: Leer desde un archivo</h1>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>Importante (cómo funcionan los archivos en este libro):</strong>
         Cuando ejecutas código aquí, Python corre dentro de tu navegador usando <strong>Pyodide</strong>.
         Los archivos que lees o escribes (como <code>pi_digits.txt</code>, <code>guest.txt</code> o <code>numeros.json</code>) viven en el <strong>sistema de archivos virtual en memoria</strong>, no en el disco duro de tu computadora.
@@ -22,7 +22,7 @@ window.MOD9_PART1 = [
         En Python usamos la palabra clave <code>with</code> junto a <code>open()</code>:
       </p>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>Buena práctica (Windows y acentos):</strong> especifica siempre <code>encoding="utf-8"</code> al abrir archivos de texto (<code>open("archivo.txt", encoding="utf-8")</code>). En Windows la codificación por defecto puede no ser UTF-8, lo que provoca <code>UnicodeDecodeError</code> o caracteres rotos en tildes y ñ.
       </div>
 
@@ -103,7 +103,7 @@ else:
         Una de las formas más simples de conservar información generada por tu programa es escribirla en un archivo.
       </p>
 
-      <h3>2.1 Escribir en un archivo vacío y modos de apertura</h3>
+      <h2>2.1 Escribir en un archivo vacío y modos de apertura</h2>
       <p>
         Para escribir debes pasar un segundo argumento a <code>open()</code> indicando el <strong>modo</strong>:
       </p>
@@ -119,7 +119,7 @@ else:
         </tbody>
       </table>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>¡Advertencia sobre el modo <code>"w"</code>!</strong> Abrir un archivo existente con <code>"w"</code> <strong>borra todo su contenido anterior al instante sin pedir confirmación</strong>. Si quieres conservar lo que ya estaba y añadir líneas nuevas al final, usa siempre el modo <code>"a"</code> (<em>append</em>).
       </div>
 
@@ -127,7 +127,7 @@ else:
         <li><strong>Saltos de línea:</strong> <code>write()</code> <strong>no</strong> agrega saltos de línea automáticamente; debes incluir <code>\\n</code> al final de cada línea.</li>
       </ul>
 
-      <h3>2.2 Escribir varias líneas y 2.3 Añadir contenido (<code>'a'</code>)</h3>
+      <h2>2.2 Escribir varias líneas y 2.3 Añadir contenido (<code>'a'</code>)</h2>
       <div class="code-playground" data-vfs="true">
         <textarea class="code-editor" data-file="escribir.py" spellcheck="false">with open("notas.txt", "w") as f:
     f.write("Me encanta programar en Python.\\n")

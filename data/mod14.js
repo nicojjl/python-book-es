@@ -26,7 +26,7 @@ window.MOD14_DATA = [
 def retirar(saldo, monto):
     try:
         if monto > saldo:
-            raise SaldoInsuficiente(f"Faltan ${monto - saldo}")
+            raise SaldoInsuficiente("Faltan $" + str(monto - saldo))
         return saldo - monto
     finally:
         print("[finally] Operación bancaria cerrada.")
@@ -38,6 +38,10 @@ except SaldoInsuficiente as e:
       </div>
 
       <h2>1.2 Buenas prácticas: EAFP vs. LBYL y cuándo no usar <code>assert</code></h2>
+      <div class="callout">
+        <div class="callout-title">Trampa común: nunca uses <code>except:</code> desnudo ni <code>assert</code> para validar entradas</div>
+        <p>Un <code>except:</code> sin tipo atrapa incluso <code>KeyboardInterrupt</code> y oculta errores graves. Tampoco uses <code>assert</code> para validar datos de usuarios porque <code>python -O</code> desactiva las aserciones.</p>
+      </div>
       <p>
         En Python se prefiere el estilo <strong>EAFP</strong> (<em>Easier to Ask for Forgiveness than Permission</em>: intentar la operación y capturar la excepción) frente a <strong>LBYL</strong> (<em>Look Before You Leap</em>: llenar el código de <code>if</code> previos).
         Nunca uses <code>except:</code> desnudo (atrapa hasta <code>KeyboardInterrupt</code>); captura siempre clases concretas o <code>except Exception as e:</code>.

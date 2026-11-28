@@ -94,7 +94,7 @@ print("Dict:", cuadrados_dict, "| Longitudes únicas:", unicos)</textarea>
         Un <code>set</code> almacena elementos <strong>únicos</strong>, sin orden ni índices, y ofrece búsquedas con <code>in</code> prácticamente instantáneas frente a una lista.
         Sus operadores de teoría de conjuntos son muy claros: unión (<code>A | B</code>), intersección (<code>A &amp; B</code>), diferencia (<code>A - B</code>), diferencia simétrica (<code>A ^ B</code>) y subconjunto (<code>A &lt;= B</code>).
       </p>
-      <div class="note-box">
+      <div class="callout">
         <strong>Error común:</strong> <code>{}</code> vacío crea un <strong>diccionario</strong>, no un conjunto. Para crear un conjunto vacío escribe siempre <code>set()</code>.
       </div>
 

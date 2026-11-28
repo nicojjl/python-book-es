@@ -116,7 +116,7 @@ describir_mascota("harry", "hámster")</textarea>
         por defecto deben ir siempre <strong>al final</strong> (después de los obligatorios).
       </p>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>Trampa clásica: ¡Nunca uses un valor por defecto mutable!</strong>
         Si escribes <code>def agregar(item, lista=[]):</code>, Python crea esa lista <strong>una sola vez</strong> al definir la función, y todas las llamadas futuras compartirán la misma lista. Usa <code>lista=None</code> y crea <code>if lista is None: lista = []</code> dentro de la función.
       </div>

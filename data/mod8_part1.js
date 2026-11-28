@@ -258,7 +258,7 @@ mi_coche.leer_cuentakilometros()</textarea>
         Dentro de su <code>__init__()</code>, llamas a <code>super().__init__(fabricante, modelo, anio)</code> para que Python inicialice primero los atributos definidos en <code>Coche</code>.
       </p>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>Nota histórica sobre Python 2.7:</strong> en Python 2.7 la herencia requería escribir <code>class Coche(object):</code> y llamar a <code>super(CocheElectrico, self).__init__(...)</code>.
         En <strong>Python 3</strong> moderno basta con <code>class Coche:</code> y <code>super().__init__(...)</code>.
       </div>

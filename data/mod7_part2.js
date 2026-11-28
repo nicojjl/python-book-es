@@ -126,6 +126,11 @@ if __name__ == "__main__":
 print("Llamado desde main.py:", utilidades.doble(7))</textarea>
       </div>
 
+      <div class="callout">
+        <div class="callout-title">Cuidado con <code>from modulo import *</code></div>
+        <p>Importar todo con <code>*</code> puede sobrescribir silenciosamente funciones o variables de tu propio archivo si tienen el mismo nombre. Usa <code>import modulo</code> o importa solo las funciones necesarias.</p>
+      </div>
+
       <div class="interactive-widget" id="m7-import-game">
         <div class="widget-title">Juego: ¿Cómo se llama la función después de este import? (<span id="m7-ig-count">1/3</span>)</div>
         <div class="demo-code-line" id="m7-ig-code"></div>

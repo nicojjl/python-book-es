@@ -14,7 +14,7 @@ window.MOD9_PART2 = [
         Si la manejas con <code>try-except</code>, tu programa sigue funcionando de forma controlada.
       </p>
 
-      <h3>3.1 a 3.4 <code>try</code>, <code>except</code> y <code>else</code></h3>
+      <h2>3.1 a 3.4 <code>try</code>, <code>except</code> y <code>else</code></h2>
       <p>
         El bloque <code>try</code> intenta ejecutar código que podría fallar. Si ocurre esa excepción, Python salta al <code>except</code>; si todo sale bien, ignora el <code>except</code> y ejecuta el bloque <code>else</code>.
         (Como curiosidad avanzada, existe también <code>finally</code>, que se ejecuta siempre haya o no error).
@@ -42,7 +42,7 @@ while True:
         print(f"Resultado: {resultado}")</textarea>
       </div>
 
-      <h3>3.5 a 3.7 <code>FileNotFoundError</code> y analizar texto en varios archivos</h3>
+      <h2>3.5 a 3.7 <code>FileNotFoundError</code> y analizar texto en varios archivos</h2>
       <p>
         Con <code>split()</code> puedes separar un texto en una lista de palabras y contarlas con <code>len()</code>.
         Si envuelves la lectura en una función <code>contar_palabras(nombre_archivo)</code> con <code>try-except FileNotFoundError</code>, un archivo inexistente no detendrá el análisis de los demás:
@@ -64,7 +64,7 @@ for archivo in ["alicia.txt", "no_existe.txt", "learning_python.txt"]:
     contar_palabras(archivo)</textarea>
       </div>
 
-      <h3>3.8 Fallar en silencio (<code>pass</code>) y 3.9 ¿Qué errores informar?</h3>
+      <h2>3.8 Fallar en silencio (<code>pass</code>) y 3.9 ¿Qué errores informar?</h2>
       <p>
         Si pones <code>pass</code> dentro de <code>except</code>, Python ignora el error sin mostrar nada.
         Hazte siempre esta pregunta: <strong>¿el usuario necesita saber que ocurrió el error?</strong>
@@ -113,7 +113,7 @@ for archivo in ["alicia.txt", "no_existe.txt", "learning_python.txt"]:
         Si en cambio necesitas convertir los datos a una <strong>cadena de texto</strong> en memoria (por ejemplo para enviar por red o imprimir formateado), usa <code>json.dumps(datos)</code> y <code>json.loads(texto)</code> (la <code>s</code> final significa <em>string</em>).
       </p>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>Persistencia en el navegador:</strong> en este libro, el sistema de archivos virtual se guarda automáticamente en <code>localStorage</code> del navegador para que tus archivos <code>.json</code> sobrevivan entre ejecuciones e incluso si recargas la página. Puedes usar el botón <em>Reiniciar archivos</em> del panel cuando quieras volver al estado inicial.
       </div>
 

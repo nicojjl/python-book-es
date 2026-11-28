@@ -40,7 +40,7 @@ print(aplicar_estilo(estilos["suave"], "HOLA PYTHON"))</textarea>
         Una función <code>lambda</code> es una función anónima de <strong>una sola expresión</strong> cuya sintaxis es <code>lambda argumentos: expresion</code> (el resultado de la expresión se devuelve automáticamente, sin escribir <code>return</code>).
         Son ideales como argumentos rápidos para <code>sorted(..., key=...)</code>, <code>min()</code>, <code>max()</code>, <code>map()</code> y <code>filter()</code>.
       </p>
-      <div class="note-box">
+      <div class="callout">
         <strong>Error común:</strong> No intentes meter sentencias como <code>if/else</code> de bloque, bucles <code>for</code> o asignaciones dentro de una <code>lambda</code> (solo admite una expresión, incluido el operador ternario <code>a if cond else b</code>). Si necesitas más de una línea, usa <code>def</code>.
       </div>
 
@@ -291,7 +291,7 @@ print("Invertir 'python':", invertir_texto("python"))</textarea>
       </div>
 
       <h2>5.2 <code>RecursionError</code> y cuándo preferir un bucle</h2>
-      <div class="note-box">
+      <div class="callout">
         <strong>Cuidado con el límite de recursión:</strong> Python limita la profundidad de la pila (por defecto ~1000 llamadas) para evitar desbordar la memoria. Si olvidas el caso base o pasas un número enorme, lanzará <code>RecursionError</code>. Para secuencias simples y lineales, un bucle <code>for</code> o <code>while</code> suele ser más rápido y seguro.
       </div>
 

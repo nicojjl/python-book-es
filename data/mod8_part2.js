@@ -174,6 +174,7 @@ print("Turno de:", choice(jugadores))</textarea>
     isSub: true,
     html: `
       <h1>Módulo 8 · Lección 6: Dar estilo a las clases (PEP 8)</h1>
+      <h2>6.1 Convenciones de nombres, docstrings y espaciado</h2>
       <p>
         Seguir las convenciones de estilo de <strong>PEP 8</strong> hace que tus clases sean fáciles de leer y mantener para ti y para cualquier otra persona:
       </p>
@@ -185,6 +186,24 @@ print("Turno de:", choice(jugadores))</textarea>
         <li><strong>Espaciado vertical:</strong> deja <strong>una línea en blanco</strong> entre métodos dentro de una clase, y <strong>dos líneas en blanco</strong> entre clases en un mismo archivo.</li>
         <li><strong>Orden de las importaciones:</strong> primero los módulos de la biblioteca estándar, luego una línea en blanco, y después tus propios módulos.</li>
       </ul>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="pep8_clases.py" spellcheck="false">from random import randint
+
+
+class DadoLimpio:
+    """Representa un dado siguiendo las convenciones PEP 8."""
+
+    def __init__(self, caras=6):
+        self.caras = caras
+
+    def lanzar(self):
+        return randint(1, self.caras)
+
+
+mi_dado = DadoLimpio()
+print("Tirada:", mi_dado.lanzar())</textarea>
+      </div>
 
       <h3>Mini juego: Código limpio vs. código sucio</h3>
       <p>

@@ -28,7 +28,7 @@ class Moneda:
         self.valor = valor
 
     def __str__(self):
-        return f"${self.valor}"
+        return "$" + str(self.valor)
 
     def __repr__(self):
         return f"Moneda({self.valor})"
@@ -126,7 +126,7 @@ print("Nuevo precio:", p.precio)</textarea>
           <tr><td>Método estático</td><td>Ninguno</td><td><code>@staticmethod</code></td><td>Utilidad relacionada con la clase sin depender de <code>self</code> ni <code>cls</code>.</td></tr>
         </tbody>
       </table>
-      <div class="note-box">
+      <div class="callout">
         <strong>Error común:</strong> Si pones una lista mutable (<code>items = []</code>) como atributo de clase en lugar de crear <code>self.items = []</code> en <code>__init__</code>, todas las instancias compartirán la misma lista.
       </div>
 

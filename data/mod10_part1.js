@@ -13,7 +13,7 @@ window.MOD10_PART1 = [
         En lugar de probar todo a mano cada vez que cambias una línea, puedes automatizar las comprobaciones con el módulo <code>unittest</code> de la biblioteca estándar de Python.
       </p>
 
-      <div class="note-box">
+      <div class="callout">
         <strong>Importante (cómo ejecutar <code>unittest</code> en este navegador):</strong>
         Como aquí no hay una terminal tradicional, al final de tus archivos de prueba usamos
         <code>unittest.main(argv=[''], exit=False)</code>.
