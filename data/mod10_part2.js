@@ -7,12 +7,12 @@ window.MOD10_PART2 = [
     title: "Lección 2. Probar una clase",
     isSub: true,
     html: `
-      <h2>Lección 2: Probar una clase</h2>
+      <h1>Módulo 10 · Lección 2: Probar una clase</h1>
       <p>
         Probar clases es muy parecido a probar funciones, pero además necesitas crear instancias y comprobar que sus atributos y métodos cambian de estado correctamente.
       </p>
 
-      <h3>2.1 Variedad de métodos <code>assert</code></h3>
+      <h2>2.1 Variedad de métodos <code>assert</code></h2>
       <table>
         <thead>
           <tr><th>Método</th><th>Verifica que...</th><th>Ejemplo</th></tr>
@@ -30,10 +30,10 @@ window.MOD10_PART2 = [
         <em>Curiosidad avanzada:</em> también existe <code>with self.assertRaises(ValueError):</code> para comprobar que una función lanza la excepción esperada cuando recibe datos inválidos.
       </p>
 
-      <h3>2.2 La clase <code>EncuestaAnonima</code> y 2.4 El método <code>setUp()</code></h3>
+      <h2>2.2 La clase <code>EncuestaAnonima</code> y 2.4 El método <code>setUp()</code></h2>
       <p>
         Si creas una instancia de <code>EncuestaAnonima</code> dentro de cada método de prueba, terminarás repitiendo código.
-        El método especial <code>setUp(self)</code> se ejecuta <strong>automáticamente antes de cada <code>test_*</code></strong> para preparar objetos limpios e independientes en <code>self</code> (como <code>self.mi_encuesta</code>).
+        El método especial <code>setUp(self)</code> se ejecuta <strong>automáticamente antes de cada <code>test_*</code></strong> para preparar objetos limpios e independientes en <code>self</code> (como <code>self.mi_encuesta</code>): si <code>test_1</code> modifica la lista, <code>test_2</code> recibe una instancia recién creada por <code>setUp()</code> sin contaminación cruzada.
         También existe <code>tearDown(self)</code> si alguna vez necesitas limpiar recursos al terminar cada test.
       </p>
 
@@ -104,20 +104,43 @@ unittest.main(argv=[""], exit=False)</textarea>
     title: "Lección 3. Buenas prácticas y TDD",
     isSub: true,
     html: `
-      <h2>Lección 3: Buenas prácticas al probar (cierre del curso básico)</h2>
+      <h1>Módulo 10 · Lección 3: Buenas prácticas y TDD</h1>
 
-      <h3>¿Qué probar y cómo nombrar tus pruebas?</h3>
+      <h2>3.1 Qué probar y cómo nombrar tus pruebas</h2>
       <ul>
         <li><strong>Qué probar:</strong> casos normales, <strong>casos límite</strong> (cadenas vacías, cero, números negativos) y <strong>casos de error</strong>.</li>
         <li><strong>Nombres descriptivos:</strong> usa archivos <code>test_*.py</code> y métodos largos que expliquen el escenario (por ejemplo, <code>test_dar_aumento_personalizado_suma_monto</code>). Tus pruebas son documentación viva.</li>
         <li><strong>Cuántas pruebas escribir:</strong> empieza cubriendo el comportamiento clave de tu programa; no necesitas obsesionarte con el 100% desde el primer día.</li>
       </ul>
 
-      <h3>Introducción conceptual a TDD (Desarrollo Guiado por Pruebas)</h3>
+      <h2>3.2 Ciclo real de TDD: Rojo → Verde → Refactor</h2>
       <p>
         En <strong>TDD</strong> (<em>Test-Driven Development</em>), inviertes el orden habitual:
-        primero escribes una prueba que falla (<strong>Rojo</strong>), luego escribes el código mínimo para que pase (<strong>Verde</strong>) y finalmente mejoras el diseño manteniendo la prueba en verde (<strong>Refactorizar</strong>).
+        primero escribes una prueba que falla por un caso borde (<strong>Rojo</strong>), luego arreglas la función con el código mínimo para que pase (<strong>Verde</strong>) y finalmente refactorizas el código manteniendo todas las pruebas en verde (<strong>Refactor</strong>).
+        Prueba este ejemplo real con casos borde (cadena vacía y descuento negativo):
       </p>
+
+      <div class="code-playground" data-unittest="true">
+        <textarea class="code-editor" data-file="precio_tdd.py" spellcheck="false">def aplicar_descuento(precio, porcentaje):
+    """Aplica un descuento válido (0 a 100) sin permitir negativos."""
+    if precio < 0 or not (0 <= porcentaje <= 100):
+        return 0
+    return round(precio * (1 - porcentaje / 100), 2)</textarea>
+        <textarea class="code-editor" data-file="test_precio_tdd.py" data-main="true" spellcheck="false">import unittest
+from precio_tdd import aplicar_descuento
+
+
+class TestDescuento(unittest.TestCase):
+    def test_descuento_normal(self):
+        self.assertEqual(aplicar_descuento(100, 20), 80.0)
+
+    def test_casos_borde_negativos(self):
+        self.assertEqual(aplicar_descuento(-50, 10), 0)
+        self.assertEqual(aplicar_descuento(100, 150), 0)
+
+
+unittest.main(argv=[""], exit=False)</textarea>
+      </div>
 
       <h3>Mini ejemplo interactivo de TDD (3 pasos guiados)</h3>
       <div id="m10-tdd-demo" class="viz-card"></div>
@@ -128,7 +151,7 @@ unittest.main(argv=[""], exit=False)</textarea>
     title: "Resumen del Módulo 10",
     isSub: true,
     html: `
-      <h2>Resumen del Módulo 10: Probar tu código</h2>
+      <h1>Resumen del Módulo 10: Probar tu código</h1>
       <p>
         ¡Felicidades por llegar al final del curso básico! Ahora sabes cómo proteger tus funciones y clases con pruebas automatizadas usando <code>unittest</code>.
       </p>

@@ -7,8 +7,7 @@ window.MOD9_PART1 = [
     title: "Lección 1. Leer desde un archivo",
     isSub: true,
     html: `
-      <h1>Módulo 9 · Archivos y Excepciones</h1>
-      <h2>Lección 1: Leer desde un archivo</h2>
+      <h1>Módulo 9 · Lección 1: Leer desde un archivo</h1>
 
       <div class="note-box">
         <strong>Importante (cómo funcionan los archivos en este libro):</strong>
@@ -17,11 +16,15 @@ window.MOD9_PART1 = [
         Debajo de los editores verás un <strong>Panel de archivos</strong> que se actualiza automáticamente tras cada ejecución.
       </div>
 
-      <h3>1.1 Leer un archivo completo</h3>
+      <h2>1.1 Leer un archivo completo</h2>
       <p>
         Piensa en trabajar con un archivo como <strong>abrir un libro, leerlo y cerrarlo siempre al terminar</strong>.
         En Python usamos la palabra clave <code>with</code> junto a <code>open()</code>:
       </p>
+
+      <div class="note-box">
+        <strong>Buena práctica (Windows y acentos):</strong> especifica siempre <code>encoding="utf-8"</code> al abrir archivos de texto (<code>open("archivo.txt", encoding="utf-8")</code>). En Windows la codificación por defecto puede no ser UTF-8, lo que provoca <code>UnicodeDecodeError</code> o caracteres rotos en tildes y ñ.
+      </div>
 
       <div class="code-playground" data-vfs="true">
         <div class="code-header" style="display:none"></div>
@@ -95,7 +98,7 @@ else:
     title: "Lección 2. Escribir en un archivo",
     isSub: true,
     html: `
-      <h2>Lección 2: Escribir en un archivo</h2>
+      <h1>Módulo 9 · Lección 2: Escribir en un archivo</h1>
       <p>
         Una de las formas más simples de conservar información generada por tu programa es escribirla en un archivo.
       </p>
@@ -116,8 +119,11 @@ else:
         </tbody>
       </table>
 
+      <div class="note-box">
+        <strong>¡Advertencia sobre el modo <code>"w"</code>!</strong> Abrir un archivo existente con <code>"w"</code> <strong>borra todo su contenido anterior al instante sin pedir confirmación</strong>. Si quieres conservar lo que ya estaba y añadir líneas nuevas al final, usa siempre el modo <code>"a"</code> (<em>append</em>).
+      </div>
+
       <ul>
-        <li><strong>Advertencia:</strong> abrir con <code>'w'</code> borra el contenido anterior sin pedir confirmación.</li>
         <li><strong>Saltos de línea:</strong> <code>write()</code> <strong>no</strong> agrega saltos de línea automáticamente; debes incluir <code>\\n</code> al final de cada línea.</li>
       </ul>
 

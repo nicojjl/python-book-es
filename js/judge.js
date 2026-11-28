@@ -122,7 +122,13 @@
       );
     }
     if (test.regex) {
-      return new RegExp(test.regex).test(actual);
+      let pat = String(test.regex);
+      let flags = "";
+      if (pat.startsWith("(?i)")) {
+        pat = pat.slice(4);
+        flags = "i";
+      }
+      return new RegExp(pat, flags).test(actual);
     }
     return actual === String(test.expectedOutput ?? "").trim();
   }

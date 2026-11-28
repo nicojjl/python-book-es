@@ -2282,7 +2282,7 @@ for nombre, destino in respuestas.items():
 
 mostrar_mensaje()`,
     tests: [
-      { label: "Imprime el mensaje al llamar la función", inputs: [], regex: "^.+$" }
+      { label: "Imprime el mensaje al llamar la función", inputs: [], regex: "^[\\s\\S]+$" }
     ],
     astChecks: [
       { requireDefs: ["mostrar_mensaje"], message: "Debes definir la función `mostrar_mensaje`." },
@@ -4254,9 +4254,7 @@ print(calcular(("multiplicar", 3, 7)))`,
 def restar(a, b): return a - b
 def multiplicar(a, b): return a * b
 
-ops = {"sumar": sumar, "restar": restar, "multiplicar": multiplicar}
-op = input("Operación: ")
-print(ops[op](6, 4))
+# Crea el diccionario ops, lee la operación con input() y llama a ops[op](6, 4)
 `,
     solution: `def sumar(a, b): return a + b
 def restar(a, b): return a - b

@@ -7,8 +7,7 @@ window.MOD10_PART1 = [
     title: "Lección 1. Probar una función",
     isSub: true,
     html: `
-      <h1>Módulo 10 · Probar tu código</h1>
-      <h2>Lección 1: Probar una función</h2>
+      <h1>Módulo 10 · Lección 1: Probar una función</h1>
       <p>
         Cuando escribes una función o una clase, también quieres estar seguro de que funciona correctamente ante cualquier entrada.
         En lugar de probar todo a mano cada vez que cambias una línea, puedes automatizar las comprobaciones con el módulo <code>unittest</code> de la biblioteca estándar de Python.
@@ -21,14 +20,14 @@ window.MOD10_PART1 = [
         Esto le dice a Python que ejecute todas las pruebas dentro de Pyodide sin intentar cerrar el proceso.
       </div>
 
-      <h3>1.1 Pruebas unitarias y casos de prueba</h3>
+      <h2>1.1 Pruebas unitarias y casos de prueba</h2>
       <ul>
         <li><strong>Prueba unitaria (<em>unit test</em>):</strong> verifica que <strong>una parte concreta</strong> de tu código (por ejemplo, una función con una entrada específica) se comporta como esperas.</li>
         <li><strong>Caso de prueba (<em>test case</em>):</strong> es una colección de pruebas unitarias que verifican juntas un módulo o componente.</li>
         <li><strong>Analogía:</strong> es como el control de calidad de una fábrica, o revisar que los frenos del coche funcionen antes de salir a la carretera. Te da confianza para mejorar tu código sin miedo a romper lo que ya funcionaba.</li>
       </ul>
 
-      <h3>1.2 Una prueba que pasa</h3>
+      <h2>1.2 Una prueba que pasa</h2>
       <p>
         Observa este editor con dos pestañas: <code>nombre_apellido.py</code> define la función y <code>test_nombre_apellido.py</code> hereda de <code>unittest.TestCase</code>.
         Todo método cuyo nombre empiece por <code>test_</code> se ejecutará automáticamente:

@@ -7,13 +7,13 @@ window.MOD8_PART2 = [
     title: "Lección 4. Importar clases",
     isSub: true,
     html: `
-      <h2>Lección 4: Importar clases</h2>
+      <h1>Módulo 8 · Lección 4: Importar clases</h1>
       <p>
         A medida que añades funcionalidad a tus clases, los archivos pueden volverse muy largos.
         Igual que hiciste con las funciones en el Módulo 7, puedes guardar tus clases en <strong>módulos</strong> separados (<code>.py</code>) e importarlas donde las necesites.
       </p>
 
-      <h3>4.1 a 4.6 Formas de importar clases y módulos entre sí</h3>
+      <h2>4.1 a 4.6 Formas de importar clases y módulos entre sí</h2>
       <p>
         Prueba este editor multi-archivo: la pestaña <code>coche.py</code> define <code>Coche</code>, <code>Bateria</code> y <code>CocheElectrico</code>, y <code>main.py</code> las importa en el sistema de archivos virtual de Pyodide.
       </p>
@@ -116,7 +116,7 @@ mi_leaf.bateria.describir_bateria()</textarea>
     title: "Lección 5. La biblioteca estándar de Python",
     isSub: true,
     html: `
-      <h2>Lección 5: La biblioteca estándar de Python</h2>
+      <h1>Módulo 8 · Lección 5: La biblioteca estándar de Python</h1>
       <p>
         Python viene con "<strong>baterías incluidas</strong>": la <strong>biblioteca estándar</strong> es un conjunto enorme de módulos escritos por otros programadores que ya están instalados junto con Python, listos para importarse sin instalar paquetes externos.
       </p>
@@ -173,7 +173,7 @@ print("Turno de:", choice(jugadores))</textarea>
     title: "Lección 6. Dar estilo a las clases (PEP 8)",
     isSub: true,
     html: `
-      <h2>Lección 6: Dar estilo a las clases (PEP 8)</h2>
+      <h1>Módulo 8 · Lección 6: Dar estilo a las clases (PEP 8)</h1>
       <p>
         Seguir las convenciones de estilo de <strong>PEP 8</strong> hace que tus clases sean fáciles de leer y mantener para ti y para cualquier otra persona:
       </p>
@@ -198,7 +198,7 @@ print("Turno de:", choice(jugadores))</textarea>
     title: "Resumen del Módulo 8",
     isSub: true,
     html: `
-      <h2>Resumen del Módulo 8: Clases</h2>
+      <h1>Resumen del Módulo 8: Clases</h1>
       <p>
         Has aprendido a modelar conceptos del mundo real con clases, instancias, atributos, métodos, herencia, composición, módulos y la biblioteca estándar de Python.
       </p>

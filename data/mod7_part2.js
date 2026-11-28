@@ -36,6 +36,27 @@ window.MOD7_PART2 = [
         </tbody>
       </table>
 
+      <div class="code-playground" data-filename="args_kwargs_demo.py">
+        <textarea class="code-editor" spellcheck="false">def hacer_pizza(tamano, *ingredientes):
+    print(f"Pizza de {tamano} cm con tupla:", ingredientes)
+
+def construir_perfil(nombre, apellido, **info):
+    info["nombre"] = nombre
+    info["apellido"] = apellido
+    return info
+
+hacer_pizza(35, "queso", "champiñones", "aceitunas")
+print(construir_perfil("Ada", "Lovelace", ciudad="Londres", campo="Informática"))</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="desempaquetar_llamada.py">
+        <textarea class="code-editor" spellcheck="false">def sumar_tres(a, b, c):
+    return a + b + c
+
+valores = [10, 20, 30]
+print("Desempaquetando lista con *:", sumar_tres(*valores))</textarea>
+      </div>
+
       <div class="interactive-widget" id="m7-varargs-demo">
         <div class="widget-title">Demo interactiva: cómo se llenan <code>*args</code> y <code>**kwargs</code></div>
         <div class="demo-controls">
@@ -88,6 +109,23 @@ pizza.hacer_pizza(40, "pepperoni", "champiñones")</textarea>
         </tbody>
       </table>
 
+      <h2>6.6 Proteger código con <code>if __name__ == "__main__":</code></h2>
+      <p>
+        Cuando un módulo tiene código suelto fuera de funciones (como un <code>print()</code> de prueba), ese código se ejecuta automáticamente al importarlo desde otro archivo.
+        Para evitarlo, envuelve las pruebas locales dentro de <code>if __name__ == "__main__":</code>: solo correrá si ejecutas ese archivo directamente, no al importarlo.
+      </p>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="utilidades.py" spellcheck="false">def doble(x):
+    return x * 2
+
+if __name__ == "__main__":
+    print("Prueba interna en utilidades.py:", doble(5))</textarea>
+        <textarea class="code-editor" data-file="main.py" data-main="true" spellcheck="false">import utilidades
+
+print("Llamado desde main.py:", utilidades.doble(7))</textarea>
+      </div>
+
       <div class="interactive-widget" id="m7-import-game">
         <div class="widget-title">Juego: ¿Cómo se llama la función después de este import? (<span id="m7-ig-count">1/3</span>)</div>
         <div class="demo-code-line" id="m7-ig-code"></div>
@@ -110,6 +148,7 @@ pizza.hacer_pizza(40, "pepperoni", "champiñones")</textarea>
     isSub: false,
     html: `
       <h1>Lección 7 — Dar estilo a las funciones (PEP 8)</h1>
+      <h2>7.1 Reglas clave de formato y documentación</h2>
       <ul>
         <li>Usa nombres descriptivos en minúsculas con <code>snake_case</code>.</li>
         <li>Incluye siempre un <strong>docstring</strong> (<code>"""..."""</code>) debajo de <code>def</code>.</li>
@@ -117,6 +156,15 @@ pizza.hacer_pizza(40, "pepperoni", "champiñones")</textarea>
         <li>Deja <strong>dos líneas en blanco</strong> entre funciones de nivel superior y pon los <code>import</code> al inicio del archivo.</li>
         <li>Si los parámetros superan los 79 caracteres, divídelos en varias líneas con indentación extra.</li>
       </ul>
+
+      <div class="code-playground" data-filename="pep8_funciones.py">
+        <textarea class="code-editor" spellcheck="false">def crear_perfil(nombre, rol="invitado", activo=True):
+    """Devuelve un diccionario con los datos básicos del perfil."""
+    return {"nombre": nombre.title(), "rol": rol, "activo": activo}
+
+
+print(crear_perfil("ana", rol="editor"))</textarea>
+      </div>
 
       <div class="interactive-widget" id="m7-pep8-fn-game">
         <div class="widget-title">Mini juego: ¿Cuál función cumple PEP 8?</div>

@@ -7,14 +7,13 @@ window.MOD8_PART1 = [
     title: "Lección 1. Crear y usar una clase",
     isSub: true,
     html: `
-      <h1>Módulo 8 · Clases</h1>
-      <h2>Lección 1: Crear y usar una clase</h2>
+      <h1>Módulo 8 · Lección 1: Crear y usar una clase</h1>
       <p>
         La <strong>programación orientada a objetos (POO)</strong> es una de las formas más efectivas de organizar programas grandes.
         En lugar de tener variables y funciones sueltas, agrupas datos y comportamientos relacionados dentro de una <strong>clase</strong>.
       </p>
 
-      <h3>1.1 Crear la clase <code>Perro</code></h3>
+      <h2>1.1 Crear la clase <code>Perro</code></h2>
       <p>
         Piensa en una <strong>clase</strong> como el <strong>plano de una casa</strong> (o un molde de galletas): define qué características tendrá y qué podrá hacer, pero todavía no es una casa real.
         Un <strong>objeto</strong> (o <strong>instancia</strong>) es una casa construida a partir de ese plano: puedes construir muchas casas distintas usando el mismo plano.
@@ -66,7 +65,7 @@ mi_perro.rodar()</textarea>
         <li><strong>Atributos y métodos:</strong> las variables unidas a <code>self</code> (como <code>self.nombre</code> y <code>self.edad</code>) son <strong>atributos</strong>, disponibles en toda la instancia. Las funciones definidas dentro de una clase (como <code>sentarse()</code> y <code>rodar()</code>) se llaman <strong>métodos</strong>.</li>
       </ul>
 
-      <h3>1.2 Crear instancias a partir de una clase</h3>
+      <h2>1.2 Crear instancias a partir de una clase</h2>
       <p>
         Con <code>mi_perro = Perro("Willie", 6)</code> le pides a Python que cree un objeto usando la clase <code>Perro</code>.
         Para leer un atributo usas la <strong>notación de punto</strong> (<code>mi_perro.nombre</code>), y para ejecutar una acción llamas a su método (<code>mi_perro.sentarse()</code>).
@@ -118,12 +117,12 @@ tu_perro.sentarse()</textarea>
     title: "Lección 2. Trabajar con clases e instancias",
     isSub: true,
     html: `
-      <h2>Lección 2: Trabajar con clases e instancias</h2>
+      <h1>Módulo 8 · Lección 2: Trabajar con clases e instancias</h1>
       <p>
         Una vez que creas una clase, pasarás la mayor parte del tiempo trabajando con sus instancias y modificando sus atributos a medida que cambia el estado del programa.
       </p>
 
-      <h3>2.1 La clase <code>Coche</code> y 2.2 Valores predeterminados</h3>
+      <h2>2.1 La clase <code>Coche</code> y 2.2 Valores predeterminados</h2>
       <p>
         No todos los atributos tienen que recibirse como parámetros en <code>__init__()</code>. Si un atributo empieza siempre igual (por ejemplo, un coche nuevo con <code>0</code> kilómetros), puedes asignarle un <strong>valor predeterminado</strong> directamente dentro de <code>__init__()</code>.
       </p>
@@ -160,7 +159,7 @@ mi_coche.leer_cuentakilometros()</textarea>
         <pre class="code-output hidden"></pre>
       </div>
 
-      <h3>2.3 Modificar valores de atributos (3 formas)</h3>
+      <h2>2.3 Modificar valores de atributos (3 formas)</h2>
       <p>Puedes cambiar el valor de un atributo de tres maneras:</p>
 
       <table>
@@ -244,7 +243,7 @@ mi_coche.leer_cuentakilometros()</textarea>
     title: "Lección 3. Herencia",
     isSub: true,
     html: `
-      <h2>Lección 3: Herencia</h2>
+      <h1>Módulo 8 · Lección 3: Herencia</h1>
       <p>
         No siempre tienes que empezar una clase desde cero. Si la clase que estás escribiendo es una versión especializada de otra que ya existe, puedes usar la <strong>herencia</strong>.
         La clase original se llama <strong>clase padre</strong> (o superclase) y la nueva se llama <strong>clase hija</strong> (o subclase).
@@ -253,7 +252,7 @@ mi_coche.leer_cuentakilometros()</textarea>
         Piénsalo como un hijo que hereda rasgos de sus padres y además añade sus propias características.
       </p>
 
-      <h3>3.1 El método <code>__init__()</code> de una clase hija y <code>super()</code></h3>
+      <h2>3.1 El método <code>__init__()</code> de una clase hija y <code>super()</code></h2>
       <p>
         Al crear <code>class CocheElectrico(Coche):</code>, el nombre de la clase padre va entre paréntesis.
         Dentro de su <code>__init__()</code>, llamas a <code>super().__init__(fabricante, modelo, anio)</code> para que Python inicialice primero los atributos definidos en <code>Coche</code>.
@@ -264,7 +263,7 @@ mi_coche.leer_cuentakilometros()</textarea>
         En <strong>Python 3</strong> moderno basta con <code>class Coche:</code> y <code>super().__init__(...)</code>.
       </div>
 
-      <h3>3.3 Atributos propios, 3.4 sobrescritura y 3.5 composición</h3>
+      <h2>3.3 Atributos propios, 3.4 sobrescritura y 3.5 composición</h2>
       <ul>
         <li><strong>Atributos y métodos nuevos:</strong> <code>CocheElectrico</code> puede tener atributos propios como <code>self.bateria</code>.</li>
         <li><strong>Sobrescribir métodos:</strong> si defines un método con el mismo nombre que uno de la clase padre (por ejemplo, <code>llenar_tanque()</code>), Python usará la versión de la hija para las instancias hijas, mientras el padre sigue igual.</li>

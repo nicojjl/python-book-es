@@ -7,7 +7,7 @@ window.MOD9_PART2 = [
     title: "Lección 3. Excepciones",
     isSub: true,
     html: `
-      <h2>Lección 3: Excepciones</h2>
+      <h1>Módulo 9 · Lección 3: Excepciones</h1>
       <p>
         Cada vez que ocurre un error durante la ejecución, Python crea un objeto especial llamado <strong>excepción</strong>.
         Si no la manejas, el programa se detiene y muestra un <em>traceback</em> (como <code>ZeroDivisionError</code> al dividir <code>5 / 0</code>).
@@ -101,15 +101,16 @@ for archivo in ["alicia.txt", "no_existe.txt", "learning_python.txt"]:
     title: "Lección 4. Almacenar datos (JSON)",
     isSub: true,
     html: `
-      <h2>Lección 4: Almacenar datos (JSON)</h2>
+      <h1>Módulo 9 · Lección 4: Almacenar datos (JSON)</h1>
       <p>
         <strong>JSON</strong> (<em>JavaScript Object Notation</em>) es un formato estándar de texto para guardar e intercambiar datos en todo el mundo.
         Se parece muchísimo a las listas y diccionarios de Python, y el módulo <code>json</code> viene incluido en la biblioteca estándar.
       </p>
 
-      <h3>4.1 Usar <code>json.dump()</code> y <code>json.load()</code></h3>
+      <h2>4.1 Usar <code>json.dump()</code> vs. <code>json.dumps()</code></h2>
       <p>
-        Usa <code>json.dump(datos, archivo)</code> para guardar una estructura de Python en un archivo <code>.json</code>, y <code>json.load(archivo)</code> para recuperarla intacta.
+        Usa <code>json.dump(datos, archivo)</code> para escribir directamente en un <strong>archivo abierto</strong>, y <code>json.load(archivo)</code> para leerlo.
+        Si en cambio necesitas convertir los datos a una <strong>cadena de texto</strong> en memoria (por ejemplo para enviar por red o imprimir formateado), usa <code>json.dumps(datos)</code> y <code>json.loads(texto)</code> (la <code>s</code> final significa <em>string</em>).
       </p>
 
       <div class="note-box">
@@ -182,7 +183,7 @@ def saludar_usuario():
     title: "Resumen del Módulo 9",
     isSub: true,
     html: `
-      <h2>Resumen del Módulo 9: Archivos y Excepciones</h2>
+      <h1>Resumen del Módulo 9: Archivos y Excepciones</h1>
       <p>
         Aprendiste a leer y escribir archivos de texto en el sistema virtual, controlar errores sin que tu programa colapse y persistir datos estructurados con JSON.
       </p>

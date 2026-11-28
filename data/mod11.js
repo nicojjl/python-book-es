@@ -7,26 +7,50 @@ window.MOD11_DATA = [
     title: "Lección 1. Recorrer con elegancia",
     isSub: true,
     html: `
-      <h1>Módulo 11 (Extra) · Python Pythónico</h1>
-      <h2>Lección 1: Recorrer con elegancia</h2>
+      <h1>Módulo 11 (Extra) · Lección 1: Recorrer con elegancia</h1>
       <p>
-        Escribir código <strong>pythónico</strong> significa aprovechar las herramientas propias de Python para que tus programas sean más claros, breves y menos propensos a errores.
+        Escribir código <strong>pythónico</strong> significa aprovechar las herramientas integradas del lenguaje para expresar tu intención de forma directa, legible y libre de contadores manuales propensos a errores (<em>off-by-one</em>).
+        En lenguajes como C es común recorrer listas mediante índices numéricos; en Python iteramos directamente sobre los elementos.
       </p>
 
-      <h3>1.1 <code>enumerate()</code>: índice y valor a la vez</h3>
+      <h2>1.1 <code>enumerate()</code>: índice y valor a la vez</h2>
       <p>
-        En lugar de usar <code>for i in range(len(lista)):</code>, usa <code>for i, x in enumerate(lista, start=1):</code> para obtener índice y elemento directamente.
+        Cuando necesites la posición además del valor, evita <code>for i in range(len(lista)):</code>. Usa <code>for indice, valor in enumerate(lista, start=1):</code>.
+        El parámetro opcional <code>start</code> te permite empezar la numeración en <code>1</code> (ideal para rankings o menús) sin sumar <code>+ 1</code> dentro del bucle.
       </p>
 
-      <h3>1.2 <code>zip()</code>: recorrer varias listas en paralelo</h3>
+      <h2>1.2 <code>zip()</code>: recorrer varias listas en paralelo</h2>
       <p>
-        <code>zip(a, b)</code> empareja elementos posición a posición y se detiene en la lista más corta. Además, <code>dict(zip(claves, valores))</code> crea un diccionario en una sola línea.
+        <code>zip(lista_a, lista_b)</code> empareja elementos posición a posición y se detiene automáticamente cuando termina la lista más corta (evitando <code>IndexError</code>).
+        Además, puedes construir un diccionario en una sola línea con <code>dict(zip(claves, valores))</code>.
       </p>
 
-      <h3>1.3 <code>reversed()</code> y <code>sorted(..., key=..., reverse=True)</code></h3>
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="enumerate_zip.py" spellcheck="false">estudiantes = ["Ana", "Luis", "Eva"]
+notas = [95, 88, 92]
+
+for pos, (nombre, nota) in enumerate(zip(estudiantes, notas), start=1):
+    print(f"{pos}. {nombre}: {nota} puntos")
+
+boletin = dict(zip(estudiantes, notas))
+print("Diccionario:", boletin)</textarea>
+      </div>
+
+      <h2>1.3 <code>reversed()</code> y <code>sorted()</code> con <code>key=</code></h2>
       <p>
-        Usa <code>reversed(secuencia)</code> para recorrer al revés sin copiar la lista, y <code>sorted(datos, key=...)</code> para ordenar por longitud (<code>key=len</code>) o por un campo de un diccionario.
+        <code>reversed(secuencia)</code> recorre en orden inverso sin crear una copia en memoria.
+        Por su parte, <code>sorted(datos, key=funcion, reverse=True)</code> ordena cualquier iterable usando un criterio personalizado, como <code>key=len</code> para ordenar palabras por longitud o una función para ordenar diccionarios por un campo concreto.
       </p>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="sorted_reversed.py" spellcheck="false">palabras = ["python", "c", "javascript", "go"]
+print("Por longitud:", sorted(palabras, key=len))
+print("Al revés:", list(reversed(palabras)))
+
+alumnos = [{"nombre": "Luis", "nota": 82}, {"nombre": "Ana", "nota": 96}]
+top = sorted(alumnos, key=lambda a: a["nota"], reverse=True)
+print("Mejor alumno:", top[0])</textarea>
+      </div>
 
       <h3>Demo interactiva: Antes y después (no pythónico vs. pythónico)</h3>
       <div id="m11-before-after" class="viz-card"></div>
@@ -40,28 +64,54 @@ window.MOD11_DATA = [
     title: "Lección 2. Comprensiones y conjuntos",
     isSub: true,
     html: `
-      <h2>Lección 2: Comprensiones a fondo</h2>
-      <h3>2.1 Comprensiones de listas</h3>
+      <h1>Módulo 11 (Extra) · Lección 2: Comprensiones a fondo</h1>
       <p>
-        Permiten filtrar (<code>[x for x in datos if x &gt; 0]</code>) o transformar con condicional en la expresión (<code>["par" if x % 2 == 0 else "impar" for x in datos]</code>).
-        Puedes anidar comprensiones, pero si cuesta leerla en un vistazo, es mejor usar un bucle <code>for</code> normal.
+        Las <strong>comprensiones</strong> permiten construir listas, diccionarios o conjuntos a partir de otro iterable en una expresión compacta y muy expresiva, reemplazando el patrón clásico de crear una colección vacía y hacer <code>.append()</code> dentro de un <code>for</code>.
       </p>
 
-      <h3>2.2 Comprensiones de diccionarios y 2.3 conjuntos</h3>
+      <h2>2.1 Comprensiones de listas: filtrar vs. transformar</h2>
       <p>
-        Con llaves creas diccionarios (<code>{k: v for k, v in pares}</code>) o conjuntos (<code>{x for x in datos}</code>).
+        Si pones <code>if</code> <strong>al final</strong> (<code>[x for x in datos if x &gt; 0]</code>), estás <strong>filtrando</strong> elementos.
+        Si pones <code>if ... else ...</code> <strong>al principio</strong> (<code>["par" if x % 2 == 0 else "impar" for x in datos]</code>), estás <strong>transformando</strong> cada elemento.
+        Aunque existen comprensiones anidadas, recuerda la regla práctica: si cuesta entenderla de un vistazo, escribe un bucle <code>for</code> tradicional.
       </p>
 
-      <h3>2.4 Conjuntos (<code>set</code>) a fondo</h3>
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="comprensiones.py" spellcheck="false">numeros = [-3, 0, 2, 5, 8]
+positivos = [n for n in numeros if n > 0]
+etiquetas = ["par" if n % 2 == 0 else "impar" for n in positivos]
+print("Positivos:", positivos)
+print("Etiquetas:", etiquetas)
+
+# Comprensión de diccionario y de conjunto
+cuadrados_dict = {n: n ** 2 for n in positivos}
+unicos = {len(p) for p in ["sol", "luna", "mar", "estrella"]}
+print("Dict:", cuadrados_dict, "| Longitudes únicas:", unicos)</textarea>
+      </div>
+
+      <h2>2.2 Conjuntos (<code>set</code>) a fondo y operaciones matemáticas</h2>
       <p>
-        Un <code>set</code> almacena elementos <strong>únicos</strong>, sin orden ni índices, con búsqueda <code>in</code> ultrarrápida.
-        Soporta unión (<code>|</code>), intersección (<code>&amp;</code>), diferencia (<code>-</code>), diferencia simétrica (<code>^</code>) y subconjuntos (<code>&lt;=</code>).
+        Un <code>set</code> almacena elementos <strong>únicos</strong>, sin orden ni índices, y ofrece búsquedas con <code>in</code> prácticamente instantáneas frente a una lista.
+        Sus operadores de teoría de conjuntos son muy claros: unión (<code>A | B</code>), intersección (<code>A &amp; B</code>), diferencia (<code>A - B</code>), diferencia simétrica (<code>A ^ B</code>) y subconjunto (<code>A &lt;= B</code>).
       </p>
+      <div class="note-box">
+        <strong>Error común:</strong> <code>{}</code> vacío crea un <strong>diccionario</strong>, no un conjunto. Para crear un conjunto vacío escribe siempre <code>set()</code>.
+      </div>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="conjuntos_ops.py" spellcheck="false">backend = {"Python", "SQL", "Docker"}
+frontend = {"HTML", "CSS", "Python"}
+
+print("Todos:", backend | frontend)
+print("En común:", backend & frontend)
+print("Solo backend:", backend - frontend)
+print("Exclusivos:", backend ^ frontend)</textarea>
+      </div>
 
       <h3>Diagrama de Venn interactivo</h3>
       <div id="m11-venn-viz" class="viz-card"></div>
 
-      <h3>¿Qué estructura uso?</h3>
+      <h2>2.3 ¿Qué estructura uso?</h2>
       <table>
         <thead><tr><th>Estructura</th><th>Ordenada</th><th>Mutable</th><th>Duplicados</th><th>Uso ideal</th></tr></thead>
         <tbody>
@@ -85,26 +135,49 @@ window.MOD11_DATA = [
     title: "Lección 3. Funciones incorporadas y desempaquetado",
     isSub: true,
     html: `
-      <h2>Lección 3: Funciones útiles incorporadas</h2>
+      <h1>Módulo 11 (Extra) · Lección 3: Funciones útiles incorporadas</h1>
+      <p>
+        Python incluye funciones integradas que resuelven patrones cotidianos sin necesidad de escribir bucles con banderas booleanas ni variables temporales.
+      </p>
+
+      <h2>3.1 <code>any()</code>, <code>all()</code>, <code>min()</code>/<code>max()</code> y <code>sum()</code></h2>
       <ul>
-        <li><strong><code>any()</code> y <code>all()</code>:</strong> devuelven <code>True</code> si al menos uno (<code>any</code>) o todos (<code>all</code>) los elementos son verdaderos.</li>
-        <li><strong><code>map()</code> y <code>filter()</code>:</strong> aplican funciones perezosamente; en Python moderno suelen preferirse comprensiones por legibilidad.</li>
-        <li><strong><code>min()</code> / <code>max()</code> con <code>key=</code> y <code>sum()</code> con generadores:</strong> por ejemplo <code>sum(x * x for x in nums)</code>.</li>
-        <li><strong>Desempaquetado:</strong> intercambio <code>a, b = b, a</code>; captura con estrella <code>primero, *medio, ultimo = lista</code>; fusión de diccionarios con <code>{**a, **b}</code> o <code>a | b</code> (Python 3.9+).</li>
-        <li><strong>Operador morsa (<code>:=</code>):</strong> asigna y evalúa dentro de una expresión (útil en <code>while (linea := input()) != "q":</code>; evítalo si oscurece la lectura).</li>
+        <li><strong><code>any(iterable)</code>:</strong> devuelve <code>True</code> en cuanto encuentra un elemento verdadero (evaluación en cortocircuito).</li>
+        <li><strong><code>all(iterable)</code>:</strong> devuelve <code>True</code> solo si todos los elementos son verdaderos.</li>
+        <li><strong><code>min()</code> / <code>max()</code> con <code>key=</code> y <code>sum()</code> con generadores:</strong> evitan crear listas intermedias innecesarias.</li>
       </ul>
 
       <div class="code-playground">
         <textarea class="code-editor" data-file="builtins_pro.py" spellcheck="false">nums = [4, 7, 2, 9]
 print("¿Alguno > 8?", any(n > 8 for n in nums))
 print("¿Todos > 0?", all(n > 0 for n in nums))
+print("Suma de cuadrados:", sum(n ** 2 for n in nums))
+
+nombres = ["Ana", "Alejandra", "Luis"]
+print("Nombre más largo:", max(nombres, key=len))</textarea>
+      </div>
+
+      <h2>3.2 Desempaquetado avanzado y operador morsa (<code>:=</code>)</h2>
+      <p>
+        Puedes intercambiar dos variables sin variable auxiliar (<code>a, b = b, a</code>), capturar elementos sobrantes en una lista con el asterisco (<code>primero, *medio, ultimo = lista</code>) y fusionar diccionarios con <code>{**d1, **d2}</code> o <code>d1 | d2</code> (Python 3.9+).
+        El <strong>operador morsa</strong> (<code>:=</code>) asigna y devuelve un valor dentro de una expresión; úsalo cuando evite repetir una llamada costosa, pero nunca si hace la línea difícil de leer.
+      </p>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="desempaquetado_morsa.py" spellcheck="false">a, b = 10, 20
+a, b = b, a
+print("Intercambiados:", a, b)
 
 primero, *medio, ultimo = [10, 20, 30, 40, 50]
-print(primero, medio, ultimo)
+print("Extremos y centro:", primero, medio, ultimo)
 
 d1 = {"a": 1, "b": 2}
 d2 = {"b": 99, "c": 3}
-print("Fusión:", d1 | d2)</textarea>
+print("Fusión:", d1 | d2)
+
+texto = "Python 3.12"
+if (n := len(texto)) > 5:
+    print(f"Texto largo ({n} caracteres)")</textarea>
       </div>
 
       <div class="exercise-mount" data-exercise-id="ej-e11-6"></div>
@@ -116,11 +189,53 @@ print("Fusión:", d1 | d2)</textarea>
     title: "Lección 4. match / case (Python 3.10+)",
     isSub: true,
     html: `
-      <h2>Lección 4: <code>match / case</code> (coincidencia estructural)</h2>
+      <h1>Módulo 11 (Extra) · Lección 4: <code>match / case</code> (coincidencia estructural)</h1>
       <p>
-        Introducido en Python 3.10, <code>match / case</code> compara no solo valores literales, sino también la <strong>estructura</strong> de tuplas, listas y diccionarios, e incluso admite guardas <code>if</code> y alternativas con <code>|</code>.
-        Para comparaciones simples sigue usando <code>if-elif-else</code>; usa <code>match</code> cuando despaches estructuras o comandos complejos.
+        Introducido en Python 3.10, <code>match / case</code> no es un simple <code>switch</code> como en C o Java: realiza <strong>coincidencia de patrones estructurales</strong> (<em>structural pattern matching</em>).
+        Permite inspeccionar simultáneamente la forma de una tupla, lista o diccionario, extraer valores en variables locales, combinar alternativas con <code>|</code> y añadir condiciones extra mediante guardas <code>if</code>.
       </p>
+
+      <h2>4.1 Patrones con literales, secuencias, <code>|</code> y guardas <code>if</code></h2>
+      <p>
+        Cuando solo comparas un valor simple o un rango (<code>if edad &gt;= 18:</code>), <code>if-elif-else</code> sigue siendo más claro. Usa <code>match</code> cuando recibas comandos, mensajes JSON o tuplas con distintas formas.
+      </p>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="match_secuencias.py" spellcheck="false">def analizar_punto(punto):
+    match punto:
+        case (0, 0):
+            return "Origen"
+        case (x, 0) | (0, x):
+            return f"Sobre un eje en {x}"
+        case (x, y) if x == y:
+            return f"Diagonal en ({x}, {y})"
+        case (x, y):
+            return f"Punto libre ({x}, {y})"
+        case _:
+            return "No es un punto 2D"
+
+for p in [(0, 0), (5, 0), (3, 3), (2, 7)]:
+    print(p, "->", analizar_punto(p))</textarea>
+      </div>
+
+      <h2>4.2 Patrones con diccionarios</h2>
+      <p>
+        También puedes hacer <code>match</code> directamente sobre diccionarios comprobando que existan ciertas claves y extrayendo sus valores.
+      </p>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="match_diccionarios.py" spellcheck="false">def procesar_evento(evento):
+    match evento:
+        case {"tipo": "click", "x": x, "y": y}:
+            print(f"Clic en ({x}, {y})")
+        case {"tipo": "tecla", "valor": "Escape" | "q"}:
+            print("Saliendo del programa...")
+        case _:
+            print("Evento no reconocido")
+
+procesar_evento({"tipo": "click", "x": 120, "y": 45})
+procesar_evento({"tipo": "tecla", "valor": "q"})</textarea>
+      </div>
 
       <h3>Demo interactiva: Clasificador de comandos con <code>match</code></h3>
       <div id="m11-match-demo" class="viz-card"></div>
@@ -133,8 +248,8 @@ print("Fusión:", d1 | d2)</textarea>
     title: "Resumen del Módulo 11",
     isSub: true,
     html: `
-      <h2>Resumen del Módulo 11: Python Pythónico</h2>
-      <h3>Insignias del Módulo 11</h3>
+      <h1>Resumen del Módulo 11: Python Pythónico</h1>
+      <h2>Insignias del Módulo 11</h2>
       <div id="m11-badges-grid" class="badge-grid">
         <div class="mod-badge" data-badge-id="m11-b1">
           <div class="mod-badge-title">🐍 Pythónico</div>
@@ -150,13 +265,13 @@ print("Fusión:", d1 | d2)</textarea>
         </div>
       </div>
 
-      <h3>Hoja de trucos</h3>
+      <h2>Hoja de trucos</h2>
       <div class="demo-controls">
         <button type="button" id="m11-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
         <button type="button" id="m11-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
       </div>
 
-      <h3>Quiz final del Módulo 11 (10 preguntas)</h3>
+      <h2>Quiz final del Módulo 11 (10 preguntas)</h2>
       <div id="mod11-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Qué hace <code>enumerate(lista, start=1)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q1" value="a" /> Ordena la lista.</label><label class="quiz-option"><input type="radio" name="m11q1" value="b" /> Devuelve pares <code>(indice, valor)</code> empezando en 1.</label><label class="quiz-option"><input type="radio" name="m11q1" value="c" /> Elimina duplicados.</label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">2. ¿Qué ocurre con <code>zip(a, b)</code> si <code>a</code> tiene 5 elementos y <code>b</code> tiene 3?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q2" value="a" /> Se detiene al llegar a 3 pares.</label><label class="quiz-option"><input type="radio" name="m11q2" value="b" /> Lanza <code>IndexError</code>.</label><label class="quiz-option"><input type="radio" name="m11q2" value="c" /> Rellena con ceros.</label></div></div>

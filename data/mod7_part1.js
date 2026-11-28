@@ -55,6 +55,15 @@ saludar_usuario()</textarea>
         al llamarla (<code>"ana"</code>).
       </p>
 
+      <div class="code-playground" data-filename="parametros_multiples.py">
+        <textarea class="code-editor" spellcheck="false">def saludar(nombre):
+    """Saluda a una persona usando su nombre."""
+    print(f"¡Hola, {nombre.title()}!")
+
+saludar("ana")
+saludar("carlos")</textarea>
+      </div>
+
       <div class="interactive-widget" id="m7-param-viz">
         <div class="widget-title">Visualizador: el argumento viaja hacia el parámetro</div>
         <div class="demo-controls">
@@ -83,6 +92,16 @@ saludar_usuario()</textarea>
         misma función todas las veces que quieras para reutilizar código.
       </p>
 
+      <div class="code-playground" data-filename="mascotas_posicional.py">
+        <textarea class="code-editor" spellcheck="false">def describir_mascota(tipo, nombre):
+    print(f"Tengo un {tipo} llamado {nombre.title()}.")
+
+describir_mascota("hámster", "harry")
+describir_mascota("perro", "willie")
+# ¡Cuidado! Si inviertes el orden, cambia el significado:
+describir_mascota("harry", "hámster")</textarea>
+      </div>
+
       <h2>2.2 Argumentos de palabra clave (<em>keyword arguments</em>)</h2>
       <p>
         Al escribir <code>nombre=valor</code> en la llamada (<code>describir_mascota(nombre="harry",
@@ -96,6 +115,23 @@ saludar_usuario()</textarea>
         <code>def describir_mascota(nombre, tipo="perro"):</code>. Regla importante: los parámetros con valor
         por defecto deben ir siempre <strong>al final</strong> (después de los obligatorios).
       </p>
+
+      <div class="note-box">
+        <strong>Trampa clásica: ¡Nunca uses un valor por defecto mutable!</strong>
+        Si escribes <code>def agregar(item, lista=[]):</code>, Python crea esa lista <strong>una sola vez</strong> al definir la función, y todas las llamadas futuras compartirán la misma lista. Usa <code>lista=None</code> y crea <code>if lista is None: lista = []</code> dentro de la función.
+      </div>
+
+      <div class="code-playground" data-filename="default_mutable_trampa.py">
+        <textarea class="code-editor" spellcheck="false"># Forma segura con valor por defecto None
+def agregar_item(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista
+
+print(agregar_item("manzana"))
+print(agregar_item("pera"))</textarea>
+      </div>
 
       <h2>2.4 Llamadas de función equivalentes</h2>
       <p>
@@ -151,9 +187,22 @@ saludar_usuario()</textarea>
       <h2>3.1 Devolver un valor simple (<code>return</code> vs. <code>print()</code>)</h2>
       <p>
         Una función no siempre tiene que imprimir en pantalla: con <code>return</code> devuelve un resultado
-        al código que la llamó para guardarlo en una variable o reutilizarlo. Error común: olvidar
-        <code>return</code> hace que la función devuelva <code>None</code>.
+        al código que la llamó para guardarlo en una variable, compararlo o reutilizarlo en otro cálculo.
+        <strong>Error muy común:</strong> confundir <code>print()</code> con <code>return</code>. Si una función solo imprime y no tiene <code>return</code>, al asignarla a una variable (<code>x = saludar("ada")</code>) obtendrás <code>None</code>.
       </p>
+
+      <div class="code-playground" data-filename="return_vs_print.py">
+        <textarea class="code-editor" spellcheck="false">def formatear_con_print(nombre, apellido):
+    print(f"{nombre} {apellido}".title())
+
+def formatear_con_return(nombre, apellido):
+    return f"{nombre} {apellido}".title()
+
+a = formatear_con_print("ada", "lovelace")
+b = formatear_con_return("ada", "lovelace")
+print("Valor guardado en a:", a)
+print("Valor guardado en b:", b)</textarea>
+      </div>
 
       <h2>3.2 Hacer opcional un argumento</h2>
       <p>
@@ -161,17 +210,22 @@ saludar_usuario()</textarea>
         un parámetro se vuelve opcional.
       </p>
 
-      <h2>3.3 Devolver un diccionario</h2>
+      <h2>3.3 Devolver un diccionario y 3.4 bucle <code>while</code></h2>
       <p>
-        Conectando con el Módulo 5, una función puede construir y devolver cualquier estructura de datos,
-        como un diccionario: <code>construir_persona("jimi", "hendrix", edad=27)</code>.
+        Conectando con los Módulos 5 y 6, una función puede construir y devolver cualquier estructura de datos,
+        como un diccionario, y ser llamada repetidamente desde un bucle <code>while</code> con <code>input()</code>.
       </p>
 
-      <h2>3.4 Usar una función con un bucle <code>while</code></h2>
-      <p>
-        Conectando con el Módulo 6, puedes llamar a tu función dentro de un bucle <code>while</code> con
-        <code>input()</code> hasta que el usuario escriba <code>"q"</code> para salir.
-      </p>
+      <div class="code-playground" data-filename="persona_dict.py">
+        <textarea class="code-editor" spellcheck="false">def construir_persona(nombre, apellido, edad=None):
+    persona = {"nombre": nombre.title(), "apellido": apellido.title()}
+    if edad is not None:
+        persona["edad"] = edad
+    return persona
+
+musico = construir_persona("jimi", "hendrix", edad=27)
+print(musico)</textarea>
+      </div>
 
       <div class="interactive-widget" id="m7-blackbox">
         <div class="widget-title">Demo "Caja negra": <code>print()</code> vs. <code>return</code></div>
@@ -226,6 +280,16 @@ mostrar_completados(completados)</textarea>
         Si quieres conservar la lista original intacta, pasa una copia usando slicing:
         <code>imprimir_modelos(pendientes[:], completados)</code>.
       </p>
+
+      <div class="code-playground" data-filename="proteger_lista.py">
+        <textarea class="code-editor" spellcheck="false">def vaciar_copia(items):
+    while items:
+        print("Procesando:", items.pop())
+
+original = ["tarea1", "tarea2", "tarea3"]
+vaciar_copia(original[:])
+print("Original intacta:", original)</textarea>
+      </div>
 
       <div class="interactive-widget" id="m7-fn-copy-viz">
         <div class="widget-title">Visualizador: pasar <code>lista</code> vs. <code>lista[:]</code> a una función</div>

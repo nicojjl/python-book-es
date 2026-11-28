@@ -42,8 +42,9 @@ print("Confirmados:", confirmados)</textarea>
 
       <h2>3.2 Eliminar todas las apariciones de un valor</h2>
       <p>
-        Recuerda que <code>remove()</code> solo borra la primera coincidencia. Para borrar todas las veces que
-        aparece un elemento, usa <code>while "gato" in mascotas: mascotas.remove("gato")</code>:
+        <strong>¿Por qué NO debes borrar elementos de una lista dentro de un bucle <code>for</code>?</strong>
+        Porque Python avanza por índice interno (<code>0, 1, 2...</code>): cuando eliminas el elemento en la posición <code>1</code>, el elemento siguiente se desplaza a la posición <code>1</code>, y el bucle pasa a la <code>2</code>, ¡saltándose elementos sin revisarlos!
+        Por eso, usar <code>while "gato" in mascotas: mascotas.remove("gato")</code> resuelve el problema limpiamente hasta que no quede ninguno:
       </p>
 
       <div class="code-playground" data-filename="pets.py">
@@ -53,10 +54,10 @@ while "gato" in mascotas:
 print(mascotas)</textarea>
       </div>
 
-      <h2>3.3 Llenar un diccionario con entrada del usuario</h2>
+      <h2>3.3 Llenar un diccionario y validar entradas con <code>.strip().lower()</code></h2>
       <p>
-        Conectando con el Módulo 5, puedes usar una bandera y <code>input()</code> dentro de un
-        <code>while</code> para registrar respuestas en un diccionario:
+        Conectando con el Módulo 5, puedes usar una bandera y <code>input()</code> dentro de un <code>while</code>.
+        Al validar respuestas de texto del usuario, normaliza siempre con <code>.strip().lower()</code> para evitar que espacios accidentales o mayúsculas (<code>" NO "</code>) rompan la comparación:
       </p>
 
       <div class="code-playground" data-filename="mountain_poll.py">
@@ -64,11 +65,13 @@ print(mascotas)</textarea>
 encuesta_activa = True
 
 while encuesta_activa:
-    nombre = input("¿Cómo te llamas? ")
-    montana = input("¿Qué montaña te gustaría escalar algún día? ")
+    nombre = input("¿Cómo te llamas? ").strip()
+    montana = input("¿Qué montaña te gustaría escalar algún día? ").strip()
     respuestas[nombre] = montana
-    repetir = input("¿Alguien más responderá? (si/no) ")
-    if repetir.lower() == "no":
+    repetir = input("¿Alguien más responderá? (si/no) ").strip().lower()
+    while repetir not in ("si", "sí", "no"):
+        repetir = input("Responde 'si' o 'no': ").strip().lower()
+    if repetir == "no":
         encuesta_activa = False
 
 for nombre, montana in respuestas.items():
