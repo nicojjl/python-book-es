@@ -3594,6 +3594,46 @@
         URL.revokeObjectURL(a.href);
       });
     }
+
+    // 7. Simulador del ciclo TDD: Rojo -> Verde -> Refactor (Lección 3)
+    const tddCycle = document.getElementById("m10-tdd-cycle");
+    if (tddCycle) {
+      const btnRed = document.getElementById("m10-tdd-red");
+      const btnGreen = document.getElementById("m10-tdd-green");
+      const btnRef = document.getElementById("m10-tdd-ref");
+      const codeEl = document.getElementById("m10-tdd-code");
+      const statusEl = document.getElementById("m10-tdd-status");
+
+      const phases = {
+        red: {
+          color: "var(--viz-del)",
+          code: `# 1. ROJO: el test ya existe pero falta validar negativos\ndef descuento(p, pct):\n    return p * (1 - pct / 100)\n\n# assert descuento(-50, 10) == 0  --> FAIL (-45.0 != 0)`,
+          msg: "🔴 Fase Roja: el test falla como esperábamos antes de escribir la validación."
+        },
+        green: {
+          color: "var(--viz-add)",
+          code: `# 2. VERDE: implementación mínima para pasar el test\ndef descuento(p, pct):\n    if p < 0:\n        return 0\n    return p * (1 - pct / 100)\n\n# Ran 2 tests -> OK`,
+          msg: "🟢 Fase Verde: el test pasa con el código mínimo necesario."
+        },
+        refactor: {
+          color: "var(--viz-copy)",
+          code: `# 3. REFACTOR: limpiamos nombres, bordes y redondeo\ndef descuento(precio, porcentaje):\n    if precio < 0 or not (0 <= porcentaje <= 100):\n        return 0.0\n    return round(precio * (1 - porcentaje / 100), 2)\n\n# Ran 2 tests -> OK (todo sigue en verde)`,
+          msg: "🔵 Fase Refactor: mejoramos el diseño interno manteniendo las pruebas en verde."
+        }
+      };
+
+      const setPhase = (key) => {
+        const p = phases[key];
+        codeEl.style.borderLeft = `3px solid ${p.color}`;
+        codeEl.innerHTML = highlightPython(p.code);
+        statusEl.innerHTML = `<span style="color:${p.color};font-weight:600;">${escapeHtml(p.msg)}</span>`;
+      };
+
+      btnRed.addEventListener("click", () => setPhase("red"));
+      btnGreen.addEventListener("click", () => setPhase("green"));
+      btnRef.addEventListener("click", () => setPhase("refactor"));
+      setPhase("red");
+    }
   }
 
   function setupCheatAndPrint(dlId, printId, filename, lines) {
