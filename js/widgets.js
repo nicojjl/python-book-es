@@ -3791,6 +3791,58 @@
       "any() / all() | a, *resto = lista | d1 | d2 | :=",
       "match cmd: case ('sumar', a, b): ..."
     ]);
+
+    // 5. Desempaquetador visual con * (Lección 3)
+    const upkBox = document.getElementById("m11-unpack-lab");
+    if (upkBox) {
+      const codeEl = document.getElementById("m11-upk-code");
+      const cellsEl = document.getElementById("m11-upk-cells");
+      const legendEl = document.getElementById("m11-upk-legend");
+      const vals = [10, 20, 30, 40, 50];
+
+      const patterns = {
+        mid: {
+          expr: "a, *b, c = [10, 20, 30, 40, 50]",
+          assign: ["a", "*b", "*b", "*b", "c"],
+          cols: { a: "var(--viz-pos)", "*b": "var(--viz-copy)", c: "var(--viz-add)" },
+          legend: "a = 10 | b = [20, 30, 40] | c = 50"
+        },
+        head: {
+          expr: "*inicio, ultimo = [10, 20, 30, 40, 50]",
+          assign: ["*inicio", "*inicio", "*inicio", "*inicio", "ultimo"],
+          cols: { "*inicio": "var(--viz-copy)", ultimo: "var(--viz-add)" },
+          legend: "inicio = [10, 20, 30, 40] | ultimo = 50"
+        },
+        tail: {
+          expr: "primero, *resto = [10, 20, 30, 40, 50]",
+          assign: ["primero", "*resto", "*resto", "*resto", "*resto"],
+          cols: { primero: "var(--viz-pos)", "*resto": "var(--viz-copy)" },
+          legend: "primero = 10 | resto = [20, 30, 40, 50]"
+        }
+      };
+
+      const renderUnpack = (key) => {
+        const p = patterns[key];
+        codeEl.innerHTML = highlightPython(p.expr);
+        cellsEl.innerHTML = vals
+          .map((v, i) => {
+            const varName = p.assign[i];
+            const col = p.cols[varName];
+            return `
+              <div class="list-cell" style="border-color:${col};background:color-mix(in srgb, ${col} 14%, transparent);">
+                <div class="list-cell-idx">${escapeHtml(varName)}</div>
+                <div class="list-cell-val">${v}</div>
+              </div>`;
+          })
+          .join("");
+        legendEl.innerHTML = `<strong>Resultado:</strong> <code>${escapeHtml(p.legend)}</code>`;
+      };
+
+      upkBox.querySelectorAll("[data-upk]").forEach((btn) => {
+        btn.addEventListener("click", () => renderUnpack(btn.dataset.upk));
+      });
+      renderUnpack("mid");
+    }
   }
 
   function initMod12Widgets() {
