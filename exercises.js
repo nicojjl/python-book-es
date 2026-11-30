@@ -1,0 +1,6079 @@
+/**
+ * Definición de ejercicios autocorregibles (casos de prueba + reglas AST anti-trampa).
+ */
+window.BOOK_EXERCISES = {
+  "ej-m1-1-1": {
+    id: "ej-m1-1-1",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L1 no introduce input() ni variables; la salida es determinista y los astChecks impiden hardcodear la línea completa.",
+    title: "Ejercicio 1.1: Aviso de turno en farmacia",
+    description: "Completa el programa para imprimir exactamente 2 líneas: primero <code>Farmacia del Barrio</code> y luego <code>Turno confirmado para: María y Matías</code> pasando dos textos separados por coma a <code>print()</code>.",
+    filename: "turno_farmacia.py",
+    starterCode: "print(\"Farmacia del Barrio\")\n# Completa la segunda línea pasando dos textos separados por coma a print()\n",
+    solution: "print(\"Farmacia del Barrio\")\nprint(\"Turno confirmado para:\", \"María y Matías\")",
+    hints: [
+      "Fíjate en la línea 2 del editor: ahí falta agregar una nueva instrucción debajo del primer mensaje.",
+      "Necesitas llamar a <code>print()</code> pasando dos cadenas de texto separadas por coma para que Python inserte el espacio automático entre ellas.",
+      "Sigue el esquema <code>print(\"Turno confirmado para:\", \"...\")</code> colocando ambos nombres con tilde en el segundo texto."
+    ],
+    tests: [
+      {
+        label: "Imprime las 2 líneas exactas con tildes (María y Matías)",
+        inputs: [],
+        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: María y Matías"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa la función `print()`." },
+      { forbidHardcoded: ["Turno confirmado para: María y Matías"], message: "Pasa el rótulo y los nombres como dos argumentos separados por coma en `print()`." }
+    ]
+  },
+  "ej-m1-1-2": {
+    id: "ej-m1-1-2",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L1 no introduce input() ni variables; la suma 850 + 650 se verifica con requireOps: ['Add'] y forbidHardcoded: [1500].",
+    title: "Ejercicio 1.2: Reparar el comprobante del almacén",
+    description: "El comprobante inicial tiene errores que impiden ejecutarlo y le falta la línea del total. Corrige el código para que imprima <code>=== Almacén La Esquina ===</code>, <code>Producto: Pan amasado</code> y <code>Total a pagar: 1500</code> calculando <code>850 + 650</code> dentro de <code>print()</code>.",
+    filename: "comprobante_almacen.py",
+    starterCode: "print(\"=== Almacén La Esquina ===)\nPrint(\"Producto:\", \"Pan amasado\")\n# Agrega la tercera línea calculando 850 + 650 dentro de print()\n",
+    solution: "print(\"=== Almacén La Esquina ===\")\nprint(\"Producto:\", \"Pan amasado\")\nprint(\"Total a pagar:\", 850 + 650)",
+    hints: [
+      "Ejecuta el código tal como está y observa qué línea señala primero el error; cuando la corrijas, vuelve a ejecutar y revisa la siguiente línea.",
+      "Encontrarás dos tipos de fallo distintos: un <code>SyntaxError</code> en la línea 1 y un <code>NameError</code> en la línea 2; además falta una suma numérica en la línea 3.",
+      "Cierra la comilla al final de la línea 1, cambia <code>Print</code> por <code>print</code> en la línea 2 y añade <code>print(\"Total a pagar:\", 850 + 650)</code>."
+    ],
+    tests: [
+      {
+        label: "Imprime el comprobante completo en 3 líneas con tilde en Almacén",
+        inputs: [],
+        expectedLines: ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar las tres líneas." },
+      { requireOps: ["Add"], message: "Calcula el total usando el operador `+` (por ejemplo, `850 + 650`)." },
+      { forbidHardcoded: [1500, "Total a pagar: 1500"], message: "No escribas `1500` fijo: deja que Python sume `850 + 650`." }
+    ]
+  },
+  "ej-m1-1-3": {
+    id: "ej-m1-1-3",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L1 no introduce input() ni variables; el uso de sep y end se verifica con requireKeywordCall y forbidHardcoded.",
+    title: "Ejercicio 1.3: Reto — Depurar y formatear el cartel del Terminal Sur",
+    description: "Este script contiene tres errores distintos y usa <code>sep</code> y <code>end</code> para formatear un cartel en exactamente 2 líneas: <code>Terminal Sur | Valparaíso | Andén 4</code> y <code>Próxima parada: Viña del Mar — Salida confirmada</code>. Repara todos los errores sin eliminar los parámetros <code>sep</code> ni <code>end</code>.",
+    filename: "cartel_bus.py",
+    starterCode: "print(\"Terminal Sur\", \"Valparaíso\", \"Andén 4\", sep=\" | \"\nprint(\"Próxima parada: Viña del Mar, end=\" — \")\nPrint(\"Salida confirmada\")\n",
+    solution: "print(\"Terminal Sur\", \"Valparaíso\", \"Andén 4\", sep=\" | \")\nprint(\"Próxima parada: Viña del Mar\", end=\" — \")\nprint(\"Salida confirmada\")",
+    hints: [
+      "Revisa cada una de las tres líneas del editor de arriba hacia abajo: cada línea tiene un fallo distinto que impide completar el cartel.",
+      "Python 3.12 reportará primero <code>SyntaxError: invalid character '—' (U+2014)</code> en la línea 2: ese mensaje confuso aparece porque falta cerrar las comillas antes de <code>, end=</code>, lo que deja el guion largo <code>—</code> fuera del texto. Al arreglarlo, verás un paréntesis sin cerrar en la línea 1 y un <code>NameError</code> en la línea 3.",
+      "Cierra el paréntesis al final de la línea 1, añade <code>\"</code> justo después de <code>Viña del Mar</code> antes de <code>, end=</code> y cambia <code>Print</code> por <code>print</code> en la línea 3."
+    ],
+    tests: [
+      {
+        label: "Genera el cartel en exactamente 2 líneas con tildes y ñ (sep y end)",
+        inputs: [],
+        expectedLines: [
+          "Terminal Sur | Valparaíso | Andén 4",
+          "Próxima parada: Viña del Mar — Salida confirmada"
+        ]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa la función `print()`." },
+      { requireKeywordCall: true, message: "Conserva los argumentos con nombre `sep=` y `end=` en `print()`." },
+      { forbidHardcoded: ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], message: "No hardcodees las líneas ya unidas: usa `sep` y `end`." }
+    ]
+  },
+  "ej-2-1": {
+    id: "ej-2-1",
+    title: "Ejercicio 2-1: Mensaje simple",
+    description:
+      "Asigna un mensaje a una variable llamada <code>message</code> y luego muéstralo en pantalla con <code>print()</code>.",
+    filename: "ejercicio_2_1.py",
+    starterCode: `# Asigna un texto a la variable message e imprímelo
+`,
+    solution: `message = "¡Hola, mundo de Python!"
+print(message)`,
+    tests: [
+      {
+        label: "Imprime al menos 1 línea no vacía",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireVars: ["message"],
+        message: "Debes definir la variable `message`."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar el mensaje."
+      }
+    ]
+  },
+
+  "ej-2-2": {
+    id: "ej-2-2",
+    title: "Ejercicio 2-2: Mensajes simples (Variables)",
+    description:
+      "Asigna un texto a la variable <code>message</code> e imprímelo. Luego reasigna <code>message</code> con un texto diferente y vuelve a imprimirlo.",
+    filename: "ejercicio_2_2.py",
+    starterCode: `message = "Hola desde Python"
+print(message)
+
+# Reasigna la variable message y vuelve a imprimirla
+`,
+    solution: `message = "Primer mensaje desde Python"
+print(message)
+
+message = "Segundo mensaje actualizado"
+print(message)`,
+    tests: [
+      {
+        label: "Imprime 2 líneas distintas al reasignar message",
+        inputs: [],
+        regex: "^.+\\n.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireVars: ["message"],
+        message: "Debes definir la variable `message`."
+      },
+      {
+        requireReassignVars: ["message"],
+        message: "Debes reasignar la variable `message` al menos una segunda vez."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar los mensajes."
+      }
+    ]
+  },
+
+  "ej-2-3": {
+    id: "ej-2-3",
+    title: "Ejercicio 2-3: Mensaje personal",
+    description:
+      "Guarda el nombre de una persona en una variable e imprime un mensaje personalizado usando una <strong>f-string</strong>.",
+    filename: "ejercicio_2_3.py",
+    starterCode: `nombre = "Eric"
+# Construye e imprime un saludo personalizado usando una f-string
+`,
+    solution: `nombre = "Eric"
+print(f"Hola {nombre}, ¿te gustaría aprender algo de Python hoy?")`,
+    tests: [
+      {
+        label: "Imprime un saludo en 1 línea no vacía",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireFString: true,
+        message: "Debes construir el saludo usando una f-string (ej. `f\"Hola {nombre}...\"`)."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes mostrar el mensaje con `print()`."
+      }
+    ]
+  },
+
+  "ej-2-4": {
+    id: "ej-2-4",
+    title: "Ejercicio 2-4: Mayúsculas y minúsculas en nombres",
+    description:
+      "Guarda el nombre de una persona en una variable y muéstralo en 3 líneas distintas usando <code>lower()</code>, <code>upper()</code> y <code>title()</code>.",
+    filename: "ejercicio_2_4.py",
+    starterCode: `nombre = "ada lovelace"
+# Imprime el nombre usando .lower(), .upper() y .title()
+`,
+    solution: `nombre = "ada lovelace"
+print(nombre.lower())
+print(nombre.upper())
+print(nombre.title())`,
+    tests: [
+      {
+        label: "Imprime 3 líneas distintas (minúsculas, mayúsculas y título)",
+        inputs: [],
+        regex: "^.+\\n.+\\n.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["lower", "upper", "title", "print"],
+        message: "Debes usar los métodos `lower()`, `upper()`, `title()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-2-5": {
+    id: "ej-2-5",
+    title: "Ejercicio 2-5: Cita famosa",
+    description:
+      "Encuentra una cita de una persona que admires e imprímela en una línea incluyendo las comillas alrededor de la cita en la salida.",
+    filename: "ejercicio_2_5.py",
+    starterCode: `# Imprime una cita famosa incluyendo comillas alrededor de la frase
+`,
+    solution: `print('Albert Einstein once said, "A person who never made a mistake never tried anything new."')`,
+    tests: [
+      {
+        label: "Imprime 1 línea con comillas alrededor de la cita",
+        inputs: [],
+        regex: '.*["\u201c\u201d].+["\u201c\u201d].*'
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar la cita."
+      }
+    ]
+  },
+
+  "ej-2-6": {
+    id: "ej-2-6",
+    title: "Ejercicio 2-6: Cita famosa 2 (Strings y f-strings)",
+    description:
+      "Guarda el nombre <code>Albert Einstein</code> en la variable <code>famous_person</code>, construye la cita completa en <code>message</code> usando una <strong>f-string</strong> e imprímela: <code>Albert Einstein once said, \"A person who never made a mistake never tried anything new.\"</code>",
+    filename: "ejercicio_2_6.py",
+    starterCode: `famous_person = "Albert Einstein"
+quote = "A person who never made a mistake never tried anything new."
+# Construye message usando una f-string e imprímela
+`,
+    solution: `famous_person = "Albert Einstein"
+quote = "A person who never made a mistake never tried anything new."
+message = f'{famous_person} once said, "{quote}"'
+print(message)`,
+    tests: [
+      {
+        label: "Formato exacto de la cita",
+        inputs: [],
+        expectedOutput:
+          'Albert Einstein once said, "A person who never made a mistake never tried anything new."'
+      }
+    ],
+    astChecks: [
+      {
+        requireVars: ["famous_person", "message"],
+        message: "Debes asignar las variables `famous_person` y `message`."
+      },
+      {
+        requireFString: true,
+        message: "Debes construir el mensaje usando una f-string (ej. `f\"...\"`)."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes mostrar el resultado usando `print()`."
+      }
+    ]
+  },
+
+  "ej-2-7": {
+    id: "ej-2-7",
+    title: "Ejercicio 2-7: Eliminar espacios en nombres",
+    description:
+      "Guarda un nombre incluyendo espacios, tabulaciones (<code>\\t</code>) y saltos de línea (<code>\\n</code>) al inicio y al final. Imprímelo tal cual y luego muestra el resultado tras aplicar <code>lstrip()</code>, <code>rstrip()</code> y <code>strip()</code> (al menos 4 líneas).",
+    filename: "ejercicio_2_7.py",
+    starterCode: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
+# Imprime el valor original y luego aplicando .lstrip(), .rstrip() y .strip()
+`,
+    solution: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
+print("Original:", repr(nombre))
+print("lstrip:", repr(nombre.lstrip()))
+print("rstrip:", repr(nombre.rstrip()))
+print("strip:", repr(nombre.strip()))`,
+    tests: [
+      {
+        label: "Imprime al menos 4 líneas (original, lstrip, rstrip y strip)",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["lstrip", "rstrip", "strip", "print"],
+        message: "Debes aplicar `lstrip()`, `rstrip()`, `strip()` e imprimir los resultados con `print()`."
+      }
+    ]
+  },
+
+  "ej-2-8": {
+    id: "ej-2-8",
+    title: "Ejercicio 2-8: El número ocho (Operaciones aritméticas)",
+    description:
+      "Escribe 4 llamadas a <code>print()</code> que produzcan el número <code>8</code> en cuatro líneas usando una suma (<code>+</code>), una resta (<code>-</code>), una multiplicación (<code>*</code>) y una división (<code>/</code> o <code>//</code>).",
+    filename: "ejercicio_2_8.py",
+    starterCode: `# Imprime cuatro operaciones (+, -, *, / o //) que den 8
+`,
+    solution: `print(5 + 3)
+print(10 - 2)
+print(4 * 2)
+print(16 // 2)`,
+    tests: [
+      {
+        label: "Cuatro líneas con el valor 8 (acepta 8 o 8.0)",
+        inputs: [],
+        expectedNumericLines: [8, 8, 8, 8]
+      }
+    ],
+    astChecks: [
+      {
+        requireOps: ["Add"],
+        message: "Debes incluir al menos una suma (`+`)."
+      },
+      {
+        requireOps: ["Sub"],
+        message: "Debes incluir al menos una resta (`-`)."
+      },
+      {
+        requireOps: ["Mult"],
+        message: "Debes incluir al menos una multiplicación (`*`)."
+      },
+      {
+        requireOps: ["Div", "FloorDiv"],
+        message: "Debes incluir al menos una división (`/` o `//`)."
+      },
+      {
+        forbidHardcoded: [8, "8"],
+        message: "No hagas trampa con `print(8)` o `print(\"8\")`; usa operaciones aritméticas."
+      }
+    ]
+  },
+
+  "ej-2-9": {
+    id: "ej-2-9",
+    title: "Ejercicio 2-9: Número favorito",
+    description:
+      "Guarda tu número favorito en una variable. Luego, usando una <strong>f-string</strong>, crea un mensaje que revele cuál es tu número favorito e imprímelo.",
+    filename: "ejercicio_2_9.py",
+    starterCode: `# Guarda tu número favorito en una variable e imprímelo con una f-string
+`,
+    solution: `favorite_number = 7
+print(f"Mi número favorito es el {favorite_number}.")`,
+    tests: [
+      {
+        label: "Imprime un mensaje con al menos un dígito",
+        inputs: [],
+        regex: ".*\\d+.*"
+      }
+    ],
+    astChecks: [
+      {
+        requireMinVars: 1,
+        message: "Debes guardar tu número favorito en al menos una variable."
+      },
+      {
+        requireFString: true,
+        message: "Debes mostrar el mensaje usando una f-string."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar el mensaje."
+      }
+    ]
+  },
+
+  "ej-suma-input": {
+    id: "ej-suma-input",
+    title: "Ejercicio 2-9b: Suma interactiva con validación anti-trampa",
+    description:
+      "Lee dos números enteros usando <code>input()</code>, conviértelos con <code>int()</code>, súmalos con <code>+</code> e imprime únicamente el resultado.",
+    filename: "ejercicio_suma.py",
+    starterCode: `# Lee dos números enteros con int(input())
+# Súmalos con + e imprime únicamente el resultado
+`,
+    solution: `a = int(input())
+b = int(input())
+print(a + b)`,
+    tests: [
+      {
+        label: "Caso 1: 5 + 6 = 11",
+        inputs: ["5", "6"],
+        expectedOutput: "11"
+      },
+      {
+        label: "Caso 2: 10 + 25 = 35",
+        inputs: ["10", "25"],
+        expectedOutput: "35"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["input", "print"],
+        message: "Debes leer los datos con `input()` y mostrar el resultado con `print()`."
+      },
+      {
+        requireOps: ["Add"],
+        message: "Debes calcular la suma usando el operador `+` con variables/entradas."
+      },
+      {
+        forbidHardcoded: [11, "11", 35, "35"],
+        message: "No imprimas resultados fijos como `print(11)` o `print(\"11\")`; calcula la suma dinámicamente."
+      }
+    ]
+  },
+
+  "ej-2-10": {
+    id: "ej-2-10",
+    title: "Ejercicio 2-10: Agregar comentarios a mis programas",
+    description:
+      "Escribe un pequeño programa que imprima un resultado e incluya al menos un comentario <code>#</code> útil explicando qué hace o por qué.",
+    filename: "ejercicio_2_10.py",
+    starterCode: `# Escribe tu comentario aquí y luego imprime un resultado
+`,
+    solution: `# Calcula el precio final aplicando 19% de IVA
+subtotal = 1000
+total = subtotal * 1.19
+print(f"Total con IVA: {total}")`,
+    tests: [
+      {
+        label: "Imprime al menos 1 línea no vacía",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireComment: true,
+        message: "Debes incluir al menos un comentario `#` real en tu código."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar una salida."
+      }
+    ]
+  },
+
+  "ej-2-11": {
+    id: "ej-2-11",
+    title: "Ejercicio 2-11: El Zen de Python",
+    description:
+      "Ejecuta <code>import this</code> para ver los 19 principios completos y deja un comentario <code>#</code> con los 2 o 3 principios que más te gusten.",
+    filename: "ejercicio_2_11.py",
+    starterCode: `# Importa el módulo this y escribe abajo tus principios favoritos
+`,
+    solution: `import this
+
+# Principios favoritos:
+# 1. "La legibilidad cuenta." porque el código se lee más veces de las que se escribe.
+# 2. "Simple es mejor que complejo." porque facilita mantener los programas.`,
+    tests: [
+      {
+        label: "Imprime el texto oficial de El Zen de Python",
+        inputs: [],
+        regex: "The Zen of Python"
+      }
+    ],
+    astChecks: [
+      {
+        requireImports: ["this"],
+        message: "Debes importar el módulo `this` (`import this`)."
+      },
+      {
+        requireComment: true,
+        message: "Debes dejar al menos un comentario `#` con tus principios favoritos."
+      }
+    ]
+  },
+
+  "ej-3-1": {
+    id: "ej-3-1",
+    title: "Ejercicio 3-1: Nombres",
+    description:
+      "Guarda los nombres de al menos 3 amigos en una lista llamada <code>names</code> e imprime cada nombre accediendo a cada elemento por su índice.",
+    filename: "ejercicio_3_1.py",
+    starterCode: `# Crea la lista names con 3 nombres e imprime cada uno por índice
+`,
+    solution: `names = ["Lucía", "Mateo", "Sofía"]
+print(names[0])
+print(names[1])
+print(names[2])`,
+    tests: [
+      {
+        label: "Imprime al menos 3 líneas no vacías",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes crear una lista con corchetes `[]`."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar cada nombre."
+      }
+    ]
+  },
+
+  "ej-3-2": {
+    id: "ej-3-2",
+    title: "Ejercicio 3-2: Saludos",
+    description:
+      "Partiendo de la lista <code>names</code>, imprime un saludo personalizado para cada amigo usando una <strong>f-string</strong>.",
+    filename: "ejercicio_3_2.py",
+    starterCode: `names = ["Lucía", "Mateo", "Sofía"]
+# Imprime un saludo personalizado con f-string para cada persona
+`,
+    solution: `names = ["Lucía", "Mateo", "Sofía"]
+print(f"¡Hola, {names[0]}! Qué gusto verte.")
+print(f"¡Hola, {names[1]}! Qué gusto verte.")
+print(f"¡Hola, {names[2]}! Qué gusto verte.")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 saludos distintos",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes usar una lista `[]` con los nombres."
+      },
+      {
+        requireFString: true,
+        message: "Debes construir los saludos usando f-strings."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes mostrar los saludos con `print()`."
+      }
+    ]
+  },
+
+  "ej-3-3": {
+    id: "ej-3-3",
+    title: "Ejercicio 3-3: Tu propia lista",
+    description:
+      "Crea una lista con al menos 3 medios de transporte favoritos e imprime una frase para cada uno usando f-strings (por ejemplo: <em>\"Me gustaría tener una moto Honda\"</em>).",
+    filename: "ejercicio_3_3.py",
+    starterCode: `# Crea tu lista de transportes favoritos e imprime una frase para cada uno
+`,
+    solution: `transportes = ["moto Honda", "bicicleta de ruta", "tren bala"]
+print(f"Me gustaría tener una {transportes[0]}.")
+print(f"Disfruto viajar en {transportes[1]}.")
+print(f"Algún día quiero subir a un {transportes[2]}.")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 frases distintas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$",
+        requireDistinctLines: true
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes definir una lista con corchetes `[]`."
+      },
+      {
+        requireFString: true,
+        message: "Debes usar f-strings para construir cada mensaje."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar los mensajes."
+      }
+    ]
+  },
+
+  "ej-3-4": {
+    id: "ej-3-4",
+    title: "Ejercicio 3-4: Lista de invitados",
+    description:
+      "Crea una lista con al menos 3 personas a las que te gustaría invitar a cenar e imprime una invitación para cada una.",
+    filename: "ejercicio_3_4.py",
+    starterCode: `# Crea la lista invitados con 3 nombres e imprime una invitación para cada uno
+`,
+    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+print(f"Hola {invitados[0]}, te invito a cenar esta noche.")
+print(f"Hola {invitados[1]}, te invito a cenar esta noche.")
+print(f"Hola {invitados[2]}, te invito a cenar esta noche.")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 invitaciones",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes crear una lista con tus invitados."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes imprimir las invitaciones con `print()`."
+      }
+    ]
+  },
+
+  "ej-3-5": {
+    id: "ej-3-5",
+    title: "Ejercicio 3-5: Cambiar la lista de invitados",
+    description:
+      "Uno de tus invitados no puede asistir. Imprime su nombre explicando que no irá, reemplázalo modificando la lista por índice (<code>invitados[i] = ...</code>) y vuelve a imprimir las 3 invitaciones.",
+    filename: "ejercicio_3_5.py",
+    starterCode: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+# Indica quién no puede asistir, reemplázalo por índice e imprime las nuevas invitaciones
+`,
+    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+print(f"{invitados[1]} no podrá asistir a la cena.")
+invitados[1] = "Margaret Hamilton"
+print(f"Hola {invitados[0]}, sigues invitado a cenar.")
+print(f"Hola {invitados[1]}, te invito a cenar.")
+print(f"Hola {invitados[2]}, sigues invitado a cenar.")`,
+    tests: [
+      {
+        label: "Imprime el aviso y las 3 nuevas invitaciones (mínimo 4 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes partir de una lista `[]`."
+      },
+      {
+        requireSubscriptAssign: true,
+        message: "Debes reemplazar al invitado modificando un índice (`lista[i] = nuevo_valor`)."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes usar `print()` para mostrar el aviso y las invitaciones."
+      }
+    ]
+  },
+
+  "ej-3-6": {
+    id: "ej-3-6",
+    title: "Ejercicio 3-6: Más invitados",
+    description:
+      "Encontraste una mesa más grande. Partiendo de 3 invitados, usa <code>insert()</code> (al inicio y en medio) y <code>append()</code> (al final) para añadir 3 personas más, e imprime las 6 invitaciones.",
+    filename: "ejercicio_3_6.py",
+    starterCode: `invitados = ["Ada Lovelace", "Margaret Hamilton", "Grace Hopper"]
+# Usa insert() dos veces y append() una vez, luego imprime las 6 invitaciones
+`,
+    solution: `invitados = ["Ada Lovelace", "Margaret Hamilton", "Grace Hopper"]
+invitados.insert(0, "Tim Berners-Lee")
+invitados.insert(2, "Katherine Johnson")
+invitados.append("Guido van Rossum")
+
+for persona in invitados:
+    print(f"Hola {persona}, tenemos mesa más grande para cenar.")`,
+    tests: [
+      {
+        label: "Imprime al menos 6 líneas con las invitaciones",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["insert", "append", "print"],
+        message: "Debes usar `insert()`, `append()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-3-7": {
+    id: "ej-3-7",
+    title: "Ejercicio 3-7: Reducir la lista de invitados",
+    description:
+      "Solo caben 2 personas en la mesa. Usa <code>pop()</code> para quitar invitados uno a uno disculpándote con cada excluido hasta dejar 2, y al final usa <code>del</code> para vaciar la lista e imprimir <code>[]</code>.",
+    filename: "ejercicio_3_7.py",
+    starterCode: `invitados = ["Tim Berners-Lee", "Ada Lovelace", "Katherine Johnson", "Margaret Hamilton"]
+# Usa pop() para disculparte hasta dejar 2 invitados
+# Luego vacía la lista con del e imprime invitados
+`,
+    solution: `invitados = ["Tim Berners-Lee", "Ada Lovelace", "Katherine Johnson", "Margaret Hamilton"]
+print(f"Lo siento {invitados.pop()}, no queda espacio en la mesa.")
+print(f"Lo siento {invitados.pop()}, no queda espacio en la mesa.")
+print(f"{invitados[0]}, sigues invitado.")
+print(f"{invitados[1]}, sigues invitado.")
+del invitados[0]
+del invitados[0]
+print(invitados)`,
+    tests: [
+      {
+        label: "Disculpas, confirmaciones y lista final vacía []",
+        inputs: [],
+        regex: "(?:.+\\n){3,}\\[\\]$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["pop", "print"],
+        message: "Debes usar `pop()` para retirar invitados y `print()`."
+      },
+      {
+        requireStatements: ["del"],
+        message: "Debes usar la sentencia `del` para vaciar los elementos restantes de la lista."
+      }
+    ]
+  },
+
+  "ej-3-8": {
+    id: "ej-3-8",
+    title: "Ejercicio 3-8: Conocer el mundo",
+    description:
+      "Crea una lista con 5 lugares que quieras visitar. Muestra su orden original, temporal con <code>sorted()</code>, confirma que no cambió, usa <code>reverse()</code> dos veces para volver al original y ordena con <code>sort()</code>.",
+    filename: "ejercicio_3_8.py",
+    starterCode: `lugares = ["Kioto", "Islandia", "Patagonia", "Noruega", "Roma"]
+# Usa sorted(), reverse() y sort() imprimiendo la lista después de cada paso
+`,
+    solution: `lugares = ["Kioto", "Islandia", "Patagonia", "Noruega", "Roma"]
+print("Original:", lugares)
+print("Temporal sorted:", sorted(lugares))
+print("Sigue igual:", lugares)
+lugares.reverse()
+print("Invertida:", lugares)
+lugares.reverse()
+print("Vuelve al original:", lugares)
+lugares.sort()
+print("Orden permanente:", lugares)`,
+    tests: [
+      {
+        label: "Imprime al menos 6 pasos mostrando la lista",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes definir una lista con 5 lugares."
+      },
+      {
+        requireCalls: ["sorted", "reverse", "sort", "print"],
+        message: "Debes usar `sorted()`, `reverse()`, `sort()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-3-9": {
+    id: "ej-3-9",
+    title: "Ejercicio 3-9: Invitados a cenar",
+    description:
+      "Usa <code>len()</code> sobre una lista de invitados para imprimir un mensaje indicando cuántas personas estás invitando.",
+    filename: "ejercicio_3_9.py",
+    starterCode: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+# Usa len(invitados) en un mensaje con print()
+`,
+    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
+print(f"Estoy invitando a {len(invitados)} personas a cenar.")`,
+    tests: [
+      {
+        label: "Imprime la cantidad de invitados",
+        inputs: [],
+        regex: ".*\\d+.*"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes usar una lista `[]`."
+      },
+      {
+        requireCalls: ["len", "print"],
+        message: "Debes usar `len()` y `print()`."
+      }
+    ]
+  },
+
+  "ej-3-10": {
+    id: "ej-3-10",
+    title: "Ejercicio 3-10: Cada función",
+    description:
+      "Crea una lista (por ejemplo de idiomas, países o montañas) y practica TODAS las operaciones vistas: <code>append</code>, <code>insert</code>, <code>del</code>, <code>pop</code>, <code>remove</code>, <code>sort</code>, <code>sorted</code>, <code>reverse</code> y <code>len</code>.",
+    filename: "ejercicio_3_10.py",
+    starterCode: `elementos = ["Python", "Rust", "C++", "JavaScript"]
+# Practica append, insert, del, pop, remove, sort, sorted, reverse y len
+`,
+    solution: `elementos = ["Python", "Rust", "C++", "JavaScript"]
+elementos.append("Go")
+elementos.insert(0, "TypeScript")
+del elementos[2]
+quitado = elementos.pop()
+elementos.remove("C++")
+print("Temporal:", sorted(elementos))
+elementos.sort()
+elementos.reverse()
+print("Final:", elementos)
+print("Total:", len(elementos), "| Pop:", quitado)`,
+    tests: [
+      {
+        label: "Imprime al menos 3 líneas con los resultados",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireCalls: ["append", "insert", "pop", "remove", "sort", "sorted", "reverse", "len", "print"],
+        message: "Debes usar todas las funciones/métodos: append, insert, pop, remove, sort, sorted, reverse, len y print."
+      },
+      {
+        requireStatements: ["del"],
+        message: "Debes incluir también la sentencia `del`."
+      }
+    ]
+  },
+
+  "ej-3-11": {
+    id: "ej-3-11",
+    title: "Ejercicio 3-11: Error intencional",
+    description:
+      "El código inicial tiene un <code>IndexError</code> intencional. Ejecútalo para leer el traceback, y luego corrígelo usando un índice válido (por ejemplo <code>-1</code>) para imprimir el último elemento.",
+    filename: "ejercicio_3_11.py",
+    starterCode: `colores = ["rojo", "verde", "azul"]
+# Índice 3 provoca IndexError; ejecútalo para verlo y luego corrígelo
+print(colores[3])`,
+    solution: `colores = ["rojo", "verde", "azul"]
+# El índice -1 siempre accede al último elemento si la lista no está vacía
+print(colores[-1])`,
+    tests: [
+      {
+        label: "Se ejecuta sin IndexError e imprime un elemento",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes mantener la lista `colores`."
+      },
+      {
+        requireCalls: ["print"],
+        message: "Debes imprimir el elemento corregido con `print()`."
+      }
+    ]
+  },
+
+  "ej-4-1": {
+    id: "ej-4-1",
+    title: "Ejercicio 4-1: Pizzas",
+    description:
+      "Guarda 3 pizzas favoritas en una lista, recórrela con un bucle <code>for</code> imprimiendo una oración por cada pizza, y añade una línea final fuera del bucle.",
+    filename: "ejercicio_4_1.py",
+    starterCode: `pizzas = ["pepperoni", "margarita", "cuatro quesos"]
+# Recorre la lista con for e imprime un mensaje para cada pizza
+# Luego imprime una frase final fuera del bucle
+`,
+    solution: `pizzas = ["pepperoni", "margarita", "cuatro quesos"]
+for pizza in pizzas:
+    print(f"Me gusta la pizza de {pizza}.")
+print("¡Realmente amo la pizza!")`,
+    tests: [
+      {
+        label: "Imprime al menos 4 líneas (3 en el bucle + 1 al final)",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Debes definir una lista con `[]`." },
+      { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
+      { requireCalls: ["print"], message: "Debes usar `print()`." }
+    ]
+  },
+
+  "ej-4-2": {
+    id: "ej-4-2",
+    title: "Ejercicio 4-2: Animales",
+    description:
+      "Crea una lista con 3 animales que compartan una característica, recórrela con un bucle <code>for</code> imprimiendo una oración por cada uno, y añade una frase final fuera del bucle.",
+    filename: "ejercicio_4_2.py",
+    starterCode: `animales = ["perro", "gato", "conejo"]
+# Imprime una oración por cada animal dentro del for y una frase final fuera
+`,
+    solution: `animales = ["perro", "gato", "conejo"]
+for animal in animales:
+    print(f"Un {animal} sería una gran mascota.")
+print("¡Todos estos animales serían grandes mascotas!")`,
+    tests: [
+      {
+        label: "Imprime al menos 4 líneas (3 en el bucle + 1 al final)",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Debes definir una lista de animales." },
+      { requireLoops: ["for"], message: "Debes recorrer la lista con `for`." },
+      { requireCalls: ["print"], message: "Debes usar `print()`." }
+    ]
+  },
+
+  "ej-4-3": {
+    id: "ej-4-3",
+    title: "Ejercicio 4-3: Contar hasta veinte",
+    description:
+      "Usa un bucle <code>for</code> y <code>range()</code> para imprimir los números del <code>1</code> al <code>20</code> (uno por línea).",
+    filename: "ejercicio_4_3.py",
+    starterCode: `# Usa for y range(1, 21) para imprimir del 1 al 20
+`,
+    solution: `for numero in range(1, 21):
+    print(numero)`,
+    tests: [
+      {
+        label: "Imprime los números del 1 al 20",
+        inputs: [],
+        expectedNumericLines: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
+      { requireCalls: ["range", "print"], message: "Debes usar `range()` y `print()`." }
+    ]
+  },
+
+  "ej-4-4": {
+    id: "ej-4-4",
+    title: "Ejercicio 4-4: Un millón (min y max)",
+    description:
+      "Crea una lista con los números del <code>1</code> al <code>1_000_000</code> usando <code>list(range(...))</code> e imprime únicamente <code>min(numeros)</code> y <code>max(numeros)</code> (en 2 líneas, sin imprimir toda la lista).",
+    filename: "ejercicio_4_4.py",
+    starterCode: `# Crea la lista del 1 al 1_000_000 e imprime min() y max()
+`,
+    solution: `numeros = list(range(1, 1_000_001))
+print(min(numeros))
+print(max(numeros))`,
+    tests: [
+      {
+        label: "Imprime 1 y 1000000",
+        inputs: [],
+        expectedNumericLines: [1, 1000000]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["list", "range", "min", "max", "print"], message: "Debes usar `list(range(...))`, `min()`, `max()` y `print()`." }
+    ]
+  },
+
+  "ej-4-5": {
+    id: "ej-4-5",
+    title: "Ejercicio 4-5: Sumar un millón",
+    description:
+      "Crea la lista del <code>1</code> al <code>1_000_000</code> e imprime la suma total usando <code>sum()</code>.",
+    filename: "ejercicio_4_5.py",
+    starterCode: `# Crea la lista del 1 al 1_000_000 e imprime sum(numeros)
+`,
+    solution: `numeros = list(range(1, 1_000_001))
+print(sum(numeros))`,
+    tests: [
+      {
+        label: "Suma exacta igual a 500000500000",
+        inputs: [],
+        expectedOutput: "500000500000"
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["range", "sum", "print"], message: "Debes usar `range()`, `sum()` y `print()`." },
+      { forbidHardcoded: [500000500000, "500000500000"], message: "Calcula la suma con `sum()`, no imprimas el número fijo." }
+    ]
+  },
+
+  "ej-4-6": {
+    id: "ej-4-6",
+    title: "Ejercicio 4-6: Números impares",
+    description:
+      "Usa el tercer argumento (paso) de <code>range()</code> para generar e imprimir los números impares del <code>1</code> al <code>19</code>.",
+    filename: "ejercicio_4_6.py",
+    starterCode: `# Usa range(1, 20, 2) dentro de un bucle for
+`,
+    solution: `for impar in range(1, 20, 2):
+    print(impar)`,
+    tests: [
+      {
+        label: "Imprime los impares del 1 al 19",
+        inputs: [],
+        expectedNumericLines: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
+      { requireCalls: ["range", "print"], message: "Debes usar `range()` y `print()`." }
+    ]
+  },
+
+  "ej-4-7": {
+    id: "ej-4-7",
+    title: "Ejercicio 4-7: Treses (múltiplos de 3)",
+    description:
+      "Crea una lista con los múltiplos de 3 desde el <code>3</code> hasta el <code>30</code> y recórrela con <code>for</code> para imprimir cada número.",
+    filename: "ejercicio_4_7.py",
+    starterCode: `# Genera los múltiplos de 3 del 3 al 30 e imprímelos con for
+`,
+    solution: `multiplos = list(range(3, 31, 3))
+for n in multiplos:
+    print(n)`,
+    tests: [
+      {
+        label: "Imprime los múltiplos de 3 del 3 al 30",
+        inputs: [],
+        expectedNumericLines: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
+      { requireCalls: ["range", "print"], message: "Debes usar `range()` y `print()`." }
+    ]
+  },
+
+  "ej-4-8": {
+    id: "ej-4-8",
+    title: "Ejercicio 4-8: Cubos",
+    description:
+      "Genera los primeros 10 cubos (del <code>1</code> al <code>10</code> elevados a <code>3</code>) usando un bucle <code>for</code>, <code>append()</code> y el operador <code>**</code>, e imprime cada cubo.",
+    filename: "ejercicio_4_8.py",
+    starterCode: `cubos = []
+# Usa for, range(1, 11), ** 3 y append(), luego imprime cada cubo
+`,
+    solution: `cubos = []
+for n in range(1, 11):
+    cubos.append(n ** 3)
+
+for cubo in cubos:
+    print(cubo)`,
+    tests: [
+      {
+        label: "Imprime los cubos del 1 al 10",
+        inputs: [],
+        expectedNumericLines: [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
+      { requireOps: ["Pow"], message: "Debes usar el operador de potencia `**`." },
+      { requireCalls: ["range", "append", "print"], message: "Debes usar `range()`, `append()` y `print()`." }
+    ]
+  },
+
+  "ej-4-9": {
+    id: "ej-4-9",
+    title: "Ejercicio 4-9: Comprensión de cubos",
+    description:
+      "Usa una <strong>comprensión de listas</strong> (<em>list comprehension</em>) para generar la lista de los primeros 10 cubos e imprímela.",
+    filename: "ejercicio_4_9.py",
+    starterCode: `# Crea la lista de cubos del 1 al 10 en una sola línea e imprímela
+`,
+    solution: `cubos = [n ** 3 for n in range(1, 11)]
+print(cubos)`,
+    tests: [
+      {
+        label: "Imprime [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]",
+        inputs: [],
+        expectedOutput: "[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]"
+      }
+    ],
+    astChecks: [
+      { requireListComp: true, message: "Debes usar una comprensión de listas (`[... for ... in ...]`)." },
+      { requireOps: ["Pow"], message: "Debes usar el operador `**`." },
+      { requireCalls: ["range", "print"], message: "Debes usar `range()` y `print()`." }
+    ]
+  },
+
+  "ej-4-10": {
+    id: "ej-4-10",
+    title: "Ejercicio 4-10: Segmentos (Slices)",
+    description:
+      "Partiendo de una lista de al menos 6 elementos, imprime con mensajes previos: los <strong>primeros 3</strong>, <strong>3 del medio</strong> y los <strong>últimos 3</strong> elementos usando slicing.",
+    filename: "ejercicio_4_10.py",
+    starterCode: `elementos = ["a", "b", "c", "d", "e", "f", "g"]
+# Imprime los primeros 3, 3 del medio y últimos 3 usando slices
+`,
+    solution: `elementos = ["a", "b", "c", "d", "e", "f", "g"]
+print("Los primeros tres elementos son:", elementos[:3])
+print("Tres elementos del medio son:", elementos[2:5])
+print("Los últimos tres elementos son:", elementos[-3:])`,
+    tests: [
+      {
+        label: "Imprime al menos 3 líneas con los segmentos",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Debes definir una lista." },
+      { requireSlices: true, message: "Debes usar segmentación (`lista[inicio:fin]`)." },
+      { requireCalls: ["print"], message: "Debes usar `print()`." }
+    ]
+  },
+
+  "ej-4-11": {
+    id: "ej-4-11",
+    title: "Ejercicio 4-11: Mis pizzas, tus pizzas",
+    description:
+      "Haz una copia independiente de tu lista de pizzas con <code>pizzas[:]</code>, agrega una pizza distinta a cada lista y recorre ambas con bucles <code>for</code> para demostrar que son independientes.",
+    filename: "ejercicio_4_11.py",
+    starterCode: `mis_pizzas = ["pepperoni", "margarita", "cuatro quesos"]
+# Copia con [:], añade una pizza distinta a cada lista e imprime ambas con for
+`,
+    solution: `mis_pizzas = ["pepperoni", "margarita", "cuatro quesos"]
+tus_pizzas = mis_pizzas[:]
+
+mis_pizzas.append("napolitana")
+tus_pizzas.append("hawaiana")
+
+print("Mis pizzas favoritas son:")
+for p in mis_pizzas:
+    print("-", p)
+
+print("Las pizzas favoritas de mi amigo son:")
+for p in tus_pizzas:
+    print("-", p)`,
+    tests: [
+      {
+        label: "Imprime ambas listas independientes (mínimo 8 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){7,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireSlices: true, message: "Debes copiar la lista usando slicing (`[:]`)." },
+      { requireLoops: ["for"], message: "Debes recorrer las listas con `for`." },
+      { requireCalls: ["append", "print"], message: "Debes usar `append()` y `print()`." }
+    ]
+  },
+
+  "ej-4-12": {
+    id: "ej-4-12",
+    title: "Ejercicio 4-12: Más bucles",
+    description:
+      "Define dos listas de comidas (por ejemplo <code>mis_comidas</code> y una copia modificada <code>comidas_amigo</code>) y usa dos bucles <code>for</code> para imprimir cada elemento de ambas listas.",
+    filename: "ejercicio_4_12.py",
+    starterCode: `mis_comidas = ["pizza", "falafel", "pastel de zanahoria"]
+comidas_amigo = mis_comidas[:]
+comidas_amigo.append("helado")
+# Escribe dos bucles for para imprimir todos los elementos de ambas listas
+`,
+    solution: `mis_comidas = ["pizza", "falafel", "pastel de zanahoria"]
+comidas_amigo = mis_comidas[:]
+comidas_amigo.append("helado")
+
+for comida in mis_comidas:
+    print("Mía:", comida)
+for comida in comidas_amigo:
+    print("Amigo:", comida)`,
+    tests: [
+      {
+        label: "Imprime al menos 7 elementos entre ambos bucles",
+        inputs: [],
+        regex: "^(?:.+\\n){6,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Debes usar bucles `for` para recorrer las listas." },
+      { requireCalls: ["print"], message: "Debes usar `print()`." }
+    ]
+  },
+
+  "ej-4-13": {
+    id: "ej-4-13",
+    title: "Ejercicio 4-13: Buffet (Tuplas)",
+    description:
+      "Define una <strong>tupla</strong> con 5 comidas de buffet, recórrela con <code>for</code>, y luego reasigna la variable a una tupla nueva con 2 platos cambiados y vuelve a recorrerla.",
+    filename: "ejercicio_4_13.py",
+    starterCode: `menu = ("sopa", "ensalada", "pasta", "arroz", "fruta")
+# Recorre la tupla con for, luego reasigna menu a una nueva tupla y recórrela
+`,
+    solution: `menu = ("sopa", "ensalada", "pasta", "arroz", "fruta")
+print("Menú original:")
+for plato in menu:
+    print("-", plato)
+
+menu = ("sopa", "tacos", "pasta", "lasaña", "fruta")
+print("Menú actualizado:")
+for plato in menu:
+    print("-", plato)`,
+    tests: [
+      {
+        label: "Imprime los dos menús completos (mínimo 10 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){9,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireTuples: true, message: "Debes definir tuplas usando paréntesis `()`." },
+      { requireLoops: ["for"], message: "Debes recorrer las tuplas con `for`." },
+      { requireCalls: ["print"], message: "Debes usar `print()`." }
+    ]
+  },
+
+  "ej-4-14": {
+    id: "ej-4-14",
+    title: "Ejercicio 4-14: PEP 8",
+    description:
+      "Escribe o corrige un pequeño script siguiendo PEP 8: 4 espacios de indentación, espacios alrededor de operadores (<code>=</code>, <code>+</code>), nombres en <code>snake_case</code> y un comentario claro.",
+    filename: "ejercicio_4_14.py",
+    starterCode: `NombreLista=["ana","luis"]
+for x in NombreLista:
+  print(f"Hola {x}")
+`,
+    solution: `# Saluda a cada estudiante de la lista siguiendo PEP 8
+nombres_estudiantes = ["ana", "luis"]
+
+for nombre in nombres_estudiantes:
+    print(f"Hola, {nombre.title()}.")`,
+    tests: [
+      {
+        label: "Imprime al menos 2 saludos",
+        inputs: [],
+        regex: "^.+\\n.+$"
+      }
+    ],
+    astChecks: [
+      { requireComment: true, message: "Incluye un comentario `#` claro." },
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-4-15": {
+    id: "ej-4-15",
+    title: "Ejercicio 4-15: Revisión de código (5 problemas de estilo)",
+    description:
+      "El código inicial tiene 5 problemas de estilo (indentación de 2 espacios, falta de espacios en operadores, nombre no descriptivo en mayúsculas, línea larga y falta de comentario). Corrige el código para que cumpla PEP 8.",
+    filename: "ejercicio_4_15.py",
+    starterCode: `L=[1,2,3,4,5]
+for X in L:
+  resultado=X*2+1
+  print(f"El resultado calculado para el elemento actual de la lista es exactamente: {resultado}")
+`,
+    solution: `# Duplica y suma 1 a cada número de la lista
+numeros = [1, 2, 3, 4, 5]
+
+for numero in numeros:
+    resultado = numero * 2 + 1
+    print(f"Resultado para {numero}: {resultado}")`,
+    tests: [
+      {
+        label: "Imprime 5 líneas con los resultados",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireComment: true, message: "Agrega un comentario `#` descriptivo." },
+      { requireLoops: ["for"], message: "Mantén el bucle `for`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar cada resultado." }
+    ]
+  },
+
+  "ej-5-1": {
+    id: "ej-5-1",
+    title: "Ejercicio 5-1: Pruebas condicionales",
+    description:
+      "Escribe 10 pruebas condicionales (5 que evalúen a <code>True</code> y 5 a <code>False</code>). Imprime la predicción y el resultado real de cada una (al menos 10 líneas).",
+    filename: "ejercicio_5_1.py",
+    starterCode: `car = "subaru"
+# Escribe 5 pruebas True y 5 pruebas False usando == o !=
+`,
+    solution: `car = "subaru"
+print("¿car == 'subaru'? Predicción: True ->", car == "subaru")
+print("¿car != 'audi'? Predicción: True ->", car != "audi")
+print("¿car.lower() == 'subaru'? Predicción: True ->", car.lower() == "subaru")
+print("¿len(car) == 6? Predicción: True ->", len(car) == 6)
+print("¿'s' in car? Predicción: True ->", "s" in car)
+
+print("¿car == 'audi'? Predicción: False ->", car == "audi")
+print("¿car == 'Subaru'? Predicción: False ->", car == "Subaru")
+print("¿car != 'subaru'? Predicción: False ->", car != "subaru")
+print("¿len(car) > 10? Predicción: False ->", len(car) > 10)
+print("¿'z' in car? Predicción: False ->", "z" in car)`,
+    tests: [
+      {
+        label: "Imprime al menos 10 líneas con pruebas True y False",
+        inputs: [],
+        regex: "^(?:.+\\n){9,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireCmpOps: ["Eq"], message: "Debes incluir comparaciones de igualdad (`==`)." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar tus predicciones." }
+    ]
+  },
+
+  "ej-5-2": {
+    id: "ej-5-2",
+    title: "Ejercicio 5-2: Más pruebas condicionales",
+    description:
+      "Escribe pruebas que combinen igualdad/desigualdad con <code>lower()</code>, comparaciones numéricas, operadores <code>and</code>/<code>or</code>, e <code>in</code>/<code>not in</code>.",
+    filename: "ejercicio_5_2.py",
+    starterCode: `ciudad = "Madrid"
+edad = 22
+frutas = ["manzana", "pera", "uva"]
+# Imprime pruebas con lower(), comparaciones numéricas, and/or y in/not in
+`,
+    solution: `ciudad = "Madrid"
+edad = 22
+frutas = ["manzana", "pera", "uva"]
+
+print(ciudad.lower() == "madrid")
+print(ciudad != "Sevilla")
+print(edad >= 18 and edad < 30)
+print(edad < 12 or edad > 65)
+print("pera" in frutas)
+print("kiwi" not in frutas)`,
+    tests: [
+      {
+        label: "Imprime al menos 6 líneas de pruebas",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["lower", "print"], message: "Debes usar `lower()` y `print()`." },
+      { requireBoolOps: ["And", "Or"], message: "Debes incluir operadores lógicos `and` y `or`." },
+      { requireCmpOps: ["In", "NotIn"], message: "Debes incluir comprobaciones `in` y `not in`." }
+    ]
+  },
+
+  "ej-5-3": {
+    id: "ej-5-3",
+    title: "Ejercicio 5-3: Colores alienígenas #1",
+    description:
+      "Crea una variable <code>alien_color</code> con valor <code>'verde'</code>. Escribe una sentencia <code>if</code> que imprima que el jugador ganó 5 puntos si es verde.",
+    filename: "ejercicio_5_3.py",
+    starterCode: `alien_color = "verde"
+# Si alien_color es "verde", imprime que ganó 5 puntos
+`,
+    solution: `alien_color = "verde"
+if alien_color == "verde":
+    print("¡El jugador acaba de ganar 5 puntos!")`,
+    tests: [
+      {
+        label: "Imprime el mensaje de 5 puntos cuando es verde",
+        inputs: [],
+        regex: "5"
+      }
+    ],
+    astChecks: [
+      { requireIf: true, message: "Debes usar una sentencia `if`." },
+      { requireVars: ["alien_color"], message: "Define la variable `alien_color`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-5-4": {
+    id: "ej-5-4",
+    title: "Ejercicio 5-4: Colores alienígenas #2 (if-else)",
+    description:
+      "Escribe una estructura <code>if-else</code>: si <code>alien_color == 'verde'</code> imprime que ganó 5 puntos; en caso contrario (<code>else</code>), imprime que ganó 10 puntos.",
+    filename: "ejercicio_5_4.py",
+    starterCode: `alien_color = "amarillo"
+# Usa if-else para otorgar 5 puntos si es verde o 10 si no lo es
+`,
+    solution: `alien_color = "amarillo"
+if alien_color == "verde":
+    print("¡Ganaste 5 puntos por derribar un alien verde!")
+else:
+    print("¡Ganaste 10 puntos!")`,
+    tests: [
+      {
+        label: "Imprime 5 o 10 puntos según el color",
+        inputs: [],
+        regex: "(5|10)"
+      }
+    ],
+    astChecks: [
+      { requireIf: true, message: "Debes usar `if-else`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-5-5": {
+    id: "ej-5-5",
+    title: "Ejercicio 5-5: Colores alienígenas #3 (if-elif-else)",
+    description:
+      "Escribe una cadena <code>if-elif-else</code> para tres colores: <code>'verde'</code> (5 puntos), <code>'amarillo'</code> (10 puntos) y <code>'rojo'</code> (15 puntos).",
+    filename: "ejercicio_5_5.py",
+    starterCode: `alien_color = "rojo"
+# Usa if-elif-else para verde (5), amarillo (10) o rojo (15)
+`,
+    solution: `alien_color = "rojo"
+if alien_color == "verde":
+    print("¡Ganaste 5 puntos!")
+elif alien_color == "amarillo":
+    print("¡Ganaste 10 puntos!")
+else:
+    print("¡Ganaste 15 puntos!")`,
+    tests: [
+      {
+        label: "Imprime el puntaje correspondiente",
+        inputs: [],
+        regex: "(5|10|15)"
+      }
+    ],
+    astChecks: [
+      { requireElif: true, message: "Debes usar una cadena `if-elif-else`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-5-6": {
+    id: "ej-5-6",
+    title: "Ejercicio 5-6: Etapas de la vida",
+    description:
+      "Lee la edad con <code>int(input())</code> y usa una cadena <code>if-elif-else</code> para imprimir la etapa: menor de 2 (<code>bebé</code>), 2–3 (<code>niño pequeño</code>), 4–12 (<code>niño</code>), 13–19 (<code>adolescente</code>), 20–64 (<code>adulto</code>), 65+ (<code>anciano</code>).",
+    filename: "ejercicio_5_6.py",
+    starterCode: `edad = int(input())
+# Usa if-elif-else para imprimir la etapa de la vida
+`,
+    solution: `edad = int(input())
+if edad < 2:
+    print("bebé")
+elif edad < 4:
+    print("niño pequeño")
+elif edad < 13:
+    print("niño")
+elif edad < 20:
+    print("adolescente")
+elif edad < 65:
+    print("adulto")
+else:
+    print("anciano")`,
+    tests: [
+      { label: "Edad 1 -> bebé", inputs: ["1"], regex: "beb[eé]" },
+      { label: "Edad 15 -> adolescente", inputs: ["15"], regex: "adolescente" },
+      { label: "Edad 70 -> anciano", inputs: ["70"], regex: "anciano" }
+    ],
+    astChecks: [
+      { requireElif: true, message: "Debes usar una cadena `if-elif-else`." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
+  },
+
+  "ej-5-7": {
+    id: "ej-5-7",
+    title: "Ejercicio 5-7: Fruta favorita",
+    description:
+      "Crea una lista <code>frutas_favoritas</code> con 3 frutas y escribe 5 sentencias <code>if</code> independientes usando <code>in</code> para comprobar distintas frutas.",
+    filename: "ejercicio_5_7.py",
+    starterCode: `frutas_favoritas = ["mango", "fresa", "kiwi"]
+# Escribe 5 if independientes comprobando frutas con in
+`,
+    solution: `frutas_favoritas = ["mango", "fresa", "kiwi"]
+if "mango" in frutas_favoritas:
+    print("¡Realmente te gusta el mango!")
+if "fresa" in frutas_favoritas:
+    print("¡Realmente te gusta la fresa!")
+if "kiwi" in frutas_favoritas:
+    print("¡Realmente te gusta el kiwi!")
+if "pera" in frutas_favoritas:
+    print("¡Realmente te gusta la pera!")
+if "uva" in frutas_favoritas:
+    print("¡Realmente te gusta la uva!")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 líneas para las frutas encontradas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Define la lista `frutas_favoritas`." },
+      { requireIf: true, message: "Usa sentencias `if` independientes." },
+      { requireCmpOps: ["In"], message: "Usa el operador `in`." }
+    ]
+  },
+
+  "ej-5-8": {
+    id: "ej-5-8",
+    title: "Ejercicio 5-8: Hola administrador",
+    description:
+      "Crea una lista con 5 nombres de usuario incluyendo <code>'admin'</code>. Recórrela con <code>for</code>: si es <code>'admin'</code> imprime un saludo especial; para los demás, un saludo normal.",
+    filename: "ejercicio_5_8.py",
+    starterCode: `usuarios = ["ana", "admin", "luis", "sofia", "carlos"]
+# Recorre usuarios con for y usa if-else para distinguir 'admin'
+`,
+    solution: `usuarios = ["ana", "admin", "luis", "sofia", "carlos"]
+for usuario in usuarios:
+    if usuario == "admin":
+        print("Hola admin, ¿quieres ver un informe de estado?")
+    else:
+        print(f"Hola {usuario}, gracias por iniciar sesión.")`,
+    tests: [
+      {
+        label: "Imprime 5 saludos incluyendo el mensaje especial para admin",
+        inputs: [],
+        regex: "(?=[\\s\\S]*admin)(?:.+\\n){4,}.+"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireIf: true, message: "Usa `if-else` dentro del bucle." }
+    ]
+  },
+
+  "ej-5-9": {
+    id: "ej-5-9",
+    title: "Ejercicio 5-9: Sin usuarios",
+    description:
+      "Comprueba con <code>if usuarios:</code> si la lista tiene elementos. Deja la lista vacía <code>usuarios = []</code> para verificar que imprime <code>\"¡Necesitamos encontrar algunos usuarios!\"</code>.",
+    filename: "ejercicio_5_9.py",
+    starterCode: `usuarios = []
+# Comprueba si usuarios está vacía con if usuarios: ... else: ...
+`,
+    solution: `usuarios = []
+if usuarios:
+    for usuario in usuarios:
+        print(f"Hola {usuario}")
+else:
+    print("¡Necesitamos encontrar algunos usuarios!")`,
+    tests: [
+      {
+        label: "Muestra el aviso cuando la lista está vacía",
+        inputs: [],
+        expectedOutput: "¡Necesitamos encontrar algunos usuarios!"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Define la lista `usuarios`." },
+      { requireIf: true, message: "Usa `if usuarios:` para comprobar si está vacía." }
+    ]
+  },
+
+  "ej-5-10": {
+    id: "ej-5-10",
+    title: "Ejercicio 5-10: Comprobar nombres de usuario",
+    description:
+      "Compara <code>nuevos_usuarios</code> contra <code>usuarios_actuales</code> ignorando mayúsculas/minúsculas con <code>lower()</code>, avisando si cada nombre está disponible o ya en uso.",
+    filename: "ejercicio_5_10.py",
+    starterCode: `usuarios_actuales = ["Ana", "Luis", "Carlos", "Sofía", "Mateo"]
+nuevos_usuarios = ["ana", "Elena", "CARLOS", "Diego", "Lucía"]
+# Crea una lista en minúsculas de actuales y comprueba cada nuevo usuario
+`,
+    solution: `usuarios_actuales = ["Ana", "Luis", "Carlos", "Sofía", "Mateo"]
+nuevos_usuarios = ["ana", "Elena", "CARLOS", "Diego", "Lucía"]
+
+actuales_lower = [u.lower() for u in usuarios_actuales]
+for nuevo in nuevos_usuarios:
+    if nuevo.lower() in actuales_lower:
+        print(f"El nombre '{nuevo}' ya está en uso, elige otro.")
+    else:
+        print(f"El nombre '{nuevo}' está disponible.")`,
+    tests: [
+      {
+        label: "Comprueba los 5 nuevos usuarios (mínimo 5 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Recorre `nuevos_usuarios` con `for`." },
+      { requireIf: true, message: "Usa `if-else` para decidir." },
+      { requireCalls: ["lower", "print"], message: "Usa `lower()` para comparar sin distinguir mayúsculas." }
+    ]
+  },
+
+  "ej-5-11": {
+    id: "ej-5-11",
+    title: "Ejercicio 5-11: Números ordinales",
+    description:
+      "Recorre los números del <code>1</code> al <code>9</code> e imprime su ordinal en inglés en cada línea: <code>1st</code>, <code>2nd</code>, <code>3rd</code>, <code>4th</code> ... <code>9th</code> usando <code>if-elif-else</code>.",
+    filename: "ejercicio_5_11.py",
+    starterCode: `numeros = list(range(1, 10))
+# Recorre numeros e imprime 1st, 2nd, 3rd, 4th... 9th
+`,
+    solution: `numeros = list(range(1, 10))
+for n in numeros:
+    if n == 1:
+        print("1st")
+    elif n == 2:
+        print("2nd")
+    elif n == 3:
+        print("3rd")
+    else:
+        print(f"{n}th")`,
+    tests: [
+      {
+        label: "Imprime de 1st a 9th en 9 líneas",
+        inputs: [],
+        expectedLines: ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireElif: true, message: "Usa `if-elif-else` para los casos 1, 2, 3 y resto." }
+    ]
+  },
+
+  "ej-5-12": {
+    id: "ej-5-12",
+    title: "Ejercicio 5-12: Estilo de sentencias if",
+    description:
+      "Corrige el estilo PEP 8 de este bloque (espacios alrededor de operadores de comparación y asignación, 4 espacios de indentación y comentario).",
+    filename: "ejercicio_5_12.py",
+    starterCode: `edad=18
+if edad>=18:
+  print("Puede votar")
+else:
+  print("Aun no")
+`,
+    solution: `# Comprueba si la persona tiene edad para votar
+edad = 18
+if edad >= 18:
+    print("Puede votar")
+else:
+    print("Aún no")`,
+    tests: [
+      {
+        label: "Imprime la decisión correctamente",
+        inputs: [],
+        regex: "^.+$"
+      }
+    ],
+    astChecks: [
+      { requireComment: true, message: "Agrega un comentario `#` claro." },
+      { requireIf: true, message: "Mantén la estructura `if-else`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-5-13": {
+    id: "ej-5-13",
+    title: "Ejercicio 5-13: Tus ideas (Proyecto libre con if)",
+    description:
+      "Crea tu propio mini programa usando al menos una sentencia <code>if</code> (por ejemplo: un verificador de contraseña, un descuento en tienda o un clasificador de notas).",
+    filename: "ejercicio_5_13.py",
+    starterCode: `# Escribe tu propio programa usando al menos un if e imprime el resultado
+`,
+    solution: `# Clasificador simple de temperatura
+temperatura = 24
+if temperatura >= 28:
+    print("Hace calor")
+elif temperatura >= 15:
+    print("Clima agradable")
+else:
+    print("Hace frío")`,
+    tests: [
+      {
+        label: "Se ejecuta sin errores e imprime al menos una línea",
+        inputs: [],
+        regex: "^[\\s\\S]+$"
+      }
+    ],
+    astChecks: [
+      { requireIf: true, message: "Debes incluir al menos una sentencia `if`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar el resultado." }
+    ]
+  },
+
+  "ej-6-1": {
+    id: "ej-6-1",
+    title: "Ejercicio 6-1: Persona",
+    description:
+      "Crea un diccionario para guardar información de una persona (<code>nombre</code>, <code>apellido</code>, <code>edad</code> y <code>ciudad</code>) e imprime cada dato por separado.",
+    filename: "ejercicio_6_1.py",
+    starterCode: `# Crea el diccionario persona e imprime sus 4 valores
+`,
+    solution: `persona = {
+    "nombre": "Ada",
+    "apellido": "Lovelace",
+    "edad": 36,
+    "ciudad": "Londres",
+}
+print(persona["nombre"])
+print(persona["apellido"])
+print(persona["edad"])
+print(persona["ciudad"])`,
+    tests: [
+      {
+        label: "Imprime al menos 4 líneas con los datos de la persona",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Debes crear un diccionario con `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar cada dato." }
+    ]
+  },
+
+  "ej-6-2": {
+    id: "ej-6-2",
+    title: "Ejercicio 6-2: Números favoritos",
+    description:
+      "Crea un diccionario con 5 nombres de personas como claves y su número favorito como valor. Imprime el nombre y número de cada una.",
+    filename: "ejercicio_6_2.py",
+    starterCode: `# Crea un diccionario con 5 personas y su número favorito e imprímelos
+`,
+    solution: `numeros_favoritos = {
+    "ana": 7,
+    "luis": 12,
+    "sofia": 3,
+    "carlos": 42,
+    "elena": 9,
+}
+for nombre, numero in numeros_favoritos.items():
+    print(f"El número favorito de {nombre.title()} es {numero}.")`,
+    tests: [
+      {
+        label: "Imprime 5 líneas con nombres y números",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Debes definir un diccionario `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar los resultados." }
+    ]
+  },
+
+  "ej-6-3": {
+    id: "ej-6-3",
+    title: "Ejercicio 6-3: Glosario",
+    description:
+      "Guarda 5 términos de programación y sus definiciones en un diccionario llamado <code>glosario</code> e imprime cada término con su significado bien formateado.",
+    filename: "ejercicio_6_3.py",
+    starterCode: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    # Agrega 4 términos más e imprime cada par
+}
+`,
+    solution: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    "lista": "Colección ordenada y mutable de elementos.",
+    "tupla": "Colección ordenada e inmutable de elementos.",
+    "diccionario": "Colección de pares clave-valor.",
+    "bucle": "Estructura que repite un bloque de código.",
+}
+for palabra, definicion in glosario.items():
+    print(f"{palabra.title()}:\\n  {definicion}")`,
+    tests: [
+      {
+        label: "Imprime las definiciones de los 5 términos (mínimo 5 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-6-4": {
+    id: "ej-6-4",
+    title: "Ejercicio 6-4: Glosario 2",
+    description:
+      "Reescribe el glosario usando un bucle <code>for</code> sobre <code>glosario.items()</code> para recorrer automáticamente todas las claves y definiciones.",
+    filename: "ejercicio_6_4.py",
+    starterCode: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    "lista": "Colección ordenada y mutable.",
+    "tupla": "Colección ordenada e inmutable.",
+    "diccionario": "Estructura de pares clave-valor.",
+    "set": "Colección de elementos únicos.",
+}
+# Recorre glosario.items() con un bucle for
+`,
+    solution: `glosario = {
+    "variable": "Etiqueta que apunta a un valor en memoria.",
+    "lista": "Colección ordenada y mutable.",
+    "tupla": "Colección ordenada e inmutable.",
+    "diccionario": "Estructura de pares clave-valor.",
+    "set": "Colección de elementos únicos.",
+}
+for termino, significado in glosario.items():
+    print(f"{termino}: {significado}")`,
+    tests: [
+      {
+        label: "Imprime los 5 términos con bucle for",
+        inputs: [],
+        regex: "^(?:.+\\n){4,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireCalls: ["items", "print"], message: "Usa `.items()` y `print()`." }
+    ]
+  },
+
+  "ej-6-5": {
+    id: "ej-6-5",
+    title: "Ejercicio 6-5: Ríos",
+    description:
+      "Crea un diccionario con 3 ríos y su país. Recórrelo con <code>items()</code> para imprimir una oración por río, luego recorre <code>keys()</code> y finalmente <code>values()</code>.",
+    filename: "ejercicio_6_5.py",
+    starterCode: `rios = {
+    "nilo": "egipto",
+    "amazonas": "brasil",
+    "danubio": "alemania",
+}
+# 1) Imprime oración con items()  2) Ríos con keys()  3) Países con values()
+`,
+    solution: `rios = {
+    "nilo": "egipto",
+    "amazonas": "brasil",
+    "danubio": "alemania",
+}
+for rio, pais in rios.items():
+    print(f"El {rio.title()} corre por {pais.title()}.")
+for rio in rios.keys():
+    print("Río:", rio.title())
+for pais in rios.values():
+    print("País:", pais.title())`,
+    tests: [
+      {
+        label: "Imprime las 3 secciones (9 líneas en total)",
+        inputs: [],
+        regex: "^(?:.+\\n){8,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." },
+      { requireCalls: ["items", "keys", "values", "print"], message: "Usa `.items()`, `.keys()`, `.values()` y `print()`." }
+    ]
+  },
+
+  "ej-6-6": {
+    id: "ej-6-6",
+    title: "Ejercicio 6-6: Encuesta",
+    description:
+      "Tienes un diccionario <code>lenguajes_favoritos</code> y una lista <code>personas</code>. Recorre la lista con <code>for</code>: si la persona ya está en el diccionario agradécele; si falta, invítala a responder.",
+    filename: "ejercicio_6_6.py",
+    starterCode: `lenguajes_favoritos = {
+    "jen": "python",
+    "sarah": "c",
+    "edward": "rust",
+}
+personas = ["jen", "ana", "sarah", "luis"]
+# Recorre personas e imprime un mensaje distinto según ya respondió o no
+`,
+    solution: `lenguajes_favoritos = {
+    "jen": "python",
+    "sarah": "c",
+    "edward": "rust",
+}
+personas = ["jen", "ana", "sarah", "luis"]
+
+for persona in personas:
+    if persona in lenguajes_favoritos:
+        print(f"¡Gracias por responder la encuesta, {persona.title()}!")
+    else:
+        print(f"{persona.title()}, te invitamos a responder la encuesta.")`,
+    tests: [
+      {
+        label: "Imprime un mensaje para cada una de las 4 personas",
+        inputs: [],
+        regex: "^(?:.+\\n){3,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa el diccionario `lenguajes_favoritos`." },
+      { requireLists: true, message: "Usa la lista `personas`." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." },
+      { requireIf: true, message: "Usa `if-else` para decidir el mensaje." }
+    ]
+  },
+
+  "ej-6-7": {
+    id: "ej-6-7",
+    title: "Ejercicio 6-7: Personas (Lista de diccionarios)",
+    description:
+      "Crea 3 diccionarios de personas, guárdalos en una lista llamada <code>personas</code>, recórrela con <code>for</code> e imprime toda la información de cada una.",
+    filename: "ejercicio_6_7.py",
+    starterCode: `# Crea 3 diccionarios, guárdalos en la lista personas e imprímelos con for
+`,
+    solution: `personas = [
+    {"nombre": "Ada", "apellido": "Lovelace", "ciudad": "Londres"},
+    {"nombre": "Alan", "apellido": "Turing", "ciudad": "Manchester"},
+    {"nombre": "Grace", "apellido": "Hopper", "ciudad": "Nueva York"},
+]
+for p in personas:
+    print(f"{p['nombre']} {p['apellido']} vive en {p['ciudad']}.")`,
+    tests: [
+      {
+        label: "Imprime la información de las 3 personas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Usa una lista `[]`." },
+      { requireDicts: true, message: "Usa diccionarios `{}` dentro de la lista." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+    ]
+  },
+
+  "ej-6-8": {
+    id: "ej-6-8",
+    title: "Ejercicio 6-8: Mascotas",
+    description:
+      "Crea varios diccionarios de mascotas (con <code>tipo</code> y <code>dueno</code>), guárdalos en una lista <code>mascotas</code> y recórrela para imprimir sus datos.",
+    filename: "ejercicio_6_8.py",
+    starterCode: `# Crea una lista de diccionarios de mascotas con tipo y dueño
+`,
+    solution: `mascotas = [
+    {"tipo": "perro", "dueno": "Carlos"},
+    {"tipo": "gato", "dueno": "Lucía"},
+    {"tipo": "loro", "dueno": "Mateo"},
+]
+for m in mascotas:
+    print(f"Mascota: {m['tipo']} | Dueño: {m['dueno']}")`,
+    tests: [
+      {
+        label: "Imprime los datos de al menos 3 mascotas",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireLists: true, message: "Usa una lista `[]`." },
+      { requireDicts: true, message: "Usa diccionarios `{}`." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+    ]
+  },
+
+  "ej-6-9": {
+    id: "ej-6-9",
+    title: "Ejercicio 6-9: Lugares favoritos",
+    description:
+      "Crea un diccionario <code>lugares_favoritos</code> donde cada clave sea una persona y su valor sea una <strong>lista</strong> de lugares. Recórrelo con bucles anidados e imprime todo.",
+    filename: "ejercicio_6_9.py",
+    starterCode: `lugares_favoritos = {
+    "ana": ["kioto", "roma"],
+    "luis": ["patagonia", "islandia"],
+}
+# Usa bucles for anidados para imprimir cada persona y sus lugares
+`,
+    solution: `lugares_favoritos = {
+    "ana": ["kioto", "roma"],
+    "luis": ["patagonia", "islandia"],
+    "sofia": ["parís", "praga"],
+}
+for persona, lugares in lugares_favoritos.items():
+    print(f"Lugares favoritos de {persona.title()}:")
+    for lugar in lugares:
+        print(f"  - {lugar.title()}")`,
+    tests: [
+      {
+        label: "Imprime personas y lugares con bucles anidados (mínimo 6 líneas)",
+        inputs: [],
+        regex: "^(?:.+\\n){5,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLists: true, message: "Usa listas `[]` como valores." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." }
+    ]
+  },
+
+  "ej-6-10": {
+    id: "ej-6-10",
+    title: "Ejercicio 6-10: Números favoritos 2",
+    description:
+      "Amplía el ejercicio 6-2 para que cada persona tenga una <strong>lista</strong> de varios números favoritos dentro del diccionario, e imprímelos todos.",
+    filename: "ejercicio_6_10.py",
+    starterCode: `numeros_favoritos = {
+    "ana": [7, 14],
+    "luis": [3, 9, 27],
+}
+# Recorre el diccionario y sus listas para imprimir los números de cada persona
+`,
+    solution: `numeros_favoritos = {
+    "ana": [7, 14],
+    "luis": [3, 9, 27],
+    "sofia": [5, 10],
+}
+for nombre, nums in numeros_favoritos.items():
+    print(f"{nombre.title()}: {nums}")`,
+    tests: [
+      {
+        label: "Imprime al menos 3 personas con sus listas de números",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLists: true, message: "Cada persona debe tener una lista `[]` de números." },
+      { requireLoops: ["for"], message: "Usa `for`." }
+    ]
+  },
+
+  "ej-6-11": {
+    id: "ej-6-11",
+    title: "Ejercicio 6-11: Ciudades (Diccionario de diccionarios)",
+    description:
+      "Crea un diccionario <code>ciudades</code> con 3 ciudades como claves; cada valor debe ser otro diccionario con <code>pais</code>, <code>poblacion</code> y <code>dato</code>. Imprime toda la información.",
+    filename: "ejercicio_6_11.py",
+    starterCode: `ciudades = {
+    "santiago": {"pais": "Chile", "poblacion": "6.3 millones", "dato": "Está junto a la cordillera de los Andes."},
+    # Agrega 2 ciudades más y recórrelas con items()
+}
+`,
+    solution: `ciudades = {
+    "santiago": {"pais": "Chile", "poblacion": "6.3 millones", "dato": "Está junto a la cordillera de los Andes."},
+    "tokio": {"pais": "Japón", "poblacion": "14 millones", "dato": "Tiene la estación de tren más transitada del mundo."},
+    "madrid": {"pais": "España", "poblacion": "3.3 millones", "dato": "Alberga el Museo del Prado."},
+}
+for ciudad, info in ciudades.items():
+    print(f"{ciudad.title()} ({info['pais']}): {info['poblacion']} - {info['dato']}")`,
+    tests: [
+      {
+        label: "Imprime los datos de las 3 ciudades",
+        inputs: [],
+        regex: "^(?:.+\\n){2,}.+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa diccionarios anidados `{}`." },
+      { requireLoops: ["for"], message: "Recorre `ciudades.items()` con `for`." },
+      { requireCalls: ["items", "print"], message: "Usa `.items()` y `print()`." }
+    ]
+  },
+
+  "ej-6-12": {
+    id: "ej-6-12",
+    title: "Ejercicio 6-12: Extensiones (Proyecto libre con diccionarios)",
+    description:
+      "Amplía cualquiera de los ejercicios de diccionarios añadiendo nuevas claves, otra estructura anidada o un formato de salida más rico.",
+    filename: "ejercicio_6_12.py",
+    starterCode: `# Escribe tu propia extensión usando al menos un diccionario e imprime el resultado
+`,
+    solution: `catalogo = {
+    "python": {"nivel": "principiante", "anio": 1991},
+    "rust": {"nivel": "avanzado", "anio": 2015},
+}
+for nombre, meta in catalogo.items():
+    print(f"{nombre.title()} -> Nivel: {meta['nivel']}, Año: {meta['anio']}")`,
+    tests: [
+      {
+        label: "Se ejecuta sin errores e imprime al menos una línea",
+        inputs: [],
+        regex: "^[\\s\\S]+$"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Debes usar al menos un diccionario `{}`." },
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar la salida." }
+    ]
+  },
+
+  "ej-7-1": {
+    id: "ej-7-1",
+    title: "Ejercicio 7-1: Coche de alquiler",
+    description:
+      "Pregunta al usuario qué coche quiere alquilar con <code>input()</code> y muestra un mensaje como <code>\"Déjame ver si encuentro un Subaru\"</code>.",
+    filename: "ejercicio_7_1.py",
+    starterCode: `# Usa input() para preguntar por el coche e imprime la respuesta
+`,
+    solution: `coche = input("¿Qué coche te gustaría alquilar? ")
+print(f"Déjame ver si encuentro un {coche}.")`,
+    tests: [
+      {
+        label: "Responde con el coche ingresado (Subaru)",
+        inputs: ["Subaru"],
+        regex: "(?i)subaru"
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["input", "print"], message: "Debes usar `input()` y `print()`." }
+    ]
+  },
+
+  "ej-7-2": {
+    id: "ej-7-2",
+    title: "Ejercicio 7-2: Asientos en restaurante",
+    description:
+      "Pregunta cuántas personas cenarán (<code>int(input())</code>). Si son más de 8, indica que deberán esperar por una mesa; si no, indica que la mesa está lista.",
+    filename: "ejercicio_7_2.py",
+    starterCode: `# Lee la cantidad con int(input()) y usa if-else para > 8
+`,
+    solution: `personas = int(input("¿Cuántas personas hay en tu grupo? "))
+if personas > 8:
+    print("Lo siento, deberán esperar por una mesa.")
+else:
+    print("Tu mesa está lista.")`,
+    tests: [
+      { label: "10 personas -> esperar", inputs: ["10"], regex: "(?i)esperar|no disponible" },
+      { label: "4 personas -> mesa lista", inputs: ["4"], regex: "(?i)lista" }
+    ],
+    astChecks: [
+      { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
+      { requireIf: true, message: "Usa `if-else` para comprobar si son más de 8." }
+    ]
+  },
+
+  "ej-7-3": {
+    id: "ej-7-3",
+    title: "Ejercicio 7-3: Múltiplos de diez",
+    description:
+      "Pide un número con <code>int(input())</code> e indica si es múltiplo de 10 o no usando el operador módulo (<code>%</code>).",
+    filename: "ejercicio_7_3.py",
+    starterCode: `# Pide un número con int(input()) y usa % 10 == 0
+`,
+    solution: `numero = int(input("Escribe un número: "))
+if numero % 10 == 0:
+    print(f"{numero} es múltiplo de 10.")
+else:
+    print(f"{numero} no es múltiplo de 10.")`,
+    tests: [
+      { label: "30 -> es múltiplo de 10", inputs: ["30"], regex: "(?i)30.*m[uú]ltiplo" },
+      { label: "27 -> no es múltiplo de 10", inputs: ["27"], regex: "(?i)no es m[uú]ltiplo" }
+    ],
+    astChecks: [
+      { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
+      { requireOps: ["Mod"], message: "Usa el operador `%` para comprobar el resto." }
+    ]
+  },
+
+  "ej-7-4": {
+    id: "ej-7-4",
+    title: "Ejercicio 7-4: Ingredientes de pizza",
+    description:
+      "Usa un bucle <code>while</code> para pedir ingredientes de pizza hasta que el usuario escriba <code>'quit'</code>. Imprime cada ingrediente agregado.",
+    filename: "ejercicio_7_4.py",
+    starterCode: `# Pide ingredientes en un bucle while hasta recibir 'quit'
+`,
+    solution: `ingrediente = ""
+while ingrediente != "quit":
+    ingrediente = input("Ingrediente (o 'quit' para salir): ")
+    if ingrediente != "quit":
+        print(f"Añadiendo {ingrediente} a tu pizza.")`,
+    tests: [
+      {
+        label: "Agrega pepperoni y queso y se detiene con quit",
+        inputs: ["pepperoni", "queso", "quit"],
+        regex: "(?=[\\s\\S]*pepperoni)[\\s\\S]*queso"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Debes usar un bucle `while`." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
+  },
+
+  "ej-7-5": {
+    id: "ej-7-5",
+    title: "Ejercicio 7-5: Entradas de cine",
+    description:
+      "En un bucle <code>while</code>, pide la edad (o <code>'quit'</code> para salir) e imprime el precio: gratis (&lt; 3), <code>$10</code> (3 a 12), <code>$15</code> (&gt; 12).",
+    filename: "ejercicio_7_5.py",
+    starterCode: `# Usa while para pedir edades hasta 'quit' y mostrar el precio
+`,
+    solution: `while True:
+    entrada = input("Edad (o 'quit'): ")
+    if entrada == "quit":
+        break
+    edad = int(entrada)
+    if edad < 3:
+        print("Entrada gratis ($0).")
+    elif edad <= 12:
+        print("Tu entrada cuesta $10.")
+    else:
+        print("Tu entrada cuesta $15.")`,
+    tests: [
+      {
+        label: "Edades 2, 8 y 25 -> gratis, $10 y $15",
+        inputs: ["2", "8", "25", "quit"],
+        regex: "(?=[\\s\\S]*gratis)(?=[\\s\\S]*10)[\\s\\S]*15"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireElif: true, message: "Usa `if-elif-else` para las tarifas." },
+      { requireCalls: ["input", "int", "print"], message: "Usa `input()`, `int()` y `print()`." }
+    ]
+  },
+
+  "ej-7-6": {
+    id: "ej-7-6",
+    title: "Ejercicio 7-6: Tres salidas (break y bandera)",
+    description:
+      "Resuelve el pedido de ingredientes usando un bucle <code>while True:</code> con una sentencia <code>break</code> cuando el usuario escriba <code>'quit'</code>.",
+    filename: "ejercicio_7_6.py",
+    starterCode: `# Usa while True, una bandera o break para salir con 'quit'
+`,
+    solution: `activo = True
+while activo:
+    ingrediente = input("Ingrediente (o 'quit'): ")
+    if ingrediente == "quit":
+        break
+    print(f"Añadiendo {ingrediente}.")`,
+    tests: [
+      {
+        label: "Agrega champiñones y sale con quit",
+        inputs: ["champiñones", "quit"],
+        regex: "champiñones"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireBreak: true, message: "Usa `break` para salir del bucle." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
+  },
+
+  "ej-7-7": {
+    id: "ej-7-7",
+    title: "Ejercicio 7-7: Infinito",
+    description:
+      "Prueba provocar un bucle infinito con <code>▶ Ejecutar</code> (el Web Worker lo detendrá tras 6s). Luego explica en un comentario <code>#</code> por qué es infinito y corrígelo con <code>break</code> o actualizando la variable.",
+    filename: "ejercicio_7_7.py",
+    starterCode: `x = 1
+while x <= 3:
+    print(x)
+    # Quita el '#' abajo para corregir el bucle infinito y agrega tu explicación
+    # x += 1
+`,
+    solution: `# Era infinito porque x siempre valía 1 y x <= 3 nunca pasaba a False
+x = 1
+while x <= 3:
+    print(x)
+    x += 1`,
+    tests: [
+      {
+        label: "Se ejecuta sin quedar colgado e imprime 1, 2, 3",
+        inputs: [],
+        expectedNumericLines: [1, 2, 3]
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Mantén el bucle `while`." },
+      { requireComment: true, message: "Explica en un comentario `#` por qué ocurría el bucle infinito." }
+    ]
+  },
+
+  "ej-7-8": {
+    id: "ej-7-8",
+    title: "Ejercicio 7-8: Charcutería",
+    description:
+      "Tienes una lista <code>pedidos</code> con 3 sándwiches. Muévelos a <code>terminados</code> usando <code>while pedidos:</code>, <code>pop()</code> y <code>append()</code>, imprimiendo <code>\"Hice tu sándwich de ...\"</code>.",
+    filename: "ejercicio_7_8.py",
+    starterCode: `pedidos = ["atún", "pollo", "jamón"]
+terminados = []
+# Usa while pedidos, pop() y append() para preparar cada sándwich
+`,
+    solution: `pedidos = ["atún", "pollo", "jamón"]
+terminados = []
+
+while pedidos:
+    actual = pedidos.pop()
+    print(f"Hice tu sándwich de {actual}.")
+    terminados.append(actual)
+
+print("Terminados:", terminados)`,
+    tests: [
+      {
+        label: "Prepara los 3 sándwiches y muestra la lista final",
+        inputs: [],
+        regex: "(?=[\\s\\S]*atún)(?=[\\s\\S]*pollo)[\\s\\S]*jamón"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa `while`." },
+      { requireCalls: ["pop", "append", "print"], message: "Usa `pop()`, `append()` y `print()`." }
+    ]
+  },
+
+  "ej-7-9": {
+    id: "ej-7-9",
+    title: "Ejercicio 7-9: Sin pastrami",
+    description:
+      "La lista incluye <code>'pastrami'</code> tres veces. Avisa que se acabó el pastrami, elimina todas sus apariciones con <code>while 'pastrami' in pedidos:</code> y <code>remove()</code>, e imprime la lista limpia.",
+    filename: "ejercicio_7_9.py",
+    starterCode: `pedidos = ["atún", "pastrami", "pollo", "pastrami", "jamón", "pastrami"]
+# Avisa que no queda pastrami, elimínalos todos con while y remove(), e imprime pedidos
+`,
+    solution: `pedidos = ["atún", "pastrami", "pollo", "pastrami", "jamón", "pastrami"]
+print("Lo sentimos, la charcutería se quedó sin pastrami.")
+
+while "pastrami" in pedidos:
+    pedidos.remove("pastrami")
+
+print("Pedidos válidos:", pedidos)`,
+    tests: [
+      {
+        label: "La lista final no contiene pastrami",
+        inputs: [],
+        regex: "atún.*pollo.*jamón"
+      }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["remove", "print"], message: "Usa `remove()` y `print()`." }
+    ]
+  },
+
+  "ej-7-10": {
+    id: "ej-7-10",
+    title: "Ejercicio 7-10: Vacaciones soñadas",
+    description:
+      "Crea una encuesta con un bucle <code>while</code> y un diccionario: pregunta nombre y destino con <code>input()</code>, pregunta si desea continuar (<code>'si'</code>/<code>'no'</code>) y al final imprime los resultados.",
+    filename: "ejercicio_7_10.py",
+    starterCode: `respuestas = {}
+# Usa while, input() y un diccionario para guardar nombre -> destino
+`,
+    solution: `respuestas = {}
+activo = True
+
+while activo:
+    nombre = input("¿Cómo te llamas? ")
+    destino = input("¿A dónde irías de vacaciones? ")
+    respuestas[nombre] = destino
+    seguir = input("¿Otra persona? (si/no) ")
+    if seguir.lower() == "no":
+        activo = False
+
+for nombre, destino in respuestas.items():
+    print(f"{nombre} iría a {destino}.")`,
+    tests: [
+      {
+        label: "Registra Ana -> Japón y muestra el resultado",
+        inputs: ["Ana", "Japón", "no"],
+        regex: "(?=[\\s\\S]*Ana)[\\s\\S]*Japón"
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa un diccionario `{}`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+    ]
+  },
+
+  "ej-8-1": {
+    id: "ej-8-1",
+    title: "Ejercicio 8-1: Mensaje",
+    description:
+      "Define una función llamada <code>mostrar_mensaje()</code> que imprima una oración sobre lo que estás aprendiendo en este módulo, y llámala.",
+    filename: "ejercicio_8_1.py",
+    starterCode: `# Define mostrar_mensaje() y llámala debajo
+`,
+    solution: `def mostrar_mensaje():
+    """Muestra lo que estoy aprendiendo en este módulo."""
+    print("Estoy aprendiendo a definir y llamar funciones en Python.")
+
+mostrar_mensaje()`,
+    tests: [
+      { label: "Imprime el mensaje al llamar la función", inputs: [], regex: "^[\\s\\S]+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["mostrar_mensaje"], message: "Debes definir la función `mostrar_mensaje`." },
+      { requireCalls: ["mostrar_mensaje", "print"], message: "Debes llamar a `mostrar_mensaje()` y usar `print()`." }
+    ]
+  },
+
+  "ej-8-2": {
+    id: "ej-8-2",
+    title: "Ejercicio 8-2: Libro favorito",
+    description:
+      "Escribe una función <code>libro_favorito(titulo)</code> que imprima <code>\"Uno de mis libros favoritos es ...\"</code> y llámala pasando un título.",
+    filename: "ejercicio_8_2.py",
+    starterCode: `# Define libro_favorito(titulo) y llámala con un título
+`,
+    solution: `def libro_favorito(titulo):
+    """Imprime el título de un libro favorito."""
+    print(f"Uno de mis libros favoritos es {titulo}.")
+
+libro_favorito("Alicia en el País de las Maravillas")`,
+    tests: [
+      { label: "Imprime el mensaje con el título", inputs: [], regex: "(?i)libros favoritos" }
+    ],
+    astChecks: [
+      { requireDefs: ["libro_favorito"], message: "Define la función `libro_favorito`." },
+      { requireCalls: ["libro_favorito", "print"], message: "Llama a `libro_favorito(...)`." }
+    ]
+  },
+
+  "ej-8-3": {
+    id: "ej-8-3",
+    title: "Ejercicio 8-3: Camiseta",
+    description:
+      "Crea <code>hacer_camiseta(talla, mensaje)</code> e imprímelo. Llámala una vez con argumentos posicionales y otra con argumentos de palabra clave (<em>keyword</em>).",
+    filename: "ejercicio_8_3.py",
+    starterCode: `# Define hacer_camiseta(talla, mensaje) y llámala de ambas formas
+`,
+    solution: `def hacer_camiseta(talla, mensaje):
+    print(f"Camiseta talla {talla} con el mensaje: '{mensaje}'.")
+
+hacer_camiseta("M", "Hola Python")
+hacer_camiseta(talla="L", mensaje="Código limpio")`,
+    tests: [
+      { label: "Imprime las 2 camisetas", inputs: [], regex: "^.+\\n.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_camiseta"], message: "Define `hacer_camiseta`." },
+      { requireKeywordCall: true, message: "Incluye al menos una llamada usando argumentos de palabra clave (`talla=...`)." }
+    ]
+  },
+
+  "ej-8-4": {
+    id: "ej-8-4",
+    title: "Ejercicio 8-4: Camisetas grandes",
+    description:
+      "Modifica <code>hacer_camiseta</code> para que tenga valores por defecto <code>talla='L'</code> y <code>mensaje='Amo Python'</code>. Llámala para crear una L por defecto, una M con el mensaje por defecto y una S con otro mensaje.",
+    filename: "ejercicio_8_4.py",
+    starterCode: `# Define hacer_camiseta(talla="L", mensaje="Amo Python") y haz las 3 llamadas
+`,
+    solution: `def hacer_camiseta(talla="L", mensaje="Amo Python"):
+    print(f"Camiseta talla {talla} -> '{mensaje}'")
+
+hacer_camiseta()
+hacer_camiseta(talla="M")
+hacer_camiseta(talla="S", mensaje="Python 3")`,
+    tests: [
+      { label: "Imprime las 3 camisetas (mínimo 3 líneas)", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_camiseta"], message: "Define `hacer_camiseta`." },
+      { requireDefaultArgs: true, message: "Define valores por defecto en los parámetros." }
+    ]
+  },
+
+  "ej-8-5": {
+    id: "ej-8-5",
+    title: "Ejercicio 8-5: Ciudades",
+    description:
+      "Crea <code>describir_ciudad(ciudad, pais='Chile')</code> que imprima <code>\"&lt;ciudad&gt; está en &lt;pais&gt;.\"</code>. Llámala con 3 ciudades, al menos una con otro país.",
+    filename: "ejercicio_8_5.py",
+    starterCode: `# Define describir_ciudad(ciudad, pais="Chile") y llámala 3 veces
+`,
+    solution: `def describir_ciudad(ciudad, pais="Chile"):
+    print(f"{ciudad} está en {pais}.")
+
+describir_ciudad("Santiago")
+describir_ciudad("Valparaíso")
+describir_ciudad("Tokio", pais="Japón")`,
+    tests: [
+      { label: "Imprime 3 ciudades", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["describir_ciudad"], message: "Define `describir_ciudad`." },
+      { requireDefaultArgs: true, message: "Incluye un valor por defecto para `pais`." }
+    ]
+  },
+
+  "ej-8-6": {
+    id: "ej-8-6",
+    title: "Ejercicio 8-6: Nombres de ciudades (return)",
+    description:
+      "Escribe una función <code>ciudad_pais(ciudad, pais)</code> que <strong>devuelva</strong> con <code>return</code> una cadena formateada como <code>\"Santiago, Chile\"</code>. Llámala con 3 pares e imprime los valores devueltos.",
+    filename: "ejercicio_8_6.py",
+    starterCode: `# Define ciudad_pais(ciudad, pais) usando return e imprime 3 llamadas
+`,
+    solution: `def ciudad_pais(ciudad, pais):
+    return f"{ciudad.title()}, {pais.title()}"
+
+print(ciudad_pais("santiago", "chile"))
+print(ciudad_pais("madrid", "españa"))
+print(ciudad_pais("tokio", "japón"))`,
+    tests: [
+      { label: "Devuelve e imprime 3 pares ciudad, país", inputs: [], regex: ".*,.*\\n.*,.*\\n.*,.*" }
+    ],
+    astChecks: [
+      { requireDefs: ["ciudad_pais"], message: "Define `ciudad_pais`." },
+      { requireReturn: true, message: "Debes devolver el texto con `return`." }
+    ]
+  },
+
+  "ej-8-7": {
+    id: "ej-8-7",
+    title: "Ejercicio 8-7: Álbum",
+    description:
+      "Crea <code>hacer_album(artista, titulo, canciones=None)</code> que devuelva un diccionario con la información del álbum (incluyendo <code>canciones</code> solo si se proporciona). Imprime 3 álbumes.",
+    filename: "ejercicio_8_7.py",
+    starterCode: `# Define hacer_album(artista, titulo, canciones=None) devolviendo un dict
+`,
+    solution: `def hacer_album(artista, titulo, canciones=None):
+    album = {"artista": artista, "titulo": titulo}
+    if canciones is not None:
+        album["canciones"] = canciones
+    return album
+
+print(hacer_album("Daft Punk", "Discovery"))
+print(hacer_album("Soda Stereo", "Signos", canciones=8))
+print(hacer_album("Pink Floyd", "Animals"))`,
+    tests: [
+      { label: "Imprime 3 diccionarios de álbum", inputs: [], regex: "^(?:\\{.+\\}\\n){2}\\{.+\\}$" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_album"], message: "Define `hacer_album`." },
+      { requireDicts: true, message: "Construye y devuelve un diccionario `{}`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
+  },
+
+  "ej-8-8": {
+    id: "ej-8-8",
+    title: "Ejercicio 8-8: Álbumes de usuario",
+    description:
+      "Combina <code>hacer_album()</code> con un bucle <code>while</code> e <code>input()</code> que pida artista y título hasta que el usuario escriba <code>'q'</code>.",
+    filename: "ejercicio_8_8.py",
+    starterCode: `def hacer_album(artista, titulo):
+    return {"artista": artista, "titulo": titulo}
+
+# Usa while e input() para pedir artista y título, saliendo con 'q'
+`,
+    solution: `def hacer_album(artista, titulo):
+    return {"artista": artista, "titulo": titulo}
+
+while True:
+    artista = input("Artista (o 'q' para salir): ")
+    if artista == "q":
+        break
+    titulo = input("Título del álbum (o 'q' para salir): ")
+    if titulo == "q":
+        break
+    print(hacer_album(artista, titulo))`,
+    tests: [
+      {
+        label: "Registra Queen - Jazz y sale con q",
+        inputs: ["Queen", "Jazz", "q"],
+        regex: "(?=[\\s\\S]*Queen)[\\s\\S]*Jazz"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_album"], message: "Mantén la función `hacer_album`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "hacer_album", "print"], message: "Usa `input()`, llama a `hacer_album()` e imprime el resultado." }
+    ]
+  },
+
+  "ej-8-9": {
+    id: "ej-8-9",
+    title: "Ejercicio 8-9: Magos",
+    description:
+      "Crea una lista de magos y pásala a una función <code>mostrar_magos(magos)</code> que imprima el nombre de cada mago.",
+    filename: "ejercicio_8_9.py",
+    starterCode: `magos = ["Houdini", "Merlín", "Copperfield"]
+# Define mostrar_magos(magos) y llámala
+`,
+    solution: `def mostrar_magos(magos):
+    for mago in magos:
+        print(mago)
+
+magos = ["Houdini", "Merlín", "Copperfield"]
+mostrar_magos(magos)`,
+    tests: [
+      { label: "Imprime los 3 magos", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireDefs: ["mostrar_magos"], message: "Define `mostrar_magos`." },
+      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+    ]
+  },
+
+  "ej-8-10": {
+    id: "ej-8-10",
+    title: "Ejercicio 8-10: Grandes magos",
+    description:
+      "Escribe <code>hacer_grandes(magos)</code> que modifique la lista original añadiendo <code>\"el Gran \"</code> a cada nombre, y verifica con <code>mostrar_magos(magos)</code>.",
+    filename: "ejercicio_8_10.py",
+    starterCode: `magos = ["Houdini", "Merlín", "Copperfield"]
+# Define hacer_grandes(magos) modificando la lista original y muéstrala
+`,
+    solution: `def mostrar_magos(magos):
+    for mago in magos:
+        print(mago)
+
+def hacer_grandes(magos):
+    for i in range(len(magos)):
+        magos[i] = f"el Gran {magos[i]}"
+
+magos = ["Houdini", "Merlín", "Copperfield"]
+hacer_grandes(magos)
+mostrar_magos(magos)`,
+    tests: [
+      {
+        label: "Imprime los 3 magos con 'el Gran'",
+        inputs: [],
+        regex: "(?=[\\s\\S]*Gran)(?:.+\\n){2,}.+"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_grandes", "mostrar_magos"], message: "Define `hacer_grandes` y `mostrar_magos`." },
+      { requireSubscriptAssign: true, message: "Modifica la lista original por índice (`magos[i] = ...`)." }
+    ]
+  },
+
+  "ej-8-11": {
+    id: "ej-8-11",
+    title: "Ejercicio 8-11: Magos sin cambios",
+    description:
+      "Llama a <code>hacer_grandes(magos[:])</code> pasando una <strong>copia</strong> para que retorne la lista modificada sin alterar la lista original, e imprime ambas.",
+    filename: "ejercicio_8_11.py",
+    starterCode: `magos = ["Houdini", "Merlín", "Copperfield"]
+# Pasa una copia magos[:] a hacer_grandes() y muestra ambas listas
+`,
+    solution: `def mostrar_magos(magos):
+    for mago in magos:
+        print(mago)
+
+def hacer_grandes(magos):
+    for i in range(len(magos)):
+        magos[i] = f"el Gran {magos[i]}"
+    return magos
+
+magos = ["Houdini", "Merlín", "Copperfield"]
+grandes = hacer_grandes(magos[:])
+mostrar_magos(magos)
+mostrar_magos(grandes)`,
+    tests: [
+      { label: "Imprime las 6 líneas (original + grandes)", inputs: [], regex: "^(?:.+\\n){5,}.+$" }
+    ],
+    astChecks: [
+      { requireSlices: true, message: "Pasa una copia usando slicing `magos[:]`." },
+      { requireReturn: true, message: "Devuelve la nueva lista con `return`." }
+    ]
+  },
+
+  "ej-8-12": {
+    id: "ej-8-12",
+    title: "Ejercicio 8-12: Sándwiches (*args)",
+    description:
+      "Define una función con <code>*ingredientes</code> que imprima el resumen del sándwich pedido. Llámala 3 veces con distinta cantidad de argumentos.",
+    filename: "ejercicio_8_12.py",
+    starterCode: `# Define hacer_sandwich(*ingredientes) y llámala 3 veces
+`,
+    solution: `def hacer_sandwich(*ingredientes):
+    print("Sándwich con:", ", ".join(ingredientes))
+
+hacer_sandwich("jamón")
+hacer_sandwich("pollo", "queso")
+hacer_sandwich("atún", "lechuga", "tomate")`,
+    tests: [
+      { label: "Imprime los 3 pedidos", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireStarArgs: true, message: "Debes usar `*args` (ej. `*ingredientes`) en la definición." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-8-13": {
+    id: "ej-8-13",
+    title: "Ejercicio 8-13: Perfil de usuario (**kwargs)",
+    description:
+      "Define <code>construir_perfil(nombre, apellido, **info_usuario)</code> que devuelva un diccionario con todos los datos. Llámala añadiendo al menos 3 datos extra.",
+    filename: "ejercicio_8_13.py",
+    starterCode: `# Define construir_perfil(nombre, apellido, **info_usuario) y llámala
+`,
+    solution: `def construir_perfil(nombre, apellido, **info_usuario):
+    info_usuario["nombre"] = nombre
+    info_usuario["apellido"] = apellido
+    return info_usuario
+
+perfil = construir_perfil("Ada", "Lovelace", ciudad="Londres", campo="computación", lenguaje="Python")
+print(perfil)`,
+    tests: [
+      { label: "Devuelve e imprime el diccionario de perfil", inputs: [], regex: "^\\{.+\\}$" }
+    ],
+    astChecks: [
+      { requireDefs: ["construir_perfil"], message: "Define `construir_perfil`." },
+      { requireKwArgs: true, message: "Usa `**kwargs` (ej. `**info_usuario`)." },
+      { requireReturn: true, message: "Devuelve el diccionario con `return`." }
+    ]
+  },
+
+  "ej-8-14": {
+    id: "ej-8-14",
+    title: "Ejercicio 8-14: Coches (**opciones)",
+    description:
+      "Define <code>hacer_coche(fabricante, modelo, **opciones)</code> que devuelva un diccionario con el fabricante, el modelo y cualquier par clave-valor adicional.",
+    filename: "ejercicio_8_14.py",
+    starterCode: `# Define hacer_coche(fabricante, modelo, **opciones) e imprime el resultado
+`,
+    solution: `def hacer_coche(fabricante, modelo, **opciones):
+    opciones["fabricante"] = fabricante
+    opciones["modelo"] = modelo
+    return opciones
+
+coche = hacer_coche("subaru", "outback", color="azul", paquete_remolque=True)
+print(coche)`,
+    tests: [
+      { label: "Imprime el diccionario del coche con sus opciones", inputs: [], regex: "(?=[\\s\\S]*subaru)[\\s\\S]*outback" }
+    ],
+    astChecks: [
+      { requireDefs: ["hacer_coche"], message: "Define `hacer_coche`." },
+      { requireKwArgs: true, message: "Usa `**opciones`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
+  },
+
+  "ej-8-15": {
+    id: "ej-8-15",
+    title: "Ejercicio 8-15: Modelos de impresión (Módulos)",
+    description:
+      "Guarda las funciones en la pestaña <code>printing_functions.py</code> e impórtalas desde <code>main.py</code> para ejecutar la impresión de modelos.",
+    mainFile: "main.py",
+    starterFiles: {
+      "printing_functions.py": `def imprimir_modelos(pendientes, completados):
+    while pendientes:
+        actual = pendientes.pop()
+        print(f"Imprimiendo modelo: {actual}")
+        completados.append(actual)
+`,
+      "main.py": `# Importa imprimir_modelos desde printing_functions y úsala
+`
+    },
+    solutionFiles: {
+      "printing_functions.py": `def imprimir_modelos(pendientes, completados):
+    while pendientes:
+        actual = pendientes.pop()
+        print(f"Imprimiendo modelo: {actual}")
+        completados.append(actual)
+`,
+      "main.py": `from printing_functions import imprimir_modelos
+
+pendientes = ["funda móvil", "robot", "dodecaedro"]
+completados = []
+imprimir_modelos(pendientes, completados)
+print("Completados:", completados)`
+    },
+    tests: [
+      { label: "Importa y ejecuta imprimir_modelos desde main.py", inputs: [], regex: "(?=[\\s\\S]*robot)[\\s\\S]*Completados" }
+    ],
+    astChecks: [
+      { requireImports: ["printing_functions"], message: "Debes importar `printing_functions` en `main.py`." },
+      { requireCalls: ["imprimir_modelos", "print"], message: "Llama a `imprimir_modelos(...)` en `main.py`." }
+    ]
+  },
+
+  "ej-8-16": {
+    id: "ej-8-16",
+    title: "Ejercicio 8-16: Importaciones",
+    description:
+      "En <code>main.py</code>, importa la función <code>saludar</code> de <code>mimodulo.py</code> usando alias (<code>import mimodulo as mm</code> o <code>from mimodulo import saludar as s</code>) y llámala.",
+    mainFile: "main.py",
+    starterFiles: {
+      "mimodulo.py": `def saludar(nombre):
+    print(f"¡Hola desde un módulo, {nombre}!")
+`,
+      "main.py": `# Importa saludar desde mimodulo (puedes probar alias con 'as') y llámala
+`
+    },
+    solutionFiles: {
+      "mimodulo.py": `def saludar(nombre):
+    print(f"¡Hola desde un módulo, {nombre}!")
+`,
+      "main.py": `from mimodulo import saludar as fn_saludar
+
+fn_saludar("Ada")`
+    },
+    tests: [
+      { label: "Ejecuta la función importada desde mimodulo", inputs: [], regex: "Hola desde un módulo" }
+    ],
+    astChecks: [
+      { requireImports: ["mimodulo"], message: "Debes importar `mimodulo` en `main.py`." }
+    ]
+  },
+
+  "ej-8-17": {
+    id: "ej-8-17",
+    title: "Ejercicio 8-17: Dar estilo a las funciones (PEP 8)",
+    description:
+      "Corrige el estilo PEP 8 de esta función: nombre en <code>snake_case</code>, docstring con triples comillas <code>\"\"\"...\"\"\"</code>, sin espacios en el valor por defecto <code>pais='Chile'</code> y 4 espacios de indentación.",
+    filename: "ejercicio_8_17.py",
+    starterCode: `def MostrarCiudad(ciudad, pais = "Chile"):
+  print(f"{ciudad} ({pais})")
+
+MostrarCiudad("Santiago")
+`,
+    solution: `def mostrar_ciudad(ciudad, pais="Chile"):
+    """Muestra una ciudad junto a su país."""
+    print(f"{ciudad} ({pais})")
+
+
+mostrar_ciudad("Santiago")`,
+    tests: [
+      { label: "Imprime la ciudad correctamente", inputs: [], regex: "Santiago" }
+    ],
+    astChecks: [
+      { requireDocstring: true, message: "Agrega un docstring `\"\"\"...\"\"\"` dentro de la función." },
+      { requireDefaultArgs: true, message: "Mantén el parámetro con valor por defecto." },
+      { requireCalls: ["print"], message: "Usa `print()`." }
+    ]
+  },
+
+  "ej-9-1": {
+    id: "ej-9-1",
+    title: "Ejercicio 9-1: Restaurante",
+    description:
+      "Crea una clase <code>Restaurante</code> con <code>__init__(self, nombre_restaurante, tipo_cocina)</code>, el método <code>describir_restaurante()</code> y <code>abrir_restaurante()</code>. Crea una instancia, imprime sus dos atributos y llama a ambos métodos.",
+    filename: "ejercicio_9_1.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        # Guarda los atributos
+        pass
+
+    def describir_restaurante(self):
+        pass
+
+    def abrir_restaurante(self):
+        pass
+
+mi_restaurante = Restaurante("La Pasta", "italiana")
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+
+    def abrir_restaurante(self):
+        print(f"¡{self.nombre_restaurante} está abierto!")
+
+
+mi_restaurante = Restaurante("La Pasta", "italiana")
+print(mi_restaurante.nombre_restaurante)
+print(mi_restaurante.tipo_cocina)
+mi_restaurante.describir_restaurante()
+mi_restaurante.abrir_restaurante()`,
+    tests: [
+      { label: "Imprime atributos y llama a los métodos", inputs: [], regex: "(?=[\\s\\S]*La Pasta)(?=[\\s\\S]*italiana)[\\s\\S]+abierto" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
+      { requireDefs: ["__init__", "describir_restaurante", "abrir_restaurante"], message: "Define `__init__`, `describir_restaurante` y `abrir_restaurante`." }
+    ]
+  },
+
+  "ej-9-2": {
+    id: "ej-9-2",
+    title: "Ejercicio 9-2: Tres restaurantes",
+    description:
+      "Usando la clase <code>Restaurante</code>, crea tres instancias diferentes y llama a <code>describir_restaurante()</code> en cada una.",
+    filename: "ejercicio_9_2.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+
+# Crea 3 instancias y llama a describir_restaurante() en cada una
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+
+
+r1 = Restaurante("La Pasta", "italiana")
+r2 = Restaurante("Sakura", "japonesa")
+r3 = Restaurante("El Asador", "parrilla")
+
+r1.describir_restaurante()
+r2.describir_restaurante()
+r3.describir_restaurante()`,
+    tests: [
+      { label: "Describe 3 restaurantes en líneas distintas", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
+      { requireCalls: ["describir_restaurante"], message: "Llama a `describir_restaurante()`." }
+    ]
+  },
+
+  "ej-9-3": {
+    id: "ej-9-3",
+    title: "Ejercicio 9-3: Usuarios",
+    description:
+      "Crea una clase <code>Usuario</code> con atributos <code>nombre</code>, <code>apellido</code> y al menos otro atributo (por ejemplo, <code>ciudad</code>). Añade los métodos <code>describir_usuario()</code> y <code>saludar_usuario()</code>, y crea varias instancias.",
+    filename: "ejercicio_9_3.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido, ciudad):
+        pass
+
+    def describir_usuario(self):
+        pass
+
+    def saludar_usuario(self):
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido, ciudad):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.ciudad = ciudad
+
+    def describir_usuario(self):
+        print(f"Usuario: {self.nombre} {self.apellido}, de {self.ciudad}.")
+
+    def saludar_usuario(self):
+        print(f"¡Hola, {self.nombre}!")
+
+
+u1 = Usuario("Ana", "García", "Madrid")
+u2 = Usuario("Luis", "Pérez", "Santiago")
+
+u1.describir_usuario()
+u1.saludar_usuario()
+u2.describir_usuario()
+u2.saludar_usuario()`,
+    tests: [
+      { label: "Describe y saluda al menos a dos usuarios", inputs: [], regex: "^(?:.+\\n){3,}.+$" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario"], message: "Define la clase `Usuario`." },
+      { requireDefs: ["__init__", "describir_usuario", "saludar_usuario"], message: "Define `__init__`, `describir_usuario` y `saludar_usuario`." }
+    ]
+  },
+
+  "ej-9-4": {
+    id: "ej-9-4",
+    title: "Ejercicio 9-4: Clientes atendidos",
+    description:
+      "Añade el atributo predeterminado <code>clientes_atendidos = 0</code> a <code>Restaurante</code>. Imprime el valor inicial, modifícalo directamente, y luego implementa <code>establecer_clientes_atendidos(cantidad)</code> e <code>incrementar_clientes_atendidos(incremento)</code>.",
+    filename: "ejercicio_9_4.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+        self.clientes_atendidos = 0
+
+    def establecer_clientes_atendidos(self, cantidad):
+        pass
+
+    def incrementar_clientes_atendidos(self, incremento):
+        pass
+
+restaurante = Restaurante("La Pasta", "italiana")
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+        self.clientes_atendidos = 0
+
+    def establecer_clientes_atendidos(self, cantidad):
+        self.clientes_atendidos = cantidad
+
+    def incrementar_clientes_atendidos(self, incremento):
+        self.clientes_atendidos += incremento
+
+
+restaurante = Restaurante("La Pasta", "italiana")
+print(restaurante.clientes_atendidos)
+restaurante.clientes_atendidos = 12
+print(restaurante.clientes_atendidos)
+restaurante.establecer_clientes_atendidos(30)
+print(restaurante.clientes_atendidos)
+restaurante.incrementar_clientes_atendidos(15)
+print(restaurante.clientes_atendidos)`,
+    tests: [
+      { label: "Muestra la evolución de clientes atendidos", inputs: [], regex: "(?=[\\s\\S]*0)(?=[\\s\\S]*45)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
+      { requireDefs: ["establecer_clientes_atendidos", "incrementar_clientes_atendidos"], message: "Define ambos métodos para modificar `clientes_atendidos`." }
+    ]
+  },
+
+  "ej-9-5": {
+    id: "ej-9-5",
+    title: "Ejercicio 9-5: Intentos de inicio de sesión",
+    description:
+      "Añade <code>intentos_login = 0</code> a <code>Usuario</code>. Crea <code>incrementar_intentos_login()</code> (suma 1) y <code>reiniciar_intentos_login()</code> (pone en 0). Llama varias veces a incrementar, imprime, reinicia e imprime de nuevo.",
+    filename: "ejercicio_9_5.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.intentos_login = 0
+
+    def incrementar_intentos_login(self):
+        pass
+
+    def reiniciar_intentos_login(self):
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.intentos_login = 0
+
+    def incrementar_intentos_login(self):
+        self.intentos_login += 1
+
+    def reiniciar_intentos_login(self):
+        self.intentos_login = 0
+
+
+usuario = Usuario("Ana", "García")
+usuario.incrementar_intentos_login()
+usuario.incrementar_intentos_login()
+usuario.incrementar_intentos_login()
+print(f"Intentos: {usuario.intentos_login}")
+usuario.reiniciar_intentos_login()
+print(f"Después de reiniciar: {usuario.intentos_login}")`,
+    tests: [
+      { label: "Incrementa los intentos y luego los reinicia a 0", inputs: [], regex: "(?=[\\s\\S]*3)(?=[\\s\\S]*0)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario"], message: "Define la clase `Usuario`." },
+      { requireDefs: ["incrementar_intentos_login", "reiniciar_intentos_login"], message: "Define `incrementar_intentos_login` y `reiniciar_intentos_login`." }
+    ]
+  },
+
+  "ej-9-6": {
+    id: "ej-9-6",
+    title: "Ejercicio 9-6: Puesto de helados",
+    description:
+      "Crea una clase <code>PuestoDeHelados</code> que herede de <code>Restaurante</code>. Añade el atributo <code>sabores</code> (una lista de sabores) y el método <code>mostrar_sabores()</code>. Crea una instancia y muestra sus sabores.",
+    filename: "ejercicio_9_6.py",
+    starterCode: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+class PuestoDeHelados(Restaurante):
+    def __init__(self, nombre_restaurante, tipo_cocina="heladería"):
+        # Usa super().__init__(...) y define self.sabores
+        pass
+
+    def mostrar_sabores(self):
+        pass
+
+`,
+    solution: `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+
+class PuestoDeHelados(Restaurante):
+    def __init__(self, nombre_restaurante, tipo_cocina="heladería"):
+        super().__init__(nombre_restaurante, tipo_cocina)
+        self.sabores = ["vainilla", "chocolate", "fresa"]
+
+    def mostrar_sabores(self):
+        print(f"Sabores en {self.nombre_restaurante}:")
+        for sabor in self.sabores:
+            print(f"- {sabor}")
+
+
+puesto = PuestoDeHelados("Helados Sol")
+puesto.mostrar_sabores()`,
+    tests: [
+      { label: "Muestra los sabores del puesto de helados", inputs: [], regex: "(?=[\\s\\S]*vainilla)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Restaurante", "PuestoDeHelados"], message: "Define `Restaurante` y `PuestoDeHelados`." },
+      { requireSubclass: true, message: "`PuestoDeHelados` debe heredar de `Restaurante`." },
+      { requireSuper: true, message: "Usa `super().__init__(...)` en la clase hija." }
+    ]
+  },
+
+  "ej-9-7": {
+    id: "ej-9-7",
+    title: "Ejercicio 9-7: Administrador",
+    description:
+      "Crea una clase <code>Admin</code> que herede de <code>Usuario</code>. Añade el atributo <code>privilegios</code> (lista de cadenas como <code>'puede publicar'</code>) y el método <code>mostrar_privilegios()</code>.",
+    filename: "ejercicio_9_7.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = ["puede agregar publicaciones", "puede borrar publicaciones", "puede suspender usuarios"]
+
+    def mostrar_privilegios(self):
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = [
+            "puede agregar publicaciones",
+            "puede borrar publicaciones",
+            "puede suspender usuarios"
+        ]
+
+    def mostrar_privilegios(self):
+        print(f"Privilegios de {self.nombre}:")
+        for priv in self.privilegios:
+            print(f"- {priv}")
+
+
+admin = Admin("Carlos", "Ruiz")
+admin.mostrar_privilegios()`,
+    tests: [
+      { label: "Imprime los privilegios del administrador", inputs: [], regex: "(?=[\\s\\S]*publicaciones)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario", "Admin"], message: "Define `Usuario` y `Admin`." },
+      { requireSubclass: true, message: "`Admin` debe heredar de `Usuario`." },
+      { requireDefs: ["mostrar_privilegios"], message: "Define `mostrar_privilegios`." }
+    ]
+  },
+
+  "ej-9-8": {
+    id: "ej-9-8",
+    title: "Ejercicio 9-8: Privilegios (composición)",
+    description:
+      "Extrae los privilegios a una clase aparte llamada <code>Privilegios</code> con su método <code>mostrar_privilegios()</code>. Luego usa una instancia de <code>Privilegios</code> como atributo <code>self.privilegios</code> dentro de <code>Admin</code>.",
+    filename: "ejercicio_9_8.py",
+    starterCode: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede agregar publicaciones", "puede borrar publicaciones"]
+
+    def mostrar_privilegios(self):
+        for priv in self.privilegios:
+            print(f"- {priv}")
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        # Asigna una instancia de Privilegios a self.privilegios
+        pass
+
+`,
+    solution: `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede agregar publicaciones", "puede borrar publicaciones"]
+
+    def mostrar_privilegios(self):
+        for priv in self.privilegios:
+            print(f"- {priv}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+
+
+admin = Admin("Elena", "Vega")
+admin.privilegios.mostrar_privilegios()`,
+    tests: [
+      { label: "Muestra los privilegios desde el objeto compuesto", inputs: [], regex: "publicaciones" }
+    ],
+    astChecks: [
+      { requireClasses: ["Usuario", "Privilegios", "Admin"], message: "Define `Usuario`, `Privilegios` y `Admin`." },
+      { requireCalls: ["Privilegios", "mostrar_privilegios"], message: "Instancia `Privilegios()` en `Admin` y llama a `mostrar_privilegios()`." }
+    ]
+  },
+
+  "ej-9-9": {
+    id: "ej-9-9",
+    title: "Ejercicio 9-9: Mejora de batería",
+    description:
+      "Añade a <code>Bateria</code> el método <code>mejorar_bateria()</code> que cambie <code>tamano_bateria</code> a <code>65</code> si es menor. Crea un <code>CocheElectrico</code>, muestra su autonomía, mejora la batería y vuelve a mostrarla.",
+    filename: "ejercicio_9_9.py",
+    starterCode: `class Coche:
+    def __init__(self, fabricante, modelo, anio):
+        self.fabricante = fabricante
+        self.modelo = modelo
+        self.anio = anio
+
+class Bateria:
+    def __init__(self, tamano_bateria=40):
+        self.tamano_bateria = tamano_bateria
+
+    def obtener_autonomia(self):
+        autonomia = 240 if self.tamano_bateria == 40 else 360
+        print(f"Autonomía aproximada: {autonomia} km.")
+
+    def mejorar_bateria(self):
+        pass
+
+class CocheElectrico(Coche):
+    def __init__(self, fabricante, modelo, anio):
+        super().__init__(fabricante, modelo, anio)
+        self.bateria = Bateria()
+
+`,
+    solution: `class Coche:
+    def __init__(self, fabricante, modelo, anio):
+        self.fabricante = fabricante
+        self.modelo = modelo
+        self.anio = anio
+
+
+class Bateria:
+    def __init__(self, tamano_bateria=40):
+        self.tamano_bateria = tamano_bateria
+
+    def obtener_autonomia(self):
+        autonomia = 240 if self.tamano_bateria == 40 else 360
+        print(f"Autonomía aproximada: {autonomia} km.")
+
+    def mejorar_bateria(self):
+        if self.tamano_bateria < 65:
+            self.tamano_bateria = 65
+
+
+class CocheElectrico(Coche):
+    def __init__(self, fabricante, modelo, anio):
+        super().__init__(fabricante, modelo, anio)
+        self.bateria = Bateria()
+
+
+mi_coche = CocheElectrico("nissan", "leaf", 2024)
+mi_coche.bateria.obtener_autonomia()
+mi_coche.bateria.mejorar_bateria()
+mi_coche.bateria.obtener_autonomia()`,
+    tests: [
+      { label: "Muestra 240 km antes y 360 km después de mejorar", inputs: [], regex: "(?=[\\s\\S]*240)(?=[\\s\\S]*360)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireClasses: ["Coche", "Bateria", "CocheElectrico"], message: "Define `Coche`, `Bateria` y `CocheElectrico`." },
+      { requireDefs: ["mejorar_bateria"], message: "Define el método `mejorar_bateria`." }
+    ]
+  },
+
+  "ej-9-10": {
+    id: "ej-9-10",
+    title: "Ejercicio 9-10: Restaurante importado",
+    description:
+      "Guarda la clase <code>Restaurante</code> en <code>restaurante.py</code> e impórtala en <code>main.py</code> para crear una instancia y llamar a <code>describir_restaurante()</code>.",
+    mainFile: "main.py",
+    starterFiles: {
+      "restaurante.py": `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+`,
+      "main.py": `# Importa Restaurante desde restaurante.py y úsala aquí
+`
+    },
+    solutionFiles: {
+      "restaurante.py": `class Restaurante:
+    def __init__(self, nombre_restaurante, tipo_cocina):
+        self.nombre_restaurante = nombre_restaurante
+        self.tipo_cocina = tipo_cocina
+
+    def describir_restaurante(self):
+        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+`,
+      "main.py": `from restaurante import Restaurante
+
+mi_local = Restaurante("El Rincón", "mediterránea")
+mi_local.describir_restaurante()`
+    },
+    tests: [
+      { label: "Importa Restaurante y describe una instancia", inputs: [], regex: "sirve cocina" }
+    ],
+    astChecks: [
+      { requireImports: ["restaurante"], message: "Debes importar `restaurante` en `main.py`." }
+    ]
+  },
+
+  "ej-9-11": {
+    id: "ej-9-11",
+    title: "Ejercicio 9-11: Admin importado",
+    description:
+      "Guarda <code>Usuario</code>, <code>Privilegios</code> y <code>Admin</code> en <code>usuarios.py</code>. Desde <code>main.py</code>, importa <code>Admin</code>, crea una instancia y llama a <code>mostrar_privilegios()</code>.",
+    mainFile: "main.py",
+    starterFiles: {
+      "usuarios.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede publicar", "puede moderar"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `# Importa Admin desde usuarios.py y muestra sus privilegios
+`
+    },
+    solutionFiles: {
+      "usuarios.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede publicar", "puede moderar"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `from usuarios import Admin
+
+admin = Admin("Lucía", "Mora")
+admin.privilegios.mostrar_privilegios()`
+    },
+    tests: [
+      { label: "Importa Admin desde usuarios.py y muestra sus privilegios", inputs: [], regex: "puede" }
+    ],
+    astChecks: [
+      { requireImports: ["usuarios"], message: "Debes importar `usuarios` en `main.py`." }
+    ]
+  },
+
+  "ej-9-12": {
+    id: "ej-9-12",
+    title: "Ejercicio 9-12: Varios módulos",
+    description:
+      "Separa las clases en dos módulos: <code>usuario.py</code> contiene solo <code>Usuario</code>; <code>admin.py</code> importa <code>Usuario</code> y define <code>Privilegios</code> y <code>Admin</code>. Desde <code>main.py</code>, importa <code>Admin</code> y muestra sus privilegios.",
+    mainFile: "main.py",
+    starterFiles: {
+      "usuario.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+`,
+      "admin.py": `from usuario import Usuario
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede configurar sistema"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `# Importa Admin desde admin.py
+`
+    },
+    solutionFiles: {
+      "usuario.py": `class Usuario:
+    def __init__(self, nombre, apellido):
+        self.nombre = nombre
+        self.apellido = apellido
+`,
+      "admin.py": `from usuario import Usuario
+
+class Privilegios:
+    def __init__(self, privilegios=None):
+        self.privilegios = privilegios or ["puede configurar sistema"]
+
+    def mostrar_privilegios(self):
+        for p in self.privilegios:
+            print(f"- {p}")
+
+
+class Admin(Usuario):
+    def __init__(self, nombre, apellido):
+        super().__init__(nombre, apellido)
+        self.privilegios = Privilegios()
+`,
+      "main.py": `from admin import Admin
+
+jefe = Admin("Mateo", "Solís")
+jefe.privilegios.mostrar_privilegios()`
+    },
+    tests: [
+      { label: "Usa la cadena usuario -> admin -> main", inputs: [], regex: "configurar" }
+    ],
+    astChecks: [
+      { requireImports: ["admin"], message: "Debes importar `admin` en `main.py`." }
+    ]
+  },
+
+  "ej-9-13": {
+    id: "ej-9-13",
+    title: "Ejercicio 9-13: Reescritura con OrderedDict",
+    description:
+      "Importa <code>OrderedDict</code> de <code>collections</code>, crea un glosario con al menos 3 términos de Python y sus definiciones, y recórrelo con un bucle para imprimir cada par.",
+    filename: "ejercicio_9_13.py",
+    starterCode: `from collections import OrderedDict
+
+glosario = OrderedDict()
+# Agrega al menos 3 términos e imprímelos con un bucle
+`,
+    solution: `from collections import OrderedDict
+
+glosario = OrderedDict()
+glosario["clase"] = "Molde o plano para crear objetos."
+glosario["instancia"] = "Objeto concreto creado a partir de una clase."
+glosario["herencia"] = "Mecanismo para que una clase hija reutilice otra padre."
+
+for termino, definicion in glosario.items():
+    print(f"{termino}: {definicion}")`,
+    tests: [
+      { label: "Imprime al menos 3 definiciones del glosario", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+    ],
+    astChecks: [
+      { requireImports: ["collections"], message: "Importa `OrderedDict` desde `collections`." },
+      { requireCalls: ["OrderedDict"], message: "Instancia `OrderedDict()`." }
+    ]
+  },
+
+  "ej-9-14": {
+    id: "ej-9-14",
+    title: "Ejercicio 9-14: Dados",
+    description:
+      "Crea la clase <code>Dado</code> con el atributo <code>caras=6</code> y el método <code>lanzar_dado()</code> que imprima un número aleatorio entre <code>1</code> y <code>self.caras</code> usando <code>random.randint()</code>. Lanza un dado de 6 caras 10 veces, uno de 10 caras 10 veces y uno de 20 caras 10 veces.",
+    filename: "ejercicio_9_14.py",
+    starterCode: `from random import randint
+
+class Dado:
+    def __init__(self, caras=6):
+        self.caras = caras
+
+    def lanzar_dado(self):
+        pass
+
+`,
+    solution: `from random import randint
+
+
+class Dado:
+    def __init__(self, caras=6):
+        self.caras = caras
+
+    def lanzar_dado(self):
+        print(randint(1, self.caras))
+
+
+d6 = Dado(6)
+for _ in range(10):
+    d6.lanzar_dado()
+
+d10 = Dado(10)
+for _ in range(10):
+    d10.lanzar_dado()
+
+d20 = Dado(20)
+for _ in range(10):
+    d20.lanzar_dado()`,
+    tests: [
+      { label: "Imprime 30 tiradas válidas (entre 1 y 20)", inputs: [], regex: "^(?:(?:[1-9]|1\\d|20)\\n){29}(?:[1-9]|1\\d|20)$" }
+    ],
+    astChecks: [
+      { requireImports: ["random"], message: "Importa `random` (por ejemplo `from random import randint`)." },
+      { requireClasses: ["Dado"], message: "Define la clase `Dado`." },
+      { requireCalls: ["randint"], message: "Usa `randint(1, self.caras)`." }
+    ]
+  },
+
+  "ej-9-15": {
+    id: "ej-9-15",
+    title: "Ejercicio 9-15: Módulo de la semana (proyecto libre)",
+    description:
+      "Elige cualquier módulo de la biblioteca estándar de Python (por ejemplo <code>math</code>, <code>datetime</code>, <code>statistics</code> o <code>json</code>), impórtalo, úsalo para calcular o formatear algo e imprime el resultado.",
+    filename: "ejercicio_9_15.py",
+    starterCode: `import math
+
+# Usa el módulo estándar que prefieras e imprime un resultado
+`,
+    solution: `import math
+
+radio = 5
+area = math.pi * (radio ** 2)
+print(f"Área del círculo de radio {radio}: {area:.2f}")`,
+    tests: [
+      { label: "Se ejecuta sin errores y produce salida", inputs: [], regex: "^[\\s\\S]+$" }
+    ],
+    astChecks: [
+      { requireAnyImport: true, message: "Importa al menos un módulo de la biblioteca estándar." },
+      { requireCalls: ["print"], message: "Imprime un resultado con `print()`." }
+    ]
+  },
+
+  "ej-10-1": {
+    id: "ej-10-1",
+    title: "Ejercicio 10-1: Aprendiendo Python",
+    description:
+      "Lee el archivo precargado <code>learning_python.txt</code> (3 líneas) e imprime su contenido de <strong>3 formas</strong>: leyendo todo con <code>read()</code>, recorriendo con <code>for linea in f</code> y guardando en una lista con <code>readlines()</code>.",
+    filename: "ejercicio_10_1.py",
+    useVfs: true,
+    starterCode: `archivo = "learning_python.txt"
+
+# 1. Leer todo el archivo con read()
+with open(archivo) as f:
+    pass
+
+# 2. Recorrer línea por línea
+
+# 3. Guardar con readlines() y recorrer fuera del with
+`,
+    solution: `archivo = "learning_python.txt"
+
+with open(archivo) as f:
+    print(f.read().rstrip())
+
+with open(archivo) as f:
+    for linea in f:
+        print(linea.rstrip())
+
+with open(archivo) as f:
+    lineas = f.readlines()
+
+for linea in lineas:
+    print(linea.rstrip())`,
+    tests: [
+      { label: "Imprime las 3 líneas tres veces (9 líneas en total)", inputs: [], regex: "^(?:.+\\n){8,}.+$" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)` para abrir el archivo." },
+      { requireCalls: ["open", "read", "readlines"], message: "Usa `open()`, `read()` y `readlines()`." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." }
+    ]
+  },
+
+  "ej-10-2": {
+    id: "ej-10-2",
+    title: "Ejercicio 10-2: Aprendiendo C",
+    description:
+      "Lee <code>learning_python.txt</code> línea por línea y usa <code>replace(\"Python\", \"C\")</code> para reemplazar la palabra <code>Python</code> por <code>C</code> antes de imprimir cada línea.",
+    filename: "ejercicio_10_2.py",
+    useVfs: true,
+    starterCode: `with open("learning_python.txt") as f:
+    for linea in f:
+        # Reemplaza "Python" por "C" e imprime
+        pass
+`,
+    solution: `with open("learning_python.txt") as f:
+    for linea in f:
+        print(linea.rstrip().replace("Python", "C"))`,
+    tests: [
+      { label: "Reemplaza Python por C en las 3 líneas", inputs: [], regex: "(?=[\\s\\S]*En C puedes)(?:.+\\n){2,}.+" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireCalls: ["replace"], message: "Usa el método `.replace()`." }
+    ]
+  },
+
+  "ej-10-3": {
+    id: "ej-10-3",
+    title: "Ejercicio 10-3: Invitado",
+    description:
+      "Pide el nombre al usuario con <code>input()</code> y escríbelo en el archivo <code>guest.txt</code> usando el modo <code>'w'</code>. Luego lee <code>guest.txt</code> e imprímelo para verificar.",
+    filename: "ejercicio_10_3.py",
+    useVfs: true,
+    starterCode: `nombre = input("¿Cómo te llamas? ")
+# Escribe el nombre en guest.txt y luego léelo para imprimirlo
+`,
+    solution: `nombre = input("¿Cómo te llamas? ")
+with open("guest.txt", "w") as f:
+    f.write(nombre + "\\n")
+
+with open("guest.txt") as f:
+    print(f.read().rstrip())`,
+    tests: [
+      { label: "Guarda y muestra el nombre del invitado", inputs: ["Sofía"], regex: "Sofía" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireCalls: ["input", "write"], message: "Usa `input()` y `write()`." }
+    ]
+  },
+
+  "ej-10-4": {
+    id: "ej-10-4",
+    title: "Ejercicio 10-4: Libro de invitados",
+    description:
+      "Escribe un bucle <code>while</code> que pida nombres al usuario hasta que escriba <code>'q'</code>. Por cada nombre, imprime un saludo y añádelo (uno por línea) a <code>guest_book.txt</code>.",
+    filename: "ejercicio_10_4.py",
+    useVfs: true,
+    starterCode: `while True:
+    nombre = input("Nombre (o 'q' para salir): ")
+    if nombre == "q":
+        break
+    # Saluda y agrega el nombre a guest_book.txt
+`,
+    solution: `while True:
+    nombre = input("Nombre (o 'q' para salir): ")
+    if nombre == "q":
+        break
+    print(f"¡Bienvenido, {nombre}!")
+    with open("guest_book.txt", "a") as f:
+        f.write(f"{nombre}\\n")`,
+    tests: [
+      { label: "Saluda a cada invitado y termina con 'q'", inputs: ["Ana", "Luis", "q"], regex: "(?=[\\s\\S]*Ana)(?=[\\s\\S]*Luis)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "write"], message: "Usa `input()` y `write()`." }
+    ]
+  },
+
+  "ej-10-5": {
+    id: "ej-10-5",
+    title: "Ejercicio 10-5: Encuesta de programación",
+    description:
+      "Crea un bucle <code>while</code> que pregunte por qué le gusta programar a varias personas (hasta escribir <code>'q'</code>) y guarde cada respuesta en <code>encuesta.txt</code> usando el modo <code>'a'</code>.",
+    filename: "ejercicio_10_5.py",
+    useVfs: true,
+    starterCode: `while True:
+    razon = input("¿Por qué te gusta programar? ('q' para salir): ")
+    if razon == "q":
+        break
+    # Guarda la respuesta en encuesta.txt con modo 'a'
+`,
+    solution: `while True:
+    razon = input("¿Por qué te gusta programar? ('q' para salir): ")
+    if razon == "q":
+        break
+    with open("encuesta.txt", "a") as f:
+        f.write(f"{razon}\\n")
+    print("Respuesta guardada.")`,
+    tests: [
+      { label: "Registra varias respuestas hasta escribir 'q'", inputs: ["Es creativo", "Automatiza tareas", "q"], regex: "guardada" }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireWith: true, message: "Usa `with open(..., 'a')`." }
+    ]
+  },
+
+  "ej-10-6": {
+    id: "ej-10-6",
+    title: "Ejercicio 10-6: Suma segura",
+    description:
+      "Pide dos números con <code>input()</code> y muestra su suma. Usa <code>try-except ValueError</code> para mostrar un mensaje amigable si el usuario escribe texto en lugar de un número.",
+    filename: "ejercicio_10_6.py",
+    starterCode: `try:
+    a = int(input("Primer número: "))
+    b = int(input("Segundo número: "))
+except ValueError:
+    print("Por favor escribe solo números.")
+else:
+    print(a + b)
+`,
+    solution: `try:
+    a = int(input("Primer número: "))
+    b = int(input("Segundo número: "))
+except ValueError:
+    print("Por favor escribe solo números.")
+else:
+    print(f"La suma es: {a + b}")`,
+    tests: [
+      { label: "Suma dos números válidos", inputs: ["7", "5"], regex: "12" },
+      { label: "Maneja ValueError si se ingresa texto", inputs: ["hola", "5"], regex: "(?i)número|error|válido" }
+    ],
+    astChecks: [
+      { requireTryExcept: true, message: "Usa un bloque `try-except`." },
+      { requireExceptTypes: ["ValueError"], message: "Captura específicamente `ValueError`." }
+    ]
+  },
+
+  "ej-10-7": {
+    id: "ej-10-7",
+    title: "Ejercicio 10-7: Calculadora de suma",
+    description:
+      "Envuelve el ejercicio anterior en un bucle <code>while</code> para que siga pidiendo números hasta que el usuario escriba <code>'q'</code>, sin romperse ante <code>ValueError</code>.",
+    filename: "ejercicio_10_7.py",
+    starterCode: `while True:
+    a_txt = input("Primer número ('q' para salir): ")
+    if a_txt == "q":
+        break
+    b_txt = input("Segundo número ('q' para salir): ")
+    if b_txt == "q":
+        break
+    # Convierte a int dentro de try-except ValueError
+`,
+    solution: `while True:
+    a_txt = input("Primer número ('q' para salir): ")
+    if a_txt == "q":
+        break
+    b_txt = input("Segundo número ('q' para salir): ")
+    if b_txt == "q":
+        break
+    try:
+        resultado = int(a_txt) + int(b_txt)
+    except ValueError:
+        print("Entrada inválida: escribe números.")
+    else:
+        print(f"Suma: {resultado}")`,
+    tests: [
+      { label: "Se recupera de ValueError y luego suma correctamente", inputs: ["abc", "2", "4", "6", "q"], regex: "(?=[\\s\\S]*inválida|número)(?=[\\s\\S]*10)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireExceptTypes: ["ValueError"], message: "Captura `ValueError`." }
+    ]
+  },
+
+  "ej-10-8": {
+    id: "ej-10-8",
+    title: "Ejercicio 10-8: Gatos y perros",
+    description:
+      "Lee los archivos precargados <code>cats.txt</code>, <code>dogs.txt</code> y un tercero inexistente <code>peces.txt</code>. Imprime el contenido de los que existan y muestra un mensaje amigable cuando ocurra <code>FileNotFoundError</code>.",
+    filename: "ejercicio_10_8.py",
+    useVfs: true,
+    starterCode: `archivos = ["cats.txt", "dogs.txt", "peces.txt"]
+
+for nombre in archivos:
+    # Abre con try-except FileNotFoundError
+    pass
+`,
+    solution: `archivos = ["cats.txt", "dogs.txt", "peces.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre) as f:
+            print(f.read().rstrip())
+    except FileNotFoundError:
+        print(f"No se encontró el archivo {nombre}.")`,
+    tests: [
+      { label: "Muestra gatos, perros y avisa por peces.txt", inputs: [], regex: "(?=[\\s\\S]*Michi)(?=[\\s\\S]*Willie)(?=[\\s\\S]*peces\\.txt)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+    ]
+  },
+
+  "ej-10-9": {
+    id: "ej-10-9",
+    title: "Ejercicio 10-9: Gatos y perros silenciosos",
+    description:
+      "Repite el ejercicio anterior sobre <code>[\"cats.txt\", \"peces.txt\", \"dogs.txt\"]</code>, pero usando <code>pass</code> dentro de <code>except FileNotFoundError</code> para fallar en silencio.",
+    filename: "ejercicio_10_9.py",
+    useVfs: true,
+    starterCode: `archivos = ["cats.txt", "peces.txt", "dogs.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre) as f:
+            print(f.read().rstrip())
+    except FileNotFoundError:
+        # Falla en silencio
+        pass
+`,
+    solution: `archivos = ["cats.txt", "peces.txt", "dogs.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre) as f:
+            print(f.read().rstrip())
+    except FileNotFoundError:
+        pass`,
+    tests: [
+      { label: "Imprime gatos y perros sin mencionar peces.txt", inputs: [], regex: "^(?![\\s\\S]*peces)(?=[\\s\\S]*Michi)(?=[\\s\\S]*Willie)[\\s\\S]+$" }
+    ],
+    astChecks: [
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." },
+      { requirePass: true, message: "Usa `pass` dentro del `except`." }
+    ]
+  },
+
+  "ej-10-10": {
+    id: "ej-10-10",
+    title: "Ejercicio 10-10: Palabras comunes",
+    description:
+      "Lee el archivo precargado <code>alicia.txt</code>, convierte su contenido a minúsculas con <code>lower()</code> y cuenta cuántas veces aparece la palabra <code>\"de\"</code> usando <code>count()</code>.",
+    filename: "ejercicio_10_10.py",
+    useVfs: true,
+    starterCode: `with open("alicia.txt", encoding="utf-8") as f:
+    texto = f.read()
+
+# Cuenta cuántas veces aparece "de" usando lower().count(...)
+`,
+    solution: `with open("alicia.txt", encoding="utf-8") as f:
+    texto = f.read()
+
+cantidad = texto.lower().count("de")
+print(f"La secuencia 'de' aparece {cantidad} veces.")`,
+    tests: [
+      { label: "Imprime la cantidad encontrada en alicia.txt", inputs: [], regex: "\\d+" }
+    ],
+    astChecks: [
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireCalls: ["lower", "count"], message: "Usa `.lower()` y `.count()`." }
+    ]
+  },
+
+  "ej-10-11": {
+    id: "ej-10-11",
+    title: "Ejercicio 10-11: Número favorito (JSON)",
+    description:
+      "En <code>guardar_num.py</code>, define una función que guarde un número en <code>numero_favorito.json</code> usando <code>json.dump()</code>. En <code>main.py</code>, pide el número con <code>input()</code>, guárdalo llamando a tu función, y luego léelo con <code>json.load()</code> para imprimir <code>\"¡Sé cuál es tu número favorito! Es ...\"</code>.",
+    mainFile: "main.py",
+    useVfs: true,
+    starterFiles: {
+      "guardar_num.py": `import json
+
+def guardar_numero(numero, archivo="numero_favorito.json"):
+    # Guarda numero con json.dump()
+    pass
+`,
+      "main.py": `import json
+from guardar_num import guardar_numero
+
+num = input("¿Cuál es tu número favorito? ")
+guardar_numero(num)
+
+# Ahora lee numero_favorito.json con json.load() e imprímelo
+`
+    },
+    solutionFiles: {
+      "guardar_num.py": `import json
+
+def guardar_numero(numero, archivo="numero_favorito.json"):
+    with open(archivo, "w") as f:
+        json.dump(numero, f)
+`,
+      "main.py": `import json
+from guardar_num import guardar_numero
+
+num = input("¿Cuál es tu número favorito? ")
+guardar_numero(num)
+
+with open("numero_favorito.json") as f:
+    cargado = json.load(f)
+print(f"¡Sé cuál es tu número favorito! Es {cargado}.")`
+    },
+    tests: [
+      { label: "Guarda y recupera el número favorito desde JSON", inputs: ["42"], regex: "(?=[\\s\\S]*42)[\\s\\S]+" }
+    ],
+    astChecks: [
+      { requireImports: ["json", "guardar_num"], message: "Importa `json` y `guardar_num` en `main.py`." },
+      { requireCalls: ["load"], message: "Usa `json.load()` para recuperar el número." }
+    ]
+  },
+
+  "ej-10-12": {
+    id: "ej-10-12",
+    title: "Ejercicio 10-12: Número favorito recordado",
+    description:
+      "Escribe un programa que intente cargar el número desde <code>fav_recordado.json</code>. Si existe (<code>else</code>), muéstralo; si lanza <code>FileNotFoundError</code>, pídelo con <code>input()</code> y guárdalo con <code>json.dump()</code>.",
+    filename: "ejercicio_10_12.py",
+    useVfs: true,
+    starterCode: `import json
+
+archivo = "fav_recordado.json"
+# Usa try / except FileNotFoundError / else
+`,
+    solution: `import json
+
+archivo = "fav_recordado.json"
+try:
+    with open(archivo) as f:
+        numero = json.load(f)
+except FileNotFoundError:
+    numero = input("¿Cuál es tu número favorito? ")
+    with open(archivo, "w") as f:
+        json.dump(numero, f)
+    print(f"Guardado: {numero}")
+else:
+    print(f"¡Sé cuál es tu número favorito! Es {numero}.")`,
+    tests: [
+      { label: "Pide y guarda si no existe el archivo JSON", inputs: ["7"], regex: "7" }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireTryElse: true, message: "Incluye el bloque `else`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+    ]
+  },
+
+  "ej-10-13": {
+    id: "ej-10-13",
+    title: "Ejercicio 10-13: Verificar usuario (refactorizado)",
+    description:
+      "Refactoriza el programa de recordar usuario en las funciones <code>obtener_nombre_guardado()</code>, <code>obtener_nombre_nuevo()</code> y <code>saludar_usuario()</code>. Si hay un usuario guardado, pregunta si es esa persona (<code>s/n</code>); si responde <code>'n'</code>, pide un nombre nuevo y guárdalo.",
+    filename: "ejercicio_10_13.py",
+    useVfs: true,
+    starterCode: `import json
+
+def obtener_nombre_guardado():
+    try:
+        with open("usuario_verif.json") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+
+def obtener_nombre_nuevo():
+    nombre = input("¿Cómo te llamas? ")
+    with open("usuario_verif.json", "w") as f:
+        json.dump(nombre, f)
+    return nombre
+
+def saludar_usuario():
+    # Verifica si el nombre guardado corresponde al usuario actual
+    pass
+
+saludar_usuario()
+`,
+    solution: `import json
+
+def obtener_nombre_guardado():
+    try:
+        with open("usuario_verif.json") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+
+
+def obtener_nombre_nuevo():
+    nombre = input("¿Cómo te llamas? ")
+    with open("usuario_verif.json", "w") as f:
+        json.dump(nombre, f)
+    return nombre
+
+
+def saludar_usuario():
+    usuario = obtener_nombre_guardado()
+    if usuario:
+        resp = input(f"¿Eres {usuario}? (s/n): ")
+        if resp.lower() == "s":
+            print(f"¡Bienvenido de nuevo, {usuario}!")
+            return
+    usuario = obtener_nombre_nuevo()
+    print(f"¡Te recordaré cuando vuelvas, {usuario}!")
+
+
+saludar_usuario()`,
+    tests: [
+      { label: "Solicita y guarda el usuario nuevo", inputs: ["Elena"], regex: "Elena" }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireDefs: ["obtener_nombre_guardado", "obtener_nombre_nuevo", "saludar_usuario"], message: "Define las 3 funciones refactorizadas." }
+    ]
+  },
+
+  "ej-11-1": {
+    id: "ej-11-1",
+    title: "Ejercicio 11-1: Ciudad, país",
+    description:
+      "En <code>ciudades.py</code>, define <code>obtener_ciudad_pais(ciudad, pais)</code> que devuelva una cadena como <code>\"Santiago, Chile\"</code>. En <code>test_ciudades.py</code>, escribe una prueba unitaria <code>test_ciudad_pais</code> con <code>unittest</code> que verifique ese resultado.",
+    mainFile: "test_ciudades.py",
+    useUnittest: true,
+    starterFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais):
+    return f"{ciudad}, {pais}".title()
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        # Llama a obtener_ciudad_pais("santiago", "chile") y usa self.assertEqual
+        pass
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    solutionFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais):
+    return f"{ciudad}, {pais}".title()
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        res = obtener_ciudad_pais("santiago", "chile")
+        self.assertEqual(res, "Santiago, Chile")
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    tests: [
+      { label: "Ejecuta unittest y pasa al menos 1 prueba (OK)", inputs: [], regex: "(?=[\\s\\S]*Ran [1-9]\\d* test)(?=[\\s\\S]*\\bOK\\b)" }
+    ],
+    astChecks: [
+      { requireImports: ["unittest", "ciudades"], message: "Importa `unittest` y `ciudades` en `test_ciudades.py`." },
+      { requireMinTestMethods: 1, message: "Define al menos un método `test_*`." },
+      { requireCalls: ["assertEqual"], message: "Usa `self.assertEqual(...)`." }
+    ]
+  },
+
+  "ej-11-2": {
+    id: "ej-11-2",
+    title: "Ejercicio 11-2: Población (parámetro opcional)",
+    description:
+      "Haz que <code>obtener_ciudad_pais(ciudad, pais, poblacion=None)</code> acepte opcionalmente <code>poblacion</code> (ej. <code>\"Santiago, Chile - población 5000000\"</code>). En <code>test_ciudades.py</code>, escribe dos pruebas: <code>test_ciudad_pais</code> y <code>test_ciudad_pais_poblacion</code>, y verifica que ambas pasan.",
+    mainFile: "test_ciudades.py",
+    useUnittest: true,
+    starterFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais, poblacion=None):
+    # Si hay poblacion, devuelve "Ciudad, Pais - población X"
+    pass
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        self.assertEqual(obtener_ciudad_pais("santiago", "chile"), "Santiago, Chile")
+
+    def test_ciudad_pais_poblacion(self):
+        # Verifica el caso con poblacion=5000000
+        pass
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    solutionFiles: {
+      "ciudades.py": `def obtener_ciudad_pais(ciudad, pais, poblacion=None):
+    base = f"{ciudad}, {pais}".title()
+    if poblacion is not None:
+        return f"{base} - población {poblacion}"
+    return base
+`,
+      "test_ciudades.py": `import unittest
+from ciudades import obtener_ciudad_pais
+
+
+class CiudadesTestCase(unittest.TestCase):
+    def test_ciudad_pais(self):
+        self.assertEqual(obtener_ciudad_pais("santiago", "chile"), "Santiago, Chile")
+
+    def test_ciudad_pais_poblacion(self):
+        res = obtener_ciudad_pais("santiago", "chile", poblacion=5000000)
+        self.assertEqual(res, "Santiago, Chile - población 5000000")
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    tests: [
+      { label: "Pasan las 2 pruebas unitarias (Ran 2 tests ... OK)", inputs: [], regex: "(?=[\\s\\S]*Ran [2-9]\\d* test)(?=[\\s\\S]*\\bOK\\b)" }
+    ],
+    astChecks: [
+      { requireImports: ["unittest", "ciudades"], message: "Importa `unittest` y `ciudades`." },
+      { requireMinTestMethods: 2, message: "Define al menos 2 métodos `test_*`." },
+      { requireCalls: ["assertEqual"], message: "Usa `self.assertEqual(...)`." }
+    ]
+  },
+
+  "ej-11-3": {
+    id: "ej-11-3",
+    title: "Ejercicio 11-3: Empleado",
+    description:
+      "En <code>empleado.py</code>, crea la clase <code>Empleado(nombre, apellido, salario_anual)</code> con el método <code>dar_aumento(aumento=5000)</code>. En <code>test_empleado.py</code>, usa <code>setUp()</code> para crear un empleado y escribe 2 métodos de prueba: aumento por defecto y aumento personalizado.",
+    mainFile: "test_empleado.py",
+    useUnittest: true,
+    starterFiles: {
+      "empleado.py": `class Empleado:
+    def __init__(self, nombre, apellido, salario_anual):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.salario_anual = salario_anual
+
+    def dar_aumento(self, aumento=5000):
+        # Suma el aumento a self.salario_anual
+        pass
+`,
+      "test_empleado.py": `import unittest
+from empleado import Empleado
+
+
+class TestEmpleado(unittest.TestCase):
+    def setUp(self):
+        self.emp = Empleado("Ana", "López", 40000)
+
+    def test_dar_aumento_por_defecto(self):
+        pass
+
+    def test_dar_aumento_personalizado(self):
+        pass
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    solutionFiles: {
+      "empleado.py": `class Empleado:
+    def __init__(self, nombre, apellido, salario_anual):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.salario_anual = salario_anual
+
+    def dar_aumento(self, aumento=5000):
+        self.salario_anual += aumento
+`,
+      "test_empleado.py": `import unittest
+from empleado import Empleado
+
+
+class TestEmpleado(unittest.TestCase):
+    def setUp(self):
+        self.emp = Empleado("Ana", "López", 40000)
+
+    def test_dar_aumento_por_defecto(self):
+        self.emp.dar_aumento()
+        self.assertEqual(self.emp.salario_anual, 45000)
+
+    def test_dar_aumento_personalizado(self):
+        self.emp.dar_aumento(10000)
+        self.assertEqual(self.emp.salario_anual, 50000)
+
+
+unittest.main(argv=[""], exit=False)`
+    },
+    tests: [
+      { label: "Pasan ambas pruebas usando setUp() (OK)", inputs: [], regex: "(?=[\\s\\S]*Ran [2-9]\\d* test)(?=[\\s\\S]*\\bOK\\b)" }
+    ],
+    astChecks: [
+      { requireImports: ["unittest", "empleado"], message: "Importa `unittest` y `empleado`." },
+      { requireSetup: true, message: "Define el método `setUp(self)`." },
+      { requireMinTestMethods: 2, message: "Define al menos 2 métodos `test_*`." }
+    ]
+  },
+
+  "ej-e11-1": {
+    id: "ej-e11-1",
+    title: "Ejercicio E11.1: Ranking con zip y enumerate",
+    description:
+      "Dadas <code>nombres = ['Ana', 'Luis', 'Eva']</code> y <code>puntajes = [95, 88, 92]</code>, usa <code>zip()</code> y <code>enumerate(..., start=1)</code> para imprimir líneas con el formato <code>1. Ana - 95</code>.",
+    filename: "ejercicio_e11_1.py",
+    starterCode: `nombres = ["Ana", "Luis", "Eva"]
+puntajes = [95, 88, 92]
+`,
+    solution: `nombres = ["Ana", "Luis", "Eva"]
+puntajes = [95, 88, 92]
+
+for pos, (nombre, pts) in enumerate(zip(nombres, puntajes), start=1):
+    print(f"{pos}. {nombre} - {pts}")`,
+    tests: [{ label: "Imprime ranking numerado", inputs: [], regex: "(?=[\\s\\S]*1\\. Ana - 95)(?=[\\s\\S]*2\\. Luis - 88)" }],
+    astChecks: [{ requireCalls: ["enumerate", "zip"], message: "Usa `enumerate()` y `zip()`." }]
+  },
+
+  "ej-e11-2": {
+    id: "ej-e11-2",
+    title: "Ejercicio E11.2: Ordenar con criterio",
+    description:
+      "Ordena la lista de diccionarios <code>personas</code> por la clave <code>'edad'</code> usando <code>sorted(..., key=...)</code> e imprime los nombres en el orden resultante.",
+    filename: "ejercicio_e11_2.py",
+    starterCode: `personas = [{"nombre": "Luis", "edad": 30}, {"nombre": "Ana", "edad": 22}, {"nombre": "Sol", "edad": 27}]
+`,
+    solution: `personas = [{"nombre": "Luis", "edad": 30}, {"nombre": "Ana", "edad": 22}, {"nombre": "Sol", "edad": 27}]
+ordenadas = sorted(personas, key=lambda p: p["edad"])
+for p in ordenadas:
+    print(p["nombre"], p["edad"])`,
+    tests: [{ label: "Ordena de menor a mayor edad", inputs: [], regex: "Ana[\\s\\S]+Sol[\\s\\S]+Luis" }],
+    astChecks: [{ requireCalls: ["sorted"], message: "Usa `sorted()` con `key=`." }]
+  },
+
+  "ej-e11-3": {
+    id: "ej-e11-3",
+    title: "Ejercicio E11.3: Filtro de cuadrados pares",
+    description:
+      "Usa una comprensión de listas para crear los cuadrados de los números pares de <code>range(1, 21)</code> e imprímela.",
+    filename: "ejercicio_e11_3.py",
+    starterCode: `nums = list(range(1, 21))
+`,
+    solution: `nums = list(range(1, 21))
+cuadrados_pares = [n ** 2 for n in nums if n % 2 == 0]
+print(cuadrados_pares)`,
+    tests: [{ label: "Imprime cuadrados de pares", inputs: [], regex: "4, 16, 36[\\s\\S]*400" }],
+    astChecks: [{ requireListComp: true, message: "Usa una comprensión de listas." }]
+  },
+
+  "ej-e11-4": {
+    id: "ej-e11-4",
+    title: "Ejercicio E11.4: Inversor de diccionario",
+    description:
+      "Invierte las claves y valores de <code>original = {'a': 1, 'b': 2, 'c': 3}</code> usando una comprensión de diccionarios e imprímelo.",
+    filename: "ejercicio_e11_4.py",
+    starterCode: `original = {"a": 1, "b": 2, "c": 3}
+`,
+    solution: `original = {"a": 1, "b": 2, "c": 3}
+invertido = {v: k for k, v in original.items()}
+print(invertido)`,
+    tests: [{ label: "Imprime el diccionario invertido", inputs: [], regex: "1: 'a'" }],
+    astChecks: [{ requireDictComp: true, message: "Usa una comprensión de diccionarios `{v: k for ...}`." }]
+  },
+
+  "ej-e11-5": {
+    id: "ej-e11-5",
+    title: "Ejercicio E11.5: Amigos en común",
+    description:
+      "Dadas dos listas <code>amigos_a</code> y <code>amigos_b</code>, conviértelas en <code>set</code> para imprimir los amigos en común (<code>&amp;</code>) y los exclusivos (<code>^</code>).",
+    filename: "ejercicio_e11_5.py",
+    starterCode: `amigos_a = ["Ana", "Luis", "Eva"]
+amigos_b = ["Luis", "Carlos", "Eva"]
+`,
+    solution: `amigos_a = ["Ana", "Luis", "Eva"]
+amigos_b = ["Luis", "Carlos", "Eva"]
+sa, sb = set(amigos_a), set(amigos_b)
+print("Comunes:", sorted(sa & sb))
+print("Exclusivos:", sorted(sa ^ sb))`,
+    tests: [{ label: "Calcula comunes y exclusivos", inputs: [], regex: "(?=[\\s\\S]*Eva)(?=[\\s\\S]*Ana)[\\s\\S]+" }],
+    astChecks: [{ requireSet: true, message: "Usa conjuntos (`set`)." }]
+  },
+
+  "ej-e11-6": {
+    id: "ej-e11-6",
+    title: "Ejercicio E11.6: Validador con any/all",
+    description:
+      "Crea <code>es_valida(clave)</code> usando <code>any()</code> y <code>all()</code> para comprobar que tenga al menos 8 caracteres, una mayúscula y un dígito.",
+    filename: "ejercicio_e11_6.py",
+    starterCode: `def es_valida(clave):
+    pass
+
+print(es_valida("abc"))
+print(es_valida("Clave123"))
+`,
+    solution: `def es_valida(clave):
+    requisitos = [
+        len(clave) >= 8,
+        any(c.isupper() for c in clave),
+        any(c.isdigit() for c in clave)
+    ]
+    return all(requisitos)
+
+print(es_valida("abc"))
+print(es_valida("Clave123"))`,
+    tests: [{ label: "Valida contraseñas correctamente", inputs: [], regex: "False\\nTrue" }],
+    astChecks: [{ requireCalls: ["any", "all"], message: "Usa `any()` y `all()`." }]
+  },
+
+  "ej-e11-7": {
+    id: "ej-e11-7",
+    title: "Ejercicio E11.7: Intercambio y desempaquetado",
+    description:
+      "Desempaqueta <code>datos = [10, 20, 30, 40, 50]</code> en <code>primero</code>, <code>medio</code> y <code>ultimo</code> usando <code>*</code>, e imprime las tres variables.",
+    filename: "ejercicio_e11_7.py",
+    starterCode: `datos = [10, 20, 30, 40, 50]
+`,
+    solution: `datos = [10, 20, 30, 40, 50]
+primero, *medio, ultimo = datos
+print(primero, medio, ultimo)`,
+    tests: [{ label: "Desempaqueta primero, medio y último", inputs: [], regex: "10 \\[20, 30, 40\\] 50" }],
+    astChecks: [{ requireStarred: true, message: "Usa desempaquetado con `*`." }]
+  },
+
+  "ej-e11-8": {
+    id: "ej-e11-8",
+    title: "Ejercicio E11.8: Calculadora de comandos con match",
+    description:
+      "Define <code>calcular(cmd)</code> usando <code>match / case</code> sobre una tupla <code>(operacion, a, b)</code> para soportar <code>\"sumar\"</code>, <code>\"restar\"</code> y <code>\"multiplicar\"</code>.",
+    filename: "ejercicio_e11_8.py",
+    starterCode: `def calcular(cmd):
+    pass
+
+print(calcular(("sumar", 4, 5)))
+print(calcular(("multiplicar", 3, 7)))
+`,
+    solution: `def calcular(cmd):
+    match cmd:
+        case ("sumar", a, b):
+            return a + b
+        case ("restar", a, b):
+            return a - b
+        case ("multiplicar", a, b):
+            return a * b
+        case _:
+            return None
+
+print(calcular(("sumar", 4, 5)))
+print(calcular(("multiplicar", 3, 7)))`,
+    tests: [{ label: "Resuelve los comandos con match/case", inputs: [], regex: "9\\n21" }],
+    astChecks: [{ requireMatch: true, message: "Usa `match / case`." }]
+  },
+
+  "ej-e12-1": {
+    id: "ej-e12-1",
+    title: "Ejercicio E12.1: Despachador de funciones",
+    description:
+      "Crea funciones <code>sumar(a, b)</code>, <code>restar(a, b)</code> y <code>multiplicar(a, b)</code>, guárdalas en un diccionario <code>ops</code> y ejecuta la operación leída con <code>input()</code>.",
+    filename: "ejercicio_e12_1.py",
+    starterCode: `def sumar(a, b): return a + b
+def restar(a, b): return a - b
+def multiplicar(a, b): return a * b
+
+# Crea el diccionario ops, lee la operación con input() y llama a ops[op](6, 4)
+`,
+    solution: `def sumar(a, b): return a + b
+def restar(a, b): return a - b
+def multiplicar(a, b): return a * b
+
+ops = {"sumar": sumar, "restar": restar, "multiplicar": multiplicar}
+op = input("Operación: ")
+print(ops[op](6, 4))`,
+    tests: [
+      { label: "Despacha sumar(6, 4) -> 10", inputs: ["sumar"], regex: "10" },
+      { label: "Despacha multiplicar(6, 4) -> 24", inputs: ["multiplicar"], regex: "24" }
+    ],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario de funciones." }]
+  },
+
+  "ej-e12-2": {
+    id: "ej-e12-2",
+    title: "Ejercicio E12.2: Ordenar tuplas con lambda",
+    description: "Ordena <code>pares = [(1, 9), (2, 3), (4, 1)]</code> por el segundo elemento usando <code>sorted(..., key=lambda ...)</code>.",
+    filename: "ejercicio_e12_2.py",
+    starterCode: `pares = [(1, 9), (2, 3), (4, 1)]
+`,
+    solution: `pares = [(1, 9), (2, 3), (4, 1)]
+print(sorted(pares, key=lambda t: t[1]))`,
+    tests: [{ label: "Ordena por segundo elemento", inputs: [], regex: "\\(4, 1\\), \\(2, 3\\), \\(1, 9\\)" }],
+    astChecks: [{ requireLambda: true, message: "Usa una función `lambda`." }]
+  },
+
+  "ej-e12-3": {
+    id: "ej-e12-3",
+    title: "Ejercicio E12.3: Contador con closure y nonlocal",
+    description: "Crea <code>crear_contador()</code> que devuelva una función interna que incremente un contador usando <code>nonlocal</code>.",
+    filename: "ejercicio_e12_3.py",
+    starterCode: `def crear_contador():
+    cuenta = 0
+    def inc():
+        pass
+    return inc
+
+c = crear_contador()
+print(c(), c(), c())
+`,
+    solution: `def crear_contador():
+    cuenta = 0
+    def inc():
+        nonlocal cuenta
+        cuenta += 1
+        return cuenta
+    return inc
+
+c = crear_contador()
+print(c(), c(), c())`,
+    tests: [{ label: "Incrementa 1, 2, 3", inputs: [], regex: "1 2 3" }],
+    astChecks: [{ requireNonlocal: true, message: "Usa `nonlocal`." }]
+  },
+
+  "ej-e12-4": {
+    id: "ej-e12-4",
+    title: "Ejercicio E12.4: Fábrica de saludos (closure)",
+    description: "Crea <code>crear_saludo(saludo)</code> que devuelva una función <code>saludar(nombre)</code> que recuerde el saludo.",
+    filename: "ejercicio_e12_4.py",
+    starterCode: `def crear_saludo(saludo):
+    pass
+
+hola = crear_saludo("Hola")
+print(hola("Ada"))
+`,
+    solution: `def crear_saludo(saludo):
+    def saludar(nombre):
+        return f"{saludo}, {nombre}!"
+    return saludar
+
+hola = crear_saludo("Hola")
+print(hola("Ada"))`,
+    tests: [{ label: "Devuelve 'Hola, Ada!'", inputs: [], regex: "Hola, Ada!" }],
+    astChecks: [{ requireMinDefs: 2, message: "Define la función externa y la interna (closure)." }]
+  },
+
+  "ej-e12-5": {
+    id: "ej-e12-5",
+    title: "Ejercicio E12.5: Decorador cronómetro",
+    description: "Crea un decorador <code>cronometro</code> usando <code>time.perf_counter()</code> y aplícalo con <code>@cronometro</code> a una función.",
+    filename: "ejercicio_e12_5.py",
+    starterCode: `import time
+from functools import wraps
+
+def cronometro(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        pass
+    return wrapper
+
+@cronometro
+def tarea():
+    return sum(range(1000))
+
+print(tarea())
+`,
+    solution: `import time
+from functools import wraps
+
+def cronometro(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        t0 = time.perf_counter()
+        res = fn(*args, **kwargs)
+        t1 = time.perf_counter()
+        print(f"{fn.__name__} tardó {t1 - t0:.6f}s")
+        return res
+    return wrapper
+
+@cronometro
+def tarea():
+    return sum(range(1000))
+
+print(tarea())`,
+    tests: [{ label: "Imprime tiempo positivo y resultado 499500", inputs: [], regex: "(?=[\\s\\S]*\\d+\\.\\d+)(?=[\\s\\S]*499500)[\\s\\S]+" }],
+    astChecks: [{ requireDecorator: true, message: "Aplica el decorador con `@`." }, { requireCalls: ["perf_counter"], message: "Usa `time.perf_counter()`." }]
+  },
+
+  "ej-e12-6": {
+    id: "ej-e12-6",
+    title: "Ejercicio E12.6: Decorador de registro (log)",
+    description: "Crea un decorador <code>registrar</code> que imprima el nombre de la función y sus argumentos en cada llamada.",
+    filename: "ejercicio_e12_6.py",
+    starterCode: `from functools import wraps
+
+def registrar(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        pass
+    return wrapper
+
+@registrar
+def sumar(a, b):
+    return a + b
+
+print(sumar(3, 4))
+`,
+    solution: `from functools import wraps
+
+def registrar(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        print(f"Llamando a {fn.__name__} con args={args}")
+        return fn(*args, **kwargs)
+    return wrapper
+
+@registrar
+def sumar(a, b):
+    return a + b
+
+print(sumar(3, 4))`,
+    tests: [{ label: "Registra la llamada y devuelve 7", inputs: [], regex: "(?=[\\s\\S]*sumar)(?=[\\s\\S]*7)[\\s\\S]+" }],
+    astChecks: [{ requireDecorator: true, message: "Usa `@registrar`." }, { requireStarArgs: true, message: "Usa `*args`." }]
+  },
+
+  "ej-e12-7": {
+    id: "ej-e12-7",
+    title: "Ejercicio E12.7: Fibonacci con @lru_cache",
+    description: "Implementa <code>fib(n)</code> recursivo decorado con <code>@lru_cache</code> de <code>functools</code> e imprime <code>fib(30)</code>.",
+    filename: "ejercicio_e12_7.py",
+    starterCode: `from functools import lru_cache
+`,
+    solution: `from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(30))`,
+    tests: [{ label: "Calcula fib(30) = 832040", inputs: [], regex: "832040" }],
+    astChecks: [{ requireDecorators: ["lru_cache"], message: "Decora `fib` con `@lru_cache`." }]
+  },
+
+  "ej-e12-8": {
+    id: "ej-e12-8",
+    title: "Ejercicio E12.8: Fibonacci infinito con yield e islice",
+    description: "Crea un generador infinito <code>fib_gen()</code> con <code>yield</code> y usa <code>itertools.islice</code> para imprimir los primeros 15 números.",
+    filename: "ejercicio_e12_8.py",
+    starterCode: `from itertools import islice
+`,
+    solution: `from itertools import islice
+
+def fib_gen():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+print(list(islice(fib_gen(), 15)))`,
+    tests: [{ label: "Imprime los primeros 15 de Fibonacci", inputs: [], regex: "0, 1, 1, 2, 3, 5, 8[\\s\\S]*377" }],
+    astChecks: [{ requireYield: true, message: "Usa `yield`." }, { requireCalls: ["islice"], message: "Usa `islice()`." }]
+  },
+
+  "ej-e12-9": {
+    id: "ej-e12-9",
+    title: "Ejercicio E12.9: Lector perezoso de archivos",
+    description: "Crea un generador <code>leer_lineas(ruta)</code> que abra <code>learning_python.txt</code> y produzca cada línea limpia con <code>yield</code>.",
+    filename: "ejercicio_e12_9.py",
+    useVfs: true,
+    starterCode: `def leer_lineas(ruta):
+    pass
+
+for ln in leer_lineas("learning_python.txt"):
+    print(ln)
+`,
+    solution: `def leer_lineas(ruta):
+    with open(ruta) as f:
+        for linea in f:
+            yield linea.rstrip()
+
+for ln in leer_lineas("learning_python.txt"):
+    print(ln)`,
+    tests: [{ label: "Lee las 3 líneas perezosamente", inputs: [], regex: "^(?:.+\\n){2,}.+$" }],
+    astChecks: [{ requireYield: true, message: "Usa `yield`." }, { requireWith: true, message: "Usa `with open(...)`." }]
+  },
+
+  "ej-e12-10": {
+    id: "ej-e12-10",
+    title: "Ejercicio E12.10: Potencia recursiva",
+    description: "Implementa <code>potencia(base, exp)</code> de forma recursiva (caso base <code>exp == 0</code> devuelve <code>1</code>).",
+    filename: "ejercicio_e12_10.py",
+    starterCode: `def potencia(base, exp):
+    pass
+
+print(potencia(2, 5))
+`,
+    solution: `def potencia(base, exp):
+    if exp == 0:
+        return 1
+    return base * potencia(base, exp - 1)
+
+print(potencia(2, 5))`,
+    tests: [{ label: "Calcula 2^5 = 32", inputs: [], regex: "32" }],
+    astChecks: [{ requireDefs: ["potencia"], message: "Define `potencia`." }, { requireCalls: ["potencia"], message: "Llama recursivamente a `potencia`." }]
+  },
+
+  "ej-e12-11": {
+    id: "ej-e12-11",
+    title: "Ejercicio E12.11: Aplanar listas anidadas",
+    description: "Crea una función recursiva <code>aplanar(lista)</code> que convierta <code>[1, [2, [3, 4]], 5]</code> en <code>[1, 2, 3, 4, 5]</code>.",
+    filename: "ejercicio_e12_11.py",
+    starterCode: `def aplanar(lista):
+    pass
+
+print(aplanar([1, [2, [3, 4]], 5]))
+`,
+    solution: `def aplanar(lista):
+    res = []
+    for item in lista:
+        if isinstance(item, list):
+            res.extend(aplanar(item))
+        else:
+            res.append(item)
+    return res
+
+print(aplanar([1, [2, [3, 4]], 5]))`,
+    tests: [{ label: "Aplana la lista anidada", inputs: [], regex: "\\[1, 2, 3, 4, 5\\]" }],
+    astChecks: [{ requireDefs: ["aplanar"], message: "Define `aplanar`." }, { requireCalls: ["aplanar"], message: "Llama recursivamente a `aplanar`." }]
+  },
+
+  "ej-e13-1": {
+    id: "ej-e13-1",
+    title: "Ejercicio E13.1: Fracción con dunder",
+    description: "Crea la clase <code>Fraccion(num, den)</code> con <code>__str__</code>, <code>__eq__</code> y <code>__add__</code>.",
+    filename: "ejercicio_e13_1.py",
+    starterCode: `class Fraccion:
+    def __init__(self, num, den):
+        self.num = num
+        self.den = den
+
+    def __str__(self):
+        return f"{self.num}/{self.den}"
+
+    def __eq__(self, otra):
+        return self.num * otra.den == otra.num * self.den
+
+    def __add__(self, otra):
+        pass
+
+f1 = Fraccion(1, 2)
+f2 = Fraccion(1, 4)
+print(f1 + f2)
+print(Fraccion(1, 2) == Fraccion(2, 4))
+`,
+    solution: `class Fraccion:
+    def __init__(self, num, den):
+        self.num = num
+        self.den = den
+
+    def __str__(self):
+        return f"{self.num}/{self.den}"
+
+    def __eq__(self, otra):
+        return self.num * otra.den == otra.num * self.den
+
+    def __add__(self, otra):
+        return Fraccion(self.num * otra.den + otra.num * self.den, self.den * otra.den)
+
+f1 = Fraccion(1, 2)
+f2 = Fraccion(1, 4)
+print(f1 + f2)
+print(Fraccion(1, 2) == Fraccion(2, 4))`,
+    tests: [{ label: "Suma fracciones y compara igualdad", inputs: [], regex: "(?=[\\s\\S]*(?:6/8|3/4))(?=[\\s\\S]*True)" }],
+    astChecks: [{ requireClasses: ["Fraccion"], message: "Define `Fraccion`." }, { requireDefs: ["__str__", "__eq__", "__add__"], message: "Implementa `__str__`, `__eq__` y `__add__`." }]
+  },
+
+  "ej-e13-2": {
+    id: "ej-e13-2",
+    title: "Ejercicio E13.2: Mazo de cartas (__len__ y __getitem__)",
+    description: "Crea la clase <code>Mazo</code> con una lista de cartas, <code>__len__</code> y <code>__getitem__</code>.",
+    filename: "ejercicio_e13_2.py",
+    starterCode: `class Mazo:
+    def __init__(self, cartas):
+        self.cartas = list(cartas)
+
+    def __len__(self):
+        pass
+
+    def __getitem__(self, idx):
+        pass
+
+m = Mazo(["As", "Rey", "Reina"])
+print(len(m), m[1])
+`,
+    solution: `class Mazo:
+    def __init__(self, cartas):
+        self.cartas = list(cartas)
+
+    def __len__(self):
+        return len(self.cartas)
+
+    def __getitem__(self, idx):
+        return self.cartas[idx]
+
+m = Mazo(["As", "Rey", "Reina"])
+print(len(m), m[1])`,
+    tests: [{ label: "Soporta len() e indexación []", inputs: [], regex: "3 Rey" }],
+    astChecks: [{ requireClasses: ["Mazo"], message: "Define `Mazo`." }, { requireDefs: ["__len__", "__getitem__"], message: "Implementa `__len__` y `__getitem__`." }]
+  },
+
+  "ej-e13-3": {
+    id: "ej-e13-3",
+    title: "Ejercicio E13.3: Temperatura con @property",
+    description: "Crea <code>Temperatura(celsius)</code> con <code>@property</code> para <code>fahrenheit</code> (<code>celsius * 9/5 + 32</code>).",
+    filename: "ejercicio_e13_3.py",
+    starterCode: `class Temperatura:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+t = Temperatura(25)
+print(t.fahrenheit)
+`,
+    solution: `class Temperatura:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def fahrenheit(self):
+        return self.celsius * 9 / 5 + 32
+
+t = Temperatura(25)
+print(t.fahrenheit)`,
+    tests: [{ label: "Convierte 25°C a 77.0°F", inputs: [], regex: "77" }],
+    astChecks: [{ requireDecorators: ["property"], message: "Usa `@property`." }]
+  },
+
+  "ej-e13-4": {
+    id: "ej-e13-4",
+    title: "Ejercicio E13.4: Fecha con @classmethod",
+    description: "Crea <code>Fecha(anio, mes, dia)</code> con <code>@classmethod desde_cadena(cls, texto)</code> que acepte <code>\"2026-11-28\"</code>.",
+    filename: "ejercicio_e13_4.py",
+    starterCode: `class Fecha:
+    def __init__(self, anio, mes, dia):
+        self.anio, self.mes, self.dia = anio, mes, dia
+
+f = Fecha.desde_cadena("2026-11-28")
+print(f.dia, f.mes, f.anio)
+`,
+    solution: `class Fecha:
+    def __init__(self, anio, mes, dia):
+        self.anio, self.mes, self.dia = anio, mes, dia
+
+    @classmethod
+    def desde_cadena(cls, texto):
+        a, m, d = map(int, texto.split("-"))
+        return cls(a, m, d)
+
+f = Fecha.desde_cadena("2026-11-28")
+print(f.dia, f.mes, f.anio)`,
+    tests: [{ label: "Construye Fecha desde cadena", inputs: [], regex: "28 11 2026" }],
+    astChecks: [{ requireDecorators: ["classmethod"], message: "Usa `@classmethod`." }]
+  },
+
+  "ej-e13-5": {
+    id: "ej-e13-5",
+    title: "Ejercicio E13.5: Animales polimórficos",
+    description: "Crea clases <code>Perro</code> y <code>Gato</code> con su propio método <code>hablar()</code>, mételas en una lista y recórrela en un bucle llamando a <code>animal.hablar()</code>.",
+    filename: "ejercicio_e13_5.py",
+    starterCode: `class Perro:
+    def hablar(self): return "Guau"
+
+class Gato:
+    def hablar(self): return "Miau"
+
+`,
+    solution: `class Perro:
+    def hablar(self): return "Guau"
+
+class Gato:
+    def hablar(self): return "Miau"
+
+for animal in [Perro(), Gato()]:
+    print(animal.hablar())`,
+    tests: [{ label: "Imprime Guau y Miau polimórficamente", inputs: [], regex: "Guau\\nMiau" }],
+    astChecks: [{ requireMinClasses: 2, message: "Define al menos 2 clases." }, { requireLoops: ["for"], message: "Recorre la lista con `for`." }]
+  },
+
+  "ej-e13-6": {
+    id: "ej-e13-6",
+    title: "Ejercicio E13.6: Forma abstracta (ABC)",
+    description: "Define <code>Forma(ABC)</code> con <code>@abstractmethod def area(self)</code>, y las subclases <code>Circulo(radio)</code> y <code>Rectangulo(ancho, alto)</code>.",
+    filename: "ejercicio_e13_6.py",
+    starterCode: `from abc import ABC, abstractmethod
+import math
+`,
+    solution: `from abc import ABC, abstractmethod
+import math
+
+class Forma(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Circulo(Forma):
+    def __init__(self, radio):
+        self.radio = radio
+    def area(self):
+        return round(math.pi * self.radio ** 2, 2)
+
+class Rectangulo(Forma):
+    def __init__(self, ancho, alto):
+        self.ancho, self.alto = ancho, alto
+    def area(self):
+        return self.ancho * self.alto
+
+print(Circulo(2).area(), Rectangulo(3, 4).area())`,
+    tests: [{ label: "Calcula áreas de Círculo y Rectángulo", inputs: [], regex: "12\\.57 12" }],
+    astChecks: [{ requireDecorators: ["abstractmethod"], message: "Usa `@abstractmethod`." }, { requireSubclass: true, message: "Hereda de `Forma`." }]
+  },
+
+  "ej-e13-7": {
+    id: "ej-e13-7",
+    title: "Ejercicio E13.7: Inventario con @dataclass",
+    description: "Define un <code>@dataclass</code> <code>Producto(nombre, precio, cantidad)</code> con un método <code>total()</code> que devuelva <code>precio * cantidad</code>.",
+    filename: "ejercicio_e13_7.py",
+    starterCode: `from dataclasses import dataclass
+`,
+    solution: `from dataclasses import dataclass
+
+@dataclass
+class Producto:
+    nombre: str
+    precio: float
+    cantidad: int
+
+    def total(self):
+        return self.precio * self.cantidad
+
+p = Producto("Teclado", 25.0, 3)
+print(p, p.total())`,
+    tests: [{ label: "Calcula total = 75.0", inputs: [], regex: "75" }],
+    astChecks: [{ requireDecorators: ["dataclass"], message: "Usa `@dataclass`." }]
+  },
+
+  "ej-e14-1": {
+    id: "ej-e14-1",
+    title: "Ejercicio E14.1: Retiro seguro con SaldoInsuficiente",
+    description: "Crea la excepción personalizada <code>SaldoInsuficiente(Exception)</code> y úsala con <code>raise</code> en <code>CuentaBancaria.retirar(monto)</code>.",
+    filename: "ejercicio_e14_1.py",
+    starterCode: `class SaldoInsuficiente(Exception):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, saldo):
+        self.saldo = saldo
+
+    def retirar(self, monto):
+        pass
+
+c = CuentaBancaria(100)
+try:
+    c.retirar(250)
+except SaldoInsuficiente as e:
+    print("Error:", e)
+`,
+    solution: `class SaldoInsuficiente(Exception):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, saldo):
+        self.saldo = saldo
+
+    def retirar(self, monto):
+        if monto > self.saldo:
+            raise SaldoInsuficiente("Fondos insuficientes")
+        self.saldo -= monto
+
+c = CuentaBancaria(100)
+try:
+    c.retirar(250)
+except SaldoInsuficiente as e:
+    print("Error:", e)`,
+    tests: [{ label: "Lanza y captura SaldoInsuficiente", inputs: [], regex: "Error:" }],
+    astChecks: [{ requireSubclass: true, message: "`SaldoInsuficiente` debe heredar de `Exception`." }, { requireRaise: true, message: "Usa `raise`." }]
+  },
+
+  "ej-e14-2": {
+    id: "ej-e14-2",
+    title: "Ejercicio E14.2: Validador de edad con excepción propia",
+    description: "Crea <code>EdadInvalidaError(Exception)</code> y lánzala en <code>validar_edad(edad)</code> si <code>edad &lt; 0</code>.",
+    filename: "ejercicio_e14_2.py",
+    starterCode: `class EdadInvalidaError(Exception):
+    pass
+
+def validar_edad(edad):
+    pass
+
+try:
+    validar_edad(-5)
+except EdadInvalidaError as e:
+    print("Capturada:", e)
+`,
+    solution: `class EdadInvalidaError(Exception):
+    pass
+
+def validar_edad(edad):
+    if edad < 0:
+        raise EdadInvalidaError("La edad no puede ser negativa")
+    return edad
+
+try:
+    validar_edad(-5)
+except EdadInvalidaError as e:
+    print("Capturada:", e)`,
+    tests: [{ label: "Captura EdadInvalidaError", inputs: [], regex: "Capturada:" }],
+    astChecks: [{ requireRaise: true, message: "Usa `raise`." }, { requireExceptTypes: ["EdadInvalidaError"], message: "Captura `EdadInvalidaError`." }]
+  },
+
+  "ej-e14-3": {
+    id: "ej-e14-3",
+    title: "Ejercicio E14.3: Cronómetro con with (@contextmanager)",
+    description: "Crea un context manager <code>medir_tiempo()</code> usando <code>@contextmanager</code>, <code>yield</code> y <code>time.perf_counter()</code>.",
+    filename: "ejercicio_e14_3.py",
+    starterCode: `import time
+from contextlib import contextmanager
+
+@contextmanager
+def medir_tiempo():
+    t0 = time.perf_counter()
+    try:
+        yield
+    finally:
+        pass
+
+with medir_tiempo():
+    sum(range(1000))
+`,
+    solution: `import time
+from contextlib import contextmanager
+
+@contextmanager
+def medir_tiempo():
+    t0 = time.perf_counter()
+    try:
+        yield
+    finally:
+        print(f"Duración: {time.perf_counter() - t0:.6f}s")
+
+with medir_tiempo():
+    sum(range(1000))`,
+    tests: [{ label: "Imprime duración positiva", inputs: [], regex: "\\d+\\.\\d+" }],
+    astChecks: [{ requireDecorators: ["contextmanager"], message: "Usa `@contextmanager`." }, { requireYield: true, message: "Usa `yield`." }, { requireWith: true, message: "Usa `with medir_tiempo():`." }]
+  },
+
+  "ej-e14-4": {
+    id: "ej-e14-4",
+    title: "Ejercicio E14.4: Directorio temporal con clase",
+    description: "Implementa una clase <code>DirTemporal</code> con <code>__enter__</code> y <code>__exit__</code> que cambie y restaure el directorio con <code>os.chdir</code>.",
+    filename: "ejercicio_e14_4.py",
+    starterCode: `import os
+
+class DirTemporal:
+    def __init__(self, destino):
+        self.destino = destino
+        self.anterior = os.getcwd()
+
+    def __enter__(self):
+        os.makedirs(self.destino, exist_ok=True)
+        os.chdir(self.destino)
+        return self.destino
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        pass
+
+antes = os.getcwd()
+with DirTemporal("tmp_prueba"):
+    print("Dentro:", os.getcwd().endswith("tmp_prueba"))
+print("Restaurado:", os.getcwd() == antes)
+`,
+    solution: `import os
+
+class DirTemporal:
+    def __init__(self, destino):
+        self.destino = destino
+        self.anterior = os.getcwd()
+
+    def __enter__(self):
+        os.makedirs(self.destino, exist_ok=True)
+        os.chdir(self.destino)
+        return self.destino
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        os.chdir(self.anterior)
+
+antes = os.getcwd()
+with DirTemporal("tmp_prueba"):
+    print("Dentro:", os.getcwd().endswith("tmp_prueba"))
+print("Restaurado:", os.getcwd() == antes)`,
+    tests: [{ label: "Cambia al directorio y lo restaura al salir", inputs: [], regex: "Dentro: True\\nRestaurado: True" }],
+    astChecks: [{ requireDefs: ["__enter__", "__exit__"], message: "Define `__enter__` y `__exit__`." }, { requireWith: true, message: "Usa `with DirTemporal(...)`." }]
+  },
+
+  "ej-e14-5": {
+    id: "ej-e14-5",
+    title: "Ejercicio E14.5: Programa con logging",
+    description: "Configura <code>logging.basicConfig(level=logging.INFO, force=True)</code> y registra mensajes con <code>logging.info()</code> y <code>logging.warning()</code>.",
+    filename: "ejercicio_e14_5.py",
+    starterCode: `import logging
+`,
+    solution: `import logging
+
+logging.basicConfig(level=logging.INFO, force=True)
+logging.info("Inicio del proceso")
+logging.warning("Memoria al 80%")`,
+    tests: [{ label: "Emite logs INFO y WARNING", inputs: [], regex: "(?=[\\s\\S]*Inicio del proceso)(?=[\\s\\S]*Memoria)" }],
+    astChecks: [{ requireImports: ["logging"], message: "Importa `logging`." }, { requireCalls: ["basicConfig", "info"], message: "Usa `logging.basicConfig()` y `logging.info()`." }]
+  },
+
+  "ej-e14-6": {
+    id: "ej-e14-6",
+    title: "Ejercicio E14.6: Agenda en CSV",
+    description: "Escribe contactos en <code>agenda.csv</code> usando <code>csv.writer</code> y luego léelos con <code>csv.DictReader</code>.",
+    filename: "ejercicio_e14_6.py",
+    useVfs: true,
+    starterCode: `import csv
+`,
+    solution: `import csv
+
+with open("agenda.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["nombre", "telefono"])
+    w.writerow(["Ana", "555-1234"])
+
+with open("agenda.csv", encoding="utf-8") as f:
+    for fila in csv.DictReader(f):
+        print(fila["nombre"], fila["telefono"])`,
+    tests: [{ label: "Guarda y lee contactos desde agenda.csv", inputs: [], regex: "Ana 555-1234" }],
+    astChecks: [{ requireImports: ["csv"], message: "Importa `csv`." }, { requireCalls: ["writer", "DictReader"], message: "Usa `csv.writer` y `csv.DictReader`." }]
+  },
+
+  "ej-e14-7": {
+    id: "ej-e14-7",
+    title: "Ejercicio E14.7: Calculadora de días con datetime",
+    description: "Usa <code>datetime.date</code> para calcular cuántos días hay entre <code>date(2026, 11, 28)</code> y <code>date(2026, 12, 31)</code>.",
+    filename: "ejercicio_e14_7.py",
+    starterCode: `from datetime import date
+`,
+    solution: `from datetime import date
+
+hoy = date(2026, 11, 28)
+fin = date(2026, 12, 31)
+print((fin - hoy).days)`,
+    tests: [{ label: "Calcula 33 días", inputs: [], regex: "33" }],
+    astChecks: [{ requireImports: ["datetime"], message: "Importa `datetime`." }, { requireCalls: ["date"], message: "Usa `date()`." }]
+  },
+
+  "ej-e15-1": {
+    id: "ej-e15-1",
+    title: "Ejercicio E15.1: Secuencia de entorno virtual",
+    description: "Completa la lista <code>comandos</code> en orden: crear venv (<code>python -m venv .venv</code>), instalar <code>requests</code> y congelar dependencias.",
+    filename: "ejercicio_e15_1.py",
+    starterCode: `comandos = [
+    # Completa los 3 comandos en orden
+]
+print(" | ".join(comandos))
+`,
+    solution: `comandos = [
+    "python -m venv .venv",
+    "pip install requests",
+    "pip freeze > requirements.txt"
+]
+print(" | ".join(comandos))`,
+    tests: [{ label: "Secuencia válida de venv y pip", inputs: [], regex: "venv[\\s\\S]+pip install[\\s\\S]+pip freeze" }],
+    astChecks: [{ requireLists: true, message: "Define la lista `comandos`." }]
+  },
+
+  "ej-e15-2": {
+    id: "ej-e15-2",
+    title: "Ejercicio E15.2: Interpretar requirements.txt",
+    description: "Asocia en un diccionario qué significa cada especificador (<code>'=='</code>: exacta, <code>'>='</code>: mínima, <code>'~='</code>: compatible).",
+    filename: "ejercicio_e15_2.py",
+    starterCode: `significados = {"==": "", ">=": "", "~=": ""}
+print(significados)
+`,
+    solution: `significados = {"==": "exacta", ">=": "minima", "~=": "compatible"}
+print(significados)`,
+    tests: [{ label: "Define significados de versiones", inputs: [], regex: "(?=[\\s\\S]*exacta)(?=[\\s\\S]*compatible)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e15-3": {
+    id: "ej-e15-3",
+    title: "Ejercicio E15.3: Caza los 3 bugs lógicos",
+    description: "Corrige los 3 errores lógicos en <code>promedio_pares(nums)</code> (off-by-one en <code>range</code>, condición de paridad y división por cero).",
+    filename: "ejercicio_e15_3.py",
+    starterCode: `def promedio_pares(nums):
+    total = 0
+    conteo = 0
+    for i in range(1, len(nums)):
+        if nums[i] % 2 == 1:
+            total += nums[i]
+            conteo += 1
+    return total / conteo
+
+print(promedio_pares([2, 4, 5, 6]))
+print(promedio_pares([1, 3]))
+`,
+    solution: `def promedio_pares(nums):
+    total = 0
+    conteo = 0
+    for n in nums:
+        if n % 2 == 0:
+            total += n
+            conteo += 1
+    return total / conteo if conteo > 0 else 0
+
+print(promedio_pares([2, 4, 5, 6]))
+print(promedio_pares([1, 3]))`,
+    tests: [{ label: "Calcula 4.0 y 0 sin ZeroDivisionError", inputs: [], regex: "4\\.0\\n0" }],
+    astChecks: [{ requireDefs: ["promedio_pares"], message: "Mantén `promedio_pares`." }]
+  },
+
+  "ej-e15-4": {
+    id: "ej-e15-4",
+    title: "Ejercicio E15.4: Lectura de tracebacks",
+    description: "Dado un traceback donde la última línea es <code>KeyError: 'edad'</code> en <code>perfil.py</code> línea 12, guarda archivo, línea y causa en un diccionario.",
+    filename: "ejercicio_e15_4.py",
+    starterCode: `diagnostico = {"archivo": "", "linea": 0, "causa": ""}
+print(diagnostico)
+`,
+    solution: `diagnostico = {"archivo": "perfil.py", "linea": 12, "causa": "KeyError"}
+print(diagnostico)`,
+    tests: [{ label: "Identifica archivo, línea y causa", inputs: [], regex: "(?=[\\s\\S]*perfil\\.py)(?=[\\s\\S]*12)(?=[\\s\\S]*KeyError)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e15-5": {
+    id: "ej-e15-5",
+    title: "Ejercicio E15.5: Anota este código",
+    description: "Añade <em>type hints</em> a <code>saludar(nombre)</code>, <code>sumar(a, b)</code>, <code>promedio(nums)</code> y <code>buscar(d, k)</code>.",
+    filename: "ejercicio_e15_5.py",
+    starterCode: `def saludar(nombre): return f"Hola {nombre}"
+def sumar(a, b): return a + b
+def promedio(nums): return sum(nums) / len(nums)
+def buscar(d, k): return d.get(k)
+
+print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))
+`,
+    solution: `def saludar(nombre: str) -> str: return f"Hola {nombre}"
+def sumar(a: int, b: int) -> int: return a + b
+def promedio(nums: list[float]) -> float: return sum(nums) / len(nums)
+def buscar(d: dict[str, int], k: str) -> int | None: return d.get(k)
+
+print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))`,
+    tests: [{ label: "Ejecuta todas las funciones anotadas", inputs: [], regex: "Hola Ada 5 3\\.0 None" }],
+    astChecks: [{ requireMinDefs: 4, message: "Mantén las 4 funciones." }]
+  },
+
+  "ej-e15-6": {
+    id: "ej-e15-6",
+    title: "Ejercicio E15.6: Encuentra el error de tipos",
+    description: "Dada <code>def repetir(txt: str, veces: int) -> str:</code>, imprime en una lista cuáles de estas llamadas son inválidas: <code>['repetir(123, 2)', 'repetir(\"a\", 3)', 'repetir(\"a\", \"2\")']</code>.",
+    filename: "ejercicio_e15_6.py",
+    starterCode: `invalidas = []
+print(invalidas)
+`,
+    solution: `invalidas = ["repetir(123, 2)", 'repetir("a", "2")']
+print(invalidas)`,
+    tests: [{ label: "Identifica las llamadas con tipo erróneo", inputs: [], regex: "(?=[\\s\\S]*123)(?=[\\s\\S]*\"2\")" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e15-7": {
+    id: "ej-e15-7",
+    title: "Ejercicio E15.7: Migra de unittest a estilo pytest",
+    description: "Escribe dos funciones <code>test_doble()</code> y <code>test_cero()</code> usando <code>assert</code> directo (sin <code>unittest.TestCase</code>) y llámalas.",
+    filename: "ejercicio_e15_7.py",
+    starterCode: `def doble(n): return n * 2
+
+# Define test_doble() y test_cero() con assert y llámalas
+`,
+    solution: `def doble(n): return n * 2
+
+def test_doble():
+    assert doble(5) == 10
+
+def test_cero():
+    assert doble(0) == 0
+
+test_doble()
+test_cero()
+print("2 passed")`,
+    tests: [{ label: "Pasan las pruebas con assert", inputs: [], regex: "passed" }],
+    astChecks: [{ requireMinTestMethods: 2, message: "Define `test_doble` y `test_cero`." }]
+  },
+
+  "ej-e15-8": {
+    id: "ej-e15-8",
+    title: "Ejercicio E15.8: Parametrización manual",
+    description: "Agrupa 5 casos de prueba <code>[(2,4), (3,9), (4,16), (0,0), (-2,4)]</code> en una lista y recórrela en <code>test_cuadrado()</code> con <code>assert</code>.",
+    filename: "ejercicio_e15_8.py",
+    starterCode: `def cuadrado(x): return x * x
+
+casos = [(2, 4), (3, 9), (4, 16), (0, 0), (-2, 4)]
+`,
+    solution: `def cuadrado(x): return x * x
+
+casos = [(2, 4), (3, 9), (4, 16), (0, 0), (-2, 4)]
+def test_cuadrado():
+    for entrada, esperado in casos:
+        assert cuadrado(entrada) == esperado
+
+test_cuadrado()
+print("5 passed")`,
+    tests: [{ label: "Verifica los 5 casos parametrizados", inputs: [], regex: "5 passed" }],
+    astChecks: [{ requireLoops: ["for"], message: "Itera sobre `casos` con `for`." }]
+  },
+
+  "ej-e15-9": {
+    id: "ej-e15-9",
+    title: "Ejercicio E15.9: Fixture para clase Perro",
+    description: "Crea una función <code>fixture_perro()</code> que devuelva <code>Perro('Willie', 6)</code> y úsala en <code>test_nombre(perro)</code>.",
+    filename: "ejercicio_e15_9.py",
+    starterCode: `class Perro:
+    def __init__(self, nombre, edad):
+        self.nombre, self.edad = nombre, edad
+
+def fixture_perro():
+    pass
+`,
+    solution: `class Perro:
+    def __init__(self, nombre, edad):
+        self.nombre, self.edad = nombre, edad
+
+def fixture_perro():
+    return Perro("Willie", 6)
+
+def test_nombre(perro):
+    assert perro.nombre == "Willie"
+
+test_nombre(fixture_perro())
+print("1 passed")`,
+    tests: [{ label: "Usa la fixture para probar Perro", inputs: [], regex: "1 passed" }],
+    astChecks: [{ requireClasses: ["Perro"], message: "Mantén la clase `Perro`." }, { requireDefs: ["fixture_perro", "test_nombre"], message: "Define `fixture_perro` y `test_nombre`." }]
+  },
+
+  "ej-e15-10": {
+    id: "ej-e15-10",
+    title: "Ejercicio E15.10: Mi primer repositorio Git",
+    description: "Crea una lista <code>git_pasos</code> con los comandos para iniciar un repo, preparar <code>app.py</code> y hacer el primer commit.",
+    filename: "ejercicio_e15_10.py",
+    starterCode: `git_pasos = []
+print(git_pasos)
+`,
+    solution: `git_pasos = ["git init", "git add app.py", 'git commit -m "Primer commit"']
+print(git_pasos)`,
+    tests: [{ label: "Secuencia init -> add -> commit", inputs: [], regex: "git init[\\s\\S]+git add[\\s\\S]+git commit" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e15-11": {
+    id: "ej-e15-11",
+    title: "Ejercicio E15.11: Rama y fusión en Git",
+    description: "Define <code>rama_pasos</code> con los comandos para crear la rama <code>login</code>, volver a <code>main</code> y fusionar <code>login</code>.",
+    filename: "ejercicio_e15_11.py",
+    starterCode: `rama_pasos = []
+print(rama_pasos)
+`,
+    solution: `rama_pasos = ["git switch -c login", "git switch main", "git merge login"]
+print(rama_pasos)`,
+    tests: [{ label: "Secuencia switch -c -> switch main -> merge", inputs: [], regex: "login[\\s\\S]+main[\\s\\S]+merge" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e15-12": {
+    id: "ej-e15-12",
+    title: "Ejercicio E15.12: Resuelve el conflicto de fusión",
+    description: "El texto <code>archivo_conflicto</code> tiene marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Límpialo dejando solo la versión final <code>version = \"2.0\"</code>.",
+    filename: "ejercicio_e15_12.py",
+    starterCode: `archivo_resuelto = """<<<<<<< HEAD
+version = "1.0"
+=======
+version = "2.0"
+>>>>>>> feature"""
+print(archivo_resuelto)
+`,
+    solution: `archivo_resuelto = 'version = "2.0"'
+print(archivo_resuelto)`,
+    tests: [{ label: "Sin marcadores de conflicto y con versión 2.0", inputs: [], regex: '^version = "2\\.0"$' }],
+    astChecks: [{ requireVars: ["archivo_resuelto"], message: "Define `archivo_resuelto`." }]
+  },
+
+  "ej-e16-1": {
+    id: "ej-e16-1",
+    title: "Ejercicio E16.1: Mide y compara con timeit",
+    description: "Compara el tiempo de buscar <code>9999</code> en una lista vs. un conjunto de 10.000 elementos usando <code>timeit.timeit</code> e imprime ambos tiempos.",
+    filename: "ejercicio_e16_1.py",
+    starterCode: `import timeit
+lista = list(range(10000))
+conjunto = set(lista)
+`,
+    solution: `import timeit
+lista = list(range(10000))
+conjunto = set(lista)
+t1 = timeit.timeit("9999 in lista", globals=globals(), number=500)
+t2 = timeit.timeit("9999 in conjunto", globals=globals(), number=500)
+print(f"lista={t1:.6f} set={t2:.6f}")`,
+    tests: [{ label: "Mide ambos tiempos con timeit", inputs: [], regex: "lista=\\d+\\.\\d+ set=\\d+\\.\\d+" }],
+    astChecks: [{ requireImports: ["timeit"], message: "Importa `timeit`." }]
+  },
+
+  "ej-e16-2": {
+    id: "ej-e16-2",
+    title: "Ejercicio E16.2: Clasifica complejidades Big-O",
+    description: "Asigna en la lista <code>comp</code> las complejidades <code>['O(1)', 'O(n)', 'O(n^2)', 'O(log n)', 'O(n log n)']</code> correspondientes a: acceso por índice, búsqueda lineal, doble bucle, búsqueda binaria y Merge Sort.",
+    filename: "ejercicio_e16_2.py",
+    starterCode: `comp = []
+print(comp)
+`,
+    solution: `comp = ["O(1)", "O(n)", "O(n^2)", "O(log n)", "O(n log n)"]
+print(comp)`,
+    tests: [{ label: "Clasifica las 5 complejidades", inputs: [], regex: "O\\(1\\)[\\s\\S]+O\\(n log n\\)" }],
+    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+  },
+
+  "ej-e16-3": {
+    id: "ej-e16-3",
+    title: "Ejercicio E16.3: Paréntesis balanceados (Pila)",
+    description: "Implementa <code>balanceados(s)</code> usando una pila (lista) para validar <code>()[]{}</code>.",
+    filename: "ejercicio_e16_3.py",
+    starterCode: `def balanceados(s):
+    pila = []
+    pass
+
+print(balanceados("({[]})"))
+print(balanceados("([)]"))
+`,
+    solution: `def balanceados(s):
+    pila = []
+    pares = {")": "(", "]": "[", "}": "{"}
+    for ch in s:
+        if ch in "([{":
+            pila.append(ch)
+        elif ch in pares:
+            if not pila or pila.pop() != pares[ch]:
+                return False
+    return len(pila) == 0
+
+print(balanceados("({[]})"))
+print(balanceados("([)]"))`,
+    tests: [
+      { label: "Valida casos visibles", inputs: [], regex: "True\\nFalse" },
+      { label: "Caso oculto cadena vacía", inputs: [], hidden: true, regex: "True" }
+    ],
+    astChecks: [{ requireDefs: ["balanceados"], message: "Define `balanceados`." }]
+  },
+
+  "ej-e16-4": {
+    id: "ej-e16-4",
+    title: "Ejercicio E16.4: Cola de atención con deque",
+    description: "Simula una fila con <code>collections.deque</code>: agrega 3 clientes y atiende los 2 primeros con <code>popleft()</code>.",
+    filename: "ejercicio_e16_4.py",
+    starterCode: `from collections import deque
+`,
+    solution: `from collections import deque
+cola = deque(["Ana", "Luis", "Eva"])
+print(cola.popleft())
+print(cola.popleft())
+print(list(cola))`,
+    tests: [{ label: "Atiende en orden FIFO", inputs: [], regex: "Ana\\nLuis\\n\\['Eva'\\]" }],
+    astChecks: [{ requireImports: ["collections"], message: "Importa `deque` desde `collections`." }, { requireCalls: ["popleft"], message: "Usa `popleft()`." }]
+  },
+
+  "ej-e16-5": {
+    id: "ej-e16-5",
+    title: "Ejercicio E16.5: Lista enlazada simple",
+    description: "Implementa <code>Nodo</code> y <code>ListaEnlazada</code> con método <code>agregar(v)</code> y <code>buscar(v)</code>.",
+    filename: "ejercicio_e16_5.py",
+    starterCode: `class Nodo:
+    def __init__(self, val, sig=None):
+        self.val, self.sig = val, sig
+
+class ListaEnlazada:
+    def __init__(self):
+        self.cabeza = None
+`,
+    solution: `class Nodo:
+    def __init__(self, val, sig=None):
+        self.val, self.sig = val, sig
+
+class ListaEnlazada:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar(self, v):
+        self.cabeza = Nodo(v, self.cabeza)
+
+    def buscar(self, v):
+        cur = self.cabeza
+        while cur:
+            if cur.val == v:
+                return True
+            cur = cur.sig
+        return False
+
+le = ListaEnlazada()
+le.agregar(10)
+le.agregar(20)
+print(le.buscar(10), le.buscar(99))`,
+    tests: [{ label: "Busca nodos en la lista enlazada", inputs: [], regex: "True False" }],
+    astChecks: [{ requireClasses: ["Nodo", "ListaEnlazada"], message: "Define `Nodo` y `ListaEnlazada`." }]
+  },
+
+  "ej-e16-6": {
+    id: "ej-e16-6",
+    title: "Ejercicio E16.6: Contador de palabras con Counter",
+    description: "Usa <code>collections.Counter</code> para contar frecuencias en <code>'sol luna sol mar sol'</code>.",
+    filename: "ejercicio_e16_6.py",
+    starterCode: `from collections import Counter
+texto = "sol luna sol mar sol"
+`,
+    solution: `from collections import Counter
+texto = "sol luna sol mar sol"
+c = Counter(texto.split())
+print(c["sol"], c["luna"])`,
+    tests: [{ label: "Cuenta frecuencias", inputs: [], regex: "3 1" }],
+    astChecks: [{ requireImports: ["collections"], message: "Importa `Counter`." }]
+  },
+
+  "ej-e16-7": {
+    id: "ej-e16-7",
+    title: "Ejercicio E16.7: Búsqueda binaria",
+    description: "Implementa <code>busqueda_binaria(lista, x)</code> devolviendo el índice o <code>-1</code>.",
+    filename: "ejercicio_e16_7.py",
+    starterCode: `def busqueda_binaria(lista, x):
+    pass
+
+print(busqueda_binaria([2, 5, 8, 12, 16], 12))
+print(busqueda_binaria([2, 5, 8, 12, 16], 7))
+`,
+    solution: `def busqueda_binaria(lista, x):
+    izq, der = 0, len(lista) - 1
+    while izq <= der:
+        m = (izq + der) // 2
+        if lista[m] == x:
+            return m
+        if lista[m] < x:
+            izq = m + 1
+        else:
+            der = m - 1
+    return -1
+
+print(busqueda_binaria([2, 5, 8, 12, 16], 12))
+print(busqueda_binaria([2, 5, 8, 12, 16], 7))`,
+    tests: [{ label: "Encuentra índice 3 y -1", inputs: [], regex: "3\\n-1" }],
+    astChecks: [{ requireDefs: ["busqueda_binaria"], message: "Define `busqueda_binaria`." }]
+  },
+
+  "ej-e16-8": {
+    id: "ej-e16-8",
+    title: "Ejercicio E16.8: Ordenamiento por inserción",
+    description: "Implementa <code>insertion_sort(arr)</code> sin usar <code>sort()</code> ni <code>sorted()</code>.",
+    filename: "ejercicio_e16_8.py",
+    starterCode: `def insertion_sort(arr):
+    pass
+
+print(insertion_sort([5, 2, 4, 1, 3]))
+`,
+    solution: `def insertion_sort(arr):
+    a = list(arr)
+    for i in range(1, len(a)):
+        clave = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > clave:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = clave
+    return a
+
+print(insertion_sort([5, 2, 4, 1, 3]))`,
+    tests: [{ label: "Ordena la lista", inputs: [], regex: "\\[1, 2, 3, 4, 5\\]" }],
+    astChecks: [{ requireLoops: ["for", "while"], message: "Usa bucles `for` y `while`." }]
+  },
+
+  "ej-e16-9": {
+    id: "ej-e16-9",
+    title: "Ejercicio E16.9: Merge Sort recursivo",
+    description: "Implementa <code>merge_sort(arr)</code> recursivamente.",
+    filename: "ejercicio_e16_9.py",
+    starterCode: `def merge_sort(arr):
+    pass
+
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))
+`,
+    solution: `def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    m = len(arr) // 2
+    izq = merge_sort(arr[:m])
+    der = merge_sort(arr[m:])
+    res, i, j = [], 0, 0
+    while i < len(izq) and j < len(der):
+        if izq[i] <= der[j]:
+            res.append(izq[i]); i += 1
+        else:
+            res.append(der[j]); j += 1
+    return res + izq[i:] + der[j:]
+
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))`,
+    tests: [{ label: "Ordena con Merge Sort", inputs: [], regex: "\\[3, 9, 10, 27, 38, 43, 82\\]" }],
+    astChecks: [{ requireDefs: ["merge_sort"], message: "Define `merge_sort`." }]
+  },
+
+  "ej-e16-10": {
+    id: "ej-e16-10",
+    title: "Ejercicio E16.10: Ordena diccionarios por dos criterios",
+    description: "Ordena <code>items = [{'n':'b','p':2}, {'n':'a','p':2}, {'n':'c','p':1}]</code> por <code>p</code> y luego por <code>n</code> sin usar <code>.sort()</code>.",
+    filename: "ejercicio_e16_10.py",
+    starterCode: `items = [{"n": "b", "p": 2}, {"n": "a", "p": 2}, {"n": "c", "p": 1}]
+`,
+    solution: `items = [{"n": "b", "p": 2}, {"n": "a", "p": 2}, {"n": "c", "p": 1}]
+a = list(items)
+for i in range(len(a)):
+    for j in range(0, len(a) - i - 1):
+        if (a[j]["p"], a[j]["n"]) > (a[j + 1]["p"], a[j + 1]["n"]):
+            a[j], a[j + 1] = a[j + 1], a[j]
+print([x["n"] for x in a])`,
+    tests: [{ label: "Ordena ['c', 'a', 'b']", inputs: [], regex: "\\['c', 'a', 'b'\\]" }],
+    astChecks: [{ requireLoops: ["for"], message: "Ordena manualmente con bucles." }]
+  },
+
+  "ej-e16-11": {
+    id: "ej-e16-11",
+    title: "Ejercicio E16.11: Insertar y buscar en BST",
+    description: "Implementa <code>insertar(raiz, v)</code> y <code>buscar(raiz, v)</code> en un BST.",
+    filename: "ejercicio_e16_11.py",
+    starterCode: `class Nodo:
+    def __init__(self, val):
+        self.val, self.izq, self.der = val, None, None
+`,
+    solution: `class Nodo:
+    def __init__(self, val):
+        self.val, self.izq, self.der = val, None, None
+
+def insertar(r, v):
+    if r is None: return Nodo(v)
+    if v < r.val: r.izq = insertar(r.izq, v)
+    else: r.der = insertar(r.der, v)
+    return r
+
+def buscar(r, v):
+    if r is None: return False
+    if r.val == v: return True
+    return buscar(r.izq, v) if v < r.val else buscar(r.der, v)
+
+raiz = None
+for x in [10, 5, 15]: raiz = insertar(raiz, x)
+print(buscar(raiz, 15), buscar(raiz, 7))`,
+    tests: [{ label: "Inserta y busca en BST", inputs: [], regex: "True False" }],
+    astChecks: [{ requireClasses: ["Nodo"], message: "Define `Nodo`." }]
+  },
+
+  "ej-e16-12": {
+    id: "ej-e16-12",
+    title: "Ejercicio E16.12: Altura de un árbol",
+    description: "Implementa <code>altura(nodo)</code> recursivo.",
+    filename: "ejercicio_e16_12.py",
+    starterCode: `class Nodo:
+    def __init__(self, val, izq=None, der=None):
+        self.val, self.izq, self.der = val, izq, der
+
+def altura(n):
+    pass
+
+r = Nodo(1, Nodo(2, Nodo(3)), Nodo(4))
+print(altura(r))
+`,
+    solution: `class Nodo:
+    def __init__(self, val, izq=None, der=None):
+        self.val, self.izq, self.der = val, izq, der
+
+def altura(n):
+    if n is None: return 0
+    return 1 + max(altura(n.izq), altura(n.der))
+
+r = Nodo(1, Nodo(2, Nodo(3)), Nodo(4))
+print(altura(r))`,
+    tests: [{ label: "Calcula altura = 3", inputs: [], regex: "3" }],
+    astChecks: [{ requireDefs: ["altura"], message: "Define `altura`." }]
+  },
+
+  "ej-e16-13": {
+    id: "ej-e16-13",
+    title: "Ejercicio E16.13: Recorrido por niveles (BFS)",
+    description: "Recorre el árbol por niveles usando <code>collections.deque</code>.",
+    filename: "ejercicio_e16_13.py",
+    starterCode: `from collections import deque
+class Nodo:
+    def __init__(self, v, i=None, d=None):
+        self.v, self.i, self.d = v, i, d
+`,
+    solution: `from collections import deque
+class Nodo:
+    def __init__(self, v, i=None, d=None):
+        self.v, self.i, self.d = v, i, d
+
+r = Nodo(1, Nodo(2), Nodo(3))
+q = deque([r])
+res = []
+while q:
+    cur = q.popleft()
+    res.append(cur.v)
+    if cur.i: q.append(cur.i)
+    if cur.d: q.append(cur.d)
+print(res)`,
+    tests: [{ label: "Imprime [1, 2, 3]", inputs: [], regex: "\\[1, 2, 3\\]" }],
+    astChecks: [{ requireImports: ["collections"], message: "Usa `deque`." }]
+  },
+
+  "ej-e16-14": {
+    id: "ej-e16-14",
+    title: "Ejercicio E16.14: Lista de adyacencia",
+    description: "Construye un grafo no dirigido como diccionario desde <code>aristas = [('A','B'), ('A','C')]</code>.",
+    filename: "ejercicio_e16_14.py",
+    starterCode: `aristas = [("A", "B"), ("A", "C")]
+`,
+    solution: `aristas = [("A", "B"), ("A", "C")]
+g = {}
+for u, v in aristas:
+    g.setdefault(u, []).append(v)
+    g.setdefault(v, []).append(u)
+print(sorted(g["A"]))`,
+    tests: [{ label: "Construye adyacencia de A", inputs: [], regex: "\\['B', 'C'\\]" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e16-15": {
+    id: "ej-e16-15",
+    title: "Ejercicio E16.15: Camino más corto con BFS",
+    description: "Encuentra la distancia mínima entre <code>'A'</code> y <code>'D'</code> usando BFS.",
+    filename: "ejercicio_e16_15.py",
+    starterCode: `from collections import deque
+grafo = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
+`,
+    solution: `from collections import deque
+grafo = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
+q = deque([("A", 0)])
+vis = {"A"}
+while q:
+    u, d = q.popleft()
+    if u == "D":
+        print(d)
+        break
+    for v in grafo[u]:
+        if v not in vis:
+            vis.add(v)
+            q.append((v, d + 1))`,
+    tests: [{ label: "Distancia mínima = 2", inputs: [], regex: "2" }],
+    astChecks: [{ requireImports: ["collections"], message: "Usa `deque`." }]
+  },
+
+  "ej-e16-16": {
+    id: "ej-e16-16",
+    title: "Ejercicio E16.16: Contar islas en cuadrícula",
+    description: "Cuenta las islas de <code>1</code>s conectados horizontal/verticalmente en <code>grid = [['1','1','0'],['0','0','0'],['0','1','1']]</code>.",
+    filename: "ejercicio_e16_16.py",
+    starterCode: `grid = [["1", "1", "0"], ["0", "0", "0"], ["0", "1", "1"]]
+`,
+    solution: `grid = [["1", "1", "0"], ["0", "0", "0"], ["0", "1", "1"]]
+def dfs(r, c):
+    if r < 0 or c < 0 or r >= len(grid) or c >= len(grid[0]) or grid[r][c] != "1":
+        return
+    grid[r][c] = "0"
+    for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+        dfs(r + dr, c + dc)
+
+islas = 0
+for r in range(len(grid)):
+    for c in range(len(grid[0])):
+        if grid[r][c] == "1":
+            islas += 1
+            dfs(r, c)
+print(islas)`,
+    tests: [{ label: "Cuenta 2 islas", inputs: [], regex: "2" }],
+    astChecks: [{ requireLoops: ["for"], message: "Recorre la cuadrícula." }]
+  },
+
+  "ej-e16-17": {
+    id: "ej-e16-17",
+    title: "Ejercicio E16.17: Suma de dos números (Two Sum)",
+    description: "Implementa <code>two_sum(nums, target)</code> en <code>O(n)</code> devolviendo los dos índices.",
+    filename: "ejercicio_e16_17.py",
+    starterCode: `def two_sum(nums, target):
+    pass
+
+print(two_sum([2, 7, 11, 15], 9))
+`,
+    solution: `def two_sum(nums, target):
+    vistos = {}
+    for i, n in enumerate(nums):
+        comp = target - n
+        if comp in vistos:
+            return [vistos[comp], i]
+        vistos[n] = i
+
+print(two_sum([2, 7, 11, 15], 9))`,
+    tests: [
+      { label: "Caso visible [0, 1]", inputs: [], regex: "\\[0, 1\\]" },
+      { label: "Rendimiento O(n) con límite de tiempo", inputs: [], hidden: true, timeoutMs: 2500, regex: "\\[0, 1\\]" }
+    ],
+    astChecks: [{ requireDefs: ["two_sum"], message: "Define `two_sum`." }]
+  },
+
+  "ej-e16-18": {
+    id: "ej-e16-18",
+    title: "Ejercicio E16.18: Anagramas",
+    description: "Implementa <code>son_anagramas(a, b)</code> que devuelva <code>True</code> si tienen exactamente las mismas letras.",
+    filename: "ejercicio_e16_18.py",
+    starterCode: `def son_anagramas(a, b):
+    pass
+
+print(son_anagramas("roma", "amor"), son_anagramas("hola", "cola"))
+`,
+    solution: `from collections import Counter
+def son_anagramas(a, b):
+    return Counter(a) == Counter(b)
+
+print(son_anagramas("roma", "amor"), son_anagramas("hola", "cola"))`,
+    tests: [{ label: "Detecta anagramas", inputs: [], hidden: true, timeoutMs: 2500, regex: "True False" }],
+    astChecks: [{ requireDefs: ["son_anagramas"], message: "Define `son_anagramas`." }]
+  },
+
+  "ej-e16-19": {
+    id: "ej-e16-19",
+    title: "Ejercicio E16.19: Máximo subarreglo (Kadane O(n))",
+    description: "Implementa <code>max_subarray(nums)</code> en <code>O(n)</code>.",
+    filename: "ejercicio_e16_19.py",
+    starterCode: `def max_subarray(nums):
+    pass
+
+print(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))
+`,
+    solution: `def max_subarray(nums):
+    cur = best = nums[0]
+    for n in nums[1:]:
+        cur = max(n, cur + n)
+        best = max(best, cur)
+    return best
+
+print(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))`,
+    tests: [{ label: "Devuelve 6", inputs: [], hidden: true, timeoutMs: 2500, regex: "6" }],
+    astChecks: [{ requireDefs: ["max_subarray"], message: "Define `max_subarray`." }]
+  },
+
+  "ej-e16-20": {
+    id: "ej-e16-20",
+    title: "Ejercicio E16.20: Escalera de n peldaños (DP)",
+    description: "Implementa <code>subir_escalera(n)</code> (formas de subir dando pasos de 1 o 2) usando programación dinámica.",
+    filename: "ejercicio_e16_20.py",
+    starterCode: `def subir_escalera(n):
+    pass
+
+print(subir_escalera(10))
+`,
+    solution: `def subir_escalera(n):
+    if n <= 2: return n
+    a, b = 1, 2
+    for _ in range(3, n + 1):
+        a, b = b, a + b
+    return b
+
+print(subir_escalera(10))`,
+    tests: [{ label: "Calcula 89 formas para n=10", inputs: [], hidden: true, timeoutMs: 2500, regex: "89" }],
+    astChecks: [{ requireDefs: ["subir_escalera"], message: "Define `subir_escalera`." }]
+  },
+
+  "ej-e17-1": {
+    id: "ej-e17-1",
+    title: "Ejercicio E17.1: Ticket de compra alineado",
+    description: "Imprime una tabla alineada con f-strings usando <code>&lt;12</code> para el producto y <code>&gt;8.2f</code> para el precio.",
+    filename: "ejercicio_e17_1.py",
+    starterCode: `items = [("Café", 2.5), ("Libro", 19.99)]
+`,
+    solution: `items = [("Café", 2.5), ("Libro", 19.99)]
+for nombre, precio in items:
+    print(f"{nombre:<12} {precio:>8.2f}")`,
+    tests: [{ label: "Alinea columnas y formatea 2 decimales", inputs: [], regex: "Café\\s+2\\.50[\\s\\S]+19\\.99" }],
+    astChecks: [{ requireFString: true, message: "Usa f-strings." }]
+  },
+
+  "ej-e17-2": {
+    id: "ej-e17-2",
+    title: "Ejercicio E17.2: Quitar tildes con unicodedata",
+    description: "Define <code>sin_tildes(s)</code> usando <code>unicodedata.normalize('NFD', s)</code>.",
+    filename: "ejercicio_e17_2.py",
+    starterCode: `import unicodedata
+def sin_tildes(s):
+    pass
+
+print(sin_tildes("Canción rápida"))
+`,
+    solution: `import unicodedata
+def sin_tildes(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+print(sin_tildes("Canción rápida"))`,
+    tests: [{ label: "Normaliza tildes", inputs: [], regex: "Cancion rapida" }],
+    astChecks: [{ requireImports: ["unicodedata"], message: "Importa `unicodedata`." }]
+  },
+
+  "ej-e17-3": {
+    id: "ej-e17-3",
+    title: "Ejercicio E17.3: Extraer correos electrónicos",
+    description: "Usa <code>re.findall</code> para extraer los correos de <code>texto</code>.",
+    filename: "ejercicio_e17_3.py",
+    starterCode: `import re
+texto = "Escribe a ana@py.org o luis.p@uni.cl"
+`,
+    solution: `import re
+texto = "Escribe a ana@py.org o luis.p@uni.cl"
+correos = re.findall(r"[\\w.+-]+@[\\w.-]+\\.[a-zA-Z]{2,}", texto)
+print(correos)`,
+    tests: [{ label: "Extrae ambos correos", inputs: [], regex: "ana@py\\.org[\\s\\S]+luis\\.p@uni\\.cl" }],
+    astChecks: [{ requireImports: ["re"], message: "Importa `re`." }, { requireCalls: ["findall"], message: "Usa `re.findall()`." }]
+  },
+
+  "ej-e17-4": {
+    id: "ej-e17-4",
+    title: "Ejercicio E17.4: Validar teléfonos con separadores",
+    description: "Usa <code>re.fullmatch</code> para aceptar <code>123-456-7890</code> y <code>123.456.7890</code> y rechazar <code>12345</code>.",
+    filename: "ejercicio_e17_4.py",
+    starterCode: `import re
+def tel_valido(t):
+    pass
+
+print(bool(tel_valido("123-456-7890")), bool(tel_valido("123.456.7890")), bool(tel_valido("12345")))
+`,
+    solution: `import re
+def tel_valido(t):
+    return re.fullmatch(r"\\d{3}[-.]\\d{3}[-.]\\d{4}", t)
+
+print(bool(tel_valido("123-456-7890")), bool(tel_valido("123.456.7890")), bool(tel_valido("12345")))`,
+    tests: [{ label: "Valida formatos de teléfono", inputs: [], regex: "True True False" }],
+    astChecks: [{ requireCalls: ["fullmatch"], message: "Usa `re.fullmatch()`." }]
+  },
+
+  "ej-e17-5": {
+    id: "ej-e17-5",
+    title: "Ejercicio E17.5: Convertir fechas dd/mm/aaaa a ISO",
+    description: "Usa <code>re.sub</code> con grupos para convertir <code>28/11/2026</code> en <code>2026-11-28</code>.",
+    filename: "ejercicio_e17_5.py",
+    starterCode: `import re
+texto = "Hoy es 28/11/2026"
+`,
+    solution: `import re
+texto = "Hoy es 28/11/2026"
+print(re.sub(r"(\\d{2})/(\\d{2})/(\\d{4})", r"\\3-\\2-\\1", texto))`,
+    tests: [{ label: "Convierte fecha a ISO", inputs: [], regex: "2026-11-28" }],
+    astChecks: [{ requireCalls: ["sub"], message: "Usa `re.sub()`." }]
+  },
+
+  "ej-e17-6": {
+    id: "ej-e17-6",
+    title: "Ejercicio E17.6: Contraseña segura con lookaheads",
+    description: "Valida con <code>re.fullmatch</code> y lookaheads <code>(?=...)</code> que tenga mínimo 8 caracteres, una mayúscula y un dígito.",
+    filename: "ejercicio_e17_6.py",
+    starterCode: `import re
+pat = r""
+print(bool(re.fullmatch(pat, "Clave123")), bool(re.fullmatch(pat, "clave")))
+`,
+    solution: `import re
+pat = r"(?=.*[A-Z])(?=.*\\d).{8,}"
+print(bool(re.fullmatch(pat, "Clave123")), bool(re.fullmatch(pat, "clave")))`,
+    tests: [{ label: "Valida contraseña con lookahead", inputs: [], regex: "True False" }],
+    astChecks: [{ requireImports: ["re"], message: "Importa `re`." }]
+  },
+
+  "ej-e17-7": {
+    id: "ej-e17-7",
+    title: "Ejercicio E17.7: Parsear logs con grupos con nombre",
+    description: "Usa <code>(?P&lt;nivel&gt;...)</code> y <code>(?P&lt;msg&gt;...)</code> para extraer <code>{'nivel': 'ERROR', 'msg': 'Fallo'}</code> de <code>'ERROR: Fallo'</code>.",
+    filename: "ejercicio_e17_7.py",
+    starterCode: `import re
+linea = "ERROR: Fallo"
+`,
+    solution: `import re
+linea = "ERROR: Fallo"
+m = re.match(r"(?P<nivel>\\w+):\\s+(?P<msg>.+)", linea)
+print(m.groupdict())`,
+    tests: [{ label: "Extrae diccionario con groupdict()", inputs: [], regex: "'nivel': 'ERROR'.*'msg': 'Fallo'" }],
+    astChecks: [{ requireCalls: ["groupdict"], message: "Usa `.groupdict()`." }]
+  },
+
+  "ej-e17-8": {
+    id: "ej-e17-8",
+    title: "Ejercicio E17.8: Analizador de texto completo",
+    description:
+      "Implementa <code>contar_palabras(t)</code>, <code>oraciones(t)</code> y <code>extraer_urls(t)</code>. <em>Trampa real de regex:</em> si buscas solo <code>[.!?]+</code>, contarás también el punto interno de <code>python.org</code>; usa un lookahead <code>(?=\\s|$)</code> para exigir espacio o fin de texto tras el signo.",
+    filename: "ejercicio_e17_8.py",
+    starterCode: `import re
+def contar_palabras(t): pass
+def oraciones(t): pass
+def extraer_urls(t): pass
+
+txt = "Hola mundo. Visita https://python.org hoy!"
+print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))
+`,
+    solution: `import re
+def contar_palabras(t): return len(re.findall(r"\\b\\w+\\b", t))
+def oraciones(t): return len(re.findall(r"[.!?]+(?=\\s|$)", t))
+def extraer_urls(t): return re.findall(r"https?://\\S+", t)
+
+txt = "Hola mundo. Visita https://python.org hoy!"
+print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))`,
+    tests: [
+      { label: "Analiza palabras, oraciones y URLs", inputs: [], regex: "7 2 \\['https://python\\.org'\\]" },
+      { label: "Caso oculto", inputs: [], hidden: true, regex: "https://python\\.org" }
+    ],
+    astChecks: [{ requireDefs: ["contar_palabras", "oraciones", "extraer_urls"], message: "Define las 3 funciones." }]
+  },
+
+  "ej-e18-1": {
+    id: "ej-e18-1",
+    title: "Ejercicio E18.1: Condición de carrera (análisis)",
+    description: "Explica en un diccionario por qué falla un contador compartido sin <code>Lock</code>: <code>{'problema': 'condicion de carrera', 'solucion': 'Lock'}</code>.",
+    filename: "ejercicio_e18_1.py",
+    starterCode: `analisis = {"problema": "", "solucion": ""}
+print(analisis)
+`,
+    solution: `analisis = {"problema": "condicion de carrera", "solucion": "Lock"}
+print(analisis)`,
+    tests: [{ label: "Identifica condición de carrera y Lock", inputs: [], regex: "(?=[\\s\\S]*carrera)(?=[\\s\\S]*Lock)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e18-2": {
+    id: "ej-e18-2",
+    title: "Ejercicio E18.2: Procesos para CPU-bound",
+    description: "Completa <code>decision</code> con la cantidad óptima de procesos (<code>4</code> para una CPU de 4 núcleos) y la razón <code>'CPU-bound'</code>.",
+    filename: "ejercicio_e18_2.py",
+    starterCode: `decision = {"procesos": 0, "tipo": ""}
+print(decision)
+`,
+    solution: `decision = {"procesos": 4, "tipo": "CPU-bound"}
+print(decision)`,
+    tests: [{ label: "Elige 4 procesos para CPU-bound", inputs: [], regex: "(?=[\\s\\S]*4)(?=[\\s\\S]*CPU-bound)" }],
+    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+  },
+
+  "ej-e18-3": {
+    id: "ej-e18-3",
+    title: "Ejercicio E18.3: Descargas simultáneas con asyncio.gather",
+    description: "Crea 3 corrutinas con <code>asyncio.sleep(0.1)</code>, <code>0.15</code> y <code>0.08</code> ejecutadas con <code>await asyncio.gather(...)</code> y comprueba que el total sea menor que la suma.",
+    filename: "ejercicio_e18_3.py",
+    starterCode: `import asyncio, time
+
+async def descargar(seg):
+    await asyncio.sleep(seg)
+    return seg
+
+async def main():
+    t0 = time.perf_counter()
+    # Ejecuta las 3 con await asyncio.gather(...)
+    pass
+
+await main()
+`,
+    solution: `import asyncio, time
+
+async def descargar(seg):
+    await asyncio.sleep(seg)
+    return seg
+
+async def main():
+    t0 = time.perf_counter()
+    res = await asyncio.gather(descargar(0.1), descargar(0.15), descargar(0.08))
+    dt = time.perf_counter() - t0
+    print(f"OK total={dt:.2f}s items={len(res)}")
+
+await main()`,
+    tests: [{ label: "Ejecuta gather concurrentemente", inputs: [], regex: "OK total=0\\.[12]\\d?s items=3" }],
+    astChecks: [{ requireImports: ["asyncio"], message: "Importa `asyncio`." }, { requireCalls: ["gather"], message: "Usa `asyncio.gather()`." }]
+  },
+
+  "ej-e18-4": {
+    id: "ej-e18-4",
+    title: "Ejercicio E18.4: Límite de concurrencia con Semaphore",
+    description: "Usa <code>asyncio.Semaphore(2)</code> para limitar 4 tareas concurrentes.",
+    filename: "ejercicio_e18_4.py",
+    starterCode: `import asyncio
+
+async def trabajador(sem, i):
+    # Usa async with sem:
+    pass
+
+async def main():
+    sem = asyncio.Semaphore(2)
+    # Ejecuta 4 trabajadores con asyncio.gather
+    pass
+
+await main()
+`,
+    solution: `import asyncio
+
+async def trabajador(sem, i):
+    async with sem:
+        await asyncio.sleep(0.02)
+        return i
+
+async def main():
+    sem = asyncio.Semaphore(2)
+    res = await asyncio.gather(*(trabajador(sem, i) for i in range(4)))
+    print(res)
+
+await main()`,
+    tests: [{ label: "Completa las 4 tareas con semáforo", inputs: [], regex: "\\[0, 1, 2, 3\\]" }],
+    astChecks: [{ requireCalls: ["Semaphore", "gather"], message: "Usa `asyncio.Semaphore` y `gather`." }]
+  },
+
+  "ej-e18-5": {
+    id: "ej-e18-5",
+    title: "Ejercicio E18.5: Productor / Consumidor con asyncio.Queue",
+    description: "Usa <code>asyncio.Queue()</code> para enviar 3 mensajes desde un productor y leerlos en un consumidor.",
+    filename: "ejercicio_e18_5.py",
+    starterCode: `import asyncio
+`,
+    solution: `import asyncio
+
+async def main():
+    q = asyncio.Queue()
+    for x in ["A", "B", "C"]:
+        await q.put(x)
+    salida = [await q.get() for _ in range(3)]
+    print(salida)
+
+await main()`,
+    tests: [{ label: "Procesa ['A', 'B', 'C']", inputs: [], regex: "\\['A', 'B', 'C'\\]" }],
+    astChecks: [{ requireCalls: ["Queue"], message: "Usa `asyncio.Queue()`." }]
+  },
+
+  "ej-e18-6": {
+    id: "ej-e18-6",
+    title: "Ejercicio E18.6: Cancelación con asyncio.wait_for",
+    description: "Usa <code>asyncio.wait_for(..., timeout=0.05)</code> sobre una corrutina que duerme <code>0.5</code> segundos y captura <code>asyncio.TimeoutError</code>.",
+    filename: "ejercicio_e18_6.py",
+    starterCode: `import asyncio
+`,
+    solution: `import asyncio
+
+async def lenta():
+    await asyncio.sleep(0.5)
+
+async def main():
+    try:
+        await asyncio.wait_for(lenta(), timeout=0.05)
+    except asyncio.TimeoutError:
+        print("Tiempo agotado")
+
+await main()`,
+    tests: [{ label: "Captura TimeoutError con wait_for", inputs: [], regex: "Tiempo agotado" }],
+    astChecks: [{ requireCalls: ["wait_for"], message: "Usa `asyncio.wait_for()`." }, { requireTryExcept: true, message: "Captura `TimeoutError`." }]
+  },
+
+  "ej-e18-7": {
+    id: "ej-e18-7",
+    title: "Ejercicio E18.7: Encuentra el cuello de botella",
+    description: "Usa <code>cProfile</code> o <code>perf_counter</code> para comparar <code>lenta()</code> vs <code>rapida()</code> e imprimir cuál es el cuello de botella.",
+    filename: "ejercicio_e18_7.py",
+    starterCode: `import time
+def lenta(): return sum([i for i in range(10000)])
+def rapida(): return sum(range(10000))
+`,
+    solution: `import time
+def lenta(): return sum([i for i in range(10000)])
+def rapida(): return sum(range(10000))
+
+t0 = time.perf_counter(); lenta(); dt1 = time.perf_counter() - t0
+t0 = time.perf_counter(); rapida(); dt2 = time.perf_counter() - t0
+print(f"Cuello: lenta ({dt1:.6f}s vs {dt2:.6f}s)")`,
+    tests: [{ label: "Identifica cuello de botella", inputs: [], regex: "Cuello: lenta" }],
+    astChecks: [{ requireCalls: ["perf_counter"], message: "Usa `time.perf_counter()`." }]
+  },
+
+  "ej-e18-8": {
+    id: "ej-e18-8",
+    title: "Ejercicio E18.8: Optimiza al menos 3 veces más rápido",
+    description: "Optimiza la búsqueda repetida convirtiendo la lista de 5000 elementos a <code>set</code> para lograr al menos 3x de mejora en proporción.",
+    filename: "ejercicio_e18_8.py",
+    starterCode: `import timeit
+datos = list(range(5000))
+`,
+    solution: `import timeit
+datos = list(range(5000))
+conjunto = set(datos)
+t_lento = timeit.timeit("4999 in datos", globals=globals(), number=200)
+t_rapido = timeit.timeit("4999 in conjunto", globals=globals(), number=200)
+ratio = t_lento / max(t_rapido, 1e-9)
+print(f"Mejora: {ratio:.1f}x")`,
+    tests: [{ label: "Logra mejora >= 3x", inputs: [], regex: "Mejora: (?:[3-9]|\\d{2,})\\.\\dx" }],
+    astChecks: [{ requireSet: true, message: "Usa `set()` para optimizar." }]
+  }
+};
