@@ -190,3 +190,20 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   7. `m17-proyecto-minibanco-v5` *(nuevo)*: Proyecto: Mini Banco v5 (3 etapas).
   - *Efecto sobre `localStorage`:* quienes ya completaron `m17-leccion-1..3` o `ej-e17-1..8` conservan su progreso intacto al preservarse todos los IDs; los 3 capítulos nuevos (`m17-l2`, `m17-l4`, `m17-proyecto-minibanco-v5`) y los 8 ejercicios nuevos (`ej-m17-1-2`, `ej-m17-2-2`, `ej-m17-3-3`, `ej-m17-4-4`, `ej-m17-5-2`, `ej-m17-mb-1..3`) aparecen como pendientes hasta completarse. Total del libro: **273 → 281 ejercicios** y **124 → 127 capítulos**.
 - **Origen de `alicia.txt` y reemplazo por texto original en M17:** `alicia.txt` está precargado en `DEFAULT_VFS_FILES` (`js/pyodide.js:14`) y montado por `tools/validate.mjs:185`, pero falla con `FileNotFoundError` al ejecutar el código en un Python local fuera del VFS. Para garantizar portabilidad total y evitar dependencias implícitas, todos los playgrounds y el proyecto de M17 usan un texto original breve (*Crónica de la Feria del Libro de Valparaíso*) incrustado como constante en Python; `alicia.txt` se mantiene en `js/pyodide.js` solo por compatibilidad con ejercicios de M9.
+## D28. Lote 4F — Módulo 18 (Concurrencia honesta en Pyodide 0.26.4), Proyecto Final y Cierre de Fase 4 (2026-11-30)
+
+- **Matriz de ejecución real vs simulada en Pyodide 0.26.4:**
+  - *Ejecutable real (biblioteca estándar en Pyodide y CPython 3.12):* `asyncio.run`, `asyncio.gather`, `asyncio.create_task`, `asyncio.sleep(0)`, `asyncio.Semaphore`, `asyncio.Queue`, `asyncio.Lock`, `asyncio.wait_for` (`TimeoutError`), `queue.Queue`, `threading.Lock` (en hilo único) y planificadores cooperativos con generadores.
+  - *No ejecutable con paralelismo real en Pyodide 0.26.4 WASM:* `threading.Thread.start()` y `ThreadPoolExecutor` (`RuntimeError: can't start new thread` en WASM sin hilos POSIX); `multiprocessing` y `ProcessPoolExecutor` (sin `fork`/`spawn` de procesos del SO en navegador).
+  - *Estrategia pedagógica adoptada:* (a) `asyncio` se ejecuta de verdad con `asyncio.run(main())` y pasos deterministas sin tiempos de reloj en salidas evaluadas; (b) `threading`, el GIL y `multiprocessing` se demuestran en el navegador con modelos cooperativos deterministas usando la biblioteca estándar explícitamente rotulados como simulación determinista, acompañados de bloques rotulados «Ejecútalo en tu computador (CPython 3.12)» con salidas reales de referencia. Ninguna lección presenta una simulación como paralelismo real.
+- **Timeout del worker (`js/pyodide.js:6`):** `EXEC_TIMEOUT_MS = 6000` (6 s) corta cualquier bucle infinito o `sleep` prolongado reiniciando el Web Worker sin congelar la pestaña; en `tools/validate.mjs` un timeout falla la validación. Por ello ningún playground ni test usa `sleep` largos ni tiempos reales.
+- **Reestructuración en 6 lecciones v2 + resumen + Mini Banco v6:**
+  1. `m18-leccion-1` *(preservado)*: Concurrencia, paralelismo y el GIL (`m18-timeline-anim`, `m18-tool-game`).
+  2. `m18-leccion-2` *(preservado, sin `(simulado)` en `h1`)*: Hilos, condiciones de carrera y `Lock` (`m18-race-sim`).
+  3. `m18-leccion-3` *(preservado, sin `(simulado)` en `h1`)*: Pools de trabajadores y `multiprocessing` (`m18-mp-sim`).
+  4. `m18-leccion-4` *(preservado)*: Programación asíncrona I: corrutinas y bucle de eventos (`m18-async-demo`).
+  5. `m18-l5` *(nuevo)*: Programación asíncrona II: tareas, semáforos, colas y cancelación.
+  6. `m18-leccion-5` *(preservado)*: Medir rendimiento y Proyecto Final del Libro (`docs/PROYECTO_FINAL.md`).
+  7. `m18-resumen` *(preservado)*: Resumen del Módulo 18 (tabla tarea → herramienta + 8 widgets preservados).
+  8. `m18-proyecto-minibanco-v6` *(nuevo)*: Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro.
+  - *Efecto sobre `localStorage`:* todos los IDs previos (`m18-leccion-1..5`, `m18-resumen`, `ej-e18-1..8`) se preservan intactos; los 2 capítulos nuevos (`m18-l5`, `m18-proyecto-minibanco-v6`) y los 8 ejercicios nuevos (`ej-m18-*`) aparecen como pendientes. Total final del libro al cierre de Fase 4: **129 capítulos** y **289 ejercicios**.

@@ -14602,184 +14602,755 @@ print(generar_reporte_cartola("CL-01", 43800, movs))`, expectedOutput: "CARTOLA 
     ],
     astChecks: [{"requireDefs": ["generar_reporte_cartola"], "message": "Define generar_reporte_cartola."}, {"requireImports": ["textwrap", "unicodedata"], "message": "Importa textwrap y unicodedata."}, {"requireCalls": ["shorten", "normalize"], "message": "Usa textwrap.shorten y unicodedata.normalize."}, {"requireFString": true, "message": "Usa f-strings para formatear la cartola."}],
   },
+  "ej-m18-1-1": {
+    id: "ej-m18-1-1",
+    level: 1,
+    title: "Ejercicio M18.1.1 (Nivel 1): Clasificador de estrategia de concurrencia",
+    description: "Define <code>elegir_estrategia(tipo_carga, cantidad)</code> que reciba <code>tipo_carga</code> (<code>'cpu'</code> o <code>'io'</code>) y un entero <code>cantidad &gt;= 0</code>. Devuelve <code>'secuencial'</code> si <code>cantidad &lt;= 1</code>; si es <code>'cpu'</code> devuelve <code>'multiprocessing'</code>; si es <code>'io'</code> devuelve <code>'asyncio'</code> si <code>cantidad &gt;= 20</code> o <code>'threading'</code> si <code>2 &lt;= cantidad &lt; 20</code>. Para cualquier otro <code>tipo_carga</code> o <code>cantidad &lt; 0</code> lanza <code>ValueError</code>.",
+    filename: "ej_m18_1_1.py",
+    starterCode: `def elegir_estrategia(tipo_carga, cantidad):
+    # Valida entradas y devuelve 'secuencial', 'multiprocessing', 'threading' o 'asyncio'
+    pass
+`,
+    solution: `def elegir_estrategia(tipo_carga, cantidad):
+    if tipo_carga not in ("cpu", "io") or cantidad < 0:
+        raise ValueError("Parametros invalidos")
+    if cantidad <= 1:
+        return "secuencial"
+    if tipo_carga == "cpu":
+        return "multiprocessing"
+    return "asyncio" if cantidad >= 20 else "threading"
+`,
+    hints: [{"level": 1, "text": "Primero valida `tipo_carga not in ('cpu', 'io') or cantidad < 0` lanzando `ValueError`."}, {"level": 2, "text": "Si `cantidad <= 1`, devuelve `'secuencial'` sin importar el tipo de carga."}, {"level": 3, "text": "Para `'cpu'` con `cantidad >= 2` devuelve `'multiprocessing'`; para `'io'` distingue `cantidad >= 20` (`'asyncio'`) vs `< 20` (`'threading'`)."}],
+    tests: [
+      { label: "Casos típicos de cada estrategia", inputs: [], appendCode: `print(elegir_estrategia('cpu', 4), elegir_estrategia('io', 5), elegir_estrategia('io', 25))`, expectedOutput: "multiprocessing threading asyncio" },
+      { label: "Casos borde: cantidad 0, 1, frontera 20 y ValueError", inputs: [], appendCode: `print(elegir_estrategia('cpu', 0), elegir_estrategia('io', 1), elegir_estrategia('io', 20))
+try:
+    elegir_estrategia('red', 5)
+except ValueError:
+    print('VAL_ERR')`, expectedOutput: "secuencial secuencial asyncio\nVAL_ERR" },
+      { label: "Caso oculto: cantidad negativa y frontera 19", inputs: [], hidden: true, appendCode: `print(elegir_estrategia('io', 19))
+try:
+    elegir_estrategia('cpu', -1)
+except ValueError:
+    print('NEG_ERR')`, expectedOutput: "threading\nNEG_ERR" },
+    ],
+    astChecks: [{"requireDefs": ["elegir_estrategia"], "message": "Define elegir_estrategia(tipo_carga, cantidad)."}, {"requireRaise": true, "message": "Lanza ValueError para entradas inválidas."}, {"requireIf": true, "message": "Usa condicionales para elegir la estrategia."}],
+  },
+  "ej-m18-1-2": {
+    id: "ej-m18-1-2",
+    level: 2,
+    title: "Ejercicio M18.1.2 (Nivel 2): Simulación determinista del GIL vs multiproceso",
+    description: "Define <code>comparar_gil_vs_procesos(cargas, nucleos)</code> que reciba una lista de enteros positivos <code>cargas</code> (unidades de CPU por tarea) y un entero <code>nucleos &gt;= 1</code>. Devuelve una tupla <code>(turnos_gil, turnos_paralelo)</code> donde <code>turnos_gil</code> es la suma total de <code>cargas</code> (serializado por el GIL) y <code>turnos_paralelo</code> es el máximo de cargas asignadas greedy (ordenando de mayor a menor y asignando siempre al núcleo menos cargado). Si <code>cargas</code> está vacía devuelve <code>(0, 0)</code>; si <code>nucleos &lt; 1</code> lanza <code>ValueError</code>.",
+    filename: "ej_m18_1_2.py",
+    starterCode: `def comparar_gil_vs_procesos(cargas, nucleos):
+    # Calcula (turnos_gil, turnos_paralelo) de forma determinista
+    pass
+`,
+    solution: `def comparar_gil_vs_procesos(cargas, nucleos):
+    if nucleos < 1:
+        raise ValueError("nucleos debe ser >= 1")
+    if not cargas:
+        return (0, 0)
+    turnos_gil = sum(cargas)
+    cubetas = [0] * nucleos
+    for c in sorted(cargas, reverse=True):
+        idx = cubetas.index(min(cubetas))
+        cubetas[idx] += c
+    return (turnos_gil, max(cubetas))
+`,
+    hints: [{"level": 1, "text": "Valida `if nucleos < 1: raise ValueError(...)` y `if not cargas: return (0, 0)`."}, {"level": 2, "text": "Inicializa `cubetas = [0] * nucleos` y recorre `sorted(cargas, reverse=True)`."}, {"level": 3, "text": "En cada iteración suma `c` al índice del mínimo de `cubetas` y devuelve `(sum(cargas), max(cubetas))`."}],
+    tests: [
+      { label: "Caso típico: 4 cargas en 2 núcleos", inputs: [], appendCode: `print(comparar_gil_vs_procesos([40, 40, 20, 20], 2))`, expectedOutput: "(120, 60)" },
+      { label: "Casos borde: vacío, 1 núcleo y nucleos=0", inputs: [], appendCode: `print(comparar_gil_vs_procesos([], 4))
+print(comparar_gil_vs_procesos([10, 20], 1))
+try:
+    comparar_gil_vs_procesos([10], 0)
+except ValueError:
+    print('VAL_ERR')`, expectedOutput: "(0, 0)\n(30, 30)\nVAL_ERR" },
+      { label: "Caso oculto: más núcleos que tareas", inputs: [], hidden: true, appendCode: `print(comparar_gil_vs_procesos([15, 50, 10], 8))`, expectedOutput: "(75, 50)" },
+    ],
+    astChecks: [{"requireDefs": ["comparar_gil_vs_procesos"], "message": "Define comparar_gil_vs_procesos."}, {"requireLoops": ["for"], "message": "Usa un bucle for para repartir las cargas."}, {"requireRaise": true, "message": "Lanza ValueError si nucleos < 1."}],
+  },
   "ej-e18-1": {
     id: "ej-e18-1",
-    title: "Ejercicio E18.1: Condición de carrera (análisis)",
-    description: "Explica en un diccionario por qué falla un contador compartido sin <code>Lock</code>: <code>{'problema': 'condicion de carrera', 'solucion': 'Lock'}</code>.",
-    filename: "ejercicio_e18_1.py",
-    starterCode: `analisis = {"problema": "", "solucion": ""}
-print(analisis)
-`,
-    solution: `analisis = {"problema": "condicion de carrera", "solucion": "Lock"}
-print(analisis)`,
-    tests: [{ label: "Identifica condición de carrera y Lock", inputs: [], regex: "(?=[\\s\\S]*carrera)(?=[\\s\\S]*Lock)" }],
-    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
-  },
+    level: 1,
+    title: "Ejercicio E18.1 (Nivel 1): Proteger cuenta compartida con threading.Lock",
+    description: "Define <code>CuentaProtegida(saldo_inicial=0)</code> usando un <code>threading.Lock()</code> interno. Debe ofrecer <code>depositar(monto)</code> (lanza <code>ValueError</code> si <code>monto &lt;= 0</code>), <code>retirar(monto)</code> (lanza <code>ValueError</code> si <code>monto &lt;= 0</code> o si excede el saldo) y <code>saldo()</code>, ejecutando cada lectura/actualización dentro de <code>with self._lock:</code>.",
+    filename: "ej_e18_1.py",
+    starterCode: `import threading
 
+
+class CuentaProtegida:
+    def __init__(self, saldo_inicial=0):
+        # Inicializa saldo y threading.Lock()
+        pass
+
+    def depositar(self, monto):
+        pass
+
+    def retirar(self, monto):
+        pass
+
+    def saldo(self):
+        pass
+`,
+    solution: `import threading
+
+
+class CuentaProtegida:
+    def __init__(self, saldo_inicial=0):
+        if saldo_inicial < 0:
+            raise ValueError("Saldo inicial invalido")
+        self._saldo = saldo_inicial
+        self._lock = threading.Lock()
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto debe ser positivo")
+        with self._lock:
+            self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto debe ser positivo")
+        with self._lock:
+            if monto > self._saldo:
+                raise ValueError("Saldo insuficiente")
+            self._saldo -= monto
+
+    def saldo(self):
+        with self._lock:
+            return self._saldo
+`,
+    hints: [{"level": 1, "text": "Crea `self._lock = threading.Lock()` en `__init__` y valida `saldo_inicial < 0`."}, {"level": 2, "text": "Usa `with self._lock:` en `depositar`, `retirar` y `saldo` para garantizar exclusión mutua."}, {"level": 3, "text": "En `retirar`, verifica `monto > self._saldo` dentro del `with self._lock:` antes de descontar."}],
+    tests: [
+      { label: "Caso típico: depósitos y retiros protegidos", inputs: [], appendCode: `c = CuentaProtegida(1000)
+c.depositar(500)
+c.retirar(300)
+print(c.saldo())`, expectedOutput: "1200" },
+      { label: "Casos borde: sobregiro y monto <= 0 lanzan ValueError", inputs: [], appendCode: `c = CuentaProtegida(100)
+errs = []
+for fn in (lambda: c.retirar(200), lambda: c.depositar(0), lambda: c.retirar(-5)):
+    try:
+        fn()
+    except ValueError:
+        errs.append('V')
+print(errs, c.saldo())`, expectedOutput: "['V', 'V', 'V'] 100" },
+      { label: "Caso oculto: saldo inicial negativo y retiro exacto a 0", inputs: [], hidden: true, appendCode: `try:
+    CuentaProtegida(-1)
+except ValueError:
+    print('NEG_OK')
+c = CuentaProtegida(50)
+c.retirar(50)
+print(c.saldo())`, expectedOutput: "NEG_OK\n0" },
+    ],
+    astChecks: [{"requireClasses": ["CuentaProtegida"], "message": "Define la clase CuentaProtegida."}, {"requireImports": ["threading"], "message": "Importa threading."}, {"requireCalls": ["Lock"], "message": "Crea un threading.Lock()."}, {"requireWith": true, "message": "Usa with self._lock: para proteger la sección crítica."}, {"requireRaise": true, "message": "Lanza ValueError ante montos inválidos o sobregiros."}],
+  },
+  "ej-m18-2-2": {
+    id: "ej-m18-2-2",
+    level: 2,
+    title: "Ejercicio M18.2.2 (Nivel 2): Cola de atención de caja con queue.Queue y Lock",
+    description: "Define <code>procesar_cola_caja(pedidos)</code> usando <code>queue.Queue()</code> y <code>threading.Lock()</code>: inserta cada tupla <code>(cliente, monto)</code> con <code>put()</code>, luego extrae en orden FIFO con <code>get()</code> + <code>task_done()</code> acumulando el total por cliente en un diccionario dentro de <code>with lock:</code> (ignorando montos <code>&lt;= 0</code>) y devuelve el diccionario.",
+    filename: "ej_m18_2_2.py",
+    starterCode: `import queue
+import threading
+
+
+def procesar_cola_caja(pedidos):
+    # Encola en queue.Queue, procesa en FIFO y acumula protegido con threading.Lock
+    pass
+`,
+    solution: `import queue
+import threading
+
+
+def procesar_cola_caja(pedidos):
+    cola = queue.Queue()
+    candado = threading.Lock()
+    totales = {}
+    for item in pedidos:
+        cola.put(item)
+    while not cola.empty():
+        cliente, monto = cola.get()
+        if monto > 0:
+            with candado:
+                totales[cliente] = totales.get(cliente, 0) + monto
+        cola.task_done()
+    return totales
+`,
+    hints: [{"level": 1, "text": "Crea `cola = queue.Queue()` y `candado = threading.Lock()`."}, {"level": 2, "text": "Encola cada tupla con `cola.put(item)` y luego procesa con `while not cola.empty():`."}, {"level": 3, "text": "Llama `cola.task_done()` por cada elemento extraído y acumula dentro de `with candado:`."}],
+    tests: [
+      { label: "Caso típico: varios clientes con múltiples compras", inputs: [], appendCode: `print(procesar_cola_caja([('Ana', 1000), ('Luis', 500), ('Ana', 250)]))`, expectedOutput: "{'Ana': 1250, 'Luis': 500}" },
+      { label: "Caso borde: lista vacía y montos <= 0 ignorados", inputs: [], appendCode: `print(procesar_cola_caja([]))
+print(procesar_cola_caja([('Ana', 0), ('Luis', -10), ('Ana', 300)]))`, expectedOutput: "{}\n{'Ana': 300}" },
+      { label: "Caso oculto: solo montos inválidos", inputs: [], hidden: true, appendCode: `print(procesar_cola_caja([('X', 0), ('Y', -5)]))`, expectedOutput: "{}" },
+    ],
+    astChecks: [{"requireDefs": ["procesar_cola_caja"], "message": "Define procesar_cola_caja(pedidos)."}, {"requireImports": ["queue", "threading"], "message": "Importa queue y threading."}, {"requireCalls": ["Queue", "Lock", "put", "get", "task_done"], "message": "Usa Queue, Lock, put, get y task_done."}, {"requireWith": true, "message": "Usa with candado: para actualizar totales."}],
+  },
   "ej-e18-2": {
     id: "ej-e18-2",
-    title: "Ejercicio E18.2: Procesos para CPU-bound",
-    description: "Completa <code>decision</code> con la cantidad óptima de procesos (<code>4</code> para una CPU de 4 núcleos) y la razón <code>'CPU-bound'</code>.",
-    filename: "ejercicio_e18_2.py",
-    starterCode: `decision = {"procesos": 0, "tipo": ""}
-print(decision)
+    level: 1,
+    title: "Ejercicio E18.2 (Nivel 1): Particionador de lotes CPU-bound",
+    description: "Define <code>repartir_lotes(datos, trabajadores)</code> que divida la lista <code>datos</code> en lotes contiguos equilibrados (máximo <code>trabajadores</code> lotes no vacíos, de tamaño <code>ceil(len(datos) / trabajadores)</code>). Si <code>datos</code> está vacía devuelve <code>[]</code>; si <code>trabajadores &lt; 1</code> lanza <code>ValueError</code>.",
+    filename: "ej_e18_2.py",
+    starterCode: `def repartir_lotes(datos, trabajadores):
+    # Divide datos en lotes contiguos para repartir en un pool de procesos
+    pass
 `,
-    solution: `decision = {"procesos": 4, "tipo": "CPU-bound"}
-print(decision)`,
-    tests: [{ label: "Elige 4 procesos para CPU-bound", inputs: [], regex: "(?=[\\s\\S]*4)(?=[\\s\\S]*CPU-bound)" }],
-    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+    solution: `def repartir_lotes(datos, trabajadores):
+    if trabajadores < 1:
+        raise ValueError("trabajadores debe ser >= 1")
+    if not datos:
+        return []
+    tam = (len(datos) + trabajadores - 1) // trabajadores
+    return [datos[i:i + tam] for i in range(0, len(datos), tam)]
+`,
+    hints: [{"level": 1, "text": "Valida `trabajadores < 1` lanzando `ValueError` y devuelve `[]` si `datos` está vacía."}, {"level": 2, "text": "Calcula el tamaño de lote techo con `(len(datos) + trabajadores - 1) // trabajadores`."}, {"level": 3, "text": "Usa rebanado `[datos[i:i + tam] for i in range(0, len(datos), tam)]`."}],
+    tests: [
+      { label: "Caso típico: 10 elementos en 3 trabajadores", inputs: [], appendCode: `print(repartir_lotes(list(range(1, 11)), 3))`, expectedOutput: "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10]]" },
+      { label: "Casos borde: lista vacía, más trabajadores que datos y trabajadores=0", inputs: [], appendCode: `print(repartir_lotes([], 4))
+print(repartir_lotes([7, 8], 5))
+try:
+    repartir_lotes([1], 0)
+except ValueError:
+    print('VAL_ERR')`, expectedOutput: "[]\n[[7], [8]]\nVAL_ERR" },
+      { label: "Caso oculto: división exacta en 2 lotes", inputs: [], hidden: true, appendCode: `print(repartir_lotes([10, 20, 30, 40], 2))`, expectedOutput: "[[10, 20], [30, 40]]" },
+    ],
+    astChecks: [{"requireDefs": ["repartir_lotes"], "message": "Define repartir_lotes(datos, trabajadores)."}, {"requireSlices": true, "message": "Usa rebanado de listas para crear los lotes."}, {"requireRaise": true, "message": "Lanza ValueError si trabajadores < 1."}],
   },
+  "ej-m18-3-2": {
+    id: "ej-m18-3-2",
+    level: 2,
+    title: "Ejercicio M18.3.2 (Nivel 2): Verificador de serialización pickle para pools",
+    description: "Define <code>es_serializable(objeto)</code> usando <code>pickle.dumps(objeto)</code> que devuelva <code>True</code> si el objeto puede enviarse a un proceso trabajador de <code>multiprocessing</code> y <code>False</code> si lanza cualquier excepción al serializarse.",
+    filename: "ej_m18_3_2.py",
+    starterCode: `import pickle
 
+
+def es_serializable(objeto):
+    # Intenta pickle.dumps(objeto) y devuelve True/False
+    pass
+`,
+    solution: `import pickle
+
+
+def es_serializable(objeto):
+    try:
+        pickle.dumps(objeto)
+        return True
+    except Exception:
+        return False
+`,
+    hints: [{"level": 1, "text": "Envuelve `pickle.dumps(objeto)` dentro de un bloque `try ... except Exception:`."}, {"level": 2, "text": "Si `pickle.dumps` termina sin error, retorna `True`."}, {"level": 3, "text": "Si falla (como ocurre con una `lambda` o función local), retorna `False`."}],
+    tests: [
+      { label: "Caso típico: función top-level y datos vs lambda", inputs: [], appendCode: `print(es_serializable([1, {'a': 2}]), es_serializable(es_serializable), es_serializable(lambda x: x + 1))`, expectedOutput: "True True False" },
+      { label: "Caso borde: None y función anidada local", inputs: [], appendCode: `def externa():
+    def interna(): return 1
+    return interna
+print(es_serializable(None), es_serializable(externa()))`, expectedOutput: "True False" },
+      { label: "Caso oculto: tupla con enteros y texto Unicode", inputs: [], hidden: true, appendCode: `print(es_serializable(('Valparaíso', 2026, True)))`, expectedOutput: "True" },
+    ],
+    astChecks: [{"requireDefs": ["es_serializable"], "message": "Define es_serializable(objeto)."}, {"requireImports": ["pickle"], "message": "Importa pickle."}, {"requireCalls": ["dumps"], "message": "Usa pickle.dumps."}, {"requireTryExcept": true, "message": "Captura errores de serialización con try/except."}],
+  },
   "ej-e18-3": {
     id: "ej-e18-3",
-    title: "Ejercicio E18.3: Descargas simultáneas con asyncio.gather",
-    description: "Crea 3 corrutinas con <code>asyncio.sleep(0.1)</code>, <code>0.15</code> y <code>0.08</code> ejecutadas con <code>await asyncio.gather(...)</code> y comprueba que el total sea menor que la suma.",
-    filename: "ejercicio_e18_3.py",
-    starterCode: `import asyncio, time
+    level: 1,
+    title: "Ejercicio E18.3 (Nivel 1): Consultas simultáneas a sucursales con asyncio.gather",
+    description: "Define la corrutina <code>consultar_sucursales(sucursales)</code> usando <code>asyncio.gather</code> (y una corrutina auxiliar que haga <code>await asyncio.sleep(0)</code>, sin usar <code>time.sleep</code>) para devolver la lista <code>[f'OK:{nombre}' for nombre in sucursales]</code> preservando el orden original. Si la lista está vacía devuelve <code>[]</code>.",
+    filename: "ej_e18_3.py",
+    starterCode: `import asyncio
 
-async def descargar(seg):
-    await asyncio.sleep(seg)
-    return seg
 
-async def main():
-    t0 = time.perf_counter()
-    # Ejecuta las 3 con await asyncio.gather(...)
+async def consultar_sucursales(sucursales):
+    # Usa asyncio.gather y await asyncio.sleep(0) sin time.sleep
     pass
-
-await main()
 `,
-    solution: `import asyncio, time
+    solution: `import asyncio
 
-async def descargar(seg):
-    await asyncio.sleep(seg)
-    return seg
 
-async def main():
-    t0 = time.perf_counter()
-    res = await asyncio.gather(descargar(0.1), descargar(0.15), descargar(0.08))
-    dt = time.perf_counter() - t0
-    print(f"OK total={dt:.2f}s items={len(res)}")
+async def _consultar_una(nombre):
+    await asyncio.sleep(0)
+    return f"OK:{nombre}"
 
-await main()`,
-    tests: [{ label: "Ejecuta gather concurrentemente", inputs: [], regex: "OK total=0\\.[12]\\d?s items=3" }],
-    astChecks: [{ requireImports: ["asyncio"], message: "Importa `asyncio`." }, { requireCalls: ["gather"], message: "Usa `asyncio.gather()`." }]
+
+async def consultar_sucursales(sucursales):
+    if not sucursales:
+        return []
+    return list(await asyncio.gather(*(_consultar_una(s) for s in sucursales)))
+`,
+    hints: [{"level": 1, "text": "Define una corrutina auxiliar `async def _consultar_una(nombre):` que ejecute `await asyncio.sleep(0)` y retorne `f'OK:{nombre}'`."}, {"level": 2, "text": "Usa `await asyncio.gather(*(_consultar_una(s) for s in sucursales))` para lanzarlas concurrentemente."}, {"level": 3, "text": "No importes ni llames `time.sleep`."}],
+    tests: [
+      { label: "Caso típico: 3 sucursales en orden preservado", inputs: [], appendCode: `import asyncio
+print(asyncio.run(consultar_sucursales(['Valparaiso', 'Lima', 'Bogota'])))`, expectedOutput: "['OK:Valparaiso', 'OK:Lima', 'OK:Bogota']" },
+      { label: "Caso borde: lista vacía y 1 sola sucursal", inputs: [], appendCode: `import asyncio
+print(asyncio.run(consultar_sucursales([])))
+print(asyncio.run(consultar_sucursales(['Quito'])))`, expectedOutput: "[]\n['OK:Quito']" },
+      { label: "Caso oculto: 5 sucursales", inputs: [], hidden: true, appendCode: `import asyncio
+print(len(asyncio.run(consultar_sucursales(['A','B','C','D','E']))))`, expectedOutput: "5" },
+    ],
+    astChecks: [{"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"forbidImports": ["time"], "message": "No uses time.sleep en código asíncrono."}, {"requireCalls": ["gather", "sleep"], "message": "Usa asyncio.gather y asyncio.sleep."}],
   },
+  "ej-m18-4-2": {
+    id: "ej-m18-4-2",
+    level: 2,
+    title: "Ejercicio M18.4.2 (Nivel 2): Verificador de intercalado cooperativo",
+    description: "Define la función síncrona <code>traza_cooperativa(nombres)</code> que ejecute internamente <code>asyncio.run(...)</code> con <code>asyncio.gather</code> sobre corrutinas que registren <code>f'ini:{n}'</code>, cedan el turno con <code>await asyncio.sleep(0)</code> y luego registren <code>f'fin:{n}'</code>. Devuelve la lista de eventos en orden de ejecución.",
+    filename: "ej_m18_4_2.py",
+    starterCode: `import asyncio
 
+
+def traza_cooperativa(nombres):
+    # Ejecuta asyncio.run() + asyncio.gather() y devuelve la traza ['ini:...', ..., 'fin:...']
+    pass
+`,
+    solution: `import asyncio
+
+
+def traza_cooperativa(nombres):
+    traza = []
+
+    async def _tarea(nombre):
+        traza.append(f"ini:{nombre}")
+        await asyncio.sleep(0)
+        traza.append(f"fin:{nombre}")
+
+    async def _main():
+        await asyncio.gather(*(_tarea(n) for n in nombres))
+
+    asyncio.run(_main())
+    return traza
+`,
+    hints: [{"level": 1, "text": "Crea `traza = []` y define dentro una corrutina `_tarea(nombre)` que haga `append('ini:...')`, `await asyncio.sleep(0)` y `append('fin:...')`."}, {"level": 2, "text": "Lanza todas las tareas con `await asyncio.gather(*(_tarea(n) for n in nombres))` dentro de `_main()`."}, {"level": 3, "text": "Ejecuta `asyncio.run(_main())` y devuelve `traza`."}],
+    tests: [
+      { label: "Caso típico: todos inician antes de que cualquiera termine", inputs: [], appendCode: `print(traza_cooperativa(['A', 'B', 'C']))`, expectedOutput: "['ini:A', 'ini:B', 'ini:C', 'fin:A', 'fin:B', 'fin:C']" },
+      { label: "Caso borde: lista vacía y un solo elemento", inputs: [], appendCode: `print(traza_cooperativa([]))
+print(traza_cooperativa(['X']))`, expectedOutput: "[]\n['ini:X', 'fin:X']" },
+      { label: "Caso oculto: 2 tareas intercaladas", inputs: [], hidden: true, appendCode: `print(traza_cooperativa(['CL', 'PE']))`, expectedOutput: "['ini:CL', 'ini:PE', 'fin:CL', 'fin:PE']" },
+    ],
+    astChecks: [{"requireDefs": ["traza_cooperativa"], "message": "Define traza_cooperativa(nombres)."}, {"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"forbidImports": ["time"], "message": "Usa asyncio.sleep(0), nunca time.sleep."}, {"requireCalls": ["run", "gather", "sleep"], "message": "Usa asyncio.run, asyncio.gather y asyncio.sleep."}],
+  },
   "ej-e18-4": {
     id: "ej-e18-4",
-    title: "Ejercicio E18.4: Límite de concurrencia con Semaphore",
-    description: "Usa <code>asyncio.Semaphore(2)</code> para limitar 4 tareas concurrentes.",
-    filename: "ejercicio_e18_4.py",
+    level: 2,
+    title: "Ejercicio E18.4 (Nivel 2): Límite de concurrencia con asyncio.Semaphore",
+    description: "Define la corrutina <code>descargar_con_limite(items, limite)</code> usando <code>asyncio.Semaphore(limite)</code> y <code>asyncio.gather</code>. Debe validar <code>limite &gt;= 1</code> (si no, lanza <code>ValueError</code>), procesar cada ítem dentro de <code>async with sem:</code> haciendo <code>await asyncio.sleep(0)</code> y devolver <code>(resultados, pico_maximo)</code> donde <code>resultados</code> es <code>[f'descargado:{x}' for x in items]</code> y <code>pico_maximo &lt;= limite</code>.",
+    filename: "ej_e18_4.py",
     starterCode: `import asyncio
 
-async def trabajador(sem, i):
-    # Usa async with sem:
-    pass
 
-async def main():
-    sem = asyncio.Semaphore(2)
-    # Ejecuta 4 trabajadores con asyncio.gather
+async def descargar_con_limite(items, limite):
+    # Usa asyncio.Semaphore(limite) y devuelve (resultados, pico_maximo)
     pass
-
-await main()
 `,
     solution: `import asyncio
 
-async def trabajador(sem, i):
-    async with sem:
-        await asyncio.sleep(0.02)
-        return i
 
-async def main():
-    sem = asyncio.Semaphore(2)
-    res = await asyncio.gather(*(trabajador(sem, i) for i in range(4)))
-    print(res)
+async def descargar_con_limite(items, limite):
+    if limite < 1:
+        raise ValueError("limite debe ser >= 1")
+    if not items:
+        return ([], 0)
+    sem = asyncio.Semaphore(limite)
+    activas = 0
+    pico = 0
 
-await main()`,
-    tests: [{ label: "Completa las 4 tareas con semáforo", inputs: [], regex: "\\[0, 1, 2, 3\\]" }],
-    astChecks: [{ requireCalls: ["Semaphore", "gather"], message: "Usa `asyncio.Semaphore` y `gather`." }]
+    async def _bajar(item):
+        nonlocal activas, pico
+        async with sem:
+            activas += 1
+            if activas > pico:
+                pico = activas
+            await asyncio.sleep(0)
+            activas -= 1
+        return f"descargado:{item}"
+
+    resultados = list(await asyncio.gather(*(_bajar(x) for x in items)))
+    return (resultados, pico)
+`,
+    hints: [{"level": 1, "text": "Valida `if limite < 1: raise ValueError(...)` y `if not items: return ([], 0)`."}, {"level": 2, "text": "Usa `nonlocal activas, pico` dentro de `_bajar(item)` y actualiza `activas` dentro de `async with sem:` antes y después de `await asyncio.sleep(0)`."}, {"level": 3, "text": "Devuelve `(resultados, pico)` tras `await asyncio.gather(...)`."}],
+    tests: [
+      { label: "Caso típico: 5 ítems con límite 2", inputs: [], appendCode: `import asyncio
+res, pico = asyncio.run(descargar_con_limite(['a','b','c','d','e'], 2))
+print(res, pico)`, expectedOutput: "['descargado:a', 'descargado:b', 'descargado:c', 'descargado:d', 'descargado:e'] 2" },
+      { label: "Casos borde: lista vacía y limite=0", inputs: [], appendCode: `import asyncio
+print(asyncio.run(descargar_con_limite([], 3)))
+try:
+    asyncio.run(descargar_con_limite(['x'], 0))
+except ValueError:
+    print('VAL_ERR')`, expectedOutput: "([], 0)\nVAL_ERR" },
+      { label: "Caso oculto: límite mayor que cantidad de ítems", inputs: [], hidden: true, appendCode: `import asyncio
+res, pico = asyncio.run(descargar_con_limite([1, 2], 5))
+print(len(res), pico)`, expectedOutput: "2 2" },
+    ],
+    astChecks: [{"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"requireCalls": ["Semaphore", "gather", "sleep"], "message": "Usa Semaphore, gather y sleep."}, {"requireRaise": true, "message": "Lanza ValueError si limite < 1."}],
   },
-
   "ej-e18-5": {
     id: "ej-e18-5",
-    title: "Ejercicio E18.5: Productor / Consumidor con asyncio.Queue",
-    description: "Usa <code>asyncio.Queue()</code> para enviar 3 mensajes desde un productor y leerlos en un consumidor.",
-    filename: "ejercicio_e18_5.py",
+    level: 2,
+    title: "Ejercicio E18.5 (Nivel 2): Productor y consumidor con asyncio.Queue",
+    description: "Define la corrutina <code>procesar_cola_async(tareas)</code> usando <code>asyncio.Queue()</code>: un productor inserta cada tarea con <code>await cola.put(t)</code> y luego envía el centinela <code>None</code>; un consumidor lee con <code>await cola.get()</code>, transforma cada texto a <code>t.upper()</code> tras <code>await asyncio.sleep(0)</code>, llama <code>cola.task_done()</code> y se detiene al recibir <code>None</code>. Devuelve la lista de resultados.",
+    filename: "ej_e18_5.py",
     starterCode: `import asyncio
+
+
+async def procesar_cola_async(tareas):
+    # Implementa productor y consumidor con asyncio.Queue y centinela None
+    pass
 `,
     solution: `import asyncio
 
-async def main():
-    q = asyncio.Queue()
-    for x in ["A", "B", "C"]:
-        await q.put(x)
-    salida = [await q.get() for _ in range(3)]
-    print(salida)
 
-await main()`,
-    tests: [{ label: "Procesa ['A', 'B', 'C']", inputs: [], regex: "\\['A', 'B', 'C'\\]" }],
-    astChecks: [{ requireCalls: ["Queue"], message: "Usa `asyncio.Queue()`." }]
+async def procesar_cola_async(tareas):
+    cola = asyncio.Queue()
+    salida = []
+
+    async def productor():
+        for t in tareas:
+            await cola.put(t)
+        await cola.put(None)
+
+    async def consumidor():
+        while True:
+            item = await cola.get()
+            if item is None:
+                cola.task_done()
+                break
+            await asyncio.sleep(0)
+            salida.append(item.upper())
+            cola.task_done()
+
+    await asyncio.gather(productor(), consumidor())
+    return salida
+`,
+    hints: [{"level": 1, "text": "Crea `cola = asyncio.Queue()` y dos corrutinas internas `productor()` y `consumidor()`."}, {"level": 2, "text": "El productor inserta todos los elementos y al final hace `await cola.put(None)`."}, {"level": 3, "text": "El consumidor hace `break` cuando `item is None` (llamando antes a `cola.task_done()`)."}],
+    tests: [
+      { label: "Caso típico: 3 tareas en orden FIFO", inputs: [], appendCode: `import asyncio
+print(asyncio.run(procesar_cola_async(['boleta', 'pago', 'cierre'])))`, expectedOutput: "['BOLETA', 'PAGO', 'CIERRE']" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `import asyncio
+print(asyncio.run(procesar_cola_async([])))`, expectedOutput: "[]" },
+      { label: "Caso oculto: tildes en español", inputs: [], hidden: true, appendCode: `import asyncio
+print(asyncio.run(procesar_cola_async(['depósito', 'ñuñoa'])))`, expectedOutput: "['DEPÓSITO', 'ÑUÑOA']" },
+    ],
+    astChecks: [{"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"requireCalls": ["Queue", "put", "get", "task_done", "gather"], "message": "Usa asyncio.Queue con put, get, task_done y gather."}],
   },
-
   "ej-e18-6": {
     id: "ej-e18-6",
-    title: "Ejercicio E18.6: Cancelación con asyncio.wait_for",
-    description: "Usa <code>asyncio.wait_for(..., timeout=0.05)</code> sobre una corrutina que duerme <code>0.5</code> segundos y captura <code>asyncio.TimeoutError</code>.",
-    filename: "ejercicio_e18_6.py",
+    level: 3,
+    title: "Ejercicio E18.6 (Nivel 3): Control de tiempo de espera con asyncio.wait_for",
+    description: "Define la corrutina <code>ejecutar_con_timeout(coro, limite_seg, respaldo='TIMEOUT')</code> usando <code>asyncio.wait_for(coro, timeout=limite_seg)</code>: si la corrutina termina a tiempo devuelve su resultado; si lanza <code>TimeoutError</code> devuelve <code>respaldo</code> sin propagar la excepción.",
+    filename: "ej_e18_6.py",
     starterCode: `import asyncio
+
+
+async def ejecutar_con_timeout(coro, limite_seg, respaldo="TIMEOUT"):
+    # Usa asyncio.wait_for y captura TimeoutError devolviendo respaldo
+    pass
 `,
     solution: `import asyncio
 
-async def lenta():
-    await asyncio.sleep(0.5)
 
-async def main():
+async def ejecutar_con_timeout(coro, limite_seg, respaldo="TIMEOUT"):
     try:
-        await asyncio.wait_for(lenta(), timeout=0.05)
-    except asyncio.TimeoutError:
-        print("Tiempo agotado")
-
-await main()`,
-    tests: [{ label: "Captura TimeoutError con wait_for", inputs: [], regex: "Tiempo agotado" }],
-    astChecks: [{ requireCalls: ["wait_for"], message: "Usa `asyncio.wait_for()`." }, { requireTryExcept: true, message: "Captura `TimeoutError`." }]
+        return await asyncio.wait_for(coro, timeout=limite_seg)
+    except TimeoutError:
+        return respaldo
+`,
+    hints: [{"level": 1, "text": "Envuelve `return await asyncio.wait_for(coro, timeout=limite_seg)` en un bloque `try`."}, {"level": 2, "text": "Captura `except TimeoutError:` y devuelve `respaldo`."}, {"level": 3, "text": "En Python 3.12, `TimeoutError` captura directamente los timeouts de `asyncio.wait_for`."}],
+    tests: [
+      { label: "Caso típico: corrutina rápida pasa y lenta devuelve respaldo", inputs: [], appendCode: `import asyncio
+async def rapida():
+    await asyncio.sleep(0)
+    return 'OK'
+async def lenta():
+    await asyncio.sleep(5)
+    return 'TARDE'
+async def main():
+    print(await ejecutar_con_timeout(rapida(), 1.0))
+    print(await ejecutar_con_timeout(lenta(), 0.01, 'CAIDO'))
+asyncio.run(main())`, expectedOutput: "OK\nCAIDO" },
+      { label: "Caso borde: respaldo por defecto", inputs: [], appendCode: `import asyncio
+async def lenta():
+    await asyncio.sleep(5)
+print(asyncio.run(ejecutar_con_timeout(lenta(), 0.01)))`, expectedOutput: "TIMEOUT" },
+      { label: "Caso oculto: corrutina rápida que devuelve None", inputs: [], hidden: true, appendCode: `import asyncio
+async def nada():
+    await asyncio.sleep(0)
+    return None
+print(asyncio.run(ejecutar_con_timeout(nada(), 1.0, 'ERR')))`, expectedOutput: "None" },
+    ],
+    astChecks: [{"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"requireCalls": ["wait_for"], "message": "Usa asyncio.wait_for."}, {"requireTryExcept": true, "message": "Captura TimeoutError con try/except."}, {"requireExceptTypes": ["TimeoutError"], "message": "Captura explícitamente TimeoutError."}],
   },
-
   "ej-e18-7": {
     id: "ej-e18-7",
-    title: "Ejercicio E18.7: Encuentra el cuello de botella",
-    description: "Usa <code>cProfile</code> o <code>perf_counter</code> para comparar <code>lenta()</code> vs <code>rapida()</code> e imprimir cuál es el cuello de botella.",
-    filename: "ejercicio_e18_7.py",
-    starterCode: `import time
-def lenta(): return sum([i for i in range(10000)])
-def rapida(): return sum(range(10000))
+    level: 2,
+    title: "Ejercicio E18.7 (Nivel 2): Detectar el cuello de botella en un reporte de perfilado",
+    description: "Define <code>detectar_cuello_botella(perfiles)</code> que reciba una lista de tuplas <code>(nombre_funcion, llamadas, costo_total)</code> y devuelva un diccionario con <code>'funcion'</code> (la de mayor <code>costo_total</code>, desempatando alfabéticamente), <code>'porcentaje'</code> (porcentaje del costo total del sistema redondeado a 1 decimal) y <code>'costo_unitario'</code> (<code>costo_total / llamadas</code> redondeado a 2 decimales, `0.0` si `llamadas == 0`). Si <code>perfiles</code> está vacía o el costo total global es 0 devuelve <code>None</code>.",
+    filename: "ej_e18_7.py",
+    starterCode: `def detectar_cuello_botella(perfiles):
+    # Encuentra la funcion con mayor costo_total y calcula porcentaje y costo unitario
+    pass
 `,
-    solution: `import time
-def lenta(): return sum([i for i in range(10000)])
-def rapida(): return sum(range(10000))
-
-t0 = time.perf_counter(); lenta(); dt1 = time.perf_counter() - t0
-t0 = time.perf_counter(); rapida(); dt2 = time.perf_counter() - t0
-print(f"Cuello: lenta ({dt1:.6f}s vs {dt2:.6f}s)")`,
-    tests: [{ label: "Identifica cuello de botella", inputs: [], regex: "Cuello: lenta" }],
-    astChecks: [{ requireCalls: ["perf_counter"], message: "Usa `time.perf_counter()`." }]
+    solution: `def detectar_cuello_botella(perfiles):
+    if not perfiles:
+        return None
+    total_global = sum(costo for _, _, costo in perfiles)
+    if total_global <= 0:
+        return None
+    nombre, llamadas, costo = min(perfiles, key=lambda item: (-item[2], item[0]))
+    porcentaje = round((costo / total_global) * 100, 1)
+    unitario = round(costo / llamadas, 2) if llamadas > 0 else 0.0
+    return {"funcion": nombre, "porcentaje": porcentaje, "costo_unitario": unitario}
+`,
+    hints: [{"level": 1, "text": "Suma primero `total_global = sum(costo for _, _, costo in perfiles)` y devuelve `None` si es `<= 0`."}, {"level": 2, "text": "Selecciona el mayor costo desempatando alfabéticamente con `min(perfiles, key=lambda item: (-item[2], item[0]))`."}, {"level": 3, "text": "Protege `costo / llamadas` cuando `llamadas == 0`."}],
+    tests: [
+      { label: "Caso típico: función dominante al 80 %", inputs: [], appendCode: `print(detectar_cuello_botella([('leer', 10, 150), ('buscar', 400, 800), ('formatear', 10, 50)]))`, expectedOutput: "{'funcion': 'buscar', 'porcentaje': 80.0, 'costo_unitario': 2.0}" },
+      { label: "Casos borde: lista vacía, costos 0 y llamadas=0", inputs: [], appendCode: `print(detectar_cuello_botella([]))
+print(detectar_cuello_botella([('a', 5, 0)]))
+print(detectar_cuello_botella([('a', 0, 100)]))`, expectedOutput: "None\nNone\n{'funcion': 'a', 'porcentaje': 100.0, 'costo_unitario': 0.0}" },
+      { label: "Caso oculto: empate exacto de costo (desempate alfabético)", inputs: [], hidden: true, appendCode: `print(detectar_cuello_botella([('zeta', 2, 50), ('alfa', 4, 50)]))`, expectedOutput: "{'funcion': 'alfa', 'porcentaje': 50.0, 'costo_unitario': 12.5}" },
+    ],
+    astChecks: [{"requireDefs": ["detectar_cuello_botella"], "message": "Define detectar_cuello_botella(perfiles)."}, {"forbidConstReturn": true, "message": "Calcula las métricas dinámicamente."}],
   },
-
   "ej-e18-8": {
     id: "ej-e18-8",
-    title: "Ejercicio E18.8: Optimiza al menos 3 veces más rápido",
-    description: "Optimiza la búsqueda repetida convirtiendo la lista de 5000 elementos a <code>set</code> para lograr al menos 3x de mejora en proporción.",
-    filename: "ejercicio_e18_8.py",
-    starterCode: `import timeit
-datos = list(range(5000))
+    level: 3,
+    title: "Ejercicio E18.8 (Nivel 3): Optimizar cruce de cuentas de O(n²) a O(n) con set",
+    description: "Define <code>filtrar_cuentas_bloqueadas(cuentas, bloqueadas)</code> en tiempo O(n + m) usando un conjunto (<code>set</code>) para devolver la lista de cuentas que aparecen en <code>bloqueadas</code>, preservando el orden original de <code>cuentas</code> y sin duplicados en la salida.",
+    filename: "ej_e18_8.py",
+    starterCode: `def filtrar_cuentas_bloqueadas(cuentas, bloqueadas):
+    # Convierte bloqueadas a set y filtra en O(n + m) sin duplicados
+    pass
 `,
-    solution: `import timeit
-datos = list(range(5000))
-conjunto = set(datos)
-t_lento = timeit.timeit("4999 in datos", globals=globals(), number=200)
-t_rapido = timeit.timeit("4999 in conjunto", globals=globals(), number=200)
-ratio = t_lento / max(t_rapido, 1e-9)
-print(f"Mejora: {ratio:.1f}x")`,
-    tests: [{ label: "Logra mejora >= 3x", inputs: [], regex: "Mejora: (?:[3-9]|\\d{2,})\\.\\dx" }],
-    astChecks: [{ requireSet: true, message: "Usa `set()` para optimizar." }]
-  }
+    solution: `def filtrar_cuentas_bloqueadas(cuentas, bloqueadas):
+    bloqueadas_set = set(bloqueadas)
+    vistas = set()
+    resultado = []
+    for c in cuentas:
+        if c in bloqueadas_set and c not in vistas:
+            vistas.add(c)
+            resultado.append(c)
+    return resultado
+`,
+    hints: [{"level": 1, "text": "Convierte `bloqueadas` en `set(bloqueadas)` una sola vez antes del bucle para lograr consultas O(1)."}, {"level": 2, "text": "Usa un segundo conjunto `vistas = set()` para evitar duplicados preservando el orden original de `cuentas`."}, {"level": 3, "text": "Recorre `cuentas` en un solo bucle `for`."}],
+    tests: [
+      { label: "Caso típico: cruce con orden preservado y duplicados filtrados", inputs: [], appendCode: `print(filtrar_cuentas_bloqueadas(['C3', 'C1', 'C2', 'C1'], ['C1', 'C3', 'C9']))`, expectedOutput: "['C3', 'C1']" },
+      { label: "Caso borde: listas vacías y sin intersección", inputs: [], appendCode: `print(filtrar_cuentas_bloqueadas([], ['C1']))
+print(filtrar_cuentas_bloqueadas(['C1'], ['C2']))`, expectedOutput: "[]\n[]" },
+      { label: "Caso oculto: 15.000 cuentas x 15.000 bloqueadas en O(n + m)", inputs: [], hidden: true, appendCode: `c = [f'CL-{i}' for i in range(15000)]
+b = [f'CL-{i}' for i in range(14995, 30000)]
+print(filtrar_cuentas_bloqueadas(c, b))`, expectedOutput: "['CL-14995', 'CL-14996', 'CL-14997', 'CL-14998', 'CL-14999']" },
+    ],
+    astChecks: [{"requireDefs": ["filtrar_cuentas_bloqueadas"], "message": "Define filtrar_cuentas_bloqueadas."}, {"requireSet": true, "message": "Usa set() para optimizar las búsquedas a O(1)."}, {"requireLoops": ["for"], "message": "Recorre cuentas con un solo bucle for."}],
+  },
+  "ej-m18-mb-1": {
+    id: "ej-m18-mb-1",
+    level: 1,
+    title: "Mini Banco v6 · Etapa 1: Demostrar carrera y proteger saldo con threading.Lock",
+    description: "Define <code>simular_carrera_y_lock(saldo_inicial, abonos)</code> usando <code>threading.Lock()</code>: devuelve una tupla <code>(saldo_sin_lock, saldo_con_lock)</code> donde <code>saldo_sin_lock</code> simula el peor intercalado (todas las tareas leen <code>saldo_inicial</code> antes de escribir, de modo que solo sobrevive el último abono si hay abonos) y <code>saldo_con_lock</code> aplica todos los abonos secuencialmente dentro de <code>with lock:</code>. Si <code>abonos</code> está vacía, ambos son <code>saldo_inicial</code>.",
+    filename: "ej_m18_mb_1.py",
+    starterCode: `import threading
+
+
+def simular_carrera_y_lock(saldo_inicial, abonos):
+    # Devuelve (saldo_sin_lock, saldo_con_lock) usando threading.Lock en la version protegida
+    pass
+`,
+    solution: `import threading
+
+
+def simular_carrera_y_lock(saldo_inicial, abonos):
+    if not abonos:
+        return (saldo_inicial, saldo_inicial)
+    # Peor intercalado determinista sin Lock: todos leen saldo_inicial antes de escribir
+    lecturas = [saldo_inicial for _ in abonos]
+    saldo_sin_lock = saldo_inicial
+    for leido, monto in zip(lecturas, abonos):
+        saldo_sin_lock = leido + monto
+
+    # Version protegida con threading.Lock
+    candado = threading.Lock()
+    saldo_con_lock = saldo_inicial
+    for monto in abonos:
+        with candado:
+            saldo_con_lock += monto
+    return (saldo_sin_lock, saldo_con_lock)
+`,
+    hints: [{"level": 1, "text": "Si `not abonos`, devuelve `(saldo_inicial, saldo_inicial)`."}, {"level": 2, "text": "Para `saldo_sin_lock`, todos los trabajadores leen `saldo_inicial` y escriben `leido + monto`, por lo que al final solo queda `saldo_inicial + abonos[-1]`."}, {"level": 3, "text": "Para `saldo_con_lock`, usa `candado = threading.Lock()` y acumula cada abono dentro de `with candado:`."}],
+    tests: [
+      { label: "Caso típico: 3 abonos muestran pérdida sin Lock vs total real con Lock", inputs: [], appendCode: `print(simular_carrera_y_lock(1000, [500, 300, 200]))`, expectedOutput: "(1200, 2000)" },
+      { label: "Caso borde: lista vacía y 1 solo abono", inputs: [], appendCode: `print(simular_carrera_y_lock(500, []))
+print(simular_carrera_y_lock(500, [100]))`, expectedOutput: "(500, 500)\n(600, 600)" },
+      { label: "Caso oculto: saldo inicial 0 con 4 abonos", inputs: [], hidden: true, appendCode: `print(simular_carrera_y_lock(0, [100, 200, 300, 400]))`, expectedOutput: "(400, 1000)" },
+    ],
+    astChecks: [{"requireDefs": ["simular_carrera_y_lock"], "message": "Define simular_carrera_y_lock."}, {"requireImports": ["threading"], "message": "Importa threading."}, {"requireCalls": ["Lock"], "message": "Usa threading.Lock()."}, {"requireWith": true, "message": "Usa with candado: para la versión protegida."}],
+  },
+  "ej-m18-mb-2": {
+    id: "ej-m18-mb-2",
+    level: 2,
+    title: "Mini Banco v6 · Etapa 2: Consolidación concurrente de sucursales con Semaphore",
+    description: "Define la corrutina <code>consolidar_sucursales(lotes_por_sucursal, limite=2)</code> usando <code>asyncio.Semaphore(limite)</code> y <code>asyncio.gather</code>. Recibe un diccionario <code>{sucursal: [montos_int]}</code> (en cualquier orden) y devuelve una lista de tuplas <code>(sucursal, suma_positivos)</code> ordenada alfabéticamente por <code>sucursal</code>, ignorando montos <code>&lt;= 0</code>.",
+    filename: "ej_m18_mb_2.py",
+    starterCode: `import asyncio
+
+
+async def consolidar_sucursales(lotes_por_sucursal, limite=2):
+    # Procesa cada sucursal con asyncio.Semaphore(limite) y asyncio.gather
+    pass
+`,
+    solution: `import asyncio
+
+
+async def consolidar_sucursales(lotes_por_sucursal, limite=2):
+    if limite < 1:
+        raise ValueError("limite debe ser >= 1")
+    sem = asyncio.Semaphore(limite)
+
+    async def _procesar(sucursal, montos):
+        async with sem:
+            await asyncio.sleep(0)
+            total = sum(m for m in montos if m > 0)
+            return (sucursal, total)
+
+    claves = sorted(lotes_por_sucursal.keys())
+    return list(await asyncio.gather(*(_procesar(k, lotes_por_sucursal[k]) for k in claves)))
+`,
+    hints: [{"level": 1, "text": "Ordena primero `claves = sorted(lotes_por_sucursal.keys())` para que la salida sea 100 % determinista."}, {"level": 2, "text": "Dentro de `_procesar`, usa `async with sem:` y `await asyncio.sleep(0)` y suma solo `m > 0`."}, {"level": 3, "text": "Lanza todas las sucursales con `await asyncio.gather(...)`."}],
+    tests: [
+      { label: "Caso típico: 3 sucursales con orden alfabético garantizado", inputs: [], appendCode: `import asyncio
+print(asyncio.run(consolidar_sucursales({'VAL': [1000, -50, 2000], 'BOG': [500], 'LIM': [0, 700]}, 2)))`, expectedOutput: "[('BOG', 500), ('LIM', 700), ('VAL', 3000)]" },
+      { label: "Caso borde: diccionario vacío y límite inválido", inputs: [], appendCode: `import asyncio
+print(asyncio.run(consolidar_sucursales({}, 2)))
+try:
+    asyncio.run(consolidar_sucursales({'A': [1]}, 0))
+except ValueError:
+    print('VAL_ERR')`, expectedOutput: "[]\nVAL_ERR" },
+      { label: "Caso oculto: sucursal sin montos positivos", inputs: [], hidden: true, appendCode: `import asyncio
+print(asyncio.run(consolidar_sucursales({'QUI': [-10, 0]}, 1)))`, expectedOutput: "[('QUI', 0)]" },
+    ],
+    astChecks: [{"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"requireCalls": ["Semaphore", "gather", "sleep"], "message": "Usa Semaphore, gather y sleep."}, {"requireRaise": true, "message": "Lanza ValueError si limite < 1."}],
+  },
+  "ej-m18-mb-3": {
+    id: "ej-m18-mb-3",
+    level: 3,
+    title: "Mini Banco v6 · Etapa 3: Pipeline final M13 → M18 (IndiceCuentas + regex v5 + asyncio.Lock)",
+    description: "Partiendo de <code>IndiceCuentas</code> (M16) y el formato de extracto de M17 (<code>YYYY-MM-DD | ABONO/CARGO | XX-NN | MONTO_POS | GLOSA</code>), define la corrutina <code>procesar_lotes_minibanco_v6(banco, lotes_texto, limite=2)</code> usando <code>asyncio.Lock</code>, <code>asyncio.Semaphore</code> y <code>asyncio.gather</code>. Normaliza a <code>NFC</code>, valida con regex de grupos con nombre, aplica abonos y cargos (rechazando líneas corruptas, cuentas inexistentes y sobregiros sin abortar) y devuelve <code>{'aplicados': int, 'rechazados': int}</code>.",
+    filename: "ej_m18_mb_3.py",
+    starterCode: `import asyncio
+import re
+import unicodedata
+
+
+class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0 or cuenta_id in self._cuentas:
+            raise ValueError("Cuenta invalida")
+        self._cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+
+    def obtener(self, cuenta_id):
+        if cuenta_id not in self._cuentas:
+            raise KeyError(cuenta_id)
+        return self._cuentas[cuenta_id]
+
+
+async def procesar_lotes_minibanco_v6(banco, lotes_texto, limite=2):
+    # Integra regex v5 + IndiceCuentas v4 + asyncio.Lock + asyncio.Semaphore + asyncio.gather
+    pass
+`,
+    solution: `import asyncio
+import re
+import unicodedata
+
+
+class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0 or cuenta_id in self._cuentas:
+            raise ValueError("Cuenta invalida")
+        self._cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+
+    def obtener(self, cuenta_id):
+        if cuenta_id not in self._cuentas:
+            raise KeyError(cuenta_id)
+        return self._cuentas[cuenta_id]
+
+
+PATRON_V6 = re.compile(
+    r"^(?P<fecha>\\d{4}-\\d{2}-\\d{2})\\s*\\|\\s*"
+    r"(?P<tipo>ABONO|CARGO)\\s*\\|\\s*"
+    r"(?P<cuenta>[A-Z]{2}-\\d{2,4})\\s*\\|\\s*"
+    r"(?P<monto>[1-9]\\d*)\\s*\\|\\s*"
+    r"(?P<glosa>.+)$"
+)
+
+
+async def procesar_lotes_minibanco_v6(banco, lotes_texto, limite=2):
+    lock = asyncio.Lock()
+    sem = asyncio.Semaphore(limite)
+
+    async def _procesar_lote(texto):
+        ap = 0
+        rech = 0
+        async with sem:
+            for bruto in texto.splitlines():
+                limpia = unicodedata.normalize("NFC", bruto).strip()
+                if not limpia:
+                    continue
+                m = PATRON_V6.fullmatch(limpia)
+                if not m:
+                    rech += 1
+                    continue
+                d = m.groupdict()
+                monto = int(d["monto"])
+                await asyncio.sleep(0)
+                async with lock:
+                    try:
+                        cta = banco.obtener(d["cuenta"])
+                    except KeyError:
+                        rech += 1
+                        continue
+                    if d["tipo"] == "ABONO":
+                        cta["saldo"] += monto
+                        ap += 1
+                    elif cta["saldo"] >= monto:
+                        cta["saldo"] -= monto
+                        ap += 1
+                    else:
+                        rech += 1
+        return (ap, rech)
+
+    resultados = await asyncio.gather(*(_procesar_lote(t) for t in lotes_texto))
+    return {
+        "aplicados": sum(a for a, _ in resultados),
+        "rechazados": sum(r for _, r in resultados),
+    }
+`,
+    hints: [{"level": 1, "text": "Crea un único `lock = asyncio.Lock()` compartido entre todos los lotes y un `sem = asyncio.Semaphore(limite)`."}, {"level": 2, "text": "Coloca `async with lock:` únicamente alrededor de la lectura de `banco.obtener(...)` y actualización de `cta['saldo']`."}, {"level": 3, "text": "Suma los contadores `(ap, rech)` devueltos por `await asyncio.gather(...)`."}],
+    tests: [
+      { label: "Caso típico: 2 sucursales compiten por un cargo de 7000 sobre saldo 10000", inputs: [], appendCode: `import asyncio
+b = IndiceCuentas()
+b.registrar("CL-01", "Camila", 10000)
+lotes = [
+    "2026-11-30 | CARGO | CL-01 | 7000 | Sucursal A\\nLINEA ROTA",
+    "2026-11-30 | CARGO | CL-01 | 7000 | Sucursal B\\n2026-11-30 | ABONO | CL-01 | 2000 | Depo\\u0301sito",
+]
+res = asyncio.run(procesar_lotes_minibanco_v6(b, lotes, 2))
+print(res, b.obtener("CL-01")["saldo"])`, expectedOutput: "{'aplicados': 2, 'rechazados': 2} 5000" },
+      { label: "Caso borde: lotes vacíos y cuenta inexistente", inputs: [], appendCode: `import asyncio
+b = IndiceCuentas()
+b.registrar('CL-01', 'Ana', 500)
+print(asyncio.run(procesar_lotes_minibanco_v6(b, ['', '2026-11-30 | ABONO | CL-99 | 100 | X'], 2)), b.obtener('CL-01')['saldo'])`, expectedOutput: "{'aplicados': 0, 'rechazados': 1} 500" },
+      { label: "Caso oculto: 3 lotes concurrentes con monto 0 rechazado", inputs: [], hidden: true, appendCode: `import asyncio
+b = IndiceCuentas()
+b.registrar('CL-01', 'Ana', 0)
+lotes = ['2026-11-30 | ABONO | CL-01 | 1000 | A', '2026-11-30 | ABONO | CL-01 | 2000 | B', '2026-11-30 | ABONO | CL-01 | 0 | Cero']
+print(asyncio.run(procesar_lotes_minibanco_v6(b, lotes, 3)), b.obtener('CL-01')['saldo'])`, expectedOutput: "{'aplicados': 2, 'rechazados': 1} 3000" },
+    ],
+    astChecks: [{"requireClasses": ["IndiceCuentas"], "message": "Mantiene IndiceCuentas de M16."}, {"requireImports": ["asyncio", "re", "unicodedata"], "message": "Importa asyncio, re y unicodedata."}, {"requireCalls": ["Lock", "Semaphore", "gather", "fullmatch", "normalize"], "message": "Integra Lock, Semaphore, gather, fullmatch y normalize."}],
+  },
 };

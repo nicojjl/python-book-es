@@ -77,3 +77,8 @@ Este documento fija las reglas operativas para diseñar, escribir y revisar lecc
 | 12 | Rango de prosa pura: 900–1.300 palabras (sin código ni etiquetas HTML) | Automática (`validate.mjs`) |
 | 13 | Cero `$...$` literales, cero IDs HTML duplicados y todos los `id` de widgets válidos | Automática (`validate.mjs`) |
 | 14 | Resumen de cierre en 5 líneas + bloque "Qué sigue" con enlace a la siguiente lección | Revisión editorial |
+## Cierre de Fase 4 (2026-11-30)
+
+- **Cifras finales verificadas:** 19 módulos (M0–M18), 129 capítulos, 289 ejercicios autocorregibles, 352 playgrounds, 6 versiones evolutivas de Mini Banco (M13–M18) y Proyecto Final del Libro (`docs/PROYECTO_FINAL.md`).
+- **Cobertura v2:** 100 % en lecciones y proyectos de M0–M18; `0` ejercicios legacy en M1–M18 (`npm run audit`).
+- **Prueba con personas (`docs/PILOTO.md`):** guion documentado; sesiones presenciales/remotas pendientes de ejecución (riesgo abierto registrado en `docs/ESTADO_FASE4.md`).

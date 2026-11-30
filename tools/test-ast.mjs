@@ -791,3 +791,43 @@ test("M17 (ej-e17-1..8, ej-m17-*) y Mini Banco v5 (ej-m17-mb-1..3) rechazan tram
 });
 
 console.log(`\n✅ Total actualizado M17 + Mini Banco v5: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M18 anti-trampa específico: time.sleep en asyncio, sin gather, sin Lock y sin wait_for/TimeoutError rechazados", () => {
+  // 1. time.sleep en vez de asyncio.sleep rechazado en ej-e18-3 y ej-m18-4-2
+  const ex3 = exercises["ej-e18-3"];
+  assert.equal(runAst('import asyncio, time\nasync def consultar_sucursales(s):\n    time.sleep(0)\n    return await asyncio.gather()', ex3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
+
+  // 2. Serie con await en vez de gather rechazado en ej-e18-3
+  assert.equal(runAst('import asyncio\nasync def consultar_sucursales(s):\n    res = []\n    for x in s:\n        await asyncio.sleep(0)\n        res.append(f"OK:{x}")\n    return res', ex3.astChecks).every((x) => x.ok), false);
+
+  // 3. Lock ausente en ejercicio de condición de carrera (ej-e18-1 y ej-m18-mb-1)
+  const ex1 = exercises["ej-e18-1"];
+  assert.equal(runAst('class CuentaProtegida:\n    def __init__(self, s=0): self._s = s\n    def depositar(self, m):\n        if m <= 0: raise ValueError()\n        self._s += m', ex1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
+
+  const mb1 = exercises["ej-m18-mb-1"];
+  assert.equal(runAst('def simular_carrera_y_lock(s, a): return (s, s + sum(a))', mb1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb1.solution, mb1.astChecks).every((x) => x.ok), true);
+
+  // 4. Sin wait_for o sin capturar TimeoutError rechazado en ej-e18-6
+  const ex6 = exercises["ej-e18-6"];
+  assert.equal(runAst('import asyncio\nasync def ejecutar_con_timeout(coro, l, r="TIMEOUT"): return await coro', ex6.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
+});
+
+test("M18 (ej-e18-1..8, ej-m18-*) y Mini Banco v6 (ej-m18-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m18Ids = [
+    "ej-m18-1-1", "ej-m18-1-2", "ej-e18-1", "ej-m18-2-2",
+    "ej-e18-2", "ej-m18-3-2", "ej-e18-3", "ej-m18-4-2",
+    "ej-e18-4", "ej-e18-5", "ej-e18-6", "ej-e18-7", "ej-e18-8",
+    "ej-m18-mb-1", "ej-m18-mb-2", "ej-m18-mb-3"
+  ];
+  for (const id of m18Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M18 + Mini Banco v6: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

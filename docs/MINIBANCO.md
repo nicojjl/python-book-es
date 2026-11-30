@@ -93,3 +93,10 @@ Mini Banco v5 extiende directamente los módulos de **v4 (Módulo 16)** (`Indice
 - **Validación e ingesta con expresiones regulares con grupos con nombre (`(?P<...>)`):** analiza líneas de extracto con formato `YYYY-MM-DD | TIPO | CUENTA | MONTO | GLOSA` (donde `TIPO` ∈ `{ABONO, CARGO}` y `MONTO` es entero positivo). Las líneas mal formadas o con campos inválidos se rechazan y se registran en una lista de errores con su número de línea **sin abortar ni corromper el resto del lote**.
 - **Aplicación sobre Mini Banco v4:** cada movimiento válido actualiza el saldo en `IndiceCuentas` respetando las invariantes de v1–v4 (un `CARGO` que excede el saldo disponible se rechaza como error de negocio sin alterar el estado).
 - **Reporte de cartola formateado:** genera un resumen tabular alineado con f-strings avanzados (`:<`, `:>`, `:,.0f`) y ajuste de glosas largas con `textwrap.shorten`.
+## 2F. Evolución a Mini Banco v6 (Módulo 18 — Concurrencia y Cierre)
+
+Mini Banco v6 cierra la evolución del proyecto integrador partiendo directamente de **v4 (`IndiceCuentas`, M16)** y **v5 (`parsear_extracto`, M17)** sin reescribir ni renombrar sus interfaces públicas. Añade procesamiento concurrente seguro sobre lotes de transferencias:
+
+- **Condición de carrera demostrada y protegida:** reproduce de forma determinista el intercalado leer-esperar-escribir sin protección (pérdida de actualizaciones sobre el saldo) y corrige la sección crítica envolviendo la lectura-validación-escritura con `threading.Lock` (o `asyncio.Lock` en el flujo asíncrono).
+- **Lotes concurrentes con límite de concurrencia:** procesa múltiples extractos de sucursales en paralelo cooperativo con `asyncio.gather` y `asyncio.Semaphore(limite)`, garantizando resultados ordenados e independientes del orden de finalización.
+- **Pipeline completo M13 → M18:** normaliza e ingesta extractos de texto (v5), aplica movimientos concurrentemente con `asyncio.Lock` sobre `IndiceCuentas` (v4), preserva todas las invariantes de v1–v5 (saldos no negativos, montos positivos, rechazo sin abortar) y entrega el reporte formateado final.
