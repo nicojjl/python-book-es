@@ -51,6 +51,8 @@
     const stopAlarmBtn = document.getElementById("pomodoro-stop-alarm-btn");
     const alarmSelect = document.getElementById("pomo-alarm-select");
     const alarmTestBtn = document.getElementById("pomo-alarm-test-btn");
+    const volumeInput = document.getElementById("pomo-volume-input");
+    const volumeValueEl = document.getElementById("pomo-volume-value");
     if (!toggleBtn || !menuEl) return;
     if (toggleBtn.dataset.pomoInit) return;
     toggleBtn.dataset.pomoInit = "1";
@@ -64,7 +66,8 @@
       rounds: 4,
       soundEnabled: true,
       autoStart: false,
-      alarmSound: "campana"
+      alarmSound: "campana",
+      volume: 75
     };
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}");
@@ -76,6 +79,9 @@
       if (typeof saved.autoStart === "boolean") cfg.autoStart = saved.autoStart;
       if (["campana", "digital", "marimba", "radar", "acorde"].includes(saved.alarmSound)) {
         cfg.alarmSound = saved.alarmSound;
+      }
+      if (typeof saved.volume === "number" && saved.volume >= 0 && saved.volume <= 100) {
+        cfg.volume = saved.volume;
       }
     } catch {
       // Ignorar si el almacenamiento está restringido
@@ -152,6 +158,7 @@
     let timerId = null;
     let toastTimer = null;
     let audioCtx = null;
+    let masterGain = null;
 
     // Estado de paneles opcionales (ambos cerrados por defecto)
     let activeSide = null; // null | "calendar" | "settings"
@@ -178,11 +185,23 @@
       return "var(--pomo-long, #1d4ed8)";
     };
 
+    const syncMasterVolume = () => {
+      if (masterGain && audioCtx) {
+        const vol = cfg.soundEnabled ? Math.max(0, Math.min(1, cfg.volume / 100)) : 0;
+        masterGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      }
+    };
+
     const unlockAudio = () => {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
-        if (!audioCtx) audioCtx = new Ctx();
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.connect(audioCtx.destination);
+        }
+        syncMasterVolume();
         if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
         return audioCtx;
       } catch {
@@ -257,12 +276,13 @@
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = pat.wave;
+          const amp = Math.min(0.45, vol * 2.4);
           osc.frequency.setValueAtTime(freq, now + offset);
           gain.gain.setValueAtTime(0.001, now + offset);
-          gain.gain.exponentialRampToValueAtTime(vol, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(amp, now + offset + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(masterGain || ctx.destination);
           osc.start(now + offset);
           osc.stop(now + offset + dur + 0.02);
           activeOscs.push(osc);
@@ -277,7 +297,20 @@
 
     const syncAlarmButtons = () => {
       if (stopAlarmBtn) stopAlarmBtn.classList.toggle("hidden", !alarmRinging);
-      if (alarmTestBtn) {
+      if (volumeInput) {
+      volumeInput.addEventListener("input", () => {
+        cfg.volume = Math.min(100, Math.max(0, Number(volumeInput.value) || 0));
+        if (volumeValueEl) volumeValueEl.textContent = `${cfg.volume}%`;
+        if (cfg.volume > 0 && !cfg.soundEnabled) {
+          cfg.soundEnabled = true;
+          soundBtn.textContent = "🔊";
+        }
+        syncMasterVolume();
+        saveCfg();
+      });
+    }
+
+    if (alarmTestBtn) {
         alarmTestBtn.textContent = alarmRinging ? "Detener" : "Probar";
         alarmTestBtn.classList.toggle("is-ringing", alarmRinging);
       }
@@ -310,6 +343,11 @@
       const key = ALARM_PATTERNS[presetKey] ? presetKey : "campana";
       const pat = ALARM_PATTERNS[key];
       alarmRinging = true;
+      unlockAudio();
+      if (forceSound && masterGain && audioCtx) {
+        const previewVol = Math.max(0.2, Math.min(1, (cfg.volume || 75) / 100));
+        masterGain.gain.setValueAtTime(previewVol, audioCtx.currentTime);
+      }
       syncAlarmButtons();
       playAlarmBurst(key);
       alarmLoopId = setInterval(() => {
@@ -343,6 +381,7 @@
       const showSet = activeSide === "settings";
       if (calPanel) calPanel.classList.toggle("hidden", !showCal);
       if (settingsPanel) settingsPanel.classList.toggle("hidden", !showSet);
+      menuEl.style.width = "";
       menuEl.classList.toggle("has-side", showCal || showSet);
       if (calBtn) calBtn.setAttribute("aria-pressed", String(showCal));
       if (settingsBtn) settingsBtn.setAttribute("aria-pressed", String(showSet));
@@ -452,6 +491,8 @@
       if (roundsInput) roundsInput.value = String(cfg.rounds);
       if (autoStartInput) autoStartInput.checked = cfg.autoStart;
       if (alarmSelect) alarmSelect.value = cfg.alarmSound;
+      if (volumeInput) volumeInput.value = String(cfg.volume);
+      if (volumeValueEl) volumeValueEl.textContent = `${cfg.volume}%`;
 
       const progress = totalSec > 0 ? remainingSec / totalSec : 0;
       ringFg.setAttribute("stroke-dasharray", CIRC.toFixed(2));

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=pomo3" />
 </head>
 <body>
   <div class="app-shell">
@@ -235,21 +235,33 @@
                       <input id="pomo-rounds-input" type="number" min="2" max="8" value="4" />
                     </label>
                   </div>
-                  <div class="pomo-alarm-row">
-                    <label class="pomo-input-group pomo-alarm-select-wrap">
-                      <span>Alarma (hasta 30 s)</span>
-                      <select id="pomo-alarm-select" aria-label="Sonido de alarma">
-                        <option value="campana">1. Campana suave</option>
-                        <option value="digital">2. Reloj digital</option>
-                        <option value="marimba">3. Marimba tranquila</option>
-                        <option value="radar">4. Pulso radar</option>
-                        <option value="acorde">5. Acorde ascendente</option>
-                      </select>
-                    </label>
-                    <button id="pomo-alarm-test-btn" class="pomo-alarm-test-btn" type="button" title="Probar o detener alarma">Probar</button>
+                  <div class="pomo-alarm-block">
+                    <span class="pomo-field-label">Alarma (hasta 30 s)</span>
+                    <div class="pomo-alarm-row">
+                      <div class="pomo-select-box">
+                        <select id="pomo-alarm-select" class="pomo-select" aria-label="Sonido de alarma">
+                          <option value="campana">1. Campana suave</option>
+                          <option value="digital">2. Reloj digital</option>
+                          <option value="marimba">3. Marimba tranquila</option>
+                          <option value="radar">4. Pulso radar</option>
+                          <option value="acorde">5. Acorde ascendente</option>
+                        </select>
+                      </div>
+                      <button id="pomo-alarm-test-btn" class="pomo-alarm-test-btn" type="button" title="Probar o detener alarma">Probar</button>
+                    </div>
+                  </div>
+                  <div class="pomo-volume-block">
+                    <div class="pomo-volume-head">
+                      <span class="pomo-field-label">Volumen</span>
+                      <span id="pomo-volume-value" class="pomo-volume-value">75%</span>
+                    </div>
+                    <input id="pomo-volume-input" class="pomo-range" type="range" min="0" max="100" step="5" value="75" aria-label="Volumen de la alarma" />
                   </div>
                   <label class="pomo-toggle-row">
-                    <input id="pomo-autostart-input" type="checkbox" />
+                    <span class="pomo-switch">
+                      <input id="pomo-autostart-input" type="checkbox" />
+                      <span class="pomo-switch-slider" aria-hidden="true"></span>
+                    </span>
                     <span>Auto-iniciar siguiente fase</span>
                   </label>
                 </div>
@@ -346,7 +358,7 @@
   <script src="js/algo-sorter-logic.js"></script>
   <script src="js/widgets.js"></script>
   <script src="js/widgets_pro.js"></script>
-  <script src="js/pomodoro.js"></script>
-  <script src="app.js"></script>
+  <script src="js/pomodoro.js?v=pomo3"></script>
+  <script src="app.js?v=pomo3"></script>
 </body>
 </html>
