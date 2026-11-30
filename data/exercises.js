@@ -7354,277 +7354,754 @@ print(calcular(("multiplicar", 3, 7)))`,
 
   "ej-e12-1": {
     id: "ej-e12-1",
-    title: "Ejercicio E12.1: Despachador de funciones",
+    level: 1,
+    title: "Ejercicio 12-1: Tabla de despacho de operaciones de caja",
     description:
-      "Crea funciones <code>sumar(a, b)</code>, <code>restar(a, b)</code> y <code>multiplicar(a, b)</code>, guárdalas en un diccionario <code>ops</code> y ejecuta la operación leída con <code>input()</code>.",
+      "Crea la función <code>ejecutar_regla(nombre, monto)</code> usando un diccionario de despacho con funciones (sin cadenas <code>if-elif</code>): <code>'iva'</code> devuelve <code>round(monto * 1.19)</code>, <code>'desc10'</code> devuelve <code>monto * 90 // 100</code> y cualquier clave desconocida devuelve <code>None</code>.",
     filename: "ejercicio_e12_1.py",
-    starterCode: `def sumar(a, b): return a + b
-def restar(a, b): return a - b
-def multiplicar(a, b): return a * b
-
-# Crea el diccionario ops, lee la operación con input() y llama a ops[op](6, 4)
+    starterCode: `# Define funciones de regla, guárdalas en un diccionario y define ejecutar_regla(nombre, monto)
 `,
-    solution: `def sumar(a, b): return a + b
-def restar(a, b): return a - b
-def multiplicar(a, b): return a * b
+    solution: `def aplicar_iva(monto):
+    return round(monto * 1.19)
 
-ops = {"sumar": sumar, "restar": restar, "multiplicar": multiplicar}
-op = input("Operación: ")
-print(ops[op](6, 4))`,
-    tests: [
-      { label: "Despacha sumar(6, 4) -> 10", inputs: ["sumar"], regex: "10" },
-      { label: "Despacha multiplicar(6, 4) -> 24", inputs: ["multiplicar"], regex: "24" }
+def aplicar_desc10(monto):
+    return monto * 90 // 100
+
+REGLAS = {
+    "iva": aplicar_iva,
+    "desc10": aplicar_desc10,
+}
+
+def ejecutar_regla(nombre, monto):
+    fn = REGLAS.get(nombre)
+    if fn is None:
+        return None
+    return fn(monto)`,
+    hints: [
+      "Define `aplicar_iva(monto)` y `aplicar_desc10(monto)` y guárdalas sin paréntesis en `REGLAS = {\"iva\": aplicar_iva, \"desc10\": aplicar_desc10}`.",
+      "En `ejecutar_regla(nombre, monto)`, busca con `fn = REGLAS.get(nombre)`.",
+      "Si `fn is None`, devuelve `None`; si no, devuelve `fn(monto)`."
     ],
-    astChecks: [{ requireDicts: true, message: "Usa un diccionario de funciones." }]
+    tests: [
+      {
+        label: "Aplica regla 'iva' sobre 10000",
+        appendCode: 'print("RET:", repr(ejecutar_regla("iva", 10000)))',
+        regex: "(?:^|[\\r\\n])RET: 11900(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: regla inexistente devuelve None",
+        appendCode: 'print("RET:", repr(ejecutar_regla("otra", 5000)))',
+        regex: "(?:^|[\\r\\n])RET: None(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: regla 'desc10' sobre 8000",
+        appendCode: 'print("RET:", repr(ejecutar_regla("desc10", 8000)))',
+        regex: "(?:^|[\\r\\n])RET: 7200(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["ejecutar_regla"], message: "Define `ejecutar_regla`." },
+      { requireDicts: true, message: "Usa un diccionario como tabla de despacho." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
   },
 
   "ej-e12-2": {
     id: "ej-e12-2",
-    title: "Ejercicio E12.2: Ordenar tuplas con lambda",
-    description: "Ordena <code>pares = [(1, 9), (2, 3), (4, 1)]</code> por el segundo elemento usando <code>sorted(..., key=lambda ...)</code>.",
+    level: 2,
+    title: "Ejercicio 12-2: Ordenar productos por precio con lambda",
+    description:
+      "Define <code>ordenar_por_precio(productos, descendente=False)</code> que reciba una lista de diccionarios <code>{'nombre': ..., 'precio': ...}</code> y devuelva una nueva lista ordenada usando <code>sorted(..., key=lambda ...)</code>.",
     filename: "ejercicio_e12_2.py",
-    starterCode: `pares = [(1, 9), (2, 3), (4, 1)]
+    starterCode: `# Define ordenar_por_precio(productos, descendente=False) usando sorted y lambda
 `,
-    solution: `pares = [(1, 9), (2, 3), (4, 1)]
-print(sorted(pares, key=lambda t: t[1]))`,
-    tests: [{ label: "Ordena por segundo elemento", inputs: [], regex: "\\(4, 1\\), \\(2, 3\\), \\(1, 9\\)" }],
-    astChecks: [{ requireLambda: true, message: "Usa una función `lambda`." }]
+    solution: `def ordenar_por_precio(productos, descendente=False):
+    return sorted(productos, key=lambda p: p["precio"], reverse=descendente)`,
+    hints: [
+      "Usa `sorted(productos, key=lambda p: p[\"precio\"], reverse=descendente)`.",
+      "No modifiques la lista original `productos`.",
+      "Devuelve la lista ordenada con `return`."
+    ],
+    tests: [
+      {
+        label: "Orden ascendente por precio",
+        appendCode: 'items = [{"nombre": "Empanada", "precio": 1800}, {"nombre": "Galleta", "precio": 900}]\nprint("RET:", [p["nombre"] for p in ordenar_por_precio(items)])',
+        regex: "(?:^|[\\r\\n])RET: \\['Galleta', 'Empanada'\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: lista vacía",
+        appendCode: 'print("RET:", ordenar_por_precio([]))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: orden descendente",
+        appendCode: 'items = [{"nombre": "Café", "precio": 1200}, {"nombre": "Jugo", "precio": 1500}]\nprint("RET:", [p["nombre"] for p in ordenar_por_precio(items, True)])',
+        regex: "(?:^|[\\r\\n])RET: \\['Jugo', 'Café'\\](?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["ordenar_por_precio"], message: "Define `ordenar_por_precio`." },
+      { requireLambda: true, message: "Usa `lambda` en `key=`." },
+      { requireCalls: ["sorted"], message: "Usa `sorted(...)`." },
+      { requireReturn: true, message: "Devuelve la lista ordenada con `return`." }
+    ]
   },
 
   "ej-e12-3": {
     id: "ej-e12-3",
-    title: "Ejercicio E12.3: Contador con closure y nonlocal",
-    description: "Crea <code>crear_contador()</code> que devuelva una función interna que incremente un contador usando <code>nonlocal</code>.",
+    level: 2,
+    title: "Ejercicio 12-3: Fábrica de multiplicadores (closure)",
+    description:
+      "Escribe una fábrica de funciones <code>crear_multiplicador(factor)</code> que devuelva una función interna que multiplica cualquier número <code>x</code> por <code>factor</code>.",
     filename: "ejercicio_e12_3.py",
-    starterCode: `def crear_contador():
-    cuenta = 0
-    def inc():
-        pass
-    return inc
-
-c = crear_contador()
-print(c(), c(), c())
+    starterCode: `# Define crear_multiplicador(factor) devolviendo un closure
 `,
-    solution: `def crear_contador():
-    cuenta = 0
-    def inc():
-        nonlocal cuenta
-        cuenta += 1
-        return cuenta
-    return inc
-
-c = crear_contador()
-print(c(), c(), c())`,
-    tests: [{ label: "Incrementa 1, 2, 3", inputs: [], regex: "1 2 3" }],
-    astChecks: [{ requireNonlocal: true, message: "Usa `nonlocal`." }]
+    solution: `def crear_multiplicador(factor):
+    def multiplicar(x):
+        return x * factor
+    return multiplicar`,
+    hints: [
+      "Define una función interna `def multiplicar(x): return x * factor` dentro de `crear_multiplicador`.",
+      "Devuelve la referencia `return multiplicar` (sin paréntesis).",
+      "Cada llamada a `crear_multiplicador` crea un closure independiente."
+    ],
+    tests: [
+      {
+        label: "Doble y triple independientes",
+        appendCode: 'doble = crear_multiplicador(2)\ntriple = crear_multiplicador(3)\nprint("RET:", doble(7), triple(7))',
+        regex: "(?:^|[\\r\\n])RET: 14 21(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: factor 0",
+        appendCode: 'cero = crear_multiplicador(0)\nprint("RET:", cero(99))',
+        regex: "(?:^|[\\r\\n])RET: 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: factor negativo",
+        appendCode: 'inv = crear_multiplicador(-1)\nprint("RET:", inv(15))',
+        regex: "(?:^|[\\r\\n])RET: -15(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["crear_multiplicador"], message: "Define `crear_multiplicador`." },
+      { requireMinDefs: 2, message: "Incluye la función interna (closure)." },
+      { requireReturn: true, message: "Devuelve la función interna." }
+    ]
   },
 
   "ej-e12-4": {
     id: "ej-e12-4",
-    title: "Ejercicio E12.4: Fábrica de saludos (closure)",
-    description: "Crea <code>crear_saludo(saludo)</code> que devuelva una función <code>saludar(nombre)</code> que recuerde el saludo.",
+    level: 2,
+    title: "Ejercicio 12-4: Contador privado con nonlocal",
+    description:
+      "Define <code>crear_contador(inicio=0, paso=1)</code> que devuelva una función interna <code>siguiente()</code> usando <code>nonlocal</code> para sumar <code>paso</code> en cada llamada y devolver el nuevo valor.",
     filename: "ejercicio_e12_4.py",
-    starterCode: `def crear_saludo(saludo):
-    pass
-
-hola = crear_saludo("Hola")
-print(hola("Ada"))
+    starterCode: `# Define crear_contador(inicio=0, paso=1) usando nonlocal
 `,
-    solution: `def crear_saludo(saludo):
-    def saludar(nombre):
-        return f"{saludo}, {nombre}!"
-    return saludar
-
-hola = crear_saludo("Hola")
-print(hola("Ada"))`,
-    tests: [{ label: "Devuelve 'Hola, Ada!'", inputs: [], regex: "Hola, Ada!" }],
-    astChecks: [{ requireMinDefs: 2, message: "Define la función externa y la interna (closure)." }]
+    solution: `def crear_contador(inicio=0, paso=1):
+    cuenta = inicio
+    def siguiente():
+        nonlocal cuenta
+        cuenta += paso
+        return cuenta
+    return siguiente`,
+    hints: [
+      "Guarda `cuenta = inicio` en `crear_contador`.",
+      "Dentro de `siguiente()`, declara `nonlocal cuenta` antes de `cuenta += paso`.",
+      "Devuelve `siguiente` (sin paréntesis) al final de `crear_contador`."
+    ],
+    tests: [
+      {
+        label: "Contador estándar de 1 en 1",
+        appendCode: 'c = crear_contador()\nprint("RET:", c(), c(), c())',
+        regex: "(?:^|[\\r\\n])RET: 1 2 3(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: dos contadores independientes con distinto paso",
+        appendCode: 'a = crear_contador(10, 5)\nb = crear_contador(0, 2)\nprint("RET:", a(), b(), a())',
+        regex: "(?:^|[\\r\\n])RET: 15 2 20(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: paso negativo (cuenta regresiva)",
+        appendCode: 'c = crear_contador(5, -1)\nprint("RET:", c(), c())',
+        regex: "(?:^|[\\r\\n])RET: 4 3(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["crear_contador"], message: "Define `crear_contador`." },
+      { requireNonlocal: true, message: "Usa `nonlocal` para actualizar la variable envolvente." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
   },
 
   "ej-e12-5": {
     id: "ej-e12-5",
-    title: "Ejercicio E12.5: Decorador cronómetro",
-    description: "Crea un decorador <code>cronometro</code> usando <code>time.perf_counter()</code> y aplícalo con <code>@cronometro</code> a una función.",
+    level: 1,
+    title: "Ejercicio 12-5: Decorador que convierte retorno a mayúsculas",
+    description:
+      "Crea un decorador <code>en_mayusculas(fn)</code> usando <code>@wraps(fn)</code> que envuelva cualquier función que devuelva texto y retorne <code>fn(*args, **kwargs).upper()</code>. Aplícalo con <code>@en_mayusculas</code> sobre <code>saludar(nombre)</code>.",
     filename: "ejercicio_e12_5.py",
-    starterCode: `import time
-from functools import wraps
+    starterCode: `from functools import wraps
 
-def cronometro(fn):
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        pass
-    return wrapper
-
-@cronometro
-def tarea():
-    return sum(range(1000))
-
-print(tarea())
+# Define el decorador en_mayusculas(fn) y decóralo sobre saludar(nombre)
 `,
-    solution: `import time
-from functools import wraps
+    solution: `from functools import wraps
 
-def cronometro(fn):
+def en_mayusculas(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        t0 = time.perf_counter()
-        res = fn(*args, **kwargs)
-        t1 = time.perf_counter()
-        print(f"{fn.__name__} tardó {t1 - t0:.6f}s")
-        return res
+        return fn(*args, **kwargs).upper()
     return wrapper
 
-@cronometro
-def tarea():
-    return sum(range(1000))
-
-print(tarea())`,
-    tests: [{ label: "Imprime tiempo positivo y resultado 499500", inputs: [], regex: "(?=[\\s\\S]*\\d+\\.\\d+)(?=[\\s\\S]*499500)[\\s\\S]+" }],
-    astChecks: [{ requireDecorator: true, message: "Aplica el decorador con `@`." }, { requireCalls: ["perf_counter"], message: "Usa `time.perf_counter()`." }]
+@en_mayusculas
+def saludar(nombre):
+    return f"hola, {nombre}"`,
+    hints: [
+      "Usa `@wraps(fn)` sobre `def wrapper(*args, **kwargs):`.",
+      "Devuelve `fn(*args, **kwargs).upper()` desde `wrapper`.",
+      "Aplica `@en_mayusculas` encima de `def saludar(nombre):`."
+    ],
+    tests: [
+      {
+        label: "Convierte el saludo a mayúsculas y conserva __name__",
+        appendCode: 'print("RET:", repr(saludar("camila")), saludar.__name__)',
+        regex: "(?:^|[\\r\\n])RET: 'HOLA, CAMILA' saludar(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: decora otra función con 2 argumentos",
+        appendCode: '@en_mayusculas\ndef unir(a, b):\n    return f"{a}-{b}"\nprint("RET:", repr(unir("cl", "valpo")))',
+        regex: "(?:^|[\\r\\n])RET: 'CL-VALPO'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'print("RET:", repr(saludar("mateo")))',
+        regex: "(?:^|[\\r\\n])RET: 'HOLA, MATEO'(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireImports: ["functools"], message: "Importa `wraps` desde `functools`." },
+      { requireDecorator: true, message: "Aplica el decorador con `@`." },
+      { requireDefs: ["en_mayusculas", "saludar"], message: "Define `en_mayusculas` y `saludar`." },
+      { requireReturn: true, message: "Devuelve el resultado desde `wrapper`." }
+    ]
   },
 
   "ej-e12-6": {
     id: "ej-e12-6",
-    title: "Ejercicio E12.6: Decorador de registro (log)",
-    description: "Crea un decorador <code>registrar</code> que imprima el nombre de la función y sus argumentos en cada llamada.",
+    level: 2,
+    title: "Ejercicio 12-6: Decorador validador de argumentos positivos",
+    description:
+      "Escribe un decorador <code>exigir_positivos(fn)</code> con <code>@wraps(fn)</code> que lance <code>ValueError</code> si alguno de los argumentos posicionales numéricos es <code>&lt;= 0</code>, y en caso contrario devuelva <code>fn(*args, **kwargs)</code>.",
     filename: "ejercicio_e12_6.py",
     starterCode: `from functools import wraps
 
-def registrar(fn):
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        pass
-    return wrapper
-
-@registrar
-def sumar(a, b):
-    return a + b
-
-print(sumar(3, 4))
+# Define exigir_positivos(fn) y pruébalo decorando area_rectangulo(base, altura)
 `,
     solution: `from functools import wraps
 
-def registrar(fn):
+def exigir_positivos(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        print(f"Llamando a {fn.__name__} con args={args}")
+        for a in args:
+            if a <= 0:
+                raise ValueError("Todos los argumentos deben ser positivos")
         return fn(*args, **kwargs)
     return wrapper
 
-@registrar
-def sumar(a, b):
-    return a + b
-
-print(sumar(3, 4))`,
-    tests: [{ label: "Registra la llamada y devuelve 7", inputs: [], regex: "(?=[\\s\\S]*sumar)(?=[\\s\\S]*7)[\\s\\S]+" }],
-    astChecks: [{ requireDecorator: true, message: "Usa `@registrar`." }, { requireStarArgs: true, message: "Usa `*args`." }]
+@exigir_positivos
+def area_rectangulo(base, altura):
+    return base * altura`,
+    hints: [
+      "Recorre `for a in args:` dentro de `wrapper(*args, **kwargs)`.",
+      "Si `a <= 0`, ejecuta `raise ValueError(...)`.",
+      "Si todos son válidos, devuelve `fn(*args, **kwargs)`."
+    ],
+    tests: [
+      {
+        label: "Argumentos positivos válidos",
+        appendCode: 'print("RET:", area_rectangulo(4, 5), area_rectangulo.__name__)',
+        regex: "(?:^|[\\r\\n])RET: 20 area_rectangulo(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: argumento 0 lanza ValueError",
+        appendCode: 'try:\n    area_rectangulo(0, 5)\n    print("RET: NO_ERR")\nexcept ValueError:\n    print("RET: VALUE_ERROR_OK")',
+        regex: "(?:^|[\\r\\n])RET: VALUE_ERROR_OK(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: argumento negativo lanza ValueError",
+        appendCode: 'try:\n    area_rectangulo(3, -2)\n    print("RET: NO_ERR")\nexcept ValueError:\n    print("RET: VALUE_ERROR_OK")',
+        regex: "(?:^|[\\r\\n])RET: VALUE_ERROR_OK(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireImports: ["functools"], message: "Usa `wraps` de `functools`." },
+      { requireDecorator: true, message: "Usa sintaxis `@`." },
+      { requireRaise: true, message: "Lanza `ValueError` ante valores `<= 0`." },
+      { requireDefs: ["exigir_positivos", "area_rectangulo"], message: "Define `exigir_positivos` y `area_rectangulo`." }
+    ]
   },
 
   "ej-e12-7": {
     id: "ej-e12-7",
-    title: "Ejercicio E12.7: Fibonacci con @lru_cache",
-    description: "Implementa <code>fib(n)</code> recursivo decorado con <code>@lru_cache</code> de <code>functools</code> e imprime <code>fib(30)</code>.",
+    level: 3,
+    title: "Ejercicio 12-7: Decorador parametrizado @repetir(n)",
+    description:
+      "Crea un decorador parametrizado <code>repetir(n)</code> que ejecute la función decorada <code>n</code> veces y devuelva una lista con los <code>n</code> resultados. Aplícalo con <code>@repetir(3)</code> sobre <code>codigo(prefijo)</code>.",
     filename: "ejercicio_e12_7.py",
-    starterCode: `from functools import lru_cache
+    starterCode: `from functools import wraps
+
+# Define repetir(n) con tres niveles y decóralo sobre codigo(prefijo)
 `,
-    solution: `from functools import lru_cache
+    solution: `from functools import wraps
 
-@lru_cache(maxsize=None)
-def fib(n):
-    if n < 2:
-        return n
-    return fib(n - 1) + fib(n - 2)
+def repetir(n):
+    def decorador(fn):
+        @wraps(fn)
+        def wrapper(*args, **kwargs):
+            return [fn(*args, **kwargs) for _ in range(n)]
+        return wrapper
+    return decorador
 
-print(fib(30))`,
-    tests: [{ label: "Calcula fib(30) = 832040", inputs: [], regex: "832040" }],
-    astChecks: [{ requireDecorators: ["lru_cache"], message: "Decora `fib` con `@lru_cache`." }]
+@repetir(3)
+def codigo(prefijo):
+    return f"{prefijo}-1"`,
+    hints: [
+      "Estructura en 3 capas: `def repetir(n):` -> `def decorador(fn):` -> `def wrapper(*args, **kwargs):`.",
+      "Dentro de `wrapper`, llama a `fn(*args, **kwargs)` `n` veces y devuelve la lista.",
+      "Aplica `@wraps(fn)` sobre `wrapper` y `@repetir(3)` sobre `codigo(prefijo)`."
+    ],
+    tests: [
+      {
+        label: "@repetir(3) devuelve lista de 3 elementos",
+        appendCode: 'print("RET:", codigo("CL"), codigo.__name__)',
+        regex: "(?:^|[\\r\\n])RET: \\['CL-1', 'CL-1', 'CL-1'\\] codigo(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: @repetir(0) devuelve lista vacía",
+        appendCode: '@repetir(0)\ndef eco(x):\n    return x\nprint("RET:", eco("a"))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: @repetir(2) con función numérica",
+        appendCode: '@repetir(2)\ndef doble(x):\n    return x * 2\nprint("RET:", doble(5))',
+        regex: "(?:^|[\\r\\n])RET: \\[10, 10\\](?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireImports: ["functools"], message: "Usa `wraps` de `functools`." },
+      { requireDecorator: true, message: "Usa sintaxis `@`." },
+      { requireDefs: ["repetir", "codigo"], message: "Define `repetir` y `codigo`." },
+      { requireMinDefs: 4, message: "Usa la estructura de 3 niveles para el decorador parametrizado más `codigo`." }
+    ]
   },
 
   "ej-e12-8": {
     id: "ej-e12-8",
-    title: "Ejercicio E12.8: Fibonacci infinito con yield e islice",
-    description: "Crea un generador infinito <code>fib_gen()</code> con <code>yield</code> y usa <code>itertools.islice</code> para imprimir los primeros 15 números.",
+    level: 1,
+    title: "Ejercicio 12-8: Generador de cuenta regresiva con yield",
+    description:
+      "Escribe una función generadora <code>cuenta_regresiva(n)</code> que use <code>yield</code> para producir los enteros desde <code>n</code> bajando hasta <code>0</code> inclusive (si <code>n &lt; 0</code> no produce nada).",
     filename: "ejercicio_e12_8.py",
-    starterCode: `from itertools import islice
+    starterCode: `# Define el generador cuenta_regresiva(n) usando yield
 `,
-    solution: `from itertools import islice
-
-def fib_gen():
-    a, b = 0, 1
-    while True:
-        yield a
-        a, b = b, a + b
-
-print(list(islice(fib_gen(), 15)))`,
-    tests: [{ label: "Imprime los primeros 15 de Fibonacci", inputs: [], regex: "0, 1, 1, 2, 3, 5, 8[\\s\\S]*377" }],
-    astChecks: [{ requireYield: true, message: "Usa `yield`." }, { requireCalls: ["islice"], message: "Usa `islice()`." }]
+    solution: `def cuenta_regresiva(n):
+    actual = n
+    while actual >= 0:
+        yield actual
+        actual -= 1`,
+    hints: [
+      "Usa `while actual >= 0:` con `yield actual` y luego `actual -= 1`.",
+      "No devuelvas una lista con `return`; usar `yield` convierte la función en generador.",
+      "Si `n < 0`, la condición `actual >= 0` es falsa desde el inicio y produce 0 elementos."
+    ],
+    tests: [
+      {
+        label: "Cuenta desde 3 hasta 0 y verifica que es generador",
+        appendCode: 'g = cuenta_regresiva(3)\nprint("RET:", hasattr(g, "__next__"), list(g), list(g))',
+        regex: "(?:^|[\\r\\n])RET: True \\[3, 2, 1, 0\\] \\[\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: n=0 produce [0]",
+        appendCode: 'print("RET:", list(cuenta_regresiva(0)))',
+        regex: "(?:^|[\\r\\n])RET: \\[0\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: n negativo produce []",
+        appendCode: 'print("RET:", list(cuenta_regresiva(-2)))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["cuenta_regresiva"], message: "Define `cuenta_regresiva`." },
+      { requireYield: true, message: "Usa `yield` para que sea una función generadora." }
+    ]
   },
 
   "ej-e12-9": {
     id: "ej-e12-9",
-    title: "Ejercicio E12.9: Lector perezoso de archivos",
-    description: "Crea un generador <code>leer_lineas(ruta)</code> que abra <code>learning_python.txt</code> y produzca cada línea limpia con <code>yield</code>.",
+    level: 2,
+    title: "Ejercicio 12-9: Generador de ventas sobre un umbral",
+    description:
+      "Crea un generador <code>ventas_mayores(montos, minimo)</code> que use <code>yield</code> para entregar únicamente los montos mayores o iguales a <code>minimo</code> sin crear listas intermedias.",
     filename: "ejercicio_e12_9.py",
-    useVfs: true,
-    starterCode: `def leer_lineas(ruta):
-    pass
-
-for ln in leer_lineas("learning_python.txt"):
-    print(ln)
+    starterCode: `# Define ventas_mayores(montos, minimo) usando yield
 `,
-    solution: `def leer_lineas(ruta):
-    with open(ruta) as f:
-        for linea in f:
-            yield linea.rstrip()
-
-for ln in leer_lineas("learning_python.txt"):
-    print(ln)`,
-    tests: [{ label: "Lee las 3 líneas perezosamente", inputs: [], regex: "^(?:.+\\n){2,}.+$" }],
-    astChecks: [{ requireYield: true, message: "Usa `yield`." }, { requireWith: true, message: "Usa `with open(...)`." }]
+    solution: `def ventas_mayores(montos, minimo):
+    for m in montos:
+        if m >= minimo:
+            yield m`,
+    hints: [
+      "Recorre `for m in montos:`.",
+      "Si `m >= minimo:`, entrega `yield m`.",
+      "Comprueba que el límite exacto (`m == minimo`) sí se incluye."
+    ],
+    tests: [
+      {
+        label: "Filtra montos >= 2000 con generador perezoso",
+        appendCode: 'g = ventas_mayores([500, 2000, 1500, 4500], 2000)\nprint("RET:", hasattr(g, "__next__"), list(g))',
+        regex: "(?:^|[\\r\\n])RET: True \\[2000, 4500\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: lista vacía produce []",
+        appendCode: 'print("RET:", list(ventas_mayores([], 1000)))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: ninguno supera el mínimo",
+        appendCode: 'print("RET:", list(ventas_mayores([100, 200], 500)))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["ventas_mayores"], message: "Define `ventas_mayores`." },
+      { requireYield: true, message: "Usa `yield`." },
+      { requireIf: true, message: "Filtra con `if`." }
+    ]
   },
 
   "ej-e12-10": {
     id: "ej-e12-10",
-    title: "Ejercicio E12.10: Potencia recursiva",
-    description: "Implementa <code>potencia(base, exp)</code> de forma recursiva (caso base <code>exp == 0</code> devuelve <code>1</code>).",
+    level: 2,
+    title: "Ejercicio 12-10: Potencia recursiva con caso base",
+    description:
+      "Implementa de forma recursiva <code>potencia(base, exp)</code> (para enteros <code>exp &gt;= 0</code>): caso base <code>exp == 0</code> devuelve <code>1</code>; caso recursivo devuelve <code>base * potencia(base, exp - 1)</code>.",
     filename: "ejercicio_e12_10.py",
-    starterCode: `def potencia(base, exp):
-    pass
-
-print(potencia(2, 5))
+    starterCode: `# Define potencia(base, exp) recursivamente (sin usar ** ni pow)
 `,
     solution: `def potencia(base, exp):
     if exp == 0:
         return 1
-    return base * potencia(base, exp - 1)
-
-print(potencia(2, 5))`,
-    tests: [{ label: "Calcula 2^5 = 32", inputs: [], regex: "32" }],
-    astChecks: [{ requireDefs: ["potencia"], message: "Define `potencia`." }, { requireCalls: ["potencia"], message: "Llama recursivamente a `potencia`." }]
+    return base * potencia(base, exp - 1)`,
+    hints: [
+      "Caso base: `if exp == 0: return 1`.",
+      "Paso recursivo: `return base * potencia(base, exp - 1)`.",
+      "No uses el operador `**` ni `pow()`; la función debe llamarse a sí misma."
+    ],
+    tests: [
+      {
+        label: "2 elevado a 5 es 32",
+        appendCode: 'print("RET:", potencia(2, 5))',
+        regex: "(?:^|[\\r\\n])RET: 32(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: exponente 0 devuelve 1",
+        appendCode: 'print("RET:", potencia(7, 0))',
+        regex: "(?:^|[\\r\\n])RET: 1(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: 3 elevado a 4 es 81",
+        appendCode: 'print("RET:", potencia(3, 4))',
+        regex: "(?:^|[\\r\\n])RET: 81(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["potencia"], message: "Define `potencia`." },
+      { requireCalls: ["potencia"], message: "`potencia` debe llamarse recursivamente a sí misma." },
+      { requireIf: true, message: "Incluye el caso base con `if`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
   },
 
   "ej-e12-11": {
     id: "ej-e12-11",
-    title: "Ejercicio E12.11: Aplanar listas anidadas",
-    description: "Crea una función recursiva <code>aplanar(lista)</code> que convierta <code>[1, [2, [3, 4]], 5]</code> en <code>[1, 2, 3, 4, 5]</code>.",
+    level: 3,
+    title: "Ejercicio 12-11: Suma recursiva de listas anidadas",
+    description:
+      "Escribe la función recursiva <code>sumar_anidado(datos)</code> que reciba una lista que puede contener enteros y otras listas anidadas a cualquier profundidad, y devuelva la suma total de todos los enteros.",
     filename: "ejercicio_e12_11.py",
-    starterCode: `def aplanar(lista):
+    starterCode: `# Define sumar_anidado(datos) recorriendo elementos y llamándose a sí misma si elem es list
+`,
+    solution: `def sumar_anidado(datos):
+    total = 0
+    for elem in datos:
+        if isinstance(elem, list):
+            total += sumar_anidado(elem)
+        else:
+            total += elem
+    return total`,
+    hints: [
+      "Inicializa `total = 0` y recorre `for elem in datos:`.",
+      "Comprueba `if isinstance(elem, list): total += sumar_anidado(elem)`.",
+      "En el `else:` suma `total += elem` y devuelve `total`."
+    ],
+    tests: [
+      {
+        label: "Lista con 3 niveles de anidación",
+        appendCode: 'print("RET:", sumar_anidado([1, [2, [3, 4]], 5]))',
+        regex: "(?:^|[\\r\\n])RET: 15(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: lista vacía y sublistas vacías",
+        appendCode: 'print("RET:", sumar_anidado([[], [[]]]))',
+        regex: "(?:^|[\\r\\n])RET: 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: montos con negativos",
+        appendCode: 'print("RET:", sumar_anidado([100, [-40, [60]], 80]))',
+        regex: "(?:^|[\\r\\n])RET: 200(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["sumar_anidado"], message: "Define `sumar_anidado`." },
+      { requireCalls: ["sumar_anidado", "isinstance"], message: "Usa `isinstance(elem, list)` y recursión con `sumar_anidado`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
+  },
+
+  "ej-m12-p4-1": {
+    id: "ej-m12-p4-1",
+    level: 1,
+    title: "Proyecto 4 · Etapa 1: Decorador @exigir_monto_positivo y CuentaBancaria",
+    description:
+      "Implementa el decorador <code>exigir_monto_positivo(fn)</code> con <code>@wraps(fn)</code> que lance <code>ValueError</code> si <code>monto &lt;= 0</code>, y aplícalo sobre <code>depositar(self, monto)</code> y <code>retirar(self, monto)</code> de <code>CuentaBancaria(titular, saldo=0, moneda=\"CLP\")</code>. En <code>retirar</code>, lanza <code>ValueError</code> también si <code>monto &gt; self.saldo</code>.",
+    filename: "mini_banco_1.py",
+    starterCode: `from functools import wraps
+
+def exigir_monto_positivo(fn):
+    # Completa el wrapper(self, monto) con @wraps(fn)
     pass
 
-print(aplanar([1, [2, [3, 4]], 5]))
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+        self.movimientos = []
 `,
-    solution: `def aplanar(lista):
-    res = []
-    for item in lista:
-        if isinstance(item, list):
-            res.extend(aplanar(item))
-        else:
-            res.append(item)
-    return res
+    solution: `from functools import wraps
 
-print(aplanar([1, [2, [3, 4]], 5]))`,
-    tests: [{ label: "Aplana la lista anidada", inputs: [], regex: "\\[1, 2, 3, 4, 5\\]" }],
-    astChecks: [{ requireDefs: ["aplanar"], message: "Define `aplanar`." }, { requireCalls: ["aplanar"], message: "Llama recursivamente a `aplanar`." }]
+def exigir_monto_positivo(fn):
+    @wraps(fn)
+    def wrapper(self, monto):
+        if monto <= 0:
+            raise ValueError("El monto debe ser positivo")
+        return fn(self, monto)
+    return wrapper
+
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+        self.movimientos = []
+
+    @exigir_monto_positivo
+    def depositar(self, monto):
+        self.saldo += monto
+        self.movimientos.append(monto)
+        return self.saldo
+
+    @exigir_monto_positivo
+    def retirar(self, monto):
+        if monto > self.saldo:
+            raise ValueError("Saldo insuficiente")
+        self.saldo -= monto
+        self.movimientos.append(-monto)
+        return self.saldo`,
+    hints: [
+      "Usa `@wraps(fn)` sobre `def wrapper(self, monto):` validando `if monto <= 0: raise ValueError(...)`.",
+      "Aplica `@exigir_monto_positivo` sobre `depositar` y `retirar`.",
+      "En `retirar`, verifica `if monto > self.saldo: raise ValueError(...)` antes de descontar y registrar `-monto`."
+    ],
+    tests: [
+      {
+        label: "Depósito y retiro válidos registran movimientos y conservan __name__",
+        appendCode: 'c = CuentaBancaria("Camila", 10000)\nc.depositar(5000)\nc.retirar(3000)\nprint("RET:", c.saldo, c.movimientos, c.moneda, c.depositar.__name__)',
+        regex: "(?:^|[\\r\\n])RET: 12000 \\[5000, -3000\\] CLP depositar(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: monto 0 lanza ValueError",
+        appendCode: 'c = CuentaBancaria("Mateo", 5000)\ntry:\n    c.depositar(0)\n    print("RET: NO_ERR")\nexcept ValueError:\n    print("RET: VALUE_ERROR_OK")',
+        regex: "(?:^|[\\r\\n])RET: VALUE_ERROR_OK(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: retiro mayor al saldo lanza ValueError sin alterar saldo",
+        appendCode: 'c = CuentaBancaria("Ana", 1000)\ntry:\n    c.retirar(2000)\n    print("RET: NO_ERR")\nexcept ValueError:\n    print("RET: OK", c.saldo)',
+        regex: "(?:^|[\\r\\n])RET: OK 1000(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireImports: ["functools"], message: "Importa `wraps` de `functools`." },
+      { requireDecorator: true, message: "Aplica `@exigir_monto_positivo` y `@wraps(fn)`." },
+      { requireClasses: ["CuentaBancaria"], message: "Define `CuentaBancaria`." },
+      { requireRaise: true, message: "Lanza `ValueError` ante montos inválidos." }
+    ]
+  },
+
+  "ej-m12-p4-2": {
+    id: "ej-m12-p4-2",
+    level: 2,
+    title: "Proyecto 4 · Etapa 2: MiniBanco con transferencias y ranking lambda",
+    description:
+      "Implementa <code>MiniBanco</code> con <code>abrir_cuenta(self, titular, saldo=0)</code>, <code>transferir(self, origen, destino, monto)</code> (que descuente del origen antes de depositar en destino y lance <code>ValueError</code> si falta saldo o <code>monto &lt;= 0</code>) y <code>ranking_por_saldo(self)</code> devolviendo tuplas <code>(titular, saldo)</code> ordenadas de mayor a menor usando <code>sorted</code> y <code>lambda</code>.",
+    filename: "mini_banco_2.py",
+    starterCode: `class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self.saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self.saldo:
+            raise ValueError("Retiro inválido")
+        self.saldo -= monto
+
+class MiniBanco:
+    # Implementa __init__, abrir_cuenta, transferir y ranking_por_saldo
+    pass
+`,
+    solution: `class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self.saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self.saldo:
+            raise ValueError("Retiro inválido")
+        self.saldo -= monto
+
+
+class MiniBanco:
+    def __init__(self):
+        self.cuentas = {}
+
+    def abrir_cuenta(self, titular, saldo=0):
+        self.cuentas[titular] = CuentaBancaria(titular, saldo)
+
+    def transferir(self, origen, destino, monto):
+        self.cuentas[origen].retirar(monto)
+        self.cuentas[destino].depositar(monto)
+
+    def ranking_por_saldo(self):
+        ordenadas = sorted(self.cuentas.values(), key=lambda c: c.saldo, reverse=True)
+        return [(c.titular, c.saldo) for c in ordenadas]`,
+    hints: [
+      "Guarda las cuentas en `self.cuentas = {}` indexadas por `titular`.",
+      "En `transferir`, llama primero a `self.cuentas[origen].retirar(monto)` y luego a `.depositar(monto)` en `destino`.",
+      "En `ranking_por_saldo`, usa `sorted(self.cuentas.values(), key=lambda c: c.saldo, reverse=True)`."
+    ],
+    tests: [
+      {
+        label: "Transferencia válida y ranking de mayor a menor",
+        appendCode: 'b = MiniBanco()\nb.abrir_cuenta("Ana", 10000)\nb.abrir_cuenta("Mateo", 4000)\nb.transferir("Ana", "Mateo", 7000)\nprint("RET:", b.ranking_por_saldo())',
+        regex: "(?:^|[\\r\\n])RET: \\[\\('Mateo', 11000\\), \\('Ana', 3000\\)\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: transferencia sin fondos no altera ningún saldo",
+        appendCode: 'b = MiniBanco()\nb.abrir_cuenta("Ana", 1000)\nb.abrir_cuenta("Luis", 500)\ntry:\n    b.transferir("Ana", "Luis", 5000)\n    print("RET: NO_ERR")\nexcept ValueError:\n    print("RET: OK", b.cuentas["Ana"].saldo, b.cuentas["Luis"].saldo)',
+        regex: "(?:^|[\\r\\n])RET: OK 1000 500(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: banco vacío devuelve ranking []",
+        appendCode: 'b = MiniBanco()\nprint("RET:", b.ranking_por_saldo())',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["CuentaBancaria", "MiniBanco"], message: "Define `CuentaBancaria` y `MiniBanco`." },
+      { requireDefs: ["abrir_cuenta", "transferir", "ranking_por_saldo"], message: "Define los tres métodos de `MiniBanco`." },
+      { requireLambda: true, message: "Usa `lambda` en `ranking_por_saldo`." },
+      { requireCalls: ["sorted"], message: "Usa `sorted(...)`." }
+    ]
+  },
+
+  "ej-m12-p4-3": {
+    id: "ej-m12-p4-3",
+    level: 3,
+    title: "Proyecto 4 · Etapa 3: Generador de auditoría y suma recursiva de lotes",
+    description:
+      "Implementa dos herramientas de auditoría para el Mini Banco: el generador <code>filtrar_movimientos(movimientos, minimo)</code> usando <code>yield</code> para entregar movimientos con <code>abs(m) &gt;= minimo</code>, y la función recursiva <code>sumar_lotes(datos)</code> para sumar transferencias anidadas en listas de cualquier profundidad.",
+    filename: "mini_banco_3.py",
+    starterCode: `# Define el generador filtrar_movimientos(movimientos, minimo) con yield y la función recursiva sumar_lotes(datos)
+`,
+    solution: `def filtrar_movimientos(movimientos, minimo):
+    for m in movimientos:
+        if abs(m) >= minimo:
+            yield m
+
+
+def sumar_lotes(datos):
+    total = 0
+    for elem in datos:
+        if isinstance(elem, list):
+            total += sumar_lotes(elem)
+        else:
+            total += elem
+    return total`,
+    hints: [
+      "En `filtrar_movimientos`, recorre `movimientos` y haz `yield m` cuando `abs(m) >= minimo`.",
+      "En `sumar_lotes`, comprueba `if isinstance(elem, list): total += sumar_lotes(elem)`.",
+      "Asegúrate de devolver `total` con `return` en `sumar_lotes` y usar `yield` en `filtrar_movimientos`."
+    ],
+    tests: [
+      {
+        label: "Generador filtra positivos y negativos por abs() y lotes suman bien",
+        appendCode: 'g = filtrar_movimientos([500, -3000, 2000, -100], 2000)\nprint("RET:", hasattr(g, "__next__"), list(g), sumar_lotes([1000, [2000, [500]], 500]))',
+        regex: "(?:^|[\\r\\n])RET: True \\[-3000, 2000\\] 4000(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: listas vacías",
+        appendCode: 'print("RET:", list(filtrar_movimientos([], 1000)), sumar_lotes([]))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\] 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: lotes con 3 niveles y saldo neto con retiros",
+        appendCode: 'print("RET:", sumar_lotes([[1000, [-200]], 300]))',
+        regex: "(?:^|[\\r\\n])RET: 1100(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["filtrar_movimientos", "sumar_lotes"], message: "Define `filtrar_movimientos` y `sumar_lotes`." },
+      { requireYield: true, message: "Usa `yield` en `filtrar_movimientos`." },
+      { requireCalls: ["abs", "isinstance", "sumar_lotes"], message: "Usa `abs()`, `isinstance()` y recursión con `sumar_lotes`." },
+      { requireReturn: true, message: "Usa `return` en `sumar_lotes`." }
+    ]
   },
 
   "ej-e13-1": {

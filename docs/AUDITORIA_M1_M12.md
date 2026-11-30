@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **111 capítulos totales** (71 en M1–M12) y **240 ejercicios totales** (**32 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **112 capítulos totales** (72 en M1–M12) y **243 ejercicios totales** (**21 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
@@ -76,18 +76,19 @@
 | `m11-leccion-3` | mod-11 | No | 579 | 3 | 8 | 0 | 3 | 1 | 2 | No | No | No | No |
 | `m11-leccion-4` | mod-11 | No | 672 | 3 | 8 | 0 | 3 | 1 | 1 | No | No | No | No |
 | `m11-resumen` | mod-11 | No | 192 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
-| `m12-leccion-1` | mod-12 | No | 713 | 3 | 6 | 0 | 3 | 0 | 2 | No | No | No | No |
-| `m12-leccion-2` | mod-12 | No | 783 | 4 | 4 | 0 | 3 | 2 | 2 | No | No | No | No |
-| `m12-leccion-3` | mod-12 | No | 731 | 4 | 4 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m12-leccion-4` | mod-12 | No | 727 | 4 | 4 | 0 | 3 | 2 | 2 | No | No | No | No |
-| `m12-leccion-5` | mod-12 | No | 755 | 4 | 4 | 0 | 3 | 1 | 2 | No | No | No | No |
-| `m12-resumen` | mod-12 | No | 253 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m12-leccion-1` | mod-12 | Sí | 905 | 6 | 6 | 2 | 4 | 0 | 2 | Sí | Sí | Sí | Sí |
+| `m12-leccion-2` | mod-12 | Sí | 911 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
+| `m12-leccion-3` | mod-12 | Sí | 901 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m12-leccion-4` | mod-12 | Sí | 905 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
+| `m12-leccion-5` | mod-12 | Sí | 909 | 6 | 6 | 2 | 4 | 1 | 2 | Sí | Sí | Sí | Sí |
+| `m12-resumen` | mod-12 | No | 452 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m12-proyecto-4` | mod-12 | Sí | 903 | 6 | 6 | 2 | 3 | 0 | 3 | Sí | Sí | Sí | Sí |
 
 ---
 
 ## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
-- **M1–M12 (alcance Fase 3):** **32** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **30** | **solo regex**: **32** | **con `inputs`**: **9** | starters pre-resueltos: **5** | con test trivial: **0**.
+- **M1–M12 (alcance Fase 3):** **21** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **20** | **solo regex**: **21** | **con `inputs`**: **8** | starters pre-resueltos: **5** | con test trivial: **0**.
 - **M13–M18 (fuera de alcance en Fase 3):** **62** ejercicios legacy (starters pre-resueltos: **1**, correspondiente a `ej-e15-5`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
@@ -113,17 +114,6 @@
 | `ej-e11-6` | `m11-leccion-3` | 1 | No | No | No | No | No |
 | `ej-e11-7` | `m11-leccion-3` | 1 | No | No | No | No | No |
 | `ej-e11-8` | `m11-leccion-4` | 1 | No | No | No | No | No |
-| `ej-e12-1` | `m12-leccion-1` | 2 | No | No | No | No | No |
-| `ej-e12-2` | `m12-leccion-1` | 1 | No | No | No | No | No |
-| `ej-e12-3` | `m12-leccion-2` | 1 | No | No | No | No | No |
-| `ej-e12-4` | `m12-leccion-2` | 1 | No | No | No | No | No |
-| `ej-e12-5` | `m12-leccion-3` | 1 | No | No | No | No | No |
-| `ej-e12-6` | `m12-leccion-3` | 1 | No | No | No | No | No |
-| `ej-e12-7` | `m12-leccion-3` | 1 | No | No | No | No | No |
-| `ej-e12-8` | `m12-leccion-4` | 1 | No | No | No | No | No |
-| `ej-e12-9` | `m12-leccion-4` | 1 | No | No | No | No | No |
-| `ej-e12-10` | `m12-leccion-5` | 1 | No | No | No | No | No |
-| `ej-e12-11` | `m12-leccion-5` | 1 | No | No | No | No | No |
 
 ---
 
@@ -143,7 +133,7 @@
 | `class` | M8-L1 (`m8-leccion-1`) | `m8-leccion-1` (playground `clase_mascota.py`) | ✅ En orden |
 | `with` | M9-L1 (`m9-leccion-1`) | `m9-leccion-1` (starter `ej-10-1`) | ✅ En orden |
 | `try` | M9-L3 (`m9-leccion-3`) | `m9-leccion-3` (starter `ej-10-6`) | ✅ En orden |
-| `comprensiones` | M11-L2 (`m11-leccion-2`) | `m12-leccion-2` (playground `late_binding_trampa.py`) | ✅ En orden |
+| `comprensiones` | M11-L2 (`m11-leccion-2`) | `m12-leccion-1` (playground `orden_superior_lambda.py`) | ✅ En orden |
 | `lambda` | M12-L1 (`m12-leccion-1`) | `m12-leccion-1` (playground `orden_superior_lambda.py`) | ✅ En orden |
 
 ### 3.2 Todas las apariciones prematuras detectadas por AST (3)
@@ -188,4 +178,4 @@ Enunciados y secuencias que siguen de cerca *Python Crash Course* (Eric Matthes)
 | **3J** | `mod-9` | 4 lecc. + 1 res. | 13 | 5 | 0 | L (~3 h) | L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`. |
 | **3K** | `mod-10` | 0 lecc. + 1 res. | 9 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen; **reforzar práctica** (de 3 a 6–9 ejercicios); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración guiada por pruebas. |
 | **3L** | `mod-11` | 4 lecc. + 1 res. | 8 | 0 | 0 | M (~2 h) | L1–L4 + resumen; todos los ejercicios con `hints` + `level` y contextos propios (referencias/copias ya cubiertas en M5-L4). |
-| **3M** | `mod-12` | 5 lecc. + 1 res. | 11 | 0 | 0 | L (~3 h) | L1–L5 + resumen + **Proyecto integrador 4 (Mini banco)** preparado para continuar con POO avanzada en M13. |
+| **3M** | `mod-12` | 0 lecc. + 1 res. | 14 | 0 | 0 | L (~3 h) | L1–L5 + resumen + **Proyecto integrador 4 (Mini banco)** preparado para continuar con POO avanzada en M13. |

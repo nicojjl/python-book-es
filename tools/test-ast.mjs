@@ -418,3 +418,40 @@ test("M10 todos los ejercicios (ej-11-1..3 y ej-m10-*) rechazan trampas y aprueb
 });
 
 console.log(`\n✅ Total actualizado M10: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M12 trampas de funciones avanzadas con el analizador real (sin lambda, sin nonlocal, sin decorador, sin yield)", () => {
+  // 1. Sin lambda en ej-e12-2
+  const ex2 = exercises["ej-e12-2"];
+  assert.equal(runAst('def ordenar_por_precio(p, d=False):\n    return p', ex2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex2.solution, ex2.astChecks).every((x) => x.ok), true);
+
+  // 2. Sin nonlocal en ej-e12-4
+  const ex4 = exercises["ej-e12-4"];
+  assert.equal(runAst('def crear_contador(inicio=0, paso=1):\n    return lambda: 1', ex4.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex4.solution, ex4.astChecks).every((x) => x.ok), true);
+
+  // 3. Sin decorador en ej-e12-5
+  const ex5 = exercises["ej-e12-5"];
+  assert.equal(runAst('def en_mayusculas(fn):\n    return fn\ndef saludar(n):\n    return n.upper()', ex5.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex5.solution, ex5.astChecks).every((x) => x.ok), true);
+
+  // 4. Sin yield (devolviendo lista) en ej-e12-8 y ej-m12-p4-3
+  const ex8 = exercises["ej-e12-8"];
+  assert.equal(runAst('def cuenta_regresiva(n):\n    return list(range(n, -1, -1))', ex8.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
+});
+
+test("M12 (ej-e12-1..11) y Proyecto Integrador 4 (ej-m12-p4-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m12Ids = [
+    "ej-e12-1", "ej-e12-2", "ej-e12-3", "ej-e12-4", "ej-e12-5",
+    "ej-e12-6", "ej-e12-7", "ej-e12-8", "ej-e12-9", "ej-e12-10", "ej-e12-11",
+    "ej-m12-p4-1", "ej-m12-p4-2", "ej-m12-p4-3"
+  ];
+  for (const id of m12Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M12 + Proyecto 4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

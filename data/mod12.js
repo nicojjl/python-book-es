@@ -1,656 +1,1196 @@
 window.MOD12_DATA = [
   {
     id: "m12-leccion-1",
+    v: 2,
     title: "Lección 1. Funciones como objetos",
     isSub: false,
     html: `
       <h1>Módulo 12 · Lección 1: Funciones como objetos</h1>
-      <p>
-        En muchos lenguajes clásicos, los datos (números, cadenas, estructuras) viven en un mundo y las funciones viven en otro distinto: los datos pueden guardarse en variables o pasarse como argumentos, mientras que las funciones solo sirven para ser llamadas. Si alguna vez intentaste diseñar un menú con diez operaciones distintas o un sistema de ordenamiento configurable, probablemente terminaste escribiendo una cadena interminable de <code>if / elif / else</code> que resulta difícil de leer y todavía más difícil de ampliar cuando aparece una nueva operación.
-      </p>
-      <p>
-        En Python esa separación no existe. Cuando escribes <code>def saludar():</code>, el intérprete no solo registra un bloque de instrucciones: crea un <strong>objeto función en memoria</strong> y pega la etiqueta <code>saludar</code> a ese objeto, exactamente igual que cuando escribes <code>x = 42</code>. Por eso se dice que en Python las funciones son <strong>ciudadanos de primera clase</strong> (<em>first-class objects</em>): pueden asignarse a otras variables, almacenarse dentro de listas o diccionarios, pasarse como argumento a otras funciones y devolverse como resultado.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-3">Funciones con <code>return</code></a> y <a href="#m5-leccion-1">Diccionarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Tratar funciones como valores de primera clase: asignarlas a variables, guardarlas en diccionarios y pasarlas como argumentos.</li>
+            <li>Reemplazar cadenas largas de <code>if-elif</code> por una tabla de despacho (<em>dispatch table</em>).</li>
+            <li>Escribir funciones anónimas breves con <code>lambda</code> para ordenar y transformar colecciones con <code>sorted()</code>, <code>map()</code> y <code>filter()</code>.</li>
+            <li>Distinguir cuándo pasar una referencia a función (<code>f</code>) frente a invocarla (<code>f()</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En Python, una función no es un bloque especial atrapado en la sintaxis: es un <strong>objeto común y
+        corriente</strong>, igual que un entero o un texto. Puedes guardarla en una variable, meterla dentro de un
+        diccionario de operaciones de caja o entregársela a otra función para que decida cómo ordenar una lista de
+        productos. Esa idea desbloquea los patrones más expresivos del lenguaje.
       </p>
 
-      <h2>1.1 Referenciar una función frente a invocarla</h2>
+      <h2>1. Referenciar (<code>f</code>) frente a invocar (<code>f()</code>)</h2>
       <p>
-        La distinción más importante de esta lección cabe en dos caracteres: los paréntesis <code>()</code>. Escribir <code>saludar</code> sin paréntesis evalúa el <strong>objeto función en sí mismo</strong> (su dirección y metadatos en memoria). En cambio, escribir <code>saludar()</code> ordena al intérprete <strong>ejecutar</strong> el cuerpo de la función y devolver su valor de retorno. Confundir ambos conceptos es el origen de muchos errores sutiles al programar en estilo funcional.
+        Cuando escribes <code>aplicar_iva</code> sin paréntesis, te refieres al objeto función en sí mismo; cuando
+        escribes <code>aplicar_iva(1000)</code> con paréntesis, la ejecutas y obtienes su resultado. Gracias a esta
+        distinción puedes crear una <strong>función de orden superior</strong>: una función que recibe otra función
+        como parámetro y la aplica sobre sus datos.
       </p>
+      <p>
+        Piensa en una máquina etiquetadora en una feria: la máquina recorre siempre los mismos productos, pero tú le
+        cambias el cabezal (la función) según quieras calcular IVA, aplicar descuento o formatear el nombre. Así evitas
+        duplicar el bucle una y otra vez.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-1-a">Al pasar <code>doble</code> (sin paréntesis) a <code>transformar([100, 200], doble)</code>, ¿qué lista se imprimirá?</label>
+          <textarea id="pred-m12-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>transformar</code> invoca <code>doble(x)</code> sobre cada elemento y devuelve <code>[200, 400]</code>.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="funciones_como_objetos.py">
-        <textarea class="code-editor" spellcheck="false">def aplicar_iva(monto: float) -> float:
-    """Devuelve el monto con un 19% de IVA incluido."""
-    return round(monto * 1.19, 2)
+        <textarea class="code-editor" spellcheck="false">def doble(x):
+    return x * 2
 
-# Referencia al objeto función (SIN paréntesis)
-calculador = aplicar_iva
+def transformar(lista, operacion):
+    salida = []
+    for elem in lista:
+        salida.append(operacion(elem))
+    return salida
 
-print("Nombre interno:", calculador.__name__)
-print("Documentación:", calculador.__doc__)
-print("¿Es invocable?:", callable(calculador))
-print("Resultado:", calculador(10000))</textarea>
+fn = doble
+print("Nombre:", fn.__name__)
+print("Resultado:", transformar([100, 200, 300], fn))</textarea>
       </div>
 
+      <h2>2. Tablas de despacho (<em>dispatch tables</em>) con diccionarios</h2>
       <p>
-        Analicemos qué ocurrió en memoria línea por línea. En la primera línea, <code>def aplicar_iva(...)</code> construye un objeto de clase <code>function</code> en el <em>heap</em> y le asigna atributos internos como <code>__name__</code> y <code>__doc__</code>. Cuando ejecutamos <code>calculador = aplicar_iva</code> sin paréntesis, no se calcula ningún IVA ni se duplica el código: simplemente creamos una segunda etiqueta que apunta al mismo objeto función.
-      </p>
-      <p>
-        Al inspeccionar <code>calculador.__name__</code>, Python responde <code>"aplicar_iva"</code> porque el nombre pertenece al objeto, no a la variable que lo referencia. La función incorporada <code>callable(obj)</code> confirma si un objeto soporta el protocolo de llamada <code>()</code>, devolviendo <code>True</code> para funciones, métodos y clases, y <code>False</code> para números o cadenas. Finalmente, <code>calculador(10000)</code> sí incluye paréntesis y dispara la ejecución real.
-      </p>
-
-      <div class="callout">
-        <div class="callout-title">Trampa clásica: olvidar o sobrar paréntesis</div>
-        <p>Si escribes <code>calculador = aplicar_iva()</code> en lugar de <code>calculador = aplicar_iva</code>, Python intenta ejecutar la función en ese instante (lanzando <code>TypeError</code> si faltan argumentos) y guarda el <em>resultado</em>, no la función. Recuerda siempre: sin paréntesis transportas la herramienta; con paréntesis la usas.</p>
-      </div>
-
-      <h2>1.2 Tablas de despacho (<em>dispatch tables</em>) con diccionarios</h2>
-      <p>
-        Una aplicación inmediata y muy limpia de las funciones como objetos es reemplazar cadenas largas de <code>if / elif</code> por un diccionario que asocie comandos (claves) con funciones (valores). Este patrón se conoce en ingeniería de software como <strong>tabla de despacho</strong> (<em>dispatch table</em>): ofrece búsqueda en tiempo promedio O(1) y permite añadir operaciones nuevas agregando solo una entrada al diccionario, sin tocar la lógica de control.
+        Cuando un programa debe elegir entre varias operaciones según un comando de texto (como <code>"iva"</code>,
+        <code>"descuento"</code> o <code>"envio"</code>), guardar las funciones directamente como valores de un
+        diccionario reemplaza largas cadenas de <code>if-elif-else</code> por una búsqueda limpia en tiempo constante.
+        Agregar una operación nueva consiste simplemente en añadir una clave más al diccionario.
       </p>
 
       <div class="code-playground" data-filename="dispatch_table.py">
-        <textarea class="code-editor" spellcheck="false">def sumar(a, b):
-    return a + b
+        <textarea class="code-editor" spellcheck="false">def sumar_iva(m):
+    return round(m * 1.19)
 
-def restar(a, b):
-    return a - b
+def quitar_diez(m):
+    return m * 90 // 100
 
-def multiplicar(a, b):
-    return a * b
-
-operaciones = {
-    "sumar": sumar,
-    "restar": restar,
-    "multiplicar": multiplicar,
+reglas = {
+    "iva": sumar_iva,
+    "descuento": quitar_diez,
 }
 
-for nombre in ["sumar", "multiplicar", "dividir"]:
-    fn = operaciones.get(nombre)
-    if fn is not None:
-        print(f"{nombre}(8, 3) = {fn(8, 3)}")
-    else:
-        print(f"Operación desconocida: {nombre}")</textarea>
+for clave in ["iva", "descuento"]:
+    print(clave, "->", reglas[clave](10000))</textarea>
       </div>
 
+      <h2>3. Funciones anónimas con <code>lambda</code> para ordenar y filtrar</h2>
       <p>
-        Observa cómo el diccionario <code>operaciones</code> guarda referencias directas a las funciones sin ejecutarlas. Dentro del bucle, <code>operaciones.get(nombre)</code> devuelve la función correspondiente o <code>None</code> si el comando no existe, evitando un <code>KeyError</code>. Solo cuando comprobamos <code>if fn is not None:</code> invocamos <code>fn(8, 3)</code>. Si mañana tu aplicación necesita <code>potencia</code> o <code>modulo</code>, basta con definir la función y registrarla en el diccionario.
+        A veces solo necesitas una función minúscula de una sola expresión para pasarla como argumento <code>key=</code>
+        a <code>sorted()</code>, <code>min()</code> o <code>max()</code> (tal como te adelantamos en
+        <a href="#m5-leccion-3">Módulo 5 · Lección 3</a>). La sintaxis <code>lambda parametros: expresion</code> crea
+        esa función al vuelo sin necesidad de un bloque <code>def</code> separado.
       </p>
-
-      <h2>1.3 Funciones de orden superior y expresiones <code>lambda</code></h2>
       <p>
-        Una <strong>función de orden superior</strong> (<em>higher-order function</em>) es aquella que recibe otra función como argumento o devuelve una función como resultado. Ya usaste varias sin darte cuenta: <code>sorted()</code>, <code>min()</code>, <code>max()</code>, <code>map()</code> y <code>filter()</code> aceptan una función de transformación mediante el parámetro <code>key</code>. Cuando la función que necesitas pasar es muy corta y solo se usará una vez, Python ofrece las expresiones <strong><code>lambda</code></strong>: funciones anónimas de una sola expresión que devuelven su resultado automáticamente sin escribir <code>return</code>.
+        Usa <code>lambda</code> únicamente para expresiones cortas y evidentes. Si la lógica necesita más de una línea,
+        condicionales complejos o un docstring, define siempre una función normal con <code>def</code> y un nombre claro.
       </p>
 
       <div class="code-playground" data-filename="orden_superior_lambda.py">
         <textarea class="code-editor" spellcheck="false">productos = [
-    {"nombre": "Teclado", "precio": 45000, "stock": 12},
-    {"nombre": "Mouse", "precio": 18000, "stock": 35},
-    {"nombre": "Monitor", "precio": 195000, "stock": 4},
+    {"nombre": "Café", "precio": 1200},
+    {"nombre": "Empanada", "precio": 1800},
+    {"nombre": "Galleta", "precio": 900},
 ]
 
-por_precio = sorted(productos, key=lambda p: p["precio"])
-mas_caro = max(productos, key=lambda p: p["precio"])
+ordenados = sorted(productos, key=lambda p: p["precio"])
+print("Por precio:", [p["nombre"] for p in ordenados])
 
-for item in por_precio:
-    print(f"{item['nombre']}: CLP {item['precio']:,}")
-print("Más caro:", mas_caro["nombre"])</textarea>
+caros = list(filter(lambda p: p["precio"] >= 1200, productos))
+print("Desde $1200:", [p["nombre"] for p in caros])</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="error_no_invocable.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">valor = 5
+valor()</textarea>
       </div>
 
       <p>
-        En este listado, <code>sorted()</code> no sabe cómo comparar dos diccionarios directamente: si intentaras ejecutar <code>sorted(productos)</code> sin <code>key</code>, Python lanzaría un error inmediato porque el operador <code>&lt;</code> no está definido entre diccionarios. Al pasar <code>key=lambda p: p["precio"]</code>, le entregas una regla de extracción: por cada diccionario <code>p</code>, Python evalúa <code>p["precio"]</code> y usa ese número como criterio de ordenamiento.
+        Comprender que una función es un objeto más te abre la puerta a escribir programas mucho más modulares y
+        extensibles. En una aplicación de punto de venta o un sistema de reportes, en lugar de modificar una función
+        gigante llena de condicionales cada vez que aparece una nueva tarifa, una nueva comisión o un nuevo criterio de
+        ordenamiento, simplemente pasas una función nueva como argumento o la registras en tu tabla de despacho. El
+        código que recorre los datos permanece completamente intacto y libre de regresiones.
+      </p>
+      <p>
+        Al decidir entre una función anónima y una función tradicional, guíate por una regla sencilla de legibilidad:
+        cuando una expresión corta cabe cómodamente dentro de una llamada a ordenar o filtrar y su intención salta a la
+        vista en medio segundo, la forma anónima ahorra ruido visual. Apenas necesites un nombre descriptivo, varias
+        ramas condicionales o documentación reutilizable en varios sitios del módulo, crea una función con nombre claro y
+        docstring. Así combinas la concisión del estilo funcional con la claridad que exige el mantenimiento en equipo.
+      </p>
+      <p>
+        También vale la pena observar que muchas funciones de la biblioteca estándar esperan recibir funciones como
+        argumento: ordenar diccionarios por un campo concreto, buscar el elemento máximo según una métrica calculada o
+        aplicar una transformación uniforme sobre una secuencia son tareas cotidianas que se resuelven en una línea
+        cuando dominas las funciones como objetos de primera clase y mantienes tus módulos flexibles ante nuevas reglas de negocio sin duplicar bucles.
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>Error deliberado: ordenar diccionarios sin key</span><span>Traceback</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "orden.py", line 1, in &lt;module&gt;
-    sorted([{"precio": 20}, {"precio": 10}])
-TypeError: '&lt;' not supported between instances of 'dict' and 'dict'</code></pre>
-      </div>
-
       <div class="callout">
-        <div class="callout-title">Cuándo usar <code>def</code> en vez de <code>lambda</code> (PEP 8)</div>
-        <p>Las expresiones <code>lambda</code> están limitadas a una sola expresión (no admiten sentencias como <code>for</code>, <code>try</code> ni asignaciones clásicas) y su <code>__name__</code> siempre aparece como <code>&lt;lambda&gt;</code> en los tracebacks. PEP 8 recomienda <strong>nunca</strong> asignar una lambda a una variable (<code>doble = lambda x: x * 2</code>); si la función merece un nombre, defínela con <code>def</code>.</p>
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>orden_superior_lambda.py</code>, cambia <code>sorted(...)</code> agregando <code>reverse=True</code>
+          para ordenar del producto más caro al más barato sin modificar la lista <code>productos</code> original.
+        </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Nota de arquitectura: pruebas y extensibilidad</div>
-        <p>Pasar funciones como argumentos (inyección de comportamiento) permite desacoplar tu código: una función de procesamiento de pagos puede recibir la función de validación como parámetro, haciendo que probarla en <code>unittest</code> sea trivial sin tocar la lógica interna.</p>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: llamar a la función con <code>()</code> al pasarla como argumento</div>
+        <p>
+          Si escribes <code>transformar([1, 2], doble(5))</code> en lugar de <code>doble</code>, Python evalúa primero
+          <code>doble(5)</code> (el entero <code>10</code>) y luego intenta llamarlo como función, lanzando en Python 3.12:
+        </p>
+        <pre><code>TypeError: 'int' object is not callable</code></pre>
+        <p>
+          Recuerda: pasa la referencia <strong>sin paréntesis</strong> cuando otra función deba invocarla después.
+        </p>
       </div>
 
-      <div class="exercise-mount" data-exercise-id="ej-e12-1"></div>
-      <div class="exercise-mount" data-exercise-id="ej-e12-2"></div>
-    `
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: asignar una <code>lambda</code> a una variable en vez de usar <code>def</code></div>
+        <p>
+          PEP 8 desaconseja escribir <code>f = lambda x: x * 2</code>: su nombre en los tracebacks aparece como
+          <code>&lt;lambda&gt;</code> y dificulta la depuración. Si una función merece nombre propio, usa siempre
+          <code>def</code>.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Al guardar una función en un diccionario de despacho <code>ops = {"iva": sumar_iva}</code>, ¿por qué NO lleva paréntesis?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los paréntesis no son un error de sintaxis, pero ejecutarían la función de inmediato.">
+            <input type="radio" name="q-m12-1-1" value="a" /> Porque poner paréntesis lanza <code>SyntaxError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Sin paréntesis guardas la referencia a la función para invocarla más tarde.">
+            <input type="radio" name="q-m12-1-1" value="b" /> Para guardar la función misma y no el resultado de ejecutarla ahora
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los diccionarios aceptan funciones como valores sin restricciones.">
+            <input type="radio" name="q-m12-1-1" value="c" /> Porque los diccionarios solo admiten strings
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué sintaxis pythónica transforma una lista de precios aplicando una expresión en una sola línea?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Una comprensión de listas [p * 2 for p in precios] es concisa y legible.">
+            <input type="radio" name="q-m12-1-2" value="a" /> Comprensión de listas <code>[p * 2 for p in precios]</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: while no es la forma pythónica para mapear una lista.">
+            <input type="radio" name="q-m12-1-2" value="b" /> Un bucle <code>while True:</code> con contador manual
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: del elimina elementos, no transforma valores.">
+            <input type="radio" name="q-m12-1-2" value="c" /> La sentencia <code>del</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Cuál expresión ordena una lista de tuplas <code>(nombre, puntaje)</code> de mayor a menor puntaje?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: sin key=, Python ordena alfabéticamente por el primer elemento (nombre).">
+            <input type="radio" name="q-m12-1-3" value="a" /> <code>sorted(datos, reverse=True)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: key=lambda x: x[0] ordena por nombre, no por puntaje.">
+            <input type="radio" name="q-m12-1-3" value="b" /> <code>sorted(datos, key=lambda x: x[0])</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! key=lambda x: x[1] selecciona el puntaje y reverse=True ordena de mayor a menor.">
+            <input type="radio" name="q-m12-1-3" value="c" /> <code>sorted(datos, key=lambda x: x[1], reverse=True)</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>En Python las funciones son objetos de primera clase: se asignan, pasan y devuelven como cualquier dato.</li>
+          <li><code>f</code> referencia la función; <code>f()</code> la ejecuta. Confundirlos produce <code>TypeError: ... is not callable</code>.</li>
+          <li>Las tablas de despacho en diccionarios reemplazan cadenas largas de <code>if-elif</code> de forma extensible.</li>
+          <li><code>lambda</code> crea funciones anónimas breves de una sola expresión, ideales para <code>sorted(..., key=...)</code>.</li>
+          <li>Usa <code>def</code> siempre que una función necesite nombre propio, docstring o más de una línea.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m12-leccion-2">Lección 2: Alcance (LEGB) y closures</a> verás cómo
+          una función interna puede recordar variables de su entorno aun después de que la función externa terminó.
+        </p>
+      </section>
+`
   },
   {
     id: "m12-leccion-2",
+    v: 2,
     title: "Lección 2. Alcance (LEGB) y closures",
     isSub: false,
     html: `
       <h1>Módulo 12 · Lección 2: Alcance (LEGB) y closures</h1>
-      <p>
-        A medida que tus programas crecen y aparecen funciones dentro de otras funciones o módulos con decenas de variables, surge una pregunta inevitable: cuando escribes el nombre <code>x</code> dentro de una función, ¿de dónde saca Python su valor? Si existe una variable <code>x</code> afuera y otra <code>x</code> adentro, ¿cuál gana y qué pasa si intentas modificar la de afuera?
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-1">Funciones como objetos</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Predecir qué variable encuentra Python aplicando la regla <strong>LEGB</strong> (Local, Enclosing, Global, Built-in).</li>
+            <li>Construir <strong>closures</strong> (fábricas de funciones) que recuerden configuración privada sin usar variables globales.</li>
+            <li>Modificar una variable del ámbito envolvente de forma explícita con <code>nonlocal</code> evitando <code>UnboundLocalError</code>.</li>
+            <li>Detectar y corregir el bug clásico de <em>late binding</em> al crear funciones dentro de un bucle <code>for</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que necesitas fabricar varias calculadoras de descuento distintas —una del 10 % para estudiantes y otra
+        del 25 % para convenios— sin escribir una clase completa ni usar variables globales. En Python puedes devolver una
+        función desde otra función y dejar que la función devuelta "recuerde" su tasa en una mochila privada llamada
+        <strong>closure</strong>.
       </p>
+
+      <h2>1. La regla LEGB: en qué orden busca Python un nombre</h2>
       <p>
-        Entender las reglas de <strong>alcance (<em>scope</em>)</strong> es indispensable para evitar errores fantasma donde una variable cambia en un lugar inesperado o lanza un misterioso <code>UnboundLocalError</code> justo cuando pensabas que estabas leyendo una variable global. Además, comprender el alcance envolvente te abrirá la puerta a los <strong><em>closures</em></strong> (clausuras), la pieza exacta que hace posibles los decoradores en la lección siguiente.
-      </p>
-
-      <h2>2.1 La regla LEGB: el orden de búsqueda de Python</h2>
-      <p>
-        Cada vez que Python necesita resolver un nombre de variable, busca en exactamente cuatro niveles en un orden estricto conocido por el acrónimo <strong>LEGB</strong>:
-      </p>
-      <ul>
-        <li><strong>L — Local:</strong> nombres definidos dentro de la función actual (parámetros y asignaciones locales).</li>
-        <li><strong>E — Enclosing (Envolvente):</strong> nombres definidos en cualquier función externa que envuelva a la función actual (funciones anidadas).</li>
-        <li><strong>G — Global:</strong> nombres definidos en el nivel superior del módulo (archivo <code>.py</code> actual).</li>
-        <li><strong>B — Built-in:</strong> nombres predefinidos por Python (<code>len</code>, <code>print</code>, <code>range</code>, <code>ValueError</code>).</li>
-      </ul>
-
-      <div class="code-playground" data-filename="regla_legb.py">
-        <textarea class="code-editor" spellcheck="false">mensaje = "Global"
-
-def externa():
-    mensaje = "Enclosing"
-
-    def interna():
-        mensaje = "Local"
-        print("Desde interna():", mensaje)
-
-    interna()
-    print("Desde externa():", mensaje)
-
-externa()
-print("Desde el módulo:", mensaje)</textarea>
-      </div>
-
-      <p>
-        En este programa coexisten tres variables llamadas <code>mensaje</code>, pero ninguna pisa a la otra porque viven en espacios de nombres completamente independientes. Cuando <code>interna()</code> imprime <code>mensaje</code>, Python encuentra la etiqueta en el nivel <strong>Local</strong> y detiene la búsqueda de inmediato. Al salir de <code>interna()</code>, su marco de ejecución desaparece y <code>externa()</code> sigue viendo su propia variable <strong>Enclosing</strong>; por último, el módulo conserva intacta su variable <strong>Global</strong>.
+        Cada vez que usas un nombre de variable, Python lo busca en cuatro capas ordenadas de adentro hacia afuera:
+        <strong>L</strong>ocal (dentro de la función actual), <strong>E</strong>nclosing (en funciones externas que la
+        contienen), <strong>G</strong>lobal (al nivel del módulo) y <strong>B</strong>uilt-in (nombres integrados como
+        <code>len</code> o <code>print</code>). Apenas encuentra una coincidencia, detiene la búsqueda.
       </p>
 
       <div id="m12-legb-viz" class="viz-card"></div>
 
-      <h2>2.2 El error <code>UnboundLocalError</code>, <code>global</code> y <code>nonlocal</code></h2>
-      <p>
-        Un detalle que sorprende a casi todo programador en Python es que el alcance de una variable se determina en <strong>tiempo de compilación de la función</strong>, no línea por línea durante la ejecución. Si dentro de una función existe una asignación a <code>contador</code> (por ejemplo <code>contador += 1</code>), Python marca <code>contador</code> como variable <strong>local</strong> para toda la función. Si intentas leer su valor antes de asignarla localmente, Python no busca en el ámbito externo: lanza <code>UnboundLocalError</code>.
-      </p>
+      <div class="code-playground" data-filename="regla_legb.py">
+        <textarea class="code-editor" spellcheck="false">x = "global"
 
-      <div class="code-block">
-        <div class="code-block-header"><span>Error deliberado: reasignar variable externa sin nonlocal</span><span>Traceback</span></div>
-        <pre><code>def crear_contador():
-    cuenta = 0
-    def incrementar():
-        cuenta += 1  # Python asume que 'cuenta' es local
-        return cuenta
-    return incrementar
+def externa():
+    x = "enclosing"
+    def interna():
+        x = "local"
+        print("Desde interna:", x)
+    interna()
+    print("Desde externa:", x)
 
-c = crear_contador()
-c()
-# Traceback (most recent call last):
-#   File "scope.py", line 4, in incrementar
-#     cuenta += 1
-# UnboundLocalError: cannot access local variable 'cuenta' where it is not associated with a value</code></pre>
+externa()
+print("Desde módulo:", x)</textarea>
       </div>
 
+      <div id="m12-scope-game" class="viz-card"></div>
+
+      <h2>2. Closures y la palabra clave <code>nonlocal</code></h2>
       <p>
-        Para indicarle explícitamente al intérprete que deseas <strong>reasignar</strong> una variable del ámbito envolvente (y no crear una local nueva), se utiliza la palabra clave <code>nonlocal</code>. Existe también <code>global</code> para modificar variables del nivel del módulo, pero en código profesional conviene evitar <code>global</code> casi siempre porque introduce estado compartido oculto que dificulta probar y depurar el programa.
+        Un <strong>closure</strong> nace cuando una función interna usa variables definidas en su función externa y esa
+        función interna es devuelta al exterior. Aunque la función externa ya terminó, Python mantiene vivas las celdas
+        de memoria que necesita la función interna. Si la función interna solo <em>lee</em> la variable externa, no hace
+        falta declarar nada especial; pero si necesita <em>reasignarla</em> (como un contador <code>n += 1</code>), debe
+        declarar <code>nonlocal n</code> para avisar a Python que no está creando una variable local nueva.
       </p>
 
-      <h2>2.3 <em>Closures</em>: funciones con memoria propia</h2>
-      <p>
-        Un <strong><em>closure</em></strong> ocurre cuando una función interna captura y recuerda variables de su función externa (<em>variables libres</em>), incluso después de que la función externa haya terminado su ejecución. En lugar de destruir esas variables al retornar, Python las conserva dentro de celdas especiales accesibles en <code>func.__closure__</code>. Esto permite fabricar funciones configurables con estado privado sin necesidad de escribir una clase completa.
-      </p>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-2-a">Si creas dos contadores independientes <code>c1 = crear_contador()</code> y <code>c2 = crear_contador()</code>, ¿llamar dos veces a <code>c1()</code> afecta el primer valor de <code>c2()</code>?</label>
+          <textarea id="pred-m12-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No se afectan: cada llamada a <code>crear_contador()</code> fabrica su propia celda privada, así que <code>c1</code> devuelve <code>1, 2</code> y <code>c2</code> arranca en <code>1</code>.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="closures_contador.py">
-        <textarea class="code-editor" spellcheck="false">def crear_contador(inicio: int = 0):
+        <textarea class="code-editor" spellcheck="false">def crear_contador(inicio=0):
     cuenta = inicio
-
-    def incrementar(paso: int = 1) -> int:
+    def siguiente():
         nonlocal cuenta
-        cuenta += paso
+        cuenta += 1
         return cuenta
+    return siguiente
 
-    return incrementar
-
-c_ventas = crear_contador(100)
-c_errores = crear_contador(0)
-
-print("Ventas:", c_ventas(), c_ventas(5))
-print("Errores:", c_errores(), c_errores())
-print("Estado encapsulado en c_ventas:", c_ventas.__closure__[0].cell_contents)</textarea>
+c1 = crear_contador()
+c2 = crear_contador(100)
+print("c1:", c1(), c1())
+print("c2:", c2(), c2())</textarea>
       </div>
 
+      <h2>3. La trampa de <em>late binding</em> en bucles y <code>UnboundLocalError</code></h2>
       <p>
-        Observa la potencia de este patrón: <code>c_ventas</code> y <code>c_errores</code> fueron fabricados por la misma función <code>crear_contador</code>, pero cada uno posee su propia celda de memoria independiente. Nadie desde afuera puede corromper accidentalmente la variable <code>cuenta</code> de <code>c_ventas</code> porque no existe en el ámbito global; la única puerta de acceso es llamar a la función devuelta.
+        Cuando creas varias funciones dentro de un bucle <code>for i in range(3):</code>, las funciones no copian el
+        valor actual de <code>i</code> al definirse: capturan la variable <code>i</code> misma y la leen recién cuando se
+        ejecutan (<em>late binding</em>), por lo que todas ven el último valor (<code>2</code>). Para fijar el valor de
+        cada vuelta, pásalo como argumento por defecto (<code>lambda x, k=i: x + k</code>).
       </p>
 
       <div class="code-playground" data-filename="late_binding_trampa.py">
-        <textarea class="code-editor" spellcheck="false"># Trampa clásica: late binding en bucles
-malos = [lambda: i for i in range(3)]
-print("Late binding (trampa):", [f() for f in malos])
+        <textarea class="code-editor" spellcheck="false"># Captura temprana correcta fijando k=i en el parámetro por defecto
+sumadores = [lambda x, k=i: x + k for i in range(3)]
+print("Con k=i:", [f(10) for f in sumadores])</textarea>
+      </div>
 
-# Solución: capturar el valor actual como parámetro por defecto
-buenos = [lambda i=i: i for i in range(3)]
-print("Captura inmediata (OK):", [f() for f in buenos])</textarea>
+      <div class="code-playground" data-filename="error_nonlocal.py" data-expected-error="UnboundLocalError">
+        <textarea class="code-editor" spellcheck="false">def externa():
+    c = 0
+    def incrementar():
+        c += 1  # Faltó nonlocal c
+    incrementar()
+
+externa()</textarea>
       </div>
 
       <p>
-        En la lista <code>malos</code>, las tres lambdas capturan la <strong>misma variable <code>i</code></strong> del bucle, no su valor en cada vuelta. Cuando finalmente las llamamos, el bucle ya terminó y <code>i</code> vale <code>2</code> para todas. Al escribir <code>lambda i=i: i</code>, el valor por defecto se evalúa en el momento exacto en que se crea cada función, congelando <code>0</code>, <code>1</code> y <code>2</code> por separado.
+        La regla de resolución de nombres en cuatro niveles explica casi todos los misterios de alcance que aparecen al
+        crecer un programa en Python. Cuando una función pequeña vive dentro de otra función, puede leer sin esfuerzo
+        toda la configuración recibida por su función envolvente —como una tasa de descuento, un prefijo de boleta o un
+        límite máximo— sin contaminar el espacio global del archivo ni obligar a crear una clase completa cuando solo
+        necesitas un comportamiento sencillo con estado privado.
+      </p>
+      <p>
+        Un punto práctico fundamental es recordar la diferencia entre leer y reasignar una variable envolvente. Mientras
+        solo consultes su valor o llames a métodos de un contenedor, Python encuentra la variable automáticamente en el
+        ámbito envolvente. En cambio, en cuanto escribes una asignación o una suma compuesta dentro de la función
+        interna, el compilador asume que quieres crear una variable local nueva a menos que declares explícitamente que
+        pertenece al ámbito envolvente. Esa protección evita modificar variables externas por accidente cuando reutilizas
+        nombres comunes como contador o total.
+      </p>
+      <p>
+        Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia:
+        recordar que las funciones creadas dentro de un bucle comparten la misma referencia de la variable de iteración
+        y fijar su valor mediante un parámetro por defecto te evitará bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un closure limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
       </p>
 
       <div class="callout">
-        <div class="callout-title">Nunca sobrescribas nombres Built-in</div>
-        <p>Si defines una variable global llamada <code>list = [1, 2, 3]</code> o <code>sum = 10</code>, la regla LEGB encontrará tu variable en el nivel <strong>G</strong> antes que la función nativa en <strong>B</strong>, rompiendo futuras llamadas a <code>list()</code> o <code>sum()</code> con un confuso <code>TypeError: 'list' object is not callable</code>.</p>
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>closures_contador.py</code>, agrega un parámetro <code>paso=1</code> a <code>crear_contador</code> y
+          haz que <code>siguiente()</code> sume <code>paso</code> en cada llamada para contar de 5 en 5.
+        </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">¿Closure o clase?</div>
-        <p>Usa un <em>closure</em> cuando necesites encapsular 1 o 2 variables privadas detrás de una sola operación (como un multiplicador, contador o caché simple). Si el objeto necesita múltiples métodos (<code>depositar</code>, <code>retirar</code>, <code>transferir</code>) o inspección clara de atributos, una clase resulta mucho más legible.</p>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>nonlocal</code> al reasignar una variable envolvente</div>
+        <p>
+          Escribir <code>c += 1</code> dentro de una función anidada sin <code>nonlocal c</code> provoca en Python 3.12:
+        </p>
+        <pre><code>UnboundLocalError: cannot access local variable 'c' where it is not associated with a value</code></pre>
+        <p>
+          Declara <code>nonlocal c</code> al principio de la función interna cuando necesites reasignar una variable de la
+          función externa.
+        </p>
       </div>
 
-            <h2>2.4 Inspeccionar espacios de nombres con <code>locals()</code> y <code>globals()</code></h2>
-      <p>
-        En Python, los espacios de nombres no son cajas negras misteriosas: son diccionarios reales que puedes inspeccionar mientras depuras. Llamar a <code>locals()</code> dentro de una función devuelve un diccionario con las variables locales vigentes en ese instante, mientras que <code>globals()</code> devuelve el diccionario del módulo completo. Entender que cada ámbito se apoya en un diccionario te ayuda a comprender por qué buscar una variable local es rapidísimo (CPython incluso optimiza las locales a un arreglo indexado llamado <em>fast locals</em>).
-      </p>
-      <p>
-        Cuando depures un <em>closure</em> complejo, recuerda además que puedes leer las variables capturadas sin ejecutar la función inspeccionando la tupla <code>fn.__closure__</code> y los nombres libres en <code>fn.__code__.co_freevars</code>. Esta transparencia hace que Python sea mucho más fácil de diagnosticar cuando un valor inesperado aparece dentro de una función anidada.
-      </p>
-      <div id="m12-scope-game" class="viz-card"></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: sobrescribir nombres Built-in como <code>list</code> o <code>sum</code></div>
+        <p>
+          Como Local y Global se buscan antes que Built-in en LEGB, asignar <code>sum = 10</code> oculta la función
+          integrada <code>sum()</code> en ese ámbito y provoca <code>TypeError: 'int' object is not callable</code> al
+          intentar usarla después.
+        </p>
+      </div>
 
-      <div class="exercise-mount" data-exercise-id="ej-e12-3"></div>
-      <div class="exercise-mount" data-exercise-id="ej-e12-4"></div>
-    `
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. En la regla LEGB, ¿qué significa la letra <strong>E</strong>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: E no se refiere a errores ni excepciones.">
+            <input type="radio" name="q-m12-2-1" value="a" /> Error (excepciones capturadas)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el ámbito del módulo corresponde a la letra G (Global).">
+            <input type="radio" name="q-m12-2-1" value="b" /> Externo del sistema operativo
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Enclosing es el ámbito de las funciones externas que envuelven a una función anidada.">
+            <input type="radio" name="q-m12-2-1" value="c" /> Enclosing (ámbito de funciones envolventes)
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué función integrada permite recorrer una lista obteniendo a la vez índice y valor?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: zip() combina varias listas en paralelo, no genera índices automáticamente.">
+            <input type="radio" name="q-m12-2-2" value="a" /> <code>zip()</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! enumerate(lista) entrega pares (indice, elemento) de forma limpia.">
+            <input type="radio" name="q-m12-2-2" value="b" /> <code>enumerate()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: sorted() ordena elementos, no entrega pares índice-valor.">
+            <input type="radio" name="q-m12-2-2" value="c" /> <code>sorted()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Dentro de un closure, ¿qué palabra clave necesitas para reasignar una variable definida en la función externa?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! nonlocal vincula la variable al ámbito envolvente más cercano.">
+            <input type="radio" name="q-m12-2-3" value="a" /> <code>nonlocal</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: global apunta al nivel del módulo, no a la función envolvente.">
+            <input type="radio" name="q-m12-2-3" value="b" /> <code>global</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: return sale de la función, no declara el ámbito de una variable.">
+            <input type="radio" name="q-m12-2-3" value="c" /> <code>return</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-3"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-4"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Python resuelve nombres en orden LEGB: Local → Enclosing → Global → Built-in.</li>
+          <li>Un closure es una función interna que recuerda variables del ámbito envolvente tras finalizar la función externa.</li>
+          <li>Usa <code>nonlocal</code> si el closure necesita reasignar una variable envolvente.</li>
+          <li>En bucles <code>for</code>, fija el valor de cada iteración con un parámetro por defecto (<code>k=i</code>) para evitar <em>late binding</em>.</li>
+          <li>Nunca uses nombres integrados (<code>list</code>, <code>sum</code>, <code>str</code>) como variables propias.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m12-leccion-3">Lección 3: Decoradores</a> combinarás funciones como
+          objetos y closures para envolver funciones existentes con <code>@decorador</code> sin modificar su código interno.
+        </p>
+      </section>
+`
   },
   {
     id: "m12-leccion-3",
+    v: 2,
     title: "Lección 3. Decoradores",
     isSub: false,
     html: `
       <h1>Módulo 12 · Lección 3: Decoradores</h1>
-      <p>
-        Imagina que tienes veinte funciones distintas en una aplicación web o científica y necesitas medir cuánto tarda en ejecutarse cada una, registrar en un log qué argumentos recibieron o verificar si el usuario tiene permisos antes de ejecutarlas. Copiar y pegar el mismo código de temporización o validación al principio y al final de las veinte funciones violaría el principio DRY y convertiría cualquier cambio futuro en una pesadilla de mantenimiento.
-      </p>
-      <p>
-        Los <strong>decoradores</strong> son la respuesta elegante de Python a este problema de <em>intereses transversales</em> (<em>cross-cutting concerns</em>). Aunque la sintaxis con arroba (<code>@mi_decorador</code>) suele parecer mágica al principio, un decorador no es nada nuevo en el lenguaje: es simplemente una <strong>función de orden superior que recibe una función, construye un <em>closure</em> envoltorio (<em>wrapper</em>) alrededor de ella y devuelve esa nueva función</strong>.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-2">Alcance (LEGB) y closures</a> y <a href="#m7-leccion-5"><code>*args</code> y <code>**kwargs</code></a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar que <code>@decorador</code> es azúcar sintáctica para <code>fn = decorador(fn)</code>.</li>
+            <li>Escribir decoradores genéricos con <code>*args</code>, <code>**kwargs</code> y <code>return</code> del resultado.</li>
+            <li>Preservar <code>__name__</code> y <code>__doc__</code> de la función original mediante <code>@functools.wraps(fn)</code>.</li>
+            <li>Crear decoradores parametrizados (fábricas de tres niveles) como <code>@repetir(3)</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Supón que tienes diez funciones bancarias y necesitas que todas registren su ejecución o validen que el monto sea
+        positivo. Repetir el mismo bloque de validación al inicio de las diez funciones ensucia tu lógica y rompe DRY. Un
+        <strong>decorador</strong> es una envoltura reutilizable que añade comportamiento antes o después de cualquier
+        función con una sola línea: <code>@mi_decorador</code>.
       </p>
 
-      <h2>3.1 Desmitificando el <code>@</code>: decoradores a mano</h2>
+      <h2>1. Cómo funciona un decorador por dentro</h2>
       <p>
-        Antes de usar el símbolo <code>@</code>, conviene construir y aplicar un decorador de forma manual. Cuando escribes <code>@registrar</code> encima de <code>def saludar():</code>, Python ejecuta literalmente la reasignación <code>saludar = registrar(saludar)</code> justo después de definir la función. No hay magia oculta: es azúcar sintáctica pura.
+        Un decorador no tiene magia secreta: es simplemente una función que recibe otra función <code>fn</code>, define
+        una función envolvente <code>wrapper(*args, **kwargs)</code> que hace algo antes o después de llamar a
+        <code>fn(*args, **kwargs)</code> y devuelve <code>wrapper</code>. Escribir <code>@auditar</code> encima de
+        <code>def cobrar(...):</code> equivale exactamente a ejecutar <code>cobrar = auditar(cobrar)</code>.
       </p>
+
+      <div id="m12-deco-viz" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-3-a">Al ejecutar <code>saludar("Camila")</code> decorada con <code>@anunciar</code>, ¿en qué orden aparecerán las líneas impresas?</label>
+          <textarea id="pred-m12-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Primero corre el mensaje "Antes", luego el cuerpo de <code>saludar</code> y al final el mensaje "Después", devolviendo el texto original.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="decorador_manual.py">
-        <textarea class="code-editor" spellcheck="false">def anunciar(func):
-    def envoltorio():
-        print(f"[INICIO] Ejecutando {func.__name__}...")
-        func()
-        print(f"[FIN] Terminó {func.__name__}.")
-    return envoltorio
+        <textarea class="code-editor" spellcheck="false">def anunciar(fn):
+    def wrapper(*args, **kwargs):
+        print(f"-> Entrando a {fn.__name__}")
+        res = fn(*args, **kwargs)
+        print(f"<- Saliendo de {fn.__name__}")
+        return res
+    return wrapper
 
-def saludar():
-    print("¡Hola desde el núcleo de la función!")
+@anunciar
+def saludar(nombre):
+    return f"Hola, {nombre}!"
 
-# Aplicación manual (exactamente lo que hace @anunciar)
-saludar = anunciar(saludar)
-saludar()</textarea>
+print("Retorno:", saludar("Camila"))</textarea>
       </div>
 
+      <h2>2. Decorador profesional con <code>@functools.wraps</code></h2>
       <p>
-        Sigamos el rastro de lo que hizo el intérprete. Primero, <code>def anunciar(func)</code> define la fábrica de envoltorios. Cuando llamamos <code>anunciar(saludar)</code>, Python crea una nueva función <code>envoltorio</code> cuyo <em>closure</em> recuerda la referencia original de <code>saludar</code> en el parámetro <code>func</code>. Al reasignar <code>saludar = anunciar(saludar)</code>, el nombre <code>saludar</code> ahora apunta al envoltorio. Por eso, al invocar <code>saludar()</code>, se imprime el mensaje de inicio, luego se ejecuta la función original y por último se imprime el mensaje de cierre.
-      </p>
-
-      <h2>3.2 Soportar cualquier firma y preservar metadatos con <code>@functools.wraps</code></h2>
-      <p>
-        El decorador anterior tiene tres limitaciones graves en el mundo real: falla si la función decorada recibe argumentos, descarta su valor de retorno (devolviendo <code>None</code>) y borra los metadatos originales (<code>saludar.__name__</code> pasa a ser <code>"envoltorio"</code> y <code>__doc__</code> se pierde). La plantilla profesional de todo decorador en Python resuelve los tres problemas a la vez usando <code>*args, **kwargs</code>, capturando y retornando el resultado, y aplicando <code>@functools.wraps(func)</code> sobre el envoltorio.
+        Si inspeccionas <code>saludar.__name__</code> en el ejemplo anterior, verás <code>"wrapper"</code> en lugar de
+        <code>"saludar"</code> y su docstring desaparecerá. Para evitar perder los metadatos de la función original, todo
+        decorador profesional aplica <code>@wraps(fn)</code> (importado de <code>functools</code>) directamente sobre
+        <code>wrapper</code>.
       </p>
 
       <div class="code-playground" data-filename="decorador_profesional.py">
-        <textarea class="code-editor" spellcheck="false">import functools
-import time
+        <textarea class="code-editor" spellcheck="false">from functools import wraps
 
-def medir_tiempo(func):
-    @functools.wraps(func)
-    def wrapper(*args, **kwargs):
-        inicio = time.perf_counter()
-        resultado = func(*args, **kwargs)
-        duracion_ms = (time.perf_counter() - inicio) * 1000
-        print(f"{func.__name__} tardó {duracion_ms:.3f} ms")
-        return resultado
+def exigir_positivo(fn):
+    @wraps(fn)
+    def wrapper(monto):
+        if monto <= 0:
+            raise ValueError("El monto debe ser mayor que cero")
+        return fn(monto)
     return wrapper
 
-@medir_tiempo
-def suma_cuadrados(n: int) -> int:
-    """Calcula la suma de los cuadrados hasta n."""
-    return sum(i * i for i in range(n))
+@exigir_positivo
+def calcular_iva(monto):
+    """Devuelve el 19% de IVA redondeado."""
+    return round(monto * 0.19)
 
-print("Resultado:", suma_cuadrados(5000))
-print("Nombre preservado:", suma_cuadrados.__name__)
-print("Docstring preservado:", suma_cuadrados.__doc__)</textarea>
+print("Nombre conservado:", calcular_iva.__name__)
+print("Docstring:", calcular_iva.__doc__)
+print("IVA de 10000:", calcular_iva(10000))</textarea>
       </div>
 
+      <h2>3. Decoradores con parámetros (fábricas de decoradores)</h2>
       <p>
-        Fíjate en dos detalles cruciales del cuerpo de <code>wrapper</code>. Primero, <code>*args, **kwargs</code> recolecta cualquier combinación de argumentos posicionales y por nombre y los reenvía intactos a <code>func(*args, **kwargs)</code>. Segundo, guardamos <code>resultado = func(...)</code> y hacemos <code>return resultado</code> al final: si olvidaras ese <code>return</code>, tu función decorada devolvería silenciosamente <code>None</code> y rompería a quien dependa de su valor.
-      </p>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>Error deliberado: decorador sin *args ni return</span><span>Traceback</span></div>
-        <pre><code>def malo(func):
-    def wrapper():
-        func()
-    return wrapper
-
-@malo
-def duplicar(x):
-    return x * 2
-
-duplicar(5)
-# TypeError: malo.&lt;locals&gt;.wrapper() takes 0 positional arguments but 1 was given</code></pre>
-      </div>
-
-      <h2>3.3 Decoradores con parámetros y apilamiento</h2>
-      <p>
-        ¿Qué pasa si quieres configurar el comportamiento del decorador, como escribir <code>@repetir(veces=3)</code>? En ese caso necesitas <strong>tres niveles de funciones</strong>: la función más externa recibe la configuración (<code>veces</code>) y devuelve el decorador real; el decorador recibe <code>func</code> y devuelve <code>wrapper</code>; y <code>wrapper</code> ejecuta la lógica cada vez que se llama la función. Además, puedes apilar varios decoradores uno encima de otro: se aplican de abajo hacia arriba (el más cercano al <code>def</code> envuelve primero), pero al ejecutarse el flujo entra desde el más externo hacia adentro.
+        Cuando necesitas configurar el decorador —por ejemplo <code>@repetir(3)</code> o <code>@aplicar_tope(5000)</code>—
+        añades una función externa que recibe la configuración y devuelve el decorador real. Aunque son tres capas
+        anidadas (configuración → decorador → wrapper), el uso desde afuera queda limpísimo.
       </p>
 
       <div class="code-playground" data-filename="decorador_parametrizado.py">
-        <textarea class="code-editor" spellcheck="false">import functools
+        <textarea class="code-editor" spellcheck="false">from functools import wraps
 
-def repetir(veces: int):
-    def decorador(func):
-        @functools.wraps(func)
+def repetir(veces):
+    def decorador(fn):
+        @wraps(fn)
         def wrapper(*args, **kwargs):
-            ultimo = None
+            resultados = []
             for _ in range(veces):
-                ultimo = func(*args, **kwargs)
-            return ultimo
+                resultados.append(fn(*args, **kwargs))
+            return resultados
         return wrapper
     return decorador
 
-@repetir(veces=3)
-def notificar(msg: str) -> str:
-    print("Aviso:", msg)
-    return msg
+@repetir(3)
+def emitir_ticket(prefijo):
+    return f"{prefijo}-OK"
 
-notificar("Respaldo completado")</textarea>
+print(emitir_ticket("CAJA"))</textarea>
       </div>
+
+      <p>
+        Los decoradores resuelven un problema clásico de arquitectura de software conocido como responsabilidades
+        transversales: validaciones de entrada, registro de auditoría, control de permisos, caché de resultados o
+        reintentos ante fallos temporales. Todas esas tareas se repiten en docenas de funciones distintas, pero no forman
+        parte de la fórmula matemática principal de cada función. Al extraerlas a un decorador reutilizable, el cuerpo de
+        tus funciones de negocio queda limpio, enfocado en su objetivo único y mucho más fácil de leer y probar.
+      </p>
+      <p>
+        Para dominar la escritura de decoradores sin memorizar recetas de memoria, visualiza siempre el momento exacto en
+        que ocurre cada paso. Primero, cuando Python lee el archivo y encuentra la anotación con arroba encima de una
+        función, invoca al decorador una sola vez pasándole la función original y guarda la función envolvente devuelta
+        bajo el mismo nombre. Segundo, mucho después, cada vez que tu programa llama a esa función, en realidad está
+        invocando a la envolvente, que recibe los argumentos genéricos, ejecuta la lógica previa, llama a la función
+        original, captura su valor de retorno, ejecuta la lógica posterior y devuelve exactamente ese resultado al
+        llamador.
+      </p>
+      <p>
+        Asegurarte de copiar los metadatos de la función original hacia la envolvente es igualmente importante en
+        proyectos reales: permite que las herramientas de ayuda, los mensajes de prueba y los registros de errores
+        muestren el nombre verdadero de tu función en lugar de un nombre genérico repetido por todo el programa. Cuando
+        además necesitas parametrizar el comportamiento —como elegir cuántas veces repetir o qué umbral exigir— basta
+        añadir una capa externa que reciba la configuración y entregue el decorador configurado.
+      </p>
+      <p>
+        Conocer este patrón también te permitirá entender de inmediato decoradores integrados que verás en el siguiente
+        módulo de programación orientada a objetos avanzada, como propiedades calculadas, métodos de clase y clases de datos. Practica escribir primero la versión manual sin arroba para verificar que entiendes cómo entra la función original y cómo sale la función envuelta; luego aplica la sintaxis con arroba y confirma que los metadatos, el nombre real y el valor de retorno permanecen intactos en cada llamada de prueba. Esa base sólida te ahorrará los errores más comunes cuando leas frameworks web o bibliotecas científicas en proyectos futuros. Además, recuerda que puedes apilar dos o más decoradores sobre la misma función: Python los aplica de abajo hacia arriba, de modo que el decorador más cercano a la definición envuelve primero a la función original y el superior envuelve el resultado. Probar cada decorador por separado con pruebas unitarias garantiza que esa composición funcione sin sorpresas.
+      </p>
 
       <div class="callout">
-        <div class="callout-title">¿Por qué <code>@functools.wraps</code> importa tanto?</div>
-        <p>Herramientas de documentación, depuradores, frameworks web (FastAPI, Flask) y <code>pytest</code> inspeccionan <code>__name__</code>, <code>__doc__</code> y la firma original de tus funciones. Sin <code>@functools.wraps(func)</code>, todas tus funciones decoradas aparecen como <code>wrapper</code>, ocultando el origen real de los fallos.</p>
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>decorador_profesional.py</code>, prueba llamar a <code>calcular_iva(-500)</code> y observa cómo el
+          decorador bloquea el monto negativo con <code>ValueError</code> antes de entrar al cálculo.
+        </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Momento de ejecución del decorador</div>
-        <p>El código del cuerpo del decorador (fuera de <code>wrapper</code>) corre <strong>una sola vez al importar el módulo</strong> (cuando Python ejecuta el <code>def</code>), mientras que el código dentro de <code>wrapper</code> corre <strong>cada vez que llamas a la función</strong>. Aprovecha eso para precalcular configuraciones o registrar rutas al inicio.</p>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>return</code> dentro de <code>wrapper</code></div>
+        <p>
+          Si tu <code>wrapper</code> ejecuta <code>fn(*args, **kwargs)</code> sin devolver su resultado con
+          <code>return</code>, toda función decorada comenzará a devolver <code>None</code> silenciosamente, provocando
+          <code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code> en quien use el resultado.
+        </p>
       </div>
 
-            <h2>3.4 Apilamiento de decoradores y casos de uso en producción</h2>
-      <p>
-        En proyectos reales es muy frecuente combinar varios decoradores sobre la misma función, por ejemplo validar autenticación, registrar métricas y cachear la respuesta. Cuando apilas <code>@deco_a</code> encima de <code>@deco_b</code> sobre <code>def f():</code>, Python aplica primero el más cercano a la definición y luego el exterior: equivale exactamente a <code>f = deco_a(deco_b(f))</code>. Al momento de llamar <code>f()</code>, la ejecución entra primero en el envoltorio de <code>deco_a</code>, luego pasa a <code>deco_b</code>, llega al cuerpo original de <code>f</code> y finalmente regresa en orden inverso.
-      </p>
-      <p>
-        Comprender este orden evita errores sutiles de seguridad o rendimiento. Por ejemplo, si colocas un decorador de caché <code>@lru_cache</code> <em>por encima</em> de un decorador de verificación de permisos <code>@requiere_admin</code>, una respuesta cacheada por un administrador podría devolverse a un usuario sin permisos sin volver a ejecutar la comprobación. En cambio, al poner <code>@requiere_admin</code> arriba (más externo), la autorización se verifica siempre antes de consultar la caché.
-      </p>
-      <p>
-        A lo largo del ecosistema profesional de Python verás decoradores por todas partes: <code>@property</code>, <code>@classmethod</code> y <code>@staticmethod</code> en POO; <code>@dataclass</code> para generar clases de datos; <code>@lru_cache</code> para memoización; <code>@pytest.mark.parametrize</code> en pruebas; y <code>@app.get("/ruta")</code> en frameworks web modernos. Dominar cómo funcionan por dentro te permitirá leer cualquier librería de terceros sin sentir que hay magia oculta.
-      </p>
-      <div id="m12-deco-viz" class="viz-card"></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: omitir <code>*args, **kwargs</code> en <code>wrapper</code></div>
+        <p>
+          Si escribes <code>def wrapper():</code> sin parámetros y decoras una función que recibe argumentos, al llamarla
+          Python 3.12 lanzará <code>TypeError: ... wrapper() takes 0 positional arguments but 1 was given</code>. Usa
+          siempre <code>*args, **kwargs</code> para que el decorador sirva con cualquier firma.
+        </p>
+      </div>
 
-      <div class="exercise-mount" data-exercise-id="ej-e12-5"></div>
-      <div class="exercise-mount" data-exercise-id="ej-e12-6"></div>
-      <div class="exercise-mount" data-exercise-id="ej-e12-7"></div>
-    `
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿A qué equivale exactamente colocar <code>@auditar</code> justo encima de <code>def pagar():</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! La sintaxis @auditar reemplaza pagar por el objeto devuelto por auditar(pagar).">
+            <input type="radio" name="q-m12-3-1" value="a" /> A ejecutar <code>pagar = auditar(pagar)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no hereda de ninguna clase.">
+            <input type="radio" name="q-m12-3-1" value="b" /> A crear una subclase llamada <code>auditar</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el decorador envuelve la función sin borrar su código.">
+            <input type="radio" name="q-m12-3-1" value="c" /> A ejecutar <code>pagar()</code> automáticamente al definirla
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué herramienta estándar de <code>collections</code> permite crear tuplas con campos con nombre?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Counter cuenta frecuencias, no define campos con nombre.">
+            <input type="radio" name="q-m12-3-2" value="a" /> <code>Counter</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: deque es una cola de doble extremo.">
+            <input type="radio" name="q-m12-3-2" value="b" /> <code>deque</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! namedtuple crea tuplas ligeras accesibles por nombre de atributo.">
+            <input type="radio" name="q-m12-3-2" value="c" /> <code>namedtuple</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. ¿Para qué sirve <code>@wraps(fn)</code> dentro de un decorador?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: @wraps no cambia la velocidad de ejecución.">
+            <input type="radio" name="q-m12-3-3" value="a" /> Hace que el decorador se ejecute en paralelo
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Copia __name__, __doc__ y metadatos de fn hacia wrapper.">
+            <input type="radio" name="q-m12-3-3" value="b" /> Conserva el nombre <code>__name__</code> y el docstring <code>__doc__</code> originales
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el valor devuelto sigue dependiendo de tu return dentro de wrapper.">
+            <input type="radio" name="q-m12-3-3" value="c" /> Agrega un <code>return</code> automático si lo olvidaste
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-5"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-7"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>@decorador</code> sobre <code>def f</code> equivale a <code>f = decorador(f)</code>.</li>
+          <li>Usa <code>*args, **kwargs</code> en <code>wrapper</code> para aceptar cualquier firma de argumentos.</li>
+          <li>No olvides devolver el resultado de <code>fn(*args, **kwargs)</code> con <code>return</code>.</li>
+          <li>Aplica siempre <code>@functools.wraps(fn)</code> para conservar <code>__name__</code> y <code>__doc__</code>.</li>
+          <li>Los decoradores con parámetros usan una fábrica de tres niveles: configuración → decorador → wrapper.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m12-leccion-4">Lección 4: Generadores e iteradores</a> aprenderás a
+          producir secuencias enormes bajo demanda con <code>yield</code> sin saturar la memoria.
+        </p>
+      </section>
+`
   },
   {
     id: "m12-leccion-4",
+    v: 2,
     title: "Lección 4. Generadores e iteradores",
     isSub: false,
     html: `
       <h1>Módulo 12 · Lección 4: Generadores e iteradores</h1>
-      <p>
-        Supón que necesitas analizar un archivo de registros (<em>logs</em>) de 10 millones de líneas para contar cuántos errores críticos ocurrieron hoy. Si escribes una función tradicional que lee todo el archivo en una lista y la devuelve con <code>return lineas</code>, tu programa intentará cargar gigabytes completos en memoria RAM antes de procesar siquiera la primera línea, pudiendo provocar un cierre abrupto por falta de memoria.
-      </p>
-      <p>
-        Python resuelve este problema de raíz mediante el <strong>protocolo iterador</strong> y los <strong>generadores</strong>. En lugar de fabricar y almacenar todos los elementos de golpe (<em>evaluación ansiosa</em> o <em>eager</em>), un generador produce <strong>un único elemento bajo demanda</strong> (<em>evaluación perezosa</em> o <em>lazy</em>), manteniendo un consumo de memoria constante O(1) sin importar si la secuencia tiene diez elementos o mil millones —o incluso si es infinita.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-3">Decoradores</a> y <a href="#m3-leccion-1">Bucles <code>for</code></a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar el protocolo iterador de Python (<code>iter()</code>, <code>next()</code> y <code>StopIteration</code>).</li>
+            <li>Escribir funciones generadoras con <code>yield</code> que pausan y reanudan su estado entre entregas.</li>
+            <li>Comparar el consumo de memoria entre una lista completa y un generador perezoso (<em>lazy evaluation</em>).</li>
+            <li>Encadenar generadores en un <em>pipeline</em> de datos limpio y recordar que un generador se agota al recorrerlo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina procesar un millón de movimientos bancarios para encontrar los tres más altos. Si primero cargas una lista
+        completa con el millón de registros transformados en memoria, desperdicias gigabytes antes siquiera de mirar el
+        primero. Un <strong>generador</strong> con <code>yield</code> produce cada elemento uno por uno justo cuando lo
+        pides, ocupando memoria constante <code>O(1)</code>.
       </p>
 
-      <h2>4.1 El protocolo iterador: <code>iter()</code>, <code>next()</code> y <code>StopIteration</code></h2>
+      <h2>1. El protocolo iterador: <code>iter()</code>, <code>next()</code> y <code>StopIteration</code></h2>
       <p>
-        Todo objeto que puedes recorrer con un bucle <code>for</code> es un <strong>iterable</strong> (implementa <code>__iter__()</code>). Cuando Python ejecuta <code>for x in coleccion:</code>, primero llama internamente a <code>it = iter(coleccion)</code> para obtener un <strong>iterador</strong> (que recuerda en qué posición va), y luego llama repetidamente a <code>next(it)</code> en cada vuelta hasta que el iterador lanza la excepción <code>StopIteration</code>, señal limpia que detiene el bucle.
+        Cada vez que ejecutas un bucle <code>for x in coleccion:</code>, Python pide un iterador con <code>iter(coleccion)</code>
+        y llama repetidamente a <code>next(it)</code> hasta recibir la señal de fin llamada <code>StopIteration</code>.
+        Cuando el bucle captura esa señal, termina limpiamente sin mostrar ningún error.
       </p>
 
       <div class="code-playground" data-filename="protocolo_iterador.py">
-        <textarea class="code-editor" spellcheck="false">colores = ["rojo", "verde", "azul"]
+        <textarea class="code-editor" spellcheck="false">colores = ["rojo", "azul"]
 it = iter(colores)
-
-print("1.º:", next(it))
-print("2.º:", next(it))
-print("3.º:", next(it))
-print("4.º con default seguro:", next(it, "AGOTADO"))</textarea>
+print("Primero:", next(it))
+print("Segundo:", next(it))
+print("Tercero con defecto:", next(it, "FIN"))</textarea>
       </div>
 
+      <h2>2. Funciones generadoras con <code>yield</code></h2>
       <p>
-        Pasar un segundo argumento a <code>next(it, "AGOTADO")</code> evita que el programa lance <code>StopIteration</code> cuando el iterador ya entregó su último elemento. Si omitieras ese valor por defecto en la cuarta llamada, Python detendría la ejecución con el traceback correspondiente.
+        Cualquier función que contenga <code>yield</code> en lugar de devolver una lista completa se convierte en un
+        <strong>generador</strong>. Al llamarla, no ejecuta el cuerpo todavía: entrega un objeto generador. Cada vez que
+        pides un elemento (con <code>next()</code> o un <code>for</code>), la función avanza hasta el siguiente
+        <code>yield</code>, entrega el valor y <strong>congela todas sus variables locales</strong> hasta la próxima
+        solicitud.
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>Error deliberado: pedir next() a un iterador agotado</span><span>Traceback</span></div>
-        <pre><code>it = iter([10])
-next(it)  # 10
-next(it)
-# Traceback (most recent call last):
-#   File "iter.py", line 3, in &lt;module&gt;
-#     next(it)
-# StopIteration</code></pre>
-      </div>
+      <div id="m12-gen-viz" class="viz-card"></div>
 
-      <h2>4.2 Funciones generadoras con <code>yield</code></h2>
-      <p>
-        Escribir una clase iteradora completa con <code>__iter__</code> y <code>__next__</code> suele ser verboso. Por eso Python incluye la palabra clave <strong><code>yield</code></strong>: cualquier función que contenga <code>yield</code> en su cuerpo deja de ejecutarse como una función normal y se convierte en una <strong>función generadora</strong>. Al llamarla, no corre su código todavía; devuelve un objeto generador listo para avanzar. Cada vez que pides <code>next()</code>, ejecuta hasta el siguiente <code>yield</code>, entrega ese valor y <strong>congela</strong> todas sus variables locales y su línea exacta de ejecución hasta la próxima solicitud.
-      </p>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-4-a">Si recorres el generador <code>pares = generar_pares(6)</code> una vez con <code>list(pares)</code> y luego vuelves a ejecutar <code>list(pares)</code>, ¿qué devolverá la segunda vez?</label>
+          <textarea id="pred-m12-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La segunda vez devuelve <code>[]</code> (lista vacía) porque un generador es de un solo uso y queda agotado tras el primer recorrido.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="generador_yield.py">
-        <textarea class="code-editor" spellcheck="false">def cuenta_regresiva(n: int):
-    print("-> Iniciando generador")
-    while n > 0:
+        <textarea class="code-editor" spellcheck="false">def generar_pares(limite):
+    """Produce números pares desde 0 hasta limite inclusive."""
+    n = 0
+    while n <= limite:
         yield n
-        n -= 1
-    print("-> Generador terminado")
+        n += 2
 
-gen = cuenta_regresiva(3)
-print("Objeto creado:", type(gen))
-
-for numero in gen:
-    print("Recibido:", numero)
-
-# Un generador agotado ya no vuelve a producir elementos
-print("Segundo recorrido:", list(gen))</textarea>
+gen = generar_pares(6)
+print("Primer recorrido:", list(gen))
+print("Segundo recorrido (agotado):", list(gen))</textarea>
       </div>
 
-      <p>
-        Observa la última línea del resultado: <code>list(gen)</code> devuelve <code>[]</code> (lista vacía). Esta es una propiedad esencial de los generadores: son <strong>de un solo uso</strong>. Una vez consumidos hasta el final, quedan agotados y para recorrerlos de nuevo debes llamar otra vez a <code>cuenta_regresiva(3)</code> para crear un generador fresco.
-      </p>
+      <div id="m12-gen-vs-list" class="interactive-widget"></div>
 
-      <h2>4.3 Expresiones generadoras y tuberías (<em>pipelines</em>)</h2>
+      <h2>3. Pipelines perezosos y error <code>StopIteration</code></h2>
       <p>
-        Así como las <em>list comprehensions</em> usan corchetes <code>[...]</code>, puedes crear un generador compacto en una sola línea cambiando corchetes por paréntesis: <code>(x * 2 for x in range(1_000_000))</code>. Esta sintaxis te permite encadenar etapas de procesamiento (leer → limpiar → filtrar → sumar) formando una <strong>tubería perezosa</strong> donde cada dato fluye de principio a fin sin crear listas intermedias gigantes en RAM.
+        Puedes encadenar expresiones generadoras (<code>(x for x in ...)</code>) igual que tuberías de fábrica: el primer
+        generador lee los montos, el segundo filtra los mayores a un umbral y <code>sum()</code> los acumula sin crear
+        jamás una lista intermedia en memoria.
       </p>
 
       <div class="code-playground" data-filename="memoria_y_pipeline.py">
-        <textarea class="code-editor" spellcheck="false">import sys
-
-N = 20_000
-lista = [x * x for x in range(N)]
-generador = (x * x for x in range(N))
-
-print(f"RAM lista ({N} items):     {sys.getsizeof(lista):,} bytes")
-print(f"RAM generador ({N} items): {sys.getsizeof(generador):,} bytes")
-
-# Pipeline perezoso sin listas intermedias
-total = sum(x for x in range(1, 1001) if x % 3 == 0)
-print("Suma múltiplos de 3:", total)</textarea>
+        <textarea class="code-editor" spellcheck="false">movimientos = [1200, -500, 4500, 800, 9000]
+mayores = (m for m in movimientos if m >= 2000)
+con_bono = (m + 100 for m in mayores)
+print("Total pipeline:", sum(con_bono))</textarea>
       </div>
+
+      <div class="code-playground" data-filename="error_stop_iteration.py" data-expected-error="StopIteration">
+        <textarea class="code-editor" spellcheck="false">g = (x for x in [10])
+print(next(g))
+print(next(g))</textarea>
+      </div>
+
+      <p>
+        La evaluación perezosa que introducen los generadores cambia radicalmente la escala de datos que tus programas
+        pueden procesar sin quedarse sin memoria. Imagina leer un archivo de registros bancarios de varios cientos de
+        megabytes: si construyes una lista con todas las líneas filtradas y luego otra lista con los montos convertidos,
+        multiplicas el consumo de memoria antes de calcular un solo total. Al encadenar generadores, cada registro fluye
+        de una etapa a la siguiente de uno en uno, como piezas en una cinta transportadora, manteniendo el uso de memoria
+        prácticamente plano sin importar cuántos millones de filas tenga el archivo.
+      </p>
+      <p>
+        Otro beneficio inmediato de los generadores es la posibilidad de detener el cálculo apenas encuentras lo que
+        buscabas. Si solo necesitas los primeros cinco movimientos sospechosos de un historial enorme, un generador
+        calcula únicamente hasta el quinto hallazgo y nunca pierde tiempo procesando el resto de la secuencia. Incluso
+        puedes escribir generadores potencialmente infinitos —como secuencias de números de boleta o turnos correlativos—
+        y extraer de ellos exactamente la cantidad que necesites en cada sesión.
+      </p>
+      <p>
+        Recuerda siempre el contrato fundamental de todo iterador en Python: avanza únicamente hacia adelante y no guarda
+        copia de los elementos ya entregados. Si necesitas recorrer los mismos datos varias veces, ordenarlos o medir su
+        longitud total con anticipación, conviértelos conscientemente a una lista pequeña o crea una nueva instancia del
+        generador llamando otra vez a la función. Adoptar el hábito de usar generadores en flujos de filtrado, lectura de registros extensos y transformación paso a paso mantiene tus programas rápidos y amables con la memoria, incluso cuando el volumen de datos crece diez o cien veces respecto a tus pruebas iniciales. Cuando combines generadores con funciones integradas como suma, mínimo o máximo, obtendrás pipelines declarativos casi tan cortos como una frase en español y con consumo constante de memoria, incluso sobre millones de registros bancarios.
+      </p>
 
       <div class="callout">
-        <div class="callout-title">Cuándo NO usar un generador</div>
-        <p>Si necesitas acceder por índice (<code>datos[5]</code>), calcular <code>len(datos)</code> o recorrer la colección múltiples veces, un generador no sirve (lanzará <code>TypeError: object of type 'generator' has no len()</code>). En esos casos materializa una lista o tupla.</p>
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>generador_yield.py</code>, cambia <code>generar_pares(6)</code> por <code>generar_pares(10)</code> y
+          extrae únicamente los dos primeros valores con <code>next(gen)</code> para comprobar que el resto nunca se calcula.
+        </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Generadores infinitos seguros</div>
-        <p>Con <code>yield</code> puedes modelar secuencias infinitas (como un generador de IDs secuenciales o la sucesión de Fibonacci sin límite) y consumir solo los primeros <em>k</em> elementos usando <code>itertools.islice(gen, k)</code> sin agotar jamás la memoria.</p>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: llamar a <code>next()</code> en un generador agotado</div>
+        <p>
+          Pedir un elemento más cuando ya no quedan valores dispara en Python 3.12:
+        </p>
+        <pre><code>StopIteration</code></pre>
+        <p>
+          Usa siempre un valor por defecto <code>next(gen, None)</code> o recorre el generador con un bucle <code>for</code>.
+        </p>
       </div>
 
-            <h2>4.4 Delegación limpia con <code>yield from</code> y composición de flujos</h2>
-      <p>
-        Cuando un generador necesita emitir todos los elementos producidos por otro iterable o subgenerador, escribir un bucle manual <code>for elem in sub: yield elem</code> funciona, pero Python ofrece una forma mucho más directa y expresiva: <code>yield from sub</code>. Esta sentencia delega la iteración completa al subgenerador, reduciendo código repetitivo y permitiendo construir recorridos recursivos sobre árboles o estructuras anidadas con total claridad.
-      </p>
-      <p>
-        Piensa en los generadores como piezas de una cadena de montaje industrial: una primera función generadora lee líneas de un archivo de varios gigabytes sin cargarlo en RAM; una segunda función recibe ese iterador y filtra solo las líneas que contienen la palabra <code>"ERROR"</code>; una tercera función extrae la fecha y el código de estado. En cada instante, solo <strong>una línea</strong> está viajando por las tres etapas. Si detienes el proceso tras encontrar los primeros diez errores, el resto del archivo ni siquiera se lee del disco.
-      </p>
-      <p>
-        Esta mentalidad perezosa es una de las mayores diferencias entre escribir scripts pequeños y diseñar ingeniería de datos robusta en Python. Además, la biblioteca estándar ofrece el módulo <code>itertools</code> (<code>islice</code>, <code>chain</code>, <code>groupby</code>, <code>takewhile</code>) lleno de bloques de construcción perezosos escritos en C que se combinan directamente con tus propios generadores.
-      </p>
-      <p>En la práctica profesional, el patrón de devolver generadores en funciones de consulta de archivos o APIs paginadas es la norma: quien consume tu función puede decidir si toma solo los primeros cinco resultados o si procesa el flujo completo, sin pagar memoria por datos que jamás usará.</p>
-      <div id="m12-gen-viz" class="viz-card"></div>
-      <div id="m12-gen-vs-list" class="interactive-widget"></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: reutilizar un generador agotado creyendo que es una lista</div>
+        <p>
+          A diferencia de una lista, un generador no se rebobina: si haces <code>len</code> (que además lanza
+          <code>TypeError</code>) o lo recorres dos veces, la segunda vuelta dará vacío silenciosamente. Si necesitas
+          múltiples pasadas, vuelve a llamar a la función generadora o conviértelo a lista si es pequeño.
+        </p>
+      </div>
 
-      <div class="exercise-mount" data-exercise-id="ej-e12-8"></div>
-      <div class="exercise-mount" data-exercise-id="ej-e12-9"></div>
-    `
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué hace la palabra clave <code>yield</code> dentro de una función generadora?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: eso es lo que hace return; yield pausa la función sin destruir su estado.">
+            <input type="radio" name="q-m12-4-1" value="a" /> Termina la función definitivamente y borra sus variables locales
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! yield entrega un valor y pausa la función conservando sus variables para la siguiente llamada.">
+            <input type="radio" name="q-m12-4-1" value="b" /> Entrega un valor y pausa el estado de la función hasta el próximo <code>next()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: yield produce un elemento a la vez, no construye una lista completa.">
+            <input type="radio" name="q-m12-4-1" value="c" /> Construye y devuelve una lista con todos los valores de inmediato
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué operador permite asignar y usar una variable dentro de una misma expresión (<em>walrus</em>)?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: == solo compara igualdad.">
+            <input type="radio" name="q-m12-4-2" value="a" /> <code>==</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: -&gt; se usa en anotaciones de retorno de funciones.">
+            <input type="radio" name="q-m12-4-2" value="b" /> <code>-&gt;</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El operador morsa := asigna un valor y lo devuelve como expresión.">
+            <input type="radio" name="q-m12-4-2" value="c" /> <code>:=</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué ocurre si intentas recorrer por segunda vez el mismo objeto generador <code>g</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! El generador ya quedó agotado en el primer recorrido y no produce más elementos.">
+            <input type="radio" name="q-m12-4-3" value="a" /> No entrega ningún elemento (queda vacío porque ya se agotó)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los generadores no se reinician automáticamente.">
+            <input type="radio" name="q-m12-4-3" value="b" /> Se reinicia automáticamente desde el primer elemento
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: un for sobre un generador agotado simplemente da 0 vueltas sin lanzar error.">
+            <input type="radio" name="q-m12-4-3" value="c" /> Lanza <code>ValueError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-8"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-9"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Los bucles <code>for</code> usan el protocolo iterador: <code>iter()</code>, <code>next()</code> y <code>StopIteration</code>.</li>
+          <li><code>yield</code> pausa una función generadora y conserva sus variables locales entre entregas.</li>
+          <li>Los generadores evalúan valores bajo demanda (<code>O(1)</code> en memoria) y permiten encadenar pipelines.</li>
+          <li>Un generador es de un solo uso: una vez agotado, no se rebobina.</li>
+          <li>Usa <code>next(gen, defecto)</code> si extraes valores manualmente para evitar <code>StopIteration</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m12-leccion-5">Lección 5: Recursividad</a> aprenderás a resolver
+          problemas anidados dividiéndolos en subproblemas idénticos más pequeños con caso base y memoización.
+        </p>
+      </section>
+`
   },
   {
     id: "m12-leccion-5",
+    v: 2,
     title: "Lección 5. Recursividad",
     isSub: false,
     html: `
       <h1>Módulo 12 · Lección 5: Recursividad</h1>
-      <p>
-        Algunos problemas en computación tienen una estructura naturalmente autosemejante: una carpeta en tu disco contiene subcarpetas que a su vez contienen más subcarpetas; un diccionario JSON puede contener diccionarios anidados a profundidad desconocida; un árbol genealógico está formado por subárboles más pequeños. Intentar resolver este tipo de estructuras con bucles <code>for</code> anidados fijos fracasa en cuanto no sabes cuántos niveles de profundidad existen.
-      </p>
-      <p>
-        La <strong>recursividad</strong> consiste en una función que se llama a sí misma para resolver una versión más pequeña del mismo problema. Bien aplicada, transforma algoritmos complejos sobre árboles, grafos o divide-y-vencerás en soluciones breves y cristalinas; mal aplicada, conduce a desbordamientos de pila o tiempos de ejecución exponenciales.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-3">Decoradores</a> y <a href="#m7-leccion-1">Pila de llamadas</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Diseñar funciones recursivas combinando un <strong>caso base</strong> alcanzable y un <strong>paso recursivo</strong>.</li>
+            <li>Diagnosticar <code>RecursionError</code> cuando falta el caso base o el argumento no converge hacia él.</li>
+            <li>Acelerar recursiones repetitivas con memoización mediante <code>@functools.lru_cache</code>.</li>
+            <li>Decidir cuándo la recursividad aporta claridad (estructuras anidadas/árboles) frente a un bucle iterativo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina una caja que contiene sobres y otras cajas más pequeñas adentro, a una profundidad desconocida: un bucle
+        <code>for</code> simple solo abre el primer nivel. La <strong>recursividad</strong> —una función que se llama a sí
+        misma sobre una versión más pequeña del problema— resuelve estructuras anidadas en apenas cinco líneas limpias.
       </p>
 
-      <h2>5.1 Las dos leyes obligatorias: caso base y paso recursivo</h2>
+      <h2>1. Caso base y paso recursivo</h2>
       <p>
-        Toda función recursiva correcta descansa sobre exactamente dos pilares. Primero, un <strong>caso base</strong>: una condición simple que devuelve un resultado directo <em>sin</em> volver a llamar a la función, deteniendo la cadena. Segundo, un <strong>paso recursivo</strong>: la llamada a sí misma con un argumento estrictamente más cercano al caso base. Si falta el caso base o el argumento nunca converge hacia él, las llamadas se apilan sin fin hasta que Python detiene el programa.
+        Toda función recursiva correcta necesita exactamente dos piezas: un <strong>caso base</strong> que responde de
+        inmediato sin volver a llamarse (por ejemplo <code>factorial(0) == 1</code>), y un <strong>paso recursivo</strong>
+        que reduce el problema acercándolo al caso base (<code>n * factorial(n - 1)</code>). Cada llamada apila un marco
+        nuevo en la pila de llamadas (<em>call stack</em>) hasta tocar el caso base y luego regresa resolviendo los
+        resultados pendientes hacia arriba.
       </p>
+
+      <div id="m12-rec-viz" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-5-a">¿Qué resultado devuelve <code>factorial(4)</code> y cuántas veces se llama a <code>factorial</code> en total (incluyendo el caso base <code>0</code>)?</label>
+          <textarea id="pred-m12-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>24</code> (<code>4 * 3 * 2 * 1 * 1</code>) tras 5 llamadas (<code>4, 3, 2, 1, 0</code>).</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="factorial_trazado.py">
-        <textarea class="code-editor" spellcheck="false">def factorial(n: int, nivel: int = 0) -> int:
-    margen = "  " * nivel
-    print(f"{margen}-> Entrando a factorial({n})")
+        <textarea class="code-editor" spellcheck="false">def factorial(n):
     if n <= 1:
-        print(f"{margen}<- Caso base: retorna 1")
         return 1
-    resultado = n * factorial(n - 1, nivel + 1)
-    print(f"{margen}<- Saliendo de factorial({n}) = {resultado}")
-    return resultado
+    return n * factorial(n - 1)
 
-print("Final:", factorial(4))</textarea>
+print("factorial(4) =", factorial(4))
+print("factorial(0) =", factorial(0))</textarea>
       </div>
 
+      <h2>2. Memoización con <code>@lru_cache</code> y estructuras anidadas</h2>
       <p>
-        Ejecuta el listado y observa las dos fases de la <strong>pila de llamadas (<em>call stack</em>)</strong>: primero la fase de descenso, donde cada invocación abre un marco nuevo en memoria y queda en espera (<code>factorial(4)</code> espera a <code>factorial(3)</code>, que espera a <code>factorial(2)</code>, que espera a <code>factorial(1)</code>); luego la fase de retorno (<em>unwinding</em>), donde el caso base devuelve <code>1</code> y cada marco pendiente completa su multiplicación y libera su memoria.
-      </p>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>Error deliberado: recursión sin caso base</span><span>Traceback</span></div>
-        <pre><code>def infinita(n):
-    return infinita(n + 1)
-
-infinita(1)
-# Traceback (most recent call last):
-#   ...
-#   [Previous line repeated 996 more times]
-# RecursionError: maximum recursion depth exceeded</code></pre>
-      </div>
-
-      <h2>5.2 El peligro exponencial y la memoización con <code>@lru_cache</code></h2>
-      <p>
-        No toda función recursiva que termina es eficiente. El ejemplo clásico es la sucesión de Fibonacci definida como <code>fib(n) = fib(n - 1) + fib(n - 2)</code>. Como cada llamada bifurca en dos llamadas nuevas, el árbol de llamadas recalcula los mismos subproblemas millones de veces, produciendo una complejidad temporal exponencial <code>O(2ⁿ)</code>: calcular <code>fib(35)</code> ya tarda segundos enteros.
-      </p>
-      <p>
-        La solución idiomática en Python es la <strong>memoización</strong>: recordar en caché el resultado de cada entrada ya calculada usando el decorador estándar <code>@functools.lru_cache(maxsize=None)</code>. Con una sola línea, la complejidad se desploma de exponencial <code>O(2ⁿ)</code> a lineal <code>O(n)</code>, porque cada valor desde <code>0</code> hasta <code>n</code> se calcula una única vez.
+        Una recursión ingenua como Fibonacci recalcula los mismos subproblemas millones de veces. Aplicando el decorador
+        estándar <code>@lru_cache(maxsize=None)</code> de <code>functools</code>, Python guarda en caché el resultado de
+        cada argumento ya calculado y transforma un algoritmo exponencial en lineal en una sola línea. Además, la
+        recursividad brilla al recorrer listas o diccionarios anidados de profundidad arbitraria, donde la solución
+        iterativa sería mucho más verbosa.
       </p>
 
       <div class="code-playground" data-filename="fibonacci_memo.py">
         <textarea class="code-editor" spellcheck="false">from functools import lru_cache
 
-llamadas_sin_cache = 0
-def fib_lento(n: int) -> int:
-    global llamadas_sin_cache
-    llamadas_sin_cache += 1
-    if n <= 1:
-        return n
-    return fib_lento(n - 1) + fib_lento(n - 2)
-
-llamadas_con_cache = 0
 @lru_cache(maxsize=None)
-def fib_rapido(n: int) -> int:
-    global llamadas_con_cache
-    llamadas_con_cache += 1
-    if n <= 1:
+def fib(n):
+    if n < 2:
         return n
-    return fib_rapido(n - 1) + fib_rapido(n - 2)
+    return fib(n - 1) + fib(n - 2)
 
-print(f"fib(20) sin caché: {fib_lento(20)} ({llamadas_sin_cache} llamadas)")
-print(f"fib(20) con caché: {fib_rapido(20)} ({llamadas_con_cache} llamadas)")
-print("fib(50) instantáneo:", fib_rapido(50))</textarea>
+print("fib(10) =", fib(10))
+print("fib(30) =", fib(30))</textarea>
       </div>
-
-      <h2>5.3 Dónde brilla la recursividad (y cuándo usar un bucle)</h2>
-      <p>
-        La recursividad es la herramienta ideal para recorrer estructuras anidadas de profundidad arbitraria, como aplanar listas de listas o explorar JSON complejos. En cambio, para problemas lineales simples como sumar una lista o calcular un factorial grande, una solución iterativa con <code>for</code> es más rápida, consume O(1) de pila y nunca choca contra el límite de ~1,000 llamadas recursivas de CPython.
-      </p>
 
       <div class="code-playground" data-filename="aplanar_anidado.py">
-        <textarea class="code-editor" spellcheck="false">def sumar_anidado(dato) -> int:
-    """Suma todos los enteros dentro de listas anidadas a cualquier profundidad."""
-    if isinstance(dato, int):
-        return dato
-    total = 0
-    for elem in dato:
-        total += sumar_anidado(elem)
-    return total
+        <textarea class="code-editor" spellcheck="false">def aplanar(datos):
+    """Aplana listas anidadas de cualquier profundidad."""
+    salida = []
+    for elem in datos:
+        if isinstance(elem, list):
+            salida.extend(aplanar(elem))
+        else:
+            salida.append(elem)
+    return salida
 
-estructura = [1, [2, 3], [4, [5, [6]]]]
-print("Suma total:", sumar_anidado(estructura))</textarea>
+print(aplanar([1, [2, [3, 4]], 5]))</textarea>
       </div>
+
+      <h2>3. Límite de pila y error <code>RecursionError</code></h2>
+      <p>
+        Para evitar que una recursión infinita agote la memoria del computador, Python impone un límite por defecto de
+        ~1.000 llamadas anidadas. Si olvidas el caso base o llamas con un valor que se aleja de él, Python 3.12 detiene
+        la ejecución con <code>RecursionError</code>.
+      </p>
+
+      <div class="code-playground" data-filename="error_recursion.py" data-expected-error="RecursionError">
+        <textarea class="code-editor" spellcheck="false">def contar_sin_fin(n):
+    return contar_sin_fin(n + 1)
+
+contar_sin_fin(1)</textarea>
+      </div>
+
+      <p>
+        Pensar de manera recursiva consiste en hacerse dos preguntas ordenadas antes de escribir una sola línea de código:
+        cuál es el caso más pequeño posible cuya respuesta conozco de inmediato sin subdividir nada, y cómo puedo reducir
+        cualquier caso más grande a uno o más subproblemas de la misma forma que estén estrictamente más cerca de ese
+        caso trivial. Cuando ambas respuestas son claras, el código recursivo suele resultar sorprendentemente breve y
+        refleja directamente la definición matemática o estructural del problema.
+      </p>
+      <p>
+        En la práctica profesional, el criterio clave es saber elegir entre iteración y recursividad. Para recorrer una
+        lista plana, sumar precios o contar turnos, un bucle tradicional es más rápido, usa memoria constante y jamás
+        corre riesgo de desbordar la pila de llamadas. En cambio, cuando trabajas con datos jerárquicos de profundidad
+        desconocida —como carpetas dentro de carpetas, categorías con subcategorías, expresiones aritméticas o lotes de
+        transferencias anidadas— la recursividad elimina la necesidad de administrar pilas manuales y deja el código
+        mucho más legible.
+      </p>
+      <p>
+        Finalmente, cuando un problema recursivo repite exactamente los mismos subproblemas una y otra vez, combinar la
+        recursividad con memoización mediante caché automática te ofrece lo mejor de ambos mundos: la claridad de la
+        definición recursiva junto con la velocidad de recordar resultados ya calculados. Antes de elegir recursividad en un problema nuevo, dibuja dos o tres niveles del árbol de llamadas en papel: si ves una estructura naturalmente jerárquica o una recurrencia con subproblemas repetidos que puedes memorizar, la solución recursiva será elegante y segura. En cambio, si el dibujo muestra una sola línea recta sin ramificaciones de miles de pasos, un bucle iterativo directo evitará el costo de apilar marcos y el riesgo de alcanzar el límite máximo de recursión.
+      </p>
 
       <div class="callout">
-        <div class="callout-title">Python NO optimiza recursión de cola (TCO)</div>
-        <p>A diferencia de lenguajes funcionales como Haskell o Scheme, CPython <strong>no</strong> implementa <em>Tail Call Optimization</em> para preservar tracebacks claros y exactos. Cada llamada recursiva consume un marco real de pila; por eso el límite por defecto (<code>sys.getrecursionlimit()</code>) es 1000.</p>
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>aplanar_anidado.py</code>, agrega un nivel extra de anidación (por ejemplo <code>[[[6]]]</code>) y
+          comprueba que la misma función de 7 líneas lo resuelve sin cambiar nada.
+        </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Regla práctica de ingeniería</div>
-        <p>Si el problema tiene ramificación natural (árboles, directorios, JSON anidado, backtracking), usa recursividad. Si solo avanza en línea recta (<code>n -> n - 1</code>), prefiere un bucle <code>for</code> o <code>while</code>.</p>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar el caso base o no acercarse a él</div>
+        <p>
+          Una función recursiva sin caso base alcanzable detiene el programa en Python 3.12 con:
+        </p>
+        <pre><code>RecursionError: maximum recursion depth exceeded</code></pre>
+        <p>
+          Antes de ejecutar cualquier función recursiva, comprueba siempre qué entrada detiene la recursión y si cada
+          llamada reduce estrictamente el tamaño del problema.
+        </p>
       </div>
 
-            <h2>5.4 Cuándo convertir una función recursiva en iterativa</h2>
-      <p>
-        Todo algoritmo recursivo puede reescribirse de forma iterativa usando un bucle <code>while</code> y una pila explícita (una lista de Python con <code>.append()</code> y <code>.pop()</code>). Hacer esta conversión resulta fundamental cuando tus datos pueden superar los 1,000 niveles de profundidad —por ejemplo, una lista enlazada de 50,000 nodos o un grafo muy profundo— donde la pila de llamadas de CPython lanzaría <code>RecursionError</code> inevitablemente.
-      </p>
-      <p>
-        Al transformar una recursión lineal simple (como factorial o búsqueda binaria) en un bucle iterativo, eliminas el costo de crear y destruir cientos de marcos de función y reduces el uso de memoria auxiliar de O(n) a O(1). Por el contrario, cuando implementas algoritmos de ramificación natural como recorridos en árboles balanceados (cuya altura es apenas <code>O(log n)</code>, alrededor de 20 niveles incluso para un millón de elementos), la recursividad es totalmente segura, mucho más corta y considerablemente más fácil de verificar formalmente.
-      </p>
-      <p>
-        Antes de escribir una función recursiva en producción, hazte siempre tres preguntas: ¿cuál es exactamente mi caso base?, ¿garantizo que cada llamada reduce el tamaño del problema hacia ese caso base?, y ¿cuál es la profundidad máxima posible en el peor caso? Si respondes con seguridad a las tres, tu recursión será limpia y confiable.
-      </p>
-      <p>Finalmente, recuerda que cuando uses <code>@lru_cache</code> sobre funciones recursivas, todos los argumentos de la función deben ser <strong>hashables</strong> (enteros, tuplas, cadenas): pasar una lista mutable provocará <code>TypeError: unhashable type: 'list'</code> al intentar usarla como clave de caché.</p>
-      <div id="m12-rec-viz" class="viz-card"></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar recursividad para un recorrido lineal enorme</div>
+        <p>
+          Sumar una lista plana de 5.000 números con recursividad rompe el límite de pila de Python. Usa bucles
+          <code>for</code> para recorridos lineales simples y reserva la recursividad para árboles, carpetas o listas
+          anidadas.
+        </p>
+      </div>
 
-      <div class="exercise-mount" data-exercise-id="ej-e12-10"></div>
-      <div class="exercise-mount" data-exercise-id="ej-e12-11"></div>
-    `
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué dos elementos son obligatorios en toda función recursiva que termina?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los bucles while no son obligatorios en recursividad.">
+            <input type="radio" name="q-m12-5-1" value="a" /> Un bucle <code>while</code> y un <code>break</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Necesitas un caso base que detenga la recursión y un paso recursivo que reduzca el problema hacia él.">
+            <input type="radio" name="q-m12-5-1" value="b" /> Un caso base y un paso recursivo que se acerque al caso base
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: las variables globales no son necesarias ni recomendables en recursividad.">
+            <input type="radio" name="q-m12-5-1" value="c" /> Una variable global y un diccionario
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué estructura es ideal para comprobar pertenencia <code>x in vistos</code> en tiempo constante <code>O(1)</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Un conjunto (set) comprueba pertenencia en O(1) promedio.">
+            <input type="radio" name="q-m12-5-2" value="a" /> Un conjunto (<code>set</code>)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: buscar en una lista recorre elemento por elemento en O(n).">
+            <input type="radio" name="q-m12-5-2" value="b" /> Una lista (<code>list</code>)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: una tupla también busca linealmente en O(n).">
+            <input type="radio" name="q-m12-5-2" value="c" /> Una tupla (<code>tuple</code>)
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué ventaja inmediata aporta decorar Fibonacci recursivo con <code>@lru_cache(maxsize=None)</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: @lru_cache no elimina la necesidad del caso base.">
+            <input type="radio" name="q-m12-5-3" value="a" /> Permite borrar el caso base
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: convierte resultados en caché, no en un generador.">
+            <input type="radio" name="q-m12-5-3" value="b" /> Convierte la función en un generador con <code>yield</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Memoriza resultados ya calculados y evita recalcular subproblemas repetidos.">
+            <input type="radio" name="q-m12-5-3" value="c" /> Almacena resultados previos evitando recalcular las mismas llamadas
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-11"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>La recursividad resuelve un problema dividiéndolo en versiones más pequeñas de sí mismo.</li>
+          <li>Toda función recursiva requiere un caso base alcanzable y un paso que reduzca el problema.</li>
+          <li>Sin caso base (o si la profundidad supera ~1.000 niveles), Python lanza <code>RecursionError</code>.</li>
+          <li><code>@functools.lru_cache</code> memoriza resultados repetidos y acelera drásticamente recursiones con solapamiento.</li>
+          <li>Prefiere bucles <code>for</code> para recorridos planos y recursividad para datos anidados o árboles.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Repasa tus insignias en el <a href="#m12-resumen">Resumen del Módulo 12</a> y luego
+          construye el <a href="#m12-proyecto-4">Proyecto Integrador 4: Mini Banco</a> como puente hacia el Módulo 13.
+        </p>
+      </section>
+`
   },
   {
     id: "m12-resumen",
     title: "Resumen del Módulo 12",
-    isSub: true,
+    isSub: false,
     html: `
-      <h1>Resumen del Módulo 12: Funciones Avanzadas</h1>
+      <h1>Resumen del Módulo 12</h1>
+      <p>
+        Con este módulo completaste el bloque fundamental de Python (Módulos 0 a 12) dominando las herramientas más
+        potentes alrededor de las funciones. Aprendiste que las funciones son objetos de primera clase que pueden
+        guardarse en tablas de despacho o escribirse de forma breve con <code>lambda</code>, comprendiste el orden de
+        resolución <strong>LEGB</strong> y cómo los <strong>closures</strong> con <code>nonlocal</code> encapsulan estado
+        privado.
+      </p>
+      <p>
+        También construiste <strong>decoradores</strong> reutilizables con <code>@functools.wraps</code>, diseñaste
+        <strong>generadores</strong> perezosos con <code>yield</code> para procesar datos en memoria constante
+        <code>O(1)</code> y aplicaste <strong>recursividad</strong> con caso base y <code>@lru_cache</code> para
+        estructuras anidadas.
+      </p>
+
       <h2>Insignias del Módulo 12</h2>
       <div id="m12-badges-grid" class="badge-grid">
         <div class="mod-badge" data-badge-id="m12-b1"><div class="mod-badge-title">⚡ Funcional</div><div class="mod-badge-desc">Lección 1 o E12.1 y E12.2.</div></div>
@@ -660,13 +1200,36 @@ print("Suma total:", sumar_anidado(estructura))</textarea>
         <div class="mod-badge" data-badge-id="m12-b5"><div class="mod-badge-title">🌀 Recursión controlada</div><div class="mod-badge-desc">Lección 5 o E12.10 y E12.11.</div></div>
       </div>
 
-      <h2>Hoja de trucos</h2>
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 12</h2>
       <div class="demo-controls">
-        <button type="button" id="m12-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
-        <button type="button" id="m12-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m12-cheatsheet-print">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m12-cheatsheet-download">⬇ Descargar resumen (.txt)</button>
       </div>
 
-      <h2>Quiz final del Módulo 12 (10 preguntas)</h2>
+      <table>
+        <thead>
+          <tr><th>Concepto</th><th>Sintaxis</th><th>Uso principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>lambda</code></td><td><code>sorted(l, key=lambda x: x[1])</code></td><td>Función anónima breve de una expresión.</td></tr>
+          <tr><td>Closure + <code>nonlocal</code></td><td><code>nonlocal cuenta</code></td><td>Reasigna una variable del ámbito envolvente.</td></tr>
+          <tr><td>Decorador</td><td><code>@wraps(fn)</code> + <code>@mi_deco</code></td><td>Envuelve funciones conservando metadatos.</td></tr>
+          <tr><td>Generador</td><td><code>yield valor</code></td><td>Produce elementos bajo demanda en memoria <code>O(1)</code>.</td></tr>
+          <tr><td>Recursividad + caché</td><td><code>@lru_cache(maxsize=None)</code></td><td>Resuelve problemas anidados sin recalcular subproblemas.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores típicos para recordar</h2>
+      <ul>
+        <li>Pasar <code>fn()</code> con paréntesis en vez de <code>fn</code> y disparar <code>TypeError: ... is not callable</code>.</li>
+        <li>Olvidar <code>nonlocal</code> en un closure (<code>UnboundLocalError</code>) o <code>return</code> en un decorador (devuelve <code>None</code>).</li>
+        <li>Reutilizar un generador agotado o llamar a <code>next()</code> sin defecto (<code>StopIteration</code>).</li>
+        <li>Omitir el caso base en una función recursiva (<code>RecursionError</code>).</li>
+      </ul>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final antes de pasar al Proyecto Integrador 4.</p>
+
       <div id="mod12-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Qué significa que las funciones son ciudadanos de primera clase?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q1" value="a" /> Que solo existen en módulos.</label><label class="quiz-option"><input type="radio" name="m12q1" value="b" /> Que pueden asignarse a variables, guardarse en colecciones y pasarse como argumentos.</label><label class="quiz-option"><input type="radio" name="m12q1" value="c" /> Que no aceptan parámetros.</label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">2. ¿Cuántas expresiones puede contener el cuerpo de una función <code>lambda</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q2" value="a" /> Una sola expresión.</label><label class="quiz-option"><input type="radio" name="m12q2" value="b" /> Hasta 5 sentencias.</label><label class="quiz-option"><input type="radio" name="m12q2" value="c" /> Cualquier bucle <code>for</code>.</label></div></div>
@@ -683,6 +1246,268 @@ print("Suma total:", sumar_anidado(estructura))</textarea>
           <span class="quiz-result"></span>
         </div>
       </div>
-    `
+
+      <p class="lesson-next">
+        <strong>Siguiente paso:</strong> Integra todo M0–M12 en el
+        <a href="#m12-proyecto-4">Proyecto Integrador 4: Mini Banco</a>, que deja lista la base para el Módulo 13.
+      </p>
+`
+  },
+  {
+    id: "m12-proyecto-4",
+    v: 2,
+    title: "Proyecto Integrador 4: Mini Banco",
+    isSub: false,
+    html: `
+      <h1>Módulo 12 · Proyecto Integrador 4: Mini Banco</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos del proyecto">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-resumen">Módulos 0 a 12 completos</a> (0 conceptos nuevos)</span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar este proyecto podrás:</strong>
+          <ul>
+            <li>Combinar decoradores (<code>@wraps</code>), clases, <code>lambda</code>, generadores (<code>yield</code>) y recursividad en una sola aplicación.</li>
+            <li>Construir las clases base <code>CuentaBancaria</code> y <code>MiniBanco</code> con <code>moneda="CLP"</code> compatibles con el Módulo 13.</li>
+            <li>Validar operaciones bancarias lanzando <code>ValueError</code> sin duplicar condicionales en cada método.</li>
+            <li>Filtrar movimientos perezosamente con <code>yield</code> y sumar lotes de transferencias anidadas de forma recursiva.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Este proyecto cierra el bloque base M0–M12 y construye los cimientos del <strong>Mini Banco</strong> que seguirás
+        expandiendo a partir del Módulo 13 con POO avanzada. No introduce ninguna sintaxis nueva: reúne clases,
+        excepciones, decoradores, <code>lambda</code>, generadores y recursividad en tres etapas progresivas y verificables.
+      </p>
+
+      <h2>1. Decorador de validación y clase <code>CuentaBancaria</code></h2>
+      <p>
+        En un banco, tanto depositar como retirar exigen que el monto sea estrictamente positivo. En lugar de repetir el
+        mismo <code>if monto &lt;= 0: raise ValueError(...)</code> en cada método, creamos el decorador
+        <code>@exigir_monto_positivo</code> usando <code>@wraps(fn)</code>. La clase
+        <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> adopta la misma convención <code>moneda="CLP"</code>
+        que <code>Dinero</code> en el Módulo 13 para facilitar su evolución futura.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-p4-a">Si decoras <code>depositar(self, monto)</code> con <code>@exigir_monto_positivo</code> y llamas a <code>cuenta.depositar(5000)</code>, ¿qué argumento recibe <code>wrapper</code> en primer lugar?</label>
+          <textarea id="pred-m12-p4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> En un método de instancia, el primer parámetro es siempre <code>self</code> y el segundo es <code>monto</code>: <code>def wrapper(self, monto):</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="mini_banco_etapa1.py">
+        <textarea class="code-editor" spellcheck="false">from functools import wraps
+
+def exigir_monto_positivo(fn):
+    @wraps(fn)
+    def wrapper(self, monto):
+        if monto <= 0:
+            raise ValueError("El monto debe ser positivo")
+        return fn(self, monto)
+    return wrapper
+
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+        self.movimientos = []
+
+    @exigir_monto_positivo
+    def depositar(self, monto):
+        self.saldo += monto
+        self.movimientos.append(monto)
+        return self.saldo
+
+
+c = CuentaBancaria("Camila", 10000)
+print("Nuevo saldo:", c.depositar(5000), c.moneda)</textarea>
+      </div>
+
+      <h2>2. Coordinación en <code>MiniBanco</code> y ranking con <code>lambda</code></h2>
+      <p>
+        La clase <code>MiniBanco</code> agrupa cuentas en un diccionario <code>self.cuentas</code> (composición), coordina
+        transferencias atómicas (solo deposita en el destino si el retiro en origen tiene éxito) y genera un ranking
+        ordenado de mayor a menor saldo usando <code>sorted(..., key=lambda c: c.saldo, reverse=True)</code> sin alterar
+        el diccionario original.
+      </p>
+
+      <div class="code-playground" data-filename="mini_banco_etapa2.py">
+        <textarea class="code-editor" spellcheck="false">class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+
+
+class MiniBanco:
+    def __init__(self):
+        self.cuentas = {}
+
+    def abrir_cuenta(self, titular, saldo=0):
+        self.cuentas[titular] = CuentaBancaria(titular, saldo)
+
+    def ranking_por_saldo(self):
+        ordenadas = sorted(self.cuentas.values(), key=lambda c: c.saldo, reverse=True)
+        return [(c.titular, c.saldo) for c in ordenadas]
+
+
+banco = MiniBanco()
+banco.abrir_cuenta("Ana", 12000)
+banco.abrir_cuenta("Mateo", 25000)
+print("Ranking:", banco.ranking_por_saldo())</textarea>
+      </div>
+
+      <h2>3. Auditoría perezosa con <code>yield</code> y lotes anidados recursivos</h2>
+      <p>
+        Para cerrar la base del banco, un generador <code>filtrar_movimientos(movs, minimo)</code> entrega con
+        <code>yield</code> solo los movimientos cuyo valor absoluto supera o iguala un umbral de auditoría, mientras que
+        una función recursiva <code>sumar_lotes(datos)</code> totaliza transferencias agrupadas en listas anidadas de
+        cualquier profundidad.
+      </p>
+
+      <div class="code-playground" data-filename="mini_banco_etapa3.py">
+        <textarea class="code-editor" spellcheck="false">def filtrar_movimientos(movimientos, minimo):
+    for m in movimientos:
+        if abs(m) >= minimo:
+            yield m
+
+def sumar_lotes(datos):
+    total = 0
+    for elem in datos:
+        if isinstance(elem, list):
+            total += sumar_lotes(elem)
+        else:
+            total += elem
+    return total
+
+print("Grandes:", list(filtrar_movimientos([500, -3000, 1200, 5000], 2000)))
+print("Total lotes:", sumar_lotes([1000, [2000, [500, 500]], 1000]))</textarea>
+      </div>
+
+      <p>
+        Este proyecto integrador marca el cierre completo de los fundamentos de Python y sirve como puente directo hacia
+        el siguiente bloque del libro. Fíjate en cómo cada decisión de diseño fue pensada para crecer sin reescribir lo
+        que ya funciona: el decorador de validación protege las operaciones monetarias en un único lugar; la clase de
+        cuenta concentra el estado individual de cada cliente con su moneda y su lista de movimientos; el banco coordina
+        múltiples cuentas mediante composición y consultas ordenadas; y las herramientas de auditoría trabajan de forma
+        perezosa y recursiva sobre historiales complejos.
+      </p>
+      <p>
+        Al estructurar el desarrollo en tres etapas verificables por separado, puedes validar primero que el decorador y
+        la cuenta individual bloqueen montos inválidos y conserven sus metadatos; luego comprobar que las transferencias
+        entre cuentas mantengan intacto el balance total del banco incluso ante intentos sin fondos; y finalmente añadir
+        la capa de análisis con generadores y suma recursiva de lotes anidados.
+      </p>
+      <p>
+        Cuando pases al Módulo 13 de programación orientada a objetos avanzada, retomarás esta misma arquitectura de Mini
+        Banco para proteger los saldos internos con propiedades, modelar montos con objetos de dinero que se suman y
+        comparan mediante métodos mágicos, y extender distintos tipos de cuentas con contratos estrictos. Completar estas
+        tres etapas con todas las pruebas en verde te garantiza una base sólida para dar ese salto sin fricciones. Tómate unos minutos al concluir cada etapa para ejecutar tus propias pruebas borde: intenta depositar cero pesos, retirar más dinero del disponible, transferir entre cuentas distintas, filtrar una lista vacía con tu generador y sumar lotes profundamente anidados. Verificar tanto los caminos exitosos como los rechazos controlados consolida todo lo aprendido desde el primer módulo y deja tu Mini Banco listo para crecer con garantías reales. Recuerda también que la separación entre validación en decoradores, estado en instancias, consultas funcionales con ordenamiento y procesamiento perezoso con generadores refleja la arquitectura real de servicios profesionales en Python. Una vez que superes las tres etapas del proyecto y revises la rúbrica de cinco ítems, estarás preparado para incorporar propiedades, operadores sobrecargados y contratos abstractos en el siguiente módulo sin tener que descartar ni una sola pieza de tu diseño actual.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>mini_banco_etapa3.py</code>, pasa una lista vacía <code>[]</code> tanto a
+          <code>filtrar_movimientos</code> como a <code>sumar_lotes</code> y confirma que ambos casos borde devuelven
+          <code>[]</code> y <code>0</code> sin fallar.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>self</code> al decorar métodos de una clase</div>
+        <p>
+          Si tu decorador define <code>def wrapper(monto):</code> sin incluir <code>self</code> (o
+          <code>*args, **kwargs</code>), al llamar a <code>cuenta.depositar(1000)</code> recibirás
+          <code>TypeError: ... wrapper() takes 1 positional argument but 2 were given</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: acreditar al destino antes de comprobar saldo en origen</div>
+        <p>
+          En una transferencia bancaria, descuenta siempre del origen <em>primero</em> (lanzando <code>ValueError</code>
+          si no hay fondos suficientes) y solo entonces deposita en el destino, evitando crear dinero de la nada.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. Al decorar un método de instancia <code>depositar(self, monto)</code>, ¿qué firma de <code>wrapper</code> recibe correctamente la instancia y el monto?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! wrapper(self, monto) (o *args, **kwargs) recibe tanto la instancia como el monto.">
+            <input type="radio" name="q-m12-p4-1" value="a" /> <code>def wrapper(self, monto):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: falta el parámetro self que Python pasa automáticamente.">
+            <input type="radio" name="q-m12-p4-1" value="b" /> <code>def wrapper(monto):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: sin argumentos no puede recibir ni self ni monto.">
+            <input type="radio" name="q-m12-p4-1" value="c" /> <code>def wrapper():</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M12) ¿Por qué conviene usar <code>yield</code> en <code>filtrar_movimientos</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: yield no ordena los elementos.">
+            <input type="radio" name="q-m12-p4-2" value="a" /> Ordena automáticamente los montos de mayor a menor
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: yield devuelve un generador, no un diccionario.">
+            <input type="radio" name="q-m12-p4-2" value="b" /> Convierte los movimientos en un diccionario JSON
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Entrega los movimientos filtrados uno a uno bajo demanda sin duplicar listas grandes en memoria.">
+            <input type="radio" name="q-m12-p4-2" value="c" /> Produce resultados bajo demanda sin construir una lista completa en memoria
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. En <code>MiniBanco.transferir(origen, destino, monto)</code>, ¿qué debe ocurrir si la cuenta de origen no tiene saldo suficiente?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: acreditar al destino sin descontar del origen rompe el balance del banco.">
+            <input type="radio" name="q-m12-p4-3" value="a" /> Depositar en el destino y dejar el origen en negativo
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Debe lanzar ValueError antes de modificar el saldo del destino.">
+            <input type="radio" name="q-m12-p4-3" value="b" /> Lanzar <code>ValueError</code> y no modificar el saldo de ninguna cuenta
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar la cuenta destruiría los datos del cliente.">
+            <input type="radio" name="q-m12-p4-3" value="c" /> Eliminar la cuenta del diccionario
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Construye el Mini Banco en 3 etapas</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m12-p4-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m12-p4-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m12-p4-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Rúbrica de autoevaluación (5 ítems)</h2>
+        <ul>
+          <li>Mi decorador conserva <code>__name__</code> con <code>@wraps(fn)</code> y bloquea montos <code>&lt;= 0</code> con <code>ValueError</code>.</li>
+          <li><code>CuentaBancaria</code> y <code>MiniBanco</code> mantienen <code>moneda="CLP"</code> y métodos limpios compatibles con M13.</li>
+          <li><code>ranking_por_saldo()</code> usa <code>sorted()</code> con <code>lambda</code> sin mutar el registro de cuentas.</li>
+          <li><code>filtrar_movimientos()</code> usa <code>yield</code> perezoso y maneja listas vacías sin fallar.</li>
+          <li><code>sumar_lotes()</code> maneja listas anidadas de cualquier profundidad con caso base claro.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Ya tienes la base del Mini Banco lista. En el
+          <a href="#m13-leccion-1">Módulo 13 · Lección 1: POO Avanzada</a> lo extenderás con encapsulamiento,
+          <code>@property</code>, <code>Dinero</code> y métodos mágicos.
+        </p>
+      </section>
+`
   }
 ];
