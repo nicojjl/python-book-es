@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **110 capítulos totales** (70 en M1–M12) y **228 ejercicios totales** (**77 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **111 capítulos totales** (71 en M1–M12) y **231 ejercicios totales** (**67 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
@@ -42,10 +42,11 @@
 | `m5-leccion-3` | mod-5 | Sí | 904 | 5 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m5-leccion-4` | mod-5 | Sí | 911 | 5 | 6 | 2 | 4 | 2 | 6 | Sí | Sí | Sí | Sí |
 | `m5-resumen` | mod-5 | No | 433 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
-| `m6-leccion-1` | mod-6 | No | 704 | 4 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m6-leccion-2` | mod-6 | No | 686 | 4 | 8 | 0 | 3 | 4 | 4 | No | No | No | No |
-| `m6-leccion-3` | mod-6 | No | 653 | 4 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m6-resumen` | mod-6 | No | 361 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m6-leccion-1` | mod-6 | Sí | 956 | 6 | 8 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m6-leccion-2` | mod-6 | Sí | 928 | 7 | 6 | 2 | 4 | 4 | 4 | Sí | Sí | Sí | Sí |
+| `m6-leccion-3` | mod-6 | Sí | 920 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m6-resumen` | mod-6 | No | 543 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m6-proyecto-2` | mod-6 | Sí | 905 | 6 | 6 | 2 | 3 | 0 | 3 | Sí | Sí | Sí | Sí |
 | `m7-leccion-1` | mod-7 | No | 718 | 3 | 8 | 0 | 3 | 2 | 2 | No | No | No | No |
 | `m7-leccion-2` | mod-7 | No | 721 | 3 | 8 | 0 | 3 | 3 | 3 | No | No | No | No |
 | `m7-leccion-3` | mod-7 | No | 683 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
@@ -86,21 +87,11 @@
 
 ## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
-- **M1–M12 (alcance Fase 3):** **77** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **73** | **solo regex**: **76** | **con `inputs`**: **17** | starters pre-resueltos: **8** | con test trivial: **2**.
+- **M1–M12 (alcance Fase 3):** **67** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **65** | **solo regex**: **67** | **con `inputs`**: **10** | starters pre-resueltos: **8** | con test trivial: **2**.
 - **M13–M18 (fuera de alcance en Fase 3):** **62** ejercicios legacy (starters pre-resueltos: **1**, correspondiente a `ej-e15-5`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :--- |
-| `ej-7-1` | `m6-leccion-1` | 1 | No | No | No | No | No |
-| `ej-7-2` | `m6-leccion-1` | 2 | No | No | No | No | No |
-| `ej-7-3` | `m6-leccion-1` | 2 | No | No | No | No | No |
-| `ej-7-4` | `m6-leccion-2` | 1 | No | No | No | No | No |
-| `ej-7-5` | `m6-leccion-2` | 1 | No | No | No | No | No |
-| `ej-7-6` | `m6-leccion-2` | 1 | No | No | No | No | No |
-| `ej-7-7` | `m6-leccion-2` | 1 | No | No | No | No | No |
-| `ej-7-8` | `m6-leccion-3` | 1 | No | No | No | No | No |
-| `ej-7-9` | `m6-leccion-3` | 1 | No | No | No | No | No |
-| `ej-7-10` | `m6-leccion-3` | 1 | No | No | No | No | No |
 | `ej-8-1` | `m7-leccion-1` | 1 | No | No | No | No | `^[\s\S]+$` |
 | `ej-8-2` | `m7-leccion-1` | 1 | No | No | No | No | No |
 | `ej-8-3` | `m7-leccion-2` | 1 | No | No | No | No | No |
@@ -180,8 +171,8 @@
 | `f-strings` | M1-L3 (`m1-leccion-3`) | `m1-leccion-3` (playground `metodos_limpieza_extra.py`) | ✅ En orden |
 | `for` | M3-L1 (`m3-leccion-1`) | `m3-leccion-1` (playground `recorrer_buses.py`) | ✅ En orden |
 | `if` | M4-L1 (`m4-leccion-1`) | `m4-leccion-1` (playground `boletos_siglas.py`) | ✅ En orden |
-| `input` | M6-L1 (`m6-leccion-1`) | `m6-leccion-1` (playground `greeter.py`) | ✅ En orden |
-| `while` | M6-L2 (`m6-leccion-2`) | `m6-leccion-2` (playground `counting_and_sentinel.py`) | ✅ En orden |
+| `input` | M6-L1 (`m6-leccion-1`) | `m6-leccion-1` (playground `saludo_kiosco.py`) | ✅ En orden |
+| `while` | M6-L2 (`m6-leccion-2`) | `m6-leccion-2` (playground `contador_turnos.py`) | ✅ En orden |
 | `def` | M7-L1 (`m7-leccion-1`) | `m7-leccion-1` (playground `greeter.py`) | ✅ En orden |
 | `import` | M7-L6 (`m7-leccion-6`) | `m1-leccion-1` (playground `inspeccionar_bytecode.py`) | ⚠️ Prematuro |
 | `class` | M8-L1 (`m8-leccion-1`) | `m8-leccion-1` (starter `ej-9-1`) | ✅ En orden |
@@ -226,7 +217,7 @@ Enunciados y secuencias que siguen de cerca *Python Crash Course* (Eric Matthes)
 | **3D** | `mod-3` | 0 lecc. + 1 res. | 21 | 0 | 0 | L (~3 h) | L1–L6 + resumen + **Proyecto integrador 1** (boleta/resumen con listas, bucles y tuplas); corregir starters `ej-4-14`, `ej-4-15`. |
 | **3E** | `mod-4` | 0 lecc. + 1 res. | 15 | 0 | 0 | M (~2 h) | L1–L5 + resumen; corregir starter `ej-5-12` y tests triviales `ej-5-12`, `ej-5-13`; reemplazar alienígenas. |
 | **3F** | `mod-5` | 0 lecc. + 1 res. | 14 | 0 | 0 | M (~2.5 h) | L1–L4 + resumen; **hogar único de referencias, `is` vs `==` y copias (`copy`/`deepcopy`) en M5-L4** (junto a `deepcopy_demo.py`); limpiar `lambda` prematuro en M5-L3; corregir `ej-6-12`. |
-| **3G** | `mod-6` | 3 lecc. + 1 res. | 10 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen + **Proyecto integrador 2** (encuesta/gestor interactivo); añadir `data-inputs` a los 6 playgrounds de M6 hoy en `SKIP`. |
+| **3G** | `mod-6` | 0 lecc. + 1 res. | 13 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen + **Proyecto integrador 2** (encuesta/gestor interactivo); añadir `data-inputs` a los 6 playgrounds de M6 hoy en `SKIP`. |
 | **3H** | `mod-7` | 7 lecc. + 1 res. | 17 | 1 | 1 | L (~3 h) | L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial y puente de depuración. |
 | **3I** | `mod-8` | 6 lecc. + 1 res. | 15 | 0 | 1 | L (~3 h) | L1–L6 + resumen; corregir test trivial `ej-9-15`; reemplazar Restaurante/Usuarios/Helados por dominio propio; práctica de docs stdlib. |
 | **3J** | `mod-9` | 4 lecc. + 1 res. | 13 | 5 | 0 | L (~3 h) | L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`. |

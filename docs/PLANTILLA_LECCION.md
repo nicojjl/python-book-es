@@ -167,3 +167,8 @@ En `data/exercises.js`:
   </p>
 </section>
 ```
+
+## Atributos de validación en playgrounds
+
+- `data-expected-error="TipoError"`: declara que un playground está diseñado para provocar una excepción controlada (por ejemplo `ValueError`, `TypeError`, `KeyError`). El validador exige que falle exactamente con ese tipo de error.
+- `data-inputs="val1|val2|..."`: proporciona entradas simuladas (separadas por `|` o como arreglo JSON) para que `npm run validate` ejecute playgrounds con `input()` sin marcarlos como `SKIP`. En el navegador, el estudiante sigue respondiendo de forma interactiva.

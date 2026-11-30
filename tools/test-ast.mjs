@@ -276,3 +276,41 @@ test("M5 ej-6-12 rechaza alias/copia superficial y False hardcodeado, y aprueba 
 });
 
 console.log(`\n✅ Total actualizado M5: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M6 requireInputUsed y forbidInfiniteWhileTrue rechazan trampas específicas con el analizador real", () => {
+  const ex1 = exercises["ej-7-1"];
+  // Trampa 1: print directo sin input()
+  assert.equal(runAst('print("Preparando tu empanada de pino.")', ex1.astChecks).every((x) => x.ok), false);
+  // Trampa 2: input() desnudo sin usar el valor
+  assert.equal(runAst('input("Sabor: ")\nprint("Preparando tu empanada de pino.")', ex1.astChecks).every((x) => x.ok), false);
+  // Trampa 3: variable asignada desde input() pero nunca usada
+  assert.equal(runAst('sabor = input("Sabor: ")\nprint("Preparando tu empanada de pino.")', ex1.astChecks).every((x) => x.ok), false);
+  // Solución oficial pasa
+  assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
+
+  // Trampa 4: conversión int() omitida en ej-7-2
+  const ex2 = exercises["ej-7-2"];
+  assert.equal(runAst('personas = input("Personas: ")\nif personas > "8":\n    print("Deberán esperar por una mesa grande.")', ex2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex2.solution, ex2.astChecks).every((x) => x.ok), true);
+
+  // Trampa 5: while True sin break en ej-7-5 y ej-m6-p2-2
+  const ex5 = exercises["ej-7-5"];
+  assert.equal(runAst('while True:\n    edad = int(input("Edad: "))\n    if edad < 3:\n        print("Gratis ($0)")\n    elif edad <= 12:\n        print("Entrada: $3000")\n    else:\n        print("Entrada: $5000")', ex5.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex5.solution, ex5.astChecks).every((x) => x.ok), true);
+});
+
+test("M6 (ej-7-1..10) y Proyecto Integrador 2 (ej-m6-p2-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m6Ids = [
+    "ej-7-1", "ej-7-2", "ej-7-3", "ej-7-4", "ej-7-5",
+    "ej-7-6", "ej-7-7", "ej-7-8", "ej-7-9", "ej-7-10",
+    "ej-m6-p2-1", "ej-m6-p2-2", "ej-m6-p2-3"
+  ];
+  for (const id of m6Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("salida inventada")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar salida hardcodeada`);
+    assert.equal(runAst('while True:\n    pass', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar while True sin salida`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M6 + Proyecto 2: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

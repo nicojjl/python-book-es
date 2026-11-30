@@ -86,6 +86,19 @@ def _analyze(source, checks_json):
     has_subscript_assign = False
     hardcoded_prints = set()
     has_numeric_add = False
+    has_infinite_while_true = False
+    has_used_input = False
+
+    def _contains_input_call(sub_node):
+        for n in ast.walk(sub_node):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "input":
+                return True
+        return False
+
+    loaded_names = {
+        n.id for n in ast.walk(tree)
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+    }
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -133,6 +146,15 @@ def _analyze(source, checks_json):
             loops.add("for")
         elif isinstance(node, ast.While):
             loops.add("while")
+            if isinstance(node.test, ast.Constant) and bool(node.test.value) is True:
+                has_exit = any(
+                    isinstance(sub, (ast.Break, ast.Return, ast.Raise))
+                    for sub in ast.walk(node)
+                )
+                if not has_exit:
+                    has_infinite_while_true = True
+            if _contains_input_call(node.test):
+                has_used_input = True
         elif isinstance(node, ast.Break):
             has_break = True
         elif isinstance(node, ast.Continue):
@@ -219,11 +241,25 @@ def _analyze(source, checks_json):
             if isinstance(node.target, ast.Name):
                 var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
         elif isinstance(node, ast.Assign):
+            val_has_input = _contains_input_call(node.value)
             for t in node.targets:
                 if isinstance(t, ast.Name):
                     var_counts[t.id] = var_counts.get(t.id, 0) + 1
+                    if val_has_input and t.id in loaded_names:
+                        has_used_input = True
                 elif isinstance(t, ast.Subscript):
                     has_subscript_assign = True
+                    if val_has_input:
+                        has_used_input = True
+        elif isinstance(node, ast.Expr):
+            if _contains_input_call(node.value):
+                is_bare_input = (
+                    isinstance(node.value, ast.Call)
+                    and isinstance(node.value.func, ast.Name)
+                    and node.value.func.id == "input"
+                )
+                if not is_bare_input:
+                    has_used_input = True
         elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
             var_counts[node.target.id] = var_counts.get(node.target.id, 0) + 1
         elif isinstance(node, ast.JoinedStr):
@@ -362,6 +398,10 @@ def _analyze(source, checks_json):
             ok = (not chk["forbidTrivialIf"]) or (not has_trivial_if and not has_dead_branch)
         elif "requireIfUsesVars" in chk:
             ok = all(v in if_test_vars for v in chk["requireIfUsesVars"])
+        elif "requireInputUsed" in chk:
+            ok = (not chk["requireInputUsed"]) or has_used_input
+        elif "forbidInfiniteWhileTrue" in chk:
+            ok = (not chk["forbidInfiniteWhileTrue"]) or (not has_infinite_while_true)
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

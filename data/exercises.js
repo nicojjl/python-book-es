@@ -2291,7 +2291,7 @@ print(f"Orden original intacto: {montos}")`,
     hints: [
       "Primero extrae cada `monto` hacia `montos` con `for concepto, monto in gastos: montos.append(monto)`.",
       "Usa `sorted(montos, reverse=True)[:3]` para no alterar `montos`, y calcula extremos con `min(montos)` y `max(montos)`.",
-      "Líneas de salida:\n```python\nprint(f\"Total: ${total} | Promedio: ${promedio:.1f}\")\nprint(f\"Mínimo: ${min(montos)} | Máximo: ${max(montos)}\")\nprint(f\"Top 3: {top_tres}\")\nprint(f\"Orden original intacto: {montos}\")\n```"
+      "Líneas de salida:\n```python\nprint(f\"Total: \${total} | Promedio: ${promedio:.1f}\")\nprint(f\"Mínimo: ${min(montos)} | Máximo: ${max(montos)}\")\nprint(f\"Top 3: {top_tres}\")\nprint(f\"Orden original intacto: {montos}\")\n```"
     ],
     tests: [
       {
@@ -2991,7 +2991,7 @@ print(f"{ficha['nombre']} - Descuento: \${descuento}")`,
     hints: [
       "Obtén el descuento de forma segura con `descuento = ficha.get(\"descuento\", 0)`.",
       "Imprime usando una f-string con `ficha['nombre']` y `descuento`.",
-      "Código:\n```python\ndescuento = ficha.get(\"descuento\", 0)\nprint(f\"{ficha['nombre']} - Descuento: ${descuento}\")\n```"
+      "Código:\n```python\ndescuento = ficha.get(\"descuento\", 0)\nprint(f\"{ficha['nombre']} - Descuento: \${descuento}\")\n```"
     ],
     tests: [
       { label: "Sin clave descuento (borde ausente)", vars: { ficha: { nombre: "Camila" } }, expectedLines: ["Camila - Descuento: $0"] },
@@ -3388,242 +3388,429 @@ print(f"Original intacto: {original['compras']}")`,
 
   "ej-7-1": {
     id: "ej-7-1",
-    title: "Ejercicio 7-1: Coche de alquiler",
+    level: 1,
+    title: "Ejercicio 7-1: Pedido de empanada en el kiosco",
     description:
-      "Pregunta al usuario qué coche quiere alquilar con <code>input()</code> y muestra un mensaje como <code>\"Déjame ver si encuentro un Subaru\"</code>.",
+      "Pregunta al cliente qué sabor de empanada desea usando <code>input()</code>, limpia espacios y pasa a minúsculas con <code>.strip().lower()</code>, e imprime exactamente <code>Preparando tu empanada de &lt;sabor&gt;.</code>.",
     filename: "ejercicio_7_1.py",
-    starterCode: `# Usa input() para preguntar por el coche e imprime la respuesta
+    starterCode: `# Pide el sabor con input(), límpialo con .strip().lower() e imprime el mensaje
 `,
-    solution: `coche = input("¿Qué coche te gustaría alquilar? ")
-print(f"Déjame ver si encuentro un {coche}.")`,
+    solution: `sabor = input("¿Qué sabor de empanada deseas? ").strip().lower()
+print(f"Preparando tu empanada de {sabor}.")`,
+    hints: [
+      "Guarda el resultado de `input(...)` en una variable llamada `sabor`.",
+      "Encadena `.strip().lower()` sobre `input(...)` para quitar espacios extra y normalizar mayúsculas.",
+      "Usa una f-string: `print(f\"Preparando tu empanada de {sabor}.\")`."
+    ],
     tests: [
       {
-        label: "Responde con el coche ingresado (Subaru)",
-        inputs: ["Subaru"],
-        regex: "(?i)subaru"
+        label: "Sabor típico (pino)",
+        inputs: ["pino"],
+        regex: "(?:^|[\\r\\n])Preparando\\ tu\\ empanada\\ de\\ pino\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: espacios extra y mayúsculas",
+        inputs: ["  Queso  "],
+        regex: "(?:^|[\\r\\n])Preparando\\ tu\\ empanada\\ de\\ queso\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto (napolitana)",
+        inputs: ["napolitana"],
+        regex: "(?:^|[\\r\\n])Preparando\\ tu\\ empanada\\ de\\ napolitana\\.(?:$|[\\r\\n])",
+        hidden: true
       }
     ],
     astChecks: [
-      { requireCalls: ["input", "print"], message: "Debes usar `input()` y `print()`." }
+      { requireCalls: ["input", "print"], message: "Debes usar `input()` y `print()`." },
+      { requireInputUsed: true, message: "Usa realmente el valor devuelto por `input()`." }
     ]
   },
 
   "ej-7-2": {
     id: "ej-7-2",
-    title: "Ejercicio 7-2: Asientos en restaurante",
+    level: 2,
+    title: "Ejercicio 7-2: Reserva de mesa en la picada",
     description:
-      "Pregunta cuántas personas cenarán (<code>int(input())</code>). Si son más de 8, indica que deberán esperar por una mesa; si no, indica que la mesa está lista.",
+      "Pide cuántas personas vienen a almorzar usando <code>int(input())</code>. Si son <strong>más de 8</strong>, imprime <code>Deberán esperar por una mesa grande.</code>; en caso contrario (8 o menos), imprime <code>Tu mesa está lista.</code>.",
     filename: "ejercicio_7_2.py",
-    starterCode: `# Lee la cantidad con int(input()) y usa if-else para > 8
+    starterCode: `# Lee la cantidad de personas con int(input()) y usa if-else para > 8
 `,
-    solution: `personas = int(input("¿Cuántas personas hay en tu grupo? "))
+    solution: `personas = int(input("¿Cuántas personas vienen? "))
 if personas > 8:
-    print("Lo siento, deberán esperar por una mesa.")
+    print("Deberán esperar por una mesa grande.")
 else:
     print("Tu mesa está lista.")`,
+    hints: [
+      "Recuerda convertir la entrada a entero con `int(input(...))` antes de comparar con `8`.",
+      "Usa `if personas > 8:` para el caso de espera y `else:` para 8 o menos.",
+      "Verifica que el texto impreso coincida letra por letra con el enunciado."
+    ],
     tests: [
-      { label: "10 personas -> esperar", inputs: ["10"], regex: "(?i)esperar|no disponible" },
-      { label: "4 personas -> mesa lista", inputs: ["4"], regex: "(?i)lista" }
+      {
+        label: "Grupo grande (10 personas)",
+        inputs: ["10"],
+        regex: "(?:^|[\\r\\n])Deber\u00e1n\\ esperar\\ por\\ una\\ mesa\\ grande\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde exacto (8 personas -> mesa lista)",
+        inputs: ["8"],
+        regex: "(?:^|[\\r\\n])Tu\\ mesa\\ est\u00e1\\ lista\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto (4 personas)",
+        inputs: ["4"],
+        regex: "(?:^|[\\r\\n])Tu\\ mesa\\ est\u00e1\\ lista\\.(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
       { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
-      { requireIf: true, message: "Usa `if-else` para comprobar si son más de 8." }
+      { requireInputUsed: true, message: "Usa el valor leído con `input()`." },
+      { requireIf: true, message: "Usa `if-else` para decidir el mensaje." },
+      { forbidTrivialIf: true, message: "La condición del `if` debe evaluar la variable leída, no una constante." }
     ]
   },
 
   "ej-7-3": {
     id: "ej-7-3",
-    title: "Ejercicio 7-3: Múltiplos de diez",
+    level: 3,
+    title: "Ejercicio 7-3: Boleto con cupón cada 10 clientes",
     description:
-      "Pide un número con <code>int(input())</code> e indica si es múltiplo de 10 o no usando el operador módulo (<code>%</code>).",
+      "Pide un número de turno entero con <code>int(input())</code> y usa el operador módulo (<code>%</code>) para comprobar si es múltiplo de 10. Imprime <code>&lt;numero&gt; gana cupón</code> si el resto es 0, o <code>&lt;numero&gt; sin cupón</code> en caso contrario.",
     filename: "ejercicio_7_3.py",
-    starterCode: `# Pide un número con int(input()) y usa % 10 == 0
+    starterCode: `# Lee el número de turno con int(input()) y evalúa numero % 10 == 0
 `,
-    solution: `numero = int(input("Escribe un número: "))
+    solution: `numero = int(input("Número de turno: "))
 if numero % 10 == 0:
-    print(f"{numero} es múltiplo de 10.")
+    print(f"{numero} gana cupón")
 else:
-    print(f"{numero} no es múltiplo de 10.")`,
+    print(f"{numero} sin cupón")`,
+    hints: [
+      "Convierte la entrada con `numero = int(input(...))`.",
+      "Un entero es múltiplo de 10 cuando `numero % 10 == 0`.",
+      "Imprime `f\"{numero} gana cupón\"` en la rama `if` y `f\"{numero} sin cupón\"` en el `else`."
+    ],
     tests: [
-      { label: "30 -> es múltiplo de 10", inputs: ["30"], regex: "(?i)30.*m[uú]ltiplo" },
-      { label: "27 -> no es múltiplo de 10", inputs: ["27"], regex: "(?i)no es m[uú]ltiplo" }
+      {
+        label: "Múltiplo de 10 (30)",
+        inputs: ["30"],
+        regex: "(?:^|[\\r\\n])30\\ gana\\ cup\u00f3n(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde (0 es múltiplo de 10)",
+        inputs: ["0"],
+        regex: "(?:^|[\\r\\n])0\\ gana\\ cup\u00f3n(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto (27 no es múltiplo)",
+        inputs: ["27"],
+        regex: "(?:^|[\\r\\n])27\\ sin\\ cup\u00f3n(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
       { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
-      { requireOps: ["Mod"], message: "Usa el operador `%` para comprobar el resto." }
+      { requireInputUsed: true, message: "Usa la entrada leída con `input()`." },
+      { requireOps: ["Mod"], message: "Usa el operador `%` para comprobar el resto." },
+      { requireIf: true, message: "Usa `if-else` para decidir el resultado." },
+      { forbidTrivialIf: true, message: "Evita condiciones constantes en el `if`." }
     ]
   },
 
   "ej-7-4": {
     id: "ej-7-4",
-    title: "Ejercicio 7-4: Ingredientes de pizza",
+    level: 1,
+    title: "Ejercicio 7-4: Comanda de empanadas con centinela",
     description:
-      "Usa un bucle <code>while</code> para pedir ingredientes de pizza hasta que el usuario escriba <code>'quit'</code>. Imprime cada ingrediente agregado.",
+      "Usa un bucle <code>while</code> para pedir rellenos de empanada con <code>input().strip().lower()</code> hasta que el usuario escriba <code>'fin'</code>. Por cada relleno válido imprime <code>Agregado: &lt;relleno&gt;</code> y al terminar imprime <code>Comanda cerrada.</code>.",
     filename: "ejercicio_7_4.py",
-    starterCode: `# Pide ingredientes en un bucle while hasta recibir 'quit'
+    starterCode: `# Pide rellenos en un while hasta recibir 'fin'
 `,
-    solution: `ingrediente = ""
-while ingrediente != "quit":
-    ingrediente = input("Ingrediente (o 'quit' para salir): ")
-    if ingrediente != "quit":
-        print(f"Añadiendo {ingrediente} a tu pizza.")`,
+    solution: `relleno = ""
+while relleno != "fin":
+    relleno = input("Relleno (o 'fin'): ").strip().lower()
+    if relleno != "fin" and relleno != "":
+        print(f"Agregado: {relleno}")
+
+print("Comanda cerrada.")`,
+    hints: [
+      "Inicializa `relleno = \"\"` antes del bucle `while relleno != \"fin\":`.",
+      "Dentro del bucle lee `relleno = input(...).strip().lower()` y comprueba `if relleno != \"fin\":` antes de imprimir.",
+      "Coloca `print(\"Comanda cerrada.\")` fuera de la sangría del `while`."
+    ],
     tests: [
       {
-        label: "Agrega pepperoni y queso y se detiene con quit",
-        inputs: ["pepperoni", "queso", "quit"],
-        regex: "(?=[\\s\\S]*pepperoni)[\\s\\S]*queso"
+        label: "Dos rellenos y cierre con fin",
+        inputs: ["pino", "queso", "fin"],
+        regex: "(?:^|[\\r\\n])Agregado:\\ pino[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Agregado:\\ queso[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Comanda\\ cerrada\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: cierre inmediato con fin",
+        inputs: ["fin"],
+        regex: "(?:^|[\\r\\n])Comanda\\ cerrada\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto con mayúsculas y espacios",
+        inputs: ["  Choclo ", "Camarón", "FIN"],
+        regex: "(?:^|[\\r\\n])Agregado:\\ choclo[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Agregado:\\ camar\u00f3n[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Comanda\\ cerrada\\.(?:$|[\\r\\n])",
+        hidden: true
       }
     ],
     astChecks: [
       { requireLoops: ["while"], message: "Debes usar un bucle `while`." },
-      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." },
+      { requireInputUsed: true, message: "Procesa la entrada leída con `input()`." },
+      { forbidInfiniteWhileTrue: true, message: "Si usas `while True:`, incluye un `break` alcanzable." }
     ]
   },
 
   "ej-7-5": {
     id: "ej-7-5",
-    title: "Ejercicio 7-5: Entradas de cine",
+    level: 2,
+    title: "Ejercicio 7-5: Boletería de teatro por edad",
     description:
-      "En un bucle <code>while</code>, pide la edad (o <code>'quit'</code> para salir) e imprime el precio: gratis (&lt; 3), <code>$10</code> (3 a 12), <code>$15</code> (&gt; 12).",
+      "En un bucle <code>while</code>, pide la edad (o <code>'fin'</code> para cerrar). Convierte cada edad con <code>int()</code> e imprime: <code>Gratis ($0)</code> si es menor de 3, <code>Entrada: $3000</code> si está entre 3 y 12 inclusive, o <code>Entrada: $5000</code> si es mayor de 12.",
     filename: "ejercicio_7_5.py",
-    starterCode: `# Usa while para pedir edades hasta 'quit' y mostrar el precio
+    starterCode: `# Usa while para leer edades hasta 'fin' e imprimir la tarifa correspondiente
 `,
     solution: `while True:
-    entrada = input("Edad (o 'quit'): ")
-    if entrada == "quit":
+    entrada = input("Edad (o 'fin'): ").strip().lower()
+    if entrada == "fin":
         break
     edad = int(entrada)
     if edad < 3:
-        print("Entrada gratis ($0).")
+        print("Gratis ($0)")
     elif edad <= 12:
-        print("Tu entrada cuesta $10.")
+        print("Entrada: $3000")
     else:
-        print("Tu entrada cuesta $15.")`,
+        print("Entrada: $5000")`,
+    hints: [
+      "Comprueba `if entrada == \"fin\": break` antes de convertir con `int(entrada)`.",
+      "Usa `if edad < 3:`, `elif edad <= 12:` y `else:` para cubrir los tres tramos.",
+      "Verifica los bordes exactos: 3 y 12 corresponden a `Entrada: $3000`."
+    ],
     tests: [
       {
-        label: "Edades 2, 8 y 25 -> gratis, $10 y $15",
-        inputs: ["2", "8", "25", "quit"],
-        regex: "(?=[\\s\\S]*gratis)(?=[\\s\\S]*10)[\\s\\S]*15"
+        label: "Edades en los tres tramos (2, 8, 25)",
+        inputs: ["2", "8", "25", "fin"],
+        regex: "(?:^|[\\r\\n])Gratis\\ \\(\\$0\\)[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Entrada:\\ \\$3000[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Entrada:\\ \\$5000(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: límites exactos 3 y 12",
+        inputs: ["3", "12", "fin"],
+        regex: "(?:^|[\\r\\n])Entrada:\\ \\$3000[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Entrada:\\ \\$3000(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto (0 y 13)",
+        inputs: ["0", "13", "fin"],
+        regex: "(?:^|[\\r\\n])Gratis\\ \\(\\$0\\)[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Entrada:\\ \\$5000(?:$|[\\r\\n])",
+        hidden: true
       }
     ],
     astChecks: [
       { requireLoops: ["while"], message: "Usa un bucle `while`." },
-      { requireElif: true, message: "Usa `if-elif-else` para las tarifas." },
-      { requireCalls: ["input", "int", "print"], message: "Usa `input()`, `int()` y `print()`." }
+      { requireElif: true, message: "Usa `if-elif-else` para las tres tarifas." },
+      { requireCalls: ["input", "int", "print"], message: "Usa `input()`, `int()` y `print()`." },
+      { requireInputUsed: true, message: "Usa el valor leído con `input()`." },
+      { forbidInfiniteWhileTrue: true, message: "Todo `while True:` debe tener una salida con `break`." }
     ]
   },
 
   "ej-7-6": {
     id: "ej-7-6",
-    title: "Ejercicio 7-6: Tres salidas (break y bandera)",
+    level: 2,
+    title: "Ejercicio 7-6: Validación de clave con break y límite de intentos",
     description:
-      "Resuelve el pedido de ingredientes usando un bucle <code>while True:</code> con una sentencia <code>break</code> cuando el usuario escriba <code>'quit'</code>.",
+      "Usa un bucle <code>while</code> con <code>break</code> para pedir una clave con <code>input().strip().lower()</code> (máximo 3 intentos). Si escribe <code>'fin'</code>, imprime <code>Operación cancelada.</code> y sal; si acierta <code>'4321'</code>, imprime <code>Acceso concedido.</code> y sal; si agota los 3 intentos sin acertar, imprime <code>Cuenta bloqueada.</code>.",
     filename: "ejercicio_7_6.py",
-    starterCode: `# Usa while True, una bandera o break para salir con 'quit'
+    starterCode: `# Controla máximo 3 intentos con while, contador y break
 `,
-    solution: `activo = True
-while activo:
-    ingrediente = input("Ingrediente (o 'quit'): ")
-    if ingrediente == "quit":
+    solution: `intentos = 0
+while intentos < 3:
+    clave = input("Clave (o 'fin'): ").strip().lower()
+    if clave == "fin":
+        print("Operación cancelada.")
         break
-    print(f"Añadiendo {ingrediente}.")`,
+    intentos += 1
+    if clave == "4321":
+        print("Acceso concedido.")
+        break
+else:
+    print("Cuenta bloqueada.")`,
+    hints: [
+      "Lleva un contador `intentos = 0` y repite `while intentos < 3:`.",
+      "Si `clave == \"fin\"`, imprime `Operación cancelada.` y ejecuta `break`; si `clave == \"4321\"`, imprime `Acceso concedido.` y ejecuta `break`.",
+      "Si se completan 3 intentos sin acertar (con bandera `acceso = False` o `else:` del `while`), imprime `Cuenta bloqueada.`."
+    ],
     tests: [
       {
-        label: "Agrega champiñones y sale con quit",
-        inputs: ["champiñones", "quit"],
-        regex: "champiñones"
+        label: "Acierta en el segundo intento",
+        inputs: ["0000", "4321"],
+        regex: "(?:^|[\\r\\n])Acceso\\ concedido\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: cancela de inmediato con fin",
+        inputs: ["fin"],
+        regex: "(?:^|[\\r\\n])Operaci\u00f3n\\ cancelada\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: agota los 3 intentos",
+        inputs: ["1111", "2222", "3333"],
+        regex: "(?:^|[\\r\\n])Cuenta\\ bloqueada\\.(?:$|[\\r\\n])",
+        hidden: true
       }
     ],
     astChecks: [
       { requireLoops: ["while"], message: "Usa un bucle `while`." },
-      { requireBreak: true, message: "Usa `break` para salir del bucle." },
-      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+      { requireBreak: true, message: "Usa `break` para salir al acertar o cancelar." },
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." },
+      { requireInputUsed: true, message: "Usa la clave leída con `input()`." },
+      { forbidInfiniteWhileTrue: true, message: "Asegura una condición de salida alcanzable." }
     ]
   },
 
   "ej-7-7": {
     id: "ej-7-7",
-    title: "Ejercicio 7-7: Infinito",
+    level: 3,
+    title: "Ejercicio 7-7: Domar el bucle infinito con tope por teclado",
     description:
-      "Prueba provocar un bucle infinito con <code>▶ Ejecutar</code> (el Web Worker lo detendrá tras 6s). Luego explica en un comentario <code>#</code> por qué es infinito y corrígelo con <code>break</code> o actualizando la variable.",
+      "Lee un entero <code>limite = int(input())</code> y corrige el bucle <code>while</code> para que imprima los números del <code>1</code> hasta <code>limite</code> (uno por línea) sin caer en bucle infinito, y luego imprima <code>Fin</code>. Agrega un comentario <code>#</code> explicando qué pasaría si faltara <code>x += 1</code>.",
     filename: "ejercicio_7_7.py",
-    starterCode: `x = 1
-while x <= 3:
-    print(x)
-    # Quita el '#' abajo para corregir el bucle infinito y agrega tu explicación
-    # x += 1
-`,
-    solution: `# Era infinito porque x siempre valía 1 y x <= 3 nunca pasaba a False
+    starterCode: `limite = int(input("Contar hasta: "))
 x = 1
-while x <= 3:
+while x <= limite:
+    break  # Reemplaza este break por print(x) y la actualización de x, y agrega tu comentario #
+`,
+    solution: `# Sin x += 1, x siempre valdría 1 y x <= limite crearía un bucle infinito
+limite = int(input("Contar hasta: "))
+x = 1
+while x <= limite:
     print(x)
-    x += 1`,
+    x += 1
+print("Fin")`,
+    hints: [
+      "Quita el `break` del código inicial y escribe `print(x)` seguido de `x += 1`.",
+      "Después del bucle (sin sangría), agrega `print(\"Fin\")` para cerrar incluso cuando `limite` es `0`.",
+      "Deja un comentario con `#` explicando por qué omitir `x += 1` provoca un bucle infinito."
+    ],
     tests: [
       {
-        label: "Se ejecuta sin quedar colgado e imprime 1, 2, 3",
-        inputs: [],
-        expectedNumericLines: [1, 2, 3]
+        label: "Cuenta de 1 a 3 y cierra con Fin",
+        inputs: ["3"],
+        regex: "(?:^|[\\r\\n])1[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?2[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?3[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Fin(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: límite 0 (0 vueltas)",
+        inputs: ["0"],
+        regex: "(?:^|[\\r\\n])Fin(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: límite 5",
+        inputs: ["5"],
+        regex: "(?:^|[\\r\\n])1[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?2[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?3[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?4[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?5[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Fin(?:$|[\\r\\n])",
+        hidden: true
       }
     ],
     astChecks: [
       { requireLoops: ["while"], message: "Mantén el bucle `while`." },
-      { requireComment: true, message: "Explica en un comentario `#` por qué ocurría el bucle infinito." }
+      { requireCalls: ["input", "int", "print"], message: "Usa `int(input())` y `print()`." },
+      { requireInputUsed: true, message: "Usa el límite leído con `input()`." },
+      { requireComment: true, message: "Explica en un comentario `#` por qué faltaba condición de progreso." },
+      { forbidInfiniteWhileTrue: true, message: "No dejes un `while True:` sin salida." }
     ]
   },
 
   "ej-7-8": {
     id: "ej-7-8",
-    title: "Ejercicio 7-8: Charcutería",
+    level: 1,
+    title: "Ejercicio 7-8: Cola de sanguchería con while y pop()",
     description:
-      "Tienes una lista <code>pedidos</code> con 3 sándwiches. Muévelos a <code>terminados</code> usando <code>while pedidos:</code>, <code>pop()</code> y <code>append()</code>, imprimiendo <code>\"Hice tu sándwich de ...\"</code>.",
+      "Recibes una lista <code>pedidos</code>. Usa <code>while pedidos:</code> junto con <code>pedidos.pop()</code> y <code>terminados.append()</code> para preparar cada sándwich imprimiendo <code>Preparado: &lt;pedido&gt;</code> y al final <code>Total preparados: &lt;n&gt;</code>.",
     filename: "ejercicio_7_8.py",
-    starterCode: `pedidos = ["atún", "pollo", "jamón"]
+    starterCode: `pedidos = ["churrasco", "barros luco", "lomito"]
 terminados = []
-# Usa while pedidos, pop() y append() para preparar cada sándwich
+# Usa while pedidos:, pop() y append() para vaciar la cola
 `,
-    solution: `pedidos = ["atún", "pollo", "jamón"]
+    solution: `pedidos = ["churrasco", "barros luco", "lomito"]
 terminados = []
 
 while pedidos:
     actual = pedidos.pop()
-    print(f"Hice tu sándwich de {actual}.")
+    print(f"Preparado: {actual}")
     terminados.append(actual)
 
-print("Terminados:", terminados)`,
+print(f"Total preparados: {len(terminados)}")`,
+    hints: [
+      "Escribe `while pedidos:` para repetir mientras queden elementos en la cola.",
+      "Extrae cada elemento con `actual = pedidos.pop()`, imprímelo y agrégalo con `terminados.append(actual)`.",
+      "Fuera del bucle imprime `f\"Total preparados: {len(terminados)}\"`."
+    ],
     tests: [
       {
-        label: "Prepara los 3 sándwiches y muestra la lista final",
-        inputs: [],
-        regex: "(?=[\\s\\S]*atún)(?=[\\s\\S]*pollo)[\\s\\S]*jamón"
+        label: "Cola típica de 3 sándwiches",
+        vars: { pedidos: ["churrasco", "barros luco", "lomito"] },
+        expectedLines: [
+          "Preparado: lomito",
+          "Preparado: barros luco",
+          "Preparado: churrasco",
+          "Total preparados: 3"
+        ]
+      },
+      {
+        label: "Caso borde: un solo pedido",
+        vars: { pedidos: ["chacarero"] },
+        expectedLines: ["Preparado: chacarero", "Total preparados: 1"]
+      },
+      {
+        label: "Caso oculto: 2 pedidos distintos",
+        vars: { pedidos: ["ave palta", "mechada"] },
+        expectedLines: ["Preparado: mechada", "Preparado: ave palta", "Total preparados: 2"],
+        hidden: true
       }
     ],
     astChecks: [
-      { requireLoops: ["while"], message: "Usa `while`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
       { requireCalls: ["pop", "append", "print"], message: "Usa `pop()`, `append()` y `print()`." }
     ]
   },
 
   "ej-7-9": {
     id: "ej-7-9",
-    title: "Ejercicio 7-9: Sin pastrami",
+    level: 2,
+    title: "Ejercicio 7-9: Sin humitas en la picada",
     description:
-      "La lista incluye <code>'pastrami'</code> tres veces. Avisa que se acabó el pastrami, elimina todas sus apariciones con <code>while 'pastrami' in pedidos:</code> y <code>remove()</code>, e imprime la lista limpia.",
+      "Recibes una lista <code>pedidos</code> que puede contener <code>'humita'</code> varias veces (incluso seguidas). Elimina todas las apariciones usando <code>while 'humita' in pedidos:</code> y <code>pedidos.remove('humita')</code>, e imprime <code>Disponibles: &lt;lista&gt;</code>.",
     filename: "ejercicio_7_9.py",
-    starterCode: `pedidos = ["atún", "pastrami", "pollo", "pastrami", "jamón", "pastrami"]
-# Avisa que no queda pastrami, elimínalos todos con while y remove(), e imprime pedidos
+    starterCode: `pedidos = ["empanada", "humita", "pastel", "humita", "jugo", "humita"]
+# Elimina todas las 'humita' con while y remove(), e imprime la lista resultante
 `,
-    solution: `pedidos = ["atún", "pastrami", "pollo", "pastrami", "jamón", "pastrami"]
-print("Lo sentimos, la charcutería se quedó sin pastrami.")
+    solution: `pedidos = ["empanada", "humita", "pastel", "humita", "jugo", "humita"]
 
-while "pastrami" in pedidos:
-    pedidos.remove("pastrami")
+while "humita" in pedidos:
+    pedidos.remove("humita")
 
-print("Pedidos válidos:", pedidos)`,
+print("Disponibles:", pedidos)`,
+    hints: [
+      "Una sola llamada a `.remove()` borra solo la primera coincidencia.",
+      "Envuelve la eliminación en `while \"humita\" in pedidos:` para purgarlas todas.",
+      "Al salir del bucle, imprime `print(\"Disponibles:\", pedidos)`."
+    ],
     tests: [
       {
-        label: "La lista final no contiene pastrami",
-        inputs: [],
-        regex: "atún.*pollo.*jamón"
+        label: "Elimina 3 apariciones repartidas",
+        vars: { pedidos: ["empanada", "humita", "pastel", "humita", "jugo", "humita"] },
+        expectedLines: ["Disponibles: ['empanada', 'pastel', 'jugo']"]
+      },
+      {
+        label: "Caso borde: lista sin humitas",
+        vars: { pedidos: ["empanada", "jugo"] },
+        expectedLines: ["Disponibles: ['empanada', 'jugo']"]
+      },
+      {
+        label: "Caso oculto: humitas consecutivas",
+        vars: { pedidos: ["humita", "humita", "pastel"] },
+        expectedLines: ["Disponibles: ['pastel']"],
+        hidden: true
       }
     ],
     astChecks: [
@@ -3634,37 +3821,248 @@ print("Pedidos válidos:", pedidos)`,
 
   "ej-7-10": {
     id: "ej-7-10",
-    title: "Ejercicio 7-10: Vacaciones soñadas",
+    level: 3,
+    title: "Ejercicio 7-10: Encuesta de destinos latinoamericanos",
     description:
-      "Crea una encuesta con un bucle <code>while</code> y un diccionario: pregunta nombre y destino con <code>input()</code>, pregunta si desea continuar (<code>'si'</code>/<code>'no'</code>) y al final imprime los resultados.",
+      "Crea una encuesta con un diccionario <code>respuestas = {}</code> y un bucle <code>while</code>: en cada vuelta lee <code>nombre</code> y <code>destino</code> con <code>input().strip()</code>, guárdalos en <code>respuestas[nombre] = destino</code> y pregunta si continúa (<code>'si'</code>/<code>'no'</code>). Al finalizar, imprime cada par como <code>&lt;nombre&gt; -&gt; &lt;destino&gt;</code>.",
     filename: "ejercicio_7_10.py",
     starterCode: `respuestas = {}
-# Usa while, input() y un diccionario para guardar nombre -> destino
+# Usa while, input() y el diccionario para registrar nombre -> destino
 `,
     solution: `respuestas = {}
 activo = True
 
 while activo:
-    nombre = input("¿Cómo te llamas? ")
-    destino = input("¿A dónde irías de vacaciones? ")
+    nombre = input("Nombre: ").strip()
+    destino = input("Destino: ").strip()
     respuestas[nombre] = destino
-    seguir = input("¿Otra persona? (si/no) ")
-    if seguir.lower() == "no":
+    seguir = input("¿Otra persona? (si/no): ").strip().lower()
+    if seguir == "no":
         activo = False
 
 for nombre, destino in respuestas.items():
-    print(f"{nombre} iría a {destino}.")`,
+    print(f"{nombre} -> {destino}")`,
+    hints: [
+      "Usa una bandera `activo = True` y detén el ciclo cuando `seguir.strip().lower() == \"no\"`.",
+      "Guarda cada respuesta limpia con `respuestas[nombre] = destino`.",
+      "Al salir del `while`, recorre `for nombre, destino in respuestas.items():` e imprime `f\"{nombre} -> {destino}\"`."
+    ],
     tests: [
       {
-        label: "Registra Ana -> Japón y muestra el resultado",
-        inputs: ["Ana", "Japón", "no"],
-        regex: "(?=[\\s\\S]*Ana)[\\s\\S]*Japón"
+        label: "Registra dos participantes",
+        inputs: ["Sofía", "Valdivia", "si", "Mateo", "Cusco", "no"],
+        regex: "(?:^|[\\r\\n])Sof\u00eda\\ \\->\\ Valdivia[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Mateo\\ \\->\\ Cusco(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: espacios extra y NO en mayúsculas",
+        inputs: ["  Ana  ", "  Bariloche  ", "NO"],
+        regex: "(?:^|[\\r\\n])Ana\\ \\->\\ Bariloche(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: nombre repetido actualiza destino",
+        inputs: ["Luis", "Lima", "si", "Luis", "Quito", "no"],
+        regex: "(?:^|[\\r\\n])Luis\\ \\->\\ Quito(?:$|[\\r\\n])",
+        hidden: true
       }
     ],
     astChecks: [
       { requireDicts: true, message: "Usa un diccionario `{}`." },
       { requireLoops: ["while"], message: "Usa un bucle `while`." },
-      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." },
+      { requireInputUsed: true, message: "Usa las entradas leídas con `input()`." },
+      { forbidInfiniteWhileTrue: true, message: "Garantiza una condición de salida alcanzable." }
+    ]
+  },
+
+  "ej-m6-p2-1": {
+    id: "ej-m6-p2-1",
+    level: 1,
+    title: "Proyecto 2 · Etapa 1: Consulta y cobro de un producto",
+    description:
+      "Usando el diccionario <code>catalogo</code>, lee un producto con <code>input().strip().lower()</code>. Si está en <code>catalogo</code>, lee la cantidad con <code>int(input())</code> e imprime <code>&lt;cantidad&gt; x &lt;producto&gt; = $&lt;subtotal&gt;</code>; si no existe, imprime <code>No disponible: &lt;producto&gt;</code> sin pedir cantidad.",
+    filename: "kiosco_etapa_1.py",
+    starterCode: `catalogo = {
+    "cafe": 1200,
+    "empanada": 1800,
+    "jugo": 1500,
+    "galleta": 900
+}
+# Lee producto, valida si está en catalogo, luego lee cantidad y muestra el subtotal
+`,
+    solution: `catalogo = {
+    "cafe": 1200,
+    "empanada": 1800,
+    "jugo": 1500,
+    "galleta": 900
+}
+
+producto = input("Producto: ").strip().lower()
+if producto in catalogo:
+    cantidad = int(input("Cantidad: "))
+    subtotal = catalogo[producto] * cantidad
+    print(f"{cantidad} x {producto} = \${subtotal}")
+else:
+    print(f"No disponible: {producto}")`,
+    hints: [
+      "Normaliza el nombre con `producto = input(\"Producto: \").strip().lower()`.",
+      "Comprueba `if producto in catalogo:` antes de llamar a `int(input(\"Cantidad: \"))`.",
+      "Multiplica `catalogo[producto] * cantidad` e imprime `f\"{cantidad} x {producto} = \${subtotal}\"`."
+    ],
+    tests: [
+      {
+        label: "Producto válido (2 empanadas)",
+        inputs: ["empanada", "2"],
+        regex: "(?:^|[\\r\\n])2\\ x\\ empanada\\ =\\ \\$3600(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: producto fuera de catálogo",
+        inputs: ["helado"],
+        regex: "(?:^|[\\r\\n])No\\ disponible:\\ helado(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: mayúsculas y espacios",
+        inputs: ["  CAFE  ", "3"],
+        regex: "(?:^|[\\r\\n])3\\ x\\ cafe\\ =\\ \\$3600(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa el diccionario `catalogo`." },
+      { requireIf: true, message: "Valida con `if` si el producto existe en `catalogo`." },
+      { requireCalls: ["input", "int", "print"], message: "Usa `input()`, `int()` y `print()`." },
+      { requireInputUsed: true, message: "Usa los datos leídos con `input()`." },
+      { forbidTrivialIf: true, message: "La condición debe evaluar el producto ingresado." }
+    ]
+  },
+
+  "ej-m6-p2-2": {
+    id: "ej-m6-p2-2",
+    level: 2,
+    title: "Proyecto 2 · Etapa 2: Carrito con bucle while y centinela",
+    description:
+      "Envuelve la lectura de productos en un bucle <code>while</code> hasta recibir <code>'fin'</code>. Si un producto no existe en <code>catalogo</code>, imprime <code>No disponible: &lt;producto&gt;</code> y continúa pidiendo; si existe, agrégalo a la lista <code>carrito</code> y suma su precio a <code>subtotal</code>. Al salir imprime <code>Items: &lt;n&gt; | Subtotal: $&lt;subtotal&gt;</code>.",
+    filename: "kiosco_etapa_2.py",
+    starterCode: `catalogo = {"cafe": 1200, "empanada": 1800, "jugo": 1500, "galleta": 900}
+carrito = []
+subtotal = 0
+# Lee productos en un while hasta 'fin', valida con catalogo y acumula en carrito y subtotal
+`,
+    solution: `catalogo = {"cafe": 1200, "empanada": 1800, "jugo": 1500, "galleta": 900}
+carrito = []
+subtotal = 0
+
+while True:
+    producto = input("Producto (o 'fin'): ").strip().lower()
+    if producto == "fin":
+        break
+    if producto not in catalogo:
+        print(f"No disponible: {producto}")
+        continue
+    carrito.append(producto)
+    subtotal += catalogo[producto]
+
+print(f"Items: {len(carrito)} | Subtotal: \${subtotal}")`,
+    hints: [
+      "Comprueba `if producto == \"fin\": break` al principio de cada vuelta del `while`.",
+      "Si `producto not in catalogo`, imprime `f\"No disponible: {producto}\"` y usa `continue`.",
+      "Agrega los válidos con `carrito.append(producto)` y acumula `subtotal += catalogo[producto]`."
+    ],
+    tests: [
+      {
+        label: "Compra típica de 2 productos",
+        inputs: ["cafe", "empanada", "fin"],
+        regex: "(?:^|[\\r\\n])Items:\\ 2\\ \\|\\ Subtotal:\\ \\$3000(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: carrito vacío (fin inmediato)",
+        inputs: ["fin"],
+        regex: "(?:^|[\\r\\n])Items:\\ 0\\ \\|\\ Subtotal:\\ \\$0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: mezcla producto inválido y válidos",
+        inputs: ["jugo", "te", "galleta", "fin"],
+        regex: "(?:^|[\\r\\n])No\\ disponible:\\ te[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Items:\\ 2\\ \\|\\ Subtotal:\\ \\$2400(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa el diccionario `catalogo`." },
+      { requireLists: true, message: "Usa la lista `carrito`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireCalls: ["input", "append", "print"], message: "Usa `input()`, `append()` y `print()`." },
+      { requireInputUsed: true, message: "Procesa los productos ingresados con `input()`." },
+      { forbidInfiniteWhileTrue: true, message: "Incluye un `break` alcanzable al leer `'fin'`." }
+    ]
+  },
+
+  "ej-m6-p2-3": {
+    id: "ej-m6-p2-3",
+    level: 3,
+    title: "Proyecto 2 · Etapa 3: Cajero completo con cantidades y descuento",
+    description:
+      "Construye el cajero completo: en un <code>while</code> lee <code>producto</code> hasta <code>'fin'</code>. Si no existe en <code>catalogo</code>, imprime <code>No disponible: &lt;producto&gt;</code> y continúa; si existe, lee <code>cantidad = int(input())</code>, acumula unidades en el diccionario <code>carrito</code> y suma al <code>subtotal</code>. Al cerrar, aplica 10 % de descuento entero (<code>subtotal * 10 // 100</code>) si <code>subtotal &gt;= 5000</code> e imprime en 4 líneas: <code>Unidades: ...</code>, <code>Subtotal: $...</code>, <code>Descuento: $...</code> y <code>Total: $...</code>.",
+    filename: "kiosco_etapa_3.py",
+    starterCode: `catalogo = {"cafe": 1200, "empanada": 1800, "jugo": 1500, "galleta": 900}
+carrito = {}
+subtotal = 0
+# Implementa el ciclo de caja multi-vuelta, el descuento del 10% desde $5000 y el resumen final
+`,
+    solution: `catalogo = {"cafe": 1200, "empanada": 1800, "jugo": 1500, "galleta": 900}
+carrito = {}
+subtotal = 0
+
+while True:
+    producto = input("Producto (o 'fin'): ").strip().lower()
+    if producto == "fin":
+        break
+    if producto not in catalogo:
+        print(f"No disponible: {producto}")
+        continue
+    cantidad = int(input("Cantidad: "))
+    carrito[producto] = carrito.get(producto, 0) + cantidad
+    subtotal += catalogo[producto] * cantidad
+
+if subtotal >= 5000:
+    descuento = subtotal * 10 // 100
+else:
+    descuento = 0
+
+total = subtotal - descuento
+unidades = sum(carrito.values())
+print(f"Unidades: {unidades}")
+print(f"Subtotal: \${subtotal}")
+print(f"Descuento: \${descuento}")
+print(f"Total: \${total}")`,
+    hints: [
+      "Valida `if producto not in catalogo:` antes de pedir la cantidad con `int(input())`.",
+      "Acumula productos repetidos con `carrito[producto] = carrito.get(producto, 0) + cantidad`.",
+      "Fuera del bucle calcula `descuento = subtotal * 10 // 100` cuando `subtotal >= 5000` (o `0` en caso contrario) y suma unidades con `sum(carrito.values())`."
+    ],
+    tests: [
+      {
+        label: "Compra con descuento (>= $5000)",
+        inputs: ["empanada", "2", "cafe", "2", "fin"],
+        regex: "(?:^|[\\r\\n])Unidades:\\ 4[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Subtotal:\\ \\$6000[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Descuento:\\ \\$600[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Total:\\ \\$5400(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: producto desconocido y compra sin descuento",
+        inputs: ["helado", "galleta", "2", "fin"],
+        regex: "(?:^|[\\r\\n])No\\ disponible:\\ helado[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Unidades:\\ 2[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Subtotal:\\ \\$1800[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Descuento:\\ \\$0[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Total:\\ \\$1800(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: mismo producto pedido dos veces",
+        inputs: ["empanada", "2", "empanada", "1", "fin"],
+        regex: "(?:^|[\\r\\n])Unidades:\\ 3[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Subtotal:\\ \\$5400[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Descuento:\\ \\$540[\\r\\n]+(?:[\\s\\S]*?[\\r\\n]+)?Total:\\ \\$4860(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Usa diccionarios para `catalogo` y `carrito`." },
+      { requireLoops: ["while"], message: "Usa un bucle `while`." },
+      { requireIf: true, message: "Usa `if` para validar productos y calcular el descuento." },
+      { requireCalls: ["input", "int", "print"], message: "Usa `input()`, `int()` y `print()`." },
+      { requireInputUsed: true, message: "Usa las entradas reales leídas con `input()`." },
+      { forbidInfiniteWhileTrue: true, message: "Asegura una salida alcanzable en el `while`." }
     ]
   },
 

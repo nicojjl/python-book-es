@@ -511,6 +511,21 @@ function extractPlaygrounds(chapters) {
       const useVfs = /data-vfs="true"/i.test(attrs);
       const expErrMatch = attrs.match(/data-expected-error="([^"]+)"/i);
       const expectedError = expErrMatch ? expErrMatch[1].trim() : null;
+      const inputsMatch = attrs.match(/data-inputs="([^"]*)"/i);
+      let inputs = [];
+      if (inputsMatch) {
+        const rawInp = decodeHtmlEntities(inputsMatch[1]).trim();
+        if (rawInp.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(rawInp);
+            if (Array.isArray(parsed)) inputs = parsed.map((x) => String(x));
+          } catch {
+            inputs = rawInp.split("|");
+          }
+        } else if (rawInp.length > 0) {
+          inputs = rawInp.split("|");
+        }
+      }
       const defaultFileMatch = attrs.match(/data-filename="([^"]+)"/);
       const defaultFile = defaultFileMatch ? defaultFileMatch[1] : `playground_${i + 1}.py`;
 
@@ -545,7 +560,8 @@ function extractPlaygrounds(chapters) {
         code: mainCode,
         extraFiles,
         useVfs,
-        expectedError
+        expectedError,
+        inputs
       });
     }
   }
@@ -867,6 +883,7 @@ for (const pg of playgrounds) {
     code: pg.code,
     files: pg.extraFiles,
     useVfs: pg.useVfs,
+    inputs: pg.inputs || [],
     allowTopLevelAwait: true,
     meta: pg
   });
