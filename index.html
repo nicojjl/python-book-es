@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=pomo5" />
+  <link rel="stylesheet" href="styles.css?v=pomo6" />
 </head>
 <body>
   <div class="app-shell">
@@ -196,18 +196,26 @@
                       <span id="pomo-cal-detail" class="pomo-day-label">Hoy</span>
                       <button id="pomo-day-toggle-btn" class="pomo-day-toggle-btn" type="button" aria-pressed="false">Marcar estudiado</button>
                     </div>
-                    <div class="pomo-course-chips" id="pomo-course-chips" aria-label="Ramo o curso">
-                      <button type="button" class="pomo-chip" data-course="Python">Python</button>
-                      <button type="button" class="pomo-chip" data-course="Redes">Redes</button>
-                      <button type="button" class="pomo-chip" data-course="Algoritmos">Algoritmos</button>
-                      <button type="button" class="pomo-chip" data-course="Mate/Física">Mate/Física</button>
-                      <button type="button" class="pomo-chip" data-course="Telemática">Telemática</button>
+
+                    <div class="pomo-topics-bar">
+                      <div class="pomo-course-chips" id="pomo-course-chips" aria-label="Temas de estudio"></div>
+                      <button id="pomo-add-topic-toggle" class="pomo-add-topic-btn" type="button" title="Crear nuevo tema con color">+ Tema</button>
                     </div>
+
+                    <div id="pomo-topic-creator" class="pomo-topic-creator hidden">
+                      <div class="pomo-note-row">
+                        <input id="pomo-new-topic-input" class="pomo-note-input" type="text" maxlength="28" placeholder="Ej: Redes, Cálculo, FIS-121" aria-label="Nombre del nuevo tema" />
+                        <button id="pomo-create-topic-btn" class="pomo-note-save-btn" type="button">Crear</button>
+                      </div>
+                      <div id="pomo-color-swatches" class="pomo-color-swatches" role="radiogroup" aria-label="Color del tema"></div>
+                    </div>
+
                     <div class="pomo-note-row">
-                      <input id="pomo-day-note-input" class="pomo-note-input" type="text" maxlength="120" placeholder="¿Qué estudiaste este día?" aria-label="Qué estudiaste este día" />
-                      <button id="pomo-day-save-btn" class="pomo-note-save-btn" type="button" title="Guardar nota del día">Guardar</button>
+                      <input id="pomo-day-note-input" class="pomo-note-input" type="text" maxlength="120" placeholder="¿Qué estudiaste? (puedes agregar varios)" aria-label="Qué estudiaste este día" />
+                      <button id="pomo-day-save-btn" class="pomo-note-save-btn" type="button" title="Agregar registro al día">+ Agregar</button>
                     </div>
-                    <div id="pomo-day-summary" class="pomo-day-summary hidden"></div>
+
+                    <div id="pomo-day-entries" class="pomo-day-entries hidden" aria-label="Registros del día"></div>
                   </div>
 
                   <div class="pomo-cal-stats">
@@ -377,7 +385,7 @@
   <script src="js/algo-sorter-logic.js"></script>
   <script src="js/widgets.js"></script>
   <script src="js/widgets_pro.js"></script>
-  <script src="js/pomodoro.js?v=pomo5"></script>
-  <script src="app.js?v=pomo5"></script>
+  <script src="js/pomodoro.js?v=pomo6"></script>
+  <script src="app.js?v=pomo6"></script>
 </body>
 </html>

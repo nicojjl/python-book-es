@@ -7,6 +7,7 @@
     const STORAGE_CFG = "pybook_pomodoro_cfg";
     const STORAGE_HIST = "pybook_pomodoro_history";
     const STORAGE_STUDY = "pybook_study_calendar";
+    const STORAGE_TOPICS = "pybook_study_topics";
     const CIRC = 2 * Math.PI * 68;
     const MONTHS_ES = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -51,7 +52,12 @@
     const courseChipsEl = document.getElementById("pomo-course-chips");
     const dayNoteInput = document.getElementById("pomo-day-note-input");
     const daySaveBtn = document.getElementById("pomo-day-save-btn");
-    const daySummaryEl = document.getElementById("pomo-day-summary");
+    const dayEntriesEl = document.getElementById("pomo-day-entries");
+    const addTopicToggleBtn = document.getElementById("pomo-add-topic-toggle");
+    const topicCreatorEl = document.getElementById("pomo-topic-creator");
+    const newTopicInput = document.getElementById("pomo-new-topic-input");
+    const createTopicBtn = document.getElementById("pomo-create-topic-btn");
+    const colorSwatchesEl = document.getElementById("pomo-color-swatches");
     const toastEl = document.getElementById("pomodoro-toast");
     const toastMsgEl = document.getElementById("pomodoro-toast-msg");
     const stopAlarmBtn = document.getElementById("pomodoro-stop-alarm-btn");
@@ -93,16 +99,68 @@
       // Ignorar si el almacenamiento está restringido
     }
 
+    const TOPIC_PALETTE = [
+      "#e84855", "#2563eb", "#16a34a", "#9333ea",
+      "#ea580c", "#0891b2", "#ca8a04", "#db2777"
+    ];
+    const DEFAULT_TOPICS = [{ id: "python", name: "Python", color: "#e84855", builtin: true }];
+
+    let topics = [...DEFAULT_TOPICS];
+    try {
+      const savedTopics = JSON.parse(localStorage.getItem(STORAGE_TOPICS) || "null");
+      if (Array.isArray(savedTopics) && savedTopics.length > 0) {
+        const hasPy = savedTopics.some((t) => t && t.id === "python");
+        topics = hasPy ? savedTopics : [...DEFAULT_TOPICS, ...savedTopics];
+      }
+    } catch {
+      topics = [...DEFAULT_TOPICS];
+    }
+
+    let selectedTopicId = topics[0].id;
+    let newTopicColor = TOPIC_PALETTE[1];
+
+    const saveTopics = () => {
+      try {
+        localStorage.setItem(STORAGE_TOPICS, JSON.stringify(topics));
+      } catch {
+        // Ignorar
+      }
+    };
+
+    const getTopicById = (id) => topics.find((t) => t.id === id) || topics[0];
+
+    const normalizeDayEntry = (raw) => {
+      if (!raw || typeof raw !== "object") return { studied: false, items: [] };
+      if (Array.isArray(raw.items)) {
+        return { studied: Boolean(raw.studied), items: raw.items };
+      }
+      // Migrar formato anterior { studied, course, note } -> { studied, items: [...] }
+      const items = [];
+      if (raw.course || raw.note) {
+        const match = topics.find((t) => t.name.toLowerCase() === String(raw.course || "").toLowerCase());
+        items.push({
+          id: `mig_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          topicName: raw.course || "Python",
+          color: match ? match.color : "#e84855",
+          text: raw.note || ""
+        });
+      }
+      return { studied: Boolean(raw.studied), items };
+    };
+
     let studyLog = {};
     try {
       const rawStudy = JSON.parse(localStorage.getItem(STORAGE_STUDY) || "{}");
-      if (rawStudy && typeof rawStudy === "object") studyLog = rawStudy;
-      // Migrar días previos del historial Pomodoro si aún no están en la bitácora
+      if (rawStudy && typeof rawStudy === "object") {
+        Object.keys(rawStudy).forEach((k) => {
+          studyLog[k] = normalizeDayEntry(rawStudy[k]);
+        });
+      }
       const legacy = JSON.parse(localStorage.getItem(STORAGE_HIST) || "{}");
       if (legacy && typeof legacy === "object") {
         Object.keys(legacy).forEach((k) => {
           if (!studyLog[k] && legacy[k] && legacy[k].count > 0) {
-            studyLog[k] = { studied: true, course: "Python", note: "" };
+            studyLog[k] = { studied: true, items: [] };
           }
         });
       }
@@ -137,7 +195,7 @@
 
     const logCompletedFocus = () => {
       const key = dateKey(new Date());
-      const prev = studyLog[key] || { studied: false, course: "", note: "" };
+      const prev = normalizeDayEntry(studyLog[key]);
       studyLog[key] = { ...prev, studied: true };
       saveStudyLog();
       if (activeSide === "calendar") renderCalendar();
@@ -402,9 +460,75 @@
       if (showCal) renderCalendar();
     };
 
+    const renderColorSwatches = () => {
+      if (!colorSwatchesEl) return;
+      colorSwatchesEl.innerHTML = "";
+      TOPIC_PALETTE.forEach((hex) => {
+        const sw = document.createElement("button");
+        sw.type = "button";
+        sw.className = "pomo-swatch";
+        sw.style.backgroundColor = hex;
+        sw.setAttribute("aria-label", `Color ${hex}`);
+        sw.setAttribute("aria-checked", String(hex === newTopicColor));
+        if (hex === newTopicColor) sw.classList.add("is-selected");
+        sw.addEventListener("click", (e) => {
+          e.stopPropagation();
+          newTopicColor = hex;
+          renderColorSwatches();
+        });
+        colorSwatchesEl.appendChild(sw);
+      });
+    };
+
+    const renderTopicChips = () => {
+      if (!courseChipsEl) return;
+      courseChipsEl.innerHTML = "";
+      if (!topics.some((t) => t.id === selectedTopicId)) {
+        selectedTopicId = topics[0].id;
+      }
+      topics.forEach((topic) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pomo-chip";
+        btn.dataset.topicId = topic.id;
+        btn.style.setProperty("--chip-color", topic.color);
+        if (topic.id === selectedTopicId) btn.classList.add("is-active");
+
+        const dot = document.createElement("span");
+        dot.className = "pomo-chip-dot";
+        btn.appendChild(dot);
+
+        const lbl = document.createElement("span");
+        lbl.textContent = topic.name;
+        btn.appendChild(lbl);
+
+        if (!topic.builtin) {
+          const del = document.createElement("span");
+          del.className = "pomo-chip-del";
+          del.textContent = "×";
+          del.title = `Eliminar tema ${topic.name}`;
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            topics = topics.filter((t) => t.id !== topic.id);
+            if (selectedTopicId === topic.id) selectedTopicId = topics[0].id;
+            saveTopics();
+            renderTopicChips();
+          });
+          btn.appendChild(del);
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectedTopicId = topic.id;
+          renderTopicChips();
+        });
+        courseChipsEl.appendChild(btn);
+      });
+    };
+
     const syncDayEditor = () => {
       const todayKey = dateKey(new Date());
-      const entry = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
+      const entry = normalizeDayEntry(studyLog[selectedDayKey]);
       const parts = selectedDayKey.split("-");
       const labelDia =
         selectedDayKey === todayKey
@@ -416,22 +540,48 @@
         dayToggleBtn.setAttribute("aria-pressed", String(Boolean(entry.studied)));
         dayToggleBtn.textContent = entry.studied ? "Estudiado ✓" : "Marcar estudiado";
       }
-      if (courseChipsEl) {
-        courseChipsEl.querySelectorAll(".pomo-chip").forEach((chip) => {
-          chip.classList.toggle("is-active", chip.dataset.course === entry.course);
+
+      renderTopicChips();
+
+      if (dayEntriesEl) {
+        dayEntriesEl.innerHTML = "";
+        const items = entry.items || [];
+        dayEntriesEl.classList.toggle("hidden", items.length === 0);
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "pomo-entry-item";
+          row.style.setProperty("--entry-color", item.color || "#e84855");
+
+          const badge = document.createElement("span");
+          badge.className = "pomo-entry-badge";
+          badge.textContent = item.topicName || "Python";
+          row.appendChild(badge);
+
+          if (item.text) {
+            const txt = document.createElement("span");
+            txt.className = "pomo-entry-text";
+            txt.textContent = item.text;
+            row.appendChild(txt);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "pomo-entry-del";
+          delBtn.textContent = "✕";
+          delBtn.title = "Quitar registro";
+          delBtn.setAttribute("aria-label", "Quitar registro");
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const cur = normalizeDayEntry(studyLog[selectedDayKey]);
+            cur.items = cur.items.filter((x) => x.id !== item.id);
+            studyLog[selectedDayKey] = cur;
+            saveStudyLog();
+            renderCalendar();
+          });
+          row.appendChild(delBtn);
+
+          dayEntriesEl.appendChild(row);
         });
-      }
-      if (dayNoteInput) {
-        dayNoteInput.value = entry.note || "";
-      }
-      if (daySummaryEl) {
-        const hasInfo = entry.studied && (entry.course || entry.note);
-        daySummaryEl.classList.toggle("hidden", !hasInfo);
-        if (hasInfo) {
-          daySummaryEl.textContent = entry.course && entry.note
-            ? `${entry.course}: ${entry.note}`
-            : (entry.note || `Estudiaste ${entry.course}`);
-        }
       }
     };
 
@@ -456,9 +606,8 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const dObj = new Date(calYear, calMonth, day);
         const key = dateKey(dObj);
-        const entry = studyLog[key];
-        const studied = Boolean(entry && entry.studied);
-        const hasNote = Boolean(entry && (entry.note || entry.course));
+        const entry = normalizeDayEntry(studyLog[key]);
+        const studied = Boolean(entry.studied);
         if (studied) monthDays += 1;
 
         const cell = document.createElement("button");
@@ -466,14 +615,35 @@
         cell.className = "pomo-cal-cell";
         cell.textContent = String(day);
         if (studied) cell.classList.add("is-studied");
-        if (studied && hasNote) cell.classList.add("has-note");
         if (key === todayKey) cell.classList.add("is-today");
         if (key === selectedDayKey) cell.classList.add("is-selected");
 
+        // Mostrar hasta 3 puntitos con los colores de los temas estudiados ese día
+        if (studied && entry.items.length > 0) {
+          const colors = [];
+          entry.items.forEach((it) => {
+            const c = it.color || "#e84855";
+            if (!colors.includes(c) && colors.length < 3) colors.push(c);
+          });
+          const dotsWrap = document.createElement("span");
+          dotsWrap.className = "pomo-cal-cell-dots";
+          colors.forEach((c) => {
+            const d = document.createElement("span");
+            d.className = "pomo-cal-cell-dot";
+            d.style.backgroundColor = c;
+            dotsWrap.appendChild(d);
+          });
+          cell.appendChild(dotsWrap);
+        }
+
         const dayStr = `${day} ${MONTHS_ES[calMonth].slice(0, 3).toLowerCase()}`;
-        if (studied) {
-          const detail = [entry.course, entry.note].filter(Boolean).join(" — ");
-          cell.title = detail ? `${dayStr}: ${detail}` : `${dayStr}: Estudiado`;
+        if (studied && entry.items.length > 0) {
+          const summary = entry.items
+            .map((it) => (it.text ? `${it.topicName}: ${it.text}` : it.topicName))
+            .join(" | ");
+          cell.title = `${dayStr}: ${summary}`;
+        } else if (studied) {
+          cell.title = `${dayStr}: Estudiado`;
         } else {
           cell.title = `${dayStr}: Sin registrar`;
         }
@@ -670,59 +840,91 @@
       });
     }
 
-    const saveCurrentDayNote = () => {
-      const prev = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
-      const noteText = dayNoteInput ? dayNoteInput.value.trim() : "";
-      studyLog[selectedDayKey] = {
-        studied: true,
-        course: prev.course || "",
-        note: noteText
-      };
+    const addCurrentDayEntry = () => {
+      const topic = getTopicById(selectedTopicId);
+      const text = dayNoteInput ? dayNoteInput.value.trim() : "";
+      const cur = normalizeDayEntry(studyLog[selectedDayKey]);
+      cur.studied = true;
+      cur.items.push({
+        id: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        topicId: topic.id,
+        topicName: topic.name,
+        color: topic.color,
+        text
+      });
+      studyLog[selectedDayKey] = cur;
+      if (dayNoteInput) dayNoteInput.value = "";
       saveStudyLog();
       renderCalendar();
     };
 
+    const createCustomTopic = () => {
+      if (!newTopicInput) return;
+      const name = newTopicInput.value.trim();
+      if (!name) return;
+      const existing = topics.find((t) => t.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        selectedTopicId = existing.id;
+      } else {
+        const id = `t_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+        topics.push({ id, name, color: newTopicColor, builtin: false });
+        selectedTopicId = id;
+        saveTopics();
+      }
+      newTopicInput.value = "";
+      if (topicCreatorEl) topicCreatorEl.classList.add("hidden");
+      if (addTopicToggleBtn) addTopicToggleBtn.setAttribute("aria-expanded", "false");
+      renderTopicChips();
+    };
+
+    if (addTopicToggleBtn && topicCreatorEl) {
+      addTopicToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = topicCreatorEl.classList.contains("hidden");
+        topicCreatorEl.classList.toggle("hidden", !willOpen);
+        addTopicToggleBtn.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) {
+          renderColorSwatches();
+          if (newTopicInput) newTopicInput.focus();
+        }
+      });
+    }
+
+    if (createTopicBtn) {
+      createTopicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        createCustomTopic();
+      });
+    }
+
+    if (newTopicInput) {
+      newTopicInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          createCustomTopic();
+        }
+      });
+    }
+
     if (dayToggleBtn) {
       dayToggleBtn.addEventListener("click", () => {
-        const prev = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
-        if (prev.studied) {
-          studyLog[selectedDayKey] = { ...prev, studied: false };
-        } else {
-          const noteText = dayNoteInput ? dayNoteInput.value.trim() : prev.note;
-          studyLog[selectedDayKey] = { studied: true, course: prev.course || "", note: noteText || "" };
-        }
+        const cur = normalizeDayEntry(studyLog[selectedDayKey]);
+        cur.studied = !cur.studied;
+        studyLog[selectedDayKey] = cur;
         saveStudyLog();
         renderCalendar();
       });
     }
 
-    if (courseChipsEl) {
-      courseChipsEl.querySelectorAll(".pomo-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const prev = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
-          const selectedCourse = chip.dataset.course || "";
-          const nextCourse = prev.course === selectedCourse ? "" : selectedCourse;
-          const noteText = dayNoteInput ? dayNoteInput.value.trim() : prev.note;
-          studyLog[selectedDayKey] = {
-            studied: nextCourse ? true : prev.studied,
-            course: nextCourse,
-            note: noteText || ""
-          };
-          saveStudyLog();
-          renderCalendar();
-        });
-      });
-    }
-
     if (daySaveBtn) {
-      daySaveBtn.addEventListener("click", saveCurrentDayNote);
+      daySaveBtn.addEventListener("click", addCurrentDayEntry);
     }
 
     if (dayNoteInput) {
       dayNoteInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          saveCurrentDayNote();
+          addCurrentDayEntry();
         }
       });
     }
