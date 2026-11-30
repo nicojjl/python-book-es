@@ -8,7 +8,8 @@
     "report": "node tools/validate.mjs --report",
     "test:hints": "node tools/test-hints.mjs",
     "test:algo": "node tools/test-algo-sorter.mjs",
-    "test:ast": "node tools/test-ast.mjs"
+    "test:ast": "node tools/test-ast.mjs",
+    "audit": "node tools/audit.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

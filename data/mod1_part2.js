@@ -3,36 +3,58 @@ window.MOD1_PART2 = [
     id: "m1-leccion-4",
     title: "Lección 4. Números",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 4 — Números</h1>
-      <p>
-        Imagina que estás programando el carrito de una tienda online y un cliente compra dos artículos de <code>0.10</code> y <code>0.20</code> dólares. Si preguntas a Python si <code>0.1 + 0.2 == 0.3</code>, la respuesta que obtendrás te sorprenderá: <code>False</code>. ¿Por qué fallaría una suma tan elemental en un lenguaje usado por la NASA?
-        Para dominar los números en Python necesitas entender cómo funcionan los enteros (<code>int</code>), los decimales de punto flotante (<code>float</code>), la precedencia de operadores, y los valores lógicos <code>bool</code> y <code>None</code>.
+      <h1>Módulo 1 · Lección 4: Números</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-3">M1-L3: Cadenas de texto (Strings)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Distinguir entre enteros (<code>int</code>), decimales de punto flotante (<code>float</code>), booleanos (<code>bool</code>) y <code>None</code>.</li>
+            <li>Aplicar los operadores aritméticos de Python, incluyendo división entera (<code>//</code>), módulo (<code>%</code>) y potencia (<code>**</code>).</li>
+            <li>Explicar por qué <code>0.1 + 0.2</code> no da exactamente <code>0.3</code> en aritmética binaria.</li>
+            <li>Convertir de forma explícita texto a número con <code>int()</code> y <code>float()</code> sin provocar errores de tipo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Al repartir 23 empanadas entre 4 personas en una reunión familiar, no basta con saber que toca <code>5.75</code> por persona: necesitas saber cuántas empanadas enteras recibe cada uno (<code>5</code>) y cuántas sobran en la bandeja (<code>3</code>). Además, en un sistema de boletas o temperaturas tendrás que convertir precios que llegan como texto a números reales para poder sumarlos. En esta lección dominarás los tipos numéricos y los operadores de Python.
       </p>
 
-      <h2>4.1 Enteros de precisión arbitraria y operadores aritméticos</h2>
+      <h2>1. Enteros (<code>int</code>) y operadores aritméticos</h2>
       <p>
-        En lenguajes como C, Java o Rust, un entero tiene un tamaño fijo en bits (por ejemplo 32 o 64 bits); si superas ese límite ocurre un <em>desbordamiento</em> (overflow) y el número se vuelve negativo o se rompe. En Python, los <code>int</code> tienen <strong>precisión arbitraria</strong>: crecen dinámicamente ocupando tanta memoria como necesiten, así que puedes calcular <code>2 ** 1000</code> sin overflow.
+        En Python, los números sin parte decimal son de tipo <code>int</code> (<em>integer</em>) y pueden ser tan grandes como permita tu memoria. Para mejorar la legibilidad de cifras grandes, puedes separar miles con guiones bajos: <code>1_250_000</code> vale exactamente lo mismo que <code>1250000</code>.
       </p>
       <p>
-        Para hacer legibles los números grandes puedes usar guiones bajos como separadores (<code>14_000_000_000</code>). En cuanto a la división, Python distingue tres operadores esenciales: <code>/</code> (división real, siempre devuelve <code>float</code>), <code>//</code> (división entera hacia abajo) y <code>%</code> (módulo o resto).
+        Python incluye siete operadores aritméticos clave: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), potencia (<code>**</code>), división decimal (<code>/</code>, que siempre devuelve <code>float</code>), <strong>división entera</strong> (<code>//</code>, devuelve solo el cociente entero) y <strong>módulo</strong> (<code>%</code>, devuelve el resto de la división). La precedencia sigue las reglas matemáticas habituales (paréntesis, potencias, multiplicaciones/divisiones, sumas/restas). Sin embargo, en lugar de obligar a quien lee tu código a recordar reglas de prioridad complejas, conviene agregar paréntesis explícitos cuando combinas varios operadores en la misma expresión, como <code>(precio_base + envio) * 1.19</code>.
       </p>
+      <p>
+        La pareja de operadores <code>//</code> y <code>%</code> aparece en muchísimos problemas cotidianos: convertir segundos totales en minutos y segundos restantes, repartir cuotas o productos por caja, o comprobar si un número es par (<code>numero % 2 == 0</code>). Cada vez que necesites separar la parte entera del sobrante, recuerda que <code>dividendo == (dividendo // divisor) * divisor + (dividendo % divisor)</code> siempre se cumple.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-4-a">En <code>enteros_operadores.py</code>, ¿qué diferencia habrá entre <code>23 / 4</code>, <code>23 // 4</code> y <code>23 % 4</code>?</label>
+          <textarea id="pred-m1-4-a" class="predict-input" rows="2" placeholder="Anota los tres resultados que esperas..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>/</code> devuelve <code>5.75</code>, <code>//</code> devuelve <code>5</code> (cociente entero) y <code>%</code> devuelve <code>3</code> (el resto).</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="enteros_operadores.py">
-        <textarea class="code-editor" spellcheck="false">gigante = 2 ** 100
-print("2^100 sin overflow:", gigante)
-
-poblacion = 14_000_000_000
-print("División real:", 7 / 2, "| Entera:", 7 // 2, "| Resto:", 7 % 2)
-print("Precedencia:", 2 + 3 * 4 ** 2, "vs con paréntesis:", (2 + 3) * 4 ** 2)</textarea>
+        <textarea class="code-editor" spellcheck="false">empanadas = 23
+personas = 4
+print("División exacta (/):", empanadas / personas)
+print("Enteras por persona (//):", empanadas // personas)
+print("Sobran en la bandeja (%):", empanadas % personas)
+print("Potencia (2**10):", 2 ** 10, "| Millón legible:", 1_000_000)</textarea>
       </div>
-
-      <p>
-        Observa la última línea: Python sigue la precedencia matemática estándar (<strong>PEMDAS</strong>): primero paréntesis, luego potencias (<code>**</code>), después multiplicación/división/módulo (<code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>) de izquierda a derecha, y al final sumas y restas (<code>+</code>, <code>-</code>). En <code>2 + 3 * 4 ** 2</code>, primero calcula <code>4 ** 2 = 16</code>, luego <code>3 * 16 = 48</code> y por último <code>2 + 48 = 50</code>.
-      </p>
-      <p>
-        También es muy importante distinguir la división real (<code>/</code>) de la división entera (<code>//</code>) y el módulo (<code>%</code>). Aunque <code>8 / 2</code> sea exacto, Python devuelve <code>4.0</code> (un <code>float</code>) para mantener la coherencia de tipos. En cambio, <code>7 // 2</code> devuelve el entero <code>3</code> (redondeando siempre hacia abajo, incluso en negativos: <code>-7 // 2 == -4</code>) y <code>7 % 2</code> devuelve el resto <code>1</code>, herramienta fundamental para detectar múltiplos, números pares o ciclos de reloj.
-      </p>
 
       <div class="interactive-widget" id="m1-div-lab">
         <div class="widget-title">Visualizador interactivo: <code>/</code> vs <code>//</code> vs <code>%</code></div>
@@ -44,335 +66,545 @@ print("Precedencia:", 2 + 3 * 4 ** 2, "vs con paréntesis:", (2 + 3) * 4 ** 2)</
         <div class="div-cards" id="m1-div-cards"></div>
       </div>
 
-      <h2>4.2 Decimales (<code>float</code>), IEEE 754 y cómo compararlos</h2>
+      <h2>2. Decimales (<code>float</code>) y precisión binaria</h2>
       <p>
-        Los números con punto decimal usan el estándar binario de 64 bits <strong>IEEE 754</strong>. Igual que en base 10 no puedes escribir <code>1/3</code> de forma finita (<code>0.3333...</code>), en base 2 fracciones simples como <code>0.1</code> o <code>0.2</code> son infinitas y sufren un minúsculo redondeo interno.
+        Cualquier número con punto decimal (<code>3.14</code>, <code>2.0</code>) o resultado de una división con <code>/</code> es de tipo <strong>punto flotante</strong> (<code>float</code>). Como el computador representa los decimales en binario (estándar IEEE 754), fracciones simples en base 10 como <code>0.1</code> o <code>0.2</code> tienen una representación binaria periódica aproximada.
       </p>
       <p>
-        Por eso <code>0.1 + 0.2</code> produce <code>0.30000000000000004</code>. Para comparar decimales en ciencia o ingeniería usa <code>math.isclose()</code>, y para dinero o contabilidad exacta usa el módulo estándar <code>decimal.Decimal</code> pasando cadenas de texto.
+        Por eso al sumar <code>0.1 + 0.2</code> aparece <code>0.30000000000000004</code>. No es un error de Python, sino una propiedad física de los procesadores modernos. Para mostrar precios o notas limpias usa <code>round(valor, 2)</code> o formato en <em>f-strings</em> (<code>f"{valor:.2f}"</code>). Ten presente además que comparar dos decimales con igualdad exacta (<code>0.1 + 0.2 == 0.3</code>) devuelve <code>False</code> precisamente por esa diferencia mínima en el último dígito binario; en aplicaciones reales de física, ingeniería o precios siempre se redondea a la precisión deseada o se compara dentro de un margen de tolerancia pequeño.
       </p>
 
       <div class="code-playground" data-filename="floats_y_decimal.py">
-        <textarea class="code-editor" spellcheck="false">import math
-from decimal import Decimal
-
-print("Float directo:", 0.1 + 0.2, "| ¿== 0.3?", (0.1 + 0.2) == 0.3)
-print("Con math.isclose:", math.isclose(0.1 + 0.2, 0.3))
-print("Con Decimal exacto:", Decimal("0.1") + Decimal("0.2") == Decimal("0.3"))</textarea>
+        <textarea class="code-editor" spellcheck="false">suma_binaria = 0.1 + 0.2
+print("Suma binaria directa:", suma_binaria)
+print("Redondeada a 2 decimales:", round(suma_binaria, 2))
+print(f"Formateada en boleta: \${suma_binaria:.2f}")</textarea>
       </div>
 
-      <p>
-        Fíjate en que en <code>Decimal("0.1")</code> pasamos una <strong>cadena</strong> y no el float <code>0.1</code>: si pasaras el float sin comillas, <code>Decimal</code> heredaría el error binario ya existente del float.
-      </p>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Prueba sumar <code>0.1 + 0.1 + 0.1</code> en <code>floats_y_decimal.py</code> y compáralo con <code>round(0.1 + 0.1 + 0.1, 2)</code>. También explora el laboratorio IEEE 754 de abajo.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m1-ieee-lab"></div>
 
-      <h2>4.3 Error deliberado: <code>ZeroDivisionError</code> y conversiones</h2>
+      <details class="under-the-hood">
+        <summary>🔧 Mira bajo el capó (opcional): finanzas exactas con <code>Decimal</code></summary>
+        <p>
+          Cuando desarrolles sistemas bancarios o contables donde cada centavo importa, la biblioteca estándar ofrece el tipo <code>Decimal</code> (del módulo <code>decimal</code>, que verás al aprender <code>import</code>), el cual realiza aritmética exacta en base 10 sin errores de redondeo binario.
+        </p>
+      </details>
+
+      <h2>3. Conversiones explícitas, <code>bool</code> y <code>None</code></h2>
       <p>
-        En matemáticas dividir por cero es indefinido; en Python detiene inmediatamente el programa lanzando <code>ZeroDivisionError</code>. Lo mismo ocurre al usar <code>// 0</code> o <code>% 0</code>:
+        En Python, <code>"2500"</code> (texto) y <code>2500</code> (entero) son tipos diferentes. Si sumas dos cadenas con <code>+</code>, Python las concatena (<code>"1800" + "2200"</code> da <code>"18002200"</code>). Para operar matemáticamente con números que llegan como texto, debes convertirlos explícitamente usando <code>int()</code> o <code>float()</code>.
       </p>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>division_cero.py (Traceback real)</span><span>ZeroDivisionError</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "division_cero.py", line 2, in &lt;module&gt;
-    promedio = total / cantidad
-               ~~~~~~^~~~~~~~~~
-ZeroDivisionError: division by zero</code></pre>
-      </div>
-
-      <p>
-        Por otro lado, si intentas unir un número con una cadena usando <code>+</code> (<code>"Edad: " + 23</code>), Python lanza <code>TypeError</code> porque no sabe si quieres sumar matemáticamente o concatenar texto. Conviértelo explícitamente con <code>str(23)</code> o usa una f-string (<code>f"Edad: {23}"</code>), que llama a <code>str()</code> automáticamente entre bastidores. De forma inversa, cuando recibes un número como texto desde un formulario o archivo (<code>"42"</code>), puedes convertirlo a número real usando <code>int("42")</code> o <code>float("3.14")</code>.
-      </p>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-4-b">En <code>conversiones_tipos.py</code>, ¿qué resultado da <code>"1800" + "2200"</code> frente a <code>int("1800") + int("2200")</code>?</label>
+          <textarea id="pred-m1-4-b" class="predict-input" rows="2" placeholder="Escribe ambos resultados esperados..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> el primero concatena los textos dando <code>"18002200"</code>; el segundo suma los enteros dando <code>4000</code>.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="conversiones_tipos.py">
-        <textarea class="code-editor" spellcheck="false">edad = 23
-print("¡Feliz " + str(edad) + " cumpleaños!")
-print(f"¡Feliz {edad} cumpleaños!")</textarea>
+        <textarea class="code-editor" spellcheck="false">precio_a = "1800"
+precio_b = "2200"
+print("Como texto (+):", precio_a + precio_b)
+print("Convertidos con int():", int(precio_a) + int(precio_b))
+print("Decimal desde texto:", float("19.5") * 2)</textarea>
       </div>
 
-      <h2>4.4 Booleanos (<code>bool</code>) y ausencia de valor (<code>None</code>)</h2>
       <p>
-        El tipo booleano (<code>bool</code>) solo admite dos valores escritos siempre con inicial mayúscula: <code>True</code> y <code>False</code>. Internamente en Python, cualquier expresión de comparación (como <code>10 &gt; 3</code> o <code>numero % 2 == 0</code>) evalúa a uno de estos dos valores lógicos.
+        Además de números y texto, Python tiene otros dos valores básicos que usarás constantemente: los <strong>booleanos</strong> (<code>True</code> y <code>False</code>, tipo <code>bool</code>, que representan verdadero o falso) y <code>None</code> (tipo <code>NoneType</code>), que indica la ausencia intencional de un valor. Es fundamental no confundir <code>None</code> con el número <code>0</code> ni con una cadena vacía <code>""</code>: un saldo de <code>0</code> significa que la cuenta existe y tiene cero pesos, mientras que <code>None</code> significa que el dato todavía no fue asignado o no aplica en ese caso.
       </p>
       <p>
-        Por su parte, <code>None</code> es un objeto único (tipo <code>NoneType</code>) que representa la ausencia explícita de valor, muy distinto de <code>0</code> (que es un número válido) o de <code>""</code> (que es una cadena válida de longitud cero). Para comprobar si una variable vale <code>None</code> se recomienda usar siempre el operador de identidad <code>is None</code> en lugar de <code>== None</code>.
+        De manera similar, las conversiones explícitas con <code>int()</code>, <code>float()</code> y <code>str()</code> siguen la filosofía de Python de no adivinar tipos por detrás. Si un usuario escribe <code>"42"</code> en un formulario, Python lo mantiene como texto hasta que tú decidas convertirlo a entero con <code>int("42")</code>, evitando sorpresas silenciosas al mezclar precios, códigos postales o números de teléfono; además, siempre puedes comprobar qué tipo tiene cualquier valor usando <code>type(valor)</code> antes de operar con él.
       </p>
 
       <div class="code-playground" data-filename="bool_y_none.py">
-        <textarea class="code-editor" spellcheck="false">activo = True
-descuento = None
-print(activo, type(activo), "|", descuento, type(descuento))
-print("¿descuento es None?", descuento is None)</textarea>
+        <textarea class="code-editor" spellcheck="false">esta_abierto = True
+descuento_aplicado = None
+print("Tipo de True:", type(esta_abierto), "| Tipo de None:", type(descuento_aplicado))
+print("¿10 es mayor que 3?", 10 > 3)</textarea>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Trampa común: nunca uses <code>==</code> con <code>float</code> en dinero</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: convertir texto no numérico con <code>int()</code></div>
         <p>
-          Comparar precios con <code>total == 0.3</code> puede fallar silenciosamente por un bit de redondeo. Usa <code>Decimal("...")</code> para dinero o <code>math.isclose()</code> para física y gráficos.
+          Si intentas ejecutar <code>int("veinte")</code> o <code>int("3.14")</code> directamente, Python no puede interpretarlo como entero y lanza:
+        </p>
+        <pre><code>ValueError: invalid literal for int() with base 10: '3.14'</code></pre>
+        <p>
+          <strong>Cómo resolverlo:</strong> si la cadena tiene decimales, conviértela primero con <code>float("3.14")</code> y luego, si necesitas entero, aplica <code>int(float("3.14"))</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Nota histórica: División en Python 2 vs. Python 3</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: confundir <code>/</code> con <code>//</code> o dividir por cero</div>
         <p>
-          En Python 2, dividir dos enteros truncaba el resultado: <code>3 / 2</code> daba <code>1</code>. En <strong>Python 3</strong>, <code>/</code> siempre devuelve <code>float</code> (<code>1.5</code>) y <code>//</code> realiza la división entera (<code>1</code>).
+          Recuerda que <code>8 / 2</code> devuelve <code>4.0</code> (<code>float</code>), mientras que <code>8 // 2</code> devuelve <code>4</code> (<code>int</code>). Además, dividir por cero con cualquiera de los dos operadores detiene el programa con:
         </p>
+        <pre><code>ZeroDivisionError: division by zero</code></pre>
       </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-8"></div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-9"></div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) ¿Qué devuelve <code>17 % 5</code> en Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: 3 es el cociente entero (17 // 5), no el resto.">
+            <input type="radio" name="q-m1-4-1" value="a" /> <code>3</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! 5 cabe 3 veces en 17 (15) y sobran 2.">
+            <input type="radio" name="q-m1-4-1" value="b" /> <code>2</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: 3.4 es el resultado de la división decimal (17 / 5).">
+            <input type="radio" name="q-m1-4-1" value="c" /> <code>3.4</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-suma-input"></div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso de M1-L3) Si tienes <code>total = 1500.5</code>, ¿cómo lo muestras con exactamente dos decimales en una <em>f-string</em>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: sin el especificador :.2f solo mostrará 1500.5.">
+            <input type="radio" name="q-m1-4-2" value="a" /> <code>f"{total}"</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: falta la letra f antes de las comillas.">
+            <input type="radio" name="q-m1-4-2" value="b" /> <code>"{total:.2f}"</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El especificador :.2f formatea exactamente dos decimales (1500.50).">
+            <input type="radio" name="q-m1-4-2" value="c" /> <code>f"{total:.2f}"</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. (Aplicación) ¿Qué resultado produce <code>"50" + "25"</code> frente a <code>int("50") + int("25")</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Las cadenas se concatenan y los enteros se suman aritméticamente.">
+            <input type="radio" name="q-m1-4-3" value="a" /> <code>"5025"</code> y <code>75</code>, respectivamente.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no convierte cadenas a números automáticamente al usar +.">
+            <input type="radio" name="q-m1-4-3" value="b" /> Ambos devuelven <code>75</code>.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: sumar dos str es válido (concatenación); no lanza TypeError.">
+            <input type="radio" name="q-m1-4-3" value="c" /> El primero lanza <code>TypeError</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Pon a prueba los operadores aritméticos, la división entera y la conversión de tipos con estos tres ejercicios.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-8"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-9"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-suma-input"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>int</code> representa enteros exactos (admite <code>1_000_000</code>) y <code>float</code> representa decimales binarios.</li>
+          <li>Usa <code>/</code> para división decimal, <code>//</code> para cociente entero, <code>%</code> para resto y <code>**</code> para potencia.</li>
+          <li>La aritmética binaria explica <code>0.1 + 0.2</code>; usa <code>round()</code> o <code>:.2f</code> al mostrar resultados.</li>
+          <li>Convierte texto numérico explícitamente con <code>int()</code> o <code>float()</code> antes de sumar.</li>
+          <li><code>True</code>/<code>False</code> (<code>bool</code>) y <code>None</code> completan los valores escalares básicos de Python.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-5">Lección 5: Comentarios</a> aprenderás a documentar el porqué de tus decisiones sin ensuciar el código.
+        </p>
+      </section>
     `
   },
   {
     id: "m1-leccion-5",
     title: "Lección 5. Comentarios",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 5 — Comentarios</h1>
-      <p>
-        Imagina que vuelves a abrir un archivo que escribiste hace seis meses y encuentras la línea <code>limite = limite * 1.19 + 450</code>. Sabes perfectamente <em>qué</em> hace Python ahí (multiplica por 1.19 y suma 450), pero no tienes ni idea de <strong>por qué</strong> existe ese <code>450</code> ni si puedes borrarlo sin romper la facturación de la empresa.
-        ¿Cómo dejamos notas claras para nuestro "yo" del futuro y para nuestro equipo sin afectar la ejecución del programa? Para eso existen los <strong>comentarios</strong> y los <strong>docstrings</strong>.
+      <h1>Módulo 1 · Lección 5: Comentarios</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 15–20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-4">M1-L4: Números</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Escribir comentarios de una línea con <code>#</code> que el intérprete ignora por completo.</li>
+            <li>Distinguir entre un comentario redundante (repite el <em>qué</em>) y un comentario valioso (explica el <em>porqué</em>).</li>
+            <li>Usar comentarios temporalmente para aislar líneas durante la depuración y escribir cadenas de documentación de módulo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina abrir dentro de tres meses un programa que escribiste hoy y encontrarte con la línea <code>precio = base * 1.19 + 450</code> sin ninguna explicación. ¿De dónde salió ese <code>450</code>? ¿Es envío, comisión o un error? Los <strong>comentarios</strong> (<em>comments</em>) son notas escritas en español para tu yo del futuro y tus compañeros de equipo; Python las ignora al ejecutar, pero para los humanos marcan la diferencia entre un código mantenible y un rompecabezas imposible.
       </p>
 
-      <h2>5.1 Sintaxis de comentarios con <code>#</code> y qué ignora Python</h2>
+      <h2>1. Cómo ignora Python los comentarios (<code>#</code>)</h2>
       <p>
-        Todo texto que aparezca después del símbolo almohadilla (<code>#</code>) hasta el final de esa línea es ignorado por el compilador de CPython durante la generación de bytecode. Puedes colocar comentarios en una línea propia o al final de una instrucción (<em>comentario en línea</em>, separado por al menos dos espacios según PEP 8).
+        Todo lo que aparece a la derecha del símbolo numeral (<code>#</code>) en una línea —siempre que no esté dentro de comillas— es ignorado por el intérprete. Puedes colocar un comentario ocupando su propia línea encima de una instrucción o al final de una línea de código (comentario en línea, separado por al menos dos espacios según PEP 8). En términos técnicos, el analizador léxico descarta los comentarios antes de generar el código interno que ejecutará la máquina virtual, por lo que agregar notas claras jamás hace más lento tu programa.
       </p>
+      <p>
+        Escribir buenos comentarios también es una herramienta de pensamiento: cuando intentas explicar en una frase breve por qué existe una fórmula o un valor constante, detectas de inmediato si la lógica está enredada o si bastaría con elegir un mejor nombre de variable. De hecho, antes de escribir un comentario aclaratorio, pregúntate siempre si renombrar una variable (por ejemplo, pasar de <code>t</code> a <code>tiempo_espera_segundos</code>) elimina la necesidad de comentar.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-5-a">En <code>comment.py</code> hay un <code>#</code> al inicio de la línea 1 y otro <code>#</code> dentro de las comillas de la línea 3. ¿Cuál de los dos imprimirá Python?</label>
+          <textarea id="pred-m1-5-a" class="predict-input" rows="2" placeholder="Anota qué líneas aparecerán en pantalla..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> la línea 1 se ignora por completo, pero el <code>#</code> dentro de comillas (<code>"Boleta #42"</code>) es texto normal y sí se imprime.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="comment.py">
-        <textarea class="code-editor" spellcheck="false"># Saludar a todas las personas que leen este libro.
-print("Hello Python people!")  # Comentario en línea tras dos espacios</textarea>
+        <textarea class="code-editor" spellcheck="false"># Este comentario explica el propósito general del script
+print("Hola a todos en Python")
+print("Boleta #42 emitida")  # El # dentro de comillas sí se imprime</textarea>
       </div>
 
+      <h2>2. Explicar el "porqué" en lugar de repetir el "qué"</h2>
       <p>
-        Cuando Python lee la línea 1, descarta el comentario completo antes de construir el árbol sintáctico; ni siquiera ocupa memoria en el programa final. Ten en cuenta que si pones una almohadilla dentro de comillas (<code>"#oferta"</code>), forma parte del string y <strong>no</strong> es un comentario. De manera similar, si necesitas comentar temporalmente varias líneas mientras pruebas una alternativa, coloca un <code>#</code> al principio de cada línea (en la mayoría de editores puedes hacerlo de golpe pulsando <code>Ctrl + /</code>).
-      </p>
-
-      <h2>5.2 Comentarios de intención ("por qué") vs. comentarios que mienten</h2>
-      <p>
-        Un error frecuente de principiante es narrar en español lo que el código ya dice en inglés: <code>x = x + 1  # suma 1 a x</code>. Eso añade ruido visual y tiene un peligro oculto aún peor: cuando alguien cambia el código a <code>x = x + 2</code> y olvida actualizar el comentario, <strong>el comentario empieza a mentir</strong> y confunde a quien depura el fallo.
+        Un error frecuente de principiantes es comentar lo obvio: escribir <code># suma 1 a edad</code> justo encima de <code>edad = edad + 1</code> no aporta información nueva y se vuelve obsoleto apenas cambias el código. Un buen comentario explica <strong>por qué</strong> existe una regla de negocio, una fórmula científica o una restricción externa.
       </p>
       <p>
-        La regla profesional es: <strong>el código explica el "cómo", el comentario explica el "por qué"</strong> (reglas de negocio, limitaciones externas, fórmulas o advertencias). Para tareas pendientes o bugs conocidos se usan etiquetas estándar como <code># TODO:</code> y <code># FIXME:</code>, que los editores modernos resaltan automáticamente.
+        Compara el estilo limpio en el siguiente ejemplo y explora el comparador interactivo de abajo:
       </p>
 
       <div class="code-playground" data-filename="buenos_comentarios.py">
-        <textarea class="code-editor" spellcheck="false"># Tarifa fija de envío internacional según convenio 2026 (USD)
-costo_envio = 15
-# TODO: Permitir envío gratuito cuando el pedido supere los 100 USD
-total = 80 + costo_envio
-print("Total a pagar:", total)</textarea>
+        <textarea class="code-editor" spellcheck="false"># IVA vigente en Chile (19%) según normativa tributaria
+TASA_IVA = 0.19
+neto = 10_000
+total = neto + neto * TASA_IVA
+print(f"Total con IVA: \${total:.0f}")</textarea>
       </div>
 
-      <p>
-        En este ejemplo, el primer comentario documenta una decisión externa que no puede deducirse leyendo el número <code>15</code>, mientras que el comentario <code>TODO</code> deja una marca rastreable para futuras mejoras. De igual modo, cuando descubras un fallo temporal que aún no puedes resolver de raíz, escribe <code># FIXME: explicar qué falla y bajo qué condición</code> para que cualquier compañero pueda localizarlo buscando esa palabra clave en todo el repositorio.
-      </p>
-      <p>
-        Además de explicar decisiones de negocio, los comentarios de intención resultan valiosos para advertir sobre efectos secundarios no evidentes, restricciones de rendimiento o por qué se eligió un algoritmo concreto frente a otro aparentemente más simple. Sin embargo, evita convertir un archivo en un diario personal: si necesitas tres párrafos para explicar qué hace un bloque de diez líneas, casi siempre es señal de que conviene dividir ese bloque en funciones con nombres claros.
-      </p>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>buenos_comentarios.py</code>, comenta temporalmente la línea de <code>print(...)</code> anteponiéndole <code># </code> y ejecuta. Verás que no sale nada: esta técnica sirve para desactivar líneas al depurar sin borrarlas.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m1-comments-toggle"></div>
 
-      <h2>5.3 Docstrings (<code>"""..."""</code>) y lectura con <code>help()</code></h2>
+      <h2>3. Cadenas de documentación y comentarios de bloque</h2>
       <p>
-        A diferencia de los comentarios <code>#</code> (que desaparecen al compilar), las <strong>cadenas de documentación</strong> o <strong>docstrings</strong> se escriben con comillas triples <code>"""..."""</code> como primera sentencia de un módulo, función o clase.
-        Python las conserva en memoria dentro del atributo especial <code>__doc__</code> y las muestra automáticamente cuando alguien llama a <code>help(objeto)</code> o pasa el ratón por encima en su editor.
+        Python no tiene un símbolo especial para comentarios multilínea; cuando necesitas explicar una idea en dos o tres renglones, la convención PEP 8 es iniciar cada renglón con <code>#</code>. Por otro lado, si colocas un texto entre comillas triples (<code>"""..."""</code>) al principio de un archivo, Python lo almacena como <strong>cadena de documentación</strong> (<em>docstring</em>) en la variable especial <code>__doc__</code>. Esta diferencia es muy importante en proyectos reales: los comentarios con <code>#</code> están pensados para quien mantiene el archivo por dentro (decisiones técnicas, casos borde, advertencias), mientras que las cadenas de documentación describen qué hace un archivo o herramienta para quien solo quiere utilizarla sin leer toda su implementación.
       </p>
+      <p>
+        Otra buena práctica diaria consiste en usar comentarios breves para marcar encabezados de bloques lógicos cuando un script todavía no usa funciones (por ejemplo, <code># 1. Datos de entrada</code>, <code># 2. Cálculo de totales</code>, <code># 3. Salida formateada</code>). Esta organización visual facilita que cualquier lector ubique en segundos dónde ajustar un parámetro o buscar un fallo. Recuerda también mantener los comentarios en el mismo idioma que tu equipo y escribirlos con oraciones completas y claras: un buen comentario ahorra preguntas repetidas durante las revisiones de código y convierte cualquier archivo pequeño en una pieza fácil de mantener.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-5-b">¿Imprimirá algo una cadena entre comillas triples <code>"""..."""</code> por sí sola si no la pasamos a <code>print()</code>?</label>
+          <textarea id="pred-m1-5-b" class="predict-input" rows="2" placeholder="Anota si produce salida o no..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> no imprime nada por sí sola, pero a diferencia de un <code>#</code>, Python sí la guarda en memoria como <code>__doc__</code> del archivo.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="docstrings_help.py">
-        <textarea class="code-editor" spellcheck="false">"""Módulo de utilidades financieras básicas."""
+        <textarea class="code-editor" spellcheck="false">"""Calculadora rápida de pasajes diarios en Valparaíso."""
 
-def aplicar_iva(monto, tasa=0.19):
-    """Devuelve el monto final sumando el porcentaje de IVA indicado."""
-    # Usamos round a 2 decimales para evitar residuos de coma flotante
-    return round(monto * (1 + tasa), 2)
-
-print("Con IVA:", aplicar_iva(100))
-print("Docstring:", aplicar_iva.__doc__)
-help(aplicar_iva)</textarea>
+pasajes_dia = 2
+valor_pasaje = 650
+# Multiplica ida y vuelta para estimar el gasto diario
+gasto_diario = pasajes_dia * valor_pasaje
+print("Documentación:", __doc__)
+print(f"Gasto diario: \${gasto_diario}")</textarea>
       </div>
 
-      <p>
-        Ejecuta el bloque y mira la salida de <code>help(aplicar_iva)</code>: Python formatea automáticamente la firma de la función junto con su docstring. Así es como se genera la documentación oficial de miles de librerías en el ecosistema Python.
-      </p>
-      <p>
-        Fíjate en la diferencia de roles dentro de esa misma función: el docstring en la línea 4 describe el contrato público para quien vaya a <em>usar</em> <code>aplicar_iva()</code> (qué devuelve y qué parámetros acepta), mientras que el comentario <code>#</code> de la línea 5 está dirigido a quien vaya a <em>mantener</em> el código por dentro (por qué se aplicó <code>round()</code> en ese punto concreto). Combinar ambos niveles con equilibrio hace que cualquier proyecto escale sin volverse opaco.
-      </p>
-
-      <h2>5.4 Error deliberado: comentario sin <code>#</code></h2>
-      <p>
-        Si escribes una nota en español y olvidas poner <code>#</code> delante, Python intentará interpretarla como código válido y fallará con <code>SyntaxError</code>:
-      </p>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>olvido_almohadilla.py (Traceback real)</span><span>SyntaxError</span></div>
-        <pre><code>  File "olvido_almohadilla.py", line 1
-    Esta linea explica el calculo
-               ^^^^^^^
-SyntaxError: invalid syntax</code></pre>
-      </div>
-
-      <div class="callout">
-        <div class="callout-title">No uses cadenas multilínea <code>"""..."""</code> como comentarios sueltos</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: comentarios desactualizados que mienten</div>
         <p>
-          Aunque Python ignora una cadena suelta en medio de una función, eso crea un objeto literal innecesario. Reserva <code>"""..."""</code> únicamente para docstrings al inicio de módulos, clases y funciones, y usa <code>#</code> para comentar bloques de código.
+          Si el comentario dice <code># aplica 10% de descuento</code> pero alguien cambió el código a <code>0.20</code> sin actualizar el comentario, el lector quedará confundido. Un comentario que contradice al código es peor que no tener comentarios.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">El mejor comentario es el que no hace falta escribir</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: dejar código comentado "por si acaso"</div>
         <p>
-          Antes de añadir un comentario para aclarar una variable críptica como <code>d = 7  # días restantes</code>, renombra la variable a <code>dias_restantes = 7</code>. El código autoexplicativo nunca queda desactualizado.
+          Llenar un archivo con bloques viejos comentados hace difícil saber qué se ejecuta realmente. Cuando una prueba terminó, borra el código muerto (y en proyectos reales confía en Git para conservar el historial). Además, si cierras mal una cadena triple <code>"""</code>, obtendrás:
         </p>
+        <pre><code>SyntaxError: unterminated triple-quoted string literal</code></pre>
       </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-10"></div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) ¿Cuál de estos comentarios aporta verdadero valor al lector?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: repite literalmente lo que ya dice la sintaxis de Python.">
+            <input type="radio" name="q-m1-5-1" value="a" /> <code># asigna 500 a costo</code> encima de <code>costo = 500</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Explica el porqué de la regla de negocio que el código solo no revela.">
+            <input type="radio" name="q-m1-5-1" value="b" /> <code># Tarifa rebajada escolar vigente en horario punta</code> encima de <code>TARIFA = 250</code>.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: traducir print() al español en cada línea solo agrega ruido visual.">
+            <input type="radio" name="q-m1-5-1" value="c" /> <code># imprime el total</code> encima de <code>print(total)</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de M1-L4) En la línea <code>cuota = 12000 // 4  # sin decimales</code>, ¿qué tipo de dato queda guardado en <code>cuota</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! // realiza división entera (int) y el comentario se ignora.">
+            <input type="radio" name="q-m1-5-2" value="a" /> <code>int</code> (<code>3000</code>).
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: // devuelve int cuando ambos operandos son enteros; / es el que devuelve float.">
+            <input type="radio" name="q-m1-5-2" value="b" /> <code>float</code> (<code>3000.0</code>).
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el comentario no convierte la línea en texto.">
+            <input type="radio" name="q-m1-5-2" value="c" /> <code>str</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) ¿Qué imprime <code>print("Ticket #10") # imprimir ticket</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: el primer # está dentro de comillas, así que forma parte del texto.">
+            <input type="radio" name="q-m1-5-3" value="a" /> <code>Ticket </code> (se corta en el primer <code>#</code>).
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el segundo # está fuera de comillas y Python lo ignora.">
+            <input type="radio" name="q-m1-5-3" value="b" /> <code>Ticket #10 # imprimir ticket</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Solo se ignora lo que sigue al # fuera de comillas.">
+            <input type="radio" name="q-m1-5-3" value="c" /> <code>Ticket #10</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Practica la escritura de comentarios claros y significativos con estos dos ejercicios.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-5-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>El símbolo <code>#</code> inicia un comentario que Python ignora hasta el final de la línea.</li>
+          <li>Un <code>#</code> dentro de comillas es un carácter normal de texto, no un comentario.</li>
+          <li>Comenta siempre el <em>porqué</em> (reglas de negocio, decisiones) y no repitas el <em>qué</em> obvio.</li>
+          <li>Comentar una línea temporalmente ayuda a aislar fallos durante la depuración.</li>
+          <li>Las cadenas triples (<code>"""..."""</code>) al inicio de un archivo sirven como documentación (<code>__doc__</code>).</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-6">Lección 6: El Zen de Python</a> cerrarás el Módulo 1 con los principios de claridad y simplicidad que guían a toda la comunidad Python.
+        </p>
+      </section>
     `
   },
   {
     id: "m1-leccion-6",
     title: "Lección 6. El Zen de Python",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 6 — El Zen de Python</h1>
-      <p>
-        Dos programas pueden producir exactamente la misma salida en pantalla y, sin embargo, uno ser un placer de leer y mantener mientras el otro es una pesadilla frágil llena de trampas. ¿Qué criterio usan los programadores experimentados de Python cuando existen varias formas de resolver un mismo problema?
-        Tim Peters condensó la filosofía de diseño del lenguaje en <strong>19 aforismos</strong> conocidos como <em>El Zen de Python</em>. Lejos de ser un poema decorativo, cada principio es una guía práctica diaria incluida dentro del propio intérprete.
+      <h1>Módulo 1 · Lección 6: El Zen de Python</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-5">M1-L5: Comentarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar los principios centrales del Zen de Python (PEP 20): legibilidad, explicitud y simplicidad.</li>
+            <li>Refactorizar variables crípticas y expresiones comprimidas hacia código claro y autodocumentado.</li>
+            <li>Aplicar el criterio de "simple es mejor que complejo" al dividir cálculos en pasos legibles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Dos programas pueden producir exactamente la misma salida en pantalla y, sin embargo, uno se entiende en cinco segundos mientras el otro parece un acertijo escrito en clave. Como el código se lee muchas más veces de las que se escribe, la comunidad de Python resumió su filosofía de diseño en 19 aforismos conocidos como el <strong>Zen de Python</strong> (documento oficial <strong>PEP 20</strong>, redactado por Tim Peters). Esta lección te enseña a aplicar sus principios clave desde tu primer módulo.
       </p>
 
-      <h2>6.1 Descubrir el módulo oculto <code>this</code></h2>
+      <h2>1. "La legibilidad cuenta" y "explícito es mejor que implícito"</h2>
       <p>
-        Puedes leer el texto original en inglés en cualquier instalación de Python ejecutando <code>import this</code>. Pruébalo aquí mismo:
+        Escribir nombres de una sola letra como <code>a</code>, <code>b</code> o <code>x</code> ahorra tres segundos al teclear, pero cuesta minutos cada vez que alguien (incluido tú mañana) intenta descifrar qué significan. En cambio, un código <strong>explícito</strong> expresa su intención con nombres claros en <code>snake_case</code> y unidades visibles. Cuando trabajas en equipo o retomas un proyecto universitario semanas antes de la entrega final, el verdadero costo del software no está en escribir la primera versión sino en leerla, entenderla y adaptarla sin introducir errores nuevos. Por eso el Zen de Python coloca la legibilidad por encima de los trucos ingeniosos.
+      </p>
+      <p>
+        Compara ambas versiones de un cálculo de boleta en el siguiente playground:
       </p>
 
-      <div class="code-playground" data-filename="zen.py">
-        <textarea class="code-editor" spellcheck="false">import this</textarea>
-      </div>
-
-      <p>
-        Al importar <code>this</code>, el módulo imprime los 19 aforismos completos en la salida estándar. A continuación agrupamos todos ellos en <strong>cuatro categorías prácticas</strong> para que entiendas cómo aplicarlos en código real desde el primer día.
-      </p>
-
-      <h2>6.2 Legibilidad y claridad (Aforismos 1, 2, 6, 7 y 13)</h2>
-      <p>
-        Estos cinco principios recuerdan que <strong>el código se lee muchas más veces de las que se escribe</strong>:
-      </p>
-      <ul>
-        <li><strong>1. Bello es mejor que feo:</strong> cuida el formato y los espacios en blanco alrededor de operadores.</li>
-        <li><strong>2. Explícito es mejor que implícito:</strong> deja claro qué entra y qué sale sin magia oculta.</li>
-        <li><strong>6. Espaciado es mejor que denso:</strong> separa bloques lógicos con líneas en blanco.</li>
-        <li><strong>7. La legibilidad cuenta:</strong> elige nombres descriptivos (<code>dias_entrega</code> en vez de <code>d</code>).</li>
-        <li><strong>13. Debería haber una —y preferiblemente solo una— manera obvia de hacerlo:</strong> usa modismos estándar como f-strings.</li>
-      </ul>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-6-a">En <code>zen_legibilidad.py</code> hay una versión críptica y una versión explícita del mismo cálculo. ¿Cambiará el resultado numérico o solo la claridad para el lector humano?</label>
+          <textarea id="pred-m1-6-a" class="predict-input" rows="2" placeholder="Anota qué esperas ver al ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> ambas imprimen exactamente el mismo resultado (<code>14280.0</code>), pero la segunda se entiende sin comentarios adicionales.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="zen_legibilidad.py">
-        <textarea class="code-editor" spellcheck="false"># ❌ Código denso y críptico
-p=100;t=0.19;print("T:"+str(p+p*t))
+        <textarea class="code-editor" spellcheck="false"># Versión críptica (difícil de mantener)
+a, b, c = 4000, 3, 1.19
+print(a * b * c)
 
-# ✅ Pythónico: bello, espaciado y explícito
-precio = 100
-tasa_iva = 0.19
-total = precio * (1 + tasa_iva)
-print(f"Total: {total:.2f}")</textarea>
+# Versión pythónica (explícita y legible)
+precio_unitario = 4000
+cantidad = 3
+factor_iva = 1.19
+total_boleta = precio_unitario * cantidad * factor_iva
+print(f"Total boleta: \${total_boleta:.1f}")</textarea>
       </div>
 
+      <h2>2. "Simple es mejor que complejo"</h2>
       <p>
-        Fíjate en cómo la segunda versión separa cada idea, usa nombres con significado real y aprovecha una f-string para formatear la salida con dos decimales sin concatenaciones forzadas. Cuando otro desarrollador —o tú mismo dentro de tres meses— abra ese archivo, entenderá en medio segundo qué representa cada número sin tener que descifrar abreviaturas crípticas como <code>p</code> o <code>t</code>.
+        Un error habitual al ganar confianza es intentar meter cinco operaciones anidadas en una sola línea para parecer "avanzado". El Zen de Python propone lo contrario: <strong>divide una expresión larga en pasos intermedios con nombres claros</strong>. Así cada paso es fácil de revisar, probar y corregir si algo sale mal.
       </p>
-
-      <h2>6.3 Simplicidad y estructura plana (Aforismos 3, 4, 5, 17 y 18)</h2>
-      <p>
-        Cuando un problema crece, estos aforismos te ayudan a mantener el control sin sobreingeniería:
-      </p>
-      <ul>
-        <li><strong>3. Simple es mejor que complejo:</strong> no inventes tres capas si una función directa resuelve el problema.</li>
-        <li><strong>4. Complejo es mejor que complicado:</strong> si el dominio es complejo, divídelo en piezas limpias en lugar de un enredo.</li>
-        <li><strong>5. Plano es mejor que anidado:</strong> evita cuatro niveles de sangría uno dentro de otro.</li>
-        <li><strong>17 y 18. Si la implementación es difícil de explicar, es mala idea; si es fácil de explicar, puede que sea buena idea.</strong></li>
-      </ul>
 
       <div class="code-playground" data-filename="zen_simplicidad.py">
-        <textarea class="code-editor" spellcheck="false"># ❌ Anidado innecesario
-def puede_entrar_anidado(edad, entrada):
-    if edad >= 18:
-        if entrada:
-            return True
-    return False
+        <textarea class="code-editor" spellcheck="false"># Demasiado comprimido en una sola expresión
+print("  https://tienda.cl/ofertas  ".strip().removeprefix("https://").removesuffix("/ofertas").upper())
 
-# ✅ Plano, simple y fácil de explicar
-def puede_entrar(edad, entrada):
-    return edad >= 18 and entrada
-
-print(puede_entrar(20, True), puede_entrar(16, True))</textarea>
+# Simple y paso a paso
+url_cruda = "  https://tienda.cl/ofertas  "
+url_limpia = url_cruda.strip()
+dominio = url_limpia.removeprefix("https://").removesuffix("/ofertas")
+print("Dominio destacado:", dominio.upper())</textarea>
       </div>
 
-      <p>
-        Reducir el anidamiento hace que puedas entender la condición de un solo vistazo y reduce la probabilidad de olvidar un caso en alguna rama intermedia.
-      </p>
-
-      <h2>6.4 Manejo de errores y ambigüedad (Aforismos 10, 11 y 12)</h2>
-      <p>
-        Python prefiere fallar ruidosamente antes que propagar datos corruptos en silencio:
-      </p>
-      <ul>
-        <li><strong>10. Los errores nunca deberían pasar silenciosamente:</strong> deja que las excepciones avisen cuando algo falla.</li>
-        <li><strong>11. A menos que se silencien explícitamente:</strong> solo ignora un error si lo capturas de forma consciente.</li>
-        <li><strong>12. Ante la ambigüedad, rechaza la tentación de adivinar:</strong> por eso <code>"5" + 3</code> lanza <code>TypeError</code> en lugar de adivinar si querías <code>8</code> o <code>"53"</code>.</li>
-      </ul>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>ambiguedad.py (Traceback real)</span><span>TypeError</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "ambiguedad.py", line 1, in &lt;module&gt;
-    print("5" + 3)
-          ~~~~^~~
-TypeError: can only concatenate str (not "int") to str</code></pre>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia <code>url_cruda</code> por otro enlace (por ejemplo <code>"  https://usm.cl/ofertas  "</code>) en <code>zen_simplicidad.py</code> y nota lo rápido que es leer el segundo bloque frente al primero.
+        </p>
       </div>
 
-      <h2>6.5 Diseño práctico y espacios de nombres (Aforismos 8, 9, 14, 15, 16 y 19)</h2>
+      <h2>3. "Los espacios de nombres son una gran idea" y los 19 aforismos</h2>
       <p>
-        El último grupo equilibra pragmatismo y arquitectura:
+        Organizar datos con nombres bien separados evita colisiones: en lugar de reutilizar una misma variable genérica <code>total</code> para tres conceptos distintos en el mismo archivo, dale a cada uno su propio nombre preciso (<code>total_pasajes</code>, <code>total_almuerzos</code>, <code>total_semanal</code>). En los módulos siguientes verás cómo las funciones, las clases y los módulos llevan esta misma idea de espacios de nombres mucho más lejos, aislando cada parte de un programa para que pueda crecer sin enredarse. Aplicar estos hábitos desde hoy hará que tu transición hacia estructuras de datos y proyectos grandes sea mucho más natural y ordenada.
       </p>
-      <ul>
-        <li><strong>8 y 9. Los casos especiales no rompen las reglas, aunque lo práctico le gana a lo puro:</strong> sigue las convenciones sin volverte dogmático.</li>
-        <li><strong>14, 15 y 16. Aunque esa manera obvia cueste al principio (guiño a Guido van Rossum), ahora es mejor que nunca — aunque nunca es mejor que *ahora mismo*:</strong> empieza a construir hoy, pero piensa un minuto antes de teclear sin rumbo.</li>
-        <li><strong>19. Los espacios de nombres son una gran idea — ¡hagamos más de eso!:</strong> organiza funciones en módulos (como <code>math.pi</code>) para evitar colisiones de nombres.</li>
-      </ul>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-6-b">En <code>zen_namespaces.py</code> separamos los totales por categoría antes de sumarlos. ¿Por qué facilita esto detectar un error si el total semanal no cuadra?</label>
+          <textarea id="pred-m1-6-b" class="predict-input" rows="2" placeholder="Anota tu razonamiento..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> puedes imprimir y verificar cada subtotal por separado sin que una reasignación pise un valor anterior.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="zen_namespaces.py">
-        <textarea class="code-editor" spellcheck="false">import math
-
-pi = "texto local"
-print("Mi variable:", pi)
-print("Constante en espacio de nombres math:", math.pi)</textarea>
+        <textarea class="code-editor" spellcheck="false">total_pasajes = 6_500
+total_almuerzos = 15_000
+total_materiales = 4_200
+total_semanal = total_pasajes + total_almuerzos + total_materiales
+print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semanal:,}")</textarea>
       </div>
 
-      <p>
-        Gracias a los espacios de nombres, nuestra variable local <code>pi</code> convive sin conflicto alguno con <code>math.pi</code>. Cada módulo actúa como una habitación separada donde sus nombres no chocan con los de tu archivo principal, permitiéndote combinar decenas de librerías externas en un mismo proyecto con total seguridad.
-      </p>
-      <p>
-        Si miras hacia atrás, los 19 aforismos del Zen forman una brújula coherente: escribe código claro antes que ingenioso, haz explícitas las conversiones y los errores, mantén las estructuras planas y organiza tus herramientas en espacios de nombres limpios. Aplicar estas ideas desde tus primeros scripts te ahorrará horas de depuración en los módulos siguientes.
-      </p>
-
-      <div class="callout">
-        <div class="callout-title">Aplica el Zen con criterio, no como dogma</div>
+      <details class="under-the-hood">
+        <summary>🔧 Mira bajo el capó (opcional): el huevo de Pascua <code>import this</code></summary>
         <p>
-          Si una regla teórica vuelve tu código más difícil de leer que la alternativa directa, recuerda el aforismo 9: <em>lo práctico le gana a lo puro</em>.
+          Python incluye los 19 aforismos completos del Zen como un "huevo de Pascua" integrado en la biblioteca estándar. Cuando aprendas a usar <code>import</code> más adelante, podrás ejecutar <code>import this</code> en cualquier consola de Python para leer el poema completo de Tim Peters (y verás además que está codificado en ROT13 dentro del propio módulo).
+        </p>
+      </details>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: confundir "código corto" con "código bueno"</div>
+        <p>
+          Comprimir un cálculo en una línea críptica llena de paréntesis no lo hace más rápido ni más profesional; solo lo vuelve más propenso a errores de sintaxis y más difícil de depurar. Prefiere siempre claridad en dos o tres líneas.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Usa los espacios de nombres a tu favor</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: reutilizar una variable genérica para significados distintos</div>
         <p>
-          Prefiere <code>import math</code> y luego <code>math.sqrt(16)</code> antes que volcar todo con <code>from math import *</code>. Así siempre sabes de dónde viene cada función.
+          Usar <code>x</code> primero para el precio del pan, luego para la cantidad de personas y luego para el texto del saludo rompe la legibilidad y provoca errores silenciosos de lógica o <code>TypeError</code> al mezclar tipos sin darte cuenta.
         </p>
       </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-11"></div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. (Esta lección) Según el Zen de Python (PEP 20), ¿qué cualidad tiene prioridad cuando dos soluciones funcionan igual?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! La legibilidad y simplicidad siempre vencen al código críptico.">
+            <input type="radio" name="q-m1-6-1" value="a" /> La que sea más legible, explícita y simple de mantener.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: menos caracteres no implica mejor diseño si nadie entiende el código.">
+            <input type="radio" name="q-m1-6-1" value="b" /> La que quepa en una sola línea con nombres de una letra.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los comentarios no reemplazan nombres claros de variables.">
+            <input type="radio" name="q-m1-6-1" value="c" /> La que tenga más líneas de comentarios aunque sus variables se llamen <code>a</code> y <code>b</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso de M1-L5) Si renombras <code>a = 4500</code> a <code>precio_entrada = 4500</code>, ¿sigues necesitando un comentario que diga <code># precio de la entrada</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: repetir lo mismo que ya dice el nombre de la variable es redundante.">
+            <input type="radio" name="q-m1-6-2" value="a" /> Sí, siempre hay que comentar cada asignación.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no exige comentarios en variables.">
+            <input type="radio" name="q-m1-6-2" value="b" /> Sí, de lo contrario Python lanza <code>SyntaxError</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Un buen nombre explícito reemplaza comentarios redundantes.">
+            <input type="radio" name="q-m1-6-2" value="c" /> No: el nombre explícito ya se explica por sí mismo.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estas refactorizaciones aplica mejor "explícito es mejor que implícito"?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: p y k no indican qué representa cada número ni su unidad.">
+            <input type="radio" name="q-m1-6-3" value="a" /> <code>t = 800 + 5 * 250</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Cada componente del costo tiene un nombre claro y verificable.">
+            <input type="radio" name="q-m1-6-3" value="b" /> <code>tarifa_base = 800</code>, <code>km_recorridos = 5</code>, <code>costo_km = 250</code>, <code>total_viaje = tarifa_base + km_recorridos * costo_km</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: imprimir el número fijo 2050 oculta por completo cómo se calculó.">
+            <input type="radio" name="q-m1-6-3" value="c" /> <code>print(2050)</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Aplica el Zen de Python refactorizando nombres y cálculos en estos dos ejercicios.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-11"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-6-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>El Zen de Python (PEP 20) resume la filosofía de diseño del lenguaje en 19 aforismos.</li>
+          <li>La legibilidad cuenta: el código se lee muchas más veces de las que se escribe.</li>
+          <li>Explícito es mejor que implícito: elige nombres descriptivos en <code>snake_case</code>.</li>
+          <li>Simple es mejor que complejo: divide cálculos largos en pasos claros y verificables.</li>
+          <li>Separa cada concepto en su propia variable para evitar colisiones y facilitar la depuración.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> repasa todo el módulo en el <a href="#m1-resumen">Resumen del Módulo 1</a> y pon a prueba lo aprendido antes de avanzar a Listas (Módulo 2).
+        </p>
+      </section>
     `
   },
   {
@@ -380,22 +612,59 @@ print("Constante en espacio de nombres math:", math.pi)</textarea>
     title: "Resumen del Módulo 1",
     isSub: false,
     html: `
-      <h1>Resumen del Módulo 1</h1>
+      <h1>Resumen del Módulo 1: Fundamentos de Python</h1>
       <p>
-        En este primer módulo sentaste las bases para escribir y entender programas sólidos en Python:
+        Completaste el primer módulo técnico del libro. Ahora comprendes cómo el intérprete de Python lee y ejecuta un archivo <code>.py</code> de arriba hacia abajo, por qué las variables funcionan como etiquetas adhesivas sobre objetos en memoria y cómo trabajar con los tipos escalares esenciales (<code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code> y <code>None</code>) escribiendo código claro y mantenible bajo PEP 8 y el Zen de Python.
       </p>
+
+      <h2>Mapa de conceptos clave</h2>
       <ul>
-        <li><strong>Ejecución:</strong> cómo CPython compila un archivo <code>.py</code> a bytecode (<code>.pyc</code> / <code>__pycache__</code>) y lo ejecuta en la PVM, más modo script vs. REPL.</li>
-        <li><strong>Variables:</strong> modelo de objetos (<code>id()</code>, <code>type()</code>, valor), referencias compartidas, palabras reservadas (<code>keyword.kwlist</code>), <code>snake_case</code> y lectura de <code>NameError</code>.</li>
-        <li><strong>Strings:</strong> inmutabilidad, slicing con paso (<code>[::-1]</code>), <code>split()</code>/<code>join()</code>, formato numérico en f-strings, escapes y raw strings <code>r"..."</code>.</li>
-        <li><strong>Números y lógica básica:</strong> enteros de precisión arbitraria, <code>/</code>, <code>//</code>, <code>%</code>, IEEE 754 (<code>math.isclose</code> y <code>Decimal</code>), precedencia, <code>ZeroDivisionError</code>, <code>bool</code> y <code>None</code>.</li>
-        <li><strong>Comentarios y docstrings:</strong> comentarios de intención ("por qué"), <code>TODO</code>/<code>FIXME</code>, docstrings e inspección con <code>help()</code>.</li>
-        <li><strong>Zen de Python:</strong> los 19 aforismos organizados en legibilidad, simplicidad, errores y diseño.</li>
+        <li><strong>Intérprete y ejecución secuencial (L1):</strong> Python revisa primero la sintaxis completa del archivo antes de ejecutar la primera línea. <code>print()</code> envía salidas a pantalla, admite múltiples argumentos separados por coma, soporta <code>sep</code> y <code>end</code>, y evalúa operaciones numéricas como <code>+</code> antes de imprimir.</li>
+        <li><strong>Variables como etiquetas (L2):</strong> todo dato es un objeto con identidad (<code>id()</code>), tipo (<code>type()</code>) y valor. Reasignar una etiqueta no altera otras variables que apuntaban al objeto original. Por convención PEP 8 usamos <code>snake_case</code> para variables y <code>MAYÚSCULAS</code> para constantes.</li>
+        <li><strong>Cadenas inmutables y <em>f-strings</em> (L3):</strong> los métodos de texto (<code>.strip()</code>, <code>.lower()</code>, <code>.upper()</code>, <code>.title()</code>, <code>.removeprefix()</code>, <code>.split()</code>, <code>.join()</code>) siempre devuelven una cadena nueva. El rebanado <code>[inicio:fin:paso]</code> extrae tramos con <code>fin</code> exclusivo, y las <em>f-strings</em> (<code>f"...{valor:.2f}..."</code>) permiten insertar y dar formato a variables con claridad.</li>
+        <li><strong>Números y conversiones explícitas (L4):</strong> distingue división decimal (<code>/</code>), división entera (<code>//</code>), módulo (<code>%</code>) y potencia (<code>**</code>). Recuerda la precisión binaria de los <code>float</code> (<code>0.1 + 0.2</code>) y convierte siempre texto numérico con <code>int()</code> o <code>float()</code> antes de sumar.</li>
+        <li><strong>Comentarios y Zen de Python (L5–L6):</strong> usa <code>#</code> para explicar el <em>porqué</em> (reglas de negocio o decisiones), nunca para repetir el <em>qué</em> obvio. Prefiere código explícito, simple y dividido en pasos legibles frente a expresiones comprimidas difíciles de depurar.</li>
       </ul>
 
-      <h2>Mini quiz final (10 preguntas)</h2>
-      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final.</p>
+      <h2>Chuleta rápida de errores comunes del Módulo 1</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Error real de Python</th>
+            <th>Causa habitual</th>
+            <th>Cómo corregirlo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SyntaxError</code></td>
+            <td>Comilla o paréntesis sin cerrar, o nombre de variable inválido (<code>1_var</code>).</td>
+            <td>Revisa la línea marcada y la anterior; cierra pares de comillas/paréntesis.</td>
+          </tr>
+          <tr>
+            <td><code>NameError</code></td>
+            <td>Variable o función mal escrita (<code>Print</code>, <code>mesage</code>) o usada antes de definirla.</td>
+            <td>Compara el nombre letra por letra y respeta mayúsculas/minúsculas.</td>
+          </tr>
+          <tr>
+            <td><code>TypeError</code></td>
+            <td>Mezclar <code>str</code> e <code>int</code> con <code>+</code> o sobrescribir <code>print</code> con un valor.</td>
+            <td>Usa <em>f-strings</em>, comas en <code>print()</code> o convierte con <code>int()</code>/<code>str()</code>.</td>
+          </tr>
+          <tr>
+            <td><code>ValueError</code></td>
+            <td>Llamar <code>int("3.14")</code> o <code>int("hola")</code> sobre texto no entero.</td>
+            <td>Usa <code>float()</code> para decimales o valida el texto antes de convertir.</td>
+          </tr>
+          <tr>
+            <td><code>ZeroDivisionError</code></td>
+            <td>Dividir por cero con <code>/</code>, <code>//</code> o <code>%</code>.</td>
+            <td>Asegúrate de que el divisor sea distinto de cero.</td>
+          </tr>
+        </tbody>
+      </table>
 
+      <h2>Autoevaluación del Módulo 1</h2>
       <div class="quiz-container" id="mod1-quiz">
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué hace el intérprete al ejecutar <code>hello_world.py</code>?</div>
@@ -492,6 +761,10 @@ print("Constante en espacio de nombres math:", math.pi)</textarea>
           <span class="quiz-result"></span>
         </div>
       </div>
+
+      <p class="lesson-next">
+        <strong>Siguiente módulo:</strong> avanza al <a href="#m2-leccion-1">Módulo 2 · Lección 1: ¿Qué es una lista?</a> para almacenar y manipular colecciones completas de datos.
+      </p>
     `
   }
 ];

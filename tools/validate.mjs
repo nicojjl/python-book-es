@@ -888,10 +888,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
 }
 
 // Run playgrounds
-const INTENTIONAL_ERROR_PLAYGROUNDS = new Map([
-  ["m1-leccion-2::error_nombre.py", "Demostración pedagógica intencional de NameError."],
-  ["m2-leccion-4::provocar_index_error.py", "Demostración pedagógica intencional de IndexError."]
-]);
+const INTENTIONAL_ERROR_PLAYGROUNDS = new Map();
 
 const pgResults = runPythonBatch(pgTasks, vfsFiles, astAnalyzerPy);
 let pgPass = 0;
