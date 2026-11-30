@@ -10133,216 +10133,1109 @@ class MiniBanco:
     ]
   },
 
+  "ej-m14-1-1": {
+    id: "ej-m14-1-1",
+    level: 1,
+    title: "Ejercicio 14-1: Cuota segura con try / except / else / finally",
+    description:
+      "Define <code>convertir_cuota(total_txt, cuotas_txt, traza)</code> que calcule <code>round(int(total_txt) / int(cuotas_txt), 2)</code> usando <code>try / except / else / finally</code>. Captura <code>ValueError</code> devolviendo <code>'VALOR'</code> y <code>ZeroDivisionError</code> devolviendo <code>'CERO'</code>; en <code>else:</code> devuelve la cuota; y en <code>finally:</code> añade <code>'FIN'</code> a la lista <code>traza</code> sin poner <code>return</code> en <code>finally</code>.",
+    filename: "ejercicio_m14_1_1.py",
+    starterCode: `def convertir_cuota(total_txt, cuotas_txt, traza):
+    # Usa try / except ValueError / except ZeroDivisionError / else / finally
+    pass
+`,
+    solution: `def convertir_cuota(total_txt, cuotas_txt, traza):
+    try:
+        res = int(total_txt) / int(cuotas_txt)
+    except ValueError:
+        return "VALOR"
+    except ZeroDivisionError:
+        return "CERO"
+    else:
+        return round(res, 2)
+    finally:
+        traza.append("FIN")`,
+    hints: [
+      { level: 1, text: "Calcula int(total_txt) / int(cuotas_txt) dentro de try y maneja ValueError y ZeroDivisionError en dos except separados." },
+      { level: 2, text: "Devuelve round(res, 2) dentro de else: y añade 'FIN' a traza dentro de finally:." },
+      { level: 3, text: "Nunca pongas return dentro de finally o sobrescribirás el resultado." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: división válida registra FIN en traza",
+        inputs: [],
+        appendCode: `t = []\nprint(convertir_cuota("10000", "4", t), t)`,
+        expectedOutput: "2500.0 ['FIN']"
+      },
+      {
+        label: "Caso borde: división por cero y texto inválido ejecutan finally",
+        inputs: [],
+        appendCode: `t = []\nprint(convertir_cuota("1000", "0", t), convertir_cuota("mil", "2", t), t)`,
+        expectedOutput: "CERO VALOR ['FIN', 'FIN']"
+      },
+      {
+        label: "Caso oculto: redondeo a 2 decimales",
+        inputs: [],
+        hidden: true,
+        appendCode: `t = []\nprint(convertir_cuota("100", "3", t), len(t))`,
+        expectedOutput: "33.33 1"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["convertir_cuota"], message: "Define `convertir_cuota`." },
+      { requireDefParams: { convertir_cuota: 3 }, message: "Debe recibir 3 parámetros." },
+      { requireParamsUsed: true, message: "Usa los 3 parámetros." },
+      { forbidConstReturn: true, message: "Devuelve el resultado dinámico." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireTryElse: true, message: "Incluye `else:`." },
+      { requireFinally: true, message: "Incluye `finally:` para registrar `'FIN'`." },
+      { requireExceptTypes: ["ValueError", "ZeroDivisionError"], message: "Captura específicamente `ValueError` y `ZeroDivisionError`." }
+    ]
+  },
+
+  "ej-m14-1-2": {
+    id: "ej-m14-1-2",
+    level: 2,
+    title: "Ejercicio 14-2: Procesar lote de pagos sin abortar",
+    description:
+      "Define <code>procesar_lote_pagos(entradas)</code> que recorra una lista de cadenas, convierta cada una a <code>int</code> dentro de <code>try / except ValueError</code> y devuelva la tupla <code>(validos, errores)</code> donde <code>validos</code> es la lista de enteros mayores a <code>0</code> y <code>errores</code> la cantidad de elementos no numéricos o <code>&lt;= 0</code>.",
+    filename: "ejercicio_m14_1_2.py",
+    starterCode: `def procesar_lote_pagos(entradas):
+    # Recorre entradas capturando ValueError por elemento y cuenta inválidos
+    pass
+`,
+    solution: `def procesar_lote_pagos(entradas):
+    validos = []
+    errores = 0
+    for item in entradas:
+        try:
+            monto = int(item)
+        except ValueError:
+            errores += 1
+        else:
+            if monto > 0:
+                validos.append(monto)
+            else:
+                errores += 1
+    return validos, errores`,
+    hints: [
+      { level: 1, text: "Coloca try / except ValueError dentro del bucle for item in entradas:." },
+      { level: 2, text: "En else: comprueba if monto > 0 para agregar a validos o incrementar errores." },
+      { level: 3, text: "Devuelve validos, errores al finalizar el recorrido." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: mezcla montos válidos, texto y negativos",
+        inputs: [],
+        appendCode: `print(procesar_lote_pagos(["1500", "abc", "-200", "3000", "0"]))`,
+        expectedOutput: "([1500, 3000], 3)"
+      },
+      {
+        label: "Caso borde: lista vacía",
+        inputs: [],
+        appendCode: `print(procesar_lote_pagos([]))`,
+        expectedOutput: "([], 0)"
+      },
+      {
+        label: "Caso oculto: todos los valores son inválidos",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(procesar_lote_pagos(["x", "y", "-5"]))`,
+        expectedOutput: "([], 3)"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["procesar_lote_pagos"], message: "Define `procesar_lote_pagos`." },
+      { requireDefParams: { procesar_lote_pagos: 1 }, message: "Debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa `entradas`." },
+      { forbidConstReturn: true, message: "Devuelve resultados reales." },
+      { requireLoops: ["for"], message: "Recorre `entradas` con `for`." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireExceptTypes: ["ValueError"], message: "Captura específicamente `ValueError` (no `except:` desnudo)." }
+    ]
+  },
+
   "ej-e14-1": {
     id: "ej-e14-1",
-    title: "Ejercicio E14.1: Retiro seguro con SaldoInsuficiente",
-    description: "Crea la excepción personalizada <code>SaldoInsuficiente(Exception)</code> y úsala con <code>raise</code> en <code>CuentaBancaria.retirar(monto)</code>.",
+    level: 2,
+    title: "Ejercicio 14-3: Retiro seguro con jerarquía ErrorBanco / SaldoInsuficiente",
+    description:
+      "Crea la jerarquía <code>ErrorBanco(Exception)</code> y <code>SaldoInsuficiente(ErrorBanco, ValueError)</code> guardando <code>self.saldo</code>, <code>self.monto</code> y <code>self.faltante = monto - saldo</code>. Define <code>retirar_fondos(saldo, monto)</code> que lance <code>ValueError</code> si <code>monto &lt;= 0</code>, <code>SaldoInsuficiente(saldo, monto)</code> si <code>monto &gt; saldo</code>, o devuelva <code>saldo - monto</code>.",
     filename: "ejercicio_e14_1.py",
-    starterCode: `class SaldoInsuficiente(Exception):
+    starterCode: `class ErrorBanco(Exception):
     pass
 
-class CuentaBancaria:
-    def __init__(self, saldo):
-        self.saldo = saldo
+class SaldoInsuficiente(ErrorBanco, ValueError):
+    pass
 
-    def retirar(self, monto):
-        pass
-
-c = CuentaBancaria(100)
-try:
-    c.retirar(250)
-except SaldoInsuficiente as e:
-    print("Error:", e)
+def retirar_fondos(saldo, monto):
+    pass
 `,
-    solution: `class SaldoInsuficiente(Exception):
+    solution: `class ErrorBanco(Exception):
     pass
 
-class CuentaBancaria:
-    def __init__(self, saldo):
+class SaldoInsuficiente(ErrorBanco, ValueError):
+    def __init__(self, saldo, monto):
         self.saldo = saldo
+        self.monto = monto
+        self.faltante = monto - saldo
+        super().__init__(f"Saldo {saldo} insuficiente para retirar {monto}")
 
-    def retirar(self, monto):
-        if monto > self.saldo:
-            raise SaldoInsuficiente("Fondos insuficientes")
-        self.saldo -= monto
-
-c = CuentaBancaria(100)
-try:
-    c.retirar(250)
-except SaldoInsuficiente as e:
-    print("Error:", e)`,
-    tests: [{ label: "Lanza y captura SaldoInsuficiente", inputs: [], regex: "Error:" }],
-    astChecks: [{ requireSubclass: true, message: "`SaldoInsuficiente` debe heredar de `Exception`." }, { requireRaise: true, message: "Usa `raise`." }]
+def retirar_fondos(saldo, monto):
+    if monto <= 0:
+        raise ValueError("El monto debe ser positivo")
+    if monto > saldo:
+        raise SaldoInsuficiente(saldo, monto)
+    return saldo - monto`,
+    hints: [
+      { level: 1, text: "En SaldoInsuficiente.__init__ guarda saldo, monto, faltante = monto - saldo y llama a super().__init__(...)." },
+      { level: 2, text: "En retirar_fondos valida primero monto <= 0 (ValueError) y luego monto > saldo (SaldoInsuficiente)." },
+      { level: 3, text: "Si el retiro es válido devuelve saldo - monto." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: retiro válido y captura de SaldoInsuficiente con atributos",
+        inputs: [],
+        appendCode: `print(retirar_fondos(10000, 3500))\ntry:\n    retirar_fondos(4000, 6500)\nexcept SaldoInsuficiente as err:\n    print(type(err).__name__, err.faltante, isinstance(err, ErrorBanco), isinstance(err, ValueError))`,
+        expectedOutput: "6500\nSaldoInsuficiente 2500 True True"
+      },
+      {
+        label: "Caso borde: retiro exacto del saldo completo",
+        inputs: [],
+        appendCode: `print(retirar_fondos(5000, 5000))`,
+        expectedOutput: "0"
+      },
+      {
+        label: "Caso oculto: monto negativo lanza ValueError (no SaldoInsuficiente)",
+        inputs: [],
+        hidden: true,
+        appendCode: `try:\n    retirar_fondos(5000, -100)\nexcept ValueError as err:\n    print(type(err).__name__)`,
+        expectedOutput: "ValueError"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["ErrorBanco", "SaldoInsuficiente"], message: "Define `ErrorBanco` y `SaldoInsuficiente`." },
+      { requireSubclass: true, message: "`SaldoInsuficiente` debe heredar de `ErrorBanco` y `ValueError`." },
+      { requireDefs: ["retirar_fondos"], message: "Define `retirar_fondos`." },
+      { requireRaise: true, message: "Usa `raise` para lanzar las excepciones." },
+      { forbidConstReturn: true, message: "Devuelve el nuevo saldo calculado." }
+    ]
   },
 
   "ej-e14-2": {
     id: "ej-e14-2",
-    title: "Ejercicio E14.2: Validador de edad con excepción propia",
-    description: "Crea <code>EdadInvalidaError(Exception)</code> y lánzala en <code>validar_edad(edad)</code> si <code>edad &lt; 0</code>.",
+    level: 2,
+    title: "Ejercicio 14-4: Validador de edad con raise ... from",
+    description:
+      "Crea <code>EdadInvalidaError(ValueError)</code> y la función <code>parsear_edad(texto)</code> que convierta <code>texto</code> con <code>int()</code> dentro de <code>try</code>: si falla con <code>ValueError as err</code>, encadena con <code>raise EdadInvalidaError(...) from err</code>. Si el entero es <code>&lt; 0</code> o <code>&gt; 120</code> lanza <code>EdadInvalidaError</code>; de lo contrario devuelve la edad.",
     filename: "ejercicio_e14_2.py",
-    starterCode: `class EdadInvalidaError(Exception):
+    starterCode: `class EdadInvalidaError(ValueError):
     pass
 
-def validar_edad(edad):
+def parsear_edad(texto):
+    # Convierte con int(), encadena con raise EdadInvalidaError(...) from err y valida 0..120
     pass
-
-try:
-    validar_edad(-5)
-except EdadInvalidaError as e:
-    print("Capturada:", e)
 `,
-    solution: `class EdadInvalidaError(Exception):
+    solution: `class EdadInvalidaError(ValueError):
     pass
 
-def validar_edad(edad):
-    if edad < 0:
-        raise EdadInvalidaError("La edad no puede ser negativa")
-    return edad
-
-try:
-    validar_edad(-5)
-except EdadInvalidaError as e:
-    print("Capturada:", e)`,
-    tests: [{ label: "Captura EdadInvalidaError", inputs: [], regex: "Capturada:" }],
-    astChecks: [{ requireRaise: true, message: "Usa `raise`." }, { requireExceptTypes: ["EdadInvalidaError"], message: "Captura `EdadInvalidaError`." }]
+def parsear_edad(texto):
+    try:
+        edad = int(texto)
+    except ValueError as err:
+        raise EdadInvalidaError(f"Edad no numérica: {texto!r}") from err
+    if edad < 0 or edad > 120:
+        raise EdadInvalidaError(f"Edad fuera de rango: {edad}")
+    return edad`,
+    hints: [
+      { level: 1, text: "Envuelve edad = int(texto) en try / except ValueError as err:." },
+      { level: 2, text: "Dentro del except escribe raise EdadInvalidaError(...) from err para conservar __cause__." },
+      { level: 3, text: "Valida if edad < 0 or edad > 120: raise EdadInvalidaError(...) y devuelve edad." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: edad válida y encadenamiento __cause__ ante texto",
+        inputs: [],
+        appendCode: `print(parsear_edad("28"))\ntry:\n    parsear_edad("veinte")\nexcept EdadInvalidaError as err:\n    print(type(err).__name__, type(err.__cause__).__name__)`,
+        expectedOutput: "28\nEdadInvalidaError ValueError"
+      },
+      {
+        label: "Caso borde: extremos 0 y 120 permitidos, -1 y 121 rechazados",
+        inputs: [],
+        appendCode: `print(parsear_edad("0"), parsear_edad("120"))\nfor v in ["-1", "121"]:\n    try:\n        parsear_edad(v)\n    except EdadInvalidaError:\n        print("RANGO_ERR")`,
+        expectedOutput: "0 120\nRANGO_ERR\nRANGO_ERR"
+      },
+      {
+        label: "Caso oculto: cadena vacía encadena ValueError en __cause__",
+        inputs: [],
+        hidden: true,
+        appendCode: `try:\n    parsear_edad("")\nexcept EdadInvalidaError as err:\n    print(isinstance(err.__cause__, ValueError))`,
+        expectedOutput: "True"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["EdadInvalidaError"], message: "Define `EdadInvalidaError`." },
+      { requireSubclass: true, message: "`EdadInvalidaError` debe heredar de `ValueError` o `Exception`." },
+      { requireDefs: ["parsear_edad"], message: "Define `parsear_edad`." },
+      { requireTryExcept: true, message: "Usa `try / except ValueError`." },
+      { requireExceptTypes: ["ValueError"], message: "Captura `ValueError`." },
+      { requireRaise: true, message: "Usa `raise EdadInvalidaError(...) from err`." }
+    ]
   },
 
   "ej-e14-3": {
     id: "ej-e14-3",
-    title: "Ejercicio E14.3: Cronómetro con with (@contextmanager)",
-    description: "Crea un context manager <code>medir_tiempo()</code> usando <code>@contextmanager</code>, <code>yield</code> y <code>time.perf_counter()</code>.",
+    level: 2,
+    title: "Ejercicio 14-5: Gestor de sesión con @contextmanager",
+    description:
+      "Usa <code>@contextlib.contextmanager</code> para crear <code>sesion_auditoria(registro, nombre)</code> que añada <code>f'INICIO:{nombre}'</code> a la lista <code>registro</code>, entregue <code>nombre.upper()</code> con <code>yield</code> y garantice añadir <code>f'FIN:{nombre}'</code> dentro de <code>try / finally</code> incluso si ocurre una excepción dentro del bloque <code>with</code>.",
     filename: "ejercicio_e14_3.py",
-    starterCode: `import time
-from contextlib import contextmanager
+    starterCode: `from contextlib import contextmanager
 
 @contextmanager
-def medir_tiempo():
-    t0 = time.perf_counter()
-    try:
-        yield
-    finally:
-        pass
-
-with medir_tiempo():
-    sum(range(1000))
+def sesion_auditoria(registro, nombre):
+    # Añade INICIO, haz yield dentro de try y añade FIN en finally
+    pass
 `,
-    solution: `import time
-from contextlib import contextmanager
+    solution: `from contextlib import contextmanager
 
 @contextmanager
-def medir_tiempo():
-    t0 = time.perf_counter()
+def sesion_auditoria(registro, nombre):
+    registro.append(f"INICIO:{nombre}")
     try:
-        yield
+        yield nombre.upper()
     finally:
-        print(f"Duración: {time.perf_counter() - t0:.6f}s")
-
-with medir_tiempo():
-    sum(range(1000))`,
-    tests: [{ label: "Imprime duración positiva", inputs: [], regex: "\\d+\\.\\d+" }],
-    astChecks: [{ requireDecorators: ["contextmanager"], message: "Usa `@contextmanager`." }, { requireYield: true, message: "Usa `yield`." }, { requireWith: true, message: "Usa `with medir_tiempo():`." }]
+        registro.append(f"FIN:{nombre}")`,
+    hints: [
+      { level: 1, text: "Decora la función con @contextmanager e importa contextmanager de contextlib." },
+      { level: 2, text: "Envuelve yield nombre.upper() dentro de try: ... finally: registro.append(f'FIN:{nombre}')." },
+      { level: 3, text: "No captures la excepción dentro del gestor; deja que se propague tras ejecutar finally." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: registra INICIO, valor entregado y FIN",
+        inputs: [],
+        appendCode: `log = []\nwith sesion_auditoria(log, "cierre") as tag:\n    log.append(f"TAG:{tag}")\nprint(log)`,
+        expectedOutput: "['INICIO:cierre', 'TAG:CIERRE', 'FIN:cierre']"
+      },
+      {
+        label: "Caso borde: ejecuta FIN incluso cuando ocurre un error dentro del with",
+        inputs: [],
+        appendCode: `log = []\ntry:\n    with sesion_auditoria(log, "pago"):\n        raise RuntimeError("fallo")\nexcept RuntimeError:\n    pass\nprint(log)`,
+        expectedOutput: "['INICIO:pago', 'FIN:pago']"
+      },
+      {
+        label: "Caso oculto: sesiones anidadas mantienen orden LIFO",
+        inputs: [],
+        hidden: true,
+        appendCode: `log = []\nwith sesion_auditoria(log, "a"):\n    with sesion_auditoria(log, "b"):\n        pass\nprint(log)`,
+        expectedOutput: "['INICIO:a', 'INICIO:b', 'FIN:b', 'FIN:a']"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["contextlib"], message: "Importa `contextmanager` desde `contextlib`." },
+      { requireDecorators: ["contextmanager"], message: "Usa `@contextmanager`." },
+      { requireYield: true, message: "Usa `yield` para entregar el recurso." },
+      { requireFinally: true, message: "Protege la limpieza con `finally` alrededor del `yield`." }
+    ]
   },
 
   "ej-e14-4": {
     id: "ej-e14-4",
-    title: "Ejercicio E14.4: Directorio temporal con clase",
-    description: "Implementa una clase <code>DirTemporal</code> con <code>__enter__</code> y <code>__exit__</code> que cambie y restaure el directorio con <code>os.chdir</code>.",
+    level: 2,
+    title: "Ejercicio 14-6: Transacción con rollback (__enter__ y __exit__)",
+    description:
+      "Crea la clase gestora de contexto <code>TransaccionSegura(cuenta)</code> (donde <code>cuenta</code> es un diccionario con clave <code>'saldo'</code>). Al entrar guarda un respaldo de <code>cuenta['saldo']</code> y devuelve <code>cuenta</code>; si al salir ocurrió una excepción (<code>tipo is not None</code>), restaura el saldo original y devuelve <code>False</code> para no suprimir el error.",
     filename: "ejercicio_e14_4.py",
-    starterCode: `import os
-
-class DirTemporal:
-    def __init__(self, destino):
-        self.destino = destino
-        self.anterior = os.getcwd()
-
-    def __enter__(self):
-        os.makedirs(self.destino, exist_ok=True)
-        os.chdir(self.destino)
-        return self.destino
-
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        pass
-
-antes = os.getcwd()
-with DirTemporal("tmp_prueba"):
-    print("Dentro:", os.getcwd().endswith("tmp_prueba"))
-print("Restaurado:", os.getcwd() == antes)
+    starterCode: `class TransaccionSegura:
+    # Implementa __init__, __enter__ y __exit__ con rollback ante error
+    pass
 `,
-    solution: `import os
-
-class DirTemporal:
-    def __init__(self, destino):
-        self.destino = destino
-        self.anterior = os.getcwd()
+    solution: `class TransaccionSegura:
+    def __init__(self, cuenta):
+        self.cuenta = cuenta
 
     def __enter__(self):
-        os.makedirs(self.destino, exist_ok=True)
-        os.chdir(self.destino)
-        return self.destino
+        self._respaldo = self.cuenta["saldo"]
+        return self.cuenta
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        os.chdir(self.anterior)
-
-antes = os.getcwd()
-with DirTemporal("tmp_prueba"):
-    print("Dentro:", os.getcwd().endswith("tmp_prueba"))
-print("Restaurado:", os.getcwd() == antes)`,
-    tests: [{ label: "Cambia al directorio y lo restaura al salir", inputs: [], regex: "Dentro: True\\nRestaurado: True" }],
-    astChecks: [{ requireDefs: ["__enter__", "__exit__"], message: "Define `__enter__` y `__exit__`." }, { requireWith: true, message: "Usa `with DirTemporal(...)`." }]
+    def __exit__(self, tipo, valor, tb):
+        if tipo is not None:
+            self.cuenta["saldo"] = self._respaldo
+        return False`,
+    hints: [
+      { level: 1, text: "En __enter__ guarda self._respaldo = self.cuenta['saldo'] y devuelve self.cuenta." },
+      { level: 2, text: "En __exit__(self, tipo, valor, tb) verifica if tipo is not None: y restaura el saldo." },
+      { level: 3, text: "Devuelve False en __exit__ para que la excepción siga propagándose." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: sin error conserva el nuevo saldo",
+        inputs: [],
+        appendCode: `c = {"saldo": 10000}\nwith TransaccionSegura(c) as cuenta:\n    cuenta["saldo"] -= 3000\nprint(c["saldo"])`,
+        expectedOutput: "7000"
+      },
+      {
+        label: "Caso borde: ante excepción revierte el saldo y propaga el error",
+        inputs: [],
+        appendCode: `c = {"saldo": 10000}\ntry:\n    with TransaccionSegura(c) as cuenta:\n        cuenta["saldo"] -= 8000\n        raise ValueError("corte")\nexcept ValueError:\n    print("PROPAGADO", c["saldo"])`,
+        expectedOutput: "PROPAGADO 10000"
+      },
+      {
+        label: "Caso oculto: rollback funciona también con aumento de saldo",
+        inputs: [],
+        hidden: true,
+        appendCode: `c = {"saldo": 500}\ntry:\n    with TransaccionSegura(c) as cuenta:\n        cuenta["saldo"] += 9999\n        raise RuntimeError("boom")\nexcept RuntimeError:\n    print(c["saldo"])`,
+        expectedOutput: "500"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["TransaccionSegura"], message: "Define la clase `TransaccionSegura`." },
+      { requireDefs: ["__init__", "__enter__", "__exit__"], message: "Implementa `__init__`, `__enter__` y `__exit__`." },
+      { forbidConstReturn: true, message: "Devuelve `self.cuenta` en `__enter__`." }
+    ]
   },
 
   "ej-e14-5": {
     id: "ej-e14-5",
-    title: "Ejercicio E14.5: Programa con logging",
-    description: "Configura <code>logging.basicConfig(level=logging.INFO, force=True)</code> y registra mensajes con <code>logging.info()</code> y <code>logging.warning()</code>.",
+    level: 2,
+    title: "Ejercicio 14-7: Bitácora determinista con logging",
+    description:
+      "Importa <code>logging</code> y <code>io</code> y define <code>auditar_montos(montos)</code> que configure un logger nombrado <code>'cooperativa'</code> con nivel <code>INFO</code> escribiendo en un <code>io.StringIO</code> mediante <code>StreamHandler</code> y formato <code>'%(levelname)s:%(message)s'</code> (sin <code>asctime</code>). Emite <code>INFO</code> con <code>f'OK:{m}'</code> para cada monto <code>&gt; 0</code> y <code>WARNING</code> con <code>f'INVALIDO:{m}'</code> para cada monto <code>&lt;= 0</code>, devolviendo las líneas emitidas como lista.",
     filename: "ejercicio_e14_5.py",
-    starterCode: `import logging
-`,
-    solution: `import logging
+    starterCode: `import io
+import logging
 
-logging.basicConfig(level=logging.INFO, force=True)
-logging.info("Inicio del proceso")
-logging.warning("Memoria al 80%")`,
-    tests: [{ label: "Emite logs INFO y WARNING", inputs: [], regex: "(?=[\\s\\S]*Inicio del proceso)(?=[\\s\\S]*Memoria)" }],
-    astChecks: [{ requireImports: ["logging"], message: "Importa `logging`." }, { requireCalls: ["basicConfig", "info"], message: "Usa `logging.basicConfig()` y `logging.info()`." }]
+def auditar_montos(montos):
+    # Configura logger "cooperativa" con StreamHandler(buffer), emite INFO/WARNING y devuelve líneas
+    pass
+`,
+    solution: `import io
+import logging
+
+def auditar_montos(montos):
+    buf = io.StringIO()
+    logger = logging.getLogger("cooperativa")
+    logger.handlers.clear()
+    logger.propagate = False
+    logger.setLevel(logging.INFO)
+    handler = logging.StreamHandler(buf)
+    handler.setFormatter(logging.Formatter("%(levelname)s:%(message)s"))
+    logger.addHandler(handler)
+    for m in montos:
+        if m > 0:
+            logger.info("OK:%s", m)
+        else:
+            logger.warning("INVALIDO:%s", m)
+    texto = buf.getvalue().strip()
+    return texto.splitlines() if texto else []`,
+    hints: [
+      { level: 1, text: "Limpia handlers previos con logger.handlers.clear() y desactiva logger.propagate = False para evitar duplicados." },
+      { level: 2, text: "Usa logging.StreamHandler(buf) con logging.Formatter('%(levelname)s:%(message)s') y nivel logging.INFO." },
+      { level: 3, text: "Llama a logger.info('OK:%s', m) y logger.warning('INVALIDO:%s', m) y devuelve buf.getvalue().strip().splitlines()." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: emite INFO y WARNING con nivel y mensaje exactos",
+        inputs: [],
+        appendCode: `print(auditar_montos([1500, -200, 0, 800]))`,
+        expectedOutput: "['INFO:OK:1500', 'WARNING:INVALIDO:-200', 'WARNING:INVALIDO:0', 'INFO:OK:800']"
+      },
+      {
+        label: "Caso borde: lista vacía devuelve []",
+        inputs: [],
+        appendCode: `print(auditar_montos([]))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: dos llamadas consecutivas no duplican handlers",
+        inputs: [],
+        hidden: true,
+        appendCode: `_ = auditar_montos([10])\nprint(auditar_montos([20]))`,
+        expectedOutput: "['INFO:OK:20']"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["logging"], message: "Importa el módulo `logging` (no uses `print()` para simular logs)." },
+      { requireDefs: ["auditar_montos"], message: "Define `auditar_montos`." },
+      { requireParamsUsed: true, message: "Usa el parámetro `montos`." },
+      { forbidConstReturn: true, message: "Devuelve los registros capturados del handler." },
+      { requireLoops: ["for"], message: "Recorre `montos` con `for`." }
+    ]
+  },
+
+  "ej-m14-4-2": {
+    id: "ej-m14-4-2",
+    level: 2,
+    title: "Ejercicio 14-8: Registrar transferencias sobre un logger inyectado",
+    description:
+      "Define <code>registrar_transferencia(logger, origen, destino, monto)</code> que emita <code>logger.info('TX %s-&gt;%s:%d', origen, destino, monto)</code> y devuelva <code>True</code> si <code>monto &gt; 0</code>; si <code>monto &lt;= 0</code>, emite <code>logger.warning('RECHAZO %s:%d', origen, monto)</code> y devuelve <code>False</code>.",
+    filename: "ejercicio_m14_4_2.py",
+    starterCode: `def registrar_transferencia(logger, origen, destino, monto):
+    # Usa logger.info / logger.warning con formateo perezoso (%s / %d)
+    pass
+`,
+    solution: `def registrar_transferencia(logger, origen, destino, monto):
+    if monto > 0:
+        logger.info("TX %s->%s:%d", origen, destino, monto)
+        return True
+    logger.warning("RECHAZO %s:%d", origen, monto)
+    return False`,
+    hints: [
+      { level: 1, text: "Comprueba if monto > 0: para decidir entre logger.info(...) y logger.warning(...)." },
+      { level: 2, text: "Usa los especificadores %s y %d pasando los argumentos separados al logger." },
+      { level: 3, text: "Devuelve True si el monto es válido y False en caso contrario." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: registra transferencia aprobada en INFO",
+        inputs: [],
+        appendCode: `import io, logging\nbuf = io.StringIO()\nlg = logging.getLogger("t_tx")\nlg.handlers.clear(); lg.propagate = False; lg.setLevel(logging.INFO)\nh = logging.StreamHandler(buf); h.setFormatter(logging.Formatter("%(levelname)s|%(message)s")); lg.addHandler(h)\nprint(registrar_transferencia(lg, "Ana", "Luis", 4500))\nprint(buf.getvalue().strip())`,
+        expectedOutput: "True\nINFO|TX Ana->Luis:4500"
+      },
+      {
+        label: "Caso borde: monto 0 emite WARNING y devuelve False",
+        inputs: [],
+        appendCode: `import io, logging\nbuf = io.StringIO()\nlg = logging.getLogger("t_tx2")\nlg.handlers.clear(); lg.propagate = False; lg.setLevel(logging.INFO)\nh = logging.StreamHandler(buf); h.setFormatter(logging.Formatter("%(levelname)s|%(message)s")); lg.addHandler(h)\nprint(registrar_transferencia(lg, "Ana", "Luis", 0))\nprint(buf.getvalue().strip())`,
+        expectedOutput: "False\nWARNING|RECHAZO Ana:0"
+      },
+      {
+        label: "Caso oculto: con umbral WARNING solo se registra el rechazo",
+        inputs: [],
+        hidden: true,
+        appendCode: `import io, logging\nbuf = io.StringIO()\nlg = logging.getLogger("t_tx3")\nlg.handlers.clear(); lg.propagate = False; lg.setLevel(logging.WARNING)\nh = logging.StreamHandler(buf); h.setFormatter(logging.Formatter("%(levelname)s|%(message)s")); lg.addHandler(h)\nregistrar_transferencia(lg, "Ana", "Luis", 1000)\nregistrar_transferencia(lg, "Ana", "Luis", -50)\nprint(buf.getvalue().strip())`,
+        expectedOutput: "WARNING|RECHAZO Ana:-50"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["registrar_transferencia"], message: "Define `registrar_transferencia`." },
+      { requireDefParams: { registrar_transferencia: 4 }, message: "Debe recibir 4 parámetros." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { requireIf: true, message: "Valida `monto > 0` con `if`." }
+    ]
   },
 
   "ej-e14-6": {
     id: "ej-e14-6",
-    title: "Ejercicio E14.6: Agenda en CSV",
-    description: "Escribe contactos en <code>agenda.csv</code> usando <code>csv.writer</code> y luego léelos con <code>csv.DictReader</code>.",
+    level: 2,
+    title: "Ejercicio 14-9: Ventas de feria en CSV con DictWriter y DictReader",
+    description:
+      "Importa <code>csv</code> y define <code>guardar_ventas_csv(ruta, ventas)</code> (escribiendo encabezados <code>['producto', 'monto']</code> con <code>DictWriter</code> y <code>newline=''</code>) y <code>total_ventas_csv(ruta)</code> que sume <code>int(fila['monto'])</code> con <code>DictReader</code> devolviendo <code>0</code> si el archivo no existe (<code>FileNotFoundError</code>).",
     filename: "ejercicio_e14_6.py",
     useVfs: true,
     starterCode: `import csv
+
+def guardar_ventas_csv(ruta, ventas):
+    pass
+
+def total_ventas_csv(ruta):
+    pass
 `,
     solution: `import csv
 
-with open("agenda.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    w.writerow(["nombre", "telefono"])
-    w.writerow(["Ana", "555-1234"])
+def guardar_ventas_csv(ruta, ventas):
+    with open(ruta, "w", encoding="utf-8", newline="") as f:
+        escritor = csv.DictWriter(f, fieldnames=["producto", "monto"])
+        escritor.writeheader()
+        escritor.writerows(ventas)
 
-with open("agenda.csv", encoding="utf-8") as f:
-    for fila in csv.DictReader(f):
-        print(fila["nombre"], fila["telefono"])`,
-    tests: [{ label: "Guarda y lee contactos desde agenda.csv", inputs: [], regex: "Ana 555-1234" }],
-    astChecks: [{ requireImports: ["csv"], message: "Importa `csv`." }, { requireCalls: ["writer", "DictReader"], message: "Usa `csv.writer` y `csv.DictReader`." }]
+def total_ventas_csv(ruta):
+    try:
+        with open(ruta, encoding="utf-8", newline="") as f:
+            return sum(int(fila["monto"]) for fila in csv.DictReader(f))
+    except FileNotFoundError:
+        return 0`,
+    hints: [
+      { level: 1, text: "Usa with open(ruta, 'w', encoding='utf-8', newline='') as f: con csv.DictWriter(f, fieldnames=['producto', 'monto'])." },
+      { level: 2, text: "No olvides llamar a escritor.writeheader() antes de escritor.writerows(ventas)." },
+      { level: 3, text: "En total_ventas_csv captura FileNotFoundError devolviendo 0 y convierte cada fila['monto'] con int()." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: maneja producto con coma interna y suma montos",
+        inputs: [],
+        appendCode: `guardar_ventas_csv("feria.csv", [{"producto": "Miel, ulmo", "monto": 6500}, {"producto": "Queso", "monto": 4500}])\nprint(total_ventas_csv("feria.csv"))`,
+        expectedOutput: "11000"
+      },
+      {
+        label: "Caso borde: archivo inexistente devuelve 0",
+        inputs: [],
+        appendCode: `print(total_ventas_csv("no_existe.csv"))`,
+        expectedOutput: "0"
+      },
+      {
+        label: "Caso oculto: CSV vacío (solo encabezado) devuelve 0",
+        inputs: [],
+        hidden: true,
+        appendCode: `guardar_ventas_csv("vacio.csv", [])\nprint(total_ventas_csv("vacio.csv"))`,
+        expectedOutput: "0"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["csv"], message: "Importa el módulo `csv`." },
+      { requireDefs: ["guardar_ventas_csv", "total_ventas_csv"], message: "Define `guardar_ventas_csv` y `total_ventas_csv`." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except FileNotFoundError`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+    ]
+  },
+
+  "ej-m14-5-2": {
+    id: "ej-m14-5-2",
+    level: 1,
+    title: "Ejercicio 14-10: Inventario de archivos con pathlib.Path",
+    description:
+      "Importa <code>Path</code> desde <code>pathlib</code> y define <code>listar_stems(carpeta, extension)</code> que devuelva la lista ordenada alfabéticamente de los nombres sin extensión (<code>.stem</code>) de todos los archivos dentro de <code>carpeta</code> que coincidan con <code>f'*{extension}'</code> (o <code>[]</code> si la carpeta no existe).",
+    filename: "ejercicio_m14_5_2.py",
+    useVfs: true,
+    starterCode: `from pathlib import Path
+
+def listar_stems(carpeta, extension):
+    # Usa Path(carpeta), exists(), glob(f"*{extension}") y .stem
+    pass
+`,
+    solution: `from pathlib import Path
+
+def listar_stems(carpeta, extension):
+    base = Path(carpeta)
+    if not base.exists():
+        return []
+    return sorted(p.stem for p in base.glob(f"*{extension}") if p.is_file())`,
+    hints: [
+      { level: 1, text: "Convierte carpeta a base = Path(carpeta) y devuelve [] si not base.exists()." },
+      { level: 2, text: "Usa base.glob(f'*{extension}') filtrando con p.is_file()." },
+      { level: 3, text: "Devuelve sorted(p.stem for p in ...)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: lista archivos .csv creados en subcarpeta VFS",
+        inputs: [],
+        appendCode: `from pathlib import Path\nd = Path("lote_talca"); d.mkdir(exist_ok=True)\n(d / "feb.csv").write_text("a"); (d / "ene.csv").write_text("b"); (d / "nota.txt").write_text("c")\nprint(listar_stems("lote_talca", ".csv"))`,
+        expectedOutput: "['ene', 'feb']"
+      },
+      {
+        label: "Caso borde: carpeta inexistente devuelve []",
+        inputs: [],
+        appendCode: `print(listar_stems("no_existe_dir", ".csv"))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: lee archivo .txt en text_files del VFS",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(listar_stems("text_files", ".txt"))`,
+        expectedOutput: "['saludo']"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["pathlib"], message: "Importa `Path` desde `pathlib`." },
+      { requireDefs: ["listar_stems"], message: "Define `listar_stems`." },
+      { requireParamsUsed: true, message: "Usa `carpeta` y `extension`." },
+      { forbidConstReturn: true, message: "Devuelve la lista calculada." }
+    ]
   },
 
   "ej-e14-7": {
     id: "ej-e14-7",
-    title: "Ejercicio E14.7: Calculadora de días con datetime",
-    description: "Usa <code>datetime.date</code> para calcular cuántos días hay entre <code>date(2026, 11, 28)</code> y <code>date(2026, 12, 31)</code>.",
+    level: 1,
+    title: "Ejercicio 14-11: Calculadora de días y vencimiento con datetime",
+    description:
+      "Importa <code>date</code> y <code>timedelta</code> desde <code>datetime</code> y define <code>dias_y_vencimiento(inicio_iso, fin_iso, plazo_dias)</code>. Calcula los días exactos entre <code>inicio_iso</code> y <code>fin_iso</code> y la fecha ISO resultante de sumar <code>plazo_dias</code> a <code>fin_iso</code>, devolviendo <code>(dias, vencimiento_iso)</code>.",
     filename: "ejercicio_e14_7.py",
-    starterCode: `from datetime import date
-`,
-    solution: `from datetime import date
+    starterCode: `from datetime import date, timedelta
 
-hoy = date(2026, 11, 28)
-fin = date(2026, 12, 31)
-print((fin - hoy).days)`,
-    tests: [{ label: "Calcula 33 días", inputs: [], regex: "33" }],
-    astChecks: [{ requireImports: ["datetime"], message: "Importa `datetime`." }, { requireCalls: ["date"], message: "Usa `date()`." }]
+def dias_y_vencimiento(inicio_iso, fin_iso, plazo_dias):
+    # Usa date.fromisoformat y timedelta(days=plazo_dias)
+    pass
+`,
+    solution: `from datetime import date, timedelta
+
+def dias_y_vencimiento(inicio_iso, fin_iso, plazo_dias):
+    inicio = date.fromisoformat(inicio_iso)
+    fin = date.fromisoformat(fin_iso)
+    dias = (fin - inicio).days
+    vencimiento = (fin + timedelta(days=plazo_dias)).isoformat()
+    return dias, vencimiento`,
+    hints: [
+      { level: 1, text: "Parsea ambas cadenas con date.fromisoformat(...)." },
+      { level: 2, text: "Calcula dias = (fin - inicio).days y vencimiento = (fin + timedelta(days=plazo_dias)).isoformat()." },
+      { level: 3, text: "Devuelve la tupla (dias, vencimiento)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: 33 días y vencimiento a 10 días",
+        inputs: [],
+        appendCode: `print(dias_y_vencimiento("2026-10-15", "2026-11-17", 10))`,
+        expectedOutput: "(33, '2026-11-27')"
+      },
+      {
+        label: "Caso borde: salto de año en diciembre",
+        inputs: [],
+        appendCode: `print(dias_y_vencimiento("2026-12-30", "2026-12-31", 5))`,
+        expectedOutput: "(1, '2027-01-05')"
+      },
+      {
+        label: "Caso oculto: año bisiesto (febrero 2024)",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(dias_y_vencimiento("2024-02-28", "2024-03-01", 0))`,
+        expectedOutput: "(2, '2024-03-01')"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["datetime"], message: "Importa `date` y `timedelta` desde `datetime` (no hardcodees fechas)." },
+      { requireDefs: ["dias_y_vencimiento"], message: "Define `dias_y_vencimiento`." },
+      { requireDefParams: { dias_y_vencimiento: 3 }, message: "Debe recibir 3 parámetros." },
+      { requireParamsUsed: true, message: "Usa los 3 parámetros." },
+      { forbidConstReturn: true, message: "Devuelve los valores calculados." }
+    ]
+  },
+
+  "ej-m14-6-2": {
+    id: "ej-m14-6-2",
+    level: 2,
+    title: "Ejercicio 14-12: Serializador JSON propio para datetime",
+    description:
+      "Define <code>serializar_evento(obj)</code> que devuelva <code>obj.isoformat()</code> si <code>obj</code> es instancia de <code>(datetime, date)</code> y lance <code>TypeError</code> para cualquier otro tipo, y <code>exportar_evento_json(evento)</code> usando <code>json.dumps(evento, default=serializar_evento, ensure_ascii=False)</code>.",
+    filename: "ejercicio_m14_6_2.py",
+    starterCode: `import json
+from datetime import date, datetime
+
+def serializar_evento(obj):
+    pass
+
+def exportar_evento_json(evento):
+    pass
+`,
+    solution: `import json
+from datetime import date, datetime
+
+def serializar_evento(obj):
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    raise TypeError(f"Tipo no serializable: {type(obj).__name__}")
+
+def exportar_evento_json(evento):
+    return json.dumps(evento, default=serializar_evento, ensure_ascii=False)`,
+    hints: [
+      { level: 1, text: "En serializar_evento comprueba isinstance(obj, (datetime, date)) y devuelve obj.isoformat()." },
+      { level: 2, text: "Para cualquier otro tipo lanza raise TypeError(...) (no uses default=str)." },
+      { level: 3, text: "En exportar_evento_json devuelve json.dumps(evento, default=serializar_evento, ensure_ascii=False)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: serializa datetime a ISO 8601",
+        inputs: [],
+        appendCode: `import json\nfrom datetime import datetime\ns = exportar_evento_json({"tipo": "pago", "fecha": datetime(2026, 11, 30, 14, 0)})\nd = json.loads(s)\nprint(d["tipo"], d["fecha"])`,
+        expectedOutput: "pago 2026-11-30T14:00:00"
+      },
+      {
+        label: "Caso borde: rechaza objetos no autorizados con TypeError",
+        inputs: [],
+        appendCode: `try:\n    exportar_evento_json({"x": {1, 2}})\n    print("SIN_ERROR")\nexcept TypeError:\n    print("TYPE_ERROR")`,
+        expectedOutput: "TYPE_ERROR"
+      },
+      {
+        label: "Caso oculto: serializa también objetos date simples",
+        inputs: [],
+        hidden: true,
+        appendCode: `import json\nfrom datetime import date\nd = json.loads(exportar_evento_json({"dia": date(2026, 9, 18)}))\nprint(d["dia"])`,
+        expectedOutput: "2026-09-18"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["json", "datetime"], message: "Importa `json` y `datetime`." },
+      { requireDefs: ["serializar_evento", "exportar_evento_json"], message: "Define `serializar_evento` y `exportar_evento_json`." },
+      { requireRaise: true, message: "Lanza `TypeError` ante tipos no permitidos." },
+      { forbidConstReturn: true, message: "Usa `json.dumps()` en lugar de construir JSON a mano." }
+    ]
+  },
+
+  "ej-m14-mb-1": {
+    id: "ej-m14-mb-1",
+    level: 1,
+    title: "Mini Banco v2 · Etapa 1: Excepciones propias sobre CuentaBancaria de M13",
+    description:
+      "Crea <code>ErrorBanco(Exception)</code>, <code>MontoInvalidoError(ErrorBanco, ValueError)</code> y <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code> y evoluciona <code>CuentaBancaria(titular, saldo=0, moneda='CLP')</code> de M13 para lanzar estas excepciones en <code>depositar</code> y <code>retirar</code> manteniendo <code>@property saldo</code>.",
+    filename: "minibanco_v2_etapa1.py",
+    starterCode: `class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        if saldo < 0:
+            raise MontoInvalidoError("Saldo inicial negativo")
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        # Valida monto > 0 con MontoInvalidoError
+        pass
+
+    def retirar(self, monto):
+        # Valida monto > 0 (MontoInvalidoError) y fondos (SaldoInsuficienteError)
+        pass
+`,
+    solution: `class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        if saldo < 0:
+            raise MontoInvalidoError("Saldo inicial negativo")
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise MontoInvalidoError("El monto debe ser positivo")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0:
+            raise MontoInvalidoError("El monto debe ser positivo")
+        if monto > self._saldo:
+            raise SaldoInsuficienteError("Fondos insuficientes")
+        self._saldo -= monto`,
+    hints: [
+      { level: 1, text: "En depositar lanza MontoInvalidoError si monto <= 0." },
+      { level: 2, text: "En retirar valida primero monto <= 0 (MontoInvalidoError) y luego monto > self._saldo (SaldoInsuficienteError)." },
+      { level: 3, text: "Conserva @property saldo sin setter para mantener la interfaz de M13." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: operaciones válidas y errores específicos de dominio",
+        inputs: [],
+        appendCode: `c = CuentaBancaria("Camila", 5000)\nc.depositar(2000)\nc.retirar(3000)\nprint(c.saldo, c.moneda)\ntry:\n    c.retirar(9000)\nexcept SaldoInsuficienteError as e:\n    print(type(e).__name__, isinstance(e, ValueError))`,
+        expectedOutput: "4000 CLP\nSaldoInsuficienteError True"
+      },
+      {
+        label: "Caso borde: monto 0 en depositar y retirar lanza MontoInvalidoError",
+        inputs: [],
+        appendCode: `c = CuentaBancaria("Ana", 1000)\nfor op in [lambda: c.depositar(0), lambda: c.retirar(-5)]:\n    try:\n        op()\n    except MontoInvalidoError:\n        print("MONTO_ERR")`,
+        expectedOutput: "MONTO_ERR\nMONTO_ERR"
+      },
+      {
+        label: "Caso oculto: saldo sigue siendo solo lectura (compatibilidad M13)",
+        inputs: [],
+        hidden: true,
+        appendCode: `c = CuentaBancaria("Luis", 500)\ntry:\n    c.saldo = 999\nexcept AttributeError:\n    print("READONLY")`,
+        expectedOutput: "READONLY"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["ErrorBanco", "MontoInvalidoError", "SaldoInsuficienteError", "CuentaBancaria"], message: "Define la jerarquía de excepciones y `CuentaBancaria`." },
+      { requireSubclass: true, message: "Hereda las excepciones correctamente." },
+      { requireDecorators: ["property"], message: "Conserva `@property saldo` de M13." },
+      { requireRaise: true, message: "Lanza las excepciones de dominio." }
+    ]
+  },
+
+  "ej-m14-mb-2": {
+    id: "ej-m14-mb-2",
+    level: 2,
+    title: "Mini Banco v2 · Etapa 2: Logging y transferencia atómica",
+    description:
+      "Implementa <code>@contextmanager def transaccion_atomica(cuenta)</code> (restaura <code>cuenta._saldo</code> si falla el bloque <code>with</code>) y amplía <code>MiniBanco.transferir(origen, destino, monto)</code> usando <code>logging.getLogger('minibanco')</code> para emitir <code>INFO</code> en transferencias válidas y <code>WARNING</code> antes de relanzar <code>ErrorBanco</code>.",
+    filename: "minibanco_v2_etapa2.py",
+    starterCode: `from contextlib import contextmanager
+import logging
+
+class ErrorBanco(Exception):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ErrorBanco("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+@contextmanager
+def transaccion_atomica(cuenta):
+    pass
+
+class MiniBanco:
+    def __init__(self):
+        self._cuentas = {}
+        self.logger = logging.getLogger("minibanco")
+
+    def abrir_cuenta(self, cuenta):
+        self._cuentas[cuenta.titular] = cuenta
+
+    def transferir(self, origen, destino, monto):
+        pass
+`,
+    solution: `from contextlib import contextmanager
+import logging
+
+class ErrorBanco(Exception):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ErrorBanco("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+@contextmanager
+def transaccion_atomica(cuenta):
+    respaldo = cuenta._saldo
+    try:
+        yield cuenta
+    except Exception:
+        cuenta._saldo = respaldo
+        raise
+
+class MiniBanco:
+    def __init__(self):
+        self._cuentas = {}
+        self.logger = logging.getLogger("minibanco")
+
+    def abrir_cuenta(self, cuenta):
+        self._cuentas[cuenta.titular] = cuenta
+
+    def transferir(self, origen, destino, monto):
+        c_o = self._cuentas[origen]
+        c_d = self._cuentas[destino]
+        try:
+            with transaccion_atomica(c_o):
+                c_o.retirar(monto)
+                c_d.depositar(monto)
+        except ErrorBanco:
+            self.logger.warning("RECHAZO %s->%s:%d", origen, destino, monto)
+            raise
+        else:
+            self.logger.info("OK %s->%s:%d", origen, destino, monto)`,
+    hints: [
+      { level: 1, text: "En transaccion_atomica guarda respaldo = cuenta._saldo, haz yield cuenta y en except Exception restaura cuenta._saldo y relanza con raise." },
+      { level: 2, text: "En transferir captura ErrorBanco para emitir self.logger.warning(...) y relanza con raise." },
+      { level: 3, text: "En else: emite self.logger.info('OK %s->%s:%d', origen, destino, monto)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: transferencia válida emite INFO y actualiza saldos",
+        inputs: [],
+        appendCode: `import io, logging\nbuf = io.StringIO()\nlg = logging.getLogger("minibanco")\nlg.handlers.clear(); lg.propagate = False; lg.setLevel(logging.INFO)\nh = logging.StreamHandler(buf); h.setFormatter(logging.Formatter("%(levelname)s:%(message)s")); lg.addHandler(h)\nb = MiniBanco()\nb.abrir_cuenta(CuentaBancaria("Ana", 10000)); b.abrir_cuenta(CuentaBancaria("Luis", 2000))\nb.transferir("Ana", "Luis", 3000)\nprint(b._cuentas["Ana"].saldo, b._cuentas["Luis"].saldo, buf.getvalue().strip())`,
+        expectedOutput: "7000 5000 INFO:OK Ana->Luis:3000"
+      },
+      {
+        label: "Caso borde: transferencia rechazada emite WARNING y relanza SaldoInsuficienteError",
+        inputs: [],
+        appendCode: `import io, logging\nbuf = io.StringIO()\nlg = logging.getLogger("minibanco")\nlg.handlers.clear(); lg.propagate = False; lg.setLevel(logging.INFO)\nh = logging.StreamHandler(buf); h.setFormatter(logging.Formatter("%(levelname)s:%(message)s")); lg.addHandler(h)\nb = MiniBanco()\nb.abrir_cuenta(CuentaBancaria("Ana", 1000)); b.abrir_cuenta(CuentaBancaria("Luis", 2000))\ntry:\n    b.transferir("Ana", "Luis", 5000)\nexcept SaldoInsuficienteError:\n    print("ERR", b._cuentas["Ana"].saldo, buf.getvalue().strip())`,
+        expectedOutput: "ERR 1000 WARNING:RECHAZO Ana->Luis:5000"
+      },
+      {
+        label: "Caso oculto: transaccion_atomica restaura saldo ante error interno",
+        inputs: [],
+        hidden: true,
+        appendCode: `c = CuentaBancaria("Sol", 4000)\ntry:\n    with transaccion_atomica(c):\n        c.retirar(1500)\n        raise RuntimeError("fallo")\nexcept RuntimeError:\n    print(c.saldo)`,
+        expectedOutput: "4000"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["contextlib", "logging"], message: "Importa `contextlib` y `logging`." },
+      { requireDecorators: ["contextmanager"], message: "Usa `@contextmanager` en `transaccion_atomica`." },
+      { requireYield: true, message: "Usa `yield` en `transaccion_atomica`." },
+      { requireWith: true, message: "Usa `with transaccion_atomica(...)` en `transferir`." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireRaise: true, message: "Relanza la excepción tras registrar el `WARNING`." }
+    ]
+  },
+
+  "ej-m14-mb-3": {
+    id: "ej-m14-mb-3",
+    level: 3,
+    title: "Mini Banco v2 · Etapa 3: Persistencia JSON con default= propio y archivo corrupto",
+    description:
+      "Implementa <code>PersistenciaBancoError(ErrorBanco)</code>, <code>serializar_banco(obj)</code> (convirtiendo <code>datetime</code> a ISO 8601 y lanzando <code>TypeError</code> ante otros tipos), <code>MiniBanco.guardar_json(ruta, fecha)</code> y <code>@classmethod MiniBanco.cargar_json(cls, ruta)</code>. Si el archivo falta, está corrupto (<code>json.JSONDecodeError</code>) o falta la clave <code>'cuentas'</code> (<code>KeyError</code>), lanza <code>PersistenciaBancoError(...) from err</code>.",
+    filename: "minibanco_v2_etapa3.py",
+    useVfs: true,
+    starterCode: `import json
+from datetime import datetime
+
+class ErrorBanco(Exception):
+    pass
+
+class PersistenciaBancoError(ErrorBanco):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    @classmethod
+    def desde_diccionario(cls, datos):
+        return cls(datos["titular"], datos.get("saldo", 0), datos.get("moneda", "CLP"))
+
+def serializar_banco(obj):
+    pass
+
+class MiniBanco:
+    def __init__(self):
+        self._cuentas = {}
+
+    def abrir_cuenta(self, cuenta):
+        self._cuentas[cuenta.titular] = cuenta
+
+    def guardar_json(self, ruta, fecha):
+        pass
+
+    @classmethod
+    def cargar_json(cls, ruta):
+        pass
+`,
+    solution: `import json
+from datetime import datetime
+
+class ErrorBanco(Exception):
+    pass
+
+class PersistenciaBancoError(ErrorBanco):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    @classmethod
+    def desde_diccionario(cls, datos):
+        return cls(datos["titular"], datos.get("saldo", 0), datos.get("moneda", "CLP"))
+
+def serializar_banco(obj):
+    if isinstance(obj, datetime):
+        return obj.isoformat()
+    raise TypeError(f"Tipo no serializable: {type(obj).__name__}")
+
+class MiniBanco:
+    def __init__(self):
+        self._cuentas = {}
+
+    def abrir_cuenta(self, cuenta):
+        self._cuentas[cuenta.titular] = cuenta
+
+    def guardar_json(self, ruta, fecha):
+        payload = {
+            "actualizado": fecha,
+            "cuentas": [
+                {"titular": c.titular, "saldo": c.saldo, "moneda": c.moneda}
+                for c in self._cuentas.values()
+            ],
+        }
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(payload, f, default=serializar_banco, ensure_ascii=False, indent=2)
+
+    @classmethod
+    def cargar_json(cls, ruta):
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                data = json.load(f)
+            cuentas_raw = data["cuentas"]
+        except (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError) as err:
+            raise PersistenciaBancoError(f"No se pudo cargar {ruta}") from err
+        banco = cls()
+        for item in cuentas_raw:
+            banco.abrir_cuenta(CuentaBancaria.desde_diccionario(item))
+        return banco`,
+    hints: [
+      { level: 1, text: "En serializar_banco convierte datetime con obj.isoformat() y lanza TypeError para el resto." },
+      { level: 2, text: "En guardar_json usa json.dump(payload, f, default=serializar_banco, ensure_ascii=False, indent=2)." },
+      { level: 3, text: "En cargar_json captura (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError) as err y lanza raise PersistenciaBancoError(...) from err." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: guarda y recarga el banco con fecha ISO 8601",
+        inputs: [],
+        appendCode: `import json\nfrom datetime import datetime\nb = MiniBanco()\nb.abrir_cuenta(CuentaBancaria("Camila", 18000))\nb.abrir_cuenta(CuentaBancaria("Mateo", 7500))\nb.guardar_json("mb2.json", datetime(2026, 11, 30, 15, 0))\nraw = json.load(open("mb2.json", encoding="utf-8"))\nb2 = MiniBanco.cargar_json("mb2.json")\nprint(raw["actualizado"], b2._cuentas["Camila"].saldo, b2._cuentas["Mateo"].saldo)`,
+        expectedOutput: "2026-11-30T15:00:00 18000 7500"
+      },
+      {
+        label: "Caso borde: archivo JSON corrupto lanza PersistenciaBancoError encadenado",
+        inputs: [],
+        appendCode: `with open("mb2_roto.json", "w", encoding="utf-8") as f:\n    f.write("{roto")\ntry:\n    MiniBanco.cargar_json("mb2_roto.json")\nexcept PersistenciaBancoError as err:\n    print(type(err).__name__, type(err.__cause__).__name__)`,
+        expectedOutput: "PersistenciaBancoError JSONDecodeError"
+      },
+      {
+        label: "Caso oculto: JSON válido sin clave 'cuentas' encadena KeyError",
+        inputs: [],
+        hidden: true,
+        appendCode: `with open("mb2_sin_clave.json", "w", encoding="utf-8") as f:\n    f.write('{"actualizado": "2026-11-30"}')\ntry:\n    MiniBanco.cargar_json("mb2_sin_clave.json")\nexcept PersistenciaBancoError as err:\n    print(type(err).__name__, type(err.__cause__).__name__)`,
+        expectedOutput: "PersistenciaBancoError KeyError"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["json", "datetime"], message: "Importa `json` y `datetime`." },
+      { requireClasses: ["PersistenciaBancoError", "MiniBanco"], message: "Define `PersistenciaBancoError` y `MiniBanco`." },
+      { requireDecorators: ["classmethod"], message: "Define `cargar_json` como `@classmethod`." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except` al cargar JSON." },
+      { requireRaise: true, message: "Lanza `PersistenciaBancoError(...) from err`." }
+    ]
   },
 
   "ej-e15-1": {

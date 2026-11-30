@@ -140,3 +140,17 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   6. `m13-leccion-4`: Clases de datos (`@dataclass`) y `__slots__`
   7. `m13-resumen` + `m13-proyecto-minibanco` *(nuevo, 3 etapas)*
 - **Ejercicios de M13 (7 → 15; total del libro 247 → 255):** se conservaron los 7 IDs heredados `ej-e13-1..7` (reescritos con contextos propios, ≥ 3 pruebas `appendCode` y verificación real de simplificación en `ej-e13-1` Fracción), se añadieron 5 ejercicios nuevos (`ej-m13-1-2`, `ej-m13-2-2`, `ej-m13-4-2`, `ej-m13-5-2`, `ej-m13-6-2`) para tener 2 ejercicios por lección, y 3 etapas del proyecto (`ej-m13-mb-1..3`). Los IDs nuevos aparecen como pendientes en `localStorage` para lectores previos; los totales se actualizaron en `index.html` y `README.md`.
+
+## D24. Lote 4B — Módulo 14 (Errores, Recursos y Datos), captura de `logging` y Mini Banco v2 (2026-11-30)
+
+- **Hallazgo sobre `logging` en Pyodide y el validador:** verificado que tanto `js/pyodide.worker.js` (líneas 581–582: `py.setStdout` y `py.setStderr` vuelcan ambos en `logs`) como `tools/validate.mjs` (líneas 385–386: `sys.stdout = buf; sys.stderr = buf`) capturan `stdout` y `stderr` conjuntamente. Para garantizar determinismo total y evitar fuga de handlers entre pruebas sucesivas, los ejemplos y ejercicios de `logging` usan `logging.StreamHandler(io.StringIO())` o `basicConfig(..., stream=sys.stdout, force=True)` con formato sin `%(asctime)s` (`%(levelname)s:%(message)s`).
+- **Reestructuración de M14 en 6 lecciones preservando IDs y efecto en `localStorage`:** se conservaron intactos los 4 IDs heredados (`m14-leccion-1..4`) y `m14-resumen` (sin perder progreso previo en `localStorage`), intercalando `m14-l2`, `m14-l6` y `m14-proyecto-minibanco-v2`:
+  1. `m14-leccion-1`: Excepciones: flujo completo y lectura de tracebacks
+  2. `m14-l2` *(nuevo)*: Excepciones propias, `raise` y `raise ... from`
+  3. `m14-leccion-2`: Administradores de contexto (`with` y `contextlib`)
+  4. `m14-leccion-3`: Registro profesional con `logging`
+  5. `m14-leccion-4`: Archivos y rutas: `pathlib` y `csv`
+  6. `m14-l6` *(nuevo)*: Datos estructurados: `json` y `datetime` (serializador `default=` propio en vez de `default=str`)
+  7. `m14-resumen` + `m14-proyecto-minibanco-v2` *(nuevo, 3 etapas)*
+- **Evolución de Mini Banco v2 (`docs/MINIBANCO.md`):** parte de `CuentaBancaria(titular, saldo=0, moneda="CLP")` y `MiniBanco` de M13 sin reescribir su API pública; reemplaza los `ValueError` genéricos por `ErrorBanco`, `MontoInvalidoError(ErrorBanco, ValueError)` y `SaldoInsuficienteError(ErrorBanco, ValueError)` (retrocompatibles), añade `logging.getLogger("minibanco")`, `transaccion_atomica` y persistencia JSON con `PersistenciaBancoError` encadenado vía `raise ... from`.
+- **Ejercicios de M14 (7 → 15; total del libro 255 → 263):** se conservaron los 7 IDs `ej-e14-1..7` (rediseñando `ej-e14-5` para verificar nivel y mensaje de `logging`) y se añadieron 5 ejercicios nuevos (`ej-m14-1-1`, `ej-m14-1-2`, `ej-m14-4-2`, `ej-m14-5-2`, `ej-m14-6-2`) más 3 etapas del proyecto (`ej-m14-mb-1..3`). Los IDs nuevos aparecen como pendientes en `localStorage` para lectores anteriores.

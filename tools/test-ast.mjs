@@ -602,3 +602,51 @@ test("M13 (ej-e13-1..7, ej-m13-*) y Mini Banco v1 (ej-m13-mb-1..3) rechazan tram
 });
 
 console.log(`\n✅ Total actualizado M13 + Mini Banco v1: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M14 trampas de excepciones, contextos, logging, CSV, JSON y datetime con el analizador real", () => {
+  // 1. except: desnudo / except Exception: pass rechazado en ej-m14-1-2
+  const ex12 = exercises["ej-m14-1-2"];
+  assert.equal(runAst('def procesar_lote_pagos(entradas):\n    v = []\n    for x in entradas:\n        try:\n            v.append(int(x))\n        except Exception:\n            pass\n    return v, 0', ex12.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex12.solution, ex12.astChecks).every((x) => x.ok), true);
+
+  // 2. Archivo CSV abierto sin with rechazado en ej-e14-6
+  const ex6 = exercises["ej-e14-6"];
+  assert.equal(runAst('import csv\ndef guardar_ventas_csv(r, v):\n    f = open(r, "w")\n    f.close()\ndef total_ventas_csv(r):\n    try:\n        f = open(r)\n        return 0\n    except FileNotFoundError:\n        return 0', ex6.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
+
+  // 3. print() en vez de logging rechazado en ej-e14-5
+  const ex5 = exercises["ej-e14-5"];
+  assert.equal(runAst('def auditar_montos(montos):\n    out = []\n    for m in montos:\n        print(f"INFO:OK:{m}")\n        out.append(f"INFO:OK:{m}")\n    return out', ex5.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex5.solution, ex5.astChecks).every((x) => x.ok), true);
+
+  // 4. JSON construido como string a mano sin import json/raise rechazado en ej-m14-6-2
+  const ex62 = exercises["ej-m14-6-2"];
+  assert.equal(runAst('def serializar_evento(obj):\n    return str(obj)\ndef exportar_evento_json(evento):\n    return "{\"tipo\": \"pago\"}"', ex62.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex62.solution, ex62.astChecks).every((x) => x.ok), true);
+
+  // 5. Fecha escrita como literal sin datetime rechazada en ej-e14-7
+  const ex7 = exercises["ej-e14-7"];
+  assert.equal(runAst('def dias_y_vencimiento(a, b, p):\n    return (33, "2026-11-27")', ex7.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex7.solution, ex7.astChecks).every((x) => x.ok), true);
+
+  // 6. @contextmanager sin finally rechazado en ej-e14-3
+  const ex3 = exercises["ej-e14-3"];
+  assert.equal(runAst('from contextlib import contextmanager\n@contextmanager\ndef sesion_auditoria(registro, nombre):\n    registro.append(f"INICIO:{nombre}")\n    yield nombre.upper()\n    registro.append(f"FIN:{nombre}")', ex3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
+});
+
+test("M14 (ej-e14-1..7, ej-m14-*) y Mini Banco v2 (ej-m14-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m14Ids = [
+    "ej-m14-1-1", "ej-m14-1-2", "ej-e14-1", "ej-e14-2",
+    "ej-e14-3", "ej-e14-4", "ej-e14-5", "ej-m14-4-2",
+    "ej-e14-6", "ej-m14-5-2", "ej-e14-7", "ej-m14-6-2",
+    "ej-m14-mb-1", "ej-m14-mb-2", "ej-m14-mb-3"
+  ];
+  for (const id of m14Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M14 + Mini Banco v2: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

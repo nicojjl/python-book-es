@@ -31,6 +31,21 @@ En el Módulo 13 elevamos ese diseño con herramientas de POO avanzada mantenien
 7. **`MiniBanco`**:
    - Contenedor de cuentas por titular (`__len__`, `__contains__`, `__getitem__`, `__iter__`), `abrir_cuenta(...)` y `transferir(origen, destino, monto)`.
 
+## 2B. Evolución a Mini Banco v2 (Módulo 14 — Errores, Recursos y Datos)
+
+Partiendo de exactamente las mismas clases públicas de M13 (`Dinero`, `Transaccion`, `CuentaBase`, `CuentaBancaria`, `CuentaCorriente`, `MiniBanco`), el Módulo 14 añade tres capas de robustez sin romper compatibilidad:
+
+1. **Jerarquía propia de excepciones de dominio** (reemplaza los `ValueError` genéricos marcados en `#m13-proyecto-minibanco` manteniendo herencia múltiple con `ValueError` para no romper código existente):
+   - `ErrorBanco(Exception)`: raíz de todos los errores del dominio bancario.
+   - `MontoInvalidoError(ErrorBanco, ValueError)`: montos `<= 0` o monedas incompatibles.
+   - `SaldoInsuficienteError(ErrorBanco, ValueError)`: retiros o transferencias que superan `saldo + limite_sobregiro`.
+   - `PersistenciaBancoError(ErrorBanco)`: fallos al leer o decodificar el archivo JSON de respaldo, siempre encadenados con `raise PersistenciaBancoError(...) from err`.
+2. **Trazabilidad estructurada con `logging`:**
+   - Logger nombrado `logging.getLogger("minibanco")` con formato determinista `%(levelname)s:%(name)s:%(message)s` (sin `%(asctime)s` en pruebas automatizadas) emitiendo `INFO` en operaciones válidas y `WARNING`/`ERROR` en rechazos o archivos corruptos.
+3. **Persistencia JSON con serializador `default=` propio y fechas `datetime`:**
+   - Serializador explícito `serializar_banco(obj)` que convierte `datetime`/`date` a ISO 8601 (`obj.isoformat()`), `Dinero`/`Transaccion` vía `asdict()` y lanza `TypeError` ante tipos no soportados (en lugar de recurrir a `default=str`).
+   - `guardar_estado(ruta)` y `cargar_estado(ruta)` ejecutados sobre VFS, manejando archivos faltantes y archivos JSON corruptos (`json.JSONDecodeError` encadenado con `raise ... from`).
+
 ## 3. Invariantes del dominio
 
 - **Montos estrictamente positivos:** todo depósito, retiro o transferencia exige `monto > 0`; en caso contrario se lanza `ValueError` (en M14 se especializará con `MontoInvalidoError(ValueError)`).
