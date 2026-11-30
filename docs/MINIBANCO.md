@@ -57,6 +57,17 @@ Sin reescribir las clases ni cambiar la API pública de M13/M14, el Módulo 15 p
 3. **Suite de pruebas estilo `pytest` verificada con mutantes:**
    - Funciones `test_*` independientes con `assert` simples (y un mini-ejecutor estándar compatible con Pyodide que descubre `test_*` y verifica excepciones), probadas contra la implementación sana (`OK`) y contra ≥ 2 mutantes defectuosos (`FAILED`).
 
+## 2D. Evolución a Mini Banco v4 (Módulo 16 — Algoritmos y Estructuras de Datos)
+
+Sobre la misma API pública de `CuentaBancaria` y `MiniBanco` heredada de M13–M15, el Módulo 16 optimiza las operaciones sobre grandes historiales de transacciones:
+
+1. **Índice por tabla hash con encadenamiento (`IndiceHashCuentas`):**
+   - Implementación didáctica propia con cubetas (`buckets`) y búsqueda promedio `O(1)` para localizar cuentas por titular sin depender de barridos lineales `O(n)`.
+2. **Ordenamiento `O(n log n)` propio (`merge_sort_transacciones`):**
+   - Ordena listas de transacciones por `monto` o `fecha` implementando Merge Sort estable desde cero (sin usar `sorted()` ni `.sort()`).
+3. **Búsqueda binaria `O(log n)` sobre historial ordenado (`buscar_monto_binaria`):**
+   - Localiza un monto exacto en un historial ordenado devolviendo `(indice, comparaciones)` y garantizando `comparaciones <= ceil(log2(n)) + 2`.
+
 ## 3. Invariantes del dominio
 
 - **Montos estrictamente positivos:** todo depósito, retiro o transferencia exige `monto > 0`; en caso contrario se lanza `ValueError` (en M14 se especializará con `MontoInvalidoError(ValueError)`).

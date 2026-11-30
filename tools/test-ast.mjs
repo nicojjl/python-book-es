@@ -693,3 +693,58 @@ test("M15 (ej-e15-1..12, ej-m15-2-*) y Mini Banco v3 (ej-m15-mb-1..3) rechazan t
 });
 
 console.log(`\n✅ Total actualizado M15 + Mini Banco v3: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M16 anti-trampa específico: sorted/bisect/deque/lru_cache rechazados", () => {
+  // 1. sorted() / .sort() rechazados en Insertion Sort y Merge Sort
+  const ex8 = exercises["ej-e16-8"];
+  assert.equal(runAst('def ordenar_insercion(lista):\n    for _ in [1]:\n        while False: pass\n    return sorted(lista)', ex8.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
+
+  const ex9 = exercises["ej-e16-9"];
+  assert.equal(runAst('def merge_sort(lista):\n    if False: merge_sort([])\n    return sorted(lista)', ex9.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex9.solution, ex9.astChecks).every((x) => x.ok), true);
+
+  // 2. bisect rechazado en búsqueda binaria (ej-e16-7 y ej-m16-mb-1)
+  const ex7 = exercises["ej-e16-7"];
+  assert.equal(runAst('import bisect\ndef busqueda_binaria(lista, objetivo):\n    while False: pass\n    return bisect.bisect_left(lista, objetivo)', ex7.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex7.solution, ex7.astChecks).every((x) => x.ok), true);
+
+  const mb1 = exercises["ej-m16-mb-1"];
+  assert.equal(runAst('from bisect import bisect_left\nclass IndiceCuentas: pass\ndef buscar_movimiento_binario(c, t):\n    if False: raise ValueError()\n    return bisect_left(c, t)', mb1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb1.solution, mb1.astChecks).every((x) => x.ok), true);
+
+  // 3. collections.deque rechazado en colas manuales (ej-e16-4 y ej-m16-mb-2)
+  const ex4 = exercises["ej-e16-4"];
+  assert.equal(runAst('from collections import deque\nclass NodoCola: pass\nclass ColaAtencion:\n    def __init__(self): self.q = deque()\n    def desencolar(self): raise IndexError()', ex4.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex4.solution, ex4.astChecks).every((x) => x.ok), true);
+
+  const mb2 = exercises["ej-m16-mb-2"];
+  assert.equal(runAst('import heapq\nfrom collections import deque\nclass ColaTransferencias:\n    def __init__(self): self.q = deque()\ndef top_k_transferencias(t, k): return []', mb2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb2.solution, mb2.astChecks).every((x) => x.ok), true);
+
+  // 4. functools / lru_cache rechazados en DP manual (ej-e16-20 y ej-m16-7-2)
+  const ex20 = exercises["ej-e16-20"];
+  assert.equal(runAst('from functools import lru_cache\n@lru_cache(maxsize=None)\ndef formas_escalera(n):\n    if n < 0: raise ValueError()\n    return 1 if n <= 1 else formas_escalera(n-1) + formas_escalera(n-2)', ex20.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex20.solution, ex20.astChecks).every((x) => x.ok), true);
+
+  const ex72 = exercises["ej-m16-7-2"];
+  assert.equal(runAst('from functools import cache\n@cache\ndef cambio_minimo(monedas, monto):\n    for m in monedas: pass\n    return 0', ex72.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex72.solution, ex72.astChecks).every((x) => x.ok), true);
+});
+
+test("M16 (ej-e16-1..20, ej-m16-3-2, ej-m16-7-2) y Mini Banco v4 (ej-m16-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m16Ids = [
+    "ej-e16-1", "ej-e16-2", "ej-e16-3", "ej-e16-4", "ej-e16-5",
+    "ej-e16-6", "ej-m16-3-2", "ej-e16-7", "ej-e16-8", "ej-e16-9", "ej-e16-10",
+    "ej-e16-11", "ej-e16-12", "ej-e16-13", "ej-e16-14", "ej-e16-15", "ej-e16-16",
+    "ej-e16-20", "ej-m16-7-2", "ej-e16-17", "ej-e16-18", "ej-e16-19",
+    "ej-m16-mb-1", "ej-m16-mb-2", "ej-m16-mb-3"
+  ];
+  for (const id of m16Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M16 + Mini Banco v4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

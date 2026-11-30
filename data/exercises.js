@@ -12486,488 +12486,1403 @@ def test_monto_invalido():
 
   "ej-e16-1": {
     id: "ej-e16-1",
-    title: "Ejercicio E16.1: Mide y compara con timeit",
-    description: "Compara el tiempo de buscar <code>9999</code> en una lista vs. un conjunto de 10.000 elementos usando <code>timeit.timeit</code> e imprime ambos tiempos.",
-    filename: "ejercicio_e16_1.py",
-    starterCode: `import timeit
-lista = list(range(10000))
-conjunto = set(lista)
-`,
-    solution: `import timeit
-lista = list(range(10000))
-conjunto = set(lista)
-t1 = timeit.timeit("9999 in lista", globals=globals(), number=500)
-t2 = timeit.timeit("9999 in conjunto", globals=globals(), number=500)
-print(f"lista={t1:.6f} set={t2:.6f}")`,
-    tests: [{ label: "Mide ambos tiempos con timeit", inputs: [], regex: "lista=\\d+\\.\\d+ set=\\d+\\.\\d+" }],
-    astChecks: [{ requireImports: ["timeit"], message: "Importa `timeit`." }]
-  },
-
-  "ej-e16-2": {
-    id: "ej-e16-2",
-    title: "Ejercicio E16.2: Clasifica complejidades Big-O",
-    description: "Asigna en la lista <code>comp</code> las complejidades <code>['O(1)', 'O(n)', 'O(n^2)', 'O(log n)', 'O(n log n)']</code> correspondientes a: acceso por índice, búsqueda lineal, doble bucle, búsqueda binaria y Merge Sort.",
-    filename: "ejercicio_e16_2.py",
-    starterCode: `comp = []
-print(comp)
-`,
-    solution: `comp = ["O(1)", "O(n)", "O(n^2)", "O(log n)", "O(n log n)"]
-print(comp)`,
-    tests: [{ label: "Clasifica las 5 complejidades", inputs: [], regex: "O\\(1\\)[\\s\\S]+O\\(n log n\\)" }],
-    astChecks: [{ requireLists: true, message: "Usa una lista." }]
-  },
-
-  "ej-e16-3": {
-    id: "ej-e16-3",
-    title: "Ejercicio E16.3: Paréntesis balanceados (Pila)",
-    description: "Implementa <code>balanceados(s)</code> usando una pila (lista) para validar <code>()[]{}</code>.",
-    filename: "ejercicio_e16_3.py",
-    starterCode: `def balanceados(s):
-    pila = []
+    level: 1,
+    title: "Ejercicio E16.1 (Nivel 1): Contar comparaciones O(n) vs O(n²)",
+    description: "Implementa dos funciones deterministas sobre listas de códigos de boleta: `contar_busqueda_lineal(datos, objetivo)` devuelve `(encontrado, comparaciones)` contando cuántas comparaciones `elemento == objetivo` ejecuta hasta encontrarlo o terminar; y `contar_pares_duplicados(datos)` cuenta cuántos pares `(i, j)` con `i < j` tienen el mismo valor, devolviendo `(duplicados, comparaciones)`.",
+    filename: "ej_e16_1.py",
+    starterCode: `def contar_busqueda_lineal(datos, objetivo):
+    # Recorre datos y cuenta cada comparacion elemento == objetivo
     pass
 
-print(balanceados("({[]})"))
-print(balanceados("([)]"))
+
+def contar_pares_duplicados(datos):
+    # Recorre pares (i, j) con i < j y devuelve (duplicados, comparaciones)
+    pass
 `,
-    solution: `def balanceados(s):
-    pila = []
+    solution: `def contar_busqueda_lineal(datos, objetivo):
+    comparaciones = 0
+    for valor in datos:
+        comparaciones += 1
+        if valor == objetivo:
+            return (True, comparaciones)
+    return (False, comparaciones)
+
+
+def contar_pares_duplicados(datos):
+    comparaciones = 0
+    duplicados = 0
+    n = len(datos)
+    for i in range(n):
+        for j in range(i + 1, n):
+            comparaciones += 1
+            if datos[i] == datos[j]:
+                duplicados += 1
+    return (duplicados, comparaciones)
+`,
+    hints: [{"level": 1, "text": "En `contar_busqueda_lineal`, incrementa `comparaciones += 1` antes del `if valor == objetivo` y retorna `(True, comparaciones)` apenas lo encuentres."}, {"level": 2, "text": "En `contar_pares_duplicados`, usa dos bucles anidados: `for i in range(len(datos)):` y `for j in range(i + 1, len(datos)):`."}, {"level": 3, "text": "Para `n` elementos, el doble bucle ejecuta exactamente `n * (n - 1) // 2` comparaciones (crecimiento O(n²))."}],
+    tests: [
+      { label: "Caso típico: búsqueda encontrada y pares con duplicados", inputs: [], appendCode: `print(contar_busqueda_lineal([101, 205, 309, 412], 309))
+print(contar_pares_duplicados([10, 20, 10, 30, 20]))`, expectedOutput: "(True, 3)\n(2, 10)" },
+      { label: "Caso borde: lista vacía y objetivo ausente", inputs: [], appendCode: `print(contar_busqueda_lineal([], 5))
+print(contar_busqueda_lineal([1, 2, 3], 9))
+print(contar_pares_duplicados([]))`, expectedOutput: "(False, 0)\n(False, 3)\n(0, 0)" },
+      { label: "Crecimiento cuadrático n=20 (oculto)", inputs: [], hidden: true, appendCode: `dup, ops = contar_pares_duplicados(list(range(20)))
+print(dup, ops)
+print(contar_busqueda_lineal(list(range(50)), 49))`, expectedOutput: "0 190\n(True, 50)" },
+    ],
+    astChecks: [{"requireDefs": ["contar_busqueda_lineal", "contar_pares_duplicados"], "message": "Define ambas funciones solicitadas"}, {"requireLoops": ["for"], "message": "Usa bucles for para recorrer los datos"}, {"forbidConstReturn": true, "message": "Calcula el resultado dinámicamente"}],
+  },
+  "ej-e16-2": {
+    id: "ej-e16-2",
+    level: 2,
+    title: "Ejercicio E16.2 (Nivel 2): Clasificar razón de crecimiento Big-O",
+    description: "Implementa `clasificar_crecimiento(ops_n, ops_2n)` que recibe el conteo de operaciones para tamaño `n` y para tamaño `2n` (`ops_n > 0`). Devuelve `'O(1)'` si `razon <= 1.25`, `'O(log n)'` si `ops_2n - ops_n <= 2` y `razon <= 1.6`, `'O(n)'` si `razon <= 2.3`, `'O(n log n)'` si `razon <= 3.0`, `'O(n^2)'` si `razon <= 5.0`, y `'O(2^n)'` en caso contrario. Si `ops_n <= 0` o `ops_2n < 0`, lanza `ValueError`.",
+    filename: "ej_e16_2.py",
+    starterCode: `def clasificar_crecimiento(ops_n, ops_2n):
+    # Valida ops_n > 0 y ops_2n >= 0, calcula razon = ops_2n / ops_n y clasifica
+    pass
+`,
+    solution: `def clasificar_crecimiento(ops_n, ops_2n):
+    if ops_n <= 0 or ops_2n < 0:
+        raise ValueError("Los conteos de operaciones deben ser validos")
+    razon = ops_2n / ops_n
+    if ops_2n > ops_n and (ops_2n - ops_n) <= 2 and razon <= 1.6:
+        return "O(log n)"
+    if razon <= 1.25:
+        return "O(1)"
+    if razon <= 2.3:
+        return "O(n)"
+    if razon <= 3.0:
+        return "O(n log n)"
+    if razon <= 5.0:
+        return "O(n^2)"
+    return "O(2^n)"
+`,
+    hints: [{"level": 1, "text": "Primero valida `if ops_n <= 0 or ops_2n < 0: raise ValueError(...)`."}, {"level": 2, "text": "Calcula `razon = ops_2n / ops_n` y evalúa los umbrales en orden ascendente: O(1), O(log n), O(n), O(n log n), O(n^2) y O(2^n)."}, {"level": 3, "text": "Para O(log n) verifica `(ops_2n - ops_n) <= 2 and razon <= 1.6` antes de O(n)."}],
+    tests: [
+      { label: "Casos típicos de cada clase Big-O", inputs: [], appendCode: `print(clasificar_crecimiento(10, 10))
+print(clasificar_crecimiento(100, 200))
+print(clasificar_crecimiento(100, 400))
+print(clasificar_crecimiento(100, 1000))`, expectedOutput: "O(1)\nO(n)\nO(n^2)\nO(2^n)" },
+      { label: "Casos borde: O(log n), O(n log n) y ValueError", inputs: [], appendCode: `print(clasificar_crecimiento(4, 5))
+print(clasificar_crecimiento(100, 250))
+try:
+    clasificar_crecimiento(0, 10)
+    print('NO_ERR')
+except ValueError:
+    print('VALUE_ERROR')`, expectedOutput: "O(log n)\nO(n log n)\nVALUE_ERROR" },
+      { label: "Verificación de fronteras y negativos (oculto)", inputs: [], hidden: true, appendCode: `print(clasificar_crecimiento(100, 125))
+print(clasificar_crecimiento(100, 230))
+try:
+    clasificar_crecimiento(10, -1)
+except ValueError:
+    print('NEG_OK')`, expectedOutput: "O(1)\nO(n)\nNEG_OK" },
+    ],
+    astChecks: [{"requireDefs": ["clasificar_crecimiento"], "message": "Define clasificar_crecimiento(ops_n, ops_2n)"}, {"requireRaise": true, "message": "Lanza ValueError para conteos inválidos"}, {"requireIf": true, "message": "Usa condicionales para clasificar la razón"}],
+  },
+  "ej-e16-3": {
+    id: "ej-e16-3",
+    level: 1,
+    title: "Ejercicio E16.3 (Nivel 1): Paréntesis balanceados con pila",
+    description: "Implementa `esta_balanceado(expresion)` usando una pila (lista con `append` y `pop`) que verifique si los delimitadores `()`, `[]` y `{}` están correctamente balanceados y anidados, ignorando cualquier otro carácter (letras, números, operadores).",
+    filename: "ej_e16_3.py",
+    starterCode: `def esta_balanceado(expresion):
+    # Usa una pila para validar (), [] y {} ignorando otros caracteres
+    pass
+`,
+    solution: `def esta_balanceado(expresion):
     pares = {")": "(", "]": "[", "}": "{"}
-    for ch in s:
-        if ch in "([{":
+    aperturas = set(pares.values())
+    pila = []
+    for ch in expresion:
+        if ch in aperturas:
             pila.append(ch)
         elif ch in pares:
             if not pila or pila.pop() != pares[ch]:
                 return False
     return len(pila) == 0
-
-print(balanceados("({[]})"))
-print(balanceados("([)]"))`,
+`,
+    hints: [{"level": 1, "text": "Crea un diccionario `pares = {')': '(', ']': '[', '}': '{'}` y una lista `pila = []`."}, {"level": 2, "text": "Cuando veas un símbolo de apertura, haz `pila.append(ch)`. Cuando veas uno de cierre, comprueba que la pila no esté vacía y que `pila.pop() == pares[ch]`."}, {"level": 3, "text": "Al terminar el recorrido, la expresión solo está balanceada si `len(pila) == 0`."}],
     tests: [
-      { label: "Valida casos visibles", inputs: [], regex: "True\\nFalse" },
-      { label: "Caso oculto cadena vacía", inputs: [], hidden: true, regex: "True" }
+      { label: "Expresiones válidas e inválidas típicas", inputs: [], appendCode: `print(esta_balanceado('({[1 + 2] * 3})'))
+print(esta_balanceado('([)]'))
+print(esta_balanceado('((()'))`, expectedOutput: "True\nFalse\nFalse" },
+      { label: "Casos borde: cadena vacía y cierre sin apertura", inputs: [], appendCode: `print(esta_balanceado(''))
+print(esta_balanceado(']'))
+print(esta_balanceado('solo texto 123'))`, expectedOutput: "True\nFalse\nTrue" },
+      { label: "Anidamiento profundo y cruces (oculto)", inputs: [], hidden: true, appendCode: `print(esta_balanceado('{' * 20 + '}' * 20))
+print(esta_balanceado('{[()]}([])'))
+print(esta_balanceado('(()))'))`, expectedOutput: "True\nTrue\nFalse" },
     ],
-    astChecks: [{ requireDefs: ["balanceados"], message: "Define `balanceados`." }]
+    astChecks: [{"requireDefs": ["esta_balanceado"], "message": "Define esta_balanceado(expresion)"}, {"requireLoops": ["for"], "message": "Recorre la expresión con un bucle for"}, {"requireCalls": ["append", "pop"], "message": "Usa operaciones de pila append y pop"}, {"forbidConstReturn": true, "message": "No devuelvas un valor constante"}],
   },
-
   "ej-e16-4": {
     id: "ej-e16-4",
-    title: "Ejercicio E16.4: Cola de atención con deque",
-    description: "Simula una fila con <code>collections.deque</code>: agrega 3 clientes y atiende los 2 primeros con <code>popleft()</code>.",
-    filename: "ejercicio_e16_4.py",
-    starterCode: `from collections import deque
-`,
-    solution: `from collections import deque
-cola = deque(["Ana", "Luis", "Eva"])
-print(cola.popleft())
-print(cola.popleft())
-print(list(cola))`,
-    tests: [{ label: "Atiende en orden FIFO", inputs: [], regex: "Ana\\nLuis\\n\\['Eva'\\]" }],
-    astChecks: [{ requireImports: ["collections"], message: "Importa `deque` desde `collections`." }, { requireCalls: ["popleft"], message: "Usa `popleft()`." }]
-  },
+    level: 2,
+    title: "Ejercicio E16.4 (Nivel 2): Cola FIFO manual en O(1) sin deque",
+    description: "Implementa una clase `NodoCola` (`valor`, `siguiente=None`) y una clase `ColaAtencion` desde cero (sin importar `collections` ni usar `deque` ni `pop(0)`). Debe ofrecer `encolar(valor)` en O(1), `desencolar()` en O(1) (lanzando `IndexError` si está vacía), `frente()` (lanzando `IndexError` si está vacía), `esta_vacia()` y `__len__()`.",
+    filename: "ej_e16_4.py",
+    starterCode: `class NodoCola:
+    def __init__(self, valor, siguiente=None):
+        self.valor = valor
+        self.siguiente = siguiente
 
+
+class ColaAtencion:
+    def __init__(self):
+        # Mantener cabeza, cola y tamano para O(1)
+        pass
+
+    def encolar(self, valor):
+        pass
+
+    def desencolar(self):
+        pass
+
+    def frente(self):
+        pass
+
+    def esta_vacia(self):
+        pass
+
+    def __len__(self):
+        pass
+`,
+    solution: `class NodoCola:
+    def __init__(self, valor, siguiente=None):
+        self.valor = valor
+        self.siguiente = siguiente
+
+
+class ColaAtencion:
+    def __init__(self):
+        self._cabeza = None
+        self._cola = None
+        self._tamano = 0
+
+    def encolar(self, valor):
+        nuevo = NodoCola(valor)
+        if self._cola is None:
+            self._cabeza = nuevo
+            self._cola = nuevo
+        else:
+            self._cola.siguiente = nuevo
+            self._cola = nuevo
+        self._tamano += 1
+
+    def desencolar(self):
+        if self._cabeza is None:
+            raise IndexError("Cola vacia")
+        valor = self._cabeza.valor
+        self._cabeza = self._cabeza.siguiente
+        if self._cabeza is None:
+            self._cola = None
+        self._tamano -= 1
+        return valor
+
+    def frente(self):
+        if self._cabeza is None:
+            raise IndexError("Cola vacia")
+        return self._cabeza.valor
+
+    def esta_vacia(self):
+        return self._tamano == 0
+
+    def __len__(self):
+        return self._tamano
+`,
+    hints: [{"level": 1, "text": "Guarda `self._cabeza`, `self._cola` y `self._tamano = 0` en `__init__`."}, {"level": 2, "text": "Al encolar cuando `self._cola is None`, ambos punteros (`_cabeza` y `_cola`) apuntan al nuevo nodo."}, {"level": 3, "text": "Al desencolar el último nodo (`self._cabeza` pasa a `None`), no olvides asignar `self._cola = None` también."}],
+    tests: [
+      { label: "Orden FIFO en ventanilla y longitud", inputs: [], appendCode: `c = ColaAtencion()
+c.encolar('T-01')
+c.encolar('T-02')
+c.encolar('T-03')
+print(len(c), c.frente(), c.desencolar(), c.desencolar(), len(c))`, expectedOutput: "3 T-01 T-01 T-02 1" },
+      { label: "Vaciado completo, re-encolado e IndexError", inputs: [], appendCode: `c = ColaAtencion()
+try:
+    c.desencolar()
+    print('NO_ERR')
+except IndexError:
+    print('INDEX_ERR')
+c.encolar('A')
+print(c.desencolar(), c.esta_vacia())
+c.encolar('B')
+print(c.frente(), len(c))`, expectedOutput: "INDEX_ERR\nA True\nB 1" },
+      { label: "Cola grande de 2000 turnos (oculto)", inputs: [], hidden: true, appendCode: `c = ColaAtencion()
+for i in range(2000):
+    c.encolar(i)
+salida = [c.desencolar() for _ in range(2000)]
+print(salida[0], salida[-1], c.esta_vacia(), len(c))`, expectedOutput: "0 1999 True 0" },
+    ],
+    astChecks: [{"requireClasses": ["NodoCola", "ColaAtencion"], "message": "Define NodoCola y ColaAtencion"}, {"forbidImports": ["collections"], "message": "Implementa la cola manualmente sin importar collections"}, {"forbidCalls": ["deque"], "message": "No uses deque; implementa la cola con nodos"}, {"requireRaise": true, "message": "Lanza IndexError al desencolar o consultar una cola vacía"}],
+  },
   "ej-e16-5": {
     id: "ej-e16-5",
-    title: "Ejercicio E16.5: Lista enlazada simple",
-    description: "Implementa <code>Nodo</code> y <code>ListaEnlazada</code> con método <code>agregar(v)</code> y <code>buscar(v)</code>.",
-    filename: "ejercicio_e16_5.py",
+    level: 2,
+    title: "Ejercicio E16.5 (Nivel 2): Lista enlazada simple completa",
+    description: "Implementa `Nodo` (`valor`, `siguiente=None`) y `ListaEnlazada` con `agregar_inicio(valor)`, `agregar_final(valor)`, `buscar(valor)` (devuelve `True`/`False`), `eliminar(valor)` (elimina la primera aparición y devuelve `True` si la borró o `False` si no existía) y `a_lista()` (devuelve una lista Python con los valores en orden).",
+    filename: "ej_e16_5.py",
     starterCode: `class Nodo:
-    def __init__(self, val, sig=None):
-        self.val, self.sig = val, sig
+    def __init__(self, valor, siguiente=None):
+        self.valor = valor
+        self.siguiente = siguiente
+
 
 class ListaEnlazada:
     def __init__(self):
         self.cabeza = None
+
+    def agregar_inicio(self, valor):
+        pass
+
+    def agregar_final(self, valor):
+        pass
+
+    def buscar(self, valor):
+        pass
+
+    def eliminar(self, valor):
+        pass
+
+    def a_lista(self):
+        pass
 `,
     solution: `class Nodo:
-    def __init__(self, val, sig=None):
-        self.val, self.sig = val, sig
+    def __init__(self, valor, siguiente=None):
+        self.valor = valor
+        self.siguiente = siguiente
+
 
 class ListaEnlazada:
     def __init__(self):
         self.cabeza = None
 
-    def agregar(self, v):
-        self.cabeza = Nodo(v, self.cabeza)
+    def agregar_inicio(self, valor):
+        self.cabeza = Nodo(valor, self.cabeza)
 
-    def buscar(self, v):
-        cur = self.cabeza
-        while cur:
-            if cur.val == v:
+    def agregar_final(self, valor):
+        nuevo = Nodo(valor)
+        if self.cabeza is None:
+            self.cabeza = nuevo
+            return
+        actual = self.cabeza
+        while actual.siguiente is not None:
+            actual = actual.siguiente
+        actual.siguiente = nuevo
+
+    def buscar(self, valor):
+        actual = self.cabeza
+        while actual is not None:
+            if actual.valor == valor:
                 return True
-            cur = cur.sig
+            actual = actual.siguiente
         return False
 
-le = ListaEnlazada()
-le.agregar(10)
-le.agregar(20)
-print(le.buscar(10), le.buscar(99))`,
-    tests: [{ label: "Busca nodos en la lista enlazada", inputs: [], regex: "True False" }],
-    astChecks: [{ requireClasses: ["Nodo", "ListaEnlazada"], message: "Define `Nodo` y `ListaEnlazada`." }]
-  },
+    def eliminar(self, valor):
+        if self.cabeza is None:
+            return False
+        if self.cabeza.valor == valor:
+            self.cabeza = self.cabeza.siguiente
+            return True
+        actual = self.cabeza
+        while actual.siguiente is not None:
+            if actual.siguiente.valor == valor:
+                actual.siguiente = actual.siguiente.siguiente
+                return True
+            actual = actual.siguiente
+        return False
 
+    def a_lista(self):
+        res = []
+        actual = self.cabeza
+        while actual is not None:
+            res.append(actual.valor)
+            actual = actual.siguiente
+        return res
+`,
+    hints: [{"level": 1, "text": "En `agregar_inicio(valor)`, basta una línea: `self.cabeza = Nodo(valor, self.cabeza)`."}, {"level": 2, "text": "En `eliminar(valor)`, trata primero los casos `self.cabeza is None` y `self.cabeza.valor == valor` antes del bucle `while actual.siguiente is not None`."}, {"level": 3, "text": "En `a_lista()`, recorre con `actual = self.cabeza` mientras `actual is not None` acumulando `actual.valor`."}],
+    tests: [
+      { label: "Inserciones al inicio y final, búsqueda y eliminación", inputs: [], appendCode: `le = ListaEnlazada()
+le.agregar_final(20)
+le.agregar_inicio(10)
+le.agregar_final(30)
+print(le.a_lista(), le.buscar(20), le.buscar(99))
+print(le.eliminar(20), le.a_lista())`, expectedOutput: "[10, 20, 30] True False\nTrue [10, 30]" },
+      { label: "Casos borde: eliminar cabeza, último y lista vacía", inputs: [], appendCode: `le = ListaEnlazada()
+print(le.eliminar(1), le.a_lista())
+le.agregar_final(5)
+print(le.eliminar(5), le.a_lista())
+le.agregar_final(7)
+le.agregar_final(8)
+print(le.eliminar(99), le.eliminar(8), le.a_lista())`, expectedOutput: "False []\nTrue []\nFalse True [7]" },
+      { label: "Eliminar solo primera ocurrencia en duplicados (oculto)", inputs: [], hidden: true, appendCode: `le = ListaEnlazada()
+for v in [4, 5, 4, 6]:
+    le.agregar_final(v)
+print(le.eliminar(4), le.a_lista())
+print(le.eliminar(4), le.a_lista())`, expectedOutput: "True [5, 4, 6]\nTrue [5, 6]" },
+    ],
+    astChecks: [{"requireClasses": ["Nodo", "ListaEnlazada"], "message": "Define las clases Nodo y ListaEnlazada"}, {"requireLoops": ["while"], "message": "Recorre los nodos con bucles while"}, {"forbidConstReturn": true, "message": "Implementa la lógica real sobre los nodos"}],
+  },
   "ej-e16-6": {
     id: "ej-e16-6",
-    title: "Ejercicio E16.6: Contador de palabras con Counter",
-    description: "Usa <code>collections.Counter</code> para contar frecuencias en <code>'sol luna sol mar sol'</code>.",
-    filename: "ejercicio_e16_6.py",
-    starterCode: `from collections import Counter
-texto = "sol luna sol mar sol"
+    level: 1,
+    title: "Ejercicio E16.6 (Nivel 1): Frecuencia de palabras con tabla hash",
+    description: "Implementa `top_palabras(texto, k)` usando una tabla hash (`dict`) para contar palabras (convertidas a minúsculas y separadas por espacios, limpiando signos `.,;:!?`) y devolver una lista de las `k` tuplas `(palabra, frecuencia)` más frecuentes, desempatando alfabéticamente por palabra. Si `k <= 0` o el texto está vacío, devuelve `[]`.",
+    filename: "ej_e16_6.py",
+    starterCode: `def top_palabras(texto, k):
+    # Cuenta frecuencias en un diccionario y devuelve las k mas frecuentes
+    pass
 `,
-    solution: `from collections import Counter
-texto = "sol luna sol mar sol"
-c = Counter(texto.split())
-print(c["sol"], c["luna"])`,
-    tests: [{ label: "Cuenta frecuencias", inputs: [], regex: "3 1" }],
-    astChecks: [{ requireImports: ["collections"], message: "Importa `Counter`." }]
+    solution: `def top_palabras(texto, k):
+    if k <= 0 or not texto.strip():
+        return []
+    conteo = {}
+    for bruto in texto.lower().split():
+        palabra = bruto.strip(".,;:!?")
+        if palabra:
+            conteo[palabra] = conteo.get(palabra, 0) + 1
+    ordenado = sorted(conteo.items(), key=lambda par: (-par[1], par[0]))
+    return ordenado[:k]
+`,
+    hints: [{"level": 1, "text": "Normaliza con `texto.lower().split()` y limpia cada palabra con `.strip('.,;:!?')`."}, {"level": 2, "text": "Acumula frecuencias en un diccionario `conteo[p] = conteo.get(p, 0) + 1` en O(n)."}, {"level": 3, "text": "Ordena `conteo.items()` con `key=lambda par: (-par[1], par[0])` y retorna `[:k]`."}],
+    tests: [
+      { label: "Conteo con desempate alfabético", inputs: [], appendCode: `print(top_palabras('Sol, luna, sol! mar luna sol.', 2))`, expectedOutput: "[('sol', 3), ('luna', 2)]" },
+      { label: "Casos borde: texto vacío, k=0 y k mayor que vocabulario", inputs: [], appendCode: `print(top_palabras('', 3))
+print(top_palabras('uno dos', 0))
+print(top_palabras('cafe te cafe', 10))`, expectedOutput: "[]\n[]\n[('cafe', 2), ('te', 1)]" },
+      { label: "Empate exacto de frecuencias (oculto)", inputs: [], hidden: true, appendCode: `print(top_palabras('lima bogota quito lima bogota quito', 2))`, expectedOutput: "[('bogota', 2), ('lima', 2)]" },
+    ],
+    astChecks: [{"requireDefs": ["top_palabras"], "message": "Define top_palabras(texto, k)"}, {"requireDicts": true, "message": "Usa un diccionario (tabla hash) para contar frecuencias"}, {"requireLoops": ["for"], "message": "Recorre las palabras con un bucle for"}],
   },
+  "ej-m16-3-2": {
+    id: "ej-m16-3-2",
+    level: 2,
+    title: "Ejercicio M16.3.2 (Nivel 2): Tabla hash propia con encadenamiento y Top-K con heap",
+    description: "Implementa `TablaHashSimple(capacidad=8)` con `poner(clave, valor)` (actualiza si la clave existe o agrega al cubeta `hash(clave) % capacidad`), `obtener(clave)` (lanza `KeyError` si no existe) y `cantidad()`. Además implementa `k_mayores_heap(numeros, k)` usando `heapq` para devolver los `k` números mayores en orden descendente (devuelve `[]` si `k <= 0`).",
+    filename: "ej_m16_3_2.py",
+    starterCode: `import heapq
 
+
+class TablaHashSimple:
+    def __init__(self, capacidad=8):
+        self._capacidad = capacidad
+        self._cubetas = [[] for _ in range(capacidad)]
+        self._total = 0
+
+    def poner(self, clave, valor):
+        pass
+
+    def obtener(self, clave):
+        pass
+
+    def cantidad(self):
+        pass
+
+
+def k_mayores_heap(numeros, k):
+    # Usa un min-heap de tamano k con heapq
+    pass
+`,
+    solution: `import heapq
+
+
+class TablaHashSimple:
+    def __init__(self, capacidad=8):
+        self._capacidad = capacidad
+        self._cubetas = [[] for _ in range(capacidad)]
+        self._total = 0
+
+    def _indice(self, clave):
+        return hash(clave) % self._capacidad
+
+    def poner(self, clave, valor):
+        cubeta = self._cubetas[self._indice(clave)]
+        for i, (k, _) in enumerate(cubeta):
+            if k == clave:
+                cubeta[i] = (clave, valor)
+                return
+        cubeta.append((clave, valor))
+        self._total += 1
+
+    def obtener(self, clave):
+        cubeta = self._cubetas[self._indice(clave)]
+        for k, v in cubeta:
+            if k == clave:
+                return v
+        raise KeyError(clave)
+
+    def cantidad(self):
+        return self._total
+
+
+def k_mayores_heap(numeros, k):
+    if k <= 0:
+        return []
+    heap = []
+    for num in numeros:
+        if len(heap) < k:
+            heapq.heappush(heap, num)
+        elif num > heap[0]:
+            heapq.heapreplace(heap, num)
+    return sorted(heap, reverse=True)
+`,
+    hints: [{"level": 1, "text": "En `TablaHashSimple`, calcula el cubeta con `idx = hash(clave) % self._capacidad` y recorre `self._cubetas[idx]` buscando `(k, v)`."}, {"level": 2, "text": "Si la clave ya existía en el cubeta, reemplaza el valor sin incrementar `self._total`."}, {"level": 3, "text": "Para `k_mayores_heap`, mantén un min-heap de a lo sumo `k` elementos con `heapq.heappush` y `heapq.heapreplace`, y devuelve `sorted(heap, reverse=True)`."}],
+    tests: [
+      { label: "Inserción, actualización, colisiones y KeyError", inputs: [], appendCode: `th = TablaHashSimple(2)
+th.poner('CL-1', 100)
+th.poner('CL-2', 200)
+th.poner('CL-3', 300)
+th.poner('CL-1', 150)
+print(th.obtener('CL-1'), th.obtener('CL-3'), th.cantidad())
+try:
+    th.obtener('NO')
+except KeyError:
+    print('KEY_ERR')`, expectedOutput: "150 300 3\nKEY_ERR" },
+      { label: "Top-K con heap en casos típicos y borde", inputs: [], appendCode: `print(k_mayores_heap([15, 3, 90, 42, 90, 7], 3))
+print(k_mayores_heap([5, 1], 0))
+print(k_mayores_heap([], 4))`, expectedOutput: "[90, 90, 42]\n[]\n[]" },
+      { label: "Flujo grande en heap y colisiones en capacidad 1 (oculto)", inputs: [], hidden: true, appendCode: `th = TablaHashSimple(1)
+for i in range(15):
+    th.poner(f'k{i}', i * 10)
+print(th.obtener('k14'), th.cantidad())
+print(k_mayores_heap(list(range(500)), 4))`, expectedOutput: "140 15\n[499, 498, 497, 496]" },
+    ],
+    astChecks: [{"requireClasses": ["TablaHashSimple"], "message": "Define la clase TablaHashSimple"}, {"requireDefs": ["k_mayores_heap"], "message": "Define k_mayores_heap(numeros, k)"}, {"requireImports": ["heapq"], "message": "Importa heapq para resolver k_mayores_heap"}, {"requireRaise": true, "message": "Lanza KeyError cuando la clave no existe"}],
+  },
   "ej-e16-7": {
     id: "ej-e16-7",
-    title: "Ejercicio E16.7: Búsqueda binaria",
-    description: "Implementa <code>busqueda_binaria(lista, x)</code> devolviendo el índice o <code>-1</code>.",
-    filename: "ejercicio_e16_7.py",
-    starterCode: `def busqueda_binaria(lista, x):
+    level: 1,
+    title: "Ejercicio E16.7 (Nivel 1): Búsqueda binaria O(log n) sin bisect",
+    description: "Implementa `busqueda_binaria(lista, objetivo)` de forma iterativa sin usar el módulo `bisect`. Debe devolver el índice donde aparece `objetivo` en la lista ordenada `lista`, o `-1` si no existe. El juez verifica mediante una lista instrumentada que el número de accesos sea O(log n).",
+    filename: "ej_e16_7.py",
+    starterCode: `def busqueda_binaria(lista, objetivo):
+    # Implementa busqueda binaria iterativa sin usar bisect
     pass
-
-print(busqueda_binaria([2, 5, 8, 12, 16], 12))
-print(busqueda_binaria([2, 5, 8, 12, 16], 7))
 `,
-    solution: `def busqueda_binaria(lista, x):
-    izq, der = 0, len(lista) - 1
+    solution: `def busqueda_binaria(lista, objetivo):
+    izq = 0
+    der = len(lista) - 1
     while izq <= der:
-        m = (izq + der) // 2
-        if lista[m] == x:
-            return m
-        if lista[m] < x:
-            izq = m + 1
+        medio = (izq + der) // 2
+        valor = lista[medio]
+        if valor == objetivo:
+            return medio
+        if valor < objetivo:
+            izq = medio + 1
         else:
-            der = m - 1
+            der = medio - 1
     return -1
+`,
+    hints: [{"level": 1, "text": "Inicializa `izq = 0` y `der = len(lista) - 1`, y usa el bucle `while izq <= der:`."}, {"level": 2, "text": "Calcula `medio = (izq + der) // 2` y guarda `valor = lista[medio]` en una variable para leer la posición solo una vez por iteración."}, {"level": 3, "text": "Actualiza `izq = medio + 1` si `valor < objetivo`, o `der = medio - 1` si `valor > objetivo`."}],
+    tests: [
+      { label: "Búsqueda en inicio, medio, fin y ausente", inputs: [], appendCode: `arr = [5, 12, 23, 34, 45, 56, 67]
+print(busqueda_binaria(arr, 5), busqueda_binaria(arr, 34), busqueda_binaria(arr, 67), busqueda_binaria(arr, 40))`, expectedOutput: "0 3 6 -1" },
+      { label: "Casos borde: lista vacía y un solo elemento", inputs: [], appendCode: `print(busqueda_binaria([], 10))
+print(busqueda_binaria([42], 42))
+print(busqueda_binaria([42], 7))`, expectedOutput: "-1\n0\n-1" },
+      { label: "Verificación determinista O(log n) con ListaContada (oculto)", inputs: [], hidden: true, appendCode: `class ListaContada:
+    def __init__(self, datos):
+        self._d = datos
+        self.accesos = 0
+    def __len__(self):
+        return len(self._d)
+    def __getitem__(self, i):
+        self.accesos += 1
+        return self._d[i]
 
-print(busqueda_binaria([2, 5, 8, 12, 16], 12))
-print(busqueda_binaria([2, 5, 8, 12, 16], 7))`,
-    tests: [{ label: "Encuentra índice 3 y -1", inputs: [], regex: "3\\n-1" }],
-    astChecks: [{ requireDefs: ["busqueda_binaria"], message: "Define `busqueda_binaria`." }]
+lc = ListaContada(list(range(0, 20000, 2)))
+idx = busqueda_binaria(lc, 19998)
+print(idx, lc.accesos <= 35)
+lc2 = ListaContada(list(range(0, 20000, 2)))
+idx2 = busqueda_binaria(lc2, 19999)
+print(idx2, lc2.accesos <= 35)`, expectedOutput: "9999 True\n-1 True" },
+    ],
+    astChecks: [{"requireDefs": ["busqueda_binaria"], "message": "Define busqueda_binaria(lista, objetivo)"}, {"requireLoops": ["while"], "message": "Usa un bucle while para dividir el intervalo"}, {"forbidImports": ["bisect"], "message": "Implementa la búsqueda binaria manualmente sin bisect"}, {"forbidConstReturn": true, "message": "Calcula el índice dinámicamente"}],
   },
-
   "ej-e16-8": {
     id: "ej-e16-8",
-    title: "Ejercicio E16.8: Ordenamiento por inserción",
-    description: "Implementa <code>insertion_sort(arr)</code> sin usar <code>sort()</code> ni <code>sorted()</code>.",
-    filename: "ejercicio_e16_8.py",
-    starterCode: `def insertion_sort(arr):
+    level: 2,
+    title: "Ejercicio E16.8 (Nivel 2): Ordenamiento por inserción manual",
+    description: "Implementa `ordenar_insercion(lista)` devolviendo una **nueva** lista ordenada ascendentemente mediante Insertion Sort, sin modificar la lista original y sin usar `sorted()` ni `.sort()`.",
+    filename: "ej_e16_8.py",
+    starterCode: `def ordenar_insercion(lista):
+    # Devuelve una nueva lista ordenada usando Insertion Sort (sin sorted ni .sort)
     pass
-
-print(insertion_sort([5, 2, 4, 1, 3]))
 `,
-    solution: `def insertion_sort(arr):
-    a = list(arr)
-    for i in range(1, len(a)):
-        clave = a[i]
+    solution: `def ordenar_insercion(lista):
+    copia = list(lista)
+    for i in range(1, len(copia)):
+        clave = copia[i]
         j = i - 1
-        while j >= 0 and a[j] > clave:
-            a[j + 1] = a[j]
+        while j >= 0 and copia[j] > clave:
+            copia[j + 1] = copia[j]
             j -= 1
-        a[j + 1] = clave
-    return a
-
-print(insertion_sort([5, 2, 4, 1, 3]))`,
-    tests: [{ label: "Ordena la lista", inputs: [], regex: "\\[1, 2, 3, 4, 5\\]" }],
-    astChecks: [{ requireLoops: ["for", "while"], message: "Usa bucles `for` y `while`." }]
+        copia[j + 1] = clave
+    return copia
+`,
+    hints: [{"level": 1, "text": "Comienza copiando la entrada con `copia = list(lista)` para no mutar el argumento original."}, {"level": 2, "text": "Para cada índice `i` desde `1` hasta `len(copia) - 1`, guarda `clave = copia[i]` y desplaza a la derecha los elementos mayores mientras `j >= 0 and copia[j] > clave`."}, {"level": 3, "text": "Inserta `clave` en `copia[j + 1]` y devuelve `copia` al final."}],
+    tests: [
+      { label: "Ordenamiento típico sin mutar la entrada", inputs: [], appendCode: `orig = [34, 8, 64, 51, 32, 21]
+print(ordenar_insercion(orig))
+print(orig)`, expectedOutput: "[8, 21, 32, 34, 51, 64]\n[34, 8, 64, 51, 32, 21]" },
+      { label: "Casos borde: vacía, un elemento y duplicados negativos", inputs: [], appendCode: `print(ordenar_insercion([]))
+print(ordenar_insercion([7]))
+print(ordenar_insercion([3, -1, 3, 0, -1]))`, expectedOutput: "[]\n[7]\n[-1, -1, 0, 3, 3]" },
+      { label: "Lista invertida (oculto)", inputs: [], hidden: true, appendCode: `print(ordenar_insercion(list(range(15, 0, -1))))`, expectedOutput: "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]" },
+    ],
+    astChecks: [{"requireDefs": ["ordenar_insercion"], "message": "Define ordenar_insercion(lista)"}, {"requireLoops": ["for", "while"], "message": "Usa bucles for y while para Insertion Sort"}, {"forbidCalls": ["sorted", "sort"], "message": "Implementa el ordenamiento manualmente sin sorted() ni .sort()"}],
   },
-
   "ej-e16-9": {
     id: "ej-e16-9",
-    title: "Ejercicio E16.9: Merge Sort recursivo",
-    description: "Implementa <code>merge_sort(arr)</code> recursivamente.",
-    filename: "ejercicio_e16_9.py",
-    starterCode: `def merge_sort(arr):
+    level: 2,
+    title: "Ejercicio E16.9 (Nivel 2): Merge Sort recursivo O(n log n)",
+    description: "Implementa `merge_sort(lista)` devolviendo una nueva lista ordenada ascendentemente mediante dividir y conquistar (Merge Sort), sin usar `sorted()` ni `.sort()`.",
+    filename: "ej_e16_9.py",
+    starterCode: `def merge_sort(lista):
+    # Divide en dos mitades, ordena recursivamente y mezcla en O(n log n)
     pass
-
-print(merge_sort([38, 27, 43, 3, 9, 82, 10]))
 `,
-    solution: `def merge_sort(arr):
-    if len(arr) <= 1:
-        return arr
-    m = len(arr) // 2
-    izq = merge_sort(arr[:m])
-    der = merge_sort(arr[m:])
-    res, i, j = [], 0, 0
+    solution: `def merge_sort(lista):
+    if len(lista) <= 1:
+        return list(lista)
+    medio = len(lista) // 2
+    izq = merge_sort(lista[:medio])
+    der = merge_sort(lista[medio:])
+    mezcla = []
+    i = 0
+    j = 0
     while i < len(izq) and j < len(der):
         if izq[i] <= der[j]:
-            res.append(izq[i]); i += 1
+            mezcla.append(izq[i])
+            i += 1
         else:
-            res.append(der[j]); j += 1
-    return res + izq[i:] + der[j:]
-
-print(merge_sort([38, 27, 43, 3, 9, 82, 10]))`,
-    tests: [{ label: "Ordena con Merge Sort", inputs: [], regex: "\\[3, 9, 10, 27, 38, 43, 82\\]" }],
-    astChecks: [{ requireDefs: ["merge_sort"], message: "Define `merge_sort`." }]
+            mezcla.append(der[j])
+            j += 1
+    mezcla.extend(izq[i:])
+    mezcla.extend(der[j:])
+    return mezcla
+`,
+    hints: [{"level": 1, "text": "Caso base: si `len(lista) <= 1`, devuelve `list(lista)`."}, {"level": 2, "text": "Divide en `medio = len(lista) // 2`, ordena recursivamente `lista[:medio]` y `lista[medio:]`."}, {"level": 3, "text": "Mezcla ambas mitades con dos índices `i` y `j`, usando `<=` para mantener estabilidad, y agrega el remanente con `.extend(...)`."}],
+    tests: [
+      { label: "Ordenamiento típico con duplicados", inputs: [], appendCode: `print(merge_sort([38, 27, 43, 3, 9, 82, 10, 27]))`, expectedOutput: "[3, 9, 10, 27, 27, 38, 43, 82]" },
+      { label: "Casos borde: vacía, un elemento y ya ordenada", inputs: [], appendCode: `print(merge_sort([]))
+print(merge_sort([99]))
+print(merge_sort([1, 2, 3, 4]))`, expectedOutput: "[]\n[99]\n[1, 2, 3, 4]" },
+      { label: "Lista grande invertida de 200 elementos (oculto)", inputs: [], hidden: true, appendCode: `res = merge_sort(list(range(200, 0, -1)))
+print(res[0], res[99], res[-1], len(res))`, expectedOutput: "1 100 200 200" },
+    ],
+    astChecks: [{"requireDefs": ["merge_sort"], "message": "Define merge_sort(lista)"}, {"requireDefCalled": ["merge_sort"], "message": "Llama recursivamente a merge_sort"}, {"forbidCalls": ["sorted", "sort"], "message": "Implementa Merge Sort manualmente sin sorted() ni .sort()"}],
   },
-
   "ej-e16-10": {
     id: "ej-e16-10",
-    title: "Ejercicio E16.10: Ordena diccionarios por dos criterios",
-    description: "Ordena <code>items = [{'n':'b','p':2}, {'n':'a','p':2}, {'n':'c','p':1}]</code> por <code>p</code> y luego por <code>n</code> sin usar <code>.sort()</code>.",
-    filename: "ejercicio_e16_10.py",
-    starterCode: `items = [{"n": "b", "p": 2}, {"n": "a", "p": 2}, {"n": "c", "p": 1}]
+    level: 2,
+    title: "Ejercicio E16.10 (Nivel 2): Ordenamiento multicriterio estable (Timsort)",
+    description: "Implementa `ordenar_movimientos(movimientos)` que recibe una lista de diccionarios con llaves `'fecha'` (ISO `'YYYY-MM-DD'`), `'monto'` (entero) y `'id'` (texto). Devuelve una nueva lista ordenada por `'fecha'` descendente (más reciente primero), luego `'monto'` descendente, y finalmente `'id'` ascendente, sin mutar la lista original.",
+    filename: "ej_e16_10.py",
+    starterCode: `def ordenar_movimientos(movimientos):
+    # Ordena por fecha desc, monto desc e id asc sin mutar la lista original
+    pass
 `,
-    solution: `items = [{"n": "b", "p": 2}, {"n": "a", "p": 2}, {"n": "c", "p": 1}]
-a = list(items)
-for i in range(len(a)):
-    for j in range(0, len(a) - i - 1):
-        if (a[j]["p"], a[j]["n"]) > (a[j + 1]["p"], a[j + 1]["n"]):
-            a[j], a[j + 1] = a[j + 1], a[j]
-print([x["n"] for x in a])`,
-    tests: [{ label: "Ordena ['c', 'a', 'b']", inputs: [], regex: "\\['c', 'a', 'b'\\]" }],
-    astChecks: [{ requireLoops: ["for"], message: "Ordena manualmente con bucles." }]
+    solution: `def ordenar_movimientos(movimientos):
+    por_id = sorted(movimientos, key=lambda m: m["id"])
+    por_monto = sorted(por_id, key=lambda m: m["monto"], reverse=True)
+    return sorted(por_monto, key=lambda m: m["fecha"], reverse=True)
+`,
+    hints: [{"level": 1, "text": "Aprovecha la estabilidad de `sorted()` en Python (Timsort): ordena desde el criterio menos prioritario (`id` ascendente) hasta el más prioritario (`fecha` descendente)."}, {"level": 2, "text": "Primero `sorted(movimientos, key=lambda m: m['id'])`, luego por `monto` con `reverse=True`, y al final por `fecha` con `reverse=True`."}, {"level": 3, "text": "Como `sorted()` crea una lista nueva en cada paso, la lista original nunca se muta."}],
+    tests: [
+      { label: "Ordenamiento por fecha desc, monto desc e id asc", inputs: [], appendCode: `movs = [
+    {"id": "M3", "fecha": "2026-05-10", "monto": 500},
+    {"id": "M1", "fecha": "2026-05-10", "monto": 500},
+    {"id": "M2", "fecha": "2026-05-10", "monto": 900},
+    {"id": "M4", "fecha": "2026-05-12", "monto": 100},
+]
+print([m["id"] for m in ordenar_movimientos(movs)])
+print([m["id"] for m in movs])`, expectedOutput: "['M4', 'M2', 'M1', 'M3']\n['M3', 'M1', 'M2', 'M4']" },
+      { label: "Casos borde: lista vacía y un movimiento", inputs: [], appendCode: `print(ordenar_movimientos([]))
+print(ordenar_movimientos([{'id': 'A', 'fecha': '2026-01-01', 'monto': 10}]))`, expectedOutput: "[]\n[{'id': 'A', 'fecha': '2026-01-01', 'monto': 10}]" },
+      { label: "Empate total de fecha y monto (oculto)", inputs: [], hidden: true, appendCode: `movs = [
+    {"id": "Z", "fecha": "2026-06-01", "monto": 250},
+    {"id": "A", "fecha": "2026-06-01", "monto": 250},
+    {"id": "M", "fecha": "2026-06-01", "monto": 250},
+]
+print([m["id"] for m in ordenar_movimientos(movs)])`, expectedOutput: "['A', 'M', 'Z']" },
+    ],
+    astChecks: [{"requireDefs": ["ordenar_movimientos"], "message": "Define ordenar_movimientos(movimientos)"}, {"requireCalls": ["sorted"], "message": "Usa sorted() para aprovechar la estabilidad de Timsort"}, {"requireLambda": true, "message": "Usa una función clave lambda para el criterio"}],
   },
-
   "ej-e16-11": {
     id: "ej-e16-11",
-    title: "Ejercicio E16.11: Insertar y buscar en BST",
-    description: "Implementa <code>insertar(raiz, v)</code> y <code>buscar(raiz, v)</code> en un BST.",
-    filename: "ejercicio_e16_11.py",
-    starterCode: `class Nodo:
-    def __init__(self, val):
-        self.val, self.izq, self.der = val, None, None
+    level: 1,
+    title: "Ejercicio E16.11 (Nivel 1): Insertar, buscar y recorrer in-order un BST",
+    description: "Implementa `NodoBST` (`valor`, `izq=None`, `der=None`) y `ArbolBST` con `insertar(valor)` (ignora duplicados), `buscar(valor)` (`True`/`False`) e `inorden()` que devuelve una lista con los valores en orden ascendente.",
+    filename: "ej_e16_11.py",
+    starterCode: `class NodoBST:
+    def __init__(self, valor, izq=None, der=None):
+        self.valor = valor
+        self.izq = izq
+        self.der = der
+
+
+class ArbolBST:
+    def __init__(self):
+        self.raiz = None
+
+    def insertar(self, valor):
+        pass
+
+    def buscar(self, valor):
+        pass
+
+    def inorden(self):
+        pass
 `,
-    solution: `class Nodo:
-    def __init__(self, val):
-        self.val, self.izq, self.der = val, None, None
+    solution: `class NodoBST:
+    def __init__(self, valor, izq=None, der=None):
+        self.valor = valor
+        self.izq = izq
+        self.der = der
 
-def insertar(r, v):
-    if r is None: return Nodo(v)
-    if v < r.val: r.izq = insertar(r.izq, v)
-    else: r.der = insertar(r.der, v)
-    return r
 
-def buscar(r, v):
-    if r is None: return False
-    if r.val == v: return True
-    return buscar(r.izq, v) if v < r.val else buscar(r.der, v)
+class ArbolBST:
+    def __init__(self):
+        self.raiz = None
 
-raiz = None
-for x in [10, 5, 15]: raiz = insertar(raiz, x)
-print(buscar(raiz, 15), buscar(raiz, 7))`,
-    tests: [{ label: "Inserta y busca en BST", inputs: [], regex: "True False" }],
-    astChecks: [{ requireClasses: ["Nodo"], message: "Define `Nodo`." }]
+    def insertar(self, valor):
+        if self.raiz is None:
+            self.raiz = NodoBST(valor)
+            return
+        actual = self.raiz
+        while True:
+            if valor == actual.valor:
+                return
+            if valor < actual.valor:
+                if actual.izq is None:
+                    actual.izq = NodoBST(valor)
+                    return
+                actual = actual.izq
+            else:
+                if actual.der is None:
+                    actual.der = NodoBST(valor)
+                    return
+                actual = actual.der
+
+    def buscar(self, valor):
+        actual = self.raiz
+        while actual is not None:
+            if valor == actual.valor:
+                return True
+            actual = actual.izq if valor < actual.valor else actual.der
+        return False
+
+    def inorden(self):
+        resultado = []
+        def _visitar(nodo):
+            if nodo is None:
+                return
+            _visitar(nodo.izq)
+            resultado.append(nodo.valor)
+            _visitar(nodo.der)
+        _visitar(self.raiz)
+        return resultado
+`,
+    hints: [{"level": 1, "text": "Si `self.raiz is None`, `insertar(valor)` crea `self.raiz = NodoBST(valor)`."}, {"level": 2, "text": "Para `buscar(valor)`, baja a `actual.izq` si `valor < actual.valor` y a `actual.der` si es mayor."}, {"level": 3, "text": "Para `inorden()`, define una función auxiliar recursiva que visite `nodo.izq`, agregue `nodo.valor` y luego visite `nodo.der`."}],
+    tests: [
+      { label: "Inserción, duplicados, búsqueda e inorden", inputs: [], appendCode: `a = ArbolBST()
+for v in [50, 30, 70, 20, 40, 30, 80]:
+    a.insertar(v)
+print(a.inorden(), a.buscar(40), a.buscar(99))`, expectedOutput: "[20, 30, 40, 50, 70, 80] True False" },
+      { label: "Casos borde: árbol vacío y un solo nodo", inputs: [], appendCode: `a = ArbolBST()
+print(a.inorden(), a.buscar(10))
+a.insertar(10)
+print(a.inorden(), a.buscar(10))`, expectedOutput: "[] False\n[10] True" },
+      { label: "Árbol sesgado a la derecha (oculto)", inputs: [], hidden: true, appendCode: `a = ArbolBST()
+for v in [1, 2, 3, 4, 5]:
+    a.insertar(v)
+print(a.inorden(), a.buscar(5), a.buscar(0))`, expectedOutput: "[1, 2, 3, 4, 5] True False" },
+    ],
+    astChecks: [{"requireClasses": ["NodoBST", "ArbolBST"], "message": "Define NodoBST y ArbolBST"}, {"forbidCalls": ["sorted", "sort"], "message": "El recorrido inorden no debe usar sorted() ni .sort()"}],
   },
-
   "ej-e16-12": {
     id: "ej-e16-12",
-    title: "Ejercicio E16.12: Altura de un árbol",
-    description: "Implementa <code>altura(nodo)</code> recursivo.",
-    filename: "ejercicio_e16_12.py",
-    starterCode: `class Nodo:
-    def __init__(self, val, izq=None, der=None):
-        self.val, self.izq, self.der = val, izq, der
+    level: 2,
+    title: "Ejercicio E16.12 (Nivel 2): Altura de un árbol binario",
+    description: "Implementa `NodoArbol(valor, izq=None, der=None)` y la función recursiva `altura_arbol(nodo)` que devuelve la altura del árbol medida en número de niveles: `0` si `nodo is None`, `1` para una hoja, y `1 + max(altura_arbol(nodo.izq), altura_arbol(nodo.der))` en general.",
+    filename: "ej_e16_12.py",
+    starterCode: `class NodoArbol:
+    def __init__(self, valor, izq=None, der=None):
+        self.valor = valor
+        self.izq = izq
+        self.der = der
 
-def altura(n):
+
+def altura_arbol(nodo):
+    # Calcula la altura recursivamente (0 si nodo es None)
     pass
-
-r = Nodo(1, Nodo(2, Nodo(3)), Nodo(4))
-print(altura(r))
 `,
-    solution: `class Nodo:
-    def __init__(self, val, izq=None, der=None):
-        self.val, self.izq, self.der = val, izq, der
+    solution: `class NodoArbol:
+    def __init__(self, valor, izq=None, der=None):
+        self.valor = valor
+        self.izq = izq
+        self.der = der
 
-def altura(n):
-    if n is None: return 0
-    return 1 + max(altura(n.izq), altura(n.der))
 
-r = Nodo(1, Nodo(2, Nodo(3)), Nodo(4))
-print(altura(r))`,
-    tests: [{ label: "Calcula altura = 3", inputs: [], regex: "3" }],
-    astChecks: [{ requireDefs: ["altura"], message: "Define `altura`." }]
+def altura_arbol(nodo):
+    if nodo is None:
+        return 0
+    return 1 + max(altura_arbol(nodo.izq), altura_arbol(nodo.der))
+`,
+    hints: [{"level": 1, "text": "Caso base indispensable: `if nodo is None: return 0`."}, {"level": 2, "text": "Para cualquier otro nodo, calcula recursivamente la altura de `nodo.izq` y `nodo.der`."}, {"level": 3, "text": "Devuelve `1 + max(altura_arbol(nodo.izq), altura_arbol(nodo.der))`."}],
+    tests: [
+      { label: "Árbol asimétrico de altura 3", inputs: [], appendCode: `r = NodoArbol(10, NodoArbol(5, NodoArbol(2)), NodoArbol(15))
+print(altura_arbol(r))`, expectedOutput: "3" },
+      { label: "Casos borde: None y hoja única", inputs: [], appendCode: `print(altura_arbol(None), altura_arbol(NodoArbol(1)))`, expectedOutput: "0 1" },
+      { label: "Cadena degenerada de 6 nodos (oculto)", inputs: [], hidden: true, appendCode: `n = None
+for v in range(6):
+    n = NodoArbol(v, None, n)
+print(altura_arbol(n))`, expectedOutput: "6" },
+    ],
+    astChecks: [{"requireClasses": ["NodoArbol"], "message": "Define la clase NodoArbol"}, {"requireDefs": ["altura_arbol"], "message": "Define la función altura_arbol(nodo)"}, {"requireDefCalled": ["altura_arbol"], "message": "Llama recursivamente a altura_arbol"}],
   },
-
   "ej-e16-13": {
     id: "ej-e16-13",
-    title: "Ejercicio E16.13: Recorrido por niveles (BFS)",
-    description: "Recorre el árbol por niveles usando <code>collections.deque</code>.",
-    filename: "ejercicio_e16_13.py",
+    level: 2,
+    title: "Ejercicio E16.13 (Nivel 2): Recorrido por niveles (BFS) en árbol",
+    description: "Implementa `NodoNivel(valor, izq=None, der=None)` y `recorrido_por_niveles(raiz)` que devuelve una lista de listas, donde cada sublista contiene los valores de un nivel de izquierda a derecha. Si `raiz is None`, devuelve `[]`.",
+    filename: "ej_e16_13.py",
     starterCode: `from collections import deque
-class Nodo:
-    def __init__(self, v, i=None, d=None):
-        self.v, self.i, self.d = v, i, d
+
+
+class NodoNivel:
+    def __init__(self, valor, izq=None, der=None):
+        self.valor = valor
+        self.izq = izq
+        self.der = der
+
+
+def recorrido_por_niveles(raiz):
+    # Recorre nivel por nivel con una cola y devuelve lista de listas
+    pass
 `,
     solution: `from collections import deque
-class Nodo:
-    def __init__(self, v, i=None, d=None):
-        self.v, self.i, self.d = v, i, d
 
-r = Nodo(1, Nodo(2), Nodo(3))
-q = deque([r])
-res = []
-while q:
-    cur = q.popleft()
-    res.append(cur.v)
-    if cur.i: q.append(cur.i)
-    if cur.d: q.append(cur.d)
-print(res)`,
-    tests: [{ label: "Imprime [1, 2, 3]", inputs: [], regex: "\\[1, 2, 3\\]" }],
-    astChecks: [{ requireImports: ["collections"], message: "Usa `deque`." }]
+
+class NodoNivel:
+    def __init__(self, valor, izq=None, der=None):
+        self.valor = valor
+        self.izq = izq
+        self.der = der
+
+
+def recorrido_por_niveles(raiz):
+    if raiz is None:
+        return []
+    niveles = []
+    cola = deque([raiz])
+    while cola:
+        tam = len(cola)
+        nivel = []
+        for _ in range(tam):
+            actual = cola.popleft()
+            nivel.append(actual.valor)
+            if actual.izq is not None:
+                cola.append(actual.izq)
+            if actual.der is not None:
+                cola.append(actual.der)
+        niveles.append(nivel)
+    return niveles
+`,
+    hints: [{"level": 1, "text": "Si `raiz is None`, devuelve `[]` de inmediato."}, {"level": 2, "text": "En cada iteración del `while cola:`, guarda `tam = len(cola)` y procesa exactamente `tam` nodos para formar la sublista del nivel actual."}, {"level": 3, "text": "Agrega `actual.izq` y `actual.der` a `cola` solo si no son `None`."}],
+    tests: [
+      { label: "Árbol completo y parcial de 3 niveles", inputs: [], appendCode: `r = NodoNivel(10, NodoNivel(5, NodoNivel(2), NodoNivel(7)), NodoNivel(20, None, NodoNivel(30)))
+print(recorrido_por_niveles(r))`, expectedOutput: "[[10], [5, 20], [2, 7, 30]]" },
+      { label: "Casos borde: raíz None y un solo nodo", inputs: [], appendCode: `print(recorrido_por_niveles(None))
+print(recorrido_por_niveles(NodoNivel(99)))`, expectedOutput: "[]\n[[99]]" },
+      { label: "Árbol sesgado a la izquierda (oculto)", inputs: [], hidden: true, appendCode: `r = NodoNivel(1, NodoNivel(2, NodoNivel(3)))
+print(recorrido_por_niveles(r))`, expectedOutput: "[[1], [2], [3]]" },
+    ],
+    astChecks: [{"requireClasses": ["NodoNivel"], "message": "Define la clase NodoNivel"}, {"requireDefs": ["recorrido_por_niveles"], "message": "Define recorrido_por_niveles(raiz)"}, {"requireLoops": ["while"], "message": "Usa un bucle while para BFS por niveles"}],
   },
-
   "ej-e16-14": {
     id: "ej-e16-14",
-    title: "Ejercicio E16.14: Lista de adyacencia",
-    description: "Construye un grafo no dirigido como diccionario desde <code>aristas = [('A','B'), ('A','C')]</code>.",
-    filename: "ejercicio_e16_14.py",
-    starterCode: `aristas = [("A", "B"), ("A", "C")]
+    level: 1,
+    title: "Ejercicio E16.14 (Nivel 1): Construir lista de adyacencia",
+    description: "Implementa `construir_grafo(aristas, dirigido=False)` que recibe una lista de tuplas `(u, v)` y devuelve un diccionario de adyacencia donde cada vértice mapea a la lista ordenada y sin duplicados de sus vecinos. Si `dirigido=False`, cada arista agrega conexión en ambos sentidos.",
+    filename: "ej_e16_14.py",
+    starterCode: `def construir_grafo(aristas, dirigido=False):
+    # Construye un diccionario {nodo: [vecinos ordenados sin duplicados]}
+    pass
 `,
-    solution: `aristas = [("A", "B"), ("A", "C")]
-g = {}
-for u, v in aristas:
-    g.setdefault(u, []).append(v)
-    g.setdefault(v, []).append(u)
-print(sorted(g["A"]))`,
-    tests: [{ label: "Construye adyacencia de A", inputs: [], regex: "\\['B', 'C'\\]" }],
-    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+    solution: `def construir_grafo(aristas, dirigido=False):
+    adj = {}
+    for u, v in aristas:
+        adj.setdefault(u, set()).add(v)
+        adj.setdefault(v, set())
+        if not dirigido:
+            adj[v].add(u)
+    return {nodo: sorted(vecinos) for nodo, vecinos in adj.items()}
+`,
+    hints: [{"level": 1, "text": "Usa un conjunto temporal `set()` por nodo para evitar vecinos duplicados."}, {"level": 2, "text": "Asegúrate de registrar también el vértice destino `v` como clave en el diccionario (aunque en un grafo dirigido no tenga aristas salientes)."}, {"level": 3, "text": "Al final, convierte cada conjunto en una lista ordenada con `sorted(vecinos)`."}],
+    tests: [
+      { label: "Grafo no dirigido y dirigido", inputs: [], appendCode: `print(construir_grafo([('SCL', 'LIM'), ('SCL', 'BOG'), ('SCL', 'LIM')]))
+print(construir_grafo([('A', 'B'), ('A', 'C')], dirigido=True))`, expectedOutput: "{'SCL': ['BOG', 'LIM'], 'LIM': ['SCL'], 'BOG': ['SCL']}\n{'A': ['B', 'C'], 'B': [], 'C': []}" },
+      { label: "Caso borde: lista de aristas vacía", inputs: [], appendCode: `print(construir_grafo([]))`, expectedOutput: "{}" },
+      { label: "Grafo dirigido con ciclo (oculto)", inputs: [], hidden: true, appendCode: `g = construir_grafo([('C1', 'C2'), ('C2', 'C3'), ('C3', 'C1')], dirigido=True)
+print(g['C1'], g['C2'], g['C3'])`, expectedOutput: "['C2'] ['C3'] ['C1']" },
+    ],
+    astChecks: [{"requireDefs": ["construir_grafo"], "message": "Define construir_grafo(aristas, dirigido=False)"}, {"requireLoops": ["for"], "message": "Recorre las aristas con un bucle for"}, {"requireDicts": true, "message": "Usa un diccionario para la lista de adyacencia"}],
   },
-
   "ej-e16-15": {
     id: "ej-e16-15",
-    title: "Ejercicio E16.15: Camino más corto con BFS",
-    description: "Encuentra la distancia mínima entre <code>'A'</code> y <code>'D'</code> usando BFS.",
-    filename: "ejercicio_e16_15.py",
+    level: 2,
+    title: "Ejercicio E16.15 (Nivel 2): Camino más corto en saltos con BFS",
+    description: "Implementa `camino_mas_corto(grafo, inicio, destino)` usando BFS sobre un diccionario de adyacencia `grafo`. Devuelve la lista de nodos del camino más corto desde `inicio` hasta `destino` (inclusive), o `None` si no existe camino o falta alguno de los nodos en el grafo.",
+    filename: "ej_e16_15.py",
     starterCode: `from collections import deque
-grafo = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
+
+
+def camino_mas_corto(grafo, inicio, destino):
+    # Usa BFS con cola y conjunto de visitados para devolver el camino minimo o None
+    pass
 `,
     solution: `from collections import deque
-grafo = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
-q = deque([("A", 0)])
-vis = {"A"}
-while q:
-    u, d = q.popleft()
-    if u == "D":
-        print(d)
-        break
-    for v in grafo[u]:
-        if v not in vis:
-            vis.add(v)
-            q.append((v, d + 1))`,
-    tests: [{ label: "Distancia mínima = 2", inputs: [], regex: "2" }],
-    astChecks: [{ requireImports: ["collections"], message: "Usa `deque`." }]
-  },
 
+
+def camino_mas_corto(grafo, inicio, destino):
+    if inicio not in grafo or destino not in grafo:
+        return None
+    if inicio == destino:
+        return [inicio]
+    visitados = {inicio}
+    cola = deque([(inicio, [inicio])])
+    while cola:
+        actual, camino = cola.popleft()
+        for vecino in grafo.get(actual, []):
+            if vecino == destino:
+                return camino + [vecino]
+            if vecino not in visitados:
+                visitados.add(vecino)
+                cola.append((vecino, camino + [vecino]))
+    return None
+`,
+    hints: [{"level": 1, "text": "Verifica primero si `inicio not in grafo or destino not in grafo` (devuelve `None`) y si `inicio == destino` (devuelve `[inicio]`)."}, {"level": 2, "text": "Marca cada `vecino` en `visitados` en el momento exacto en que lo encolas para evitar ciclos y duplicados en la cola."}, {"level": 3, "text": "Guarda `(nodo, camino)` en la cola `deque` o un diccionario `padres` para reconstruir el camino."}],
+    tests: [
+      { label: "Ruta mínima con atajo en red de estaciones", inputs: [], appendCode: `g = {'A': ['B', 'C'], 'B': ['A', 'D'], 'C': ['A', 'D', 'E'], 'D': ['B', 'C', 'E'], 'E': ['C', 'D']}
+print(camino_mas_corto(g, 'A', 'E'))`, expectedOutput: "['A', 'C', 'E']" },
+      { label: "Casos borde: mismo nodo, desconectado y nodo ausente", inputs: [], appendCode: `g = {'A': ['B'], 'B': ['A'], 'Z': []}
+print(camino_mas_corto(g, 'A', 'A'))
+print(camino_mas_corto(g, 'A', 'Z'))
+print(camino_mas_corto(g, 'A', 'X'))`, expectedOutput: "['A']\nNone\nNone" },
+      { label: "Grafo con ciclos sin bucle infinito (oculto)", inputs: [], hidden: true, appendCode: `g = {'1': ['2'], '2': ['3', '1'], '3': ['1', '4'], '4': []}
+print(camino_mas_corto(g, '1', '4'))
+print(camino_mas_corto(g, '4', '1'))`, expectedOutput: "['1', '2', '3', '4']\nNone" },
+    ],
+    astChecks: [{"requireDefs": ["camino_mas_corto"], "message": "Define camino_mas_corto(grafo, inicio, destino)"}, {"requireLoops": ["while", "for"], "message": "Usa while y for para recorrer el grafo con BFS"}, {"requireSet": true, "message": "Usa un conjunto de visitados para evitar ciclos"}],
+  },
   "ej-e16-16": {
     id: "ej-e16-16",
-    title: "Ejercicio E16.16: Contar islas en cuadrícula",
-    description: "Cuenta las islas de <code>1</code>s conectados horizontal/verticalmente en <code>grid = [['1','1','0'],['0','0','0'],['0','1','1']]</code>.",
-    filename: "ejercicio_e16_16.py",
-    starterCode: `grid = [["1", "1", "0"], ["0", "0", "0"], ["0", "1", "1"]]
-`,
-    solution: `grid = [["1", "1", "0"], ["0", "0", "0"], ["0", "1", "1"]]
-def dfs(r, c):
-    if r < 0 or c < 0 or r >= len(grid) or c >= len(grid[0]) or grid[r][c] != "1":
-        return
-    grid[r][c] = "0"
-    for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:
-        dfs(r + dr, c + dc)
-
-islas = 0
-for r in range(len(grid)):
-    for c in range(len(grid[0])):
-        if grid[r][c] == "1":
-            islas += 1
-            dfs(r, c)
-print(islas)`,
-    tests: [{ label: "Cuenta 2 islas", inputs: [], regex: "2" }],
-    astChecks: [{ requireLoops: ["for"], message: "Recorre la cuadrícula." }]
-  },
-
-  "ej-e16-17": {
-    id: "ej-e16-17",
-    title: "Ejercicio E16.17: Suma de dos números (Two Sum)",
-    description: "Implementa <code>two_sum(nums, target)</code> en <code>O(n)</code> devolviendo los dos índices.",
-    filename: "ejercicio_e16_17.py",
-    starterCode: `def two_sum(nums, target):
+    level: 3,
+    title: "Ejercicio E16.16 (Nivel 3): Contar islas en cuadrícula con DFS",
+    description: "Implementa `contar_islas(mapa)` que recibe una matriz (lista de listas) de `'1'` (tierra) y `'0'` (agua) y devuelve la cantidad de islas conexas en 4 direcciones (arriba, abajo, izquierda, derecha), sin mutar la matriz original.",
+    filename: "ej_e16_16.py",
+    starterCode: `def contar_islas(mapa):
+    # Cuenta componentes conexas de '1' en 4 direcciones sin mutar mapa
     pass
-
-print(two_sum([2, 7, 11, 15], 9))
 `,
-    solution: `def two_sum(nums, target):
-    vistos = {}
-    for i, n in enumerate(nums):
-        comp = target - n
-        if comp in vistos:
-            return [vistos[comp], i]
-        vistos[n] = i
-
-print(two_sum([2, 7, 11, 15], 9))`,
+    solution: `def contar_islas(mapa):
+    if not mapa or not mapa[0]:
+        return 0
+    filas = len(mapa)
+    cols = len(mapa[0])
+    visitados = set()
+    islas = 0
+    for f in range(filas):
+        for c in range(cols):
+            if mapa[f][c] == "1" and (f, c) not in visitados:
+                islas += 1
+                pila = [(f, c)]
+                visitados.add((f, c))
+                while pila:
+                    rf, rc = pila.pop()
+                    for df, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        nf, nc = rf + df, rc + dc
+                        if 0 <= nf < filas and 0 <= nc < cols and mapa[nf][nc] == "1" and (nf, nc) not in visitados:
+                            visitados.add((nf, nc))
+                            pila.append((nf, nc))
+    return islas
+`,
+    hints: [{"level": 1, "text": "Usa un conjunto `visitados = set()` con tuplas `(fila, col)` para no modificar `mapa`."}, {"level": 2, "text": "Cuando encuentres `'1'` no visitado, incrementa `islas += 1` y lanza una DFS iterativa con una pila `[(f, c)]`."}, {"level": 3, "text": "Explora los 4 vecinos `(-1, 0), (1, 0), (0, -1), (0, 1)` verificando límites `0 <= nf < filas` y `0 <= nc < cols`."}],
     tests: [
-      { label: "Caso visible [0, 1]", inputs: [], regex: "\\[0, 1\\]" },
-      { label: "Rendimiento O(n) con límite de tiempo", inputs: [], hidden: true, timeoutMs: 2500, regex: "\\[0, 1\\]" }
+      { label: "Mapa con 3 islas sin mutar entrada", inputs: [], appendCode: `m = [
+    ["1", "1", "0", "0"],
+    ["1", "0", "0", "1"],
+    ["0", "0", "1", "0"],
+]
+print(contar_islas(m), m[0][0])`, expectedOutput: "3 1" },
+      { label: "Casos borde: mapa vacío, solo agua y todo tierra", inputs: [], appendCode: `print(contar_islas([]))
+print(contar_islas([['0', '0'], ['0', '0']]))
+print(contar_islas([['1', '1'], ['1', '1']]))`, expectedOutput: "0\n0\n1" },
+      { label: "Diagonales no conectan islas (oculto)", inputs: [], hidden: true, appendCode: `m = [['1', '0', '1'], ['0', '1', '0'], ['1', '0', '1']]
+print(contar_islas(m))`, expectedOutput: "5" },
     ],
-    astChecks: [{ requireDefs: ["two_sum"], message: "Define `two_sum`." }]
+    astChecks: [{"requireDefs": ["contar_islas"], "message": "Define contar_islas(mapa)"}, {"requireLoops": ["for"], "message": "Recorre la cuadrícula con bucles for"}, {"requireSet": true, "message": "Usa un conjunto visitados para no mutar la matriz"}],
   },
-
-  "ej-e16-18": {
-    id: "ej-e16-18",
-    title: "Ejercicio E16.18: Anagramas",
-    description: "Implementa <code>son_anagramas(a, b)</code> que devuelva <code>True</code> si tienen exactamente las mismas letras.",
-    filename: "ejercicio_e16_18.py",
-    starterCode: `def son_anagramas(a, b):
-    pass
-
-print(son_anagramas("roma", "amor"), son_anagramas("hola", "cola"))
-`,
-    solution: `from collections import Counter
-def son_anagramas(a, b):
-    return Counter(a) == Counter(b)
-
-print(son_anagramas("roma", "amor"), son_anagramas("hola", "cola"))`,
-    tests: [{ label: "Detecta anagramas", inputs: [], hidden: true, timeoutMs: 2500, regex: "True False" }],
-    astChecks: [{ requireDefs: ["son_anagramas"], message: "Define `son_anagramas`." }]
-  },
-
-  "ej-e16-19": {
-    id: "ej-e16-19",
-    title: "Ejercicio E16.19: Máximo subarreglo (Kadane O(n))",
-    description: "Implementa <code>max_subarray(nums)</code> en <code>O(n)</code>.",
-    filename: "ejercicio_e16_19.py",
-    starterCode: `def max_subarray(nums):
-    pass
-
-print(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))
-`,
-    solution: `def max_subarray(nums):
-    cur = best = nums[0]
-    for n in nums[1:]:
-        cur = max(n, cur + n)
-        best = max(best, cur)
-    return best
-
-print(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))`,
-    tests: [{ label: "Devuelve 6", inputs: [], hidden: true, timeoutMs: 2500, regex: "6" }],
-    astChecks: [{ requireDefs: ["max_subarray"], message: "Define `max_subarray`." }]
-  },
-
   "ej-e16-20": {
     id: "ej-e16-20",
-    title: "Ejercicio E16.20: Escalera de n peldaños (DP)",
-    description: "Implementa <code>subir_escalera(n)</code> (formas de subir dando pasos de 1 o 2) usando programación dinámica.",
-    filename: "ejercicio_e16_20.py",
-    starterCode: `def subir_escalera(n):
+    level: 2,
+    title: "Ejercicio E16.20 (Nivel 2): Escalera de n peldaños con DP manual",
+    description: "Implementa `formas_escalera(n)` que calcula de cuántas formas distintas se puede subir una escalera de `n` peldaños dando pasos de `1` o `2` peldaños, usando Programación Dinámica manual (tabulación iterativa o diccionario `memo`), sin usar `functools.lru_cache` ni `cache`. Para `n = 0` devuelve `1`; si `n < 0` lanza `ValueError`.",
+    filename: "ej_e16_20.py",
+    starterCode: `def formas_escalera(n):
+    # Calcula las formas de subir n peldanos (pasos 1 o 2) con DP manual
+    pass
+`,
+    solution: `def formas_escalera(n):
+    if n < 0:
+        raise ValueError("n debe ser >= 0")
+    if n <= 1:
+        return 1
+    anterior2 = 1
+    anterior1 = 1
+    for _ in range(2, n + 1):
+        actual = anterior1 + anterior2
+        anterior2 = anterior1
+        anterior1 = actual
+    return anterior1
+`,
+    hints: [{"level": 1, "text": "Valida `if n < 0: raise ValueError(...)` y trata el caso base `if n <= 1: return 1`."}, {"level": 2, "text": "Usa tabulación bottom-up con dos variables `anterior2, anterior1 = 1, 1` actualizadas en un bucle `for _ in range(2, n + 1)`."}, {"level": 3, "text": "Con DP iterativa, `formas_escalera(45)` se calcula en 44 sumas (O(n)) sin riesgo de explosión exponencial ni `RecursionError`."}],
+    tests: [
+      { label: "Casos pequeños verificables a mano", inputs: [], appendCode: `print([formas_escalera(i) for i in range(7)])`, expectedOutput: "[1, 1, 2, 3, 5, 8, 13]" },
+      { label: "Caso borde negativo (ValueError)", inputs: [], appendCode: `try:
+    formas_escalera(-2)
+    print('NO_ERR')
+except ValueError:
+    print('VALUE_ERROR')`, expectedOutput: "VALUE_ERROR" },
+      { label: "Entrada grande n=45 que rechaza recursión ingenua (oculto)", inputs: [], hidden: true, appendCode: `print(formas_escalera(45))`, expectedOutput: "1836311903" },
+    ],
+    astChecks: [{"requireDefs": ["formas_escalera"], "message": "Define formas_escalera(n)"}, {"forbidImports": ["functools"], "message": "Implementa DP manualmente sin functools"}, {"forbidDecorators": ["lru_cache", "cache"], "message": "No uses lru_cache ni cache; implementa tu propia DP"}, {"requireRaise": true, "message": "Lanza ValueError si n < 0"}],
+  },
+  "ej-m16-7-2": {
+    id: "ej-m16-7-2",
+    level: 3,
+    title: "Ejercicio M16.7.2 (Nivel 3): Cambio mínimo de monedas (DP tabulación)",
+    description: "Implementa `cambio_minimo(monedas, monto)` usando Programación Dinámica (tabulación bottom-up, sin `functools`). Devuelve el número mínimo de monedas necesarias para formar exactamente `monto`, o `-1` si es imposible. Para `monto == 0` devuelve `0`.",
+    filename: "ej_m16_7_2.py",
+    starterCode: `def cambio_minimo(monedas, monto):
+    # Calcula el minimo numero de monedas para formar monto o -1 si no es posible
+    pass
+`,
+    solution: `def cambio_minimo(monedas, monto):
+    if monto == 0:
+        return 0
+    if monto < 0 or not monedas:
+        return -1
+    infinito = monto + 1
+    dp = [infinito] * (monto + 1)
+    dp[0] = 0
+    for m in range(1, monto + 1):
+        for moneda in monedas:
+            if moneda > 0 and moneda <= m:
+                candidato = dp[m - moneda] + 1
+                if candidato < dp[m]:
+                    dp[m] = candidato
+    return dp[monto] if dp[monto] != infinito else -1
+`,
+    hints: [{"level": 1, "text": "Crea una tabla `dp = [monto + 1] * (monto + 1)` con `dp[0] = 0`, donde `monto + 1` representa infinito."}, {"level": 2, "text": "Para cada submonto `m` de `1` a `monto`, prueba cada `moneda <= m` y actualiza `dp[m] = min(dp[m], dp[m - moneda] + 1)`."}, {"level": 3, "text": "Al final, devuelve `dp[monto]` si es menor que `monto + 1`; de lo contrario devuelve `-1`."}],
+    tests: [
+      { label: "Caso donde el enfoque voraz falla ([1, 3, 4] para 6 -> 2)", inputs: [], appendCode: `print(cambio_minimo([1, 3, 4], 6))
+print(cambio_minimo([10, 50, 100], 170))`, expectedOutput: "2\n4" },
+      { label: "Casos borde: monto 0, imposible y sin monedas", inputs: [], appendCode: `print(cambio_minimo([2, 5], 0))
+print(cambio_minimo([2, 4], 7))
+print(cambio_minimo([], 5))`, expectedOutput: "0\n-1\n-1" },
+      { label: "Subproblema más grande sin explosión exponencial (oculto)", inputs: [], hidden: true, appendCode: `print(cambio_minimo([1, 5, 10, 25], 63))
+print(cambio_minimo([7, 11], 29))`, expectedOutput: "6\n3" },
+    ],
+    astChecks: [{"requireDefs": ["cambio_minimo"], "message": "Define cambio_minimo(monedas, monto)"}, {"requireLoops": ["for"], "message": "Usa bucles for para llenar la tabla DP"}, {"forbidImports": ["functools"], "message": "Implementa DP manualmente sin functools"}, {"forbidDecorators": ["lru_cache", "cache"], "message": "Implementa la tabulación manualmente"}],
+  },
+  "ej-e16-17": {
+    id: "ej-e16-17",
+    level: 1,
+    title: "Ejercicio E16.17 (Nivel 1): Suma de dos números en O(n) (Two Sum)",
+    description: "Implementa `dos_suman(numeros, objetivo)` en tiempo O(n) usando un diccionario para guardar complementos vistos. Devuelve una tupla `(i, j)` con `i < j` tal que `numeros[i] + numeros[j] == objetivo`, o `None` si no existe tal par.",
+    filename: "ej_e16_17.py",
+    starterCode: `def dos_suman(numeros, objetivo):
+    # Usa un diccionario {valor: indice} para resolver en O(n)
+    pass
+`,
+    solution: `def dos_suman(numeros, objetivo):
+    vistos = {}
+    for i, valor in enumerate(numeros):
+        complemento = objetivo - valor
+        if complemento in vistos:
+            return (vistos[complemento], i)
+        if valor not in vistos:
+            vistos[valor] = i
+    return None
+`,
+    hints: [{"level": 1, "text": "Crea un diccionario vacío `vistos = {}` que mapeará cada número ya visto a su índice."}, {"level": 2, "text": "Para cada `(i, valor)`, calcula `complemento = objetivo - valor`; si `complemento in vistos`, devuelve `(vistos[complemento], i)`."}, {"level": 3, "text": "Guarda `vistos[valor] = i` después de comprobar el complemento para no usar el mismo elemento dos veces."}],
+    tests: [
+      { label: "Pares típicos y valores duplicados", inputs: [], appendCode: `print(dos_suman([2, 7, 11, 15], 9))
+print(dos_suman([3, 3], 6))
+print(dos_suman([1, 2, 3], 10))`, expectedOutput: "(0, 1)\n(0, 1)\nNone" },
+      { label: "Casos borde: vacía, un elemento y negativos", inputs: [], appendCode: `print(dos_suman([], 5))
+print(dos_suman([5], 10))
+print(dos_suman([-4, 1, 9, -2], -6))`, expectedOutput: "None\nNone\n(0, 3)" },
+      { label: "Prueba lineal sobre 20.000 elementos (oculto)", inputs: [], hidden: true, timeoutMs: 4000, appendCode: `arr = list(range(20000))
+print(dos_suman(arr, 39997))`, expectedOutput: "(19998, 19999)" },
+    ],
+    astChecks: [{"requireDefs": ["dos_suman"], "message": "Define dos_suman(numeros, objetivo)"}, {"requireDicts": true, "message": "Usa un diccionario para lograr O(n)"}, {"requireLoops": ["for"], "message": "Recorre la lista una sola vez con for"}],
+  },
+  "ej-e16-18": {
+    id: "ej-e16-18",
+    level: 2,
+    title: "Ejercicio E16.18 (Nivel 2): Detección de anagramas en O(n)",
+    description: "Implementa `son_anagramas(a, b)` en tiempo O(n) usando un diccionario de frecuencias (sin usar `sorted()`), ignorando espacios y diferencias entre mayúsculas y minúsculas.",
+    filename: "ej_e16_18.py",
+    starterCode: `def son_anagramas(a, b):
+    # Compara frecuencias de caracteres en O(n) ignorando espacios y mayusculas
+    pass
+`,
+    solution: `def son_anagramas(a, b):
+    limpia_a = a.replace(" ", "").lower()
+    limpia_b = b.replace(" ", "").lower()
+    if len(limpia_a) != len(limpia_b):
+        return False
+    conteo = {}
+    for ch in limpia_a:
+        conteo[ch] = conteo.get(ch, 0) + 1
+    for ch in limpia_b:
+        if ch not in conteo:
+            return False
+        conteo[ch] -= 1
+        if conteo[ch] < 0:
+            return False
+    return True
+`,
+    hints: [{"level": 1, "text": "Elimina espacios con `.replace(' ', '').lower()` en ambas cadenas; si sus longitudes difieren, retorna `False`."}, {"level": 2, "text": "Suma +1 por cada carácter de la primera cadena en un diccionario `conteo` y resta -1 por cada carácter de la segunda."}, {"level": 3, "text": "Si algún carácter falta o su conteo cae por debajo de 0, retorna `False`."}],
+    tests: [
+      { label: "Anagramas con espacios y mayúsculas", inputs: [], appendCode: `print(son_anagramas('Amor', 'Roma'))
+print(son_anagramas('La cara', 'Aclar a'))
+print(son_anagramas('python', 'typhoon'))`, expectedOutput: "True\nTrue\nFalse" },
+      { label: "Casos borde: cadenas vacías y misma longitud distinta frecuencia", inputs: [], appendCode: `print(son_anagramas('', '   '))
+print(son_anagramas('aabb', 'abbb'))`, expectedOutput: "True\nFalse" },
+      { label: "Cadenas largas O(n) (oculto)", inputs: [], hidden: true, timeoutMs: 4000, appendCode: `s1 = 'abcde' * 2000
+s2 = 'edcba' * 2000
+print(son_anagramas(s1, s2), son_anagramas(s1, s2[:-1] + 'x'))`, expectedOutput: "True False" },
+    ],
+    astChecks: [{"requireDefs": ["son_anagramas"], "message": "Define son_anagramas(a, b)"}, {"requireDicts": true, "message": "Usa un diccionario de frecuencias para O(n)"}, {"forbidCalls": ["sorted", "sort"], "message": "Resuélvelo en O(n) con conteo, sin sorted()"}],
+  },
+  "ej-e16-19": {
+    id: "ej-e16-19",
+    level: 3,
+    title: "Ejercicio E16.19 (Nivel 3): Máximo subarreglo contiguo (Kadane O(n))",
+    description: "Implementa `maximo_subarreglo(numeros)` usando el algoritmo de Kadane en O(n) tiempo y O(1) memoria auxiliar. Devuelve la suma máxima de un subarreglo contiguo no vacío. Si `numeros` está vacía, lanza `ValueError`.",
+    filename: "ej_e16_19.py",
+    starterCode: `def maximo_subarreglo(numeros):
+    # Algoritmo de Kadane en O(n); lanza ValueError si la lista esta vacia
+    pass
+`,
+    solution: `def maximo_subarreglo(numeros):
+    if not numeros:
+        raise ValueError("La lista no puede estar vacia")
+    actual = numeros[0]
+    mejor = numeros[0]
+    for x in numeros[1:]:
+        actual = x if x > actual + x else actual + x
+        if actual > mejor:
+            mejor = actual
+    return mejor
+`,
+    hints: [{"level": 1, "text": "Si `not numeros`, lanza `ValueError`."}, {"level": 2, "text": "Inicializa `actual = mejor = numeros[0]` (nunca en `0`, para soportar listas donde todos los números son negativos)."}, {"level": 3, "text": "Para cada `x` en `numeros[1:]`, decide `actual = max(x, actual + x)` y actualiza `mejor = max(mejor, actual)`."}],
+    tests: [
+      { label: "Subarreglo típico con positivos y negativos", inputs: [], appendCode: `print(maximo_subarreglo([-2, 1, -3, 4, -1, 2, 1, -5, 4]))`, expectedOutput: "6" },
+      { label: "Casos borde: todos negativos, un elemento y lista vacía", inputs: [], appendCode: `print(maximo_subarreglo([-8, -3, -6, -2, -5]))
+print(maximo_subarreglo([7]))
+try:
+    maximo_subarreglo([])
+except ValueError:
+    print('VALUE_ERROR')`, expectedOutput: "-2\n7\nVALUE_ERROR" },
+      { label: "Serie larga de 30.000 elementos (oculto)", inputs: [], hidden: true, timeoutMs: 4000, appendCode: `datos = [-1] * 10000 + [5] * 10000 + [-2] * 10000
+print(maximo_subarreglo(datos))`, expectedOutput: "50000" },
+    ],
+    astChecks: [{"requireDefs": ["maximo_subarreglo"], "message": "Define maximo_subarreglo(numeros)"}, {"requireLoops": ["for"], "message": "Recorre la lista una sola vez con for"}, {"requireRaise": true, "message": "Lanza ValueError cuando la lista está vacía"}],
+  },
+  "ej-m16-mb-1": {
+    id: "ej-m16-mb-1",
+    level: 1,
+    title: "Mini Banco v4 · Etapa 1: Índice hash de cuentas y búsqueda binaria de cartola",
+    description: "Implementa `IndiceCuentas` (respaldado por un `dict` O(1)) con `registrar(cuenta_id, titular, saldo)` (lanza `ValueError` si `saldo < 0` o `cuenta_id` ya existe) y `obtener(cuenta_id)` (lanza `KeyError` si no existe). Además implementa `buscar_movimiento_binario(cartola, marca_tiempo)` sin usar `bisect`: recibe una secuencia ordenada ascendentemente de tuplas `(marca_tiempo, monto, glosa)` y devuelve el índice de la coincidencia o `-1`.",
+    filename: "ej_m16_mb_1.py",
+    starterCode: `class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        pass
+
+    def obtener(self, cuenta_id):
+        pass
+
+
+def buscar_movimiento_binario(cartola, marca_tiempo):
+    # Busqueda binaria O(log n) sobre tuplas (marca_tiempo, monto, glosa) sin bisect
+    pass
+`,
+    solution: `class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0:
+            raise ValueError("Saldo inicial no puede ser negativo")
+        if cuenta_id in self._cuentas:
+            raise ValueError("Cuenta duplicada")
+        self._cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+
+    def obtener(self, cuenta_id):
+        if cuenta_id not in self._cuentas:
+            raise KeyError(cuenta_id)
+        return self._cuentas[cuenta_id]
+
+
+def buscar_movimiento_binario(cartola, marca_tiempo):
+    izq = 0
+    der = len(cartola) - 1
+    while izq <= der:
+        medio = (izq + der) // 2
+        ts = cartola[medio][0]
+        if ts == marca_tiempo:
+            return medio
+        if ts < marca_tiempo:
+            izq = medio + 1
+        else:
+            der = medio - 1
+    return -1
+`,
+    hints: [{"level": 1, "text": "En `IndiceCuentas.registrar`, valida `saldo < 0` y duplicados lanzando `ValueError` antes de guardar en `self._cuentas`."}, {"level": 2, "text": "En `buscar_movimiento_binario`, compara `cartola[medio][0]` contra `marca_tiempo`."}, {"level": 3, "text": "Guarda `ts = cartola[medio][0]` en una variable local para hacer solo un acceso a `cartola` por iteración."}],
+    tests: [
+      { label: "Registro, consulta O(1) y búsqueda en cartola", inputs: [], appendCode: `idx = IndiceCuentas()
+idx.registrar('CL-01', 'Camila', 50000)
+print(idx.obtener('CL-01')['titular'], idx.obtener('CL-01')['saldo'])
+cartola = [(100, 5000, 'Abono'), (200, -1200, 'Cafe'), (350, 8000, 'Pago')]
+print(buscar_movimiento_binario(cartola, 200), buscar_movimiento_binario(cartola, 999))`, expectedOutput: "Camila 50000\n1 -1" },
+      { label: "Invariantes de negocio: saldo negativo, duplicado y KeyError", inputs: [], appendCode: `idx = IndiceCuentas()
+idx.registrar('CL-01', 'Ana', 0)
+errores = []
+for fn in (lambda: idx.registrar('CL-02', 'Luis', -1), lambda: idx.registrar('CL-01', 'Ana', 10)):
+    try:
+        fn()
+    except ValueError:
+        errores.append('VAL')
+try:
+    idx.obtener('NO')
+except KeyError:
+    errores.append('KEY')
+print(errores, buscar_movimiento_binario([], 10))`, expectedOutput: "['VAL', 'VAL', 'KEY'] -1" },
+      { label: "Verificación O(log n) con ListaContada sobre 10.000 movimientos (oculto)", inputs: [], hidden: true, appendCode: `class ListaContada:
+    def __init__(self, datos):
+        self._d = datos
+        self.accesos = 0
+    def __len__(self):
+        return len(self._d)
+    def __getitem__(self, i):
+        self.accesos += 1
+        return self._d[i]
+
+lc = ListaContada([(i * 10, i, 'M') for i in range(10000)])
+pos = buscar_movimiento_binario(lc, 99980)
+print(pos, lc.accesos <= 35)`, expectedOutput: "9998 True" },
+    ],
+    astChecks: [{"requireClasses": ["IndiceCuentas"], "message": "Define la clase IndiceCuentas"}, {"requireDefs": ["buscar_movimiento_binario"], "message": "Define buscar_movimiento_binario"}, {"forbidImports": ["bisect"], "message": "Implementa la búsqueda binaria sin bisect"}, {"requireRaise": true, "message": "Lanza ValueError y KeyError según las invariantes"}],
+  },
+  "ej-m16-mb-2": {
+    id: "ej-m16-mb-2",
+    level: 2,
+    title: "Mini Banco v4 · Etapa 2: Cola FIFO manual de transferencias y Top-K con heap",
+    description: "Implementa `ColaTransferencias` usando nodos enlazados (sin `collections`/`deque`) con `encolar(transferencia)`, `procesar_siguiente()` (lanza `IndexError` si está vacía) y `__len__()`. Además implementa `top_k_transferencias(transferencias, k)` usando `heapq` que recibe tuplas `(monto, tx_id)` y devuelve las `k` tuplas de mayor monto ordenadas de mayor a menor (desempatando por `tx_id` ascendente).",
+    filename: "ej_m16_mb_2.py",
+    starterCode: `import heapq
+
+
+class _NodoTx:
+    def __init__(self, dato, siguiente=None):
+        self.dato = dato
+        self.siguiente = siguiente
+
+
+class ColaTransferencias:
+    def __init__(self):
+        self._cabeza = None
+        self._cola = None
+        self._n = 0
+
+    def encolar(self, transferencia):
+        pass
+
+    def procesar_siguiente(self):
+        pass
+
+    def __len__(self):
+        pass
+
+
+def top_k_transferencias(transferencias, k):
+    # Usa heapq para devolver las k tuplas (monto, tx_id) de mayor monto
+    pass
+`,
+    solution: `import heapq
+
+
+class _NodoTx:
+    def __init__(self, dato, siguiente=None):
+        self.dato = dato
+        self.siguiente = siguiente
+
+
+class ColaTransferencias:
+    def __init__(self):
+        self._cabeza = None
+        self._cola = None
+        self._n = 0
+
+    def encolar(self, transferencia):
+        nuevo = _NodoTx(transferencia)
+        if self._cola is None:
+            self._cabeza = nuevo
+            self._cola = nuevo
+        else:
+            self._cola.siguiente = nuevo
+            self._cola = nuevo
+        self._n += 1
+
+    def procesar_siguiente(self):
+        if self._cabeza is None:
+            raise IndexError("Sin transferencias pendientes")
+        dato = self._cabeza.dato
+        self._cabeza = self._cabeza.siguiente
+        if self._cabeza is None:
+            self._cola = None
+        self._n -= 1
+        return dato
+
+    def __len__(self):
+        return self._n
+
+
+def top_k_transferencias(transferencias, k):
+    if k <= 0 or not transferencias:
+        return []
+    heap = [(-monto, tx_id) for monto, tx_id in transferencias]
+    heapq.heapify(heap)
+    resultado = []
+    for _ in range(min(k, len(heap))):
+        neg_monto, tx_id = heapq.heappop(heap)
+        resultado.append((-neg_monto, tx_id))
+    return resultado
+`,
+    hints: [{"level": 1, "text": "En `ColaTransferencias`, actualiza tanto `self._cabeza` como `self._cola` al encolar el primero y al vaciar el último."}, {"level": 2, "text": "Para `top_k_transferencias`, niega el monto `(-monto, tx_id)` al construir el heap con `heapq.heapify(heap)`: así `heappop` saca primero el mayor monto y, en empate, el `tx_id` menor alfabéticamente."}, {"level": 3, "text": "Recuerda volver a negar `-neg_monto` al armar la lista de salida."}],
+    tests: [
+      { label: "Despacho FIFO y ranking Top-K con desempate", inputs: [], appendCode: `q = ColaTransferencias()
+q.encolar('TX-1')
+q.encolar('TX-2')
+print(len(q), q.procesar_siguiente(), q.procesar_siguiente(), len(q))
+txs = [(500, 'T3'), (900, 'T1'), (900, 'T0'), (200, 'T4')]
+print(top_k_transferencias(txs, 3))`, expectedOutput: "2 TX-1 TX-2 0\n[(900, 'T0'), (900, 'T1'), (500, 'T3')]" },
+      { label: "Casos borde: cola vacía, k=0 y k mayor que n", inputs: [], appendCode: `q = ColaTransferencias()
+try:
+    q.procesar_siguiente()
+except IndexError:
+    print('INDEX_ERR')
+print(top_k_transferencias([(100, 'A')], 0))
+print(top_k_transferencias([(100, 'A')], 5))`, expectedOutput: "INDEX_ERR\n[]\n[(100, 'A')]" },
+      { label: "Lote de 1.000 transferencias (oculto)", inputs: [], hidden: true, appendCode: `q = ColaTransferencias()
+for i in range(1000):
+    q.encolar(i)
+res = [q.procesar_siguiente() for _ in range(1000)]
+print(res[0], res[-1], len(q))
+print(top_k_transferencias([(i, f'T{i:04d}') for i in range(500)], 2))`, expectedOutput: "0 999 0\n[(499, 'T0499'), (498, 'T0498')]" },
+    ],
+    astChecks: [{"requireClasses": ["ColaTransferencias"], "message": "Define la clase ColaTransferencias"}, {"requireDefs": ["top_k_transferencias"], "message": "Define top_k_transferencias"}, {"forbidImports": ["collections"], "message": "Implementa la cola manualmente sin collections"}, {"forbidCalls": ["deque"], "message": "No uses deque en ColaTransferencias"}, {"requireImports": ["heapq"], "message": "Usa heapq en top_k_transferencias"}],
+  },
+  "ej-m16-mb-3": {
+    id: "ej-m16-mb-3",
+    level: 3,
+    title: "Mini Banco v4 · Etapa 3: Grafo de transferencias (BFS y detección de ciclos DFS)",
+    description: "Implementa dos funciones antifraude sobre una lista de transferencias dirigidas `(origen, destino)`: `saltos_minimos(transferencias, origen, destino)` devuelve el número mínimo de saltos con BFS (`0` si `origen == destino` y existe, o `-1` si no hay ruta); y `tiene_ciclo_triangulacion(transferencias)` devuelve `True` si el grafo dirigido contiene al menos un ciclo (detectado con DFS de 3 estados: 0=no visitado, 1=en ruta actual, 2=cerrado) o `False` en caso contrario.",
+    filename: "ej_m16_mb_3.py",
+    starterCode: `from collections import deque
+
+
+def saltos_minimos(transferencias, origen, destino):
+    # Devuelve cantidad minima de saltos en grafo dirigido o -1 si no hay ruta
     pass
 
-print(subir_escalera(10))
+
+def tiene_ciclo_triangulacion(transferencias):
+    # Detecta ciclos en grafo dirigido con DFS (estados 0, 1, 2)
+    pass
 `,
-    solution: `def subir_escalera(n):
-    if n <= 2: return n
-    a, b = 1, 2
-    for _ in range(3, n + 1):
-        a, b = b, a + b
-    return b
+    solution: `from collections import deque
 
-print(subir_escalera(10))`,
-    tests: [{ label: "Calcula 89 formas para n=10", inputs: [], hidden: true, timeoutMs: 2500, regex: "89" }],
-    astChecks: [{ requireDefs: ["subir_escalera"], message: "Define `subir_escalera`." }]
+
+def _construir_dirigido(transferencias):
+    grafo = {}
+    for u, v in transferencias:
+        grafo.setdefault(u, []).append(v)
+        grafo.setdefault(v, [])
+    return grafo
+
+
+def saltos_minimos(transferencias, origen, destino):
+    grafo = _construir_dirigido(transferencias)
+    if origen not in grafo or destino not in grafo:
+        return -1
+    if origen == destino:
+        return 0
+    visitados = {origen}
+    cola = deque([(origen, 0)])
+    while cola:
+        actual, dist = cola.popleft()
+        for vecino in grafo[actual]:
+            if vecino == destino:
+                return dist + 1
+            if vecino not in visitados:
+                visitados.add(vecino)
+                cola.append((vecino, dist + 1))
+    return -1
+
+
+def tiene_ciclo_triangulacion(transferencias):
+    grafo = _construir_dirigido(transferencias)
+    estado = {nodo: 0 for nodo in grafo}
+
+    def _dfs(u):
+        estado[u] = 1
+        for v in grafo[u]:
+            if estado[v] == 1:
+                return True
+            if estado[v] == 0 and _dfs(v):
+                return True
+        estado[u] = 2
+        return False
+
+    for nodo in grafo:
+        if estado[nodo] == 0 and _dfs(nodo):
+            return True
+    return False
+`,
+    hints: [{"level": 1, "text": "Construye primero un grafo dirigido `{u: [v, ...]}` asegurándote de incluir también los nodos que solo aparecen como destino."}, {"level": 2, "text": "Para `saltos_minimos`, usa BFS guardando `(nodo, dist)` en la cola y devuelve `dist + 1` apenas encuentres `destino`."}, {"level": 3, "text": "Para `tiene_ciclo_triangulacion`, marca un nodo con `estado = 1` al entrar a la recursión y `estado = 2` al salir; si ves un vecino con `estado == 1`, encontraste un ciclo dirigido."}],
+    tests: [
+      { label: "Saltos mínimos y triangulación C1 -> C2 -> C3 -> C1", inputs: [], appendCode: `tx = [('C1', 'C2'), ('C2', 'C3'), ('C3', 'C4'), ('C1', 'C4')]
+print(saltos_minimos(tx, 'C1', 'C4'), tiene_ciclo_triangulacion(tx))
+tx_ciclo = [('C1', 'C2'), ('C2', 'C3'), ('C3', 'C1')]
+print(saltos_minimos(tx_ciclo, 'C1', 'C3'), tiene_ciclo_triangulacion(tx_ciclo))`, expectedOutput: "1 False\n2 True" },
+      { label: "Casos borde: DAG diamante (sin ciclo), vacío y sin ruta", inputs: [], appendCode: `dag = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('C', 'D')]
+print(tiene_ciclo_triangulacion(dag), saltos_minimos(dag, 'D', 'A'))
+print(tiene_ciclo_triangulacion([]), saltos_minimos([], 'A', 'B'))`, expectedOutput: "False -1\nFalse -1" },
+      { label: "Auto-transferencia (ciclo de longitud 1) y componente desconectado (oculto)", inputs: [], hidden: true, appendCode: `tx = [('A', 'B'), ('X', 'X')]
+print(tiene_ciclo_triangulacion(tx), saltos_minimos(tx, 'A', 'A'), saltos_minimos(tx, 'A', 'X'))`, expectedOutput: "True 0 -1" },
+    ],
+    astChecks: [{"requireDefs": ["saltos_minimos", "tiene_ciclo_triangulacion"], "message": "Define ambas funciones de grafo"}, {"requireLoops": ["while", "for"], "message": "Usa BFS (while) y recorridos for sobre el grafo"}, {"requireSet": true, "message": "Usa un conjunto visitados en BFS"}],
   },
-
   "ej-e17-1": {
     id: "ej-e17-1",
     title: "Ejercicio E17.1: Ticket de compra alineado",

@@ -465,6 +465,12 @@ def _analyze(source, checks_json):
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0
+        elif "forbidCalls" in chk:
+            ok = all(c not in calls for c in chk["forbidCalls"])
+        elif "forbidImports" in chk:
+            ok = all(m not in imports for m in chk["forbidImports"])
+        elif "forbidDecorators" in chk:
+            ok = all(d not in decorators for d in chk["forbidDecorators"])
         results.append({"ok": ok, "message": chk.get("message", "Regla AST")})
 
     return json.dumps(results)
