@@ -1,0 +1,50 @@
+# Mini Banco — Arquitectura del Proyecto Hilo Conductor (Módulos 13 a 18)
+
+> **Regla de oro:** Mini Banco **crece, no se reescribe**. Cada módulo de la Fase 4 (M13–M18) amplía las mismas entidades y contratos públicos que nacieron en el Proyecto Integrador 4 del Módulo 12 (`CuentaBancaria(titular, saldo=0, moneda="CLP")` y `MiniBanco`).
+
+## 1. Punto de partida heredado del Módulo 12 (`m12-proyecto-4`)
+
+Al cerrar el Módulo 12 (`docs/PROYECTO4.md`), el lector construyó:
+- `CuentaBancaria(titular, saldo=0, moneda="CLP")` con `depositar(monto)`, `retirar(monto)`, `resumen()` y `self.movimientos`.
+- `MiniBanco` con `abrir_cuenta(titular, saldo=0)`, `transferir(origen, destino, monto)` y `ranking_por_saldo()`.
+- Validación básica de montos positivos mediante `ValueError`.
+
+## 2. Entidades y API pública de Mini Banco v1 (Módulo 13)
+
+En el Módulo 13 elevamos ese diseño con herramientas de POO avanzada manteniendo total compatibilidad con los nombres anteriores:
+
+1. **`Dinero(monto: int, moneda: str = "CLP")`** (`@dataclass(frozen=True, slots=True)`):
+   - Inmutable y comparable (`__eq__`, `__lt__`, `__add__`).
+   - Impide sumar o comparar monedas distintas lanzando `ValueError`.
+2. **`Transaccion(tipo: str, monto: int, detalle: str)`** (`@dataclass(frozen=True, slots=True)`):
+   - Registro inmutable y compacto en memoria de cada depósito, retiro o transferencia.
+3. **`AuditoriaMixin`**:
+   - Mixin reutilizable que registra eventos con `registrar_evento(mensaje)` y expone `self.auditoria`.
+4. **`CuentaBase(ABC)`** (contrato formal con `@abstractmethod`):
+   - Define la interfaz mínima obligatoria: propiedad `saldo`, `depositar(monto)` y `retirar(monto)`.
+5. **`CuentaBancaria(AuditoriaMixin, CuentaBase)`**:
+   - Encapsula `_saldo` mediante `@property saldo` (solo lectura externa; cambios únicamente vía `depositar`/`retirar`).
+   - Implementa protocolo contenedor sobre sus movimientos (`__len__`, `__getitem__`, `__iter__`, `__contains__`).
+   - Método de fábrica `@classmethod desde_diccionario(cls, datos)`.
+6. **`CuentaCorriente(CuentaBancaria)`**:
+   - Extiende `CuentaBancaria` admitiendo `limite_sobregiro >= 0`.
+7. **`MiniBanco`**:
+   - Contenedor de cuentas por titular (`__len__`, `__contains__`, `__getitem__`, `__iter__`), `abrir_cuenta(...)` y `transferir(origen, destino, monto)`.
+
+## 3. Invariantes del dominio
+
+- **Montos estrictamente positivos:** todo depósito, retiro o transferencia exige `monto > 0`; en caso contrario se lanza `ValueError` (en M14 se especializará con `MontoInvalidoError(ValueError)`).
+- **Saldo protegido:** `CuentaBancaria` nunca permite `saldo < 0` (`ValueError` por fondos insuficientes); `CuentaCorriente` exige `saldo >= -limite_sobregiro`.
+- **Coherencia monetaria:** operar dos objetos `Dinero` con monedas distintas lanza `ValueError`.
+- **Inmutabilidad de registros:** toda `Transaccion` ya emitida es inmutable (`frozen=True`).
+
+## 4. Hoja de ruta evolutiva (M13 → M18)
+
+| Módulo | Qué añade a Mini Banco (sin reescribir lo anterior) |
+| :---: | :--- |
+| **M13** | **Mini Banco v1 (POO avanzada):** `Dinero`, `Transaccion`, `CuentaBase(ABC)`, `@property`, `AuditoriaMixin`, protocolo contenedor en `CuentaBancaria`/`MiniBanco`, `@dataclass` y `__slots__`. |
+| **M14** | **Robustez y persistencia:** jerarquía propia de excepciones (`ErrorBanco`, `SaldoInsuficienteError`, `MontoInvalidoError`), `logging` estructurado, gestores de contexto (`with`) y respaldo/carga en JSON. |
+| **M15** | **Calidad y empaquetado:** estructura de paquete, suite automatizada con `pytest` y fixtures, tipado estático y herramientas de linting. |
+| **M16** | **Algoritmos sobre movimientos:** búsqueda binaria por fecha/monto, ordenamiento eficiente y análisis de complejidad sobre historiales grandes. |
+| **M17** | **Texto y comprobantes:** validación de RUT/cuentas y extracción de transferencias desde cartolas de texto con expresiones regulares (`re`). |
+| **M18** | **Concurrencia y rendimiento:** procesamiento concurrente de lotes de transferencias, perfilado y comparación de hilos/procesos/async. |

@@ -127,3 +127,16 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   - `ej-10-11`: su test multi-archivo aceptaba la salida trivial del eco de `input()`; se reescribió con `guardar_numero`/`leer_numero` verificando el tipo y contenido real en JSON.
 - **Proyecto Integrador 3 (`m9-proyecto-3`, `docs/PROYECTO3.md`):** se diseñó *Bitácora de Gastos de Viaje* en 3 etapas (`ej-m9-p3-1`, `ej-m9-p3-2`, `ej-m9-p3-3`) integrando funciones (M7), clases (M8) y archivos/excepciones/JSON (M9) sin introducir conceptos de M10–M18. El total del libro sube de 244 a 247 ejercicios (actualizado en `index.html` y `README.md`).
 - **Cambios de semántica y efecto en `localStorage`:** se conservaron los 13 IDs heredados `ej-10-1`..`ej-10-13` (sin perder progreso previo en `pybook_solved_exercises`); los 3 IDs nuevos `ej-m9-p3-1..3` aparecen como pendientes para lectores que ya habían completado M9.
+
+## D23. Lote 4A — Módulo 13 (POO Avanzada), reestructuración en 6 lecciones y Mini Banco v1 (2026-11-30)
+
+- **Diseño hilo conductor (`docs/MINIBANCO.md`):** se definió la arquitectura evolutiva de *Mini Banco* para M13–M18 (*crece, no se reescribe*), partiendo directamente de `CuentaBancaria(titular, saldo=0, moneda="CLP")` y `MiniBanco` creados en el Proyecto Integrador 4 de M12 (`docs/PROYECTO4.md`). En M13 se validan invariantes con `ValueError` estándar y se enlaza a M14 donde llegarán excepciones de dominio propias, `logging` y JSON.
+- **Reestructuración de M13 de 4 a 6 lecciones preservando IDs y efecto en `localStorage`:** se conservaron intactos los 4 IDs heredados (`m13-leccion-1..4`) y `m13-resumen` para no perder progreso guardado en `localStorage`, intercalando 2 lecciones nuevas (`m13-l2` y `m13-l5`) y el proyecto de cierre (`m13-proyecto-minibanco`) en este orden pedagógico:
+  1. `m13-leccion-1`: Representación y comparaciones (`__str__`, `__repr__`, `__eq__`, `__lt__`)
+  2. `m13-l2` *(nuevo)*: Contenedores y operadores (`__len__`, `__getitem__`, `__iter__`, `__contains__`, `__add__`)
+  3. `m13-leccion-2`: Propiedades y tipos de métodos (`@property`, `@classmethod`, `@staticmethod`)
+  4. `m13-leccion-3`: Herencia múltiple, MRO y mixins
+  5. `m13-l5` *(nuevo)*: Contratos formales (`ABC` y `Protocol`)
+  6. `m13-leccion-4`: Clases de datos (`@dataclass`) y `__slots__`
+  7. `m13-resumen` + `m13-proyecto-minibanco` *(nuevo, 3 etapas)*
+- **Ejercicios de M13 (7 → 15; total del libro 247 → 255):** se conservaron los 7 IDs heredados `ej-e13-1..7` (reescritos con contextos propios, ≥ 3 pruebas `appendCode` y verificación real de simplificación en `ej-e13-1` Fracción), se añadieron 5 ejercicios nuevos (`ej-m13-1-2`, `ej-m13-2-2`, `ej-m13-4-2`, `ej-m13-5-2`, `ej-m13-6-2`) para tener 2 ejercicios por lección, y 3 etapas del proyecto (`ej-m13-mb-1..3`). Los IDs nuevos aparecen como pendientes en `localStorage` para lectores previos; los totales se actualizaron en `index.html` y `README.md`.

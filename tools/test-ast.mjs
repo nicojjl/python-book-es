@@ -554,3 +554,51 @@ test("M9 (ej-10-1..13) y Proyecto Integrador 3 (ej-m9-p3-1..3) rechazan trampas 
 });
 
 console.log(`\n✅ Total actualizado M9 + Proyecto 3: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M13 trampas de POO avanzada con el analizador real (__eq__ constante, __lt__ sin params, property sin setter, sin super, dataclass manual, sin __slots__)", () => {
+  // 1. __eq__ que siempre devuelve True y __lt__ sin usar parámetros en ej-m13-1-2
+  const ex12 = exercises["ej-m13-1-2"];
+  assert.equal(runAst('class Boleta:\n    def __init__(self, f, t):\n        self.f = f\n    def __repr__(self):\n        return "B"\n    def __str__(self):\n        return "B"\n    def __eq__(self, otro):\n        return True\n    def __lt__(self, otro):\n        return False', ex12.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex12.solution, ex12.astChecks).every((x) => x.ok), true);
+
+  // 2. @property sin validación/raise en ej-e13-3
+  const ex3 = exercises["ej-e13-3"];
+  assert.equal(runAst('class Temperatura:\n    def __init__(self, c):\n        self._c = c\n    @property\n    def celsius(self):\n        return self._c', ex3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
+
+  // 3. Herencia declarada sin super() en ej-m13-4-2
+  const ex42 = exercises["ej-m13-4-2"];
+  assert.equal(runAst('class AuditoriaMixin:\n    def registrar_evento(self, m):\n        pass\nclass CajaBase:\n    def depositar(self, m):\n        pass\nclass CajaAuditada(AuditoriaMixin, CajaBase):\n    def depositar(self, m):\n        self.saldo = m', ex42.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex42.solution, ex42.astChecks).every((x) => x.ok), true);
+
+  // 4. dataclass simulado a mano sin @dataclass en ej-e13-7
+  const ex7 = exercises["ej-e13-7"];
+  assert.equal(runAst('class ProductoFeria:\n    def __init__(self, n, p, c=1):\n        self.n, self.p, self.c = n, p, c\n    def subtotal(self):\n        return self.p * self.c\nclass InventarioFeria:\n    def __init__(self, productos=None):\n        self.productos = productos or []\n    def total(self):\n        return sum(p.subtotal() for p in self.productos)', ex7.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex7.solution, ex7.astChecks).every((x) => x.ok), true);
+
+  // 5. __slots__ ignorado en ej-m13-6-2
+  const ex62 = exercises["ej-m13-6-2"];
+  assert.equal(runAst('from dataclasses import dataclass\nclass RegistroCompacto:\n    def __init__(self, codigo, valor):\n        self.codigo = codigo\n        self.valor = valor\n@dataclass(frozen=True)\nclass Comprobante:\n    folio: int\n    monto: int\n    def __post_init__(self):\n        if self.monto <= 0:\n            raise ValueError("x")', ex62.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex62.solution, ex62.astChecks).every((x) => x.ok), true);
+
+  // 6. Método que imprime en vez de devolver en ej-e13-5
+  const ex5 = exercises["ej-e13-5"];
+  assert.equal(runAst('class Perro:\n    def hablar(self):\n        print("Guau")\nclass Gato:\n    def hablar(self):\n        print("Miau")\ndef coro(animales):\n    for a in animales:\n        a.hablar()', ex5.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex5.solution, ex5.astChecks).every((x) => x.ok), true);
+});
+
+test("M13 (ej-e13-1..7, ej-m13-*) y Mini Banco v1 (ej-m13-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m13Ids = [
+    "ej-e13-1", "ej-m13-1-2", "ej-e13-2", "ej-m13-2-2",
+    "ej-e13-3", "ej-e13-4", "ej-e13-5", "ej-m13-4-2",
+    "ej-e13-6", "ej-m13-5-2", "ej-e13-7", "ej-m13-6-2",
+    "ej-m13-mb-1", "ej-m13-mb-2", "ej-m13-mb-3"
+  ];
+  for (const id of m13Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M13 + Mini Banco v1: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

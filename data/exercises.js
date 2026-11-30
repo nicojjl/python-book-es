@@ -8987,168 +8987,560 @@ def sumar_lotes(datos):
 
   "ej-e13-1": {
     id: "ej-e13-1",
-    title: "Ejercicio E13.1: Fracción con dunder",
-    description: "Crea la clase <code>Fraccion(num, den)</code> con <code>__str__</code>, <code>__eq__</code> y <code>__add__</code>.",
+    level: 2,
+    title: "Ejercicio 13-1: Fracción simplificada con dunder",
+    description:
+      "Crea la clase <code>Fraccion(num, den)</code> que rechace <code>den == 0</code> con <code>ValueError</code>, simplifique automáticamente usando <code>math.gcd</code> (por ejemplo <code>Fraccion(6, 8)</code> guarda <code>3</code> y <code>4</code>) e implemente <code>__str__</code> (<code>'3/4'</code>), <code>__repr__</code>, <code>__eq__</code> (con <code>NotImplemented</code>), <code>__lt__</code> y <code>__add__</code>.",
     filename: "ejercicio_e13_1.py",
-    starterCode: `class Fraccion:
-    def __init__(self, num, den):
-        self.num = num
-        self.den = den
+    starterCode: `import math
 
-    def __str__(self):
-        return f"{self.num}/{self.den}"
-
-    def __eq__(self, otra):
-        return self.num * otra.den == otra.num * self.den
-
-    def __add__(self, otra):
-        pass
-
-f1 = Fraccion(1, 2)
-f2 = Fraccion(1, 4)
-print(f1 + f2)
-print(Fraccion(1, 2) == Fraccion(2, 4))
+class Fraccion:
+    # Simplifica con math.gcd, valida den == 0 e implementa __str__, __repr__, __eq__, __lt__, __add__
+    pass
 `,
-    solution: `class Fraccion:
+    solution: `import math
+
+class Fraccion:
     def __init__(self, num, den):
-        self.num = num
-        self.den = den
+        if den == 0:
+            raise ValueError("El denominador no puede ser cero")
+        if den < 0:
+            num, den = -num, -den
+        g = math.gcd(abs(num), abs(den))
+        self.num = num // g
+        self.den = den // g
 
     def __str__(self):
         return f"{self.num}/{self.den}"
 
-    def __eq__(self, otra):
-        return self.num * otra.den == otra.num * self.den
+    def __repr__(self):
+        return f"Fraccion({self.num}, {self.den})"
 
-    def __add__(self, otra):
-        return Fraccion(self.num * otra.den + otra.num * self.den, self.den * otra.den)
+    def __eq__(self, otro):
+        if not isinstance(otro, Fraccion):
+            return NotImplemented
+        return self.num == otro.num and self.den == otro.den
 
-f1 = Fraccion(1, 2)
-f2 = Fraccion(1, 4)
-print(f1 + f2)
-print(Fraccion(1, 2) == Fraccion(2, 4))`,
-    tests: [{ label: "Suma fracciones y compara igualdad", inputs: [], regex: "(?=[\\s\\S]*(?:6/8|3/4))(?=[\\s\\S]*True)" }],
-    astChecks: [{ requireClasses: ["Fraccion"], message: "Define `Fraccion`." }, { requireDefs: ["__str__", "__eq__", "__add__"], message: "Implementa `__str__`, `__eq__` y `__add__`." }]
+    def __lt__(self, otro):
+        if not isinstance(otro, Fraccion):
+            return NotImplemented
+        return self.num * otro.den < otro.num * self.den
+
+    def __add__(self, otro):
+        if not isinstance(otro, Fraccion):
+            return NotImplemented
+        return Fraccion(self.num * otro.den + otro.num * self.den, self.den * otro.den)`,
+    hints: [
+      { level: 1, text: "Calcula g = math.gcd(abs(num), abs(den)) en __init__ y divide num // g y den // g." },
+      { level: 2, text: "En __eq__, __lt__ y __add__ comprueba if not isinstance(otro, Fraccion): return NotImplemented." },
+      { level: 3, text: "Para sumar devuelve Fraccion(self.num * otro.den + otro.num * self.den, self.den * otro.den) para que se simplifique sola." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: simplifica 6/8 a 3/4 y suma 1/2 + 1/4",
+        inputs: [],
+        appendCode: `f = Fraccion(6, 8)\nprint(f.num, f.den, str(f))\nsuma = Fraccion(1, 2) + Fraccion(1, 4)\nprint(suma, suma == f)`,
+        expectedOutput: "3 4 3/4\n3/4 True"
+      },
+      {
+        label: "Caso borde: denominador 0 lanza ValueError y comparación con tipo distinto",
+        inputs: [],
+        appendCode: `try:\n    Fraccion(1, 0)\n    print("SIN_ERROR")\nexcept ValueError:\n    print("VALUE_ERROR")\nprint(Fraccion(1, 2) == "1/2")`,
+        expectedOutput: "VALUE_ERROR\nFalse"
+      },
+      {
+        label: "Caso oculto: ordenamiento con sorted() y fracciones equivalentes",
+        inputs: [],
+        hidden: true,
+        appendCode: `xs = [Fraccion(3, 4), Fraccion(2, 8), Fraccion(2, 4)]\nprint([str(x) for x in sorted(xs)])`,
+        expectedOutput: "['1/4', '1/2', '3/4']"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Fraccion"], message: "Define la clase `Fraccion`." },
+      { requireDefs: ["__init__", "__str__", "__eq__", "__lt__", "__add__"], message: "Implementa `__init__`, `__str__`, `__eq__`, `__lt__` y `__add__`." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros en tus métodos." },
+      { forbidConstReturn: true, message: "Devuelve resultados calculados, no constantes." },
+      { requireRaise: true, message: "Lanza `ValueError` si el denominador es 0." }
+    ]
+  },
+
+  "ej-m13-1-2": {
+    id: "ej-m13-1-2",
+    level: 1,
+    title: "Ejercicio 13-2: Boletas ordenables de una feria",
+    description:
+      "Crea la clase <code>Boleta(folio, total)</code> que implemente <code>__repr__</code> (<code>'Boleta(101, 4500)'</code>), <code>__str__</code> (<code>'Boleta #101: $4500'</code>), <code>__eq__</code> (por folio y total) y <code>__lt__</code> (comparando por <code>total</code>, devolviendo <code>NotImplemented</code> ante otros tipos).",
+    filename: "ejercicio_m13_1_2.py",
+    starterCode: `class Boleta:
+    # Implementa __init__, __repr__, __str__, __eq__ y __lt__
+    pass
+`,
+    solution: `class Boleta:
+    def __init__(self, folio, total):
+        self.folio = folio
+        self.total = total
+
+    def __repr__(self):
+        return f"Boleta({self.folio}, {self.total})"
+
+    def __str__(self):
+        return f"Boleta #{self.folio}: \${self.total}"
+
+    def __eq__(self, otro):
+        if not isinstance(otro, Boleta):
+            return NotImplemented
+        return self.folio == otro.folio and self.total == otro.total
+
+    def __lt__(self, otro):
+        if not isinstance(otro, Boleta):
+            return NotImplemented
+        return self.total < otro.total`,
+    hints: [
+      { level: 1, text: "Guarda self.folio y self.total en __init__ y formatea __repr__ y __str__ con f-strings." },
+      { level: 2, text: "En __eq__ compara folio y total; en __lt__ compara self.total < otro.total." },
+      { level: 3, text: "Recuerda devolver NotImplemented si otro no es instancia de Boleta." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: formato y ordenamiento con sorted()",
+        inputs: [],
+        appendCode: `b1 = Boleta(102, 8500)\nb2 = Boleta(101, 3200)\nb3 = Boleta(103, 5000)\nprint(str(b2), repr(b2))\nprint([b.folio for b in sorted([b1, b2, b3])])`,
+        expectedOutput: "Boleta #101: $3200 Boleta(101, 3200)\n[101, 103, 102]"
+      },
+      {
+        label: "Caso borde: igualdad de valor y comparación con otro tipo",
+        inputs: [],
+        appendCode: `print(Boleta(1, 500) == Boleta(1, 500), Boleta(1, 500) == Boleta(2, 500), Boleta(1, 500) == 500)`,
+        expectedOutput: "True False False"
+      },
+      {
+        label: "Caso oculto: rechazo de < con entero lanza TypeError",
+        inputs: [],
+        hidden: true,
+        appendCode: `try:\n    _ = Boleta(1, 500) < 1000\n    print("SIN_ERROR")\nexcept TypeError:\n    print("TYPE_ERROR")`,
+        expectedOutput: "TYPE_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Boleta"], message: "Define la clase `Boleta`." },
+      { requireDefs: ["__repr__", "__str__", "__eq__", "__lt__"], message: "Implementa `__repr__`, `__str__`, `__eq__` y `__lt__`." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "No devuelvas constantes fijas en `__eq__` ni `__lt__`." }
+    ]
   },
 
   "ej-e13-2": {
     id: "ej-e13-2",
-    title: "Ejercicio E13.2: Mazo de cartas (__len__ y __getitem__)",
-    description: "Crea la clase <code>Mazo</code> con una lista de cartas, <code>__len__</code> y <code>__getitem__</code>.",
+    level: 1,
+    title: "Ejercicio 13-3: Mazo de cartas contenedor",
+    description:
+      "Crea la clase <code>Mazo(cartas)</code> que copie internamente la lista de cartas e implemente el protocolo contenedor completo: <code>__len__</code>, <code>__getitem__</code> (soportando índices negativos y rebanadas), <code>__iter__</code> y <code>__contains__</code>.",
     filename: "ejercicio_e13_2.py",
     starterCode: `class Mazo:
-    def __init__(self, cartas):
-        self.cartas = list(cartas)
-
-    def __len__(self):
-        pass
-
-    def __getitem__(self, idx):
-        pass
-
-m = Mazo(["As", "Rey", "Reina"])
-print(len(m), m[1])
+    # Implementa __init__, __len__, __getitem__, __iter__ y __contains__
+    pass
 `,
     solution: `class Mazo:
     def __init__(self, cartas):
-        self.cartas = list(cartas)
+        self._cartas = list(cartas)
 
     def __len__(self):
-        return len(self.cartas)
+        return len(self._cartas)
 
-    def __getitem__(self, idx):
-        return self.cartas[idx]
+    def __getitem__(self, indice):
+        return self._cartas[indice]
 
-m = Mazo(["As", "Rey", "Reina"])
-print(len(m), m[1])`,
-    tests: [{ label: "Soporta len() e indexación []", inputs: [], regex: "3 Rey" }],
-    astChecks: [{ requireClasses: ["Mazo"], message: "Define `Mazo`." }, { requireDefs: ["__len__", "__getitem__"], message: "Implementa `__len__` y `__getitem__`." }]
+    def __iter__(self):
+        return iter(self._cartas)
+
+    def __contains__(self, carta):
+        return carta in self._cartas`,
+    hints: [
+      { level: 1, text: "Guarda una copia con self._cartas = list(cartas) en __init__." },
+      { level: 2, text: "Delega __len__ a len(self._cartas), __getitem__ a self._cartas[indice] y __iter__ a iter(self._cartas)." },
+      { level: 3, text: "En __contains__(self, carta) devuelve carta in self._cartas." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: len, indexado, rebanada, in e iteración",
+        inputs: [],
+        appendCode: `m = Mazo(["1E", "1B", "7E", "7O"])\nprint(len(m), m[0], m[-1], m[:2])\nprint("7E" in m, "3C" in m)\nprint(list(m))`,
+        expectedOutput: "4 1E 7O ['1E', '1B']\nTrue False\n['1E', '1B', '7E', '7O']"
+      },
+      {
+        label: "Caso borde: mazo vacío se evalúa como False",
+        inputs: [],
+        appendCode: `m = Mazo([])\nprint(len(m), bool(m))`,
+        expectedOutput: "0 False"
+      },
+      {
+        label: "Caso oculto: copia defensiva ante mutación externa",
+        inputs: [],
+        hidden: true,
+        appendCode: `orig = ["As", "Rey"]\nm = Mazo(orig)\norig.append("Sota")\nprint(len(m))`,
+        expectedOutput: "2"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Mazo"], message: "Define la clase `Mazo`." },
+      { requireDefs: ["__len__", "__getitem__", "__iter__", "__contains__"], message: "Implementa `__len__`, `__getitem__`, `__iter__` y `__contains__`." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Devuelve resultados reales, no constantes." }
+    ]
+  },
+
+  "ej-m13-2-2": {
+    id: "ej-m13-2-2",
+    level: 2,
+    title: "Ejercicio 13-4: Operador suma segura en Dinero",
+    description:
+      "Crea la clase <code>Dinero(monto, moneda='CLP')</code> con <code>__repr__</code>, <code>__eq__</code> y <code>__add__</code>. Sumar dos <code>Dinero</code> de la misma moneda devuelve una nueva instancia sin mutar los operandos; monedas distintas lanzan <code>ValueError</code>; otro tipo devuelve <code>NotImplemented</code>.",
+    filename: "ejercicio_m13_2_2.py",
+    starterCode: `class Dinero:
+    # Implementa __init__, __repr__, __eq__ y __add__ sin mutar self
+    pass
+`,
+    solution: `class Dinero:
+    def __init__(self, monto, moneda="CLP"):
+        self.monto = monto
+        self.moneda = moneda
+
+    def __repr__(self):
+        return f"Dinero({self.monto}, {self.moneda!r})"
+
+    def __eq__(self, otro):
+        if not isinstance(otro, Dinero):
+            return NotImplemented
+        return self.monto == otro.monto and self.moneda == otro.moneda
+
+    def __add__(self, otro):
+        if not isinstance(otro, Dinero):
+            return NotImplemented
+        if self.moneda != otro.moneda:
+            raise ValueError("No se pueden sumar monedas distintas")
+        return Dinero(self.monto + otro.monto, self.moneda)`,
+    hints: [
+      { level: 1, text: "En __add__ verifica primero isinstance(otro, Dinero); si no lo es, devuelve NotImplemented." },
+      { level: 2, text: "Si self.moneda != otro.moneda lanza ValueError." },
+      { level: 3, text: "Devuelve una nueva instancia Dinero(self.monto + otro.monto, self.moneda) sin tocar self.monto." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: suma sin mutar los operandos",
+        inputs: [],
+        appendCode: `a = Dinero(12000, "CLP")\nb = Dinero(3500, "CLP")\nc = a + b\nprint(c, a.monto, b.monto, c == Dinero(15500, "CLP"))`,
+        expectedOutput: "Dinero(15500, 'CLP') 12000 3500 True"
+      },
+      {
+        label: "Caso borde: monedas distintas lanza ValueError",
+        inputs: [],
+        appendCode: `try:\n    _ = Dinero(1000, "CLP") + Dinero(5, "USD")\n    print("SIN_ERROR")\nexcept ValueError:\n    print("VALUE_ERROR")`,
+        expectedOutput: "VALUE_ERROR"
+      },
+      {
+        label: "Caso oculto: sumar con int lanza TypeError por NotImplemented",
+        inputs: [],
+        hidden: true,
+        appendCode: `try:\n    _ = Dinero(1000) + 500\n    print("SIN_ERROR")\nexcept TypeError:\n    print("TYPE_ERROR")`,
+        expectedOutput: "TYPE_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Dinero"], message: "Define la clase `Dinero`." },
+      { requireDefs: ["__repr__", "__eq__", "__add__"], message: "Implementa `__repr__`, `__eq__` y `__add__`." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Devuelve resultados reales, no constantes." },
+      { requireRaise: true, message: "Lanza `ValueError` cuando las monedas no coinciden." }
+    ]
   },
 
   "ej-e13-3": {
     id: "ej-e13-3",
-    title: "Ejercicio E13.3: Temperatura con @property",
-    description: "Crea <code>Temperatura(celsius)</code> con <code>@property</code> para <code>fahrenheit</code> (<code>celsius * 9/5 + 32</code>).",
+    level: 2,
+    title: "Ejercicio 13-5: Estación térmica con @property y setter validado",
+    description:
+      "Crea la clase <code>Temperatura(celsius)</code> usando <code>@property</code> para <code>celsius</code> (con setter que lance <code>ValueError</code> si <code>valor &lt; -273.15</code>) y una propiedad de solo lectura <code>fahrenheit</code> que devuelva <code>round(self._celsius * 9 / 5 + 32, 2)</code>.",
     filename: "ejercicio_e13_3.py",
     starterCode: `class Temperatura:
-    def __init__(self, celsius):
-        self.celsius = celsius
-
-t = Temperatura(25)
-print(t.fahrenheit)
+    # Usa @property para celsius (con @celsius.setter validado) y fahrenheit (solo lectura)
+    pass
 `,
     solution: `class Temperatura:
     def __init__(self, celsius):
         self.celsius = celsius
 
     @property
-    def fahrenheit(self):
-        return self.celsius * 9 / 5 + 32
+    def celsius(self):
+        return self._celsius
 
-t = Temperatura(25)
-print(t.fahrenheit)`,
-    tests: [{ label: "Convierte 25°C a 77.0°F", inputs: [], regex: "77" }],
-    astChecks: [{ requireDecorators: ["property"], message: "Usa `@property`." }]
+    @celsius.setter
+    def celsius(self, valor):
+        if valor < -273.15:
+            raise ValueError("Temperatura bajo el cero absoluto")
+        self._celsius = valor
+
+    @property
+    def fahrenheit(self):
+        return round(self._celsius * 9 / 5 + 32, 2)`,
+    hints: [
+      { level: 1, text: "En __init__ asigna self.celsius = celsius para que pase por el setter desde la creación." },
+      { level: 2, text: "Guarda el valor real en self._celsius dentro de @celsius.setter para evitar recursión infinita." },
+      { level: 3, text: "Define @property def fahrenheit(self): sin setter para que sea de solo lectura." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: convierte 25°C y actualiza por setter",
+        inputs: [],
+        appendCode: `t = Temperatura(25)\nprint(t.celsius, t.fahrenheit)\nt.celsius = 0\nprint(t.fahrenheit)`,
+        expectedOutput: "25 77.0\n32.0"
+      },
+      {
+        label: "Caso borde: rechaza valores menores a -273.15",
+        inputs: [],
+        appendCode: `try:\n    Temperatura(-300)\n    print("SIN_ERROR")\nexcept ValueError:\n    print("VALUE_ERROR")`,
+        expectedOutput: "VALUE_ERROR"
+      },
+      {
+        label: "Caso oculto: fahrenheit es solo lectura (AttributeError)",
+        inputs: [],
+        hidden: true,
+        appendCode: `t = Temperatura(10)\ntry:\n    t.fahrenheit = 100\n    print("SIN_ERROR")\nexcept AttributeError:\n    print("ATTR_ERROR")`,
+        expectedOutput: "ATTR_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Temperatura"], message: "Define la clase `Temperatura`." },
+      { requireDecorators: ["property"], message: "Usa el decorador `@property`." },
+      { requireRaise: true, message: "Valida el cero absoluto lanzando `ValueError` en el setter." },
+      { forbidConstReturn: true, message: "Calcula los valores dinámicamente." }
+    ]
   },
 
   "ej-e13-4": {
     id: "ej-e13-4",
-    title: "Ejercicio E13.4: Fecha con @classmethod",
-    description: "Crea <code>Fecha(anio, mes, dia)</code> con <code>@classmethod desde_cadena(cls, texto)</code> que acepte <code>\"2026-11-28\"</code>.",
+    level: 2,
+    title: "Ejercicio 13-6: Fecha con @classmethod y @staticmethod",
+    description:
+      "Crea la clase <code>Fecha(anio, mes, dia)</code> con <code>__str__</code> en formato <code>YYYY-MM-DD</code>, el constructor alternativo <code>@classmethod desde_iso(cls, texto)</code> (que devuelva <code>cls(...)</code> y lance <code>ValueError</code> si la fecha no es válida) y <code>@staticmethod es_valida(anio, mes, dia)</code> (valida <code>anio &gt; 0</code>, <code>1 &lt;= mes &lt;= 12</code> y <code>1 &lt;= dia &lt;= 31</code>).",
     filename: "ejercicio_e13_4.py",
     starterCode: `class Fecha:
-    def __init__(self, anio, mes, dia):
-        self.anio, self.mes, self.dia = anio, mes, dia
-
-f = Fecha.desde_cadena("2026-11-28")
-print(f.dia, f.mes, f.anio)
+    # Implementa __init__, __str__, @classmethod desde_iso y @staticmethod es_valida
+    pass
 `,
     solution: `class Fecha:
     def __init__(self, anio, mes, dia):
-        self.anio, self.mes, self.dia = anio, mes, dia
+        if not self.es_valida(anio, mes, dia):
+            raise ValueError("Fecha inválida")
+        self.anio = anio
+        self.mes = mes
+        self.dia = dia
+
+    def __str__(self):
+        return f"{self.anio:04d}-{self.mes:02d}-{self.dia:02d}"
+
+    @staticmethod
+    def es_valida(anio, mes, dia):
+        return anio > 0 and 1 <= mes <= 12 and 1 <= dia <= 31
 
     @classmethod
-    def desde_cadena(cls, texto):
-        a, m, d = map(int, texto.split("-"))
-        return cls(a, m, d)
-
-f = Fecha.desde_cadena("2026-11-28")
-print(f.dia, f.mes, f.anio)`,
-    tests: [{ label: "Construye Fecha desde cadena", inputs: [], regex: "28 11 2026" }],
-    astChecks: [{ requireDecorators: ["classmethod"], message: "Usa `@classmethod`." }]
+    def desde_iso(cls, texto):
+        partes = texto.split("-")
+        if len(partes) != 3:
+            raise ValueError("Formato ISO inválido")
+        anio, mes, dia = int(partes[0]), int(partes[1]), int(partes[2])
+        return cls(anio, mes, dia)`,
+    hints: [
+      { level: 1, text: "Usa @staticmethod para es_valida(anio, mes, dia) sin self ni cls." },
+      { level: 2, text: "En @classmethod desde_iso(cls, texto) divide con texto.split('-') y devuelve cls(anio, mes, dia)." },
+      { level: 3, text: "Valida con es_valida dentro de __init__ y lanza ValueError si no cumple." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: construye desde cadena ISO y formatea",
+        inputs: [],
+        appendCode: `f = Fecha.desde_iso("2026-05-09")\nprint(str(f), f.anio, f.mes, f.dia)`,
+        expectedOutput: "2026-05-09 2026 5 9"
+      },
+      {
+        label: "Caso borde: mes inválido lanza ValueError",
+        inputs: [],
+        appendCode: `print(Fecha.es_valida(2026, 13, 1))\ntry:\n    Fecha.desde_iso("2026-13-01")\n    print("SIN_ERROR")\nexcept ValueError:\n    print("VALUE_ERROR")`,
+        expectedOutput: "False\nVALUE_ERROR"
+      },
+      {
+        label: "Caso oculto: desde_iso respeta subclases usando cls",
+        inputs: [],
+        hidden: true,
+        appendCode: `class FechaFeriado(Fecha):\n    pass\nff = FechaFeriado.desde_iso("2026-09-18")\nprint(type(ff).__name__, str(ff))`,
+        expectedOutput: "FechaFeriado 2026-09-18"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Fecha"], message: "Define la clase `Fecha`." },
+      { requireDecorators: ["classmethod", "staticmethod"], message: "Usa `@classmethod` y `@staticmethod`." },
+      { requireRaise: true, message: "Lanza `ValueError` ante fechas inválidas." },
+      { forbidConstReturn: true, message: "Devuelve resultados calculados." }
+    ]
   },
 
   "ej-e13-5": {
     id: "ej-e13-5",
-    title: "Ejercicio E13.5: Animales polimórficos",
-    description: "Crea clases <code>Perro</code> y <code>Gato</code> con su propio método <code>hablar()</code>, mételas en una lista y recórrela en un bucle llamando a <code>animal.hablar()</code>.",
+    level: 1,
+    title: "Ejercicio 13-7: Polimorfismo por duck typing",
+    description:
+      "Define las clases <code>Perro</code> y <code>Gato</code> (cada una con atributo <code>nombre</code> y método <code>hablar()</code> que devuelva <code>f'{self.nombre}: Guau'</code> y <code>f'{self.nombre}: Miau'</code>) y la función polimórfica <code>coro(animales)</code> que recorra cualquier iterable de objetos con <code>hablar()</code> y devuelva la lista de mensajes.",
     filename: "ejercicio_e13_5.py",
     starterCode: `class Perro:
-    def hablar(self): return "Guau"
+    pass
 
 class Gato:
-    def hablar(self): return "Miau"
+    pass
 
+def coro(animales):
+    pass
 `,
     solution: `class Perro:
-    def hablar(self): return "Guau"
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def hablar(self):
+        return f"{self.nombre}: Guau"
 
 class Gato:
-    def hablar(self): return "Miau"
+    def __init__(self, nombre):
+        self.nombre = nombre
 
-for animal in [Perro(), Gato()]:
-    print(animal.hablar())`,
-    tests: [{ label: "Imprime Guau y Miau polimórficamente", inputs: [], regex: "Guau\\nMiau" }],
-    astChecks: [{ requireMinClasses: 2, message: "Define al menos 2 clases." }, { requireLoops: ["for"], message: "Recorre la lista con `for`." }]
+    def hablar(self):
+        return f"{self.nombre}: Miau"
+
+def coro(animales):
+    voces = []
+    for animal in animales:
+        voces.append(animal.hablar())
+    return voces`,
+    hints: [
+      { level: 1, text: "Cada clase guarda self.nombre en __init__ y devuelve (no imprime) su cadena desde hablar()." },
+      { level: 2, text: "coro(animales) recorre animales con un bucle for llamando a animal.hablar() sin preguntar por isinstance()." },
+      { level: 3, text: "Devuelve la lista resultante desde coro(animales)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: coro con Perro y Gato",
+        inputs: [],
+        appendCode: `print(coro([Perro("Toby"), Gato("Michi")]))`,
+        expectedOutput: "['Toby: Guau', 'Michi: Miau']"
+      },
+      {
+        label: "Caso borde: lista vacía",
+        inputs: [],
+        appendCode: `print(coro([]))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: duck typing con clase nueva Pato",
+        inputs: [],
+        hidden: true,
+        appendCode: `class Pato:\n    def hablar(self):\n        return "Lucas: Cuac"\nprint(coro([Perro("Rex"), Pato()]))`,
+        expectedOutput: "['Rex: Guau', 'Lucas: Cuac']"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Perro", "Gato"], message: "Define las clases `Perro` y `Gato`." },
+      { requireDefs: ["hablar", "coro"], message: "Define el método `hablar` y la función `coro`." },
+      { requireLoops: ["for"], message: "Recorre `animales` con un bucle `for`." },
+      { forbidConstReturn: true, message: "Devuelve los resultados calculados (no constantes ni solo `print`)." }
+    ]
+  },
+
+  "ej-m13-4-2": {
+    id: "ej-m13-4-2",
+    level: 2,
+    title: "Ejercicio 13-8: Mixin de auditoría y MRO con super()",
+    description:
+      "Crea <code>AuditoriaMixin</code> con <code>registrar_evento(self, mensaje)</code> (inicializando <code>self.auditoria = []</code> si no existe), <code>CajaBase(saldo=0)</code> con <code>depositar(self, monto)</code> y <code>CajaAuditada(AuditoriaMixin, CajaBase)</code> que sobrescriba <code>depositar</code> llamando a <code>super().depositar(monto)</code> y registrando <code>f'DEP:{monto}'</code>.",
+    filename: "ejercicio_m13_4_2.py",
+    starterCode: `class AuditoriaMixin:
+    pass
+
+class CajaBase:
+    pass
+
+class CajaAuditada(AuditoriaMixin, CajaBase):
+    pass
+`,
+    solution: `class AuditoriaMixin:
+    def registrar_evento(self, mensaje):
+        if not hasattr(self, "auditoria"):
+            self.auditoria = []
+        self.auditoria.append(mensaje)
+
+class CajaBase:
+    def __init__(self, saldo=0):
+        self.saldo = saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self.saldo += monto
+
+class CajaAuditada(AuditoriaMixin, CajaBase):
+    def depositar(self, monto):
+        super().depositar(monto)
+        self.registrar_evento(f"DEP:{monto}")`,
+    hints: [
+      { level: 1, text: "Coloca AuditoriaMixin a la izquierda de CajaBase en CajaAuditada(AuditoriaMixin, CajaBase)." },
+      { level: 2, text: "En CajaAuditada.depositar llama primero a super().depositar(monto) y luego a self.registrar_evento(f'DEP:{monto}')." },
+      { level: 3, text: "En CajaBase.depositar valida monto <= 0 lanzando ValueError." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: actualiza saldo y registra auditoría",
+        inputs: [],
+        appendCode: `c = CajaAuditada(1000)\nc.depositar(2500)\nc.depositar(500)\nprint(c.saldo, c.auditoria)`,
+        expectedOutput: "4000 ['DEP:2500', 'DEP:500']"
+      },
+      {
+        label: "Caso borde: verifica orden MRO correcto",
+        inputs: [],
+        appendCode: `print([cls.__name__ for cls in CajaAuditada.__mro__[:3]])`,
+        expectedOutput: "['CajaAuditada', 'AuditoriaMixin', 'CajaBase']"
+      },
+      {
+        label: "Caso oculto: depósito inválido no ensucia la auditoría",
+        inputs: [],
+        hidden: true,
+        appendCode: `c = CajaAuditada(500)\ntry:\n    c.depositar(-10)\nexcept ValueError:\n    pass\nprint(c.saldo, getattr(c, "auditoria", []))`,
+        expectedOutput: "500 []"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["AuditoriaMixin", "CajaBase", "CajaAuditada"], message: "Define las 3 clases solicitadas." },
+      { requireSubclass: true, message: "`CajaAuditada` debe heredar de `AuditoriaMixin` y `CajaBase`." },
+      { requireSuper: true, message: "Usa `super()` en `CajaAuditada.depositar`." },
+      { requireDefs: ["registrar_evento", "depositar"], message: "Define `registrar_evento` y `depositar`." }
+    ]
   },
 
   "ej-e13-6": {
     id: "ej-e13-6",
-    title: "Ejercicio E13.6: Forma abstracta (ABC)",
-    description: "Define <code>Forma(ABC)</code> con <code>@abstractmethod def area(self)</code>, y las subclases <code>Circulo(radio)</code> y <code>Rectangulo(ancho, alto)</code>.",
+    level: 2,
+    title: "Ejercicio 13-9: Contrato geométrico con ABC y @abstractmethod",
+    description:
+      "Crea la clase abstracta <code>Forma(ABC)</code> con el método abstracto <code>area(self)</code>, y dos subclases concretas: <code>Circulo(radio)</code> (usando <code>math.pi</code>, redondeado a 2 decimales) y <code>Rectangulo(ancho, alto)</code>.",
     filename: "ejercicio_e13_6.py",
     starterCode: `from abc import ABC, abstractmethod
 import math
+
+class Forma(ABC):
+    # Declara @abstractmethod area(self)
+    pass
+
+class Circulo(Forma):
+    pass
+
+class Rectangulo(Forma):
+    pass
 `,
     solution: `from abc import ABC, abstractmethod
 import math
@@ -9161,42 +9553,584 @@ class Forma(ABC):
 class Circulo(Forma):
     def __init__(self, radio):
         self.radio = radio
+
     def area(self):
-        return round(math.pi * self.radio ** 2, 2)
+        return round(math.pi * (self.radio ** 2), 2)
 
 class Rectangulo(Forma):
     def __init__(self, ancho, alto):
-        self.ancho, self.alto = ancho, alto
-    def area(self):
-        return self.ancho * self.alto
+        self.ancho = ancho
+        self.alto = alto
 
-print(Circulo(2).area(), Rectangulo(3, 4).area())`,
-    tests: [{ label: "Calcula áreas de Círculo y Rectángulo", inputs: [], regex: "12\\.57 12" }],
-    astChecks: [{ requireDecorators: ["abstractmethod"], message: "Usa `@abstractmethod`." }, { requireSubclass: true, message: "Hereda de `Forma`." }]
+    def area(self):
+        return round(self.ancho * self.alto, 2)`,
+    hints: [
+      { level: 1, text: "Decora def area(self): con @abstractmethod dentro de Forma(ABC)." },
+      { level: 2, text: "Circulo calcula round(math.pi * self.radio ** 2, 2) y Rectangulo calcula round(self.ancho * self.alto, 2)." },
+      { level: 3, text: "Comprueba que intentar Forma() lanza TypeError." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: calcula áreas de círculo y rectángulo",
+        inputs: [],
+        appendCode: `print(Circulo(3).area(), Rectangulo(4, 5).area())`,
+        expectedOutput: "28.27 20"
+      },
+      {
+        label: "Caso borde: instanciar Forma() directamente lanza TypeError",
+        inputs: [],
+        appendCode: `try:\n    Forma()\n    print("SIN_ERROR")\nexcept TypeError:\n    print("TYPE_ERROR")`,
+        expectedOutput: "TYPE_ERROR"
+      },
+      {
+        label: "Caso oculto: subclase incompleta también lanza TypeError",
+        inputs: [],
+        hidden: true,
+        appendCode: `class Incompleta(Forma):\n    pass\ntry:\n    Incompleta()\n    print("SIN_ERROR")\nexcept TypeError:\n    print("TYPE_ERROR")`,
+        expectedOutput: "TYPE_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["abc"], message: "Importa `ABC` y `abstractmethod` desde `abc`." },
+      { requireClasses: ["Forma", "Circulo", "Rectangulo"], message: "Define `Forma`, `Circulo` y `Rectangulo`." },
+      { requireSubclass: true, message: "Hereda de `ABC` y `Forma`." },
+      { requireDecorators: ["abstractmethod"], message: "Usa `@abstractmethod`." },
+      { forbidConstReturn: true, message: "Calcula las áreas dinámicamente." }
+    ]
+  },
+
+  "ej-m13-5-2": {
+    id: "ej-m13-5-2",
+    level: 2,
+    title: "Ejercicio 13-10: Interfaz estructural con typing.Protocol",
+    description:
+      "Define el protocolo <code>@runtime_checkable class Resumible(Protocol)</code> con el método <code>resumen(self) -&gt; str</code>, la clase independiente <code>Recibo(folio, total)</code> (SIN heredar de <code>Resumible</code>) que devuelva <code>f'Recibo #{self.folio}: ${self.total}'</code>, y la función <code>resumir_todos(items)</code>.",
+    filename: "ejercicio_m13_5_2.py",
+    starterCode: `from typing import Protocol, runtime_checkable
+
+@runtime_checkable
+class Resumible(Protocol):
+    pass
+
+class Recibo:
+    pass
+
+def resumir_todos(items):
+    pass
+`,
+    solution: `from typing import Protocol, runtime_checkable
+
+@runtime_checkable
+class Resumible(Protocol):
+    def resumen(self) -> str:
+        ...
+
+class Recibo:
+    def __init__(self, folio, total):
+        self.folio = folio
+        self.total = total
+
+    def resumen(self) -> str:
+        return f"Recibo #{self.folio}: \${self.total}"
+
+def resumir_todos(items):
+    return [obj.resumen() for obj in items]`,
+    hints: [
+      { level: 1, text: "Declara def resumen(self) -> str: ... dentro de Resumible(Protocol)." },
+      { level: 2, text: "Recibo NO hereda de Resumible, pero implementa resumen(self)." },
+      { level: 3, text: "resumir_todos(items) devuelve [obj.resumen() for obj in items]." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: Recibo satisface Resumible sin heredar",
+        inputs: [],
+        appendCode: `r = Recibo(55, 7200)\nprint(isinstance(r, Resumible), issubclass(Recibo, Resumible), r.resumen())`,
+        expectedOutput: "True True Recibo #55: $7200"
+      },
+      {
+        label: "Caso borde: objeto sin resumen() devuelve False en isinstance",
+        inputs: [],
+        appendCode: `class Vacio:\n    pass\nprint(isinstance(Vacio(), Resumible))`,
+        expectedOutput: "False"
+      },
+      {
+        label: "Caso oculto: resumir_todos acepta mezcla de clases compatibles",
+        inputs: [],
+        hidden: true,
+        appendCode: `class Nota:\n    def resumen(self):\n        return "Nota OK"\nprint(resumir_todos([Recibo(1, 100), Nota()]))`,
+        expectedOutput: "['Recibo #1: $100', 'Nota OK']"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["typing"], message: "Importa `Protocol` y `runtime_checkable` de `typing`." },
+      { requireClasses: ["Resumible", "Recibo"], message: "Define `Resumible` y `Recibo`." },
+      { requireDecorators: ["runtime_checkable"], message: "Decora `Resumible` con `@runtime_checkable`." },
+      { requireDefs: ["resumen", "resumir_todos"], message: "Define `resumen` y `resumir_todos`." },
+      { forbidConstReturn: true, message: "Devuelve resúmenes calculados." }
+    ]
   },
 
   "ej-e13-7": {
     id: "ej-e13-7",
-    title: "Ejercicio E13.7: Inventario con @dataclass",
-    description: "Define un <code>@dataclass</code> <code>Producto(nombre, precio, cantidad)</code> con un método <code>total()</code> que devuelva <code>precio * cantidad</code>.",
+    level: 1,
+    title: "Ejercicio 13-11: Inventario de feria con @dataclass y default_factory",
+    description:
+      "Crea <code>@dataclass class ProductoFeria</code> con <code>nombre: str</code>, <code>precio: int</code>, <code>cantidad: int = 1</code> y método <code>subtotal()</code>, más <code>@dataclass class InventarioFeria</code> con <code>productos: list = field(default_factory=list)</code> y método <code>total()</code>.",
     filename: "ejercicio_e13_7.py",
+    starterCode: `from dataclasses import dataclass, field
+
+# Define ProductoFeria e InventarioFeria usando @dataclass y field(default_factory=list)
+`,
+    solution: `from dataclasses import dataclass, field
+
+@dataclass
+class ProductoFeria:
+    nombre: str
+    precio: int
+    cantidad: int = 1
+
+    def subtotal(self):
+        return self.precio * self.cantidad
+
+@dataclass
+class InventarioFeria:
+    productos: list = field(default_factory=list)
+
+    def total(self):
+        return sum(p.subtotal() for p in self.productos)`,
+    hints: [
+      { level: 1, text: "Decora ambas clases con @dataclass e importa field desde dataclasses." },
+      { level: 2, text: "Usa productos: list = field(default_factory=list) para que cada inventario tenga su propia lista." },
+      { level: 3, text: "total() suma p.subtotal() para cada producto en self.productos." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: suma subtotales de productos",
+        inputs: [],
+        appendCode: `inv = InventarioFeria([ProductoFeria("Mate", 3500, 2), ProductoFeria("Pan", 1500)])\nprint(inv.total())`,
+        expectedOutput: "8500"
+      },
+      {
+        label: "Caso borde: instancias vacías no comparten lista mutable",
+        inputs: [],
+        appendCode: `i1 = InventarioFeria()\ni2 = InventarioFeria()\ni1.productos.append(ProductoFeria("Té", 1000))\nprint(i1.total(), i2.total())`,
+        expectedOutput: "1000 0"
+      },
+      {
+        label: "Caso oculto: igualdad automática generada por @dataclass",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(ProductoFeria("Café", 2000) == ProductoFeria("Café", 2000, 1))`,
+        expectedOutput: "True"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["dataclasses"], message: "Importa `dataclass` y `field` desde `dataclasses`." },
+      { requireClasses: ["ProductoFeria", "InventarioFeria"], message: "Define `ProductoFeria` e `InventarioFeria`." },
+      { requireDecorators: ["dataclass"], message: "Usa el decorador `@dataclass` (no simules la clase a mano)." },
+      { requireDefs: ["subtotal", "total"], message: "Define `subtotal` y `total`." },
+      { forbidConstReturn: true, message: "Calcula subtotales y totales dinámicamente." }
+    ]
+  },
+
+  "ej-m13-6-2": {
+    id: "ej-m13-6-2",
+    level: 2,
+    title: "Ejercicio 13-12: Memoria compacta con __slots__ y dataclass frozen",
+    description:
+      "Crea la clase <code>RegistroCompacto</code> declarando <code>__slots__ = ('codigo', 'valor')</code>, y el dataclass inmutable <code>@dataclass(frozen=True, slots=True) class Comprobante</code> con <code>folio: int</code> y <code>monto: int</code> (validando <code>monto &gt; 0</code> en <code>__post_init__</code>).",
+    filename: "ejercicio_m13_6_2.py",
     starterCode: `from dataclasses import dataclass
+
+class RegistroCompacto:
+    # Declara __slots__ = ("codigo", "valor") e __init__
+    pass
+
+# Define @dataclass(frozen=True, slots=True) class Comprobante
 `,
     solution: `from dataclasses import dataclass
 
-@dataclass
-class Producto:
-    nombre: str
-    precio: float
-    cantidad: int
+class RegistroCompacto:
+    __slots__ = ("codigo", "valor")
 
-    def total(self):
-        return self.precio * self.cantidad
+    def __init__(self, codigo, valor):
+        self.codigo = codigo
+        self.valor = valor
 
-p = Producto("Teclado", 25.0, 3)
-print(p, p.total())`,
-    tests: [{ label: "Calcula total = 75.0", inputs: [], regex: "75" }],
-    astChecks: [{ requireDecorators: ["dataclass"], message: "Usa `@dataclass`." }]
+@dataclass(frozen=True, slots=True)
+class Comprobante:
+    folio: int
+    monto: int
+
+    def __post_init__(self):
+        if self.monto <= 0:
+            raise ValueError("El monto debe ser positivo")`,
+    hints: [
+      { level: 1, text: "Declara __slots__ = ('codigo', 'valor') dentro de RegistroCompacto." },
+      { level: 2, text: "Decora Comprobante con @dataclass(frozen=True, slots=True) y valida monto <= 0 en __post_init__." },
+      { level: 3, text: "Comprueba que ni RegistroCompacto ni Comprobante tienen atributo __dict__." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: sin __dict__ y bloqueo de atributo extra en __slots__",
+        inputs: [],
+        appendCode: `r = RegistroCompacto("A1", 100)\nprint(hasattr(r, "__dict__"), r.codigo, r.valor)\ntry:\n    r.extra = 99\n    print("SIN_ERROR")\nexcept AttributeError:\n    print("ATTR_ERROR")`,
+        expectedOutput: "False A1 100\nATTR_ERROR"
+      },
+      {
+        label: "Caso borde: Comprobante inmutable lanza FrozenInstanceError y es hashable",
+        inputs: [],
+        appendCode: `from dataclasses import FrozenInstanceError\nc = Comprobante(10, 5000)\nprint(len({c, Comprobante(10, 5000)}))\ntry:\n    c.monto = 1\n    print("SIN_ERROR")\nexcept FrozenInstanceError:\n    print("FROZEN_ERROR")`,
+        expectedOutput: "1\nFROZEN_ERROR"
+      },
+      {
+        label: "Caso oculto: Comprobante rechaza monto <= 0",
+        inputs: [],
+        hidden: true,
+        appendCode: `try:\n    Comprobante(11, 0)\n    print("SIN_ERROR")\nexcept ValueError:\n    print("VALUE_ERROR")`,
+        expectedOutput: "VALUE_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["dataclasses"], message: "Importa `dataclass` desde `dataclasses`." },
+      { requireClasses: ["RegistroCompacto", "Comprobante"], message: "Define `RegistroCompacto` y `Comprobante`." },
+      { requireDecorators: ["dataclass"], message: "Usa `@dataclass(frozen=True, slots=True)` en `Comprobante`." },
+      { requireVars: ["__slots__"], message: "Declara `__slots__` en `RegistroCompacto`." },
+      { requireRaise: true, message: "Valida `monto <= 0` lanzando `ValueError`." }
+    ]
+  },
+
+  "ej-m13-mb-1": {
+    id: "ej-m13-mb-1",
+    level: 1,
+    title: "Mini Banco v1 · Etapa 1: Dinero y Transaccion inmutables",
+    description:
+      "Implementa <code>Dinero(monto: int, moneda: str = 'CLP')</code> y <code>Transaccion(tipo: str, monto: int, detalle: str)</code> con <code>@dataclass(frozen=True, slots=True)</code>. <code>Dinero.__add__</code> suma misma moneda (o lanza <code>ValueError</code> si difieren y devuelve <code>NotImplemented</code> ante otros tipos); <code>Transaccion.__post_init__</code> exige <code>monto &gt; 0</code>.",
+    filename: "minibanco_etapa1.py",
+    starterCode: `from dataclasses import dataclass
+
+@dataclass(frozen=True, slots=True)
+class Dinero:
+    monto: int
+    moneda: str = "CLP"
+
+    def __add__(self, otro):
+        # Completa suma segura validando tipo y moneda
+        pass
+
+@dataclass(frozen=True, slots=True)
+class Transaccion:
+    tipo: str
+    monto: int
+    detalle: str
+
+    def __post_init__(self):
+        # Completa validación monto > 0
+        pass
+`,
+    solution: `from dataclasses import dataclass
+
+@dataclass(frozen=True, slots=True)
+class Dinero:
+    monto: int
+    moneda: str = "CLP"
+
+    def __add__(self, otro):
+        if not isinstance(otro, Dinero):
+            return NotImplemented
+        if self.moneda != otro.moneda:
+            raise ValueError("Monedas incompatibles")
+        return Dinero(self.monto + otro.monto, self.moneda)
+
+@dataclass(frozen=True, slots=True)
+class Transaccion:
+    tipo: str
+    monto: int
+    detalle: str
+
+    def __post_init__(self):
+        if self.monto <= 0:
+            raise ValueError("El monto debe ser positivo")`,
+    hints: [
+      { level: 1, text: "En Dinero.__add__ comprueba isinstance(otro, Dinero) y luego self.moneda != otro.moneda." },
+      { level: 2, text: "En Transaccion.__post_init__ lanza ValueError si self.monto <= 0." },
+      { level: 3, text: "Ambos modelos mantienen frozen=True y slots=True para ser inmutables y compactos." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: suma de Dinero y creación de Transaccion",
+        inputs: [],
+        appendCode: `d = Dinero(10000) + Dinero(5000, "CLP")\nt = Transaccion("deposito", 15000, "Sueldo")\nprint(d, t.tipo, t.monto, hasattr(t, "__dict__"))`,
+        expectedOutput: "Dinero(monto=15000, moneda='CLP') deposito 15000 False"
+      },
+      {
+        label: "Caso borde: monedas distintas y monto 0 lanzan ValueError",
+        inputs: [],
+        appendCode: `for fn in [lambda: Dinero(100, "CLP") + Dinero(1, "USD"), lambda: Transaccion("retiro", 0, "X")]:\n    try:\n        fn()\n        print("SIN_ERROR")\n    except ValueError:\n        print("VALUE_ERROR")`,
+        expectedOutput: "VALUE_ERROR\nVALUE_ERROR"
+      },
+      {
+        label: "Caso oculto: Transaccion es inmutable (FrozenInstanceError)",
+        inputs: [],
+        hidden: true,
+        appendCode: `from dataclasses import FrozenInstanceError\nt = Transaccion("deposito", 1000, "Ok")\ntry:\n    t.monto = 9999\n    print("SIN_ERROR")\nexcept FrozenInstanceError:\n    print("FROZEN")`,
+        expectedOutput: "FROZEN"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["dataclasses"], message: "Importa `dataclass` de `dataclasses`." },
+      { requireClasses: ["Dinero", "Transaccion"], message: "Define `Dinero` y `Transaccion`." },
+      { requireDecorators: ["dataclass"], message: "Usa `@dataclass(frozen=True, slots=True)`." },
+      { requireDefs: ["__add__", "__post_init__"], message: "Implementa `__add__` y `__post_init__`." },
+      { requireRaise: true, message: "Valida invariantes lanzando `ValueError`." }
+    ]
+  },
+
+  "ej-m13-mb-2": {
+    id: "ej-m13-mb-2",
+    level: 2,
+    title: "Mini Banco v1 · Etapa 2: CuentaBase(ABC), AuditoriaMixin y CuentaBancaria",
+    description:
+      "Implementa <code>CuentaBase(ABC)</code> (con <code>@property @abstractmethod saldo</code>, <code>depositar</code> y <code>retirar</code>), <code>AuditoriaMixin</code> y <code>CuentaBancaria(AuditoriaMixin, CuentaBase)</code> con <code>titular</code>, <code>saldo=0</code>, <code>moneda='CLP'</code>, <code>__len__</code>, <code>__iter__</code> y <code>@classmethod desde_diccionario(cls, datos)</code>.",
+    filename: "minibanco_etapa2.py",
+    starterCode: `from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+@dataclass(frozen=True, slots=True)
+class Transaccion:
+    tipo: str
+    monto: int
+    detalle: str
+
+class AuditoriaMixin:
+    pass
+
+class CuentaBase(ABC):
+    pass
+
+class CuentaBancaria(AuditoriaMixin, CuentaBase):
+    pass
+`,
+    solution: `from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+@dataclass(frozen=True, slots=True)
+class Transaccion:
+    tipo: str
+    monto: int
+    detalle: str
+
+class AuditoriaMixin:
+    def registrar_evento(self, mensaje):
+        if not hasattr(self, "auditoria"):
+            self.auditoria = []
+        self.auditoria.append(mensaje)
+
+class CuentaBase(ABC):
+    @property
+    @abstractmethod
+    def saldo(self):
+        pass
+
+    @abstractmethod
+    def depositar(self, monto):
+        pass
+
+    @abstractmethod
+    def retirar(self, monto):
+        pass
+
+class CuentaBancaria(AuditoriaMixin, CuentaBase):
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        if saldo < 0:
+            raise ValueError("Saldo inicial negativo")
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+        self.movimientos = []
+        self.auditoria = []
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self._saldo += monto
+        self.movimientos.append(Transaccion("deposito", monto, "Depósito"))
+        self.registrar_evento(f"+{monto}")
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self._saldo:
+            raise ValueError("Fondos insuficientes o monto inválido")
+        self._saldo -= monto
+        self.movimientos.append(Transaccion("retiro", monto, "Retiro"))
+        self.registrar_evento(f"-{monto}")
+
+    def __len__(self):
+        return len(self.movimientos)
+
+    def __iter__(self):
+        return iter(self.movimientos)
+
+    @classmethod
+    def desde_diccionario(cls, datos):
+        return cls(datos["titular"], datos.get("saldo", 0), datos.get("moneda", "CLP"))`,
+    hints: [
+      { level: 1, text: "Declara @property encima de @abstractmethod en CuentaBase.saldo." },
+      { level: 2, text: "CuentaBancaria guarda self._saldo, self.movimientos y llama a self.registrar_evento() en depositar y retirar." },
+      { level: 3, text: "Implementa __len__, __iter__ y @classmethod desde_diccionario(cls, datos)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: depósitos, retiros, len(), iteración y auditoría",
+        inputs: [],
+        appendCode: `c = CuentaBancaria.desde_diccionario({"titular": "Camila", "saldo": 10000})\nc.depositar(5000)\nc.retirar(3000)\nprint(c.saldo, len(c), [t.tipo for t in c], c.auditoria)`,
+        expectedOutput: "12000 2 ['deposito', 'retiro'] ['+5000', '-3000']"
+      },
+      {
+        label: "Caso borde: saldo solo lectura y CuentaBase no instanciable",
+        inputs: [],
+        appendCode: `c = CuentaBancaria("Ana", 1000)\ntry:\n    c.saldo = 9999\nexcept AttributeError:\n    print("READONLY")\ntry:\n    CuentaBase()\nexcept TypeError:\n    print("ABSTRACT")`,
+        expectedOutput: "READONLY\nABSTRACT"
+      },
+      {
+        label: "Caso oculto: retiro superior al saldo lanza ValueError",
+        inputs: [],
+        hidden: true,
+        appendCode: `c = CuentaBancaria("Luis", 2000)\ntry:\n    c.retirar(2500)\nexcept ValueError:\n    print("INSUFICIENTE", c.saldo)`,
+        expectedOutput: "INSUFICIENTE 2000"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["abc", "dataclasses"], message: "Importa `abc` y `dataclasses`." },
+      { requireClasses: ["AuditoriaMixin", "CuentaBase", "CuentaBancaria"], message: "Define `AuditoriaMixin`, `CuentaBase` y `CuentaBancaria`." },
+      { requireSubclass: true, message: "Hereda de `ABC`, `AuditoriaMixin` y `CuentaBase`." },
+      { requireDecorators: ["abstractmethod", "property", "classmethod"], message: "Usa `@abstractmethod`, `@property` y `@classmethod`." },
+      { requireDefs: ["depositar", "retirar", "__len__", "__iter__", "desde_diccionario"], message: "Implementa todos los métodos requeridos." }
+    ]
+  },
+
+  "ej-m13-mb-3": {
+    id: "ej-m13-mb-3",
+    level: 3,
+    title: "Mini Banco v1 · Etapa 3: CuentaCorriente y contenedor MiniBanco",
+    description:
+      "Extiende <code>CuentaBancaria</code> con <code>CuentaCorriente(titular, saldo=0, limite_sobregiro=0)</code> (permite retirar hasta <code>saldo + limite_sobregiro</code>) e implementa <code>MiniBanco</code> con <code>abrir_cuenta(cuenta)</code>, <code>transferir(origen, destino, monto)</code> atómica, <code>__len__</code>, <code>__contains__</code> y <code>__getitem__</code>.",
+    filename: "minibanco_etapa3.py",
+    starterCode: `class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self._saldo:
+            raise ValueError("Fondos insuficientes")
+        self._saldo -= monto
+
+class CuentaCorriente(CuentaBancaria):
+    pass
+
+class MiniBanco:
+    pass
+`,
+    solution: `class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self._saldo:
+            raise ValueError("Fondos insuficientes")
+        self._saldo -= monto
+
+class CuentaCorriente(CuentaBancaria):
+    def __init__(self, titular, saldo=0, limite_sobregiro=0, moneda="CLP"):
+        super().__init__(titular, saldo, moneda)
+        if limite_sobregiro < 0:
+            raise ValueError("Sobregiro inválido")
+        self.limite_sobregiro = limite_sobregiro
+
+    def retirar(self, monto):
+        if monto <= 0 or self._saldo - monto < -self.limite_sobregiro:
+            raise ValueError("Excede límite de sobregiro")
+        self._saldo -= monto
+
+class MiniBanco:
+    def __init__(self):
+        self._cuentas = {}
+
+    def abrir_cuenta(self, cuenta):
+        self._cuentas[cuenta.titular] = cuenta
+
+    def __len__(self):
+        return len(self._cuentas)
+
+    def __contains__(self, titular):
+        return titular in self._cuentas
+
+    def __getitem__(self, titular):
+        return self._cuentas[titular]
+
+    def transferir(self, origen, destino, monto):
+        c_origen = self._cuentas[origen]
+        c_destino = self._cuentas[destino]
+        c_origen.retirar(monto)
+        c_destino.depositar(monto)`,
+    hints: [
+      { level: 1, text: "En CuentaCorriente.__init__ llama a super().__init__(titular, saldo, moneda) y guarda self.limite_sobregiro." },
+      { level: 2, text: "En CuentaCorriente.retirar valida self._saldo - monto < -self.limite_sobregiro." },
+      { level: 3, text: "En MiniBanco.transferir debita primero con c_origen.retirar(monto) y solo después llama a c_destino.depositar(monto)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: sobregiro permitido y transferencia exitosa",
+        inputs: [],
+        appendCode: `banco = MiniBanco()\nbanco.abrir_cuenta(CuentaCorriente("Ana", 10000, limite_sobregiro=5000))\nbanco.abrir_cuenta(CuentaBancaria("Luis", 2000))\nbanco.transferir("Ana", "Luis", 13000)\nprint(len(banco), "Ana" in banco, banco["Ana"].saldo, banco["Luis"].saldo)`,
+        expectedOutput: "2 True -3000 15000"
+      },
+      {
+        label: "Caso borde: transferencia que excede sobregiro deja ambos saldos intactos",
+        inputs: [],
+        appendCode: `banco = MiniBanco()\nbanco.abrir_cuenta(CuentaCorriente("Ana", 1000, limite_sobregiro=500))\nbanco.abrir_cuenta(CuentaBancaria("Luis", 2000))\ntry:\n    banco.transferir("Ana", "Luis", 1600)\nexcept ValueError:\n    print("RECHAZADA", banco["Ana"].saldo, banco["Luis"].saldo)`,
+        expectedOutput: "RECHAZADA 1000 2000"
+      },
+      {
+        label: "Caso oculto: cuenta inexistente lanza KeyError",
+        inputs: [],
+        hidden: true,
+        appendCode: `banco = MiniBanco()\ntry:\n    _ = banco["Fantasma"]\nexcept KeyError:\n    print("KEY_ERROR")`,
+        expectedOutput: "KEY_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["CuentaBancaria", "CuentaCorriente", "MiniBanco"], message: "Define `CuentaBancaria`, `CuentaCorriente` y `MiniBanco`." },
+      { requireSubclass: true, message: "`CuentaCorriente` debe heredar de `CuentaBancaria`." },
+      { requireSuper: true, message: "Usa `super()` en `CuentaCorriente.__init__`." },
+      { requireDefs: ["abrir_cuenta", "transferir", "__len__", "__contains__", "__getitem__"], message: "Implementa los métodos de `MiniBanco`." },
+      { requireRaise: true, message: "Valida sobregiro y montos con `ValueError`." }
+    ]
   },
 
   "ej-e14-1": {
