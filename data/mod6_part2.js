@@ -4,7 +4,7 @@ window.MOD6_PART2 = [
     title: "Lección 3. while con listas y diccionarios",
     isSub: false,
     html: `
-      <h1>Lección 3 — Usar un bucle <code>while</code> con listas y diccionarios</h1>
+      <h1>Lección 3 — while con listas y diccionarios</h1>
       <p>
         Imagina que estás limpiando una cola de usuarios pendientes por verificar, o filtrando una lista de mascotas donde
         necesitas borrar todas las apariciones de <code>"gato"</code>. Tu primer instinto podría ser escribir un bucle
@@ -66,7 +66,7 @@ print("Confirmados:", confirmados)</textarea>
       <p>
         En la línea 4, <code>while sin_confirmar:</code> aprovecha la evaluación booleana de listas: mientras no esté
         vacía, entra al cuerpo. En la línea 5, <code>.pop()</code> extrae el último elemento (<code>"candace"</code>) en
-        tiempo constante $O(1)$ y reduce el tamaño de <code>sin_confirmar</code> en uno.
+        tiempo constante <code>O(1)</code> y reduce el tamaño de <code>sin_confirmar</code> en uno.
       </p>
       <p>
         Luego la línea 7 agrega ese usuario a <code>confirmados</code>. Tras tres vueltas, <code>sin_confirmar</code> queda
@@ -107,7 +107,7 @@ print("Lista limpia:", mascotas)</textarea>
         En cada iteración, Python vuelve a preguntar <code>"gato" in mascotas</code> desde el principio. Mientras exista
         al menos un <code>"gato"</code>, ejecuta <code>.remove("gato")</code>; cuando borra el último, la condición pasa a
         <code>False</code> y el bucle se detiene. Para listas enormes de millones de elementos, una comprensión de listas
-        como <code>[m for m in mascotas if m != "gato"]</code> logra lo mismo en una sola pasada $O(n)$ en lugar de
+        como <code>[m for m in mascotas if m != "gato"]</code> logra lo mismo en una sola pasada <code>O(n)</code> en lugar de
         buscar repetidamente.
       </p>
 
@@ -159,8 +159,8 @@ for nombre, montana in respuestas.items():
       <div class="callout">
         <div class="callout-title">Diferencia de rendimiento: <code>while x in l: l.remove(x)</code> vs. comprensión</div>
         <p>
-          Cada llamada a <code>in</code> y <code>remove()</code> recorre la lista desde el inicio ($O(n)$), por lo que en
-          listas muy largas el <code>while</code> toma tiempo $O(n^2)$. Para listas grandes, prefiere
+          Cada llamada a <code>in</code> y <code>remove()</code> recorre la lista desde el inicio (<code>O(n)</code>), por lo que en
+          listas muy largas el <code>while</code> toma tiempo <code>O(n²)</code>. Para listas grandes, prefiere
           <code>mascotas = [m for m in mascotas if m != "gato"]</code>.
         </p>
       </div>

@@ -14,7 +14,7 @@ window.MOD5_PART1 = [
       </p>
       <p>
         Peor aún: si quisieras buscar el teléfono de <code>"sofia"</code> dentro de una lista de diez mil contactos,
-        tendrías que recorrerla uno por uno en tiempo lineal $O(n)$. Para modelar entidades con atributos nombrados y
+        tendrías que recorrerla uno por uno en tiempo lineal <code>O(n)</code>. Para modelar entidades con atributos nombrados y
         encontrar cualquier dato al instante, Python ofrece el <strong>diccionario</strong> (<code>dict</code>).
       </p>
 
@@ -75,8 +75,8 @@ print("¿Existe 'color'?:", "color" in config)</textarea>
       </p>
       <p>
         Más tarde, al consultar <code>config["color"]</code> o <code>"color" in config</code>, vuelve a calcular
-        <code>hash("color")</code> y salta directo a esa casilla en tiempo promedio constante <strong>$O(1)$</strong>, en
-        lugar de comparar elemento por elemento en tiempo lineal <strong>$O(n)$</strong> como ocurriría en una lista.
+        <code>hash("color")</code> y salta directo a esa casilla en tiempo promedio constante <strong><code>O(1)</code></strong>, en
+        lugar de comparar elemento por elemento en tiempo lineal <strong><code>O(n)</code></strong> como ocurriría en una lista.
         Esta diferencia de rendimiento hace que los diccionarios sigan siendo instantáneos incluso con millones de
         registros.
       </p>
@@ -377,7 +377,7 @@ print("Configuración fusionada:", config_final)</textarea>
         Cuando llamas a <code>d.keys()</code>, <code>d.values()</code> o <code>d.items()</code>, Python <strong>no crea
         una lista nueva</strong> copiando los datos en memoria. En su lugar devuelve un <strong>objeto vista
         dinámico</strong> (<em>dict view</em>) que funciona como una ventana en tiempo real hacia el diccionario original:
-        si modificas el diccionario, la vista refleja el cambio al instante en espacio $O(1)$.
+        si modificas el diccionario, la vista refleja el cambio al instante en espacio <code>O(1)</code>.
       </p>
 
       <div class="code-playground" data-filename="dict_views.py">
@@ -501,7 +501,7 @@ for nombre in usuarios.keys():
         <div class="callout-title">Prefiere <code>"erin" not in dict</code> sobre <code>"erin" not in dict.keys()</code></div>
         <p>
           Comprobar pertenencia directamente sobre el diccionario busca en las claves por defecto en tiempo constante
-          $O(1)$ y es más corto y pythónico que llamar explícitamente a <code>.keys()</code>. De igual manera, escribir
+          <code>O(1)</code> y es más corto y pythónico que llamar explícitamente a <code>.keys()</code>. De igual manera, escribir
           <code>for clave in diccionario:</code> ahorra una llamada innecesaria y comunica de inmediato que estás
           recorriendo las claves principales de la tabla hash.
         </p>
@@ -524,7 +524,7 @@ for nombre in usuarios.keys():
           corchetes ni slicing, y lanzan <code>TypeError: 'dict_keys' object is not subscriptable</code> si intentas leer
           la posición cero directamente. Cuando necesites acceder por posición numérica, convierte primero la vista en una
           lista explícita con <code>list(d.keys())[0]</code> o usa <code>next(iter(d.keys()))</code> para tomar solo el
-          primer elemento en $O(1)$.
+          primer elemento en <code>O(1)</code>.
         </p>
       </div>
 

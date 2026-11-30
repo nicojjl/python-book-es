@@ -4,7 +4,7 @@ window.MOD18_DATA = [
     title: "Lección 1. Concurrencia, paralelismo y el GIL",
     isSub: false,
     html: `
-      <h1>Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL de Python</h1>
+      <h1>Módulo 18 · Lección 1: Concurrencia, paralelismo y el GIL</h1>
       <p>
         Un programa secuencial ejecuta una instrucción tras otra: si necesita descargar 50 páginas web y cada una tarda 200 milisegundos en responder, el programa se quedará esperando 10 segundos completos con el procesador prácticamente dormido el 99% del tiempo. En el extremo opuesto, si necesitas procesar 100 millones de píxeles en un computador con 8 núcleos de CPU, un script secuencial solo aprovechará 1 núcleo y dejará los otros 7 sin hacer nada.
       </p>
@@ -64,7 +64,7 @@ for desc, tipo, herramienta in tareas:
     title: "Lección 2. Hilos con threading (simulado)",
     isSub: false,
     html: `
-      <h1>Módulo 18 · Lección 2: Hilos (<code>threading</code>), condiciones de carrera y <code>Lock</code></h1>
+      <h1>Módulo 18 · Lección 2: Hilos con threading (simulado)</h1>
       <p>
         Cuando tu programa necesita realizar decenas de llamadas a una API o leer archivos simultáneamente usando librerías síncronas tradicionales (como <code>requests</code>), los <strong>hilos (<em>threads</em>)</strong> permiten solapar los tiempos de espera compartiendo el mismo espacio de memoria. Sin embargo, compartir memoria entre múltiples hilos introduce una categoría de bugs notoriamente difíciles de reproducir: las <strong>condiciones de carrera (<em>race conditions</em>)</strong>.
       </p>
@@ -118,7 +118,7 @@ print("Retiro 700:", retirar_seguro(700), "| Saldo:", saldo)</textarea>
     title: "Lección 3. Procesos con multiprocessing (simulado)",
     isSub: false,
     html: `
-      <h1>Módulo 18 · Lección 3: Paralelismo real con <code>multiprocessing</code></h1>
+      <h1>Módulo 18 · Lección 3: Procesos con multiprocessing (simulado)</h1>
       <p>
         Cuando tu cuello de botella es cálculo intensivo de CPU —entrenamiento de modelos, simulaciones físicas, análisis de imágenes o criptografía—, los hilos de Python no aceleran el programa porque todos compiten por el mismo GIL. Para desatar el poder de los 4, 8 o 16 núcleos físicos de tu procesador necesitas <strong>múltiples procesos</strong> mediante <code>multiprocessing</code> o <code>concurrent.futures.ProcessPoolExecutor</code>.
       </p>
@@ -172,7 +172,7 @@ print("Primos encontrados:", [x for x in lote if es_primo(x)])</textarea>
     title: "Lección 4. Programación asíncrona con asyncio",
     isSub: false,
     html: `
-      <h1>Módulo 18 · Lección 4: Programación asíncrona con <code>asyncio</code></h1>
+      <h1>Módulo 18 · Lección 4: Programación asíncrona con asyncio</h1>
       <p>
         ¿Cómo logra un servidor moderno escrito en Python (como FastAPI o aiohttp) atender a <strong>10,000 conexiones simultáneas</strong> sin crear 10,000 hilos que agotarían la memoria RAM del servidor? La respuesta es la <strong>concurrencia cooperativa de un solo hilo</strong> mediante el módulo estándar <strong><code>asyncio</code></strong> y las palabras clave <code>async</code> / <code>await</code>.
       </p>
@@ -184,6 +184,10 @@ print("Primos encontrados:", [x for x in lote if es_primo(x)])</textarea>
       <p>
         Llamar a una función definida con <code>async def</code> no ejecuta su cuerpo: devuelve un <strong>objeto corrutina</strong> que debe ser esperado con <code>await</code>. Un error muy frecuente al empezar con <code>asyncio</code> es escribir tres <code>await</code> uno debajo del otro: eso sigue siendo <strong>100% secuencial</strong>. Para lanzar tareas de forma verdaderamente concurrente, las agrupamos con <strong><code>asyncio.gather(...)</code></strong> (o <code>asyncio.TaskGroup</code> en Python 3.11+).
       </p>
+
+            <div class="callout">
+        <strong>Nota de portabilidad (<code>await</code> de nivel superior):</strong> en este libro (Pyodide) puedes ejecutar <code>await main()</code> directamente en el nivel superior, igual que en un cuaderno Jupyter. En un script local de Python estándar (CPython), <code>await</code> fuera de una función <code>async def</code> produce <code>SyntaxError</code>; allí usa siempre <code>asyncio.run(main())</code>.
+      </div>
 
       <div class="code-playground" data-filename="asyncio_secuencial_vs_gather.py">
         <textarea class="code-editor" spellcheck="false">import asyncio
@@ -255,7 +259,7 @@ await main()</textarea>
     title: "Lección 5. Medir y optimizar + Proyecto Final",
     isSub: false,
     html: `
-      <h1>Módulo 18 · Lección 5: Medir antes de optimizar (<em>profiling</em>) y cierre del libro</h1>
+      <h1>Módulo 18 · Lección 5: Medir y optimizar + Proyecto Final</h1>
       <p>
         Donald Knuth acuñó una de las frases más sabias de la ingeniería de software: <em>"la optimización prematura es la raíz de todos los males"</em>. Reescribir código claro en trucos crípticos sin haber medido dónde se gasta realmente el tiempo suele empeorar la mantenibilidad y apenas ahorrar un 1%. En Python profesional, optimizar sigue una disciplina estricta: <strong>primero escribe código correcto y legible, luego mide con herramientas reales (<em>profiling</em>), y solo entonces optimiza el 5% de funciones donde ocurre el 90% del tiempo</strong>.
       </p>
@@ -269,7 +273,7 @@ await main()</textarea>
         <textarea class="code-editor" spellcheck="false">import timeit
 
 t_bucle = timeit.timeit(
-    "res = []\nfor i in range(1000): res.append(i * i)",
+    "res = []\\nfor i in range(1000): res.append(i * i)",
     number=500,
 )
 t_comp = timeit.timeit(
@@ -289,6 +293,10 @@ print(f"Aceleración:        {t_bucle / t_comp:.2f}x")</textarea>
         <li><strong>Generadores y <code>slots=True</code>:</strong> recortar el consumo de RAM para mantener datos en caché de CPU.</li>
         <li><strong>Concurrencia apropiada:</strong> <code>asyncio</code> para I/O masivo y <code>multiprocessing</code> / NumPy para cálculo CPU-bound.</li>
       </ol>
+
+            <div class="callout">
+        <strong>Nota de portabilidad (<code>asyncio.run()</code> en local):</strong> al igual que en la lección anterior, el playground de Pyodide permite <code>await</code> de nivel superior, pero al ejecutar el proyecto final en tu máquina con <code>python3 proyecto.py</code> debes invocar la corrutina principal mediante <code>asyncio.run(pipeline_final())</code>.
+      </div>
 
       <div class="code-playground" data-filename="proyecto_final_pipeline.py">
         <textarea class="code-editor" spellcheck="false">import asyncio

@@ -4561,7 +4561,7 @@ f1 = Fraccion(1, 2)
 f2 = Fraccion(1, 4)
 print(f1 + f2)
 print(Fraccion(1, 2) == Fraccion(2, 4))`,
-    tests: [{ label: "Suma fracciones y compara igualdad", inputs: [], regex: "(?=[\\s\\S]*6/8|3/4)(?=[\\s\\S]*True)" }],
+    tests: [{ label: "Suma fracciones y compara igualdad", inputs: [], regex: "(?=[\\s\\S]*(?:6/8|3/4))(?=[\\s\\S]*True)" }],
     astChecks: [{ requireClasses: ["Fraccion"], message: "Define `Fraccion`." }, { requireDefs: ["__str__", "__eq__", "__add__"], message: "Implementa `__str__`, `__eq__` y `__add__`." }]
   },
 

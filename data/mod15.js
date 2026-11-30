@@ -4,7 +4,7 @@ window.MOD15_DATA = [
     title: "Lección 1. Entornos virtuales y paquetes",
     isSub: false,
     html: `
-      <h1>Módulo 15 · Lección 1: Entornos virtuales, paquetes y estructura profesional</h1>
+      <h1>Módulo 15 · Lección 1: Entornos virtuales y paquetes</h1>
       <p>
         Imagina que hoy terminas un proyecto universitario usando <code>pandas 1.5</code> y dentro de tres meses inicias una aplicación web nueva que exige <code>pandas 2.2</code>. Si instalaste todas tus librerías directamente en el Python global del sistema operativo, actualizar <code>pandas</code> para el proyecto nuevo puede romper silenciosamente el proyecto anterior. Este choque clásico de versiones recibe en la industria el nombre de <strong>infierno de dependencias (<em>dependency hell</em>)</strong>.
       </p>
@@ -90,7 +90,7 @@ ModuleNotFoundError: No module named 'requests'
     title: "Lección 2. Depuración (debugging)",
     isSub: false,
     html: `
-      <h1>Módulo 15 · Lección 2: Depuración sistemática (<em>debugging</em>)</h1>
+      <h1>Módulo 15 · Lección 2: Depuración (debugging)</h1>
       <p>
         Todo programador —sin importar cuántos años de experiencia tenga— pasa una parte enorme de su jornada buscando por qué un programa no produce el resultado esperado. La diferencia entre un principiante frustrado y un desarrollador profesional no es que el profesional nunca cometa errores, sino que <strong>no adivina al azar</strong>: aplica un método científico para aislar la causa raíz en minutos.
       </p>
@@ -181,7 +181,7 @@ def buscar_maximo_roto(nums):
     title: "Lección 3. Anotaciones de tipos (type hints)",
     isSub: false,
     html: `
-      <h1>Módulo 15 · Lección 3: Anotaciones de tipos (<em>type hints</em>) en Python moderno</h1>
+      <h1>Módulo 15 · Lección 3: Anotaciones de tipos (type hints)</h1>
       <p>
         El tipado dinámico de Python es fantástico para prototipar rápido, pero cuando un repositorio supera los diez archivos aparece una fricción real: al leer <code>def procesar(usuario, datos):</code> no sabes si <code>usuario</code> es un ID entero, un diccionario o una instancia de <code>Usuario</code>, ni si la función puede devolver <code>None</code>. A menudo un error de tipo queda escondido en una rama poco frecuente y explota semanas después en producción.
       </p>
@@ -266,7 +266,7 @@ Found 1 error in 1 file (checked 1 source file)</code></pre>
     title: "Lección 4. pytest, el estándar actual",
     isSub: false,
     html: `
-      <h1>Módulo 15 · Lección 4: <code>pytest</code>, el estándar profesional de pruebas</h1>
+      <h1>Módulo 15 · Lección 4: pytest, el estándar actual</h1>
       <p>
         En el Módulo 10 aprendiste <code>unittest</code>, que viene integrado en la biblioteca estándar y te dio las bases sólidas del testing. Sin embargo, al trabajar en proyectos reales de Python notarás rápidamente que la inmensa mayoría de empresas y librerías abiertas (desde Django y FastAPI hasta NumPy y scikit-learn) utilizan <strong><code>pytest</code></strong>. ¿Por qué? Porque elimina casi toda la ceremonia repetitiva: no necesitas heredar de <code>TestCase</code> ni memorizar treinta métodos <code>self.assertEqual</code>, <code>self.assertIn</code> o <code>self.assertGreater</code>.
       </p>
@@ -366,7 +366,7 @@ def test_total_con_descuento(carrito_base, descuento, esperado):
     title: "Lección 5. Git y GitHub (con simulador)",
     isSub: false,
     html: `
-      <h1>Módulo 15 · Lección 5: Control de versiones profesional con Git y GitHub</h1>
+      <h1>Módulo 15 · Lección 5: Git y GitHub (con simulador)</h1>
       <p>
         Si alguna vez guardaste copias de un proyecto llamadas <code>trabajo_final.py</code>, <code>trabajo_final_v2.py</code> y <code>trabajo_final_ahora_si.py</code>, ya sabes lo fácil que es perder horas de esfuerzo o romper algo que ayer funcionaba sin saber qué línea cambiaste. En el desarrollo profesional, <strong>Git</strong> es la máquina del tiempo distribuida que registra cada cambio significativo de tu proyecto, te permite experimentar sin miedo en ramas aisladas y facilita colaborar con otras personas sobre el mismo código.
       </p>

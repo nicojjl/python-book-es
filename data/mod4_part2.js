@@ -4,7 +4,7 @@ window.MOD4_PART2 = [
     title: "Lección 4. Usar sentencias if con listas",
     isSub: false,
     html: `
-      <h1>Lección 4 — Usar sentencias <code>if</code> con listas</h1>
+      <h1>Lección 4 — Usar sentencias if con listas</h1>
       <p>
         En una aplicación de comercio electrónico o de gestión de pedidos, las decisiones casi nunca ocurren sobre una
         variable suelta: ocurren sobre colecciones enteras. Tienes que detectar si el carrito de compras llegó vacío antes
@@ -68,7 +68,7 @@ else:
       <p>
         En lugar de escribir <code>if len(carrito) &gt; 0:</code>, la forma idiomática en Python es simplemente
         <code>if carrito:</code>. Como toda colección vacía es <em>falsy</em> y toda colección con al menos un elemento es
-        <em>truthy</em>, Python evalúa <code>if []:</code> como <code>False</code> en tiempo constante $O(1)$ y salta
+        <em>truthy</em>, Python evalúa <code>if []:</code> como <code>False</code> en tiempo constante <code>O(1)</code> y salta
         directamente al bloque <code>else:</code>.
       </p>
       <p>
@@ -188,7 +188,7 @@ if pedidos[0] == "champiñones":   # No verificamos if pedidos: primero
     title: "Lección 5. Dar estilo a tus sentencias if",
     isSub: false,
     html: `
-      <h1>Lección 5 — Dar estilo a tus sentencias <code>if</code></h1>
+      <h1>Lección 5 — Dar estilo a tus sentencias if</h1>
       <p>
         A medida que tus programas crecen, las sentencias <code>if</code> tienden a acumular comparaciones largas,
         banderas booleanas redundantes y bloques anidados uno dentro de otro en forma de "flecha" hacia la derecha. Ese

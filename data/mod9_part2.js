@@ -413,7 +413,7 @@ else:
         Aprendiste a leer y escribir archivos de texto en el sistema virtual, controlar errores sin que tu programa colapse y persistir datos estructurados con JSON.
       </p>
 
-      <h3>Insignias del Módulo 9</h3>
+      <h2>Insignias del Módulo 9</h2>
       <div id="m9-badges-grid" class="badge-grid">
         <div class="mod-badge" data-badge-id="m9-b1">
           <div class="mod-badge-title">📖 Lector</div>
@@ -437,7 +437,7 @@ else:
         </div>
       </div>
 
-      <h3>Hoja de trucos (Cheat Sheet)</h3>
+      <h2>Hoja de trucos (Cheat Sheet)</h2>
       <div class="demo-controls">
         <button type="button" id="m9-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
         <button type="button" id="m9-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
@@ -458,7 +458,7 @@ else:
         </tbody>
       </table>
 
-      <h3>Quiz final del Módulo 9 (10 preguntas)</h3>
+      <h2>Quiz final del Módulo 9 (10 preguntas)</h2>
       <div id="mod9-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué ventaja tiene abrir un archivo con <code>with open(...) as f:</code>?</div>

@@ -4,7 +4,7 @@ window.MOD12_DATA = [
     title: "Lección 1. Funciones como objetos",
     isSub: false,
     html: `
-      <h1>Módulo 12 · Lección 1: Funciones como objetos de primera clase</h1>
+      <h1>Módulo 12 · Lección 1: Funciones como objetos</h1>
       <p>
         En muchos lenguajes clásicos, los datos (números, cadenas, estructuras) viven en un mundo y las funciones viven en otro distinto: los datos pueden guardarse en variables o pasarse como argumentos, mientras que las funciones solo sirven para ser llamadas. Si alguna vez intentaste diseñar un menú con diez operaciones distintas o un sistema de ordenamiento configurable, probablemente terminaste escribiendo una cadena interminable de <code>if / elif / else</code> que resulta difícil de leer y todavía más difícil de ampliar cuando aparece una nueva operación.
       </p>
@@ -127,7 +127,7 @@ TypeError: '&lt;' not supported between instances of 'dict' and 'dict'</code></p
     title: "Lección 2. Alcance (LEGB) y closures",
     isSub: false,
     html: `
-      <h1>Módulo 12 · Lección 2: Alcance (LEGB) y <em>closures</em></h1>
+      <h1>Módulo 12 · Lección 2: Alcance (LEGB) y closures</h1>
       <p>
         A medida que tus programas crecen y aparecen funciones dentro de otras funciones o módulos con decenas de variables, surge una pregunta inevitable: cuando escribes el nombre <code>x</code> dentro de una función, ¿de dónde saca Python su valor? Si existe una variable <code>x</code> afuera y otra <code>x</code> adentro, ¿cuál gana y qué pasa si intentas modificar la de afuera?
       </p>
@@ -265,7 +265,7 @@ print("Captura inmediata (OK):", [f() for f in buenos])</textarea>
     title: "Lección 3. Decoradores",
     isSub: false,
     html: `
-      <h1>Módulo 12 · Lección 3: Decoradores en profundidad</h1>
+      <h1>Módulo 12 · Lección 3: Decoradores</h1>
       <p>
         Imagina que tienes veinte funciones distintas en una aplicación web o científica y necesitas medir cuánto tarda en ejecutarse cada una, registrar en un log qué argumentos recibieron o verificar si el usuario tiene permisos antes de ejecutarlas. Copiar y pegar el mismo código de temporización o validación al principio y al final de las veinte funciones violaría el principio DRY y convertiría cualquier cambio futuro en una pesadilla de mantenimiento.
       </p>
@@ -523,7 +523,7 @@ print("Suma múltiplos de 3:", total)</textarea>
     title: "Lección 5. Recursividad",
     isSub: false,
     html: `
-      <h1>Módulo 12 · Lección 5: Recursividad y pila de llamadas</h1>
+      <h1>Módulo 12 · Lección 5: Recursividad</h1>
       <p>
         Algunos problemas en computación tienen una estructura naturalmente autosemejante: una carpeta en tu disco contiene subcarpetas que a su vez contienen más subcarpetas; un diccionario JSON puede contener diccionarios anidados a profundidad desconocida; un árbol genealógico está formado por subárboles más pequeños. Intentar resolver este tipo de estructuras con bucles <code>for</code> anidados fijos fracasa en cuanto no sabes cuántos niveles de profundidad existen.
       </p>
@@ -568,10 +568,10 @@ infinita(1)
 
       <h2>5.2 El peligro exponencial y la memoización con <code>@lru_cache</code></h2>
       <p>
-        No toda función recursiva que termina es eficiente. El ejemplo clásico es la sucesión de Fibonacci definida como <code>fib(n) = fib(n - 1) + fib(n - 2)</code>. Como cada llamada bifurca en dos llamadas nuevas, el árbol de llamadas recalcula los mismos subproblemas millones de veces, produciendo una complejidad temporal exponencial $O(2^n)$: calcular <code>fib(35)</code> ya tarda segundos enteros.
+        No toda función recursiva que termina es eficiente. El ejemplo clásico es la sucesión de Fibonacci definida como <code>fib(n) = fib(n - 1) + fib(n - 2)</code>. Como cada llamada bifurca en dos llamadas nuevas, el árbol de llamadas recalcula los mismos subproblemas millones de veces, produciendo una complejidad temporal exponencial <code>O(2ⁿ)</code>: calcular <code>fib(35)</code> ya tarda segundos enteros.
       </p>
       <p>
-        La solución idiomática en Python es la <strong>memoización</strong>: recordar en caché el resultado de cada entrada ya calculada usando el decorador estándar <code>@functools.lru_cache(maxsize=None)</code>. Con una sola línea, la complejidad se desploma de exponencial $O(2^n)$ a lineal $O(n)$, porque cada valor desde <code>0</code> hasta <code>n</code> se calcula una única vez.
+        La solución idiomática en Python es la <strong>memoización</strong>: recordar en caché el resultado de cada entrada ya calculada usando el decorador estándar <code>@functools.lru_cache(maxsize=None)</code>. Con una sola línea, la complejidad se desploma de exponencial <code>O(2ⁿ)</code> a lineal <code>O(n)</code>, porque cada valor desde <code>0</code> hasta <code>n</code> se calcula una única vez.
       </p>
 
       <div class="code-playground" data-filename="fibonacci_memo.py">
@@ -633,7 +633,7 @@ print("Suma total:", sumar_anidado(estructura))</textarea>
         Todo algoritmo recursivo puede reescribirse de forma iterativa usando un bucle <code>while</code> y una pila explícita (una lista de Python con <code>.append()</code> y <code>.pop()</code>). Hacer esta conversión resulta fundamental cuando tus datos pueden superar los 1,000 niveles de profundidad —por ejemplo, una lista enlazada de 50,000 nodos o un grafo muy profundo— donde la pila de llamadas de CPython lanzaría <code>RecursionError</code> inevitablemente.
       </p>
       <p>
-        Al transformar una recursión lineal simple (como factorial o búsqueda binaria) en un bucle iterativo, eliminas el costo de crear y destruir cientos de marcos de función y reduces el uso de memoria auxiliar de O(n) a O(1). Por el contrario, cuando implementas algoritmos de ramificación natural como recorridos en árboles balanceados (cuya altura es apenas $O(\log n)$, alrededor de 20 niveles incluso para un millón de elementos), la recursividad es totalmente segura, mucho más corta y considerablemente más fácil de verificar formalmente.
+        Al transformar una recursión lineal simple (como factorial o búsqueda binaria) en un bucle iterativo, eliminas el costo de crear y destruir cientos de marcos de función y reduces el uso de memoria auxiliar de O(n) a O(1). Por el contrario, cuando implementas algoritmos de ramificación natural como recorridos en árboles balanceados (cuya altura es apenas <code>O(log n)</code>, alrededor de 20 niveles incluso para un millón de elementos), la recursividad es totalmente segura, mucho más corta y considerablemente más fácil de verificar formalmente.
       </p>
       <p>
         Antes de escribir una función recursiva en producción, hazte siempre tres preguntas: ¿cuál es exactamente mi caso base?, ¿garantizo que cada llamada reduce el tamaño del problema hacia ese caso base?, y ¿cuál es la profundidad máxima posible en el peor caso? Si respondes con seguridad a las tres, tu recursión será limpia y confiable.

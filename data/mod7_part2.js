@@ -4,7 +4,7 @@ window.MOD7_PART2 = [
     title: "Lección 5. Número arbitrario de argumentos (*args / **kwargs)",
     isSub: false,
     html: `
-      <h1>Lección 5 — Pasar un número arbitrario de argumentos</h1>
+      <h1>Lección 5 — Número arbitrario de argumentos (*args / **kwargs)</h1>
       <p>
         Piensa en la función integrada <code>print()</code> de Python: puedes llamarla sin argumentos
         (<code>print()</code>), con uno (<code>print("hola")</code>) o con diez valores separados por comas y además

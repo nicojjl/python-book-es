@@ -4,7 +4,7 @@ window.MOD17_DATA = [
     title: "Lección 1. Texto a fondo y Unicode",
     isSub: false,
     html: `
-      <h1>Módulo 17 · Lección 1: Texto a fondo, Unicode, UTF-8 y formateo avanzado</h1>
+      <h1>Módulo 17 · Lección 1: Texto a fondo y Unicode</h1>
       <p>
         Todo programador que ha trabajado con datos en español se ha topado alguna vez con textos rotos como <code>ValparaÃ­so</code> o <code>aÃ±o</code> (un fenómeno conocido como <em>mojibake</em>) o con un <code>UnicodeDecodeError</code> al abrir un archivo CSV exportado desde Excel. Estos fallos no son misteriosos: ocurren cuando confundimos <strong>texto abstracto (<code>str</code>)</strong> con su <strong>representación en bytes (<code>bytes</code>)</strong>.
       </p>
@@ -74,7 +74,7 @@ for nombre, precio, iva in reporte:
     title: "Lección 2. Expresiones regulares (regex)",
     isSub: false,
     html: `
-      <h1>Módulo 17 · Lección 2: Expresiones regulares (<em>regex</em>) con el módulo <code>re</code></h1>
+      <h1>Módulo 17 · Lección 2: Expresiones regulares (regex)</h1>
       <p>
         Los métodos básicos de strings (<code>.find()</code>, <code>.startswith()</code>, <code>.replace()</code>) son perfectos para buscar texto literal exacto. Pero, ¿cómo extraes todas las fechas con formato <code>YYYY-MM-DD</code> de un informe de 50 páginas, o validas un correo electrónico, o capturas códigos de error del estilo <code>ERR-404</code> dentro de un log? Escribir bucles carácter por carácter para eso sería largo y frágil.
       </p>
@@ -99,8 +99,8 @@ for nombre, precio, iva in reporte:
         <textarea class="code-editor" spellcheck="false">import re
 
 texto = "Contacto: ana@usm.cl y soporte@python.org el 2026-11-30."
-correos = re.findall(r"[\w.-]+@[\w.-]+\.\w+", texto)
-fecha = re.search(r"(?P<anio>\d{4})-(?P<mes>\d{2})-(?P<dia>\d{2})", texto)
+correos = re.findall(r"[\\w.-]+@[\\w.-]+\\.\\w+", texto)
+fecha = re.search(r"(?P<anio>\\d{4})-(?P<mes>\\d{2})-(?P<dia>\\d{2})", texto)
 
 print("Correos encontrados:", correos)
 if fecha:
@@ -124,7 +124,7 @@ print("Codicioso (.*): ", re.findall(r"<.*>", html_frag))
 print("Perezoso (.*?):", re.findall(r"<.*?>", html_frag))
 
 # Sustitución con re.sub
-censurado = re.sub(r"\d{4}", "XXXX", "Tarjeta 4532-9910-1234")
+censurado = re.sub(r"\\d{4}", "XXXX", "Tarjeta 4532-9910-1234")
 print("Censurado:", censurado)</textarea>
       </div>
 
@@ -153,7 +153,7 @@ print("Censurado:", censurado)</textarea>
     title: "Lección 3. Proyecto: Analizador de texto",
     isSub: false,
     html: `
-      <h1>Módulo 17 · Lección 3: Proyecto integrador — Analizador de texto profesional</h1>
+      <h1>Módulo 17 · Lección 3: Proyecto: Analizador de texto</h1>
       <p>
         Aprender Unicode y expresiones regulares en piezas sueltas solo cobra verdadero sentido cuando las combinas para construir una herramienta real. En esta lección integradora diseñaremos paso a paso un <strong>analizador de texto</strong> capaz de recibir un documento en español, contar palabras y oraciones sin caer en falsos positivos, extraer entidades (URLs, menciones y correos) y calcular frecuencias de términos limpios ignorando puntuación y mayúsculas.
       </p>
@@ -168,9 +168,9 @@ print("Censurado:", censurado)</textarea>
 from collections import Counter
 
 def analizar_documento(texto: str) -> dict:
-    palabras = re.findall(r"\b\w+\b", texto.lower())
-    oraciones = re.findall(r"[.!?]+(?=\s|$)", texto)
-    urls = re.findall(r"https?://\S+", texto)
+    palabras = re.findall(r"\\b\\w+\\b", texto.lower())
+    oraciones = re.findall(r"[.!?]+(?=\\s|$)", texto)
+    urls = re.findall(r"https?://\\S+", texto)
     top_palabras = Counter(palabras).most_common(3)
     return {
         "palabras": len(palabras),

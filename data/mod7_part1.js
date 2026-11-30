@@ -626,7 +626,7 @@ print("Original intacta:", original)</textarea>
         En la línea 6, Python evalúa primero <code>original[:]</code>, creando una segunda lista independiente en memoria
         con los mismos tres strings. La función <code>vaciar_copia</code> recibe la referencia a esa copia y la vacía con
         <code>.pop()</code>, dejando <code>original</code> completamente intacta en la línea 7. Si la lista original
-        tuviera pocos cientos o miles de elementos, esta copia rápida en $O(n)$ es un precio mínimo a pagar por la
+        tuviera pocos cientos o miles de elementos, esta copia rápida en <code>O(n)</code> es un precio mínimo a pagar por la
         tranquilidad de mantener intactos tus datos maestros.
       </p>
 
@@ -658,7 +658,7 @@ print("Mayor:", obtener_mayor(historial))
 print("Historial cronológico:", historial)  # ¡Quedó alterado: [50, 70, 95]!</code></pre></div>
 
       <p>
-        Hacer copias con <code>[:]</code> protege tus datos, pero implica duplicar la lista en memoria ($O(n)$). Si la
+        Hacer copias con <code>[:]</code> protege tus datos, pero implica duplicar la lista en memoria (<code>O(n)</code>). Si la
         lista tiene millones de registros numéricos, copiarla en cada llamada desperdicia RAM y tiempo de CPU. Por eso, en
         Python profesional se prefiere que las funciones de lectura no muten sus entradas (usando <code>sorted(puntajes)</code>
         en vez de <code>puntajes.sort()</code>, o iterando sin <code>.pop()</code>), reservando <code>[:]</code> para

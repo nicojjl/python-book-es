@@ -4,7 +4,7 @@ window.MOD6_PART1 = [
     title: "Lección 1. Cómo funciona la función input()",
     isSub: false,
     html: `
-      <h1>Lección 1 — Cómo funciona la función <code>input()</code></h1>
+      <h1>Lección 1 — Cómo funciona la función input()</h1>
       <p>
         Todos los programas que construiste en los módulos anteriores tenían sus datos escritos a fuego dentro del archivo
         <code>.py</code>. Si querías saludar a otra persona o probar una edad distinta, tenías que editar el código
@@ -177,7 +177,7 @@ else:
     title: "Lección 2. Introducción a los bucles while",
     isSub: false,
     html: `
-      <h1>Lección 2 — Introducción a los bucles <code>while</code></h1>
+      <h1>Lección 2 — Introducción a los bucles while</h1>
       <p>
         El bucle <code>for</code> es perfecto cuando sabes de antemano sobre qué colección finita vas a iterar: diez
         usuarios, cien números de <code>range()</code> o los productos de un carrito. Pero ¿qué ocurre cuando no tienes

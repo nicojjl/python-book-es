@@ -17,7 +17,7 @@ window.MOD2_PART1 = [
         En lenguajes de bajo nivel como C, un arreglo almacena valores del mismo tamaño pegados unos tras otros en memoria. En Python, una lista es un <strong>array dinámico de referencias</strong>: en lugar de guardar los objetos pesados directamente dentro de la lista, cada casilla guarda únicamente un puntero (una dirección de memoria) hacia el objeto real.
       </p>
       <p>
-        Este diseño explica dos superpoderes inmediatos de las listas en Python. Primero, pueden ser <strong>heterogéneas</strong> (mezclar enteros, cadenas, booleanos o incluso otras listas dentro de una misma lista, aunque en proyectos reales conviene mantener datos del mismo tipo). Segundo, acceder a cualquier posición <code>lista[i]</code> tarda exactamente el mismo tiempo —<strong>tiempo constante $O(1)$</strong>— tenga la lista cinco elementos o cinco millones, porque Python calcula la dirección de la casilla mediante una simple suma aritmética en memoria.
+        Este diseño explica dos superpoderes inmediatos de las listas en Python. Primero, pueden ser <strong>heterogéneas</strong> (mezclar enteros, cadenas, booleanos o incluso otras listas dentro de una misma lista, aunque en proyectos reales conviene mantener datos del mismo tipo). Segundo, acceder a cualquier posición <code>lista[i]</code> tarda exactamente el mismo tiempo —<strong>tiempo constante <code>O(1)</code></strong>— tenga la lista cinco elementos o cinco millones, porque Python calcula la dirección de la casilla mediante una simple suma aritmética en memoria.
       </p>
 
       <div class="code-playground" data-filename="bicycles.py">
@@ -83,7 +83,7 @@ print(mensaje)</textarea>
       </div>
 
       <p>
-        Cuando Python ve un índice negativo como <code>-1</code>, internamente suma la longitud de la lista (<code>4 + (-1) = 3</code>) y accede directamente en tiempo $O(1)$ al cuarto elemento (<code>"specialized"</code>). En la línea 5, ambas expresiones dentro de las llaves se evalúan primero y sus resultados se insertan en la f-string final.
+        Cuando Python ve un índice negativo como <code>-1</code>, internamente suma la longitud de la lista (<code>4 + (-1) = 3</code>) y accede directamente en tiempo <code>O(1)</code> al cuarto elemento (<code>"specialized"</code>). En la línea 5, ambas expresiones dentro de las llaves se evalúan primero y sus resultados se insertan en la f-string final.
       </p>
 
       <h2>1.4 Errores comunes: <code>IndexError</code> y <code>TypeError</code> al indexar</h2>
@@ -144,7 +144,7 @@ IndexError: list index out of range</code></pre>
         Cuando reemplazas un elemento con <code>motos[0] = "ducati"</code>, Python simplemente cambia el puntero guardado en la casilla <code>0</code> manteniendo intacto el objeto lista (su <code>id()</code> no cambia).
       </p>
       <p>
-        Para agregar datos nuevos tienes dos métodos principales con comportamientos muy distintos en memoria. <code>append(valor)</code> añade el elemento al final reservando espacio extra de forma amortizada en <strong>tiempo constante $O(1)$</strong>. En cambio, <code>insert(0, valor)</code> debe empujar todos los elementos existentes una casilla hacia la derecha, lo que cuesta <strong>tiempo lineal $O(n)$</strong>: en una lista de un millón de elementos, insertar al principio mueve un millón de referencias.
+        Para agregar datos nuevos tienes dos métodos principales con comportamientos muy distintos en memoria. <code>append(valor)</code> añade el elemento al final reservando espacio extra de forma amortizada en <strong>tiempo constante <code>O(1)</code></strong>. En cambio, <code>insert(0, valor)</code> debe empujar todos los elementos existentes una casilla hacia la derecha, lo que cuesta <strong>tiempo lineal <code>O(n)</code></strong>: en una lista de un millón de elementos, insertar al principio mueve un millón de referencias.
       </p>
 
       <div class="code-playground" data-filename="mutar_y_agregar.py">
@@ -170,8 +170,8 @@ print("Mismo ID tras mutar:", id(motos), "| Lista:", motos)</textarea>
       </p>
       <ul>
         <li><strong><code>del lista[i]</code>:</strong> sentencia que elimina la referencia en el índice <code>i</code> y descarta el elemento sin devolver nada.</li>
-        <li><strong><code>lista.pop([i])</code>:</strong> método que elimina el último elemento (o el del índice <code>i</code>) y <strong>lo devuelve</strong> para que puedas guardarlo en una variable. Ten en cuenta que <code>pop()</code> al final es $O(1)$, pero <code>pop(0)</code> es $O(n)$ por el desplazamiento.</li>
-        <li><strong><code>lista.remove(valor)</code>:</strong> busca el elemento por su <strong>valor</strong> recorriendo la lista de izquierda a derecha ($O(n)$) y elimina únicamente la <strong>primera coincidencia</strong>.</li>
+        <li><strong><code>lista.pop([i])</code>:</strong> método que elimina el último elemento (o el del índice <code>i</code>) y <strong>lo devuelve</strong> para que puedas guardarlo en una variable. Ten en cuenta que <code>pop()</code> al final es <code>O(1)</code>, pero <code>pop(0)</code> es <code>O(n)</code> por el desplazamiento.</li>
+        <li><strong><code>lista.remove(valor)</code>:</strong> busca el elemento por su <strong>valor</strong> recorriendo la lista de izquierda a derecha (<code>O(n)</code>) y elimina únicamente la <strong>primera coincidencia</strong>.</li>
       </ul>
 
       <div class="code-playground" data-filename="eliminar_elementos.py">
@@ -253,7 +253,7 @@ print("a intacta:", a, "| c:", c, "| ¿Mismo id?", id(a) == id(c))</textarea>
       <div class="callout">
         <div class="callout-title">Evita <code>insert(0, x)</code> y <code>pop(0)</code> en listas grandes</div>
         <p>
-          Ambos desplazan toda la memoria ($O(n)$). Si necesitas insertar y extraer por ambos extremos con frecuencia, usa <code>collections.deque</code>.
+          Ambos desplazan toda la memoria (<code>O(n)</code>). Si necesitas insertar y extraer por ambos extremos con frecuencia, usa <code>collections.deque</code>.
         </p>
       </div>
 

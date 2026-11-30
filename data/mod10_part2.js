@@ -456,7 +456,7 @@ unittest.main(argv=[""], exit=False)</textarea>
         ¡Felicidades por llegar al final del curso básico! Ahora sabes cómo proteger tus funciones y clases con pruebas automatizadas usando <code>unittest</code>.
       </p>
 
-      <h3>Insignias del Módulo 10</h3>
+      <h2>Insignias del Módulo 10</h2>
       <div id="m10-badges-grid" class="badge-grid">
         <div class="mod-badge" data-badge-id="m10-b1">
           <div class="mod-badge-title">🧪 Primer test</div>
@@ -476,7 +476,7 @@ unittest.main(argv=[""], exit=False)</textarea>
         </div>
       </div>
 
-      <h3>Hoja de trucos (Cheat Sheet)</h3>
+      <h2>Hoja de trucos (Cheat Sheet)</h2>
       <div class="demo-controls">
         <button type="button" id="m10-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
         <button type="button" id="m10-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
@@ -495,7 +495,7 @@ unittest.main(argv=[""], exit=False)</textarea>
         </tbody>
       </table>
 
-      <h3>Quiz final del Módulo 10 (10 preguntas)</h3>
+      <h2>Quiz final del Módulo 10 (10 preguntas)</h2>
       <div id="mod10-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Con qué prefijo deben empezar los métodos dentro de <code>unittest.TestCase</code> para ejecutarse automáticamente?</div>

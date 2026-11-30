@@ -50,11 +50,11 @@ print(contenido.rstrip())</textarea>
         elimina el salto de línea vacío final que suelen traer los archivos de texto.
       </p>
 
-      <h2>1.2 Lectura completa (<code>.read()</code>) vs. iteración línea por línea ($O(1)$ en RAM)</h2>
+      <h2>1.2 Lectura completa (<code>.read()</code>) vs. iteración línea por línea (<code>O(1)</code> en RAM)</h2>
       <p>
         <code>archivo.read()</code> es cómodo para archivos pequeños, pero si intentas leer un archivo de logs de 4 GB
         de golpe, intentarás cargar 4 GB en RAM y colgarás tu programa. Para archivos grandes, iterar directamente con
-        <code>for linea in archivo:</code> lee una sola línea a la vez en memoria constante $O(1)$. También puedes usar
+        <code>for linea in archivo:</code> lee una sola línea a la vez en memoria constante <code>O(1)</code>. También puedes usar
         <code>archivo.readlines()</code> si quieres guardar todas las líneas en una lista para procesarlas después.
       </p>
 

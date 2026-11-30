@@ -7,7 +7,7 @@ window.MOD11_DATA = [
     title: "Lección 1. Recorrer con elegancia",
     isSub: true,
     html: `
-      <h1>Módulo 11 (Extra) · Lección 1: Recorrer con elegancia</h1>
+      <h1>Módulo 11 · Lección 1: Recorrer con elegancia</h1>
       <p>
         Quien llega a Python desde C o Java suele escribir bucles como <code>i = 0; while i &lt; len(lista):</code> o
         <code>for i in range(len(estudiantes)):</code> para luego indexar manualmente <code>estudiantes[i]</code> y
@@ -115,7 +115,7 @@ list(zip(nombres, notas, strict=True))
       <h2>1.4 Iteración inversa segura con <code>reversed()</code> y ordenación con <code>key=</code></h2>
       <p>
         Para recorrer una secuencia al revés sin copiarla ni mutarla usa <code>reversed(secuencia)</code> (evaluación
-        perezosa $O(1)$ en memoria). Para ordenar sin mutar el original usa <code>sorted(datos, key=criterio,
+        perezosa <code>O(1)</code> en memoria). Para ordenar sin mutar el original usa <code>sorted(datos, key=criterio,
         reverse=True)</code>.
       </p>
 
@@ -166,8 +166,8 @@ print("Mejor alumno:", top[0])</textarea>
       <div class="callout">
         <div class="callout-title">No uses <code>lista[::-1]</code> en listas gigantes solo para iterar</div>
         <p>
-          El slice <code>lista[::-1]</code> crea una copia completa de la lista en memoria ($O(n)$), mientras que
-          <code>reversed(lista)</code> recorre los elementos hacia atrás en $O(1)$ de memoria adicional.
+          El slice <code>lista[::-1]</code> crea una copia completa de la lista en memoria (<code>O(n)</code>), mientras que
+          <code>reversed(lista)</code> recorre los elementos hacia atrás en <code>O(1)</code> de memoria adicional.
         </p>
       </div>
 
@@ -189,7 +189,7 @@ print("Mejor alumno:", top[0])</textarea>
     title: "Lección 2. Comprensiones y conjuntos",
     isSub: true,
     html: `
-      <h1>Módulo 11 (Extra) · Lección 2: Comprensiones y conjuntos</h1>
+      <h1>Módulo 11 · Lección 2: Comprensiones y conjuntos</h1>
       <p>
         En código estilo Java o C antiguo, transformar una lista filtrando elementos y quitando duplicados requiere
         inicializar una lista vacía, abrir un bucle <code>for</code>, añadir un <code>if</code> indentado, llamar a
@@ -198,7 +198,7 @@ print("Mejor alumno:", top[0])</textarea>
       </p>
       <p>
         Python condensa ese patrón en <strong>comprensiones</strong> (de lista, diccionario y conjunto) y ofrece el tipo
-        <strong><code>set</code></strong> con álgebra matemática y membresía en tiempo constante $O(1)$, haciendo que el
+        <strong><code>set</code></strong> con álgebra matemática y membresía en tiempo constante <code>O(1)</code>, haciendo que el
         código sea más breve, más rápido en CPython y mucho más expresivo.
       </p>
 
@@ -264,7 +264,7 @@ print("Pares aplanados:", plana)
       <h2>2.3 Conjuntos (<code>set</code>), operaciones matemáticas y error <code>unhashable type</code></h2>
       <p>
         Al igual que las claves de un diccionario, un <code>set</code> usa una tabla hash interna: elimina duplicados al
-        instante y verifica <code>x in conjunto</code> en tiempo promedio <strong>$O(1)$</strong> (frente a $O(n)$ en una
+        instante y verifica <code>x in conjunto</code> en tiempo promedio <strong><code>O(1)</code></strong> (frente a <code>O(n)</code> en una
         lista). Puedes crear conjuntos usando llaves <code>{1, 2, 3}</code> o convirtiendo cualquier iterable con
         <code>set(lista)</code>. Pero esa tabla hash exige que todos sus elementos sean <strong>inmutables
         (hashables)</strong>; intentar meter una lista dentro de un <code>set</code> lanza <code>TypeError</code>:
@@ -299,7 +299,7 @@ print("¿'SQL' en backend?:", "SQL" in backend)</textarea>
         <code>backend &amp; frontend</code> encuentra los lenguajes compartidos (<code>{"Python"}</code>); en la línea 6,
         <code>backend - frontend</code> conserva únicamente las tecnologías exclusivas de servidor; y en la línea 7,
         <code>^</code> devuelve los que están en uno u otro grupo pero no en ambos. Finalmente, la línea 8 consulta
-        <code>"SQL" in backend</code> en tiempo promedio $O(1)$ gracias a la tabla hash subyacente.
+        <code>"SQL" in backend</code> en tiempo promedio <code>O(1)</code> gracias a la tabla hash subyacente.
       </p>
 
       <h3>Diagrama de Venn interactivo</h3>
@@ -339,7 +339,7 @@ print("¿'SQL' en backend?:", "SQL" in backend)</textarea>
         <div class="callout-title">Diferencia de rendimiento: <code>x in set</code> vs. <code>x in list</code></div>
         <p>
           Si vas a buscar pertenencia miles de veces dentro de un bucle sobre un catálogo grande, convierte el catálogo a
-          <code>set</code> una vez afuera para pasar de $O(n \cdot m)$ a $O(n + m)$, reduciendo procesos que tardaban
+          <code>set</code> una vez afuera para pasar de <code>O(n · m)</code> a <code>O(n + m)</code>, reduciendo procesos que tardaban
           minutos a apenas unas pocas milésimas de segundo.
         </p>
       </div>
@@ -354,7 +354,7 @@ print("¿'SQL' en backend?:", "SQL" in backend)</textarea>
     title: "Lección 3. Funciones incorporadas y desempaquetado",
     isSub: true,
     html: `
-      <h1>Módulo 11 (Extra) · Lección 3: Funciones incorporadas y desempaquetado</h1>
+      <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
       <p>
         En muchos lenguajes, comprobar si al menos un elemento cumple una condición o si todos la cumplen obliga a declarar
         una bandera <code>encontrado = False</code>, abrir un bucle <code>for</code>, usar un <code>if</code> y añadir
@@ -536,7 +536,7 @@ if (n := len(texto)) > 5:
     title: "Lección 4. match / case (Python 3.10+)",
     isSub: true,
     html: `
-      <h1>Módulo 11 (Extra) · Lección 4: <code>match / case</code> (coincidencia estructural)</h1>
+      <h1>Módulo 11 · Lección 4: match / case (Python 3.10+)</h1>
       <p>
         Cuando tu programa recibe comandos de usuario, mensajes JSON de una API o tuplas con distintas formas, escribir
         cadenas largas de <code>if isinstance(msg, dict) and "tipo" in msg and len(...)</code> se vuelve tedioso y

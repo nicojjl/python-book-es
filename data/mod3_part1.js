@@ -4,7 +4,7 @@ window.MOD3_PART1 = [
     title: "Lección 1. Recorrer una lista con un bucle for",
     isSub: false,
     html: `
-      <h1>Lección 1 — Recorrer una lista completa con un bucle <code>for</code></h1>
+      <h1>Lección 1 — Recorrer una lista con un bucle for</h1>
       <p>
         Imagina que administras la cartelera de un festival de magia y tienes una lista llamada <code>magos</code> con
         doscientos artistas confirmados. Si quisieras saludar a cada uno usando índices manuales como
@@ -393,7 +393,7 @@ for n in range(10, 0, -2):
         Al imprimir <code>rango</code> en la línea 2 no ves un millón de números, sino <code>range(1, 1000001)</code>.
         Esto ocurre porque <code>range</code> es un objeto de <strong>evaluación perezosa</strong> (<em>lazy</em>): en
         memoria únicamente almacena tres enteros (<code>start</code>, <code>stop</code> y <code>step</code>), ocupando
-        espacio constante $O(1)$ sin importar si abarca diez o mil millones de números.
+        espacio constante <code>O(1)</code> sin importar si abarca diez o mil millones de números.
       </p>
       <p>
         Solo cuando lo envuelves en <code>list(range(1, 6))</code> obligas a Python a materializar cada entero dentro de una
@@ -459,7 +459,7 @@ print("Promedio:", sum(puntuaciones) / len(puntuaciones))</textarea>
       </div>
 
       <p>
-        Cada una recorre internamente la lista en tiempo lineal $O(n)$: <code>min()</code> y <code>max()</code> comparan
+        Cada una recorre internamente la lista en tiempo lineal <code>O(n)</code>: <code>min()</code> y <code>max()</code> comparan
         elemento a elemento y <code>sum()</code> acumula el total. Combinando <code>sum(puntuaciones) / len(puntuaciones)</code>
         obtienes el promedio en una línea expresiva y sin variables temporales.
       </p>

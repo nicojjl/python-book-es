@@ -312,7 +312,7 @@ print("Raíz de 50 redondeada arriba:", math.ceil(math.sqrt(50)))</textarea>
         para obtener el entero superior inmediato sin implementar raíces ni redondeos manuales.
       </p>
       <p>
-        De manera similar, <code>math.floor()</code> redondea hacia abajo y <code>math.pi</code> entrega la constante $\pi$
+        De manera similar, <code>math.floor()</code> redondea hacia abajo y <code>math.pi</code> entrega la constante <code>π</code>
         con precisión de coma flotante doble, lista para cálculos geométricos o físicos en cuestión de segundos.
       </p>
 
@@ -357,7 +357,7 @@ print("Ruta:", ruta, "| Extensión:", ruta.suffix)</textarea>
       <p>
         En la línea 6, sumar un objeto <code>timedelta(days=14)</code> a <code>date.today()</code> maneja automáticamente
         cambios de mes y años bisiestos, algo terriblemente propenso a errores si intentaras sumar días manualmente. En la
-        línea 10, <code>Counter(votos).most_common(2)</code> cuenta todos los elementos en tiempo lineal $O(n)$ y entrega
+        línea 10, <code>Counter(votos).most_common(2)</code> cuenta todos los elementos en tiempo lineal <code>O(n)</code> y entrega
         los dos más votados en una lista de tuplas <code>(elemento, frecuencia)</code>.
       </p>
       <p>
@@ -698,7 +698,7 @@ print(f"Saldo de {cuenta.titular}: \${cuenta.obtener_saldo():.2f}")</textarea>
         Has aprendido a modelar conceptos del mundo real con clases, instancias, atributos, métodos, herencia, composición, módulos y la biblioteca estándar de Python.
       </p>
 
-      <h3>Insignias del Módulo 8</h3>
+      <h2>Insignias del Módulo 8</h2>
       <div id="m8-badges-grid" class="badge-grid">
         <div class="mod-badge" data-badge-id="m8-b1">
           <div class="mod-badge-title">🏗️ Constructor de objetos</div>
@@ -722,7 +722,7 @@ print(f"Saldo de {cuenta.titular}: \${cuenta.obtener_saldo():.2f}")</textarea>
         </div>
       </div>
 
-      <h3>Hoja de trucos (Cheat Sheet)</h3>
+      <h2>Hoja de trucos (Cheat Sheet)</h2>
       <div class="demo-controls">
         <button type="button" id="m8-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
         <button type="button" id="m8-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
@@ -784,7 +784,7 @@ print(f"Saldo de {cuenta.titular}: \${cuenta.obtener_saldo():.2f}")</textarea>
         </tbody>
       </table>
 
-      <h3>Quiz final del Módulo 8 (10 preguntas)</h3>
+      <h2>Quiz final del Módulo 8 (10 preguntas)</h2>
       <div id="mod8-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué convención de nombres recomienda PEP 8 para las clases?</div>

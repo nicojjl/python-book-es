@@ -4,7 +4,7 @@ window.MOD1_PART1 = [
     title: "Lección 1. Qué pasa cuando ejecutas hello_world.py",
     isSub: false,
     html: `
-      <h1>Lección 1 — Qué pasa realmente cuando ejecutas <code>hello_world.py</code></h1>
+      <h1>Lección 1 — Qué pasa cuando ejecutas hello_world.py</h1>
       <p>
         Imagina que escribes una receta en español y se la entregas a una máquina industrial que solo entiende pulsos eléctricos de ceros y unos. Si la máquina no habla español, ¿cómo logra seguir tus instrucciones con exactitud?
         Cuando guardas un archivo de texto como <code>hello_world.py</code> y pulsas ejecutar, no ocurre magia: se pone en marcha una cadena de traducción muy precisa dentro del <strong>intérprete de Python</strong> (conocido en su implementación oficial como <strong>CPython</strong>).
@@ -386,7 +386,7 @@ poblacion = 7_500_000
 print(f"Precio final: \${precio:.2f} | Habitantes: {poblacion:,}")
 
 print("Con escape:\\n\\tLínea tabulada")
-print(r"Raw string (sin escape): C:\nuevo\archivo.txt")</textarea>
+print(r"Raw string (sin escape): C:\\nuevo\\archivo.txt")</textarea>
       </div>
 
       <p>

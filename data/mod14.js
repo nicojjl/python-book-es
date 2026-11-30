@@ -4,7 +4,7 @@ window.MOD14_DATA = [
     title: "Lección 1. Excepciones avanzadas",
     isSub: false,
     html: `
-      <h1>Módulo 14 · Lección 1: Excepciones avanzadas y diseño defensivo</h1>
+      <h1>Módulo 14 · Lección 1: Excepciones avanzadas</h1>
       <p>
         En los módulos básicos aprendiste a capturar errores puntuales como <code>ZeroDivisionError</code> o <code>FileNotFoundError</code> para evitar que un script sencillo se detuviera abruptamente. Sin embargo, cuando construyes aplicaciones reales que interactúan con usuarios, archivos, redes y reglas de negocio, capturar errores genéricos no basta: necesitas distinguir entre un fallo técnico (un archivo corrupto) y una violación de regla de negocio (un retiro que excede el saldo), conservar la causa raíz de los fallos y garantizar que la limpieza de recursos se ejecute siempre.
       </p>
@@ -34,7 +34,7 @@ window.MOD14_DATA = [
         print(f"[OK] Conversión exitosa: {edad}")
         return edad
     finally:
-        print("-> Bloque finally ejecutado siempre.\n")
+        print("-> Bloque finally ejecutado siempre.\\n")
 
 parsear_edad("28")
 parsear_edad("veinte")</textarea>
@@ -137,7 +137,7 @@ except:
     title: "Lección 2. Administradores de contexto",
     isSub: false,
     html: `
-      <h1>Módulo 14 · Lección 2: Administradores de contexto (<code>with</code>)</h1>
+      <h1>Módulo 14 · Lección 2: Administradores de contexto</h1>
       <p>
         Todo programa profesional gestiona recursos limitados del sistema operativo: archivos abiertos, conexiones a bases de datos, sockets de red, candados (<em>locks</em>) de concurrencia o configuraciones temporales durante una prueba. Si abres un recurso y ocurre una excepción a mitad del camino antes de llegar a la línea de cierre, el recurso queda "colgado" (una <strong>fuga de recursos</strong> o <em>resource leak</em>). En un servidor que corre días enteros, esas fugas terminan agotando los descriptores de archivo y tumbando el sistema.
       </p>
@@ -259,7 +259,7 @@ print("El programa siguió limpio sin try/except vacío:", datos)</textarea>
     title: "Lección 3. Registro con logging",
     isSub: false,
     html: `
-      <h1>Módulo 14 · Lección 3: Registro profesional con <code>logging</code></h1>
+      <h1>Módulo 14 · Lección 3: Registro con logging</h1>
       <p>
         Cuando empiezas a programar, <code>print("aqui voy", x)</code> es tu mejor amigo para ver qué está haciendo tu código. Pero en cuanto una aplicación crece o corre en un servidor sin pantalla a las tres de la mañana, llenar el código de <code>print()</code> se convierte en un problema serio: no puedes apagar los mensajes de depuración sin borrarlos a mano, no sabes a qué hora ocurrió cada evento, no distingues un aviso rutinario de un fallo crítico, y mezclas los mensajes de diagnóstico con la salida real del programa (<code>stdout</code>).
       </p>
@@ -386,7 +386,7 @@ log.warning("3 intentos fallidos para usuario=%s (credenciales omitidas)", usuar
     title: "Lección 4. Archivos y formatos modernos",
     isSub: false,
     html: `
-      <h1>Módulo 14 · Lección 4: <code>pathlib</code> y formatos de datos modernos (CSV, JSON y TOML)</h1>
+      <h1>Módulo 14 · Lección 4: Archivos y formatos modernos</h1>
       <p>
         Durante años, trabajar con rutas de archivos en Python significaba concatenar cadenas con barras invertidas en Windows (<code>"carpeta\\archivo.csv"</code>) y barras normales en Linux/macOS (<code>"carpeta/archivo.csv"</code>), usando funciones dispersas de <code>os.path</code>. Al mismo tiempo, cualquier proyecto real necesita intercambiar datos tabulares (CSV), estructuras jerárquicas (JSON) y archivos de configuración legibles por humanos (TOML, el estándar actual de <code>pyproject.toml</code>).
       </p>

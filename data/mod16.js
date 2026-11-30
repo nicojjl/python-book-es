@@ -4,7 +4,7 @@ window.MOD16_DATA = [
     title: "Lección 1. Complejidad (Big-O)",
     isSub: false,
     html: `
-      <h1>Módulo 16 · Lección 1: Complejidad algorítmica y notación Big-O</h1>
+      <h1>Módulo 16 · Lección 1: Complejidad (Big-O)</h1>
       <p>
         Un programa que funciona perfecto con 50 usuarios en tu computadora puede volverse completamente inutilizable con 500,000 usuarios en producción. Medir el tiempo en segundos con un cronómetro no basta para comparar dos algoritmos, porque el tiempo exacto depende del procesador, la RAM y la carga del sistema operativo. Necesitamos un lenguaje matemático independiente del hardware para responder una pregunta clave: <strong>¿cómo crece el trabajo de mi algoritmo cuando el tamaño de entrada <em>n</em> se multiplica por diez?</strong>
       </p>
@@ -102,7 +102,7 @@ print(f"in set  O(1): {(t2 - t1)*1000:.4f} ms")</textarea>
     title: "Lección 2. Estructuras de datos lineales",
     isSub: false,
     html: `
-      <h1>Módulo 16 · Lección 2: Estructuras de datos lineales (Pilas, Colas y Listas Enlazadas)</h1>
+      <h1>Módulo 16 · Lección 2: Estructuras de datos lineales</h1>
       <p>
         Elegir la estructura de datos correcta suele ser más importante que optimizar el código del bucle. Cuando implementas el botón "Deshacer" (<code>Ctrl+Z</code>) de un editor, una cola de impresión, un historial de navegación o el recorrido de un grafo, necesitas restringir el orden en que entran y salen los elementos para garantizar velocidad y claridad.
       </p>
@@ -196,7 +196,7 @@ print(" -> ".join(valores) + " -> None")</textarea>
     title: "Lección 3. Búsqueda y ordenamiento",
     isSub: false,
     html: `
-      <h1>Módulo 16 · Lección 3: Algoritmos de búsqueda y ordenamiento</h1>
+      <h1>Módulo 16 · Lección 3: Búsqueda y ordenamiento</h1>
       <p>
         Buscar un dato y ordenar colecciones son dos de las operaciones más ejecutadas en toda la computación. Si buscas una palabra en un diccionario en papel de 50,000 páginas, jamás empiezas por la página 1 pasando hoja por hoja (búsqueda lineal O(n)): abres por la mitad, ves si tu palabra está antes o después y descartas la mitad equivocada de un golpe. Esa intuición es exactamente la <strong>búsqueda binaria</strong>, que reduce millones de pasos a apenas veinte comparaciones.
       </p>
@@ -237,7 +237,7 @@ busqueda_binaria(datos, 50)</textarea>
 
       <h2>3.2 Divide y vencerás: Merge Sort O(n log n) frente a algoritmos O(n²)</h2>
       <p>
-        Algoritmos simples como <em>Bubble Sort</em> o <em>Insertion Sort</em> son fáciles de visualizar pero escalan en O(n²). Para ordenar millones de elementos necesitamos <strong>divide y vencerás</strong>. <strong>Merge Sort</strong> parte la lista por la mitad recursivamente hasta tener listas de 1 elemento (que ya están ordenadas) y luego las fusiona (<em>merge</em>) en orden lineal O(n). Como hay $\log_2 n$ niveles de división y cada nivel fusiona $n$ elementos, su complejidad garantizada —incluso en el peor caso— es siempre <strong>$O(n \log n)$</strong> y además es <strong>estable</strong> (conserva el orden relativo de elementos con igual clave).
+        Algoritmos simples como <em>Bubble Sort</em> o <em>Insertion Sort</em> son fáciles de visualizar pero escalan en O(n²). Para ordenar millones de elementos necesitamos <strong>divide y vencerás</strong>. <strong>Merge Sort</strong> parte la lista por la mitad recursivamente hasta tener listas de 1 elemento (que ya están ordenadas) y luego las fusiona (<em>merge</em>) en orden lineal O(n). Como hay <code>log₂ n</code> niveles de división y cada nivel fusiona <code>n</code> elementos, su complejidad garantizada —incluso en el peor caso— es siempre <strong><code>O(n log n)</code></strong> y además es <strong>estable</strong> (conserva el orden relativo de elementos con igual clave).
       </p>
 
       <div class="code-playground" data-filename="merge_sort.py">
@@ -266,7 +266,7 @@ print("Ordenado:", merge_sort([38, 27, 43, 3, 9, 82, 10]))</textarea>
 
       <h2>3.3 Timsort y el módulo <code>bisect</code> en Python real</h2>
       <p>
-        En producción nunca reescribirás Merge Sort a mano porque <code>list.sort()</code> y <code>sorted()</code> usan <strong>Timsort</strong> (un algoritmo híbrido de Merge Sort + Insertion Sort escrito en C, estable, $O(n \log n)$ en el peor caso y $O(n)$ en listas casi ordenadas). Y para búsqueda binaria en listas ordenadas, Python incluye el módulo estándar <code>bisect</code> (<code>bisect_left</code>, <code>insort</code>).
+        En producción nunca reescribirás Merge Sort a mano porque <code>list.sort()</code> y <code>sorted()</code> usan <strong>Timsort</strong> (un algoritmo híbrido de Merge Sort + Insertion Sort escrito en C, estable, <code>O(n log n)</code> en el peor caso y <code>O(n)</code> en listas casi ordenadas). Y para búsqueda binaria en listas ordenadas, Python incluye el módulo estándar <code>bisect</code> (<code>bisect_left</code>, <code>insort</code>).
       </p>
 
       <div class="callout">
@@ -276,7 +276,7 @@ print("Ordenado:", merge_sort([38, 27, 43, 3, 9, 82, 10]))</textarea>
 
       <div class="callout">
         <div class="callout-title">Quick Sort y el peor caso</div>
-        <p>Quick Sort promedia $O(n \log n)$ con muy poca memoria extra, pero si elige siempre el primer elemento como pivote sobre una lista ya ordenada se degrada a $O(n^2)$. Por eso las implementaciones modernas eligen pivotes aleatorios o mediana de tres.</p>
+        <p>Quick Sort promedia <code>O(n log n)</code> con muy poca memoria extra, pero si elige siempre el primer elemento como pivote sobre una lista ya ordenada se degrada a <code>O(n²)</code>. Por eso las implementaciones modernas eligen pivotes aleatorios o mediana de tres.</p>
       </div>
 
       <div id="m16-sort-anim" class="viz-card"></div>
@@ -292,7 +292,7 @@ print("Ordenado:", merge_sort([38, 27, 43, 3, 9, 82, 10]))</textarea>
     title: "Lección 4. Árboles",
     isSub: false,
     html: `
-      <h1>Módulo 16 · Lección 4: Árboles binarios y Árboles de Búsqueda (BST)</h1>
+      <h1>Módulo 16 · Lección 4: Árboles</h1>
       <p>
         No todos los datos del mundo son una fila plana: el sistema de archivos de tu computadora, el DOM HTML de esta página web, los organigramas y los índices internos de las bases de datos son estructuras <strong>jerárquicas</strong>. Un <strong>árbol</strong> modela estas relaciones mediante nodos conectados sin ciclos: existe un único nodo raíz (<code>root</code>), cada nodo tiene cero o más hijos, y los nodos sin hijos se llaman hojas (<code>leaves</code>).
       </p>
@@ -302,7 +302,7 @@ print("Ordenado:", merge_sort([38, 27, 43, 3, 9, 82, 10]))</textarea>
 
       <h2>4.1 Construcción e inserción en un BST</h2>
       <p>
-        Gracias a la propiedad de orden del BST, buscar o insertar un número funciona igual que una búsqueda binaria en 2D: comparas con el nodo actual y bajas a la izquierda si es menor o a la derecha si es mayor. Si el árbol está balanceado, su altura es $O(\log n)$, por lo que buscar, insertar y eliminar cuestan apenas $O(\log n)$.
+        Gracias a la propiedad de orden del BST, buscar o insertar un número funciona igual que una búsqueda binaria en 2D: comparas con el nodo actual y bajas a la izquierda si es menor o a la derecha si es mayor. Si el árbol está balanceado, su altura es <code>O(log n)</code>, por lo que buscar, insertar y eliminar cuestan apenas <code>O(log n)</code>.
       </p>
 
       <div class="code-playground" data-filename="bst_basico.py">
@@ -372,12 +372,12 @@ print("Altura del árbol:   ", altura(raiz))</textarea>
 
       <div class="callout">
         <div class="callout-title">El peor caso del BST: árboles degenerados</div>
-        <p>Si insertas elementos ya ordenados (<code>1, 2, 3, 4, 5</code>) en un BST sin balanceo, todos cuelgan hacia la derecha formando una lista enlazada de altura $O(n)$, degradando la búsqueda a O(n). Por eso las bases de datos y lenguajes usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees).</p>
+        <p>Si insertas elementos ya ordenados (<code>1, 2, 3, 4, 5</code>) en un BST sin balanceo, todos cuelgan hacia la derecha formando una lista enlazada de altura <code>O(n)</code>, degradando la búsqueda a O(n). Por eso las bases de datos y lenguajes usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees).</p>
       </div>
 
       <div class="callout">
         <div class="callout-title">Montículos (<em>Heaps</em>) con el módulo <code>heapq</code></div>
-        <p>Si necesitas extraer repetidamente el elemento mínimo o máximo (colas de prioridad, algoritmo de Dijkstra), Python incluye <code>heapq</code>, que implementa un árbol binario completo dentro de una lista plana con inserción y extracción en $O(\log n)$.</p>
+        <p>Si necesitas extraer repetidamente el elemento mínimo o máximo (colas de prioridad, algoritmo de Dijkstra), Python incluye <code>heapq</code>, que implementa un árbol binario completo dentro de una lista plana con inserción y extracción en <code>O(log n)</code>.</p>
       </div>
 
       <div id="m16-bst-viz" class="viz-card"></div>
@@ -392,12 +392,12 @@ print("Altura del árbol:   ", altura(raiz))</textarea>
     title: "Lección 5. Grafos (BFS y DFS)",
     isSub: false,
     html: `
-      <h1>Módulo 16 · Lección 5: Grafos y recorridos BFS frente a DFS</h1>
+      <h1>Módulo 16 · Lección 5: Grafos (BFS y DFS)</h1>
       <p>
         Cuando las relaciones entre entidades dejan de ser estrictamente jerárquicas y pueden formar redes con múltiples caminos y ciclos —redes sociales, mapas de carreteras, dependencias entre paquetes de Python, rutas aéreas o la propia Web— entramos al terreno de los <strong>grafos</strong>. Un grafo se compone de un conjunto de <strong>vértices (nodos)</strong> conectados por <strong>aristas</strong>, que pueden ser dirigidas (como "seguir" en una red social) o no dirigidas (como una calle de doble sentido), y opcionalmente ponderadas (con distancia o costo).
       </p>
       <p>
-        En Python, la representación más práctica y limpia de un grafo es una <strong>lista de adyacencia</strong> usando un diccionario: cada nodo es una clave y su valor es la lista de vecinos directos, consumiendo espacio $O(V + E)$ (vértices más aristas).
+        En Python, la representación más práctica y limpia de un grafo es una <strong>lista de adyacencia</strong> usando un diccionario: cada nodo es una clave y su valor es la lista de vecinos directos, consumiendo espacio <code>O(V + E)</code> (vértices más aristas).
       </p>
 
       <h2>5.1 BFS (Búsqueda en Anchura): cola FIFO y camino más corto</h2>
@@ -464,7 +464,7 @@ print("Recorrido DFS desde A:", dfs(red, "A"))</textarea>
 
       <div class="callout">
         <div class="callout-title">Resumen táctico: ¿BFS o DFS?</div>
-        <p>Usa <strong>BFS</strong> (<code>deque</code>) cuando busques el camino más corto en saltos o exploración por niveles. Usa <strong>DFS</strong> (recursión o pila) para detectar ciclos, explorar todas las rutas posibles o recorrer dependencias. Ambos tienen complejidad $O(V + E)$.</p>
+        <p>Usa <strong>BFS</strong> (<code>deque</code>) cuando busques el camino más corto en saltos o exploración por niveles. Usa <strong>DFS</strong> (recursión o pila) para detectar ciclos, explorar todas las rutas posibles o recorrer dependencias. Ambos tienen complejidad <code>O(V + E)</code>.</p>
       </div>
 
       <div id="m16-graph-viz" class="viz-card"></div>
@@ -479,7 +479,7 @@ print("Recorrido DFS desde A:", dfs(red, "A"))</textarea>
     title: "Lección 6. Técnicas de resolución y entrevistas",
     isSub: false,
     html: `
-      <h1>Módulo 16 · Lección 6: Patrones algorítmicos y preparación para entrevistas técnicas</h1>
+      <h1>Módulo 16 · Lección 6: Técnicas de resolución y entrevistas</h1>
       <p>
         Cuando te enfrentas a un problema algorítmico nuevo en una entrevista o competencia, la diferencia entre quedarte en blanco y encontrar una solución elegante O(n) no consiste en memorizar quinientos ejercicios, sino en reconocer una decena de <strong>patrones universales</strong> que se repiten bajo distintos disfraces: tablas hash de complemento, dos punteros, ventana deslizante y programación dinámica.
       </p>
@@ -549,7 +549,7 @@ for texto in ["abcabcbb", "bbbbb", "pwwkew"]:
 
       <div class="callout">
         <div class="callout-title">No optimices a ciegas sin entender los límites de <em>n</em></div>
-        <p>En entrevistas, el tamaño máximo de <em>n</em> es una pista directa: si $n \le 10^5$, necesitas $O(n)$ o $O(n \log n)$ (un algoritmo $O(n^2)$ excederá el tiempo límite); si $n \le 20$, probablemente se espera recursividad con <em>backtracking</em>.</p>
+        <p>En entrevistas, el tamaño máximo de <em>n</em> es una pista directa: si <code>n ≤ 10⁵</code>, necesitas <code>O(n)</code> o <code>O(n log n)</code> (un algoritmo <code>O(n²)</code> excederá el tiempo límite); si <code>n ≤ 20</code>, probablemente se espera recursividad con <em>backtracking</em>.</p>
       </div>
 
       <div class="callout">

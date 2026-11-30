@@ -104,7 +104,7 @@ TypeError: '&lt;' not supported between instances of 'str' and 'int'</code></pre
 
       <h2>3.4 Invertir con <code>reverse()</code> y medir con <code>len()</code></h2>
       <p>
-        El método <code>lista.reverse()</code> da la vuelta a los elementos tal como están en ese instante (sin ordenar alfabéticamente) y también muta la lista devolviendo <code>None</code>. Por su parte, <code>len(lista)</code> consulta el atributo interno de tamaño en tiempo constante $O(1)$.
+        El método <code>lista.reverse()</code> da la vuelta a los elementos tal como están en ese instante (sin ordenar alfabéticamente) y también muta la lista devolviendo <code>None</code>. Por su parte, <code>len(lista)</code> consulta el atributo interno de tamaño en tiempo constante <code>O(1)</code>.
       </p>
 
       <div class="code-playground" data-filename="reverse_y_len.py">
@@ -149,7 +149,7 @@ print("Cantidad de elementos:", len(autos))</textarea>
     title: "Lección 4. Evitar errores de índice (IndexError)",
     isSub: false,
     html: `
-      <h1>Lección 4 — Evitar errores de índice (<code>IndexError</code>)</h1>
+      <h1>Lección 4 — Evitar errores de índice (IndexError)</h1>
       <p>
         Imagina que tu programa funciona perfectamente durante semanas mostrando el último pedido del día con <code>pedidos[-1]</code>. Un domingo por la mañana no entra ningún pedido, la lista llega vacía (<code>[]</code>) y toda la aplicación se cae con un error rojo en pantalla.
       </p>

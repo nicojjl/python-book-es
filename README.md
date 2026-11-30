@@ -1,25 +1,94 @@
-# El Lenguaje de Programación Python (Libro Interactivo)
+# El Lenguaje de Programación Python (`python-book-es`)
 
-Libro web en español para aprender **Python 3** paso a paso, con tipografía estilo LaTeX, ejecución directa en el navegador y ejercicios autocorregibles.
+Libro web interactivo en español para aprender **Python 3** desde cero hasta nivel profesional, con tipografía estilo LaTeX, ejecución directa en el navegador (sin backend ni paso de *build*) y 202 ejercicios autocorregibles.
 
-**Sitio publicado en GitHub Pages:** https://nicojjl.github.io/python-book-es/
+- **Sitio publicado en GitHub Pages:** https://nicojjl.github.io/python-book-es/
+- **Repositorio:** https://github.com/nicojjl/python-book-es
 
-## Funcionalidades principales
+## Plan de estudios (18 módulos)
 
-- **Python 3 en el navegador (Pyodide):** edita y ejecuta código directamente sin instalar nada.
-- **Juez local anti-trampa (Pyodide + AST):** valida los resultados de cada caso de prueba (incluyendo `input()` simulado) y analiza el árbol sintáctico (`ast` y `tokenize`) para evitar soluciones tramposas.
-- **Autoguardado de borradores y progreso:** guarda automáticamente tu código en progreso, ejercicios resueltos y lecciones completadas en `localStorage`.
-- **Widgets interactivos:** simulador de ejecución paso a paso, visualizador de índices de listas, demo en vivo de mutaciones (`append`, `insert`, `pop`, `remove`, `del`), comparador `sort()` vs `sorted()` y juego de `IndexError`.
+### Python — Básico
+- **Introducción:** Bienvenida y Hoja de Ruta
+- **Módulo 1:** Fundamentos de Python
+- **Módulo 2:** Listas
+- **Módulo 3:** Bucles, Rangos y Tuplas
+- **Módulo 4:** Sentencias `if`
+- **Módulo 5:** Diccionarios y Anidamiento
+- **Módulo 6:** `input()` y Bucles `while`
+- **Módulo 7:** Funciones
+- **Módulo 8:** Clases
+- **Módulo 9:** Archivos y Excepciones
+- **Módulo 10:** Probar tu código
+
+### Python — Intermedio
+- **Módulo 11:** Python Pythónico
+- **Módulo 12:** Funciones Avanzadas
+- **Módulo 13:** POO Avanzada
+- **Módulo 14:** Errores, Recursos y Datos
+
+### Python — Profesional y Experto
+- **Módulo 15:** Herramientas del Desarrollador
+- **Módulo 16:** Algoritmos y Estructuras
+- **Módulo 17:** Regex y Procesamiento de Texto
+- **Módulo 18:** Concurrencia y Rendimiento
+
+## Funcionalidades actuales
+
+- **Ejecución de Python 3 en el navegador (Pyodide v0.26.4):** Web Worker aislado con cancelación de bucles infinitos y soporte para `input()` interactivo en línea.
+- **Juez local con análisis AST (`js/judge.js` + `js/pyodide.worker.js`):** evalúa casos de prueba visibles y ocultos (incluyendo `unittest` y proyectos multi-archivo) y verifica reglas estructurales sobre el árbol sintáctico (`ast` y `tokenize`) para evitar soluciones hardcodeadas.
+- **Sistema de archivos virtual (VFS):** precarga archivos de práctica (`alicia.txt`, `pi_digits.txt`, `cats.txt`, `dogs.txt`, `learning_python.txt`, `numeros.json`, `text_files/saludo.txt`) con persistencia en `localStorage` y botón de reinicio.
+- **Widgets interactivos (`js/widgets.js` y `js/widgets_pro.js`):** visualizadores de memoria y flujo, laboratorios de listas/diccionarios/slices, depurador paso a paso, simulador de Git, gráficos de complejidad Big-O, árboles BST, recorridos BFS/DFS, simulador de concurrencia y cuestionarios integrados.
 - **4 temas visuales:** *Papel* (`paper`), *Claro* (`light`), *Oscuro* (`coal`) y *Noche* (`ayu`).
-- **Temporizador Pomodoro integrado:** reloj compacto en el topbar con anillo SVG, presets, duración configurable y alerta sonora con Web Audio API.
+- **Temporizador Pomodoro integrado:** reloj en el topbar con anillo SVG, presets, duraciones configurables y alerta sonora mediante Web Audio API.
+- **Progreso y borradores locales:** autoguardado en `localStorage` de lecciones completadas, ejercicios resueltos y borradores de código.
 
-## Cómo ejecutarlo en local
+## Cómo ejecutar en local
 
-1. Clona o descarga este repositorio.
-2. Inicia un servidor HTTP estático en la carpeta del proyecto:
+El sitio es 100 % estático (sin paso de compilación). Requiere servirse por HTTP para que el Web Worker de Pyodide cargue correctamente:
 
 ```bash
+git clone https://github.com/nicojjl/python-book-es.git
+cd python-book-es
 python3 -m http.server 8000
 ```
 
-3. Abre `http://localhost:8000` en tu navegador.
+Luego abre `http://localhost:8000` en tu navegador.
+
+## Validador automático e informe de métricas
+
+Requiere **Node.js ≥ 18** (CI usa Node 20) y **Python 3** (CI usa Python 3.12), sin dependencias externas de `npm`:
+
+```bash
+# Ejecuta todas las comprobaciones (sintaxis, ejercicios, playgrounds, AST, HTML)
+npm run validate
+
+# Imprime el informe de palabras, secciones, callouts, playgrounds, widgets y ejercicios
+npm run report
+```
+
+El flujo de GitHub Actions (`.github/workflows/validate.yml`) ejecuta `npm run validate` automáticamente en cada `push` y `pull_request`.
+
+### Prueba de humo en navegador (manual)
+
+Para comprobar en navegador real que ninguna lección arroja errores de consola y que todos los widgets `.viz-card` renderizan contenido:
+
+1. Levanta el servidor local (`python3 -m http.server 8000`).
+2. Abre la consola de DevTools en `http://localhost:8000` o ejecuta un script con Playwright/Chromium que recorra cada `#<id>` de `window.BOOK_CHAPTERS` y verifique `console.error === 0` y `el.textContent.trim().length > 0` en cada `.viz-card[id]`.
+
+## Dependencias externas
+
+- **Pyodide (`v0.26.4`):** fijado en `js/pyodide.worker.js` (`https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js`). **Nota de seguridad:** los Web Workers cargados con `importScripts()` no admiten atributos SRI (`integrity`), por lo que la versión se fija explícitamente a `v0.26.4`.
+- **Computer Modern Web Font:** fijada al commit inmutable `e9977be1283466992a2dede47a342655d8426fee` en jsDelivr (no se vendorizó en el repo porque el repositorio de origen no declara archivo de licencia explícito).
+- **Google Fonts:** `JetBrains Mono` y `STIX Two Text`.
+
+## Cómo contribuir
+
+1. Crea una rama descriptiva desde `main` (por ejemplo, `fix/typo-m3`).
+2. Realiza cambios mínimos y atómicos usando prefijos convencionales (`fix:`, `feat:`, `docs:`, `chore:`, `ci:`, `style:`).
+3. Ejecuta `npm run validate` y asegúrate de que termine con código `0` antes de abrir un Pull Request.
+4. No renombres ni renumeres los `id` existentes de ejercicios (`ej-*`), ya que el progreso guardado en `localStorage` depende de ellos.
+
+## Licencia (PROPUESTA)
+
+- **Código fuente** (HTML, CSS, JavaScript y scripts en `tools/`): licencia **MIT** (ver [`LICENSE`](LICENSE)).
+- **Contenido educativo** (textos de lecciones, enunciados y ejercicios): licenciado por separado; **propuesta pendiente de confirmación del autor: CC BY-NC-SA 4.0**.

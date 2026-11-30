@@ -4,7 +4,7 @@ window.MOD13_DATA = [
     title: "Lección 1. Métodos especiales (dunder)",
     isSub: false,
     html: `
-      <h1>Módulo 13 · Lección 1: Métodos especiales (<em>dunder</em>) y el modelo de datos</h1>
+      <h1>Módulo 13 · Lección 1: Métodos especiales (dunder)</h1>
       <p>
         ¿Alguna vez te preguntaste por qué en Python puedes usar <code>len(x)</code> tanto sobre una lista como sobre un diccionario o una cadena, o por qué el operador <code>+</code> suma números pero también concatena listas? No es porque Python tenga reglas especiales codificadas para cada tipo, sino porque todo el lenguaje se apoya en un diseño elegante llamado <strong>el modelo de datos de Python</strong>: operadores y funciones incorporadas delegan su trabajo en métodos con doble guion bajo al inicio y al final, conocidos como <strong>métodos <em>dunder</em></strong> (de <em>double underscore</em>).
       </p>
@@ -155,7 +155,7 @@ for tema in lista:
     title: "Lección 2. Propiedades y tipos de métodos",
     isSub: false,
     html: `
-      <h1>Módulo 13 · Lección 2: Propiedades (<code>@property</code>) y tipos de métodos</h1>
+      <h1>Módulo 13 · Lección 2: Propiedades y tipos de métodos</h1>
       <p>
         Al diseñar clases en lenguajes como Java o C++, es habitual empezar escribiendo métodos <code>get_temperatura()</code> y <code>set_temperatura(valor)</code> para cada atributo desde el primer día, llenando el código de ceremonia innecesaria. En Python preferimos empezar exponiendo atributos públicos simples (<code>sensor.temperatura</code>), sabiendo que si mañana necesitamos agregar validación, cálculo dinámico o control de lectura, podemos transformarlo sin romper ni una sola línea del código cliente que ya usa nuestra clase.
       </p>
@@ -296,7 +296,7 @@ print("Diccionario real del objeto:", b.__dict__)</textarea>
     title: "Lección 3. Herencia avanzada y polimorfismo",
     isSub: false,
     html: `
-      <h1>Módulo 13 · Lección 3: Herencia avanzada, MRO y polimorfismo</h1>
+      <h1>Módulo 13 · Lección 3: Herencia avanzada y polimorfismo</h1>
       <p>
         Cuando diseñas sistemas reales con varias clases que comparten comportamientos —por ejemplo distintos medios de pago, distintos formatos de exportación o distintos tipos de sensores— necesitas que el código principal pueda tratarlos de forma uniforme sin llenarse de condicionales <code>if isinstance(x, ...):</code>. Además, Python soporta <strong>herencia múltiple</strong>, una herramienta potente para combinar capacidades pequeñas (<em>mixins</em>) que puede volverse confusa si no entiendes exactamente en qué orden busca Python los métodos.
       </p>
@@ -423,7 +423,7 @@ print("Serializado vía Mixin:", u.a_json())</textarea>
     title: "Lección 4. Clases abstractas y dataclasses",
     isSub: false,
     html: `
-      <h1>Módulo 13 · Lección 4: Clases abstractas (<code>ABC</code>) y <code>@dataclass</code></h1>
+      <h1>Módulo 13 · Lección 4: Clases abstractas y dataclasses</h1>
       <p>
         En equipos medianos y grandes aparecen dos necesidades opuestas pero igualmente frecuentes. Por un lado, cuando defines una interfaz base (como <code>PasarelaPago</code> o <code>Repositorio</code>), necesitas <strong>garantizar formalmente</strong> que nadie olvide implementar un método crítico en una subclase antes de que llegue a producción. Por otro lado, cuando modelas decenas de estructuras de datos (un <code>Pedido</code>, un <code>Punto3D</code>, una <code>Configuracion</code>), escribir a mano <code>__init__</code>, <code>__repr__</code> y <code>__eq__</code> en cada una genera cientos de líneas repetitivas propensas a errores tipográficos.
       </p>

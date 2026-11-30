@@ -378,7 +378,7 @@ if opcion == "si" or "yes":
       <div class="callout">
         <div class="callout-title"><code>in</code> en listas grandes vs. conjuntos</div>
         <p>
-          Comprobar <code>x in lista</code> revisa los elementos uno por uno en orden ($O(n)$), lo cual es instantáneo para
+          Comprobar <code>x in lista</code> revisa los elementos uno por uno en orden (<code>O(n)</code>), lo cual es instantáneo para
           listas pequeñas, pero si tienes cientos de miles de IDs bloqueados conviene usar un conjunto (<code>set</code>).
         </p>
       </div>
@@ -392,7 +392,7 @@ if opcion == "si" or "yes":
     title: "Lección 3. Sentencias if",
     isSub: false,
     html: `
-      <h1>Lección 3 — Sentencias <code>if</code></h1>
+      <h1>Lección 3 — Sentencias if</h1>
       <p>
         Imagina que estás programando el sistema de boletos de un parque temático con cuatro tarifas según la edad: gratis
         para menores de 4 años, 25 dólares entre 4 y 17, 40 dólares para adultos y 20 dólares para mayores de 65. Si
