@@ -115,7 +115,7 @@ function loadBookData() {
     addError("carga", "window.BOOK_CHAPTERS está vacío o no es un arreglo.");
   }
   const modIds = new Set(modules.map((m) => m.id));
-  const expectedMods = ["intro", ...Array.from({ length: 18 }, (_, i) => `mod-${i + 1}`)];
+  const expectedMods = ["intro", "mod-0", ...Array.from({ length: 18 }, (_, i) => `mod-${i + 1}`)];
   for (const mid of expectedMods) {
     if (!modIds.has(mid)) {
       addError("carga", `Falta el módulo '${mid}' en window.BOOK_CHAPTERS / BOOK_MODULES.`);
@@ -456,6 +456,8 @@ function extractPlaygrounds(chapters) {
       }
       const block = ch.html.slice(startIdx, endIdx);
       const useVfs = /data-vfs="true"/i.test(attrs);
+      const expErrMatch = attrs.match(/data-expected-error="([^"]+)"/i);
+      const expectedError = expErrMatch ? expErrMatch[1].trim() : null;
       const defaultFileMatch = attrs.match(/data-filename="([^"]+)"/);
       const defaultFile = defaultFileMatch ? defaultFileMatch[1] : `playground_${i + 1}.py`;
 
@@ -489,7 +491,8 @@ function extractPlaygrounds(chapters) {
         file: mainFile,
         code: mainCode,
         extraFiles,
-        useVfs
+        useVfs,
+        expectedError
       });
     }
   }
@@ -688,9 +691,9 @@ function validateV2Lessons(chapters, exercises) {
       addError("v2-palabras", `Lección v2 '${ch.id}' tiene ${words} palabras de prosa (rango requerido: 900–1300).`);
     }
 
-    // Ejercicios montados: >= 2 ejercicios, cada uno con >= 3 pistas, >= 3 tests (>= 1 oculto) y level 1-3
+    // Ejercicios montados: >= 2 ejercicios (salvo lecciones conceptuales con noCodeExercises: true)
     const mountedIds = [...html.matchAll(/data-exercise-id="([^"]+)"/g)].map((m) => m[1]);
-    if (mountedIds.length < 2) {
+    if (ch.noCodeExercises !== true && mountedIds.length < 2) {
       addError("v2-ejercicios", `Lección v2 '${ch.id}' debe montar al menos 2 ejercicios (tiene ${mountedIds.length}).`);
     }
     for (const exId of mountedIds) {
@@ -699,10 +702,23 @@ function validateV2Lessons(chapters, exercises) {
       if (!Array.isArray(ex.hints) || ex.hints.length < 3) {
         addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener >= 3 pistas en 'hints'.`);
       }
-      if (!Array.isArray(ex.tests) || ex.tests.length < 3) {
-        addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener >= 3 tests.`);
-      } else if (!ex.tests.some((t) => Boolean(t.hidden))) {
-        addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener al menos 1 test oculto (hidden: true).`);
+      const hasNoInputExemption =
+        ex.noVariableInput === true &&
+        typeof ex.noVariableInputReason === "string" &&
+        ex.noVariableInputReason.trim().length > 0;
+      if (hasNoInputExemption) {
+        if (!Array.isArray(ex.tests) || ex.tests.length < 1) {
+          addError("v2-ejercicios", `Ejercicio '${exId}' (noVariableInput) debe tener al menos 1 test de salida exacta.`);
+        }
+        if (!Array.isArray(ex.astChecks) || ex.astChecks.length < 1) {
+          addError("v2-ejercicios", `Ejercicio '${exId}' (noVariableInput) debe incluir astChecks para impedir hardcoding.`);
+        }
+      } else {
+        if (!Array.isArray(ex.tests) || ex.tests.length < 3) {
+          addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener >= 3 tests distintos o exención noVariableInput: true con justificación.`);
+        } else if (!ex.tests.some((t) => Boolean(t.hidden))) {
+          addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener al menos 1 test oculto (hidden: true).`);
+        }
       }
       if (![1, 2, 3].includes(Number(ex.level))) {
         addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe definir 'level' (1, 2 o 3).`);
@@ -823,7 +839,17 @@ let pgSkip = 0;
 let pgFail = 0;
 pgResults.forEach((r, idx) => {
   const pg = pgTasks[idx].meta;
-  if (r.ok) {
+  if (pg.expectedError) {
+    if (!r.ok && String(r.error || "").startsWith(`${pg.expectedError}:`)) {
+      pgPass += 1;
+    } else {
+      pgFail += 1;
+      addError(
+        "playground",
+        `${pg.id} esperaba error '${pg.expectedError}', pero obtuvo: ${r.ok ? "(ejecución sin error)" : r.error}`
+      );
+    }
+  } else if (r.ok) {
     pgPass += 1;
   } else if (r.eof) {
     pgSkip += 1;

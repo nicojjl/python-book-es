@@ -12,6 +12,7 @@
     clearAllJudgeStorage,
     getSolvedSet,
     clearWidgetTimers,
+    initMod0Widgets,
     initMod1FlowWidget,
     initMod1VarsWidget,
     initMod1StringLab,
@@ -583,6 +584,7 @@
     enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
+    if (typeof initMod0Widgets === "function") initMod0Widgets();
     initMod1FlowWidget();
     initMod1VarsWidget();
     initMod1StringLab();

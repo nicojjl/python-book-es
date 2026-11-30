@@ -10,7 +10,7 @@ Toda lección migrada al contrato v2 debe declarar `v: 2` en su objeto de capít
 - **Bloques Predice (`.predict-box`):** `≥ 1`.
 - **Trampas comunes (`.callout.callout-trap`):** `≥ 2`.
 - **Mini-quiz "Comprueba lo aprendido":** `3` preguntas (1 de esta lección, 1 de repaso previo, 1 de aplicación) con `data-feedback` en cada opción.
-- **Ejercicios:** `2–3` (niveles `1` ★, `2` ★★, `3` ★★★), cada uno con `hints` (`≥ 3`), `tests` (`≥ 3`, al menos 1 `hidden: true`) y `astChecks`.
+- **Ejercicios:** `2–3` (niveles `1` ★, `2` ★★, `3` ★★★), cada uno con `hints` (`≥ 3`), `astChecks` y `tests` (`≥ 3` distintos con ≥ 1 `hidden: true`, o exención explícita `noVariableInput: true` + `noVariableInputReason` + 1 test exacto cuando el ejercicio no recibe entradas variables).
 
 ---
 
