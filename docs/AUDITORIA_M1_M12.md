@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **112 capítulos totales** (72 en M1–M12) y **244 ejercicios totales** (**13 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **113 capítulos totales** (73 en M1–M12) y **247 ejercicios totales** (**0 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
@@ -62,11 +62,12 @@
 | `m8-leccion-5` | mod-8 | Sí | 909 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m8-leccion-6` | mod-8 | Sí | 905 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
 | `m8-resumen` | mod-8 | No | 633 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
-| `m9-leccion-1` | mod-9 | No | 715 | 3 | 8 | 0 | 3 | 2 | 2 | No | No | No | No |
-| `m9-leccion-2` | mod-9 | No | 686 | 3 | 8 | 0 | 3 | 2 | 3 | No | No | No | No |
-| `m9-leccion-3` | mod-9 | No | 678 | 3 | 8 | 0 | 3 | 2 | 5 | No | No | No | No |
-| `m9-leccion-4` | mod-9 | No | 673 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m9-resumen` | mod-9 | No | 427 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m9-leccion-1` | mod-9 | Sí | 905 | 5 | 6 | 2 | 4 | 2 | 2 | No | Sí | Sí | Sí |
+| `m9-leccion-2` | mod-9 | Sí | 917 | 5 | 6 | 2 | 3 | 2 | 3 | No | Sí | Sí | Sí |
+| `m9-leccion-3` | mod-9 | Sí | 914 | 5 | 6 | 2 | 3 | 2 | 5 | No | Sí | Sí | Sí |
+| `m9-leccion-4` | mod-9 | Sí | 905 | 5 | 6 | 2 | 4 | 1 | 3 | No | Sí | Sí | Sí |
+| `m9-resumen` | mod-9 | No | 651 | 7 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m9-proyecto-3` | mod-9 | Sí | 912 | 4 | 4 | 2 | 3 | 0 | 3 | No | Sí | Sí | Sí |
 | `m10-leccion-1` | mod-10 | Sí | 906 | 6 | 6 | 2 | 3 | 2 | 3 | Sí | Sí | Sí | Sí |
 | `m10-leccion-2` | mod-10 | Sí | 907 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m10-leccion-3` | mod-10 | Sí | 905 | 6 | 6 | 2 | 3 | 2 | 3 | Sí | Sí | Sí | Sí |
@@ -88,24 +89,12 @@
 
 ## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
-- **M1–M12 (alcance Fase 3):** **13** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **12** | **solo regex**: **13** | **con `inputs`**: **8** | starters pre-resueltos: **5** | con test trivial: **0**.
+- **M1–M12 (alcance Fase 3):** **0** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **0** | **solo regex**: **0** | **con `inputs`**: **0** | starters pre-resueltos: **0** | con test trivial: **0**.
 - **M13–M18 (fuera de alcance en Fase 3):** **62** ejercicios legacy (starters pre-resueltos: **1**, correspondiente a `ej-e15-5`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :--- |
-| `ej-10-1` | `m9-leccion-1` | 1 | No | No | No | No | No |
-| `ej-10-2` | `m9-leccion-1` | 1 | No | No | No | No | No |
-| `ej-10-3` | `m9-leccion-2` | 1 | No | No | No | **Sí** | No |
-| `ej-10-4` | `m9-leccion-2` | 1 | No | No | No | **Sí** | No |
-| `ej-10-5` | `m9-leccion-2` | 1 | No | No | No | No | No |
-| `ej-10-6` | `m9-leccion-3` | 2 | No | No | No | **Sí** | No |
-| `ej-10-7` | `m9-leccion-3` | 1 | No | No | No | No | No |
-| `ej-10-8` | `m9-leccion-3` | 1 | No | No | No | No | No |
-| `ej-10-9` | `m9-leccion-3` | 1 | No | No | No | **Sí** | No |
-| `ej-10-10` | `m9-leccion-3` | 1 | No | No | No | No | No |
-| `ej-10-11` | `m9-leccion-4` | 1 | No | No | No | **Sí** | No |
-| `ej-10-12` | `m9-leccion-4` | 1 | No | No | No | No | No |
-| `ej-10-13` | `m9-leccion-4` | 1 | No | No | No | No | No |
+
 
 ---
 
@@ -123,8 +112,8 @@
 | `def` | M7-L1 (`m7-leccion-1`) | `m7-leccion-1` (playground `greeter.py`) | ✅ En orden |
 | `import` | M7-L6 (`m7-leccion-6`) | `m1-leccion-1` (playground `inspeccionar_bytecode.py`) | ⚠️ Prematuro |
 | `class` | M8-L1 (`m8-leccion-1`) | `m8-leccion-1` (playground `clase_mascota.py`) | ✅ En orden |
-| `with` | M9-L1 (`m9-leccion-1`) | `m9-leccion-1` (starter `ej-10-1`) | ✅ En orden |
-| `try` | M9-L3 (`m9-leccion-3`) | `m9-leccion-3` (starter `ej-10-6`) | ✅ En orden |
+| `with` | M9-L1 (`m9-leccion-1`) | `m9-leccion-1` (playground `leer_completo.py`) | ✅ En orden |
+| `try` | M9-L3 (`m9-leccion-3`) | `m9-leccion-3` (playground `division_segura.py`) | ✅ En orden |
 | `comprensiones` | M11-L2 (`m11-leccion-2`) | `m11-leccion-2` (playground `comprensiones.py`) | ✅ En orden |
 | `lambda` | M12-L1 (`m12-leccion-1`) | `m12-leccion-1` (playground `orden_superior_lambda.py`) | ✅ En orden |
 
@@ -167,7 +156,7 @@ Enunciados y secuencias que siguen de cerca *Python Crash Course* (Eric Matthes)
 | **3G** | `mod-6` | 0 lecc. + 1 res. | 13 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen + **Proyecto integrador 2** (encuesta/gestor interactivo); añadir `data-inputs` a los 6 playgrounds de M6 hoy en `SKIP`. |
 | **3H** | `mod-7` | 0 lecc. + 1 res. | 18 | 0 | 0 | L (~3 h) | L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial y puente de depuración. |
 | **3I** | `mod-8` | 0 lecc. + 1 res. | 17 | 0 | 0 | L (~3 h) | L1–L6 + resumen; corregir test trivial `ej-9-15`; reemplazar Restaurante/Usuarios/Helados por dominio propio; práctica de docs stdlib. |
-| **3J** | `mod-9` | 4 lecc. + 1 res. | 13 | 5 | 0 | L (~3 h) | L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`. |
+| **3J** | `mod-9` | 0 lecc. + 1 res. | 16 | 0 | 0 | L (~3 h) | L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`. |
 | **3K** | `mod-10` | 0 lecc. + 1 res. | 9 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen; **reforzar práctica** (de 3 a 6–9 ejercicios); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración guiada por pruebas. |
 | **3L** | `mod-11` | 0 lecc. + 1 res. | 9 | 0 | 0 | M (~2 h) | L1–L4 + resumen; todos los ejercicios con `hints` + `level` y contextos propios (referencias/copias ya cubiertas en M5-L4). |
 | **3M** | `mod-12` | 0 lecc. + 1 res. | 14 | 0 | 0 | L (~3 h) | L1–L5 + resumen + **Proyecto integrador 4 (Mini banco)** preparado para continuar con POO avanzada en M13. |

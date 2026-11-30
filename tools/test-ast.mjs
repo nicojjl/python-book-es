@@ -511,3 +511,46 @@ test("M11 todos los ejercicios (ej-e11-1..8 y ej-m11-4-2) rechazan trampas y apr
 });
 
 console.log(`\n✅ Total actualizado M11: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M9 trampas de archivos, excepciones y JSON con el analizador real (sin with, sin try/except, sin except específico, sin json)", () => {
+  // 1. Lectura sin with open en ej-10-1
+  const ex1 = exercises["ej-10-1"];
+  assert.equal(runAst('def contar_lineas_utiles(ruta):\n    f = open(ruta)\n    t = f.read()\n    f.close()\n    return 1, t', ex1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
+
+  // 2. Suma sin try/except/else en ej-10-6
+  const ex6 = exercises["ej-10-6"];
+  assert.equal(runAst('def sumar_seguro(a, b):\n    if a.isdigit() and b.isdigit():\n        return int(a) + int(b)\n    return "ERROR_VALOR"', ex6.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
+
+  // 3. except: desnudo sin FileNotFoundError en ej-10-9
+  const ex9 = exercises["ej-10-9"];
+  assert.equal(runAst('def leer_silencioso(rutas):\n    res = []\n    for r in rutas:\n        try:\n            with open(r) as f:\n                res.append(f.read().strip())\n        except:\n            pass\n    return res', ex9.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex9.solution, ex9.astChecks).every((x) => x.ok), true);
+
+  // 4. Sin import json en ej-10-11 y ej-m9-p3-1
+  const ex11 = exercises["ej-10-11"];
+  assert.equal(runAst('def guardar_numero(numero, ruta):\n    with open(ruta, "w") as f:\n        f.write(str(numero))\ndef leer_numero(ruta):\n    with open(ruta) as f:\n        return int(f.read())', ex11.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
+
+  // 5. Proyecto 3 Etapa 2 sin clase BitacoraViaje rechazada
+  const p3e2 = exercises["ej-m9-p3-2"];
+  assert.equal(runAst('import json\ndef cargar_gastos(r):\n    return []\ndef guardar_gastos(r, g):\n    pass', p3e2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(p3e2.solution, p3e2.astChecks).every((x) => x.ok), true);
+});
+
+test("M9 (ej-10-1..13) y Proyecto Integrador 3 (ej-m9-p3-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m9Ids = [
+    "ej-10-1", "ej-10-2", "ej-10-3", "ej-10-4", "ej-10-5",
+    "ej-10-6", "ej-10-7", "ej-10-8", "ej-10-9", "ej-10-10",
+    "ej-10-11", "ej-10-12", "ej-10-13",
+    "ej-m9-p3-1", "ej-m9-p3-2", "ej-m9-p3-3"
+  ];
+  for (const id of m9Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M9 + Proyecto 3: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

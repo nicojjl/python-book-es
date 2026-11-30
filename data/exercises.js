@@ -5931,460 +5931,1023 @@ class Cliente:
 
   "ej-10-1": {
     id: "ej-10-1",
-    title: "Ejercicio 10-1: Aprendiendo Python",
+    level: 1,
+    title: "Ejercicio 10-1: Contar líneas útiles de una bitácora",
     description:
-      "Lee el archivo precargado <code>learning_python.txt</code> (3 líneas) e imprime su contenido de <strong>3 formas</strong>: leyendo todo con <code>read()</code>, recorriendo con <code>for linea in f</code> y guardando en una lista con <code>readlines()</code>.",
+      "Define <code>contar_lineas_utiles(ruta)</code> que abra <code>ruta</code> con <code>with open(..., encoding='utf-8')</code>, ignore líneas en blanco tras aplicar <code>.strip()</code> y devuelva la tupla <code>(cantidad, texto_unido)</code> uniendo las líneas útiles con <code>' | '</code>.",
     filename: "ejercicio_10_1.py",
     useVfs: true,
-    starterCode: `archivo = "learning_python.txt"
-
-# 1. Leer todo el archivo con read()
-with open(archivo) as f:
+    starterCode: `def contar_lineas_utiles(ruta):
+    # Abre ruta con with open(..., encoding="utf-8") y cuenta líneas no vacías
     pass
-
-# 2. Recorrer línea por línea
-
-# 3. Guardar con readlines() y recorrer fuera del with
 `,
-    solution: `archivo = "learning_python.txt"
-
-with open(archivo) as f:
-    print(f.read().rstrip())
-
-with open(archivo) as f:
-    for linea in f:
-        print(linea.rstrip())
-
-with open(archivo) as f:
-    lineas = f.readlines()
-
-for linea in lineas:
-    print(linea.rstrip())`,
+    solution: `def contar_lineas_utiles(ruta):
+    utiles = []
+    with open(ruta, encoding="utf-8") as f:
+        for linea in f:
+            limpia = linea.strip()
+            if limpia:
+                utiles.append(limpia)
+    return len(utiles), " | ".join(utiles)`,
+    hints: [
+      { level: 1, text: "Usa with open(ruta, encoding='utf-8') as f: y recorre línea por línea con for linea in f:." },
+      { level: 2, text: "Limpia cada línea con linea.strip(); si el resultado no está vacío, agrégalo a una lista utiles." },
+      { level: 3, text: "Devuelve return len(utiles), ' | '.join(utiles) al salir del bloque with." }
+    ],
     tests: [
-      { label: "Imprime las 3 líneas tres veces (9 líneas en total)", inputs: [], regex: "^(?:.+\\n){8,}.+$" }
+      {
+        label: "Caso típico: lee cats.txt desde el VFS",
+        inputs: [],
+        appendCode: `print(contar_lineas_utiles("cats.txt"))`,
+        expectedOutput: "(3, 'Michi | Pelusa | Bigotes')"
+      },
+      {
+        label: "Caso borde: archivo con líneas en blanco intercaladas",
+        inputs: [],
+        appendCode: `with open("espacios.txt", "w", encoding="utf-8") as f:\n    f.write("  Valdivia  \\n\\n   \\nOsorno\\n")\nprint(contar_lineas_utiles("espacios.txt"))`,
+        expectedOutput: "(2, 'Valdivia | Osorno')"
+      },
+      {
+        label: "Caso oculto: archivo vacío",
+        inputs: [],
+        hidden: true,
+        appendCode: `with open("vacio.txt", "w", encoding="utf-8") as f:\n    f.write("   \\n\\n")\nprint(contar_lineas_utiles("vacio.txt"))`,
+        expectedOutput: "(0, '')"
+      }
     ],
     astChecks: [
-      { requireWith: true, message: "Usa `with open(...)` para abrir el archivo." },
-      { requireCalls: ["open", "read", "readlines"], message: "Usa `open()`, `read()` y `readlines()`." },
-      { requireLoops: ["for"], message: "Usa bucles `for`." }
+      { requireDefs: ["contar_lineas_utiles"], message: "Define la función `contar_lineas_utiles`." },
+      { requireDefParams: { contar_lineas_utiles: 1 }, message: "`contar_lineas_utiles` debe recibir 1 parámetro (`ruta`)." },
+      { requireParamsUsed: true, message: "Usa el parámetro `ruta` al abrir el archivo." },
+      { forbidConstReturn: true, message: "Devuelve el resultado leído del archivo, no una constante." },
+      { requireWith: true, message: "Usa `with open(...)` para garantizar el cierre automático." }
     ]
   },
 
   "ej-10-2": {
     id: "ej-10-2",
-    title: "Ejercicio 10-2: Aprendiendo C",
+    level: 1,
+    title: "Ejercicio 10-2: Reemplazar términos en un archivo",
     description:
-      "Lee <code>learning_python.txt</code> línea por línea y usa <code>replace(\"Python\", \"C\")</code> para reemplazar la palabra <code>Python</code> por <code>C</code> antes de imprimir cada línea.",
+      "Define <code>reemplazar_en_archivo(ruta, viejo, nuevo)</code> que lea <code>ruta</code> con <code>with open(..., encoding='utf-8')</code> y devuelva una lista con cada línea limpia (<code>.strip()</code>) tras sustituir <code>viejo</code> por <code>nuevo</code>.",
     filename: "ejercicio_10_2.py",
     useVfs: true,
-    starterCode: `with open("learning_python.txt") as f:
-    for linea in f:
-        # Reemplaza "Python" por "C" e imprime
-        pass
+    starterCode: `def reemplazar_en_archivo(ruta, viejo, nuevo):
+    # Lee el archivo línea por línea y reemplaza viejo por nuevo
+    pass
 `,
-    solution: `with open("learning_python.txt") as f:
-    for linea in f:
-        print(linea.rstrip().replace("Python", "C"))`,
+    solution: `def reemplazar_en_archivo(ruta, viejo, nuevo):
+    resultado = []
+    with open(ruta, encoding="utf-8") as f:
+        for linea in f:
+            resultado.append(linea.strip().replace(viejo, nuevo))
+    return resultado`,
+    hints: [
+      { level: 1, text: "Abre ruta con with open(ruta, encoding='utf-8') as f: y recorre cada línea." },
+      { level: 2, text: "Aplica linea.strip().replace(viejo, nuevo) y guarda cada resultado en una lista." },
+      { level: 3, text: "Devuelve la lista completa al terminar el bloque with." }
+    ],
     tests: [
-      { label: "Reemplaza Python por C en las 3 líneas", inputs: [], regex: "(?=[\\s\\S]*En C puedes)(?:.+\\n){2,}.+" }
+      {
+        label: "Caso típico: sustituye Python por Julia en learning_python.txt",
+        inputs: [],
+        appendCode: `lineas = reemplazar_en_archivo("learning_python.txt", "Python", "Julia")\nprint(len(lineas), lineas[0])`,
+        expectedOutput: "3 En Julia puedes guardar datos en listas y diccionarios."
+      },
+      {
+        label: "Caso borde: término ausente deja líneas intactas",
+        inputs: [],
+        appendCode: `print(reemplazar_en_archivo("cats.txt", "Perro", "Gato"))`,
+        expectedOutput: "['Michi', 'Pelusa', 'Bigotes']"
+      },
+      {
+        label: "Caso oculto: archivo en subcarpeta text_files/saludo.txt",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(reemplazar_en_archivo("text_files/saludo.txt", "virtual", "local"))`,
+        expectedOutput: "['Hola desde una subcarpeta local.']"
+      }
     ],
     astChecks: [
-      { requireWith: true, message: "Usa `with open(...)`." },
-      { requireCalls: ["replace"], message: "Usa el método `.replace()`." }
+      { requireDefs: ["reemplazar_en_archivo"], message: "Define la función `reemplazar_en_archivo`." },
+      { requireDefParams: { reemplazar_en_archivo: 3 }, message: "`reemplazar_en_archivo` debe recibir 3 parámetros." },
+      { requireParamsUsed: true, message: "Usa `ruta`, `viejo` y `nuevo` dentro de la función." },
+      { forbidConstReturn: true, message: "Devuelve las líneas transformadas, no una constante." },
+      { requireWith: true, message: "Usa `with open(...)` para leer el archivo." }
     ]
   },
 
   "ej-10-3": {
     id: "ej-10-3",
-    title: "Ejercicio 10-3: Invitado",
+    level: 1,
+    title: "Ejercicio 10-3: Registrar invitado en archivo",
     description:
-      "Pide el nombre al usuario con <code>input()</code> y escríbelo en el archivo <code>guest.txt</code> usando el modo <code>'w'</code>. Luego lee <code>guest.txt</code> e imprímelo para verificar.",
+      "Define <code>registrar_invitado(ruta, nombre)</code> que escriba <code>f'Invitado: {nombre}\\n'</code> en <code>ruta</code> usando modo <code>'w'</code> con <code>with open</code>, y luego lea el archivo para devolver su texto limpio (<code>.strip()</code>).",
     filename: "ejercicio_10_3.py",
     useVfs: true,
-    starterCode: `nombre = input("¿Cómo te llamas? ")
-# Escribe el nombre en guest.txt y luego léelo para imprimirlo
+    starterCode: `def registrar_invitado(ruta, nombre):
+    # Escribe "Invitado: <nombre>\\n" en modo "w" y devuelve el texto leído
+    pass
 `,
-    solution: `nombre = input("¿Cómo te llamas? ")
-with open("guest.txt", "w") as f:
-    f.write(nombre + "\\n")
-
-with open("guest.txt") as f:
-    print(f.read().rstrip())`,
+    solution: `def registrar_invitado(ruta, nombre):
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(f"Invitado: {nombre}\\n")
+    with open(ruta, encoding="utf-8") as f:
+        return f.read().strip()`,
+    hints: [
+      { level: 1, text: "Usa un primer bloque with open(ruta, 'w', encoding='utf-8') as f: para escribir el texto." },
+      { level: 2, text: "Abre ruta en un segundo bloque with en modo lectura y devuelve f.read().strip()." },
+      { level: 3, text: "Asegúrate de incluir el prefijo exacto 'Invitado: ' seguido de nombre y '\\n'." }
+    ],
     tests: [
-      { label: "Guarda y muestra el nombre del invitado", inputs: ["Sofía"], regex: "Sofía" }
+      {
+        label: "Caso típico: escribe y verifica en disco a Sofía",
+        inputs: [],
+        appendCode: `res = registrar_invitado("invitado.txt", "Sofía")\nprint(res)\nwith open("invitado.txt", encoding="utf-8") as f:\n    print(repr(f.read()))`,
+        expectedOutput: "Invitado: Sofía\n'Invitado: Sofía\\n'"
+      },
+      {
+        label: "Caso borde: sobrescribe registro anterior con modo 'w'",
+        inputs: [],
+        appendCode: `registrar_invitado("inv2.txt", "Primero")\nprint(registrar_invitado("inv2.txt", "Segundo"))`,
+        expectedOutput: "Invitado: Segundo"
+      },
+      {
+        label: "Caso oculto: nombre con tilde y eñe",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(registrar_invitado("inv3.txt", "Íñigo Peña"))`,
+        expectedOutput: "Invitado: Íñigo Peña"
+      }
     ],
     astChecks: [
-      { requireWith: true, message: "Usa `with open(...)`." },
-      { requireCalls: ["input", "write"], message: "Usa `input()` y `write()`." }
+      { requireDefs: ["registrar_invitado"], message: "Define la función `registrar_invitado`." },
+      { requireDefParams: { registrar_invitado: 2 }, message: "`registrar_invitado` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `ruta` y `nombre` dentro de la función." },
+      { forbidConstReturn: true, message: "Devuelve el contenido leído del archivo, no una constante." },
+      { requireWith: true, message: "Usa `with open(...)` para escribir y leer." }
     ]
   },
 
   "ej-10-4": {
     id: "ej-10-4",
-    title: "Ejercicio 10-4: Libro de invitados",
+    level: 2,
+    title: "Ejercicio 10-4: Libro de visitas acumulativo (Feria de Guadalajara)",
     description:
-      "Escribe un bucle <code>while</code> que pida nombres al usuario hasta que escriba <code>'q'</code>. Por cada nombre, imprime un saludo y añádelo (uno por línea) a <code>guest_book.txt</code>.",
+      "Define <code>agregar_visitas(ruta, nombres)</code> que añada cada nombre de la lista al final de <code>ruta</code> en modo <code>'a'</code> con el formato <code>f'Visita: {nombre}\\n'</code>, y devuelva la cantidad total de líneas acumuladas en el archivo.",
     filename: "ejercicio_10_4.py",
     useVfs: true,
-    starterCode: `while True:
-    nombre = input("Nombre (o 'q' para salir): ")
-    if nombre == "q":
-        break
-    # Saluda y agrega el nombre a guest_book.txt
+    starterCode: `def agregar_visitas(ruta, nombres):
+    # Añade cada nombre en modo "a" y devuelve el total de líneas en ruta
+    pass
 `,
-    solution: `while True:
-    nombre = input("Nombre (o 'q' para salir): ")
-    if nombre == "q":
-        break
-    print(f"¡Bienvenido, {nombre}!")
-    with open("guest_book.txt", "a") as f:
-        f.write(f"{nombre}\\n")`,
+    solution: `def agregar_visitas(ruta, nombres):
+    with open(ruta, "a", encoding="utf-8") as f:
+        for nombre in nombres:
+            f.write(f"Visita: {nombre}\\n")
+    with open(ruta, encoding="utf-8") as f:
+        return len(f.readlines())`,
+    hints: [
+      { level: 1, text: "Abre ruta en modo 'a' (append) para conservar las visitas ya guardadas." },
+      { level: 2, text: "Recorre nombres con un for y escribe f'Visita: {nombre}\\n' por cada visitante." },
+      { level: 3, text: "Abre el archivo en modo lectura y devuelve len(f.readlines())." }
+    ],
     tests: [
-      { label: "Saluda a cada invitado y termina con 'q'", inputs: ["Ana", "Luis", "q"], regex: "(?=[\\s\\S]*Ana)(?=[\\s\\S]*Luis)[\\s\\S]+" }
+      {
+        label: "Caso típico: dos tandas consecutivas acumulan sin borrar",
+        inputs: [],
+        appendCode: `n1 = agregar_visitas("libro.txt", ["Elena", "Tomás"])\nn2 = agregar_visitas("libro.txt", ["Sofía"])\nprint(n1, n2)\nwith open("libro.txt", encoding="utf-8") as f:\n    print(f.read().strip())`,
+        expectedOutput: "2 3\nVisita: Elena\nVisita: Tomás\nVisita: Sofía"
+      },
+      {
+        label: "Caso borde: lista vacía no altera el conteo",
+        inputs: [],
+        appendCode: `print(agregar_visitas("libro_vacio.txt", []))`,
+        expectedOutput: "0"
+      },
+      {
+        label: "Caso oculto: conserva visitas previas creadas externamente",
+        inputs: [],
+        hidden: true,
+        appendCode: `with open("previo.txt", "w", encoding="utf-8") as f:\n    f.write("Visita: Ana\\n")\nprint(agregar_visitas("previo.txt", ["Luis", "Mar"]))`,
+        expectedOutput: "3"
+      }
     ],
     astChecks: [
-      { requireLoops: ["while"], message: "Usa un bucle `while`." },
-      { requireCalls: ["input", "write"], message: "Usa `input()` y `write()`." }
+      { requireDefs: ["agregar_visitas"], message: "Define la función `agregar_visitas`." },
+      { requireDefParams: { agregar_visitas: 2 }, message: "`agregar_visitas` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `ruta` y `nombres` dentro de la función." },
+      { forbidConstReturn: true, message: "Devuelve el conteo real del archivo, no un número fijo." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireLoops: ["for"], message: "Usa un bucle `for` para escribir cada nombre." }
     ]
   },
 
   "ej-10-5": {
     id: "ej-10-5",
-    title: "Ejercicio 10-5: Encuesta de programación",
+    level: 2,
+    title: "Ejercicio 10-5: Respaldo exclusivo con modo 'x'",
     description:
-      "Crea un bucle <code>while</code> que pregunte por qué le gusta programar a varias personas (hasta escribir <code>'q'</code>) y guarde cada respuesta en <code>encuesta.txt</code> usando el modo <code>'a'</code>.",
+      "Define <code>crear_respaldo_seguro(ruta, lineas)</code> que intente crear <code>ruta</code> con modo <code>'x'</code> escribiendo cada texto de <code>lineas</code> terminado en <code>\\n</code> y devuelva <code>'CREADO'</code>. Si el archivo ya existe, captura <code>FileExistsError</code> y devuelve <code>'YA_EXISTE'</code> sin sobrescribirlo.",
     filename: "ejercicio_10_5.py",
     useVfs: true,
-    starterCode: `while True:
-    razon = input("¿Por qué te gusta programar? ('q' para salir): ")
-    if razon == "q":
-        break
-    # Guarda la respuesta en encuesta.txt con modo 'a'
+    starterCode: `def crear_respaldo_seguro(ruta, lineas):
+    # Usa try / with open(ruta, "x", ...) y except FileExistsError
+    pass
 `,
-    solution: `while True:
-    razon = input("¿Por qué te gusta programar? ('q' para salir): ")
-    if razon == "q":
-        break
-    with open("encuesta.txt", "a") as f:
-        f.write(f"{razon}\\n")
-    print("Respuesta guardada.")`,
+    solution: `def crear_respaldo_seguro(ruta, lineas):
+    try:
+        with open(ruta, "x", encoding="utf-8") as f:
+            for texto in lineas:
+                f.write(f"{texto}\\n")
+    except FileExistsError:
+        return "YA_EXISTE"
+    return "CREADO"`,
+    hints: [
+      { level: 1, text: "Envuelve with open(ruta, 'x', encoding='utf-8') as f: dentro de try / except FileExistsError:." },
+      { level: 2, text: "Si el archivo ya existe, entra al except y devuelve 'YA_EXISTE'; si se crea bien, escribe cada línea con '\\n' y devuelve 'CREADO'." },
+      { level: 3, text: "Estructura:\ntry:\n    with open(ruta, 'x', encoding='utf-8') as f:\n        for texto in lineas:\n            f.write(f'{texto}\\n')\nexcept FileExistsError:\n    return 'YA_EXISTE'\nreturn 'CREADO'" }
+    ],
     tests: [
-      { label: "Registra varias respuestas hasta escribir 'q'", inputs: ["Es creativo", "Automatiza tareas", "q"], regex: "guardada" }
+      {
+        label: "Caso típico: primera vez crea y segunda vez protege",
+        inputs: [],
+        appendCode: `r1 = crear_respaldo_seguro("resp1.txt", ["uno", "dos"])\nr2 = crear_respaldo_seguro("resp1.txt", ["sobrescrito"])\nwith open("resp1.txt", encoding="utf-8") as f:\n    contenido = f.read().strip()\nprint(r1, r2, contenido.replace("\\n", "|"))`,
+        expectedOutput: "CREADO YA_EXISTE uno|dos"
+      },
+      {
+        label: "Caso borde: respaldo con lista vacía",
+        inputs: [],
+        appendCode: `print(crear_respaldo_seguro("resp_vacio.txt", []))`,
+        expectedOutput: "CREADO"
+      },
+      {
+        label: "Caso oculto: archivo preexistente del VFS (cats.txt)",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(crear_respaldo_seguro("cats.txt", ["nuevo"]))`,
+        expectedOutput: "YA_EXISTE"
+      }
     ],
     astChecks: [
-      { requireLoops: ["while"], message: "Usa un bucle `while`." },
-      { requireWith: true, message: "Usa `with open(..., 'a')`." }
+      { requireDefs: ["crear_respaldo_seguro"], message: "Define la función `crear_respaldo_seguro`." },
+      { requireDefParams: { crear_respaldo_seguro: 2 }, message: "`crear_respaldo_seguro` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `ruta` y `lineas`." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except` para proteger la creación exclusiva." },
+      { requireExceptTypes: ["FileExistsError"], message: "Captura específicamente `FileExistsError`." }
     ]
   },
 
   "ej-10-6": {
     id: "ej-10-6",
-    title: "Ejercicio 10-6: Suma segura",
+    level: 1,
+    title: "Ejercicio 10-6: Suma segura con try / except / else",
     description:
-      "Pide dos números con <code>input()</code> y muestra su suma. Usa <code>try-except ValueError</code> para mostrar un mensaje amigable si el usuario escribe texto en lugar de un número.",
+      "Define <code>sumar_seguro(a, b)</code> que convierta ambos argumentos a <code>int</code> dentro de <code>try</code>. Si ocurre <code>ValueError</code> devuelve <code>'ERROR_VALOR'</code>; en la cláusula <code>else:</code> devuelve la suma entera.",
     filename: "ejercicio_10_6.py",
-    starterCode: `try:
-    a = int(input("Primer número: "))
-    b = int(input("Segundo número: "))
-except ValueError:
-    print("Por favor escribe solo números.")
-else:
-    print(a + b)
+    starterCode: `def sumar_seguro(a, b):
+    # Usa try / except ValueError / else
+    pass
 `,
-    solution: `try:
-    a = int(input("Primer número: "))
-    b = int(input("Segundo número: "))
-except ValueError:
-    print("Por favor escribe solo números.")
-else:
-    print(f"La suma es: {a + b}")`,
+    solution: `def sumar_seguro(a, b):
+    try:
+        x = int(a)
+        y = int(b)
+    except ValueError:
+        return "ERROR_VALOR"
+    else:
+        return x + y`,
+    hints: [
+      { level: 1, text: "Convierte a y b con int(a) e int(b) dentro del bloque try." },
+      { level: 2, text: "En except ValueError: devuelve 'ERROR_VALOR', y en else: devuelve la suma x + y." },
+      { level: 3, text: "Solución:\ndef sumar_seguro(a, b):\n    try:\n        x = int(a)\n        y = int(b)\n    except ValueError:\n        return 'ERROR_VALOR'\n    else:\n        return x + y" }
+    ],
     tests: [
-      { label: "Suma dos números válidos", inputs: ["7", "5"], regex: "12" },
-      { label: "Maneja ValueError si se ingresa texto", inputs: ["hola", "5"], regex: "(?i)número|error|válido" }
+      {
+        label: "Caso típico: suma dos cadenas numéricas",
+        inputs: [],
+        appendCode: `print(sumar_seguro("15", "27"))`,
+        expectedOutput: "42"
+      },
+      {
+        label: "Caso borde: texto no numérico devuelve ERROR_VALOR",
+        inputs: [],
+        appendCode: `print(sumar_seguro("doce", "5"))\nprint(sumar_seguro("8", "x"))`,
+        expectedOutput: "ERROR_VALOR\nERROR_VALOR"
+      },
+      {
+        label: "Caso oculto: números negativos",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(sumar_seguro("-10", "4"))`,
+        expectedOutput: "-6"
+      }
     ],
     astChecks: [
-      { requireTryExcept: true, message: "Usa un bloque `try-except`." },
+      { requireDefs: ["sumar_seguro"], message: "Define la función `sumar_seguro`." },
+      { requireDefParams: { sumar_seguro: 2 }, message: "`sumar_seguro` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `a` y `b`." },
+      { forbidConstReturn: true, message: "Devuelve el resultado dinámico, no una constante." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireTryElse: true, message: "Incluye la cláusula `else:` para devolver la suma." },
       { requireExceptTypes: ["ValueError"], message: "Captura específicamente `ValueError`." }
     ]
   },
 
   "ej-10-7": {
     id: "ej-10-7",
-    title: "Ejercicio 10-7: Calculadora de suma",
+    level: 2,
+    title: "Ejercicio 10-7: Dividir cuenta de café en Montevideo",
     description:
-      "Envuelve el ejercicio anterior en un bucle <code>while</code> para que siga pidiendo números hasta que el usuario escriba <code>'q'</code>, sin romperse ante <code>ValueError</code>.",
+      "Define <code>dividir_cuenta(total, personas)</code> que convierta <code>total</code> a <code>float</code> y <code>personas</code> a <code>int</code> y calcule <code>total / personas</code>. Captura <code>ValueError</code> devolviendo <code>'DATO_INVALIDO'</code>, <code>ZeroDivisionError</code> devolviendo <code>'SIN_PERSONAS'</code> y en <code>else:</code> devuelve <code>round(cuota, 2)</code>.",
     filename: "ejercicio_10_7.py",
-    starterCode: `while True:
-    a_txt = input("Primer número ('q' para salir): ")
-    if a_txt == "q":
-        break
-    b_txt = input("Segundo número ('q' para salir): ")
-    if b_txt == "q":
-        break
-    # Convierte a int dentro de try-except ValueError
+    starterCode: `def dividir_cuenta(total, personas):
+    # Captura ValueError y ZeroDivisionError, y usa else para redondear a 2 decimales
+    pass
 `,
-    solution: `while True:
-    a_txt = input("Primer número ('q' para salir): ")
-    if a_txt == "q":
-        break
-    b_txt = input("Segundo número ('q' para salir): ")
-    if b_txt == "q":
-        break
+    solution: `def dividir_cuenta(total, personas):
     try:
-        resultado = int(a_txt) + int(b_txt)
+        cuota = float(total) / int(personas)
     except ValueError:
-        print("Entrada inválida: escribe números.")
+        return "DATO_INVALIDO"
+    except ZeroDivisionError:
+        return "SIN_PERSONAS"
     else:
-        print(f"Suma: {resultado}")`,
+        return round(cuota, 2)`,
+    hints: [
+      { level: 1, text: "Calcula float(total) / int(personas) dentro de un bloque try." },
+      { level: 2, text: "Añade dos cláusulas except: una para ValueError y otra para ZeroDivisionError." },
+      { level: 3, text: "En else: devuelve round(cuota, 2)." }
+    ],
     tests: [
-      { label: "Se recupera de ValueError y luego suma correctamente", inputs: ["abc", "2", "4", "6", "q"], regex: "(?=[\\s\\S]*inválida|número)(?=[\\s\\S]*10)[\\s\\S]+" }
+      {
+        label: "Caso típico: divide cuenta entre 3 personas",
+        inputs: [],
+        appendCode: `print(dividir_cuenta("1000", "3"))`,
+        expectedOutput: "333.33"
+      },
+      {
+        label: "Caso borde: cero personas y texto inválido",
+        inputs: [],
+        appendCode: `print(dividir_cuenta("500", "0"))\nprint(dividir_cuenta("mil", "2"))`,
+        expectedOutput: "SIN_PERSONAS\nDATO_INVALIDO"
+      },
+      {
+        label: "Caso oculto: decimales en total",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(dividir_cuenta("125.50", "2"))`,
+        expectedOutput: "62.75"
+      }
     ],
     astChecks: [
-      { requireLoops: ["while"], message: "Usa un bucle `while`." },
-      { requireTryExcept: true, message: "Usa `try-except`." },
-      { requireExceptTypes: ["ValueError"], message: "Captura `ValueError`." }
+      { requireDefs: ["dividir_cuenta"], message: "Define la función `dividir_cuenta`." },
+      { requireDefParams: { dividir_cuenta: 2 }, message: "`dividir_cuenta` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `total` y `personas`." },
+      { forbidConstReturn: true, message: "Devuelve la cuota calculada, no una constante." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireTryElse: true, message: "Usa la cláusula `else:`." },
+      { requireExceptTypes: ["ValueError", "ZeroDivisionError"], message: "Captura `ValueError` y `ZeroDivisionError`." }
     ]
   },
 
   "ej-10-8": {
     id: "ej-10-8",
-    title: "Ejercicio 10-8: Gatos y perros",
+    level: 2,
+    title: "Ejercicio 10-8: Leer lote de archivos reportando faltantes",
     description:
-      "Lee los archivos precargados <code>cats.txt</code>, <code>dogs.txt</code> y un tercero inexistente <code>peces.txt</code>. Imprime el contenido de los que existan y muestra un mensaje amigable cuando ocurra <code>FileNotFoundError</code>.",
+      "Define <code>leer_inventario(rutas)</code> que recorra la lista <code>rutas</code> con un <code>for</code>, abra cada archivo con <code>with open</code> dentro de <code>try</code> y añada a una lista resultado las líneas limpias unidas por <code>','</code>. Si un archivo no existe, captura <code>FileNotFoundError</code> y añade <code>f'FALTA:{ruta}'</code> sin detener el bucle.",
     filename: "ejercicio_10_8.py",
     useVfs: true,
-    starterCode: `archivos = ["cats.txt", "dogs.txt", "peces.txt"]
-
-for nombre in archivos:
-    # Abre con try-except FileNotFoundError
+    starterCode: `def leer_inventario(rutas):
+    # Coloca try / except FileNotFoundError DENTRO del bucle for
     pass
 `,
-    solution: `archivos = ["cats.txt", "dogs.txt", "peces.txt"]
-
-for nombre in archivos:
-    try:
-        with open(nombre) as f:
-            print(f.read().rstrip())
-    except FileNotFoundError:
-        print(f"No se encontró el archivo {nombre}.")`,
+    solution: `def leer_inventario(rutas):
+    salida = []
+    for ruta in rutas:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                lineas = [l.strip() for l in f if l.strip()]
+        except FileNotFoundError:
+            salida.append(f"FALTA:{ruta}")
+        else:
+            salida.append(",".join(lineas))
+    return salida`,
+    hints: [
+      { level: 1, text: "Coloca el bloque try / except FileNotFoundError dentro del for para no abortar al primer faltante." },
+      { level: 2, text: "En except agrega f'FALTA:{ruta}'; si el archivo existe une sus líneas limpias con ','.join(...)." },
+      { level: 3, text: "Devuelve la lista salida al terminar de recorrer todas las rutas." }
+    ],
     tests: [
-      { label: "Muestra gatos, perros y avisa por peces.txt", inputs: [], regex: "(?=[\\s\\S]*Michi)(?=[\\s\\S]*Willie)(?=[\\s\\S]*peces\\.txt)[\\s\\S]+" }
+      {
+        label: "Caso típico: mezcla archivos existentes y uno faltante",
+        inputs: [],
+        appendCode: `print(leer_inventario(["cats.txt", "peces.txt", "dogs.txt"]))`,
+        expectedOutput: "['Michi,Pelusa,Bigotes', 'FALTA:peces.txt', 'Willie,Lucy,Rex']"
+      },
+      {
+        label: "Caso borde: lista vacía de rutas",
+        inputs: [],
+        appendCode: `print(leer_inventario([]))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: todos los archivos faltan",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(leer_inventario(["x.txt", "y.txt"]))`,
+        expectedOutput: "['FALTA:x.txt', 'FALTA:y.txt']"
+      }
     ],
     astChecks: [
-      { requireTryExcept: true, message: "Usa `try-except`." },
-      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+      { requireDefs: ["leer_inventario"], message: "Define la función `leer_inventario`." },
+      { requireDefParams: { leer_inventario: 1 }, message: "`leer_inventario` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `rutas`." },
+      { forbidConstReturn: true, message: "Devuelve el resultado dinámico, no una constante." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except` dentro del bucle." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura específicamente `FileNotFoundError`." },
+      { requireLoops: ["for"], message: "Recorre `rutas` con un bucle `for`." }
     ]
   },
 
   "ej-10-9": {
     id: "ej-10-9",
-    title: "Ejercicio 10-9: Gatos y perros silenciosos",
+    level: 2,
+    title: "Ejercicio 10-9: Lectura silenciosa con pass",
     description:
-      "Repite el ejercicio anterior sobre <code>[\"cats.txt\", \"peces.txt\", \"dogs.txt\"]</code>, pero usando <code>pass</code> dentro de <code>except FileNotFoundError</code> para fallar en silencio.",
+      "Define <code>leer_silencioso(rutas)</code> que recorra <code>rutas</code>, acumule en una sola lista todas las líneas limpias (<code>.strip()</code>) de los archivos que sí existen y use <code>pass</code> dentro de <code>except FileNotFoundError:</code> para omitir los archivos ausentes sin error.",
     filename: "ejercicio_10_9.py",
     useVfs: true,
-    starterCode: `archivos = ["cats.txt", "peces.txt", "dogs.txt"]
-
-for nombre in archivos:
-    try:
-        with open(nombre) as f:
-            print(f.read().rstrip())
-    except FileNotFoundError:
-        # Falla en silencio
-        pass
+    starterCode: `def leer_silencioso(rutas):
+    # Recorre rutas, acumula líneas limpias y usa pass ante FileNotFoundError
+    pass
 `,
-    solution: `archivos = ["cats.txt", "peces.txt", "dogs.txt"]
-
-for nombre in archivos:
-    try:
-        with open(nombre) as f:
-            print(f.read().rstrip())
-    except FileNotFoundError:
-        pass`,
+    solution: `def leer_silencioso(rutas):
+    elementos = []
+    for ruta in rutas:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                for linea in f:
+                    limpia = linea.strip()
+                    if limpia:
+                        elementos.append(limpia)
+        except FileNotFoundError:
+            pass
+    return elementos`,
+    hints: [
+      { level: 1, text: "Inicializa elementos = [] antes del bucle for ruta in rutas:." },
+      { level: 2, text: "Dentro de try abre cada archivo con with open y agrega cada línea limpia a elementos." },
+      { level: 3, text: "En except FileNotFoundError: escribe únicamente pass." }
+    ],
     tests: [
-      { label: "Imprime gatos y perros sin mencionar peces.txt", inputs: [], regex: "^(?![\\s\\S]*peces)(?=[\\s\\S]*Michi)(?=[\\s\\S]*Willie)[\\s\\S]+$" }
+      {
+        label: "Caso típico: omite peces.txt en silencio",
+        inputs: [],
+        appendCode: `print(leer_silencioso(["cats.txt", "peces.txt", "dogs.txt"]))`,
+        expectedOutput: "['Michi', 'Pelusa', 'Bigotes', 'Willie', 'Lucy', 'Rex']"
+      },
+      {
+        label: "Caso borde: ningún archivo existe",
+        inputs: [],
+        appendCode: `print(leer_silencioso(["no1.txt", "no2.txt"]))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: solo un archivo válido en subcarpeta",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(leer_silencioso(["fantasma.txt", "text_files/saludo.txt"]))`,
+        expectedOutput: "['Hola desde una subcarpeta virtual.']"
+      }
     ],
     astChecks: [
-      { requireTryExcept: true, message: "Usa `try-except`." },
+      { requireDefs: ["leer_silencioso"], message: "Define la función `leer_silencioso`." },
+      { requireDefParams: { leer_silencioso: 1 }, message: "`leer_silencioso` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `rutas`." },
+      { forbidConstReturn: true, message: "Devuelve las líneas acumuladas, no una constante." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
       { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." },
-      { requirePass: true, message: "Usa `pass` dentro del `except`." }
+      { requirePass: true, message: "Usa `pass` dentro del bloque `except` para fallar en silencio." }
     ]
   },
 
   "ej-10-10": {
     id: "ej-10-10",
-    title: "Ejercicio 10-10: Palabras comunes",
+    level: 2,
+    title: "Ejercicio 10-10: Contar apariciones de un término en un texto",
     description:
-      "Lee el archivo precargado <code>alicia.txt</code>, convierte su contenido a minúsculas con <code>lower()</code> y cuenta cuántas veces aparece la palabra <code>\"de\"</code> usando <code>count()</code>.",
+      "Define <code>contar_termino(ruta, palabra)</code> que lea <code>ruta</code> con <code>with open</code> dentro de <code>try / except FileNotFoundError</code>. Si el archivo no existe devuelve <code>-1</code>; si existe, devuelve cuántas veces aparece <code>palabra</code> sin distinguir mayúsculas ni minúsculas.",
     filename: "ejercicio_10_10.py",
     useVfs: true,
-    starterCode: `with open("alicia.txt", encoding="utf-8") as f:
-    texto = f.read()
-
-# Cuenta cuántas veces aparece "de" usando lower().count(...)
+    starterCode: `def contar_termino(ruta, palabra):
+    # Devuelve -1 si falta el archivo, o el conteo sin distinguir mayúsculas
+    pass
 `,
-    solution: `with open("alicia.txt", encoding="utf-8") as f:
-    texto = f.read()
-
-cantidad = texto.lower().count("de")
-print(f"La secuencia 'de' aparece {cantidad} veces.")`,
+    solution: `def contar_termino(ruta, palabra):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            texto = f.read().lower()
+    except FileNotFoundError:
+        return -1
+    else:
+        return texto.count(palabra.lower())`,
+    hints: [
+      { level: 1, text: "Lee el texto con f.read().lower() dentro de try y devuelve -1 en except FileNotFoundError." },
+      { level: 2, text: "Usa texto.count(palabra.lower()) para contar sin distinguir mayúsculas." },
+      { level: 3, text: "Coloca el return texto.count(palabra.lower()) en la cláusula else:." }
+    ],
     tests: [
-      { label: "Imprime la cantidad encontrada en alicia.txt", inputs: [], regex: "\\d+" }
+      {
+        label: "Caso típico: busca 'hermana' en alicia.txt",
+        inputs: [],
+        appendCode: `print(contar_termino("alicia.txt", "HERMANA"))`,
+        expectedOutput: "2"
+      },
+      {
+        label: "Caso borde: archivo inexistente devuelve -1",
+        inputs: [],
+        appendCode: `print(contar_termino("novela_perdida.txt", "python"))`,
+        expectedOutput: "-1"
+      },
+      {
+        label: "Caso oculto: busca 'python' en learning_python.txt",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(contar_termino("learning_python.txt", "Python"))`,
+        expectedOutput: "3"
+      }
     ],
     astChecks: [
+      { requireDefs: ["contar_termino"], message: "Define la función `contar_termino`." },
+      { requireDefParams: { contar_termino: 2 }, message: "`contar_termino` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `ruta` y `palabra`." },
+      { forbidConstReturn: true, message: "Devuelve el conteo calculado, no una constante." },
       { requireWith: true, message: "Usa `with open(...)`." },
-      { requireCalls: ["lower", "count"], message: "Usa `.lower()` y `.count()`." }
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
     ]
   },
 
   "ej-10-11": {
     id: "ej-10-11",
-    title: "Ejercicio 10-11: Número favorito (JSON)",
+    level: 1,
+    title: "Ejercicio 10-11: Guardar y leer un número favorito en JSON",
     description:
-      "En <code>guardar_num.py</code>, define una función que guarde un número en <code>numero_favorito.json</code> usando <code>json.dump()</code>. En <code>main.py</code>, pide el número con <code>input()</code>, guárdalo llamando a tu función, y luego léelo con <code>json.load()</code> para imprimir <code>\"¡Sé cuál es tu número favorito! Es ...\"</code>.",
-    mainFile: "main.py",
+      "Importa <code>json</code> y define dos funciones: <code>guardar_numero(numero, ruta)</code> que guarde <code>numero</code> en <code>ruta</code> con <code>json.dump()</code>, y <code>leer_numero(ruta)</code> que lo recupere con <code>json.load()</code> y lo devuelva.",
+    filename: "ejercicio_10_11.py",
     useVfs: true,
-    starterFiles: {
-      "guardar_num.py": `import json
+    starterCode: `import json
 
-def guardar_numero(numero, archivo="numero_favorito.json"):
-    # Guarda numero con json.dump()
+def guardar_numero(numero, ruta):
+    # Guarda numero en ruta con with open(..., "w") y json.dump()
+    pass
+
+def leer_numero(ruta):
+    # Lee y devuelve el dato guardado en ruta con json.load()
     pass
 `,
-      "main.py": `import json
-from guardar_num import guardar_numero
+    solution: `import json
 
-num = input("¿Cuál es tu número favorito? ")
-guardar_numero(num)
-
-# Ahora lee numero_favorito.json con json.load() e imprímelo
-`
-    },
-    solutionFiles: {
-      "guardar_num.py": `import json
-
-def guardar_numero(numero, archivo="numero_favorito.json"):
-    with open(archivo, "w") as f:
+def guardar_numero(numero, ruta):
+    with open(ruta, "w", encoding="utf-8") as f:
         json.dump(numero, f)
-`,
-      "main.py": `import json
-from guardar_num import guardar_numero
 
-num = input("¿Cuál es tu número favorito? ")
-guardar_numero(num)
-
-with open("numero_favorito.json") as f:
-    cargado = json.load(f)
-print(f"¡Sé cuál es tu número favorito! Es {cargado}.")`
-    },
+def leer_numero(ruta):
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)`,
+    hints: [
+      { level: 1, text: "En guardar_numero usa with open(ruta, 'w', encoding='utf-8') as f: json.dump(numero, f)." },
+      { level: 2, text: "En leer_numero usa with open(ruta, encoding='utf-8') as f: return json.load(f)." },
+      { level: 3, text: "Recuerda usar dump y load (sin 's') porque trabajas directamente con archivos." }
+    ],
     tests: [
-      { label: "Guarda y recupera el número favorito desde JSON", inputs: ["42"], regex: "(?=[\\s\\S]*42)[\\s\\S]+" }
+      {
+        label: "Caso típico: guarda y recupera 42",
+        inputs: [],
+        appendCode: `guardar_numero(42, "fav.json")\nval = leer_numero("fav.json")\nprint(val, type(val).__name__)`,
+        expectedOutput: "42 int"
+      },
+      {
+        label: "Caso borde: guarda y recupera 0",
+        inputs: [],
+        appendCode: `guardar_numero(0, "cero.json")\nprint(leer_numero("cero.json"))`,
+        expectedOutput: "0"
+      },
+      {
+        label: "Caso oculto: lee numeros.json preexistente del VFS",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(leer_numero("numeros.json"))`,
+        expectedOutput: "[2, 3, 5, 7, 11, 13]"
+      }
     ],
     astChecks: [
-      { requireImports: ["json", "guardar_num"], message: "Importa `json` y `guardar_num` en `main.py`." },
-      { requireCalls: ["load"], message: "Usa `json.load()` para recuperar el número." }
+      { requireImports: ["json"], message: "Importa el módulo `json`." },
+      { requireDefs: ["guardar_numero", "leer_numero"], message: "Define `guardar_numero` y `leer_numero`." },
+      { requireDefParams: { guardar_numero: 2, leer_numero: 1 }, message: "Respeta la cantidad de parámetros de cada función." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros definidos." },
+      { forbidConstReturn: true, message: "Devuelve el valor cargado desde el archivo." },
+      { requireWith: true, message: "Usa `with open(...)`." }
     ]
   },
 
   "ej-10-12": {
     id: "ej-10-12",
-    title: "Ejercicio 10-12: Número favorito recordado",
+    level: 2,
+    title: "Ejercicio 10-12: Cargar o inicializar configuración JSON",
     description:
-      "Escribe un programa que intente cargar el número desde <code>fav_recordado.json</code>. Si existe (<code>else</code>), muéstralo; si lanza <code>FileNotFoundError</code>, pídelo con <code>input()</code> y guárdalo con <code>json.dump()</code>.",
+      "Define <code>cargar_o_inicializar(ruta, defecto)</code> que intente leer <code>ruta</code> con <code>json.load()</code>. Si el archivo no existe o está corrupto (<code>FileNotFoundError</code> o <code>json.JSONDecodeError</code>), guarda <code>defecto</code> en <code>ruta</code> con <code>json.dump()</code> y devuelve <code>defecto</code>.",
     filename: "ejercicio_10_12.py",
     useVfs: true,
     starterCode: `import json
 
-archivo = "fav_recordado.json"
-# Usa try / except FileNotFoundError / else
+def cargar_o_inicializar(ruta, defecto):
+    # Intenta cargar con json.load(); si falla, guarda defecto y devuélvelo
+    pass
 `,
     solution: `import json
 
-archivo = "fav_recordado.json"
-try:
-    with open(archivo) as f:
-        numero = json.load(f)
-except FileNotFoundError:
-    numero = input("¿Cuál es tu número favorito? ")
-    with open(archivo, "w") as f:
-        json.dump(numero, f)
-    print(f"Guardado: {numero}")
-else:
-    print(f"¡Sé cuál es tu número favorito! Es {numero}.")`,
+def cargar_o_inicializar(ruta, defecto):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(defecto, f, ensure_ascii=False)
+        return defecto`,
+    hints: [
+      { level: 1, text: "Intenta abrir y devolver json.load(f) dentro de try." },
+      { level: 2, text: "Captura (FileNotFoundError, json.JSONDecodeError) en una tupla." },
+      { level: 3, text: "Dentro del except escribe defecto en ruta con json.dump(defecto, f, ensure_ascii=False) y devuelve defecto." }
+    ],
     tests: [
-      { label: "Pide y guarda si no existe el archivo JSON", inputs: ["7"], regex: "7" }
+      {
+        label: "Caso típico: crea archivo nuevo y luego lo recupera",
+        inputs: [],
+        appendCode: `v1 = cargar_o_inicializar("cfg.json", {"ciudad": "Bogotá"})\nv2 = cargar_o_inicializar("cfg.json", {"ciudad": "Otra"})\nprint(v1, v2)`,
+        expectedOutput: "{'ciudad': 'Bogotá'} {'ciudad': 'Bogotá'}"
+      },
+      {
+        label: "Caso borde: recupera archivo JSON corrupto",
+        inputs: [],
+        appendCode: `with open("roto.json", "w", encoding="utf-8") as f:\n    f.write("{mal")\nprint(cargar_o_inicializar("roto.json", [1, 2]))`,
+        expectedOutput: "[1, 2]"
+      },
+      {
+        label: "Caso oculto: lee archivo JSON válido existente (numeros.json)",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(cargar_o_inicializar("numeros.json", []))`,
+        expectedOutput: "[2, 3, 5, 7, 11, 13]"
+      }
     ],
     astChecks: [
-      { requireImports: ["json"], message: "Importa `json`." },
-      { requireTryExcept: true, message: "Usa `try-except`." },
-      { requireTryElse: true, message: "Incluye el bloque `else`." },
-      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError`." }
+      { requireImports: ["json"], message: "Importa el módulo `json`." },
+      { requireDefs: ["cargar_o_inicializar"], message: "Define `cargar_o_inicializar`." },
+      { requireDefParams: { cargar_o_inicializar: 2 }, message: "`cargar_o_inicializar` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `ruta` y `defecto`." },
+      { forbidConstReturn: true, message: "Devuelve el dato cargado o inicializado." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError` (y `json.JSONDecodeError`)." }
     ]
   },
 
   "ej-10-13": {
     id: "ej-10-13",
-    title: "Ejercicio 10-13: Verificar usuario (refactorizado)",
+    level: 3,
+    title: "Ejercicio 10-13: Verificar lector refactorizado en funciones",
     description:
-      "Refactoriza el programa de recordar usuario en las funciones <code>obtener_nombre_guardado()</code>, <code>obtener_nombre_nuevo()</code> y <code>saludar_usuario()</code>. Si hay un usuario guardado, pregunta si es esa persona (<code>s/n</code>); si responde <code>'n'</code>, pide un nombre nuevo y guárdalo.",
+      "Refactoriza el patrón de usuario JSON en tres funciones colaboradoras: <code>obtener_perfil(ruta)</code> (devuelve el diccionario guardado o <code>None</code> si falta/está corrupto), <code>guardar_perfil(ruta, perfil)</code> y <code>verificar_lector(ruta, nombre_actual)</code>. Si el perfil guardado tiene <code>'nombre' == nombre_actual</code> devuelve <code>f'BIENVENIDO:{nombre_actual}'</code>; en caso contrario guarda <code>{'nombre': nombre_actual}</code> y devuelve <code>f'REGISTRADO:{nombre_actual}'</code>.",
     filename: "ejercicio_10_13.py",
     useVfs: true,
     starterCode: `import json
 
-def obtener_nombre_guardado():
-    try:
-        with open("usuario_verif.json") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return None
-
-def obtener_nombre_nuevo():
-    nombre = input("¿Cómo te llamas? ")
-    with open("usuario_verif.json", "w") as f:
-        json.dump(nombre, f)
-    return nombre
-
-def saludar_usuario():
-    # Verifica si el nombre guardado corresponde al usuario actual
+def obtener_perfil(ruta):
     pass
 
-saludar_usuario()
+def guardar_perfil(ruta, perfil):
+    pass
+
+def verificar_lector(ruta, nombre_actual):
+    pass
 `,
     solution: `import json
 
-def obtener_nombre_guardado():
+def obtener_perfil(ruta):
     try:
-        with open("usuario_verif.json") as f:
+        with open(ruta, encoding="utf-8") as f:
             return json.load(f)
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return None
 
+def guardar_perfil(ruta, perfil):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(perfil, f, ensure_ascii=False)
 
-def obtener_nombre_nuevo():
-    nombre = input("¿Cómo te llamas? ")
-    with open("usuario_verif.json", "w") as f:
-        json.dump(nombre, f)
-    return nombre
-
-
-def saludar_usuario():
-    usuario = obtener_nombre_guardado()
-    if usuario:
-        resp = input(f"¿Eres {usuario}? (s/n): ")
-        if resp.lower() == "s":
-            print(f"¡Bienvenido de nuevo, {usuario}!")
-            return
-    usuario = obtener_nombre_nuevo()
-    print(f"¡Te recordaré cuando vuelvas, {usuario}!")
-
-
-saludar_usuario()`,
+def verificar_lector(ruta, nombre_actual):
+    perfil = obtener_perfil(ruta)
+    if isinstance(perfil, dict) and perfil.get("nombre") == nombre_actual:
+        return f"BIENVENIDO:{nombre_actual}"
+    guardar_perfil(ruta, {"nombre": nombre_actual})
+    return f"REGISTRADO:{nombre_actual}"`,
+    hints: [
+      { level: 1, text: "obtener_perfil(ruta) lee con json.load y devuelve None si captura (FileNotFoundError, json.JSONDecodeError)." },
+      { level: 2, text: "verificar_lector llama a obtener_perfil(ruta) y compara perfil.get('nombre') == nombre_actual." },
+      { level: 3, text: "Si no coincide o es None, llama a guardar_perfil(ruta, {'nombre': nombre_actual}) y devuelve f'REGISTRADO:{nombre_actual}'." }
+    ],
     tests: [
-      { label: "Solicita y guarda el usuario nuevo", inputs: ["Elena"], regex: "Elena" }
+      {
+        label: "Caso típico: registra primera vez y da bienvenida la segunda",
+        inputs: [],
+        appendCode: `r1 = verificar_lector("lector.json", "Valeria")\nr2 = verificar_lector("lector.json", "Valeria")\nprint(r1, r2)`,
+        expectedOutput: "REGISTRADO:Valeria BIENVENIDO:Valeria"
+      },
+      {
+        label: "Caso borde: cambio de lector actualiza el archivo",
+        inputs: [],
+        appendCode: `r1 = verificar_lector("lector2.json", "Ana")\nr2 = verificar_lector("lector2.json", "Diego")\nr3 = verificar_lector("lector2.json", "Diego")\nprint(r1, r2, r3)`,
+        expectedOutput: "REGISTRADO:Ana REGISTRADO:Diego BIENVENIDO:Diego"
+      },
+      {
+        label: "Caso oculto: tolera archivo corrupto previo",
+        inputs: [],
+        hidden: true,
+        appendCode: `with open("lector_roto.json", "w", encoding="utf-8") as f:\n    f.write("<<<")\nprint(verificar_lector("lector_roto.json", "Sofía"))`,
+        expectedOutput: "REGISTRADO:Sofía"
+      }
     ],
     astChecks: [
       { requireImports: ["json"], message: "Importa `json`." },
-      { requireDefs: ["obtener_nombre_guardado", "obtener_nombre_nuevo", "saludar_usuario"], message: "Define las 3 funciones refactorizadas." }
+      { requireDefs: ["obtener_perfil", "guardar_perfil", "verificar_lector"], message: "Define las 3 funciones colaboradoras." },
+      { requireDefParams: { obtener_perfil: 1, guardar_perfil: 2, verificar_lector: 2 }, message: "Respeta los parámetros de cada función." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Devuelve resultados dinámicos." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except` en `obtener_perfil`." }
+    ]
+  },
+
+  "ej-m9-p3-1": {
+    id: "ej-m9-p3-1",
+    level: 1,
+    title: "Proyecto 3 · Etapa 1: Capa de persistencia JSON segura",
+    description:
+      "Implementa <code>guardar_gastos(ruta, gastos)</code> (con <code>json.dump(..., ensure_ascii=False, indent=2)</code>) y <code>cargar_gastos(ruta)</code>, que devuelva la lista guardada o <code>[]</code> si el archivo no existe o contiene JSON corrupto.",
+    filename: "proyecto3_etapa1.py",
+    useVfs: true,
+    starterCode: `import json
+
+def guardar_gastos(ruta, gastos):
+    # Completa: abre ruta en modo "w" con encoding="utf-8" y guarda gastos en JSON
+    pass
+
+def cargar_gastos(ruta):
+    # Completa: lee JSON con try / except (FileNotFoundError, json.JSONDecodeError) -> []
+    pass
+`,
+    solution: `import json
+
+def guardar_gastos(ruta, gastos):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(gastos, f, ensure_ascii=False, indent=2)
+
+def cargar_gastos(ruta):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            datos = json.load(f)
+            return datos if isinstance(datos, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []`,
+    hints: [
+      { level: 1, text: "Usa with open(ruta, 'w', encoding='utf-8') as f: en guardar_gastos." },
+      { level: 2, text: "En cargar_gastos captura (FileNotFoundError, json.JSONDecodeError) y devuelve []." },
+      { level: 3, text: "Comprueba además que el resultado cargado sea una lista (o devuelve [] si el archivo estaba vacío)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: guarda y recupera gastos con tildes",
+        inputs: [],
+        appendCode: `g = [{"categoria": "alimentación", "monto": 12000, "descripcion": "Almuerzo en Valdivia"}]\nguardar_gastos("p3_1.json", g)\nprint(cargar_gastos("p3_1.json"))`,
+        expectedOutput: "[{'categoria': 'alimentación', 'monto': 12000, 'descripcion': 'Almuerzo en Valdivia'}]"
+      },
+      {
+        label: "Caso borde: archivo inexistente devuelve []",
+        inputs: [],
+        appendCode: `print(cargar_gastos("no_existe_p3.json"))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: archivo JSON corrupto devuelve []",
+        inputs: [],
+        hidden: true,
+        appendCode: `with open("p3_roto.json", "w", encoding="utf-8") as f:\n    f.write("{corrupto")\nprint(cargar_gastos("p3_roto.json"))`,
+        expectedOutput: "[]"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireDefs: ["guardar_gastos", "cargar_gastos"], message: "Define `guardar_gastos` y `cargar_gastos`." },
+      { requireDefParams: { guardar_gastos: 2, cargar_gastos: 1 }, message: "Respeta los parámetros de ambas funciones." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Devuelve el resultado cargado desde disco." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except`." },
+      { requireExceptTypes: ["FileNotFoundError"], message: "Captura `FileNotFoundError` (y `json.JSONDecodeError`)." }
+    ]
+  },
+
+  "ej-m9-p3-2": {
+    id: "ej-m9-p3-2",
+    level: 2,
+    title: "Proyecto 3 · Etapa 2: Clase BitacoraViaje con persistencia",
+    description:
+      "Reutiliza <code>cargar_gastos</code> y <code>guardar_gastos</code> dentro de la clase <code>BitacoraViaje(ruta)</code>. Su método <code>registrar(categoria, monto, descripcion)</code> rechaza <code>monto &lt;= 0</code> devolviendo <code>False</code>; si es válido, agrega el diccionario a <code>self.gastos</code>, guarda en disco y devuelve <code>True</code>. El método <code>total_por_categoria()</code> devuelve un diccionario <code>{categoria: suma}</code>.",
+    filename: "proyecto3_etapa2.py",
+    useVfs: true,
+    starterCode: `import json
+
+def guardar_gastos(ruta, gastos):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(gastos, f, ensure_ascii=False, indent=2)
+
+def cargar_gastos(ruta):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            datos = json.load(f)
+            return datos if isinstance(datos, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+class BitacoraViaje:
+    def __init__(self, ruta):
+        pass
+
+    def registrar(self, categoria, monto, descripcion):
+        pass
+
+    def total_por_categoria(self):
+        pass
+`,
+    solution: `import json
+
+def guardar_gastos(ruta, gastos):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(gastos, f, ensure_ascii=False, indent=2)
+
+def cargar_gastos(ruta):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            datos = json.load(f)
+            return datos if isinstance(datos, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+class BitacoraViaje:
+    def __init__(self, ruta):
+        self.ruta = ruta
+        self.gastos = cargar_gastos(ruta)
+
+    def registrar(self, categoria, monto, descripcion):
+        if monto <= 0:
+            return False
+        self.gastos.append({
+            "categoria": categoria,
+            "monto": monto,
+            "descripcion": descripcion,
+        })
+        guardar_gastos(self.ruta, self.gastos)
+        return True
+
+    def total_por_categoria(self):
+        totales = {}
+        for g in self.gastos:
+            cat = g["categoria"]
+            totales[cat] = totales.get(cat, 0) + g["monto"]
+        return totales`,
+    hints: [
+      { level: 1, text: "En __init__ guarda self.ruta = ruta y self.gastos = cargar_gastos(ruta)." },
+      { level: 2, text: "En registrar verifica if monto <= 0: return False; si es válido agrega el dict, llama a guardar_gastos y devuelve True." },
+      { level: 3, text: "En total_por_categoria acumula con totales[cat] = totales.get(cat, 0) + g['monto']." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: registra gastos y persiste entre instancias",
+        inputs: [],
+        appendCode: `b1 = BitacoraViaje("p3_viaje.json")\nprint(b1.registrar("transporte", 15000, "Bus"), b1.registrar("comida", 8000, "Cena"))\nb2 = BitacoraViaje("p3_viaje.json")\nb2.registrar("transporte", 5000, "Ferry")\nprint(b2.total_por_categoria())`,
+        expectedOutput: "True True\n{'transporte': 20000, 'comida': 8000}"
+      },
+      {
+        label: "Caso borde: rechaza montos negativos o cero",
+        inputs: [],
+        appendCode: `b = BitacoraViaje("p3_borde.json")\nprint(b.registrar("comida", 0, "Gratis"), b.registrar("comida", -500, "Error"), b.total_por_categoria())`,
+        expectedOutput: "False False {}"
+      },
+      {
+        label: "Caso oculto: bitácora vacía sobre archivo inexistente",
+        inputs: [],
+        hidden: true,
+        appendCode: `b = BitacoraViaje("p3_inexistente.json")\nprint(len(b.gastos), b.total_por_categoria())`,
+        expectedOutput: "0 {}"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireClasses: ["BitacoraViaje"], message: "Define la clase `BitacoraViaje`." },
+      { requireDefs: ["cargar_gastos", "guardar_gastos", "registrar", "total_por_categoria"], message: "Define las funciones de persistencia y los métodos de `BitacoraViaje`." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros definidos." },
+      { forbidConstReturn: true, message: "Devuelve resultados reales, no constantes." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except` en la carga." }
+    ]
+  },
+
+  "ej-m9-p3-3": {
+    id: "ej-m9-p3-3",
+    level: 3,
+    title: "Proyecto 3 · Etapa 3: Exportador resiliente de resumen (.txt)",
+    description:
+      "Implementa <code>cargar_gastos(ruta)</code> y <code>exportar_resumen(ruta_json, ruta_txt)</code>. Esta última lee el JSON, descarta registros malformados (sin claves válidas o monto no numérico/no positivo) usando <code>try / except</code> dentro del bucle, escribe en <code>ruta_txt</code> las categorías ordenadas alfabéticamente (<code>f'{cat}: ${subtotal}\\n'</code>) seguidas de <code>f'TOTAL: ${gran_total}\\n'</code>, y devuelve la cantidad de registros válidos procesados.",
+    filename: "proyecto3_etapa3.py",
+    useVfs: true,
+    starterCode: `import json
+
+def cargar_gastos(ruta):
+    # Carga segura devolviendo [] ante FileNotFoundError o JSONDecodeError
+    pass
+
+def exportar_resumen(ruta_json, ruta_txt):
+    # Procesa gastos válidos, escribe el resumen ordenado en ruta_txt y devuelve el conteo válido
+    pass
+`,
+    solution: `import json
+
+def cargar_gastos(ruta):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            datos = json.load(f)
+            return datos if isinstance(datos, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def exportar_resumen(ruta_json, ruta_txt):
+    gastos = cargar_gastos(ruta_json)
+    totales = {}
+    validos = 0
+    for item in gastos:
+        try:
+            cat = str(item["categoria"]).strip()
+            monto = int(item["monto"])
+            if not cat or monto <= 0:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        totales[cat] = totales.get(cat, 0) + monto
+        validos += 1
+
+    with open(ruta_txt, "w", encoding="utf-8") as f:
+        for cat in sorted(totales):
+            f.write(f"{cat}: \${totales[cat]}\\n")
+        f.write(f"TOTAL: \${sum(totales.values())}\\n")
+    return validos`,
+    hints: [
+      { level: 1, text: "Itera sobre cargar_gastos(ruta_json) colocando try / except (KeyError, TypeError, ValueError): continue dentro del bucle." },
+      { level: 2, text: "Verifica que la categoría no esté vacía y que monto > 0; acumula en totales e incrementa validos." },
+      { level: 3, text: "Escribe cada categoría en orden sorted(totales) con f'{cat}: ${totales[cat]}\\n', añade 'TOTAL: $...' al final y devuelve validos." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: ignora registro corrupto y ordena categorías",
+        inputs: [],
+        appendCode: `import json\ndatos = [{"categoria": "transporte", "monto": 15000}, {"categoria": "comida", "monto": "mil"}, {"categoria": "comida", "monto": 8500}, {"sin_clave": 1}]\nwith open("p3_e3.json", "w", encoding="utf-8") as f:\n    json.dump(datos, f)\ncant = exportar_resumen("p3_e3.json", "p3_e3.txt")\nwith open("p3_e3.txt", encoding="utf-8") as f:\n    print(cant)\n    print(f.read().strip())`,
+        expectedOutput: "2\ncomida: $8500\ntransporte: $15000\nTOTAL: $23500"
+      },
+      {
+        label: "Caso borde: archivo JSON inexistente genera TOTAL: $0",
+        inputs: [],
+        appendCode: `cant = exportar_resumen("no_hay.json", "p3_vacio.txt")\nwith open("p3_vacio.txt", encoding="utf-8") as f:\n    print(cant, f.read().strip())`,
+        expectedOutput: "0 TOTAL: $0"
+      },
+      {
+        label: "Caso oculto: ignora montos negativos y suma múltiples registros de la misma categoría",
+        inputs: [],
+        hidden: true,
+        appendCode: `import json\ndatos = [{"categoria": "alojamiento", "monto": 30000}, {"categoria": "alojamiento", "monto": 25000}, {"categoria": "comida", "monto": -1000}]\nwith open("p3_occ.json", "w", encoding="utf-8") as f:\n    json.dump(datos, f)\ncant = exportar_resumen("p3_occ.json", "p3_occ.txt")\nwith open("p3_occ.txt", encoding="utf-8") as f:\n    print(cant)\n    print(f.read().strip())`,
+        expectedOutput: "2\nalojamiento: $55000\nTOTAL: $55000"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["json"], message: "Importa `json`." },
+      { requireDefs: ["cargar_gastos", "exportar_resumen"], message: "Define `cargar_gastos` y `exportar_resumen`." },
+      { requireDefParams: { cargar_gastos: 1, exportar_resumen: 2 }, message: "Respeta los parámetros de ambas funciones." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Devuelve el conteo real de registros válidos." },
+      { requireWith: true, message: "Usa `with open(...)`." },
+      { requireTryExcept: true, message: "Usa `try / except` para tolerar archivos faltantes y registros dañados." }
     ]
   },
 
