@@ -3,55 +3,53 @@ window.MOD3_PART1 = [
     id: "m3-leccion-1",
     title: "Lección 1. Recorrer una lista con un bucle for",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 1 — Recorrer una lista con un bucle for</h1>
-      <p>
-        Imagina que administras la cartelera de un festival de magia y tienes una lista llamada <code>magos</code> con
-        doscientos artistas confirmados. Si quisieras saludar a cada uno usando índices manuales como
-        <code>print(magos[0])</code>, <code>print(magos[1])</code> y así sucesivamente, escribirías doscientas líneas
-        casi idénticas. Peor aún: en cuanto alguien cancelara su presentación o se sumara un nuevo artista, tendrías
-        que reescribir tu código a mano para no quedarte corto ni provocar un <code>IndexError</code>.
-      </p>
-      <p>
-        En programación profesional nunca duplicamos instrucciones para procesar colecciones. Python resuelve este problema
-        con el bucle <code>for</code>, una estructura que recorre cualquier secuencia elemento por elemento sin importar si
-        contiene tres nombres o tres millones.
+      <h1>Módulo 3 · Lección 1: Recorrer una lista con un bucle <code>for</code></h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-1">M2-L1 (Listas)</a> y <a href="#m2-leccion-2">M2-L2 (Modificar listas)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Recorrer cualquier lista elemento por elemento usando <code>for elemento in coleccion:</code>.</li>
+            <li>Aplicar la convención singular/plural y ejecutar varias instrucciones indentadas dentro del mismo bucle.</li>
+            <li>Distinguir qué instrucciones se repiten en cada vuelta y cuáles corren una sola vez al terminar el bucle.</li>
+            <li>Reconocer el error <code>TypeError: 'int' object is not iterable</code> al intentar recorrer un dato que no es colección.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que administras el tablero de salidas de un terminal de buses en Valparaíso con ochenta recorridos diarios. Si imprimieras cada línea con índices manuales (<code>buses[0]</code>, <code>buses[1]</code>, ..., <code>buses[79]</code>), bastaría con que se agregara o suspendiera un bus para romper todo el programa. Con un bucle <code>for</code> escribes la lógica una sola vez y Python la repite por cada elemento.
       </p>
 
-      <h2>1.1 El protocolo iterador y la convención singular/plural</h2>
+      <h2>1. El bucle <code>for</code> y la convención singular/plural</h2>
       <p>
-        A diferencia de lenguajes como C o JavaScript clásico, donde sueles manejar un contador numérico manual
-        (<code>i = 0; i &lt; n; i++</code>), el bucle <code>for</code> de Python trabaja directamente sobre los elementos.
-        La sintaxis base es <code>for elemento in coleccion:</code>. Por claridad editorial, la comunidad adopta la
-        convención de nombrar la lista en plural y la variable de iteración en singular: <code>for mago in magos:</code>,
-        <code>for producto in productos:</code> o <code>for fila in filas:</code>.
+        El bucle <code>for</code> de Python recorre directamente los elementos de una lista sin obligarte a llevar un contador manual de posiciones. Su estructura básica es <code>for elemento in coleccion:</code>. Como buena práctica, nombramos la lista en plural y la variable temporal en singular: <code>for bus in buses:</code>, <code>for fruta in frutas:</code> o <code>for nota in notas:</code>.
+      </p>
+      <p>
+        Por dentro, Python usa el <strong>protocolo iterador</strong>: pide los elementos uno a uno en orden, los asigna a la variable temporal y se detiene automáticamente al llegar al final de la lista. Un detalle importante es que la variable de iteración no desaparece al cerrar el bucle: conserva el último valor procesado.
       </p>
 
-      <div class="code-playground" data-filename="magicians.py">
-        <textarea class="code-editor" spellcheck="false">magos = ["alice", "david", "carolina"]
-for mago in magos:
-    print(mago)
+      <div class="code-playground" data-filename="recorrer_buses.py">
+        <textarea class="code-editor" spellcheck="false">recorridos = ["Valparaíso - Viña", "Quilpué - Limache", "Concón - Reñaca"]
+for recorrido in recorridos:
+    print("Servicio activo:", recorrido)
 
-print("Último valor retenido en mago:", mago)</textarea>
+print("Último valor en recorrido:", recorrido)</textarea>
       </div>
 
       <p>
-        En la línea 1 creamos una lista de tres cadenas en memoria y la enlazamos al nombre <code>magos</code>. Al llegar
-        a <code>for mago in magos:</code>, Python no copia la lista ni crea índices numéricos visibles; en su lugar ejecuta
-        internamente el <strong>protocolo iterador</strong>. Primero llama de forma invisible a <code>iter(magos)</code> para
-        obtener un objeto iterador con un puntero interno posicionado antes del índice <code>0</code>.
+        En la línea 1 creamos una lista de tres cadenas en memoria. Al llegar al encabezado <code>for recorrido in recorridos:</code> de la línea 2, Python llama internamente a <code>iter(recorridos)</code> para construir un iterador con un puntero interno colocado justo antes de la primera casilla. En cada vuelta solicita el siguiente elemento mediante <code>next()</code>, enlaza la variable <code>recorrido</code> a ese objeto y ejecuta todo el bloque indentado de arriba hacia abajo.</p>
+      <p>
+        Cuando se agotan los elementos, el iterador emite internamente la señal <code>StopIteration</code>, que el bucle captura en silencio para salir con limpieza. Fíjate en la línea 5, ya fuera del bucle: <code>recorrido</code> no se destruye y todavía guarda <code>"Concón - Reñaca"</code>. Si la lista estuviera vacía (<code>[]</code>), el cuerpo del bucle no se ejecutaría ni una sola vez y Python saltaría directo a las líneas siguientes. Esta mecánica funciona igual sobre una lista de tres recorridos que sobre diez mil, sin que debas ajustar índices a mano ni arriesgarte a un desfase por uno.
       </p>
       <p>
-        En cada vuelta del bucle, Python invoca <code>next()</code> sobre ese iterador. En la primera vuelta, <code>next()</code>
-        devuelve la referencia a <code>"alice"</code> y la asigna a la variable <code>mago</code>, ejecutando el bloque
-        indentado. En la segunda vuelta, <code>mago</code> pasa a apuntar a <code>"david"</code>; en la tercera, a
-        <code>"carolina"</code>. Cuando vuelve a pedir el siguiente elemento y ya no quedan más, el iterador lanza
-        internamente la señal <code>StopIteration</code>, que el bucle captura en silencio para terminar con limpieza.
-      </p>
-      <p>
-        Fíjate en la última línea fuera del bucle: <code>mago</code> sigue existiendo y conserva el valor
-        <code>"carolina"</code>. En Python, un bucle <code>for</code> no crea un ámbito aislado propio; la variable de
-        iteración permanece viva en el ámbito actual con la referencia del último elemento procesado.
+        Además, elegir nombres legibles en singular y plural vuelve el bucle casi una frase en español: leer <code>for recorrido in recorridos:</code> o <code>for producto in productos:</code> te indica de inmediato qué representa cada elemento sin necesidad de comentarios extra.
       </p>
 
       <div class="interactive-widget" id="m3-for-stepper">
@@ -65,57 +63,37 @@ print("Último valor retenido en mago:", mago)</textarea>
         <div class="demo-code-line" id="m3-for-status">Pulsa "▶ Animar bucle" o "⏭ Siguiente vuelta" para ver cada iteración.</div>
       </div>
 
-      <h2>1.2 Ejecutar múltiples instrucciones dentro del bucle</h2>
+      <h2>2. Múltiples instrucciones dentro y fuera del bucle</h2>
       <p>
-        Un bucle rara vez contiene una sola línea. Todas las sentencias consecutivas que compartan el mismo nivel de
-        indentación (por estándar, 4 espacios) forman el cuerpo del bucle y se ejecutan en bloque para cada elemento antes
-        de avanzar al siguiente.
+        Todas las líneas consecutivas que compartan la misma sangría de 4 espacios forman el cuerpo del bucle y se ejecutan completas para un elemento antes de pasar al siguiente. En cuanto una línea vuelve al margen izquierdo, el bucle se cierra y esa instrucción corre una sola vez al final.
       </p>
 
-      <div class="code-playground" data-filename="magicians_msg.py">
-        <textarea class="code-editor" spellcheck="false">magos = ["alice", "david", "carolina"]
-for mago in magos:
-    nombre_limpio = mago.title()
-    print(f"{nombre_limpio}, ¡ese fue un gran truco!")
-    print(f"No puedo esperar para ver tu próximo truco, {nombre_limpio}.\\n")</textarea>
-      </div>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-1-a">En <code>boleta_feria.py</code> hay tres productos y un acumulador <code>total = 0</code>. ¿Cuántas veces se imprimirá la línea final <code>Total de productos:</code>?</label>
+          <textarea id="pred-m3-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de pulsar Ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> se imprime una sola vez al terminar el bucle porque ese <code>print()</code> está al margen izquierdo, fuera del bloque indentado.</p>
+        </div>
+      </details>
 
-      <p>
-        En cada iteración, Python entra al bloque indentado desde arriba hacia abajo. Primero crea la variable temporal
-        <code>nombre_limpio</code> llamando a <code>.title()</code> sobre la cadena actual (sin modificar la lista
-        <code>magos</code> original, porque los strings son inmutables). Luego imprime dos mensajes personalizados usando
-        esa variable recién calculada.
-      </p>
-      <p>
-        Solo cuando termina la última instrucción indentada del cuerpo, Python regresa al encabezado <code>for</code> y
-        solicita el siguiente artista al iterador. Por eso ves primero los dos mensajes completos de Alice, después los
-        dos de David y finalmente los dos de Carolina, en lugar de ver todos los primeros saludos juntos.
-      </p>
-
-      <h2>1.3 Qué ocurre dentro frente a fuera del bloque indentado</h2>
-      <p>
-        En cuanto escribes una línea al mismo nivel de margen izquierdo que la palabra <code>for</code>, le indicas al
-        intérprete que el cuerpo del bucle ha terminado. Esa instrucción se ejecutará exactamente una vez al finalizar
-        todas las iteraciones.
-      </p>
-
-      <div class="code-playground" data-filename="after_loop.py">
-        <textarea class="code-editor" spellcheck="false">magos = ["alice", "david", "carolina"]
+      <div class="code-playground" data-filename="boleta_feria.py">
+        <textarea class="code-editor" spellcheck="false">productos = ["palta", "tomate", "cilantro"]
 total = 0
 
-for mago in magos:
+for producto in productos:
     total += 1
-    print(f"[{total}] Presentando a {mago.title()}")
+    print(f"[{total}] {producto.title()} listo para pesar")
 
-print(f"\\nGracias a los {total} artistas por el espectáculo.")</textarea>
+print(f"Total de productos: {total}")</textarea>
       </div>
 
-      <p>
-        Aquí combinamos un acumulador externo <code>total</code> inicializado en <code>0</code> antes de empezar. Dentro del
-        bucle incrementamos <code>total</code> en cada vuelta y lo mostramos junto al nombre. Cuando el iterador se agota,
-        el flujo sale del bucle y ejecuta el <code>print()</code> final sin indentación una sola vez, mostrando el conteo
-        definitivo.
-      </p>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega dos productos más a la lista <code>productos</code> en <code>boleta_feria.py</code> y vuelve a ejecutar. Comprueba que no necesitas cambiar ni una sola línea dentro del <code>for</code> para que el contador y los mensajes se actualicen solos.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m3-indent-demo">
         <div class="widget-title">Demo interactiva: mueve la última línea dentro o fuera del bucle</div>
@@ -126,215 +104,176 @@ print(f"\\nGracias a los {total} artistas por el espectáculo.")</textarea>
         <div class="demo-code-line" id="m3-indent-out" style="margin-top: 8px; white-space: pre-wrap;"></div>
       </div>
 
-      <h2>1.4 Qué pasa si intentas iterar sobre algo no iterable</h2>
+      <h2>3. Qué ocurre si intentas recorrer algo no iterable</h2>
       <p>
-        Como <code>for</code> depende del protocolo <code>iter()</code>, solo funciona sobre objetos que implementen ese
-        protocolo (listas, tuplas, strings, rangos, diccionarios). Si por error pasas un número entero o <code>None</code>,
-        Python detiene el programa de inmediato con un <code>TypeError</code>:
+        Un bucle <code>for</code> solo funciona sobre colecciones iterables (listas, tuplas, strings, rangos). Si por descuido intentas iterar sobre un número entero como <code>5</code>, Python detiene el programa con el mensaje exacto <code>TypeError: 'int' object is not iterable</code>:
       </p>
 
-      <div class="code-block"><pre><code>cantidad = 5
+      <div class="code-playground" data-filename="error_no_iterable.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">cantidad = 5
 for numero in cantidad:
-    print(numero)
-
-# Traceback (most recent call last):
-#   File "error_iter.py", line 2, in &lt;module&gt;
-#     for numero in cantidad:
-# TypeError: 'int' object is not iterable</code></pre></div>
+    print(numero)</textarea>
+      </div>
 
       <p>
-        Lee el traceback desde la última línea hacia arriba: <code>'int' object is not iterable</code> significa que
-        <code>cantidad</code> apunta a un entero único, no a una colección de elementos. Para recorrer del 0 al 4 usarías
-        <code>range(cantidad)</code>, que veremos en la Lección 3.
+        Cuando veas <code>'int' object is not iterable</code>, recuerda que un número suelto no es una lista de pasos; en la Lección 3 usarás <code>range(cantidad)</code> para recorrer secuencias numéricas. Este mismo error aparece también si intentas iterar sobre <code>None</code> —por ejemplo, cuando por descuido reasignaste una lista con <code>lista = lista.sort()</code> o <code>lista = lista.append(x)</code>— porque <code>NoneType</code> tampoco es iterable. Revisar el tipo de tu colección con <code>type()</code> suele aclarar el problema en segundos.
       </p>
 
-      <div class="callout">
-        <div class="callout-title">Trampa: la variable del bucle sobrevive al terminar</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: modificar el tamaño de la lista mientras la recorres</div>
         <p>
-          Si antes del bucle tenías una variable con el mismo nombre (por ejemplo <code>mago = "invitado"</code>), el
-          <code>for mago in magos:</code> la sobrescribirá en cada vuelta y al terminar seguirá valiendo el último elemento
-          (o quedará con su valor previo si <code>magos</code> estaba vacía, sin entrar jamás al cuerpo).
+          Llamar a <code>lista.remove(x)</code> o <code>lista.pop()</code> dentro de un <code>for x in lista:</code> corre los índices mientras el iterador avanza, provocando que Python se salte elementos en silencio. Si quieres filtrar, construye una lista nueva.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Trampa: no modifiques el tamaño de la lista mientras la recorres</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: iterar por accidente sobre un string</div>
         <p>
-          Hacer <code>magos.remove(mago)</code> o <code>magos.pop()</code> dentro de un <code>for mago in magos:</code>
-          desplaza los índices en memoria mientras el iterador sigue avanzando de uno en uno, provocando que Python se salte
-          elementos en silencio. Si necesitas filtrar, construye una lista nueva.
+          Como un string también es iterable, escribir <code>for ciudad in "Valdivia":</code> no da error: recorre letra por letra (<code>'V'</code>, <code>'a'</code>, <code>'l'</code>...). Asegúrate de encerrar el elemento en corchetes (<code>["Valdivia"]</code>) si querías una lista de un elemento.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado con iterar sobre un string por accidente</div>
-        <p>
-          Una cadena de texto también es iterable. Si escribes <code>for letra in "alice":</code> en lugar de pasar una
-          lista de nombres, Python recorrerá carácter por carácter (<code>'a'</code>, <code>'l'</code>, <code>'i'</code>...)
-          sin lanzar ningún error.
-        </p>
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l1">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. (Esta lección) ¿Qué ocurre con la variable <code>fruta</code> después de terminar <code>for fruta in ["palta", "uva"]:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: en Python el bucle for no borra su variable de iteración al terminar."><input type="radio" name="qm3l1_1" value="a" /> Se elimina de la memoria y usarla lanza <code>NameError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! La variable sigue existiendo con el último valor recorrido ('uva')."><input type="radio" name="qm3l1_1" value="b" /> Conserva el último valor recorrido (<code>"uva"</code>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: guarda un solo elemento ('uva'), no la lista completa."><input type="radio" name="qm3l1_1" value="c" /> Pasa a guardar la lista completa <code>["palta", "uva"]</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2) Si dentro de un bucle haces <code>lista.append(valor)</code> sobre otra lista nueva, ¿qué devuelve <code>append()</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! append() muta la lista en sitio y siempre devuelve None."><input type="radio" name="qm3l1_2" value="a" /> <code>None</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: append() no devuelve la lista; reasignar su retorno sobrescribiría tu variable con None."><input type="radio" name="qm3l1_2" value="b" /> La lista actualizada.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: para obtener el largo de la lista debes llamar a len(lista)."><input type="radio" name="qm3l1_2" value="c" /> El nuevo largo de la lista.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. (Aplicación) Un programa ejecuta <code>for x in 10: print(x)</code>. ¿Qué error exacto muestra Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis del for es válida, el fallo ocurre al intentar iterar un entero."><input type="radio" name="qm3l1_3" value="a" /> <code>SyntaxError</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: IndexError solo ocurre al indexar fuera de rango con corchetes."><input type="radio" name="qm3l1_3" value="b" /> <code>IndexError: list index out of range</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Un entero no implementa el protocolo iterador, así que Python lanza TypeError: 'int' object is not iterable."><input type="radio" name="qm3l1_3" value="c" /> <code>TypeError: 'int' object is not iterable</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
       </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>for elemento in lista:</code> recorre toda la colección en orden sin escribir índices a mano.</li>
+        <li>Usa nombres en plural para la lista y en singular para la variable de iteración.</li>
+        <li>Todas las líneas indentadas con 4 espacios se repiten por cada elemento; la primera línea sin sangría cierra el bucle.</li>
+        <li>La variable del bucle sobrevive al finalizar con el último elemento visitado.</li>
+        <li>Intentar iterar sobre un entero produce <code>TypeError: 'int' object is not iterable</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-2">Lección 2 (Evitar errores de indentación)</a> aprenderás a distinguir los errores sintácticos de los errores lógicos silenciosos causados por la sangría.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-m3-1-1"></div>
+      <div class="exercise-judge" data-exercise-id="ej-m3-1-2"></div>
     `
   },
   {
     id: "m3-leccion-2",
     title: "Lección 2. Evitar errores de indentación",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 2 — Evitar errores de indentación</h1>
-      <p>
-        En lenguajes heredados de C, los bloques de código se delimitan con llaves <code>{ ... }</code> y la sangría visual
-        es meramente estética: puedes escribir todo en una línea o desalinear el código sin que el compilador proteste.
-        Python tomó la decisión opuesta: eliminó las llaves y convirtió la <strong>indentación</strong> (los espacios al
-        principio de cada línea) en parte obligatoria de la gramática.
-      </p>
-      <p>
-        Esta regla garantiza que cualquier archivo Python que leas tenga una estructura visual honesta, pero al principio
-        origina dos familias de fallos muy distintas: errores que el intérprete detecta antes de ejecutar una sola línea, y
-        <strong>errores lógicos silenciosos</strong> donde el programa corre sin quejarse pero calcula resultados falsos.
-      </p>
+      <h1>Módulo 3 · Lección 2: Evitar errores de indentación</h1>
 
-      <h2>2.1 Olvidar la indentación y olvidar los dos puntos (<code>:</code>)</h2>
-      <p>
-        Todo encabezado compuesto (<code>for</code>, <code>if</code>, <code>def</code>) debe terminar con dos puntos
-        <code>:</code> para anunciar que viene un bloque subordinado, y la línea siguiente debe estar desplazada hacia la
-        derecha (4 espacios por estándar). Si fallas en cualquiera de estas dos piezas, Python aborta en fase de análisis
-        sintáctico.
-      </p>
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-1">M3-L1 (Bucle for)</a> y <a href="#m1-leccion-5">M1-L5 (Depuración)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Reconocer y corregir <code>IndentationError</code> y <code>SyntaxError: expected ':'</code> al escribir bucles.</li>
+            <li>Detectar errores lógicos silenciosos por indentar de menos o de más dentro de un <code>for</code>.</li>
+            <li>Decidir qué instrucciones van dentro del bloque indentado y cuáles van al margen izquierdo.</li>
+            <li>Evitar el <code>TabError</code> manteniendo una sangría uniforme de 4 espacios.</li>
+          </ul>
+        </div>
+      </section>
 
-      <div class="code-block"><pre><code># Caso A: olvidar indentar después de los dos puntos
-magos = ["alice", "david", "carolina"]
-for mago in magos:
-print(mago)
-
-# File "indent_1.py", line 3
-#     print(mago)
-#     ^
-# IndentationError: expected an indented block after 'for' statement on line 2
-
-# Caso B: olvidar los dos puntos al final del encabezado
-for mago in magos
-    print(mago)
-
-# File "colon_err.py", line 1
-#     for mago in magos
-#                      ^
-# SyntaxError: expected ':'</code></pre></div>
-
-      <p>
-        Observa cómo el puntero <code>^</code> del traceback señala exactamente el lugar donde la gramática se rompió. En el
-        Caso A, el analizador vio el <code>:</code> de la línea 2, abrió un bloque esperando mayor sangría y encontró la
-        línea 3 pegada al margen izquierdo: por eso lanza <code>IndentationError</code>. En el Caso B, la línea 1 terminó
-        abruptamente sin <code>:</code>, por lo que falla con <code>SyntaxError: expected ':'</code> antes siquiera de
-        revisar la línea siguiente.
+      <p class="lesson-hook">
+        En Python no existen llaves <code>{ ... }</code> para marcar dónde empieza o termina un bucle: la <strong>indentación</strong> (los espacios al inicio de cada línea) es parte oficial de la gramática. Esa decisión hace el código muy limpio, pero mover una sola línea cuatro espacios a la izquierda o a la derecha puede cambiar por completo el monto de una boleta sin lanzar ningún error rojo.
       </p>
 
-      <h2>2.2 Indentar sin un bloque previo</h2>
+      <h2>1. Errores que Python atrapa antes de ejecutar</h2>
       <p>
-        El error inverso ocurre cuando presionas la barra espaciadora o el tabulador en una línea suelta que no pertenece a
-        ningún <code>for</code> ni <code>if</code> abierto. A veces pasa tras borrar un bucle viejo y dejar una línea
-        huérfana con sangría.
+        Todo encabezado <code>for</code> debe terminar con dos puntos (<code>:</code>) y la línea siguiente debe llevar sangría de 4 espacios. Si olvidas los dos puntos, Python 3.12 detiene el archivo con <code>SyntaxError: expected ':'</code>. Si olvidas indentar la línea del cuerpo, reporta <code>IndentationError: expected an indented block after 'for' statement</code>. Y si agregas espacios donde no hay ningún bloque abierto, lanza <code>IndentationError: unexpected indent</code>.
       </p>
 
-      <div class="code-block"><pre><code>mensaje = "¡Bienvenidos al espectáculo!"
-    print(mensaje)
-
-# File "unexpected.py", line 2
-#     print(mensaje)
-#     ^
-# IndentationError: unexpected indent</code></pre></div>
-
-      <p>
-        La línea 1 es una asignación simple al nivel raíz (columna 0). Como no termina en <code>:</code>, Python no espera
-        un sub-bloque; al toparse con 4 espacios en la línea 2, rechaza el archivo con <code>unexpected indent</code>.
-        Veamos ahora cómo luce el código corregido en el editor ejecutable:
-      </p>
-
-      <div class="code-playground" data-filename="clean_indent.py">
-        <textarea class="code-editor" spellcheck="false">mensaje = "¡Bienvenidos al espectáculo!"
-print(mensaje)
-
-magos = ["alice", "david", "carolina"]
-for mago in magos:
-    print(f"En escena: {mago.title()}")</textarea>
+      <div class="code-playground" data-filename="error_indentacion.py" data-expected-error="IndentationError">
+        <textarea class="code-editor" spellcheck="false">paraderos = ["Bellavista", "Francia", "Barón"]
+for paradero in paraderos:
+print(paradero)</textarea>
       </div>
 
       <p>
-        En este ejemplo limpio, las líneas 1, 2, 4 y 5 comparten el nivel raíz (0 espacios), mientras que únicamente la línea
-        6 tiene 4 espacios porque pertenece al cuerpo del <code>for</code>.
-      </p>
-
-      <h2>2.3 El error lógico silencioso: indentar de menos</h2>
+        Al pulsar ejecutar verás el mensaje real de Python 3.12: <code>IndentationError: expected an indented block after 'for' statement on line 2</code>, señalando exactamente la línea 3. Basta agregar 4 espacios delante de <code>print(paradero)</code> para que el bloque quede correctamente subordinado al <code>for</code>.</p>
       <p>
-        Los errores anteriores son molestos, pero al menos te avisan con un traceback rojo. Mucho más peligroso en
-        producción es el <strong>error lógico</strong>: código sintácticamente válido que hace algo distinto a lo que
-        imaginabas. El ejemplo clásico es olvidar indentar la segunda línea que debía repetirse dentro del bucle.
+        El error hermano ocurre cuando olvidas los dos puntos al final del encabezado (<code>for paradero in paraderos</code>): en ese caso el analizador sintáctico detiene el programa antes siquiera de leer la línea siguiente con <code>SyntaxError: expected ':'</code>. Y el caso inverso —poner 4 espacios en una línea suelta después de una asignación simple como <code>titulo = "Valparaíso"</code>— dispara <code>IndentationError: unexpected indent</code> porque no había ningún encabezado abierto esperando un sub-bloque.
+      </p>
+      <p>
+        Una buena costumbre al depurar estos tres mensajes es leer siempre la línea indicada por el traceback y la línea inmediatamente anterior: casi siempre el problema está en un carácter <code>:</code> olvidado arriba o en una sangría sobrante o faltante justo debajo. Configurar tu editor para mostrar guías verticales de indentación ayuda a detectar al instante qué instrucciones pertenecen a cada bloque.
       </p>
 
-      <div class="code-playground" data-filename="logic_missing_indent.py">
-        <textarea class="code-editor" spellcheck="false">magos = ["alice", "david", "carolina"]
-for mago in magos:
-    print(f"{mago.title()}, ¡gran truco!")
-print(f"Te esperamos de vuelta, {mago.title()}.")</textarea>
+      <h2>2. El error lógico silencioso: indentar de menos</h2>
+      <p>
+        Los errores de sintaxis son fáciles de notar porque detienen el programa con un mensaje rojo y señalan el número de línea. Mucho más traicionero es el <strong>error lógico</strong>: el código pasa todas las revisiones sintácticas, corre hasta el final sin quejarse y entrega un resultado equivocado en silencio. Si olvidas indentar la segunda línea que debía ejecutarse por cada elemento, Python cierra el bucle justo después de la línea anterior y ejecuta esa línea suelta una sola vez usando el último valor que quedó guardado en la variable de iteración. Como esa variable sigue viva después del bucle, ni siquiera aparece un <code>NameError</code> que te advierta del olvido.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-2-a">En <code>error_logico_menos.py</code>, la línea 4 no tiene sangría. ¿Cuántas veces aparecerá el aviso <code>Próximo paradero confirmado:</code> y con qué nombre?</label>
+          <textarea id="pred-m3-2-a" class="predict-input" rows="2" placeholder="Anota qué salidas esperas ver..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> aparece una sola vez al final con <code>"Barón"</code> (el último elemento que quedó guardado en <code>paradero</code>), mientras Bellavista y Francia quedan sin confirmación.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="error_logico_menos.py">
+        <textarea class="code-editor" spellcheck="false">paraderos = ["Bellavista", "Francia", "Barón"]
+for paradero in paraderos:
+    print(f"Llegando a {paradero}...")
+print(f"Próximo paradero confirmado: {paradero}")</textarea>
       </div>
 
+      <h2>3. El error lógico inverso: indentar de más un resumen final</h2>
       <p>
-        Ejecuta el bloque y observa la salida: Alice y David reciben el primer mensaje, pero <strong>solo Carolina</strong>
-        recibe la despedida final. ¿Por qué? Porque la línea 4 está al nivel del margen izquierdo, así que Python cierra el
-        bucle al terminar la línea 3.
-      </p>
-      <p>
-        Como vimos en la Lección 1, la variable <code>mago</code> conserva el último valor asignado al acabar el recorrido
-        (<code>"carolina"</code>). Por eso la línea 4 no lanza <code>NameError</code> ni falla: se ejecuta una única vez
-        después del bucle usando ese último valor residual, camuflando el bug.
+        El fallo opuesto sucede cuando dejas indentada una línea de cierre o total que debía correr una sola vez después de recorrer la lista. En <code>boleta_indent_extra.py</code>, el total final queda atrapado dentro del bucle y se imprime repetido con montos parciales en cada vuelta (<code>1200</code>, <code>2050</code> y <code>4000</code>). En un sistema real de ventas, ese descuido emitiría tres boletas distintas por una sola compra o enviaría correos duplicados a cada cliente. Antes de dar por listo un bucle, revisa visualmente el bloque de cierre y pregúntate qué líneas deben ejecutarse una sola vez al terminar toda la lista:
       </p>
 
-      <h2>2.4 El error lógico inverso: indentar de más después del bucle</h2>
-      <p>
-        El espejo del fallo anterior sucede cuando dejas indentada una línea de resumen o cierre que debía ejecutarse una
-        sola vez al final. Python la absorbe dentro del cuerpo del bucle y la repite en cada iteración.
-      </p>
-
-      <div class="code-playground" data-filename="logic_extra_indent.py">
-        <textarea class="code-editor" spellcheck="false">precios = [12.50, 8.00, 15.50]
+      <div class="code-playground" data-filename="boleta_indent_extra.py">
+        <textarea class="code-editor" spellcheck="false">precios = [1200, 850, 1950]
 total = 0
 
 for precio in precios:
     total += precio
-    print(f"Total final a pagar: \${total:.2f}")</textarea>
-      </div>
-
-      <p>
-        Si esto fuera una pasarela de pagos, imprimirías o enviarías un recibo "final" tres veces distintas con montos
-        parciales (<code>12.50</code>, <code>20.50</code>, <code>36.00</code>). Para arreglarlo basta con quitar los 4
-        espacios del <code>print()</code> final para sacarlo del bloque <code>for</code>.
-      </p>
-
-      <div class="callout">
-        <div class="callout-title">Error de sintaxis vs. error lógico</div>
-        <p>
-          Un <code>SyntaxError</code> o <code>IndentationError</code> detiene el programa antes de empezar y te dice la
-          línea exacta del fallo. Un error lógico pasa todas las comprobaciones de sintaxis, corre sin lanzar excepciones y
-          corrompe tus cálculos o reportes en silencio.
-        </p>
+    print(f"Total a pagar: \${total}")</textarea>
       </div>
 
       <div class="callout">
-        <div class="callout-title">Nunca mezcles tabulaciones y espacios (<code>TabError</code>)</div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          En Python 3 está prohibido mezclar tabuladores reales (<code>\\t</code>) con espacios dentro del mismo archivo: si
-          una línea usa un Tab y la siguiente usa 4 espacios, aunque parezcan alineadas en pantalla, Python lanzará
-          <code>TabError: inconsistent use of tabs and spaces in indentation</code>. Configura tu editor para que la tecla
-          Tab inserte 4 espacios.
-        </p>
-      </div>
-
-      <div class="callout">
-        <div class="callout-title">Regla práctica antes de ejecutar un bucle</div>
-        <p>
-          Pregúntate línea por línea: <em>"¿Esto debe ocurrir una vez por cada elemento o una vez por toda la lista?"</em>
-          Si es por cada elemento (acumular, validar, transformar), va indentado; si es por toda la lista (imprimir un
-          total, guardar un archivo final), va al margen izquierdo.
+          En <code>boleta_indent_extra.py</code>, borra los 4 espacios delante de <code>print(f"Total a pagar: ...")</code> y vuelve a ejecutar. Verifica que ahora el monto <code>4000</code> aparece una única vez al cerrar la cuenta. Luego prueba el juego interactivo de abajo para clasificar cinco fragmentos reales entre error sintáctico, error lógico y código correcto antes de pasar a los ejercicios.
         </p>
       </div>
 
@@ -350,6 +289,70 @@ for precio in precios:
         <div id="m3-det-feedback" style="font-size: 0.9rem; margin-top: 6px;"></div>
       </div>
 
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: mezclar tabulaciones y espacios (<code>TabError</code>)</div>
+        <p>
+          Python 3 prohíbe combinar tabuladores reales (<code>\\t</code>) con espacios en el mismo archivo y lanza <code>TabError: inconsistent use of tabs and spaces in indentation</code>. Usa siempre 4 espacios por nivel.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: confundir error de sintaxis con error lógico</div>
+        <p>
+          Un <code>IndentationError</code> o <code>SyntaxError: expected ':'</code> frena tu código antes de correr. Un error lógico de indentación corre sin quejarse, pero repite totales o deja elementos sin procesar. Pregúntate en cada línea: "¿esto ocurre por cada elemento o una sola vez al final?".
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l2">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. (Esta lección) Si sumas una lista de 4 precios con un <code>for</code> y dejas <code>print(total)</code> indentado con 4 espacios, ¿qué ocurre?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Como está dentro del bucle, imprime 4 líneas con los subtotales acumulados (error lógico)."><input type="radio" name="qm3l2_1" value="a" /> No falla, pero imprime 4 totales parciales en vez de uno solo al final.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis es válida, así que Python no lanza IndentationError."><input type="radio" name="qm3l2_1" value="b" /> Lanza <code>IndentationError: unexpected indent</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: Python ejecuta el print en cada iteración mientras esté indentado."><input type="radio" name="qm3l2_1" value="c" /> Imprime solo el total final porque <code>print()</code> espera al cierre.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M2) ¿Qué método ordena una lista de precios en su sitio devolviendo <code>None</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: sorted(precios) crea una lista nueva y deja intacta la original."><input type="radio" name="qm3l2_2" value="a" /> <code>sorted(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar de menor a mayor."><input type="radio" name="qm3l2_2" value="b" /> <code>precios.reverse()</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! precios.sort() ordena permanentemente en memoria y devuelve None."><input type="radio" name="qm3l2_2" value="c" /> <code>precios.sort()</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) Escribes <code>for nota in notas</code> sin dos puntos al final. ¿Qué mensaje exacto arroja Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el problema está en el encabezado mismo, antes de revisar la sangría."><input type="radio" name="qm3l2_3" value="a" /> <code>IndentationError: unexpected indent</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Python indica exactamente que esperaba ':' al final del encabezado for."><input type="radio" name="qm3l2_3" value="b" /> <code>SyntaxError: expected ':'</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida."><input type="radio" name="qm3l2_3" value="c" /> <code>NameError</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Cada encabezado <code>for ... in ...:</code> termina en dos puntos y abre un bloque de 4 espacios.</li>
+        <li>Olvidar <code>:</code> lanza <code>SyntaxError: expected ':'</code>; olvidar sangría lanza <code>IndentationError</code>.</li>
+        <li>Indentar de menos deja una instrucción fuera del bucle, ejecutándose solo con el último elemento.</li>
+        <li>Indentar de más mete un resumen final dentro del bucle y lo repite en cada vuelta.</li>
+        <li>Nunca mezcles tabuladores y espacios para evitar <code>TabError</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-3">Lección 3 (Crear listas numéricas)</a> usarás <code>range()</code> junto con <code>min()</code>, <code>max()</code> y <code>sum()</code> para procesar secuencias numéricas sin escribir listas a mano.
+      </p>
+
       <div class="exercise-judge" data-exercise-id="ej-4-1"></div>
       <div class="exercise-judge" data-exercise-id="ej-4-2"></div>
     `
@@ -358,48 +361,54 @@ for precio in precios:
     id: "m3-leccion-3",
     title: "Lección 3. Crear listas numéricas",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 3 — Crear listas numéricas</h1>
-      <p>
-        Supongamos que estás programando el sistema de niveles de un videojuego y necesitas simular 10 millones de
-        coordenadas o calcular los primeros mil cuadrados perfectos. Escribir <code>[1, 2, 3, ..., 1000]</code> a mano es
-        impensable, pero además hay un detalle de ingeniería: si creas una lista gigante en memoria solo para contar del
-        <code>0</code> al <code>10_000_000</code>, consumirás cientos de megabytes de RAM innecesariamente.
-      </p>
-      <p>
-        Python resuelve ambos frentes con <code>range()</code>, una herramienta sorprendentemente eficiente que genera
-        números bajo demanda sin guardar la secuencia entera en memoria, combinada con funciones estadísticas integradas y
-        <strong>comprensiones de listas</strong>.
+      <h1>Módulo 3 · Lección 3: Crear listas numéricas</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-1">M3-L1 (Bucle for)</a> y <a href="#m1-leccion-4">M1-L4 (Números)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Generar secuencias de enteros con <code>range(inicio, fin, paso)</code> respetando el límite superior excluido.</li>
+            <li>Convertir un rango en lista con <code>list(range(...))</code> y construir listas derivadas con <code>for</code> y <code>append()</code>.</li>
+            <li>Calcular mínimo, máximo, suma y promedio de listas numéricas con <code>min()</code>, <code>max()</code>, <code>sum()</code> y <code>len()</code>.</li>
+            <li>Identificar por qué <code>range()</code> rechaza paso cero (<code>ValueError</code>) y decimales (<code>TypeError</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que registras las temperaturas de Valparaíso cada hora o necesitas numerar cien boletas seguidas. Escribir <code>[1, 2, 3, ..., 100]</code> a mano es tedioso y propenso a errores. Con <code>range()</code> generas secuencias exactas en una línea sin ocupar memoria innecesaria, y con <code>min()</code>, <code>max()</code> y <code>sum()</code> obtienes estadísticas al instante.
       </p>
 
-      <h2>3.1 Cómo funciona <code>range()</code> y por qué es perezoso (<em>lazy</em>)</h2>
+      <h2>1. Cómo funciona <code>range()</code> y su semi-intervalo <code>[inicio, fin)</code></h2>
       <p>
-        Cuando escribes <code>range(1, 5)</code>, Python sigue la regla de <strong>semi-intervalo <code>[inicio, fin)</code></strong>:
-        empieza en <code>1</code> y se detiene justo antes de llegar a <code>5</code>, produciendo <code>1, 2, 3, 4</code>.
-        Si pasas un único argumento, como <code>range(5)</code>, asume que el inicio es <code>0</code> y genera
-        <code>0, 1, 2, 3, 4</code>.
+        La función <code>range(inicio, fin)</code> sigue la regla del <strong>semi-intervalo</strong>: incluye <code>inicio</code> y se detiene justo antes de <code>fin</code>. Así, <code>range(1, 5)</code> produce <code>1, 2, 3, 4</code>. Si pasas un solo argumento, como <code>range(4)</code>, parte en <code>0</code> y entrega <code>0, 1, 2, 3</code>. Con un tercer argumento defines el <strong>paso</strong> (<code>step</code>), que incluso puede ser negativo para contar hacia atrás.
+      </p>
+      <p>
+        Además, <code>range</code> es un objeto de <strong>evaluación perezosa</strong> (<em>lazy</em>): en memoria solo guarda tres enteros (<code>start</code>, <code>stop</code>, <code>step</code>), sin crear todos los números de golpe. Si realmente necesitas una lista en memoria, lo envuelves con <code>list(range(...))</code>.
       </p>
 
-      <div class="code-playground" data-filename="range_lazy.py">
+      <div class="code-playground" data-filename="range_basico.py">
         <textarea class="code-editor" spellcheck="false">rango = range(1, 1_000_001)
 print("Objeto range:", rango)
-print("Primeros 5 con list():", list(range(1, 6)))
+print("Lista de 1 a 5:", list(range(1, 6)))
 
 for n in range(10, 0, -2):
     print("Cuenta regresiva:", n)</textarea>
       </div>
 
       <p>
-        Al imprimir <code>rango</code> en la línea 2 no ves un millón de números, sino <code>range(1, 1000001)</code>.
-        Esto ocurre porque <code>range</code> es un objeto de <strong>evaluación perezosa</strong> (<em>lazy</em>): en
-        memoria únicamente almacena tres enteros (<code>start</code>, <code>stop</code> y <code>step</code>), ocupando
-        espacio constante <code>O(1)</code> sin importar si abarca diez o mil millones de números.
+        Observa la línea 5: <code>range(10, 0, -2)</code> empieza en <code>10</code>, resta <code>2</code> en cada vuelta y se detiene en <code>2</code> porque el límite <code>0</code> nunca se incluye. Si hubieras querido incluir el cero en la cuenta regresiva, el segundo argumento tendría que ser <code>-1</code> (<code>range(10, -1, -2)</code>). Del mismo modo, cuando avanzas hacia arriba con paso positivo, si el inicio es mayor o igual que el fin —como <code>range(10, 5)</code>—, Python no lanza error: simplemente produce una secuencia vacía.</p>
+      <p>
+        La ventaja práctica de esta evaluación perezosa se nota en programas grandes: recorrer <code>range(1, 1_000_001)</code> ocupa siempre la misma memoria diminuta que <code>range(1, 10)</code>, porque cada número se calcula justo cuando el bucle lo pide. Solo convierte un rango con <code>list(range(...))</code> cuando de verdad necesites guardar todos los valores simultáneamente para indexarlos, recortarlos o pasarlos a otra operación.
       </p>
       <p>
-        Solo cuando lo envuelves en <code>list(range(1, 6))</code> obligas a Python a materializar cada entero dentro de una
-        lista real en RAM. El tercer argumento es el <strong>paso</strong> (<code>step</code>): en <code>range(10, 0, -2)</code>
-        usamos un paso negativo para descender de dos en dos desde <code>10</code> hasta <code>2</code> (sin incluir el
-        <code>0</code>).
+        En los dos widgets interactivos de abajo puedes mover los límites <code>start</code>, <code>stop</code> y <code>step</code> para comprobar en tiempo real qué números entran en la secuencia y cuáles quedan excluidos en el borde superior. Probar varios pasos positivos y negativos te permitirá anticipar cualquier rango sin adivinar.
       </p>
 
       <div class="interactive-widget" id="m3-range-lab">
@@ -424,119 +433,138 @@ for n in range(10, 0, -2):
         <div id="m3-rb-msg" style="font-size:0.88rem;margin-top:6px;"></div>
       </div>
 
-      <h2>3.2 Errores frecuentes con <code>range()</code>: paso cero y flotantes</h2>
+      <h2>2. Construir listas transformadas y calcular estadísticas</h2>
       <p>
-        Aunque <code>range()</code> acepta enteros positivos y negativos, exige que todos sus argumentos sean
-        <code>int</code> y que el paso jamás sea <code>0</code> (de lo contrario la secuencia jamás avanzaría hacia el
-        límite). Observa el error que lanza Python en ese caso:
+        Al combinar una lista vacía <code>[]</code>, un bucle <code>for</code> sobre <code>range()</code> y <code>.append()</code> puedes generar cualquier serie numérica (múltiplos, cuadrados, cubos o tablas de precios con recargo). Este patrón en tres pasos —crear lista vacía, recorrer valores y acumular con <code>append()</code>— aparecerá constantemente a lo largo de todo el libro porque separa con claridad el origen de los datos y su transformación.</p>
+      <p>
+        Una vez que tienes una lista de números, Python incluye tres funciones integradas optimizadas para resumirla sin escribir acumuladores a mano: <code>min(datos)</code> devuelve el menor valor, <code>max(datos)</code> devuelve el mayor y <code>sum(datos)</code> suma todos los elementos en una sola pasada lineal <code>O(n)</code>. Si además combinas <code>sum(datos) / len(datos)</code>, obtienes el promedio aritmético exacto en una sola expresión limpia y fácil de verificar.
       </p>
 
-      <div class="code-block"><pre><code>list(range(1, 10, 0))
-
-# Traceback (most recent call last):
-#   File "range_zero.py", line 1, in &lt;module&gt;
-#     list(range(1, 10, 0))
-# ValueError: range() arg 3 must not be zero</code></pre></div>
-
-      <p>
-        Si pasas decimales como <code>range(0, 1, 0.2)</code> recibirás <code>TypeError: 'float' object cannot be
-        interpreted as an integer</code>. Cuando necesites pasos decimales, trabaja con enteros multiplicados (por ejemplo
-        décimas de 0 a 10) y divide por <code>10</code> dentro del bucle.
-      </p>
-
-      <h2>3.3 Estadísticas rápidas con <code>min()</code>, <code>max()</code> y <code>sum()</code></h2>
-      <p>
-        Cuando ya tienes una lista de números, Python incluye tres funciones integradas optimizadas en C para obtener el
-        menor valor, el mayor y la suma total en una sola llamada, sin escribir bucles acumuladores manuales.
-      </p>
-
-      <div class="code-playground" data-filename="stats.py">
-        <textarea class="code-editor" spellcheck="false">puntuaciones = [84, 92, 77, 100, 68, 95]
-print("Mínimo:", min(puntuaciones))
-print("Máximo:", max(puntuaciones))
-print("Suma:", sum(puntuaciones))
-print("Promedio:", sum(puntuaciones) / len(puntuaciones))</textarea>
-      </div>
-
-      <p>
-        Cada una recorre internamente la lista en tiempo lineal <code>O(n)</code>: <code>min()</code> y <code>max()</code> comparan
-        elemento a elemento y <code>sum()</code> acumula el total. Combinando <code>sum(puntuaciones) / len(puntuaciones)</code>
-        obtienes el promedio en una línea expresiva y sin variables temporales.
-      </p>
-
-      <h2>3.4 Anatomía de una <em>list comprehension</em> frente a un <code>for</code></h2>
-      <p>
-        Construir una lista transformada con <code>lista_vacia = []</code> seguido de un <code>for</code> y
-        <code>.append()</code> es tan habitual que Python ofrece una sintaxis compacta y más rápida llamada
-        <strong>comprensión de listas</strong> (<em>list comprehension</em>): <code>[expresion for variable in iterable]</code>.
-      </p>
-
-      <div class="code-playground" data-filename="comprehensions.py">
-        <textarea class="code-editor" spellcheck="false"># Forma clásica con bucle for
-cuadrados_for = []
-for v in range(1, 6):
-    cuadrados_for.append(v ** 2)
-
-# Forma pythónica con list comprehension
-cuadrados_comp = [v ** 2 for v in range(1, 6)]
-
-print("Con for:", cuadrados_for)
-print("Con comprehension:", cuadrados_comp)</textarea>
-      </div>
-
-      <p>
-        Lee una comprensión de derecha a izquierda en tres piezas: primero los corchetes <code>[ ... ]</code> indican que
-        el resultado será una lista nueva; segundo, la cláusula <code>for v in range(1, 6)</code> genera cada valor de
-        <code>v</code>; tercero, la expresión a la izquierda <code>v ** 2</code> calcula el elemento que se insertará en
-        la nueva lista.
-      </p>
-      <p>
-        Además de ahorrar tres líneas de código, una comprensión se ejecuta ligeramente más rápido que un bucle con
-        <code>.append()</code> porque el intérprete evita buscar y llamar repetidamente al método <code>append</code> en
-        cada iteración. También puedes añadir una condición al final, por ejemplo <code>[v ** 2 for v in range(1, 11)
-        if v % 2 == 0]</code>, para transformar y filtrar valores en una sola pasada limpia, manteniendo siempre la
-        expresión corta y fácil de leer para cualquier miembro del equipo.
-      </p>
-
-      <div class="interactive-widget" id="m3-comp-lab">
-        <div class="widget-title">Demo interactiva: prueba expresiones de list comprehension</div>
-        <div class="demo-controls">
-          <select id="m3-comp-expr" class="code-btn" aria-label="Expresión">
-            <option value="v ** 2">v ** 2 (cuadrados)</option>
-            <option value="v * 2">v * 2 (dobles)</option>
-            <option value="v + 10">v + 10 (sumar 10)</option>
-            <option value="v ** 3">v ** 3 (cubos)</option>
-          </select>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-3-a">En <code>temperaturas_valpo.py</code>, ¿qué valor devuelve <code>min(temperaturas)</code>, cuál <code>max(temperaturas)</code> y cuántos elementos tiene la lista?</label>
+          <textarea id="pred-m3-3-a" class="predict-input" rows="2" placeholder="Anota mínimo, máximo y largo..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> el mínimo es <code>13</code>, el máximo es <code>22</code> y el promedio es <code>sum(temperaturas) / len(temperaturas)</code> = <code>17.5</code>.</p>
         </div>
-        <div class="demo-code-line" id="m3-comp-code"></div>
-        <div class="list-visualizer" id="m3-comp-cells"></div>
+      </details>
+
+      <div class="code-playground" data-filename="temperaturas_valpo.py">
+        <textarea class="code-editor" spellcheck="false">temperaturas = [14, 18, 22, 19, 13, 19]
+print("Mínima:", min(temperaturas), "°C")
+print("Máxima:", max(temperaturas), "°C")
+print("Suma:", sum(temperaturas))
+print("Promedio:", sum(temperaturas) / len(temperaturas))</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="cuadrados_bucle.py">
+        <textarea class="code-editor" spellcheck="false">cuadrados = []
+for valor in range(1, 6):
+    cuadrados.append(valor ** 2)
+
+print("Cuadrados del 1 al 5:", cuadrados)
+print("Suma de cuadrados:", sum(cuadrados))</textarea>
       </div>
 
       <div class="callout">
-        <div class="callout-title">Trampa clásica: error por uno (<em>off-by-one</em>)</div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          Recuerda que <code>range(1, 10)</code> llega solo hasta el <code>9</code>. Si un ejercicio pide los números del
-          1 al 10 inclusive, el límite superior debe ser <code>11</code>: <code>range(1, 11)</code>.
+          Cambia <code>valor ** 2</code> por <code>valor ** 3</code> en <code>cuadrados_bucle.py</code> y amplía el rango a <code>range(1, 8)</code>. Antes de pulsar ejecutar, predice cuántos elementos tendrá la lista resultante y cuál será el último cubo; luego comprueba el resultado y verifica cuánto vale la suma total con <code>sum()</code> y cuál es el valor máximo con <code>max()</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title"><code>min([])</code> y <code>max([])</code> fallan sobre listas vacías</div>
+      <details class="under-the-hood">
+        <summary>🔎 Adelanto opcional: comprensiones de listas (se enseñan en el Módulo 11)</summary>
         <p>
-          Mientras que <code>sum([])</code> devuelve <code>0</code> con seguridad, llamar a <code>min([])</code> o
-          <code>max([])</code> sobre una lista vacía lanza <code>ValueError: min() arg is an empty sequence</code>. Valida
-          con <code>if datos:</code> antes de calcular extremos.
+          Más adelante, en el <a href="#m11-leccion-2">Módulo 11 · Lección 2 (Comprensiones de listas)</a>, verás una forma compacta de escribir ese mismo bucle en una sola línea: <code>[v ** 2 for v in range(1, 6)]</code>. Aquí puedes explorarlo visualmente sin necesidad de usarlo todavía en los ejercicios de este módulo:
+        </p>
+        <div class="interactive-widget" id="m3-comp-lab">
+          <div class="widget-title">Demo interactiva (adelanto M11): expresiones de list comprehension</div>
+          <div class="demo-controls">
+            <select id="m3-comp-expr" class="code-btn" aria-label="Expresión">
+              <option value="v ** 2">v ** 2 (cuadrados)</option>
+              <option value="v * 2">v * 2 (dobles)</option>
+              <option value="v + 10">v + 10 (sumar 10)</option>
+              <option value="v ** 3">v ** 3 (cubos)</option>
+            </select>
+          </div>
+          <div class="demo-code-line" id="m3-comp-code"></div>
+          <div class="list-visualizer" id="m3-comp-cells"></div>
+        </div>
+      </details>
+
+      <h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
+      <p>
+        <code>range()</code> exige exclusivamente enteros y prohíbe un paso igual a cero. Si pasas <code>0</code> como tercer argumento, Python 3.12 detiene la ejecución con <code>ValueError: range() arg 3 must not be zero</code> porque la secuencia jamás se acercaría al límite superior. Si en cambio pasas un número decimal como <code>range(0, 1, 0.5)</code>, lanza <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Cuando en un proyecto necesites avanzar en incrementos decimales (por ejemplo de medio grado en medio grado o de diez en diez centavos), la técnica estándar consiste en generar enteros con <code>range()</code> y dividir dentro del bucle (por ejemplo <code>n / 2</code> o <code>n / 10</code>).
+      </p>
+
+      <div class="code-playground" data-filename="error_range_cero.py" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false">print(list(range(1, 10, 0)))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: desfase por uno en el límite superior</div>
+        <p>
+          <code>range(1, 10)</code> termina en <code>9</code>, nunca en <code>10</code>. Si necesitas incluir el <code>10</code>, escribe <code>range(1, 11)</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">No abuses de las comprensiones para efectos secundarios</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: llamar a <code>min([])</code> o <code>max([])</code> sobre una lista vacía</div>
         <p>
-          Usa list comprehensions solo cuando quieras <strong>crear una nueva lista</strong> con los resultados. Escribir
-          <code>[print(x) for x in datos]</code> crea una lista basura llena de <code>None</code> en memoria; para imprimir,
-          usa siempre un bucle <code>for</code> normal.
+          Aunque <code>sum([])</code> devuelve <code>0</code> sin problemas, pedir el mínimo o el máximo de una lista vacía produce <code>ValueError: min() arg is an empty sequence</code>.
         </p>
       </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l3">
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">1. (Esta lección) ¿Qué lista produce <code>list(range(2, 10, 3))</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el paso es 3, no 2."><input type="radio" name="qm3l3_1" value="a" /> <code>[2, 4, 6, 8]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: 10 no se alcanza ni está incluido; después de 8 vendría 11."><input type="radio" name="qm3l3_1" value="b" /> <code>[2, 5, 8, 10]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Empieza en 2, suma 3 (5), suma 3 (8) y se detiene antes de 10."><input type="radio" name="qm3l3_1" value="c" /> <code>[2, 5, 8]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2) Si tienes <code>precios = [500, 1200, 800]</code> y quieres saber cuántos elementos hay sin contarlos a mano, ¿qué función usas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! len(precios) devuelve 3 en tiempo constante O(1)."><input type="radio" name="qm3l3_2" value="a" /> <code>len(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: sum(precios) devuelve la suma (2500), no la cantidad de elementos."><input type="radio" name="qm3l3_2" value="b" /> <code>sum(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: max(precios) devuelve el mayor número (1200), no el total de elementos."><input type="radio" name="qm3l3_2" value="c" /> <code>max(precios)</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) ¿Qué ocurre al ejecutar <code>list(range(1, 5, 0))</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: Python rechaza explícitamente el paso cero antes de iterar."><input type="radio" name="qm3l3_3" value="a" /> Devuelve una lista vacía <code>[]</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Un paso 0 jamás avanzaría hacia el final, por lo que Python lanza ValueError: range() arg 3 must not be zero."><input type="radio" name="qm3l3_3" value="b" /> Lanza <code>ValueError: range() arg 3 must not be zero</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: TypeError ocurre cuando pasas un float como 0.5, no el entero 0."><input type="radio" name="qm3l3_3" value="c" /> Lanza <code>TypeError</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>range(inicio, fin, paso)</code> genera enteros en el semi-intervalo <code>[inicio, fin)</code> de forma perezosa.</li>
+        <li>Usa <code>list(range(...))</code> cuando necesites guardar los números en una lista real.</li>
+        <li>Combina <code>[]</code>, <code>for</code> y <code>append()</code> para construir listas transformadas.</li>
+        <li><code>min()</code>, <code>max()</code> y <code>sum()</code> calculan extremos y totales en una sola llamada.</li>
+        <li>Un paso <code>0</code> lanza <code>ValueError: range() arg 3 must not be zero</code>; un paso decimal lanza <code>TypeError</code>; y pedir <code>min([])</code> o <code>max([])</code> sobre una lista vacía lanza <code>ValueError</code>. Comprobar siempre los extremos del rango ahorra casi todos los fallos numéricos.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-4">Lección 4 (Trabajar con una parte de una lista)</a> aprenderás a recortar segmentos con <em>slices</em> y a recorrer subconjuntos con <code>for</code>.
+      </p>
 
       <div class="exercise-judge" data-exercise-id="ej-4-3"></div>
       <div class="exercise-judge" data-exercise-id="ej-4-4"></div>
