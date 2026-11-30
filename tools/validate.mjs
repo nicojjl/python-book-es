@@ -503,6 +503,7 @@ function extractPlaygrounds(chapters) {
 // 7. ESTRUCTURA HTML
 // ---------------------------------------------------------------------------
 function validateHtmlStructure(chapters) {
+  const validChapterIds = new Set(chapters.map((c) => c.id));
   const widgetsJs =
     fs.readFileSync(path.join(ROOT, "js/widgets.js"), "utf8") +
     "\n" +
@@ -623,6 +624,19 @@ function validateHtmlStructure(chapters) {
         quizNames.add(rname);
       }
     }
+
+    // 7g. Quizzes diagnósticos (data-diagnostic="true"): toda pregunta debe tener data-lesson válido
+    if (/data-diagnostic="true"/i.test(html)) {
+      const diagStarts = [...html.matchAll(/<div\s+class="quiz-question"([^>]*)>/gi)];
+      diagStarts.forEach((ds, idx) => {
+        const lm = ds[1].match(/data-lesson="([^"]+)"/i);
+        if (!lm) {
+          addError("html-diagnostic", `Diagnóstico '${ch.id}' pregunta #${idx + 1}: falta atributo data-lesson.`);
+        } else if (!validChapterIds.has(lm[1])) {
+          addError("html-diagnostic", `Diagnóstico '${ch.id}' pregunta #${idx + 1}: data-lesson="${lm[1]}" no existe en BOOK_CHAPTERS.`);
+        }
+      });
+    }
   }
 }
 
@@ -685,6 +699,18 @@ function validateV2Lessons(chapters, exercises) {
       });
     }
 
+    // Playgrounds: 3-4 por lección v2 salvo noCodeExercises: true o playgroundCountExemption con motivo
+    const pgCount = (html.match(/class="[^"]*\bcode-playground\b/gi) || []).length;
+    const hasPgExemption =
+      ch.noCodeExercises === true ||
+      (typeof ch.playgroundCountExemption === "string" && ch.playgroundCountExemption.trim().length > 0);
+    if (!hasPgExemption && (pgCount < 3 || pgCount > 4)) {
+      addError(
+        "v2-playgrounds",
+        `Lección v2 '${ch.id}' tiene ${pgCount} playgrounds (rango requerido: 3–4, o exención explícita playgroundCountExemption).`
+      );
+    }
+
     // Palabras de prosa pura en 900-1300
     const words = countPureProseWords(html);
     if (words < 900 || words > 1300) {
@@ -727,6 +753,39 @@ function validateV2Lessons(chapters, exercises) {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// 7c. CONSISTENCIA DE CIFRAS EN index.html Y README.md
+// ---------------------------------------------------------------------------
+function validateDocCounts(modules, exercises) {
+  const realExercises = Object.keys(exercises).length;
+  const realModules = modules.filter((m) => m.id !== "intro").length;
+
+  for (const rel of ["index.html", "README.md"]) {
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) continue;
+    const content = fs.readFileSync(full, "utf8");
+    for (const m of content.matchAll(/(\d+)\s+ejercicios\b/gi)) {
+      const num = Number(m[1]);
+      if (num !== realExercises) {
+        addError(
+          "doc-cifras",
+          `${rel} menciona '${m[0]}', pero el total real en BOOK_EXERCISES es ${realExercises}.`
+        );
+      }
+    }
+    for (const m of content.matchAll(/(\d+)\s+módulos\b/gi)) {
+      const num = Number(m[1]);
+      if (num !== realModules) {
+        addError(
+          "doc-cifras",
+          `${rel} menciona '${m[0]}', pero el total real de módulos (excluyendo intro) es ${realModules}.`
+        );
+      }
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // MAIN
 // ---------------------------------------------------------------------------
@@ -743,6 +802,7 @@ const astAnalyzerPy = extractAstAnalyzerPy();
 validateExercisesIntegrity(chapters, exercises);
 validateHtmlStructure(chapters);
 validateV2Lessons(chapters, exercises);
+validateDocCounts(modules, exercises);
 
 // Prepare Python tasks: Playgrounds, Solutions vs Tests, Solutions vs AST, Starter vs Tests
 const playgrounds = extractPlaygrounds(chapters);

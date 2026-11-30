@@ -82,6 +82,7 @@ def _analyze(source, checks_json):
     has_subclass = False
     has_subscript_assign = False
     hardcoded_prints = set()
+    has_numeric_add = False
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -193,6 +194,16 @@ def _analyze(source, checks_json):
             has_slice = True
         elif isinstance(node, ast.BinOp):
             ops.add(type(node.op).__name__)
+            if (
+                isinstance(node.op, ast.Add)
+                and isinstance(node.left, ast.Constant)
+                and isinstance(node.right, ast.Constant)
+                and isinstance(node.left.value, (int, float))
+                and not isinstance(node.left.value, bool)
+                and isinstance(node.right.value, (int, float))
+                and not isinstance(node.right.value, bool)
+            ):
+                has_numeric_add = True
         elif isinstance(node, ast.AugAssign):
             ops.add(type(node.op).__name__)
             if isinstance(node.target, ast.Name):
@@ -335,6 +346,8 @@ def _analyze(source, checks_json):
             ok = (not chk["requireStarred"]) or has_starred
         elif "requireWalrus" in chk:
             ok = (not chk["requireWalrus"]) or has_walrus
+        elif "requireNumericAdd" in chk:
+            ok = (not chk["requireNumericAdd"]) or has_numeric_add
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

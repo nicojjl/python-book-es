@@ -6,7 +6,9 @@
   "scripts": {
     "validate": "node tools/validate.mjs",
     "report": "node tools/validate.mjs --report",
-    "test:hints": "node tools/test-hints.mjs"
+    "test:hints": "node tools/test-hints.mjs",
+    "test:algo": "node tools/test-algo-sorter.mjs",
+    "test:ast": "node tools/test-ast.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

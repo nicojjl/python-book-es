@@ -731,6 +731,7 @@ print("Atajo útil: pulsa / o S fuera del editor para buscar en el libro")</text
     title: "Lección 5. Leer un error",
     isSub: false,
     v: 2,
+    playgroundCountExemption: "M0-L5 demuestra los 5 errores reales más comunes en playgrounds independientes más 1 playground sano de referencia.",
     html: `
       <h1>Módulo 0 · Lección 5: Leer un error</h1>
 
@@ -923,7 +924,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
       <section class="quiz-container" data-diagnostic="true" aria-label="Evaluación diagnóstica del Módulo 0">
         <h2>Diagnóstico rápido (8 preguntas)</h2>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-1" data-lesson-title="M0-L1: ¿Qué es programar?">
           <p class="quiz-prompt">1. ¿Qué significa que el computador sea un ejecutor literal?</p>
           <label class="quiz-option" data-feedback="Incorrecto: el computador no infiere pasos faltantes.">
             <input type="radio" name="diag-m0-1" value="a" /> Que adivina tu intención si olvidas un paso.
@@ -937,7 +938,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
           <p class="quiz-prompt">2. Dividir "organizar una compra mensual" en lista, presupuesto y pago es un ejemplo de:</p>
           <label class="quiz-option" data-feedback="¡Correcto! Eso es descomposición.">
             <input type="radio" name="diag-m0-2" value="a" /> Descomposición.
@@ -951,7 +952,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="c">
+        <div class="quiz-question" data-answer="c" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
           <p class="quiz-prompt">3. ¿Qué característica es obligatoria en todo buen algoritmo?</p>
           <label class="quiz-option" data-feedback="Incorrecto: un algoritmo debe ser claro, no ambiguo.">
             <input type="radio" name="diag-m0-3" value="a" /> Dejar pasos abiertos a interpretación personal.
@@ -965,7 +966,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-3" data-lesson-title="M0-L3: Cómo se aprende a programar">
           <p class="quiz-prompt">4. ¿Qué letra del método PRIMM corresponde a anotar qué salida esperas antes de correr el código?</p>
           <label class="quiz-option" data-feedback="Incorrecto: M corresponde a Modify/Make (Modificar/Crear).">
             <input type="radio" name="diag-m0-4" value="a" /> M (Modificar).
@@ -979,7 +980,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-4" data-lesson-title="M0-L4: Tu entorno">
           <p class="quiz-prompt">5. ¿Qué botón debes pulsar en un ejercicio del libro para que el juez evalúe tu solución?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Comprobar corre los tests y el análisis AST.">
             <input type="radio" name="diag-m0-5" value="a" /> ✓ Comprobar.
@@ -993,7 +994,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="c">
+        <div class="quiz-question" data-answer="c" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">6. Si ves <code>NameError: name 'Print' is not defined</code>, ¿qué ocurrió?</p>
           <label class="quiz-option" data-feedback="Incorrecto: una división por cero produce ZeroDivisionError.">
             <input type="radio" name="diag-m0-6" value="a" /> Dividiste un número por cero.
@@ -1007,7 +1008,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">7. ¿Qué error lanza <code>print("Precio: " + 1000)</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: la sintaxis de paréntesis y comillas es válida.">
             <input type="radio" name="diag-m0-7" value="a" /> <code>SyntaxError</code>.
@@ -1021,7 +1022,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">8. ¿Cuál es el primer paso recomendado al depurar un error inesperado?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Leer primero la última línea del traceback y el número de línea te ahorra adivinar.">
             <input type="radio" name="diag-m0-8" value="a" /> Leer la última línea del mensaje de error y ubicar la línea señalada.
