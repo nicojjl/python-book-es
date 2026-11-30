@@ -179,7 +179,7 @@ IndexError: list index out of range</code></pre>
         Al leer este traceback, localiza primero el tipo de error en la última línea (<code>IndexError</code>), sube a la línea señalada (<code>motos[3]</code>) e inspecciona justo antes cuál era el contenido y longitud reales de la lista mediante <code>print(motos, len(motos))</code>.
       </p>
 
-      <div class="code-playground" data-filename="provocar_index_error.py">
+      <div class="code-playground" data-filename="provocar_index_error.py" data-expected-error="IndexError">
         <textarea class="code-editor" spellcheck="false">motos = ["honda", "yamaha", "suzuki"]
 print("Longitud:", len(motos), "| Último válido:", len(motos) - 1)
 print(motos[3])  # Provoca IndexError deliberadamente</textarea>

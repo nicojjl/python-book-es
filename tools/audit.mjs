@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Script reproducible de auditoría para M1–M12 (Fase 3 — Lote 3A).
+ * Script reproducible de auditoría para M1–M12 (Fase 3).
  * Sin dependencias externas (solo módulos estándar de Node + python3).
  *
  * Uso:
@@ -183,6 +183,110 @@ sys.stdout.write(json.dumps(res_out))
   return preSolved;
 }
 
+function scanAstDependencies(m1m12Chapters, exercises) {
+  const items = [];
+  for (const ch of m1m12Chapters) {
+    const modNum = Number(ch.moduleId.replace("mod-", ""));
+    const lm = ch.id.match(/leccion-(\d+)/);
+    const lesNum = lm ? Number(lm[1]) : 99;
+    // Strip optional <details class="under-the-hood"> when checking core curriculum flow,
+    // OR inspect all playgrounds and flag whether inside under-the-hood.
+    const pgs = [...ch.html.matchAll(/<div\s+class="code-playground"[^>]*data-filename="([^"]+)"[^>]*>[\s\S]*?<textarea[^>]*>([\s\S]*?)<\/textarea>/gi)];
+    for (const pg of pgs) {
+      items.push({
+        chapterId: ch.id,
+        modNum,
+        lesNum,
+        source: `playground \`${pg[1]}\``,
+        code: decodeHtmlEntities(pg[2])
+      });
+    }
+    for (const m of ch.html.matchAll(/data-exercise-id="([^"]+)"/g)) {
+      const ex = exercises[m[1]];
+      if (!ex) continue;
+      const starter = ex.starterFiles
+        ? Object.values(ex.starterFiles).join("\n")
+        : ex.starterCode || "";
+      items.push({
+        chapterId: ch.id,
+        modNum,
+        lesNum,
+        source: `starter \`${ex.id}\``,
+        code: starter
+      });
+    }
+  }
+
+  const pyScanner = `
+import ast, json, sys
+
+items = json.load(sys.stdin)
+out = []
+for it in items:
+    found = set()
+    try:
+        tree = ast.parse(it["code"])
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.For, ast.AsyncFor)): found.add("for")
+            elif isinstance(n, ast.While): found.add("while")
+            elif isinstance(n, (ast.If, ast.IfExp)): found.add("if")
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)): found.add("def")
+            elif isinstance(n, ast.ClassDef): found.add("class")
+            elif isinstance(n, (ast.Import, ast.ImportFrom)): found.add("import")
+            elif isinstance(n, ast.Try): found.add("try")
+            elif isinstance(n, (ast.With, ast.AsyncWith)): found.add("with")
+            elif isinstance(n, ast.Lambda): found.add("lambda")
+            elif isinstance(n, ast.JoinedStr): found.add("f-strings")
+            elif isinstance(n, (ast.ListComp, ast.DictComp, ast.SetComp, ast.GeneratorExp)): found.add("comprensiones")
+            elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "input": found.add("input")
+    except SyntaxError:
+        pass
+    out.append(sorted(found))
+sys.stdout.write(json.dumps(out))
+`;
+
+  const proc = spawnSync("python3", ["-c", pyScanner], {
+    input: JSON.stringify(items),
+    encoding: "utf8",
+    maxBuffer: 10 * 1024 * 1024
+  });
+  const detected = proc.status === 0 ? JSON.parse(proc.stdout) : items.map(() => []);
+
+  const TAUGHT = {
+    "f-strings": { mod: 1, les: 3, label: "M1-L3 (`m1-leccion-3`)" },
+    for: { mod: 3, les: 1, label: "M3-L1 (`m3-leccion-1`)" },
+    if: { mod: 4, les: 1, label: "M4-L1 (`m4-leccion-1`)" },
+    input: { mod: 6, les: 1, label: "M6-L1 (`m6-leccion-1`)" },
+    while: { mod: 6, les: 2, label: "M6-L2 (`m6-leccion-2`)" },
+    def: { mod: 7, les: 1, label: "M7-L1 (`m7-leccion-1`)" },
+    import: { mod: 7, les: 6, label: "M7-L6 (`m7-leccion-6`)" },
+    class: { mod: 8, les: 1, label: "M8-L1 (`m8-leccion-1`)" },
+    with: { mod: 9, les: 1, label: "M9-L1 (`m9-leccion-1`)" },
+    try: { mod: 9, les: 3, label: "M9-L3 (`m9-leccion-3`)" },
+    comprensiones: { mod: 11, les: 2, label: "M11-L2 (`m11-leccion-2`)" },
+    lambda: { mod: 12, les: 1, label: "M12-L1 (`m12-leccion-1`)" }
+  };
+
+  const firstSeen = {};
+  const prematureRows = [];
+
+  items.forEach((it, idx) => {
+    for (const concept of detected[idx]) {
+      const t = TAUGHT[concept];
+      if (!t) continue;
+      if (!firstSeen[concept]) {
+        firstSeen[concept] = { ...it, taught: t };
+      }
+      const isBefore = it.modNum < t.mod || (it.modNum === t.mod && it.lesNum < t.les);
+      if (isBefore) {
+        prematureRows.push(`| \`${it.chapterId}\` (${it.source}) | \`${concept}\` | ${t.label} |`);
+      }
+    }
+  });
+
+  return { firstSeen, prematureRows, TAUGHT };
+}
+
 function isTrivialRegex(regexStr) {
   if (!regexStr) return false;
   return /^(\^)?(\.|\[\\s\\S\]|\\S)(\+|\*)(\$)?$/.test(String(regexStr));
@@ -194,7 +298,6 @@ const preSolvedSet = detectPreSolvedStarters(exercises, vfs);
 const M1_M12_IDS = new Set(Array.from({ length: 12 }, (_, i) => `mod-${i + 1}`));
 const m1m12Chapters = chapters.filter((c) => M1_M12_IDS.has(c.moduleId));
 
-// Map exercise -> chapterId & moduleId
 const exToChapter = new Map();
 for (const ch of chapters) {
   for (const m of ch.html.matchAll(/data-exercise-id="([^"]+)"/g)) {
@@ -202,9 +305,7 @@ for (const ch of chapters) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// 1. TABLA POR LECCIÓN (M1–M12)
-// ---------------------------------------------------------------------------
+// 1. Tabla por lección (M1–M12)
 const lessonRows = [];
 for (const ch of m1m12Chapters) {
   const html = ch.html;
@@ -225,98 +326,68 @@ for (const ch of m1m12Chapters) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// 2. TABLA POR EJERCICIO (todos los legacy sin v2 en M1–M12 + conteo global)
-// ---------------------------------------------------------------------------
-const legacyExRows = [];
-let totalLegacy = 0;
-let legacyWithHidden = 0;
-let legacyWithHints = 0;
-let legacyWithLevel = 0;
-let legacyTrivialCount = 0;
+// 2. Separación M1–M12 vs M13–M18 + tabla detallada de ejercicios legacy M1–M12
+const legacyM1M12Rows = [];
+const statsM1M12 = { total: 0, hidden: 0, hints: 0, level: 0, singleTest: 0, regexOnly: 0, withInputs: 0, preSolved: 0, trivial: 0 };
+const statsM13M18 = { total: 0, preSolved: 0 };
 
 for (const [id, ex] of Object.entries(exercises)) {
   const loc = exToChapter.get(id) || { chapterId: "?", moduleId: "?" };
   const isLegacy = !(Array.isArray(ex.hints) && ex.hints.length >= 3 && [1, 2, 3].includes(Number(ex.level)));
   if (!isLegacy) continue;
-  totalLegacy += 1;
   const tests = ex.tests || [];
   const hasHidden = tests.some((t) => Boolean(t.hidden));
   const hasHints = Array.isArray(ex.hints) && ex.hints.length > 0;
   const hasLevel = [1, 2, 3].includes(Number(ex.level));
+  const isSingleTest = tests.length === 1;
+  const isRegexOnly = tests.length > 0 && tests.every((t) => Boolean(t.regex));
+  const hasInputs = tests.some((t) => Array.isArray(t.inputs) && t.inputs.length > 0);
   const isPreSolved = preSolvedSet.has(id);
   const trivialTests = tests.filter((t) => isTrivialRegex(t.regex)).map((t) => `\`${t.regex}\``);
-  if (hasHidden) legacyWithHidden += 1;
-  if (hasHints) legacyWithHints += 1;
-  if (hasLevel) legacyWithLevel += 1;
-  if (trivialTests.length > 0) legacyTrivialCount += 1;
 
-  legacyExRows.push(
-    `| \`${id}\` | \`${loc.chapterId}\` | ${tests.length} | ${hasHidden ? "Sí" : "No"} | ${hasHints ? "Sí" : "No"} | ${hasLevel ? ex.level : "No"} | ${isPreSolved ? "**Sí**" : "No"} | ${trivialTests.length ? trivialTests.join(", ") : "No"} |`
-  );
-}
+  if (M1_M12_IDS.has(loc.moduleId)) {
+    statsM1M12.total += 1;
+    if (hasHidden) statsM1M12.hidden += 1;
+    if (hasHints) statsM1M12.hints += 1;
+    if (hasLevel) statsM1M12.level += 1;
+    if (isSingleTest) statsM1M12.singleTest += 1;
+    if (isRegexOnly) statsM1M12.regexOnly += 1;
+    if (hasInputs) statsM1M12.withInputs += 1;
+    if (isPreSolved) statsM1M12.preSolved += 1;
+    if (trivialTests.length > 0) statsM1M12.trivial += 1;
 
-// ---------------------------------------------------------------------------
-// 3. MAPA DE DEPENDENCIAS CONCEPTUALES (conceptos usados antes de enseñarse)
-// ---------------------------------------------------------------------------
-const CONCEPT_INTRO = [
-  { name: "`input()`", re: /\binput\s*\(/, taughtIn: "M6-L1 (`m6-leccion-1`)", taughtMod: 6 },
-  { name: "`import` / módulos", re: /^\s*(?:import|from)\s+\w+/m, taughtIn: "M7-L6 / M8-L5 (`m7-leccion-6`)", taughtMod: 7 },
-  { name: "`def` (funciones)", re: /^\s*def\s+\w+\s*\(/m, taughtIn: "M7-L1 (`m7-leccion-1`)", taughtMod: 7 },
-  { name: "`class` (clases)", re: /^\s*class\s+\w+/m, taughtIn: "M8-L1 (`m8-leccion-1`)", taughtMod: 8 },
-  { name: "`open()` / archivos", re: /\bopen\s*\(/, taughtIn: "M9-L1 (`m9-leccion-1`)", taughtMod: 9 },
-  { name: "`try / except`", re: /^\s*try\s*:/m, taughtIn: "M9-L3 (`m9-leccion-3`)", taughtMod: 9 },
-  { name: "f-strings (`f\"...\"`)", re: /\bf["']/, taughtIn: "M1-L3 (`m1-leccion-3`)", taughtMod: 1, taughtLesson: 3 }
-];
-
-const depFindings = [];
-for (const ch of m1m12Chapters) {
-  const modNum = Number(ch.moduleId.replace("mod-", ""));
-  const lesMatch = ch.id.match(/leccion-(\d+)/);
-  const lesNum = lesMatch ? Number(lesMatch[1]) : 99;
-
-  // Check playgrounds
-  const pgs = [...ch.html.matchAll(/<div\s+class="code-playground"[^>]*data-filename="([^"]+)"[^>]*>[\s\S]*?<textarea[^>]*>([\s\S]*?)<\/textarea>/gi)];
-  for (const pg of pgs) {
-    const fn = pg[1];
-    const code = decodeHtmlEntities(pg[2]);
-    for (const c of CONCEPT_INTRO) {
-      const before = modNum < c.taughtMod || (c.taughtLesson && modNum === c.taughtMod && lesNum < c.taughtLesson);
-      if (before && c.re.test(code)) {
-        depFindings.push(`| \`${ch.id}\` (playground \`${fn}\`) | ${c.name} | ${c.taughtIn} |`);
-      }
-    }
-  }
-  // Check mounted exercises
-  for (const m of ch.html.matchAll(/data-exercise-id="([^"]+)"/g)) {
-    const ex = exercises[m[1]];
-    if (!ex) continue;
-    const code = (ex.starterCode || "") + "\n" + (ex.solution || "");
-    for (const c of CONCEPT_INTRO) {
-      const before = modNum < c.taughtMod || (c.taughtLesson && modNum === c.taughtMod && lesNum < c.taughtLesson);
-      if (before && c.re.test(code)) {
-        depFindings.push(`| \`${ch.id}\` (ejercicio \`${ex.id}\`) | ${c.name} | ${c.taughtIn} |`);
-      }
-    }
+    legacyM1M12Rows.push(
+      `| \`${id}\` | \`${loc.chapterId}\` | ${tests.length} | ${hasHidden ? "Sí" : "No"} | ${hasHints ? "Sí" : "No"} | ${hasLevel ? ex.level : "No"} | ${isPreSolved ? "**Sí**" : "No"} | ${trivialTests.length ? trivialTests.join(", ") : "No"} |`
+    );
+  } else {
+    statsM13M18.total += 1;
+    if (isPreSolved) statsM13M18.preSolved += 1;
   }
 }
 
-// ---------------------------------------------------------------------------
-// 6. PLAN DE LOTES (3B–3M) CON CONTEOS REALES POR MÓDULO
-// ---------------------------------------------------------------------------
+// 3. Escaneo AST real de dependencias conceptuales
+const { firstSeen, prematureRows, TAUGHT } = scanAstDependencies(m1m12Chapters, exercises);
+const firstSeenRows = Object.entries(TAUGHT).map(([concept, t]) => {
+  const fsItem = firstSeen[concept];
+  if (!fsItem) return `| \`${concept}\` | ${t.label} | (no aparece) | — |`;
+  const isBefore = fsItem.modNum < t.mod || (fsItem.modNum === t.mod && fsItem.lesNum < t.les);
+  return `| \`${concept}\` | ${t.label} | \`${fsItem.chapterId}\` (${fsItem.source}) | ${isBefore ? "⚠️ Prematuro" : "✅ En orden"} |`;
+});
+
+// 6. Plan de lotes 3B–3M con estimación de esfuerzo y M5-L4 como hogar único de referencias/copias
 const lotMeta = [
-  { lot: "3B", mod: "mod-1", note: "L2–L6 + resumen (M1-L1 ya está en v2); eliminar `input()` prematuro en `ej-suma-input` o contextualizar; reescribir `ej-2-*` con contextos propios." },
-  { lot: "3C", mod: "mod-2", note: "L1–L4 + resumen; reemplazar contexto de invitados/lugares; añadir subsección de referencias/copias." },
-  { lot: "3D", mod: "mod-3", note: "L1–L6 + resumen + **Proyecto integrador 1** (boleta/resumen con listas, bucles y tuplas); corregir starters `ej-4-14`, `ej-4-15`." },
-  { lot: "3E", mod: "mod-4", note: "L1–L5 + resumen; corregir starter `ej-5-12` y tests triviales `ej-5-12`, `ej-5-13`; reemplazar ejercicios de alienígenas." },
-  { lot: "3F", mod: "mod-5", note: "L1–L4 + resumen; corregir test trivial `ej-6-12`; reemplazar ejercicios de ríos/glosario/mascotas." },
-  { lot: "3G", mod: "mod-6", note: "L1–L3 + resumen + **Proyecto integrador 2** (encuesta/gestor interactivo); añadir `data-inputs` a los 6 playgrounds de M6 hoy en `SKIP`." },
-  { lot: "3H", mod: "mod-7", note: "L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial." },
-  { lot: "3I", mod: "mod-8", note: "L1–L6 + resumen; corregir test trivial `ej-9-15`; reemplazar Restaurante/Usuarios/Helados por dominio propio; reforzar lectura de docs stdlib." },
-  { lot: "3J", mod: "mod-9", note: "L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds hoy en `SKIP`." },
-  { lot: "3K", mod: "mod-10", note: "L1–L3 + resumen; **reforzar práctica** (hoy solo 3 ejercicios → llevar a 6–9); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración metódica." },
-  { lot: "3L", mod: "mod-11", note: "L1–L4 + resumen; reforzar `is` vs `==` y copias `copy`/`deepcopy`; todos los ejercicios con `hints` + `level`." },
-  { lot: "3M", mod: "mod-12", note: "L1–L5 + resumen + **Proyecto integrador 4 (Mini banco)** preparado para continuar con POO avanzada en M13." }
+  { lot: "3B", mod: "mod-1", effort: "M (~2–3 h)", note: "L2–L6 + resumen (M1-L1 ya en v2); eliminar `input()` en `ej-suma-input` y `import` en `ej-2-11`; reescribir `ej-2-*` con contextos propios; ampliar L5/L6 a ≥2 ejercicios." },
+  { lot: "3C", mod: "mod-2", effort: "M (~2 h)", note: "L1–L4 + resumen; reemplazar contexto invitados/lugares; limpiar `if`/`for` prematuros en M2-L4." },
+  { lot: "3D", mod: "mod-3", effort: "L (~3 h)", note: "L1–L6 + resumen + **Proyecto integrador 1** (boleta/resumen con listas, bucles y tuplas); corregir starters `ej-4-14`, `ej-4-15`." },
+  { lot: "3E", mod: "mod-4", effort: "M (~2 h)", note: "L1–L5 + resumen; corregir starter `ej-5-12` y tests triviales `ej-5-12`, `ej-5-13`; reemplazar alienígenas." },
+  { lot: "3F", mod: "mod-5", effort: "M (~2.5 h)", note: "L1–L4 + resumen; **hogar único de referencias, `is` vs `==` y copias (`copy`/`deepcopy`) en M5-L4** (junto a `deepcopy_demo.py`); limpiar `lambda` prematuro en M5-L3; corregir `ej-6-12`." },
+  { lot: "3G", mod: "mod-6", effort: "M (~2.5 h)", note: "L1–L3 + resumen + **Proyecto integrador 2** (encuesta/gestor interactivo); añadir `data-inputs` a los 6 playgrounds de M6 hoy en `SKIP`." },
+  { lot: "3H", mod: "mod-7", effort: "L (~3 h)", note: "L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial y puente de depuración." },
+  { lot: "3I", mod: "mod-8", effort: "L (~3 h)", note: "L1–L6 + resumen; corregir test trivial `ej-9-15`; reemplazar Restaurante/Usuarios/Helados por dominio propio; práctica de docs stdlib." },
+  { lot: "3J", mod: "mod-9", effort: "L (~3 h)", note: "L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`." },
+  { lot: "3K", mod: "mod-10", effort: "M (~2.5 h)", note: "L1–L3 + resumen; **reforzar práctica** (de 3 a 6–9 ejercicios); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración guiada por pruebas." },
+  { lot: "3L", mod: "mod-11", effort: "M (~2 h)", note: "L1–L4 + resumen; todos los ejercicios con `hints` + `level` y contextos propios (referencias/copias ya cubiertas en M5-L4)." },
+  { lot: "3M", mod: "mod-12", effort: "L (~3 h)", note: "L1–L5 + resumen + **Proyecto integrador 4 (Mini banco)** preparado para continuar con POO avanzada en M13." }
 ];
 
 const lotRows = lotMeta.map((lm) => {
@@ -325,17 +396,19 @@ const lotRows = lotMeta.map((lm) => {
   const exIds = chs.flatMap((c) => [...c.html.matchAll(/data-exercise-id="([^"]+)"/g)].map((m) => m[1]));
   const preCount = exIds.filter((id) => preSolvedSet.has(id)).length;
   const trivCount = exIds.filter((id) => (exercises[id]?.tests || []).some((t) => isTrivialRegex(t.regex))).length;
-  return `| **${lm.lot}** | \`${lm.mod}\` | ${toMigrate} lecc. + 1 res. | ${exIds.length} | ${preCount} | ${trivCount} | ${lm.note} |`;
+  return `| **${lm.lot}** | \`${lm.mod}\` | ${toMigrate} lecc. + 1 res. | ${exIds.length} | ${preCount} | ${trivCount} | ${lm.effort} | ${lm.note} |`;
 });
 
-const md = `# Auditoría Integral M1–M12 (Fase 3 — Lote 3A)
+const md = `# Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con \`npm run audit\` (\`tools/audit.mjs\`).
-> Estado base auditado: **${chapters.length} capítulos totales** (${m1m12Chapters.length} en M1–M12) y **${Object.keys(exercises).length} ejercicios totales** (**${totalLegacy} ejercicios legacy** aún sin contrato v2 completo).
+> Base auditada: **${chapters.length} capítulos totales** (${m1m12Chapters.length} en M1–M12) y **${Object.keys(exercises).length} ejercicios totales** (**${statsM1M12.total} legacy en M1–M12** y **${statsM13M18.total} legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
 ## 1. Tabla por lección (M1–M12)
+
+> **Leyenda:** *Trampas* cuenta únicamente bloques con la clase v2 \`callout-trap\` (los callouts legacy sin \`callout-trap\` figuran en *Callouts*). *Widgets* incluye \`.viz-card\`, \`.interactive-widget\` y \`.flow-diagram\`.
 
 | ID | Módulo | v2 | Palabras | h2 | Callouts | Trampas | Playgrounds | Widgets | Ejercicios | Gancho | Objetivos | Predice | Quiz c/ feedback |
 | :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :---: | :---: |
@@ -343,66 +416,56 @@ ${lessonRows.join("\n")}
 
 ---
 
-## 2. Tabla por ejercicio legacy (todos los ejercicios sin contrato v2)
+## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
-Resumen de los **${totalLegacy} ejercicios legacy**: con test oculto = **${legacyWithHidden}**, con \`hints\` = **${legacyWithHints}**, con \`level\` = **${legacyWithLevel}**, con starter pre-resuelto = **${preSolvedSet.size}** (los 12 conocidos), con test trivial (\`^.+\`, \`^[\\s\\S]+$\`, \`\\S\`) = **${legacyTrivialCount}**.
+- **M1–M12 (alcance Fase 3):** **${statsM1M12.total}** ejercicios legacy → con test oculto: **${statsM1M12.hidden}** | con \`hints\`: **${statsM1M12.hints}** | con \`level\`: **${statsM1M12.level}** | con **1 solo test**: **${statsM1M12.singleTest}** | **solo regex**: **${statsM1M12.regexOnly}** | **con \`inputs\`**: **${statsM1M12.withInputs}** | starters pre-resueltos: **${statsM1M12.preSolved}** | con test trivial: **${statsM1M12.trivial}**.
+- **M13–M18 (fuera de alcance en Fase 3):** **${statsM13M18.total}** ejercicios legacy (starters pre-resueltos: **${statsM13M18.preSolved}**, correspondiente a \`ej-e15-5\`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :--- |
-${legacyExRows.join("\n")}
+${legacyM1M12Rows.join("\n")}
 
 ---
 
-## 3. Mapa de dependencias conceptuales (conceptos usados antes de enseñarse en M1–M12)
+## 3. Mapa de dependencias conceptuales (escaneo AST real de playgrounds y starters en M1–M12)
 
-Se detectaron **${depFindings.length}** apariciones de conceptos en playgrounds o ejercicios anteriores al módulo/lección donde se enseñan formalmente:
+### 3.1 Primera aparición de cada concepto frente al orden oficial
+
+| Concepto | Enseñado en | Primera aparición (AST) | Estado |
+| :--- | :--- | :--- | :---: |
+${firstSeenRows.join("\n")}
+
+### 3.2 Todas las apariciones prematuras detectadas por AST (${prematureRows.length})
 
 | Ubicación | Concepto usado prematuramente | Dónde se enseña formalmente |
 | :--- | :--- | :--- |
-${depFindings.join("\n")}
-
-**Hallazgos prioritarios:**
-- **\`input()\` en \`ej-suma-input\` (M1-L4):** se usa en Módulo 1 pese a enseñarse recién en M6-L1. Debe corregirse en el Lote 3B (sin \`input()\`, con \`noVariableInput: true\` y \`astChecks\`).
-- **\`f-strings\` en \`m1-leccion-2\` (\`keywords_y_constantes.py\`):** usados en M1-L2 una lección antes de enseñarlos en M1-L3.
-- **\`import\` en M1–M6:** varios playgrounds demostrativos importan \`dis\`, \`sys\`, \`keyword\`, \`math\` o \`copy\` antes de M7-L6/M8-L5; deben moverse a bloques opcionales \`<details>\` ("Mira bajo el capó") o contextualizarse en 1 línea.
+${prematureRows.join("\n")}
 
 ---
 
 ## 4. Revisión de cobertura conceptual
 
-| Tema revisado | Estado actual en el libro | Propuesta para Fase 3 |
+| Tema revisado | Estado actual | Decisión única para Fase 3 |
 | :--- | :--- | :--- |
-| **(a) Referencias, \`is\` vs \`==\` y copia superficial vs profunda** | M1-L2 explica etiquetas e \`id()\`; M2/M3 mencionan slicing \`[:]\` como copia superficial. **No existe una lección o sección dedicada** que contraste \`is\` vs \`==\` y \`copy.copy\` vs \`copy.deepcopy\`. | Incorporar sección explícita de referencias y \`is\` vs \`==\` en **Lote 3C (M2)** y contraste \`copy\` / \`deepcopy\` en **Lote 3D (M3)** o **Lote 3L (M11)**. |
-| **(b) Cómo leer documentación oficial** | Mencionada conceptualmente en M0-L3 (\`docs.python.org/es/3/\`), pero **sin práctica guiada** en M1–M12. | Añadir mini-taller guiado de lectura de firmas y documentación de la biblioteca estándar en **Lote 3H (M7-L6)** y **Lote 3I (M8-L5)**. |
-| **(c) Depuración metódica** | Introducida en nivel inicial en M0-L5 (4 pasos) y en nivel profesional en M15-L2 (\`pdb\`), pero **sin puente intermedio** en M1–M12. | Reforzar depuración paso a paso con trazas de funciones en **Lote 3H (M7)** y depuración guiada por pruebas unitarias en **Lote 3K (M10)**. |
+| **(a) Referencias, \`is\` vs \`==\` y copia superficial vs profunda** | M1-L2 introduce referencias e \`id()\`; M5-L4 ya incluye \`deepcopy_demo.py\`, pero falta explicación dedicada de \`is\` vs \`==\` y \`copy\` vs \`deepcopy\`. | **Lugar único elegido: M5-L4 (Lote 3F)**, integrando \`is\` vs \`==\` y copia superficial/profunda junto a \`deepcopy_demo.py\` (sin duplicarlo en M2 ni M11). |
+| **(b) Cómo leer documentación oficial** | Mencionada en M0-L3 (\`docs.python.org/es/3/\`), sin taller guiado en M1–M12. | Integrar práctica guiada de firmas y documentación stdlib en **M7-L6 (Lote 3H)** y **M8-L5 (Lote 3I)**. |
+| **(c) Depuración metódica** | M0-L5 (4 pasos) y M15-L2 (\`pdb\`), sin puente intermedio en M1–M12. | Añadir refuerzo de trazas en funciones (**Lote 3H / M7**) y depuración guiada por pruebas (**Lote 3K / M10**). |
 
 ---
 
 ## 5. Riesgo de originalidad (M1–M10)
 
-Los siguientes módulos y ejercicios siguen de cerca la secuencia de títulos y enunciados clásicos de *Python Crash Course* (Eric Matthes) y deben **reescribirse con contextos latinoamericanos originales conservando sus IDs exactos** en cada lote:
-
-- **M1 (\`ej-2-1\` a \`ej-2-11\`):** mensaje simple, cita famosa, nombre con espacios, número ocho, número favorito → rehacer con contextos locales (avisos, boletas, horarios, temperaturas).
-- **M2 (\`ej-3-1\` a \`ej-3-11\`):** lista de invitados a cenar, cambiar invitado, reducir lista, lugares del mundo → rehacer con logística de eventos, rutas regionales y catálogos propios.
-- **M3 (\`ej-4-1\` a \`ej-4-15\`):** pizzas, animales, contar hasta veinte, un millón, buffet → rehacer con inventarios, series numéricas aplicadas y menús locales.
-- **M4 (\`ej-5-1\` a \`ej-5-13\`):** colores de alienígenas, etapas de la vida, frutas favoritas, hola admin, nombres de usuario → rehacer con tarifas de transporte, alertas climáticas y permisos reales.
-- **M5 (\`ej-6-1\` a \`ej-6-12\`):** glosario, ríos, encuesta de lenguajes, mascotas → rehacer con fichas de productos, regiones/ciudades y registros de estudio.
-- **M6 (\`ej-7-1\` a \`ej-7-10\`):** alquiler de auto, mesa en restaurante, ingredientes de pizza, entradas de cine, charcutería/sándwiches → rehacer con reservas locales, caja registradora y encuestas reales.
-- **M7 (\`ej-8-1\` a \`ej-8-17\`):** camiseta, ciudades, álbum, mensajes cortos, sándwiches (\`*args\`), perfil de usuario (\`**kwargs\`) → rehacer con funciones de cálculo de boletas, envíos y reportes.
-- **M8 (\`ej-9-1\` a \`ej-9-15\`):** \`Restaurante\`, \`Usuarios\`, \`CarritoDeHelados\`, \`Admin\`, \`Dado\`, \`Lotería\` → rehacer con modelos propios (biblioteca, cuenta de transporte, inventario, turnos).
-- **M9 (\`ej-10-1\` a \`ej-10-13\`):** \`pi_digits.txt\`, \`learning_python.txt\`, \`cats.txt\`, \`dogs.txt\`, \`alicia.txt\`, número favorito JSON → conservar archivos VFS para retrocompatibilidad o ampliar con enunciados y tareas originales (registrando cambios semánticos en \`docs/DECISIONES.md\`).
-- **M10 (\`ej-11-1\` a \`ej-11-3\`):** \`ciudad_pais\` y \`Empleado\` → ampliar a 6–9 ejercicios originales manteniendo los 3 IDs heredados.
+Enunciados y secuencias que siguen de cerca *Python Crash Course* (Eric Matthes) y deben reescribirse con contextos latinoamericanos originales conservando todos los IDs:
+- **M1 (\`ej-2-1\`–\`ej-2-11\`), M2 (\`ej-3-1\`–\`ej-3-11\`), M3 (\`ej-4-1\`–\`ej-4-15\`), M4 (\`ej-5-1\`–\`ej-5-13\`), M5 (\`ej-6-1\`–\`ej-6-12\`), M6 (\`ej-7-1\`–\`ej-7-10\`), M7 (\`ej-8-1\`–\`ej-8-17\`), M8 (\`ej-9-1\`–\`ej-9-15\`), M9 (\`ej-10-1\`–\`ej-10-13\`), M10 (\`ej-11-1\`–\`ej-11-3\`).**
 
 ---
 
 ## 6. Plan de lotes de migración (3B–3M)
 
-| Lote | Módulo | Alcance a migrar | Ejercicios actuales | Starters rotos | Tests triviales | Notas y entregables clave |
-| :---: | :--- | :--- | ---: | ---: | ---: | :--- |
+| Lote | Módulo | Alcance | Ejercicios | Starters rotos | Tests triviales | Esfuerzo | Notas y entregables clave |
+| :---: | :--- | :--- | ---: | ---: | ---: | :---: | :--- |
 ${lotRows.join("\n")}
-
-**Criterio de avance:** cada lote se ejecuta en su propia rama (\`fase-3-3b\`, \`fase-3-3c\`, …) con Pull Request a \`main\`, CI verde, cobertura v2 = 100 % del módulo y verificación de que ningún \`data-exercise-id\` ni ID de widget desapareció respecto a \`main\`.
 `;
 
 fs.writeFileSync(OUT_FILE, md, "utf8");
-console.log(`✅ Generado ${path.relative(ROOT, OUT_FILE)} (${md.length} bytes, ${m1m12Chapters.length} capítulos M1–M12, ${totalLegacy} ejercicios legacy, ${depFindings.length} dependencias prematuras).`);
+console.log(`✅ Generado ${path.relative(ROOT, OUT_FILE)} (M1–M12 legacy=${statsM1M12.total}, M13–M18 legacy=${statsM13M18.total}, AST prematuras=${prematureRows.length}).`);

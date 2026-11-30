@@ -340,402 +340,437 @@ window.BOOK_EXERCISES = {
   },
   "ej-2-1": {
     id: "ej-2-1",
-    title: "Ejercicio 2-1: Mensaje simple",
-    description:
-      "Asigna un mensaje a una variable llamada <code>message</code> y luego muéstralo en pantalla con <code>print()</code>.",
-    filename: "ejercicio_2_1.py",
-    starterCode: `# Asigna un texto a la variable message e imprímelo
-`,
-    solution: `message = "¡Hola, mundo de Python!"
-print(message)`,
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L2 introduce variables sin input(); los astChecks exigen la variable aviso e impiden hardcodear el texto en print().",
+    title: "Ejercicio 1.4: Aviso de horario de biblioteca",
+    description: "Crea la variable <code>aviso</code> con el texto <code>\"Biblioteca abierta hasta las 20:00\"</code> y muéstrala en pantalla usando <code>print(aviso)</code>.",
+    filename: "aviso_biblioteca.py",
+    starterCode: "# Crea la variable aviso e imprímela con print(aviso)\n",
+    solution: "aviso = \"Biblioteca abierta hasta las 20:00\"\nprint(aviso)",
+    hints: [
+      "Revisa la línea 1 del editor: primero necesitas asignar el texto pedido a una etiqueta en memoria.",
+      "Crea la variable <code>aviso</code> con <code>=</code> y luego pasa esa variable a <code>print()</code> sin comillas alrededor del nombre.",
+      "Escribe <code>aviso = \"Biblioteca abierta hasta las 20:00\"</code> y debajo <code>print(aviso)</code>."
+    ],
     tests: [
       {
-        label: "Imprime al menos 1 línea no vacía",
+        label: "Imprime el aviso de la biblioteca desde la variable aviso",
         inputs: [],
-        regex: "^.+$"
+        expectedLines: ["Biblioteca abierta hasta las 20:00"]
       }
     ],
     astChecks: [
-      {
-        requireVars: ["message"],
-        message: "Debes definir la variable `message`."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar el mensaje."
-      }
+      { requireVars: ["aviso"], message: "Define la variable `aviso`." },
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { forbidHardcoded: ["Biblioteca abierta hasta las 20:00"], message: "Imprime la variable `aviso` en vez de pasar el texto literal directo a `print()`." }
     ]
   },
-
   "ej-2-2": {
     id: "ej-2-2",
-    title: "Ejercicio 2-2: Mensajes simples (Variables)",
-    description:
-      "Asigna un texto a la variable <code>message</code> e imprímelo. Luego reasigna <code>message</code> con un texto diferente y vuelve a imprimirlo.",
-    filename: "ejercicio_2_2.py",
-    starterCode: `message = "Hola desde Python"
-print(message)
-
-# Reasigna la variable message y vuelve a imprimirla
-`,
-    solution: `message = "Primer mensaje desde Python"
-print(message)
-
-message = "Segundo mensaje actualizado"
-print(message)`,
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L2 evalúa reasignación de variables sin input(); requireReassignVars y forbidHardcoded impiden hardcodear.",
+    title: "Ejercicio 1.5: Cambio de turno en enfermería",
+    description: "Asigna <code>\"Turno mañana: Dra. Rojas\"</code> a la variable <code>turno</code> e imprímela. Luego reasigna la misma variable <code>turno</code> a <code>\"Turno tarde: Dr. Muñoz\"</code> y vuélvela a imprimir.",
+    filename: "cambio_turno.py",
+    starterCode: "turno = \"Turno mañana: Dra. Rojas\"\n# Imprime turno, reasígnala al turno de la tarde y vuelve a imprimirla\n",
+    solution: "turno = \"Turno mañana: Dra. Rojas\"\nprint(turno)\nturno = \"Turno tarde: Dr. Muñoz\"\nprint(turno)",
+    hints: [
+      "Ya tienes la primera asignación; ahora te faltan imprimirla, cambiar el valor de la misma etiqueta y volver a imprimir.",
+      "Debes usar exactamente el mismo nombre de variable (<code>turno</code>) dos veces con <code>=</code> para practicar la reasignación.",
+      "Añade <code>print(turno)</code>, luego <code>turno = \"Turno tarde: Dr. Muñoz\"</code> y finalmente otro <code>print(turno)</code>."
+    ],
     tests: [
       {
-        label: "Imprime 2 líneas distintas al reasignar message",
+        label: "Imprime ambos turnos con ñ tras reasignar la variable turno",
         inputs: [],
-        regex: "^.+\\n.+$",
-        requireDistinctLines: true
+        expectedLines: ["Turno mañana: Dra. Rojas", "Turno tarde: Dr. Muñoz"]
       }
     ],
     astChecks: [
-      {
-        requireVars: ["message"],
-        message: "Debes definir la variable `message`."
-      },
-      {
-        requireReassignVars: ["message"],
-        message: "Debes reasignar la variable `message` al menos una segunda vez."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar los mensajes."
-      }
+      { requireReassignVars: ["turno"], message: "Reasigna la variable `turno` al menos una vez." },
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { forbidHardcoded: ["Turno mañana: Dra. Rojas", "Turno tarde: Dr. Muñoz"], message: "Pasa la variable `turno` a `print()`, no los textos literales." }
     ]
   },
-
+  "ej-m1-2-3": {
+    id: "ej-m1-2-3",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L2 evalúa asignación múltiple e intercambio de variables sin input().",
+    title: "Ejercicio 1.6: Reto — Intercambio de origen y destino",
+    description: "Asigna <code>origen, destino = \"Valparaíso\", \"La Serena\"</code>, imprime <code>Ida: Valparaíso -> La Serena</code> pasando las variables a <code>print()</code>, intercambia <code>origen, destino = destino, origen</code> e imprime <code>Vuelta: La Serena -> Valparaíso</code>.",
+    filename: "intercambio_ruta.py",
+    starterCode: "origen = \"Valparaíso\"\ndestino = \"La Serena\"\n# Imprime la ida, intercambia origen y destino en una línea e imprime la vuelta\n",
+    solution: "origen = \"Valparaíso\"\ndestino = \"La Serena\"\nprint(\"Ida:\", origen, \"->\", destino)\norigen, destino = destino, origen\nprint(\"Vuelta:\", origen, \"->\", destino)",
+    hints: [
+      "Observa que necesitas dos salidas: una antes de intercambiar las etiquetas y otra después.",
+      "Usa asignación múltiple para intercambiar ambos valores sin variable auxiliar y pasa las etiquetas separadas por coma a <code>print()</code>.",
+      "Escribe <code>print(\"Ida:\", origen, \"->\", destino)</code>, luego <code>origen, destino = destino, origen</code> y finalmente <code>print(\"Vuelta:\", origen, \"->\", destino)</code>."
+    ],
+    tests: [
+      {
+        label: "Muestra ida y vuelta tras intercambiar origen y destino",
+        inputs: [],
+        expectedLines: ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso"]
+      }
+    ],
+    astChecks: [
+      { requireVars: ["origen", "destino"], message: "Usa las variables `origen` y `destino`." },
+      { requireTuples: true, message: "Usa intercambio simultáneo `origen, destino = destino, origen`." },
+      { forbidHardcoded: ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso"], message: "No escribas las rutas fijas: imprime las variables `origen` y `destino`." }
+    ]
+  },
   "ej-2-3": {
     id: "ej-2-3",
-    title: "Ejercicio 2-3: Mensaje personal",
-    description:
-      "Guarda el nombre de una persona en una variable e imprime un mensaje personalizado usando una <strong>f-string</strong>.",
-    filename: "ejercicio_2_3.py",
-    starterCode: `nombre = "Eric"
-# Construye e imprime un saludo personalizado usando una f-string
-`,
-    solution: `nombre = "Eric"
-print(f"Hola {nombre}, ¿te gustaría aprender algo de Python hoy?")`,
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L3 evalúa f-strings con una variable sin input(); requireFString y forbidHardcoded impiden hardcodear.",
+    title: "Ejercicio 1.7: Aviso de pedido con f-string",
+    description: "Guarda <code>\"Sofía\"</code> en la variable <code>cliente</code> y usa una <em>f-string</em> para imprimir exactamente <code>Hola Sofía, tu pedido de pan está listo.</code>.",
+    filename: "aviso_pedido.py",
+    starterCode: "cliente = \"Sofía\"\n# Imprime el saludo usando una f-string con {cliente}\n",
+    solution: "cliente = \"Sofía\"\nprint(f\"Hola {cliente}, tu pedido de pan está listo.\")",
+    hints: [
+      "Ya tienes la variable <code>cliente</code>; te falta construir el mensaje insertándola dentro del texto.",
+      "Recuerda anteponer la letra <code>f</code> antes de las comillas y rodear el nombre de la variable con llaves.",
+      "Completa con <code>print(f\"Hola {cliente}, tu pedido de pan está listo.\")</code>."
+    ],
     tests: [
       {
-        label: "Imprime un saludo en 1 línea no vacía",
+        label: "Imprime el aviso personalizado con tilde en Sofía y está",
         inputs: [],
-        regex: "^.+$"
+        expectedLines: ["Hola Sofía, tu pedido de pan está listo."]
       }
     ],
     astChecks: [
-      {
-        requireFString: true,
-        message: "Debes construir el saludo usando una f-string (ej. `f\"Hola {nombre}...\"`)."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes mostrar el mensaje con `print()`."
-      }
+      { requireVars: ["cliente"], message: "Define la variable `cliente`." },
+      { requireFString: true, message: "Usa una f-string (`f\"...\"`)." },
+      { forbidHardcoded: ["Hola Sofía, tu pedido de pan está listo."], message: "Interpola `{cliente}` en una f-string en lugar de escribir el texto fijo." }
     ]
   },
-
   "ej-2-4": {
     id: "ej-2-4",
-    title: "Ejercicio 2-4: Mayúsculas y minúsculas en nombres",
-    description:
-      "Guarda el nombre de una persona en una variable y muéstralo en 3 líneas distintas usando <code>lower()</code>, <code>upper()</code> y <code>title()</code>.",
-    filename: "ejercicio_2_4.py",
-    starterCode: `nombre = "ada lovelace"
-# Imprime el nombre usando .lower(), .upper() y .title()
-`,
-    solution: `nombre = "ada lovelace"
-print(nombre.lower())
-print(nombre.upper())
-print(nombre.title())`,
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L3 evalúa métodos .lower(), .upper() y .title() sobre una cadena fija sin input().",
+    title: "Ejercicio 1.8: Formatos de nombre de ciudad",
+    description: "Dada <code>ciudad = \"viña del mar\"</code>, imprime en 3 líneas sus versiones en minúsculas (<code>.lower()</code>), mayúsculas (<code>.upper()</code>) y formato título (<code>.title()</code>).",
+    filename: "formatos_ciudad.py",
+    starterCode: "ciudad = \"viña del mar\"\n# Imprime ciudad en lower, upper y title (3 líneas)\n",
+    solution: "ciudad = \"viña del mar\"\nprint(ciudad.lower())\nprint(ciudad.upper())\nprint(ciudad.title())",
+    hints: [
+      "Necesitas tres llamadas a <code>print()</code>, aplicando un método de cadena distinto en cada una.",
+      "Los tres métodos se invocan con punto y paréntesis vacíos sobre la variable <code>ciudad</code>.",
+      "Escribe <code>print(ciudad.lower())</code>, <code>print(ciudad.upper())</code> y <code>print(ciudad.title())</code>."
+    ],
     tests: [
       {
-        label: "Imprime 3 líneas distintas (minúsculas, mayúsculas y título)",
+        label: "Muestra viña del mar en minúsculas, mayúsculas y título con ñ/Ñ",
         inputs: [],
-        regex: "^.+\\n.+\\n.+$",
-        requireDistinctLines: true
+        expectedLines: ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar"]
       }
     ],
     astChecks: [
-      {
-        requireCalls: ["lower", "upper", "title", "print"],
-        message: "Debes usar los métodos `lower()`, `upper()`, `title()` y `print()`."
-      }
+      { requireVars: ["ciudad"], message: "Usa la variable `ciudad`." },
+      { requireCalls: ["lower", "upper", "title", "print"], message: "Invoca `.lower()`, `.upper()` y `.title()`." },
+      { forbidHardcoded: ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar"], message: "No escribas las salidas fijas: usa los métodos sobre `ciudad`." }
     ]
   },
-
   "ej-2-5": {
     id: "ej-2-5",
-    title: "Ejercicio 2-5: Cita famosa",
-    description:
-      "Encuentra una cita de una persona que admires e imprímela en una línea incluyendo las comillas alrededor de la cita en la salida.",
-    filename: "ejercicio_2_5.py",
-    starterCode: `# Imprime una cita famosa incluyendo comillas alrededor de la frase
-`,
-    solution: `print('Albert Einstein once said, "A person who never made a mistake never tried anything new."')`,
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L3 evalúa comillas internas y f-strings sin input().",
+    title: "Ejercicio 1.9: Cita de Gabriela Mistral",
+    description: "Usando las variables <code>autora</code> y <code>frase</code> junto con una <em>f-string</em>, imprime exactamente: <code>Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\"</code>.",
+    filename: "cita_mistral.py",
+    starterCode: "autora = \"Gabriela Mistral\"\nfrase = \"Donde haya un árbol que plantar, plántalo tú.\"\n# Imprime la cita incluyendo las comillas dobles alrededor de {frase}\n",
+    solution: "autora = \"Gabriela Mistral\"\nfrase = \"Donde haya un árbol que plantar, plántalo tú.\"\nprint(f'{autora} escribió: \"{frase}\"')",
+    hints: [
+      "Fíjate en que la salida esperada lleva comillas dobles visibles rodeando la frase.",
+      "Puedes envolver la <em>f-string</em> con comillas simples por fuera para escribir comillas dobles dentro sin conflicto (o escaparlas con <code>\\\"</code>).",
+      "Escribe <code>print(f'{autora} escribió: \"{frase}\"')</code>."
+    ],
     tests: [
       {
-        label: "Imprime 1 línea con comillas alrededor de la cita",
+        label: "Imprime la cita con comillas dobles y tildes exactas",
         inputs: [],
-        regex: '.*["\u201c\u201d].+["\u201c\u201d].*'
+        expectedLines: ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\""]
       }
     ],
     astChecks: [
-      {
-        requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar la cita."
-      }
+      { requireVars: ["autora", "frase"], message: "Conserva las variables `autora` y `frase`." },
+      { requireFString: true, message: "Usa una f-string para combinar `autora` y `frase`." },
+      { forbidHardcoded: ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\""], message: "Interpola `{autora}` y `{frase}` en la f-string." }
     ]
   },
-
   "ej-2-6": {
     id: "ej-2-6",
-    title: "Ejercicio 2-6: Cita famosa 2 (Strings y f-strings)",
-    description:
-      "Guarda el nombre <code>Albert Einstein</code> en la variable <code>famous_person</code>, construye la cita completa en <code>message</code> usando una <strong>f-string</strong> e imprímela: <code>Albert Einstein once said, \"A person who never made a mistake never tried anything new.\"</code>",
-    filename: "ejercicio_2_6.py",
-    starterCode: `famous_person = "Albert Einstein"
-quote = "A person who never made a mistake never tried anything new."
-# Construye message usando una f-string e imprímela
-`,
-    solution: `famous_person = "Albert Einstein"
-quote = "A person who never made a mistake never tried anything new."
-message = f'{famous_person} once said, "{quote}"'
-print(message)`,
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L3 evalúa .strip() y repr() sobre una cadena con espacios y tabulación sin input().",
+    title: "Ejercicio 1.10: Limpiar código de boleta",
+    description: "Dada <code>codigo = \"  \\tBOL-408\\n  \"</code>, imprime primero <code>repr(codigo)</code> para ver los caracteres ocultos y en la segunda línea imprime <code>codigo.strip()</code>.",
+    filename: "limpiar_boleta.py",
+    starterCode: "codigo = \"  \\tBOL-408\\n  \"\n# Imprime repr(codigo) y luego codigo.strip()\n",
+    solution: "codigo = \"  \\tBOL-408\\n  \"\nprint(repr(codigo))\nprint(codigo.strip())",
+    hints: [
+      "Necesitas dos llamadas a <code>print()</code>: una que muestre los escapes visibles y otra que muestre el código limpio.",
+      "<code>repr()</code> revela espacios, <code>\\t</code> y <code>\\n</code>; el método <code>.strip()</code> los elimina de ambos extremos.",
+      "Escribe <code>print(repr(codigo))</code> y debajo <code>print(codigo.strip())</code>."
+    ],
     tests: [
       {
-        label: "Formato exacto de la cita",
+        label: "Muestra la cadena cruda con repr() y luego BOL-408 limpio",
         inputs: [],
-        expectedOutput:
-          'Albert Einstein once said, "A person who never made a mistake never tried anything new."'
+        expectedLines: ["'  \\tBOL-408\\n  '", "BOL-408"]
       }
     ],
     astChecks: [
-      {
-        requireVars: ["famous_person", "message"],
-        message: "Debes asignar las variables `famous_person` y `message`."
-      },
-      {
-        requireFString: true,
-        message: "Debes construir el mensaje usando una f-string (ej. `f\"...\"`)."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes mostrar el resultado usando `print()`."
-      }
+      { requireVars: ["codigo"], message: "Usa la variable `codigo`." },
+      { requireCalls: ["repr", "strip", "print"], message: "Usa `repr()` y `.strip()`." },
+      { forbidHardcoded: ["BOL-408"], message: "Obtén `BOL-408` llamando a `codigo.strip()`." }
     ]
   },
-
   "ej-2-7": {
     id: "ej-2-7",
-    title: "Ejercicio 2-7: Eliminar espacios en nombres",
-    description:
-      "Guarda un nombre incluyendo espacios, tabulaciones (<code>\\t</code>) y saltos de línea (<code>\\n</code>) al inicio y al final. Imprímelo tal cual y luego muestra el resultado tras aplicar <code>lstrip()</code>, <code>rstrip()</code> y <code>strip()</code> (al menos 4 líneas).",
-    filename: "ejercicio_2_7.py",
-    starterCode: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
-# Imprime el valor original y luego aplicando .lstrip(), .rstrip() y .strip()
-`,
-    solution: `nombre = "\\t\\n  Ada Lovelace  \\n\\t"
-print("Original:", repr(nombre))
-print("lstrip:", repr(nombre.lstrip()))
-print("rstrip:", repr(nombre.rstrip()))
-print("strip:", repr(nombre.strip()))`,
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L3 evalúa encadenamiento de strip(), removeprefix() y removesuffix() sin input().",
+    title: "Ejercicio 1.11: Reto — Extraer dominio limpio de una URL",
+    description: "Dada <code>enlace = \"  https://portal.usm.cl/cursos  \"</code>, limpia bordes, quita el prefijo <code>\"https://\"</code> y el sufijo <code>\"/cursos\"</code> encadenando métodos, y muestra con una <em>f-string</em>: <code>Dominio limpio: portal.usm.cl</code>.",
+    filename: "limpiar_url.py",
+    starterCode: "enlace = \"  https://portal.usm.cl/cursos  \"\n# Encadena strip(), removeprefix() y removesuffix() e imprime con f-string\n",
+    solution: "enlace = \"  https://portal.usm.cl/cursos  \"\ndominio = enlace.strip().removeprefix(\"https://\").removesuffix(\"/cursos\")\nprint(f\"Dominio limpio: {dominio}\")",
+    hints: [
+      "El orden importa: si intentas quitar el prefijo antes de quitar los espacios iniciales, el prefijo no coincidirá.",
+      "Aplica primero <code>.strip()</code>, luego <code>.removeprefix()</code> y después <code>.removesuffix()</code>, guardando el resultado en una variable para imprimirlo en una <em>f-string</em>.",
+      "Escribe <code>dominio = enlace.strip().removeprefix(\"https://\").removesuffix(\"/cursos\")</code> y luego <code>print(f\"Dominio limpio: {dominio}\")</code>."
+    ],
     tests: [
       {
-        label: "Imprime al menos 4 líneas (original, lstrip, rstrip y strip)",
+        label: "Extrae exactamente portal.usm.cl y lo formatea con f-string",
         inputs: [],
-        regex: "^(?:.+\\n){3,}.+$"
+        expectedLines: ["Dominio limpio: portal.usm.cl"]
       }
     ],
     astChecks: [
-      {
-        requireCalls: ["lstrip", "rstrip", "strip", "print"],
-        message: "Debes aplicar `lstrip()`, `rstrip()`, `strip()` e imprimir los resultados con `print()`."
-      }
+      { requireVars: ["enlace"], message: "Usa la variable `enlace`." },
+      { requireCalls: ["strip", "removeprefix", "removesuffix", "print"], message: "Usa `.strip()`, `.removeprefix()` y `.removesuffix()`." },
+      { requireFString: true, message: "Usa una f-string para mostrar el resultado." },
+      { forbidHardcoded: ["Dominio limpio: portal.usm.cl", "portal.usm.cl"], message: "No escribas el dominio fijo: extráelo desde `enlace`." }
     ]
   },
-
   "ej-2-8": {
     id: "ej-2-8",
-    title: "Ejercicio 2-8: El número ocho (Operaciones aritméticas)",
-    description:
-      "Escribe 4 llamadas a <code>print()</code> que produzcan el número <code>8</code> en cuatro líneas usando una suma (<code>+</code>), una resta (<code>-</code>), una multiplicación (<code>*</code>) y una división (<code>/</code> o <code>//</code>).",
-    filename: "ejercicio_2_8.py",
-    starterCode: `# Imprime cuatro operaciones (+, -, *, / o //) que den 8
-`,
-    solution: `print(5 + 3)
-print(10 - 2)
-print(4 * 2)
-print(16 // 2)`,
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L4 evalúa los operadores aritméticos +, -, * y // sin input().",
+    title: "Ejercicio 1.12: Cuatro operaciones que dan 12",
+    description: "Escribe 4 llamadas a <code>print()</code> que muestren el número <code>12</code> usando respectivamente suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>) y división entera (<code>//</code>).",
+    filename: "operaciones_doce.py",
+    starterCode: "# Imprime 12 en cuatro líneas usando +, -, * y //\n",
+    solution: "print(7 + 5)\nprint(20 - 8)\nprint(3 * 4)\nprint(25 // 2)",
+    hints: [
+      "Necesitas cuatro líneas independientes con <code>print(...)</code> que calculen el mismo número.",
+      "Cada línea debe usar un operador aritmético distinto: <code>+</code>, <code>-</code>, <code>*</code> y <code>//</code> (sin escribir el <code>12</code> directamente).",
+      "Por ejemplo: <code>print(7 + 5)</code>, <code>print(20 - 8)</code>, <code>print(3 * 4)</code> y <code>print(25 // 2)</code>."
+    ],
     tests: [
       {
-        label: "Cuatro líneas con el valor 8 (acepta 8 o 8.0)",
+        label: "Imprime 12 en las 4 líneas calculadas con los 4 operadores",
         inputs: [],
-        expectedNumericLines: [8, 8, 8, 8]
+        expectedLines: ["12", "12", "12", "12"]
       }
     ],
     astChecks: [
-      {
-        requireOps: ["Add"],
-        message: "Debes incluir al menos una suma (`+`)."
-      },
-      {
-        requireOps: ["Sub"],
-        message: "Debes incluir al menos una resta (`-`)."
-      },
-      {
-        requireOps: ["Mult"],
-        message: "Debes incluir al menos una multiplicación (`*`)."
-      },
-      {
-        requireOps: ["Div", "FloorDiv"],
-        message: "Debes incluir al menos una división (`/` o `//`)."
-      },
-      {
-        forbidHardcoded: [8, "8"],
-        message: "No hagas trampa con `print(8)` o `print(\"8\")`; usa operaciones aritméticas."
-      }
+      { requireNumericAdd: true, message: "Incluye una suma numérica con `+`." },
+      { requireOps: ["Sub"], message: "Incluye una resta con `-`." },
+      { requireOps: ["Mult"], message: "Incluye una multiplicación con `*`." },
+      { requireOps: ["FloorDiv"], message: "Incluye una división entera con `//`." },
+      { forbidHardcoded: [12, "12"], message: "No imprimas `12` fijo: calcúlalo con los operadores." }
     ]
   },
-
   "ej-2-9": {
     id: "ej-2-9",
-    title: "Ejercicio 2-9: Número favorito",
-    description:
-      "Guarda tu número favorito en una variable. Luego, usando una <strong>f-string</strong>, crea un mensaje que revele cuál es tu número favorito e imprímelo.",
-    filename: "ejercicio_2_9.py",
-    starterCode: `# Guarda tu número favorito en una variable e imprímelo con una f-string
-`,
-    solution: `favorite_number = 7
-print(f"Mi número favorito es el {favorite_number}.")`,
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L4 evalúa división entera // y módulo % sobre variables definidas sin input().",
+    title: "Ejercicio 1.13: Reparto de empanadas con // y %",
+    description: "Dadas <code>empanadas = 23</code> y <code>personas = 4</code>, calcula <code>por_persona</code> usando <code>//</code> y <code>sobran</code> usando <code>%</code>, e imprime con una <em>f-string</em>: <code>Cada persona recibe 5 y sobran 3</code>.",
+    filename: "reparto_empanadas.py",
+    starterCode: "empanadas = 23\npersonas = 4\n# Calcula por_persona (//) y sobran (%) e imprime con f-string\n",
+    solution: "empanadas = 23\npersonas = 4\npor_persona = empanadas // personas\nsobran = empanadas % personas\nprint(f\"Cada persona recibe {por_persona} y sobran {sobran}\")",
+    hints: [
+      "Necesitas dos variables nuevas calculadas a partir de <code>empanadas</code> y <code>personas</code>.",
+      "Usa <code>//</code> para obtener el cociente entero y <code>%</code> para obtener el resto.",
+      "Asigna <code>por_persona = empanadas // personas</code>, <code>sobran = empanadas % personas</code> e imprime con <code>f\"Cada persona recibe {por_persona} y sobran {sobran}\"</code>."
+    ],
     tests: [
       {
-        label: "Imprime un mensaje con al menos un dígito",
+        label: "Calcula 5 por persona y 3 sobrantes usando // y %",
         inputs: [],
-        regex: ".*\\d+.*"
+        expectedLines: ["Cada persona recibe 5 y sobran 3"]
       }
     ],
     astChecks: [
-      {
-        requireMinVars: 1,
-        message: "Debes guardar tu número favorito en al menos una variable."
-      },
-      {
-        requireFString: true,
-        message: "Debes mostrar el mensaje usando una f-string."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar el mensaje."
-      }
+      { requireVars: ["empanadas", "personas", "por_persona", "sobran"], message: "Define `por_persona` y `sobran`." },
+      { requireOps: ["FloorDiv"], message: "Usa división entera `//`." },
+      { requireOps: ["Mod"], message: "Usa el operador módulo `%`." },
+      { requireFString: true, message: "Usa una f-string para la salida." },
+      { forbidHardcoded: ["Cada persona recibe 5 y sobran 3"], message: "No escribas el resultado fijo." }
     ]
   },
-
   "ej-suma-input": {
     id: "ej-suma-input",
-    title: "Ejercicio 2-9b: Suma interactiva con validación anti-trampa",
-    description:
-      "Lee dos números enteros usando <code>input()</code>, conviértelos con <code>int()</code>, súmalos con <code>+</code> e imprime únicamente el resultado.",
-    filename: "ejercicio_suma.py",
-    starterCode: `# Lee dos números enteros con int(input())
-# Súmalos con + e imprime únicamente el resultado
-`,
-    solution: `a = int(input())
-b = int(input())
-print(a + b)`,
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "ID heredado conservado por retrocompatibilidad; se eliminó input() prematuro (enseñado en M6-L1) y se evalúa conversión explícita con int() + suma numérica.",
+    title: "Ejercicio 1.14: Reto — Convertir precios en texto y sumar IVA",
+    description: "Los precios llegaron como texto: <code>precio_pan = \"1800\"</code> y <code>precio_queso = \"2200\"</code>. Conviértelos con <code>int()</code> para calcular <code>subtotal</code>, suma <code>760</code> de IVA en <code>total</code> e imprime con una <em>f-string</em>: <code>Subtotal: 4000 | Total: 4760</code>.",
+    filename: "suma_convertida.py",
+    starterCode: "precio_pan = \"1800\"\nprecio_queso = \"2200\"\n# Convierte con int(), calcula subtotal y total (+ 760) e imprime con f-string\n",
+    solution: "precio_pan = \"1800\"\nprecio_queso = \"2200\"\nsubtotal = int(precio_pan) + int(precio_queso)\ntotal = subtotal + 760\nprint(f\"Subtotal: {subtotal} | Total: {total}\")",
+    hints: [
+      "Si sumas directamente <code>precio_pan + precio_queso</code> obtendrás texto pegado en lugar de una suma matemática.",
+      "Convierte cada cadena con <code>int(...)</code> antes de sumar para obtener <code>subtotal</code> y luego súmale <code>760</code>.",
+      "Escribe <code>subtotal = int(precio_pan) + int(precio_queso)</code>, <code>total = subtotal + 760</code> y <code>print(f\"Subtotal: {subtotal} | Total: {total}\")</code>."
+    ],
     tests: [
       {
-        label: "Caso 1: 5 + 6 = 11",
-        inputs: ["5", "6"],
-        expectedOutput: "11"
-      },
-      {
-        label: "Caso 2: 10 + 25 = 35",
-        inputs: ["10", "25"],
-        expectedOutput: "35"
+        label: "Convierte ambos precios y muestra Subtotal: 4000 | Total: 4760",
+        inputs: [],
+        expectedLines: ["Subtotal: 4000 | Total: 4760"]
       }
     ],
     astChecks: [
-      {
-        requireCalls: ["input", "print"],
-        message: "Debes leer los datos con `input()` y mostrar el resultado con `print()`."
-      },
-      {
-        requireOps: ["Add"],
-        message: "Debes calcular la suma usando el operador `+` con variables/entradas."
-      },
-      {
-        forbidHardcoded: [11, "11", 35, "35"],
-        message: "No imprimas resultados fijos como `print(11)` o `print(\"11\")`; calcula la suma dinámicamente."
-      }
+      { requireCalls: ["int", "print"], message: "Usa `int()` para convertir las cadenas a enteros." },
+      { requireOps: ["Add"], message: "Suma los valores con `+`." },
+      { requireFString: true, message: "Usa una f-string para formatear la salida." },
+      { forbidHardcoded: [4000, 4760, "4000", "4760", "Subtotal: 4000 | Total: 4760"], message: "No hardcodees `4000` ni `4760`: calcúlalos convirtiendo con `int()`." }
     ]
   },
-
   "ej-2-10": {
     id: "ej-2-10",
-    title: "Ejercicio 2-10: Agregar comentarios a mis programas",
-    description:
-      "Escribe un pequeño programa que imprima un resultado e incluya al menos un comentario <code>#</code> útil explicando qué hace o por qué.",
-    filename: "ejercicio_2_10.py",
-    starterCode: `# Escribe tu comentario aquí y luego imprime un resultado
-`,
-    solution: `# Calcula el precio final aplicando 19% de IVA
-subtotal = 1000
-total = subtotal * 1.19
-print(f"Total con IVA: {total}")`,
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L5 evalúa escritura de comentarios con # junto a una conversión numérica determinista sin input().",
+    title: "Ejercicio 1.15: Documentar una conversión de temperatura",
+    description: "Agrega un comentario con <code>#</code> explicando el propósito de la fórmula, convierte <code>celsius = 20</code> a <code>fahrenheit = celsius * 9 / 5 + 32</code> e imprime con una <em>f-string</em>: <code>20 °C equivalen a 68.0 °F</code>.",
+    filename: "temperatura_comentada.py",
+    starterCode: "celsius = 20\n# Agrega un comentario útil, calcula fahrenheit e imprime el resultado\n",
+    solution: "# Convierte temperatura de grados Celsius a Fahrenheit (escala meteorológica)\ncelsius = 20\nfahrenheit = celsius * 9 / 5 + 32\nprint(f\"{celsius} °C equivalen a {fahrenheit} °F\")",
+    hints: [
+      "Necesitas conservar o escribir un comentario real con <code>#</code> y crear la variable <code>fahrenheit</code>.",
+      "Calcula la fórmula aritmética usando <code>celsius</code> y muestra ambos valores dentro de una <em>f-string</em> respetando el símbolo <code>°</code>.",
+      "Escribe <code>fahrenheit = celsius * 9 / 5 + 32</code> y luego <code>print(f\"{celsius} °C equivalen a {fahrenheit} °F\")</code>."
+    ],
     tests: [
       {
-        label: "Imprime al menos 1 línea no vacía",
+        label: "Calcula 68.0 °F e incluye comentario con #",
         inputs: [],
-        regex: "^.+$"
+        expectedLines: ["20 °C equivalen a 68.0 °F"]
       }
     ],
     astChecks: [
-      {
-        requireComment: true,
-        message: "Debes incluir al menos un comentario `#` real en tu código."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar una salida."
-      }
+      { requireComment: true, message: "Incluye al menos un comentario con `#`." },
+      { requireVars: ["celsius", "fahrenheit"], message: "Define `celsius` y `fahrenheit`." },
+      { requireFString: true, message: "Usa una f-string para imprimir el resultado." },
+      { forbidHardcoded: ["20 °C equivalen a 68.0 °F", 68.0], message: "Calcula `fahrenheit` con la fórmula en vez de escribir `68.0` fijo." }
     ]
   },
-
+  "ej-m1-5-2": {
+    id: "ej-m1-5-2",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L5 evalúa comentarios significativos junto a un cálculo de descuento sin input().",
+    title: "Ejercicio 1.16: Documentar regla de descuento estudiantil",
+    description: "Escribe un comentario con <code>#</code> explicando la regla de negocio (15 % de descuento estudiantil), calcula <code>precio_final = precio - precio * descuento</code> para <code>precio = 10000</code> y <code>descuento = 0.15</code>, e imprime con <em>f-string</em>: <code>Precio final: 8500.0</code>.",
+    filename: "descuento_estudiantil.py",
+    starterCode: "precio = 10000\ndescuento = 0.15\n# Explica la regla en un comentario, calcula precio_final e imprímelo\n",
+    solution: "# Aplica 15% de descuento estudiantil vigente en librería universitaria\nprecio = 10000\ndescuento = 0.15\nprecio_final = precio - precio * descuento\nprint(f\"Precio final: {precio_final}\")",
+    hints: [
+      "Te falta calcular el monto tras aplicar el descuento y mostrarlo con una <em>f-string</em>.",
+      "Usa multiplicación (<code>*</code>) y resta (<code>-</code>) sobre <code>precio</code> y <code>descuento</code>, manteniendo un comentario que explique el porqué.",
+      "Escribe <code>precio_final = precio - precio * descuento</code> y <code>print(f\"Precio final: {precio_final}\")</code>."
+    ],
+    tests: [
+      {
+        label: "Calcula Precio final: 8500.0 con comentario incluido",
+        inputs: [],
+        expectedLines: ["Precio final: 8500.0"]
+      }
+    ],
+    astChecks: [
+      { requireComment: true, message: "Incluye un comentario con `#` explicando la regla." },
+      { requireVars: ["precio", "descuento", "precio_final"], message: "Define `precio_final`." },
+      { requireOps: ["Sub"], message: "Usa `-` para restar el descuento." },
+      { requireOps: ["Mult"], message: "Usa `*` para calcular el monto descontado." },
+      { requireFString: true, message: "Usa una f-string para mostrar el total." },
+      { forbidHardcoded: [8500.0, 8500, "Precio final: 8500.0"], message: "No escribas `8500.0` fijo: calcúlalo desde `precio` y `descuento`." }
+    ]
+  },
   "ej-2-11": {
     id: "ej-2-11",
-    title: "Ejercicio 2-11: El Zen de Python",
-    description:
-      "Ejecuta <code>import this</code> para ver los 19 principios completos y deja un comentario <code>#</code> con los 2 o 3 principios que más te gusten.",
-    filename: "ejercicio_2_11.py",
-    starterCode: `# Importa el módulo this y escribe abajo tus principios favoritos
-`,
-    solution: `import this
-
-# Principios favoritos:
-# 1. "La legibilidad cuenta." porque el código se lee más veces de las que se escribe.
-# 2. "Simple es mejor que complejo." porque facilita mantener los programas.`,
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "ID heredado conservado; reescrito sin import this (import se enseña en M7-L6) para aplicar legibilidad del Zen de Python.",
+    title: "Ejercicio 1.17: Refactorizar nombres crípticos (Zen de Python)",
+    description: "Aplica el principio \"la legibilidad cuenta\": reemplaza las variables <code>a</code> y <code>b</code> por <code>precio_entrada = 4500</code>, <code>cantidad_entradas = 3</code> y <code>total_pagar = precio_entrada * cantidad_entradas</code>, e imprime con <em>f-string</em>: <code>Total por 3 entradas: 13500</code>.",
+    filename: "zen_legible.py",
+    starterCode: "a = 4500\nb = 3\n# Renombra las variables a nombres claros en snake_case y calcula total_pagar\n",
+    solution: "precio_entrada = 4500\ncantidad_entradas = 3\ntotal_pagar = precio_entrada * cantidad_entradas\nprint(f\"Total por {cantidad_entradas} entradas: {total_pagar}\")",
+    hints: [
+      "Observa los nombres poco descriptivos <code>a</code> y <code>b</code> del código inicial: cámbialos por los tres nombres pedidos.",
+      "Multiplica <code>precio_entrada</code> por <code>cantidad_entradas</code> y usa una <em>f-string</em> para insertar la cantidad y el total.",
+      "Escribe <code>total_pagar = precio_entrada * cantidad_entradas</code> y <code>print(f\"Total por {cantidad_entradas} entradas: {total_pagar}\")</code>."
+    ],
     tests: [
       {
-        label: "Imprime el texto oficial de El Zen de Python",
+        label: "Usa nombres legibles y muestra Total por 3 entradas: 13500",
         inputs: [],
-        regex: "The Zen of Python"
+        expectedLines: ["Total por 3 entradas: 13500"]
       }
     ],
     astChecks: [
-      {
-        requireImports: ["this"],
-        message: "Debes importar el módulo `this` (`import this`)."
-      },
-      {
-        requireComment: true,
-        message: "Debes dejar al menos un comentario `#` con tus principios favoritos."
-      }
+      { requireVars: ["precio_entrada", "cantidad_entradas", "total_pagar"], message: "Define `precio_entrada`, `cantidad_entradas` y `total_pagar`." },
+      { requireOps: ["Mult"], message: "Multiplica precio por cantidad usando `*`." },
+      { requireFString: true, message: "Usa una f-string para imprimir el mensaje." },
+      { forbidHardcoded: [13500, "Total por 3 entradas: 13500"], message: "Calcula `total_pagar` en lugar de escribir `13500` fijo." }
     ]
   },
-
+  "ej-m1-6-2": {
+    id: "ej-m1-6-2",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L6 aplica el Zen de Python (explícito y simple) sobre variables de tarifa sin input().",
+    title: "Ejercicio 1.18: Reto — Cálculo explícito de tarifa de viaje",
+    description: "Aplica \"explícito es mejor que implícito\": define <code>tarifa_base = 800</code>, <code>km_recorridos = 5</code>, <code>costo_km = 250</code> y <code>total_viaje = tarifa_base + km_recorridos * costo_km</code>, e imprime con <em>f-string</em>: <code>Tarifa total del viaje: 2050</code>.",
+    filename: "tarifa_explicita.py",
+    starterCode: "# Define tarifa_base, km_recorridos, costo_km y total_viaje de forma explícita\n",
+    solution: "tarifa_base = 800\nkm_recorridos = 5\ncosto_km = 250\ntotal_viaje = tarifa_base + km_recorridos * costo_km\nprint(f\"Tarifa total del viaje: {total_viaje}\")",
+    hints: [
+      "Divide el problema en cuatro variables claras antes de imprimir, en lugar de meter todos los números dentro de <code>print()</code>.",
+      "Combina <code>+</code> y <code>*</code> para calcular <code>total_viaje</code> a partir de las tres variables de entrada.",
+      "Asigna <code>total_viaje = tarifa_base + km_recorridos * costo_km</code> y muestra <code>print(f\"Tarifa total del viaje: {total_viaje}\")</code>."
+    ],
+    tests: [
+      {
+        label: "Calcula Tarifa total del viaje: 2050 de forma explícita",
+        inputs: [],
+        expectedLines: ["Tarifa total del viaje: 2050"]
+      }
+    ],
+    astChecks: [
+      { requireVars: ["tarifa_base", "km_recorridos", "costo_km", "total_viaje"], message: "Define las cuatro variables explícitas pedidas." },
+      { requireOps: ["Add"], message: "Usa `+` para sumar la tarifa base." },
+      { requireOps: ["Mult"], message: "Usa `*` para multiplicar kilómetros por costo." },
+      { requireFString: true, message: "Usa una f-string para la salida." },
+      { forbidHardcoded: [2050, "Tarifa total del viaje: 2050"], message: "No escribas `2050` fijo: calcúlalo con las variables." }
+    ]
+  },
   "ej-3-1": {
     id: "ej-3-1",
     title: "Ejercicio 3-1: Nombres",

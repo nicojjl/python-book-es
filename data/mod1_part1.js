@@ -261,20 +261,46 @@ SyntaxError: '(' was never closed</code></pre>
     id: "m1-leccion-2",
     title: "Lección 2. Variables",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 2 — Variables</h1>
-      <p>
-        Supón que estás calculando el precio con impuestos de cincuenta productos distintos y mañana la tasa cambia del 19% al 21%. Si escribiste <code>0.19</code> a mano en cincuenta líneas diferentes, tendrás que buscar y corregir cada una sin olvidar ninguna.
-        ¿Cómo guardamos un dato en memoria bajo un nombre claro para reutilizarlo o actualizarlo desde un único lugar? Para eso existen las <strong>variables</strong>.
+      <h1>Módulo 1 · Lección 2: Variables</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-1">M1-L1: Qué pasa cuando ejecutas hello_world.py</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar el modelo de variables en Python como etiquetas adhesivas sobre objetos en memoria.</li>
+            <li>Crear, reutilizar y reasignar variables siguiendo las reglas de nombrado y <code>snake_case</code>.</li>
+            <li>Usar asignación múltiple y constantes por convención sin usar características de lecciones posteriores.</li>
+            <li>Diagnosticar un <code>NameError</code> identificando errores tipográficos o usos antes de asignar.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Supón que gestionas los precios de un almacén en Valparaíso y la tasa de IVA cambia del 19 % al 21 %. Si escribiste <code>0.19</code> a mano en cincuenta líneas distintas, tendrás que buscarlas una por una rezando por no olvidar ninguna. ¿Cómo guardamos un dato en memoria bajo un nombre claro para reutilizarlo y actualizarlo desde un único lugar? Para eso existen las <strong>variables</strong> (<em>variables</em>).
       </p>
 
-      <h2>2.1 El modelo de objetos en Python: etiquetas, no cajas</h2>
+      <h2>1. El modelo de objetos: etiquetas, no cajas</h2>
       <p>
-        En muchos lenguajes se enseña que una variable es una "caja" donde guardas un valor. En Python esa metáfora puede confundirte más adelante: aquí <strong>todo dato es un objeto en memoria</strong> y una variable es simplemente una <strong>etiqueta adhesiva</strong> (referencia) que apunta hacia ese objeto.
+        En muchos cursos se enseña que una variable es una "caja" donde guardas un valor. En Python esa metáfora suele confundir más adelante: aquí <strong>todo dato es un objeto en memoria</strong> y una variable es simplemente una <strong>etiqueta adhesiva</strong> (<em>reference</em>) que apunta hacia ese objeto.
       </p>
       <p>
-        Todo objeto en Python tiene tres propiedades fundamentales que puedes inspeccionar en vivo: su <strong>identidad</strong> única en memoria (<code>id()</code>), su <strong>tipo</strong> (<code>type()</code>) y su <strong>valor</strong>. Veamos cómo se comportan en este primer ejemplo progresivo:
+        Todo objeto en Python tiene tres propiedades fundamentales: su <strong>identidad</strong> única en memoria (<code>id()</code>), su <strong>tipo</strong> (<code>type()</code>) y su <strong>valor</strong>. Cuando reasignas una variable a un dato nuevo, Python no sobrescribe el texto anterior: crea un objeto nuevo y despega la etiqueta para pegarla sobre él.
       </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-2-a">En <code>variables_etiquetas.py</code>, reasignamos <code>mensaje</code> a un texto distinto. ¿Cambiará el número devuelto por <code>id(mensaje)</code> o seguirá siendo el mismo?</label>
+          <textarea id="pred-m1-2-a" class="predict-input" rows="2" placeholder="Anota tu predicción antes de pulsar Ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> el <code>id()</code> cambia, porque Python crea un objeto de texto nuevo y mueve la etiqueta <code>mensaje</code> hacia él.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="variables_etiquetas.py">
         <textarea class="code-editor" spellcheck="false">mensaje = "Hola Python"
@@ -285,24 +311,24 @@ print(mensaje, "| nuevo id:", id(mensaje))</textarea>
       </div>
 
       <p>
-        En la línea 1, Python crea un objeto cadena <code>"Hola Python"</code> en alguna dirección de memoria y pega la etiqueta <code>mensaje</code> sobre él. Al ejecutar la línea 4, Python <em>no</em> sobrescribe las letras dentro del primer objeto: crea un objeto cadena nuevo <code>"Adiós Python"</code> con otro <code>id()</code> distinto y mueve la etiqueta <code>mensaje</code> al nuevo objeto.
-      </p>
-      <p>
-        Ahora observa qué ocurre cuando asignas una variable a otra (<code>b = a</code>). Ambas etiquetas apuntan exactamente al <strong>mismo objeto</strong> en memoria hasta que reasignes alguna de ellas:
+        Ahora observa qué ocurre cuando asignas una variable a otra (<code>b = a</code>). Ambas etiquetas apuntan al <strong>mismo objeto</strong> en memoria hasta que reasignes alguna de las dos. Comprueba el efecto en el siguiente bloque y en el simulador interactivo:
       </p>
 
       <div class="code-playground" data-filename="referencias_compartidas.py">
         <textarea class="code-editor" spellcheck="false">a = 1000
 b = a
-print("¿Mismo objeto?", id(a) == id(b), "| id(a):", id(a), "| id(b):", id(b))
+print("¿Mismo objeto?", id(a) == id(b))
 
 a = 2000
-print("Tras reasignar a -> a:", a, "b:", b, "| ¿Mismo objeto?", id(a) == id(b))</textarea>
+print("a:", a, "| b:", b, "| ¿Mismo objeto?", id(a) == id(b))</textarea>
       </div>
 
-      <p>
-        Al principio <code>id(a) == id(b)</code> devuelve <code>True</code> porque copiar una referencia no duplica el objeto en memoria. Cuando luego hacemos <code>a = 2000</code>, movemos únicamente la etiqueta <code>a</code> hacia el nuevo entero <code>2000</code>, mientras que <code>b</code> sigue apuntando tranquilamente a <code>1000</code>.
-      </p>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>referencias_compartidas.py</code>, agrega una línea final <code>b = 2000</code> e imprime <code>a</code> y <code>b</code>. Comprueba que <code>a</code> y <code>b</code> ahora valen lo mismo sin interferir entre sí.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m1-vars-memory">
         <div class="widget-title">Simulador animado: Variables como etiquetas en memoria</div>
@@ -317,99 +343,194 @@ print("Tras reasignar a -> a:", a, "b:", b, "| ¿Mismo objeto?", id(a) == id(b))
         <div class="flow-status" id="m1-vars-explain" style="margin-top: 6px;"></div>
       </div>
 
-      <h2>2.2 Reglas de nombrado, palabras reservadas y <code>snake_case</code></h2>
+      <h2>2. Reglas de nombrado, <code>snake_case</code> y asignación múltiple</h2>
       <p>
-        Python impone reglas estrictas para los nombres de variables: solo pueden usar letras, números y guiones bajos (<code>_</code>), jamás pueden empezar por un dígito y distinguen entre mayúsculas y minúsculas (<code>edad</code> y <code>Edad</code> son dos etiquetas diferentes).
+        Python impone reglas claras para los nombres de variables: solo admiten letras, números y guiones bajos (<code>_</code>), jamás pueden empezar por un dígito y distinguen mayúsculas de minúsculas (<code>edad</code> y <code>Edad</code> son etiquetas distintas). Por convención oficial (PEP 8), las variables se escriben en minúsculas separadas por guiones bajos (<code>snake_case</code>, como <code>precio_pan</code>) y las <strong>constantes</strong> en <code>MAYÚSCULAS</code> (como <code>IVA_CHILE</code>).
       </p>
       <p>
-        Además, nunca puedes usar una <strong>palabra reservada</strong> del lenguaje (como <code>if</code>, <code>for</code>, <code>class</code> o <code>return</code>). Puedes consultar la lista completa en tu propia versión de Python usando el módulo estándar <code>keyword</code>. Por convención oficial (PEP 8), las variables se escriben en minúsculas separadas por guiones bajos (<code>snake_case</code>), mientras que las <strong>constantes</strong> (valores que no deberían cambiar) se escriben en <code>MAYÚSCULAS</code>.
+        Además, puedes crear varias variables en una misma línea usando <strong>asignación múltiple</strong> (<em>multiple assignment</em>) e incluso intercambiar sus valores sin variables temporales:
       </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-2-b">Si hacemos <code>x, y = 10, 20</code> y luego <code>x, y = y, x</code>, ¿qué imprimirá <code>print(x, y)</code>?</label>
+          <textarea id="pred-m1-2-b" class="predict-input" rows="2" placeholder="Anota qué valores esperas para x e y..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python evalúa toda la derecha primero y luego asigna a la izquierda, intercambiando ambos valores limpiamente (<code>20 10</code>).</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="keywords_y_constantes.py">
-        <textarea class="code-editor" spellcheck="false">import keyword
-
-print("Cantidad de palabras reservadas:", len(keyword.kwlist))
-print("Primeras 8:", keyword.kwlist[:8])
-
-# Asignación múltiple y constante por convención
-x, y, z = 10, 20, 30
+        <textarea class="code-editor" spellcheck="false">x, y, z = 10, 20, 30
 MAX_CONEXIONES = 5000
-print(f"Coordenadas: {x}, {y}, {z} | Límite: {MAX_CONEXIONES}")</textarea>
+print("Coordenadas:", x, y, z, "| Límite:", MAX_CONEXIONES)
+
+x, y = y, x
+print("Tras intercambiar -> x:", x, "| y:", y)</textarea>
       </div>
 
-      <p>
-        La primera regla de la lista es la más importante: si un nombre empieza por un dígito (<code>1_usuario</code>) o contiene un espacio o guion medio (<code>mi-variable</code>), Python ni siquiera iniciará el programa y lanzará un <code>SyntaxError</code> durante la lectura inicial del archivo. En cambio, usar <code>snake_case</code> descriptivo como <code>total_factura</code> o <code>nombre_cliente</code> convierte el código en prosa legible.
-      </p>
-      <p>
-        La asignación múltiple (<code>x, y, z = 10, 20, 30</code>) evalúa primero todos los valores de la derecha y luego los enlaza de izquierda a derecha con cada etiqueta. Esto resulta muy práctico para inicializar coordenadas o intercambiar valores en una sola línea sin necesitar variables temporales.
-      </p>
-
-      <div class="callout">
-        <div class="callout-title">Trampa común: sobrescribir funciones integradas como <code>print</code> o <code>list</code></div>
+      <details class="under-the-hood">
+        <summary>🔧 Mira bajo el capó (opcional): palabras reservadas del lenguaje</summary>
         <p>
-          Python te permite escribir <code>print = "hola"</code> sin lanzar error inmediato, porque <code>print</code> no es una palabra reservada sino un nombre integrado. Sin embargo, a partir de ese instante la etiqueta <code>print</code> deja de apuntar a la función y cuando intentes llamar <code>print("algo")</code> obtendrás <code>TypeError: 'str' object is not callable</code>.
+          Python reserva ciertas palabras clave (como <code>if</code>, <code>for</code>, <code>class</code> o <code>return</code>) que nunca puedes usar como nombres de variable. Más adelante aprenderás a usar <code>import</code> para inspeccionar módulos de la biblioteca estándar como <code>keyword</code>, donde vive la lista oficial <code>keyword.kwlist</code> (35 palabras en Python 3.12).
         </p>
-      </div>
+      </details>
 
-      <h2>2.3 Tipado dinámico y lectura profunda de <code>NameError</code></h2>
+      <h2>3. Tipado dinámico y cómo leer un <code>NameError</code></h2>
       <p>
-        Python es de <strong>tipado dinámico</strong> porque el tipo vive en el objeto y no en la etiqueta: la misma variable puede apuntar primero a un texto y luego a un número sin declarar tipos por adelantado. Sin embargo, es de <strong>tipado fuerte</strong>: no mezcla tipos incompatibles en silencio.
-      </p>
-      <p>
-        Uno de los tropiezos más habituales es escribir mal el nombre de una variable o intentar leerla antes de haberla asignado. Ejecuta este bloque para provocar un <code>NameError</code>:
+        Python tiene <strong>tipado dinámico</strong> (<em>dynamic typing</em>): la misma etiqueta puede apuntar primero a un texto y después a un número, porque el tipo pertenece al objeto y no a la variable. Sin embargo, si intentas leer una etiqueta que nunca asignaste o que escribiste con una letra de menos, Python lanza un <code>NameError</code>. Ejecuta este bloque para ver el mensaje real:
       </p>
 
-      <div class="code-playground" data-filename="error_nombre.py">
-        <textarea class="code-editor" spellcheck="false">message = "Hello Python Crash Course reader!"
+      <div class="code-playground" data-filename="error_nombre.py" data-expected-error="NameError">
+        <textarea class="code-editor" spellcheck="false">mensaje = "Hola lectores de Python"
 print(mesage)</textarea>
       </div>
 
-      <div class="code-block">
-        <div class="code-block-header"><span>Traceback</span><span>Salida de error</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "error_nombre.py", line 2, in &lt;module&gt;
-    print(mesage)
-          ^^^^^^
-NameError: name 'mesage' is not defined</code></pre>
-      </div>
-
       <p>
-        Al ejecutar este bloque, Python detecta en tiempo de compilación la estructura general, pero cuando la Máquina Virtual llega a la línea 2 busca el nombre <code>mesage</code> en el espacio de nombres local, luego en el global y por último en los nombres integrados. Al no encontrarlo en ninguno, construye un objeto <code>NameError</code> y detiene la ejecución antes de llamar a <code>print()</code>.
-      </p>
-      <p>
-        Para diagnosticar cualquier <em>traceback</em> sigue siempre este orden: primero mira la última línea (<code>NameError: name 'mesage' is not defined</code>), luego sube una línea para ver qué token exacto señalan los acentos circunflejos (<code>^^^^^^</code>) y finalmente revisa en qué archivo y línea ocurrió (<code>line 2</code>). Verás de inmediato que sobra o falta una letra respecto a <code>message</code>. En versiones recientes de Python (3.10+), el intérprete incluso sugiere al final: <em>Did you mean: 'message'?</em> para ahorrarte tiempo.
+        En Python 3.12 el intérprete incluso sugiere la corrección probable (<code>NameError: name 'mesage' is not defined</code>). Esta característica de tipado dinámico hace que escribir prototipos sea muy ágil, pero exige disciplina al nombrar tus etiquetas: elige siempre nombres descriptivos que revelen qué dato guardan y en qué unidad se mide (por ejemplo, <code>duracion_segundos</code> o <code>temperatura_celsius</code> en lugar de <code>d</code> o <code>t</code>). Cuando vuelvas a leer tu propio código dos semanas después, agradecerás haber escrito nombres que se lean casi como una oración en español. Leer el nombre exacto entre comillas simples y compararlo letra por letra con tu asignación resuelve casi el 100 % de estos fallos.
       </p>
 
-      <div class="callout">
-        <div class="callout-title">Las constantes en Python son una convención social</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: sobrescribir funciones integradas como <code>print</code></div>
         <p>
-          A diferencia de Rust o C++, escribir <code>PI = 3.1416</code> en mayúsculas no bloquea la reasignación en memoria. Es un acuerdo entre programadores para avisar: "no modifiques este valor".
+          Python te permite escribir <code>print = "hola"</code> porque <code>print</code> no es una palabra reservada. Pero desde ese instante pierdes la función y al volver a llamarla aparece:
+        </p>
+        <pre><code>TypeError: 'str' object is not callable</code></pre>
+        <p>
+          <strong>Cómo evitarlo:</strong> nunca llames a tus variables <code>print</code>, <code>list</code>, <code>str</code> o <code>id</code>.
         </p>
       </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-1"></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: empezar nombres con números o usar guion medio</div>
+        <p>
+          Nombres como <code>1_usuario</code> o <code>total-boleta</code> rompen las reglas léxicas y detienen el script antes de arrancar con:
+        </p>
+        <pre><code>SyntaxError: invalid decimal literal</code></pre>
+        <p>
+          <strong>Cómo evitarlo:</strong> usa siempre guion bajo (<code>usuario_1</code>, <code>total_boleta</code>) y empieza por una letra.
+        </p>
+      </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-2"></div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) Si ejecutas <code>a = 500</code>, luego <code>b = a</code> y después <code>a = 900</code>, ¿qué valor tiene <code>b</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: reasignar a solo mueve la etiqueta a; no modifica el objeto al que apunta b.">
+            <input type="radio" name="q-m1-2-1" value="a" /> <code>900</code>, porque <code>b</code> siempre sigue a <code>a</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! b sigue apuntando al objeto 500 mientras a pasó a apuntar a 900.">
+            <input type="radio" name="q-m1-2-1" value="b" /> <code>500</code>, porque <code>b</code> sigue apuntando al objeto original.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: ambas variables son válidas y no se produce ningún error.">
+            <input type="radio" name="q-m1-2-1" value="c" /> Produce un <code>NameError</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de M1-L1) Si la línea 1 crea una variable válida pero la línea 2 olvida cerrar un paréntesis en <code>print(</code>, ¿qué imprime Python?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! La revisión de sintaxis detiene el archivo completo antes de ejecutar la línea 1.">
+            <input type="radio" name="q-m1-2-2" value="a" /> Nada: lanza <code>SyntaxError</code> antes de ejecutar la línea 1.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: SyntaxError impide que comience la ejecución.">
+            <input type="radio" name="q-m1-2-2" value="b" /> Ejecuta la línea 1 y falla recién al llegar a la línea 2.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: un paréntesis sin cerrar es SyntaxError, no NameError.">
+            <input type="radio" name="q-m1-2-2" value="c" /> Lanza <code>NameError</code> en la línea 1.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estos nombres cumple PEP 8 y es válido en Python para guardar el precio del pan?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los nombres de variables no pueden empezar con un dígito.">
+            <input type="radio" name="q-m1-2-3" value="a" /> <code>1_precio_pan</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el guion medio se interpreta como resta, no como parte del nombre.">
+            <input type="radio" name="q-m1-2-3" value="b" /> <code>precio-pan</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Usa minúsculas y guion bajo (snake_case) sin tildes ni espacios.">
+            <input type="radio" name="q-m1-2-3" value="c" /> <code>precio_pan</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Resuelve estos tres ejercicios para dominar creación, reasignación e intercambio de variables.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-2-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>En Python, una variable es una etiqueta (referencia) que apunta a un objeto en memoria.</li>
+          <li>Reasignar una variable crea un objeto nuevo y mueve la etiqueta, sin alterar otras etiquetas previas.</li>
+          <li>Usa <code>snake_case</code> en minúsculas para variables y <code>MAYÚSCULAS</code> para constantes (PEP 8).</li>
+          <li>La asignación múltiple (<code>a, b = b, a</code>) permite inicializar e intercambiar valores en una línea.</li>
+          <li>Un <code>NameError</code> indica una variable mal escrita o usada antes de definirla.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-3">Lección 3: Cadenas de texto (Strings)</a> aprenderás a limpiar, combinar y cortar texto con métodos modernos y <em>f-strings</em>.
+        </p>
+      </section>
     `
   },
   {
     id: "m1-leccion-3",
     title: "Lección 3. Cadenas de texto (Strings)",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 3 — Cadenas de texto (Strings)</h1>
-      <p>
-        Piensa en cualquier formulario de registro en internet: un usuario escribe <code>"  ANA@CORREO.COM "</code> con espacios accidentales y mayúsculas mezcladas, mientras otro escribe su nombre todo en minúsculas. Si guardaras esos datos tal cual, las búsquedas fallarían y los correos se duplicarían.
-        En Python, todo texto se representa mediante el tipo <strong><code>str</code></strong> (cadena de caracteres), un objeto rico en métodos para limpiar, transformar, dividir y formatear texto con precisión.
+      <h1>Módulo 1 · Lección 3: Cadenas de texto (Strings)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-2">M1-L2: Variables</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Transformar y limpiar texto usando métodos de cadenas (<code>strip</code>, <code>lower</code>, <code>upper</code>, <code>title</code>, <code>removeprefix</code>).</li>
+            <li>Explicar por qué las cadenas en Python son inmutables y cómo conservar los cambios al asignar.</li>
+            <li>Extraer subcadenas mediante rebanado (<em>slicing</em>) y dividir o unir texto con <code>split()</code> y <code>join()</code>.</li>
+            <li>Formatear mensajes legibles combinando variables con <em>f-strings</em> y cadenas crudas (<em>raw strings</em>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cada vez que alguien llena un formulario en internet, escribe cosas como <code>"  SOFÍA.perez@Correo.CL  "</code> con espacios sobrantes y mayúsculas mezcladas. Si tu programa compara ese texto tal como llegó contra tu base de datos, fallará. Las <strong>cadenas de texto</strong> (<em>strings</em>, tipo <code>str</code>) y sus métodos integrados te permiten limpiar, recortar y dar formato profesional a cualquier texto en pocas líneas.
       </p>
 
-      <h2>3.1 Inmutabilidad y métodos de transformación</h2>
+      <h2>1. Inmutabilidad y métodos de limpieza</h2>
       <p>
-        Un detalle fundamental de las cadenas en Python es que son <strong>inmutables</strong>: una vez creado un objeto <code>str</code> en memoria, sus caracteres internos no pueden modificarse en el mismo lugar. Todos los métodos como <code>title()</code>, <code>upper()</code>, <code>lower()</code>, <code>strip()</code> o <code>replace()</code> devuelven una <strong>nueva cadena</strong> sin alterar la original, a menos que reasignes la variable.
+        Una cadena de texto en Python es <strong>inmutable</strong> (<em>immutable</em>): una vez creada en memoria, sus caracteres jamás cambian en el lugar. Por eso métodos como <code>.strip()</code> (quita espacios y saltos de línea de los bordes), <code>.title()</code> (pone mayúscula inicial a cada palabra) o <code>.removeprefix()</code> (quita un prefijo exacto) <strong>devuelven una cadena nueva</strong> sin tocar la original. Si quieres conservar el resultado transformado, debes reasignar la variable (<code>nombre = nombre.strip()</code>) o guardar el valor en una etiqueta nueva.
       </p>
+      <p>
+        Otra ventaja de que los métodos devuelvan cadenas nuevas es el <strong>encadenamiento de métodos</strong> (<em>method chaining</em>): puedes aplicar varias operaciones en secuencia de izquierda a derecha, como <code>texto.strip().lower().removeprefix("https://")</code>. Primero se limpian los bordes, sobre ese resultado se pasa todo a minúsculas y finalmente se quita el prefijo. En datos reales provenientes de formularios, encuestas o archivos de texto, encadenar dos o tres métodos convierte entradas caóticas en información consistente y lista para comparar.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-3-a">En <code>metodos_inmutables.py</code> aplicamos <code>nombre.strip().title()</code> y guardamos el resultado en <code>limpio</code>. ¿Seguirá teniendo espacios la variable <code>nombre</code> original?</label>
+          <textarea id="pred-m1-3-a" class="predict-input" rows="2" placeholder="Anota si nombre cambia o se mantiene igual..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>nombre</code> permanece intacto con sus espacios porque los <code>str</code> son inmutables; la versión limpia queda en <code>limpio</code>.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="metodos_inmutables.py">
-        <textarea class="code-editor" spellcheck="false">nombre = "  ada lovelace  "
+        <textarea class="code-editor" spellcheck="false">nombre = "  camila rojas  "
 limpio = nombre.strip().title()
 print("Original:", repr(nombre))
 print("Limpio:  ", repr(limpio))
@@ -418,28 +539,12 @@ url = "https://python.org"
 print("Sin prefijo:", url.removeprefix("https://"))</textarea>
       </div>
 
+      <h2>2. Rebanado (<em>slicing</em>), <code>split()</code> y <code>join()</code></h2>
       <p>
-        En la línea 2 encadenamos dos métodos de izquierda a derecha: primero <code>nombre.strip()</code> crea una cadena nueva sin los espacios de los extremos, y sobre esa cadena temporal <code>.title()</code> produce <code>"Ada Lovelace"</code>. Fíjate en que <code>nombre</code> conserva intactos sus espacios originales.
+        Cada carácter de una cadena ocupa una posición llamada <strong>índice</strong> (<em>index</em>), empezando en <code>0</code> desde la izquierda y en <code>-1</code> desde la derecha. Con la sintaxis de <strong>rebanado</strong> (<em>slicing</em>) <code>texto[inicio:fin:paso]</code> extraes cualquier tramo (el índice <code>fin</code> no se incluye). Además, <code>.split()</code> parte una frase en trozos y <code>"-".join(...)</code> vuelve a unirlos con el separador que elijas. Para no equivocarte con los índices negativos, imagina la cadena como una fila de casillas numeradas desde <code>0</code> hacia la derecha y desde <code>-1</code> hacia la izquierda: así <code>texto[0]</code> siempre es el primer carácter y <code>texto[-1]</code> siempre es el último, sin importar cuán larga sea la palabra.
       </p>
       <p>
-        Si intentas cambiar una letra por índice (<code>limpio[0] = "a"</code>), Python detendrá el programa con un <code>TypeError</code> porque las cadenas no permiten mutación directa:
-      </p>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>inmutabilidad_error.py (Traceback real)</span><span>TypeError</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "inmutabilidad_error.py", line 2, in &lt;module&gt;
-    limpio[0] = "a"
-    ~~~~~~^^^
-TypeError: 'str' object does not support item assignment</code></pre>
-      </div>
-
-      <h2>3.2 Indexación, slicing con paso y <code>split()</code> / <code>join()</code></h2>
-      <p>
-        Cada carácter ocupa un índice desde <code>0</code> (o negativo desde el final, donde <code>-1</code> es el último carácter). Con la sintaxis de corte <code>cadena[inicio:fin:paso]</code> puedes extraer subcadenas e incluso invertir el texto usando paso negativo <code>[::-1]</code>.
-      </p>
-      <p>
-        Además, cuando necesites partir una frase en palabras o unir una lista de textos con un separador, usa <code>split()</code> y <code>join()</code>:
+        Cuando omites el inicio (<code>texto[:4]</code>), Python comienza automáticamente desde el índice <code>0</code>; cuando omites el final (<code>texto[2:]</code>), continúa hasta el último carácter inclusive. El tercer valor, llamado <strong>paso</strong> (<em>step</em>), indica de cuánto en cuánto avanzar: un paso <code>2</code> salta de dos en dos y un paso negativo <code>-1</code> recorre la cadena en sentido inverso. Dominar <code>split()</code> y <code>join()</code> te permitirá separar correos por <code>@</code>, dividir nombres completos en palabras o reconstruir rutas y etiquetas con un solo renglón de código.
       </p>
 
       <div class="code-playground" data-filename="slicing_split_join.py">
@@ -449,27 +554,15 @@ print("De 2 en 2:", lenguaje[::2])
 
 frase = "aprender python paso a paso"
 palabras = frase.split()
-print("Lista de palabras:", palabras)
 print("Unidas con guion:", "-".join(palabras))</textarea>
       </div>
 
-      <p>
-        Observa que en <code>lenguaje[0:4]</code> el índice inicial <code>0</code> se incluye, mientras que el límite final <code>4</code> queda excluido (toma los índices 0, 1, 2 y 3). Esta convención semiabierta <code>[inicio, fin)</code> tiene una ventaja matemática muy práctica: la longitud del fragmento es exactamente <code>fin - inicio</code> (<code>4 - 0 = 4</code>) y puedes partir una cadena en dos trozos consecutivos con <code>s[:k] + s[k:]</code> sin repetir ni perder ninguna letra.
-      </p>
-      <p>
-        Cuando omites <code>inicio</code> y <code>fin</code> y pones <code>-1</code> como paso (<code>[::-1]</code>), Python recorre la cadena de atrás hacia adelante devolviendo <code>"nohtyP"</code>. Por su parte, <code>frase.split()</code> sin argumentos corta por cualquier cantidad de espacios en blanco y devuelve una lista de palabras, mientras que <code>"-".join(palabras)</code> realiza la operación inversa: toma una lista de cadenas y las une insertando el separador entre cada elemento. Si intentas usar <code>join()</code> sobre una lista que contenga números en lugar de cadenas, Python lanzará <code>TypeError</code>.
-      </p>
-
-      <div class="code-playground" data-filename="metodos_limpieza_extra.py">
-        <textarea class="code-editor" spellcheck="false">correo = "  Usuario.Prueba@Correo.COM  "
-normalizado = correo.strip().lower()
-usuario, dominio = normalizado.split("@")
-print("Usuario:", usuario, "| Dominio:", dominio)</textarea>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia el separador <code>"-"</code> por <code>" / "</code> en <code>slicing_split_join.py</code> y prueba extraer solo las tres últimas letras de <code>lenguaje</code> usando <code>lenguaje[-3:]</code>.
+        </p>
       </div>
-
-      <p>
-        Fíjate en cómo combinamos cuatro ideas en tres líneas: limpiamos espacios laterales con <code>strip()</code>, unificamos mayúsculas con <code>lower()</code>, dividimos exactamente en dos mitades usando <code>split("@")</code> y desempaquetamos el resultado en dos variables descriptivas. Esta misma secuencia se repite constantemente al procesar archivos CSV, formularios web y registros de sistema en proyectos reales.
-      </p>
 
       <div class="interactive-widget" id="m1-string-lab">
         <div class="widget-title">Laboratorio visual de Strings y Slicing</div>
@@ -496,13 +589,30 @@ print("Usuario:", usuario, "| Dominio:", dominio)</textarea>
         <div class="demo-code-line" id="m1-str-code"></div>
       </div>
 
-      <h2>3.3 f-strings, formato numérico, escapes y raw strings</h2>
+      <h2>3. Normalización, <em>f-strings</em> y secuencias de escape</h2>
       <p>
-        Las <strong>f-strings</strong> (<code>f"..."</code>) evalúan cualquier expresión dentro de llaves <code>{...}</code> y permiten formatear números con gran precisión: <code>{precio:.2f}</code> muestra exactamente dos decimales y <code>{n:,}</code> inserta separadores de miles.
+        Para insertar variables dentro de un texto de forma limpia, Python ofrece las <strong>cadenas formateadas</strong> o <strong><em>f-strings</em></strong>: antepones la letra <code>f</code> antes de las comillas y colocas cualquier variable o expresión dentro de llaves <code>{...}</code>. Incluso puedes dar formato a decimales (<code>:.2f</code>) o separadores de miles (<code>:,</code>). Antes de las <em>f-strings</em> (introducidas en Python 3.6), había que concatenar textos con <code>+</code> y convertir números a mano con <code>str()</code>, lo que generaba código difícil de leer y propenso a <code>TypeError</code>. Hoy las <em>f-strings</em> son el estándar indiscutido en Python moderno porque evalúan expresiones directamente dentro de las llaves, son más rápidas y dejan claro a simple vista cómo quedará la salida final.
       </p>
+
+      <div class="code-playground" data-filename="metodos_limpieza_extra.py">
+        <textarea class="code-editor" spellcheck="false">correo = "  Usuario.Prueba@Correo.CL  "
+normalizado = correo.strip().lower()
+usuario, dominio = normalizado.split("@")
+print(f"Usuario: {usuario} | Dominio: {dominio}")</textarea>
+      </div>
+
       <p>
-        Para caracteres especiales usas secuencias de escape como <code>\\n</code> (salto de línea) o <code>\\t</code> (tabulación). Y cuando trabajes con rutas de Windows o expresiones regulares donde no quieras que <code>\\</code> actúe como escape, antepón una <code>r</code> para crear un <strong>raw string</strong> (<code>r"C:\\nuevo\\texto"</code>).
+        Por último, las <strong>secuencias de escape</strong> como <code>\n</code> (salto de línea) y <code>\t</code> (tabulación) controlan el diseño del texto. Cuando escribes rutas de Windows con barras invertidas, usa una <strong>cadena cruda</strong> (<em>raw string</em>) con prefijo <code>r"..."</code> para que Python trate cada barra como texto literal sin activar saltos ni tabulaciones accidentales en medio de la ruta de un archivo o carpeta:
       </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-3-b">¿Qué diferencia verás entre <code>print("Con escape:\\n\\tLínea tabulada")</code> y la cadena cruda <code>r"C:\nuevo\archivo.txt"</code>?</label>
+          <textarea id="pred-m1-3-b" class="predict-input" rows="2" placeholder="Describe cómo saldrá cada una..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> la primera salta de línea y tabula; la segunda muestra las barras literalmente sin interpretar <code>\n</code> como salto.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="fstrings_y_raw.py">
         <textarea class="code-editor" spellcheck="false">precio = 49.5
@@ -513,36 +623,93 @@ print("Con escape:\\n\\tLínea tabulada")
 print(r"Raw string (sin escape): C:\\nuevo\\archivo.txt")</textarea>
       </div>
 
-      <p>
-        En la primera línea, <code>{precio:.2f}</code> rellena con un cero final convirtiendo <code>49.5</code> en <code>49.50</code>, mientras que <code>{poblacion:,}</code> añade comas cada tres dígitos facilitando la lectura humana de cifras grandes. Si necesitas alinear columnas en un reporte de consola, también puedes combinar ancho y decimales dentro de las llaves, por ejemplo <code>{precio:&gt;8.2f}</code>.
-      </p>
-      <p>
-        En la última línea, la <code>r</code> delante de las comillas desactiva los escapes <code>\\n</code> y <code>\\a</code>, conservando la ruta literal intacta. Sin esa <code>r</code>, Python interpretaría <code>\\n</code> como un salto de línea y rompería cualquier ruta de carpeta en Windows que empiece por la letra <code>n</code> o <code>t</code>. Por último, recuerda que aunque las comillas triples <code>"""..."""</code> permiten escribir textos de varias líneas, conservan todos los saltos de línea y espacios que escribas dentro.
-      </p>
-
-      <div class="callout">
-        <div class="callout-title">Comillas simples vs. dobles cuando hay apóstrofos</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: llamar a <code>.strip()</code> sin guardar el resultado</div>
         <p>
-          Si escribes <code>'Python's power'</code>, Python cierra la cadena en el apóstrofo central y lanza <code>SyntaxError</code>. Usa comillas dobles por fuera (<code>"Python's power"</code>) o escapa el apóstrofo interno con <code>\\'</code>.
+          Escribir solo <code>nombre.strip()</code> sin asignarlo (<code>nombre = nombre.strip()</code>) calcula la cadena limpia y la descarta de inmediato. Como las cadenas son inmutables, <code>nombre</code> seguirá teniendo los espacios originales.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Nota histórica: <code>print</code> en Python 2 vs. Python 3</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: olvidar la <code>f</code> delante de una <em>f-string</em> o intentar modificar un índice</div>
         <p>
-          En Python 2 (retirado oficialmente en 2020), <code>print</code> era una sentencia sin paréntesis (<code>print "Hola"</code>). En <strong>Python 3</strong> es una función obligatoria con paréntesis: <code>print("Hola")</code>.
+          Si escribes <code>print("Hola {nombre}")</code> sin la <code>f</code>, Python imprimirá literalmente las llaves. Y si intentas cambiar una letra con <code>texto[0] = "P"</code>, lanzará:
         </p>
+        <pre><code>TypeError: 'str' object does not support item assignment</code></pre>
       </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-3"></div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-4"></div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. (Esta lección) ¿Qué devuelve <code>"Python"[0:3]</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Toma índices 0, 1 y 2 sin incluir el índice final 3.">
+            <input type="radio" name="q-m1-3-1" value="a" /> <code>"Pyt"</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: en slicing el índice final es exclusivo (no incluye la posición 3).">
+            <input type="radio" name="q-m1-3-1" value="b" /> <code>"Pyth"</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los índices comienzan en 0, por lo que incluye la 'P'.">
+            <input type="radio" name="q-m1-3-1" value="c" /> <code>"yth"</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-5"></div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso de M1-L2) Si haces <code>texto = "  hola  "</code> y luego <code>texto.strip()</code> sin reasignar, ¿qué imprime <code>repr(texto)</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: strip() no modifica el objeto original en memoria.">
+            <input type="radio" name="q-m1-3-2" value="a" /> <code>'hola'</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: strip() es válido aunque no guardes su retorno; no lanza error.">
+            <input type="radio" name="q-m1-3-2" value="b" /> Lanza <code>NameError</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! La etiqueta texto sigue apuntando al objeto original con espacios.">
+            <input type="radio" name="q-m1-3-2" value="c" /> <code>'  hola  '</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-6"></div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. (Aplicación) Quieres quitar <code>"https://"</code> del inicio de una dirección web. ¿Qué método es el más preciso?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: lstrip() elimina cualquier carácter del conjunto, no el prefijo exacto.">
+            <input type="radio" name="q-m1-3-3" value="a" /> <code>.lstrip("https://")</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! removeprefix() elimina exactamente ese prefijo solo si aparece al inicio.">
+            <input type="radio" name="q-m1-3-3" value="b" /> <code>.removeprefix("https://")</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: upper() solo convierte letras a mayúsculas.">
+            <input type="radio" name="q-m1-3-3" value="c" /> <code>.upper()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-2-7"></div>
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Resuelve estos cinco ejercicios progresivos usando <em>f-strings</em> y métodos de limpieza de texto.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-3"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-4"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-5"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-7"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Las cadenas (<code>str</code>) son inmutables: sus métodos siempre devuelven una cadena nueva.</li>
+          <li>Usa <code>.strip()</code>, <code>.lower()</code>, <code>.upper()</code>, <code>.title()</code> y <code>.removeprefix()</code> para normalizar texto.</li>
+          <li>El rebanado <code>[inicio:fin:paso]</code> extrae subcadenas con <code>fin</code> exclusivo.</li>
+          <li>Las <em>f-strings</em> (<code>f"...{var}..."</code>) insertan y formatean variables con máxima claridad.</li>
+          <li>Usa cadenas crudas (<code>r"..."</code>) cuando necesites barras invertidas literales.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-4">Lección 4: Números</a> trabajarás con enteros, decimales, división entera y conversiones seguras de tipo.
+        </p>
+      </section>
     `
   }
 ];
