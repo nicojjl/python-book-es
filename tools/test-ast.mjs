@@ -243,3 +243,36 @@ test("M4 todos los ejercicios (ej-m4-1-1..2 y ej-5-1..13) rechazan trampas y apr
 });
 
 console.log(`\n✅ Total actualizado M4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M5 ej-m5-1-1, ej-m5-1-2, ej-6-1 a ej-6-11 rechazan salidas hardcodeadas y aprueban soluciones", () => {
+  for (const [id, cheat] of [
+    ["ej-m5-1-1", 'producto = {"nombre": "Palta Hass", "precio": 3800}\nprint("Palta Hass: $3800")'],
+    ["ej-m5-1-2", 'precios = {"palta": 3800}\nbuscado = "palta"\nif True:\n    print("Precio: $3800")'],
+    ["ej-6-1", 'ficha = {"nombre": "Camila"}\nprint("Camila - Descuento: $0")'],
+    ["ej-6-2", 'stock = {"pan": 15, "queso": 4}\nprint("Pan: 15 | Claves: 2")'],
+    ["ej-6-3", 'config = {"tema": "oscuro", "idioma": "es"}\nprint("Tema: oscuro | Idioma: es | Base intacta: claro")'],
+    ["ej-6-4", 'glosario = {"a": "1"}\nif True:\n    print("a: 1")'],
+    ["ej-6-5", 'sedes = {"A": "Valparaíso"}\nprint(["Valparaíso"])\nprint("Equipos: 1")'],
+    ["ej-6-6", 'cuentas = {"camila": "ok"}\nprint(["camila"])'],
+    ["ej-6-7", 'puestos = [{"nombre": "A", "ventas": 20500}]\nprint("Total feria: $20500")'],
+    ["ej-6-8", 'pasillos = {"frutas": ["palta"]}\nprint("frutas: 1 productos")'],
+    ["ej-6-9", 'pasajeros = {"camila": {"comuna": "Valparaíso"}}\nprint("Comuna: Valparaíso")'],
+    ["ej-6-10", 'por_comuna = {"Valparaíso": ["Ana"]}\nprint("Valparaíso: [\'Ana\']")'],
+    ["ej-6-11", 'tabla = {"Playa Ancha": 24}\nprint("Playa Ancha: 24 pts")']
+  ]) {
+    const ex = exercises[id];
+    assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false, `${id} debería rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debería aprobar solución`);
+  }
+});
+
+test("M5 ej-6-12 rechaza alias/copia superficial y False hardcodeado, y aprueba deepcopy()", () => {
+  const ex = exercises["ej-6-12"];
+  const cheatAlias = 'import copy\noriginal = {"cliente": "Camila", "compras": ["pan"]}\nclon = original\nprint("Mismo objeto: False")\nprint("Misma lista interna: False")\nprint(original["compras"])';
+  const cheatShallow = 'import copy\noriginal = {"cliente": "Camila", "compras": ["pan"]}\nclon = original.copy()\nclon["compras"].append("palta")\nprint(f"Mismo objeto: {clon is original}")\nprint(f"Misma lista interna: {clon["compras"] is original["compras"]}")\nprint(f"Original intacto: {original["compras"]}")';
+  assert.equal(runAst(cheatAlias, ex.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(cheatShallow, ex.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
+});
+
+console.log(`\n✅ Total actualizado M5: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

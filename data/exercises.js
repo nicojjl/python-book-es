@@ -2909,399 +2909,480 @@ else:
     ]
   },
 
-  "ej-6-1": {
-    id: "ej-6-1",
-    title: "Ejercicio 6-1: Persona",
+  "ej-m5-1-1": {
+    id: "ej-m5-1-1",
+    title: "Ejercicio M5-1-1: Ficha de producto de feria con diccionario",
+    level: 1,
     description:
-      "Crea un diccionario para guardar información de una persona (<code>nombre</code>, <code>apellido</code>, <code>edad</code> y <code>ciudad</code>) e imprime cada dato por separado.",
-    filename: "ejercicio_6_1.py",
-    starterCode: `# Crea el diccionario persona e imprime sus 4 valores
+      "Dado el diccionario <code>producto</code> con las claves <code>\"nombre\"</code> y <code>\"precio\"</code>, imprime en una línea: <code>&lt;nombre&gt;: $&lt;precio&gt;</code> accediendo por clave con corchetes.",
+    filename: "ejercicio_m5_1_1.py",
+    starterCode: `producto = {"nombre": "Palta Hass", "precio": 3800}
+# Imprime "<nombre>: $<precio>" leyendo producto["nombre"] y producto["precio"]
 `,
-    solution: `persona = {
-    "nombre": "Ada",
-    "apellido": "Lovelace",
-    "edad": 36,
-    "ciudad": "Londres",
-}
-print(persona["nombre"])
-print(persona["apellido"])
-print(persona["edad"])
-print(persona["ciudad"])`,
+    solution: `producto = {"nombre": "Palta Hass", "precio": 3800}
+print(f"{producto['nombre']}: \${producto['precio']}")`,
+    hints: [
+      "Accede al nombre con `producto['nombre']` y al precio con `producto['precio']`.",
+      "Usa una f-string con comillas dobles por fuera y comillas simples por dentro para las claves.",
+      "Escribe:\n```python\nprint(f\"{producto['nombre']}: ${producto['precio']}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime al menos 4 líneas con los datos de la persona",
-        inputs: [],
-        regex: "^(?:.+\\n){3,}.+$"
-      }
+      { label: "Palta Hass $3800", vars: { producto: { nombre: "Palta Hass", precio: 3800 } }, expectedLines: ["Palta Hass: $3800"] },
+      { label: "Tomate Limachino $1900", vars: { producto: { nombre: "Tomate Limachino", precio: 1900 } }, expectedLines: ["Tomate Limachino: $1900"] },
+      { label: "Pan Amasado $1200", vars: { producto: { nombre: "Pan Amasado", precio: 1200 } }, expectedLines: ["Pan Amasado: $1200"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Debes crear un diccionario con `{}`." },
-      { requireCalls: ["print"], message: "Usa `print()` para mostrar cada dato." }
+      { requireDicts: true, message: "Mantén el diccionario `producto`." },
+      { requireFString: true, message: "Usa una f-string para formatear la ficha." },
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { forbidHardcoded: ["Palta Hass: $3800"], message: "No escribas el texto a mano; léelo desde `producto`." }
+    ]
+  },
+
+  "ej-m5-1-2": {
+    id: "ej-m5-1-2",
+    title: "Ejercicio M5-1-2: Comprobar si un producto existe en el inventario",
+    level: 2,
+    description:
+      "Dados el diccionario <code>precios</code> y la variable <code>buscado</code>, verifica con <code>in</code>: si <code>buscado in precios</code>, imprime <code>Precio: $&lt;valor&gt;</code>; si no existe, imprime <code>Producto no encontrado</code>.",
+    filename: "ejercicio_m5_1_2.py",
+    starterCode: `precios = {"palta": 3800, "tomate": 1800, "pan": 1400}
+buscado = "palta"
+# Comprueba con if buscado in precios: para imprimir el precio o "Producto no encontrado"
+`,
+    solution: `precios = {"palta": 3800, "tomate": 1800, "pan": 1400}
+buscado = "palta"
+if buscado in precios:
+    print(f"Precio: \${precios[buscado]}")
+else:
+    print("Producto no encontrado")`,
+    hints: [
+      "Usa `if buscado in precios:` para verificar la existencia en O(1) antes de leer `precios[buscado]`.",
+      "En el `else:` imprime exactamente `Producto no encontrado`.",
+      "Código:\n```python\nif buscado in precios:\n    print(f\"Precio: ${precios[buscado]}\")\nelse:\n    print(\"Producto no encontrado\")\n```"
+    ],
+    tests: [
+      { label: "Producto existente ('palta')", vars: { precios: { palta: 3800, tomate: 1800 }, buscado: "palta" }, expectedLines: ["Precio: $3800"] },
+      { label: "Clave inexistente ('durazno')", vars: { precios: { palta: 3800, tomate: 1800 }, buscado: "durazno" }, expectedLines: ["Producto no encontrado"] },
+      { label: "Diccionario vacío {} (borde)", vars: { precios: {}, buscado: "palta" }, expectedLines: ["Producto no encontrado"], hidden: true }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Mantén el diccionario `precios`." },
+      { requireIf: true, message: "Usa `if` / `else`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["buscado", "precios"], message: "Comprueba `buscado in precios`." },
+      { requireCmpOps: ["In"], message: "Usa el operador `in`." }
+    ]
+  },
+
+  "ej-6-1": {
+    id: "ej-6-1",
+    title: "Ejercicio 6-1: Lectura segura de ficha de pasajero con .get()",
+    level: 1,
+    description:
+      "Dada una <code>ficha</code> de pasajero que siempre tiene <code>\"nombre\"</code> pero puede no incluir <code>\"descuento\"</code>, usa <code>ficha.get(\"descuento\", 0)</code> para imprimir <code>&lt;nombre&gt; - Descuento: $&lt;descuento&gt;</code> sin provocar <code>KeyError</code>.",
+    filename: "ejercicio_6_1.py",
+    starterCode: `ficha = {"nombre": "Camila"}
+# Usa ficha.get("descuento", 0) e imprime "<nombre> - Descuento: $<descuento>"
+`,
+    solution: `ficha = {"nombre": "Camila"}
+descuento = ficha.get("descuento", 0)
+print(f"{ficha['nombre']} - Descuento: \${descuento}")`,
+    hints: [
+      "Obtén el descuento de forma segura con `descuento = ficha.get(\"descuento\", 0)`.",
+      "Imprime usando una f-string con `ficha['nombre']` y `descuento`.",
+      "Código:\n```python\ndescuento = ficha.get(\"descuento\", 0)\nprint(f\"{ficha['nombre']} - Descuento: ${descuento}\")\n```"
+    ],
+    tests: [
+      { label: "Sin clave descuento (borde ausente)", vars: { ficha: { nombre: "Camila" } }, expectedLines: ["Camila - Descuento: $0"] },
+      { label: "Con clave descuento presente", vars: { ficha: { nombre: "Diego", descuento: 450 } }, expectedLines: ["Diego - Descuento: $450"] },
+      { label: "Con descuento 0 explícito", vars: { ficha: { nombre: "Sofía", descuento: 0 } }, expectedLines: ["Sofía - Descuento: $0"], hidden: true }
+    ],
+    astChecks: [
+      { requireDicts: true, message: "Mantén el diccionario `ficha`." },
+      { requireCalls: ["get", "print"], message: "Debes usar `.get()` para evitar `KeyError` y `print()`." },
+      { forbidHardcoded: ["Camila - Descuento: $0"], message: "No hardcodees la salida." }
     ]
   },
 
   "ej-6-2": {
     id: "ej-6-2",
-    title: "Ejercicio 6-2: Números favoritos",
+    title: "Ejercicio 6-2: Actualizar inventario y quitar clave temporal con .pop()",
+    level: 2,
     description:
-      "Crea un diccionario con 5 nombres de personas como claves y su número favorito como valor. Imprime el nombre y número de cada una.",
+      "Dado el diccionario <code>stock</code>, suma <code>5</code> al valor actual de <code>\"pan\"</code> (o inicia en <code>5</code> si falta), elimina la clave <code>\"temporal\"</code> de forma segura con <code>.pop(\"temporal\", None)</code> e imprime <code>Pan: &lt;valor&gt; | Claves: &lt;len(stock)&gt;</code>.",
     filename: "ejercicio_6_2.py",
-    starterCode: `# Crea un diccionario con 5 personas y su número favorito e imprímelos
+    starterCode: `stock = {"pan": 10, "queso": 4, "temporal": "borrar"}
+# Suma 5 a stock["pan"] (con .get()), quita "temporal" con .pop() e imprime el resumen
 `,
-    solution: `numeros_favoritos = {
-    "ana": 7,
-    "luis": 12,
-    "sofia": 3,
-    "carlos": 42,
-    "elena": 9,
-}
-for nombre, numero in numeros_favoritos.items():
-    print(f"El número favorito de {nombre.title()} es {numero}.")`,
+    solution: `stock = {"pan": 10, "queso": 4, "temporal": "borrar"}
+stock["pan"] = stock.get("pan", 0) + 5
+stock.pop("temporal", None)
+print(f"Pan: {stock['pan']} | Claves: {len(stock)}")`,
+    hints: [
+      "Usa `stock[\"pan\"] = stock.get(\"pan\", 0) + 5` para que funcione incluso si `\"pan\"` no estaba en el diccionario.",
+      "Elimina `\"temporal\"` sin riesgo de `KeyError` mediante `stock.pop(\"temporal\", None)`.",
+      "Código:\n```python\nstock[\"pan\"] = stock.get(\"pan\", 0) + 5\nstock.pop(\"temporal\", None)\nprint(f\"Pan: {stock['pan']} | Claves: {len(stock)}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime 5 líneas con nombres y números",
-        inputs: [],
-        regex: "^(?:.+\\n){4,}.+$"
-      }
+      { label: "Con pan y clave temporal", vars: { stock: { pan: 10, queso: 4, temporal: "x" } }, expectedLines: ["Pan: 15 | Claves: 2"] },
+      { label: "Sin clave temporal (borde)", vars: { stock: { pan: 3, palta: 8 } }, expectedLines: ["Pan: 8 | Claves: 2"] },
+      { label: "Diccionario vacío {} (borde)", vars: { stock: {} }, expectedLines: ["Pan: 5 | Claves: 1"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Debes definir un diccionario `{}`." },
-      { requireCalls: ["print"], message: "Usa `print()` para mostrar los resultados." }
+      { requireDicts: true, message: "Mantén `stock`." },
+      { requireSubscriptAssign: true, message: "Actualiza `stock['pan'] = ...`." },
+      { requireCalls: ["get", "pop", "len", "print"], message: "Usa `.get()`, `.pop()`, `len()` y `print()`." }
     ]
   },
 
   "ej-6-3": {
     id: "ej-6-3",
-    title: "Ejercicio 6-3: Glosario",
+    title: "Ejercicio 6-3: Fusionar configuración base y de usuario con |",
+    level: 2,
     description:
-      "Guarda 5 términos de programación y sus definiciones en un diccionario llamado <code>glosario</code> e imprime cada término con su significado bien formateado.",
+      "Dados dos diccionarios <code>base</code> y <code>usuario</code>, fúsionalos en <code>config = base | usuario</code> (sin mutar <code>base</code>) e imprime <code>Tema: &lt;tema&gt; | Idioma: &lt;idioma&gt; | Base intacta: &lt;base['tema']&gt;</code>.",
     filename: "ejercicio_6_3.py",
-    starterCode: `glosario = {
-    "variable": "Etiqueta que apunta a un valor en memoria.",
-    # Agrega 4 términos más e imprime cada par
-}
+    starterCode: `base = {"tema": "claro", "idioma": "es"}
+usuario = {"tema": "oscuro"}
+# Crea config = base | usuario e imprime el resumen
 `,
-    solution: `glosario = {
-    "variable": "Etiqueta que apunta a un valor en memoria.",
-    "lista": "Colección ordenada y mutable de elementos.",
-    "tupla": "Colección ordenada e inmutable de elementos.",
-    "diccionario": "Colección de pares clave-valor.",
-    "bucle": "Estructura que repite un bloque de código.",
-}
-for palabra, definicion in glosario.items():
-    print(f"{palabra.title()}:\\n  {definicion}")`,
+    solution: `base = {"tema": "claro", "idioma": "es"}
+usuario = {"tema": "oscuro"}
+config = base | usuario
+print(f"Tema: {config['tema']} | Idioma: {config['idioma']} | Base intacta: {base['tema']}")`,
+    hints: [
+      "El operador `|` crea un tercer diccionario nuevo sin tocar `base` ni `usuario`.",
+      "Escribe `config = base | usuario` para que las preferencias de `usuario` tengan prioridad.",
+      "Código:\n```python\nconfig = base | usuario\nprint(f\"Tema: {config['tema']} | Idioma: {config['idioma']} | Base intacta: {base['tema']}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime las definiciones de los 5 términos (mínimo 5 líneas)",
-        inputs: [],
-        regex: "^(?:.+\\n){4,}.+$"
-      }
+      { label: "Usuario cambia tema", vars: { base: { tema: "claro", idioma: "es" }, usuario: { tema: "oscuro" } }, expectedLines: ["Tema: oscuro | Idioma: es | Base intacta: claro"] },
+      { label: "Usuario vacío {} (borde)", vars: { base: { tema: "claro", idioma: "es" }, usuario: {} }, expectedLines: ["Tema: claro | Idioma: es | Base intacta: claro"] },
+      { label: "Usuario cambia idioma y tema", vars: { base: { tema: "claro", idioma: "es" }, usuario: { tema: "sepia", idioma: "en" } }, expectedLines: ["Tema: sepia | Idioma: en | Base intacta: claro"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa un diccionario `{}`." },
-      { requireCalls: ["print"], message: "Usa `print()`." }
+      { requireDicts: true, message: "Mantén `base` y `usuario`." },
+      { requireOps: ["BitOr"], message: "Usa el operador de unión `|` (`base | usuario`)." },
+      { requireVars: ["config"], message: "Guarda el resultado en `config`." }
     ]
   },
 
   "ej-6-4": {
     id: "ej-6-4",
-    title: "Ejercicio 6-4: Glosario 2",
+    title: "Ejercicio 6-4: Glosario técnico ordenado alfabéticamente",
+    level: 1,
     description:
-      "Reescribe el glosario usando un bucle <code>for</code> sobre <code>glosario.items()</code> para recorrer automáticamente todas las claves y definiciones.",
+      "Dado el diccionario <code>glosario</code>, recórrelo en orden alfabético por clave usando <code>sorted(glosario)</code> e imprime cada entrada con el formato <code>&lt;término&gt;: &lt;definición&gt;</code>. Si está vacío, imprime <code>Glosario vacío</code>.",
     filename: "ejercicio_6_4.py",
-    starterCode: `glosario = {
-    "variable": "Etiqueta que apunta a un valor en memoria.",
-    "lista": "Colección ordenada y mutable.",
-    "tupla": "Colección ordenada e inmutable.",
-    "diccionario": "Estructura de pares clave-valor.",
-    "set": "Colección de elementos únicos.",
-}
-# Recorre glosario.items() con un bucle for
+    starterCode: `glosario = {"tupla": "colección inmutable", "lista": "colección mutable"}
+# Si glosario está vacío imprime "Glosario vacío"; si no, recórrelo en orden con sorted()
 `,
-    solution: `glosario = {
-    "variable": "Etiqueta que apunta a un valor en memoria.",
-    "lista": "Colección ordenada y mutable.",
-    "tupla": "Colección ordenada e inmutable.",
-    "diccionario": "Estructura de pares clave-valor.",
-    "set": "Colección de elementos únicos.",
-}
-for termino, significado in glosario.items():
-    print(f"{termino}: {significado}")`,
+    solution: `glosario = {"tupla": "colección inmutable", "lista": "colección mutable"}
+if not glosario:
+    print("Glosario vacío")
+else:
+    for termino in sorted(glosario):
+        print(f"{termino}: {glosario[termino]}")`,
+    hints: [
+      "Protege primero el caso vacío con `if not glosario:`.",
+      "En el `else:` usa `for termino in sorted(glosario):` e imprime `f\"{termino}: {glosario[termino]}\"`.",
+      "Código:\n```python\nif not glosario:\n    print(\"Glosario vacío\")\nelse:\n    for termino in sorted(glosario):\n        print(f\"{termino}: {glosario[termino]}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime los 5 términos con bucle for",
-        inputs: [],
-        regex: "^(?:.+\\n){4,}.+$"
-      }
+      { label: "Dos términos ordenados alfabéticamente", vars: { glosario: { tupla: "colección inmutable", lista: "colección mutable" } }, expectedLines: ["lista: colección mutable", "tupla: colección inmutable"] },
+      { label: "Diccionario vacío {} (borde)", vars: { glosario: {} }, expectedLines: ["Glosario vacío"] },
+      { label: "Tres términos desordenados", vars: { glosario: { z: "última", a: "primera", m: "media" } }, expectedLines: ["a: primera", "m: media", "z: última"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa un diccionario `{}`." },
       { requireLoops: ["for"], message: "Usa un bucle `for`." },
-      { requireCalls: ["items", "print"], message: "Usa `.items()` y `print()`." }
+      { requireCalls: ["sorted", "print"], message: "Usa `sorted()` para ordenar las claves y `print()`." },
+      { requireIf: true, message: "Valida el caso de diccionario vacío con `if`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." }
     ]
   },
 
   "ej-6-5": {
     id: "ej-6-5",
-    title: "Ejercicio 6-5: Ríos",
+    title: "Ejercicio 6-5: Comunas únicas y total en encuesta de campeonato",
+    level: 2,
     description:
-      "Crea un diccionario con 3 ríos y su país. Recórrelo con <code>items()</code> para imprimir una oración por río, luego recorre <code>keys()</code> y finalmente <code>values()</code>.",
+      "Dado el diccionario <code>sedes</code> (<code>{equipo: comuna}</code>), imprime en la primera línea la lista ordenada de comunas únicas usando <code>sorted(set(sedes.values()))</code> y en la segunda línea <code>Equipos: &lt;len(sedes)&gt;</code>.",
     filename: "ejercicio_6_5.py",
-    starterCode: `rios = {
-    "nilo": "egipto",
-    "amazonas": "brasil",
-    "danubio": "alemania",
-}
-# 1) Imprime oración con items()  2) Ríos con keys()  3) Países con values()
+    starterCode: `sedes = {"Los Cerros": "Valparaíso", "Reñaca": "Viña del Mar", "Playa Ancha": "Valparaíso"}
+# Imprime sorted(set(sedes.values())) y luego "Equipos: <total>"
 `,
-    solution: `rios = {
-    "nilo": "egipto",
-    "amazonas": "brasil",
-    "danubio": "alemania",
-}
-for rio, pais in rios.items():
-    print(f"El {rio.title()} corre por {pais.title()}.")
-for rio in rios.keys():
-    print("Río:", rio.title())
-for pais in rios.values():
-    print("País:", pais.title())`,
+    solution: `sedes = {"Los Cerros": "Valparaíso", "Reñaca": "Viña del Mar", "Playa Ancha": "Valparaíso"}
+print(sorted(set(sedes.values())))
+print(f"Equipos: {len(sedes)}")`,
+    hints: [
+      "Extrae los valores con `sedes.values()`, elimina repetidos con `set(...)` y ordena con `sorted(...)`.",
+      "En la segunda línea usa `len(sedes)` dentro de una f-string.",
+      "Código:\n```python\nprint(sorted(set(sedes.values())))\nprint(f\"Equipos: {len(sedes)}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime las 3 secciones (9 líneas en total)",
-        inputs: [],
-        regex: "^(?:.+\\n){8,}.+$"
-      }
+      { label: "Tres equipos en dos comunas", vars: { sedes: { A: "Valparaíso", B: "Viña del Mar", C: "Valparaíso" } }, expectedLines: ["['Valparaíso', 'Viña del Mar']", "Equipos: 3"] },
+      { label: "Diccionario vacío {} (borde)", vars: { sedes: {} }, expectedLines: ["[]", "Equipos: 0"] },
+      { label: "Todos en la misma comuna", vars: { sedes: { A: "Quilpué", B: "Quilpué" } }, expectedLines: ["['Quilpué']", "Equipos: 2"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa un diccionario `{}`." },
-      { requireLoops: ["for"], message: "Usa bucles `for`." },
-      { requireCalls: ["items", "keys", "values", "print"], message: "Usa `.items()`, `.keys()`, `.values()` y `print()`." }
+      { requireDicts: true, message: "Mantén `sedes`." },
+      { requireCalls: ["values", "set", "sorted", "len", "print"], message: "Usa `.values()`, `set()`, `sorted()`, `len()` y `print()`." }
     ]
   },
 
   "ej-6-6": {
     id: "ej-6-6",
-    title: "Ejercicio 6-6: Encuesta",
+    title: "Ejercicio 6-6: Limpiar cuentas de prueba sin RuntimeError",
+    level: 3,
     description:
-      "Tienes un diccionario <code>lenguajes_favoritos</code> y una lista <code>personas</code>. Recorre la lista con <code>for</code>: si la persona ya está en el diccionario agradécele; si falta, invítala a responder.",
+      "Dado el diccionario <code>cuentas</code>, elimina todas las claves que comiencen con <code>\"test_\"</code> iterando sobre una copia en lista <code>list(cuentas.keys())</code> (para evitar <code>RuntimeError</code>). Imprime al final la lista ordenada de claves restantes con <code>sorted(cuentas)</code>.",
     filename: "ejercicio_6_6.py",
-    starterCode: `lenguajes_favoritos = {
-    "jen": "python",
-    "sarah": "c",
-    "edward": "rust",
-}
-personas = ["jen", "ana", "sarah", "luis"]
-# Recorre personas e imprime un mensaje distinto según ya respondió o no
+    starterCode: `cuentas = {"camila": "ok", "test_1": "borrador", "diego": "ok", "test_2": "borrador"}
+# Itera sobre list(cuentas.keys()), borra las que empiezan con "test_" e imprime sorted(cuentas)
 `,
-    solution: `lenguajes_favoritos = {
-    "jen": "python",
-    "sarah": "c",
-    "edward": "rust",
-}
-personas = ["jen", "ana", "sarah", "luis"]
-
-for persona in personas:
-    if persona in lenguajes_favoritos:
-        print(f"¡Gracias por responder la encuesta, {persona.title()}!")
-    else:
-        print(f"{persona.title()}, te invitamos a responder la encuesta.")`,
+    solution: `cuentas = {"camila": "ok", "test_1": "borrador", "diego": "ok", "test_2": "borrador"}
+for clave in list(cuentas.keys()):
+    if clave.startswith("test_"):
+        del cuentas[clave]
+print(sorted(cuentas))`,
+    hints: [
+      "Usa `for clave in list(cuentas.keys()):` para congelar las claves antes de borrar.",
+      "Comprueba `if clave.startswith(\"test_\"):` y elimina con `del cuentas[clave]`.",
+      "Código:\n```python\nfor clave in list(cuentas.keys()):\n    if clave.startswith(\"test_\"):\n        del cuentas[clave]\nprint(sorted(cuentas))\n```"
+    ],
     tests: [
-      {
-        label: "Imprime un mensaje para cada una de las 4 personas",
-        inputs: [],
-        regex: "^(?:.+\\n){3,}.+$"
-      }
+      { label: "Mezcla de cuentas reales y test_", vars: { cuentas: { camila: "ok", test_1: "x", diego: "ok", test_2: "x" } }, expectedLines: ["['camila', 'diego']"] },
+      { label: "Solo cuentas de prueba (queda vacío)", vars: { cuentas: { test_a: "x", test_b: "x" } }, expectedLines: ["[]"] },
+      { label: "Sin cuentas de prueba", vars: { cuentas: { ana: "ok", luis: "ok" } }, expectedLines: ["['ana', 'luis']"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa el diccionario `lenguajes_favoritos`." },
-      { requireLists: true, message: "Usa la lista `personas`." },
-      { requireLoops: ["for"], message: "Recorre la lista con `for`." },
-      { requireIf: true, message: "Usa `if-else` para decidir el mensaje." }
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireIf: true, message: "Filtra con `if`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireStatements: ["del"], message: "Usa `del` para eliminar cada clave de prueba." },
+      { requireCalls: ["list", "keys", "sorted", "print"], message: "Congela claves con `list(cuentas.keys())` e imprime `sorted(cuentas)`." }
     ]
   },
 
   "ej-6-7": {
     id: "ej-6-7",
-    title: "Ejercicio 6-7: Personas (Lista de diccionarios)",
+    title: "Ejercicio 6-7: Sumar ventas en una lista de diccionarios",
+    level: 1,
     description:
-      "Crea 3 diccionarios de personas, guárdalos en una lista llamada <code>personas</code>, recórrela con <code>for</code> e imprime toda la información de cada una.",
+      "Dada la lista de diccionarios <code>puestos</code> (cada uno con <code>\"nombre\"</code> y <code>\"ventas\"</code>), recórrela con <code>for</code> acumulando <code>total</code> e imprime <code>Total feria: $&lt;total&gt;</code>.",
     filename: "ejercicio_6_7.py",
-    starterCode: `# Crea 3 diccionarios, guárdalos en la lista personas e imprímelos con for
-`,
-    solution: `personas = [
-    {"nombre": "Ada", "apellido": "Lovelace", "ciudad": "Londres"},
-    {"nombre": "Alan", "apellido": "Turing", "ciudad": "Manchester"},
-    {"nombre": "Grace", "apellido": "Hopper", "ciudad": "Nueva York"},
+    starterCode: `puestos = [
+    {"nombre": "Verdulería", "ventas": 12000},
+    {"nombre": "Panadería", "ventas": 8500},
 ]
-for p in personas:
-    print(f"{p['nombre']} {p['apellido']} vive en {p['ciudad']}.")`,
+total = 0
+# Recorre puestos con for, suma puesto["ventas"] e imprime "Total feria: $<total>"
+`,
+    solution: `puestos = [
+    {"nombre": "Verdulería", "ventas": 12000},
+    {"nombre": "Panadería", "ventas": 8500},
+]
+total = 0
+for puesto in puestos:
+    total += puesto["ventas"]
+print(f"Total feria: \${total}")`,
+    hints: [
+      "En cada vuelta de `for puesto in puestos:`, accede al monto con `puesto[\"ventas\"]`.",
+      "Acumula con `total += puesto[\"ventas\"]` e imprime el total fuera del bucle.",
+      "Código:\n```python\nfor puesto in puestos:\n    total += puesto[\"ventas\"]\nprint(f\"Total feria: ${total}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime la información de las 3 personas",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
-      }
+      { label: "Dos puestos ($20500)", vars: { puestos: [{ nombre: "A", ventas: 12000 }, { nombre: "B", ventas: 8500 }] }, expectedLines: ["Total feria: $20500"] },
+      { label: "Lista vacía [] (borde $0)", vars: { puestos: [] }, expectedLines: ["Total feria: $0"] },
+      { label: "Tres puestos", vars: { puestos: [{ nombre: "A", ventas: 1000 }, { nombre: "B", ventas: 2000 }, { nombre: "C", ventas: 3500 }] }, expectedLines: ["Total feria: $6500"], hidden: true }
     ],
     astChecks: [
-      { requireLists: true, message: "Usa una lista `[]`." },
-      { requireDicts: true, message: "Usa diccionarios `{}` dentro de la lista." },
-      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+      { requireLoops: ["for"], message: "Recorre `puestos` con un bucle `for`." },
+      { requireOps: ["Add"], message: "Acumula `total` con suma." },
+      { forbidHardcoded: ["Total feria: $20500"], message: "No hardcodees el total." }
     ]
   },
 
   "ej-6-8": {
     id: "ej-6-8",
-    title: "Ejercicio 6-8: Mascotas",
+    title: "Ejercicio 6-8: Recorrer un diccionario de listas (pasillos de feria)",
+    level: 2,
     description:
-      "Crea varios diccionarios de mascotas (con <code>tipo</code> y <code>dueno</code>), guárdalos en una lista <code>mascotas</code> y recórrela para imprimir sus datos.",
+      "Dado el diccionario de listas <code>pasillos</code> (<code>{pasillo: [productos]}</code>), recórrelo en orden alfabético por clave usando <code>sorted(pasillos)</code> e imprime cada línea con formato <code>&lt;pasillo&gt;: &lt;cantidad&gt; productos</code>.",
     filename: "ejercicio_6_8.py",
-    starterCode: `# Crea una lista de diccionarios de mascotas con tipo y dueño
+    starterCode: `pasillos = {
+    "frutas": ["palta", "uva", "tuna"],
+    "pan": ["marraqueta", "hallulla"],
+}
+# Recorre sorted(pasillos) e imprime "<pasillo>: <len> productos"
 `,
-    solution: `mascotas = [
-    {"tipo": "perro", "dueno": "Carlos"},
-    {"tipo": "gato", "dueno": "Lucía"},
-    {"tipo": "loro", "dueno": "Mateo"},
-]
-for m in mascotas:
-    print(f"Mascota: {m['tipo']} | Dueño: {m['dueno']}")`,
+    solution: `pasillos = {
+    "frutas": ["palta", "uva", "tuna"],
+    "pan": ["marraqueta", "hallulla"],
+}
+for pasillo in sorted(pasillos):
+    print(f"{pasillo}: {len(pasillos[pasillo])} productos")`,
+    hints: [
+      "Usa `for pasillo in sorted(pasillos):` para garantizar orden alfabético.",
+      "Mide la lista interna de cada pasillo con `len(pasillos[pasillo])`.",
+      "Código:\n```python\nfor pasillo in sorted(pasillos):\n    print(f\"{pasillo}: {len(pasillos[pasillo])} productos\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime los datos de al menos 3 mascotas",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
-      }
+      { label: "Dos pasillos con listas", vars: { pasillos: { pan: ["marraqueta", "hallulla"], frutas: ["palta", "uva", "tuna"] } }, expectedLines: ["frutas: 3 productos", "pan: 2 productos"] },
+      { label: "Pasillo con lista vacía (borde 0)", vars: { pasillos: { lacteos: [] } }, expectedLines: ["lacteos: 0 productos"] },
+      { label: "Tres pasillos", vars: { pasillos: { c: ["x"], a: ["x", "y"], b: [] } }, expectedLines: ["a: 2 productos", "b: 0 productos", "c: 1 productos"], hidden: true }
     ],
     astChecks: [
-      { requireLists: true, message: "Usa una lista `[]`." },
-      { requireDicts: true, message: "Usa diccionarios `{}`." },
-      { requireLoops: ["for"], message: "Recorre la lista con `for`." }
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireCalls: ["sorted", "len", "print"], message: "Usa `sorted()`, `len()` y `print()`." }
     ]
   },
 
   "ej-6-9": {
     id: "ej-6-9",
-    title: "Ejercicio 6-9: Lugares favoritos",
+    title: "Ejercicio 6-9: Lectura segura encadenada en diccionario de diccionarios",
+    level: 2,
     description:
-      "Crea un diccionario <code>lugares_favoritos</code> donde cada clave sea una persona y su valor sea una <strong>lista</strong> de lugares. Recórrelo con bucles anidados e imprime todo.",
+      "Dado <code>pasajeros</code> (diccionario de diccionarios) y una clave <code>usuario</code>, usa <code>pasajeros.get(usuario, {}).get(\"comuna\", \"Desconocida\")</code> para imprimir <code>Comuna: &lt;valor&gt;</code> sin lanzar <code>KeyError</code>.",
     filename: "ejercicio_6_9.py",
-    starterCode: `lugares_favoritos = {
-    "ana": ["kioto", "roma"],
-    "luis": ["patagonia", "islandia"],
+    starterCode: `pasajeros = {
+    "camila": {"comuna": "Valparaíso", "pase": "TNE"},
+    "diego": {"pase": "Adulto"},
 }
-# Usa bucles for anidados para imprimir cada persona y sus lugares
+usuario = "camila"
+# Usa doble .get() con {} como respaldo intermedio e imprime "Comuna: <valor>"
 `,
-    solution: `lugares_favoritos = {
-    "ana": ["kioto", "roma"],
-    "luis": ["patagonia", "islandia"],
-    "sofia": ["parís", "praga"],
+    solution: `pasajeros = {
+    "camila": {"comuna": "Valparaíso", "pase": "TNE"},
+    "diego": {"pase": "Adulto"},
 }
-for persona, lugares in lugares_favoritos.items():
-    print(f"Lugares favoritos de {persona.title()}:")
-    for lugar in lugares:
-        print(f"  - {lugar.title()}")`,
+usuario = "camila"
+comuna = pasajeros.get(usuario, {}).get("comuna", "Desconocida")
+print(f"Comuna: {comuna}")`,
+    hints: [
+      "Encadena dos llamadas a `.get()`: la primera devuelve `{}` si falta `usuario`.",
+      "La segunda busca `\"comuna\"` con respaldo `\"Desconocida\"`.",
+      "Código:\n```python\ncomuna = pasajeros.get(usuario, {}).get(\"comuna\", \"Desconocida\")\nprint(f\"Comuna: {comuna}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime personas y lugares con bucles anidados (mínimo 6 líneas)",
-        inputs: [],
-        regex: "^(?:.+\\n){5,}.+$"
-      }
+      { label: "Usuario con comuna", vars: { usuario: "camila" }, expectedLines: ["Comuna: Valparaíso"] },
+      { label: "Usuario sin clave comuna (borde)", vars: { usuario: "diego" }, expectedLines: ["Comuna: Desconocida"] },
+      { label: "Usuario inexistente (borde)", vars: { usuario: "nadie" }, expectedLines: ["Comuna: Desconocida"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa un diccionario `{}`." },
-      { requireLists: true, message: "Usa listas `[]` como valores." },
-      { requireLoops: ["for"], message: "Usa bucles `for`." }
+      { requireDicts: true, message: "Usa diccionarios (incluyendo `{}` como respaldo)." },
+      { requireCalls: ["get", "print"], message: "Usa `.get()` encadenado y `print()`." }
     ]
   },
 
   "ej-6-10": {
     id: "ej-6-10",
-    title: "Ejercicio 6-10: Números favoritos 2",
+    title: "Ejercicio 6-10: Agrupar pedidos por comuna con .setdefault()",
+    level: 2,
     description:
-      "Amplía el ejercicio 6-2 para que cada persona tenga una <strong>lista</strong> de varios números favoritos dentro del diccionario, e imprímelos todos.",
+      "Dada la lista de tuplas <code>entregas</code> con pares <code>(comuna, cliente)</code>, agrupa los clientes en un diccionario <code>por_comuna = {}</code> usando <code>por_comuna.setdefault(comuna, []).append(cliente)</code>. Luego imprime cada comuna ordenada con <code>sorted(por_comuna)</code>: <code>&lt;comuna&gt;: &lt;lista&gt;</code>.",
     filename: "ejercicio_6_10.py",
-    starterCode: `numeros_favoritos = {
-    "ana": [7, 14],
-    "luis": [3, 9, 27],
-}
-# Recorre el diccionario y sus listas para imprimir los números de cada persona
+    starterCode: `entregas = [("Valparaíso", "Ana"), ("Viña", "Luis"), ("Valparaíso", "Sofía")]
+por_comuna = {}
+# Agrupa usando for comuna, cliente in entregas: y por_comuna.setdefault(...)
 `,
-    solution: `numeros_favoritos = {
-    "ana": [7, 14],
-    "luis": [3, 9, 27],
-    "sofia": [5, 10],
-}
-for nombre, nums in numeros_favoritos.items():
-    print(f"{nombre.title()}: {nums}")`,
+    solution: `entregas = [("Valparaíso", "Ana"), ("Viña", "Luis"), ("Valparaíso", "Sofía")]
+por_comuna = {}
+for comuna, cliente in entregas:
+    por_comuna.setdefault(comuna, []).append(cliente)
+
+for comuna in sorted(por_comuna):
+    print(f"{comuna}: {por_comuna[comuna]}")`,
+    hints: [
+      "Desempaqueta `for comuna, cliente in entregas:` y llama a `por_comuna.setdefault(comuna, []).append(cliente)`.",
+      "Después recorre `sorted(por_comuna)` e imprime `f\"{comuna}: {por_comuna[comuna]}\"`.",
+      "Código:\n```python\nfor comuna, cliente in entregas:\n    por_comuna.setdefault(comuna, []).append(cliente)\n\nfor comuna in sorted(por_comuna):\n    print(f\"{comuna}: {por_comuna[comuna]}\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime al menos 3 personas con sus listas de números",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
-      }
+      { label: "Dos comunas con agrupación", vars: { entregas: [["Valparaíso", "Ana"], ["Viña", "Luis"], ["Valparaíso", "Sofía"]] }, expectedLines: ["Valparaíso: ['Ana', 'Sofía']", "Viña: ['Luis']"] },
+      { label: "Un solo envío", vars: { entregas: [["Quilpué", "Diego"]] }, expectedLines: ["Quilpué: ['Diego']"] },
+      { label: "Lista vacía [] (sin salida)", vars: { entregas: [] }, expectedOutput: "", hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa un diccionario `{}`." },
-      { requireLists: true, message: "Cada persona debe tener una lista `[]` de números." },
-      { requireLoops: ["for"], message: "Usa `for`." }
+      { requireDicts: true, message: "Inicia `por_comuna = {}`." },
+      { requireLoops: ["for"], message: "Usa bucles `for`." },
+      { requireCalls: ["setdefault", "append", "sorted", "print"], message: "Usa `.setdefault()`, `.append()`, `sorted()` y `print()`." }
     ]
   },
 
   "ej-6-11": {
     id: "ej-6-11",
-    title: "Ejercicio 6-11: Ciudades (Diccionario de diccionarios)",
+    title: "Ejercicio 6-11: Ranking del campeonato ordenado por puntaje (sin lambda)",
+    level: 3,
     description:
-      "Crea un diccionario <code>ciudades</code> con 3 ciudades como claves; cada valor debe ser otro diccionario con <code>pais</code>, <code>poblacion</code> y <code>dato</code>. Imprime toda la información.",
+      "Dado el diccionario <code>tabla</code> (<code>{equipo: puntos}</code>), construye una lista <code>pares = []</code> con tuplas <code>(puntos, equipo)</code> usando <code>.items()</code> y recórrela ordenada de mayor a menor con <code>sorted(pares, reverse=True)</code> imprimiendo <code>&lt;equipo&gt;: &lt;puntos&gt; pts</code>.",
     filename: "ejercicio_6_11.py",
-    starterCode: `ciudades = {
-    "santiago": {"pais": "Chile", "poblacion": "6.3 millones", "dato": "Está junto a la cordillera de los Andes."},
-    # Agrega 2 ciudades más y recórrelas con items()
-}
+    starterCode: `tabla = {"Los Cerros": 18, "Playa Ancha": 24, "Reñaca": 21}
+pares = []
+# Llena pares con (puntos, equipo) y recórrelo con sorted(pares, reverse=True)
 `,
-    solution: `ciudades = {
-    "santiago": {"pais": "Chile", "poblacion": "6.3 millones", "dato": "Está junto a la cordillera de los Andes."},
-    "tokio": {"pais": "Japón", "poblacion": "14 millones", "dato": "Tiene la estación de tren más transitada del mundo."},
-    "madrid": {"pais": "España", "poblacion": "3.3 millones", "dato": "Alberga el Museo del Prado."},
-}
-for ciudad, info in ciudades.items():
-    print(f"{ciudad.title()} ({info['pais']}): {info['poblacion']} - {info['dato']}")`,
+    solution: `tabla = {"Los Cerros": 18, "Playa Ancha": 24, "Reñaca": 21}
+pares = []
+for equipo, puntos in tabla.items():
+    pares.append((puntos, equipo))
+
+for puntos, equipo in sorted(pares, reverse=True):
+    print(f"{equipo}: {puntos} pts")`,
+    hints: [
+      "Recorre `tabla.items()` y guarda `(puntos, equipo)` en `pares` para que `sorted()` ordene por puntaje.",
+      "Luego desempaqueta `for puntos, equipo in sorted(pares, reverse=True):` e imprime cada línea.",
+      "Código:\n```python\nfor equipo, puntos in tabla.items():\n    pares.append((puntos, equipo))\n\nfor puntos, equipo in sorted(pares, reverse=True):\n    print(f\"{equipo}: {puntos} pts\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime los datos de las 3 ciudades",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
-      }
+      { label: "Tres equipos ordenados por puntaje descendente", vars: { tabla: { "Los Cerros": 18, "Playa Ancha": 24, "Reñaca": 21 } }, expectedLines: ["Playa Ancha: 24 pts", "Reñaca: 21 pts", "Los Cerros: 18 pts"] },
+      { label: "Dos equipos", vars: { tabla: { A: 5, B: 12 } }, expectedLines: ["B: 12 pts", "A: 5 pts"] },
+      { label: "Tabla vacía {} (sin salida)", vars: { tabla: {} }, expectedOutput: "", hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Usa diccionarios anidados `{}`." },
-      { requireLoops: ["for"], message: "Recorre `ciudades.items()` con `for`." },
-      { requireCalls: ["items", "print"], message: "Usa `.items()` y `print()`." }
+      { requireLoops: ["for"], message: "Usa bucles `for`." },
+      { requireTuples: true, message: "Usa tuplas `(puntos, equipo)`." },
+      { requireCalls: ["items", "append", "sorted", "print"], message: "Usa `.items()`, `.append()`, `sorted()` y `print()`." },
+      { requireKeywordCall: true, message: "Pasa `reverse=True` a `sorted()`." }
     ]
   },
 
   "ej-6-12": {
     id: "ej-6-12",
-    title: "Ejercicio 6-12: Extensiones (Proyecto libre con diccionarios)",
+    title: "Ejercicio 6-12: Copia profunda con deepcopy() y verificación is vs ==",
+    level: 3,
     description:
-      "Amplía cualquiera de los ejercicios de diccionarios añadiendo nuevas claves, otra estructura anidada o un formato de salida más rico.",
+      "Dado el diccionario anidado <code>original</code> con una lista interna bajo <code>\"compras\"</code>, crea <code>clon = copy.deepcopy(original)</code>, agrega <code>\"palta\"</code> a <code>clon[\"compras\"]</code> e imprime exactamente tres líneas:<br>1) <code>Mismo objeto: False</code> (evaluando <code>clon is original</code>)<br>2) <code>Misma lista interna: False</code> (evaluando <code>clon['compras'] is original['compras']</code>)<br>3) <code>Original intacto: &lt;original['compras']&gt;</code>",
     filename: "ejercicio_6_12.py",
-    starterCode: `# Escribe tu propia extensión usando al menos un diccionario e imprime el resultado
+    starterCode: `import copy
+
+original = {"cliente": "Camila", "compras": ["pan"]}
+# Crea clon = copy.deepcopy(original), agrega "palta" a clon["compras"] e imprime las 3 líneas
 `,
-    solution: `catalogo = {
-    "python": {"nivel": "principiante", "anio": 1991},
-    "rust": {"nivel": "avanzado", "anio": 2015},
-}
-for nombre, meta in catalogo.items():
-    print(f"{nombre.title()} -> Nivel: {meta['nivel']}, Año: {meta['anio']}")`,
+    solution: `import copy
+
+original = {"cliente": "Camila", "compras": ["pan"]}
+clon = copy.deepcopy(original)
+clon["compras"].append("palta")
+
+print(f"Mismo objeto: {clon is original}")
+print(f"Misma lista interna: {clon['compras'] is original['compras']}")
+print(f"Original intacto: {original['compras']}")`,
+    hints: [
+      "Si usas `original.copy()` en vez de `copy.deepcopy(original)`, la segunda línea dará `True` y corromperá `original['compras']`.",
+      "Agrega `\"palta\"` con `clon[\"compras\"].append(\"palta\")` y evalúa identidad con el operador `is`.",
+      "Código:\n```python\nclon = copy.deepcopy(original)\nclon[\"compras\"].append(\"palta\")\nprint(f\"Mismo objeto: {clon is original}\")\nprint(f\"Misma lista interna: {clon['compras'] is original['compras']}\")\nprint(f\"Original intacto: {original['compras']}\")\n```"
+    ],
     tests: [
-      {
-        label: "Se ejecuta sin errores e imprime al menos una línea",
-        inputs: [],
-        regex: "^[\\s\\S]+$"
-      }
+      { label: "Con lista ['pan'] el original queda intacto", vars: { original: { cliente: "Camila", compras: ["pan"] } }, expectedLines: ["Mismo objeto: False", "Misma lista interna: False", "Original intacto: ['pan']"] },
+      { label: "Con lista vacía [] (borde)", vars: { original: { cliente: "Diego", compras: [] } }, expectedLines: ["Mismo objeto: False", "Misma lista interna: False", "Original intacto: []"] },
+      { label: "Con dos ítems previos", vars: { original: { cliente: "Sofía", compras: ["té", "queso"] } }, expectedLines: ["Mismo objeto: False", "Misma lista interna: False", "Original intacto: ['té', 'queso']"], hidden: true }
     ],
     astChecks: [
-      { requireDicts: true, message: "Debes usar al menos un diccionario `{}`." },
-      { requireCalls: ["print"], message: "Usa `print()` para mostrar la salida." }
+      { requireImports: ["copy"], message: "Mantén `import copy`." },
+      { requireCalls: ["deepcopy", "append", "print"], message: "Usa `copy.deepcopy()`, `.append()` y `print()`." },
+      { requireCmpOps: ["Is"], message: "Verifica identidad con el operador `is`." },
+      { forbidHardcoded: ["Mismo objeto: False", "Misma lista interna: False"], message: "No escribas False a mano; evalúa `is`." }
     ]
   },
 

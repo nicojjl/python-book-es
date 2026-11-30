@@ -1,88 +1,59 @@
 window.MOD5_PART2 = [
   {
     id: "m5-leccion-4",
-    title: "Lección 4. Anidamiento",
+    title: "Lección 4. Anidamiento, referencias y copias",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 4 — Anidamiento</h1>
-      <p>
-        Los datos del mundo real rara vez caben en un diccionario plano de un solo nivel. Piensa en la base de datos de un
-        videojuego con treinta naves enemigas en pantalla (cada una con su color, velocidad y coordenadas), en un pedido de
-        restaurante donde cada plato incluye una lista variable de ingredientes, o en un sistema de usuarios donde cada
-        identificador único apunta a su propio perfil completo.
+      <h1>Módulo 5 · Lección 4: Anidamiento, referencias y copias</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30–35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m5-leccion-3">M5-L3 (Recorrer diccionarios)</a> y <a href="#m3-leccion-4">M3-L4 (Slices)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Modelar datos compuestos con listas de diccionarios, diccionarios de listas y diccionarios de diccionarios.</li>
+            <li>Leer niveles anidados de forma segura encadenando <code>.get(clave, {})</code> sin provocar <code>KeyError</code>.</li>
+            <li>Explicar el modelo de referencias (etiquetas hacia objetos) y distinguir <code>is</code> (mismo objeto) de <code>==</code> (mismo valor).</li>
+            <li>Diferenciar entre alias (<code>=</code>), copia superficial (<code>.copy()</code> / <code>[:]</code>) y copia profunda (<code>copy.deepcopy()</code>) sobre estructuras anidadas.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En proyectos reales casi nunca basta un diccionario plano: un pedido de almacén guarda una lista de ítems dentro de un diccionario, y un registro de pasajeros guarda un diccionario completo por cada RUT o usuario. Cuando esas cajas viven unas dentro de otras, copiar un registro con <code>=</code> o incluso con <code>.copy()</code> puede corromper tus datos originales sin aviso. Aquí aprenderás a anidar estructuras y dominar para siempre las referencias y copias en Python.
       </p>
+
+      <h2>1. Modelos de anidamiento y lectura segura encadenada</h2>
       <p>
-        Para modelar esa complejidad en Python combinamos listas y diccionarios unos dentro de otros —una técnica llamada
-        <strong>anidamiento</strong> (<em>nesting</em>)—, eligiendo la estructura adecuada según cómo vayamos a buscar,
-        modificar y clonar la información.
+        Elige la combinación según cómo vas a consultar los datos: usa una <strong>lista de diccionarios</strong> cuando tengas muchos registros similares en orden (como pedidos del día), un <strong>diccionario de listas</strong> cuando cada clave agrupa varios elementos (como productos por pasillo), y un <strong>diccionario de diccionarios</strong> cuando cada entidad tiene un identificador único y múltiples atributos.
       </p>
 
-      <h2>4.1 Cómo elegir el modelo de datos correcto y lista de diccionarios</h2>
-      <p>
-        Antes de escribir llaves o corchetes, hazte una pregunta de arquitectura: <em>"¿Necesito buscar cada registro por un
-        ID único o solo recorrer una colección secuencial?"</em> Si tienes muchos objetos similares sin clave única de
-        búsqueda (por ejemplo, una flota de enemigos), usa una <strong>lista de diccionarios</strong>. Además, puedes
-        combinar slicing y <code>for</code> para modificar selectivamente solo los primeros registros.
-      </p>
+      <div class="code-playground" data-filename="pedidos_anidados.py">
+        <textarea class="code-editor" spellcheck="false">puestos = []
+for numero in range(1, 4):
+    puestos.append({"numero": numero, "estado": "abierto", "ventas": 0})
 
-      <div class="code-playground" data-filename="aliens_fleet.py">
-        <textarea class="code-editor" spellcheck="false">aliens = []
-for _ in range(30):
-    aliens.append({"color": "verde", "puntos": 5, "velocidad": "lenta"})
+puestos[0]["ventas"] = 18500
+print("Total puestos:", len(puestos))
+print("Primer puesto:", puestos[0])
 
-for alien in aliens[:3]:
-    if alien["color"] == "verde":
-        alien["color"] = "amarillo"
-        alien["puntos"] = 10
-        alien["velocidad"] = "media"
-
-print("Total alienígenas:", len(aliens))
-for a in aliens[:4]:
-    print(a)</textarea>
+pasajeros = {
+    "camila": {"comuna": "valparaíso", "pase": "tne"},
+    "diego": {"comuna": "viña del mar", "pase": "adulto"},
+}
+comuna_camila = pasajeros.get("camila", {}).get("comuna", "N/A")
+comuna_ausente = pasajeros.get("x", {}).get("comuna", "N/A")
+print("Camila:", comuna_camila, "| Ausente:", comuna_ausente)</textarea>
       </div>
 
       <p>
-        En las líneas 1 a 3 creamos treinta diccionarios independientes en memoria dentro de la lista <code>aliens</code>
-        (usando <code>_</code> como convención cuando no necesitamos el número de iteración). En la línea 5 tomamos un
-        slice <code>aliens[:3]</code>: aunque el slice crea una lista temporal nueva de tres elementos, cada elemento sigue
-        apuntando a los mismos diccionarios reales de los índices <code>0</code>, <code>1</code> y <code>2</code>.
-      </p>
+        Observa la línea 14: <code>pasajeros.get("x", {})</code> devuelve un diccionario vacío <code>{}</code> en vez de <code>None</code> cuando falta la clave exterior, permitiendo encadenar el segundo <code>.get("comuna", "N/A")</code> sin lanzar <code>AttributeError: 'NoneType' object has no attribute 'get'</code> ni <code>KeyError</code>. Si hubieras omitido el respaldo <code>{}</code>, la segunda llamada habría intentado ejecutar <code>None.get(...)</code> y habría detenido el programa.</p>
       <p>
-        Por eso, al cambiar <code>alien["color"] = "amarillo"</code> dentro del bucle, los tres primeros alienígenas de la
-        flota original quedan actualizados, mientras que del índice <code>3</code> en adelante permanecen verdes.
-      </p>
-
-      <h2>4.2 Diccionario de listas vs. diccionario de diccionarios y lectura segura</h2>
-      <p>
-        Cuando una entidad tiene un atributo con múltiples valores (como los ingredientes de una pizza), guarda una
-        <strong>lista dentro de un diccionario</strong>. En cambio, cuando cada registro tiene un identificador único y
-        varios campos propios (como usuarios por su <code>username</code>), usa un <strong>diccionario de
-        diccionarios</strong>. Para leer niveles profundos sin arriesgar un <code>KeyError</code>, encadena
-        <code>.get()</code> pasando <code>{}</code> como respaldo intermedio.
-      </p>
-
-      <div class="code-playground" data-filename="nested_safe_read.py">
-        <textarea class="code-editor" spellcheck="false">pizza = {
-    "masa": "gruesa",
-    "ingredientes": ["champiñones", "queso extra"],
-}
-print(f"Pizza masa {pizza['masa']} con:", ", ".join(pizza["ingredientes"]))
-
-usuarios = {
-    "aeinstein": {"nombre": "albert", "ubicacion": "princeton"},
-    "mcurie": {"nombre": "marie", "ubicacion": "parís"},
-}
-
-ubic_einstein = usuarios.get("aeinstein", {}).get("ubicacion", "N/A")
-ubic_desconocido = usuarios.get("x", {}).get("ubicacion", "N/A")
-print("Einstein:", ubic_einstein, "| Desconocido:", ubic_desconocido)</textarea>
-      </div>
-
-      <p>
-        Observa la línea 13: <code>usuarios.get("x", {})</code> no encuentra la clave <code>"x"</code> y devuelve un
-        diccionario vacío temporal <code>{}</code> en lugar de <code>None</code>. Gracias a eso, la segunda llamada
-        <code>.get("ubicacion", "N/A")</code> nunca lanza <code>AttributeError: 'NoneType' object has no attribute
-        'get'</code> y retorna limpiamente <code>"N/A"</code>.
+        Al diseñar estructuras anidadas, procura que todos los diccionarios internos de una misma colección compartan exactamente las mismas claves (por ejemplo <code>"comuna"</code> y <code>"pase"</code>) y evita superar tres niveles de profundidad; si necesitas más niveles, más adelante aprenderás a encapsularlos con funciones y clases limpias.
       </p>
 
       <div class="interactive-widget" id="m5-nest-tree">
@@ -106,65 +77,79 @@ print("Einstein:", ubic_einstein, "| Desconocido:", ubic_desconocido)</textarea>
         </details>
       </div>
 
-      <h2>4.3 Copia superficial (<code>.copy()</code>) vs. copia profunda (<code>copy.deepcopy()</code>)</h2>
+      <h2>2. Referencias en memoria: variables como etiquetas e <code>is</code> frente a <code>==</code></h2>
       <p>
-        Aquí se esconde uno de los bugs más sutiles en estructuras anidadas. El método <code>.copy()</code> de un
-        diccionario (igual que <code>[:]</code> en las listas) realiza únicamente una <strong>copia superficial</strong>
-        (<em>shallow copy</em>): duplica el diccionario exterior, pero los diccionarios o listas internos siguen
-        compartiendo la misma referencia en memoria.
+        En Python una variable no es una caja que contiene un objeto: es una <strong>etiqueta</strong> pegada a un objeto en memoria. Cuando escribes <code>alias = original</code> con una lista o un diccionario, no creas ningún objeto nuevo: ambas etiquetas apuntan exactamente al mismo objeto mutable.
+      </p>
+      <p>
+        Por eso existen dos operadores distintos que conviene no confundir jamás: <strong><code>==</code></strong> pregunta si dos objetos tienen el <em>mismo valor</em> (contenido equivalente), mientras que <strong><code>is</code></strong> pregunta si dos variables apuntan exactamente al <em>mismo objeto en memoria</em> (identidad). Dos billetes distintos de mil pesos tienen el mismo valor (<code>==</code> es <code>True</code>), pero no son el mismo objeto físico (<code>is</code> es <code>False</code>). Con un alias (<code>alias = original</code>), ambas etiquetas señalan el mismo objeto, así que tanto <code>==</code> como <code>is</code> devuelven <code>True</code> y mutar uno muta al otro. Observa esta diferencia de forma totalmente determinista sin depender de direcciones numéricas:
       </p>
 
-      <div class="code-block"><pre><code>original = {"aeinstein": {"ubicacion": "princeton"}}
-superficial = original.copy()
-superficial["aeinstein"]["ubicacion"] = "zurich"
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m5-4-a">En <code>identidad_vs_igualdad.py</code>, <code>copia = original.copy()</code> tiene exactamente los mismos pares que <code>original</code>. ¿Qué devolverán <code>copia == original</code> y <code>copia is original</code>?</label>
+          <textarea id="pred-m5-4-a" class="predict-input" rows="2" placeholder="Anota True o False para cada comparación..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>copia == original</code> es <code>True</code> (mismo contenido), pero <code>copia is original</code> es <code>False</code> porque viven en dos objetos distintos en memoria.</p>
+        </div>
+      </details>
 
-print(original["aeinstein"]["ubicacion"])
-# ¡Imprime "zurich"! Mutar la copia superficial corrompió al original.</code></pre></div>
+      <div class="code-playground" data-filename="identidad_vs_igualdad.py">
+        <textarea class="code-editor" spellcheck="false">original = {"palta": 3500, "tomate": 1800}
+alias = original
+copia = original.copy()
+
+print("alias == original:", alias == original, "| alias is original:", alias is original)
+print("copia == original:", copia == original, "| copia is original:", copia is original)
+
+alias["palta"] = 4000
+print("original tras mutar alias:", original)
+print("copia intacta:", copia)</textarea>
+      </div>
+
+      <h2>3. Copia superficial (<code>.copy()</code>) frente a copia profunda (<code>copy.deepcopy()</code>)</h2>
+      <p>
+        Con diccionarios planos (valores inmutables como enteros o textos), <code>.copy()</code> alcanza. Pero cuando un diccionario contiene <strong>listas o diccionarios anidados</strong>, <code>.copy()</code> (y <code>[:]</code> en listas) solo duplica el contenedor exterior: los contenedores internos siguen compartidos (<code>superficial["camila"] is original["camila"]</code> es <code>True</code>). Modificar una lista interna desde la copia superficial altera también al original:
+      </p>
+
+      <div class="code-playground" data-filename="copia_superficial_trampa.py">
+        <textarea class="code-editor" spellcheck="false">original = {"camila": {"comuna": "valparaíso", "compras": ["pan"]}}
+superficial = original.copy()
+
+print("¿Mismo dict exterior?:", superficial is original)
+print("¿Mismo dict interior?:", superficial["camila"] is original["camila"])
+
+superficial["camila"]["compras"].append("queso")
+print("Original afectado:", original["camila"]["compras"])</textarea>
+      </div>
 
       <p>
-        Aunque <code>superficial</code> y <code>original</code> son dos objetos distintos en el primer nivel, la clave
-        <code>"aeinstein"</code> en ambos apunta exactamente al mismo diccionario interno. Para clonar de forma
-        completamente independiente todos los niveles internos, debes importar el módulo estándar <code>copy</code> y usar
-        <code>copy.deepcopy()</code>:
+        Para clonar de forma completamente independiente todos los niveles internos, usamos la biblioteca estándar <code>copy</code> con <code>copy.deepcopy()</code> (en el <a href="#m7-leccion-6">Módulo 7 · Lección 6</a> profundizaremos en cómo funcionan los módulos e <code>import</code>). <code>deepcopy()</code> recorre recursivamente el diccionario exterior y cada lista o diccionario interno, creando objetos nuevos independientes en cada nivel para que puedas mutar el clon sin tocar ni un solo dato del original:
       </p>
 
       <div class="code-playground" data-filename="deepcopy_demo.py">
         <textarea class="code-editor" spellcheck="false">import copy
 
 original = {
-    "aeinstein": {"ubicacion": "princeton", "premios": ["nobel"]},
+    "camila": {"comuna": "valparaíso", "compras": ["pan"]},
 }
 
 clon_total = copy.deepcopy(original)
-clon_total["aeinstein"]["ubicacion"] = "zurich"
-clon_total["aeinstein"]["premios"].append("copley")
+print("¿Mismo dict interior?:", clon_total["camila"] is original["camila"])
+
+clon_total["camila"]["comuna"] = "viña del mar"
+clon_total["camila"]["compras"].append("palta")
 
 print("Original intacto:", original)
 print("Clon modificado:", clon_total)</textarea>
       </div>
 
-      <p>
-        En la línea 7, <code>copy.deepcopy(original)</code> recorre recursivamente toda la estructura y crea copias nuevas
-        tanto del diccionario externo como de los diccionarios y listas internas. Así puedes modificar
-        <code>"ubicacion"</code> y hacer <code>.append()</code> sobre <code>"premios"</code> en <code>clon_total</code> sin
-        tocar ni un bit de <code>original</code>.
-      </p>
-      <p>
-        Reserva <code>.copy()</code> únicamente para diccionarios planos cuyos valores sean inmutables (números, cadenas,
-        tuplas), y recurre siempre a <code>copy.deepcopy()</code> cuando tus registros contengan listas o diccionarios
-        anidados que vayas a editar por separado.
-      </p>
-
-      <table>
-        <thead>
-          <tr><th>Estructura</th><th>Cuándo elegirla</th><th>Ejemplo real</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Lista de diccionarios</td><td>Muchos registros similares sin clave única obligatoria</td><td>Flota de enemigos o filas de un carrito</td></tr>
-          <tr><td>Diccionario de listas</td><td>Cada clave agrupa múltiples valores</td><td>Usuario → lista de lenguajes favoritos</td></tr>
-          <tr><td>Diccionario de diccionarios</td><td>Cada registro tiene ID único y varios atributos</td><td><code>usuarios["aeinstein"]["ubicacion"]</code></td></tr>
-        </tbody>
-      </table>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>deepcopy_demo.py</code>, añade una línea que imprima <code>clon_total["camila"]["compras"] is original["camila"]["compras"]</code> y comprueba que devuelve <code>False</code>. Luego compara con <code>copia_superficial_trampa.py</code> para verificar con tus propios ojos por qué una copia superficial comparte la lista interna mientras una copia profunda aísla todos los niveles.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m5-nav-game">
         <div class="widget-title">Juego: Navega la estructura (<span id="m5-nav-count">1/3</span>)</div>
@@ -177,32 +162,69 @@ print("Clon modificado:", clon_total)</textarea>
         <div id="m5-nav-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Trampa al multiplicar diccionarios: <code>[{}] * 3</code></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: multiplicar diccionarios con <code>[{}] * 3</code></div>
         <p>
-          Nunca crees una lista de diccionarios escribiendo <code>aliens = [{"color": "verde"}] * 3</code>. Eso coloca
-          <strong>tres referencias al mismo diccionario</strong>: cambiar <code>aliens[0]["color"]</code> cambiará los
-          tres a la vez. Usa siempre un bucle o comprensión: <code>[{"color": "verde"} for _ in range(3)]</code>.
+          Escribir <code>puestos = [{"ventas": 0}] * 3</code> coloca tres referencias al <strong>mismo</strong> diccionario (<code>puestos[0] is puestos[1]</code> es <code>True</code>). Cambiar <code>puestos[0]["ventas"]</code> cambiará los tres a la vez. Crea siempre cada diccionario por separado dentro de un bucle <code>for</code> para garantizar que cada registro sea un objeto independiente en memoria.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Mantén uniforme la estructura de los diccionarios internos</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: usar <code>.copy()</code> creyendo que aísla listas anidadas</div>
         <p>
-          En un diccionario de diccionarios, procura que todos los registros internos compartan las mismas claves (por
-          ejemplo <code>nombre</code>, <code>apellido</code>, <code>ubicacion</code>) para simplificar tus bucles
-          <code>for</code> sin llenar el código de excepciones.
+          <code>.copy()</code> y <code>[:]</code> son copias superficiales: solo clonan el primer nivel. Si vas a editar listas o diccionarios internos por separado, usa siempre <code>copy.deepcopy()</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">No abuses de la profundidad de anidamiento</div>
-        <p>
-          Si necesitas cuatro o cinco niveles seguidos como <code>datos["a"]["b"]["c"][0]["d"]</code>, tu código se vuelve
-          frágil y difícil de leer para el resto del equipo. Divide el modelo usando clases o funciones auxiliares claras
-          (que veremos en el Módulo 8) para encapsular cada nivel de datos con nombres explícitos.
-        </p>
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m5-l4">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. (Esta lección) Si <code>a = {"x": [1, 2]}</code> y haces <code>b = a.copy(); b["x"].append(3)</code>, ¿qué contiene <code>a["x"]</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: .copy() es superficial, así que a['x'] y b['x'] siguen apuntando a la misma lista interna."><input type="radio" name="qm5l4_1" value="a" /> <code>[1, 2]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Como la lista interna es compartida (b['x'] is a['x']), el cambio aparece también en a."><input type="radio" name="qm5l4_1" value="b" /> <code>[1, 2, 3]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: no lanza error, sino que muta silenciosamente la lista compartida."><input type="radio" name="qm5l4_1" value="c" /> Lanza <code>TypeError</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M4) ¿Cuándo debes usar <code>==</code> frente a <code>is</code> en Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! == compara igualdad de valor; is comprueba si dos nombres apuntan al mismo objeto (y es estándar para None)."><input type="radio" name="qm5l4_2" value="a" /> <code>==</code> para comparar valores y <code>is</code> para identidad de objeto (como <code>is None</code>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: usar is para comparar números o textos produce resultados impredecibles."><input type="radio" name="qm5l4_2" value="b" /> <code>is</code> siempre que compares textos o números.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: son operadores distintos (identidad vs igualdad de contenido)."><input type="radio" name="qm5l4_2" value="c" /> Son equivalentes y pueden intercambiarse.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. (Aplicación) ¿Qué devuelve <code>copia = copy.deepcopy(orig)</code> al comprobar <code>copia["lista"] is orig["lista"]</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: deepcopy crea objetos nuevos en todos los niveles, así que no comparten identidad."><input type="radio" name="qm5l4_3" value="a" /> <code>True</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: el operador is devuelve siempre un booleano (True o False)."><input type="radio" name="qm5l4_3" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Son dos listas independientes con el mismo contenido inicial, así que is devuelve False."><input type="radio" name="qm5l4_3" value="c" /> <code>False</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
       </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Combina listas y diccionarios anidados según si necesitas orden secuencial o búsqueda por ID único.</li>
+        <li>Encadena <code>d.get("k1", {}).get("k2", "N/A")</code> para leer niveles profundos sin <code>KeyError</code>.</li>
+        <li><code>==</code> compara contenido; <code>is</code> comprueba si dos variables apuntan exactamente al mismo objeto.</li>
+        <li><code>b = a</code> crea un alias; <code>a.copy()</code> crea una copia superficial que aún comparte estructuras internas.</li>
+        <li>Usa <code>copy.deepcopy()</code> cuando necesites clonar de forma independiente estructuras anidadas (listas dentro de diccionarios o diccionarios dentro de listas) y editar cada copia por separado sin efectos colaterales. Recuerda que comprobar identidad con <code>is</code> y contenido con <code>==</code> te permite verificar de forma totalmente determinista si dos variables comparten referencia o son objetos independientes, sin depender jamás de direcciones numéricas de memoria que cambian en cada ejecución.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> repasa todo el módulo en el <a href="#m5-resumen">Resumen del Módulo 5</a> antes de aprender entrada interactiva con <code>input()</code> y bucles <code>while</code> en el Módulo 6.
+      </p>
 
       <div class="exercise-judge" data-exercise-id="ej-6-7"></div>
       <div class="exercise-judge" data-exercise-id="ej-6-8"></div>
@@ -217,10 +239,15 @@ print("Clon modificado:", clon_total)</textarea>
     title: "Resumen del Módulo 5",
     isSub: false,
     html: `
-      <h1>Resumen del Módulo 5</h1>
+      <h1>Resumen del Módulo 5 — Diccionarios y Anidamiento</h1>
       <p>
-        En este módulo aprendiste a modelar datos reales mediante diccionarios, evitar <code>KeyError</code>,
-        recorrer claves y valores, y combinar listas y diccionarios en estructuras anidadas.
+        En este módulo incorporaste una de las estructuras más versátiles de Python: el <strong>diccionario</strong> (<code>dict</code>). Aprendiste a asociar claves inmutables (<em>hashables</em>) con valores de cualquier tipo para consultar datos en tiempo promedio constante <code>O(1)</code>, a evitar <code>KeyError</code> mediante <code>.get(clave, default)</code> y <code>.pop(clave, default)</code>, y a fusionar configuraciones sin mutar los originales con el operador <code>|</code>.
+      </p>
+      <p>
+        También dominaste el recorrido de vistas dinámicas (<code>.items()</code>, <code>.keys()</code>, <code>.values()</code>), el ordenamiento de reportes por clave o por valor mediante tuplas <code>(valor, clave)</code>, la deduplicación determinista con <code>sorted(set(d.values()))</code> y la prevención de <code>RuntimeError: dictionary changed size during iteration</code> congelando las claves con <code>list(d.keys())</code>.
+      </p>
+      <p>
+        Finalmente, en la Lección 4 consolidaste el modelo mental de <strong>referencias y copias</strong> para todo el libro: cómo distinguir igualdad de valor (<code>==</code>) frente a identidad de objeto (<code>is</code>), por qué un alias (<code>b = a</code>) o una copia superficial (<code>.copy()</code>) comparte estructuras internas, y cuándo recurrir a <code>copy.deepcopy()</code>. En el <a href="#m6-leccion-1">Módulo 6 (<code>input()</code> y bucles <code>while</code>)</a> tus programas comenzarán a dialogar directamente con el usuario y a repetirse mientras una condición se mantenga activa.
       </p>
 
       <h2>Insignias del Módulo 5</h2>
@@ -257,11 +284,11 @@ print("Clon modificado:", clon_total)</textarea>
           <tr><td>Crear / Vacío</td><td><code>d = {"a": 1}</code> / <code>d = {}</code></td><td>Define pares clave → valor.</td></tr>
           <tr><td>Acceder seguro</td><td><code>d.get("x", 0)</code></td><td>Evita <code>KeyError</code> si falta la clave.</td></tr>
           <tr><td>Agregar / Modificar</td><td><code>d["k"] = val</code></td><td>Crea la clave o actualiza su valor.</td></tr>
-          <tr><td>Eliminar</td><td><code>del d["k"]</code></td><td>Elimina permanentemente el par.</td></tr>
+          <tr><td>Eliminar</td><td><code>del d["k"]</code> / <code>d.pop("k", None)</code></td><td>Elimina el par (o lo extrae de forma segura).</td></tr>
           <tr><td>Recorrer pares</td><td><code>for k, v in d.items():</code></td><td>Entrega clave y valor en cada vuelta.</td></tr>
-          <tr><td>Claves / Orden</td><td><code>d.keys()</code> / <code>sorted(d.keys())</code></td><td>Todas las claves (u ordenadas).</td></tr>
-          <tr><td>Valores únicos</td><td><code>set(d.values())</code></td><td>Elimina valores duplicados.</td></tr>
-          <tr><td>Anidamiento</td><td><code>lista[0]["k"]</code>, <code>d["u"]["c"]</code></td><td>Combina listas y diccionarios.</td></tr>
+          <tr><td>Claves / Orden</td><td><code>sorted(d)</code> / <code>sorted(set(d.values()))</code></td><td>Claves ordenadas o valores únicos deterministas.</td></tr>
+          <tr><td>Identidad vs. valor</td><td><code>a is b</code> / <code>a == b</code></td><td>Mismo objeto en memoria vs. mismo contenido.</td></tr>
+          <tr><td>Copias</td><td><code>d.copy()</code> / <code>copy.deepcopy(d)</code></td><td>Copia superficial (1 nivel) vs. copia profunda.</td></tr>
         </tbody>
       </table>
 
@@ -344,18 +371,18 @@ print("Clon modificado:", clon_total)</textarea>
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">9. ¿Qué estructura representa mejor "una persona con varios lugares favoritos"?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m5q9" value="a" /> Una lista dentro de un diccionario (<code>{"ana": ["roma", "kioto"]}</code>).</label>
+            <label class="quiz-option"><input type="radio" name="m5q9" value="a" /> Una lista dentro de un diccionario (<code>{"ana": ["valdivia", "chiloé"]}</code>).</label>
             <label class="quiz-option"><input type="radio" name="m5q9" value="b" /> Una tupla vacía.</label>
             <label class="quiz-option"><input type="radio" name="m5q9" value="c" /> Un entero.</label>
           </div>
         </div>
 
         <div class="quiz-question" data-answer="b">
-          <div class="quiz-question-title">10. En <code>usuarios = {"aeinstein": {"ubicacion": "princeton"}}</code>, ¿cómo accedes a <code>"princeton"</code>?</div>
+          <div class="quiz-question-title">10. ¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m5q10" value="a" /> <code>usuarios[0]["ubicacion"]</code></label>
-            <label class="quiz-option"><input type="radio" name="m5q10" value="b" /> <code>usuarios["aeinstein"]["ubicacion"]</code></label>
-            <label class="quiz-option"><input type="radio" name="m5q10" value="c" /> <code>usuarios.ubicacion</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q10" value="a" /> <code>copia = original</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q10" value="b" /> <code>copy.deepcopy(original)</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q10" value="c" /> <code>original.copy()</code></label>
           </div>
         </div>
 

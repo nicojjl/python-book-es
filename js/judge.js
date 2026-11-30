@@ -152,22 +152,50 @@
     if (typeof val === "number") return String(val);
     if (typeof val === "string") return JSON.stringify(val);
     if (Array.isArray(val)) return "[" + val.map(toPyLiteral).join(", ") + "]";
+    if (typeof val === "object") {
+      return "{" + Object.entries(val).map(([k, v]) => `${JSON.stringify(k)}: ${toPyLiteral(v)}`).join(", ") + "}";
+    }
     return JSON.stringify(val);
   }
 
   function applyTestVars(code, vars) {
     if (!vars || typeof vars !== "object") return code;
-    let out = String(code || "");
+    let lines = String(code || "").split("\n");
     for (const [k, v] of Object.entries(vars)) {
       const lit = toPyLiteral(v);
-      const rx = new RegExp(`^(${k}\\s*=\\s*).*$`, "m");
-      if (rx.test(out)) {
-        out = out.replace(rx, `$1${lit}`);
-      } else {
-        out = `${k} = ${lit}\n` + out;
+      const rx = new RegExp(`^(${k}\\s*=\\s*)(.*)$`);
+      let replaced = false;
+      const next = [];
+      let i = 0;
+      while (i < lines.length) {
+        const m = !replaced && lines[i].match(rx);
+        if (m) {
+          replaced = true;
+          next.push(`${m[1]}${lit}`);
+          let depth = 0;
+          const countDelta = (s) => {
+            let d = 0;
+            for (const ch of s) {
+              if (ch === "[" || ch === "{" || ch === "(") d++;
+              else if (ch === "]" || ch === "}" || ch === ")") d--;
+            }
+            return d;
+          };
+          depth += countDelta(m[2]);
+          i++;
+          while (depth > 0 && i < lines.length) {
+            depth += countDelta(lines[i]);
+            i++;
+          }
+        } else {
+          next.push(lines[i]);
+          i++;
+        }
       }
+      if (!replaced) next.unshift(`${k} = ${lit}`);
+      lines = next;
     }
-    return out;
+    return lines.join("\n");
   }
 
   function matchTestOutput(actualRaw, test) {
