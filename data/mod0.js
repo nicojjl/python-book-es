@@ -130,7 +130,7 @@ print("- Aplicaciones web y herramientas")</textarea>
       <section class="quiz-container" aria-label="Comprueba lo aprendido">
         <h2>Comprueba lo aprendido</h2>
 
-        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-1" data-lesson-title="M0-L1: ¿Qué es programar?">
+        <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. (Esta lección) ¿Por qué decimos que el computador es un ejecutor literal?</p>
           <label class="quiz-option" data-feedback="Incorrecto: el computador no corrige tus intenciones ni rellena pasos faltantes.">
             <input type="radio" name="q-m0-1-1" value="a" /> Porque corrige automáticamente los pasos que olvidaste escribir.
@@ -144,7 +144,7 @@ print("- Aplicaciones web y herramientas")</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
+        <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso de la portada) ¿Cómo se ejecutan los ejercicios de este libro?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Pyodide corre Python 3 directamente en tu navegador.">
             <input type="radio" name="q-m0-1-2" value="a" /> Directamente en el navegador, sin instalar programas previos.
@@ -158,7 +158,7 @@ print("- Aplicaciones web y herramientas")</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="c" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
+        <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. (Aplicación) Un programa imprime primero "Gracias por su compra" y después "Bienvenido al almacén", sin mostrar errores. ¿Qué tipo de fallo ocurrió?</p>
           <label class="quiz-option" data-feedback="Incorrecto: si fuera SyntaxError, Python no habría imprimido ninguna línea.">
             <input type="radio" name="q-m0-1-3" value="a" /> Un <code>SyntaxError</code> por falta de comillas.
@@ -924,7 +924,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
       <section class="quiz-container" data-diagnostic="true" aria-label="Evaluación diagnóstica del Módulo 0">
         <h2>Diagnóstico rápido (8 preguntas)</h2>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-1" data-lesson-title="M0-L1: ¿Qué es programar?">
           <p class="quiz-prompt">1. ¿Qué significa que el computador sea un ejecutor literal?</p>
           <label class="quiz-option" data-feedback="Incorrecto: el computador no infiere pasos faltantes.">
             <input type="radio" name="diag-m0-1" value="a" /> Que adivina tu intención si olvidas un paso.
@@ -938,7 +938,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
           <p class="quiz-prompt">2. Dividir "organizar una compra mensual" en lista, presupuesto y pago es un ejemplo de:</p>
           <label class="quiz-option" data-feedback="¡Correcto! Eso es descomposición.">
             <input type="radio" name="diag-m0-2" value="a" /> Descomposición.
@@ -952,7 +952,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="c">
+        <div class="quiz-question" data-answer="c" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
           <p class="quiz-prompt">3. ¿Qué característica es obligatoria en todo buen algoritmo?</p>
           <label class="quiz-option" data-feedback="Incorrecto: un algoritmo debe ser claro, no ambiguo.">
             <input type="radio" name="diag-m0-3" value="a" /> Dejar pasos abiertos a interpretación personal.

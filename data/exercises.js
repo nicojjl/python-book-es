@@ -80,8 +80,8 @@ window.BOOK_EXERCISES = {
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` para imprimir las tres líneas." },
-      { requireOps: ["Add"], message: "Calcula el total usando `+` (por ejemplo, `1500 + 900`)." },
-      { forbidHardcoded: [2400, "Total a pagar: 2400"], message: "No escribas `2400` fijo: deja que Python calcule `1500 + 900`." }
+      { requireNumericAdd: true, message: "Calcula el total sumando dos números con `+` (por ejemplo, `1500 + 900`, no concatenando texto)." },
+      { forbidHardcoded: [2400, "2400", "Total a pagar: 2400"], message: "No escribas `2400` fijo: deja que Python calcule `1500 + 900`." }
     ]
   },
   "ej-m0-4-1": {
@@ -236,7 +236,7 @@ window.BOOK_EXERCISES = {
     solution: "print(\"Resumen semanal\")\nprint(\"Pasajes:\", 3200 + 3200)\nprint(\"Almuerzos:\", 12000)",
     hints: [
       "Corrige un error por vez y vuelve a pulsar Ejecutar tras cada cambio: empieza por la línea 1.",
-      "Te enfrentarás a cuatro tipos de fallo distintos en cascada: un error de escritura de cadenas, una sangría inesperada, un nombre no definido y una mezcla incompatible de texto con número.",
+      "Los errores aparecen de a uno al ejecutar: lee la última línea del mensaje, corrige solo ese primer fallo y vuelve a pulsar Ejecutar para ver el siguiente.",
       "Cierra <code>\"Resumen semanal\"</code>, quita los espacios y cambia <code>Print</code> por <code>print</code> en la línea 2, y cambia <code>\"Almuerzos: \" + 12000</code> por <code>\"Almuerzos:\", 12000</code>."
     ],
     tests: [
@@ -303,8 +303,8 @@ window.BOOK_EXERCISES = {
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` para mostrar las tres líneas." },
-      { requireOps: ["Add"], message: "Calcula el total usando el operador `+` (por ejemplo, `850 + 650`)." },
-      { forbidHardcoded: [1500, "Total a pagar: 1500"], message: "No escribas `1500` fijo: deja que Python sume `850 + 650`." }
+      { requireNumericAdd: true, message: "Calcula el total sumando dos números con `+` (por ejemplo, `850 + 650`, no concatenando texto)." },
+      { forbidHardcoded: [1500, "1500", "Total a pagar: 1500"], message: "No escribas `1500` fijo: deja que Python sume `850 + 650`." }
     ]
   },
   "ej-m1-1-3": {
