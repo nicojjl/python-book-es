@@ -154,3 +154,20 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   7. `m14-resumen` + `m14-proyecto-minibanco-v2` *(nuevo, 3 etapas)*
 - **Evolución de Mini Banco v2 (`docs/MINIBANCO.md`):** parte de `CuentaBancaria(titular, saldo=0, moneda="CLP")` y `MiniBanco` de M13 sin reescribir su API pública; reemplaza los `ValueError` genéricos por `ErrorBanco`, `MontoInvalidoError(ErrorBanco, ValueError)` y `SaldoInsuficienteError(ErrorBanco, ValueError)` (retrocompatibles), añade `logging.getLogger("minibanco")`, `transaccion_atomica` y persistencia JSON con `PersistenciaBancoError` encadenado vía `raise ... from`.
 - **Ejercicios de M14 (7 → 15; total del libro 255 → 263):** se conservaron los 7 IDs `ej-e14-1..7` (rediseñando `ej-e14-5` para verificar nivel y mensaje de `logging`) y se añadieron 5 ejercicios nuevos (`ej-m14-1-1`, `ej-m14-1-2`, `ej-m14-4-2`, `ej-m14-5-2`, `ej-m14-6-2`) más 3 etapas del proyecto (`ej-m14-mb-1..3`). Los IDs nuevos aparecen como pendientes en `localStorage` para lectores anteriores.
+
+## D25. Lote 4C — Módulo 15 (Herramientas Profesionales), estrategia honesta por herramienta, cierre de `ej-e15-5` y Mini Banco v3 (2026-11-30)
+
+- **Ejecutabilidad en Pyodide 0.26.4 / Python 3.12 stdlib (sin dependencias nuevas ni CDN):**
+  - *Ejecutable real (stdlib):* `tomllib`, `ast`, `inspect`, `typing.get_type_hints`, `sys.settrace`, `fnmatch`, `unittest`.
+  - *Reproducible con stdlib (modelo mental real):* `pytest` (mini-ejecutor de funciones `test_*` con `assert` y `AssertionError`, declarando explícitamente sus diferencias con `pytest` real), `mypy` (inspección con `get_type_hints` e `inspect.signature`), `pdb` (`sys.settrace` + `f"{x=}"` + salida real copiada de Python 3.12).
+  - *Solo simulado / terminal local:* `venv`, `pip`, `git` (salidas reales copiadas de `git version 2.39.5` y Python 3.12; todos los widgets rotulados explícitamente **«Simulación»**).
+- **Corrección de `ej-e15-5` (último warning del libro → `0` WARNINGS globales):** el starter original no tenía ningún *type hint*, pero sus tests solo comprobaban la salida impresa (`stdout`), y como Python ignora las anotaciones en tiempo de ejecución, pasaba sin cambios. Ahora se verifica con `typing.get_type_hints()` (incluyendo genéricos 3.10+ y `int | None`).
+- **Reestructuración de M15 en 6 lecciones preservando IDs y efecto en `localStorage`:** se conservaron los 5 IDs heredados (`m15-leccion-1..5`) y `m15-resumen`, intercalando `m15-l2` (Estructura de proyecto y `pyproject.toml`) y `m15-proyecto-minibanco-v3` (3 etapas):
+  1. `m15-leccion-1`: Entornos virtuales y paquetes (`venv` y `pip`)
+  2. `m15-l2` *(nuevo)*: Estructura de proyecto y `pyproject.toml` (`tomllib`)
+  3. `m15-leccion-2`: Depuración (`debugging`)
+  4. `m15-leccion-3`: Anotaciones de tipos (`type hints`)
+  5. `m15-leccion-4`: `pytest`, el estándar actual
+  6. `m15-leccion-5`: Git y GitHub (con simulador)
+  7. `m15-resumen` + `m15-proyecto-minibanco-v3` *(nuevo, 3 etapas)*
+- **Ejercicios de M15 (12 → 17; total del libro 263 → 268):** se conservaron `ej-e15-1..12` (reformulando los de herramientas no ejecutables a verificación real con `tomllib`, `get_type_hints`, `fnmatch`, `sys.settrace` y mutantes), se añadieron `ej-m15-2-1`, `ej-m15-2-2` y `ej-m15-mb-1..3` (Etapa 3 verificada contra 2 mutantes vía `test.filesOverride`). Los 5 IDs nuevos aparecen como pendientes en `localStorage` para lectores previos.

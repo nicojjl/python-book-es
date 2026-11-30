@@ -46,6 +46,17 @@ Partiendo de exactamente las mismas clases públicas de M13 (`Dinero`, `Transacc
    - Serializador explícito `serializar_banco(obj)` que convierte `datetime`/`date` a ISO 8601 (`obj.isoformat()`), `Dinero`/`Transaccion` vía `asdict()` y lanza `TypeError` ante tipos no soportados (en lugar de recurrir a `default=str`).
    - `guardar_estado(ruta)` y `cargar_estado(ruta)` ejecutados sobre VFS, manejando archivos faltantes y archivos JSON corruptos (`json.JSONDecodeError` encadenado con `raise ... from`).
 
+## 2C. Evolución a Mini Banco v3 (Módulo 15 — Herramientas Profesionales)
+
+Sin reescribir las clases ni cambiar la API pública de M13/M14, el Módulo 15 profesionaliza el empaquetado, el tipado y las pruebas de Mini Banco:
+
+1. **Estructura de paquete y `pyproject.toml`:**
+   - Paquete `minibanco/` (`__init__.py`, `excepciones.py`, `modelos.py`, `cuentas.py`, `banco.py`) + `tests/` + `pyproject.toml` validable con `tomllib.loads()`.
+2. **Anotaciones de tipos (`type hints`) en toda la API pública:**
+   - Firmas anotadas en `CuentaBancaria`, `MiniBanco` y `serializar_banco` verificables en ejecución mediante `typing.get_type_hints()` (sin `Any` innecesario).
+3. **Suite de pruebas estilo `pytest` verificada con mutantes:**
+   - Funciones `test_*` independientes con `assert` simples (y un mini-ejecutor estándar compatible con Pyodide que descubre `test_*` y verifica excepciones), probadas contra la implementación sana (`OK`) y contra ≥ 2 mutantes defectuosos (`FAILED`).
+
 ## 3. Invariantes del dominio
 
 - **Montos estrictamente positivos:** todo depósito, retiro o transferencia exige `monto > 0`; en caso contrario se lanza `ValueError` (en M14 se especializará con `MontoInvalidoError(ValueError)`).

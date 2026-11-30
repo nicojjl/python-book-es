@@ -650,3 +650,46 @@ test("M14 (ej-e14-1..7, ej-m14-*) y Mini Banco v2 (ej-m14-mb-1..3) rechazan tram
 });
 
 console.log(`\n✅ Total actualizado M14 + Mini Banco v2: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M15 trampas de herramientas profesionales con el analizador real (sin tomllib, sin sys.settrace, sin typing/inspect, prueba vacía/assert True, sin fnmatch)", () => {
+  // 1. TOML escrito/parseado a mano sin tomllib rechazado en ej-m15-2-1
+  const ex21 = exercises["ej-m15-2-1"];
+  assert.equal(runAst('def leer_metadatos_pyproject(toml_texto):\n    return {"name": "feria", "version": "1.2.0", "dev": []}', ex21.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex21.solution, ex21.astChecks).every((x) => x.ok), true);
+
+  // 2. Depuración con print en vez de sys.settrace rechazada en ej-e15-4
+  const ex4 = exercises["ej-e15-4"];
+  assert.equal(runAst('def contar_llamadas(fn, argumentos):\n    res = [fn(a) for a in argumentos]\n    print(len(res))\n    return res, len(res)', ex4.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex4.solution, ex4.astChecks).every((x) => x.ok), true);
+
+  // 3. Prueba vacía con pass o assert True rechazada en ej-e15-7 y ej-m15-mb-3
+  const ex7 = exercises["ej-e15-7"];
+  assert.equal(runAst('from descuentos import aplicar_descuento\ndef test_a():\n    pass\ndef test_b():\n    assert True\ndef test_c():\n    aplicar_descuento(100, 10)', ex7.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex7.solutionFiles[ex7.mainFile], ex7.astChecks).every((x) => x.ok), true);
+
+  const mb3 = exercises["ej-m15-mb-3"];
+  assert.equal(runAst('def crear_banco(): return None\ndef test_a():\n    assert True\ndef test_b():\n    assert True\ndef test_c():\n    assert True', mb3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb3.solutionFiles[mb3.mainFile], mb3.astChecks).every((x) => x.ok), true);
+
+  // 4. .gitignore sin fnmatch rechazado en ej-e15-11
+  const ex11 = exercises["ej-e15-11"];
+  assert.equal(runAst('def filtrar_gitignore(rutas, patrones):\n    return rutas, []', ex11.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
+});
+
+test("M15 (ej-e15-1..12, ej-m15-2-*) y Mini Banco v3 (ej-m15-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m15Ids = [
+    "ej-e15-1", "ej-e15-2", "ej-m15-2-1", "ej-m15-2-2",
+    "ej-e15-3", "ej-e15-4", "ej-e15-5", "ej-e15-6",
+    "ej-e15-7", "ej-e15-8", "ej-e15-9", "ej-e15-10", "ej-e15-11", "ej-e15-12",
+    "ej-m15-mb-1", "ej-m15-mb-2", "ej-m15-mb-3"
+  ];
+  for (const id of m15Ids) {
+    const ex = exercises[id];
+    const sol = ex.solution || ex.solutionFiles[ex.mainFile];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(sol, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M15 + Mini Banco v3: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

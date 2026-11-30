@@ -11240,238 +11240,1248 @@ class MiniBanco:
 
   "ej-e15-1": {
     id: "ej-e15-1",
-    title: "Ejercicio E15.1: Secuencia de entorno virtual",
-    description: "Completa la lista <code>comandos</code> en orden: crear venv (<code>python -m venv .venv</code>), instalar <code>requests</code> y congelar dependencias.",
+    level: 1,
+    title: "Ejercicio 15-1: Validador de secuencia de entorno virtual",
+    description:
+      "Define <code>validar_flujo_venv(pasos)</code> que verifique si una lista de pasos contiene <code>'crear'</code>, <code>'activar'</code>, <code>'instalar'</code> y <code>'congelar'</code> exactamente en ese orden relativo (devuelve <code>True</code> si cumple y <code>False</code> si falta alguno o está desordenado).",
     filename: "ejercicio_e15_1.py",
-    starterCode: `comandos = [
-    # Completa los 3 comandos en orden
-]
-print(" | ".join(comandos))
+    starterCode: `def validar_flujo_venv(pasos):
+    # Verifica que crear < activar < instalar < congelar estén presentes y en orden
+    pass
 `,
-    solution: `comandos = [
-    "python -m venv .venv",
-    "pip install requests",
-    "pip freeze > requirements.txt"
-]
-print(" | ".join(comandos))`,
-    tests: [{ label: "Secuencia válida de venv y pip", inputs: [], regex: "venv[\\s\\S]+pip install[\\s\\S]+pip freeze" }],
-    astChecks: [{ requireLists: true, message: "Define la lista `comandos`." }]
+    solution: `def validar_flujo_venv(pasos):
+    requeridos = ["crear", "activar", "instalar", "congelar"]
+    if not all(p in pasos for p in requeridos):
+        return False
+    indices = [pasos.index(p) for p in requeridos]
+    return indices == sorted(indices)`,
+    hints: [
+      { level: 1, text: "Comprueba primero que los 4 pasos requeridos existan dentro de la lista pasos." },
+      { level: 2, text: "Obtén el índice de cada paso con pasos.index(p) y verifica que los índices estén en orden estrictamente creciente." },
+      { level: 3, text: "Compara indices == sorted(indices) tras validar que todos estén presentes." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: secuencia estándar correcta",
+        inputs: [],
+        appendCode: `print(validar_flujo_venv(["crear", "activar", "instalar", "congelar"]))`,
+        expectedOutput: "True"
+      },
+      {
+        label: "Caso borde: instalar antes de activar devuelve False",
+        inputs: [],
+        appendCode: `print(validar_flujo_venv(["crear", "instalar", "activar", "congelar"]))`,
+        expectedOutput: "False"
+      },
+      {
+        label: "Caso oculto: falta un paso o incluye pasos intermedios válidos",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(validar_flujo_venv(["crear", "activar", "instalar"]))\nprint(validar_flujo_venv(["crear", "activar", "probar", "instalar", "congelar"]))`,
+        expectedOutput: "False\nTrue"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["validar_flujo_venv"], message: "Define `validar_flujo_venv`." },
+      { requireDefParams: { validar_flujo_venv: 1 }, message: "Debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `pasos`." },
+      { forbidConstReturn: true, message: "Evalúa el orden dinámicamente." }
+    ]
   },
 
   "ej-e15-2": {
     id: "ej-e15-2",
-    title: "Ejercicio E15.2: Interpretar requirements.txt",
-    description: "Asocia en un diccionario qué significa cada especificador (<code>'=='</code>: exacta, <code>'>='</code>: mínima, <code>'~='</code>: compatible).",
+    level: 2,
+    title: "Ejercicio 15-2: Analizador de requirements.txt",
+    description:
+      "Define <code>parsear_dependencias(texto)</code> que recorra un archivo <code>requirements.txt</code> ignorando líneas vacías y comentarios (<code>#</code>), separe cada línea por <code>'=='</code>, <code>'&gt;='</code> o <code>'~='</code> y devuelva un diccionario <code>{paquete: especificador}</code> (por ejemplo <code>{'requests': '==2.32.3'}</code>).",
     filename: "ejercicio_e15_2.py",
-    starterCode: `significados = {"==": "", ">=": "", "~=": ""}
-print(significados)
+    starterCode: `def parsear_dependencias(texto):
+    # Ignora comentarios y líneas vacías, devuelve {nombre: especificador}
+    pass
 `,
-    solution: `significados = {"==": "exacta", ">=": "minima", "~=": "compatible"}
-print(significados)`,
-    tests: [{ label: "Define significados de versiones", inputs: [], regex: "(?=[\\s\\S]*exacta)(?=[\\s\\S]*compatible)" }],
-    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+    solution: `def parsear_dependencias(texto):
+    resultado = {}
+    for linea in texto.splitlines():
+        limpia = linea.strip()
+        if not limpia or limpia.startswith("#"):
+            continue
+        for op in ("==", ">=", "~="):
+            if op in limpia:
+                nombre, version = limpia.split(op, 1)
+                resultado[nombre.strip()] = f"{op}{version.strip()}"
+                break
+    return resultado`,
+    hints: [
+      { level: 1, text: "Itera por texto.splitlines(), limpia con .strip() y salta líneas vacías o que empiecen por '#'." },
+      { level: 2, text: "Busca cuál operador ('==', '>=', '~=') aparece en la línea y divide con .split(op, 1)." },
+      { level: 3, text: "Guarda resultado[nombre.strip()] = f'{op}{version.strip()}'." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: ignora comentarios y extrae 3 operadores",
+        inputs: [],
+        appendCode: `txt = "# deps\\nrequests==2.32.3\\n\\npytest~=8.3.0\\nmypy>=1.10\\n"\nprint(parsear_dependencias(txt))`,
+        expectedOutput: "{'requests': '==2.32.3', 'pytest': '~=8.3.0', 'mypy': '>=1.10'}"
+      },
+      {
+        label: "Caso borde: solo comentarios y espacios",
+        inputs: [],
+        appendCode: `print(parsear_dependencias("# nada\\n   \\n"))`,
+        expectedOutput: "{}"
+      },
+      {
+        label: "Caso oculto: múltiples restricciones tras >=",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(parsear_dependencias("pydantic>=2.7.0,<3.0"))`,
+        expectedOutput: "{'pydantic': '>=2.7.0,<3.0'}"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["parsear_dependencias"], message: "Define `parsear_dependencias`." },
+      { requireDefParams: { parsear_dependencias: 1 }, message: "Debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa `texto`." },
+      { requireLoops: ["for"], message: "Recorre las líneas con `for`." },
+      { forbidConstReturn: true, message: "Devuelve el diccionario parseado." }
+    ]
+  },
+
+  "ej-m15-2-1": {
+    id: "ej-m15-2-1",
+    level: 1,
+    title: "Ejercicio 15-3: Validar pyproject.toml con tomllib",
+    description:
+      "Importa <code>tomllib</code> y define <code>leer_metadatos_pyproject(toml_texto)</code> que use <code>tomllib.loads(toml_texto)</code> y devuelva <code>{'name': ..., 'version': ..., 'dev': [...]}</code> (lista de <code>optional-dependencies.dev</code> o <code>[]</code> si no existe). Si faltan <code>name</code> o <code>version</code> en <code>[project]</code>, lanza <code>ValueError</code>.",
+    filename: "ejercicio_m15_2_1.py",
+    starterCode: `import tomllib
+
+def leer_metadatos_pyproject(toml_texto):
+    # Usa tomllib.loads() y valida [project].name y [project].version
+    pass
+`,
+    solution: `import tomllib
+
+def leer_metadatos_pyproject(toml_texto):
+    datos = tomllib.loads(toml_texto)
+    proyecto = datos.get("project", {})
+    if "name" not in proyecto or "version" not in proyecto:
+        raise ValueError("Faltan name o version en [project]")
+    dev = proyecto.get("optional-dependencies", {}).get("dev", [])
+    return {"name": proyecto["name"], "version": proyecto["version"], "dev": list(dev)}`,
+    hints: [
+      { level: 1, text: "Parsea el texto con datos = tomllib.loads(toml_texto)." },
+      { level: 2, text: "Verifica que 'name' y 'version' existan en datos.get('project', {}); si faltan, lanza ValueError." },
+      { level: 3, text: "Obtén las dependencias dev con proyecto.get('optional-dependencies', {}).get('dev', [])." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: extrae metadatos completos",
+        inputs: [],
+        appendCode: `t = '[project]\\nname = "feria"\\nversion = "1.2.0"\\n[project.optional-dependencies]\\ndev = ["pytest>=8.0"]\\n'\nprint(leer_metadatos_pyproject(t))`,
+        expectedOutput: "{'name': 'feria', 'version': '1.2.0', 'dev': ['pytest>=8.0']}"
+      },
+      {
+        label: "Caso borde: TOML roto propaga TOMLDecodeError",
+        inputs: [],
+        appendCode: `import tomllib\ntry:\n    leer_metadatos_pyproject('[project]\\nname = "sin_cerrar')\nexcept tomllib.TOMLDecodeError:\n    print("TOML_ERR")`,
+        expectedOutput: "TOML_ERR"
+      },
+      {
+        label: "Caso oculto: sin optional-dependencies y faltando version",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(leer_metadatos_pyproject('[project]\\nname = "app"\\nversion = "0.1"'))\ntry:\n    leer_metadatos_pyproject('[project]\\nname = "app"')\nexcept ValueError:\n    print("VAL_ERR")`,
+        expectedOutput: "{'name': 'app', 'version': '0.1', 'dev': []}\nVAL_ERR"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["tomllib"], message: "Importa `tomllib` (no parsees TOML a mano)." },
+      { requireDefs: ["leer_metadatos_pyproject"], message: "Define `leer_metadatos_pyproject`." },
+      { requireParamsUsed: true, message: "Usa `toml_texto`." },
+      { requireRaise: true, message: "Lanza `ValueError` si faltan claves obligatorias." },
+      { forbidConstReturn: true, message: "Devuelve los datos reales leídos con `tomllib`." }
+    ]
+  },
+
+  "ej-m15-2-2": {
+    id: "ej-m15-2-2",
+    level: 2,
+    title: "Ejercicio 15-4: Crear estructura de paquete con pathlib",
+    description:
+      "Importa <code>Path</code> de <code>pathlib</code> y define <code>crear_paquete(carpeta, nombre_mod, contenido_mod)</code> que cree la carpeta, escriba <code>f'{nombre_mod}.py'</code> con <code>contenido_mod</code> y cree <code>__init__.py</code> importando ese módulo (<code>f'from . import {nombre_mod}\\n'</code>), devolviendo la lista ordenada de nombres de archivo creados.",
+    filename: "ejercicio_m15_2_2.py",
+    useVfs: true,
+    starterCode: `from pathlib import Path
+
+def crear_paquete(carpeta, nombre_mod, contenido_mod):
+    # Crea la carpeta, <nombre_mod>.py y __init__.py con Path
+    pass
+`,
+    solution: `from pathlib import Path
+
+def crear_paquete(carpeta, nombre_mod, contenido_mod):
+    base = Path(carpeta)
+    base.mkdir(parents=True, exist_ok=True)
+    (base / f"{nombre_mod}.py").write_text(contenido_mod, encoding="utf-8")
+    (base / "__init__.py").write_text(f"from . import {nombre_mod}\\n", encoding="utf-8")
+    return sorted(p.name for p in base.glob("*.py"))`,
+    hints: [
+      { level: 1, text: "Usa base = Path(carpeta) y base.mkdir(parents=True, exist_ok=True)." },
+      { level: 2, text: "Escribe ambos archivos con .write_text(..., encoding='utf-8')." },
+      { level: 3, text: "Devuelve sorted(p.name for p in base.glob('*.py'))." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: crea paquete y verifica __init__.py",
+        inputs: [],
+        appendCode: `from pathlib import Path\nprint(crear_paquete("pkg_demo", "util", "VALOR = 42\\n"))\nprint((Path("pkg_demo") / "__init__.py").read_text(encoding="utf-8").strip())`,
+        expectedOutput: "['__init__.py', 'util.py']\nfrom . import util"
+      },
+      {
+        label: "Caso borde: paquete en subcarpeta anidada",
+        inputs: [],
+        appendCode: `print(crear_paquete("src/coop", "cuentas", "X = 1\\n"))`,
+        expectedOutput: "['__init__.py', 'cuentas.py']"
+      },
+      {
+        label: "Caso oculto: re-ejecución idempotente sin FileExistsError",
+        inputs: [],
+        hidden: true,
+        appendCode: `crear_paquete("pkg_idemp", "a", "A=1\\n")\nprint(crear_paquete("pkg_idemp", "a", "A=2\\n"))`,
+        expectedOutput: "['__init__.py', 'a.py']"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["pathlib"], message: "Importa `Path` de `pathlib`." },
+      { requireDefs: ["crear_paquete"], message: "Define `crear_paquete`." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Devuelve los archivos reales del paquete." }
+    ]
   },
 
   "ej-e15-3": {
     id: "ej-e15-3",
-    title: "Ejercicio E15.3: Caza los 3 bugs lógicos",
-    description: "Corrige los 3 errores lógicos en <code>promedio_pares(nums)</code> (off-by-one en <code>range</code>, condición de paridad y división por cero).",
+    level: 2,
+    title: "Ejercicio 15-5: Caza los 3 bugs lógicos de la boleta",
+    description:
+      "La función <code>resumen_boleta(precios, descuento_pct)</code> tiene 3 bugs lógicos: (1) falla con lista vacía en vez de devolver <code>(0, 0.0)</code>; (2) aplica el descuento sumando en vez de restando; (3) calcula el promedio dividiendo por <code>len(precios) + 1</code>. Corrígelos todos manteniendo un <code>assert</code> interno de invariante.",
     filename: "ejercicio_e15_3.py",
-    starterCode: `def promedio_pares(nums):
-    total = 0
-    conteo = 0
-    for i in range(1, len(nums)):
-        if nums[i] % 2 == 1:
-            total += nums[i]
-            conteo += 1
-    return total / conteo
-
-print(promedio_pares([2, 4, 5, 6]))
-print(promedio_pares([1, 3]))
+    starterCode: `def resumen_boleta(precios, descuento_pct):
+    # Corrige los 3 bugs lógicos
+    total = sum(precios)
+    final = round(total * (1 + descuento_pct / 100))
+    promedio = round(final / (len(precios) + 1), 2)
+    return final, promedio
 `,
-    solution: `def promedio_pares(nums):
-    total = 0
-    conteo = 0
-    for n in nums:
-        if n % 2 == 0:
-            total += n
-            conteo += 1
-    return total / conteo if conteo > 0 else 0
-
-print(promedio_pares([2, 4, 5, 6]))
-print(promedio_pares([1, 3]))`,
-    tests: [{ label: "Calcula 4.0 y 0 sin ZeroDivisionError", inputs: [], regex: "4\\.0\\n0" }],
-    astChecks: [{ requireDefs: ["promedio_pares"], message: "Mantén `promedio_pares`." }]
+    solution: `def resumen_boleta(precios, descuento_pct):
+    if not precios:
+        return 0, 0.0
+    total = sum(precios)
+    final = round(total * (1 - descuento_pct / 100))
+    assert final <= total or descuento_pct < 0, "Descuento inválido"
+    promedio = round(final / len(precios), 2)
+    return final, promedio`,
+    hints: [
+      { level: 1, text: "Maneja primero if not precios: return 0, 0.0." },
+      { level: 2, text: "El descuento resta: total * (1 - descuento_pct / 100), y el promedio divide por len(precios)." },
+      { level: 3, text: "Incluye un assert interno comprobando que final <= total cuando descuento_pct >= 0." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: 10% de descuento sobre 2 productos",
+        inputs: [],
+        appendCode: `print(resumen_boleta([4000, 6000], 10))`,
+        expectedOutput: "(9000, 4500.0)"
+      },
+      {
+        label: "Caso borde: lista vacía devuelve (0, 0.0)",
+        inputs: [],
+        appendCode: `print(resumen_boleta([], 15))`,
+        expectedOutput: "(0, 0.0)"
+      },
+      {
+        label: "Caso oculto: 0% descuento y 3 elementos",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(resumen_boleta([1000, 2000, 3000], 0))`,
+        expectedOutput: "(6000, 2000.0)"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["resumen_boleta"], message: "Define `resumen_boleta`." },
+      { requireDefParams: { resumen_boleta: 2 }, message: "Debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `precios` y `descuento_pct`." },
+      { requireIf: true, message: "Valida el caso borde de lista vacía con `if`." },
+      { forbidConstReturn: true, message: "Devuelve los valores calculados." }
+    ]
   },
 
   "ej-e15-4": {
     id: "ej-e15-4",
-    title: "Ejercicio E15.4: Lectura de tracebacks",
-    description: "Dado un traceback donde la última línea es <code>KeyError: 'edad'</code> en <code>perfil.py</code> línea 12, guarda archivo, línea y causa en un diccionario.",
+    level: 2,
+    title: "Ejercicio 15-6: Trazar llamadas con sys.settrace",
+    description:
+      "Importa <code>sys</code> y define <code>contar_llamadas(fn, argumentos)</code> que instale un trazador con <code>sys.settrace</code> para contar cuántos eventos <code>'call'</code> ocurren en <code>fn.__name__</code> al ejecutar <code>fn(arg)</code> para cada elemento de <code>argumentos</code>, desactive el trazador en <code>finally</code> y devuelva <code>(resultados, total_llamadas)</code>.",
     filename: "ejercicio_e15_4.py",
-    starterCode: `diagnostico = {"archivo": "", "linea": 0, "causa": ""}
-print(diagnostico)
+    starterCode: `import sys
+
+def contar_llamadas(fn, argumentos):
+    # Usa sys.settrace en try / finally (sin print) para contar llamadas a fn.__name__
+    pass
 `,
-    solution: `diagnostico = {"archivo": "perfil.py", "linea": 12, "causa": "KeyError"}
-print(diagnostico)`,
-    tests: [{ label: "Identifica archivo, línea y causa", inputs: [], regex: "(?=[\\s\\S]*perfil\\.py)(?=[\\s\\S]*12)(?=[\\s\\S]*KeyError)" }],
-    astChecks: [{ requireDicts: true, message: "Usa un diccionario." }]
+    solution: `import sys
+
+def contar_llamadas(fn, argumentos):
+    llamadas = 0
+    objetivo = fn.__name__
+
+    def trazador(frame, evento, arg):
+        nonlocal llamadas
+        if evento == "call" and frame.f_code.co_name == objetivo:
+            llamadas += 1
+        return trazador
+
+    resultados = []
+    sys.settrace(trazador)
+    try:
+        for a in argumentos:
+            resultados.append(fn(a))
+    finally:
+        sys.settrace(None)
+    return resultados, llamadas`,
+    hints: [
+      { level: 1, text: "Define una función interna trazador(frame, evento, arg) que incremente llamadas (con nonlocal) cuando evento == 'call' y frame.f_code.co_name == fn.__name__." },
+      { level: 2, text: "Activa sys.settrace(trazador) antes del bucle y desactívalo siempre con sys.settrace(None) dentro de finally:." },
+      { level: 3, text: "Devuelve resultados, llamadas." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: cuenta llamadas simples sobre 3 argumentos",
+        inputs: [],
+        appendCode: `def doble(x):\n    return x * 2\nprint(contar_llamadas(doble, [1, 2, 3]))`,
+        expectedOutput: "([2, 4, 6], 3)"
+      },
+      {
+        label: "Caso borde: función recursiva cuenta todas las invocaciones",
+        inputs: [],
+        appendCode: `def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(contar_llamadas(fact, [4]))`,
+        expectedOutput: "([24], 4)"
+      },
+      {
+        label: "Caso oculto: lista vacía devuelve ([], 0) y restaura settrace a None",
+        inputs: [],
+        hidden: true,
+        appendCode: `import sys\ndef f(x):\n    return x\nprint(contar_llamadas(f, []), sys.gettrace() is None)`,
+        expectedOutput: "([], 0) True"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["sys"], message: "Importa `sys` para usar `sys.settrace`." },
+      { requireDefs: ["contar_llamadas"], message: "Define `contar_llamadas`." },
+      { requireFinally: true, message: "Desactiva `sys.settrace(None)` en `finally`." },
+      { requireNonlocal: true, message: "Usa `nonlocal` en el trazador." },
+      { forbidConstReturn: true, message: "Devuelve resultados y conteo reales." }
+    ]
   },
 
   "ej-e15-5": {
     id: "ej-e15-5",
-    title: "Ejercicio E15.5: Anota este código",
-    description: "Añade <em>type hints</em> a <code>saludar(nombre)</code>, <code>sumar(a, b)</code>, <code>promedio(nums)</code> y <code>buscar(d, k)</code>.",
+    level: 1,
+    title: "Ejercicio 15-7: Anota este código con type hints modernos",
+    description:
+      "Añade <em>type hints</em> modernos de Python 3.10+ (sin usar <code>Any</code>) a las cuatro funciones: <code>saludar(nombre: str) -&gt; str</code>, <code>sumar(a: int, b: int) -&gt; int</code>, <code>promedio(nums: list[float]) -&gt; float</code> y <code>buscar(datos: dict[str, int], clave: str) -&gt; int | None</code>.",
     filename: "ejercicio_e15_5.py",
-    starterCode: `def saludar(nombre): return f"Hola {nombre}"
-def sumar(a, b): return a + b
-def promedio(nums): return sum(nums) / len(nums)
-def buscar(d, k): return d.get(k)
+    starterCode: `def saludar(nombre):
+    return f"Hola {nombre}"
 
-print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))
+def sumar(a, b):
+    return a + b
+
+def promedio(nums):
+    return sum(nums) / len(nums)
+
+def buscar(datos, clave):
+    return datos.get(clave)
 `,
-    solution: `def saludar(nombre: str) -> str: return f"Hola {nombre}"
-def sumar(a: int, b: int) -> int: return a + b
-def promedio(nums: list[float]) -> float: return sum(nums) / len(nums)
-def buscar(d: dict[str, int], k: str) -> int | None: return d.get(k)
+    solution: `def saludar(nombre: str) -> str:
+    return f"Hola {nombre}"
 
-print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))`,
-    tests: [{ label: "Ejecuta todas las funciones anotadas", inputs: [], regex: "Hola Ada 5 3\\.0 None" }],
-    astChecks: [{ requireMinDefs: 4, message: "Mantén las 4 funciones." }]
+def sumar(a: int, b: int) -> int:
+    return a + b
+
+def promedio(nums: list[float]) -> float:
+    return sum(nums) / len(nums)
+
+def buscar(datos: dict[str, int], clave: str) -> int | None:
+    return datos.get(clave)`,
+    hints: [
+      { level: 1, text: "Anota tanto los parámetros como el retorno (-> tipo) en las 4 funciones." },
+      { level: 2, text: "Usa genéricos nativos list[float] y dict[str, int], y el operador unión int | None en buscar." },
+      { level: 3, text: "Las firmas exactas son: saludar(nombre: str) -> str, sumar(a: int, b: int) -> int, promedio(nums: list[float]) -> float, buscar(datos: dict[str, int], clave: str) -> int | None." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: verifica anotaciones reales con typing.get_type_hints()",
+        inputs: [],
+        appendCode: `from typing import get_type_hints\nprint(get_type_hints(saludar) == {"nombre": str, "return": str})\nprint(get_type_hints(sumar) == {"a": int, "b": int, "return": int})`,
+        expectedOutput: "True\nTrue"
+      },
+      {
+        label: "Caso borde: verifica genéricos list[float], dict[str, int] y unión int | None",
+        inputs: [],
+        appendCode: `from typing import get_type_hints\nprint(get_type_hints(promedio) == {"nums": list[float], "return": float})\nprint(get_type_hints(buscar) == {"datos": dict[str, int], "clave": str, "return": int | None})`,
+        expectedOutput: "True\nTrue"
+      },
+      {
+        label: "Caso oculto: las 4 funciones mantienen su comportamiento en ejecución",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(saludar("Ada"), sumar(2, 3), promedio([2.0, 4.0]), buscar({"a": 1}, "b"))`,
+        expectedOutput: "Hola Ada 5 3.0 None"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["saludar", "sumar", "promedio", "buscar"], message: "Define las 4 funciones." },
+      { requireParamsUsed: true, message: "Usa todos los parámetros." },
+      { forbidConstReturn: true, message: "Mantén la lógica real de las funciones." }
+    ]
   },
 
   "ej-e15-6": {
     id: "ej-e15-6",
-    title: "Ejercicio E15.6: Encuentra el error de tipos",
-    description: "Dada <code>def repetir(txt: str, veces: int) -> str:</code>, imprime en una lista cuáles de estas llamadas son inválidas: <code>['repetir(123, 2)', 'repetir(\"a\", 3)', 'repetir(\"a\", \"2\")']</code>.",
+    level: 2,
+    title: "Ejercicio 15-8: Auditor de anotaciones sin Any",
+    description:
+      "Importa <code>inspect</code> y <code>Any, get_type_hints</code> desde <code>typing</code> y define <code>esta_bien_tipada(fn)</code>: devuelve <code>True</code> solo si todos los parámetros de <code>fn</code> y su retorno <code>'return'</code> están presentes en <code>get_type_hints(fn)</code> y ninguno es <code>Any</code>.",
     filename: "ejercicio_e15_6.py",
-    starterCode: `invalidas = []
-print(invalidas)
+    starterCode: `import inspect
+from typing import Any, get_type_hints
+
+def esta_bien_tipada(fn):
+    # Comprueba que todos los parámetros y 'return' estén anotados y ninguno sea Any
+    pass
 `,
-    solution: `invalidas = ["repetir(123, 2)", 'repetir("a", "2")']
-print(invalidas)`,
-    tests: [{ label: "Identifica las llamadas con tipo erróneo", inputs: [], regex: "(?=[\\s\\S]*123)(?=[\\s\\S]*\"2\")" }],
-    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+    solution: `import inspect
+from typing import Any, get_type_hints
+
+def esta_bien_tipada(fn):
+    firma = inspect.signature(fn)
+    hints = get_type_hints(fn)
+    claves_req = list(firma.parameters.keys()) + ["return"]
+    if not all(k in hints for k in claves_req):
+        return False
+    return all(hints[k] is not Any for k in claves_req)`,
+    hints: [
+      { level: 1, text: "Obtén los nombres de parámetros con inspect.signature(fn).parameters.keys() y las anotaciones con get_type_hints(fn)." },
+      { level: 2, text: "Verifica que cada parámetro y 'return' existan en hints." },
+      { level: 3, text: "Comprueba además que ningún valor hints[k] sea Any (hints[k] is not Any)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: aprueba función completa y rechaza función sin retorno",
+        inputs: [],
+        appendCode: `def ok(x: int) -> int:\n    return x\ndef sin_ret(x: int):\n    return x\nprint(esta_bien_tipada(ok), esta_bien_tipada(sin_ret))`,
+        expectedOutput: "True False"
+      },
+      {
+        label: "Caso borde: rechaza funciones que usan Any",
+        inputs: [],
+        appendCode: `from typing import Any\ndef laxa(x: Any) -> int:\n    return 1\nprint(esta_bien_tipada(laxa))`,
+        expectedOutput: "False"
+      },
+      {
+        label: "Caso oculto: función sin parámetros con retorno -> None",
+        inputs: [],
+        hidden: true,
+        appendCode: `def vacia() -> None:\n    pass\nprint(esta_bien_tipada(vacia))`,
+        expectedOutput: "True"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["inspect", "typing"], message: "Importa `inspect` y `typing`." },
+      { requireDefs: ["esta_bien_tipada"], message: "Define `esta_bien_tipada`." },
+      { requireParamsUsed: true, message: "Usa `fn`." },
+      { forbidConstReturn: true, message: "Evalúa dinámicamente la firma de `fn`." }
+    ]
   },
 
   "ej-e15-7": {
     id: "ej-e15-7",
-    title: "Ejercicio E15.7: Migra de unittest a estilo pytest",
-    description: "Escribe dos funciones <code>test_doble()</code> y <code>test_cero()</code> usando <code>assert</code> directo (sin <code>unittest.TestCase</code>) y llámalas.",
-    filename: "ejercicio_e15_7.py",
-    starterCode: `def doble(n): return n * 2
-
-# Define test_doble() y test_cero() con assert y llámalas
+    level: 2,
+    title: "Ejercicio 15-9: Pruebas estilo pytest con mutantes",
+    description:
+      "En <code>test_descuentos.py</code>, escribe al menos 3 funciones <code>test_*</code> estilo <code>pytest</code> usando <code>assert</code> nativos (sin <code>unittest.TestCase</code>) para probar <code>aplicar_descuento(precio, pct)</code> de <code>descuentos.py</code>: caso normal, borde <code>0%</code> y rechazo con <code>ValueError</code> cuando <code>pct &lt; 0</code> o <code>pct &gt; 100</code>. El juez correrá tus pruebas contra la implementación correcta y contra 2 mutantes.",
+    mainFile: "test_descuentos.py",
+    starterFiles: {
+      "descuentos.py": `def aplicar_descuento(precio: int, pct: int) -> int:
+    if pct < 0 or pct > 100:
+        raise ValueError("Porcentaje inválido")
+    return round(precio * (100 - pct) / 100)
 `,
-    solution: `def doble(n): return n * 2
+      "test_descuentos.py": `from descuentos import aplicar_descuento
 
-def test_doble():
-    assert doble(5) == 10
+def test_descuento_normal():
+    # Escribe assert sobre aplicar_descuento(10000, 10)
+    pass
 
-def test_cero():
-    assert doble(0) == 0
+def test_descuento_cero():
+    pass
 
-test_doble()
-test_cero()
-print("2 passed")`,
-    tests: [{ label: "Pasan las pruebas con assert", inputs: [], regex: "passed" }],
-    astChecks: [{ requireMinTestMethods: 2, message: "Define `test_doble` y `test_cero`." }]
+def test_descuento_invalido():
+    # Comprueba que pct negativo o >100 lance ValueError
+    pass
+`
+    },
+    solutionFiles: {
+      "descuentos.py": `def aplicar_descuento(precio: int, pct: int) -> int:
+    if pct < 0 or pct > 100:
+        raise ValueError("Porcentaje inválido")
+    return round(precio * (100 - pct) / 100)
+`,
+      "test_descuentos.py": `from descuentos import aplicar_descuento
+
+def test_descuento_normal():
+    assert aplicar_descuento(10000, 10) == 9000
+
+def test_descuento_cero():
+    assert aplicar_descuento(5000, 0) == 5000
+
+def test_descuento_invalido():
+    for pct in (-5, 120):
+        lanzo = False
+        try:
+            aplicar_descuento(1000, pct)
+        except ValueError:
+            lanzo = True
+        assert lanzo, f"Debió lanzar ValueError para {pct}"
+`
+    },
+    hints: [
+      { level: 1, text: "Usa assert aplicar_descuento(10000, 10) == 9000 y assert aplicar_descuento(5000, 0) == 5000." },
+      { level: 2, text: "Para probar ValueError sin pytest instalado, usa try / except ValueError y verifica con assert que la excepción sí ocurrió." },
+      { level: 3, text: "Asegúrate de probar tanto porcentaje negativo (-5) como mayor a 100 (120)." }
+    ],
+    tests: [
+      {
+        label: "Implementación sana: todas las funciones test_* pasan",
+        inputs: [],
+        appendCode: `fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]\nassert len(fns) >= 3\nfor f in fns:\n    f()\nprint("OK", len(fns))`,
+        expectedOutput: "OK 3"
+      },
+      {
+        label: "Mutante 1 (oculta): fórmula suma el descuento en vez de restar -> debe fallar",
+        inputs: [],
+        hidden: true,
+        filesOverride: {
+          "descuentos.py": `def aplicar_descuento(precio: int, pct: int) -> int:\n    if pct < 0 or pct > 100:\n        raise ValueError("Porcentaje inválido")\n    return round(precio * (100 + pct) / 100)\n`
+        },
+        appendCode: `fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]\nfallo = False\nfor f in fns:\n    try:\n        f()\n    except AssertionError:\n        fallo = True\nprint("MUTANTE_ATRAPADO" if fallo else "MUTANTE_ESCAPO")`,
+        expectedOutput: "MUTANTE_ATRAPADO"
+      },
+      {
+        label: "Mutante 2 (oculta): omite validación de porcentaje > 100 -> debe fallar",
+        inputs: [],
+        hidden: true,
+        filesOverride: {
+          "descuentos.py": `def aplicar_descuento(precio: int, pct: int) -> int:\n    return round(precio * (100 - pct) / 100)\n`
+        },
+        appendCode: `fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]\nfallo = False\nfor f in fns:\n    try:\n        f()\n    except AssertionError:\n        fallo = True\nprint("MUTANTE_ATRAPADO" if fallo else "MUTANTE_ESCAPO")`,
+        expectedOutput: "MUTANTE_ATRAPADO"
+      }
+    ],
+    astChecks: [
+      { requireMinTestMethods: 3, message: "Define al menos 3 funciones `test_*`." },
+      { forbidEmptyTests: true, message: "Ninguna función `test_*` puede quedar vacía o con `pass`." },
+      { forbidTrivialAsserts: true, message: "No uses aserciones triviales como `assert True`." },
+      { requireCalls: ["aplicar_descuento"], message: "Tus pruebas deben llamar a `aplicar_descuento`." }
+    ]
   },
 
   "ej-e15-8": {
     id: "ej-e15-8",
-    title: "Ejercicio E15.8: Parametrización manual",
-    description: "Agrupa 5 casos de prueba <code>[(2,4), (3,9), (4,16), (0,0), (-2,4)]</code> en una lista y recórrela en <code>test_cuadrado()</code> con <code>assert</code>.",
+    level: 2,
+    title: "Ejercicio 15-10: Mini-ejecutor parametrizado estilo pytest",
+    description:
+      "Define <code>ejecutar_parametrizado(fn, casos)</code> donde cada elemento de <code>casos</code> es una tupla <code>(entrada, esperado)</code>. Ejecuta <code>assert fn(entrada) == esperado</code> por cada caso dentro de <code>try / except AssertionError</code> y devuelve <code>(pasados, fallados)</code>.",
     filename: "ejercicio_e15_8.py",
-    starterCode: `def cuadrado(x): return x * x
-
-casos = [(2, 4), (3, 9), (4, 16), (0, 0), (-2, 4)]
+    starterCode: `def ejecutar_parametrizado(fn, casos):
+    # Recorre casos, verifica con assert y cuenta pasados vs fallados
+    pass
 `,
-    solution: `def cuadrado(x): return x * x
-
-casos = [(2, 4), (3, 9), (4, 16), (0, 0), (-2, 4)]
-def test_cuadrado():
+    solution: `def ejecutar_parametrizado(fn, casos):
+    pasados = 0
+    fallados = 0
     for entrada, esperado in casos:
-        assert cuadrado(entrada) == esperado
-
-test_cuadrado()
-print("5 passed")`,
-    tests: [{ label: "Verifica los 5 casos parametrizados", inputs: [], regex: "5 passed" }],
-    astChecks: [{ requireLoops: ["for"], message: "Itera sobre `casos` con `for`." }]
+        try:
+            assert fn(entrada) == esperado
+        except AssertionError:
+            fallados += 1
+        else:
+            pasados += 1
+    return pasados, fallados`,
+    hints: [
+      { level: 1, text: "Desempaqueta for entrada, esperado in casos:." },
+      { level: 2, text: "Usa try: assert fn(entrada) == esperado; except AssertionError: fallados += 1; else: pasados += 1." },
+      { level: 3, text: "Devuelve pasados, fallados." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: 2 pasan y 1 falla",
+        inputs: [],
+        appendCode: `print(ejecutar_parametrizado(lambda x: x * 2, [(2, 4), (3, 6), (5, 9)]))`,
+        expectedOutput: "(2, 1)"
+      },
+      {
+        label: "Caso borde: lista vacía de casos",
+        inputs: [],
+        appendCode: `print(ejecutar_parametrizado(abs, []))`,
+        expectedOutput: "(0, 0)"
+      },
+      {
+        label: "Caso oculto: todos pasan con función real",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(ejecutar_parametrizado(str.upper, [("a", "A"), ("sol", "SOL")]))`,
+        expectedOutput: "(2, 0)"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["ejecutar_parametrizado"], message: "Define `ejecutar_parametrizado`." },
+      { requireLoops: ["for"], message: "Itera sobre `casos` con `for`." },
+      { requireTryExcept: true, message: "Captura `AssertionError`." },
+      { requireExceptTypes: ["AssertionError"], message: "Captura específicamente `AssertionError`." },
+      { requireTryElse: true, message: "Usa `else:` para contar los casos que pasaron." }
+    ]
   },
 
   "ej-e15-9": {
     id: "ej-e15-9",
-    title: "Ejercicio E15.9: Fixture para clase Perro",
-    description: "Crea una función <code>fixture_perro()</code> que devuelva <code>Perro('Willie', 6)</code> y úsala en <code>test_nombre(perro)</code>.",
+    level: 2,
+    title: "Ejercicio 15-11: Patrón de fixture fresca y aislamiento",
+    description:
+      "Crea la clase <code>PuestoFeria</code> (con <code>self.items = []</code> y método <code>agregar(producto)</code>), la función fábrica <code>fixture_puesto()</code> que devuelva una instancia nueva pre-cargada con <code>['Mate']</code>, y dos pruebas <code>test_agregar()</code> y <code>test_aislado()</code> que invoquen <code>fixture_puesto()</code> para demostrar aislamiento total.",
     filename: "ejercicio_e15_9.py",
-    starterCode: `class Perro:
-    def __init__(self, nombre, edad):
-        self.nombre, self.edad = nombre, edad
+    starterCode: `class PuestoFeria:
+    pass
 
-def fixture_perro():
+def fixture_puesto():
+    pass
+
+def test_agregar():
+    pass
+
+def test_aislado():
     pass
 `,
-    solution: `class Perro:
-    def __init__(self, nombre, edad):
-        self.nombre, self.edad = nombre, edad
+    solution: `class PuestoFeria:
+    def __init__(self, items=None):
+        self.items = list(items) if items else []
 
-def fixture_perro():
-    return Perro("Willie", 6)
+    def agregar(self, producto):
+        self.items.append(producto)
 
-def test_nombre(perro):
-    assert perro.nombre == "Willie"
+def fixture_puesto():
+    return PuestoFeria(["Mate"])
 
-test_nombre(fixture_perro())
-print("1 passed")`,
-    tests: [{ label: "Usa la fixture para probar Perro", inputs: [], regex: "1 passed" }],
-    astChecks: [{ requireClasses: ["Perro"], message: "Mantén la clase `Perro`." }, { requireDefs: ["fixture_perro", "test_nombre"], message: "Define `fixture_perro` y `test_nombre`." }]
+def test_agregar():
+    p = fixture_puesto()
+    p.agregar("Café")
+    assert p.items == ["Mate", "Café"]
+
+def test_aislado():
+    p = fixture_puesto()
+    assert p.items == ["Mate"]`,
+    hints: [
+      { level: 1, text: "fixture_puesto() debe construir y devolver una nueva instancia de PuestoFeria(['Mate']) en cada llamada." },
+      { level: 2, text: "test_agregar() modifica su propia instancia añadiendo 'Café' y verifica con assert." },
+      { level: 3, text: "test_aislado() pide una instancia nueva a fixture_puesto() y verifica que sigue teniendo solo ['Mate']." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: ambas pruebas pasan en cualquier orden",
+        inputs: [],
+        appendCode: `test_agregar()\ntest_aislado()\ntest_agregar()\nprint("AISLADO_OK")`,
+        expectedOutput: "AISLADO_OK"
+      },
+      {
+        label: "Caso borde: dos llamadas a fixture_puesto devuelven objetos distintos",
+        inputs: [],
+        appendCode: `a = fixture_puesto()\nb = fixture_puesto()\na.agregar("Té")\nprint(a is not b, b.items)`,
+        expectedOutput: "True ['Mate']"
+      },
+      {
+        label: "Caso oculto: PuestoFeria sin argumentos empieza vacío",
+        inputs: [],
+        hidden: true,
+        appendCode: `p = PuestoFeria()\nprint(p.items)`,
+        expectedOutput: "[]"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["PuestoFeria"], message: "Define `PuestoFeria`." },
+      { requireDefs: ["fixture_puesto", "test_agregar", "test_aislado"], message: "Define la fixture y las dos funciones `test_*`." },
+      { forbidEmptyTests: true, message: "Las pruebas no pueden quedar vacías." },
+      { forbidTrivialAsserts: true, message: "No uses `assert True`." }
+    ]
   },
 
   "ej-e15-10": {
     id: "ej-e15-10",
-    title: "Ejercicio E15.10: Mi primer repositorio Git",
-    description: "Crea una lista <code>git_pasos</code> con los comandos para iniciar un repo, preparar <code>app.py</code> y hacer el primer commit.",
+    level: 1,
+    title: "Ejercicio 15-12: Modelo de las tres áreas de Git",
+    description:
+      "Define <code>simular_git(acciones)</code> que procese una lista de tuplas: <code>('edit', archivo, contenido)</code> actualiza <code>working</code>; <code>('add', archivo)</code> copia desde <code>working</code> a <code>staging</code>; <code>('commit', mensaje)</code> crea un commit <code>{'mensaje': mensaje, 'archivos': dict(staging)}</code> solo si <code>staging</code> no está vacío y luego limpia <code>staging</code>. Devuelve la lista de commits.",
     filename: "ejercicio_e15_10.py",
-    starterCode: `git_pasos = []
-print(git_pasos)
+    starterCode: `def simular_git(acciones):
+    # Modela working, staging y commits
+    pass
 `,
-    solution: `git_pasos = ["git init", "git add app.py", 'git commit -m "Primer commit"']
-print(git_pasos)`,
-    tests: [{ label: "Secuencia init -> add -> commit", inputs: [], regex: "git init[\\s\\S]+git add[\\s\\S]+git commit" }],
-    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+    solution: `def simular_git(acciones):
+    working = {}
+    staging = {}
+    commits = []
+    for accion in acciones:
+        op = accion[0]
+        if op == "edit":
+            working[accion[1]] = accion[2]
+        elif op == "add" and accion[1] in working:
+            staging[accion[1]] = working[accion[1]]
+        elif op == "commit" and staging:
+            commits.append({"mensaje": accion[1], "archivos": dict(staging)})
+            staging.clear()
+    return commits`,
+    hints: [
+      { level: 1, text: "Mantén tres estructuras: working = {}, staging = {}, commits = []." },
+      { level: 2, text: "Solo crea un commit si staging no está vacío; recuerda copiar dict(staging) antes de hacer staging.clear()." },
+      { level: 3, text: "Un commit sin add previo no debe añadir ningún elemento a commits." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: edit + add + commit guarda solo el archivo en staging",
+        inputs: [],
+        appendCode: `res = simular_git([("edit", "a.py", "v1"), ("edit", "b.py", "wip"), ("add", "a.py"), ("commit", "init")])\nprint(res)`,
+        expectedOutput: "[{'mensaje': 'init', 'archivos': {'a.py': 'v1'}}]"
+      },
+      {
+        label: "Caso borde: commit sin add previo no crea commit vacío",
+        inputs: [],
+        appendCode: `print(simular_git([("edit", "a.py", "v1"), ("commit", "vacio")]))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: dos commits consecutivos preservan copias independientes",
+        inputs: [],
+        hidden: true,
+        appendCode: `res = simular_git([("edit", "a.py", "1"), ("add", "a.py"), ("commit", "c1"), ("edit", "a.py", "2"), ("add", "a.py"), ("commit", "c2")])\nprint(len(res), res[0]["archivos"]["a.py"], res[1]["archivos"]["a.py"])`,
+        expectedOutput: "2 1 2"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["simular_git"], message: "Define `simular_git`." },
+      { requireLoops: ["for"], message: "Recorre `acciones` con `for`." },
+      { requireIf: true, message: "Evalúa cada tipo de acción." },
+      { forbidConstReturn: true, message: "Devuelve los commits construidos." }
+    ]
   },
 
   "ej-e15-11": {
     id: "ej-e15-11",
-    title: "Ejercicio E15.11: Rama y fusión en Git",
-    description: "Define <code>rama_pasos</code> con los comandos para crear la rama <code>login</code>, volver a <code>main</code> y fusionar <code>login</code>.",
+    level: 1,
+    title: "Ejercicio 15-13: Evaluador de reglas .gitignore con fnmatch",
+    description:
+      "Importa <code>fnmatch</code> desde <code>fnmatch</code> y define <code>filtrar_gitignore(rutas, patrones)</code> que devuelva <code>(incluidos, ignorados)</code>. Una ruta se ignora si ella completa o su nombre base (último segmento tras <code>'/'</code>) coincide con algún patrón.",
     filename: "ejercicio_e15_11.py",
-    starterCode: `rama_pasos = []
-print(rama_pasos)
+    starterCode: `from fnmatch import fnmatch
+
+def filtrar_gitignore(rutas, patrones):
+    # Devuelve (incluidos, ignorados) usando fnmatch
+    pass
 `,
-    solution: `rama_pasos = ["git switch -c login", "git switch main", "git merge login"]
-print(rama_pasos)`,
-    tests: [{ label: "Secuencia switch -c -> switch main -> merge", inputs: [], regex: "login[\\s\\S]+main[\\s\\S]+merge" }],
-    astChecks: [{ requireLists: true, message: "Usa una lista." }]
+    solution: `from fnmatch import fnmatch
+
+def filtrar_gitignore(rutas, patrones):
+    incluidos = []
+    ignorados = []
+    for ruta in rutas:
+        nombre = ruta.split("/")[-1]
+        if any(fnmatch(ruta, p) or fnmatch(nombre, p) for p in patrones):
+            ignorados.append(ruta)
+        else:
+            incluidos.append(ruta)
+    return incluidos, ignorados`,
+    hints: [
+      { level: 1, text: "Para cada ruta extrae nombre = ruta.split('/')[-1]." },
+      { level: 2, text: "Usa any(fnmatch(ruta, p) or fnmatch(nombre, p) for p in patrones)." },
+      { level: 3, text: "Separa en incluidos e ignorados y devuelve ambas listas en tupla." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: excluye .venv, .pyc y .env",
+        inputs: [],
+        appendCode: `print(filtrar_gitignore(["app.py", ".venv/bin/py", "a.pyc", ".env"], [".venv/*", "*.pyc", ".env"]))`,
+        expectedOutput: "(['app.py'], ['.venv/bin/py', 'a.pyc', '.env'])"
+      },
+      {
+        label: "Caso borde: sin patrones incluye todo",
+        inputs: [],
+        appendCode: `print(filtrar_gitignore(["a.py", "b.py"], []))`,
+        expectedOutput: "(['a.py', 'b.py'], [])"
+      },
+      {
+        label: "Caso oculto: coincide por nombre base en subcarpeta",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(filtrar_gitignore(["src/cache.pyc", "src/main.py"], ["*.pyc"]))`,
+        expectedOutput: "(['src/main.py'], ['src/cache.pyc'])"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["fnmatch"], message: "Importa `fnmatch`." },
+      { requireDefs: ["filtrar_gitignore"], message: "Define `filtrar_gitignore`." },
+      { requireParamsUsed: true, message: "Usa `rutas` y `patrones`." },
+      { forbidConstReturn: true, message: "Devuelve listas calculadas." }
+    ]
   },
 
   "ej-e15-12": {
     id: "ej-e15-12",
-    title: "Ejercicio E15.12: Resuelve el conflicto de fusión",
-    description: "El texto <code>archivo_conflicto</code> tiene marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Límpialo dejando solo la versión final <code>version = \"2.0\"</code>.",
+    level: 2,
+    title: "Ejercicio 15-14: Resolutor de marcadores de conflicto Git",
+    description:
+      "Define <code>resolver_conflicto(texto, elegir)</code> donde <code>elegir</code> es <code>'head'</code> o <code>'entrante'</code>. Conserva las líneas fuera del conflicto y, dentro de un bloque <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, conserva solo la sección elegida eliminando todos los marcadores. Si <code>elegir</code> no es válido, lanza <code>ValueError</code>.",
     filename: "ejercicio_e15_12.py",
-    starterCode: `archivo_resuelto = """<<<<<<< HEAD
-version = "1.0"
-=======
-version = "2.0"
->>>>>>> feature"""
-print(archivo_resuelto)
+    starterCode: `def resolver_conflicto(texto, elegir):
+    # Elimina marcadores <<<<<<<, =======, >>>>>>> conservando la rama elegida
+    pass
 `,
-    solution: `archivo_resuelto = 'version = "2.0"'
-print(archivo_resuelto)`,
-    tests: [{ label: "Sin marcadores de conflicto y con versión 2.0", inputs: [], regex: '^version = "2\\.0"$' }],
-    astChecks: [{ requireVars: ["archivo_resuelto"], message: "Define `archivo_resuelto`." }]
+    solution: `def resolver_conflicto(texto, elegir):
+    if elegir not in ("head", "entrante"):
+        raise ValueError("Opción inválida")
+    salida = []
+    estado = "normal"
+    for linea in texto.splitlines():
+        if linea.startswith("<<<<<<<"):
+            estado = "head"
+        elif linea.startswith("======="):
+            estado = "entrante"
+        elif linea.startswith(">>>>>>>"):
+            estado = "normal"
+        elif estado == "normal" or estado == elegir:
+            salida.append(linea)
+    return "\\n".join(salida)`,
+    hints: [
+      { level: 1, text: "Valida primero if elegir not in ('head', 'entrante'): raise ValueError(...)." },
+      { level: 2, text: "Lleva una variable estado ('normal', 'head', 'entrante') que cambia al ver '<<<<<<<', '=======' y '>>>>>>>'." },
+      { level: 3, text: "Agrega la línea a salida solo si estado == 'normal' or estado == elegir." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: resuelve eligiendo entrante o head",
+        inputs: [],
+        appendCode: `c = "MONEDA = 'CLP'\\n<<<<<<< HEAD\\nTASA = 1\\n=======\\nTASA = 2\\n>>>>>>> feat\\nFIN = True"\nprint(resolver_conflicto(c, "entrante"))\nprint("---")\nprint(resolver_conflicto(c, "head"))`,
+        expectedOutput: "MONEDA = 'CLP'\nTASA = 2\nFIN = True\n---\nMONEDA = 'CLP'\nTASA = 1\nFIN = True"
+      },
+      {
+        label: "Caso borde: opción inválida lanza ValueError",
+        inputs: [],
+        appendCode: `try:\n    resolver_conflicto("x", "otra")\nexcept ValueError:\n    print("VAL_ERR")`,
+        expectedOutput: "VAL_ERR"
+      },
+      {
+        label: "Caso oculto: texto sin conflictos se devuelve intacto",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(resolver_conflicto("a = 1\\nb = 2", "head"))`,
+        expectedOutput: "a = 1\nb = 2"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["resolver_conflicto"], message: "Define `resolver_conflicto`." },
+      { requireLoops: ["for"], message: "Recorre las líneas con `for`." },
+      { requireRaise: true, message: "Lanza `ValueError` si `elegir` es inválido." },
+      { forbidConstReturn: true, message: "Devuelve el texto resuelto." }
+    ]
+  },
+
+  "ej-m15-mb-1": {
+    id: "ej-m15-mb-1",
+    level: 1,
+    title: "Mini Banco v3 · Etapa 1: Validador de pyproject.toml del paquete",
+    description:
+      "Importa <code>tomllib</code> y define <code>validar_pyproject_minibanco(toml_texto)</code> que parsee el TOML y devuelva <code>True</code> solo si <code>project.name == 'minibanco'</code>, existe <code>project.version</code>, existe <code>project.requires-python</code> y alguna dependencia en <code>project.optional-dependencies.dev</code> comienza por <code>'pytest'</code>.",
+    filename: "minibanco_v3_etapa1.py",
+    starterCode: `import tomllib
+
+def validar_pyproject_minibanco(toml_texto):
+    # Usa tomllib.loads() para validar el manifiesto de minibanco
+    pass
+`,
+    solution: `import tomllib
+
+def validar_pyproject_minibanco(toml_texto):
+    datos = tomllib.loads(toml_texto)
+    proj = datos.get("project", {})
+    if proj.get("name") != "minibanco":
+        return False
+    if not proj.get("version") or not proj.get("requires-python"):
+        return False
+    dev = proj.get("optional-dependencies", {}).get("dev", [])
+    return any(str(d).startswith("pytest") for d in dev)`,
+    hints: [
+      { level: 1, text: "Usa datos = tomllib.loads(toml_texto) y extrae proj = datos.get('project', {})." },
+      { level: 2, text: "Valida name == 'minibanco', version no vacía y requires-python no vacía." },
+      { level: 3, text: "Comprueba con any(str(d).startswith('pytest') for d in dev)." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: manifiesto válido de Mini Banco v3",
+        inputs: [],
+        appendCode: `ok = '[project]\\nname = "minibanco"\\nversion = "3.0.0"\\nrequires-python = ">=3.12"\\n[project.optional-dependencies]\\ndev = ["pytest>=8.0", "mypy>=1.10"]\\n'\nprint(validar_pyproject_minibanco(ok))`,
+        expectedOutput: "True"
+      },
+      {
+        label: "Caso borde: falta pytest en dev devuelve False",
+        inputs: [],
+        appendCode: `mal = '[project]\\nname = "minibanco"\\nversion = "3.0.0"\\nrequires-python = ">=3.12"\\n[project.optional-dependencies]\\ndev = ["mypy>=1.10"]\\n'\nprint(validar_pyproject_minibanco(mal))`,
+        expectedOutput: "False"
+      },
+      {
+        label: "Caso oculto: nombre distinto o TOML inválido",
+        inputs: [],
+        hidden: true,
+        appendCode: `import tomllib\nprint(validar_pyproject_minibanco('[project]\\nname = "otro"\\nversion = "1.0"\\nrequires-python = ">=3.12"'))\ntry:\n    validar_pyproject_minibanco('[project')\nexcept tomllib.TOMLDecodeError:\n    print("TOML_ERR")`,
+        expectedOutput: "False\nTOML_ERR"
+      }
+    ],
+    astChecks: [
+      { requireImports: ["tomllib"], message: "Importa `tomllib`." },
+      { requireDefs: ["validar_pyproject_minibanco"], message: "Define `validar_pyproject_minibanco`." },
+      { requireParamsUsed: true, message: "Usa `toml_texto`." },
+      { forbidConstReturn: true, message: "Evalúa dinámicamente el TOML." }
+    ]
+  },
+
+  "ej-m15-mb-2": {
+    id: "ej-m15-mb-2",
+    level: 2,
+    title: "Mini Banco v3 · Etapa 2: API pública de Mini Banco anotada con tipos",
+    description:
+      "Anota completamente con <em>type hints</em> modernos (sin <code>Any</code>) la API pública de <code>CuentaBancaria</code> (<code>__init__</code>, <code>depositar</code>, <code>retirar</code>) y <code>MiniBanco</code> (<code>abrir_cuenta</code>, <code>obtener_saldo</code>, <code>transferir</code>) partiendo del código de M14.",
+    filename: "minibanco_v3_etapa2.py",
+    starterCode: `class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self._saldo = saldo
+        self.moneda = moneda
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        if monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+class MiniBanco:
+    def __init__(self):
+        self._cuentas = {}
+
+    def abrir_cuenta(self, cuenta):
+        self._cuentas[cuenta.titular] = cuenta
+
+    def obtener_saldo(self, titular):
+        cuenta = self._cuentas.get(titular)
+        return cuenta.saldo if cuenta else None
+
+    def transferir(self, origen, destino, monto):
+        self._cuentas[origen].retirar(monto)
+        self._cuentas[destino].depositar(monto)
+`,
+    solution: `class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular: str, saldo: int = 0, moneda: str = "CLP") -> None:
+        self.titular: str = titular
+        self._saldo: int = saldo
+        self.moneda: str = moneda
+
+    @property
+    def saldo(self) -> int:
+        return self._saldo
+
+    def depositar(self, monto: int) -> None:
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto: int) -> None:
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        if monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+class MiniBanco:
+    def __init__(self) -> None:
+        self._cuentas: dict[str, CuentaBancaria] = {}
+
+    def abrir_cuenta(self, cuenta: CuentaBancaria) -> None:
+        self._cuentas[cuenta.titular] = cuenta
+
+    def obtener_saldo(self, titular: str) -> int | None:
+        cuenta = self._cuentas.get(titular)
+        return cuenta.saldo if cuenta else None
+
+    def transferir(self, origen: str, destino: str, monto: int) -> None:
+        self._cuentas[origen].retirar(monto)
+        self._cuentas[destino].depositar(monto)`,
+    hints: [
+      { level: 1, text: "Anota -> None en __init__, depositar, retirar, abrir_cuenta y transferir." },
+      { level: 2, text: "En obtener_saldo usa (self, titular: str) -> int | None y en abrir_cuenta usa (self, cuenta: CuentaBancaria) -> None." },
+      { level: 3, text: "En CuentaBancaria.__init__ anota (self, titular: str, saldo: int = 0, moneda: str = 'CLP') -> None." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: verifica anotaciones de CuentaBancaria con get_type_hints",
+        inputs: [],
+        appendCode: `from typing import get_type_hints\nprint(get_type_hints(CuentaBancaria.depositar) == {"monto": int, "return": type(None)})\nprint(get_type_hints(CuentaBancaria.retirar) == {"monto": int, "return": type(None)})`,
+        expectedOutput: "True\nTrue"
+      },
+      {
+        label: "Caso borde: verifica anotaciones de MiniBanco (incluye int | None)",
+        inputs: [],
+        appendCode: `from typing import get_type_hints\nprint(get_type_hints(MiniBanco.abrir_cuenta) == {"cuenta": CuentaBancaria, "return": type(None)})\nprint(get_type_hints(MiniBanco.obtener_saldo) == {"titular": str, "return": int | None})\nprint(get_type_hints(MiniBanco.transferir) == {"origen": str, "destino": str, "monto": int, "return": type(None)})`,
+        expectedOutput: "True\nTrue\nTrue"
+      },
+      {
+        label: "Caso oculto: el comportamiento de M14 sigue intacto",
+        inputs: [],
+        hidden: true,
+        appendCode: `b = MiniBanco()\nb.abrir_cuenta(CuentaBancaria("Ana", 5000))\nb.abrir_cuenta(CuentaBancaria("Luis", 1000))\nb.transferir("Ana", "Luis", 2000)\nprint(b.obtener_saldo("Ana"), b.obtener_saldo("Luis"), b.obtener_saldo("Otro"))`,
+        expectedOutput: "3000 3000 None"
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["CuentaBancaria", "MiniBanco", "ErrorBanco", "MontoInvalidoError", "SaldoInsuficienteError"], message: "Conserva todas las clases de Mini Banco v2." },
+      { requireDecorators: ["property"], message: "Conserva `@property saldo`." },
+      { requireRaise: true, message: "Conserva las validaciones con excepciones propias." }
+    ]
+  },
+
+  "ej-m15-mb-3": {
+    id: "ej-m15-mb-3",
+    level: 3,
+    title: "Mini Banco v3 · Etapa 3: Suite estilo pytest contra mutantes",
+    description:
+      "En <code>test_minibanco.py</code>, escribe una suite estilo <code>pytest</code> con al menos 3 funciones <code>test_*</code> y una función fábrica <code>crear_banco()</code> que pruebe: (1) transferencia exitosa actualizando <strong>ambos</strong> saldos; (2) rechazo con <code>SaldoInsuficienteError</code>; (3) rechazo con <code>MontoInvalidoError</code>. El juez probará tu suite contra la implementación correcta y contra 2 mutantes.",
+    mainFile: "test_minibanco.py",
+    starterFiles: {
+      "minibanco_core.py": `class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular: str, saldo: int = 0) -> None:
+        self.titular = titular
+        self._saldo = saldo
+
+    @property
+    def saldo(self) -> int:
+        return self._saldo
+
+    def depositar(self, monto: int) -> None:
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto: int) -> None:
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        if monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+class MiniBanco:
+    def __init__(self) -> None:
+        self._cuentas: dict[str, CuentaBancaria] = {}
+
+    def abrir_cuenta(self, cuenta: CuentaBancaria) -> None:
+        self._cuentas[cuenta.titular] = cuenta
+
+    def saldo(self, titular: str) -> int:
+        return self._cuentas[titular].saldo
+
+    def transferir(self, origen: str, destino: str, monto: int) -> None:
+        self._cuentas[origen].retirar(monto)
+        self._cuentas[destino].depositar(monto)
+`,
+      "test_minibanco.py": `from minibanco_core import CuentaBancaria, MiniBanco, MontoInvalidoError, SaldoInsuficienteError
+
+def crear_banco():
+    b = MiniBanco()
+    b.abrir_cuenta(CuentaBancaria("Ana", 10000))
+    b.abrir_cuenta(CuentaBancaria("Luis", 2000))
+    return b
+
+def test_transferencia_ok():
+    pass
+
+def test_saldo_insuficiente():
+    pass
+
+def test_monto_invalido():
+    pass
+`
+    },
+    solutionFiles: {
+      "minibanco_core.py": `class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaBancaria:
+    def __init__(self, titular: str, saldo: int = 0) -> None:
+        self.titular = titular
+        self._saldo = saldo
+
+    @property
+    def saldo(self) -> int:
+        return self._saldo
+
+    def depositar(self, monto: int) -> None:
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto: int) -> None:
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        if monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+class MiniBanco:
+    def __init__(self) -> None:
+        self._cuentas: dict[str, CuentaBancaria] = {}
+
+    def abrir_cuenta(self, cuenta: CuentaBancaria) -> None:
+        self._cuentas[cuenta.titular] = cuenta
+
+    def saldo(self, titular: str) -> int:
+        return self._cuentas[titular].saldo
+
+    def transferir(self, origen: str, destino: str, monto: int) -> None:
+        self._cuentas[origen].retirar(monto)
+        self._cuentas[destino].depositar(monto)
+`,
+      "test_minibanco.py": `from minibanco_core import CuentaBancaria, MiniBanco, MontoInvalidoError, SaldoInsuficienteError
+
+def crear_banco():
+    b = MiniBanco()
+    b.abrir_cuenta(CuentaBancaria("Ana", 10000))
+    b.abrir_cuenta(CuentaBancaria("Luis", 2000))
+    return b
+
+def test_transferencia_ok():
+    b = crear_banco()
+    b.transferir("Ana", "Luis", 3000)
+    assert b.saldo("Ana") == 7000
+    assert b.saldo("Luis") == 5000
+
+def test_saldo_insuficiente():
+    b = crear_banco()
+    lanzo = False
+    try:
+        b.transferir("Ana", "Luis", 50000)
+    except SaldoInsuficienteError:
+        lanzo = True
+    assert lanzo
+    assert b.saldo("Ana") == 10000
+    assert b.saldo("Luis") == 2000
+
+def test_monto_invalido():
+    b = crear_banco()
+    lanzo = False
+    try:
+        b.transferir("Ana", "Luis", -100)
+    except MontoInvalidoError:
+        lanzo = True
+    assert lanzo
+`
+    },
+    hints: [
+      { level: 1, text: "En test_transferencia_ok comprueba tanto b.saldo('Ana') == 7000 como b.saldo('Luis') == 5000." },
+      { level: 2, text: "En test_saldo_insuficiente comprueba que se lance SaldoInsuficienteError y que los saldos queden intactos." },
+      { level: 3, text: "En test_monto_invalido prueba un monto <= 0 verificando que se lance MontoInvalidoError." }
+    ],
+    tests: [
+      {
+        label: "Implementación sana de Mini Banco: todas las pruebas pasan",
+        inputs: [],
+        appendCode: `fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]\nassert len(fns) >= 3\nfor f in fns:\n    f()\nprint("OK", len(fns))`,
+        expectedOutput: "OK 3"
+      },
+      {
+        label: "Mutante 1 (oculta): transferir acredita destino sin debitar origen -> debe fallar",
+        inputs: [],
+        hidden: true,
+        filesOverride: {
+          "minibanco_core.py": `class ErrorBanco(Exception): pass\nclass MontoInvalidoError(ErrorBanco, ValueError): pass\nclass SaldoInsuficienteError(ErrorBanco, ValueError): pass\nclass CuentaBancaria:\n    def __init__(self, titular, saldo=0):\n        self.titular = titular; self._saldo = saldo\n    @property\n    def saldo(self): return self._saldo\n    def depositar(self, m):\n        if m <= 0: raise MontoInvalidoError()\n        self._saldo += m\n    def retirar(self, m):\n        if m <= 0: raise MontoInvalidoError()\n        if m > self._saldo: raise SaldoInsuficienteError()\n        self._saldo -= m\nclass MiniBanco:\n    def __init__(self): self._cuentas = {}\n    def abrir_cuenta(self, c): self._cuentas[c.titular] = c\n    def saldo(self, t): return self._cuentas[t].saldo\n    def transferir(self, o, d, m): self._cuentas[d].depositar(m)\n`
+        },
+        appendCode: `fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]\nfallo = False\nfor f in fns:\n    try:\n        f()\n    except AssertionError:\n        fallo = True\nprint("MUTANTE_ATRAPADO" if fallo else "MUTANTE_ESCAPO")`,
+        expectedOutput: "MUTANTE_ATRAPADO"
+      },
+      {
+        label: "Mutante 2 (oculta): retirar permite saldo negativo sin SaldoInsuficienteError -> debe fallar",
+        inputs: [],
+        hidden: true,
+        filesOverride: {
+          "minibanco_core.py": `class ErrorBanco(Exception): pass\nclass MontoInvalidoError(ErrorBanco, ValueError): pass\nclass SaldoInsuficienteError(ErrorBanco, ValueError): pass\nclass CuentaBancaria:\n    def __init__(self, titular, saldo=0):\n        self.titular = titular; self._saldo = saldo\n    @property\n    def saldo(self): return self._saldo\n    def depositar(self, m):\n        if m <= 0: raise MontoInvalidoError()\n        self._saldo += m\n    def retirar(self, m):\n        if m <= 0: raise MontoInvalidoError()\n        self._saldo -= m\nclass MiniBanco:\n    def __init__(self): self._cuentas = {}\n    def abrir_cuenta(self, c): self._cuentas[c.titular] = c\n    def saldo(self, t): return self._cuentas[t].saldo\n    def transferir(self, o, d, m): self._cuentas[o].retirar(m); self._cuentas[d].depositar(m)\n`
+        },
+        appendCode: `fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]\nfallo = False\nfor f in fns:\n    try:\n        f()\n    except AssertionError:\n        fallo = True\nprint("MUTANTE_ATRAPADO" if fallo else "MUTANTE_ESCAPO")`,
+        expectedOutput: "MUTANTE_ATRAPADO"
+      }
+    ],
+    astChecks: [
+      { requireMinTestMethods: 3, message: "Define al menos 3 funciones `test_*`." },
+      { forbidEmptyTests: true, message: "Ninguna función `test_*` puede estar vacía." },
+      { forbidTrivialAsserts: true, message: "No uses `assert True`." },
+      { requireCalls: ["crear_banco"], message: "Usa la función fábrica `crear_banco()` para aislar cada prueba." }
+    ]
   },
 
   "ej-e16-1": {

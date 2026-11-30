@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **119 capítulos totales** (73 en M1–M12) y **263 ejercicios totales** (**0 legacy en M1–M12** y **48 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **121 capítulos totales** (73 en M1–M12) y **268 ejercicios totales** (**0 legacy en M1–M12** y **36 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
@@ -90,7 +90,7 @@
 ## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
 - **M1–M12 (alcance Fase 3):** **0** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **0** | **solo regex**: **0** | **con `inputs`**: **0** | starters pre-resueltos: **0** | con test trivial: **0**.
-- **M13–M18 (fuera de alcance en Fase 3):** **48** ejercicios legacy (starters pre-resueltos: **1**, correspondiente a `ej-e15-5`).
+- **M13–M18 (fuera de alcance en Fase 3):** **36** ejercicios legacy (starters pre-resueltos: **0**, correspondiente a `ej-e15-5`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :--- |
