@@ -64,6 +64,9 @@ def _analyze(source, checks_json):
     has_walrus = False
     has_if = False
     has_elif = False
+    has_trivial_if = False
+    has_dead_branch = False
+    if_test_vars = set()
     has_break = False
     has_continue = False
     has_try = False
@@ -155,6 +158,13 @@ def _analyze(source, checks_json):
             has_if = True
             if node.orelse and len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
                 has_elif = True
+            test_names = [sub.id for sub in ast.walk(node.test) if isinstance(sub, ast.Name)]
+            if not test_names:
+                has_trivial_if = True
+            else:
+                if_test_vars.update(test_names)
+            if not node.body or all(isinstance(st, ast.Pass) for st in node.body):
+                has_dead_branch = True
         elif isinstance(node, ast.BoolOp):
             bool_ops.add(type(node.op).__name__)
         elif isinstance(node, ast.Compare):
@@ -348,6 +358,10 @@ def _analyze(source, checks_json):
             ok = (not chk["requireWalrus"]) or has_walrus
         elif "requireNumericAdd" in chk:
             ok = (not chk["requireNumericAdd"]) or has_numeric_add
+        elif "forbidTrivialIf" in chk:
+            ok = (not chk["forbidTrivialIf"]) or (not has_trivial_if and not has_dead_branch)
+        elif "requireIfUsesVars" in chk:
+            ok = all(v in if_test_vars for v in chk["requireIfUsesVars"])
         elif "forbidHardcoded" in chk:
             forbidden = set(chk["forbidHardcoded"])
             ok = len(hardcoded_prints.intersection(forbidden)) == 0

@@ -2380,403 +2380,532 @@ print(f"Saldo frente a meta: \${diferencia}")`,
     ]
   },
 
-  "ej-5-1": {
-    id: "ej-5-1",
-    title: "Ejercicio 5-1: Pruebas condicionales",
+  "ej-m4-1-1": {
+    id: "ej-m4-1-1",
+    title: "Ejercicio M4-1-1: Validar tarifa TNE en la micro",
+    level: 1,
     description:
-      "Escribe 10 pruebas condicionales (5 que evalúen a <code>True</code> y 5 a <code>False</code>). Imprime la predicción y el resultado real de cada una (al menos 10 líneas).",
-    filename: "ejercicio_5_1.py",
-    starterCode: `car = "subaru"
-# Escribe 5 pruebas True y 5 pruebas False usando == o !=
+      "Dada la variable <code>pase</code> al inicio del script, normalízala con <code>.strip().lower()</code>. Si equivale a <code>\"tne\"</code>, imprime <code>Tarifa escolar: $250</code>; en caso contrario, imprime <code>Tarifa adulto: $700</code>. El juez probará distintos valores de <code>pase</code>.",
+    filename: "ejercicio_m4_1_1.py",
+    starterCode: `pase = " TNE "
+# Usa if / else con pase.strip().lower() == "tne"
 `,
-    solution: `car = "subaru"
-print("¿car == 'subaru'? Predicción: True ->", car == "subaru")
-print("¿car != 'audi'? Predicción: True ->", car != "audi")
-print("¿car.lower() == 'subaru'? Predicción: True ->", car.lower() == "subaru")
-print("¿len(car) == 6? Predicción: True ->", len(car) == 6)
-print("¿'s' in car? Predicción: True ->", "s" in car)
-
-print("¿car == 'audi'? Predicción: False ->", car == "audi")
-print("¿car == 'Subaru'? Predicción: False ->", car == "Subaru")
-print("¿car != 'subaru'? Predicción: False ->", car != "subaru")
-print("¿len(car) > 10? Predicción: False ->", len(car) > 10)
-print("¿'z' in car? Predicción: False ->", "z" in car)`,
+    solution: `pase = " TNE "
+if pase.strip().lower() == "tne":
+    print("Tarifa escolar: $250")
+else:
+    print("Tarifa adulto: $700")`,
+    hints: [
+      "Limpia espacios y mayúsculas con `pase.strip().lower()` dentro de la condición `if`.",
+      "Compara con `== \"tne\"` (dos signos igual) y cubre el otro camino con `else:`.",
+      "Código:\n```python\nif pase.strip().lower() == \"tne\":\n    print(\"Tarifa escolar: $250\")\nelse:\n    print(\"Tarifa adulto: $700\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime al menos 10 líneas con pruebas True y False",
-        inputs: [],
-        regex: "^(?:.+\\n){9,}.+$"
-      }
+      { label: "Con pase ' TNE ' aplica tarifa escolar", vars: { pase: " TNE " }, expectedLines: ["Tarifa escolar: $250"] },
+      { label: "Con pase 'adulto' aplica tarifa adulto", vars: { pase: "adulto" }, expectedLines: ["Tarifa adulto: $700"] },
+      { label: "Caso borde mayúsculas mixtas 'tNe'", vars: { pase: "tNe" }, expectedLines: ["Tarifa escolar: $250"], hidden: true }
     ],
     astChecks: [
-      { requireCmpOps: ["Eq"], message: "Debes incluir comparaciones de igualdad (`==`)." },
-      { requireCalls: ["print"], message: "Usa `print()` para mostrar tus predicciones." }
+      { requireIf: true, message: "Debes usar una sentencia `if`." },
+      { forbidTrivialIf: true, message: "La condición del `if` no puede ser constante (`if True:`, `if 1 == 1:`) ni tener ramas vacías." },
+      { requireIfUsesVars: ["pase"], message: "La condición del `if` debe evaluar la variable `pase`." },
+      { requireCalls: ["lower", "print"], message: "Normaliza con `.lower()` e imprime con `print()`." }
+    ]
+  },
+
+  "ej-m4-1-2": {
+    id: "ej-m4-1-2",
+    title: "Ejercicio M4-1-2: Detectar puestos sin stock en la feria",
+    level: 2,
+    description:
+      "Recorre la lista <code>stock</code> con un bucle <code>for</code>. Cada vez que una cantidad sea <code>0</code>, incrementa <code>agotados += 1</code>. Al final (fuera del bucle) imprime <code>Sin stock: &lt;agotados&gt;</code>. El juez probará distintas listas de <code>stock</code>.",
+    filename: "ejercicio_m4_1_2.py",
+    starterCode: `stock = [10, 0, 4, 0, 7]
+agotados = 0
+# Recorre stock con for, cuenta los ceros con if y muestra "Sin stock: ..." fuera del bucle
+`,
+    solution: `stock = [10, 0, 4, 0, 7]
+agotados = 0
+for cantidad in stock:
+    if cantidad == 0:
+        agotados += 1
+print(f"Sin stock: {agotados}")`,
+    hints: [
+      "Usa `for cantidad in stock:` y dentro (con 8 espacios) comprueba `if cantidad == 0:`.",
+      "Incrementa `agotados += 1` dentro del `if` y deja `print(f\"Sin stock: {agotados}\")` al margen izquierdo.",
+      "Bloque:\n```python\nfor cantidad in stock:\n    if cantidad == 0:\n        agotados += 1\nprint(f\"Sin stock: {agotados}\")\n```"
+    ],
+    tests: [
+      { label: "Lista con 2 agotados", vars: { stock: [10, 0, 4, 0, 7] }, expectedLines: ["Sin stock: 2"] },
+      { label: "Lista sin agotados (borde 0)", vars: { stock: [3, 5, 1] }, expectedLines: ["Sin stock: 0"] },
+      { label: "Todos agotados [0, 0, 0]", vars: { stock: [0, 0, 0] }, expectedLines: ["Sin stock: 3"], hidden: true }
+    ],
+    astChecks: [
+      { requireLoops: ["for"], message: "Usa un bucle `for` para recorrer `stock`." },
+      { requireIf: true, message: "Usa un `if` para detectar `cantidad == 0`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes en el `if`." },
+      { requireCmpOps: ["Eq"], message: "Compara con `==`." },
+      { forbidHardcoded: ["Sin stock: 2"], message: "No hardcodees el conteo; calcúlalo con `agotados`." }
+    ]
+  },
+
+  "ej-5-1": {
+    id: "ej-5-1",
+    title: "Ejercicio 5-1: Descuento en la feria con and",
+    level: 1,
+    description:
+      "Un puesto ofrece 10 % de descuento solo si <code>monto &gt;= 10000</code> <strong>y</strong> <code>lleva_bolsa</code> es <code>True</code>. Imprime <code>Descuento aplicado</code> si cumple ambas condiciones, o <code>Sin descuento</code> en caso contrario.",
+    filename: "ejercicio_5_1.py",
+    starterCode: `monto = 12000
+lleva_bolsa = True
+# Usa if con and para decidir entre "Descuento aplicado" y "Sin descuento"
+`,
+    solution: `monto = 12000
+lleva_bolsa = True
+if monto >= 10000 and lleva_bolsa:
+    print("Descuento aplicado")
+else:
+    print("Sin descuento")`,
+    hints: [
+      "Combina las dos reglas con el operador lógico `and`: `monto >= 10000 and lleva_bolsa`.",
+      "Presta atención al borde exacto: `10000` sí debe obtener descuento (`>=`).",
+      "Código:\n```python\nif monto >= 10000 and lleva_bolsa:\n    print(\"Descuento aplicado\")\nelse:\n    print(\"Sin descuento\")\n```"
+    ],
+    tests: [
+      { label: "Cumple ambas (borde exacto monto=10000)", vars: { monto: 10000, lleva_bolsa: true }, expectedLines: ["Descuento aplicado"] },
+      { label: "Monto suficiente pero sin bolsa", vars: { monto: 15000, lleva_bolsa: false }, expectedLines: ["Sin descuento"] },
+      { label: "Monto bajo (9999) con bolsa", vars: { monto: 9999, lleva_bolsa: true }, expectedLines: ["Sin descuento"], hidden: true }
+    ],
+    astChecks: [
+      { requireIf: true, message: "Debes usar `if` / `else`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes en `if`." },
+      { requireIfUsesVars: ["monto", "lleva_bolsa"], message: "La condición debe usar `monto` y `lleva_bolsa`." },
+      { requireBoolOps: ["And"], message: "Combina las condiciones con `and`." }
     ]
   },
 
   "ej-5-2": {
     id: "ej-5-2",
-    title: "Ejercicio 5-2: Más pruebas condicionales",
+    title: "Ejercicio 5-2: Acceso con código permitido (in y or)",
+    level: 2,
     description:
-      "Escribe pruebas que combinen igualdad/desigualdad con <code>lower()</code>, comparaciones numéricas, operadores <code>and</code>/<code>or</code>, e <code>in</code>/<code>not in</code>.",
+      "Un vecino puede entrar al gimnasio si <code>es_socio</code> es <code>True</code> <strong>o</strong> su <code>codigo</code> está en la tupla <code>invitados = (\"INV-01\", \"INV-02\", \"INV-03\")</code>. Imprime <code>Acceso permitido</code> o <code>Acceso denegado</code>.",
     filename: "ejercicio_5_2.py",
-    starterCode: `ciudad = "Madrid"
-edad = 22
-frutas = ["manzana", "pera", "uva"]
-# Imprime pruebas con lower(), comparaciones numéricas, and/or y in/not in
+    starterCode: `invitados = ("INV-01", "INV-02", "INV-03")
+es_socio = False
+codigo = "INV-02"
+# Usa if con or e in para decidir "Acceso permitido" o "Acceso denegado"
 `,
-    solution: `ciudad = "Madrid"
-edad = 22
-frutas = ["manzana", "pera", "uva"]
-
-print(ciudad.lower() == "madrid")
-print(ciudad != "Sevilla")
-print(edad >= 18 and edad < 30)
-print(edad < 12 or edad > 65)
-print("pera" in frutas)
-print("kiwi" not in frutas)`,
+    solution: `invitados = ("INV-01", "INV-02", "INV-03")
+es_socio = False
+codigo = "INV-02"
+if es_socio or codigo in invitados:
+    print("Acceso permitido")
+else:
+    print("Acceso denegado")`,
+    hints: [
+      "Usa `or` para permitir el paso si cualquiera de las dos condiciones es verdadera.",
+      "Comprueba pertenencia con `codigo in invitados`.",
+      "Código:\n```python\nif es_socio or codigo in invitados:\n    print(\"Acceso permitido\")\nelse:\n    print(\"Acceso denegado\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime al menos 6 líneas de pruebas",
-        inputs: [],
-        regex: "^(?:.+\\n){5,}.+$"
-      }
+      { label: "No socio con código invitado válido", vars: { es_socio: false, codigo: "INV-02" }, expectedLines: ["Acceso permitido"] },
+      { label: "Socio sin código invitado", vars: { es_socio: true, codigo: "NINGUNO" }, expectedLines: ["Acceso permitido"] },
+      { label: "Ni socio ni código válido", vars: { es_socio: false, codigo: "INV-99" }, expectedLines: ["Acceso denegado"], hidden: true }
     ],
     astChecks: [
-      { requireCalls: ["lower", "print"], message: "Debes usar `lower()` y `print()`." },
-      { requireBoolOps: ["And", "Or"], message: "Debes incluir operadores lógicos `and` y `or`." },
-      { requireCmpOps: ["In", "NotIn"], message: "Debes incluir comprobaciones `in` y `not in`." }
+      { requireIf: true, message: "Usa `if` / `else`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["es_socio", "codigo", "invitados"], message: "Evalúa `es_socio`, `codigo` e `invitados` en el `if`." },
+      { requireBoolOps: ["Or"], message: "Usa el operador lógico `or`." },
+      { requireCmpOps: ["In"], message: "Usa el operador de pertenencia `in`." }
     ]
   },
 
   "ej-5-3": {
     id: "ej-5-3",
-    title: "Ejercicio 5-3: Colores alienígenas #1",
+    title: "Ejercicio 5-3: Alerta de viento en Valparaíso (if simple)",
+    level: 1,
     description:
-      "Crea una variable <code>alien_color</code> con valor <code>'verde'</code>. Escribe una sentencia <code>if</code> que imprima que el jugador ganó 5 puntos si es verde.",
+      "Si <code>viento_kmh &gt;= 45</code>, imprime <code>Alerta de viento fuerte</code>. Si el viento es menor a 45, el programa no debe imprimir nada.",
     filename: "ejercicio_5_3.py",
-    starterCode: `alien_color = "verde"
-# Si alien_color es "verde", imprime que ganó 5 puntos
+    starterCode: `viento_kmh = 50
+# Si viento_kmh >= 45 imprime "Alerta de viento fuerte"
 `,
-    solution: `alien_color = "verde"
-if alien_color == "verde":
-    print("¡El jugador acaba de ganar 5 puntos!")`,
+    solution: `viento_kmh = 50
+if viento_kmh >= 45:
+    print("Alerta de viento fuerte")`,
+    hints: [
+      "Solo necesitas un `if` simple sin `else`.",
+      "Incluye el umbral exacto `45` usando `>=`.",
+      "Escribe:\n```python\nif viento_kmh >= 45:\n    print(\"Alerta de viento fuerte\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime el mensaje de 5 puntos cuando es verde",
-        inputs: [],
-        regex: "5"
-      }
+      { label: "Viento fuerte (50 km/h)", vars: { viento_kmh: 50 }, expectedLines: ["Alerta de viento fuerte"] },
+      { label: "Umbral exacto (45 km/h)", vars: { viento_kmh: 45 }, expectedLines: ["Alerta de viento fuerte"] },
+      { label: "Viento normal (44 km/h, sin salida)", vars: { viento_kmh: 44 }, expectedOutput: "", hidden: true }
     ],
     astChecks: [
       { requireIf: true, message: "Debes usar una sentencia `if`." },
-      { requireVars: ["alien_color"], message: "Define la variable `alien_color`." },
-      { requireCalls: ["print"], message: "Usa `print()`." }
+      { forbidTrivialIf: true, message: "La condición del `if` no puede ser constante." },
+      { requireIfUsesVars: ["viento_kmh"], message: "Evalúa `viento_kmh` en el `if`." }
     ]
   },
 
   "ej-5-4": {
     id: "ej-5-4",
-    title: "Ejercicio 5-4: Colores alienígenas #2 (if-else)",
+    title: "Ejercicio 5-4: Aprobado o reprobado en nota chilena (if-else)",
+    level: 1,
     description:
-      "Escribe una estructura <code>if-else</code>: si <code>alien_color == 'verde'</code> imprime que ganó 5 puntos; en caso contrario (<code>else</code>), imprime que ganó 10 puntos.",
+      "En escala de 1.0 a 7.0, se aprueba desde <code>4.0</code> inclusive. Dada la variable <code>nota</code>, imprime <code>Aprobado</code> si <code>nota &gt;= 4.0</code>, o <code>Reprobado</code> en caso contrario.",
     filename: "ejercicio_5_4.py",
-    starterCode: `alien_color = "amarillo"
-# Usa if-else para otorgar 5 puntos si es verde o 10 si no lo es
+    starterCode: `nota = 4.0
+# Imprime "Aprobado" si nota >= 4.0, si no "Reprobado"
 `,
-    solution: `alien_color = "amarillo"
-if alien_color == "verde":
-    print("¡Ganaste 5 puntos por derribar un alien verde!")
+    solution: `nota = 4.0
+if nota >= 4.0:
+    print("Aprobado")
 else:
-    print("¡Ganaste 10 puntos!")`,
+    print("Reprobado")`,
+    hints: [
+      "Usa `if nota >= 4.0:` y un bloque `else:` para el caso contrario.",
+      "Asegúrate de usar `>=` para que el borde `4.0` también apruebe.",
+      "Código:\n```python\nif nota >= 4.0:\n    print(\"Aprobado\")\nelse:\n    print(\"Reprobado\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime 5 o 10 puntos según el color",
-        inputs: [],
-        regex: "(5|10)"
-      }
+      { label: "Borde exacto 4.0 aprueba", vars: { nota: 4.0 }, expectedLines: ["Aprobado"] },
+      { label: "Nota 3.9 reprueba", vars: { nota: 3.9 }, expectedLines: ["Reprobado"] },
+      { label: "Nota alta 6.5 aprueba", vars: { nota: 6.5 }, expectedLines: ["Aprobado"], hidden: true }
     ],
     astChecks: [
-      { requireIf: true, message: "Debes usar `if-else`." },
-      { requireCalls: ["print"], message: "Usa `print()`." }
+      { requireIf: true, message: "Usa `if` y `else`." },
+      { forbidTrivialIf: true, message: "La condición no puede ser constante." },
+      { requireIfUsesVars: ["nota"], message: "Evalúa la variable `nota` en el `if`." }
     ]
   },
 
   "ej-5-5": {
     id: "ej-5-5",
-    title: "Ejercicio 5-5: Colores alienígenas #3 (if-elif-else)",
+    title: "Ejercicio 5-5: Clasificar temperatura en Valparaíso (if-elif-else)",
+    level: 2,
     description:
-      "Escribe una cadena <code>if-elif-else</code> para tres colores: <code>'verde'</code> (5 puntos), <code>'amarillo'</code> (10 puntos) y <code>'rojo'</code> (15 puntos).",
+      "Clasifica <code>temp</code> (en °C) usando <code>if-elif-else</code>:<br>• Menor a <code>12</code> → <code>Frío</code><br>• De <code>12</code> a <code>22</code> inclusive → <code>Templado</code><br>• Mayor a <code>22</code> → <code>Caluroso</code>",
     filename: "ejercicio_5_5.py",
-    starterCode: `alien_color = "rojo"
-# Usa if-elif-else para verde (5), amarillo (10) o rojo (15)
+    starterCode: `temp = 18
+# Clasifica temp en "Frío", "Templado" o "Caluroso" usando if-elif-else
 `,
-    solution: `alien_color = "rojo"
-if alien_color == "verde":
-    print("¡Ganaste 5 puntos!")
-elif alien_color == "amarillo":
-    print("¡Ganaste 10 puntos!")
+    solution: `temp = 18
+if temp < 12:
+    print("Frío")
+elif temp <= 22:
+    print("Templado")
 else:
-    print("¡Ganaste 15 puntos!")`,
+    print("Caluroso")`,
+    hints: [
+      "Ordena los umbrales de menor a mayor: primero `if temp < 12:`, luego `elif temp <= 22:` y al final `else:`.",
+      "Revisa la tilde en `Frío` y los bordes exactos `12` y `22` (ambos deben dar `Templado`).",
+      "Código:\n```python\nif temp < 12:\n    print(\"Frío\")\nelif temp <= 22:\n    print(\"Templado\")\nelse:\n    print(\"Caluroso\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime el puntaje correspondiente",
-        inputs: [],
-        regex: "(5|10|15)"
-      }
+      { label: "Frío (11 °C)", vars: { temp: 11 }, expectedLines: ["Frío"] },
+      { label: "Borde inferior Templado (12 °C)", vars: { temp: 12 }, expectedLines: ["Templado"] },
+      { label: "Borde superior Templado (22 °C)", vars: { temp: 22 }, expectedLines: ["Templado"] },
+      { label: "Caluroso (23 °C)", vars: { temp: 23 }, expectedLines: ["Caluroso"], hidden: true }
     ],
     astChecks: [
-      { requireElif: true, message: "Debes usar una cadena `if-elif-else`." },
-      { requireCalls: ["print"], message: "Usa `print()`." }
+      { requireIf: true, message: "Usa `if`." },
+      { requireElif: true, message: "Usa `elif` para el tramo intermedio." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["temp"], message: "Evalúa la variable `temp`." }
     ]
   },
 
   "ej-5-6": {
     id: "ej-5-6",
-    title: "Ejercicio 5-6: Etapas de la vida",
+    title: "Ejercicio 5-6: Tarifas de ascensor patrimonial por edad",
+    level: 2,
     description:
-      "Lee la edad con <code>int(input())</code> y usa una cadena <code>if-elif-else</code> para imprimir la etapa: menor de 2 (<code>bebé</code>), 2–3 (<code>niño pequeño</code>), 4–12 (<code>niño</code>), 13–19 (<code>adolescente</code>), 20–64 (<code>adulto</code>), 65+ (<code>anciano</code>).",
+      "Calcula el pasaje según <code>edad</code> usando <code>if-elif-else</code> (sin <code>input()</code>):<br>• Menor a <code>6</code> → <code>Gratis</code><br>• Menor a <code>18</code> → <code>Escolar: $250</code><br>• Menor a <code>65</code> → <code>Adulto: $700</code><br>• <code>65</code> o más → <code>Adulto mayor: $350</code>",
     filename: "ejercicio_5_6.py",
-    starterCode: `edad = int(input())
-# Usa if-elif-else para imprimir la etapa de la vida
+    starterCode: `edad = 25
+# Clasifica edad en los 4 tramos con if-elif-else (sin input())
 `,
-    solution: `edad = int(input())
-if edad < 2:
-    print("bebé")
-elif edad < 4:
-    print("niño pequeño")
-elif edad < 13:
-    print("niño")
-elif edad < 20:
-    print("adolescente")
+    solution: `edad = 25
+if edad < 6:
+    print("Gratis")
+elif edad < 18:
+    print("Escolar: $250")
 elif edad < 65:
-    print("adulto")
+    print("Adulto: $700")
 else:
-    print("anciano")`,
+    print("Adulto mayor: $350")`,
+    hints: [
+      "Encadena cuatro ramas en orden creciente: `< 6`, `< 18`, `< 65` y `else:`.",
+      "Verifica los bordes exactos: `6` ya paga Escolar, `18` ya paga Adulto y `65` paga Adulto mayor.",
+      "Estructura:\n```python\nif edad < 6:\n    print(\"Gratis\")\nelif edad < 18:\n    print(\"Escolar: $250\")\nelif edad < 65:\n    print(\"Adulto: $700\")\nelse:\n    print(\"Adulto mayor: $350\")\n```"
+    ],
     tests: [
-      { label: "Edad 1 -> bebé", inputs: ["1"], regex: "beb[eé]" },
-      { label: "Edad 15 -> adolescente", inputs: ["15"], regex: "adolescente" },
-      { label: "Edad 70 -> anciano", inputs: ["70"], regex: "anciano" }
+      { label: "Menor de 6 años (5)", vars: { edad: 5 }, expectedLines: ["Gratis"] },
+      { label: "Borde Escolar (6)", vars: { edad: 6 }, expectedLines: ["Escolar: $250"] },
+      { label: "Borde Adulto (18)", vars: { edad: 18 }, expectedLines: ["Adulto: $700"] },
+      { label: "Borde Adulto mayor (65)", vars: { edad: 65 }, expectedLines: ["Adulto mayor: $350"], hidden: true }
     ],
     astChecks: [
-      { requireElif: true, message: "Debes usar una cadena `if-elif-else`." },
-      { requireCalls: ["input", "print"], message: "Usa `input()` y `print()`." }
+      { requireIf: true, message: "Usa `if`." },
+      { requireElif: true, message: "Usa `elif` para los tramos intermedios." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["edad"], message: "Evalúa `edad` en la cadena condicional." }
     ]
   },
 
   "ej-5-7": {
     id: "ej-5-7",
-    title: "Ejercicio 5-7: Fruta favorita",
+    title: "Ejercicio 5-7: Beneficios acumulativos en boleta (múltiples if)",
+    level: 3,
     description:
-      "Crea una lista <code>frutas_favoritas</code> con 3 frutas y escribe 5 sentencias <code>if</code> independientes usando <code>in</code> para comprobar distintas frutas.",
+      "Un cliente puede acumular dos beneficios independientes sobre su <code>compra</code>:<br>• Si <code>\"palta\" in compra</code> → imprime <code>Promo palta aplicada</code>.<br>• Si <code>len(compra) &gt;= 3</code> → imprime <code>Despacho gratis</code>.<br>Usa dos <code>if</code> independientes (no <code>elif</code>) para que puedan cumplirse ambos.",
     filename: "ejercicio_5_7.py",
-    starterCode: `frutas_favoritas = ["mango", "fresa", "kiwi"]
-# Escribe 5 if independientes comprobando frutas con in
+    starterCode: `compra = ["palta", "pan", "queso"]
+# Escribe dos if independientes para evaluar ambos beneficios
 `,
-    solution: `frutas_favoritas = ["mango", "fresa", "kiwi"]
-if "mango" in frutas_favoritas:
-    print("¡Realmente te gusta el mango!")
-if "fresa" in frutas_favoritas:
-    print("¡Realmente te gusta la fresa!")
-if "kiwi" in frutas_favoritas:
-    print("¡Realmente te gusta el kiwi!")
-if "pera" in frutas_favoritas:
-    print("¡Realmente te gusta la pera!")
-if "uva" in frutas_favoritas:
-    print("¡Realmente te gusta la uva!")`,
+    solution: `compra = ["palta", "pan", "queso"]
+if "palta" in compra:
+    print("Promo palta aplicada")
+if len(compra) >= 3:
+    print("Despacho gratis")`,
+    hints: [
+      "Como ambos beneficios pueden activarse a la vez, escribe dos bloques `if` separados, nunca `elif`.",
+      "El primero revisa `\"palta\" in compra` y el segundo `len(compra) >= 3`.",
+      "Código:\n```python\nif \"palta\" in compra:\n    print(\"Promo palta aplicada\")\nif len(compra) >= 3:\n    print(\"Despacho gratis\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime al menos 3 líneas para las frutas encontradas",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
-      }
+      { label: "Cumple ambos beneficios", vars: { compra: ["palta", "pan", "queso"] }, expectedLines: ["Promo palta aplicada", "Despacho gratis"] },
+      { label: "Solo promo palta (2 ítems)", vars: { compra: ["palta", "pan"] }, expectedLines: ["Promo palta aplicada"] },
+      { label: "Solo despacho gratis (3 ítems sin palta)", vars: { compra: ["pan", "queso", "huevo"] }, expectedLines: ["Despacho gratis"], hidden: true }
     ],
     astChecks: [
-      { requireLists: true, message: "Define la lista `frutas_favoritas`." },
       { requireIf: true, message: "Usa sentencias `if` independientes." },
-      { requireCmpOps: ["In"], message: "Usa el operador `in`." }
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["compra"], message: "Evalúa `compra` en los condicionales." },
+      { requireCmpOps: ["In"], message: "Usa `in` para comprobar si `'palta'` está en `compra`." },
+      { requireCalls: ["len", "print"], message: "Usa `len(compra)` y `print()`." }
     ]
   },
 
   "ej-5-8": {
     id: "ej-5-8",
-    title: "Ejercicio 5-8: Hola administrador",
+    title: "Ejercicio 5-8: Saludo especial a administración en lista de turnos",
+    level: 1,
     description:
-      "Crea una lista con 5 nombres de usuario incluyendo <code>'admin'</code>. Recórrela con <code>for</code>: si es <code>'admin'</code> imprime un saludo especial; para los demás, un saludo normal.",
+      "Recorre la lista <code>usuarios</code> con <code>for</code>. Si el usuario es <code>\"admin\"</code>, imprime <code>Hola admin, ¿ver reporte diario?</code>; para cualquier otro usuario imprime <code>Hola &lt;nombre&gt;, bienvenido.</code> (con <code>.title()</code>).",
     filename: "ejercicio_5_8.py",
-    starterCode: `usuarios = ["ana", "admin", "luis", "sofia", "carlos"]
-# Recorre usuarios con for y usa if-else para distinguir 'admin'
+    starterCode: `usuarios = ["admin", "camila", "diego"]
+# Recorre usuarios con for e imprime el saludo correspondiente con if / else
 `,
-    solution: `usuarios = ["ana", "admin", "luis", "sofia", "carlos"]
+    solution: `usuarios = ["admin", "camila", "diego"]
 for usuario in usuarios:
     if usuario == "admin":
-        print("Hola admin, ¿quieres ver un informe de estado?")
+        print("Hola admin, ¿ver reporte diario?")
     else:
-        print(f"Hola {usuario}, gracias por iniciar sesión.")`,
+        print(f"Hola {usuario.title()}, bienvenido.")`,
+    hints: [
+      "Usa un `for usuario in usuarios:` y dentro un `if usuario == \"admin\":` con `else:`.",
+      "En el `else:` usa f-string y `usuario.title()` para capitalizar los nombres.",
+      "Bloque:\n```python\nfor usuario in usuarios:\n    if usuario == \"admin\":\n        print(\"Hola admin, ¿ver reporte diario?\")\n    else:\n        print(f\"Hola {usuario.title()}, bienvenido.\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime 5 saludos incluyendo el mensaje especial para admin",
-        inputs: [],
-        regex: "(?=[\\s\\S]*admin)(?:.+\\n){4,}.+"
-      }
+      { label: "Lista con admin y dos usuarios", vars: { usuarios: ["admin", "camila", "diego"] }, expectedLines: ["Hola admin, ¿ver reporte diario?", "Hola Camila, bienvenido.", "Hola Diego, bienvenido."] },
+      { label: "Lista sin admin", vars: { usuarios: ["sofía", "mateo"] }, expectedLines: ["Hola Sofía, bienvenido.", "Hola Mateo, bienvenido."] },
+      { label: "Solo admin", vars: { usuarios: ["admin"] }, expectedLines: ["Hola admin, ¿ver reporte diario?"], hidden: true }
     ],
     astChecks: [
-      { requireLoops: ["for"], message: "Usa un bucle `for`." },
-      { requireIf: true, message: "Usa `if-else` dentro del bucle." }
+      { requireLoops: ["for"], message: "Recorre `usuarios` con un bucle `for`." },
+      { requireIf: true, message: "Usa `if` / `else` dentro del bucle." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireCalls: ["title", "print"], message: "Usa `.title()` y `print()`." }
     ]
   },
 
   "ej-5-9": {
     id: "ej-5-9",
-    title: "Ejercicio 5-9: Sin usuarios",
+    title: "Ejercicio 5-9: Proteger carrito vacío con if lista:",
+    level: 2,
     description:
-      "Comprueba con <code>if usuarios:</code> si la lista tiene elementos. Deja la lista vacía <code>usuarios = []</code> para verificar que imprime <code>\"¡Necesitamos encontrar algunos usuarios!\"</code>.",
+      "Dada la lista <code>carrito</code>, comprueba primero si tiene elementos con <code>if carrito:</code>. Si tiene elementos, recórrela con <code>for</code> imprimiendo <code>Procesando &lt;item&gt;</code>; si está vacía, imprime <code>Carrito vacío</code>.",
     filename: "ejercicio_5_9.py",
-    starterCode: `usuarios = []
-# Comprueba si usuarios está vacía con if usuarios: ... else: ...
+    starterCode: `carrito = []
+# Comprueba si carrito tiene elementos con if carrito: antes de recorrerlo
 `,
-    solution: `usuarios = []
-if usuarios:
-    for usuario in usuarios:
-        print(f"Hola {usuario}")
+    solution: `carrito = []
+if carrito:
+    for item in carrito:
+        print(f"Procesando {item}")
 else:
-    print("¡Necesitamos encontrar algunos usuarios!")`,
+    print("Carrito vacío")`,
+    hints: [
+      "Envuelve el bucle `for` dentro de `if carrito:` y coloca el mensaje de vacío en el `else:`.",
+      "Recuerda que el `for` queda indentado con 4 espacios y su `print()` con 8 espacios.",
+      "Código:\n```python\nif carrito:\n    for item in carrito:\n        print(f\"Procesando {item}\")\nelse:\n    print(\"Carrito vacío\")\n```"
+    ],
     tests: [
-      {
-        label: "Muestra el aviso cuando la lista está vacía",
-        inputs: [],
-        expectedOutput: "¡Necesitamos encontrar algunos usuarios!"
-      }
+      { label: "Carrito vacío []", vars: { carrito: [] }, expectedLines: ["Carrito vacío"] },
+      { label: "Carrito con 2 productos", vars: { carrito: ["pan", "queso"] }, expectedLines: ["Procesando pan", "Procesando queso"] },
+      { label: "Carrito con 1 producto (borde)", vars: { carrito: ["palta"] }, expectedLines: ["Procesando palta"], hidden: true }
     ],
     astChecks: [
-      { requireLists: true, message: "Define la lista `usuarios`." },
-      { requireIf: true, message: "Usa `if usuarios:` para comprobar si está vacía." }
+      { requireIf: true, message: "Comprueba si `carrito` está vacío con `if carrito:`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["carrito"], message: "Evalúa `carrito` en el `if`." },
+      { requireLoops: ["for"], message: "Recorre `carrito` con `for` cuando tenga elementos." }
     ]
   },
 
   "ej-5-10": {
     id: "ej-5-10",
-    title: "Ejercicio 5-10: Comprobar nombres de usuario",
+    title: "Ejercicio 5-10: Validar pedidos contra catálogo normalizando mayúsculas",
+    level: 2,
     description:
-      "Compara <code>nuevos_usuarios</code> contra <code>usuarios_actuales</code> ignorando mayúsculas/minúsculas con <code>lower()</code>, avisando si cada nombre está disponible o ya en uso.",
+      "Tienes el catálogo fijo <code>disponibles = (\"palta\", \"tomate\", \"pan\", \"queso\")</code> y la lista <code>pedidos</code>. Recorre <code>pedidos</code> con <code>for</code>: si <code>pedido.strip().lower() in disponibles</code>, imprime <code>OK: &lt;pedido limpio&gt;</code>; si no, imprime <code>Sin stock: &lt;pedido limpio&gt;</code> (en minúsculas).",
     filename: "ejercicio_5_10.py",
-    starterCode: `usuarios_actuales = ["Ana", "Luis", "Carlos", "Sofía", "Mateo"]
-nuevos_usuarios = ["ana", "Elena", "CARLOS", "Diego", "Lucía"]
-# Crea una lista en minúsculas de actuales y comprueba cada nuevo usuario
+    starterCode: `disponibles = ("palta", "tomate", "pan", "queso")
+pedidos = ["Palta", "mango", " Pan "]
+# Recorre pedidos, normaliza con .strip().lower() y verifica si está en disponibles
 `,
-    solution: `usuarios_actuales = ["Ana", "Luis", "Carlos", "Sofía", "Mateo"]
-nuevos_usuarios = ["ana", "Elena", "CARLOS", "Diego", "Lucía"]
-
-actuales_lower = [u.lower() for u in usuarios_actuales]
-for nuevo in nuevos_usuarios:
-    if nuevo.lower() in actuales_lower:
-        print(f"El nombre '{nuevo}' ya está en uso, elige otro.")
+    solution: `disponibles = ("palta", "tomate", "pan", "queso")
+pedidos = ["Palta", "mango", " Pan "]
+for pedido in pedidos:
+    limpio = pedido.strip().lower()
+    if limpio in disponibles:
+        print(f"OK: {limpio}")
     else:
-        print(f"El nombre '{nuevo}' está disponible.")`,
+        print(f"Sin stock: {limpio}")`,
+    hints: [
+      "Guarda `limpio = pedido.strip().lower()` al inicio de cada vuelta del `for`.",
+      "Luego pregunta `if limpio in disponibles:` para decidir entre `OK:` y `Sin stock:`.",
+      "Bloque:\n```python\nfor pedido in pedidos:\n    limpio = pedido.strip().lower()\n    if limpio in disponibles:\n        print(f\"OK: {limpio}\")\n    else:\n        print(f\"Sin stock: {limpio}\")\n```"
+    ],
     tests: [
-      {
-        label: "Comprueba los 5 nuevos usuarios (mínimo 5 líneas)",
-        inputs: [],
-        regex: "^(?:.+\\n){4,}.+$"
-      }
+      { label: "Mezcla de disponibles, mayúsculas y agotado", vars: { pedidos: ["Palta", "mango", " Pan "] }, expectedLines: ["OK: palta", "Sin stock: mango", "OK: pan"] },
+      { label: "Todos disponibles", vars: { pedidos: ["TOMATE", "queso"] }, expectedLines: ["OK: tomate", "OK: queso"] },
+      { label: "Ninguno disponible", vars: { pedidos: ["uva", "pera"] }, expectedLines: ["Sin stock: uva", "Sin stock: pera"], hidden: true }
     ],
     astChecks: [
-      { requireLoops: ["for"], message: "Recorre `nuevos_usuarios` con `for`." },
-      { requireIf: true, message: "Usa `if-else` para decidir." },
-      { requireCalls: ["lower", "print"], message: "Usa `lower()` para comparar sin distinguir mayúsculas." }
+      { requireLoops: ["for"], message: "Usa un bucle `for`." },
+      { requireIf: true, message: "Usa `if` / `else`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireCmpOps: ["In"], message: "Usa `in` para comprobar contra `disponibles`." },
+      { requireCalls: ["lower", "print"], message: "Normaliza con `.lower()` e imprime con `print()`." }
     ]
   },
 
   "ej-5-11": {
     id: "ej-5-11",
-    title: "Ejercicio 5-11: Números ordinales",
+    title: "Ejercicio 5-11: Medallas y lugares del 1 al 5 (for + if-elif-else)",
+    level: 3,
     description:
-      "Recorre los números del <code>1</code> al <code>9</code> e imprime su ordinal en inglés en cada línea: <code>1st</code>, <code>2nd</code>, <code>3rd</code>, <code>4th</code> ... <code>9th</code> usando <code>if-elif-else</code>.",
+      "Recorre <code>puestos = list(range(1, 6))</code> con <code>for</code>. Imprime <code>1.º Oro</code>, <code>2.º Plata</code>, <code>3.º Bronce</code> y para los demás puestos <code>&lt;n&gt;.º Participante</code>.",
     filename: "ejercicio_5_11.py",
-    starterCode: `numeros = list(range(1, 10))
-# Recorre numeros e imprime 1st, 2nd, 3rd, 4th... 9th
+    starterCode: `puestos = list(range(1, 6))
+# Recorre puestos e imprime el podio (1 Oro, 2 Plata, 3 Bronce) y el resto "Participante"
 `,
-    solution: `numeros = list(range(1, 10))
-for n in numeros:
-    if n == 1:
-        print("1st")
-    elif n == 2:
-        print("2nd")
-    elif n == 3:
-        print("3rd")
+    solution: `puestos = list(range(1, 6))
+for puesto in puestos:
+    if puesto == 1:
+        print("1.º Oro")
+    elif puesto == 2:
+        print("2.º Plata")
+    elif puesto == 3:
+        print("3.º Bronce")
     else:
-        print(f"{n}th")`,
+        print(f"{puesto}.º Participante")`,
+    hints: [
+      "Dentro de `for puesto in puestos:`, encadena `if puesto == 1:`, `elif puesto == 2:`, `elif puesto == 3:` y `else:`.",
+      "Cuida el carácter ordinal `.º` en cada línea (`1.º Oro`, `4.º Participante`).",
+      "Código:\n```python\nfor puesto in puestos:\n    if puesto == 1:\n        print(\"1.º Oro\")\n    elif puesto == 2:\n        print(\"2.º Plata\")\n    elif puesto == 3:\n        print(\"3.º Bronce\")\n    else:\n        print(f\"{puesto}.º Participante\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime de 1st a 9th en 9 líneas",
-        inputs: [],
-        expectedLines: ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"]
-      }
+      { label: "Puestos del 1 al 5", vars: { puestos: [1, 2, 3, 4, 5] }, expectedLines: ["1.º Oro", "2.º Plata", "3.º Bronce", "4.º Participante", "5.º Participante"] },
+      { label: "Solo podio [1, 2, 3]", vars: { puestos: [1, 2, 3] }, expectedLines: ["1.º Oro", "2.º Plata", "3.º Bronce"] },
+      { label: "Sin podio [4, 5]", vars: { puestos: [4, 5] }, expectedLines: ["4.º Participante", "5.º Participante"], hidden: true }
     ],
     astChecks: [
       { requireLoops: ["for"], message: "Usa un bucle `for`." },
-      { requireElif: true, message: "Usa `if-elif-else` para los casos 1, 2, 3 y resto." }
+      { requireIf: true, message: "Usa `if`." },
+      { requireElif: true, message: "Usa `elif` para 2.º y 3.º." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." }
     ]
   },
 
   "ej-5-12": {
     id: "ej-5-12",
-    title: "Ejercicio 5-12: Estilo de sentencias if",
+    title: "Ejercicio 5-12: Refactorizar rango laboral a estilo PEP 8",
+    level: 2,
     description:
-      "Corrige el estilo PEP 8 de este bloque (espacios alrededor de operadores de comparación y asignación, 4 espacios de indentación y comentario).",
+      "Escribe una validación limpia bajo <strong>PEP 8</strong> con comparación encadenada: si <code>18 &lt;= edad &lt;= 65</code>, imprime <code>Edad laboral válida</code>; si no, imprime <code>Fuera de rango laboral</code>.",
     filename: "ejercicio_5_12.py",
-    starterCode: `edad=18
-if edad>=18:
-  print("Puede votar")
-else:
-  print("Aun no")
+    starterCode: `edad = 30
+# Escribe if 18 <= edad <= 65: con estilo PEP 8 (4 espacios) e imprime el mensaje correspondiente
 `,
-    solution: `# Comprueba si la persona tiene edad para votar
-edad = 18
-if edad >= 18:
-    print("Puede votar")
+    solution: `edad = 30
+if 18 <= edad <= 65:
+    print("Edad laboral válida")
 else:
-    print("Aún no")`,
+    print("Fuera de rango laboral")`,
+    hints: [
+      "Usa la comparación encadenada `18 <= edad <= 65` con un espacio alrededor de cada `<=`.",
+      "Verifica los bordes exactos: tanto `18` como `65` son válidos (`<=`).",
+      "Código:\n```python\nif 18 <= edad <= 65:\n    print(\"Edad laboral válida\")\nelse:\n    print(\"Fuera de rango laboral\")\n```"
+    ],
     tests: [
-      {
-        label: "Imprime la decisión correctamente",
-        inputs: [],
-        regex: "^.+$"
-      }
+      { label: "Borde inferior válido (18)", vars: { edad: 18 }, expectedLines: ["Edad laboral válida"] },
+      { label: "Borde superior válido (65)", vars: { edad: 65 }, expectedLines: ["Edad laboral válida"] },
+      { label: "Menor de edad (17)", vars: { edad: 17 }, expectedLines: ["Fuera de rango laboral"] },
+      { label: "Mayor de 65 (66)", vars: { edad: 66 }, expectedLines: ["Fuera de rango laboral"], hidden: true }
     ],
     astChecks: [
-      { requireComment: true, message: "Agrega un comentario `#` claro." },
-      { requireIf: true, message: "Mantén la estructura `if-else`." },
-      { requireCalls: ["print"], message: "Usa `print()`." }
+      { requireIf: true, message: "Usa `if` / `else`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["edad"], message: "Evalúa `edad` en la condición." },
+      { requireCmpOps: ["LtE"], message: "Usa `<=` en la comparación encadenada `18 <= edad <= 65`." }
     ]
   },
 
   "ej-5-13": {
     id: "ej-5-13",
-    title: "Ejercicio 5-13: Tus ideas (Proyecto libre con if)",
+    title: "Ejercicio 5-13: Validar cupón opcional con is None (PEP 8)",
+    level: 3,
     description:
-      "Crea tu propio mini programa usando al menos una sentencia <code>if</code> (por ejemplo: un verificador de contraseña, un descuento en tienda o un clasificador de notas).",
+      "Dadas <code>activo</code> (booleano) y <code>cupon</code> (puede ser <code>None</code> o un número entero, incluso <code>0</code>), sigue PEP 8 (sin <code>== True</code> ni <code>== None</code>):<br>• Si <code>not activo</code> → imprime <code>Cuenta inactiva</code>.<br>• Si <code>cupon is None</code> → imprime <code>Sin cupón</code>.<br>• En otro caso → imprime <code>Cupón aplicado: $&lt;cupon&gt;</code>.",
     filename: "ejercicio_5_13.py",
-    starterCode: `# Escribe tu propio programa usando al menos un if e imprime el resultado
+    starterCode: `activo = True
+cupon = 0
+# Usa if not activo / elif cupon is None / else siguiendo PEP 8
 `,
-    solution: `# Clasificador simple de temperatura
-temperatura = 24
-if temperatura >= 28:
-    print("Hace calor")
-elif temperatura >= 15:
-    print("Clima agradable")
+    solution: `activo = True
+cupon = 0
+if not activo:
+    print("Cuenta inactiva")
+elif cupon is None:
+    print("Sin cupón")
 else:
-    print("Hace frío")`,
+    print(f"Cupón aplicado: \${cupon}")`,
+    hints: [
+      "Usa `if not activo:` (nunca `activo == False`) y `elif cupon is None:` (nunca `cupon == None`).",
+      "Fíjate en el caso borde `cupon = 0`: como `0 is not None`, debe entrar al `else:` e imprimir `Cupón aplicado: $0`.",
+      "Código:\n```python\nif not activo:\n    print(\"Cuenta inactiva\")\nelif cupon is None:\n    print(\"Sin cupón\")\nelse:\n    print(f\"Cupón aplicado: ${cupon}\")\n```"
+    ],
     tests: [
-      {
-        label: "Se ejecuta sin errores e imprime al menos una línea",
-        inputs: [],
-        regex: "^[\\s\\S]+$"
-      }
+      { label: "Caso borde cupon=0 con cuenta activa", vars: { activo: true, cupon: 0 }, expectedLines: ["Cupón aplicado: $0"] },
+      { label: "Cuenta activa sin cupón (None)", vars: { activo: true, cupon: null }, expectedLines: ["Sin cupón"] },
+      { label: "Cuenta inactiva", vars: { activo: false, cupon: 500 }, expectedLines: ["Cuenta inactiva"] },
+      { label: "Cuenta activa con cupón 1500", vars: { activo: true, cupon: 1500 }, expectedLines: ["Cupón aplicado: $1500"], hidden: true }
     ],
     astChecks: [
-      { requireIf: true, message: "Debes incluir al menos una sentencia `if`." },
-      { requireCalls: ["print"], message: "Usa `print()` para mostrar el resultado." }
+      { requireIf: true, message: "Usa `if`." },
+      { requireElif: true, message: "Usa `elif cupon is None:`." },
+      { forbidTrivialIf: true, message: "No uses condiciones constantes." },
+      { requireIfUsesVars: ["activo", "cupon"], message: "Evalúa `activo` y `cupon`." },
+      { requireCmpOps: ["Is"], message: "Usa el operador `is` (`cupon is None`) según PEP 8." }
     ]
   },
 

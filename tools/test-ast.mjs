@@ -210,3 +210,36 @@ test("Proyecto Integrador 1 (ej-m3-p1-1..3) rechaza salidas/totales precalculado
 });
 
 console.log(`\n✅ Total actualizado M3 + Proyecto 1: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M4 forbidTrivialIf y requireIfUsesVars rechazan if True:, if 1 == 1:, rama muerta y condicional sin variable", () => {
+  const ex = exercises["ej-5-4"];
+  // Trampa 1: print directo sin condicional
+  assert.equal(runAst('nota = 4.0\nprint("Aprobado")', ex.astChecks).every((x) => x.ok), false);
+  // Trampa 2: if True:
+  assert.equal(runAst('nota = 4.0\nif True:\n    print("Aprobado")', ex.astChecks).every((x) => x.ok), false);
+  // Trampa 3: if 1 == 1:
+  assert.equal(runAst('nota = 4.0\nif 1 == 1:\n    print("Aprobado")', ex.astChecks).every((x) => x.ok), false);
+  // Trampa 4: condicional que no usa la variable nota
+  assert.equal(runAst('nota = 4.0\notra = 5\nif otra > 0:\n    print("Aprobado")', ex.astChecks).every((x) => x.ok), false);
+  // Trampa 5: rama muerta con pass
+  assert.equal(runAst('nota = 4.0\nif nota >= 4.0:\n    pass\nprint("Aprobado")', ex.astChecks).every((x) => x.ok), false);
+  // Solución oficial pasa
+  assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
+});
+
+test("M4 todos los ejercicios (ej-m4-1-1..2 y ej-5-1..13) rechazan trampas y aprueban soluciones", () => {
+  const m4Ids = [
+    "ej-m4-1-1", "ej-m4-1-2",
+    "ej-5-1", "ej-5-2", "ej-5-3", "ej-5-4", "ej-5-5",
+    "ej-5-6", "ej-5-7", "ej-5-8", "ej-5-9", "ej-5-10",
+    "ej-5-11", "ej-5-12", "ej-5-13"
+  ];
+  for (const id of m4Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('if True:\n    print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar if True:`);
+    assert.equal(runAst('if 1 == 1:\n    print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar if 1 == 1:`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

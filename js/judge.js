@@ -145,6 +145,31 @@
     return PyBook.runAstCheck(code, astChecks);
   }
 
+
+  function toPyLiteral(val) {
+    if (val === null || val === undefined) return "None";
+    if (typeof val === "boolean") return val ? "True" : "False";
+    if (typeof val === "number") return String(val);
+    if (typeof val === "string") return JSON.stringify(val);
+    if (Array.isArray(val)) return "[" + val.map(toPyLiteral).join(", ") + "]";
+    return JSON.stringify(val);
+  }
+
+  function applyTestVars(code, vars) {
+    if (!vars || typeof vars !== "object") return code;
+    let out = String(code || "");
+    for (const [k, v] of Object.entries(vars)) {
+      const lit = toPyLiteral(v);
+      const rx = new RegExp(`^(${k}\\s*=\\s*).*$`, "m");
+      if (rx.test(out)) {
+        out = out.replace(rx, `$1${lit}`);
+      } else {
+        out = `${k} = ${lit}\n` + out;
+      }
+    }
+    return out;
+  }
+
   function matchTestOutput(actualRaw, test) {
     const actual = actualRaw.replace(/\r\n/g, "\n").trim();
     const actualLines = actual ? actual.split("\n").map((l) => l.trim()) : [];
@@ -514,7 +539,8 @@
           const testResults = [];
 
           for (const t of ex.tests || []) {
-            const res = await runPythonCode(mainCode, t.inputs || [], {
+            const testCode = applyTestVars(mainCode, t.vars);
+            const res = await runPythonCode(testCode, t.inputs || [], {
               files,
               timeoutMs: t.timeoutMs
             });

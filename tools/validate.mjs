@@ -42,6 +42,31 @@ function decodeHtmlEntities(str) {
 }
 
 // mantener sincronizado con js/judge.js
+
+function toPyLiteral(val) {
+  if (val === null || val === undefined) return "None";
+  if (typeof val === "boolean") return val ? "True" : "False";
+  if (typeof val === "number") return String(val);
+  if (typeof val === "string") return JSON.stringify(val);
+  if (Array.isArray(val)) return "[" + val.map(toPyLiteral).join(", ") + "]";
+  return JSON.stringify(val);
+}
+
+function applyTestVars(code, vars) {
+  if (!vars || typeof vars !== "object") return code;
+  let out = String(code || "");
+  for (const [k, v] of Object.entries(vars)) {
+    const lit = toPyLiteral(v);
+    const rx = new RegExp(`^(${k}\\s*=\\s*).*$`, "m");
+    if (rx.test(out)) {
+      out = out.replace(rx, `$1${lit}`);
+    } else {
+      out = `${k} = ${lit}\n` + out;
+    }
+  }
+  return out;
+}
+
 function matchTestOutput(actualRaw, test) {
   const actual = actualRaw.replace(/\r\n/g, "\n").trim();
   const actualLines = actual ? actual.split("\n").map((l) => l.trim()) : [];
@@ -851,7 +876,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
     solTestTasks.push({
       id: `sol::${exId}::${ti}`,
       kind: "exec",
-      code: mainSol,
+      code: applyTestVars(mainSol, t.vars),
       files: extraSolFiles,
       useVfs: Boolean(ex.useVfs),
       inputs: t.inputs || [],
@@ -875,7 +900,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
     starterTasks.push({
       id: `starter::${exId}::${ti}`,
       kind: "exec",
-      code: mainStarter,
+      code: applyTestVars(mainStarter, t.vars),
       files: extraStarterFiles,
       useVfs: Boolean(ex.useVfs),
       inputs: t.inputs || [],
