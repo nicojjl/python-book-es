@@ -24,3 +24,5 @@ jobs:
 
       - name: Ejecutar validador automático
         run: npm run validate
+      - name: Ejecutar pruebas unitarias de pistas
+        run: npm run test:hints
