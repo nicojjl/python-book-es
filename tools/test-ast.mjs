@@ -388,3 +388,33 @@ test("M8 todos los ejercicios (ej-9-1..15 y ej-m8-6-1..2) rechazan trampas y apr
 });
 
 console.log(`\n✅ Total actualizado M8: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M10 trampas de testing con el analizador real (pass vacío, assertTrue(True), caso repetido, sin llamar función)", () => {
+  const ex = exercises["ej-m10-1-3"];
+  // 1. Prueba vacía con pass
+  assert.equal(runAst('import unittest\nfrom descuentos import aplicar_descuento\nclass T(unittest.TestCase):\n    def test_a(self):\n        pass\n    def test_b(self):\n        pass', ex.astChecks).every((x) => x.ok), false);
+  // 2. assertTrue(True) trivial
+  assert.equal(runAst('import unittest\nfrom descuentos import aplicar_descuento\nclass T(unittest.TestCase):\n    def test_a(self):\n        self.assertTrue(True)\n    def test_b(self):\n        self.assertEqual(aplicar_descuento(100, 10), 90)', ex.astChecks).every((x) => x.ok), false);
+  // 3. Único caso repetido idénticamente
+  assert.equal(runAst('import unittest\nfrom descuentos import aplicar_descuento\nclass T(unittest.TestCase):\n    def test_a(self):\n        self.assertEqual(aplicar_descuento(1000, 10), 900)\n    def test_b(self):\n        self.assertEqual(aplicar_descuento(1000, 10), 900)', ex.astChecks).every((x) => x.ok), false);
+  // 4. Prueba que no llama a la función objetivo
+  assert.equal(runAst('import unittest\nfrom descuentos import aplicar_descuento\nclass T(unittest.TestCase):\n    def test_a(self):\n        x = 900\n        self.assertEqual(x, 900)\n    def test_b(self):\n        y = 500\n        self.assertEqual(y, 500)', ex.astChecks).every((x) => x.ok), false);
+  // Solución oficial pasa
+  assert.equal(runAst(ex.solutionFiles[ex.mainFile], ex.astChecks).every((x) => x.ok), true);
+});
+
+test("M10 todos los ejercicios (ej-11-1..3 y ej-m10-*) rechazan trampas y aprueban soluciones", () => {
+  const m10Ids = [
+    "ej-11-1", "ej-11-2", "ej-m10-1-3",
+    "ej-11-3", "ej-m10-2-2", "ej-m10-2-3",
+    "ej-m10-3-1", "ej-m10-3-2", "ej-m10-3-3"
+  ];
+  for (const id of m10Ids) {
+    const ex = exercises[id];
+    const sol = ex.solutionFiles[ex.mainFile];
+    assert.equal(runAst('print("OK")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar print OK`);
+    assert.equal(runAst(sol, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M10: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

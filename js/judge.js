@@ -568,8 +568,9 @@
 
           for (const t of ex.tests || []) {
             const testCode = applyTestVars(mainCode, t.vars) + (t.appendCode ? "\n\n" + String(t.appendCode).trim() + "\n" : "");
+            const testFiles = t.filesOverride ? { ...(files || {}), ...t.filesOverride } : files;
             const res = await runPythonCode(testCode, t.inputs || [], {
-              files,
+              files: testFiles,
               timeoutMs: t.timeoutMs
             });
             const passed = res.ok && matchTestOutput(res.rawOutput, t);

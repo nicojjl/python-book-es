@@ -1,366 +1,362 @@
-/**
- * Módulo 10 (Parte 2): Probar tu código — Lecciones 2, 3 y Resumen.
- */
 window.MOD10_PART2 = [
   {
     id: "m10-leccion-2",
+    v: 2,
     title: "Lección 2. Probar una clase",
-    isSub: true,
+    isSub: false,
     html: `
       <h1>Módulo 10 · Lección 2: Probar una clase</h1>
-      <p>
-        Probar una función pura suele consistir en pasarle entradas y comprobar su valor de retorno. Pero cuando trabajas
-        con clases del Módulo 8, los objetos tienen <strong>estado interno</strong> que evoluciona a lo largo de múltiples
-        llamadas a métodos: creas una instancia, llamas a un método que muta una lista o un saldo interno y luego verificas
-        que el estado cambió exactamente como esperabas —sin contaminar las demás pruebas de la suite—.
-      </p>
-      <p>
-        Para dominar las pruebas de clases en <code>unittest</code> necesitas dos herramientas clave: el repertorio completo
-        de aserciones (<code>assert*</code>, incluyendo <code>assertRaises</code> para validar errores esperados ante
-        entradas inválidas) y el método de ciclo de vida <code>setUp(self)</code> para aislar cada prueba.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m10-leccion-1">Probar una función</a> y <a href="#m8-leccion-2">Clases e instancias</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Elegir la aserción adecuada de <code>unittest</code> (<code>assertEqual</code>, <code>assertIn</code>, <code>assertTrue</code>, <code>assertAlmostEqual</code>).</li>
+            <li>Usar el método <code>setUp(self)</code> para crear instancias limpias antes de cada prueba.</li>
+            <li>Explicar por qué las pruebas deben ser <strong>aisladas</strong> y no depender del orden en que se ejecutan.</li>
+            <li>Probar cambios de estado en clases reales (saldos, carritos, encuestas) sin efectos secundarios compartidos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Al probar una función pura basta pasar un argumento y revisar el retorno. Pero una clase como
+        <code>CuentaBip</code> o <code>CarritoFeria</code> guarda estado interno que muta con cada método: si la prueba
+        1 recarga dinero y la prueba 2 reutiliza la misma instancia, el segundo resultado queda contaminado. Aquí
+        aprenderás a aislar cada caso con <code>setUp()</code> y a dominar el catálogo de aserciones de
+        <code>unittest</code>.
       </p>
 
-      <h2>2.1 Variedad de métodos <code>assert*</code> y <code>assertRaises</code></h2>
+      <h2>1. Aislamiento de estado con <code>setUp(self)</code></h2>
       <p>
-        Aunque <code>assertEqual</code> cubre comparaciones exactas, <code>unittest.TestCase</code> ofrece métodos
-        expresivos para cada tipo de verificación, produciendo mensajes de fallo mucho más claros cuando algo sale mal:
+        Cuando una clase de pruebas define <code>def setUp(self):</code>, <code>unittest</code> lo ejecuta
+        <strong>automáticamente antes de cada método <code>test_*</code></strong>. Esto te da dos ventajas enormes:
+        evitas copiar la misma línea de instanciación en cinco pruebas distintas y garantizas que cada prueba arranca
+        con un objeto fresco e idéntico, sin heredar mutaciones de pruebas anteriores.
+      </p>
+      <p>
+        Piensa en <code>setUp()</code> como limpiar el mesón de cocina antes de cada receta: aunque la primera prueba
+        deposite dinero o vacíe un carrito, la segunda prueba recibe una instancia nueva en su estado inicial exacto.
       </p>
 
-      <table>
-        <thead>
-          <tr><th>Método</th><th>Verifica que...</th><th>Ejemplo</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>assertEqual(a, b)</code></td><td><code>a == b</code></td><td><code>self.assertEqual(res, 10)</code></td></tr>
-          <tr><td><code>assertNotEqual(a, b)</code></td><td><code>a != b</code></td><td><code>self.assertNotEqual(a, b)</code></td></tr>
-          <tr><td><code>assertTrue(x)</code></td><td><code>bool(x) is True</code></td><td><code>self.assertTrue(activo)</code></td></tr>
-          <tr><td><code>assertFalse(x)</code></td><td><code>bool(x) is False</code></td><td><code>self.assertFalse(vacio)</code></td></tr>
-          <tr><td><code>assertIn(item, col)</code></td><td><code>item in col</code></td><td><code>self.assertIn("Python", langs)</code></td></tr>
-          <tr><td><code>assertNotIn(item, col)</code></td><td><code>item not in col</code></td><td><code>self.assertNotIn("x", langs)</code></td></tr>
-          <tr><td><code>assertRaises(Err)</code></td><td>El bloque lanza <code>Err</code></td><td><code>with self.assertRaises(ValueError): ...</code></td></tr>
-        </tbody>
-      </table>
+      <div id="m10-setup-lifecycle" class="viz-card"></div>
 
-      <div class="code-playground" data-unittest="true">
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m10-2-a">Si <code>test_deposito</code> suma <code>500</code> al saldo inicial <code>1000</code>, ¿con qué saldo arrancará <code>test_retiro</code> justo después?</label>
+          <textarea id="pred-m10-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Arranca de nuevo en <code>1000</code> porque <code>setUp()</code> fabrica una instancia nueva de <code>Cuenta</code> antes de cada método <code>test_*</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground">
         <textarea class="code-editor" data-file="cuenta.py" spellcheck="false">class Cuenta:
-    def __init__(self, saldo=0):
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
         self.saldo = saldo
 
+    def depositar(self, monto):
+        if monto > 0:
+            self.saldo += monto
+
     def retirar(self, monto):
-        if monto <= 0 or monto > self.saldo:
-            raise ValueError("Monto de retiro inválido")
-        self.saldo -= monto</textarea>
-        <textarea class="code-editor" data-file="test_cuenta.py" data-main="true" spellcheck="false">import unittest
+        if 0 < monto <= self.saldo:
+            self.saldo -= monto
+            return True
+        return False</textarea>
+        <textarea class="code-editor" data-file="test_cuenta.py" data-main="true" spellcheck="false">import io
+import unittest
 from cuenta import Cuenta
 
 
 class TestCuenta(unittest.TestCase):
+    def setUp(self):
+        self.cuenta = Cuenta("Camila", 1000)
+
+    def test_deposito(self):
+        self.cuenta.depositar(500)
+        self.assertEqual(self.cuenta.saldo, 1500)
+
     def test_retiro_valido(self):
-        c = Cuenta(100)
-        c.retirar(40)
-        self.assertEqual(c.saldo, 60)
-        self.assertTrue(c.saldo > 0)
+        self.assertTrue(self.cuenta.retirar(400))
+        self.assertEqual(self.cuenta.saldo, 600)
 
-    def test_retiro_excesivo_lanza_value_error(self):
-        c = Cuenta(50)
-        with self.assertRaises(ValueError):
-            c.retirar(200)
+    def test_retiro_sin_fondos(self):
+        self.assertFalse(self.cuenta.retirar(2000))
+        self.assertEqual(self.cuenta.saldo, 1000)
 
 
-unittest.main(argv=[""], exit=False)</textarea>
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestCuenta)
+res = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
       </div>
 
+      <h2>2. Catálogo de aserciones expresivas en <code>unittest</code></h2>
       <p>
-        Fíjate en las líneas 14 y 15 de <code>test_cuenta.py</code>: cuando quieres comprobar que tu clase <em>sí rechaza</em>
-        una operación ilegal lanzando una excepción, envuelves la llamada peligrosa dentro de
-        <code>with self.assertRaises(ValueError):</code>. Si <code>c.retirar(200)</code> lanza <code>ValueError</code>, la
-        prueba pasa; si por algún bug dejara retirar más dinero del disponible sin lanzar error, <code>assertRaises</code>
-        marcará un fallo <code>F</code>.
-      </p>
-      <p>
-        De manera complementaria, en las líneas 7 a 10 creamos una instancia con <code>Cuenta(100)</code>, ejecutamos
-        <code>c.retirar(40)</code> y verificamos tanto el saldo numérico exacto con <code>assertEqual(c.saldo, 60)</code>
-        como la condición positiva con <code>assertTrue(c.saldo &gt; 0)</code>. Probar el caso válido y el caso de error
-        juntos garantiza que las reglas de negocio de tu clase no puedan eludirse.
+        Aunque podrías escribir casi todo con <code>assertTrue(a == b)</code>, usar la aserción específica produce
+        mensajes de error muchísimo más informativos cuando algo falla. Por ejemplo, <code>assertIn("palta", lista)</code>
+        te muestra la lista completa si el elemento falta, y <code>assertAlmostEqual(0.1 + 0.2, 0.3)</code> tolera
+        pequeñas diferencias de punto flotante binario sin falsos negativos.
       </p>
 
-      <h2>2.2 Ciclo de vida de <code>setUp(self)</code> y aislamiento entre pruebas</h2>
-      <p>
-        Si creas una instancia de <code>EncuestaAnonima</code> dentro de cada test, duplicarás código de preparación. Y si
-        compartieras una sola instancia global entre varios tests, un test contaminaría el estado del siguiente. La
-        solución es <code>setUp(self)</code>: Python ejecuta <code>setUp</code> <strong>automáticamente antes de cada
-        método <code>test_*</code></strong>, entregando objetos frescos y aislados en <code>self</code>.
-      </p>
+      <table>
+        <thead>
+          <tr><th>Aserción</th><th>Qué verifica</th><th>Cuándo usarla</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>assertEqual(a, b)</code></td><td><code>a == b</code></td><td>Enteros, textos, listas y diccionarios exactos.</td></tr>
+          <tr><td><code>assertAlmostEqual(a, b)</code></td><td><code>round(a-b, 7) == 0</code></td><td>Cálculos con decimales flotantes (<code>float</code>).</td></tr>
+          <tr><td><code>assertIn(x, col)</code></td><td><code>x in col</code></td><td>Pertenencia en listas, claves o subcadenas.</td></tr>
+          <tr><td><code>assertTrue(x)</code> / <code>assertFalse(x)</code></td><td>Booleano exacto</td><td>Validadores o métodos que devuelven <code>bool</code>.</td></tr>
+          <tr><td><code>assertRaises(Exc)</code></td><td>Lanza <code>Exc</code></td><td>Entradas inválidas que deben disparar error.</td></tr>
+        </tbody>
+      </table>
 
-      <div class="code-playground" data-unittest="true">
-        <textarea class="code-editor" data-file="encuesta.py" spellcheck="false">class EncuestaAnonima:
-    """Recoge respuestas anónimas a una pregunta de encuesta."""
-
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="encuesta.py" spellcheck="false">class Encuesta:
     def __init__(self, pregunta):
         self.pregunta = pregunta
         self.respuestas = []
 
-    def almacenar_respuesta(self, nueva_respuesta):
-        self.respuestas.append(nueva_respuesta)</textarea>
-        <textarea class="code-editor" data-file="test_encuesta.py" data-main="true" spellcheck="false">import unittest
-from encuesta import EncuestaAnonima
+    def guardar(self, respuesta):
+        limpia = respuesta.strip()
+        if limpia:
+            self.respuestas.append(limpia)</textarea>
+        <textarea class="code-editor" data-file="test_encuesta.py" data-main="true" spellcheck="false">import io
+import unittest
+from encuesta import Encuesta
 
 
-class TestEncuestaAnonima(unittest.TestCase):
-    """Pruebas para EncuestaAnonima usando setUp()."""
-
+class TestEncuesta(unittest.TestCase):
     def setUp(self):
-        pregunta = "¿Qué idioma aprendiste primero?"
-        self.mi_encuesta = EncuestaAnonima(pregunta)
-        self.respuestas = ["Inglés", "Español", "Mandarín"]
+        self.enc = Encuesta("¿Lenguaje favorito?")
 
-    def test_almacenar_una_respuesta(self):
-        self.mi_encuesta.almacenar_respuesta(self.respuestas[0])
-        self.assertIn(self.respuestas[0], self.mi_encuesta.respuestas)
-        self.assertEqual(len(self.mi_encuesta.respuestas), 1)
+    def test_guardar_una_respuesta(self):
+        self.enc.guardar("Python")
+        self.assertIn("Python", self.enc.respuestas)
 
-    def test_almacenar_tres_respuestas(self):
-        for r in self.respuestas:
-            self.mi_encuesta.almacenar_respuesta(r)
-        for r in self.respuestas:
-            self.assertIn(r, self.mi_encuesta.respuestas)
-        self.assertEqual(len(self.mi_encuesta.respuestas), 3)
+    def test_ignora_respuesta_vacia(self):
+        self.enc.guardar("   ")
+        self.assertEqual(len(self.enc.respuestas), 0)
 
 
-unittest.main(argv=[""], exit=False)</textarea>
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestEncuesta)
+res = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
+      </div>
+
+      <h2>3. Detectar contaminación de estado y errores de redondeo</h2>
+      <p>
+        Ejecuta el siguiente ejemplo diseñado para fallar con <code>AssertionError</code>: muestra el problema clásico de
+        comparar flotantes binarios con igualdad estricta (<code>0.1 + 0.2 == 0.3</code>), razón por la cual
+        <code>assertAlmostEqual</code> existe en <code>unittest</code>.
+      </p>
+
+      <div class="code-playground" data-filename="error_flotantes_test.py" data-expected-error="AssertionError">
+        <textarea class="code-editor" spellcheck="false">total = 0.1 + 0.2
+assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
       </div>
 
       <p>
-        Observa la secuencia real de ejecución: primero corre <code>setUp()</code> creando <code>self.mi_encuesta</code>
-        vacía, luego corre <code>test_almacenar_una_respuesta()</code> dejando 1 elemento. Al terminar ese método, se
-        descarta la instancia y vuelve a ejecutarse <code>setUp()</code> desde cero antes de
-        <code>test_almacenar_tres_respuestas()</code>, por lo que su lista arranca limpia con 0 elementos y termina con
-        exactamente 3 respuestas registradas de forma independiente.
+        Cuando pruebas clases reales con estado interno —como una tarjeta de transporte, un carrito de compras o un
+        registro de asistencia— el aislamiento entre pruebas deja de ser un detalle menor y se convierte en la regla
+        número uno. Si dos pruebas comparten la misma instancia, una prueba que pasa sola puede fallar al ejecutarse
+        junto con el resto, o peor aún, una prueba rota puede pasar por pura casualidad porque la prueba anterior dejó
+        un saldo favorable en memoria.
       </p>
-
-      <h3>Ciclo de vida de <code>setUp()</code> paso a paso</h3>
-      <div id="m10-setup-lifecycle" class="viz-card"></div>
-
-      <h2>2.3 Error deliberado: olvidar reiniciar estado sin <code>setUp()</code></h2>
       <p>
-        Si alguien declara atributos mutables a nivel de la clase de test en lugar de inicializarlos dentro de
-        <code>setUp(self)</code>, las pruebas se acoplan entre sí y fallan según el orden de ejecución:
+        Definir un método <code>setUp(self)</code> pequeño y claro resuelve ese problema de raíz: describe en dos o tres
+        líneas el punto de partida exacto de cada escenario y garantiza que cada método <code>test_*</code> reciba una
+        instancia completamente independiente. Si un caso puntual necesita un estado distinto —por ejemplo una cuenta con
+        saldo cero o un carrito con diez productos— simplemente creas esa instancia local dentro de ese método de prueba
+        específico sin ensuciar las demás pruebas.
       </p>
-
-      <div class="code-block"><pre><code># Anti-patrón: estado compartido a nivel de clase de test
-class TestMalo(unittest.TestCase):
-    encuesta = EncuestaAnonima("¿Idioma?")   # ¡Se crea UNA sola vez!
-
-    def test_a(self):
-        self.encuesta.almacenar_respuesta("Python")
-        self.assertEqual(len(self.encuesta.respuestas), 1)
-
-    def test_b(self):
-        self.encuesta.almacenar_respuesta("Rust")
-        self.assertEqual(len(self.encuesta.respuestas), 1)  # FAIL: 2 != 1</code></pre></div>
-
       <p>
-        El segundo test falla con <code>AssertionError: 2 != 1</code> porque heredó la respuesta dejada por
-        <code>test_a</code>. Peor aún: si alguien ejecuta solo <code>test_b</code> de forma aislada, el test pasa en
-        verde, pero al correr toda la suite junta falla de manera intermitente. Usar <code>setUp(self)</code> elimina este
-        acoplamiento oculto por completo y garantiza que cada prueba sea reproducible en cualquier orden.
-      </p>
-
-      <div class="code-playground" data-unittest="true">
-        <textarea class="code-editor" data-file="carrito.py" spellcheck="false">class Carrito:
-    def __init__(self):
-        self.items = []
-
-    def agregar(self, nombre):
-        self.items.append(nombre)
-
-    def esta_vacio(self):
-        return len(self.items) == 0</textarea>
-        <textarea class="code-editor" data-file="test_carrito.py" data-main="true" spellcheck="false">import unittest
-from carrito import Carrito
-
-
-class TestCarrito(unittest.TestCase):
-    def setUp(self):
-        self.carrito = Carrito()
-
-    def test_inicia_vacio(self):
-        self.assertTrue(self.carrito.esta_vacio())
-
-    def test_no_vacio_tras_agregar(self):
-        self.carrito.agregar("teclado")
-        self.assertFalse(self.carrito.esta_vacio())
-        self.assertNotIn("ratón", self.carrito.items)
-
-
-unittest.main(argv=[""], exit=False)</textarea>
-      </div>
-
-      <p>
-        Aquí combinamos <code>assertTrue</code>, <code>assertFalse</code> y <code>assertNotIn</code> sobre una instancia
-        limpia provista por <code>setUp(self)</code> en cada prueba. En la línea 9, <code>test_inicia_vacio</code>
-        confirma el estado inicial recién construido; en la línea 12, <code>test_no_vacio_tras_agregar</code> agrega
-        <code>"teclado"</code>, verifica que <code>esta_vacio()</code> ahora devuelve <code>False</code> y además
-        confirma con <code>assertNotIn</code> que ningún otro producto fantasma se coló en el carrito.
+        También conviene probar tanto el valor devuelto por los métodos como el cambio real en los atributos de la
+        instancia. En el ejemplo de <code>Cuenta</code>, verificar que <code>retirar(2000)</code> devuelve
+        <code>False</code> no basta por sí solo: comprobar además que <code>self.cuenta.saldo</code> sigue siendo
+        <code>1000</code> confirma que el intento rechazado no descontó dinero por error. Además, elegir siempre la aserción más específica del catálogo ahorra tiempo valioso cuando una prueba falla en un proyecto grande: en vez de ver un mensaje genérico que solo dice falso no es verdadero, Python te muestra exactamente qué clave faltaba, qué valor difiere o qué excepción se lanzó. Esa precisión convierte a tu suite en documentación viva de cómo debe comportarse cada clase del sistema ante entradas normales y casos extremos, evitando que cambios futuros introduzcan regresiones silenciosas en métodos críticos del negocio y facilitando el mantenimiento a medida que el proyecto crece semana tras semana.
       </p>
 
       <div class="callout">
-        <div class="callout-title">Prefiere <code>assertEqual(a, b)</code> frente a <code>assertTrue(a == b)</code></div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          Cuando <code>assertTrue(a == b)</code> falla, solo te dice <code>False is not true</code> sin mostrar qué valían
-          <code>a</code> y <code>b</code>. En cambio, <code>assertEqual(a, b)</code> imprime ambos valores para diagnosticar
-          el fallo al instante sin tener que agregar sentencias <code>print()</code> temporales.
+          En <code>test_cuenta.py</code>, añade un cuarto método <code>test_deposito_negativo</code> que llame a
+          <code>self.cuenta.depositar(-300)</code> y verifique con <code>assertEqual</code> que el saldo sigue en
+          <code>1000</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado con la ortografía exacta de <code>setUp</code> (con U mayúscula)</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: crear la instancia como atributo de clase en lugar de usar <code>setUp()</code></div>
         <p>
-          El método se llama <code>setUp</code> en camelCase por razones históricas de <code>unittest</code>. Si escribes
-          <code>setup</code> en minúsculas, Python lo ignorará silenciosamente como un método auxiliar cualquiera y lanzará
-          <code>AttributeError</code> al buscar tus atributos en <code>self</code>.
+          Si escribes <code>cuenta = Cuenta("Camila", 1000)</code> directamente en el cuerpo de <code>TestCuenta</code>
+          en lugar de <code>self.cuenta = ...</code> dentro de <code>setUp()</code>, todas las pruebas compartirán el
+          mismo objeto y el resultado dependerá del orden alfabético en que <code>unittest</code> ejecute los métodos.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Usa <code>tearDown(self)</code> si abres archivos o conexiones en <code>setUp</code></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: escribir <code>setup()</code> en minúsculas en vez de <code>setUp()</code></div>
         <p>
-          Si tus pruebas crean archivos temporales o abren conexiones en <code>setUp</code>, implementa
-          <code>tearDown(self)</code> para borrarlos y cerrar recursos después de cada prueba, incluso si el test falló
-          con una excepción.
+          <code>unittest</code> exige exactamente la letra <code>U</code> mayúscula en <code>setUp(self)</code>. Si
+          escribes <code>def setup(self):</code> en minúsculas, nunca se ejecutará y tus pruebas fallarán con
+          <code>AttributeError: 'TestCuenta' object has no attribute 'cuenta'</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Pon solo la llamada que debe fallar dentro de <code>with self.assertRaises(...)</code></div>
-        <p>
-          Si metes la creación de objetos o líneas previas dentro del bloque <code>with</code>, una excepción accidental en
-          la preparación hará pasar el test falsamente creyendo que falló el método bajo prueba. Prepara el objeto fuera
-          del <code>with</code> y deja dentro únicamente la llamada específica.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="exercise-mount" data-exercise-id="ej-11-3"></div>
-    `
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿Cuántas veces ejecuta <code>unittest</code> el método <code>setUp(self)</code> en una clase que tiene 4 métodos <code>test_*</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Se ejecuta 4 veces, una justo antes de cada método de prueba para garantizar aislamiento.">
+            <input type="radio" name="q-m10-2-1" value="a" /> 4 veces (una antes de cada prueba)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: una sola vez corresponde a setUpClass; setUp corre antes de cada test.">
+            <input type="radio" name="q-m10-2-1" value="b" /> Solo 1 vez al comienzo de toda la clase
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: unittest invoca setUp automáticamente sin que tú lo llames.">
+            <input type="radio" name="q-m10-2-1" value="c" /> 0 veces salvo que lo llames a mano
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M9) ¿Qué excepción lanza <code>open("inexistente.txt")</code> cuando el archivo no existe en disco?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre al buscar una clave ausente en un diccionario.">
+            <input type="radio" name="q-m10-2-2" value="a" /> <code>KeyError</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: ValueError ocurre por valores inválidos como int('abc').">
+            <input type="radio" name="q-m10-2-2" value="b" /> <code>ValueError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Intentar leer un archivo que no existe lanza FileNotFoundError.">
+            <input type="radio" name="q-m10-2-2" value="c" /> <code>FileNotFoundError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. ¿Qué aserción conviene usar para comprobar que un promedio en <code>float</code> equivale a <code>5.3333333</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: assertIn busca pertenencia en colecciones, no proximidad numérica.">
+            <input type="radio" name="q-m10-2-3" value="a" /> <code>self.assertIn</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! assertAlmostEqual tolera pequeñas diferencias de representación flotante.">
+            <input type="radio" name="q-m10-2-3" value="b" /> <code>self.assertAlmostEqual</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: assertRaises verifica excepciones, no valores flotantes.">
+            <input type="radio" name="q-m10-2-3" value="c" /> <code>self.assertRaises</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-11-3"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m10-2-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m10-2-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>setUp(self)</code> se ejecuta antes de cada método <code>test_*</code> para entregar instancias frescas.</li>
+          <li>Nunca compartas objetos mutables entre pruebas: cada caso debe poder correr en cualquier orden.</li>
+          <li>Usa aserciones específicas (<code>assertEqual</code>, <code>assertIn</code>, <code>assertAlmostEqual</code>, <code>assertRaises</code>).</li>
+          <li>Respeta la mayúscula exacta en <code>setUp</code>; en minúsculas no se ejecuta y provoca <code>AttributeError</code>.</li>
+          <li>Para dinero o montos exactos prefiere enteros; cuando uses <code>float</code>, verifica con <code>assertAlmostEqual</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m10-leccion-3">Lección 3: Buenas prácticas y TDD</a> aprenderás el
+          ciclo Rojo → Verde → Refactor y cómo usar las pruebas para cazar fallos reales en tu código.
+        </p>
+      </section>
+`
   },
   {
     id: "m10-leccion-3",
+    v: 2,
     title: "Lección 3. Buenas prácticas y TDD",
-    isSub: true,
+    isSub: false,
     html: `
       <h1>Módulo 10 · Lección 3: Buenas prácticas y TDD</h1>
-      <p>
-        Escribir pruebas que solo comprueban el "camino feliz" (por ejemplo <code>aplicar_descuento(100, 20) == 80</code>)
-        da una falsa sensación de seguridad. En producción, los bugs reales aparecen en los extremos: alguien envía una
-        lista vacía <code>[]</code>, un precio negativo <code>-50</code>, un porcentaje mayor a <code>100</code> o un
-        texto lleno de espacios en blanco.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m10-leccion-2">Probar una clase</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Aplicar el patrón <strong>AAA</strong> (<em>Arrange, Act, Assert</em>) para escribir pruebas limpias y legibles.</li>
+            <li>Explicar el ciclo <strong>TDD</strong> (Rojo → Verde → Refactor) y por qué ver fallar la prueba primero importa.</li>
+            <li>Usar pruebas de regresión y <strong>chequeo por mutantes</strong> para medir si tus pruebas realmente detectan bugs.</li>
+            <li>Identificar cuándo pasar de <code>unittest</code> a herramientas del ecosistema como <code>pytest</code> (Módulo 15).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        ¿Cómo sabes si tus pruebas son buenas o solo decorativas? Imagina introducir a propósito un error pequeño en tu
+        función —cambiar un <code>&gt;=</code> por <code>&gt;</code> o restar mal un porcentaje— y volver a correr la
+        suite: si todas tus pruebas siguen en verde, esas pruebas tienen un punto ciego. En esta lección cerrarás el
+        Módulo 10 con las técnicas profesionales que hacen que una suite sea realmente confiable.
       </p>
+
+      <h2>1. El patrón AAA y pruebas claras de una sola idea</h2>
       <p>
-        En esta lección aprenderás a estructurar cada prueba con el patrón profesional <strong>AAA</strong>, a diseñar casos
-        borde sistemáticamente, a aplicar el ciclo completo de <strong>TDD (Rojo → Verde → Refactor)</strong> en tres pasos
-        prácticos y darás el salto hacia <code>pytest</code> en el bloque Python Intermedio.
+        Una buena prueba se lee como una historia de tres líneas llamada patrón <strong>AAA</strong>: primero
+        <strong>Preparas</strong> los datos de entrada (<em>Arrange</em>), luego <strong>Ejecutas</strong> exactamente la
+        operación que quieres evaluar (<em>Act</em>) y finalmente <strong>Verificas</strong> el resultado
+        (<em>Assert</em>). Poner un nombre descriptivo a cada método —como
+        <code>test_descuento_cero_mantiene_precio</code> en vez de <code>test_1</code>— convierte la lista de fallos en
+        un diagnóstico instantáneo.
       </p>
 
-      <h2>3.1 Patrón AAA (Arrange – Act – Assert) y casos borde</h2>
-      <p>
-        Todo test limpio se organiza mental y visualmente en tres pasos: <strong>Arrange</strong> (preparar los datos y el
-        estado inicial), <strong>Act</strong> (ejecutar la función o método que estás probando) y <strong>Assert</strong>
-        (verificar el resultado obtenido). Además, cada escenario clave —normal, límite (<em>edge case</em>) y error— debe
-        tener su propio método con un nombre descriptivo como <code>test_precio_negativo_devuelve_cero</code>.
-      </p>
-
-      <div class="code-playground" data-unittest="true">
-        <textarea class="code-editor" data-file="estadisticas.py" spellcheck="false">def promedio_seguro(valores):
-    """Devuelve el promedio o 0.0 si la lista está vacía."""
-    if not valores:
-        return 0.0
-    return round(sum(valores) / len(valores), 2)</textarea>
-        <textarea class="code-editor" data-file="test_estadisticas.py" data-main="true" spellcheck="false">import unittest
-from estadisticas import promedio_seguro
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="normalizar.py" spellcheck="false">def normalizar_patente(texto):
+    """Limpia espacios, guiones y convierte a mayúsculas."""
+    return texto.strip().replace("-", "").replace(" ", "").upper()</textarea>
+        <textarea class="code-editor" data-file="test_normalizar.py" data-main="true" spellcheck="false">import io
+import unittest
+from normalizar import normalizar_patente
 
 
-class TestPromedio(unittest.TestCase):
-    def test_valores_normales(self):
-        # Arrange
-        datos = [10, 20, 30]
-        # Act
-        res = promedio_seguro(datos)
+class TestPatente(unittest.TestCase):
+    def test_patente_con_guiones_y_minusculas(self):
+        # Arrange + Act
+        res = normalizar_patente("  bb-cl-12 ")
         # Assert
-        self.assertEqual(res, 20.0)
+        self.assertEqual(res, "BBCL12")
 
-    def test_lista_vacia_devuelve_cero(self):
-        self.assertEqual(promedio_seguro([]), 0.0)
-
-    def test_valores_negativos_y_cero(self):
-        self.assertEqual(promedio_seguro([-10, 0, 10]), 0.0)
+    def test_patente_vacia(self):
+        self.assertEqual(normalizar_patente("   "), "")
 
 
-unittest.main(argv=[""], exit=False)</textarea>
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestPatente)
+res = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
       </div>
 
+      <h2>2. Desarrollo guiado por pruebas (TDD): Rojo → Verde → Refactor</h2>
       <p>
-        Observa cómo el primer método separa claramente preparación (<code>Arrange</code>), acción (<code>Act</code>) y
-        verificación (<code>Assert</code>), haciendo obvio a primera vista qué se está probando. Por su parte, el segundo
-        y tercer método cubren casos borde clásicos: una lista vacía (que sin la guarda <code>if not valores:</code>
-        lanzaría <code>ZeroDivisionError</code> al dividir por <code>len(valores)</code>) y una combinación de negativos
-        y cero que verifica que la suma algebraica funciona bien bajo cero.
-      </p>
-
-      <h2>3.2 El ciclo completo de TDD: Rojo → Verde → Refactor</h2>
-      <p>
-        En el desarrollo guiado por pruebas (<strong>TDD</strong>, <em>Test-Driven Development</em>), inviertes el orden
-        tradicional. Primero escribes la prueba para un requisito nuevo y confirmas que falla (<strong>Fase Roja</strong>);
-        luego escribes la implementación mínima para que pase (<strong>Fase Verde</strong>); finalmente limpias, nombras
-        mejor y mejoras el diseño del código manteniendo todas las pruebas pasando en verde (<strong>Fase Refactor</strong>).
-      </p>
-
-      <div class="code-block"><pre><code># 1. FASE ROJA: escribimos el test antes de implementar la validación
-# F
-# ======================================================================
-# FAIL: test_casos_borde_negativos (test_precio_tdd.TestDescuento)
-# AssertionError: -45.0 != 0</code></pre></div>
-
-      <p>
-        Esa salida roja en <code>unittest</code> confirma que el test realmente detecta el bug (un precio negativo devolvía
-        <code>-45.0</code> en lugar de <code>0</code>). Ahora pasamos a la <strong>Fase Verde</strong> implementando la
-        guarda necesaria y luego a <strong>Refactor</strong> dejando la lógica limpia y legible:
-      </p>
-
-      <div class="code-playground" data-unittest="true">
-        <textarea class="code-editor" data-file="precio_tdd.py" spellcheck="false">def aplicar_descuento(precio, porcentaje):
-    """Aplica un descuento válido (0 a 100) sin permitir negativos."""
-    if precio < 0 or not (0 <= porcentaje <= 100):
-        return 0
-    return round(precio * (1 - porcentaje / 100), 2)</textarea>
-        <textarea class="code-editor" data-file="test_precio_tdd.py" data-main="true" spellcheck="false">import unittest
-from precio_tdd import aplicar_descuento
-
-
-class TestDescuento(unittest.TestCase):
-    def test_descuento_normal(self):
-        self.assertEqual(aplicar_descuento(100, 20), 80.0)
-
-    def test_casos_borde_negativos(self):
-        self.assertEqual(aplicar_descuento(-50, 10), 0)
-        self.assertEqual(aplicar_descuento(100, 150), 0)
-
-    def test_descuento_cero_y_cien(self):
-        self.assertEqual(aplicar_descuento(100, 0), 100.0)
-        self.assertEqual(aplicar_descuento(100, 100), 0.0)
-
-
-unittest.main(argv=[""], exit=False)</textarea>
-      </div>
-
-      <p>
-        Con los cinco casos cubiertos (normal, precio negativo, porcentaje mayor a 100, 0% y 100%), podemos refactorizar la
-        fórmula interna o extraer constantes con total confianza: si rompemos algo durante la limpieza, el semáforo rojo
-        nos avisará al instante en menos de una décima de segundo.
+        En <strong>TDD</strong> (<em>Test-Driven Development</em>) inviertes el orden habitual en tres pasos cortos:
+        primero escribes una prueba que falla (<strong>Rojo</strong>) definiendo el contrato deseado; segundo escribes el
+        código mínimo necesario para que pase (<strong>Verde</strong>); tercero mejoras la claridad y eliminas
+        duplicación sabiendo que la suite te protege (<strong>Refactor</strong>).
       </p>
       <p>
-        Nota también los nombres descriptivos de cada método de prueba (<code>test_descuento_cero_y_cien</code>): cuando
-        una suite tiene cien pruebas y una falla en un servidor de integración continua, leer el nombre del método fallido
-        te dice exactamente qué regla de negocio se rompió sin abrir el código.
+        Ver la prueba fallar en la fase Roja es fundamental: confirma que la prueba realmente está conectada a tu código
+        y que no está pasando por accidente. Cuando avances al Módulo 15 conocerás <code>pytest</code>, una herramienta
+        muy popular en la industria que aplica exactamente estos mismos principios con una sintaxis aún más breve.
       </p>
 
       <div class="interactive-widget" id="m10-tdd-cycle">
@@ -374,86 +370,185 @@ unittest.main(argv=[""], exit=False)</textarea>
         <div id="m10-tdd-status" style="font-size:0.88rem;margin-top:6px;"></div>
       </div>
 
-      <h3>Mini ejemplo interactivo de TDD (3 pasos guiados)</h3>
       <div id="m10-tdd-demo" class="viz-card"></div>
 
-      <h2>3.3 Puente hacia <code>pytest</code> y Python Intermedio</h2>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m10-3-a">Si la función <code>precio_final(base, descuento)</code> tiene una regla "si descuento &gt; 50, tope en 50%", ¿qué caso borde debes probar sí o sí?</label>
+          <textarea id="pred-m10-3-a" class="predict-input" rows="2" placeholder="Anota qué valores de descuento probarías..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debes probar exactamente el borde <code>50</code>, un valor por encima (<code>70</code> → tope 50 %) y <code>0</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="precio_tdd.py" spellcheck="false">def precio_final(base, descuento=0):
+    """Aplica descuento entero con tope máximo de 50%."""
+    if descuento < 0:
+        descuento = 0
+    if descuento > 50:
+        descuento = 50
+    return base - (base * descuento // 100)</textarea>
+        <textarea class="code-editor" data-file="test_precio_tdd.py" data-main="true" spellcheck="false">import io
+import unittest
+from precio_tdd import precio_final
+
+
+class TestPrecioTdd(unittest.TestCase):
+    def test_descuento_normal(self):
+        self.assertEqual(precio_final(10000, 20), 8000)
+
+    def test_descuento_tope_cincuenta(self):
+        self.assertEqual(precio_final(10000, 80), 5000)
+
+    def test_descuento_negativo_se_trata_como_cero(self):
+        self.assertEqual(precio_final(10000, -10), 10000)
+
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestPrecioTdd)
+res = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
+      </div>
+
+      <h2>3. Pruebas que cazan mutantes y errores de borde</h2>
       <p>
-        <code>unittest</code> viene incluido en Python y es ideal para comprender los fundamentos, pero en proyectos
-        modernos también encontrarás <strong><code>pytest</code></strong> (que veremos en profundidad en el Módulo 15 del
-        bloque Intermedio). En <code>pytest</code> ya no necesitas heredar de <code>TestCase</code> ni usar
-        <code>self.assertEqual</code>: basta escribir funciones <code>def test_...():</code> con simples sentencias
-        <code>assert</code> de Python:
+        Cuando corriges un bug encontrado en producción, la regla de oro es escribir primero una <strong>prueba de
+        regresión</strong> que reproduzca el fallo antes de arreglar el código. Así ese mismo bug nunca volverá a
+        colarse en el futuro. En los ejercicios de esta lección tus pruebas se ejecutarán tanto contra la función
+        correcta como contra versiones defectuosas escondidas (<strong>mutantes</strong>): tus pruebas solo aprobarán si
+        pasan con la versión sana y fallan frente a cada mutante.
       </p>
 
-      <div class="code-playground" data-unittest="true">
-        <textarea class="code-editor" data-file="normalizar.py" spellcheck="false">def limpiar_etiqueta(texto):
-    """Quita espacios extremos y convierte a minúsculas."""
-    return texto.strip().lower()</textarea>
-        <textarea class="code-editor" data-file="test_normalizar.py" data-main="true" spellcheck="false">import unittest
-from normalizar import limpiar_etiqueta
+      <div class="code-playground" data-filename="mutante_ejemplo.py" data-expected-error="AssertionError">
+        <textarea class="code-editor" spellcheck="false">def es_mayor_edad(edad):
+    # Mutante clásico: usó '>' en vez de '>=' (falla justo en el borde 18)
+    return edad > 18
 
-
-class TestNormalizar(unittest.TestCase):
-    def test_espacios_y_mayusculas(self):
-        self.assertEqual(limpiar_etiqueta("  PyThOn  "), "python")
-
-    def test_cadena_vacia(self):
-        self.assertEqual(limpiar_etiqueta("   "), "")
-
-
-unittest.main(argv=[""], exit=False)</textarea>
+assert es_mayor_edad(20) is True
+assert es_mayor_edad(18) is True, "El borde 18 fue detectado por la prueba"</textarea>
       </div>
 
       <p>
-        Dominar el patrón AAA, el diseño de casos borde y el ciclo TDD te servirá exactamente igual tanto en
-        <code>unittest</code> como en <code>pytest</code> o en cualquier otro lenguaje de programación. Al completar este
-        Módulo 10 cierras la base fundamental de Python y quedas listo para explorar técnicas idiomáticas, estructuras de
-        datos avanzadas y herramientas profesionales en el bloque de Python Intermedio.
+        El chequeo por mutantes que acabas de ver resume toda la filosofía de este módulo: una suite de pruebas vale
+        tanto como los defectos que es capaz de atrapar. Si introduces un error sutil en la función bajo prueba —como
+        invertir un signo, olvidar limpiar espacios o equivocar un límite— una suite sólida debe ponerse en rojo de
+        inmediato. En los ejercicios prácticos de abajo pondrás a prueba tus propios casos contra implementaciones
+        defectuosas ocultas para comprobar que tus aserciones realmente protegen el código. Practicar tanto completar pruebas existentes como escribir suites nuevas y cazar fallos reales te dará criterio completo para mantener software confiable en cualquier equipo y afrontar con tranquilidad refactorizaciones grandes en proyectos reales sin miedo a romper funcionalidades que ya funcionaban bien.
       </p>
 
       <div class="callout">
-        <div class="callout-title">Prueba un solo concepto lógico por cada método <code>test_*</code></div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          Si un test verifica cinco funciones distintas seguidas y falla en la segunda, nunca sabrás si las otras tres
-          funcionaban o no. Mantén cada método enfocado en un único comportamiento para obtener diagnósticos precisos.
+          Cambia <code>edad &gt; 18</code> por <code>edad &gt;= 18</code> en <code>mutante_ejemplo.py</code> y comprueba
+          cómo el caso borde <code>18</code> ahora pasa limpiamente.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Nunca hagas que tus pruebas dependan de internet o relojes reales sin controlarlos</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: repetir el mismo caso típico varias veces sin probar bordes</div>
         <p>
-          Las pruebas unitarias deben ser rápidas y deterministas: siempre deben dar el mismo resultado hoy y dentro de un
-          año, sin depender de que una API externa esté en línea ni de la hora del sistema.
+          Probar <code>es_mayor_edad(20)</code>, <code>es_mayor_edad(25)</code> y <code>es_mayor_edad(30)</code> son tres
+          líneas que ejercitan exactamente la misma rama: ninguna detecta el bug de cambiar <code>&gt;=</code> por
+          <code>&gt;</code>. Incluye siempre el límite exacto (<code>18</code>) y el valor inmediatamente anterior (<code>17</code>).
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado con probar la implementación interna en lugar del resultado</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: depender del tiempo de ejecución o del orden en las aserciones</div>
         <p>
-          Verifica <em>qué</em> devuelve tu función o cómo cambia su estado público, no detalles privados internos; así
-          podrás refactorizar el algoritmo con libertad sin tener que reescribir tus pruebas cada semana.
+          La salida cruda de consola de <code>unittest</code> incluye duraciones variables como
+          <code>Ran 2 tests in 0.001s</code>. Tus pruebas nunca deben comparar relojes, fechas actuales sin fijar ni
+          tiempos de CPU; mantén siempre entradas y salidas 100 % deterministas.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Un bug reportado en producción siempre merece un test nuevo</div>
-        <p>
-          Antes de corregir un fallo reportado por un usuario, escribe primero una prueba que reproduzca exactamente ese
-          bug en rojo (test de regresión); una vez que el arreglo lo ponga en verde, ese error jamás volverá a colarse en
-          futuras versiones del proyecto.
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. En el ciclo TDD (Rojo → Verde → Refactor), ¿cuál es el propósito de la fase Roja?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: refactorizar ocurre al final, cuando ya tienes pruebas en verde protegiéndote.">
+            <input type="radio" name="q-m10-3-1" value="a" /> Limpiar y renombrar variables antes de escribir pruebas
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar pruebas elimina tu red de seguridad.">
+            <input type="radio" name="q-m10-3-1" value="b" /> Borrar las pruebas que tardan demasiado
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Confirmar que la nueva prueba falla antes de implementar la solución demuestra que realmente detecta el defecto.">
+            <input type="radio" name="q-m10-3-1" value="c" /> Escribir una prueba que falle primero para confirmar que valida el comportamiento deseado
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M9) ¿Qué módulo de la biblioteca estándar permite guardar y leer diccionarios o listas en formato JSON?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: random sirve para sorteos y simulaciones, no para serializar JSON.">
+            <input type="radio" name="q-m10-3-2" value="a" /> <code>random</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El módulo json ofrece json.dumps()/json.dump() y json.loads()/json.load().">
+            <input type="radio" name="q-m10-3-2" value="b" /> <code>json</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: math contiene funciones matemáticas, no serialización JSON.">
+            <input type="radio" name="q-m10-3-2" value="c" /> <code>math</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Si ejecutas tu suite contra una versión con bug (mutante) y todas tus pruebas siguen pasando, ¿qué significa?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Un mutante sobreviviente revela un hueco o caso borde faltante en tus pruebas.">
+            <input type="radio" name="q-m10-3-3" value="a" /> A tus pruebas les falta cubrir ese caso borde o comportamiento
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: que pasen contra código roto es mala señal, no buena.">
+            <input type="radio" name="q-m10-3-3" value="b" /> Tu código original es inmune a todos los errores
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: unittest funcionó bien; el problema es la falta de cobertura de las aserciones.">
+            <input type="radio" name="q-m10-3-3" value="c" /> <code>unittest</code> está desactivado en Python 3.12
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m10-3-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m10-3-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m10-3-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Estructura cada prueba con el patrón AAA: Preparar (Arrange), Ejecutar (Act) y Verificar (Assert).</li>
+          <li>El ciclo TDD (Rojo → Verde → Refactor) garantiza que toda prueba realmente puede fallar.</li>
+          <li>Un mutante que sobrevive a tu suite señala un caso borde faltante en tus aserciones.</li>
+          <li>Escribe una prueba de regresión cada vez que corrijas un bug para impedir que vuelva a aparecer.</li>
+          <li>Mantén tus pruebas deterministas, rápidas e independientes del reloj o del orden de ejecución.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Repasa tus insignias y tabla de aserciones en el
+          <a href="#m10-resumen">Resumen del Módulo 10</a> antes de dar el salto al
+          <a href="#m11-leccion-1">Módulo 11: Python Pythónico</a>.
         </p>
-      </div>
-    `
+      </section>
+`
   },
   {
     id: "m10-resumen",
     title: "Resumen del Módulo 10",
-    isSub: true,
+    isSub: false,
     html: `
-      <h1>Resumen del Módulo 10: Probar tu código</h1>
+      <h1>Resumen del Módulo 10</h1>
       <p>
-        ¡Felicidades por llegar al final del curso básico! Ahora sabes cómo proteger tus funciones y clases con pruebas automatizadas usando <code>unittest</code>.
+        En este módulo aprendiste a construir una red de seguridad automática para tu código con <code>unittest</code>.
+        Ahora entiendes la diferencia entre probar a mano y contar con evidencia reproducible, sabes distinguir
+        <code>FAIL</code> de <code>ERROR</code> en Python 3.12, dominas las aserciones expresivas
+        (<code>assertEqual</code>, <code>assertAlmostEqual</code>, <code>assertIn</code>, <code>assertRaises</code>) y
+        usas <code>setUp(self)</code> para aislar instancias en clases con estado.
+      </p>
+      <p>
+        También aplicaste el patrón AAA, el ciclo TDD (Rojo → Verde → Refactor) y la verificación frente a mutantes para
+        comprobar que tus pruebas realmente detectan bugs en casos típicos, casos borde y casos de error.
       </p>
 
       <h2>Insignias del Módulo 10</h2>
@@ -476,26 +571,38 @@ unittest.main(argv=[""], exit=False)</textarea>
         </div>
       </div>
 
-      <h2>Hoja de trucos (Cheat Sheet)</h2>
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 10</h2>
       <div class="demo-controls">
-        <button type="button" id="m10-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
-        <button type="button" id="m10-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m10-cheatsheet-print">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m10-cheatsheet-download">⬇ Descargar resumen (.txt)</button>
       </div>
+
       <table>
         <thead>
-          <tr><th>Concepto</th><th>Sintaxis</th><th>Nota clave</th></tr>
+          <tr><th>Herramienta</th><th>Sintaxis</th><th>Uso principal</th></tr>
         </thead>
         <tbody>
-          <tr><td>Clase de prueba</td><td><code>class MiTest(unittest.TestCase):</code></td><td>Métodos deben empezar con <code>test_</code>.</td></tr>
-          <tr><td>Ejecutar en navegador</td><td><code>unittest.main(argv=[""], exit=False)</code></td><td>Evita <code>SystemExit</code> en Pyodide.</td></tr>
-          <tr><td>Aserciones</td><td><code>assertEqual</code>, <code>assertNotEqual</code>, <code>assertTrue</code>, <code>assertFalse</code>, <code>assertIn</code>, <code>assertNotIn</code></td><td><code>assertEqual</code> muestra ambos valores si falla.</td></tr>
-          <tr><td><code>setUp()</code></td><td><code>def setUp(self):</code></td><td>Corre antes de cada método <code>test_*</code>.</td></tr>
-          <tr><td><code>F</code> vs <code>E</code></td><td><code>F</code> = aserción fallida; <code>E</code> = excepción</td><td>Arregla el código, no la prueba.</td></tr>
-          <tr><td>Convención</td><td><code>test_modulo.py</code> / <code>test_accion_esperada</code></td><td>Incluye casos normales, límite y de error.</td></tr>
+          <tr><td>Caso de prueba</td><td><code>class TestX(unittest.TestCase):</code></td><td>Agrupa métodos <code>test_*</code> verificables.</td></tr>
+          <tr><td>Igualdad exacta</td><td><code>self.assertEqual(a, b)</code></td><td>Verifica retorno exacto en enteros, textos y colecciones.</td></tr>
+          <tr><td>Flotantes</td><td><code>self.assertAlmostEqual(a, b)</code></td><td>Evita falsos fallos por decimales binarios.</td></tr>
+          <tr><td>Pertenencia</td><td><code>self.assertIn(x, lista)</code></td><td>Comprueba que un elemento o subcadena esté presente.</td></tr>
+          <tr><td>Excepciones</td><td><code>with self.assertRaises(ValueError):</code></td><td>Valida que entradas erróneas disparen la excepción esperada.</td></tr>
+          <tr><td>Aislamiento</td><td><code>def setUp(self):</code></td><td>Crea instancias frescas antes de cada método <code>test_*</code>.</td></tr>
+          <tr><td>Ciclo TDD</td><td>Rojo → Verde → Refactor</td><td>Ver fallar la prueba antes de escribir el código mínimo.</td></tr>
         </tbody>
       </table>
 
-      <h2>Quiz final del Módulo 10 (10 preguntas)</h2>
+      <h2>Errores típicos para recordar</h2>
+      <ul>
+        <li>Olvidar el prefijo <code>test_</code> en el nombre del método (<code>unittest</code> lo ignora en silencio).</li>
+        <li>Escribir <code>setup()</code> en minúsculas en vez de <code>setUp()</code>, dejando atributos sin inicializar.</li>
+        <li>Dejar pruebas vacías con <code>pass</code> o aserciones triviales como <code>self.assertTrue(True)</code> que nunca detectan mutantes.</li>
+        <li>Comparar flotantes con <code>assertEqual(0.1 + 0.2, 0.3)</code> en lugar de <code>assertAlmostEqual</code>.</li>
+      </ul>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final antes de pasar al Módulo 11.</p>
+
       <div id="mod10-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Con qué prefijo deben empezar los métodos dentro de <code>unittest.TestCase</code> para ejecutarse automáticamente?</div>
@@ -592,6 +699,11 @@ unittest.main(argv=[""], exit=False)</textarea>
           <span class="quiz-result"></span>
         </div>
       </div>
-    `
+
+      <p class="lesson-next">
+        <strong>Siguiente paso:</strong> En el <a href="#m11-leccion-1">Módulo 11 · Lección 1</a> aprenderás a escribir
+        código más limpio, conciso y expresivo al estilo pythónico.
+      </p>
+`
   }
 ];

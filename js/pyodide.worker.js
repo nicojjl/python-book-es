@@ -85,6 +85,9 @@ def _analyze(source, checks_json):
     has_unused_param = False
     has_non_const_return = False
     has_mutable_default = False
+    has_empty_test = False
+    has_trivial_assert = False
+    distinct_assert_dumps = set()
     class_defs = set()
     has_subclass = False
     has_subscript_assign = False
@@ -142,6 +145,25 @@ def _analyze(source, checks_json):
             for pname in param_names:
                 if pname not in ("self", "cls") and pname not in body_loads:
                     has_unused_param = True
+            if node.name.startswith("test_"):
+                test_asserts = []
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Assert):
+                        test_asserts.append(sub)
+                        distinct_assert_dumps.add(ast.dump(sub))
+                        if isinstance(sub.test, ast.Constant) and bool(sub.test.value) is True:
+                            has_trivial_assert = True
+                    elif isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute) and sub.func.attr.startswith("assert"):
+                        test_asserts.append(sub)
+                        distinct_assert_dumps.add(ast.dump(sub))
+                        if sub.func.attr == "assertTrue" and len(sub.args) >= 1 and isinstance(sub.args[0], ast.Constant) and bool(sub.args[0].value) is True:
+                            has_trivial_assert = True
+                        elif sub.func.attr == "assertFalse" and len(sub.args) >= 1 and isinstance(sub.args[0], ast.Constant) and bool(sub.args[0].value) is False:
+                            has_trivial_assert = True
+                        elif sub.func.attr == "assertEqual" and len(sub.args) >= 2 and isinstance(sub.args[0], ast.Constant) and isinstance(sub.args[1], ast.Constant):
+                            has_trivial_assert = True
+                if len(test_asserts) == 0:
+                    has_empty_test = True
             for dec in node.decorator_list:
                 has_decorator = True
                 if isinstance(dec, ast.Name):
@@ -361,6 +383,12 @@ def _analyze(source, checks_json):
             ok = all((fn in func_defs and fn in calls) for fn in chk["requireDefCalled"])
         elif "forbidMutableDefaults" in chk:
             ok = (not chk["forbidMutableDefaults"]) or (not has_mutable_default)
+        elif "forbidEmptyTests" in chk:
+            ok = (not chk["forbidEmptyTests"]) or (not has_empty_test)
+        elif "forbidTrivialAsserts" in chk:
+            ok = (not chk["forbidTrivialAsserts"]) or (not has_trivial_assert)
+        elif "requireDistinctTestCalls" in chk:
+            ok = len(distinct_assert_dumps) >= chk["requireDistinctTestCalls"]
         elif "requireStarArgs" in chk:
             ok = (not chk["requireStarArgs"]) or has_star_args
         elif "requireKwArgs" in chk:

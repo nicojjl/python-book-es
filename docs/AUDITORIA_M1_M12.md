@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **111 capítulos totales** (71 en M1–M12) y **234 ejercicios totales** (**35 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **111 capítulos totales** (71 en M1–M12) y **240 ejercicios totales** (**32 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
@@ -67,10 +67,10 @@
 | `m9-leccion-3` | mod-9 | No | 678 | 3 | 8 | 0 | 3 | 2 | 5 | No | No | No | No |
 | `m9-leccion-4` | mod-9 | No | 673 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
 | `m9-resumen` | mod-9 | No | 427 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
-| `m10-leccion-1` | mod-10 | No | 695 | 3 | 8 | 0 | 3 | 2 | 2 | No | No | No | No |
-| `m10-leccion-2` | mod-10 | No | 653 | 3 | 8 | 0 | 3 | 1 | 1 | No | No | No | No |
-| `m10-leccion-3` | mod-10 | No | 737 | 3 | 8 | 0 | 3 | 2 | 0 | No | No | No | No |
-| `m10-resumen` | mod-10 | No | 418 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m10-leccion-1` | mod-10 | Sí | 906 | 6 | 6 | 2 | 3 | 2 | 3 | Sí | Sí | Sí | Sí |
+| `m10-leccion-2` | mod-10 | Sí | 907 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m10-leccion-3` | mod-10 | Sí | 905 | 6 | 6 | 2 | 3 | 2 | 3 | Sí | Sí | Sí | Sí |
+| `m10-resumen` | mod-10 | No | 581 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m11-leccion-1` | mod-11 | No | 659 | 4 | 8 | 0 | 3 | 1 | 2 | No | No | No | No |
 | `m11-leccion-2` | mod-11 | No | 651 | 3 | 8 | 0 | 3 | 2 | 3 | No | No | No | No |
 | `m11-leccion-3` | mod-11 | No | 579 | 3 | 8 | 0 | 3 | 1 | 2 | No | No | No | No |
@@ -87,7 +87,7 @@
 
 ## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
-- **M1–M12 (alcance Fase 3):** **35** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **33** | **solo regex**: **35** | **con `inputs`**: **9** | starters pre-resueltos: **7** | con test trivial: **0**.
+- **M1–M12 (alcance Fase 3):** **32** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **30** | **solo regex**: **32** | **con `inputs`**: **9** | starters pre-resueltos: **5** | con test trivial: **0**.
 - **M13–M18 (fuera de alcance en Fase 3):** **62** ejercicios legacy (starters pre-resueltos: **1**, correspondiente a `ej-e15-5`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
@@ -105,9 +105,6 @@
 | `ej-10-11` | `m9-leccion-4` | 1 | No | No | No | **Sí** | No |
 | `ej-10-12` | `m9-leccion-4` | 1 | No | No | No | No | No |
 | `ej-10-13` | `m9-leccion-4` | 1 | No | No | No | No | No |
-| `ej-11-1` | `m10-leccion-1` | 1 | No | No | No | **Sí** | No |
-| `ej-11-2` | `m10-leccion-1` | 1 | No | No | No | No | No |
-| `ej-11-3` | `m10-leccion-2` | 1 | No | No | No | **Sí** | No |
 | `ej-e11-1` | `m11-leccion-1` | 1 | No | No | No | No | No |
 | `ej-e11-2` | `m11-leccion-1` | 1 | No | No | No | No | No |
 | `ej-e11-3` | `m11-leccion-2` | 1 | No | No | No | No | No |
@@ -189,6 +186,6 @@ Enunciados y secuencias que siguen de cerca *Python Crash Course* (Eric Matthes)
 | **3H** | `mod-7` | 0 lecc. + 1 res. | 18 | 0 | 0 | L (~3 h) | L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial y puente de depuración. |
 | **3I** | `mod-8` | 0 lecc. + 1 res. | 17 | 0 | 0 | L (~3 h) | L1–L6 + resumen; corregir test trivial `ej-9-15`; reemplazar Restaurante/Usuarios/Helados por dominio propio; práctica de docs stdlib. |
 | **3J** | `mod-9` | 4 lecc. + 1 res. | 13 | 5 | 0 | L (~3 h) | L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`. |
-| **3K** | `mod-10` | 3 lecc. + 1 res. | 3 | 2 | 0 | M (~2.5 h) | L1–L3 + resumen; **reforzar práctica** (de 3 a 6–9 ejercicios); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración guiada por pruebas. |
+| **3K** | `mod-10` | 0 lecc. + 1 res. | 9 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen; **reforzar práctica** (de 3 a 6–9 ejercicios); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración guiada por pruebas. |
 | **3L** | `mod-11` | 4 lecc. + 1 res. | 8 | 0 | 0 | M (~2 h) | L1–L4 + resumen; todos los ejercicios con `hints` + `level` y contextos propios (referencias/copias ya cubiertas en M5-L4). |
 | **3M** | `mod-12` | 5 lecc. + 1 res. | 11 | 0 | 0 | L (~3 h) | L1–L5 + resumen + **Proyecto integrador 4 (Mini banco)** preparado para continuar con POO avanzada en M13. |
