@@ -1,435 +1,376 @@
-/**
- * Módulo 8 (Parte 1): Clases — Lecciones 1 a 3.
- */
 window.MOD8_PART1 = [
   {
     id: "m8-leccion-1",
+    v: 2,
     title: "Lección 1. Crear y usar una clase",
-    isSub: true,
+    isSub: false,
     html: `
       <h1>Módulo 8 · Lección 1: Crear y usar una clase</h1>
-      <p>
-        Imagina que estás programando un juego de simulación con cientos de mascotas virtuales. Con lo que sabes hasta
-        ahora, podrías representar cada perro mediante un diccionario suelto (<code>{"nombre": "Willie", "edad": 6}</code>)
-        y escribir funciones externas como <code>sentar_perro(perro_dict)</code> o <code>rodar_perro(perro_dict)</code>.
-        El problema aparece cuando el proyecto crece: nada garantiza que todos los diccionarios tengan las mismas claves,
-        las funciones quedan dispersas por todo el archivo y cualquier error de tipeo en una clave rompe el programa en
-        silencio.
-      </p>
-      <p>
-        La <strong>Programación Orientada a Objetos (POO)</strong> nace precisamente para resolver este desorden: agrupa en
-        una sola unidad —llamada <strong>clase</strong>— tanto el <strong>estado</strong> (los datos o atributos) como el
-        <strong>comportamiento</strong> (las funciones o métodos) que operan sobre esos datos.
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">Definir funciones</a> y <a href="#m5-leccion-1">Diccionarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar el modelo mental de <strong>clase</strong> (molde o plano) frente a <strong>instancia</strong> (objeto concreto).</li>
+            <li>Definir una clase en <code>PascalCase</code> con constructor <code>__init__(self, ...)</code> y atributos propios.</li>
+            <li>Escribir métodos que reciban <code>self</code> y llamarlos con notación de punto sobre cada instancia.</li>
+            <li>Diagnosticar errores reales de Python 3.12 al olvidar <code>self</code> o acceder a un atributo inexistente.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En el Módulo 5 guardaste datos de clientes o mascotas en diccionarios sueltos, y en el Módulo 7 escribiste
+        funciones aparte para operarlos. Pero cuando un sistema maneja decenas de cuentas bancarias, pedidos o locales,
+        mantener los datos en una esquina y las funciones en otra se vuelve frágil. La <strong>Programación Orientada a
+        Objetos (POO)</strong> une datos y comportamientos dentro de una sola unidad: la <strong>clase</strong>.
       </p>
 
-      <h2>1.1 Clase (molde) vs. instancia (objeto en memoria) y anatomía de <code>__init__</code></h2>
+      <h2>1. El molde y las piezas: clase frente a instancia</h2>
       <p>
-        Piensa en una <strong>clase</strong> como el plano arquitectónico de una casa o un molde de galletas: define qué
-        datos tendrá cada entidad y qué acciones sabrá realizar, pero no es todavía un objeto concreto. Una
-        <strong>instancia</strong> (u objeto) es cada ejemplar real fabricado en memoria a partir de ese molde. Por
-        convención PEP 8, los nombres de clases se escriben en <code>PascalCase</code> (como <code>Perro</code> o
-        <code>CuentaBancaria</code>).
+        Piensa en una <strong>clase</strong> como el plano arquitectónico de una casa o el molde de una empanada:
+        describe qué datos tendrá cada objeto (sus <strong>atributos</strong>) y qué acciones sabrá realizar (sus
+        <strong>métodos</strong>). Cuando llamas a la clase como si fuera una función —por ejemplo
+        <code>Mascota("Toby", 4)</code>— Python fabrica un objeto independiente en memoria llamado
+        <strong>instancia</strong>.
+      </p>
+      <p>
+        Por convención PEP 8, los nombres de clases siempre se escriben en <code>PascalCase</code> (cada palabra con
+        inicial mayúscula, sin guiones bajos: <code>CuentaBip</code>, <code>LocalComida</code>). Esto permite
+        distinguir a simple vista una clase de una función o variable normal en <code>snake_case</code>.
       </p>
 
       <div id="m8-mold-diagram" class="viz-card"></div>
 
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">perro.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-1-a">Si creas dos instancias distintas de <code>Mascota</code> (<code>m1</code> y <code>m2</code>), ¿el nombre de <code>m2</code> sobrescribe al de <code>m1</code>?</label>
+          <textarea id="pred-m8-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No se sobrescriben. Cada instancia posee su propio diccionario interno de atributos ligado a su propio <code>self</code>.</p>
         </div>
-        <textarea class="code-editor" spellcheck="false">class Perro:
-    """Modela un perro con nombre, edad y acciones básicas."""
+      </details>
 
-    def __init__(self, nombre, edad):
-        """Inicializa los atributos nombre y edad de la nueva instancia."""
-        self.nombre = nombre
-        self.edad = edad
+      <div class="code-playground" data-filename="clase_mascota.py">
+        <textarea class="code-editor" spellcheck="false">class Mascota:
+    """Modela una mascota registrada en una veterinaria."""
 
-    def sentarse(self):
-        """Simula un perro sentándose en respuesta a una orden."""
-        print(f"{self.nombre} ahora está sentado.")
-
-
-mi_perro = Perro("Willie", 6)
-print(f"Mi perro se llama {mi_perro.nombre} y tiene {mi_perro.edad} años.")
-mi_perro.sentarse()</textarea>
-        <pre class="code-output hidden"></pre>
-      </div>
-
-      <p>
-        Observa qué ocurre en memoria cuando Python ejecuta la línea 14 (<code>mi_perro = Perro("Willie", 6)</code>).
-        Primero reserva un espacio nuevo en el <em>heap</em> para el objeto vacío y acto seguido invoca automáticamente al
-        método especial <code>__init__</code> (constructor/inicializador), pasándole de forma invisible ese objeto recién
-        creado como primer argumento en el parámetro <code>self</code>.
-      </p>
-      <p>
-        Dentro de <code>__init__</code>, las líneas 6 y 7 (<code>self.nombre = nombre</code> y <code>self.edad = edad</code>)
-        adhieren esos dos valores al diccionario interno de atributos de esa instancia concreta. Cuando en la línea 16
-        llamas a <code>mi_perro.sentarse()</code>, Python traduce esa expresión por debajo a
-        <code>Perro.sentarse(mi_perro)</code>, entregando nuevamente el objeto en <code>self</code> para que el método
-        sepa exactamente qué <code>self.nombre</code> imprimir.
-      </p>
-
-      <h2>1.2 Error deliberado: olvidar el parámetro <code>self</code> en un método</h2>
-      <p>
-        Como Python siempre inyecta la instancia como primer argumento implícito al llamar un método con notación de punto,
-        olvidar escribir <code>self</code> en la definición provoca de inmediato un <code>TypeError</code> desconcertante
-        para principiantes:
-      </p>
-
-      <div class="code-block"><pre><code>class Perro:
-    def __init__(self, nombre):
-        self.nombre = nombre
-
-    def sentarse():   # ¡Falta self!
-        print("Sentado")
-
-p = Perro("Willie")
-p.sentarse()
-
-# Traceback (most recent call last):
-#   File "self_err.py", line 9, in &lt;module&gt;
-#     p.sentarse()
-# TypeError: Perro.sentarse() takes 0 positional arguments but 1 was given</code></pre></div>
-
-      <p>
-        Aunque escribiste <code>p.sentarse()</code> con los paréntesis vacíos, el traceback dice <em>"se dio 1 argumento
-        posicional"</em>: ese argumento fantasma es la propia instancia <code>p</code> que Python intentó pasar como
-        <code>self</code>. Añadir <code>self</code> como primer parámetro soluciona el error al instante.
-      </p>
-
-      <h2>1.3 Múltiples instancias independientes con estado propio</h2>
-      <p>
-        La verdadera potencia de una clase aparece al instanciar múltiples objetos desde el mismo molde: cada objeto
-        conserva su propio bloque de atributos en memoria, de modo que modificar o consultar a uno jamás altera al otro.
-      </p>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">varios_perros.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
-        </div>
-        <textarea class="code-editor" spellcheck="false">class Perro:
     def __init__(self, nombre, edad):
         self.nombre = nombre
         self.edad = edad
 
-    def cumplir_anios(self):
-        self.edad += 1
-        print(f"¡Feliz cumpleaños, {self.nombre}! Ahora tienes {self.edad}.")
+    def presentarse(self):
+        return f"{self.nombre} tiene {self.edad} años."
 
 
-mi_perro = Perro("Willie", 6)
-tu_perro = Perro("Lucy", 3)
-
-mi_perro.cumplir_anios()
-print(f"Edad de Willie: {mi_perro.edad} | Edad de Lucy: {tu_perro.edad}")</textarea>
-        <pre class="code-output hidden"></pre>
+m1 = Mascota("Toby", 4)
+m2 = Mascota("Luna", 2)
+print(m1.presentarse())
+print(m2.presentarse())</textarea>
       </div>
 
-      <p>
-        En las líneas 11 y 12 se crean dos objetos separados en memoria: <code>mi_perro</code> (con <code>nombre="Willie"</code>
-        y <code>edad=6</code>) y <code>tu_perro</code> (con <code>nombre="Lucy"</code> y <code>edad=3</code>). Al ejecutar
-        <code>mi_perro.cumplir_anios()</code>, <code>self</code> apunta exclusivamente al bloque de Willie; su atributo
-        <code>self.edad</code> sube a <code>7</code>, mientras Lucy sigue intacta con <code>3</code> años.
-      </p>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">identidad_objetos.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
-        </div>
-        <textarea class="code-editor" spellcheck="false">class Perro:
-    def __init__(self, nombre):
-        self.nombre = nombre
-
-a = Perro("Max")
-b = Perro("Max")
-print("¿Mismo objeto en memoria?:", a is b)
-print("ID de a:", id(a), "| ID de b:", id(b))</textarea>
-        <pre class="code-output hidden"></pre>
-      </div>
-
-      <p>
-        Incluso cuando dos instancias reciben exactamente los mismos argumentos (<code>Perro("Max")</code>), Python crea
-        dos objetos independientes en direcciones de memoria distintas, como confirma <code>a is b</code> devolviendo
-        <code>False</code>. Cada objeto conserva su propio espacio de atributos y su propio ciclo de vida en memoria.
-      </p>
-      <p>
-        Esta separación es la base de los sistemas orientados a objetos: puedes tener mil usuarios conectados, diez mil
-        productos en un catálogo o cien enemigos en pantalla usando exactamente la misma definición de clase, sin que
-        el estado de un objeto interfiera jamás con el de otro.
-      </p>
-
-      <h3>Fábrica interactiva de objetos</h3>
-      <p>
-        Prueba el molde <code>Perro</code> en vivo: escribe un nombre y una edad, crea varias instancias y llama a sus métodos para ver cómo cada tarjeta mantiene su propio estado.
-      </p>
       <div id="m8-factory-viz" class="viz-card"></div>
 
+      <h2>2. ¿Qué es exactamente <code>__init__</code> y por qué existe <code>self</code>?</h2>
+      <p>
+        El método especial <code>__init__</code> (con doble guion bajo a cada lado) se ejecuta automáticamente en el
+        instante en que creas una instancia. Su misión es inicializar los atributos de ese objeto recién nacido. El primer
+        parámetro se llama <code>self</code> por convención universal y representa <strong>la instancia concreta que está
+        ejecutando el método en ese momento</strong>.
+      </p>
+      <p>
+        Cuando escribes <code>m1.presentarse()</code>, Python traduce internamente esa llamada a
+        <code>Mascota.presentarse(m1)</code>: pasa <code>m1</code> de forma automática como primer argumento hacia
+        <code>self</code>. Por eso al definir un método siempre declaras <code>self</code> primero, pero al llamarlo
+        sobre la instancia nunca lo pasas a mano.
+      </p>
+
+      <div class="code-playground" data-filename="cuenta_kiosco.py">
+        <textarea class="code-editor" spellcheck="false">class CuentaKiosco:
+    """Lleva el saldo de un cliente frecuente."""
+
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def cargar(self, monto):
+        self.saldo += monto
+        return self.saldo
+
+    def resumen(self):
+        return f"{self.titular}: \${self.saldo}"
+
+
+c1 = CuentaKiosco("Camila", 2000)
+c1.cargar(1500)
+print(c1.resumen())</textarea>
+      </div>
+
+      <p>
+        Fíjate en cómo la clase <code>CuentaKiosco</code> mejora radicalmente la organización frente a un diccionario
+        suelto. Si usaras un diccionario común, cualquiera podría escribir por error una clave mal escrita como
+        <code>cuenta["saldoo"] = 500</code> sin enterarse hasta mucho después, y cada vez que quisieras cargar saldo o
+        imprimir un comprobante tendrías que buscar la función suelta correspondiente y pasarle el diccionario a mano.
+        Con una clase, tanto el estado interno como las operaciones válidas viven juntos bajo un contrato claro y
+        predecible.
+      </p>
+      <p>
+        Además, puedes crear cien instancias distintas de <code>CuentaKiosco</code> en una lista o diccionario y cada
+        una conservará su propio titular y saldo en memoria sin mezclar datos. Cuando llamas a <code>c1.cargar(1500)</code>,
+        Python busca el método <code>cargar</code> en la clase <code>CuentaKiosco</code>, enlaza <code>self</code> con
+        <code>c1</code> y actualiza únicamente <code>c1.saldo</code>. Ese mecanismo uniforme es la base sobre la que se
+        construyen bibliotecas enteras de Python, desde manejo de archivos hasta interfaces gráficas y ciencia de datos.
+      </p>
+
       <div class="callout">
-        <div class="callout-title">No pongas <code>return</code> con un valor dentro de <code>__init__</code></div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          El método <code>__init__</code> solo inicializa <code>self</code> y debe devolver implícitamente <code>None</code>.
-          Si intentas hacer <code>return self.nombre</code> dentro de <code>__init__</code>, Python lanzará
-          <code>TypeError: __init__() should return None</code>.
+          Crea una segunda instancia <code>c2 = CuentaKiosco("Mateo")</code> sin pasar el saldo inicial y comprueba que
+          arranca en <code>0</code> mientras <code>c1</code> conserva sus <code>3500</code> sin interferirse.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Olvidar los paréntesis al instanciar: <code>Perro</code> vs. <code>Perro(...)</code></div>
+      <h2>3. Errores reales al definir y usar clases</h2>
+      <p>
+        Los dos tropiezos más frecuentes al comenzar con POO son olvidar escribir <code>self</code> en la firma de un
+        método y consultar un atributo con un nombre distinto al que guardaste en <code>__init__</code>. Ejecuta el
+        siguiente bloque para ver el mensaje exacto de <code>TypeError</code> que entrega Python 3.12 cuando falta
+        <code>self</code>.
+      </p>
+
+      <p>
+        Leer con atención estos dos mensajes de error te dará velocidad al programar objetos reales: siempre que veas
+        que un método recibió un argumento de más respecto a su firma, revisa si olvidaste declarar <code>self</code>; y
+        siempre que aparezca un error de atributo faltante, vuelve al constructor y verifica que hayas escrito el prefijo
+        <code>self.</code> delante del nombre correcto.
+      </p>
+
+      <div class="code-playground" data-filename="error_falta_self.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">class Perro:
+    def ladrar():
+        print("¡Guau!")
+
+p = Perro()
+p.ladrar()</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>self</code> en la firma de un método</div>
         <p>
-          Si escribes <code>p = Perro</code> sin paréntesis, no creas ningún perro; solo guardas una referencia a la clase
-          misma y luego fallará al intentar acceder a <code>p.nombre</code>.
+          Al llamar a <code>p.ladrar()</code> sin <code>self</code> en la definición, Python envía <code>p</code>
+          automáticamente y lanza en Python 3.12:
+        </p>
+        <pre><code>TypeError: Perro.ladrar() takes 0 positional arguments but 1 was given</code></pre>
+        <p>
+          Ese argumento "extra" que menciona el error es precisamente la instancia <code>p</code>. Agrega siempre
+          <code>self</code> como primer parámetro de cada método de instancia.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Sin <code>self.</code>, las variables dentro de <code>__init__</code> desaparecen</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: leer un atributo inexistente u olvidar un argumento de <code>__init__</code></div>
         <p>
-          Si escribes <code>nombre = nombre</code> en vez de <code>self.nombre = nombre</code>, estarás creando una variable
-          local temporal que muere al terminar <code>__init__</code>, lanzando <code>AttributeError</code> en cuanto
-          intentes leer ese atributo desde otro método o desde fuera.
+          Si olvidas escribir <code>self.edad = edad</code> y luego lees <code>p.edad</code>, Python 3.12 detiene la
+          ejecución con:
         </p>
+        <pre><code>AttributeError: 'Perro' object has no attribute 'edad'</code></pre>
+        <p>
+          Y si instancias <code>Perro()</code> omitiendo un argumento obligatorio de <code>__init__</code>, verás:
+        </p>
+        <pre><code>TypeError: Perro.__init__() missing 1 required positional argument: 'nombre'</code></pre>
       </div>
 
-      <div class="callout">
-        <div class="callout-title"><code>self</code> es una convención universal, no una palabra reservada</div>
-        <p>
-          Aunque técnicamente Python aceptaría otro nombre para el primer parámetro, toda la comunidad y las herramientas
-          de análisis exigen usar siempre <code>self</code> en métodos de instancia para mantener el código legible por
-          cualquier desarrollador.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="exercise-mount" data-exercise-id="ej-9-1"></div>
-      <div class="exercise-mount" data-exercise-id="ej-9-2"></div>
-      <div class="exercise-mount" data-exercise-id="ej-9-3"></div>
-    `
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En una clase Python, ¿qué representa el parámetro <code>self</code> dentro de <code>__init__</code> y los métodos?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: self no es una palabra reservada fija del lenguaje ni un número; apunta al objeto actual.">
+            <input type="radio" name="q-m8-1-1" value="a" /> El nombre del archivo <code>.py</code> actual
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! self referencia a la instancia concreta sobre la cual se invocó el método.">
+            <input type="radio" name="q-m8-1-1" value="b" /> La instancia concreta que está ejecutando el método
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no es una copia de todas las instancias creadas.">
+            <input type="radio" name="q-m8-1-1" value="c" /> Una lista global con todos los objetos de la clase
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué devuelve un método o función en Python si termina sin ejecutar un <code>return</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Toda función o método sin return devuelve implícitamente None.">
+            <input type="radio" name="q-m8-1-2" value="a" /> <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no devuelve self automáticamente salvo que tú escribas return self.">
+            <input type="radio" name="q-m8-1-2" value="b" /> <code>self</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no lanza error; simplemente entrega None.">
+            <input type="radio" name="q-m8-1-2" value="c" /> Lanza <code>AttributeError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Escribes <code>def saludar():</code> dentro de <code>class Cliente:</code> y llamas a <code>c.saludar()</code>. ¿Qué error aparece?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: SyntaxError ocurre al escribir mal la gramática, no al omitir self.">
+            <input type="radio" name="q-m8-1-3" value="a" /> <code>SyntaxError</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el método sí existe como atributo, así que no es AttributeError.">
+            <input type="radio" name="q-m8-1-3" value="b" /> <code>AttributeError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Python pasa la instancia c automáticamente y lanza TypeError porque el método declara 0 parámetros.">
+            <input type="radio" name="q-m8-1-3" value="c" /> <code>TypeError</code> por recibir 1 argumento posicional inesperado
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Una clase (<code>PascalCase</code>) es el plano; cada instancia creada al llamarla es un objeto independiente.</li>
+          <li><code>__init__(self, ...)</code> inicializa los atributos propios de cada nueva instancia.</li>
+          <li><code>self</code> siempre va primero en la definición de métodos, pero Python lo pasa automáticamente al llamar.</li>
+          <li>Omitir <code>self</code> dispara <code>TypeError</code>; leer un atributo no guardado dispara <code>AttributeError</code>.</li>
+          <li>Unir datos y métodos en una clase evita pasar diccionarios sueltos de una función a otra.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-2">Lección 2: Trabajar con clases e instancias</a>
+          aprenderás a dar valores iniciales por defecto, validar cambios de estado con métodos y distinguir atributos de
+          instancia frente a atributos de clase.
+        </p>
+      </section>
+`
   },
   {
     id: "m8-leccion-2",
+    v: 2,
     title: "Lección 2. Trabajar con clases e instancias",
-    isSub: true,
+    isSub: false,
     html: `
       <h1>Módulo 8 · Lección 2: Trabajar con clases e instancias</h1>
-      <p>
-        Una vez que creas una clase para modelar una entidad real —por ejemplo un automóvil en una agencia o una cuenta
-        bancaria—, el objeto no permanece congelado para siempre. El kilometraje aumenta con cada viaje, el saldo sube y
-        baja, y algunas reglas de negocio nunca deben romperse: ningún cuentakilómetros legítimo puede retroceder ni una
-        cuenta estándar quedar con saldo negativo por error.
-      </p>
-      <p>
-        En esta lección aprenderás a definir atributos con valores iniciales predeterminados, las tres formas de
-        modificar atributos protegiendo invariantes de negocio y cómo evitar una de las trampas más peligrosas de la POO
-        en Python: los atributos de clase mutables.
-      </p>
 
-      <h2>2.1 Atributos con valor por defecto en <code>__init__</code></h2>
-      <p>
-        No todos los atributos de una instancia deben pedirse como argumentos al usuario al crearla. Si todo automóvil
-        nuevo sale de fábrica con cero kilómetros, puedes inicializar <code>self.cuentakilometros = 0</code> directamente
-        en <code>__init__</code> sin incluirlo en la lista de parámetros.
-      </p>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">coche.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-1">Crear y usar una clase</a></span>
         </div>
-        <textarea class="code-editor" spellcheck="false">class Coche:
-    """Representa un coche con kilometraje inicializado en cero."""
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Definir atributos con valor inicial por defecto dentro de <code>__init__</code> sin exigirlos como parámetro.</li>
+            <li>Actualizar e incrementar atributos a través de métodos validadores que protejan reglas del negocio.</li>
+            <li>Distinguir entre <strong>atributos de instancia</strong> (únicos por objeto) y <strong>atributos de clase</strong> (compartidos).</li>
+            <li>Evitar el error de declarar listas o diccionarios mutables directamente a nivel de clase.</li>
+          </ul>
+        </div>
+      </section>
 
-    def __init__(self, fabricante, modelo, anio):
-        self.fabricante = fabricante
+      <p class="lesson-hook">
+        Un vehículo recién salido de la automotora siempre parte con <code>0</code> kilómetros en el odómetro, y una
+        tarjeta de transporte no debería aceptar que alguien le asigne saldo negativo por error. En esta lección verás
+        cómo controlar el estado interno de tus instancias mediante valores iniciales, métodos con validación y una
+        separación clara entre atributos de clase y de instancia.
+      </p>
+
+      <h2>1. Atributos con valor inicial y métodos que validan cambios</h2>
+      <p>
+        No todos los atributos tienen que recibirse como parámetros en <code>__init__</code>. Si todo bus o automóvil
+        comienza con <code>self.kilometraje = 0</code>, basta asignarlo directamente dentro del constructor. Luego, en
+        lugar de modificar <code>bus.kilometraje = -50</code> a mano desde afuera, ofreces métodos dedicados como
+        <code>actualizar_kilometraje(nuevo_km)</code> e <code>incrementar_kilometraje(km)</code> que rechazan retrocesos
+        o valores negativos.
+      </p>
+      <p>
+        Este principio se conoce como <strong>encapsulamiento de reglas</strong>: la propia clase cuida que su estado
+        permanezca siempre coherente, sin depender de que cada parte del programa recuerde repetir el mismo
+        <code>if</code> antes de tocar un atributo.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-2-a">Si el odómetro está en <code>120</code> km e intentas llamar a <code>actualizar_odometro(80)</code>, ¿qué valor quedará guardado al final?</label>
+          <textarea id="pred-m8-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Queda en <code>120</code> km porque la validación impide retroceder el odómetro.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="odometro_validado.py">
+        <textarea class="code-editor" spellcheck="false">class BusInterurbano:
+    """Representa un bus con control seguro de kilometraje."""
+
+    def __init__(self, marca, modelo, anio):
+        self.marca = marca
         self.modelo = modelo
         self.anio = anio
-        self.cuentakilometros = 0
+        self.odometro = 0
 
-    def obtener_nombre_descriptivo(self):
-        return f"{self.anio} {self.fabricante} {self.modelo}".title()
+    def actualizar_odometro(self, km):
+        if km >= self.odometro:
+            self.odometro = km
+            return True
+        return False
 
-    def leer_cuentakilometros(self):
-        print(f"Este coche tiene {self.cuentakilometros} kilómetros.")
+    def sumar_viaje(self, km):
+        if km > 0:
+            self.odometro += km
 
 
-mi_coche = Coche("audi", "a4", 2024)
-print(mi_coche.obtener_nombre_descriptivo())
-mi_coche.leer_cuentakilometros()</textarea>
-        <pre class="code-output hidden"></pre>
+bus = BusInterurbano("Marcopolo", "Paradiso", 2024)
+bus.actualizar_odometro(120)
+print("¿Permitió retroceder a 80?:", bus.actualizar_odometro(80))
+bus.sumar_viaje(45)
+print("Kilometraje final:", bus.odometro)</textarea>
       </div>
 
-      <p>
-        En la línea 8, Python crea el atributo <code>cuentakilometros</code> dentro de cada instancia nueva con valor
-        <code>0</code>. Este patrón evita obligar a quien instancia la clase a pasar un argumento obvio cada vez que crea
-        un objeto recién salido de fábrica.
-      </p>
-      <p>
-        En la línea 11, el método <code>obtener_nombre_descriptivo</code> lee los atributos de <code>self</code> y retorna
-        un string formateado en lugar de imprimirlo directamente, permitiendo al código llamador decidir si desea
-        mostrarlo en consola, guardarlo en un archivo de registro o enviarlo a una interfaz web.
-      </p>
-
-      <h2>2.2 Las 3 formas de modificar un atributo y proteger invariantes</h2>
-      <p>
-        A medida que el programa avanza, puedes cambiar el estado de una instancia de tres maneras: directamente desde
-        afuera con notación de punto, mediante un método que reemplaza el valor validando reglas (<strong>invariantes</strong>),
-        o mediante un método incremental que suma una cantidad positiva al valor actual.
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Forma</th>
-            <th>Ejemplo</th>
-            <th>Cuándo usarla</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Directamente en la instancia</strong></td>
-            <td><code>mi_coche.cuentakilometros = 23</code></td>
-            <td>Cambios simples cuando no hay reglas que validar.</td>
-          </tr>
-          <tr>
-            <td><strong>2. Mediante método con validación</strong></td>
-            <td><code>mi_coche.actualizar_cuentakilometros(23)</code></td>
-            <td>Protege invariantes (impedir que el kilometraje retroceda).</td>
-          </tr>
-          <tr>
-            <td><strong>3. Incremento mediante método</strong></td>
-            <td><code>mi_coche.incrementar_cuentakilometros(100)</code></td>
-            <td>Suma un delta verificado al estado actual.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">coche_metodos.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
-        </div>
-        <textarea class="code-editor" spellcheck="false">class Coche:
-    def __init__(self, fabricante, modelo, anio):
-        self.fabricante = fabricante
-        self.modelo = modelo
-        self.anio = anio
-        self.cuentakilometros = 0
-
-    def actualizar_cuentakilometros(self, kilometraje):
-        if kilometraje >= self.cuentakilometros:
-            self.cuentakilometros = kilometraje
-        else:
-            print("¡No puedes hacer retroceder el cuentakilómetros!")
-
-    def incrementar_cuentakilometros(self, kms):
-        if kms >= 0:
-            self.cuentakilometros += kms
-
-    def leer_cuentakilometros(self):
-        print(f"Este coche tiene {self.cuentakilometros} kilómetros.")
-
-
-mi_coche = Coche("subaru", "outback", 2021)
-mi_coche.actualizar_cuentakilometros(23500)
-mi_coche.actualizar_cuentakilometros(15000)
-mi_coche.incrementar_cuentakilometros(100)
-mi_coche.leer_cuentakilometros()</textarea>
-        <pre class="code-output hidden"></pre>
-      </div>
-
-      <p>
-        En la línea 23, <code>23500 &gt;= 0</code> se cumple y actualiza <code>self.cuentakilometros</code>. En la línea
-        24, el intento de bajar el marcador a <code>15000</code> falla la condición <code>15000 &gt;= 23500</code> y es
-        rechazado por el método, preservando la integridad del objeto. En la línea 25 sumamos <code>100</code> km de forma
-        segura.
-      </p>
-
-      <h3>Demo interactiva: Coche en vivo</h3>
-      <p>
-        Crea un coche y prueba las tres formas de actualizar el kilometraje. Si intentas retroceder con <code>actualizar_cuentakilometros()</code>, verás la validación en acción.
-      </p>
       <div id="m8-car-live" class="viz-card"></div>
 
-      <h2>2.3 Trampa clásica: atributo de clase mutable compartido entre instancias</h2>
+      <h2>2. Atributos de instancia frente a atributos de clase</h2>
       <p>
-        Un error muy frecuente consiste en declarar una lista <code>trucos = []</code> directamente debajo de
-        <code>class Perro:</code> (a nivel de clase) en vez de inicializar <code>self.trucos = []</code> dentro de
-        <code>__init__</code>. Todo atributo definido en el cuerpo de la clase pertenece a la <strong>clase</strong> y se
-        comparte entre todas las instancias:
+        Un <strong>atributo de instancia</strong> se crea dentro de <code>__init__</code> usando <code>self.nombre</code>
+        y pertenece exclusivamente a ese objeto. Un <strong>atributo de clase</strong>, en cambio, se declara directamente
+        en el cuerpo de la clase (fuera de <code>__init__</code>) y es <strong>compartido por todas las instancias</strong>.
+      </p>
+      <p>
+        Los atributos de clase son ideales para constantes comunes como <code>IVA = 0.19</code> o
+        <code>MONEDA = "CLP"</code>, o para un contador compartido de objetos creados. Sin embargo, si colocas una lista
+        mutable como <code>pedidos = []</code> a nivel de clase y haces <code>self.pedidos.append(...)</code>, todas las
+        instancias escribirán sobre la misma lista compartida.
       </p>
 
-      <div class="code-block"><pre><code>class Perro:
-    trucos = []   # ¡TRAMPA! Atributo de clase compartido
+      <div class="code-playground" data-filename="atributos_clase_vs_instancia.py">
+        <textarea class="code-editor" spellcheck="false">class ProductoFeria:
+    moneda = "CLP"  # Atributo de clase (constante compartida)
 
-    def __init__(self, nombre):
+    def __init__(self, nombre, precio):
         self.nombre = nombre
+        self.precio = precio
+        self.etiquetas = []  # Atributo de instancia (propio de cada objeto)
 
-p1 = Perro("Willie")
-p2 = Perro("Lucy")
-p1.trucos.append("sentarse")
+    def agregar_etiqueta(self, texto):
+        self.etiquetas.append(texto)
 
-print(p2.trucos)   # ¡Imprime ['sentarse'] aunque Lucy nunca aprendió nada!</code></pre></div>
 
-      <p>
-        Al llamar <code>p1.trucos.append(...)</code>, Python no encuentra <code>trucos</code> en <code>p1</code>, sube a
-        la clase <code>Perro</code> y muta esa única lista compartida entre todas las instancias existentes y futuras.
-        Veamos la versión correcta inicializando el atributo por instancia dentro de <code>__init__</code> para mantener
-        el estado de cada perro aislado:
-      </p>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">atributos_instancia_seguros.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
-        </div>
-        <textarea class="code-editor" spellcheck="false">class Perro:
-    especie = "Canis familiaris"  # Inmutable compartido (seguro)
-
-    def __init__(self, nombre):
-        self.nombre = nombre
-        self.trucos = []          # Lista propia por cada instancia
-
-p1 = Perro("Willie")
-p2 = Perro("Lucy")
-p1.trucos.append("sentarse")
-
-print("Trucos de Willie:", p1.trucos)
-print("Trucos de Lucy:", p2.trucos)</textarea>
-        <pre class="code-output hidden"></pre>
+p1 = ProductoFeria("Palta Hass", 3800)
+p2 = ProductoFeria("Tomate Limachino", 1600)
+p1.agregar_etiqueta("oferta")
+print(p1.nombre, p1.etiquetas, p1.moneda)
+print(p2.nombre, p2.etiquetas, p2.moneda)</textarea>
       </div>
-
-      <p>
-        Aquí <code>especie</code> es un string inmutable igual para todos los perros (buen uso de atributo de clase),
-        mientras que <code>self.trucos = []</code> dentro de <code>__init__</code> crea una lista independiente en memoria
-        para cada perro. Cuando llamas a <code>p1.trucos.append("sentarse")</code>, únicamente se modifica la lista
-        alojada en <code>p1</code>, mientras que <code>p2.trucos</code> permanece intacta como <code>[]</code>.
-      </p>
 
       <div class="interactive-widget" id="m8-class-vs-inst-lab">
         <div class="widget-title">Atributo de clase mutable vs. atributo de instancia</div>
@@ -443,284 +384,406 @@ print("Trucos de Lucy:", p2.trucos)</textarea>
         <div class="div-cards" id="m8-cvi-cards" style="margin-top:8px;"></div>
       </div>
 
+      <h2>3. Métodos especiales útiles: <code>__str__</code> para imprimir limpio</h2>
+      <p>
+        Si imprimes directamente una instancia sin definir <code>__str__(self)</code>, Python muestra una cadena técnica
+        poco legible con la dirección de memoria (como <code>&lt;__main__.Bus object at 0x...&gt;</code>). Al definir
+        <code>__str__(self)</code> devolviendo una cadena descriptiva, cualquier <code>print(instancia)</code> o
+        f-string mostrará un resumen claro y determinista.
+      </p>
+
+      <p>
+        Además de facilitar la depuración en consola, implementar este método convierte tus instancias en salidas claras
+        para boletas, registros de eventos y pruebas automáticas, sin depender nunca de direcciones de memoria variables.
+      </p>
+
+      <div class="code-playground" data-filename="metodo_str.py">
+        <textarea class="code-editor" spellcheck="false">class TarjetaTransporte:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def __str__(self):
+        return f"Tarjeta({self.titular}, saldo=\${self.saldo})"
+
+
+t = TarjetaTransporte("Sofía", 4200)
+print(t)</textarea>
+      </div>
+
+      <p>
+        Pensar en los métodos como guardianes del estado cambia por completo la manera en que diseñas programas medianos.
+        En lugar de repartir validaciones repetidas por todo tu archivo principal cada vez que un usuario recarga una
+        tarjeta o registra un viaje en bus, concentras la regla una sola vez dentro del método de la clase. Si mañana la
+        empresa decide prohibir recargas mayores a un límite diario o exigir un mínimo de saldo, editas un único método y
+        todas las instancias del sistema heredan la regla nueva al instante.
+      </p>
+      <p>
+        También conviene distinguir bien cuándo un dato merece ser atributo de clase y cuándo pertenece a la instancia.
+        Pregúntate siempre si ese valor puede variar de un objeto a otro o si podría modificarse en plena ejecución. Una
+        moneda oficial o una tasa fija compartida encaja bien como atributo de clase; en cambio, un saldo, un odómetro,
+        un carrito de compras o una lista de etiquetas siempre deben crearse en <code>__init__</code> sobre
+        <code>self</code> para garantizar aislamiento completo entre objetos.
+      </p>
+
       <div class="callout">
-        <div class="callout-title">Atributos de clase solo para constantes o datos inmutables compartidos</div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          Nunca definas listas, diccionarios ni conjuntos mutables como atributos de clase si cada instancia va a
-          modificarlos por su cuenta; muévelos siempre a <code>self.campo = ...</code> dentro de <code>__init__</code>
-          para garantizar que cada objeto mantenga su estado aislado.
+          Agrega un método <code>pagar_pasaje(self, tarifa)</code> que solo descuente si <code>self.saldo &gt;= tarifa</code>
+          y devuelva <code>True</code> o <code>False</code>. Prueba llamarlo dos veces seguidas y luego imprime
+          <code>t</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado con leer un atributo inexistente (<code>AttributeError</code>)</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: lista mutable declarada como atributo de clase</div>
         <p>
-          Si intentas acceder a <code>mi_coche.color</code> sin haberlo definido en <code>__init__</code> ni asignado
-          antes, Python lanza <code>AttributeError: 'Coche' object has no attribute 'color'</code> inmediatamente en
-          tiempo de ejecución.
+          Si declaras <code>etiquetas = []</code> directamente bajo <code>class Producto:</code> en vez de
+          <code>self.etiquetas = []</code> dentro de <code>__init__</code>, llamar a <code>p1.etiquetas.append("oferta")</code>
+          también hace aparecer <code>"oferta"</code> dentro de <code>p2.etiquetas</code>. Inicializa siempre las
+          colecciones mutables dentro de <code>__init__</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">No crees atributos nuevos "al vuelo" fuera de <code>__init__</code></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: devolver algo que no sea <code>str</code> desde <code>__str__</code></div>
         <p>
-          Aunque Python permite hacer <code>mi_coche.apodo = "Rayo"</code> desde fuera, declarar todos los atributos
-          posibles dentro de <code>__init__</code> documenta la estructura completa del objeto en un solo lugar y evita
-          que algunas instancias tengan atributos distintos a otras.
+          Si escribes <code>def __str__(self): return self.saldo</code> devolviendo un entero en lugar de una cadena,
+          al hacer <code>print(t)</code> Python 3.12 lanza:
+        </p>
+        <pre><code>TypeError: __str__ returned non-string (type int)</code></pre>
+        <p>
+          Asegúrate de que <code>__str__</code> devuelva siempre una cadena (<code>str</code>), por ejemplo usando una f-string.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Protege los incrementos negativos en métodos de acumulación</div>
-        <p>
-          Si tu método <code>incrementar_cuentakilometros(kms)</code> no verifica <code>if kms &gt;= 0:</code>, alguien
-          podría pasar <code>-5000</code> y burlar la protección de retroceso del odómetro, corrompiendo el historial
-          del vehículo.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="exercise-mount" data-exercise-id="ej-9-4"></div>
-      <div class="exercise-mount" data-exercise-id="ej-9-5"></div>
-    `
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. ¿Dónde debes inicializar una lista propia de cada instancia (por ejemplo el historial de compras de un cliente)?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: fuera de __init__ se vuelve atributo de clase compartido por todos los clientes.">
+            <input type="radio" name="q-m8-2-1" value="a" /> Directamente en el cuerpo de la clase como <code>historial = []</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: como valor por defecto mutable en __init__ también se comparte entre instancias.">
+            <input type="radio" name="q-m8-2-1" value="b" /> Como valor por defecto <code>def __init__(self, historial=[]):</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Asignar self.historial = [] dentro de __init__ crea una lista nueva e independiente para cada instancia.">
+            <input type="radio" name="q-m8-2-1" value="c" /> Dentro de <code>__init__</code> con <code>self.historial = []</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué patrón evita el bug del valor por defecto mutable cuando un parámetro opcional recibe una lista?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: pasar lista=[] en la firma crea una única lista compartida.">
+            <input type="radio" name="q-m8-2-2" value="a" /> Usar <code>lista=[]</code> directamente en la firma
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Usar lista=None e inicializar [] dentro si es None garantiza aislamiento entre llamadas.">
+            <input type="radio" name="q-m8-2-2" value="b" /> Usar <code>lista=None</code> y crear <code>[]</code> dentro si es <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: usar *args cambia la firma a tupla de argumentos variables.">
+            <input type="radio" name="q-m8-2-2" value="c" /> Reemplazarlo siempre por <code>*args</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Por qué conviene actualizar el odómetro con un método en lugar de asignarlo directo desde afuera?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Un método permite validar reglas como rechazar retrocesos o montos negativos en un solo lugar.">
+            <input type="radio" name="q-m8-2-3" value="a" /> Porque el método puede validar reglas y rechazar valores inválidos
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python permite asignar atributos directamente, aunque saltarse la validación sea riesgoso.">
+            <input type="radio" name="q-m8-2-3" value="b" /> Porque Python prohíbe modificar atributos con el operador <code>=</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los atributos de instancia no desaparecen al asignarlos.">
+            <input type="radio" name="q-m8-2-3" value="c" /> Porque asignar un atributo directo borra la instancia
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-4"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-5"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Los atributos con valor inicial fijo (como <code>self.odometro = 0</code>) se asignan dentro de <code>__init__</code>.</li>
+          <li>Usa métodos validadores para proteger las reglas del estado y evitar datos inconsistentes.</li>
+          <li>Los atributos de instancia viven en <code>self</code>; los atributos de clase se comparten entre todos los objetos.</li>
+          <li>Nunca declares listas o diccionarios mutables a nivel de clase si deben ser propios de cada instancia.</li>
+          <li>Define <code>__str__(self)</code> devolviendo una cadena para que <code>print(objeto)</code> sea claro y determinista.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-3">Lección 3: Herencia</a> aprenderás a crear clases
+          especializadas a partir de una clase base usando <code>super()</code>, sobrescritura y composición.
+        </p>
+      </section>
+`
   },
   {
     id: "m8-leccion-3",
+    v: 2,
     title: "Lección 3. Herencia",
-    isSub: true,
+    isSub: false,
     html: `
       <h1>Módulo 8 · Lección 3: Herencia</h1>
-      <p>
-        Supongamos que ya tienes una clase <code>Coche</code> probada y funcionando en producción, y ahora necesitas
-        modelar autos eléctricos. Podrías copiar y pegar todo el código de <code>Coche</code> dentro de una nueva clase
-        <code>CocheElectrico</code>, pero duplicarías docenas de líneas y cualquier corrección futura tendría que aplicarse
-        en ambos archivos.
-      </p>
-      <p>
-        Para reutilizar y especializar clases existentes sin duplicación, Python ofrece dos herramientas complementarias de
-        diseño orientado a objetos: la <strong>herencia</strong> (relación <em>"es-un"</em>) y la
-        <strong>composición</strong> (relación <em>"tiene-un"</em>).
-      </p>
 
-      <h2>3.1 Clase padre vs. clase hija, <code>super().__init__</code> y error por olvidarlo</h2>
-      <p>
-        Cuando una clase es una versión especializada de otra —un <code>CocheElectrico</code> <strong>es un</strong>
-        <code>Coche</code>—, escribimos el nombre de la clase padre entre paréntesis:
-        <code>class CocheElectrico(Coche):</code>. La hija hereda todos los métodos y atributos del padre, y dentro de su
-        propio <code>__init__</code> debe invocar a <code>super().__init__(...)</code> para ejecutar primero la
-        inicialización del padre.
-      </p>
-
-      <div class="code-block"><pre><code>class CocheElectrico(Coche):
-    def __init__(self, fabricante, modelo, anio):
-        # ¡Olvidamos llamar a super().__init__(fabricante, modelo, anio)!
-        self.bateria = 40
-
-mi_ev = CocheElectrico("nissan", "leaf", 2024)
-print(mi_ev.obtener_nombre_descriptivo())
-
-# Traceback (most recent call last):
-#   File "super_err.py", line 7, in &lt;module&gt;
-#     print(mi_ev.obtener_nombre_descriptivo())
-# AttributeError: 'CocheElectrico' object has no attribute 'anio'</code></pre></div>
-
-      <p>
-        Como <code>CocheElectrico</code> definió su propio <code>__init__</code> sin llamar a <code>super().__init__</code>,
-        el constructor de <code>Coche</code> nunca corrió, dejando al objeto sin <code>self.anio</code>,
-        <code>self.fabricante</code> ni <code>self.modelo</code> y provocando el <code>AttributeError</code> al llamar
-        al método heredado <code>obtener_nombre_descriptivo()</code> sobre una instancia incompleta en memoria.
-      </p>
-
-      <h2>3.2 Sobrescritura de métodos (<em>overriding</em>) y composición ("tiene-un")</h2>
-      <p>
-        Si un método del padre no encaja en la hija (por ejemplo <code>llenar_tanque()</code> en un auto eléctrico),
-        basta definir un método con el mismo nombre en la clase hija para <strong>sobrescribirlo</strong>. Además, cuando
-        un subsistema crece demasiado (como los detalles de la batería), conviene extraerlo a su propia clase
-        <code>Bateria</code> y guardar una instancia en <code>self.bateria = Bateria()</code>: eso es
-        <strong>composición</strong> (un coche eléctrico <strong>tiene una</strong> batería).
-      </p>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">coche_electrico.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-2">Clases e instancias</a></span>
         </div>
-        <textarea class="code-editor" spellcheck="false">class Coche:
-    def __init__(self, fabricante, modelo, anio):
-        self.fabricante = fabricante
-        self.modelo = modelo
-        self.anio = anio
-
-    def obtener_nombre_descriptivo(self):
-        return f"{self.anio} {self.fabricante} {self.modelo}".title()
-
-    def llenar_tanque(self):
-        print("Llenando el tanque de gasolina.")
-
-
-class Bateria:
-    def __init__(self, tamano_bateria=40):
-        self.tamano_bateria = tamano_bateria
-
-    def describir_bateria(self):
-        print(f"Este coche tiene una batería de {self.tamano_bateria} kWh.")
-
-
-class CocheElectrico(Coche):
-    def __init__(self, fabricante, modelo, anio):
-        super().__init__(fabricante, modelo, anio)
-        self.bateria = Bateria()
-
-    def llenar_tanque(self):
-        print("¡Este coche no necesita tanque de gasolina!")
-
-
-mi_tesla = CocheElectrico("nissan", "leaf", 2024)
-print(mi_tesla.obtener_nombre_descriptivo())
-mi_tesla.bateria.describir_bateria()
-mi_tesla.llenar_tanque()</textarea>
-        <pre class="code-output hidden"></pre>
-      </div>
-
-      <p>
-        En la línea 24, <code>super().__init__(...)</code> delega al padre la creación de <code>fabricante</code>,
-        <code>modelo</code> y <code>anio</code>. Acto seguido, la línea 25 crea una instancia de <code>Bateria</code> y la
-        asigna a <code>self.bateria</code>. Así, en la línea 33 accedemos en cadena: primero <code>mi_tesla.bateria</code>
-        devuelve el objeto <code>Bateria</code> y sobre él llamamos a <code>.describir_bateria()</code>.
-      </p>
-      <p>
-        En la línea 34, Python busca <code>llenar_tanque</code> primero en <code>CocheElectrico</code>; al encontrarlo allí,
-        ejecuta la versión sobrescrita sin subir a <code>Coche</code>, mientras que cualquier instancia directa de
-        <code>Coche</code> sigue usando su método original.
-      </p>
-
-      <h2>3.3 Cuándo preferir composición sobre herencia profunda</h2>
-      <p>
-        La herencia es excelente para jerarquías claras de 1 o 2 niveles, pero encadenar cuatro o cinco niveles de
-        herencia vuelve frágil el diseño porque cualquier cambio en una clase base afecta en cascada a todas las hijas.
-        La composición permite armar objetos complejos combinando piezas pequeñas independientes y fáciles de probar.
-      </p>
-
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">composicion_flexible.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Crear una subclase con <code>class Hija(Padre):</code> e inicializar la clase base mediante <code>super().__init__(...)</code>.</li>
+            <li>Sobrescribir métodos heredados para adaptar el comportamiento en la clase hija.</li>
+            <li>Usar <strong>composición</strong> (instancias como atributos) cuando un objeto "tiene un" componente complejo.</li>
+            <li>Verificar relaciones de herencia con <code>isinstance()</code> y decidir entre herencia y composición.</li>
+          </ul>
         </div>
-        <textarea class="code-editor" spellcheck="false">class Motor:
-    def __init__(self, potencia_hp):
-        self.potencia_hp = potencia_hp
+      </section>
 
-class Vehiculo:
-    def __init__(self, modelo, motor):
-        self.modelo = modelo
-        self.motor = motor
-
-auto = Vehiculo("Sedan", Motor(180))
-print(f"{auto.modelo} con motor de {auto.motor.potencia_hp} HP")</textarea>
-        <pre class="code-output hidden"></pre>
-      </div>
-
-      <p>
-        Al recibir <code>Motor(180)</code> por composición en <code>Vehiculo</code>, puedes intercambiar motores distintos
-        sin crear subclases nuevas como <code>SedanMotor180</code> o <code>SedanMotor220</code>. Cada componente se
-        mantiene pequeño, enfocado en su única responsabilidad y fácil de probar de forma aislada antes de ensamblarlo en
-        el objeto principal.
-      </p>
-      <p>
-        Como regla práctica de arquitectura: usa herencia cuando una clase sea genuinamente un subtipo especializado de otra
-        (<em>"es-un"</em>) y prefiera compartir la mayoría de su interfaz, y usa composición cuando un objeto simplemente
-        necesite delegar trabajo en una pieza auxiliar (<em>"tiene-un"</em>).
+      <p class="lesson-hook">
+        Supón que ya tienes una clase <code>Vehiculo</code> probada con marca, modelo y kilometraje, y ahora necesitas
+        modelar un <code>BusElectrico</code> que además tenga batería y autonomía. Copiar y pegar toda la clase original
+        duplicaría errores. Con la <strong>herencia</strong>, una clase hija hereda automáticamente todos los atributos y
+        métodos de su clase padre y solo agrega o ajusta lo que la hace diferente.
       </p>
 
-      <div class="code-playground">
-        <div class="code-header">
-          <span class="code-filename">isinstance_check.py</span>
-          <div class="code-actions">
-            <button type="button" class="code-btn copy-btn">Copiar</button>
-            <button type="button" class="code-btn reset-btn">Restablecer</button>
-            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
-          </div>
-        </div>
-        <textarea class="code-editor" spellcheck="false">class Animal:
-    pass
-
-class Perro(Animal):
-    pass
-
-p = Perro()
-print("¿Es Perro?:", isinstance(p, Perro))
-print("¿También es Animal?:", isinstance(p, Animal))</textarea>
-        <pre class="code-output hidden"></pre>
-      </div>
-
+      <h2>1. Heredar con <code>super().__init__()</code> y sobrescribir métodos</h2>
       <p>
-        Con <code>isinstance(p, Animal)</code> confirmamos la relación <em>"es-un"</em>: toda instancia de la clase hija
-        es reconocida automáticamente también como instancia de su clase padre. También existe la función complementaria
-        <code>issubclass(Perro, Animal)</code>, que comprueba directamente en memoria si una clase hereda de otra sin
-        necesidad de crear instancias previas.
+        Al escribir <code>class BusElectrico(Vehiculo):</code> indicas que todo bus eléctrico <strong>es un</strong>
+        vehículo. Dentro del <code>__init__</code> de la clase hija, llamas a <code>super().__init__(marca, modelo)</code>
+        para delegar la inicialización de los atributos heredados a la clase padre sin repetir código. Después, puedes
+        añadir atributos exclusivos (como <code>self.kwh</code>) o redefinir (<strong>sobrescribir</strong>) un método
+        del padre con el mismo nombre para cambiar su respuesta en la hija.
       </p>
 
-      <h3>Visualizador interactivo de herencia</h3>
-      <p>
-        Haz clic en cualquier método del árbol para ver si se hereda del padre, si fue sobrescrito en la hija o si pertenece a un atributo compuesto.
-      </p>
       <div id="m8-inherit-tree" class="viz-card"></div>
 
-      <h3>Juego: ¿Quién responde?</h3>
-      <p>
-        Observa la jerarquía y la llamada al método. Elige qué versión se ejecutará.
-      </p>
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-3-a">Al llamar a <code>ev.describir()</code>, ¿se ejecuta la versión de <code>Vehiculo</code> o la sobrescrita en <code>BusElectrico</code>?</label>
+          <textarea id="pred-m8-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python busca primero el método en la clase hija (<code>BusElectrico</code>), por lo que ejecuta la versión sobrescrita e incluye la capacidad en kWh.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="herencia_super.py">
+        <textarea class="code-editor" spellcheck="false">class Vehiculo:
+    def __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+
+    def describir(self):
+        return f"{self.marca} {self.modelo}"
+
+
+class BusElectrico(Vehiculo):
+    def __init__(self, marca, modelo, kwh=120):
+        super().__init__(marca, modelo)
+        self.kwh = kwh
+
+    def describir(self):
+        return f"{super().describir()} (eléctrico {self.kwh} kWh)"
+
+
+ev = BusElectrico("BYD", "K9", 250)
+print(ev.describir())
+print("¿Es Vehiculo?:", isinstance(ev, Vehiculo))</textarea>
+      </div>
+
       <div id="m8-who-responds" class="viz-card"></div>
 
+      <h2>2. Composición: instancias como atributos ("tiene un")</h2>
+      <p>
+        Cuando una clase empieza a acumular demasiados detalles de un subcomponente —por ejemplo, voltaje, ciclos de
+        carga, temperatura y autonomía de una batería— conviene extraer ese componente a su propia clase
+        <code>Bateria</code> y guardar una instancia dentro de <code>BusElectrico</code> (<code>self.bateria = Bateria(kwh)</code>).
+      </p>
+      <p>
+        Esa técnica se llama <strong>composición</strong> y responde a la regla de diseño: usa herencia para relaciones
+        <strong>"es un"</strong> (un <code>BusElectrico</code> es un <code>Vehiculo</code>) y composición para
+        relaciones <strong>"tiene un"</strong> (un <code>BusElectrico</code> tiene una <code>Bateria</code>).
+      </p>
+
+      <div class="code-playground" data-filename="composicion_bateria.py">
+        <textarea class="code-editor" spellcheck="false">class Bateria:
+    def __init__(self, kwh=120):
+        self.kwh = kwh
+
+    def autonomia_km(self):
+        return self.kwh * 2
+
+
+class BusElectrico:
+    def __init__(self, marca, kwh=120):
+        self.marca = marca
+        self.bateria = Bateria(kwh)
+
+
+bus = BusElectrico("Yutong", 200)
+print(f"{bus.marca} -> autonomía: {bus.bateria.autonomia_km()} km")</textarea>
+      </div>
+
+      <p>
+        Comprender cómo Python resuelve un método en una jerarquía de herencia te ahorrará confusiones cuando depures
+        clases grandes. Cada vez que invocas <code>ev.describir()</code>, el intérprete sigue un orden de búsqueda claro:
+        primero revisa si el método está definido en la clase exacta del objeto (<code>BusElectrico</code>); si no lo
+        encuentra allí, sube hacia su clase padre (<code>Vehiculo</code>) y así sucesivamente hasta llegar a la clase
+        raíz <code>object</code>. Por eso, sobrescribir un método en la hija reemplaza el comportamiento únicamente para
+        las instancias hijas, dejando intactas a las instancias creadas directamente desde la clase padre.
+      </p>
+      <p>
+        Por otra parte, la composición se vuelve indispensable apenas notas que una clase empieza a crecer demasiado o a
+        mezclar responsabilidades distintas. Si un vehículo tiene motor, batería y registro de mantenciones, modelar cada
+        subsistema como una clase pequeña e independiente permite probar la batería por separado, reutilizarla en una
+        bicicleta eléctrica o un camión y mantener cada archivo corto y fácil de leer. En la práctica profesional, muchos
+        equipos prefieren la composición por defecto y reservan la herencia para especializaciones genuinas donde la
+        relación "es un" se cumple sin excepciones.
+      </p>
+
       <div class="callout">
-        <div class="callout-title">No pases <code>self</code> dentro de <code>super().__init__(...)</code></div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          En Python 3, <code>super()</code> ya vincula la instancia automáticamente. Escribir
-          <code>super().__init__(self, fabricante)</code> provoca un <code>TypeError</code> por exceso de argumentos.
-          Además, a diferencia de Python 2.7 donde se escribía <code>super(ClaseHija, self)</code>, en Python 3 moderno
-          basta con <code>super()</code> sin argumentos.
+          Agrega un método <code>mejorar_bateria(self)</code> en <code>Bateria</code> que suba <code>self.kwh</code> a
+          <code>300</code> si es menor, llámalo con <code>bus.bateria.mejorar_bateria()</code> y vuelve a consultar
+          <code>autonomia_km()</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">La clase padre debe estar definida antes que la hija</div>
+      <h2>3. Herencia vs. composición en la práctica</h2>
+      <table>
+        <thead>
+          <tr><th>Criterio</th><th>Herencia (<code>es un</code>)</th><th>Composición (<code>tiene un</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Relación natural</td><td><code>Admin</code> es un <code>Usuario</code>.</td><td><code>BusElectrico</code> tiene una <code>Bateria</code>.</td></tr>
+          <tr><td>Reutilización</td><td>Hereda interfaz y atributos del padre.</td><td>Delega trabajo a una instancia interna.</td></tr>
+          <tr><td>Flexibilidad</td><td>Acopla hija y padre en jerarquía fija.</td><td>Permite cambiar o combinar piezas fácilmente.</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Una pregunta práctica muy útil antes de elegir herencia es comprobar si la frase "todo X es siempre un Y" tiene
+        sentido real en tu problema. Un bus eléctrico siempre es un vehículo y un administrador siempre es un usuario,
+        por lo que heredar atributos y métodos base simplifica el diseño y evita duplicación. En cambio, una cafetería
+        contiene una máquina de café y un pedido contiene productos: ahí la composición mantiene cada clase pequeña,
+        intercambiable y mucho más fácil de mantener cuando cambian los requisitos del sistema.
+      </p>
+      <p>
+        Al escribir subclases, acostúmbrate también a verificar siempre que el constructor hijo invoque al constructor del
+        padre al comienzo de su cuerpo, antes de inicializar los atributos propios de la subclase.
+      </p>
+
+      <div class="code-playground" data-filename="error_olvido_super.py" data-expected-error="AttributeError">
+        <textarea class="code-editor" spellcheck="false">class Usuario:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+class Admin(Usuario):
+    def __init__(self, nombre, nivel):
+        self.nivel = nivel  # Faltó super().__init__(nombre)
+
+a = Admin("Camila", 1)
+print(a.nombre)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>super().__init__(...)</code> en la subclase</div>
         <p>
-          Si declaras <code>class CocheElectrico(Coche):</code> líneas arriba de <code>class Coche:</code> dentro del
-          mismo archivo, Python lanzará <code>NameError: name 'Coche' is not defined</code> porque evalúa las clases de
-          arriba hacia abajo.
+          Si defines <code>__init__</code> en la clase hija y olvidas llamar a <code>super().__init__(...)</code>, el
+          constructor del padre nunca se ejecuta y al leer un atributo heredado Python 3.12 lanza:
+        </p>
+        <pre><code>AttributeError: 'Admin' object has no attribute 'nombre'</code></pre>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: forzar herencia cuando la relación es "tiene un"</div>
+        <p>
+          Hacer <code>class Bus(Bateria):</code> solo para reutilizar <code>autonomia_km()</code> confunde el modelo:
+          un bus <em>no es</em> una batería. Usa composición (<code>self.bateria = Bateria(...)</code>) siempre que un
+          objeto contenga a otro como componente.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Llama a <code>super()</code> primero dentro de <code>__init__</code></div>
-        <p>
-          Inicializa primero los atributos heredados con <code>super().__init__(...)</code> antes de añadir o modificar
-          atributos propios de la subclase, evitando sobrescribir cambios por accidente o leer atributos del padre aún
-          no creados.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado al sobrescribir métodos cambiando sus parámetros</div>
-        <p>
-          Si el padre define <code>mover(self, distancia)</code> y la hija lo sobrescribe como <code>mover(self)</code> sin
-          parámetro, romperás el código que esperaba tratar a ambos objetos de forma uniforme (principio de sustitución de
-          Liskov). Procura mantener firmas compatibles en los métodos sobrescritos, o usa parámetros opcionales con valor
-          por defecto si la subclase necesita un dato extra.
-        </p>
-      </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. Si una subclase define su propio <code>__init__</code>, ¿qué debe hacer para inicializar los atributos heredados?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! super().__init__(...) ejecuta el constructor de la clase padre sobre la misma instancia.">
+            <input type="radio" name="q-m8-3-1" value="a" /> Llamar a <code>super().__init__(...)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: cuando la hija define __init__, reemplaza al del padre salvo que llame a super().">
+            <input type="radio" name="q-m8-3-1" value="b" /> Nada, Python ejecuta ambos constructores solos
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: del no inicializa atributos heredados.">
+            <input type="radio" name="q-m8-3-1" value="c" /> Usar <code>del self</code> al principio
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-mount" data-exercise-id="ej-9-6"></div>
-      <div class="exercise-mount" data-exercise-id="ej-9-7"></div>
-      <div class="exercise-mount" data-exercise-id="ej-9-8"></div>
-      <div class="exercise-mount" data-exercise-id="ej-9-9"></div>
-    `
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué sucede si pasas una lista a un método sin copiarla y el método llama a <code>.pop()</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python pasa una referencia al mismo objeto lista, no una copia.">
+            <input type="radio" name="q-m8-3-2" value="a" /> La lista original afuera queda intacta
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: mutar una lista recibida es completamente válido y no lanza TypeError.">
+            <input type="radio" name="q-m8-3-2" value="b" /> Lanza <code>TypeError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! La lista original también pierde el elemento porque ambas referencias apuntan al mismo objeto.">
+            <input type="radio" name="q-m8-3-2" value="c" /> La lista original afuera también se modifica
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. Quieres modelar que una <code>Cafeteria</code> tiene una <code>MaquinaCafe</code>. ¿Qué diseño encaja mejor?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: una cafetería no es una máquina de café; forzar herencia ensucia la jerarquía.">
+            <input type="radio" name="q-m8-3-3" value="a" /> Herencia: <code>class Cafeteria(MaquinaCafe):</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Es una relación 'tiene un', ideal para composición (self.maquina = MaquinaCafe()).">
+            <input type="radio" name="q-m8-3-3" value="b" /> Composición: guardar una instancia de <code>MaquinaCafe</code> como atributo
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: las variables globales rompen el aislamiento entre distintas cafeterías.">
+            <input type="radio" name="q-m8-3-3" value="c" /> Usar variables globales fuera de toda clase
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-7"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-8"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-9"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>class Hija(Padre):</code> hereda los atributos y métodos de la clase base sin duplicar código.</li>
+          <li>Llama a <code>super().__init__(...)</code> dentro del constructor de la hija para inicializar la parte heredada.</li>
+          <li>Redefinir un método con el mismo nombre en la hija sobrescribe el comportamiento heredado.</li>
+          <li>Usa herencia para relaciones "es un" y composición (instancias como atributos) para relaciones "tiene un".</li>
+          <li><code>isinstance(obj, Clase)</code> comprueba si un objeto pertenece a una clase o a cualquiera de sus subclases.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-4">Lección 4: Importar clases</a> aprenderás a separar tus
+          clases en módulos <code>.py</code> limpios y conectar módulos que dependen entre sí.
+        </p>
+      </section>
+`
   }
 ];

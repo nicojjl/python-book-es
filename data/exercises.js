@@ -4937,730 +4937,995 @@ def total_con_iva(monto, tasa=0.19):
 
   "ej-9-1": {
     id: "ej-9-1",
-    title: "Ejercicio 9-1: Restaurante",
+    level: 1,
+    title: "Ejercicio 9-1: Clase Picada con métodos básicos",
     description:
-      "Crea una clase <code>Restaurante</code> con <code>__init__(self, nombre_restaurante, tipo_cocina)</code>, el método <code>describir_restaurante()</code> y <code>abrir_restaurante()</code>. Crea una instancia, imprime sus dos atributos y llama a ambos métodos.",
+      "Crea una clase <code>Restaurante</code> con <code>__init__(self, nombre, cocina)</code> que guarde ambos atributos, y dos métodos que <strong>devuelvan</strong> texto con <code>return</code>: <code>describir(self)</code> devolviendo <code>&lt;nombre&gt; sirve cocina &lt;cocina&gt;.</code> y <code>abrir(self)</code> devolviendo <code>&lt;nombre&gt; está abierto.</code>.",
     filename: "ejercicio_9_1.py",
     starterCode: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        # Guarda los atributos
+    def __init__(self, nombre, cocina):
+        # Guarda self.nombre y self.cocina
         pass
-
-    def describir_restaurante(self):
-        pass
-
-    def abrir_restaurante(self):
-        pass
-
-mi_restaurante = Restaurante("La Pasta", "italiana")
 `,
     solution: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    """Modela una picada o restaurante local."""
 
-    def describir_restaurante(self):
-        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
 
-    def abrir_restaurante(self):
-        print(f"¡{self.nombre_restaurante} está abierto!")
+    def describir(self):
+        return f"{self.nombre} sirve cocina {self.cocina}."
 
-
-mi_restaurante = Restaurante("La Pasta", "italiana")
-print(mi_restaurante.nombre_restaurante)
-print(mi_restaurante.tipo_cocina)
-mi_restaurante.describir_restaurante()
-mi_restaurante.abrir_restaurante()`,
+    def abrir(self):
+        return f"{self.nombre} está abierto."`,
+    hints: [
+      "Dentro de `__init__` asigna `self.nombre = nombre` y `self.cocina = cocina`.",
+      "En `describir(self)` usa `return f\"{self.nombre} sirve cocina {self.cocina}.\"`.",
+      "En `abrir(self)` devuelve `f\"{self.nombre} está abierto.\"` respetando la tilde en `está`."
+    ],
     tests: [
-      { label: "Imprime atributos y llama a los métodos", inputs: [], regex: "(?=[\\s\\S]*La Pasta)(?=[\\s\\S]*italiana)[\\s\\S]+abierto" }
+      {
+        label: "Instancia típica (La Picada del Puerto)",
+        appendCode: 'r = Restaurante("La Picada", "chilena")\nprint("RET:", r.describir(), "|", r.abrir())',
+        regex: "(?:^|[\\r\\n])RET: La Picada sirve cocina chilena\\. \\| La Picada está abierto\\.(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: dos instancias independientes",
+        appendCode: 'a = Restaurante("Sol", "peruana")\nb = Restaurante("Luna", "mexicana")\nprint("RET:", a.nombre, b.cocina)',
+        regex: "(?:^|[\\r\\n])RET: Sol mexicana(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'r = Restaurante("El Fogón", "patagónica")\nprint("RET:", r.describir())',
+        regex: "(?:^|[\\r\\n])RET: El Fogón sirve cocina patagónica\\.(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
-      { requireDefs: ["__init__", "describir_restaurante", "abrir_restaurante"], message: "Define `__init__`, `describir_restaurante` y `abrir_restaurante`." }
+      { requireClasses: ["Restaurante"], message: "Debes definir la clase `Restaurante`." },
+      { requireDefs: ["__init__", "describir", "abrir"], message: "Define `__init__`, `describir` y `abrir`." },
+      { requireReturn: true, message: "Usa `return` en los métodos." },
+      { forbidConstReturn: true, message: "Usa `self.nombre` y `self.cocina` en el retorno, no textos fijos." }
     ]
   },
 
   "ej-9-2": {
     id: "ej-9-2",
-    title: "Ejercicio 9-2: Tres restaurantes",
+    level: 2,
+    title: "Ejercicio 9-2: Múltiples instancias de CuentaKiosco",
     description:
-      "Usando la clase <code>Restaurante</code>, crea tres instancias diferentes y llama a <code>describir_restaurante()</code> en cada una.",
+      "Define la clase <code>CuentaKiosco</code> con <code>__init__(self, titular, saldo=0)</code>, un método <code>cargar(self, monto)</code> que sume <code>monto</code> a <code>self.saldo</code> solo si <code>monto &gt; 0</code> y devuelva el saldo, y <code>resumen(self)</code> que devuelva <code>&lt;titular&gt;: $&lt;saldo&gt;</code>.",
     filename: "ejercicio_9_2.py",
-    starterCode: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
-
-    def describir_restaurante(self):
-        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
-
-# Crea 3 instancias y llama a describir_restaurante() en cada una
+    starterCode: `class CuentaKiosco:
+    # Implementa __init__, cargar y resumen
+    pass
 `,
-    solution: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    solution: `class CuentaKiosco:
+    """Administra el saldo prepago de un cliente del kiosco."""
 
-    def describir_restaurante(self):
-        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
 
+    def cargar(self, monto):
+        if monto > 0:
+            self.saldo += monto
+        return self.saldo
 
-r1 = Restaurante("La Pasta", "italiana")
-r2 = Restaurante("Sakura", "japonesa")
-r3 = Restaurante("El Asador", "parrilla")
-
-r1.describir_restaurante()
-r2.describir_restaurante()
-r3.describir_restaurante()`,
+    def resumen(self):
+        return f"{self.titular}: \${self.saldo}"`,
+    hints: [
+      "Asigna `self.titular = titular` y `self.saldo = saldo` en `__init__(self, titular, saldo=0)`.",
+      "En `cargar(self, monto)` verifica `if monto > 0: self.saldo += monto` y devuelve `self.saldo`.",
+      "En `resumen(self)` devuelve `f\"{self.titular}: ${self.saldo}\"`."
+    ],
     tests: [
-      { label: "Describe 3 restaurantes en líneas distintas", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+      {
+        label: "Carga positiva y resumen",
+        appendCode: 'c = CuentaKiosco("Camila", 1000)\nc.cargar(2500)\nprint("RET:", c.resumen())',
+        regex: "(?:^|[\\r\\n])RET: Camila: \\$3500(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: saldo por defecto 0 y carga negativa ignorada",
+        appendCode: 'c = CuentaKiosco("Mateo")\nc.cargar(-500)\nprint("RET:", c.resumen())',
+        regex: "(?:^|[\\r\\n])RET: Mateo: \\$0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: dos cuentas aisladas",
+        appendCode: 'c1 = CuentaKiosco("Ana", 500)\nc2 = CuentaKiosco("Luis", 200)\nc1.cargar(100)\nprint("RET:", c1.saldo, c2.saldo)',
+        regex: "(?:^|[\\r\\n])RET: 600 200(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
-      { requireCalls: ["describir_restaurante"], message: "Llama a `describir_restaurante()`." }
+      { requireClasses: ["CuentaKiosco"], message: "Define la clase `CuentaKiosco`." },
+      { requireDefs: ["__init__", "cargar", "resumen"], message: "Define `__init__`, `cargar` y `resumen`." },
+      { requireIf: true, message: "Valida con `if` que el monto sea positivo." },
+      { requireReturn: true, message: "Usa `return` en `cargar` y `resumen`." }
     ]
   },
 
   "ej-9-3": {
     id: "ej-9-3",
-    title: "Ejercicio 9-3: Usuarios",
+    level: 2,
+    title: "Ejercicio 9-3: Clase Usuario de comunidad",
     description:
-      "Crea una clase <code>Usuario</code> con atributos <code>nombre</code>, <code>apellido</code> y al menos otro atributo (por ejemplo, <code>ciudad</code>). Añade los métodos <code>describir_usuario()</code> y <code>saludar_usuario()</code>, y crea varias instancias.",
+      "Crea la clase <code>Usuario</code> con <code>__init__(self, nombre, apellido, ciudad)</code> y dos métodos con <code>return</code>: <code>nombre_completo(self)</code> devolviendo <code>&lt;Nombre&gt; &lt;Apellido&gt;</code> (con <code>.title()</code>) y <code>saludar(self)</code> devolviendo <code>Hola, &lt;Nombre&gt; de &lt;Ciudad&gt;!</code>.",
     filename: "ejercicio_9_3.py",
     starterCode: `class Usuario:
-    def __init__(self, nombre, apellido, ciudad):
-        pass
-
-    def describir_usuario(self):
-        pass
-
-    def saludar_usuario(self):
-        pass
-
+    # Define __init__, nombre_completo y saludar
+    pass
 `,
     solution: `class Usuario:
+    """Representa a una persona registrada en la plataforma."""
+
     def __init__(self, nombre, apellido, ciudad):
-        self.nombre = nombre
-        self.apellido = apellido
-        self.ciudad = ciudad
+        self.nombre = nombre.strip().title()
+        self.apellido = apellido.strip().title()
+        self.ciudad = ciudad.strip().title()
 
-    def describir_usuario(self):
-        print(f"Usuario: {self.nombre} {self.apellido}, de {self.ciudad}.")
+    def nombre_completo(self):
+        return f"{self.nombre} {self.apellido}"
 
-    def saludar_usuario(self):
-        print(f"¡Hola, {self.nombre}!")
-
-
-u1 = Usuario("Ana", "García", "Madrid")
-u2 = Usuario("Luis", "Pérez", "Santiago")
-
-u1.describir_usuario()
-u1.saludar_usuario()
-u2.describir_usuario()
-u2.saludar_usuario()`,
+    def saludar(self):
+        return f"Hola, {self.nombre} de {self.ciudad}!"`,
+    hints: [
+      "Limpia y capitaliza los atributos en `__init__` con `.strip().title()`.",
+      "`nombre_completo(self)` devuelve `f\"{self.nombre} {self.apellido}\"`.",
+      "`saludar(self)` devuelve `f\"Hola, {self.nombre} de {self.ciudad}!\"`."
+    ],
     tests: [
-      { label: "Describe y saluda al menos a dos usuarios", inputs: [], regex: "^(?:.+\\n){3,}.+$" }
+      {
+        label: "Usuario típico",
+        appendCode: 'u = Usuario("sofía", "paredes", "valdivia")\nprint("RET:", u.nombre_completo(), "|", u.saludar())',
+        regex: "(?:^|[\\r\\n])RET: Sofía Paredes \\| Hola, Sofía de Valdivia!(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: espacios sobrantes",
+        appendCode: 'u = Usuario("  diego ", " rojas ", " lima ")\nprint("RET:", u.nombre_completo())',
+        regex: "(?:^|[\\r\\n])RET: Diego Rojas(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'u = Usuario("lucía", "vega", "quito")\nprint("RET:", u.saludar())',
+        regex: "(?:^|[\\r\\n])RET: Hola, Lucía de Quito!(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
       { requireClasses: ["Usuario"], message: "Define la clase `Usuario`." },
-      { requireDefs: ["__init__", "describir_usuario", "saludar_usuario"], message: "Define `__init__`, `describir_usuario` y `saludar_usuario`." }
+      { requireDefs: ["__init__", "nombre_completo", "saludar"], message: "Define `__init__`, `nombre_completo` y `saludar`." },
+      { requireReturn: true, message: "Devuelve los textos con `return`." },
+      { forbidConstReturn: true, message: "Usa los atributos de `self` en el retorno." }
     ]
   },
 
   "ej-9-4": {
     id: "ej-9-4",
-    title: "Ejercicio 9-4: Clientes atendidos",
+    level: 2,
+    title: "Ejercicio 9-4: Control de comensales atendidos",
     description:
-      "Añade el atributo predeterminado <code>clientes_atendidos = 0</code> a <code>Restaurante</code>. Imprime el valor inicial, modifícalo directamente, y luego implementa <code>establecer_clientes_atendidos(cantidad)</code> e <code>incrementar_clientes_atendidos(incremento)</code>.",
+      "Amplía <code>Restaurante</code> con un atributo inicial <code>self.clientes_atendidos = 0</code> en <code>__init__(self, nombre, cocina)</code>, un método <code>fijar_atendidos(self, cantidad)</code> que solo actualice si <code>cantidad &gt;= self.clientes_atendidos</code> y <code>sumar_atendidos(self, nuevos)</code> que sume solo si <code>nuevos &gt; 0</code>.",
     filename: "ejercicio_9_4.py",
     starterCode: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
-        self.clientes_atendidos = 0
-
-    def establecer_clientes_atendidos(self, cantidad):
-        pass
-
-    def incrementar_clientes_atendidos(self, incremento):
-        pass
-
-restaurante = Restaurante("La Pasta", "italiana")
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
+        # Inicializa self.clientes_atendidos = 0 y define fijar_atendidos y sumar_atendidos
 `,
     solution: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    """Registra el conteo acumulado de clientes atendidos."""
+
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
         self.clientes_atendidos = 0
 
-    def establecer_clientes_atendidos(self, cantidad):
-        self.clientes_atendidos = cantidad
+    def fijar_atendidos(self, cantidad):
+        if cantidad >= self.clientes_atendidos:
+            self.clientes_atendidos = cantidad
+            return True
+        return False
 
-    def incrementar_clientes_atendidos(self, incremento):
-        self.clientes_atendidos += incremento
-
-
-restaurante = Restaurante("La Pasta", "italiana")
-print(restaurante.clientes_atendidos)
-restaurante.clientes_atendidos = 12
-print(restaurante.clientes_atendidos)
-restaurante.establecer_clientes_atendidos(30)
-print(restaurante.clientes_atendidos)
-restaurante.incrementar_clientes_atendidos(15)
-print(restaurante.clientes_atendidos)`,
+    def sumar_atendidos(self, nuevos):
+        if nuevos > 0:
+            self.clientes_atendidos += nuevos
+        return self.clientes_atendidos`,
+    hints: [
+      "Inicializa `self.clientes_atendidos = 0` dentro de `__init__`.",
+      "En `fijar_atendidos`, protege contra retrocesos con `if cantidad >= self.clientes_atendidos:`.",
+      "En `sumar_atendidos`, suma `nuevos` solo cuando `nuevos > 0`."
+    ],
     tests: [
-      { label: "Muestra la evolución de clientes atendidos", inputs: [], regex: "(?=[\\s\\S]*0)(?=[\\s\\S]*45)[\\s\\S]+" }
+      {
+        label: "Fija y suma clientes atendidos",
+        appendCode: 'r = Restaurante("El Rincón", "casera")\nr.fijar_atendidos(15)\nr.sumar_atendidos(5)\nprint("RET:", r.clientes_atendidos)',
+        regex: "(?:^|[\\r\\n])RET: 20(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: rechaza retroceso y suma negativa",
+        appendCode: 'r = Restaurante("Sol", "marina")\nr.fijar_atendidos(30)\nr.fijar_atendidos(10)\nr.sumar_atendidos(-4)\nprint("RET:", r.clientes_atendidos)',
+        regex: "(?:^|[\\r\\n])RET: 30(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: inicia en 0",
+        appendCode: 'r = Restaurante("Norte", "norteña")\nprint("RET:", r.clientes_atendidos)',
+        regex: "(?:^|[\\r\\n])RET: 0(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
       { requireClasses: ["Restaurante"], message: "Define la clase `Restaurante`." },
-      { requireDefs: ["establecer_clientes_atendidos", "incrementar_clientes_atendidos"], message: "Define ambos métodos para modificar `clientes_atendidos`." }
+      { requireDefs: ["__init__", "fijar_atendidos", "sumar_atendidos"], message: "Define los tres métodos solicitados." },
+      { requireIf: true, message: "Valida las actualizaciones con `if`." }
     ]
   },
 
   "ej-9-5": {
     id: "ej-9-5",
-    title: "Ejercicio 9-5: Intentos de inicio de sesión",
+    level: 2,
+    title: "Ejercicio 9-5: Contador de intentos de acceso",
     description:
-      "Añade <code>intentos_login = 0</code> a <code>Usuario</code>. Crea <code>incrementar_intentos_login()</code> (suma 1) y <code>reiniciar_intentos_login()</code> (pone en 0). Llama varias veces a incrementar, imprime, reinicia e imprime de nuevo.",
+      "Crea la clase <code>CuentaUsuario</code> con <code>__init__(self, alias)</code> que inicialice <code>self.intentos = 0</code>, un método <code>registrar_intento(self)</code> que incremente en 1 y devuelva <code>self.intentos</code>, y <code>reiniciar_intentos(self)</code> que lo deje en <code>0</code>.",
     filename: "ejercicio_9_5.py",
-    starterCode: `class Usuario:
-    def __init__(self, nombre, apellido):
-        self.nombre = nombre
-        self.apellido = apellido
-        self.intentos_login = 0
-
-    def incrementar_intentos_login(self):
-        pass
-
-    def reiniciar_intentos_login(self):
-        pass
-
+    starterCode: `class CuentaUsuario:
+    # Define __init__, registrar_intento y reiniciar_intentos
+    pass
 `,
-    solution: `class Usuario:
-    def __init__(self, nombre, apellido):
-        self.nombre = nombre
-        self.apellido = apellido
-        self.intentos_login = 0
+    solution: `class CuentaUsuario:
+    """Controla intentos fallidos de inicio de sesión."""
 
-    def incrementar_intentos_login(self):
-        self.intentos_login += 1
+    def __init__(self, alias):
+        self.alias = alias
+        self.intentos = 0
 
-    def reiniciar_intentos_login(self):
-        self.intentos_login = 0
+    def registrar_intento(self):
+        self.intentos += 1
+        return self.intentos
 
-
-usuario = Usuario("Ana", "García")
-usuario.incrementar_intentos_login()
-usuario.incrementar_intentos_login()
-usuario.incrementar_intentos_login()
-print(f"Intentos: {usuario.intentos_login}")
-usuario.reiniciar_intentos_login()
-print(f"Después de reiniciar: {usuario.intentos_login}")`,
+    def reiniciar_intentos(self):
+        self.intentos = 0
+        return self.intentos`,
+    hints: [
+      "Inicializa `self.intentos = 0` en `__init__`.",
+      "En `registrar_intento(self)` suma `self.intentos += 1` y devuelve `self.intentos`.",
+      "En `reiniciar_intentos(self)` asigna `self.intentos = 0`."
+    ],
     tests: [
-      { label: "Incrementa los intentos y luego los reinicia a 0", inputs: [], regex: "(?=[\\s\\S]*3)(?=[\\s\\S]*0)[\\s\\S]+" }
+      {
+        label: "Tres intentos y luego reinicio",
+        appendCode: 'c = CuentaUsuario("camila")\nc.registrar_intento()\nc.registrar_intento()\nc.registrar_intento()\na = c.intentos\nc.reiniciar_intentos()\nprint("RET:", a, c.intentos)',
+        regex: "(?:^|[\\r\\n])RET: 3 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: dos cuentas no comparten contador",
+        appendCode: 'c1 = CuentaUsuario("a")\nc2 = CuentaUsuario("b")\nc1.registrar_intento()\nprint("RET:", c1.intentos, c2.intentos)',
+        regex: "(?:^|[\\r\\n])RET: 1 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: valor devuelto por registrar_intento",
+        appendCode: 'c = CuentaUsuario("mateo")\nprint("RET:", c.registrar_intento(), c.registrar_intento())',
+        regex: "(?:^|[\\r\\n])RET: 1 2(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Usuario"], message: "Define la clase `Usuario`." },
-      { requireDefs: ["incrementar_intentos_login", "reiniciar_intentos_login"], message: "Define `incrementar_intentos_login` y `reiniciar_intentos_login`." }
+      { requireClasses: ["CuentaUsuario"], message: "Define la clase `CuentaUsuario`." },
+      { requireDefs: ["__init__", "registrar_intento", "reiniciar_intentos"], message: "Define `__init__`, `registrar_intento` y `reiniciar_intentos`." },
+      { requireReturn: true, message: "Devuelve el contador actualizado." }
     ]
   },
 
   "ej-9-6": {
     id: "ej-9-6",
-    title: "Ejercicio 9-6: Puesto de helados",
+    level: 1,
+    title: "Ejercicio 9-6: Subclase Heladeria heredando de Restaurante",
     description:
-      "Crea una clase <code>PuestoDeHelados</code> que herede de <code>Restaurante</code>. Añade el atributo <code>sabores</code> (una lista de sabores) y el método <code>mostrar_sabores()</code>. Crea una instancia y muestra sus sabores.",
+      "Crea una clase base <code>Restaurante(nombre, cocina)</code> y una subclase <code>Heladeria(Restaurante)</code> cuyo <code>__init__(self, nombre, sabores=None)</code> llame a <code>super().__init__(nombre, \"heladería\")</code>, guarde una copia de <code>sabores</code> (o <code>[]</code> si es <code>None</code>) y tenga <code>listar_sabores(self)</code> devolviendo los sabores unidos con <code>\", \"</code>.",
     filename: "ejercicio_9_6.py",
     starterCode: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
 
-class PuestoDeHelados(Restaurante):
-    def __init__(self, nombre_restaurante, tipo_cocina="heladería"):
-        # Usa super().__init__(...) y define self.sabores
-        pass
-
-    def mostrar_sabores(self):
-        pass
-
+# Define la subclase Heladeria(Restaurante) usando super().__init__
 `,
     solution: `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
 
 
-class PuestoDeHelados(Restaurante):
-    def __init__(self, nombre_restaurante, tipo_cocina="heladería"):
-        super().__init__(nombre_restaurante, tipo_cocina)
-        self.sabores = ["vainilla", "chocolate", "fresa"]
+class Heladeria(Restaurante):
+    """Especialización de Restaurante para heladerías artesanales."""
 
-    def mostrar_sabores(self):
-        print(f"Sabores en {self.nombre_restaurante}:")
-        for sabor in self.sabores:
-            print(f"- {sabor}")
+    def __init__(self, nombre, sabores=None):
+        super().__init__(nombre, "heladería")
+        self.sabores = list(sabores) if sabores is not None else []
 
-
-puesto = PuestoDeHelados("Helados Sol")
-puesto.mostrar_sabores()`,
+    def listar_sabores(self):
+        return ", ".join(self.sabores)`,
+    hints: [
+      "Declara `class Heladeria(Restaurante):` y llama a `super().__init__(nombre, \"heladería\")`.",
+      "Evita el default mutable usando `sabores=None` y `self.sabores = list(sabores) if sabores is not None else []`.",
+      "En `listar_sabores(self)` devuelve `\", \".join(self.sabores)`."
+    ],
     tests: [
-      { label: "Muestra los sabores del puesto de helados", inputs: [], regex: "(?=[\\s\\S]*vainilla)[\\s\\S]+" }
+      {
+        label: "Herencia y listado de sabores",
+        appendCode: 'h = Heladeria("Nieve Sur", ["lúcuma", "frambuesa"])\nprint("RET:", isinstance(h, Restaurante), h.cocina, "|", h.listar_sabores())',
+        regex: "(?:^|[\\r\\n])RET: True heladería \\| lúcuma, frambuesa(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: sin sabores iniciales",
+        appendCode: 'h = Heladeria("Frío")\nprint("RET:", repr(h.listar_sabores()), h.sabores)',
+        regex: "(?:^|[\\r\\n])RET: '' \\[\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: 3 sabores",
+        appendCode: 'h = Heladeria("Andes", ["chirimoya", "mango", "cacao"])\nprint("RET:", h.listar_sabores())',
+        regex: "(?:^|[\\r\\n])RET: chirimoya, mango, cacao(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Restaurante", "PuestoDeHelados"], message: "Define `Restaurante` y `PuestoDeHelados`." },
-      { requireSubclass: true, message: "`PuestoDeHelados` debe heredar de `Restaurante`." },
-      { requireSuper: true, message: "Usa `super().__init__(...)` en la clase hija." }
+      { requireClasses: ["Restaurante", "Heladeria"], message: "Define `Restaurante` y `Heladeria`." },
+      { requireSubclass: true, message: "`Heladeria` debe heredar de `Restaurante`." },
+      { requireSuper: true, message: "Usa `super().__init__(...)` en `Heladeria`." },
+      { forbidMutableDefaults: true, message: "Usa `sabores=None`, nunca `sabores=[]`." }
     ]
   },
 
   "ej-9-7": {
     id: "ej-9-7",
-    title: "Ejercicio 9-7: Administrador",
+    level: 2,
+    title: "Ejercicio 9-7: Subclase Administrador con permisos",
     description:
-      "Crea una clase <code>Admin</code> que herede de <code>Usuario</code>. Añade el atributo <code>privilegios</code> (lista de cadenas como <code>'puede publicar'</code>) y el método <code>mostrar_privilegios()</code>.",
+      "Crea <code>Usuario(nombre)</code> y la subclase <code>Administrador(Usuario)</code> cuyo <code>__init__(self, nombre, permisos=None)</code> llame a <code>super().__init__(nombre)</code> y guarde <code>self.permisos</code>. Agrega <code>tiene_permiso(self, accion)</code> que devuelva <code>True</code> si <code>accion in self.permisos</code>.",
     filename: "ejercicio_9_7.py",
     starterCode: `class Usuario:
-    def __init__(self, nombre, apellido):
+    def __init__(self, nombre):
         self.nombre = nombre
-        self.apellido = apellido
 
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = ["puede agregar publicaciones", "puede borrar publicaciones", "puede suspender usuarios"]
-
-    def mostrar_privilegios(self):
-        pass
-
+# Define Administrador(Usuario) con super().__init__ y tiene_permiso(self, accion)
 `,
     solution: `class Usuario:
-    def __init__(self, nombre, apellido):
+    def __init__(self, nombre):
         self.nombre = nombre
-        self.apellido = apellido
 
 
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = [
-            "puede agregar publicaciones",
-            "puede borrar publicaciones",
-            "puede suspender usuarios"
-        ]
+class Administrador(Usuario):
+    """Usuario con lista explícita de permisos administrativos."""
 
-    def mostrar_privilegios(self):
-        print(f"Privilegios de {self.nombre}:")
-        for priv in self.privilegios:
-            print(f"- {priv}")
+    def __init__(self, nombre, permisos=None):
+        super().__init__(nombre)
+        self.permisos = list(permisos) if permisos is not None else []
 
-
-admin = Admin("Carlos", "Ruiz")
-admin.mostrar_privilegios()`,
+    def tiene_permiso(self, accion):
+        return accion in self.permisos`,
+    hints: [
+      "Hereda con `class Administrador(Usuario):` y llama a `super().__init__(nombre)`.",
+      "Inicializa `self.permisos = list(permisos) if permisos is not None else []`.",
+      "En `tiene_permiso(self, accion)` devuelve `accion in self.permisos`."
+    ],
     tests: [
-      { label: "Imprime los privilegios del administrador", inputs: [], regex: "(?=[\\s\\S]*publicaciones)[\\s\\S]+" }
+      {
+        label: "Verifica permiso existente y ausente",
+        appendCode: 'a = Administrador("Camila", ["borrar", "editar"])\nprint("RET:", a.nombre, a.tiene_permiso("editar"), a.tiene_permiso("facturar"))',
+        regex: "(?:^|[\\r\\n])RET: Camila True False(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: administrador sin permisos",
+        appendCode: 'a = Administrador("Luis")\nprint("RET:", isinstance(a, Usuario), a.tiene_permiso("borrar"))',
+        regex: "(?:^|[\\r\\n])RET: True False(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'a = Administrador("Ana", ["auditar"])\nprint("RET:", a.tiene_permiso("auditar"))',
+        regex: "(?:^|[\\r\\n])RET: True(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Usuario", "Admin"], message: "Define `Usuario` y `Admin`." },
-      { requireSubclass: true, message: "`Admin` debe heredar de `Usuario`." },
-      { requireDefs: ["mostrar_privilegios"], message: "Define `mostrar_privilegios`." }
+      { requireClasses: ["Usuario", "Administrador"], message: "Define `Usuario` y `Administrador`." },
+      { requireSubclass: true, message: "`Administrador` debe heredar de `Usuario`." },
+      { requireSuper: true, message: "Usa `super().__init__(nombre)`." },
+      { forbidMutableDefaults: true, message: "No uses `permisos=[]` como valor por defecto." }
     ]
   },
 
   "ej-9-8": {
     id: "ej-9-8",
-    title: "Ejercicio 9-8: Privilegios (composición)",
+    level: 2,
+    title: "Ejercicio 9-8: Composición con clase Privilegios",
     description:
-      "Extrae los privilegios a una clase aparte llamada <code>Privilegios</code> con su método <code>mostrar_privilegios()</code>. Luego usa una instancia de <code>Privilegios</code> como atributo <code>self.privilegios</code> dentro de <code>Admin</code>.",
+      "Aplica composición: define <code>Privilegios(lista=None)</code> con método <code>contar(self)</code> que devuelva cuántos privilegios tiene, y <code>Admin(nombre, lista=None)</code> que guarde <code>self.privilegios = Privilegios(lista)</code> como atributo.",
     filename: "ejercicio_9_8.py",
-    starterCode: `class Usuario:
-    def __init__(self, nombre, apellido):
-        self.nombre = nombre
-        self.apellido = apellido
-
-class Privilegios:
-    def __init__(self, privilegios=None):
-        self.privilegios = privilegios or ["puede agregar publicaciones", "puede borrar publicaciones"]
-
-    def mostrar_privilegios(self):
-        for priv in self.privilegios:
-            print(f"- {priv}")
-
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        # Asigna una instancia de Privilegios a self.privilegios
-        pass
-
+    starterCode: `# Define las clases Privilegios y Admin usando composición (self.privilegios = Privilegios(...))
 `,
-    solution: `class Usuario:
-    def __init__(self, nombre, apellido):
+    solution: `class Privilegios:
+    """Encapsula el conjunto de privilegios de una cuenta."""
+
+    def __init__(self, lista=None):
+        self.lista = list(lista) if lista is not None else []
+
+    def contar(self):
+        return len(self.lista)
+
+
+class Admin:
+    """Administrador compuesto por una instancia de Privilegios."""
+
+    def __init__(self, nombre, lista=None):
         self.nombre = nombre
-        self.apellido = apellido
-
-
-class Privilegios:
-    def __init__(self, privilegios=None):
-        self.privilegios = privilegios or ["puede agregar publicaciones", "puede borrar publicaciones"]
-
-    def mostrar_privilegios(self):
-        for priv in self.privilegios:
-            print(f"- {priv}")
-
-
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = Privilegios()
-
-
-admin = Admin("Elena", "Vega")
-admin.privilegios.mostrar_privilegios()`,
+        self.privilegios = Privilegios(lista)`,
+    hints: [
+      "En `Privilegios.__init__(self, lista=None)` guarda `self.lista` evitando default mutable.",
+      "En `Privilegios.contar(self)` devuelve `len(self.lista)`.",
+      "En `Admin.__init__` crea el componente: `self.privilegios = Privilegios(lista)`."
+    ],
     tests: [
-      { label: "Muestra los privilegios desde el objeto compuesto", inputs: [], regex: "publicaciones" }
+      {
+        label: "Composición con 2 privilegios",
+        appendCode: 'ad = Admin("Sofía", ["crear", "bloquear"])\nprint("RET:", isinstance(ad.privilegios, Privilegios), ad.privilegios.contar())',
+        regex: "(?:^|[\\r\\n])RET: True 2(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: sin privilegios devuelve 0",
+        appendCode: 'ad = Admin("Mateo")\nprint("RET:", ad.privilegios.contar())',
+        regex: "(?:^|[\\r\\n])RET: 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: 3 privilegios",
+        appendCode: 'ad = Admin("Ana", ["a", "b", "c"])\nprint("RET:", ad.nombre, ad.privilegios.contar())',
+        regex: "(?:^|[\\r\\n])RET: Ana 3(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Usuario", "Privilegios", "Admin"], message: "Define `Usuario`, `Privilegios` y `Admin`." },
-      { requireCalls: ["Privilegios", "mostrar_privilegios"], message: "Instancia `Privilegios()` en `Admin` y llama a `mostrar_privilegios()`." }
+      { requireClasses: ["Privilegios", "Admin"], message: "Define `Privilegios` y `Admin`." },
+      { requireCalls: ["Privilegios"], message: "Instancia `Privilegios` dentro de `Admin`." },
+      { forbidMutableDefaults: true, message: "No uses listas mutables como valor por defecto." }
     ]
   },
 
   "ej-9-9": {
     id: "ej-9-9",
-    title: "Ejercicio 9-9: Mejora de batería",
+    level: 3,
+    title: "Ejercicio 9-9: Mejorar batería en BusElectrico (composición)",
     description:
-      "Añade a <code>Bateria</code> el método <code>mejorar_bateria()</code> que cambie <code>tamano_bateria</code> a <code>65</code> si es menor. Crea un <code>CocheElectrico</code>, muestra su autonomía, mejora la batería y vuelve a mostrarla.",
+      "Define <code>Bateria(kwh=120)</code> con <code>autonomia(self)</code> devolviendo <code>self.kwh * 2</code> y <code>mejorar(self)</code> que suba <code>self.kwh</code> a <code>250</code> solo si es menor que <code>250</code>. Luego define <code>BusElectrico(marca, kwh=120)</code> que guarde <code>self.bateria = Bateria(kwh)</code>.",
     filename: "ejercicio_9_9.py",
-    starterCode: `class Coche:
-    def __init__(self, fabricante, modelo, anio):
-        self.fabricante = fabricante
-        self.modelo = modelo
-        self.anio = anio
-
-class Bateria:
-    def __init__(self, tamano_bateria=40):
-        self.tamano_bateria = tamano_bateria
-
-    def obtener_autonomia(self):
-        autonomia = 240 if self.tamano_bateria == 40 else 360
-        print(f"Autonomía aproximada: {autonomia} km.")
-
-    def mejorar_bateria(self):
-        pass
-
-class CocheElectrico(Coche):
-    def __init__(self, fabricante, modelo, anio):
-        super().__init__(fabricante, modelo, anio)
-        self.bateria = Bateria()
-
+    starterCode: `# Define Bateria y BusElectrico con mejora de batería y cálculo de autonomía
 `,
-    solution: `class Coche:
-    def __init__(self, fabricante, modelo, anio):
-        self.fabricante = fabricante
-        self.modelo = modelo
-        self.anio = anio
+    solution: `class Bateria:
+    """Modela la batería de un bus eléctrico."""
+
+    def __init__(self, kwh=120):
+        self.kwh = kwh
+
+    def autonomia(self):
+        return self.kwh * 2
+
+    def mejorar(self):
+        if self.kwh < 250:
+            self.kwh = 250
+        return self.kwh
 
 
-class Bateria:
-    def __init__(self, tamano_bateria=40):
-        self.tamano_bateria = tamano_bateria
+class BusElectrico:
+    """Bus eléctrico compuesto por una instancia de Bateria."""
 
-    def obtener_autonomia(self):
-        autonomia = 240 if self.tamano_bateria == 40 else 360
-        print(f"Autonomía aproximada: {autonomia} km.")
-
-    def mejorar_bateria(self):
-        if self.tamano_bateria < 65:
-            self.tamano_bateria = 65
-
-
-class CocheElectrico(Coche):
-    def __init__(self, fabricante, modelo, anio):
-        super().__init__(fabricante, modelo, anio)
-        self.bateria = Bateria()
-
-
-mi_coche = CocheElectrico("nissan", "leaf", 2024)
-mi_coche.bateria.obtener_autonomia()
-mi_coche.bateria.mejorar_bateria()
-mi_coche.bateria.obtener_autonomia()`,
+    def __init__(self, marca, kwh=120):
+        self.marca = marca
+        self.bateria = Bateria(kwh)`,
+    hints: [
+      "En `Bateria`, `autonomia(self)` devuelve `self.kwh * 2`.",
+      "En `mejorar(self)` comprueba `if self.kwh < 250: self.kwh = 250` para no degradar baterías más grandes.",
+      "En `BusElectrico.__init__` asigna `self.bateria = Bateria(kwh)`."
+    ],
     tests: [
-      { label: "Muestra 240 km antes y 360 km después de mejorar", inputs: [], regex: "(?=[\\s\\S]*240)(?=[\\s\\S]*360)[\\s\\S]+" }
+      {
+        label: "Autonomía inicial y tras mejorar batería",
+        appendCode: 'b = BusElectrico("BYD")\na1 = b.bateria.autonomia()\nb.bateria.mejorar()\na2 = b.bateria.autonomia()\nprint("RET:", a1, a2)',
+        regex: "(?:^|[\\r\\n])RET: 240 500(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: batería mayor a 250 no se reduce",
+        appendCode: 'b = BusElectrico("Yutong", 300)\nb.bateria.mejorar()\nprint("RET:", b.bateria.kwh, b.bateria.autonomia())',
+        regex: "(?:^|[\\r\\n])RET: 300 600(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: batería de 180 mejora a 250",
+        appendCode: 'b = BusElectrico("KingLong", 180)\nb.bateria.mejorar()\nprint("RET:", b.bateria.autonomia())',
+        regex: "(?:^|[\\r\\n])RET: 500(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireClasses: ["Coche", "Bateria", "CocheElectrico"], message: "Define `Coche`, `Bateria` y `CocheElectrico`." },
-      { requireDefs: ["mejorar_bateria"], message: "Define el método `mejorar_bateria`." }
+      { requireClasses: ["Bateria", "BusElectrico"], message: "Define `Bateria` y `BusElectrico`." },
+      { requireDefs: ["autonomia", "mejorar"], message: "Define `autonomia` y `mejorar` en `Bateria`." },
+      { requireIf: true, message: "Usa `if` en `mejorar` para no reducir baterías mayores a 250." },
+      { requireCalls: ["Bateria"], message: "Compón `BusElectrico` con `Bateria(kwh)`." }
     ]
   },
 
   "ej-9-10": {
     id: "ej-9-10",
-    title: "Ejercicio 9-10: Restaurante importado",
+    level: 1,
+    title: "Ejercicio 9-10: Importar clase Restaurante desde módulo",
     description:
-      "Guarda la clase <code>Restaurante</code> en <code>restaurante.py</code> e impórtala en <code>main.py</code> para crear una instancia y llamar a <code>describir_restaurante()</code>.",
+      "En <code>main.py</code>, importa <code>Restaurante</code> desde <code>restaurante.py</code> y define una función <code>crear_resumen(nombre, cocina)</code> que instancie <code>Restaurante</code> y devuelva <code>r.describir()</code>.",
     mainFile: "main.py",
     starterFiles: {
       "restaurante.py": `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
 
-    def describir_restaurante(self):
-        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+    def describir(self):
+        return f"{self.nombre} ({self.cocina})"
 `,
-      "main.py": `# Importa Restaurante desde restaurante.py y úsala aquí
+      "main.py": `# Importa Restaurante desde restaurante y define crear_resumen(nombre, cocina)
 `
     },
     solutionFiles: {
       "restaurante.py": `class Restaurante:
-    def __init__(self, nombre_restaurante, tipo_cocina):
-        self.nombre_restaurante = nombre_restaurante
-        self.tipo_cocina = tipo_cocina
+    def __init__(self, nombre, cocina):
+        self.nombre = nombre
+        self.cocina = cocina
 
-    def describir_restaurante(self):
-        print(f"{self.nombre_restaurante} sirve cocina {self.tipo_cocina}.")
+    def describir(self):
+        return f"{self.nombre} ({self.cocina})"
 `,
       "main.py": `from restaurante import Restaurante
 
-mi_local = Restaurante("El Rincón", "mediterránea")
-mi_local.describir_restaurante()`
+
+def crear_resumen(nombre, cocina):
+    """Crea una instancia de Restaurante y devuelve su descripción."""
+    local = Restaurante(nombre, cocina)
+    return local.describir()`
     },
+    hints: [
+      "Importa con `from restaurante import Restaurante` al inicio de `main.py`.",
+      "Define `def crear_resumen(nombre, cocina):`.",
+      "Crea `local = Restaurante(nombre, cocina)` y devuelve `local.describir()`."
+    ],
     tests: [
-      { label: "Importa Restaurante y describe una instancia", inputs: [], regex: "sirve cocina" }
+      {
+        label: "Resumen de local chileno",
+        appendCode: 'print("RET:", repr(crear_resumen("El Hoyo", "chilena")))',
+        regex: "(?:^|[\\r\\n])RET: 'El Hoyo \\(chilena\\)'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: otro tipo de cocina",
+        appendCode: 'print("RET:", repr(crear_resumen("Arepas Sur", "venezolana")))',
+        regex: "(?:^|[\\r\\n])RET: 'Arepas Sur \\(venezolana\\)'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'print("RET:", repr(crear_resumen("La Mar", "peruana")))',
+        regex: "(?:^|[\\r\\n])RET: 'La Mar \\(peruana\\)'(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireImports: ["restaurante"], message: "Debes importar `restaurante` en `main.py`." }
+      { requireImports: ["restaurante"], message: "Importa desde `restaurante` en `main.py`." },
+      { requireDefs: ["crear_resumen"], message: "Define `crear_resumen` en `main.py`." },
+      { requireCalls: ["Restaurante", "describir"], message: "Instancia `Restaurante` y llama a `.describir()`." },
+      { requireReturn: true, message: "Devuelve el texto con `return`." }
     ]
   },
 
   "ej-9-11": {
     id: "ej-9-11",
-    title: "Ejercicio 9-11: Admin importado",
+    level: 2,
+    title: "Ejercicio 9-11: Importar Admin desde módulo usuarios",
     description:
-      "Guarda <code>Usuario</code>, <code>Privilegios</code> y <code>Admin</code> en <code>usuarios.py</code>. Desde <code>main.py</code>, importa <code>Admin</code>, crea una instancia y llama a <code>mostrar_privilegios()</code>.",
+      "En <code>main.py</code>, importa <code>Admin</code> desde <code>usuarios.py</code> y define <code>total_permisos(nombre, lista)</code> que cree una instancia de <code>Admin</code> y devuelva <code>len(admin.permisos)</code>.",
     mainFile: "main.py",
     starterFiles: {
-      "usuarios.py": `class Usuario:
-    def __init__(self, nombre, apellido):
+      "usuarios.py": `class Admin:
+    def __init__(self, nombre, permisos=None):
         self.nombre = nombre
-        self.apellido = apellido
-
-
-class Privilegios:
-    def __init__(self, privilegios=None):
-        self.privilegios = privilegios or ["puede publicar", "puede moderar"]
-
-    def mostrar_privilegios(self):
-        for p in self.privilegios:
-            print(f"- {p}")
-
-
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = Privilegios()
+        self.permisos = list(permisos) if permisos is not None else []
 `,
-      "main.py": `# Importa Admin desde usuarios.py y muestra sus privilegios
+      "main.py": `# Importa Admin desde usuarios y define total_permisos(nombre, lista)
 `
     },
     solutionFiles: {
-      "usuarios.py": `class Usuario:
-    def __init__(self, nombre, apellido):
+      "usuarios.py": `class Admin:
+    def __init__(self, nombre, permisos=None):
         self.nombre = nombre
-        self.apellido = apellido
-
-
-class Privilegios:
-    def __init__(self, privilegios=None):
-        self.privilegios = privilegios or ["puede publicar", "puede moderar"]
-
-    def mostrar_privilegios(self):
-        for p in self.privilegios:
-            print(f"- {p}")
-
-
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = Privilegios()
+        self.permisos = list(permisos) if permisos is not None else []
 `,
       "main.py": `from usuarios import Admin
 
-admin = Admin("Lucía", "Mora")
-admin.privilegios.mostrar_privilegios()`
+
+def total_permisos(nombre, lista):
+    """Instancia Admin y devuelve la cantidad de permisos asignados."""
+    cuenta = Admin(nombre, lista)
+    return len(cuenta.permisos)`
     },
+    hints: [
+      "Usa `from usuarios import Admin` en `main.py`.",
+      "Crea `cuenta = Admin(nombre, lista)` dentro de `total_permisos`.",
+      "Devuelve `len(cuenta.permisos)`."
+    ],
     tests: [
-      { label: "Importa Admin desde usuarios.py y muestra sus privilegios", inputs: [], regex: "puede" }
+      {
+        label: "Cuenta 2 permisos",
+        appendCode: 'print("RET:", repr(total_permisos("Camila", ["editar", "borrar"])))',
+        regex: "(?:^|[\\r\\n])RET: 2(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: lista vacía devuelve 0",
+        appendCode: 'print("RET:", repr(total_permisos("Mateo", [])))',
+        regex: "(?:^|[\\r\\n])RET: 0(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: 3 permisos",
+        appendCode: 'print("RET:", repr(total_permisos("Ana", ["a", "b", "c"])))',
+        regex: "(?:^|[\\r\\n])RET: 3(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireImports: ["usuarios"], message: "Debes importar `usuarios` en `main.py`." }
+      { requireImports: ["usuarios"], message: "Importa desde `usuarios` en `main.py`." },
+      { requireDefs: ["total_permisos"], message: "Define `total_permisos`." },
+      { requireCalls: ["Admin", "len"], message: "Instancia `Admin` y usa `len(...)`." },
+      { requireReturn: true, message: "Usa `return`." }
     ]
   },
 
   "ej-9-12": {
     id: "ej-9-12",
-    title: "Ejercicio 9-12: Varios módulos",
+    level: 3,
+    title: "Ejercicio 9-12: Cadena de dos módulos (base -> subclase -> main)",
     description:
-      "Separa las clases en dos módulos: <code>usuario.py</code> contiene solo <code>Usuario</code>; <code>admin.py</code> importa <code>Usuario</code> y define <code>Privilegios</code> y <code>Admin</code>. Desde <code>main.py</code>, importa <code>Admin</code> y muestra sus privilegios.",
+      "En <code>main.py</code>, importa <code>BusElectrico</code> desde <code>electrico.py</code> (que a su vez hereda de <code>vehiculo.py</code>) y define <code>resumen_bus(marca, kwh)</code> devolviendo <code>bus.describir()</code>.",
     mainFile: "main.py",
     starterFiles: {
-      "usuario.py": `class Usuario:
-    def __init__(self, nombre, apellido):
-        self.nombre = nombre
-        self.apellido = apellido
+      "vehiculo.py": `class Vehiculo:
+    def __init__(self, marca):
+        self.marca = marca
 `,
-      "admin.py": `from usuario import Usuario
+      "electrico.py": `from vehiculo import Vehiculo
 
-class Privilegios:
-    def __init__(self, privilegios=None):
-        self.privilegios = privilegios or ["puede configurar sistema"]
+class BusElectrico(Vehiculo):
+    def __init__(self, marca, kwh):
+        super().__init__(marca)
+        self.kwh = kwh
 
-    def mostrar_privilegios(self):
-        for p in self.privilegios:
-            print(f"- {p}")
-
-
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = Privilegios()
+    def describir(self):
+        return f"{self.marca} ({self.kwh} kWh)"
 `,
-      "main.py": `# Importa Admin desde admin.py
+      "main.py": `# Importa BusElectrico desde electrico y define resumen_bus(marca, kwh)
 `
     },
     solutionFiles: {
-      "usuario.py": `class Usuario:
-    def __init__(self, nombre, apellido):
-        self.nombre = nombre
-        self.apellido = apellido
+      "vehiculo.py": `class Vehiculo:
+    def __init__(self, marca):
+        self.marca = marca
 `,
-      "admin.py": `from usuario import Usuario
+      "electrico.py": `from vehiculo import Vehiculo
 
-class Privilegios:
-    def __init__(self, privilegios=None):
-        self.privilegios = privilegios or ["puede configurar sistema"]
+class BusElectrico(Vehiculo):
+    def __init__(self, marca, kwh):
+        super().__init__(marca)
+        self.kwh = kwh
 
-    def mostrar_privilegios(self):
-        for p in self.privilegios:
-            print(f"- {p}")
-
-
-class Admin(Usuario):
-    def __init__(self, nombre, apellido):
-        super().__init__(nombre, apellido)
-        self.privilegios = Privilegios()
+    def describir(self):
+        return f"{self.marca} ({self.kwh} kWh)"
 `,
-      "main.py": `from admin import Admin
+      "main.py": `from electrico import BusElectrico
 
-jefe = Admin("Mateo", "Solís")
-jefe.privilegios.mostrar_privilegios()`
+
+def resumen_bus(marca, kwh):
+    """Instancia BusElectrico importado en cadena y devuelve su descripción."""
+    bus = BusElectrico(marca, kwh)
+    return bus.describir()`
     },
+    hints: [
+      "Importa `from electrico import BusElectrico` en `main.py`.",
+      "Crea `bus = BusElectrico(marca, kwh)` dentro de `resumen_bus`.",
+      "Devuelve `bus.describir()`."
+    ],
     tests: [
-      { label: "Usa la cadena usuario -> admin -> main", inputs: [], regex: "configurar" }
+      {
+        label: "Bus BYD 250 kWh",
+        appendCode: 'print("RET:", repr(resumen_bus("BYD", 250)))',
+        regex: "(?:^|[\\r\\n])RET: 'BYD \\(250 kWh\\)'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: batería pequeña",
+        appendCode: 'print("RET:", repr(resumen_bus("Yutong", 90)))',
+        regex: "(?:^|[\\r\\n])RET: 'Yutong \\(90 kWh\\)'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'print("RET:", repr(resumen_bus("Volvo", 320)))',
+        regex: "(?:^|[\\r\\n])RET: 'Volvo \\(320 kWh\\)'(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireImports: ["admin"], message: "Debes importar `admin` en `main.py`." }
+      { requireImports: ["electrico"], message: "Importa desde `electrico` en `main.py`." },
+      { requireDefs: ["resumen_bus"], message: "Define `resumen_bus`." },
+      { requireCalls: ["BusElectrico", "describir"], message: "Instancia `BusElectrico` y llama a `.describir()`." },
+      { requireReturn: true, message: "Usa `return`." }
     ]
   },
 
   "ej-9-13": {
     id: "ej-9-13",
-    title: "Ejercicio 9-13: Reescritura con OrderedDict",
+    level: 1,
+    title: "Ejercicio 9-13: Clase Dado usando random.randint",
     description:
-      "Importa <code>OrderedDict</code> de <code>collections</code>, crea un glosario con al menos 3 términos de Python y sus definiciones, y recórrelo con un bucle para imprimir cada par.",
+      "Importa <code>random</code> y crea la clase <code>Dado</code> con <code>__init__(self, caras=6)</code> y el método <code>lanzar(self)</code> que devuelva <code>random.randint(1, self.caras)</code>.",
     filename: "ejercicio_9_13.py",
-    starterCode: `from collections import OrderedDict
+    starterCode: `import random
 
-glosario = OrderedDict()
-# Agrega al menos 3 términos e imprímelos con un bucle
+class Dado:
+    # Implementa __init__(self, caras=6) y lanzar(self)
+    pass
 `,
-    solution: `from collections import OrderedDict
+    solution: `import random
 
-glosario = OrderedDict()
-glosario["clase"] = "Molde o plano para crear objetos."
-glosario["instancia"] = "Objeto concreto creado a partir de una clase."
-glosario["herencia"] = "Mecanismo para que una clase hija reutilice otra padre."
 
-for termino, definicion in glosario.items():
-    print(f"{termino}: {definicion}")`,
+class Dado:
+    """Simula un dado de N caras usando random.randint."""
+
+    def __init__(self, caras=6):
+        self.caras = caras
+
+    def lanzar(self):
+        return random.randint(1, self.caras)`,
+    hints: [
+      "Guarda `self.caras = caras` en `__init__(self, caras=6)`.",
+      "En `lanzar(self)` devuelve `random.randint(1, self.caras)`.",
+      "Recuerda que `randint(1, self.caras)` incluye ambos extremos."
+    ],
     tests: [
-      { label: "Imprime al menos 3 definiciones del glosario", inputs: [], regex: "^(?:.+\\n){2,}.+$" }
+      {
+        label: "Dado estándar de 6 caras con semilla fija",
+        appendCode: 'random.seed(42)\nd = Dado()\nvals = [d.lanzar() for _ in range(5)]\nprint("RET:", all(1 <= v <= 6 for v in vals), vals)',
+        regex: "(?:^|[\\r\\n])RET: True \\[6, 1, 1, 6, 3\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: dado de 1 cara siempre devuelve 1",
+        appendCode: 'd = Dado(1)\nprint("RET:", d.lanzar(), d.lanzar())',
+        regex: "(?:^|[\\r\\n])RET: 1 1(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: dado de 20 caras con semilla 7",
+        appendCode: 'random.seed(7)\nd = Dado(20)\nprint("RET:", d.lanzar())',
+        regex: "(?:^|[\\r\\n])RET: 11(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireImports: ["collections"], message: "Importa `OrderedDict` desde `collections`." },
-      { requireCalls: ["OrderedDict"], message: "Instancia `OrderedDict()`." }
+      { requireImports: ["random"], message: "Importa el módulo estándar `random`." },
+      { requireClasses: ["Dado"], message: "Define la clase `Dado`." },
+      { requireDefs: ["__init__", "lanzar"], message: "Define `__init__` y `lanzar`." },
+      { requireCalls: ["randint"], message: "Usa `random.randint(...)`." },
+      { requireReturn: true, message: "Devuelve el número con `return`." }
     ]
   },
 
   "ej-9-14": {
     id: "ej-9-14",
-    title: "Ejercicio 9-14: Dados",
+    level: 2,
+    title: "Ejercicio 9-14: Sorteo seguro con random.choice",
     description:
-      "Crea la clase <code>Dado</code> con el atributo <code>caras=6</code> y el método <code>lanzar_dado()</code> que imprima un número aleatorio entre <code>1</code> y <code>self.caras</code> usando <code>random.randint()</code>. Lanza un dado de 6 caras 10 veces, uno de 10 caras 10 veces y uno de 20 caras 10 veces.",
+      "Importa <code>random</code> y escribe la función <code>sortear_ganador(participantes)</code>: si la lista está vacía devuelve <code>None</code>; de lo contrario devuelve un elemento elegido con <code>random.choice(participantes)</code>.",
     filename: "ejercicio_9_14.py",
-    starterCode: `from random import randint
+    starterCode: `import random
 
-class Dado:
-    def __init__(self, caras=6):
-        self.caras = caras
-
-    def lanzar_dado(self):
-        pass
-
+# Define sortear_ganador(participantes) validando lista vacía antes de random.choice
 `,
-    solution: `from random import randint
+    solution: `import random
 
 
-class Dado:
-    def __init__(self, caras=6):
-        self.caras = caras
-
-    def lanzar_dado(self):
-        print(randint(1, self.caras))
-
-
-d6 = Dado(6)
-for _ in range(10):
-    d6.lanzar_dado()
-
-d10 = Dado(10)
-for _ in range(10):
-    d10.lanzar_dado()
-
-d20 = Dado(20)
-for _ in range(10):
-    d20.lanzar_dado()`,
+def sortear_ganador(participantes):
+    """Elige un ganador al azar o devuelve None si no hay participantes."""
+    if not participantes:
+        return None
+    return random.choice(participantes)`,
+    hints: [
+      "Valida primero el caso borde: `if not participantes: return None`.",
+      "Si hay elementos, devuelve `random.choice(participantes)`.",
+      "Evita llamar a `choice([])` para no lanzar `IndexError`."
+    ],
     tests: [
-      { label: "Imprime 30 tiradas válidas (entre 1 y 20)", inputs: [], regex: "^(?:(?:[1-9]|1\\d|20)\\n){29}(?:[1-9]|1\\d|20)$" }
+      {
+        label: "Sorteo reproducible con semilla 42",
+        appendCode: 'random.seed(42)\nprint("RET:", repr(sortear_ganador(["Ana", "Bruno", "Camila", "Diego"])))',
+        regex: "(?:^|[\\r\\n])RET: 'Ana'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: lista vacía devuelve None sin IndexError",
+        appendCode: 'print("RET:", repr(sortear_ganador([])))',
+        regex: "(?:^|[\\r\\n])RET: None(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: un único participante",
+        appendCode: 'print("RET:", repr(sortear_ganador(["Sofía"])))',
+        regex: "(?:^|[\\r\\n])RET: 'Sofía'(?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireImports: ["random"], message: "Importa `random` (por ejemplo `from random import randint`)." },
-      { requireClasses: ["Dado"], message: "Define la clase `Dado`." },
-      { requireCalls: ["randint"], message: "Usa `randint(1, self.caras)`." }
+      { requireImports: ["random"], message: "Importa `random`." },
+      { requireDefs: ["sortear_ganador"], message: "Define `sortear_ganador`." },
+      { requireIf: true, message: "Valida con `if` el caso de lista vacía." },
+      { requireCalls: ["choice"], message: "Usa `random.choice(...)`." },
+      { requireReturn: true, message: "Usa `return`." }
     ]
   },
 
   "ej-9-15": {
     id: "ej-9-15",
-    title: "Ejercicio 9-15: Módulo de la semana (proyecto libre)",
+    level: 3,
+    title: "Ejercicio 9-15: Ranking de ventas con collections.Counter",
     description:
-      "Elige cualquier módulo de la biblioteca estándar de Python (por ejemplo <code>math</code>, <code>datetime</code>, <code>statistics</code> o <code>json</code>), impórtalo, úsalo para calcular o formatear algo e imprime el resultado.",
+      "Importa <code>Counter</code> desde <code>collections</code> y define <code>top_productos(ventas, n=2)</code> que devuelva <code>Counter(ventas).most_common(n)</code>.",
     filename: "ejercicio_9_15.py",
-    starterCode: `import math
+    starterCode: `from collections import Counter
 
-# Usa el módulo estándar que prefieras e imprime un resultado
+# Define top_productos(ventas, n=2) usando Counter y most_common
 `,
-    solution: `import math
+    solution: `from collections import Counter
 
-radio = 5
-area = math.pi * (radio ** 2)
-print(f"Área del círculo de radio {radio}: {area:.2f}")`,
+
+def top_productos(ventas, n=2):
+    """Devuelve los n productos más frecuentes usando Counter."""
+    conteo = Counter(ventas)
+    return conteo.most_common(n)`,
+    hints: [
+      "Crea `conteo = Counter(ventas)` dentro de `top_productos(ventas, n=2)`.",
+      "Devuelve `conteo.most_common(n)`.",
+      "No escribas ningún bucle manual: `Counter` hace todo el conteo por ti."
+    ],
     tests: [
-      { label: "Se ejecuta sin errores y produce salida", inputs: [], regex: "^[\\s\\S]+$" }
+      {
+        label: "Top 2 por defecto",
+        appendCode: 'print("RET:", repr(top_productos(["café", "pan", "café", "jugo", "café", "pan"])))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\('café', 3\\), \\('pan', 2\\)\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: lista vacía devuelve []",
+        appendCode: 'print("RET:", repr(top_productos([])))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\](?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto: n=1",
+        appendCode: 'print("RET:", repr(top_productos(["empanada", "humita", "empanada"], 1)))',
+        regex: "(?:^|[\\r\\n])RET: \\[\\('empanada', 2\\)\\](?:$|[\\r\\n])",
+        hidden: true
+      }
     ],
     astChecks: [
-      { requireAnyImport: true, message: "Importa al menos un módulo de la biblioteca estándar." },
-      { requireCalls: ["print"], message: "Imprime un resultado con `print()`." }
+      { requireImports: ["collections"], message: "Importa `Counter` desde `collections`." },
+      { requireDefs: ["top_productos"], message: "Define `top_productos`." },
+      { requireCalls: ["Counter", "most_common"], message: "Usa `Counter(...)` y `.most_common(...)`." },
+      { requireReturn: true, message: "Usa `return`." }
+    ]
+  },
+
+  "ej-m8-6-1": {
+    id: "ej-m8-6-1",
+    level: 2,
+    title: "Ejercicio 8-6a: Refactorizar una clase a PEP 8",
+    description:
+      "Corrige la clase inicial para cumplir PEP 8: renómbrala a <code>LibroBiblioteca</code> (<code>PascalCase</code>), agrega docstring de clase, renombra el método a <code>describir(self)</code> y haz que devuelva <code>f\"{self.titulo} ({self.anio})\"</code>.",
+    filename: "ejercicio_m8_6_1.py",
+    starterCode: `class libro_biblioteca:
+  def __init__(self, titulo, anio = 2024):
+    self.titulo = titulo
+    self.anio = anio
+  def Describir(self):
+    print(f"{self.titulo} ({self.anio})")
+`,
+    solution: `class LibroBiblioteca:
+    """Representa un libro del catálogo de la biblioteca."""
+
+    def __init__(self, titulo, anio=2024):
+        self.titulo = titulo
+        self.anio = anio
+
+    def describir(self):
+        """Devuelve el título y el año del libro."""
+        return f"{self.titulo} ({self.anio})"`,
+    hints: [
+      "Renombra la clase a `LibroBiblioteca` y agrega un docstring `\"\"\"...\"\"\"`.",
+      "Quita espacios en `anio=2024` y usa 4 espacios de indentación.",
+      "Renombra `Describir` a `describir` y cambia `print(...)` por `return f\"{self.titulo} ({self.anio})\"`."
+    ],
+    tests: [
+      {
+        label: "Usa el año por defecto 2024",
+        appendCode: 'lb = LibroBiblioteca("Papelucho")\nprint("RET:", repr(lb.describir()))',
+        regex: "(?:^|[\\r\\n])RET: 'Papelucho \\(2024\\)'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: año explícito",
+        appendCode: 'lb = LibroBiblioteca("Sub Terra", 1904)\nprint("RET:", repr(lb.describir()))',
+        regex: "(?:^|[\\r\\n])RET: 'Sub Terra \\(1904\\)'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'lb = LibroBiblioteca("Rayuela", 1963)\nprint("RET:", repr(lb.describir()))',
+        regex: "(?:^|[\\r\\n])RET: 'Rayuela \\(1963\\)'(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["LibroBiblioteca"], message: "Renombra la clase a `LibroBiblioteca` en `PascalCase`." },
+      { requireDefs: ["__init__", "describir"], message: "Define `__init__` y `describir` en `snake_case`." },
+      { requireDocstring: true, message: "Incluye docstrings en la clase/métodos." },
+      { requireReturn: true, message: "Devuelve el texto con `return`." }
+    ]
+  },
+
+  "ej-m8-6-2": {
+    id: "ej-m8-6-2",
+    level: 3,
+    title: "Ejercicio 8-6b: Dos clases cohesivas con composición y PEP 8",
+    description:
+      "Crea dos clases con docstring en <code>PascalCase</code> separadas por dos líneas en blanco: <code>Direccion(calle, ciudad)</code> con <code>etiqueta(self)</code> devolviendo <code>&lt;calle&gt;, &lt;ciudad&gt;</code>, y <code>Cliente(nombre, direccion)</code> con <code>ficha(self)</code> devolviendo <code>&lt;nombre&gt; — &lt;etiqueta&gt;</code>.",
+    filename: "ejercicio_m8_6_2.py",
+    starterCode: `# Define Direccion y Cliente respetando PEP 8 (PascalCase, docstrings y composición)
+`,
+    solution: `class Direccion:
+    """Almacena la dirección postal de despacho."""
+
+    def __init__(self, calle, ciudad):
+        self.calle = calle
+        self.ciudad = ciudad
+
+    def etiqueta(self):
+        return f"{self.calle}, {self.ciudad}"
+
+
+class Cliente:
+    """Representa un cliente junto a su objeto Direccion."""
+
+    def __init__(self, nombre, direccion):
+        self.nombre = nombre
+        self.direccion = direccion
+
+    def ficha(self):
+        return f"{self.nombre} — {self.direccion.etiqueta()}"`,
+    hints: [
+      "Define `Direccion` con `etiqueta(self)` devolviendo `f\"{self.calle}, {self.ciudad}\"`.",
+      "Deja dos líneas en blanco antes de `class Cliente:`.",
+      "En `Cliente.ficha(self)` llama a `self.direccion.etiqueta()`."
+    ],
+    tests: [
+      {
+        label: "Cliente con dirección en Valparaíso",
+        appendCode: 'd = Direccion("Av. Pedro Montt 100", "Valparaíso")\nc = Cliente("Camila", d)\nprint("RET:", repr(c.ficha()))',
+        regex: "(?:^|[\\r\\n])RET: 'Camila — Av\\. Pedro Montt 100, Valparaíso'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso borde: etiqueta directa",
+        appendCode: 'd = Direccion("Calle 1", "Cusco")\nprint("RET:", repr(d.etiqueta()))',
+        regex: "(?:^|[\\r\\n])RET: 'Calle 1, Cusco'(?:$|[\\r\\n])"
+      },
+      {
+        label: "Caso oculto",
+        appendCode: 'c = Cliente("Mateo", Direccion("Colón 50", "Córdoba"))\nprint("RET:", repr(c.ficha()))',
+        regex: "(?:^|[\\r\\n])RET: 'Mateo — Colón 50, Córdoba'(?:$|[\\r\\n])",
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireClasses: ["Direccion", "Cliente"], message: "Define `Direccion` y `Cliente`." },
+      { requireDefs: ["etiqueta", "ficha"], message: "Define `etiqueta` y `ficha`." },
+      { requireDocstring: true, message: "Incluye docstrings en tus clases." },
+      { requireReturn: true, message: "Usa `return` en ambos métodos." }
     ]
   },
 

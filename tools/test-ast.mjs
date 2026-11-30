@@ -352,3 +352,39 @@ test("M7 todos los ejercicios (ej-8-1..17 y ej-m7-7-2) rechazan trampas y aprueb
 });
 
 console.log(`\n✅ Total actualizado M7: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M8 trampas de POO con el analizador real (sin class, sin super, default mutable, print en vez de return)", () => {
+  // 1. Salida escrita a mano sin class
+  const ex1 = exercises["ej-9-1"];
+  assert.equal(runAst('print("La Picada sirve cocina chilena.")', ex1.astChecks).every((x) => x.ok), false);
+  // 2. Clase con return constante hardcodeado
+  assert.equal(runAst('class Restaurante:\n    def __init__(self, n, c):\n        self.n = n\n    def describir(self):\n        return "fijo"\n    def abrir(self):\n        return "abierto"', ex1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
+
+  // 3. Subclase sin super() o con default mutable en ej-9-6
+  const ex6 = exercises["ej-9-6"];
+  assert.equal(runAst('class Restaurante:\n    pass\nclass Heladeria(Restaurante):\n    def __init__(self, nombre, sabores=[]):\n        self.nombre = nombre\n        self.sabores = sabores', ex6.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
+
+  // 4. Composición omitida en ej-9-8
+  const ex8 = exercises["ej-9-8"];
+  assert.equal(runAst('class Privilegios:\n    pass\nclass Admin:\n    def __init__(self, nombre):\n        self.nombre = nombre', ex8.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
+});
+
+test("M8 todos los ejercicios (ej-9-1..15 y ej-m8-6-1..2) rechazan trampas y aprueban soluciones", () => {
+  const m8Ids = [
+    "ej-9-1", "ej-9-2", "ej-9-3", "ej-9-4", "ej-9-5",
+    "ej-9-6", "ej-9-7", "ej-9-8", "ej-9-9", "ej-9-10",
+    "ej-9-11", "ej-9-12", "ej-9-13", "ej-9-14", "ej-9-15",
+    "ej-m8-6-1", "ej-m8-6-2"
+  ];
+  for (const id of m8Ids) {
+    const ex = exercises[id];
+    const sol = ex.solutionFiles ? ex.solutionFiles[ex.mainFile || "main.py"] : ex.solution;
+    assert.equal(runAst('print("salida inventada")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(sol, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M8: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
