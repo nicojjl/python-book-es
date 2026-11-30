@@ -1,14 +1,15 @@
 # El Lenguaje de Programación Python (`python-book-es`)
 
-Libro web interactivo en español para aprender **Python 3** desde cero hasta nivel profesional, con tipografía estilo LaTeX, ejecución directa en el navegador (sin backend ni paso de *build*) y 202 ejercicios autocorregibles.
+Libro web interactivo en español para aprender **Python 3** desde cero hasta nivel profesional, con tipografía estilo LaTeX, ejecución directa en el navegador (sin backend ni paso de *build*) y 214 ejercicios autocorregibles.
 
 - **Sitio publicado en GitHub Pages:** https://nicojjl.github.io/python-book-es/
 - **Repositorio:** https://github.com/nicojjl/python-book-es
 
-## Plan de estudios (18 módulos)
+## Plan de estudios (19 módulos)
 
 ### Python — Básico
 - **Introducción:** Bienvenida y Hoja de Ruta
+- **Módulo 0:** Antes de empezar a programar
 - **Módulo 1:** Fundamentos de Python
 - **Módulo 2:** Listas
 - **Módulo 3:** Bucles, Rangos y Tuplas

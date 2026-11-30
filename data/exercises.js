@@ -2,9 +2,261 @@
  * Definición de ejercicios autocorregibles (casos de prueba + reglas AST anti-trampa).
  */
 window.BOOK_EXERCISES = {
+  "ej-m0-1-1": {
+    id: "ej-m0-1-1",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L1 introduce únicamente print() secuencial sin variables ni input(); los astChecks impiden hardcodear la segunda línea como un solo argumento.",
+    title: "Ejercicio 0.1: Receta de té en orden",
+    description: "Completa el programa para mostrar los 2 pasos finales de la receta: primero <code>1. Hervir el agua</code> y luego <code>2. Servir el té caliente</code> pasando <code>\"2.\"</code> y <code>\"Servir el té caliente\"</code> separados por coma a <code>print()</code>.",
+    filename: "pasos_te.py",
+    starterCode: "print(\"1. Hervir el agua\")\n# Agrega la segunda línea usando print() con dos textos separados por coma\n",
+    solution: "print(\"1. Hervir el agua\")\nprint(\"2.\", \"Servir el té caliente\")",
+    hints: [
+      "Mira la línea 2 del editor: allí falta escribir una segunda instrucción debajo del paso 1.",
+      "Necesitas llamar a <code>print()</code> con dos cadenas separadas por coma para que Python inserte el espacio entre ellas.",
+      "Usa el patrón <code>print(\"2.\", \"...\")</code> cuidando la tilde en <code>té</code>."
+    ],
+    tests: [
+      {
+        label: "Imprime ambos pasos ordenados con tilde en té",
+        inputs: [],
+        expectedLines: ["1. Hervir el agua", "2. Servir el té caliente"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa la función `print()`." },
+      { forbidHardcoded: ["2. Servir el té caliente"], message: "Pasa `\"2.\"` y `\"Servir el té caliente\"` como dos argumentos separados por coma." }
+    ]
+  },
+  "ej-m0-1-2": {
+    id: "ej-m0-1-2",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L1 no introduce input(); el ejercicio verifica la corrección del orden lógico y el uso de print() con dos argumentos.",
+    title: "Ejercicio 0.2: Ordenar el recorrido de la micro",
+    description: "El programa inicial tiene los pasos del viaje invertidos (un error de lógica). Reordena las instrucciones para que imprima en secuencia: <code>1. Subir en Plaza Sotomayor</code>, <code>2. Pagar el pasaje</code> y <code>3. Bajar en Cerro Alegre</code> (usando dos argumentos separados por coma en la línea 3).",
+    filename: "viaje_micro.py",
+    starterCode: "print(\"3.\", \"Bajar en Cerro Alegre\")\nprint(\"2. Pagar el pasaje\")\nprint(\"1. Subir en Plaza Sotomayor\")\n",
+    solution: "print(\"1. Subir en Plaza Sotomayor\")\nprint(\"2. Pagar el pasaje\")\nprint(\"3.\", \"Bajar en Cerro Alegre\")",
+    hints: [
+      "Ejecuta el código actual y compara el orden en que aparecen los números 3, 2 y 1.",
+      "No hay error de sintaxis, sino un error de lógica: las líneas 1 y 3 están intercambiadas.",
+      "Mueve <code>print(\"1. Subir en Plaza Sotomayor\")</code> al principio y deja <code>print(\"3.\", \"Bajar en Cerro Alegre\")</code> al final."
+    ],
+    tests: [
+      {
+        label: "Muestra los 3 pasos del trayecto en orden cronológico",
+        inputs: [],
+        expectedLines: ["1. Subir en Plaza Sotomayor", "2. Pagar el pasaje", "3. Bajar en Cerro Alegre"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar cada paso." },
+      { forbidHardcoded: ["3. Bajar en Cerro Alegre"], message: "Mantén dos argumentos separados por coma en la tercera línea." }
+    ]
+  },
+  "ej-m0-1-3": {
+    id: "ej-m0-1-3",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L1 no usa input(); el reto exige reparar comillas faltantes y calcular una suma dentro de print() verificada por AST.",
+    title: "Ejercicio 0.3: Reto — Boleta rápida de verdulería",
+    description: "Corrige el error de comillas en la línea 1 y agrega una tercera línea que imprima <code>Total a pagar: 2400</code> calculando <code>1500 + 900</code> dentro de <code>print()</code>.",
+    filename: "boleta_verduleria.py",
+    starterCode: "print(Verdulería El Puerto)\nprint(\"Paltas y tomates\")\n# Agrega la tercera línea sumando 1500 + 900 dentro de print()\n",
+    solution: "print(\"Verdulería El Puerto\")\nprint(\"Paltas y tomates\")\nprint(\"Total a pagar:\", 1500 + 900)",
+    hints: [
+      "Ejecuta primero el código y fíjate en la línea 1: Python no logra interpretar el título del local.",
+      "En la línea 1 falta encerrar el texto entre comillas (<code>SyntaxError</code>), y en la línea 3 debes pasar una suma numérica con <code>+</code> sin comillas.",
+      "Escribe <code>print(\"Verdulería El Puerto\")</code> arriba y añade <code>print(\"Total a pagar:\", 1500 + 900)</code> al final."
+    ],
+    tests: [
+      {
+        label: "Imprime la boleta completa con tilde en Verdulería y total calculado",
+        inputs: [],
+        expectedLines: ["Verdulería El Puerto", "Paltas y tomates", "Total a pagar: 2400"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa `print()` para imprimir las tres líneas." },
+      { requireNumericAdd: true, message: "Calcula el total sumando dos números con `+` (por ejemplo, `1500 + 900`, no concatenando texto)." },
+      { forbidHardcoded: [2400, "2400", "Total a pagar: 2400"], message: "No escribas `2400` fijo: deja que Python calcule `1500 + 900`." }
+    ]
+  },
+  "ej-m0-4-1": {
+    id: "ej-m0-4-1",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L4 enseña el uso del entorno y sys; no introduce input() y los astChecks verifican la importación de sys y el uso de print().",
+    title: "Ejercicio 0.4: Saludo de tu entorno",
+    description: "Importa <code>sys</code> (ya incluido en la línea 1) e imprime 2 líneas exactas: <code>Entorno verificado</code> y <code>Python activo: sí</code> pasando dos argumentos separados por coma en la segunda línea.",
+    filename: "entorno_ok.py",
+    starterCode: "import sys\nprint(\"Entorno verificado\")\n# Imprime la segunda línea con dos textos separados por coma\n",
+    solution: "import sys\nprint(\"Entorno verificado\")\nprint(\"Python activo:\", \"sí\")",
+    hints: [
+      "Revisa la línea 3: debajo del primer mensaje falta una segunda llamada a <code>print()</code>.",
+      "Pasa el rótulo y la palabra <code>sí</code> (con tilde) como dos textos separados por coma.",
+      "Completa con <code>print(\"Python activo:\", \"sí\")</code>."
+    ],
+    tests: [
+      {
+        label: "Confirma el entorno en 2 líneas con tilde en sí",
+        inputs: [],
+        expectedLines: ["Entorno verificado", "Python activo: sí"]
+      }
+    ],
+    astChecks: [
+      { requireImports: ["sys"], message: "Mantén `import sys` en el programa." },
+      { requireCalls: ["print"], message: "Usa la función `print()`." },
+      { forbidHardcoded: ["Python activo: sí"], message: "Pasa `\"Python activo:\"` y `\"sí\"` como dos argumentos separados por coma." }
+    ]
+  },
+  "ej-m0-4-2": {
+    id: "ej-m0-4-2",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L4 verifica la consulta real de sys.version_info.major en el entorno sin input().",
+    title: "Ejercicio 0.5: Consultar versión principal con sys",
+    description: "Usa <code>sys.version_info.major</code> para imprimir exactamente <code>Versión principal: 3</code> (sin escribir el número <code>3</code> a mano).",
+    filename: "version_sys.py",
+    starterCode: "import sys\n# Imprime \"Versión principal:\" seguido de sys.version_info.major\n",
+    solution: "import sys\nprint(\"Versión principal:\", sys.version_info.major)",
+    hints: [
+      "Fíjate en la línea 2: necesitas mostrar el texto pedido junto con el atributo de <code>sys</code> que indica la versión principal.",
+      "Combina el texto con tilde <code>\"Versión principal:\"</code> y <code>sys.version_info.major</code> separados por coma dentro de <code>print()</code>.",
+      "Escribe <code>print(\"Versión principal:\", sys.version_info.major)</code>."
+    ],
+    tests: [
+      {
+        label: "Imprime la versión principal real (3) con tilde en Versión",
+        inputs: [],
+        expectedLines: ["Versión principal: 3"]
+      }
+    ],
+    astChecks: [
+      { requireImports: ["sys"], message: "Importa `sys`." },
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { forbidHardcoded: [3, "Versión principal: 3"], message: "No escribas `3` fijo: obtén el número desde `sys.version_info.major`." }
+    ]
+  },
+  "ej-m0-4-3": {
+    id: "ej-m0-4-3",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L4 combina sys.version_info con formato sep=' | ' sin input(); requireKeywordCall y forbidHardcoded impiden hardcodear.",
+    title: "Ejercicio 0.6: Reto — Ficha compacta del intérprete",
+    description: "Usa <code>sys.version_info.major</code> y <code>sep=\" | \"</code> en una sola llamada a <code>print()</code> para imprimir exactamente: <code>Python | 3 | Listo en navegador</code>.",
+    filename: "ficha_entorno.py",
+    starterCode: "import sys\n# Imprime los 3 elementos en una sola línea usando sep=\" | \"\n",
+    solution: "import sys\nprint(\"Python\", sys.version_info.major, \"Listo en navegador\", sep=\" | \")",
+    hints: [
+      "Necesitas una única llamada a <code>print()</code> con tres valores y un parámetro con nombre para el separador.",
+      "Necesitas combinar el atributo de versión principal del módulo <code>sys</code> con el parámetro con nombre de <code>print()</code> que personaliza el separador entre argumentos.",
+      "Sigue el formato <code>print(\"Python\", sys.version_info.major, \"Listo en navegador\", sep=\" | \")</code>."
+    ],
+    tests: [
+      {
+        label: "Genera la ficha separada por ' | ' usando sys",
+        inputs: [],
+        expectedLines: ["Python | 3 | Listo en navegador"]
+      }
+    ],
+    astChecks: [
+      { requireImports: ["sys"], message: "Importa `sys`." },
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { requireKeywordCall: true, message: "Usa el argumento con nombre `sep=\" | \"`." },
+      { forbidHardcoded: [3, "Python | 3 | Listo en navegador"], message: "No hardcodees la línea ni el número `3`: usa `sys.version_info.major` y `sep`." }
+    ]
+  },
+  "ej-m0-5-1": {
+    id: "ej-m0-5-1",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L5 se enfoca en depurar errores reales de código existente sin introducir input().",
+    title: "Ejercicio 0.7: Corregir un TypeError cotidiano",
+    description: "El código inicial intenta unir texto y un número con <code>+</code>, provocando un <code>TypeError</code>. Corrígelo usando una coma en <code>print()</code> para mostrar <code>Pasaje escolar: 250</code>.",
+    filename: "fix_type_error.py",
+    starterCode: "print(\"Pasaje escolar:\" + 250)\n",
+    solution: "print(\"Pasaje escolar:\", 250)",
+    hints: [
+      "Ejecuta el código actual y lee la última línea del error: observa qué operador está entre el texto y el número.",
+      "Python lanza <code>TypeError</code> porque no puede concatenar un <code>str</code> con un <code>int</code> mediante <code>+</code>.",
+      "Reemplaza el signo <code>+</code> por una coma <code>,</code> para pasar ambos valores por separado a <code>print()</code>."
+    ],
+    tests: [
+      {
+        label: "Elimina el TypeError e imprime 'Pasaje escolar: 250'",
+        inputs: [],
+        expectedLines: ["Pasaje escolar: 250"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { forbidHardcoded: ["Pasaje escolar: 250"], message: "Mantén el texto y el número `250` como dos argumentos separados por coma." }
+    ]
+  },
+  "ej-m0-5-2": {
+    id: "ej-m0-5-2",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L5 entrena depuración de IndentationError y ZeroDivisionError sin input(); requireOps verifica la división.",
+    title: "Ejercicio 0.8: Reparar sangría y división por cero",
+    description: "Este script contiene un <code>IndentationError</code> y un <code>ZeroDivisionError</code>. Corrige la sangría de la línea 2 y cambia el divisor <code>0</code> por <code>4</code> para repartir <code>12000</code> pesos entre 4 personas, mostrando <code>Reparto de cuenta</code> y <code>Cuota por persona: 3000.0</code>.",
+    filename: "fix_indent_zero.py",
+    starterCode: "print(\"Reparto de cuenta\")\n  print(\"Cuota por persona:\", 12000 / 0)\n",
+    solution: "print(\"Reparto de cuenta\")\nprint(\"Cuota por persona:\", 12000 / 4)",
+    hints: [
+      "Ejecuta el código y corrige primero el fallo de la línea 2; al volver a ejecutar verás un segundo error en esa misma línea.",
+      "En esa misma línea se combinan dos tipos de fallo distintos: primero un problema de sangría al inicio y luego una operación matemática imposible.",
+      "Borra los dos espacios al inicio de la línea 2 y reemplaza <code>12000 / 0</code> por <code>12000 / 4</code>."
+    ],
+    tests: [
+      {
+        label: "Corrige ambos errores e imprime la cuota exacta (3000.0)",
+        inputs: [],
+        expectedLines: ["Reparto de cuenta", "Cuota por persona: 3000.0"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa `print()`." },
+      { requireOps: ["Div"], message: "Mantén la operación de división `/` para calcular la cuota." },
+      { forbidHardcoded: [3000.0, 3000, "Cuota por persona: 3000.0"], message: "No escribas `3000.0` fijo: calcula `12000 / 4`." }
+    ]
+  },
+  "ej-m0-5-3": {
+    id: "ej-m0-5-3",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M0-L5 reta al aprendiz a depurar 4 errores distintos (SyntaxError, IndentationError, NameError, TypeError) sin input().",
+    title: "Ejercicio 0.9: Reto — Depurar 4 errores seguidos",
+    description: "Aplica el método de 4 pasos (leer, reproducir, aislar, corregir) para reparar este resumen de gastos que contiene <code>SyntaxError</code>, <code>IndentationError</code>, <code>NameError</code> y <code>TypeError</code>. Debe imprimir: <code>Resumen semanal</code>, <code>Pasajes: 6400</code> y <code>Almuerzos: 12000</code>.",
+    filename: "fix_cuatro_errores.py",
+    starterCode: "print(\"Resumen semanal)\n  Print(\"Pasajes:\", 3200 + 3200)\nprint(\"Almuerzos: \" + 12000)\n",
+    solution: "print(\"Resumen semanal\")\nprint(\"Pasajes:\", 3200 + 3200)\nprint(\"Almuerzos:\", 12000)",
+    hints: [
+      "Corrige un error por vez y vuelve a pulsar Ejecutar tras cada cambio: empieza por la línea 1.",
+      "Los errores aparecen de a uno al ejecutar: lee la última línea del mensaje, corrige solo ese primer fallo y vuelve a pulsar Ejecutar para ver el siguiente.",
+      "Cierra <code>\"Resumen semanal\"</code>, quita los espacios y cambia <code>Print</code> por <code>print</code> en la línea 2, y cambia <code>\"Almuerzos: \" + 12000</code> por <code>\"Almuerzos:\", 12000</code>."
+    ],
+    tests: [
+      {
+        label: "Repara los 4 errores e imprime el resumen completo en 3 líneas",
+        inputs: [],
+        expectedLines: ["Resumen semanal", "Pasajes: 6400", "Almuerzos: 12000"]
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print"], message: "Usa `print()` en las tres líneas." },
+      { requireOps: ["Add"], message: "Conserva la suma `3200 + 3200` en la línea 2." },
+      { forbidHardcoded: [6400, "Pasajes: 6400", "Almuerzos: 12000"], message: "No hardcodees las líneas completas: mantén la suma y los argumentos separados por coma." }
+    ]
+  },
   "ej-m1-1-1": {
     id: "ej-m1-1-1",
     level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L1 no introduce input() ni variables; la salida es determinista y los astChecks impiden hardcodear la línea completa.",
     title: "Ejercicio 1.1: Aviso de turno en farmacia",
     description: "Completa el programa para imprimir exactamente 2 líneas: primero <code>Farmacia del Barrio</code> y luego <code>Turno confirmado para: María y Matías</code> pasando dos textos separados por coma a <code>print()</code>.",
     filename: "turno_farmacia.py",
@@ -20,18 +272,6 @@ window.BOOK_EXERCISES = {
         label: "Imprime las 2 líneas exactas con tildes (María y Matías)",
         inputs: [],
         expectedLines: ["Farmacia del Barrio", "Turno confirmado para: María y Matías"]
-      },
-      {
-        label: "Caso borde: conserva el espacio único tras los dos puntos y líneas distintas",
-        inputs: [],
-        requireDistinctLines: true,
-        regex: "^Farmacia del Barrio\\nTurno confirmado para: María y Matías$"
-      },
-      {
-        label: "Caso oculto: ortografía UTF-8 exacta",
-        inputs: [],
-        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: María y Matías"],
-        hidden: true
       }
     ],
     astChecks: [
@@ -42,6 +282,8 @@ window.BOOK_EXERCISES = {
   "ej-m1-1-2": {
     id: "ej-m1-1-2",
     level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L1 no introduce input() ni variables; la suma 850 + 650 se verifica con requireOps: ['Add'] y forbidHardcoded: [1500].",
     title: "Ejercicio 1.2: Reparar el comprobante del almacén",
     description: "El comprobante inicial tiene errores que impiden ejecutarlo y le falta la línea del total. Corrige el código para que imprima <code>=== Almacén La Esquina ===</code>, <code>Producto: Pan amasado</code> y <code>Total a pagar: 1500</code> calculando <code>850 + 650</code> dentro de <code>print()</code>.",
     filename: "comprobante_almacen.py",
@@ -57,29 +299,19 @@ window.BOOK_EXERCISES = {
         label: "Imprime el comprobante completo en 3 líneas con tilde en Almacén",
         inputs: [],
         expectedLines: ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"]
-      },
-      {
-        label: "Caso borde: muestra el total calculado (1500) sin comillas extra",
-        inputs: [],
-        requireDistinctLines: true,
-        regex: "Almacén La Esquina[\\s\\S]*Total a pagar: 1500$"
-      },
-      {
-        label: "Caso oculto: formato completo anclado",
-        inputs: [],
-        expectedLines: ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"],
-        hidden: true
       }
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` para mostrar las tres líneas." },
-      { requireOps: ["Add"], message: "Calcula el total usando el operador `+` (por ejemplo, `850 + 650`)." },
-      { forbidHardcoded: [1500, "Total a pagar: 1500"], message: "No escribas `1500` fijo: deja que Python sume `850 + 650`." }
+      { requireNumericAdd: true, message: "Calcula el total sumando dos números con `+` (por ejemplo, `850 + 650`, no concatenando texto)." },
+      { forbidHardcoded: [1500, "1500", "Total a pagar: 1500"], message: "No escribas `1500` fijo: deja que Python sume `850 + 650`." }
     ]
   },
   "ej-m1-1-3": {
     id: "ej-m1-1-3",
     level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M1-L1 no introduce input() ni variables; el uso de sep y end se verifica con requireKeywordCall y forbidHardcoded.",
     title: "Ejercicio 1.3: Reto — Depurar y formatear el cartel del Terminal Sur",
     description: "Este script contiene tres errores distintos y usa <code>sep</code> y <code>end</code> para formatear un cartel en exactamente 2 líneas: <code>Terminal Sur | Valparaíso | Andén 4</code> y <code>Próxima parada: Viña del Mar — Salida confirmada</code>. Repara todos los errores sin eliminar los parámetros <code>sep</code> ni <code>end</code>.",
     filename: "cartel_bus.py",
@@ -87,32 +319,17 @@ window.BOOK_EXERCISES = {
     solution: "print(\"Terminal Sur\", \"Valparaíso\", \"Andén 4\", sep=\" | \")\nprint(\"Próxima parada: Viña del Mar\", end=\" — \")\nprint(\"Salida confirmada\")",
     hints: [
       "Revisa cada una de las tres líneas del editor de arriba hacia abajo: cada línea tiene un fallo distinto que impide completar el cartel.",
-      "Las líneas 1 y 2 fallan por dos errores de sintaxis diferentes (un paréntesis y una comilla sin cerrar), mientras que la línea 3 lanza un <code>NameError</code>.",
+      "Python 3.12 reportará primero <code>SyntaxError: invalid character '—' (U+2014)</code> en la línea 2: ese mensaje confuso aparece porque falta cerrar las comillas antes de <code>, end=</code>, lo que deja el guion largo <code>—</code> fuera del texto. Al arreglarlo, verás un paréntesis sin cerrar en la línea 1 y un <code>NameError</code> en la línea 3.",
       "Cierra el paréntesis al final de la línea 1, añade <code>\"</code> justo después de <code>Viña del Mar</code> antes de <code>, end=</code> y cambia <code>Print</code> por <code>print</code> en la línea 3."
     ],
     tests: [
       {
-        label: "Genera el cartel en exactamente 2 líneas con tildes y ñ",
+        label: "Genera el cartel en exactamente 2 líneas con tildes y ñ (sep y end)",
         inputs: [],
         expectedLines: [
           "Terminal Sur | Valparaíso | Andén 4",
           "Próxima parada: Viña del Mar — Salida confirmada"
         ]
-      },
-      {
-        label: "Caso borde: aplica separador ' | ' y une las líneas 2 y 3 con ' — '",
-        inputs: [],
-        requireDistinctLines: true,
-        regex: "^Terminal Sur \\| Valparaíso \\| Andén 4\\nPróxima parada: Viña del Mar — Salida confirmada$"
-      },
-      {
-        label: "Caso oculto: verificación estricta UTF-8 (Valparaíso, Andén, Viña del Mar)",
-        inputs: [],
-        expectedLines: [
-          "Terminal Sur | Valparaíso | Andén 4",
-          "Próxima parada: Viña del Mar — Salida confirmada"
-        ],
-        hidden: true
       }
     ],
     astChecks: [

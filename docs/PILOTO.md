@@ -47,3 +47,44 @@ La plantilla v2 y la lección piloto se consideran **aprobadas** si se cumplen t
 5. **Cero bloqueos críticos de interfaz:** nadie confunde el botón **Ejecutar** con **Comprobar**, ni queda sin entender cómo revelar pistas o leer el mensaje de error.
 
 Si algún criterio falla, ajusta primero la redacción, pistas o UI en M1-L1 y repite la prueba con 2 personas nuevas antes de migrar M1-L2 en adelante.
+
+---
+
+# Guion de Prueba Piloto con Personas — Módulo 0 (`m0-leccion-1` a `m0-diagnostico`)
+
+Este protocolo evalúa el **Módulo 0 ("Antes de empezar a programar")** con **3 a 5 personas sin experiencia previa** en sesiones individuales de **~30 minutos** usando pensamiento en voz alta (*think-aloud*) y sin ningún tipo de telemetría.
+
+## 1. Enfoque de la sesión (~30 min)
+
+Para no fatigar en una sola sesión, recorre las partes de mayor fricción cognitiva del módulo:
+
+1. **Encuadre (2 min):** recuerda que se evalúa el material, no a la persona. Pide que verbalice dudas antes de hacer clic.
+2. **M0-L1 y M0-L2 (10 min):**
+   - Leer el gancho y completar el bloque **Predice** de M0-L1 + resolver `ej-m0-1-1` (★).
+   - En M0-L2, usar el widget **Ordena el algoritmo** (`#m0-algo-sorter`) intentando mover pasos con clic o teclado y comprobar el orden.
+3. **M0-L3 y M0-L4 (6 min):**
+   - Revisar el ciclo PRIMM (M0-L3) y verificar si la guía opcional de instalación local (`<details>`) en M0-L4 distrae o si queda claro que es opcional.
+4. **M0-L5 y Diagnóstico (10 min):**
+   - Ejecutar al menos 2 playgrounds de errores reales (`SyntaxError` y `TypeError`) y resolver `ej-m0-5-1` (★) y `ej-m0-5-2` (★★) usando pistas solo si se atasca.
+   - Responder la **Evaluación diagnóstica** (`m0-diagnostico`) y verificar si la recomendación final resulta clara y útil.
+5. **Preguntas de cierre oral (2 min):**
+   - *"¿Cómo le explicarías a alguien con tus propias palabras qué es un algoritmo?"*
+   - *"Cuando Python te muestra un error (*traceback*), ¿por dónde empiezas a leerlo?"*
+
+## 2. Plantilla de registro manual (Módulo 0)
+
+| Participante | Tiempo total (min) | Pistas usadas (L1 / L5) | ¿Ordena `#m0-algo-sorter` sin ayuda? | ¿Resuelve `ej-m0-1-1` y `ej-m0-5-1`? | Puntaje diagnóstico (/8) | Puntos de atasco | ¿Explica algoritmo y traceback? (Sí/Parcial/No) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| P1 | | _ / _ | Sí / No | Sí / No | /8 | | |
+| P2 | | _ / _ | Sí / No | Sí / No | /8 | | |
+| P3 | | _ / _ | Sí / No | Sí / No | /8 | | |
+| P4 | | _ / _ | Sí / No | Sí / No | /8 | | |
+| P5 | | _ / _ | Sí / No | Sí / No | /8 | | |
+
+## 3. Criterios de aprobación del Módulo 0
+
+1. **≥ 80 %** completa el widget de ordenamiento de pasos (`#m0-algo-sorter`) sin ayuda del facilitador.
+2. **≥ 80 %** resuelve los ejercicios ★ de M0-L1 y M0-L5 sin intervención externa.
+3. **≥ 80 %** logra explicar con sus palabras qué es un algoritmo y por qué conviene leer primero la última línea de un *traceback*.
+4. **0 personas** quedan bloqueadas creyendo que deben instalar Python localmente en M0-L4 para continuar el libro.
+5. La recomendación de `m0-diagnostico` coincide con la percepción de preparación del aprendiz.

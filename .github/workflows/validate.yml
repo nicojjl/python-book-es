@@ -2,7 +2,7 @@ name: Validar libro (python-book-es)
 
 on:
   push:
-    branches: ["main", "fase-0-cimientos"]
+    branches: ["main", "fase-*"]
   pull_request:
 
 jobs:
@@ -26,3 +26,9 @@ jobs:
         run: npm run validate
       - name: Ejecutar pruebas unitarias de pistas
         run: npm run test:hints
+
+      - name: Ejecutar pruebas unitarias de dependencias de algoritmos
+        run: npm run test:algo
+
+      - name: Ejecutar pruebas unitarias de AST (requireNumericAdd)
+        run: npm run test:ast

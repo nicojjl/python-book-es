@@ -103,7 +103,7 @@ print("Paso 3: programa finalizado.")</textarea>
 
       <h2>3. De un saludo a un comprobante cotidiano</h2>
       <p>
-        Aunque parezca sencillo, con varias llamadas a <code>print()</code> ya puedes construir salidas estructuradas como un comprobante de almacén, un cartel de horarios o una ficha de registro. Además, <code>print()</code> acepta varios elementos separados por coma y coloca un espacio automático entre ellos. También puedes personalizar ese separador con <code>sep=" | "</code> o cambiar el salto de línea final con <code>end=" — "</code> para unir dos llamadas en una misma línea.
+        Aunque parezca sencillo, con varias llamadas a <code>print()</code> ya puedes construir salidas estructuradas como un comprobante de almacén, un cartel de horarios o una ficha de registro. Además, <code>print()</code> acepta varios elementos separados por coma y coloca un espacio automático entre ellos. También puedes personalizar ese separador con <code>sep=" | "</code> o cambiar el salto de línea final con <code>end=" — "</code> para unir dos llamadas en una misma línea. Además, si pasas una operación entre números con el operador <code>+</code> sin comillas —por ejemplo <code>850 + 650</code>—, Python calcula la suma primero e imprime el resultado.
       </p>
 
       <details class="predict-box">

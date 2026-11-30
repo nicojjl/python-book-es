@@ -7,6 +7,11 @@ window.BOOK_CHAPTERS = [
     moduleId: ch.moduleId || "intro",
     moduleTitle: ch.moduleTitle || "Introducción"
   })),
+  ...(window.MOD0_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mod-0",
+    moduleTitle: ch.moduleTitle || "Módulo 0. Antes de empezar a programar"
+  })),
   ...(window.MOD1_PART1 || []).map((ch) => ({
     ...ch,
     moduleId: ch.moduleId || "mod-1",
