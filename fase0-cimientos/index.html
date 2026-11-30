@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Lenguaje de Programación Python — Libro Interactivo en Español</title>
+  <meta name="description" content="Libro web interactivo y gratuito para aprender Python 3 en español paso a paso: 18 módulos, 202 ejercicios autocorregibles con Pyodide y juez AST, widgets interactivos y tipografía LaTeX." />
+  <meta name="theme-color" content="#b8561c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="El Lenguaje de Programación Python — Libro Interactivo" />
+  <meta property="og:description" content="Aprende Python 3 en español directamente en el navegador con 18 módulos, 202 ejercicios autocorregibles y visualizadores interactivos." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b8561c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='34' fill='%23ffffff'%3EPy%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tipografía LaTeX (Computer Modern Serif) y monoespaciada técnica -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@e9977be1283466992a2dede47a342655d8426fee/fonts.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar izquierdo -->
+    <aside id="sidebar" class="sidebar" aria-label="Índice del libro">
+      <div class="sidebar-header">
+        <a href="#portada" class="brand-link">
+          <span class="brand-title">Libro de Python</span>
+        </a>
+        <span id="progress-summary" class="progress-summary">0% (0/0)</span>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Cerrar índice" title="Cerrar índice">✕</button>
+      </div>
+
+      <div class="sidebar-progress-track">
+        <div id="progress-bar" class="sidebar-progress-fill"></div>
+      </div>
+
+      <nav id="chapter-nav" class="chapter-nav"></nav>
+
+      <div class="sidebar-footer">
+        <span id="runtime-status" class="runtime-status">Python 3 Interactivo</span>
+        <span id="exercises-counter" class="runtime-status">Ejercicios: 0/0</span>
+        <button id="reset-progress-btn" class="reset-link" type="button">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <!-- Overlay para móviles -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Contenedor principal -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn" aria-label="Mostrar u ocultar índice" title="Mostrar u ocultar índice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="theme-picker">
+            <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+            </button>
+            <div id="theme-menu" class="theme-menu hidden" role="menu">
+              <button class="theme-option" data-theme-value="paper" role="menuitem">📜 Papel (Por defecto)</button>
+              <button class="theme-option" data-theme-value="light" role="menuitem">☀️ Claro</button>
+              <button class="theme-option" data-theme-value="coal" role="menuitem">🌑 Oscuro</button>
+              <button class="theme-option" data-theme-value="ayu" role="menuitem">🌌 Noche</button>
+            </div>
+          </div>
+
+          <button id="search-toggle" class="icon-btn" aria-label="Buscar" title="Buscar (S /)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="topbar-title" id="topbar-title">Libro de Python</div>
+
+        <div class="topbar-right">
+          <div class="pomodoro-picker">
+            <button id="pomodoro-toggle" class="icon-btn pomodoro-toggle-btn" type="button" aria-label="Temporizador Pomodoro" title="Temporizador Pomodoro">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2.5"></path>
+                <path d="M9 2h6"></path>
+              </svg>
+              <span id="pomodoro-pill" class="pomodoro-pill hidden">25:00</span>
+            </button>
+
+            <div id="pomodoro-menu" class="pomodoro-menu hidden" role="dialog" aria-label="Temporizador Pomodoro">
+              <div class="pomo-header">
+                <span class="pomo-title">Pomodoro</span>
+                <div class="pomo-header-actions">
+                  <button id="pomo-sound-btn" class="icon-btn" type="button" title="Silenciar o activar sonido" aria-label="Sonido">🔊</button>
+                  <button id="pomo-reset-btn" class="icon-btn" type="button" title="Reiniciar temporizador" aria-label="Reiniciar">↺</button>
+                </div>
+              </div>
+
+              <div class="pomo-ring-wrap">
+                <svg class="pomo-ring" viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+                  <circle class="pomo-ring-bg" cx="75" cy="75" r="64" fill="none" stroke-width="6"></circle>
+                  <circle id="pomo-ring-progress" class="pomo-ring-fg" cx="75" cy="75" r="64" fill="none" stroke-width="6" stroke-dasharray="402.12" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 75 75)"></circle>
+                </svg>
+                <div class="pomo-ring-center">
+                  <span id="pomo-phase-label" class="pomo-phase">Enfoque</span>
+                  <span id="pomo-time-display" class="pomo-time">25:00</span>
+                  <div id="pomo-dots" class="pomo-dots" aria-label="Ciclos completados">
+                    <span class="pomo-dot"></span>
+                    <span class="pomo-dot"></span>
+                    <span class="pomo-dot"></span>
+                    <span class="pomo-dot"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pomo-controls">
+                <button id="pomo-start-btn" class="pomo-start-btn" type="button">Iniciar</button>
+                <button id="pomo-skip-btn" class="pomo-skip-btn" type="button" title="Saltar a la siguiente fase" aria-label="Saltar fase">⏭</button>
+              </div>
+
+              <div class="pomo-presets">
+                <button type="button" class="pomo-preset-btn" data-pomo-min="25">25m</button>
+                <button type="button" class="pomo-preset-btn" data-pomo-min="15">15m</button>
+                <button type="button" class="pomo-preset-btn" data-pomo-min="5">5m</button>
+              </div>
+
+              <div class="pomo-custom-inputs">
+                <label class="pomo-input-group">
+                  <span>Enfoque (min)</span>
+                  <input id="pomo-focus-input" type="number" min="1" max="120" value="25" />
+                </label>
+                <label class="pomo-input-group">
+                  <span>Descanso (min)</span>
+                  <input id="pomo-break-input" type="number" min="1" max="120" value="5" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://github.com/nicojjl/python-book-es" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Repositorio en GitHub" aria-label="Repositorio en GitHub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Buscador desplegable -->
+      <div id="search-bar" class="search-bar hidden">
+        <div class="search-inner">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar en el libro..."
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results"></div>
+        </div>
+      </div>
+
+      <!-- Área de lectura -->
+      <main id="main-content" class="content-area">
+        <article id="chapter-article" class="chapter-article"></article>
+
+        <div class="chapter-actions">
+          <button id="mark-complete-btn" class="complete-btn" type="button">
+            ✓ Marcar como completado
+          </button>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Navegación entre secciones">
+          <a id="prev-chapter" class="pager-link prev hidden" href="#">
+            <span class="pager-dir">← Anterior</span>
+            <span class="pager-title" id="prev-title"></span>
+          </a>
+          <a id="next-chapter" class="pager-link next hidden" href="#">
+            <span class="pager-dir">Siguiente →</span>
+            <span class="pager-title" id="next-title"></span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <div id="pomodoro-toast" class="pomodoro-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data/intro.js"></script>
+  <script src="data/mod1_part1.js"></script>
+  <script src="data/mod1_part2.js"></script>
+  <script src="data/mod2_part1.js"></script>
+  <script src="data/mod2_part2.js"></script>
+  <script src="data/mod3_part1.js"></script>
+  <script src="data/mod3_part2.js"></script>
+  <script src="data/mod4_part1.js"></script>
+  <script src="data/mod4_part2.js"></script>
+  <script src="data/mod5_part1.js"></script>
+  <script src="data/mod5_part2.js"></script>
+  <script src="data/mod6_part1.js"></script>
+  <script src="data/mod6_part2.js"></script>
+  <script src="data/mod7_part1.js"></script>
+  <script src="data/mod7_part2.js"></script>
+  <script src="data/mod8_part1.js"></script>
+  <script src="data/mod8_part2.js"></script>
+  <script src="data/mod9_part1.js"></script>
+  <script src="data/mod9_part2.js"></script>
+  <script src="data/mod10_part1.js"></script>
+  <script src="data/mod10_part2.js"></script>
+  <script src="data/mod11.js"></script>
+  <script src="data/mod12.js"></script>
+  <script src="data/mod13.js"></script>
+  <script src="data/mod14.js"></script>
+  <script src="data/mod15.js"></script>
+  <script src="data/mod16.js"></script>
+  <script src="data/mod17.js"></script>
+  <script src="data/mod18.js"></script>
+  <script src="data/chapters.js"></script>
+  <script src="data/exercises.js"></script>
+  <script src="js/highlighter.js"></script>
+  <script src="js/pyodide.js"></script>
+  <script src="js/judge.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/widgets_pro.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
