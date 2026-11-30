@@ -103,7 +103,7 @@ print("Paso 3: programa finalizado.")</textarea>
 
       <h2>3. De un saludo a un comprobante cotidiano</h2>
       <p>
-        Aunque parezca sencillo, con varias llamadas a <code>print()</code> ya puedes construir salidas estructuradas como un comprobante de almacén, un cartel de horarios o una ficha de registro. Además, <code>print()</code> acepta varios elementos separados por coma y coloca un espacio automático entre ellos.
+        Aunque parezca sencillo, con varias llamadas a <code>print()</code> ya puedes construir salidas estructuradas como un comprobante de almacén, un cartel de horarios o una ficha de registro. Además, <code>print()</code> acepta varios elementos separados por coma y coloca un espacio automático entre ellos. También puedes personalizar ese separador con <code>sep=" | "</code> o cambiar el salto de línea final con <code>end=" — "</code> para unir dos llamadas en una misma línea.
       </p>
 
       <details class="predict-box">
@@ -236,7 +236,7 @@ SyntaxError: '(' was never closed</code></pre>
 
       <h2>Practica lo aprendido</h2>
       <p>
-        Resuelve estos tres ejercicios en orden creciente de autonomía. En todos ellos, la primera parte ya lee los datos de entrada con <code>input()</code> para que el juez pueda probar distintos casos automáticamente (no borres esas líneas iniciales). Si te atascas, usa el botón <strong>Pedir pista</strong>.
+        Resuelve estos tres ejercicios en orden creciente de autonomía: primero completarás una salida simple, luego repararás un comprobante con errores reales y finalmente superarás un reto combinando depuración con <code>sep</code> y <code>end</code>. Si te atascas, usa el botón <strong>Pedir pista</strong>.
       </p>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-1-1"></div>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-1-2"></div>

@@ -6,108 +6,119 @@ window.BOOK_EXERCISES = {
     id: "ej-m1-1-1",
     level: 1,
     title: "Ejercicio 1.1: Aviso de turno en farmacia",
-    description: "El programa ya lee el nombre de la persona en <code>nombre</code>. Completa el código para imprimir exactamente 2 líneas: primero <code>Farmacia del Barrio</code> y luego <code>Turno confirmado para:</code> seguido del nombre recibido.",
+    description: "Completa el programa para imprimir exactamente 2 líneas: primero <code>Farmacia del Barrio</code> y luego <code>Turno confirmado para: María y Matías</code> pasando dos textos separados por coma a <code>print()</code>.",
     filename: "turno_farmacia.py",
-    starterCode: "nombre = input()\nprint(\"Farmacia del Barrio\")\n# Completa la segunda línea usando print() y nombre\n",
-    solution: "nombre = input()\nprint(\"Farmacia del Barrio\")\nprint(\"Turno confirmado para:\", nombre)",
+    starterCode: "print(\"Farmacia del Barrio\")\n# Completa la segunda línea pasando dos textos separados por coma a print()\n",
+    solution: "print(\"Farmacia del Barrio\")\nprint(\"Turno confirmado para:\", \"María y Matías\")",
     hints: [
-      "Ya tienes la primera línea lista; solo te falta una segunda llamada a <code>print()</code>.",
-      "Recuerda que <code>print()</code> puede recibir un texto entre comillas y un segundo valor separados por coma, añadiendo un espacio automático.",
-      "Escribe <code>print(\"Turno confirmado para:\", nombre)</code> en la línea 3."
+      "Fíjate en la línea 2 del editor: ahí falta agregar una nueva instrucción debajo del primer mensaje.",
+      "Necesitas llamar a <code>print()</code> pasando dos cadenas de texto separadas por coma para que Python inserte el espacio automático entre ellas.",
+      "Sigue el esquema <code>print(\"Turno confirmado para:\", \"...\")</code> colocando ambos nombres con tilde en el segundo texto."
     ],
     tests: [
       {
-        label: "Nombre simple (Camila)",
-        inputs: ["Camila"],
-        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: Camila"]
+        label: "Imprime las 2 líneas exactas con tildes (María y Matías)",
+        inputs: [],
+        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: María y Matías"]
       },
       {
-        label: "Caso borde: nombre compuesto con espacio",
-        inputs: ["Ana Maria"],
-        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: Ana Maria"]
+        label: "Caso borde: conserva el espacio único tras los dos puntos y líneas distintas",
+        inputs: [],
+        requireDistinctLines: true,
+        regex: "^Farmacia del Barrio\\nTurno confirmado para: María y Matías$"
       },
       {
-        label: "Caso oculto: otro cliente",
-        inputs: ["Matias"],
-        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: Matias"],
+        label: "Caso oculto: ortografía UTF-8 exacta",
+        inputs: [],
+        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: María y Matías"],
         hidden: true
       }
     ],
     astChecks: [
-      { requireCalls: ["print", "input"], message: "Usa `input()` y `print()` sin borrar la lectura inicial." },
-      { forbidHardcoded: ["Turno confirmado para: Camila", "Camila"], message: "No escribas el nombre fijo: usa el dato leído en `nombre`." }
+      { requireCalls: ["print"], message: "Usa la función `print()`." },
+      { forbidHardcoded: ["Turno confirmado para: María y Matías"], message: "Pasa el rótulo y los nombres como dos argumentos separados por coma en `print()`." }
     ]
   },
   "ej-m1-1-2": {
     id: "ej-m1-1-2",
     level: 2,
     title: "Ejercicio 1.2: Reparar el comprobante del almacén",
-    description: "El comprobante inicial tiene un error de sintaxis y le falta la línea final. Corrige el código para que, tras leer <code>producto</code>, imprima en orden: <code>=== Almacen La Esquina ===</code>, <code>Producto: &lt;producto&gt;</code> y <code>Gracias por su compra</code>.",
+    description: "El comprobante inicial tiene errores que impiden ejecutarlo y le falta la línea del total. Corrige el código para que imprima <code>=== Almacén La Esquina ===</code>, <code>Producto: Pan amasado</code> y <code>Total a pagar: 1500</code> calculando <code>850 + 650</code> dentro de <code>print()</code>.",
     filename: "comprobante_almacen.py",
-    starterCode: "producto = input()\nprint(\"=== Almacen La Esquina ===)\nPrint(\"Producto:\", producto)\n# Agrega aquí el mensaje final\n",
-    solution: "producto = input()\nprint(\"=== Almacen La Esquina ===\")\nprint(\"Producto:\", producto)\nprint(\"Gracias por su compra\")",
+    starterCode: "print(\"=== Almacén La Esquina ===)\nPrint(\"Producto:\", \"Pan amasado\")\n# Agrega la tercera línea calculando 850 + 650 dentro de print()\n",
+    solution: "print(\"=== Almacén La Esquina ===\")\nprint(\"Producto:\", \"Pan amasado\")\nprint(\"Total a pagar:\", 850 + 650)",
     hints: [
-      "Hay dos errores distintos en el código inicial: una comilla sin cerrar (<code>SyntaxError</code>) y una mayúscula incorrecta en <code>Print</code> (<code>NameError</code>).",
-      "Cierra la comilla al final de <code>=== Almacen La Esquina ===</code> y cambia <code>Print</code> por <code>print</code> en minúsculas.",
-      "Añade al final una tercera llamada: <code>print(\"Gracias por su compra\")</code>."
+      "Ejecuta el código tal como está y observa qué línea señala primero el error; cuando la corrijas, vuelve a ejecutar y revisa la siguiente línea.",
+      "Encontrarás dos tipos de fallo distintos: un <code>SyntaxError</code> en la línea 1 y un <code>NameError</code> en la línea 2; además falta una suma numérica en la línea 3.",
+      "Cierra la comilla al final de la línea 1, cambia <code>Print</code> por <code>print</code> en la línea 2 y añade <code>print(\"Total a pagar:\", 850 + 650)</code>."
     ],
     tests: [
       {
-        label: "Producto cotidiano (Pan amasado)",
-        inputs: ["Pan amasado"],
-        expectedLines: ["=== Almacen La Esquina ===", "Producto: Pan amasado", "Gracias por su compra"]
+        label: "Imprime el comprobante completo en 3 líneas con tilde en Almacén",
+        inputs: [],
+        expectedLines: ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"]
       },
       {
-        label: "Caso borde: producto con números y unidad",
-        inputs: ["Cafe molido 250g"],
-        expectedLines: ["=== Almacen La Esquina ===", "Producto: Cafe molido 250g", "Gracias por su compra"]
+        label: "Caso borde: muestra el total calculado (1500) sin comillas extra",
+        inputs: [],
+        requireDistinctLines: true,
+        regex: "Almacén La Esquina[\\s\\S]*Total a pagar: 1500$"
       },
       {
-        label: "Caso oculto: producto distinto",
-        inputs: ["Leche entera"],
-        expectedLines: ["=== Almacen La Esquina ===", "Producto: Leche entera", "Gracias por su compra"],
+        label: "Caso oculto: formato completo anclado",
+        inputs: [],
+        expectedLines: ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"],
         hidden: true
       }
     ],
     astChecks: [
-      { requireCalls: ["print", "input"], message: "Usa `print()` y mantén `input()` para leer el producto." },
-      { forbidHardcoded: ["Producto: Pan amasado", "Pan amasado"], message: "No fijes el nombre del producto: imprime la variable `producto`." }
+      { requireCalls: ["print"], message: "Usa `print()` para mostrar las tres líneas." },
+      { requireOps: ["Add"], message: "Calcula el total usando el operador `+` (por ejemplo, `850 + 650`)." },
+      { forbidHardcoded: [1500, "Total a pagar: 1500"], message: "No escribas `1500` fijo: deja que Python sume `850 + 650`." }
     ]
   },
   "ej-m1-1-3": {
     id: "ej-m1-1-3",
     level: 3,
-    title: "Ejercicio 1.3: Cartel de salida de bus",
-    description: "El programa recibe dos datos: <code>ciudad</code> y <code>anden</code>. Escribe las instrucciones <code>print()</code> necesarias para mostrar un cartel de 3 líneas exactas: <code>Terminal Sur</code>, <code>Destino: &lt;ciudad&gt;</code> y <code>Anden: &lt;anden&gt;</code>.",
+    title: "Ejercicio 1.3: Reto — Depurar y formatear el cartel del Terminal Sur",
+    description: "Este script contiene tres errores distintos y usa <code>sep</code> y <code>end</code> para formatear un cartel en exactamente 2 líneas: <code>Terminal Sur | Valparaíso | Andén 4</code> y <code>Próxima parada: Viña del Mar — Salida confirmada</code>. Repara todos los errores sin eliminar los parámetros <code>sep</code> ni <code>end</code>.",
     filename: "cartel_bus.py",
-    starterCode: "ciudad = input()\nanden = input()\n# Escribe aquí tus 3 llamadas a print()\n",
-    solution: "ciudad = input()\nanden = input()\nprint(\"Terminal Sur\")\nprint(\"Destino:\", ciudad)\nprint(\"Anden:\", anden)",
+    starterCode: "print(\"Terminal Sur\", \"Valparaíso\", \"Andén 4\", sep=\" | \"\nprint(\"Próxima parada: Viña del Mar, end=\" — \")\nPrint(\"Salida confirmada\")\n",
+    solution: "print(\"Terminal Sur\", \"Valparaíso\", \"Andén 4\", sep=\" | \")\nprint(\"Próxima parada: Viña del Mar\", end=\" — \")\nprint(\"Salida confirmada\")",
     hints: [
-      "Necesitas exactamente 3 líneas de salida, así que usarás 3 llamadas secuenciales a <code>print()</code>.",
-      "La primera línea es texto fijo (<code>\"Terminal Sur\"</code>); las otras dos combinan un rótulo fijo con las variables <code>ciudad</code> y <code>anden</code> separadas por coma.",
-      "Usa <code>print(\"Destino:\", ciudad)</code> en la segunda salida y <code>print(\"Anden:\", anden)</code> en la tercera."
+      "Revisa cada una de las tres líneas del editor de arriba hacia abajo: cada línea tiene un fallo distinto que impide completar el cartel.",
+      "Las líneas 1 y 2 fallan por dos errores de sintaxis diferentes (un paréntesis y una comilla sin cerrar), mientras que la línea 3 lanza un <code>NameError</code>.",
+      "Cierra el paréntesis al final de la línea 1, añade <code>\"</code> justo después de <code>Viña del Mar</code> antes de <code>, end=</code> y cambia <code>Print</code> por <code>print</code> en la línea 3."
     ],
     tests: [
       {
-        label: "Salida a Valparaiso, anden 4",
-        inputs: ["Valparaiso", "4"],
-        expectedLines: ["Terminal Sur", "Destino: Valparaiso", "Anden: 4"]
+        label: "Genera el cartel en exactamente 2 líneas con tildes y ñ",
+        inputs: [],
+        expectedLines: [
+          "Terminal Sur | Valparaíso | Andén 4",
+          "Próxima parada: Viña del Mar — Salida confirmada"
+        ]
       },
       {
-        label: "Caso borde: ciudad compuesta y anden alfanumerico",
-        inputs: ["Vina del Mar", "12B"],
-        expectedLines: ["Terminal Sur", "Destino: Vina del Mar", "Anden: 12B"]
+        label: "Caso borde: aplica separador ' | ' y une las líneas 2 y 3 con ' — '",
+        inputs: [],
+        requireDistinctLines: true,
+        regex: "^Terminal Sur \\| Valparaíso \\| Andén 4\\nPróxima parada: Viña del Mar — Salida confirmada$"
       },
       {
-        label: "Caso oculto: otra ruta",
-        inputs: ["Concepcion", "7"],
-        expectedLines: ["Terminal Sur", "Destino: Concepcion", "Anden: 7"],
+        label: "Caso oculto: verificación estricta UTF-8 (Valparaíso, Andén, Viña del Mar)",
+        inputs: [],
+        expectedLines: [
+          "Terminal Sur | Valparaíso | Andén 4",
+          "Próxima parada: Viña del Mar — Salida confirmada"
+        ],
         hidden: true
       }
     ],
     astChecks: [
-      { requireCalls: ["print", "input"], message: "Usa `print()` junto con las lecturas de `input()`." },
-      { forbidHardcoded: ["Valparaiso", "Destino: Valparaiso", "Anden: 4"], message: "No hardcodees ciudad ni anden: usa las variables `ciudad` y `anden`." }
+      { requireCalls: ["print"], message: "Usa la función `print()`." },
+      { requireKeywordCall: true, message: "Conserva los argumentos con nombre `sep=` y `end=` en `print()`." },
+      { forbidHardcoded: ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], message: "No hardcodees las líneas ya unidas: usa `sep` y `end`." }
     ]
   },
   "ej-2-1": {
