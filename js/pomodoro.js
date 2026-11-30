@@ -58,6 +58,7 @@
     const newTopicInput = document.getElementById("pomo-new-topic-input");
     const createTopicBtn = document.getElementById("pomo-create-topic-btn");
     const colorSwatchesEl = document.getElementById("pomo-color-swatches");
+    const clearCalBtn = document.getElementById("pomo-clear-cal-btn");
     const toastEl = document.getElementById("pomodoro-toast");
     const toastMsgEl = document.getElementById("pomodoro-toast-msg");
     const stopAlarmBtn = document.getElementById("pomodoro-stop-alarm-btn");
@@ -1078,6 +1079,43 @@
     if (longInput) longInput.addEventListener("change", handleSettingsChange);
     if (roundsInput) roundsInput.addEventListener("change", handleSettingsChange);
     if (autoStartInput) autoStartInput.addEventListener("change", handleSettingsChange);
+
+    let clearCalArmed = false;
+    let clearCalTimer = null;
+    const disarmClearCal = () => {
+      clearCalArmed = false;
+      if (clearCalTimer) {
+        clearTimeout(clearCalTimer);
+        clearCalTimer = null;
+      }
+      if (clearCalBtn) {
+        clearCalBtn.textContent = "Reiniciar calendario";
+        clearCalBtn.classList.remove("is-armed");
+      }
+    };
+
+    if (clearCalBtn) {
+      clearCalBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!clearCalArmed) {
+          clearCalArmed = true;
+          clearCalBtn.textContent = "¿Seguro? Clic para borrar todo";
+          clearCalBtn.classList.add("is-armed");
+          clearCalTimer = setTimeout(disarmClearCal, 4000);
+          return;
+        }
+        studyLog = {};
+        try {
+          localStorage.removeItem(STORAGE_STUDY);
+          localStorage.removeItem(STORAGE_HIST);
+        } catch {
+          // Ignorar
+        }
+        disarmClearCal();
+        renderCalendar();
+        showToast("Calendario reiniciado.", false);
+      });
+    }
 
     syncSidePanel();
     renderUI();
