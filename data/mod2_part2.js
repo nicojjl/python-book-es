@@ -3,36 +3,58 @@ window.MOD2_PART2 = [
     id: "m2-leccion-3",
     title: "Lección 3. Organizar una lista",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 3 — Organizar una lista</h1>
-      <p>
-        Supón que acabas de descargar una lista de 500 usuarios desde una base de datos y necesitas mostrarla en pantalla ordenada alfabéticamente. ¿Deberías reordenar la lista original destruyendo el orden cronológico en el que llegaron, o generar una vista ordenada temporalmente? ¿Y qué pasa si algunos nombres empiezan con mayúscula (<code>"Ana"</code>) y otros con minúscula (<code>"bernardo"</code>)?
-      </p>
-      <p>
-        En esta lección veremos cómo organiza Python las listas por dentro usando orden lexicográfico Unicode, la diferencia crucial entre mutar con <code>sort()</code> y copiar con <code>sorted()</code>, cómo personalizar el criterio con <code>key=</code> y por qué ordenar tipos mezclados falla.
+      <h1>Módulo 2 · Lección 3: Organizar una lista</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-2">M2-L2 (Modificar listas)</a> y <a href="#m1-leccion-4">M1-L4 (Números)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Distinguir entre ordenar una lista permanentemente con <code>sort()</code> y crear una vista temporal con <code>sorted()</code>.</li>
+            <li>Personalizar el orden con <code>reverse=True</code> y con funciones clave como <code>key=str.lower</code> o <code>key=len</code>.</li>
+            <li>Invertir el orden actual de una lista con <code>reverse()</code> y medir su tamaño en tiempo constante con <code>len()</code>.</li>
+            <li>Identificar por qué ordenar listas con tipos mezclados dispara un <code>TypeError</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que registras los puntajes de un torneo escolar o los precios de un almacén en el orden exacto en que llegaron. Ahora necesitas mostrar un ranking de mayor a menor en pantalla, pero sin destruir el orden cronológico original. Elegir entre <code>sort()</code> y <code>sorted()</code> evita que pierdas datos por accidente.
       </p>
 
-      <h2>3.1 Orden lexicográfico ASCII/Unicode y el parámetro <code>key=</code></h2>
+      <h2>1. Orden Unicode y criterio personalizado con <code>key=</code></h2>
       <p>
-        Cuando Python compara dos cadenas de texto para ordenarlas, no aplica las reglas del diccionario español sino sus códigos numéricos <strong>Unicode / ASCII</strong> carácter por carácter. En esa tabla, todas las letras mayúsculas (<code>"A"</code>=65 ... <code>"Z"</code>=90) aparecen <strong>antes</strong> que todas las minúsculas (<code>"a"</code>=97 ... <code>"z"</code>=122), por lo que <code>"Zorro" &lt; "abaco"</code> evalúa a <code>True</code>.
+        Cuando Python ordena textos, no usa el alfabeto español tradicional sino el código numérico <strong>Unicode / ASCII</strong> de cada carácter. En esa tabla todas las mayúsculas (<code>"A"</code> = 65 hasta <code>"Z"</code> = 90) van <strong>antes</strong> que todas las minúsculas (<code>"a"</code> = 97 hasta <code>"z"</code> = 122), por lo que <code>"Zoe"</code> aparece antes que <code>"ana"</code> si no indicas otro criterio.
       </p>
       <p>
-        Para ordenar ignorando mayúsculas y minúsculas, o para ordenar palabras por su longitud en lugar del orden alfabético, pasamos una función en el parámetro <code>key=</code> (por ejemplo <code>key=str.lower</code> o <code>key=len</code>). Python llama a esa función sobre cada elemento únicamente para decidir su posición, sin modificar los textos originales.
+        Para ordenar sin distinguir mayúsculas de minúsculas, o para ordenar palabras por su cantidad de letras, pasas una función en el parámetro <code>key=</code> (por ejemplo <code>key=str.lower</code> o <code>key=len</code>). Python aplica esa función solo para comparar posiciones y conserva los textos originales sin modificarlos. Además, el algoritmo interno de Python (<em>Timsort</em>) es <strong>estable</strong>: si dos elementos empatan en la clave, mantienen el orden relativo que tenían antes.
       </p>
 
       <div class="code-playground" data-filename="orden_unicode_y_key.py">
-        <textarea class="code-editor" spellcheck="false">nombres = ["carlos", "Ana", "bernardo", "Zoe"]
-print("Orden ASCII estricto:", sorted(nombres))
-print("Ignorando mayúsculas:", sorted(nombres, key=str.lower))
-print("Por longitud (inverso):", sorted(nombres, key=len, reverse=True))</textarea>
+        <textarea class="code-editor" spellcheck="false">participantes = ["camilo", "Ana", "beatriz", "Zoe"]
+print("Unicode estricto:", sorted(participantes))
+print("Sin distinción:", sorted(participantes, key=str.lower))
+print("Por largo (desc):", sorted(participantes, key=len, reverse=True))</textarea>
       </div>
 
       <p>
-        En la línea 2, <code>"Ana"</code> y <code>"Zoe"</code> aparecen delante de <code>"bernardo"</code> porque sus códigos ASCII iniciales (65 y 90) son menores que el de <code>"b"</code> (98). En la línea 3, <code>key=str.lower</code> compara internamente <code>"ana"</code>, <code>"bernardo"</code>, <code>"carlos"</code> y <code>"zoe"</code>, devolviendo los valores originales exactamente en orden alfabético humano.
+        En la línea 2, <code>"Ana"</code> y <code>"Zoe"</code> quedan al principio por empezar con mayúscula. En la línea 3, <code>key=str.lower</code> compara en minúsculas y devuelve el orden alfabético esperado. En la línea 4, <code>"Ana"</code> y <code>"Zoe"</code> empatan con 3 letras y conservan su orden original gracias a la estabilidad de Timsort.
       </p>
       <p>
-        De igual modo, en la línea 4 combinamos <code>key=len</code> con <code>reverse=True</code>: Python calcula la longitud de cada nombre (<code>"Zoe"</code>=3, <code>"Ana"</code>=3, <code>"carlos"</code>=6, <code>"bernardo"</code>=8) y coloca primero el más largo. Fíjate en que cuando dos elementos empatan en longitud (como <code>"Ana"</code> y <code>"Zoe"</code>), el algoritmo de Python (<em>Timsort</em>) conserva el orden relativo que tenían originalmente, una propiedad valiosa conocida como <strong>ordenamiento estable</strong>.
+        Fíjate en un detalle importante sobre la sintaxis de <code>key=</code>: pasamos el nombre de la función sin paréntesis (<code>key=str.lower</code> o <code>key=len</code>), nunca <code>key=len()</code>. Cuando omites los paréntesis, le entregas la herramienta a Python para que él la invoque automáticamente sobre cada elemento de la lista durante la comparación.
       </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega tu propio nombre con inicial minúscula a <code>participantes</code> en <code>orden_unicode_y_key.py</code> y ejecuta de nuevo. Compara en qué posición aparece en la línea 2 (orden Unicode) frente a la línea 3 (<code>key=str.lower</code>) y comprueba si empata en largo con otro nombre en la línea 4.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m2-sort-stepper">
         <div class="widget-title">Visualizador animado de ordenamiento paso a paso</div>
@@ -51,27 +73,32 @@ print("Por longitud (inverso):", sorted(nombres, key=len, reverse=True))</textar
         <div class="demo-code-line" id="m2-stepper-explain">Pulsa "▶ Animar paso a paso" o "⏭ Siguiente paso" para comenzar.</div>
       </div>
 
-      <h2>3.2 <code>sort()</code> (permanente, devuelve <code>None</code>) vs. <code>sorted()</code> (copia)</h2>
+      <h2>2. <code>sort()</code> permanente frente a <code>sorted()</code> temporal</h2>
       <p>
-        El método <code>lista.sort()</code> ordena los elementos <strong>en el mismo objeto en memoria</strong> (<em>in-place</em>), destruyendo el orden anterior y devolviendo <code>None</code> como señal explícita de que mutó la lista original.
-        Por el contrario, la función integrada <code>sorted(iterable)</code> crea y devuelve una <strong>lista nueva</strong> ordenada, dejando intacta la lista original.
+        El método <code>lista.sort()</code> reordena los elementos <strong>dentro del mismo objeto en memoria</strong> (<em>in-place</em>), destruye el orden previo y devuelve <code>None</code> para dejarte en claro que mutó la lista. En cambio, la función integrada <code>sorted(lista)</code> construye y devuelve una <strong>lista nueva</strong> ordenada, dejando intacta la original.
       </p>
 
-      <div class="code-playground" data-filename="sort_vs_sorted.py">
-        <textarea class="code-editor" spellcheck="false">autos = ["bmw", "audi", "toyota", "subaru"]
-copia = sorted(autos)
-print("sorted() devuelve:", copia)
-print("Original intacta:", autos)
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m2-3-a">Mira <code>sort_vs_sorted.py</code>. ¿Qué valor quedará guardado en la variable <code>retorno</code> de la línea 5 y cómo quedará <code>ciudades</code> al final?</label>
+          <textarea id="pred-m2-3-a" class="predict-input" rows="2" placeholder="Anota qué devolverá ciudades.sort()..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>retorno</code> recibe <code>None</code> porque <code>.sort()</code> muta la lista directamente sin devolverla, y <code>ciudades</code> queda ordenada alfabéticamente.</p>
+        </div>
+      </details>
 
-retorno = autos.sort()
-print("sort() devuelve:", retorno, "| Original mutada:", autos)</textarea>
+      <div class="code-playground" data-filename="sort_vs_sorted.py">
+        <textarea class="code-editor" spellcheck="false">ciudades = ["Valdivia", "Arica", "Temuco", "Iquique"]
+vista = sorted(ciudades)
+print("Vista sorted():", vista)
+print("Original intacta:", ciudades)
+
+retorno = ciudades.sort()
+print("Retorno de sort():", retorno, "| Mutada:", ciudades)</textarea>
       </div>
 
       <p>
-        Observa la salida de la línea 7: <code>autos.sort()</code> devuelve <code>None</code>. Si cometes el error clásico de escribir <code>autos = autos.sort()</code>, sobrescribes tu etiqueta <code>autos</code> con <code>None</code> y pierdes el acceso a la lista para siempre.
-      </p>
-      <p>
-        ¿Por qué diseñó Guido van Rossum <code>sort()</code> para devolver <code>None</code>? Precisamente para seguir el principio explícito de Python: si un método modifica la estructura en memoria, no devuelve una copia, evitando que confundas una mutación permanente con la creación de una lista nueva. Si necesitas conservar los datos originales sin tocarlos (por ejemplo, para mostrar un ranking temporal en pantalla), usa siempre <code>sorted(autos)</code>.
+        Por ese diseño explícito, si necesitas conservar el orden original de llegada (por ejemplo, para reportes, boletas o auditorías), usa siempre <code>sorted()</code> y guarda su resultado en una variable nueva como <code>vista</code> o <code>ranking</code>. Reserva <code>.sort()</code> para cuando ya no te importa el orden previo y quieres ahorrar memoria ordenando la lista directamente en su lugar. Recuerda además que <code>sorted()</code> acepta cualquier colección iterable, mientras que <code>.sort()</code> es un método exclusivo de las listas.
       </p>
 
       <div class="interactive-widget" id="m2-sort-demo">
@@ -89,55 +116,97 @@ print("sort() devuelve:", retorno, "| Original mutada:", autos)</textarea>
         <div class="demo-code-line" id="m2-sort-output">Elige una operación para comparar el efecto.</div>
       </div>
 
-      <h2>3.3 Error deliberado: <code>TypeError</code> en listas mixtas</h2>
+      <h2>3. Invertir con <code>reverse()</code>, medir con <code>len()</code> y listas mixtas</h2>
       <p>
-        ¿Qué sucede si intentas ordenar una lista que mezcla números y texto, como <code>[1, "a"]</code>? Python rechaza comparar peras con manzanas y lanza un <code>TypeError</code>:
-      </p>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>orden_mixto.py (Traceback real)</span><span>TypeError</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "orden_mixto.py", line 1, in &lt;module&gt;
-    sorted([1, "a"])
-TypeError: '&lt;' not supported between instances of 'str' and 'int'</code></pre>
-      </div>
-
-      <h2>3.4 Invertir con <code>reverse()</code> y medir con <code>len()</code></h2>
-      <p>
-        El método <code>lista.reverse()</code> da la vuelta a los elementos tal como están en ese instante (sin ordenar alfabéticamente) y también muta la lista devolviendo <code>None</code>. Por su parte, <code>len(lista)</code> consulta el atributo interno de tamaño en tiempo constante <code>O(1)</code>.
+        El método <code>lista.reverse()</code> invierte el orden actual de los elementos tal como están —no los ordena alfabéticamente— y también muta en sitio devolviendo <code>None</code>. Si lo llamas dos veces seguidas, recuperas el orden inicial. Por su parte, <code>len(lista)</code> consulta el tamaño guardado internamente en tiempo constante <code>O(1)</code>.
       </p>
 
       <div class="code-playground" data-filename="reverse_y_len.py">
-        <textarea class="code-editor" spellcheck="false">autos = ["bmw", "audi", "toyota", "subaru"]
-autos.reverse()
-print("Invertida (sin ordenar):", autos)
-print("Cantidad de elementos:", len(autos))</textarea>
+        <textarea class="code-editor" spellcheck="false">paradas = ["Valparaíso", "Viña del Mar", "Quilpué", "Limache"]
+paradas.reverse()
+print("Vuelta (invertida):", paradas)
+print("Total de paradas:", len(paradas))</textarea>
       </div>
 
       <p>
-        Llamar una segunda vez a <code>autos.reverse()</code> restaura exactamente el orden original. Recuerda que <code>len(autos)</code> también funciona con cadenas, diccionarios y conjuntos, devolviendo siempre un entero mayor o igual a cero que refleja el tamaño exacto en ese instante sin recorrer los elementos uno por uno.
+        Finalmente, recuerda que ordenar exige comparar elementos entre sí con el operador <code>&lt;</code>. En una lista homogénea de precios o nombres, Python sabe siempre cuál va primero; pero si mezclas números y textos en la misma lista, no inventa una regla arbitraria y detiene el programa con <code>TypeError: '&lt;' not supported between instances of 'str' and 'int'</code>. Comprobar que todos tus elementos comparten el mismo tipo antes de llamar a <code>sorted()</code> o <code>sort()</code> evita este fallo de raíz:
       </p>
 
-      <div class="callout">
-        <div class="callout-title">Trampa clásica: <code>autos = autos.sort()</code> destruye la lista</div>
+      <div class="code-playground" data-filename="orden_mixto.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">mezcla = [1, "a"]
+print(sorted(mezcla))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: escribir <code>puntajes = puntajes.sort()</code></div>
         <p>
-          Tanto <code>list.sort()</code> como <code>list.reverse()</code> mutan en sitio y devuelven <code>None</code>. Nunca asignes su valor de retorno a la variable original.
+          Tanto <code>list.sort()</code> como <code>list.reverse()</code> mutan en sitio y devuelven <code>None</code>. Nunca reasignes su valor de retorno a tu variable o perderás la lista.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title"><code>sorted()</code> funciona con cualquier iterable, <code>sort()</code> solo con listas</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: ordenar números guardados como texto</div>
         <p>
-          Puedes pasar una cadena, una tupla o un conjunto a <code>sorted()</code> y siempre obtendrás una nueva <code>list</code> ordenada; en cambio, <code>.sort()</code> solo existe en listas.
+          En orden alfabético de strings, <code>"10"</code> va antes que <code>"2"</code> porque compara el carácter <code>"1"</code> con <code>"2"</code>. Si tus precios o puntajes son strings, usa <code>key=int</code> o conviértelos primero a enteros (repaso de M1-L4).
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Ordenar números guardados como texto (<code>"10" &lt; "2"</code>)</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 3: confundir <code>reverse()</code> con <code>sort(reverse=True)</code></div>
         <p>
-          Si tus números están guardados como cadenas (<code>["10", "2", "1"]</code>), ordenarlos alfabéticamente pondrá <code>"10"</code> antes que <code>"2"</code>. Usa <code>key=int</code> o conviértelos a enteros primero.
+          <code>reverse()</code> solo da vuelta el orden actual (el último pasa a ser el primero); <code>sort(reverse=True)</code> ordena de mayor a menor o de la Z a la A.
         </p>
       </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m2-l3">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. Necesitas mostrar una lista <code>precios</code> de menor a mayor en un resumen, pero conservando el orden original en <code>precios</code>. ¿Qué usas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! sorted(precios) crea una lista nueva ordenada y deja la lista original sin cambios."><input type="radio" name="qm2l3_1" value="a" /> <code>sorted(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: precios.sort() modifica precios permanentemente y devuelve None."><input type="radio" name="qm2l3_1" value="b" /> <code>precios.sort()</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() invierte el orden actual, no ordena de menor a mayor, y además muta la lista."><input type="radio" name="qm2l3_1" value="c" /> <code>precios.reverse()</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M1) ¿Qué devuelve <code>sorted(["10", "2", "9"])</code> sin parámetro <code>key=</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: eso ocurriría con enteros [10, 2, 9] o usando key=int, pero aquí son strings."><input type="radio" name="qm2l3_2" value="a" /> <code>["2", "9", "10"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: todos los elementos son strings, así que Python sí puede compararlos sin TypeError."><input type="radio" name="qm2l3_2" value="b" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Como son strings, se comparan carácter por carácter y '1' es menor que '2'."><input type="radio" name="qm2l3_2" value="c" /> <code>["10", "2", "9"]</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. Si <code>equipos = ["Ñublense", "Audax", "Cobresal"]</code> y ejecutas <code>equipos.reverse()</code>, ¿cómo queda <code>equipos</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() no ordena alfabéticamente; solo invierte las posiciones actuales."><input type="radio" name="qm2l3_3" value="a" /> <code>["Ñublense", "Cobresal", "Audax"]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Da vuelta la lista tal cual estaba: Cobresal pasa al inicio y Ñublense al final."><input type="radio" name="qm2l3_3" value="b" /> <code>["Cobresal", "Audax", "Ñublense"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() muta la lista original; no la deja intacta."><input type="radio" name="qm2l3_3" value="c" /> Queda igual porque <code>reverse()</code> devuelve una copia.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>sorted(lista)</code> devuelve una lista nueva ordenada y mantiene intacta la original.</li>
+        <li><code>lista.sort()</code> y <code>lista.reverse()</code> modifican la lista en su sitio y devuelven <code>None</code>.</li>
+        <li>Usa <code>reverse=True</code> para orden descendente y <code>key=str.lower</code> o <code>key=len</code> para criterios propios.</li>
+        <li><code>len(lista)</code> entrega la cantidad de elementos en tiempo constante <code>O(1)</code>.</li>
+        <li>Ordenar tipos incompatibles (como <code>int</code> y <code>str</code>) produce un <code>TypeError</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m2-leccion-4">Lección 4 (Evitar errores de índice)</a> aprenderás a leer el <code>IndexError</code> con calma y a comprobar límites válidos antes de que tu programa falle.
+      </p>
 
       <div class="exercise-judge" data-exercise-id="ej-3-8"></div>
       <div class="exercise-judge" data-exercise-id="ej-3-9"></div>
@@ -148,119 +217,138 @@ print("Cantidad de elementos:", len(autos))</textarea>
     id: "m2-leccion-4",
     title: "Lección 4. Evitar errores de índice (IndexError)",
     isSub: false,
+    v: 2,
     html: `
-      <h1>Lección 4 — Evitar errores de índice (IndexError)</h1>
-      <p>
-        Imagina que tu programa funciona perfectamente durante semanas mostrando el último pedido del día con <code>pedidos[-1]</code>. Un domingo por la mañana no entra ningún pedido, la lista llega vacía (<code>[]</code>) y toda la aplicación se cae con un error rojo en pantalla.
-      </p>
-      <p>
-        El <code>IndexError: list index out of range</code> es el fallo más habitual al trabajar con listas en producción. Aprender a leer su anatomía, entender los límites positivos y negativos y aplicar patrones defensivos convertirá un fallo frecuente en un problema resuelto para siempre.
+      <h1>Módulo 2 · Lección 4: Evitar errores de índice (IndexError)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-1">M2-L1 (Índices)</a>, <a href="#m2-leccion-3">M2-L3 (len)</a> y <a href="#m1-leccion-5">M1-L5 (Depuración)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Leer un traceback de <code>IndexError: list index out of range</code> e identificar la línea y el índice culpable.</li>
+            <li>Calcular los límites exactos de índices positivos (<code>0..n-1</code>) y negativos (<code>-n..-1</code>) de cualquier lista.</li>
+            <li>Comprobar si un índice cae dentro de rango mediante una expresión booleana con <code>len()</code>.</li>
+            <li>Entender por qué un subrango con <em>slicing</em> (<code>lista[a:b]</code>) nunca lanza <code>IndexError</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que un tablero de horarios de micro muestra el último recorrido del día con <code>salidas[-1]</code> y funciona sin problemas de lunes a sábado. Un domingo feriado no hay salidas registradas, la lista llega vacía (<code>[]</code>) y toda la pantalla se cae con un <code>IndexError</code>. Entender los bordes de una lista te ahorrará el fallo más común al trabajar con colecciones.
       </p>
 
-      <h2>4.1 Anatomía real del <code>IndexError</code> (listas vacías y off-by-one)</h2>
+      <h2>1. Anatomía del <code>IndexError</code>: desfase por uno y listas vacías</h2>
       <p>
-        Toda lista de longitud <code>n</code> tiene exactamente <code>n</code> índices positivos válidos (<code>0</code> hasta <code>n - 1</code>) y <code>n</code> índices negativos válidos (<code>-n</code> hasta <code>-1</code>). El error ocurre principalmente por dos motivos:
+        Una lista de longitud <code>n</code> tiene exactamente <code>n</code> índices positivos válidos (de <code>0</code> a <code>n - 1</code>) y <code>n</code> índices negativos válidos (de <code>-n</code> a <code>-1</code>). El mensaje real de Python 3.12 —<code>IndexError: list index out of range</code>— aparece casi siempre por uno de estos dos descuidos:
       </p>
       <ul>
-        <li><strong>Desfase por uno (<em>off-by-one</em>):</strong> usar <code>lista[len(lista)]</code> creyendo que el último índice coincide con la longitud. Si <code>len(lista) == 3</code>, el máximo índice válido es <code>2</code>.</li>
-        <li><strong>Lista vacía (<code>[]</code>):</strong> cuando <code>len(lista) == 0</code>, no existe ningún índice válido, ni siquiera <code>0</code> ni <code>-1</code>.</li>
+        <li><strong>Desfase por uno (<em>off-by-one</em>):</strong> pedir <code>lista[len(lista)]</code> pensando que el largo coincide con la última casilla. Si <code>len(recorridos)</code> es <code>3</code>, el último índice positivo es <code>2</code>.</li>
+        <li><strong>Lista vacía (<code>[]</code>):</strong> cuando <code>len(lista)</code> es <code>0</code>, no existe ninguna casilla válida, ni siquiera <code>lista[0]</code> ni <code>lista[-1]</code>.</li>
       </ul>
-
-      <div class="code-block">
-        <div class="code-block-header"><span>error_indice.py (Traceback real)</span><span>IndexError</span></div>
-        <pre><code>Traceback (most recent call last):
-  File "error_indice.py", line 2, in &lt;module&gt;
-    print(motos[3])
-          ~~~~~^^^
-IndexError: list index out of range</code></pre>
-      </div>
-
       <p>
-        Al leer este traceback, localiza primero el tipo de error en la última línea (<code>IndexError</code>), sube a la línea señalada (<code>motos[3]</code>) e inspecciona justo antes cuál era el contenido y longitud reales de la lista mediante <code>print(motos, len(motos))</code>.
+        Para depurarlo con el método del Módulo 0 y Módulo 1, mira la última línea del traceback (<code>IndexError</code>), ubica la expresión señalada con <code>^^^</code> y agrega un <code>print(lista, len(lista))</code> justo encima para ver qué tamaño tenía realmente la lista en ese instante.
       </p>
 
       <div class="code-playground" data-filename="provocar_index_error.py" data-expected-error="IndexError">
-        <textarea class="code-editor" spellcheck="false">motos = ["honda", "yamaha", "suzuki"]
-print("Longitud:", len(motos), "| Último válido:", len(motos) - 1)
-print(motos[3])  # Provoca IndexError deliberadamente</textarea>
+        <textarea class="code-editor" spellcheck="false">recorridos = ["501", "506", "516"]
+print("Largo:", len(recorridos), "| Último válido:", len(recorridos) - 1)
+print(recorridos[3])</textarea>
       </div>
 
       <p>
-        En la línea 2 vemos que la longitud es <code>3</code>, así que el último índice positivo válido es <code>2</code>. Al intentar evaluar <code>motos[3]</code> en la línea 3, la PVM comprueba que <code>3 &gt;= len(motos)</code> y detiene inmediatamente el script.
+        Al ejecutar <code>provocar_index_error.py</code>, la línea 2 confirma que el largo es <code>3</code> y el último índice positivo es <code>2</code>. Por eso la línea 3 detiene el programa con <code>IndexError: list index out of range</code>. El mismo mensaje aparece si pides un índice negativo demasiado pequeño, como <code>recorridos[-4]</code>, porque con tres elementos los negativos válidos llegan solo hasta <code>-3</code>.
       </p>
       <p>
-        Observa que el error aparece con mucha frecuencia cuando calculas un índice a partir de otra operación —por ejemplo, <code>ultimo = motos[len(motos)]</code>— o cuando supones que una lista devuelta por una búsqueda siempre traerá al menos un resultado. Acostúmbrate a verificar los extremos (<code>0</code>, <code>len - 1</code> y lista vacía <code>[]</code>) antes de dar por terminado cualquier programa que trabaje con listas.
+        Usa el laboratorio deslizable de abajo para mover el índice desde <code>-5</code> hasta <code>5</code> y observar exactamente en qué casillas el acceso es seguro y en cuáles se enciende la alerta de fuera de rango.
       </p>
 
       <div class="interactive-widget" id="m2-bounds-lab"></div>
 
-      <h2>4.2 Patrones defensivos: <em>truthiness</em> (<code>if lista:</code>) y validación de rango</h2>
+      <h2>2. Comprobar límites con <code>len()</code> sin adivinar</h2>
       <p>
-        En Python, una lista vacía <code>[]</code> se evalúa como falsa (<em>falsy</em>) y cualquier lista con al menos un elemento se evalúa como verdadera (<em>truthy</em>). Por eso, la forma idiomática de proteger un acceso al primer o último elemento no es escribir <code>if len(lista) &gt; 0:</code>, sino simplemente <code>if lista:</code>.
-      </p>
-      <p>
-        Cuando recibas un índice variable <code>i</code> (por ejemplo desde la entrada de un usuario) y quieras aceptar tanto positivos como negativos de forma segura, comprueba la condición completa de rango: <code>-len(lista) &lt;= i &lt; len(lista)</code>.
+        Antes de confiar en un índice calculado, puedes verificar si es válido usando una comparación encadenada con <code>len(lista)</code>. La expresión <code>-len(lista) &lt;= indice &lt; len(lista)</code> devuelve <code>True</code> tanto para índices positivos como negativos que existen, y <code>False</code> para cualquier valor fuera de rango (o para cualquier índice cuando la lista está vacía).
       </p>
 
-      <div class="code-playground" data-filename="patrones_defensivos.py">
-        <textarea class="code-editor" spellcheck="false">pedidos = []
-if pedidos:
-    print("Último pedido:", pedidos[-1])
-else:
-    print("Sin pedidos hoy (lista vacía protegida).")
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m2-4-a">En <code>verificar_limites.py</code>, <code>turnos</code> tiene 3 elementos. ¿Qué devolverán las expresiones para los índices <code>-3</code>, <code>3</code> y para <code>vacia</code> con índice <code>-1</code>?</label>
+          <textarea id="pred-m2-4-a" class="predict-input" rows="2" placeholder="Anota True o False para cada caso..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>-3</code> es válido (<code>True</code>, apunta al primero), <code>3</code> queda fuera (<code>False</code>, porque el límite superior es estricto <code>&lt; 3</code>) y en la lista vacía <code>-0 &lt;= -1 &lt; 0</code> da <code>False</code>.</p>
+        </div>
+      </details>
 
-lenguajes = ["python", "rust", "go"]
-for i in [-4, -1, 2, 3]:
-    if -len(lenguajes) <= i < len(lenguajes):
-        print(f"Índice {i} válido -> {lenguajes[i]}")
-    else:
-        print(f"Índice {i} fuera de rango (len={len(lenguajes)})")</textarea>
+      <div class="code-playground" data-filename="verificar_limites.py">
+        <textarea class="code-editor" spellcheck="false">turnos = ["mañana", "tarde", "noche"]
+n = len(turnos)
+print("Índice -3 válido:", -n <= -3 < n)
+print("Índice  3 válido:", -n <= 3 < n)
+
+vacia = []
+print("Índice -1 en vacía:", -len(vacia) <= -1 < len(vacia))</textarea>
       </div>
 
       <p>
-        En las líneas 1 a 5, <code>if pedidos:</code> detecta al instante que la lista está vacía y ejecuta la rama segura <code>else</code> sin lanzar <code>IndexError</code>. En las líneas 8 a 12, el bucle prueba cuatro índices extremos: <code>-1</code> y <code>2</code> cumplen <code>-3 &lt;= i &lt; 3</code>, mientras que <code>-4</code> y <code>3</code> son filtrados antes de tocar la lista.
+        Esta comprobación te da una brújula mental rápida: recuerda que el extremo izquierdo incluye <code>-n</code> (<code>&lt;=</code>) mientras el extremo derecho excluye <code>n</code> (<code>&lt;</code>). En el caso límite de una lista vacía (<code>n = 0</code>), la condición se convierte en <code>0 &lt;= indice &lt; 0</code>, que es imposible para cualquier número entero y devuelve siempre <code>False</code>.
       </p>
 
-      <h2>4.3 Alternativa segura con slicing y <code>try / except</code></h2>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>verificar_limites.py</code>, añade una línea que pruebe los índices <code>0</code>, <code>2</code> y <code>-4</code> sobre <code>turnos</code>. Antes de pulsar <strong>▶ Ejecutar</strong>, predice cuáles darán <code>True</code> y cuáles <code>False</code>; luego agrega un cuarto turno a la lista y observa cómo cambia el resultado para el índice <code>3</code>.
+        </p>
+      </div>
+
+      <h2>3. Lectura segura con subrangos (<em>slicing</em>) y vista previa de defensa</h2>
       <p>
-        Curiosamente, mientras la indexación directa <code>lista[10]</code> falla con <code>IndexError</code>, el <em>slicing</em> <code>lista[10:11]</code> nunca falla: simplemente devuelve una lista vacía <code>[]</code> si el rango queda fuera. Y cuando la ausencia de un índice sea excepcional, siempre puedes capturar <code>IndexError</code> explícitamente con <code>try / except</code>.
+        Aunque pedir una sola casilla fuera de rango con <code>lista[10]</code> detiene el programa, pedir un subrango con dos puntos (<em>slicing</em>, que explorarás a fondo en el Módulo 3) como <code>lista[10:15]</code> nunca lanza <code>IndexError</code>: Python recorta automáticamente ambos extremos a los elementos disponibles y devuelve una lista vacía <code>[]</code> si no hay ninguno. Esta diferencia es clave cuando diseñas vistas parciales de un listado (por ejemplo, mostrar los primeros cinco resultados de una búsqueda aunque solo hayan llegado dos).
       </p>
 
       <div class="code-playground" data-filename="slicing_seguro.py">
         <textarea class="code-editor" spellcheck="false">colores = ["rojo", "verde"]
-print("Slicing fuera de rango:", colores[10:15])  # Devuelve [] sin error
+print("Primeros dos [0:2]:", colores[0:2])
+print("Subrango fuera [10:15]:", colores[10:15])
+print("Subrango en vacía [0:1]:", [][0:1])</textarea>
+      </div>
 
+      <details class="under-the-hood">
+        <summary>🔎 Adelanto opcional: cómo protegerás accesos en módulos siguientes</summary>
+        <p>
+          En el <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> aprenderás a tomar decisiones según si una lista tiene elementos (<code>if pedidos:</code>), y en el <a href="#m9-leccion-3">Módulo 9 · Lección 3 (Excepciones)</a> verás cómo capturar un <code>IndexError</code> con <code>try / except</code>. No necesitas memorizar esa sintaxis todavía; aquí la dejamos solo como referencia visual:
+        </p>
+        <pre><code># Vista previa (Módulo 4): comprobar antes de indexar
+if pedidos:
+    print(pedidos[-1])
+
+# Vista previa (Módulo 9): capturar un fallo excepcional
 try:
     print(colores[5])
 except IndexError:
-    print("Capturado IndexError de forma controlada.")</textarea>
-      </div>
+    print("Índice fuera de rango.")</code></pre>
+      </details>
 
-      <p>
-        En la línea 2, aunque la lista solo tiene dos elementos, el rango de slicing <code>10:15</code> se recorta automáticamente a los límites disponibles y produce <code>[]</code> sin interrumpir el programa. En las líneas 4 a 7, en cambio, la indexación directa <code>colores[5]</code> sí dispara <code>IndexError</code>, pero el bloque <code>except IndexError:</code> atrapa el fallo y permite que el script continúe con un mensaje claro para el usuario.
-      </p>
-      <p>
-        Combinar comprobaciones previas (<code>if lista:</code> y <code>-len &lt;= i &lt; len</code>) con un buen manejo de casos vacíos garantiza que tus programas no colapsen ante datos inesperados. Antes de cerrar cada función o script que procese listas, pregúntate siempre: "¿qué pasará si esta lista llega vacía o con un solo elemento?".
-      </p>
-
-      <div class="callout">
-        <div class="callout-title">Trampa común: usar <code>lista[-1]</code> sin comprobar si está vacía</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: usar <code>lista[len(lista)]</code> para el último elemento</div>
         <p>
-          Aunque <code>lista[-1]</code> funciona para cualquier lista de tamaño 1 o mayor, sobre <code>[]</code> siempre fallará. Protégelo con <code>if lista:</code>.
+          Si <code>len(lista)</code> es <code>4</code>, los índices llegan solo hasta <code>3</code>. Usa <code>lista[len(lista) - 1]</code> o simplemente <code>lista[-1]</code> cuando sepas que la lista no está vacía.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado al borrar elementos mientras recorres por índice</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: olvidar que <code>pop()</code> o <code>del</code> achican la lista</div>
         <p>
-          Si recorres con <code>for i in range(len(lista)):</code> y dentro haces <code>lista.pop()</code> o <code>del lista[i]</code>, la lista se encoge y los últimos valores de <code>i</code> provocarán <code>IndexError</code>.
+          Si una lista tenía 4 elementos y eliminas uno con <code>pop()</code>, el índice <code>3</code> deja de existir de inmediato. Vuelve a pensar en el nuevo tamaño antes de indexar.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Prefiere <code>if lista:</code> frente a <code>if len(lista) &gt; 0:</code></div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 3: asumir que <code>lista[-1]</code> nunca falla</div>
         <p>
-          Según PEP 8, aprovechar la evaluación booleana directa de secuencias vacías es más limpio, más legible y más pythónico. Además, evita cálculos innecesarios de longitud y deja claro de inmediato que solo te importa saber si existen elementos disponibles para procesar.
+          El índice <code>-1</code> evita errores por cambio de tamaño mientras haya al menos un elemento, pero sobre una lista vacía <code>[]</code> también produce <code>IndexError: list index out of range</code>.
         </p>
       </div>
 
@@ -275,7 +363,58 @@ except IndexError:
         <div id="m2-game-feedback" style="font-size: 0.9rem; margin-top: 6px;"></div>
       </div>
 
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m2-l4">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. Tienes <code>dias = ["lunes", "martes", "miércoles", "jueves"]</code>. ¿Cuál es el rango exacto de índices válidos?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: los índices positivos nunca llegan hasta len(dias) (4); terminan en 3."><input type="radio" name="qm2l4_1" value="a" /> De <code>-4</code> a <code>4</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Con 4 elementos, los positivos van de 0 a 3 y los negativos de -4 a -1."><input type="radio" name="qm2l4_1" value="b" /> Positivos <code>0..3</code> y negativos <code>-4..-1</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: el índice 0 existe siempre que la lista tenga al menos un elemento."><input type="radio" name="qm2l4_1" value="c" /> Positivos <code>1..4</code> y negativos <code>-4..-1</code>.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M1) Cuando aparece un traceback en rojo con <code>IndexError: list index out of range</code>, ¿qué parte conviene leer primero?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! La última línea indica el tipo y causa del error, y justo arriba aparece el número de línea exacto."><input type="radio" name="qm2l4_2" value="a" /> La última línea (tipo y mensaje) y luego el número de línea señalado arriba.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: borrar la lista entera no te ayuda a entender qué índice quedó fuera de rango."><input type="radio" name="qm2l4_2" value="b" /> Reemplazar toda la lista por un string vacío.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: la primera línea suele ser solo el encabezado 'Traceback (most recent call last):'."><input type="radio" name="qm2l4_2" value="c" /> Solo la primera línea del mensaje.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. Si ejecutas <code>notas = [6.0, 5.5]</code> y luego <code>print(notas[5:8])</code>, ¿qué imprime Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: la indexación directa notas[5] lanza IndexError, pero un subrango con slicing no."><input type="radio" name="qm2l4_3" value="a" /> Lanza <code>IndexError</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: el slicing de una lista siempre devuelve otra lista, nunca None."><input type="radio" name="qm2l4_3" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! El slicing recorta los extremos a los límites existentes y devuelve una lista vacía []."><input type="radio" name="qm2l4_3" value="c" /> <code>[]</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Una lista de largo <code>n</code> admite índices positivos <code>0..n-1</code> y negativos <code>-n..-1</code>.</li>
+        <li>Pedir <code>lista[len(lista)]</code> o indexar <code>[]</code> dispara <code>IndexError: list index out of range</code>.</li>
+        <li>Imprimir <code>print(lista, len(lista))</code> antes de la línea que falla expone al instante el tamaño real.</li>
+        <li>La expresión <code>-len(lista) &lt;= i &lt; len(lista)</code> comprueba si cualquier índice <code>i</code> es válido.</li>
+        <li>A diferencia de <code>lista[i]</code>, un subrango <code>lista[a:b]</code> fuera de límites devuelve <code>[]</code> sin fallar.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> repasa todas las operaciones en el <a href="#m2-resumen">Resumen del Módulo 2</a> y pon a prueba lo aprendido con el mini-quiz de 10 preguntas antes de pasar a bucles en el Módulo 3.
+      </p>
+
       <div class="exercise-judge" data-exercise-id="ej-3-11"></div>
+      <div class="exercise-judge" data-exercise-id="ej-m2-4-2"></div>
     `
   },
   {
@@ -283,10 +422,15 @@ except IndexError:
     title: "Resumen del Módulo 2",
     isSub: false,
     html: `
-      <h1>Resumen del Módulo 2</h1>
+      <h1>Resumen del Módulo 2 — Listas</h1>
       <p>
-        En este módulo aprendiste a almacenar, modificar, ordenar y depurar colecciones de datos mediante
-        listas en Python.
+        En este módulo pasaste de guardar datos sueltos en variables individuales a trabajar con colecciones ordenadas y mutables mediante <strong>listas</strong> (<code>list</code>). Aprendiste a leer posiciones con índices positivos (desde <code>0</code>) y negativos (desde <code>-1</code>), a modificar elementos en vivo con <code>append()</code>, <code>insert()</code>, <code>del</code>, <code>pop()</code> y <code>remove()</code>, a organizar colecciones con <code>sort()</code>, <code>sorted()</code> y <code>reverse()</code>, y a diagnosticar el <code>IndexError: list index out of range</code> antes de que rompa un programa.
+      </p>
+      <p>
+        Antes de avanzar al siguiente módulo, conviene fijar tres reglas de oro que evitarán la mayoría de los bugs al usar listas en proyectos reales. Primero, recuerda qué operaciones mutan la lista en su sitio y devuelven <code>None</code> (<code>append</code>, <code>insert</code>, <code>remove</code>, <code>sort</code>, <code>reverse</code>) frente a las que devuelven un valor útil (<code>pop</code>, <code>sorted</code>, <code>len</code>). Segundo, prefiere operar al final de la lista con <code>append()</code> y <code>pop()</code> porque cuestan tiempo constante <code>O(1)</code>, y reserva <code>insert(0, x)</code> o <code>pop(0)</code> para listas pequeñas. Tercero, cuando más adelante necesites copiar listas o entender qué pasa al escribir <code>otra = lista</code> (referencias, <code>is</code> frente a <code>==</code>, copia superficial y profunda), lo estudiarás en profundidad en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>.
+      </p>
+      <p>
+        Hasta aquí modificaste y leíste elementos uno por uno indicando su índice a mano. En el <a href="#m3-leccion-1">Módulo 3 (Bucles, Rangos y Tuplas)</a> darás el siguiente gran salto: recorrer listas de cualquier tamaño automáticamente con bucles <code>for</code>, generar secuencias con <code>range()</code> y dominar el <em>slicing</em>.
       </p>
 
       <h2>Insignias del Módulo 2</h2>
@@ -322,15 +466,15 @@ except IndexError:
         <tbody>
           <tr><td>Acceder</td><td><code>lista[0]</code> / <code>lista[-1]</code></td><td>Obtiene el primero / último elemento.</td></tr>
           <tr><td>Modificar</td><td><code>lista[i] = val</code></td><td>Reemplaza el valor en el índice <code>i</code>.</td></tr>
-          <tr><td>Agregar al final</td><td><code>lista.append(val)</code></td><td>Añade <code>val</code> al final de la lista.</td></tr>
-          <tr><td>Insertar</td><td><code>lista.insert(i, val)</code></td><td>Inserta <code>val</code> en la posición <code>i</code>.</td></tr>
+          <tr><td>Agregar al final</td><td><code>lista.append(val)</code></td><td>Añade <code>val</code> al final de la lista (devuelve <code>None</code>).</td></tr>
+          <tr><td>Insertar</td><td><code>lista.insert(i, val)</code></td><td>Inserta <code>val</code> en la posición <code>i</code> (devuelve <code>None</code>).</td></tr>
           <tr><td>Borrar por índice</td><td><code>del lista[i]</code></td><td>Elimina el elemento sin devolverlo.</td></tr>
           <tr><td>Extraer</td><td><code>lista.pop([i])</code></td><td>Elimina y devuelve el último (o índice <code>i</code>).</td></tr>
-          <tr><td>Borrar por valor</td><td><code>lista.remove(val)</code></td><td>Elimina la primera aparición de <code>val</code>.</td></tr>
-          <tr><td>Ordenar permanente</td><td><code>lista.sort([reverse=True])</code></td><td>Ordena la lista original en el sitio.</td></tr>
-          <tr><td>Ordenar temporal</td><td><code>sorted(lista)</code></td><td>Devuelve una copia ordenada sin tocar la original.</td></tr>
-          <tr><td>Invertir orden</td><td><code>lista.reverse()</code></td><td>Invierte el orden actual permanentemente.</td></tr>
-          <tr><td>Longitud</td><td><code>len(lista)</code></td><td>Devuelve el número total de elementos.</td></tr>
+          <tr><td>Borrar por valor</td><td><code>lista.remove(val)</code></td><td>Elimina la primera aparición de <code>val</code> (lanza <code>ValueError</code> si no está).</td></tr>
+          <tr><td>Ordenar permanente</td><td><code>lista.sort([reverse=True])</code></td><td>Ordena la lista original en el sitio (devuelve <code>None</code>).</td></tr>
+          <tr><td>Ordenar temporal</td><td><code>sorted(lista)</code></td><td>Devuelve una lista nueva ordenada sin tocar la original.</td></tr>
+          <tr><td>Invertir orden</td><td><code>lista.reverse()</code></td><td>Invierte el orden actual permanentemente (devuelve <code>None</code>).</td></tr>
+          <tr><td>Longitud</td><td><code>len(lista)</code></td><td>Devuelve el número total de elementos en <code>O(1)</code>.</td></tr>
         </tbody>
       </table>
 

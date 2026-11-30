@@ -773,90 +773,30 @@ window.BOOK_EXERCISES = {
   },
   "ej-3-1": {
     id: "ej-3-1",
-    title: "Ejercicio 3-1: Nombres",
+    title: "Ejercicio 3-1: Estaciones de metro por índice",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L1 enseña creación e indexación de listas sin input() (introducido en M6-L1); los astChecks exigen lista, variable estaciones e impiden imprimir literales hardcodeados.",
     description:
-      "Guarda los nombres de al menos 3 amigos en una lista llamada <code>names</code> e imprime cada nombre accediendo a cada elemento por su índice.",
+      "Crea la lista <code>estaciones</code> con <code>[\"Baquedano\", \"Salvador\", \"Tobalaba\"]</code> e imprime cada estación en su propia línea usando los índices <code>0</code>, <code>1</code> y <code>-1</code>.",
     filename: "ejercicio_3_1.py",
-    starterCode: `# Crea la lista names con 3 nombres e imprime cada uno por índice
-`,
-    solution: `names = ["Lucía", "Mateo", "Sofía"]
-print(names[0])
-print(names[1])
-print(names[2])`,
-    tests: [
-      {
-        label: "Imprime al menos 3 líneas no vacías",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
-      }
+    starterCode: `# Crea la lista estaciones con Baquedano, Salvador y Tobalaba
+# Imprime los índices 0, 1 y -1 en tres líneas distintas
+estaciones = []`,
+    solution: `estaciones = ["Baquedano", "Salvador", "Tobalaba"]
+print(estaciones[0])
+print(estaciones[1])
+print(estaciones[-1])`,
+    hints: [
+      "Revisa la lista inicial: ahora está vacía (`[]`) y no tiene ninguna llamada a `print()`.",
+      "Guarda los tres nombres entre comillas dentro de `estaciones = [...]` y accede a cada posición con corchetes (`estaciones[0]`, `estaciones[1]`, `estaciones[-1]`).",
+      "Usa:\n```python\nestaciones = [\"Baquedano\", \"Salvador\", \"Tobalaba\"]\nprint(estaciones[0])\nprint(estaciones[1])\nprint(estaciones[-1])\n```"
     ],
-    astChecks: [
-      {
-        requireLists: true,
-        message: "Debes crear una lista con corchetes `[]`."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar cada nombre."
-      }
-    ]
-  },
-
-  "ej-3-2": {
-    id: "ej-3-2",
-    title: "Ejercicio 3-2: Saludos",
-    description:
-      "Partiendo de la lista <code>names</code>, imprime un saludo personalizado para cada amigo usando una <strong>f-string</strong>.",
-    filename: "ejercicio_3_2.py",
-    starterCode: `names = ["Lucía", "Mateo", "Sofía"]
-# Imprime un saludo personalizado con f-string para cada persona
-`,
-    solution: `names = ["Lucía", "Mateo", "Sofía"]
-print(f"¡Hola, {names[0]}! Qué gusto verte.")
-print(f"¡Hola, {names[1]}! Qué gusto verte.")
-print(f"¡Hola, {names[2]}! Qué gusto verte.")`,
     tests: [
       {
-        label: "Imprime al menos 3 saludos distintos",
+        label: "Imprime Baquedano, Salvador y Tobalaba en tres líneas exactas",
         inputs: [],
-        regex: "^(?:.+\\n){2,}.+$",
-        requireDistinctLines: true
-      }
-    ],
-    astChecks: [
-      {
-        requireLists: true,
-        message: "Debes usar una lista `[]` con los nombres."
-      },
-      {
-        requireFString: true,
-        message: "Debes construir los saludos usando f-strings."
-      },
-      {
-        requireCalls: ["print"],
-        message: "Debes mostrar los saludos con `print()`."
-      }
-    ]
-  },
-
-  "ej-3-3": {
-    id: "ej-3-3",
-    title: "Ejercicio 3-3: Tu propia lista",
-    description:
-      "Crea una lista con al menos 3 medios de transporte favoritos e imprime una frase para cada uno usando f-strings (por ejemplo: <em>\"Me gustaría tener una moto Honda\"</em>).",
-    filename: "ejercicio_3_3.py",
-    starterCode: `# Crea tu lista de transportes favoritos e imprime una frase para cada uno
-`,
-    solution: `transportes = ["moto Honda", "bicicleta de ruta", "tren bala"]
-print(f"Me gustaría tener una {transportes[0]}.")
-print(f"Disfruto viajar en {transportes[1]}.")
-print(f"Algún día quiero subir a un {transportes[2]}.")`,
-    tests: [
-      {
-        label: "Imprime al menos 3 frases distintas",
-        inputs: [],
-        regex: "^(?:.+\\n){2,}.+$",
-        requireDistinctLines: true
+        expectedLines: ["Baquedano", "Salvador", "Tobalaba"]
       }
     ],
     astChecks: [
@@ -865,287 +805,597 @@ print(f"Algún día quiero subir a un {transportes[2]}.")`,
         message: "Debes definir una lista con corchetes `[]`."
       },
       {
-        requireFString: true,
-        message: "Debes usar f-strings para construir cada mensaje."
+        requireVars: ["estaciones"],
+        message: "Guarda las estaciones en la variable `estaciones`."
       },
       {
         requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar los mensajes."
+        message: "Debes usar `print()` para mostrar cada estación."
+      },
+      {
+        forbidHardcoded: ["Baquedano", "Salvador", "Tobalaba"],
+        message: "No imprimas los nombres escritos a mano; accede a ellos desde la lista `estaciones`."
+      }
+    ]
+  },
+
+  "ej-3-2": {
+    id: "ej-3-2",
+    title: "Ejercicio 3-2: Aviso de paraderos con f-strings y .title()",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L1 no usa input(); el ejercicio combina indexación de listas con f-strings y .title() (repaso M1-L3), verificado mediante astChecks.",
+    description:
+      "Partiendo de <code>paraderos = [\"plaza italia\", \"escuela militar\", \"los dominicos\"]</code>, imprime dos líneas exactas con f-strings y <code>.title()</code>:<br><code>Inicio: Plaza Italia</code><br><code>Término: Los Dominicos</code>",
+    filename: "ejercicio_3_2.py",
+    starterCode: `paraderos = ["plaza italia", "escuela militar", "los dominicos"]
+# Imprime las dos líneas usando f-strings, índices (0 y -1) y .title()
+`,
+    solution: `paraderos = ["plaza italia", "escuela militar", "los dominicos"]
+print(f"Inicio: {paraderos[0].title()}")
+print(f"Término: {paraderos[-1].title()}")`,
+    hints: [
+      "Necesitas dos llamadas a `print()` que lean el primer elemento (`0`) y el último (`-1`) de `paraderos`.",
+      "Encadena `.title()` dentro de la f-string: `{paraderos[0].title()}` y `{paraderos[-1].title()}`. Cuida la tilde en `Término:`.",
+      "Escribe:\n```python\nprint(f\"Inicio: {paraderos[0].title()}\")\nprint(f\"Término: {paraderos[-1].title()}\")\n```"
+    ],
+    tests: [
+      {
+        label: "Muestra inicio y término con formato título",
+        inputs: [],
+        expectedLines: ["Inicio: Plaza Italia", "Término: Los Dominicos"]
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Mantén la lista `paraderos`."
+      },
+      {
+        requireFString: true,
+        message: "Debes construir los mensajes con f-strings (`f\"...\"`)."
+      },
+      {
+        requireCalls: ["title", "print"],
+        message: "Debes encadenar `.title()` y mostrar el resultado con `print()`."
+      },
+      {
+        forbidHardcoded: ["Inicio: Plaza Italia", "Término: Los Dominicos"],
+        message: "No escribas los mensajes fijos; constrúyelos leyendo `paraderos`."
+      }
+    ]
+  },
+
+  "ej-3-3": {
+    id: "ej-3-3",
+    title: "Ejercicio 3-3: Cartelera de horarios de micro",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L1 no usa input(); evalúa índice positivo, índice negativo, len() y f-strings sobre una lista fija con verificación AST.",
+    description:
+      "Con <code>horarios = [\"07:15\", \"08:00\", \"08:45\", \"09:30\"]</code>, imprime exactamente tres líneas usando f-strings, índices y <code>len()</code>:<br><code>Primera salida: 07:15</code><br><code>Penúltima salida: 08:45</code><br><code>Total salidas: 4</code>",
+    filename: "ejercicio_3_3.py",
+    starterCode: `horarios = ["07:15", "08:00", "08:45", "09:30"]
+# Muestra primera salida (0), penúltima (-2) y el total con len(horarios)
+`,
+    solution: `horarios = ["07:15", "08:00", "08:45", "09:30"]
+print(f"Primera salida: {horarios[0]}")
+print(f"Penúltima salida: {horarios[-2]}")
+print(f"Total salidas: {len(horarios)}")`,
+    hints: [
+      "Necesitas leer la primera posición (`0`), la penúltima (`-2`) y el largo total con `len(horarios)`.",
+      "Verifica la ortografía exacta: `Primera salida:`, `Penúltima salida:` (con tilde) y `Total salidas:`.",
+      "Usa:\n```python\nprint(f\"Primera salida: {horarios[0]}\")\nprint(f\"Penúltima salida: {horarios[-2]}\")\nprint(f\"Total salidas: {len(horarios)}\")\n```"
+    ],
+    tests: [
+      {
+        label: "Imprime primera salida, penúltima y total",
+        inputs: [],
+        expectedLines: [
+          "Primera salida: 07:15",
+          "Penúltima salida: 08:45",
+          "Total salidas: 4"
+        ]
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Debes trabajar sobre la lista `horarios`."
+      },
+      {
+        requireFString: true,
+        message: "Usa f-strings para formatear cada línea."
+      },
+      {
+        requireCalls: ["len", "print"],
+        message: "Usa `len(horarios)` y `print()`."
+      },
+      {
+        forbidHardcoded: ["Primera salida: 07:15", "Penúltima salida: 08:45", "Total salidas: 4", "4"],
+        message: "No escribas el resultado ni el 4 a mano; usa índices y `len(horarios)`."
       }
     ]
   },
 
   "ej-3-4": {
     id: "ej-3-4",
-    title: "Ejercicio 3-4: Lista de invitados",
+    title: "Ejercicio 3-4: Lista de feria desde cero con append()",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L2 no usa input(); el ejercicio verifica la construcción incremental de una lista desde [] usando append() mediante astChecks.",
     description:
-      "Crea una lista con al menos 3 personas a las que te gustaría invitar a cenar e imprime una invitación para cada una.",
+      "Comienza con una lista vacía <code>feria = []</code>, agrega con <code>append()</code> en orden <code>\"palta\"</code>, <code>\"tomate\"</code> y <code>\"cilantro\"</code>, e imprime la lista final y su largo con <code>len()</code>.",
     filename: "ejercicio_3_4.py",
-    starterCode: `# Crea la lista invitados con 3 nombres e imprime una invitación para cada uno
+    starterCode: `feria = []
+# Agrega "palta", "tomate" y "cilantro" usando append()
+# Luego imprime feria y len(feria) en dos líneas
 `,
-    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
-print(f"Hola {invitados[0]}, te invito a cenar esta noche.")
-print(f"Hola {invitados[1]}, te invito a cenar esta noche.")
-print(f"Hola {invitados[2]}, te invito a cenar esta noche.")`,
+    solution: `feria = []
+feria.append("palta")
+feria.append("tomate")
+feria.append("cilantro")
+print(feria)
+print(len(feria))`,
+    hints: [
+      "Tu lista `feria` ya parte vacía; solo faltan las tres llamadas a `.append()` y los dos `print()`.",
+      "Recuerda que `feria.append(...)` modifica la lista en su sitio y devuelve `None`, así que no escribas `feria = feria.append(...)`.",
+      "Completa con:\n```python\nferia.append(\"palta\")\nferia.append(\"tomate\")\nferia.append(\"cilantro\")\nprint(feria)\nprint(len(feria))\n```"
+    ],
     tests: [
       {
-        label: "Imprime al menos 3 invitaciones",
+        label: "Imprime la lista armada con append() y su longitud 3",
         inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
+        expectedLines: ["['palta', 'tomate', 'cilantro']", "3"]
       }
     ],
     astChecks: [
       {
         requireLists: true,
-        message: "Debes crear una lista con tus invitados."
+        message: "Debes iniciar la lista `feria = []`."
       },
       {
-        requireCalls: ["print"],
-        message: "Debes imprimir las invitaciones con `print()`."
+        requireCalls: ["append", "len", "print"],
+        message: "Debes usar `append()`, `len()` y `print()`."
+      },
+      {
+        forbidHardcoded: ["['palta', 'tomate', 'cilantro']", "3"],
+        message: "No imprimas la lista ni el 3 escritos a mano; usa `feria` y `len(feria)`."
       }
     ]
   },
 
   "ej-3-5": {
     id: "ej-3-5",
-    title: "Ejercicio 3-5: Cambiar la lista de invitados",
+    title: "Ejercicio 3-5: Reemplazar producto agotado en la feria",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L2 no usa input(); el ejercicio valida mutación por índice (`lista[i] = ...`) y f-string con astChecks.",
     description:
-      "Uno de tus invitados no puede asistir. Imprime su nombre explicando que no irá, reemplázalo modificando la lista por índice (<code>invitados[i] = ...</code>) y vuelve a imprimir las 3 invitaciones.",
+      "En <code>compras = [\"pan\", \"queso\", \"jamón\"]</code> se agotó el queso (índice <code>1</code>). Imprime <code>Sin stock: queso</code> usando <code>compras[1]</code>, reemplázalo por <code>\"palta\"</code> con asignación por índice e imprime la lista actualizada.",
     filename: "ejercicio_3_5.py",
-    starterCode: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
-# Indica quién no puede asistir, reemplázalo por índice e imprime las nuevas invitaciones
+    starterCode: `compras = ["pan", "queso", "jamón"]
+# 1. Imprime "Sin stock: queso" usando f-string y compras[1]
+# 2. Reemplaza el índice 1 por "palta"
+# 3. Imprime la lista compras
 `,
-    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
-print(f"{invitados[1]} no podrá asistir a la cena.")
-invitados[1] = "Margaret Hamilton"
-print(f"Hola {invitados[0]}, sigues invitado a cenar.")
-print(f"Hola {invitados[1]}, te invito a cenar.")
-print(f"Hola {invitados[2]}, sigues invitado a cenar.")`,
+    solution: `compras = ["pan", "queso", "jamón"]
+print(f"Sin stock: {compras[1]}")
+compras[1] = "palta"
+print(compras)`,
+    hints: [
+      "Primero imprime el aviso leyendo `compras[1]` antes de reemplazarlo.",
+      "Para mutar la segunda casilla escribe `compras[1] = \"palta\"` y después muestra `compras` con `print()`.",
+      "Estructura esperada:\n```python\nprint(f\"Sin stock: {compras[1]}\")\ncompras[1] = \"palta\"\nprint(compras)\n```"
+    ],
     tests: [
       {
-        label: "Imprime el aviso y las 3 nuevas invitaciones (mínimo 4 líneas)",
+        label: "Avisa el producto agotado y muestra la lista modificada",
         inputs: [],
-        regex: "^(?:.+\\n){3,}.+$"
+        expectedLines: ["Sin stock: queso", "['pan', 'palta', 'jamón']"]
       }
     ],
     astChecks: [
       {
         requireLists: true,
-        message: "Debes partir de una lista `[]`."
+        message: "Mantén la lista `compras`."
       },
       {
         requireSubscriptAssign: true,
-        message: "Debes reemplazar al invitado modificando un índice (`lista[i] = nuevo_valor`)."
+        message: "Debes reemplazar el elemento mediante asignación por índice (`compras[1] = ...`)."
+      },
+      {
+        requireFString: true,
+        message: "Usa una f-string para imprimir el aviso de producto agotado."
       },
       {
         requireCalls: ["print"],
-        message: "Debes usar `print()` para mostrar el aviso y las invitaciones."
+        message: "Usa `print()` para mostrar el aviso y la lista."
+      },
+      {
+        forbidHardcoded: ["Sin stock: queso", "['pan', 'palta', 'jamón']"],
+        message: "No escribas la salida final a mano; imprime usando la lista `compras`."
       }
     ]
   },
 
   "ej-3-6": {
     id: "ej-3-6",
-    title: "Ejercicio 3-6: Más invitados",
+    title: "Ejercicio 3-6: Ampliar la cola de pedidos con insert() y append()",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L2 no usa input() ni bucles; verifica el uso combinado de insert() al inicio, insert() en medio y append() al final.",
     description:
-      "Encontraste una mesa más grande. Partiendo de 3 invitados, usa <code>insert()</code> (al inicio y en medio) y <code>append()</code> (al final) para añadir 3 personas más, e imprime las 6 invitaciones.",
+      "Partiendo de <code>pedidos = [\"empanada\", \"humita\"]</code>, inserta <code>\"café\"</code> al inicio (índice <code>0</code>), inserta <code>\"jugo\"</code> en el índice <code>2</code> y agrega <code>\"kuchen\"</code> al final con <code>append()</code>. Imprime la lista resultante y su total con <code>len()</code>.",
     filename: "ejercicio_3_6.py",
-    starterCode: `invitados = ["Ada Lovelace", "Margaret Hamilton", "Grace Hopper"]
-# Usa insert() dos veces y append() una vez, luego imprime las 6 invitaciones
+    starterCode: `pedidos = ["empanada", "humita"]
+# Inserta "café" al inicio, "jugo" en índice 2 y agrega "kuchen" al final
+# Imprime pedidos y luego len(pedidos)
 `,
-    solution: `invitados = ["Ada Lovelace", "Margaret Hamilton", "Grace Hopper"]
-invitados.insert(0, "Tim Berners-Lee")
-invitados.insert(2, "Katherine Johnson")
-invitados.append("Guido van Rossum")
-
-for persona in invitados:
-    print(f"Hola {persona}, tenemos mesa más grande para cenar.")`,
+    solution: `pedidos = ["empanada", "humita"]
+pedidos.insert(0, "café")
+pedidos.insert(2, "jugo")
+pedidos.append("kuchen")
+print(pedidos)
+print(len(pedidos))`,
+    hints: [
+      "Recuerda el orden de los pasos: primero `insert(0, \"café\")`, luego `insert(2, \"jugo\")` y al final `append(\"kuchen\")`.",
+      "Ninguno de estos métodos devuelve la lista; llámalos directamente sobre `pedidos` sin reasignar.",
+      "Código completo:\n```python\npedidos.insert(0, \"café\")\npedidos.insert(2, \"jugo\")\npedidos.append(\"kuchen\")\nprint(pedidos)\nprint(len(pedidos))\n```"
+    ],
     tests: [
       {
-        label: "Imprime al menos 6 líneas con las invitaciones",
+        label: "Orden final exacto de los 5 pedidos y su longitud",
         inputs: [],
-        regex: "^(?:.+\\n){5,}.+$"
+        expectedLines: ["['café', 'empanada', 'jugo', 'humita', 'kuchen']", "5"]
       }
     ],
     astChecks: [
       {
-        requireCalls: ["insert", "append", "print"],
-        message: "Debes usar `insert()`, `append()` y `print()`."
+        requireLists: true,
+        message: "Debes partir de la lista `pedidos`."
+      },
+      {
+        requireCalls: ["insert", "append", "len", "print"],
+        message: "Debes usar `insert()`, `append()`, `len()` y `print()`."
+      },
+      {
+        forbidHardcoded: ["['café', 'empanada', 'jugo', 'humita', 'kuchen']", "5"],
+        message: "No imprimas la lista ni el 5 a mano; modifica `pedidos` y usa `len(pedidos)`."
       }
     ]
   },
 
   "ej-3-7": {
     id: "ej-3-7",
-    title: "Ejercicio 3-7: Reducir la lista de invitados",
+    title: "Ejercicio 3-7: Despachar y limpiar pedidos con pop(), remove() y del",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L2 no usa input(); combina las tres formas de eliminación (pop, remove y del) con salida determinista y validación AST.",
     description:
-      "Solo caben 2 personas en la mesa. Usa <code>pop()</code> para quitar invitados uno a uno disculpándote con cada excluido hasta dejar 2, y al final usa <code>del</code> para vaciar la lista e imprimir <code>[]</code>.",
+      "Con <code>bandeja = [\"té\", \"sopaipilla\", \"café\", \"queque\"]</code>:<br>1) Extrae el último con <code>pop()</code> e imprime <code>Entregado: queque</code> con f-string.<br>2) Elimina <code>\"sopaipilla\"</code> usando <code>remove()</code>.<br>3) Borra el primer elemento restante con <code>del</code>.<br>4) Imprime la lista final <code>bandeja</code>.",
     filename: "ejercicio_3_7.py",
-    starterCode: `invitados = ["Tim Berners-Lee", "Ada Lovelace", "Katherine Johnson", "Margaret Hamilton"]
-# Usa pop() para disculparte hasta dejar 2 invitados
-# Luego vacía la lista con del e imprime invitados
+    starterCode: `bandeja = ["té", "sopaipilla", "café", "queque"]
+# 1. Usa pop() y muestra "Entregado: ..."
+# 2. Usa remove("sopaipilla")
+# 3. Usa del bandeja[0]
+# 4. Imprime bandeja
 `,
-    solution: `invitados = ["Tim Berners-Lee", "Ada Lovelace", "Katherine Johnson", "Margaret Hamilton"]
-print(f"Lo siento {invitados.pop()}, no queda espacio en la mesa.")
-print(f"Lo siento {invitados.pop()}, no queda espacio en la mesa.")
-print(f"{invitados[0]}, sigues invitado.")
-print(f"{invitados[1]}, sigues invitado.")
-del invitados[0]
-del invitados[0]
-print(invitados)`,
+    solution: `bandeja = ["té", "sopaipilla", "café", "queque"]
+entregado = bandeja.pop()
+print(f"Entregado: {entregado}")
+bandeja.remove("sopaipilla")
+del bandeja[0]
+print(bandeja)`,
+    hints: [
+      "Guarda el resultado de `bandeja.pop()` en una variable (por ejemplo `entregado`) para imprimirlo con f-string.",
+      "Después llama a `bandeja.remove(\"sopaipilla\")` y luego elimina el índice `0` con `del bandeja[0]`.",
+      "Secuencia completa:\n```python\nentregado = bandeja.pop()\nprint(f\"Entregado: {entregado}\")\nbandeja.remove(\"sopaipilla\")\ndel bandeja[0]\nprint(bandeja)\n```"
+    ],
     tests: [
       {
-        label: "Disculpas, confirmaciones y lista final vacía []",
+        label: "Muestra el producto entregado y deja solo ['café']",
         inputs: [],
-        regex: "(?:.+\\n){3,}\\[\\]$"
+        expectedLines: ["Entregado: queque", "['café']"]
       }
     ],
     astChecks: [
       {
-        requireCalls: ["pop", "print"],
-        message: "Debes usar `pop()` para retirar invitados y `print()`."
+        requireLists: true,
+        message: "Debes trabajar con la lista `bandeja`."
+      },
+      {
+        requireCalls: ["pop", "remove", "print"],
+        message: "Debes usar `pop()`, `remove()` y `print()`."
       },
       {
         requireStatements: ["del"],
-        message: "Debes usar la sentencia `del` para vaciar los elementos restantes de la lista."
+        message: "Debes usar la sentencia `del` para borrar el primer elemento restante."
+      },
+      {
+        requireFString: true,
+        message: "Usa una f-string para imprimir `Entregado: ...`."
+      },
+      {
+        forbidHardcoded: ["Entregado: queque", "['café']"],
+        message: "No escribas la salida final a mano; usa las operaciones sobre `bandeja`."
       }
     ]
   },
 
   "ej-3-8": {
     id: "ej-3-8",
-    title: "Ejercicio 3-8: Conocer el mundo",
+    title: "Ejercicio 3-8: Ranking temporal y permanente de ciudades",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L3 no usa input(); evalúa la diferencia entre sorted(), reverse() y sort() sobre una lista fija con reglas AST.",
     description:
-      "Crea una lista con 5 lugares que quieras visitar. Muestra su orden original, temporal con <code>sorted()</code>, confirma que no cambió, usa <code>reverse()</code> dos veces para volver al original y ordena con <code>sort()</code>.",
+      "Con <code>ciudades = [\"Valdivia\", \"Arica\", \"Temuco\", \"Iquique\"]</code>, imprime exactamente 4 líneas:<br>1) Vista ordenada temporal con <code>sorted(ciudades)</code>.<br>2) Confirmación de que <code>ciudades</code> sigue igual.<br>3) Lista tras aplicar <code>ciudades.reverse()</code>.<br>4) Lista tras ordenar permanentemente con <code>ciudades.sort()</code>.",
     filename: "ejercicio_3_8.py",
-    starterCode: `lugares = ["Kioto", "Islandia", "Patagonia", "Noruega", "Roma"]
-# Usa sorted(), reverse() y sort() imprimiendo la lista después de cada paso
+    starterCode: `ciudades = ["Valdivia", "Arica", "Temuco", "Iquique"]
+# Imprime sorted(ciudades), luego ciudades intacta, luego reverse() y finalmente sort()
 `,
-    solution: `lugares = ["Kioto", "Islandia", "Patagonia", "Noruega", "Roma"]
-print("Original:", lugares)
-print("Temporal sorted:", sorted(lugares))
-print("Sigue igual:", lugares)
-lugares.reverse()
-print("Invertida:", lugares)
-lugares.reverse()
-print("Vuelve al original:", lugares)
-lugares.sort()
-print("Orden permanente:", lugares)`,
+    solution: `ciudades = ["Valdivia", "Arica", "Temuco", "Iquique"]
+print(sorted(ciudades))
+print(ciudades)
+ciudades.reverse()
+print(ciudades)
+ciudades.sort()
+print(ciudades)`,
+    hints: [
+      "Usa `print(sorted(ciudades))` primero y `print(ciudades)` justo debajo para comprobar que no cambió.",
+      "Recuerda que `ciudades.reverse()` y `ciudades.sort()` devuelven `None`: llámalos en su propia línea antes de `print(ciudades)`.",
+      "Bloque final:\n```python\nprint(sorted(ciudades))\nprint(ciudades)\nciudades.reverse()\nprint(ciudades)\nciudades.sort()\nprint(ciudades)\n```"
+    ],
     tests: [
       {
-        label: "Imprime al menos 6 pasos mostrando la lista",
+        label: "Muestra los 4 estados exactos de la lista",
         inputs: [],
-        regex: "^(?:.+\\n){5,}.+$"
+        expectedLines: [
+          "['Arica', 'Iquique', 'Temuco', 'Valdivia']",
+          "['Valdivia', 'Arica', 'Temuco', 'Iquique']",
+          "['Iquique', 'Temuco', 'Arica', 'Valdivia']",
+          "['Arica', 'Iquique', 'Temuco', 'Valdivia']"
+        ]
       }
     ],
     astChecks: [
       {
         requireLists: true,
-        message: "Debes definir una lista con 5 lugares."
+        message: "Debes definir la lista `ciudades`."
       },
       {
         requireCalls: ["sorted", "reverse", "sort", "print"],
         message: "Debes usar `sorted()`, `reverse()`, `sort()` y `print()`."
+      },
+      {
+        forbidHardcoded: [
+          "['Arica', 'Iquique', 'Temuco', 'Valdivia']",
+          "['Iquique', 'Temuco', 'Arica', 'Valdivia']"
+        ],
+        message: "No imprimas las listas ya ordenadas o invertidas a mano; usa `sorted()`, `reverse()` y `sort()`."
       }
     ]
   },
 
   "ej-3-9": {
     id: "ej-3-9",
-    title: "Ejercicio 3-9: Invitados a cenar",
+    title: "Ejercicio 3-9: Puntajes de mayor a menor y conteo con len()",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L3 no usa input(); practica sorted(..., reverse=True) y len() con argumentos con nombre y verificación AST.",
     description:
-      "Usa <code>len()</code> sobre una lista de invitados para imprimir un mensaje indicando cuántas personas estás invitando.",
+      "Con <code>puntajes = [42, 85, 63, 91, 58]</code>, guarda en <code>ranking</code> una copia ordenada de mayor a menor con <code>sorted(..., reverse=True)</code>, imprime <code>ranking</code> y luego imprime <code>Jugadores: 5</code> usando f-string y <code>len(puntajes)</code>.",
     filename: "ejercicio_3_9.py",
-    starterCode: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
-# Usa len(invitados) en un mensaje con print()
+    starterCode: `puntajes = [42, 85, 63, 91, 58]
+# Crea ranking con sorted(puntajes, reverse=True), imprímelo y muestra "Jugadores: 5" con len()
 `,
-    solution: `invitados = ["Ada Lovelace", "Alan Turing", "Grace Hopper"]
-print(f"Estoy invitando a {len(invitados)} personas a cenar.")`,
+    solution: `puntajes = [42, 85, 63, 91, 58]
+ranking = sorted(puntajes, reverse=True)
+print(ranking)
+print(f"Jugadores: {len(puntajes)}")`,
+    hints: [
+      "Usa `sorted(puntajes, reverse=True)` para ordenar de mayor a menor sin alterar `puntajes`.",
+      "Guarda el resultado en `ranking`, imprímelo y en la siguiente línea usa `print(f\"Jugadores: {len(puntajes)}\")`.",
+      "Solución:\n```python\nranking = sorted(puntajes, reverse=True)\nprint(ranking)\nprint(f\"Jugadores: {len(puntajes)}\")\n```"
+    ],
     tests: [
       {
-        label: "Imprime la cantidad de invitados",
+        label: "Imprime ranking descendente y total de jugadores",
         inputs: [],
-        regex: ".*\\d+.*"
+        expectedLines: ["[91, 85, 63, 58, 42]", "Jugadores: 5"]
       }
     ],
     astChecks: [
       {
         requireLists: true,
-        message: "Debes usar una lista `[]`."
+        message: "Debes mantener la lista `puntajes`."
       },
       {
-        requireCalls: ["len", "print"],
-        message: "Debes usar `len()` y `print()`."
+        requireVars: ["puntajes", "ranking"],
+        message: "Guarda la copia ordenada en la variable `ranking`."
+      },
+      {
+        requireCalls: ["sorted", "len", "print"],
+        message: "Debes usar `sorted()`, `len()` y `print()`."
+      },
+      {
+        requireKeywordCall: true,
+        message: "Pasa el argumento con nombre `reverse=True` a `sorted()`."
+      },
+      {
+        forbidHardcoded: ["[91, 85, 63, 58, 42]", "Jugadores: 5", "5"],
+        message: "No escribas el ranking ni el 5 a mano; calcúlalos con `sorted()` y `len()`."
       }
     ]
   },
 
   "ej-3-10": {
     id: "ej-3-10",
-    title: "Ejercicio 3-10: Cada función",
+    title: "Ejercicio 3-10: Inventario completo de panadería",
+    level: 3,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L3 no usa input(); ejercicio integrador de todas las operaciones de listas de M2 con verificación AST estricta.",
     description:
-      "Crea una lista (por ejemplo de idiomas, países o montañas) y practica TODAS las operaciones vistas: <code>append</code>, <code>insert</code>, <code>del</code>, <code>pop</code>, <code>remove</code>, <code>sort</code>, <code>sorted</code>, <code>reverse</code> y <code>len</code>.",
+      "Partiendo de <code>panes = [\"marraqueta\", \"Hallulla\", \"dobladita\", \"coliza\"]</code>:<br>1) Agrega <code>\"ciabatta\"</code> con <code>append()</code> e inserta <code>\"amasado\"</code> en índice <code>0</code>.<br>2) Borra el índice <code>2</code> con <code>del</code>, saca el último con <code>pop()</code> en <code>vendido</code> y elimina <code>\"dobladita\"</code> con <code>remove()</code>.<br>3) Imprime la vista ordenada sin distinguir mayúsculas con <code>sorted(panes, key=str.lower)</code>.<br>4) Ordena <code>panes</code> con <code>sort(key=str.lower)</code>, inviértela con <code>reverse()</code> e imprime <code>panes</code>.<br>5) Imprime <code>Total: 3 | Vendido: ciabatta</code> usando f-string y <code>len(panes)</code>.",
     filename: "ejercicio_3_10.py",
-    starterCode: `elementos = ["Python", "Rust", "C++", "JavaScript"]
-# Practica append, insert, del, pop, remove, sort, sorted, reverse y len
+    starterCode: `panes = ["marraqueta", "Hallulla", "dobladita", "coliza"]
+# Aplica append, insert, del, pop, remove, sorted(..., key=str.lower), sort, reverse y len
 `,
-    solution: `elementos = ["Python", "Rust", "C++", "JavaScript"]
-elementos.append("Go")
-elementos.insert(0, "TypeScript")
-del elementos[2]
-quitado = elementos.pop()
-elementos.remove("C++")
-print("Temporal:", sorted(elementos))
-elementos.sort()
-elementos.reverse()
-print("Final:", elementos)
-print("Total:", len(elementos), "| Pop:", quitado)`,
+    solution: `panes = ["marraqueta", "Hallulla", "dobladita", "coliza"]
+panes.append("ciabatta")
+panes.insert(0, "amasado")
+del panes[2]
+vendido = panes.pop()
+panes.remove("dobladita")
+print(sorted(panes, key=str.lower))
+panes.sort(key=str.lower)
+panes.reverse()
+print(panes)
+print(f"Total: {len(panes)} | Vendido: {vendido}")`,
+    hints: [
+      "Sigue el orden paso a paso: tras `append` e `insert(0, ...)`, el índice `2` corresponde a `\"Hallulla\"`, y `pop()` extrae `\"ciabatta\"`.",
+      "Pasa `key=str.lower` tanto a `sorted()` como a `sort()` para ordenar alfabéticamente sin importar mayúsculas.",
+      "Cierre del script:\n```python\nprint(sorted(panes, key=str.lower))\npanes.sort(key=str.lower)\npanes.reverse()\nprint(panes)\nprint(f\"Total: {len(panes)} | Vendido: {vendido}\")\n```"
+    ],
     tests: [
       {
-        label: "Imprime al menos 3 líneas con los resultados",
+        label: "Imprime vista ordenada, lista invertida y resumen final",
         inputs: [],
-        regex: "^(?:.+\\n){2,}.+$"
+        expectedLines: [
+          "['amasado', 'coliza', 'marraqueta']",
+          "['marraqueta', 'coliza', 'amasado']",
+          "Total: 3 | Vendido: ciabatta"
+        ]
       }
     ],
     astChecks: [
       {
+        requireLists: true,
+        message: "Mantén la lista `panes`."
+      },
+      {
         requireCalls: ["append", "insert", "pop", "remove", "sort", "sorted", "reverse", "len", "print"],
-        message: "Debes usar todas las funciones/métodos: append, insert, pop, remove, sort, sorted, reverse, len y print."
+        message: "Debes usar append, insert, pop, remove, sort, sorted, reverse, len y print."
       },
       {
         requireStatements: ["del"],
-        message: "Debes incluir también la sentencia `del`."
+        message: "Debes incluir la sentencia `del`."
+      },
+      {
+        requireKeywordCall: true,
+        message: "Pasa `key=str.lower` en `sorted()` / `sort()`."
+      },
+      {
+        forbidHardcoded: [
+          "['amasado', 'coliza', 'marraqueta']",
+          "['marraqueta', 'coliza', 'amasado']",
+          "Total: 3 | Vendido: ciabatta"
+        ],
+        message: "No imprimas las listas ni el resumen escritos a mano; usa las operaciones sobre `panes`."
       }
     ]
   },
 
   "ej-3-11": {
     id: "ej-3-11",
-    title: "Ejercicio 3-11: Error intencional",
+    title: "Ejercicio 3-11: Reparar un IndexError en horarios de micro",
+    level: 1,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L4 no usa input(); el reto exige diagnosticar y reparar un IndexError real manteniendo la lista e imprimiendo el último elemento sin hardcodear.",
     description:
-      "El código inicial tiene un <code>IndexError</code> intencional. Ejecútalo para leer el traceback, y luego corrígelo usando un índice válido (por ejemplo <code>-1</code>) para imprimir el último elemento.",
+      "El código inicial provoca un <code>IndexError: list index out of range</code> al intentar leer el último recorrido con <code>recorridos[3]</code>. Ejecútalo primero para leer el traceback y luego corrígelo para imprimir el último elemento (<code>516</code>) usando un índice válido (como <code>-1</code> o <code>len(recorridos) - 1</code>).",
     filename: "ejercicio_3_11.py",
-    starterCode: `colores = ["rojo", "verde", "azul"]
+    starterCode: `recorridos = ["501", "506", "516"]
 # Índice 3 provoca IndexError; ejecútalo para verlo y luego corrígelo
-print(colores[3])`,
-    solution: `colores = ["rojo", "verde", "azul"]
-# El índice -1 siempre accede al último elemento si la lista no está vacía
-print(colores[-1])`,
+print(recorridos[3])`,
+    solution: `recorridos = ["501", "506", "516"]
+# El índice -1 accede al último elemento de forma segura si la lista no está vacía
+print(recorridos[-1])`,
+    hints: [
+      "Mira la línea 3 y cuenta cuántos elementos tiene `recorridos`: con 3 elementos, los índices positivos son `0`, `1` y `2`.",
+      "El error `IndexError: list index out of range` aparece porque `3` supera el último índice válido. Cambia `3` por `-1` (o por `2`).",
+      "Reemplaza la última línea por:\n```python\nprint(recorridos[-1])\n```"
+    ],
     tests: [
       {
-        label: "Se ejecuta sin IndexError e imprime un elemento",
+        label: "Se ejecuta sin IndexError e imprime el último recorrido (516)",
         inputs: [],
-        regex: "^.+$"
+        expectedLines: ["516"]
       }
     ],
     astChecks: [
       {
         requireLists: true,
-        message: "Debes mantener la lista `colores`."
+        message: "Debes mantener la lista `recorridos`."
+      },
+      {
+        requireVars: ["recorridos"],
+        message: "Mantén la variable `recorridos`."
       },
       {
         requireCalls: ["print"],
-        message: "Debes imprimir el elemento corregido con `print()`."
+        message: "Debes imprimir el último elemento con `print()`."
+      },
+      {
+        forbidHardcoded: ["516"],
+        message: "No imprimas `'516'` escrito a mano; accede al último elemento desde `recorridos`."
+      }
+    ]
+  },
+
+  "ej-m2-4-2": {
+    id: "ej-m2-4-2",
+    title: "Ejercicio M2-4-2: Verificar límites y subrango seguro",
+    level: 2,
+    noVariableInput: true,
+    noVariableInputReason: "M2-L4 no usa input() ni sentencias if; evalúa expresiones booleanas de límite con len() y slicing seguro con validación AST.",
+    description:
+      "Con <code>turnos = [\"mañana\", \"tarde\", \"noche\"]</code> y <code>n = len(turnos)</code>, imprime exactamente tres líneas:<br>1) Si el índice <code>-3</code> es válido usando <code>-n &lt;= -3 &lt; n</code> (<code>True</code>).<br>2) Si el índice <code>3</code> es válido usando <code>-n &lt;= 3 &lt; n</code> (<code>False</code>).<br>3) El subrango seguro <code>turnos[10:15]</code> (<code>[]</code>).",
+    filename: "ejercicio_m2_4_2.py",
+    starterCode: `turnos = ["mañana", "tarde", "noche"]
+n = len(turnos)
+# 1. Imprime -n <= -3 < n
+# 2. Imprime -n <= 3 < n
+# 3. Imprime el slicing seguro turnos[10:15]
+`,
+    solution: `turnos = ["mañana", "tarde", "noche"]
+n = len(turnos)
+print(-n <= -3 < n)
+print(-n <= 3 < n)
+print(turnos[10:15])`,
+    hints: [
+      "Ya tienes `n = len(turnos)` calculado en la línea 2; solo faltan tres llamadas a `print()`.",
+      "Usa la comparación encadenada `-n <= indice < n` para `-3` y para `3`, y slicing `turnos[10:15]` en la tercera línea.",
+      "Completa con:\n```python\nprint(-n <= -3 < n)\nprint(-n <= 3 < n)\nprint(turnos[10:15])\n```"
+    ],
+    tests: [
+      {
+        label: "Evalúa ambos límites y el subrango fuera de rango sin error",
+        inputs: [],
+        expectedLines: ["True", "False", "[]"]
+      }
+    ],
+    astChecks: [
+      {
+        requireLists: true,
+        message: "Mantén la lista `turnos`."
+      },
+      {
+        requireCalls: ["len", "print"],
+        message: "Usa `len(turnos)` y `print()`."
+      },
+      {
+        requireCmpOps: ["LtE", "Lt"],
+        message: "Usa la comparación encadenada `-n <= indice < n`."
+      },
+      {
+        requireSlices: true,
+        message: "Usa slicing (`turnos[10:15]`) en la tercera línea."
+      },
+      {
+        forbidHardcoded: ["True", "False", "[]"],
+        message: "No imprimas True, False ni [] a mano; calcúlalos con las expresiones."
       }
     ]
   },

@@ -107,3 +107,47 @@ test("M1 ej-2-10, ej-m1-5-2, ej-2-11 y ej-m1-6-2 rechazan salidas hardcodeadas y
 });
 
 console.log(`\n✅ Total actualizado: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M2 ej-3-1 y ej-3-11 rechazan print directo hardcodeado y aprueban soluciones oficiales", () => {
+  const ex1 = exercises["ej-3-1"];
+  assert.equal(runAst('estaciones = ["Baquedano", "Salvador", "Tobalaba"]\nprint("Baquedano")\nprint("Salvador")\nprint("Tobalaba")', ex1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
+
+  const ex11 = exercises["ej-3-11"];
+  assert.equal(runAst('recorridos = ["501", "506", "516"]\nprint("516")', ex11.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
+});
+
+test("M2 ej-3-8 rechaza listas ya ordenadas a mano y aprueba solución oficial", () => {
+  const ex = exercises["ej-3-8"];
+  const cheat = 'ciudades = ["Valdivia", "Arica", "Temuco", "Iquique"]\nprint([\'Arica\', \'Iquique\', \'Temuco\', \'Valdivia\'])';
+  assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
+});
+
+test("M2 ej-3-3 y ej-3-9 rechazan números precalculados y ranking escrito a mano", () => {
+  const ex3 = exercises["ej-3-3"];
+  assert.equal(runAst('horarios = ["07:15", "08:00", "08:45", "09:30"]\nprint("Total salidas: 4")', ex3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
+
+  const ex9 = exercises["ej-3-9"];
+  assert.equal(runAst('puntajes = [42, 85, 63, 91, 58]\nranking = [91, 85, 63, 58, 42]\nprint(ranking)\nprint("Jugadores: 5")', ex9.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex9.solution, ex9.astChecks).every((x) => x.ok), true);
+});
+
+test("M2 ej-3-4, ej-3-5, ej-3-6, ej-3-7, ej-3-10 y ej-m2-4-2 rechazan trampas y aprueban soluciones", () => {
+  for (const [id, cheat] of [
+    ["ej-3-4", "print(\"['palta', 'tomate', 'cilantro']\")\nprint(\"3\")"],
+    ["ej-3-5", "compras = ['pan', 'palta', 'jamón']\nprint('Sin stock: queso')\nprint(compras)"],
+    ["ej-3-6", "pedidos = ['café', 'empanada', 'jugo', 'humita', 'kuchen']\nprint(pedidos)\nprint(5)"],
+    ["ej-3-7", "bandeja = ['café']\nprint('Entregado: queque')\nprint(bandeja)"],
+    ["ej-3-10", "panes = ['marraqueta', 'coliza', 'amasado']\nprint(panes)"],
+    ["ej-m2-4-2", "turnos = ['mañana', 'tarde', 'noche']\nprint('True')\nprint('False')\nprint('[]')"]
+  ]) {
+    const ex = exercises[id];
+    assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false, `${id} debería rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debería aprobar solución`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M2: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
