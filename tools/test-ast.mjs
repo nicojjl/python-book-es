@@ -455,3 +455,59 @@ test("M12 (ej-e12-1..11) y Proyecto Integrador 4 (ej-m12-p4-1..3) rechazan tramp
 });
 
 console.log(`\n✅ Total actualizado M12 + Proyecto 4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M11 forma larga vs forma pythónica con el analizador real (enumerate/zip, comprensiones, set, any/all, *, match, :=)", () => {
+  // 1. Forma larga con range(len(...)) rechazada en ej-e11-1
+  const ex1 = exercises["ej-e11-1"];
+  assert.equal(runAst('def formatear_podio(corredores, tiempos):\n    res = []\n    for i in range(len(corredores)):\n        res.append(f"{i+1}. {corredores[i]} - {tiempos[i]} min")\n    return res', ex1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
+
+  // 2. Bucle for + append() rechazado en ej-e11-3 (exige ListComp)
+  const ex3 = exercises["ej-e11-3"];
+  assert.equal(runAst('def precios_con_descuento(precios, minimo):\n    out = []\n    for p in precios:\n        if p >= minimo:\n            out.append(int(p * 0.9))\n    return out', ex3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
+
+  // 3. Bucle for construyendo dict rechazado en ej-e11-4 (exige DictComp)
+  const ex4 = exercises["ej-e11-4"];
+  assert.equal(runAst('def invertir_catalogo(catalogo):\n    inv = {}\n    for k, v in catalogo.items():\n        inv[v] = k\n    return inv', ex4.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex4.solution, ex4.astChecks).every((x) => x.ok), true);
+
+  // 4. Bucle manual sin set rechazado en ej-e11-5 (exige set)
+  const ex5 = exercises["ej-e11-5"];
+  assert.equal(runAst('def comparar_clubes(norte, sur):\n    c = [x for x in norte if x in sur]\n    e = [x for x in norte if x not in sur]\n    return sorted(c), sorted(e)', ex5.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex5.solution, ex5.astChecks).every((x) => x.ok), true);
+
+  // 5. Banderas manuales sin any/all/genexp rechazadas en ej-e11-6
+  const ex6 = exercises["ej-e11-6"];
+  assert.equal(runAst('def validar_estacion(lecturas):\n    if not lecturas:\n        return False\n    alerta = False\n    for t in lecturas:\n        if t < -10 or t > 50:\n            return False\n        if t >= 30:\n            alerta = True\n    return alerta', ex6.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
+
+  // 6. Rebanadas manuales sin * rechazadas en ej-e11-7 (exige Starred)
+  const ex7 = exercises["ej-e11-7"];
+  assert.equal(runAst('def resumir_lote(registro):\n    c, m, e = registro[0], registro[1:-1], registro[-1]\n    return {"cabecera": c, "promedio": 0.0, "estado": e}', ex7.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex7.solution, ex7.astChecks).every((x) => x.ok), true);
+
+  // 7. Cadena if/elif rechazada en ej-e11-8 (exige match/case)
+  const ex8 = exercises["ej-e11-8"];
+  assert.equal(runAst('def despachar_terminal(cmd):\n    if cmd == ("salir",):\n        return "Cierre de turno"\n    return "Comando inválido"', ex8.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
+
+  // 8. match sin morsa := rechazado en ej-m11-4-2 (exige match + walrus)
+  const ex9 = exercises["ej-m11-4-2"];
+  assert.equal(runAst('def procesar_movimiento(evento):\n    match evento:\n        case {"tipo": "aviso", "texto": str(t)}:\n            return f"AVISO:{t.strip()}"\n        case _:\n            return "IGNORADO"', ex9.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex9.solution, ex9.astChecks).every((x) => x.ok), true);
+});
+
+test("M11 todos los ejercicios (ej-e11-1..8 y ej-m11-4-2) rechazan trampas y aprueban soluciones", () => {
+  const m11Ids = [
+    "ej-e11-1", "ej-e11-2", "ej-e11-3", "ej-e11-4",
+    "ej-e11-5", "ej-e11-6", "ej-e11-7", "ej-e11-8", "ej-m11-4-2"
+  ];
+  for (const id of m11Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M11: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

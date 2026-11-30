@@ -7202,154 +7202,472 @@ unittest.main(argv=[""], exit=False)`
 
   "ej-e11-1": {
     id: "ej-e11-1",
-    title: "Ejercicio E11.1: Ranking con zip y enumerate",
+    level: 1,
+    title: "Ejercicio 11-1: Podio de la maratón con enumerate y zip",
     description:
-      "Dadas <code>nombres = ['Ana', 'Luis', 'Eva']</code> y <code>puntajes = [95, 88, 92]</code>, usa <code>zip()</code> y <code>enumerate(..., start=1)</code> para imprimir líneas con el formato <code>1. Ana - 95</code>.",
+      "Define <code>formatear_podio(corredores, tiempos)</code> usando <code>enumerate(..., start=1)</code> y <code>zip(..., strict=True)</code> para devolver una lista de líneas con el formato <code>'1. Camila - 42 min'</code>.",
     filename: "ejercicio_e11_1.py",
-    starterCode: `nombres = ["Ana", "Luis", "Eva"]
-puntajes = [95, 88, 92]
+    starterCode: `def formatear_podio(corredores, tiempos):
+    # Usa enumerate(..., start=1) y zip(..., strict=True)
+    pass
 `,
-    solution: `nombres = ["Ana", "Luis", "Eva"]
-puntajes = [95, 88, 92]
-
-for pos, (nombre, pts) in enumerate(zip(nombres, puntajes), start=1):
-    print(f"{pos}. {nombre} - {pts}")`,
-    tests: [{ label: "Imprime ranking numerado", inputs: [], regex: "(?=[\\s\\S]*1\\. Ana - 95)(?=[\\s\\S]*2\\. Luis - 88)" }],
-    astChecks: [{ requireCalls: ["enumerate", "zip"], message: "Usa `enumerate()` y `zip()`." }]
+    solution: `def formatear_podio(corredores, tiempos):
+    podio = []
+    for puesto, (nombre, minutos) in enumerate(zip(corredores, tiempos, strict=True), start=1):
+        podio.append(f"{puesto}. {nombre} - {minutos} min")
+    return podio`,
+    hints: [
+      { level: 1, text: "Empareja primero corredores y tiempos con zip(corredores, tiempos, strict=True) y envuelve ese iterador en enumerate(..., start=1)." },
+      { level: 2, text: "Al desempaquetar en el for, recuerda agrupar el par del zip entre paréntesis: for puesto, (nombre, minutos) in enumerate(...)." },
+      { level: 3, text: "Estructura:\ndef formatear_podio(corredores, tiempos):\n    podio = []\n    for puesto, (nombre, minutos) in enumerate(zip(corredores, tiempos, strict=True), start=1):\n        podio.append(f\"{puesto}. {nombre} - {minutos} min\")\n    return podio" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: 3 corredores de Buenos Aires",
+        inputs: [],
+        appendCode: `print(formatear_podio(["Camila", "Mateo", "Valentina"], [42, 44, 45]))`,
+        expectedOutput: "['1. Camila - 42 min', '2. Mateo - 44 min', '3. Valentina - 45 min']"
+      },
+      {
+        label: "Caso borde: listas vacías",
+        inputs: [],
+        appendCode: `print(formatear_podio([], []))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: detecta listas de distinto largo con strict=True",
+        inputs: [],
+        hidden: true,
+        appendCode: `try:\n    formatear_podio(["Ana", "Luis"], [38])\n    print("SIN_ERROR")\nexcept ValueError:\n    print("VALUE_ERROR")`,
+        expectedOutput: "VALUE_ERROR"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["formatear_podio"], message: "Define la función `formatear_podio`." },
+      { requireDefParams: { formatear_podio: 2 }, message: "`formatear_podio` debe recibir exactamente 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa ambos parámetros dentro de la función." },
+      { forbidConstReturn: true, message: "Devuelve el resultado calculado, no un valor fijo." },
+      { requireCalls: ["enumerate", "zip"], message: "Usa `enumerate()` y `zip()` en lugar de un bucle con índices manuales." }
+    ]
   },
 
   "ej-e11-2": {
     id: "ej-e11-2",
-    title: "Ejercicio E11.2: Ordenar con criterio",
+    level: 2,
+    title: "Ejercicio 11-2: Ordenar envíos sin mutar la lista",
     description:
-      "Ordena la lista de diccionarios <code>personas</code> por la clave <code>'edad'</code> usando <code>sorted(..., key=...)</code> e imprime los nombres en el orden resultante.",
+      "Define <code>ordenar_envios(envios)</code> que reciba una lista de diccionarios <code>{'destino': ..., 'peso_kg': ...}</code> y devuelva una lista nueva ordenada de <strong>mayor a menor</strong> <code>peso_kg</code> usando <code>sorted(..., key=..., reverse=True)</code> sin alterar la lista original.",
     filename: "ejercicio_e11_2.py",
-    starterCode: `personas = [{"nombre": "Luis", "edad": 30}, {"nombre": "Ana", "edad": 22}, {"nombre": "Sol", "edad": 27}]
+    starterCode: `def obtener_peso(envio):
+    pass
+
+def ordenar_envios(envios):
+    # Usa sorted(..., key=obtener_peso, reverse=True) sin mutar envios
+    pass
 `,
-    solution: `personas = [{"nombre": "Luis", "edad": 30}, {"nombre": "Ana", "edad": 22}, {"nombre": "Sol", "edad": 27}]
-ordenadas = sorted(personas, key=lambda p: p["edad"])
-for p in ordenadas:
-    print(p["nombre"], p["edad"])`,
-    tests: [{ label: "Ordena de menor a mayor edad", inputs: [], regex: "Ana[\\s\\S]+Sol[\\s\\S]+Luis" }],
-    astChecks: [{ requireCalls: ["sorted"], message: "Usa `sorted()` con `key=`." }]
+    solution: `def obtener_peso(envio):
+    return envio["peso_kg"]
+
+def ordenar_envios(envios):
+    return sorted(envios, key=obtener_peso, reverse=True)`,
+    hints: [
+      { level: 1, text: "Define una función auxiliar obtener_peso(envio) que devuelva envio['peso_kg'] y pásala a sorted() sin paréntesis." },
+      { level: 2, text: "Usa sorted(envios, key=obtener_peso, reverse=True) para ordenar de mayor a menor sin mutar envios." },
+      { level: 3, text: "Estructura:\ndef obtener_peso(envio):\n    return envio[\"peso_kg\"]\n\ndef ordenar_envios(envios):\n    return sorted(envios, key=obtener_peso, reverse=True)" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: ordena de mayor a menor peso",
+        inputs: [],
+        appendCode: `datos = [{"destino": "Valparaíso", "peso_kg": 4.2}, {"destino": "Mendoza", "peso_kg": 1.8}, {"destino": "Córdoba", "peso_kg": 7.5}]\nres = ordenar_envios(datos)\nprint([e["destino"] for e in res])\nprint(datos[0]["destino"])`,
+        expectedOutput: "['Córdoba', 'Valparaíso', 'Mendoza']\nValparaíso"
+      },
+      {
+        label: "Caso borde: lista vacía",
+        inputs: [],
+        appendCode: `print(ordenar_envios([]))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: estabilidad en empates de peso",
+        inputs: [],
+        hidden: true,
+        appendCode: `datos = [{"destino": "Salta", "peso_kg": 3.0}, {"destino": "Tucumán", "peso_kg": 3.0}, {"destino": "Jujuy", "peso_kg": 5.0}]\nprint([e["destino"] for e in ordenar_envios(datos)])`,
+        expectedOutput: "['Jujuy', 'Salta', 'Tucumán']"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["ordenar_envios"], message: "Define la función `ordenar_envios`." },
+      { requireDefParams: { ordenar_envios: 1 }, message: "`ordenar_envios` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa los parámetros definidos en tus funciones." },
+      { forbidConstReturn: true, message: "Devuelve el resultado de `sorted()`, no un valor fijo." },
+      { requireCalls: ["sorted"], message: "Usa `sorted()` en lugar de ordenar a mano o mutar con `.sort()`." },
+      { requireKeywordCall: true, message: "Pasa argumentos con nombre (`key=` y `reverse=`) a `sorted()`." }
+    ]
   },
 
   "ej-e11-3": {
     id: "ej-e11-3",
-    title: "Ejercicio E11.3: Filtro de cuadrados pares",
+    level: 1,
+    title: "Ejercicio 11-3: Descuentos de cafetería con comprensión de listas",
     description:
-      "Usa una comprensión de listas para crear los cuadrados de los números pares de <code>range(1, 21)</code> e imprímela.",
+      "Define <code>precios_con_descuento(precios, minimo)</code> usando una <strong>comprensión de listas</strong> para filtrar los precios <code>&gt;= minimo</code> y devolver sus valores con 10 % de descuento (<code>int(p * 0.9)</code>).",
     filename: "ejercicio_e11_3.py",
-    starterCode: `nums = list(range(1, 21))
+    starterCode: `def precios_con_descuento(precios, minimo):
+    # Devuelve una comprensión de listas con filtro
+    pass
 `,
-    solution: `nums = list(range(1, 21))
-cuadrados_pares = [n ** 2 for n in nums if n % 2 == 0]
-print(cuadrados_pares)`,
-    tests: [{ label: "Imprime cuadrados de pares", inputs: [], regex: "4, 16, 36[\\s\\S]*400" }],
-    astChecks: [{ requireListComp: true, message: "Usa una comprensión de listas." }]
+    solution: `def precios_con_descuento(precios, minimo):
+    return [int(p * 0.9) for p in precios if p >= minimo]`,
+    hints: [
+      { level: 1, text: "La estructura general es [expresion for p in precios if condicion]." },
+      { level: 2, text: "Aplica int(p * 0.9) como expresión y p >= minimo como filtro al final." },
+      { level: 3, text: "Solución:\ndef precios_con_descuento(precios, minimo):\n    return [int(p * 0.9) for p in precios if p >= minimo]" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: pedidos de cafetería en Bogotá",
+        inputs: [],
+        appendCode: `print(precios_con_descuento([8500, 12000, 15500, 9000], 10000))`,
+        expectedOutput: "[10800, 13950]"
+      },
+      {
+        label: "Caso borde: ningún precio alcanza el mínimo",
+        inputs: [],
+        appendCode: `print(precios_con_descuento([4000, 5500], 10000))`,
+        expectedOutput: "[]"
+      },
+      {
+        label: "Caso oculto: precio exactamente igual al mínimo",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(precios_con_descuento([10000, 20000], 10000))`,
+        expectedOutput: "[9000, 18000]"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["precios_con_descuento"], message: "Define la función `precios_con_descuento`." },
+      { requireDefParams: { precios_con_descuento: 2 }, message: "`precios_con_descuento` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa `precios` y `minimo` en tu comprensión." },
+      { forbidConstReturn: true, message: "Devuelve la lista calculada, no una constante." },
+      { requireListComp: true, message: "Usa una comprensión de listas `[... for ... if ...]` en lugar de un bucle `for` con `.append()`." }
+    ]
   },
 
   "ej-e11-4": {
     id: "ej-e11-4",
-    title: "Ejercicio E11.4: Inversor de diccionario",
+    level: 2,
+    title: "Ejercicio 11-4: Invertir catálogo con comprensión de diccionarios",
     description:
-      "Invierte las claves y valores de <code>original = {'a': 1, 'b': 2, 'c': 3}</code> usando una comprensión de diccionarios e imprímelo.",
+      "Define <code>invertir_catalogo(catalogo)</code> usando una <strong>comprensión de diccionarios</strong> para intercambiar cada par <code>codigo: producto</code> por <code>producto: codigo</code>.",
     filename: "ejercicio_e11_4.py",
-    starterCode: `original = {"a": 1, "b": 2, "c": 3}
+    starterCode: `def invertir_catalogo(catalogo):
+    # Usa una comprensión de diccionarios {v: k for ...}
+    pass
 `,
-    solution: `original = {"a": 1, "b": 2, "c": 3}
-invertido = {v: k for k, v in original.items()}
-print(invertido)`,
-    tests: [{ label: "Imprime el diccionario invertido", inputs: [], regex: "1: 'a'" }],
-    astChecks: [{ requireDictComp: true, message: "Usa una comprensión de diccionarios `{v: k for ...}`." }]
+    solution: `def invertir_catalogo(catalogo):
+    return {producto: codigo for codigo, producto in catalogo.items()}`,
+    hints: [
+      { level: 1, text: "Recorre los pares clave-valor con catalogo.items() dentro de llaves { ... }." },
+      { level: 2, text: "Coloca el valor antes de los dos puntos y la clave después: {valor: clave for clave, valor in catalogo.items()}." },
+      { level: 3, text: "Solución:\ndef invertir_catalogo(catalogo):\n    return {producto: codigo for codigo, producto in catalogo.items()}" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: códigos de productos",
+        inputs: [],
+        appendCode: `print(invertir_catalogo({"A1": "Mate", "B2": "Café", "C3": "Té"}))`,
+        expectedOutput: "{'Mate': 'A1', 'Café': 'B2', 'Té': 'C3'}"
+      },
+      {
+        label: "Caso borde: diccionario vacío",
+        inputs: [],
+        appendCode: `print(invertir_catalogo({}))`,
+        expectedOutput: "{}"
+      },
+      {
+        label: "Caso oculto: claves numéricas",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(invertir_catalogo({101: "Quito", 202: "Lima"}))`,
+        expectedOutput: "{'Quito': 101, 'Lima': 202}"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["invertir_catalogo"], message: "Define la función `invertir_catalogo`." },
+      { requireDefParams: { invertir_catalogo: 1 }, message: "`invertir_catalogo` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `catalogo`." },
+      { forbidConstReturn: true, message: "Devuelve el diccionario invertido, no una constante." },
+      { requireDictComp: true, message: "Usa una comprensión de diccionarios `{v: k for ...}` en lugar de un bucle `for` clásico." }
+    ]
   },
 
   "ej-e11-5": {
     id: "ej-e11-5",
-    title: "Ejercicio E11.5: Amigos en común",
+    level: 2,
+    title: "Ejercicio 11-5: Socios en común y exclusivos con conjuntos",
     description:
-      "Dadas dos listas <code>amigos_a</code> y <code>amigos_b</code>, conviértelas en <code>set</code> para imprimir los amigos en común (<code>&amp;</code>) y los exclusivos (<code>^</code>).",
+      "Define <code>comparar_clubes(norte, sur)</code> que convierta ambas listas en <code>set</code> y devuelva una tupla <code>(comunes, exclusivos)</code> con dos listas ordenadas alfabéticamente usando intersección (<code>&amp;</code>) y diferencia simétrica (<code>^</code>).",
     filename: "ejercicio_e11_5.py",
-    starterCode: `amigos_a = ["Ana", "Luis", "Eva"]
-amigos_b = ["Luis", "Carlos", "Eva"]
+    starterCode: `def comparar_clubes(norte, sur):
+    # Convierte a set y devuelve (sorted(comunes), sorted(exclusivos))
+    pass
 `,
-    solution: `amigos_a = ["Ana", "Luis", "Eva"]
-amigos_b = ["Luis", "Carlos", "Eva"]
-sa, sb = set(amigos_a), set(amigos_b)
-print("Comunes:", sorted(sa & sb))
-print("Exclusivos:", sorted(sa ^ sb))`,
-    tests: [{ label: "Calcula comunes y exclusivos", inputs: [], regex: "(?=[\\s\\S]*Eva)(?=[\\s\\S]*Ana)[\\s\\S]+" }],
-    astChecks: [{ requireSet: true, message: "Usa conjuntos (`set`)." }]
+    solution: `def comparar_clubes(norte, sur):
+    cn = set(norte)
+    cs = set(sur)
+    return sorted(cn & cs), sorted(cn ^ cs)`,
+    hints: [
+      { level: 1, text: "Convierte cada lista a conjunto con set(norte) y set(sur) para eliminar duplicados y habilitar & y ^." },
+      { level: 2, text: "La intersección es cn & cs y la diferencia simétrica es cn ^ cs; envuelve ambas en sorted() para devolver listas ordenadas." },
+      { level: 3, text: "Solución:\ndef comparar_clubes(norte, sur):\n    cn = set(norte)\n    cs = set(sur)\n    return sorted(cn & cs), sorted(cn ^ cs)" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: clubes de lectura con repetidos",
+        inputs: [],
+        appendCode: `print(comparar_clubes(["Ana", "Diego", "Sofía", "Ana"], ["Sofía", "Mateo", "Diego"]))`,
+        expectedOutput: "(['Diego', 'Sofía'], ['Ana', 'Mateo'])"
+      },
+      {
+        label: "Caso borde: conjuntos disjuntos",
+        inputs: [],
+        appendCode: `print(comparar_clubes(["Luz"], ["Mar"]))`,
+        expectedOutput: "([], ['Luz', 'Mar'])"
+      },
+      {
+        label: "Caso oculto: listas idénticas",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(comparar_clubes(["Paz", "Sol"], ["Sol", "Paz"]))`,
+        expectedOutput: "(['Paz', 'Sol'], [])"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["comparar_clubes"], message: "Define la función `comparar_clubes`." },
+      { requireDefParams: { comparar_clubes: 2 }, message: "`comparar_clubes` debe recibir 2 parámetros." },
+      { requireParamsUsed: true, message: "Usa ambos parámetros `norte` y `sur`." },
+      { forbidConstReturn: true, message: "Devuelve los resultados calculados, no valores fijos." },
+      { requireSet: true, message: "Usa conjuntos (`set`) en lugar de buscar duplicados con bucles anidados." }
+    ]
   },
 
   "ej-e11-6": {
     id: "ej-e11-6",
-    title: "Ejercicio E11.6: Validador con any/all",
+    level: 2,
+    title: "Ejercicio 11-6: Alerta meteorológica con any y all",
     description:
-      "Crea <code>es_valida(clave)</code> usando <code>any()</code> y <code>all()</code> para comprobar que tenga al menos 8 caracteres, una mayúscula y un dígito.",
+      "Define <code>validar_estacion(lecturas)</code> usando <code>all()</code> y <code>any()</code> con expresiones generadoras. Debe devolver <code>True</code> solo si la lista <strong>no está vacía</strong>, todas las temperaturas están entre <code>-10</code> y <code>50</code> inclusive y al menos una es <code>&gt;= 30</code>.",
     filename: "ejercicio_e11_6.py",
-    starterCode: `def es_valida(clave):
+    starterCode: `def validar_estacion(lecturas):
+    # Usa all(...) y any(...) con expresiones generadoras y cuida la lista vacía
     pass
-
-print(es_valida("abc"))
-print(es_valida("Clave123"))
 `,
-    solution: `def es_valida(clave):
-    requisitos = [
-        len(clave) >= 8,
-        any(c.isupper() for c in clave),
-        any(c.isdigit() for c in clave)
+    solution: `def validar_estacion(lecturas):
+    if not lecturas:
+        return False
+    en_rango = all(-10 <= t <= 50 for t in lecturas)
+    hay_alerta = any(t >= 30 for t in lecturas)
+    return en_rango and hay_alerta`,
+    hints: [
+      { level: 1, text: "Comprueba primero si lecturas está vacía (recuerda que all([]) devuelve True)." },
+      { level: 2, text: "Usa all(-10 <= t <= 50 for t in lecturas) y any(t >= 30 for t in lecturas) sin corchetes para aprovechar expresiones generadoras." },
+      { level: 3, text: "Solución:\ndef validar_estacion(lecturas):\n    if not lecturas:\n        return False\n    return all(-10 <= t <= 50 for t in lecturas) and any(t >= 30 for t in lecturas)" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: lecturas válidas con alerta de calor",
+        inputs: [],
+        appendCode: `print(validar_estacion([22, 26, 31, 24]))\nprint(validar_estacion([18, 22, 25]))`,
+        expectedOutput: "True\nFalse"
+      },
+      {
+        label: "Caso borde: lista vacía devuelve False",
+        inputs: [],
+        appendCode: `print(validar_estacion([]))`,
+        expectedOutput: "False"
+      },
+      {
+        label: "Caso oculto: lectura fuera de rango invalida el lote",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(validar_estacion([32, 55, 25]))\nprint(validar_estacion([-10, 30, 50]))`,
+        expectedOutput: "False\nTrue"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["validar_estacion"], message: "Define la función `validar_estacion`." },
+      { requireDefParams: { validar_estacion: 1 }, message: "`validar_estacion` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `lecturas`." },
+      { forbidConstReturn: true, message: "Devuelve el resultado evaluado, no una constante." },
+      { requireCalls: ["any", "all"], message: "Usa `any()` y `all()` en lugar de banderas manuales." },
+      { requireGenExp: true, message: "Usa expresiones generadoras dentro de `any()`/`all()` (paréntesis, no listas intermedias)." }
     ]
-    return all(requisitos)
-
-print(es_valida("abc"))
-print(es_valida("Clave123"))`,
-    tests: [{ label: "Valida contraseñas correctamente", inputs: [], regex: "False\\nTrue" }],
-    astChecks: [{ requireCalls: ["any", "all"], message: "Usa `any()` y `all()`." }]
   },
 
   "ej-e11-7": {
     id: "ej-e11-7",
-    title: "Ejercicio E11.7: Intercambio y desempaquetado",
+    level: 2,
+    title: "Ejercicio 11-7: Resumen de lote con desempaquetado con estrella",
     description:
-      "Desempaqueta <code>datos = [10, 20, 30, 40, 50]</code> en <code>primero</code>, <code>medio</code> y <code>ultimo</code> usando <code>*</code>, e imprime las tres variables.",
+      "Define <code>resumir_lote(registro)</code> que desempaquete <code>cabecera, *mediciones, estado = registro</code> con <code>*</code> y devuelva <code>{'cabecera': cabecera, 'promedio': promedio, 'estado': estado}</code>, con <code>promedio</code> redondeado a 1 decimal (o <code>0.0</code> si no hay mediciones).",
     filename: "ejercicio_e11_7.py",
-    starterCode: `datos = [10, 20, 30, 40, 50]
+    starterCode: `def resumir_lote(registro):
+    # Desempaqueta cabecera, *mediciones, estado = registro
+    pass
 `,
-    solution: `datos = [10, 20, 30, 40, 50]
-primero, *medio, ultimo = datos
-print(primero, medio, ultimo)`,
-    tests: [{ label: "Desempaqueta primero, medio y último", inputs: [], regex: "10 \\[20, 30, 40\\] 50" }],
-    astChecks: [{ requireStarred: true, message: "Usa desempaquetado con `*`." }]
+    solution: `def resumir_lote(registro):
+    cabecera, *mediciones, estado = registro
+    promedio = round(sum(mediciones) / len(mediciones), 1) if mediciones else 0.0
+    return {"cabecera": cabecera, "promedio": promedio, "estado": estado}`,
+    hints: [
+      { level: 1, text: "Usa desempaquetado extendido en una línea: cabecera, *mediciones, estado = registro." },
+      { level: 2, text: "Si mediciones está vacía (registro de solo 2 elementos), asigna promedio = 0.0 para evitar ZeroDivisionError." },
+      { level: 3, text: "Solución:\ndef resumir_lote(registro):\n    cabecera, *mediciones, estado = registro\n    promedio = round(sum(mediciones) / len(mediciones), 1) if mediciones else 0.0\n    return {\"cabecera\": cabecera, \"promedio\": promedio, \"estado\": estado}" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: estación con 3 mediciones",
+        inputs: [],
+        appendCode: `print(resumir_lote(["LIMA", 22, 25, 28, "OK"]))`,
+        expectedOutput: "{'cabecera': 'LIMA', 'promedio': 25.0, 'estado': 'OK'}"
+      },
+      {
+        label: "Caso borde: sin mediciones intermedias",
+        inputs: [],
+        appendCode: `print(resumir_lote(["CUSCO", "SIN_DATOS"]))`,
+        expectedOutput: "{'cabecera': 'CUSCO', 'promedio': 0.0, 'estado': 'SIN_DATOS'}"
+      },
+      {
+        label: "Caso oculto: redondeo a 1 decimal",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(resumir_lote(["ARICA", 20, 21, 23, "OK"]))`,
+        expectedOutput: "{'cabecera': 'ARICA', 'promedio': 21.3, 'estado': 'OK'}"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["resumir_lote"], message: "Define la función `resumir_lote`." },
+      { requireDefParams: { resumir_lote: 1 }, message: "`resumir_lote` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `registro`." },
+      { forbidConstReturn: true, message: "Devuelve el diccionario calculado, no un valor fijo." },
+      { requireStarred: true, message: "Usa desempaquetado con `*` en lugar de rebanadas manuales `registro[1:-1]`." }
+    ]
   },
 
   "ej-e11-8": {
     id: "ej-e11-8",
-    title: "Ejercicio E11.8: Calculadora de comandos con match",
+    level: 2,
+    title: "Ejercicio 11-8: Despachador de terminal con match / case",
     description:
-      "Define <code>calcular(cmd)</code> usando <code>match / case</code> sobre una tupla <code>(operacion, a, b)</code> para soportar <code>\"sumar\"</code>, <code>\"restar\"</code> y <code>\"multiplicar\"</code>.",
+      "Define <code>despachar_terminal(cmd)</code> usando <code>match / case</code> sobre tuplas: <code>('salir',)</code> devuelve <code>'Cierre de turno'</code>; <code>('boleto', destino, cant)</code> con guarda <code>cant &gt; 0</code> devuelve <code>f'{cant} boleto(s) a {destino}'</code>; <code>('ruta', origen, *paradas)</code> devuelve <code>f'{origen} ({len(paradas)} paradas)'</code>; cualquier otro caso devuelve <code>'Comando inválido'</code>.",
     filename: "ejercicio_e11_8.py",
-    starterCode: `def calcular(cmd):
+    starterCode: `def despachar_terminal(cmd):
+    # Usa match / case con patrones de tupla y guarda if
     pass
-
-print(calcular(("sumar", 4, 5)))
-print(calcular(("multiplicar", 3, 7)))
 `,
-    solution: `def calcular(cmd):
+    solution: `def despachar_terminal(cmd):
     match cmd:
-        case ("sumar", a, b):
-            return a + b
-        case ("restar", a, b):
-            return a - b
-        case ("multiplicar", a, b):
-            return a * b
+        case ("salir",):
+            return "Cierre de turno"
+        case ("boleto", destino, cant) if cant > 0:
+            return f"{cant} boleto(s) a {destino}"
+        case ("ruta", origen, *paradas):
+            return f"{origen} ({len(paradas)} paradas)"
         case _:
-            return None
+            return "Comando inválido"`,
+    hints: [
+      { level: 1, text: "Abre un bloque match cmd: y escribe un case para cada formato de tupla, dejando case _: al final." },
+      { level: 2, text: "Para el boleto añade la guarda if cant > 0 después del patrón; para la ruta usa *paradas." },
+      { level: 3, text: "Estructura:\nmatch cmd:\n    case (\"salir\",): return \"Cierre de turno\"\n    case (\"boleto\", destino, cant) if cant > 0: return f\"{cant} boleto(s) a {destino}\"\n    case (\"ruta\", origen, *paradas): return f\"{origen} ({len(paradas)} paradas)\"\n    case _: return \"Comando inválido\"" }
+    ],
+    tests: [
+      {
+        label: "Caso típico: boleto y ruta con escalas",
+        inputs: [],
+        appendCode: `print(despachar_terminal(("boleto", "Valdivia", 2)))\nprint(despachar_terminal(("ruta", "Arica", "Iquique", "Antofagasta")))`,
+        expectedOutput: "2 boleto(s) a Valdivia\nArica (2 paradas)"
+      },
+      {
+        label: "Caso borde: cantidad 0 o negativa cae en comando inválido",
+        inputs: [],
+        appendCode: `print(despachar_terminal(("boleto", "Temuco", 0)))\nprint(despachar_terminal(("salir",)))`,
+        expectedOutput: "Comando inválido\nCierre de turno"
+      },
+      {
+        label: "Caso oculto: ruta sin escalas y comando desconocido",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(despachar_terminal(("ruta", "Concepción")))\nprint(despachar_terminal(("otro", 1)))`,
+        expectedOutput: "Concepción (0 paradas)\nComando inválido"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["despachar_terminal"], message: "Define la función `despachar_terminal`." },
+      { requireDefParams: { despachar_terminal: 1 }, message: "`despachar_terminal` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `cmd`." },
+      { forbidConstReturn: true, message: "Devuelve el resultado dinámico de los casos, no una constante." },
+      { requireMatch: true, message: "Usa `match / case` en lugar de cadenas `if / elif`." }
+    ]
+  },
 
-print(calcular(("sumar", 4, 5)))
-print(calcular(("multiplicar", 3, 7)))`,
-    tests: [{ label: "Resuelve los comandos con match/case", inputs: [], regex: "9\\n21" }],
-    astChecks: [{ requireMatch: true, message: "Usa `match / case`." }]
+  "ej-m11-4-2": {
+    id: "ej-m11-4-2",
+    level: 3,
+    title: "Ejercicio 11-9: Procesador de eventos con match, guardas y morsa",
+    description:
+      "Define <code>procesar_movimiento(evento)</code> usando <code>match / case</code> sobre diccionarios y el operador morsa <code>:=</code>: <code>{'tipo': 'pago', 'monto': int(m)}</code> con <code>m &gt; 0</code> devuelve <code>f'APROBADO:{m}'</code>; otro pago devuelve <code>'RECHAZADO'</code>; <code>{'tipo': 'reembolso', 'monto': int(m)}</code> con <code>m &gt; 0</code> devuelve <code>f'REEMBOLSO:{m}'</code>; <code>{'tipo': 'aviso', 'texto': str(t)}</code> si <code>(limpio := t.strip())</code> no está vacío devuelve <code>f'AVISO:{limpio}'</code>; cualquier otro caso devuelve <code>'IGNORADO'</code>.",
+    filename: "ejercicio_m11_4_2.py",
+    starterCode: `def procesar_movimiento(evento):
+    # Usa match / case sobre diccionarios, guardas if y operador morsa :=
+    pass
+`,
+    solution: `def procesar_movimiento(evento):
+    match evento:
+        case {"tipo": "pago", "monto": int(m)} if m > 0:
+            return f"APROBADO:{m}"
+        case {"tipo": "pago"}:
+            return "RECHAZADO"
+        case {"tipo": "reembolso", "monto": int(m)} if m > 0:
+            return f"REEMBOLSO:{m}"
+        case {"tipo": "aviso", "texto": str(t)} if (limpio := t.strip()):
+            return f"AVISO:{limpio}"
+        case _:
+            return "IGNORADO"`,
+    hints: [
+      { level: 1, text: "Usa patrones de diccionario con comprobación de tipo como int(m) y str(t) junto a guardas if." },
+      { level: 2, text: "En el caso de aviso, combina la guarda con el operador morsa: if (limpio := t.strip()): y devuelve f'AVISO:{limpio}'." },
+      { level: 3, text: "Asegúrate de colocar case {'tipo': 'pago'} después del caso con guarda m > 0, y case _: al final para devolver 'IGNORADO'." }
+    ],
+    tests: [
+      {
+        label: "Caso típico: pago aprobado con clave extra y aviso con espacios",
+        inputs: [],
+        appendCode: `print(procesar_movimiento({"tipo": "pago", "monto": 15000, "moneda": "CLP"}))\nprint(procesar_movimiento({"tipo": "aviso", "texto": "  Andén 3  "}))`,
+        expectedOutput: "APROBADO:15000\nAVISO:Andén 3"
+      },
+      {
+        label: "Caso borde: pago negativo y aviso vacío",
+        inputs: [],
+        appendCode: `print(procesar_movimiento({"tipo": "pago", "monto": -100}))\nprint(procesar_movimiento({"tipo": "aviso", "texto": "   "}))`,
+        expectedOutput: "RECHAZADO\nIGNORADO"
+      },
+      {
+        label: "Caso oculto: reembolso válido y monto como cadena",
+        inputs: [],
+        hidden: true,
+        appendCode: `print(procesar_movimiento({"tipo": "reembolso", "monto": 4500}))\nprint(procesar_movimiento({"tipo": "pago", "monto": "500"}))`,
+        expectedOutput: "REEMBOLSO:4500\nRECHAZADO"
+      }
+    ],
+    astChecks: [
+      { requireDefs: ["procesar_movimiento"], message: "Define la función `procesar_movimiento`." },
+      { requireDefParams: { procesar_movimiento: 1 }, message: "`procesar_movimiento` debe recibir 1 parámetro." },
+      { requireParamsUsed: true, message: "Usa el parámetro `evento`." },
+      { forbidConstReturn: true, message: "Devuelve el resultado procesado, no una constante." },
+      { requireMatch: true, message: "Usa `match / case` sobre diccionarios." },
+      { requireWalrus: true, message: "Usa el operador morsa `:=` en la guarda del aviso." }
+    ]
   },
 
   "ej-e12-1": {
