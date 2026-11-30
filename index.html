@@ -235,6 +235,19 @@
                       <input id="pomo-rounds-input" type="number" min="2" max="8" value="4" />
                     </label>
                   </div>
+                  <div class="pomo-alarm-row">
+                    <label class="pomo-input-group pomo-alarm-select-wrap">
+                      <span>Alarma (hasta 30 s)</span>
+                      <select id="pomo-alarm-select" aria-label="Sonido de alarma">
+                        <option value="campana">1. Campana suave</option>
+                        <option value="digital">2. Reloj digital</option>
+                        <option value="marimba">3. Marimba tranquila</option>
+                        <option value="radar">4. Pulso radar</option>
+                        <option value="acorde">5. Acorde ascendente</option>
+                      </select>
+                    </label>
+                    <button id="pomo-alarm-test-btn" class="pomo-alarm-test-btn" type="button" title="Probar o detener alarma">Probar</button>
+                  </div>
                   <label class="pomo-toggle-row">
                     <input id="pomo-autostart-input" type="checkbox" />
                     <span>Auto-iniciar siguiente fase</span>
@@ -289,7 +302,10 @@
     </div>
   </div>
 
-  <div id="pomodoro-toast" class="pomodoro-toast hidden" role="status" aria-live="polite"></div>
+  <div id="pomodoro-toast" class="pomodoro-toast hidden" data-phase="focus" role="status" aria-live="polite">
+    <span id="pomodoro-toast-msg" class="pomodoro-toast-msg"></span>
+    <button id="pomodoro-stop-alarm-btn" class="pomodoro-stop-alarm-btn hidden" type="button">Detener alarma</button>
+  </div>
 
   <script src="data/intro.js"></script>
   <script src="data/mod0.js"></script>

@@ -47,6 +47,10 @@
     const statStreakEl = document.getElementById("pomo-stat-streak");
     const statMonthEl = document.getElementById("pomo-stat-month");
     const toastEl = document.getElementById("pomodoro-toast");
+    const toastMsgEl = document.getElementById("pomodoro-toast-msg");
+    const stopAlarmBtn = document.getElementById("pomodoro-stop-alarm-btn");
+    const alarmSelect = document.getElementById("pomo-alarm-select");
+    const alarmTestBtn = document.getElementById("pomo-alarm-test-btn");
     if (!toggleBtn || !menuEl) return;
     if (toggleBtn.dataset.pomoInit) return;
     toggleBtn.dataset.pomoInit = "1";
@@ -59,7 +63,8 @@
       longBreakMin: 15,
       rounds: 4,
       soundEnabled: true,
-      autoStart: false
+      autoStart: false,
+      alarmSound: "campana"
     };
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}");
@@ -69,6 +74,9 @@
       if (saved.rounds >= 2 && saved.rounds <= 8) cfg.rounds = saved.rounds;
       if (typeof saved.soundEnabled === "boolean") cfg.soundEnabled = saved.soundEnabled;
       if (typeof saved.autoStart === "boolean") cfg.autoStart = saved.autoStart;
+      if (["campana", "digital", "marimba", "radar", "acorde"].includes(saved.alarmSound)) {
+        cfg.alarmSound = saved.alarmSound;
+      }
     } catch {
       // Ignorar si el almacenamiento está restringido
     }
@@ -166,8 +174,8 @@
 
     const phaseColor = (p) => {
       if (p === "focus") return "var(--pomo-focus, #e84855)";
-      if (p === "short") return "var(--pomo-short, #2e9e6b)";
-      return "var(--pomo-long, #0ea5c6)";
+      if (p === "short") return "var(--pomo-short, #2563eb)";
+      return "var(--pomo-long, #1d4ed8)";
     };
 
     const unlockAudio = () => {
@@ -182,38 +190,146 @@
       }
     };
 
-    const playChime = async (kind) => {
-      if (!cfg.soundEnabled) return;
+    const ALARM_MAX_MS = 30000;
+    const ALARM_PATTERNS = {
+      campana: {
+        intervalMs: 1800,
+        wave: "sine",
+        notes: [
+          [523.25, 0.0, 0.45, 0.13],
+          [659.25, 0.22, 0.45, 0.13],
+          [783.99, 0.44, 0.65, 0.14]
+        ]
+      },
+      digital: {
+        intervalMs: 1200,
+        wave: "square",
+        notes: [
+          [880.0, 0.0, 0.11, 0.07],
+          [880.0, 0.16, 0.11, 0.07],
+          [880.0, 0.32, 0.11, 0.07],
+          [880.0, 0.48, 0.11, 0.07]
+        ]
+      },
+      marimba: {
+        intervalMs: 1600,
+        wave: "triangle",
+        notes: [
+          [440.0, 0.0, 0.22, 0.14],
+          [554.37, 0.18, 0.22, 0.14],
+          [659.25, 0.36, 0.26, 0.14],
+          [880.0, 0.56, 0.35, 0.13]
+        ]
+      },
+      radar: {
+        intervalMs: 1500,
+        wave: "sine",
+        notes: [
+          [740.0, 0.0, 0.35, 0.12],
+          [987.77, 0.4, 0.45, 0.12]
+        ]
+      },
+      acorde: {
+        intervalMs: 2000,
+        wave: "triangle",
+        notes: [
+          [392.0, 0.0, 0.75, 0.11],
+          [493.88, 0.12, 0.75, 0.11],
+          [587.33, 0.24, 0.75, 0.11],
+          [783.99, 0.36, 0.85, 0.12]
+        ]
+      }
+    };
+
+    let alarmRinging = false;
+    let alarmLoopId = null;
+    let alarmAutoStopId = null;
+    let activeOscs = [];
+
+    const playAlarmBurst = async (presetKey) => {
       try {
         const ctx = unlockAudio();
         if (!ctx) return;
         if (ctx.state === "suspended") await ctx.resume();
+        const pat = ALARM_PATTERNS[presetKey] || ALARM_PATTERNS.campana;
         const now = ctx.currentTime;
-        const notes = kind === "focus-done" ? [523.25, 659.25, 783.99] : [659.25, 523.25];
-        notes.forEach((freq, i) => {
+        pat.notes.forEach(([freq, offset, dur, vol]) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.16);
-          gain.gain.setValueAtTime(0.001, now + i * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.16 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.34);
+          osc.type = pat.wave;
+          osc.frequency.setValueAtTime(freq, now + offset);
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(vol, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now + i * 0.16);
-          osc.stop(now + i * 0.16 + 0.36);
+          osc.start(now + offset);
+          osc.stop(now + offset + dur + 0.02);
+          activeOscs.push(osc);
+          osc.onended = () => {
+            activeOscs = activeOscs.filter((o) => o !== osc);
+          };
         });
       } catch {
         // Ignorar si AudioContext no está disponible
       }
     };
 
-    const showToast = (msg) => {
+    const syncAlarmButtons = () => {
+      if (stopAlarmBtn) stopAlarmBtn.classList.toggle("hidden", !alarmRinging);
+      if (alarmTestBtn) {
+        alarmTestBtn.textContent = alarmRinging ? "Detener" : "Probar";
+        alarmTestBtn.classList.toggle("is-ringing", alarmRinging);
+      }
+    };
+
+    const stopAlarm = () => {
+      if (alarmLoopId) {
+        clearInterval(alarmLoopId);
+        alarmLoopId = null;
+      }
+      if (alarmAutoStopId) {
+        clearTimeout(alarmAutoStopId);
+        alarmAutoStopId = null;
+      }
+      activeOscs.forEach((osc) => {
+        try { osc.stop(); } catch { /* ya detenido */ }
+      });
+      activeOscs = [];
+      alarmRinging = false;
+      syncAlarmButtons();
+      if (toastEl && !toastEl.classList.contains("hidden")) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 1500);
+      }
+    };
+
+    const startAlarm = (presetKey, forceSound) => {
+      stopAlarm();
+      if (!cfg.soundEnabled && !forceSound) return;
+      const key = ALARM_PATTERNS[presetKey] ? presetKey : "campana";
+      const pat = ALARM_PATTERNS[key];
+      alarmRinging = true;
+      syncAlarmButtons();
+      playAlarmBurst(key);
+      alarmLoopId = setInterval(() => {
+        if (alarmRinging) playAlarmBurst(key);
+      }, pat.intervalMs);
+      alarmAutoStopId = setTimeout(() => {
+        stopAlarm();
+      }, ALARM_MAX_MS);
+    };
+
+    const showToast = (msg, keepOpenForAlarm) => {
       if (!toastEl) return;
-      toastEl.textContent = msg;
+      toastEl.setAttribute("data-phase", phase);
+      if (toastMsgEl) toastMsgEl.textContent = msg;
+      else toastEl.textContent = msg;
       toastEl.classList.remove("hidden");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 4500);
+      if (!keepOpenForAlarm) {
+        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 4500);
+      }
     };
 
     const fmtTime = (sec) => {
@@ -335,6 +451,7 @@
       if (longInput) longInput.value = String(cfg.longBreakMin);
       if (roundsInput) roundsInput.value = String(cfg.rounds);
       if (autoStartInput) autoStartInput.checked = cfg.autoStart;
+      if (alarmSelect) alarmSelect.value = cfg.alarmSound;
 
       const progress = totalSec > 0 ? remainingSec / totalSec : 0;
       ringFg.setAttribute("stroke-dasharray", CIRC.toFixed(2));
@@ -378,14 +495,19 @@
       if (phase === "focus") {
         if (completedNaturally) {
           logCompletedFocus(cfg.focusMin);
-          playChime("focus-done");
         }
         if (round >= cfg.rounds) {
           phase = "long";
-          if (completedNaturally) showToast("¡Ciclo completo! Disfruta tu descanso largo.");
+          if (completedNaturally) {
+            startAlarm(cfg.alarmSound, false);
+            showToast("¡Ciclo completo! Disfruta tu descanso largo.", cfg.soundEnabled);
+          }
         } else {
           phase = "short";
-          if (completedNaturally) showToast("¡Enfoque terminado! Toma un descanso corto.");
+          if (completedNaturally) {
+            startAlarm(cfg.alarmSound, false);
+            showToast("¡Enfoque terminado! Toma un descanso corto.", cfg.soundEnabled);
+          }
         }
       } else {
         if (phase === "long") {
@@ -395,8 +517,8 @@
         }
         phase = "focus";
         if (completedNaturally) {
-          playChime("break-done");
-          showToast("¡Descanso terminado! Listo para el siguiente enfoque.");
+          startAlarm(cfg.alarmSound, false);
+          showToast("¡Descanso terminado! Listo para el siguiente enfoque.", cfg.soundEnabled);
         }
       }
 
@@ -468,8 +590,33 @@
       });
     }
 
+    if (stopAlarmBtn) {
+      stopAlarmBtn.addEventListener("click", () => stopAlarm());
+    }
+
+    if (alarmSelect) {
+      alarmSelect.addEventListener("change", () => {
+        cfg.alarmSound = alarmSelect.value;
+        saveCfg();
+        if (alarmRinging) startAlarm(cfg.alarmSound, true);
+      });
+    }
+
+    if (alarmTestBtn) {
+      alarmTestBtn.addEventListener("click", () => {
+        unlockAudio();
+        if (alarmRinging) {
+          stopAlarm();
+        } else {
+          startAlarm(cfg.alarmSound, true);
+          showToast("Probando alarma (se detiene en 30 s).", true);
+        }
+      });
+    }
+
     startBtn.addEventListener("click", () => {
       unlockAudio();
+      stopAlarm();
       if (running) {
         stopInterval();
         renderUI();
@@ -488,9 +635,10 @@
       });
     }
 
-    skipBtn.addEventListener("click", () => switchPhase(false));
+    skipBtn.addEventListener("click", () => { stopAlarm(); switchPhase(false); });
 
     resetBtn.addEventListener("click", () => {
+      stopAlarm();
       stopInterval();
       phase = "focus";
       round = 1;
@@ -502,6 +650,7 @@
 
     soundBtn.addEventListener("click", () => {
       cfg.soundEnabled = !cfg.soundEnabled;
+      if (!cfg.soundEnabled) stopAlarm();
       saveCfg();
       renderUI();
     });
