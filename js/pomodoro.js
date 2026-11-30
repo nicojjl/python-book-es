@@ -6,6 +6,7 @@
   function initPomodoro() {
     const STORAGE_CFG = "pybook_pomodoro_cfg";
     const STORAGE_HIST = "pybook_pomodoro_history";
+    const STORAGE_STUDY = "pybook_study_calendar";
     const CIRC = 2 * Math.PI * 68;
     const MONTHS_ES = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -43,9 +44,14 @@
     const calMonthEl = document.getElementById("pomo-cal-month");
     const calGridEl = document.getElementById("pomo-cal-grid");
     const calDetailEl = document.getElementById("pomo-cal-detail");
-    const statTodayEl = document.getElementById("pomo-stat-today");
     const statStreakEl = document.getElementById("pomo-stat-streak");
     const statMonthEl = document.getElementById("pomo-stat-month");
+    const statTotalEl = document.getElementById("pomo-stat-total");
+    const dayToggleBtn = document.getElementById("pomo-day-toggle-btn");
+    const courseChipsEl = document.getElementById("pomo-course-chips");
+    const dayNoteInput = document.getElementById("pomo-day-note-input");
+    const daySaveBtn = document.getElementById("pomo-day-save-btn");
+    const daySummaryEl = document.getElementById("pomo-day-summary");
     const toastEl = document.getElementById("pomodoro-toast");
     const toastMsgEl = document.getElementById("pomodoro-toast-msg");
     const stopAlarmBtn = document.getElementById("pomodoro-stop-alarm-btn");
@@ -87,12 +93,21 @@
       // Ignorar si el almacenamiento está restringido
     }
 
-    let history = {};
+    let studyLog = {};
     try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_HIST) || "{}");
-      if (raw && typeof raw === "object") history = raw;
+      const rawStudy = JSON.parse(localStorage.getItem(STORAGE_STUDY) || "{}");
+      if (rawStudy && typeof rawStudy === "object") studyLog = rawStudy;
+      // Migrar días previos del historial Pomodoro si aún no están en la bitácora
+      const legacy = JSON.parse(localStorage.getItem(STORAGE_HIST) || "{}");
+      if (legacy && typeof legacy === "object") {
+        Object.keys(legacy).forEach((k) => {
+          if (!studyLog[k] && legacy[k] && legacy[k].count > 0) {
+            studyLog[k] = { studied: true, course: "Python", note: "" };
+          }
+        });
+      }
     } catch {
-      history = {};
+      studyLog = {};
     }
 
     const saveCfg = () => {
@@ -103,9 +118,9 @@
       }
     };
 
-    const saveHistory = () => {
+    const saveStudyLog = () => {
       try {
-        localStorage.setItem(STORAGE_HIST, JSON.stringify(history));
+        localStorage.setItem(STORAGE_STUDY, JSON.stringify(studyLog));
       } catch {
         // Ignorar
       }
@@ -118,14 +133,13 @@
       return `${y}-${m}-${day}`;
     };
 
-    const logCompletedFocus = (minutes) => {
+    const isDayStudied = (key) => Boolean(studyLog[key] && studyLog[key].studied);
+
+    const logCompletedFocus = () => {
       const key = dateKey(new Date());
-      const prev = history[key] || { count: 0, minutes: 0 };
-      history[key] = {
-        count: (prev.count || 0) + 1,
-        minutes: (prev.minutes || 0) + minutes
-      };
-      saveHistory();
+      const prev = studyLog[key] || { studied: false, course: "", note: "" };
+      studyLog[key] = { ...prev, studied: true };
+      saveStudyLog();
       if (activeSide === "calendar") renderCalendar();
     };
 
@@ -133,17 +147,12 @@
       let streak = 0;
       const cur = new Date();
       const todayKey = dateKey(cur);
-      if (!(history[todayKey] && history[todayKey].count > 0)) {
+      if (!isDayStudied(todayKey)) {
         cur.setDate(cur.getDate() - 1);
       }
-      while (true) {
-        const k = dateKey(cur);
-        if (history[k] && history[k].count > 0) {
-          streak += 1;
-          cur.setDate(cur.getDate() - 1);
-        } else {
-          break;
-        }
+      while (isDayStudied(dateKey(cur))) {
+        streak += 1;
+        cur.setDate(cur.getDate() - 1);
       }
       return streak;
     };
@@ -393,6 +402,39 @@
       if (showCal) renderCalendar();
     };
 
+    const syncDayEditor = () => {
+      const todayKey = dateKey(new Date());
+      const entry = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
+      const parts = selectedDayKey.split("-");
+      const labelDia =
+        selectedDayKey === todayKey
+          ? "Hoy"
+          : `${Number(parts[2])} ${MONTHS_ES[Number(parts[1]) - 1].slice(0, 3).toLowerCase()} ${parts[0]}`;
+
+      if (calDetailEl) calDetailEl.textContent = labelDia;
+      if (dayToggleBtn) {
+        dayToggleBtn.setAttribute("aria-pressed", String(Boolean(entry.studied)));
+        dayToggleBtn.textContent = entry.studied ? "Estudiado ✓" : "Marcar estudiado";
+      }
+      if (courseChipsEl) {
+        courseChipsEl.querySelectorAll(".pomo-chip").forEach((chip) => {
+          chip.classList.toggle("is-active", chip.dataset.course === entry.course);
+        });
+      }
+      if (dayNoteInput) {
+        dayNoteInput.value = entry.note || "";
+      }
+      if (daySummaryEl) {
+        const hasInfo = entry.studied && (entry.course || entry.note);
+        daySummaryEl.classList.toggle("hidden", !hasInfo);
+        if (hasInfo) {
+          daySummaryEl.textContent = entry.course && entry.note
+            ? `${entry.course}: ${entry.note}`
+            : (entry.note || `Estudiaste ${entry.course}`);
+        }
+      }
+    };
+
     const renderCalendar = () => {
       if (!calGridEl || !calMonthEl) return;
       calMonthEl.textContent = `${MONTHS_ES[calMonth]} ${calYear}`;
@@ -403,7 +445,7 @@
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const todayKey = dateKey(new Date());
 
-      let monthTotal = 0;
+      let monthDays = 0;
 
       for (let i = 0; i < startOffset; i++) {
         const empty = document.createElement("span");
@@ -414,22 +456,27 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const dObj = new Date(calYear, calMonth, day);
         const key = dateKey(dObj);
-        const entry = history[key];
-        const count = entry ? entry.count || 0 : 0;
-        monthTotal += count;
+        const entry = studyLog[key];
+        const studied = Boolean(entry && entry.studied);
+        const hasNote = Boolean(entry && (entry.note || entry.course));
+        if (studied) monthDays += 1;
 
         const cell = document.createElement("button");
         cell.type = "button";
         cell.className = "pomo-cal-cell";
         cell.textContent = String(day);
-        if (count >= 6) cell.classList.add("lvl-4");
-        else if (count >= 4) cell.classList.add("lvl-3");
-        else if (count >= 2) cell.classList.add("lvl-2");
-        else if (count >= 1) cell.classList.add("lvl-1");
-
+        if (studied) cell.classList.add("is-studied");
+        if (studied && hasNote) cell.classList.add("has-note");
         if (key === todayKey) cell.classList.add("is-today");
         if (key === selectedDayKey) cell.classList.add("is-selected");
-        cell.title = `${day} ${MONTHS_ES[calMonth].slice(0, 3).toLowerCase()}: ${count} pomodoro${count === 1 ? "" : "s"}`;
+
+        const dayStr = `${day} ${MONTHS_ES[calMonth].slice(0, 3).toLowerCase()}`;
+        if (studied) {
+          const detail = [entry.course, entry.note].filter(Boolean).join(" — ");
+          cell.title = detail ? `${dayStr}: ${detail}` : `${dayStr}: Estudiado`;
+        } else {
+          cell.title = `${dayStr}: Sin registrar`;
+        }
 
         cell.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -439,20 +486,12 @@
         calGridEl.appendChild(cell);
       }
 
-      const sel = history[selectedDayKey] || { count: 0, minutes: 0 };
-      const isToday = selectedDayKey === todayKey;
-      const parts = selectedDayKey.split("-");
-      const labelDia = isToday
-        ? "Hoy"
-        : `${Number(parts[2])} ${MONTHS_ES[Number(parts[1]) - 1].slice(0, 3).toLowerCase()}`;
-      if (calDetailEl) {
-        calDetailEl.textContent = `${labelDia}: ${sel.count} pomodoro${sel.count === 1 ? "" : "s"} · ${sel.minutes} min`;
-      }
+      syncDayEditor();
 
-      const todayEntry = history[todayKey] || { count: 0 };
-      if (statTodayEl) statTodayEl.textContent = String(todayEntry.count || 0);
+      const totalDays = Object.keys(studyLog).filter((k) => isDayStudied(k)).length;
       if (statStreakEl) statStreakEl.textContent = `${calcStreak()}d`;
-      if (statMonthEl) statMonthEl.textContent = String(monthTotal);
+      if (statMonthEl) statMonthEl.textContent = String(monthDays);
+      if (statTotalEl) statTotalEl.textContent = String(totalDays);
     };
 
     const renderDots = () => {
@@ -540,7 +579,7 @@
       stopInterval();
       if (phase === "focus") {
         if (completedNaturally) {
-          logCompletedFocus(cfg.focusMin);
+          logCompletedFocus();
         }
         if (round >= cfg.rounds) {
           phase = "long";
@@ -628,6 +667,63 @@
           calYear += 1;
         }
         renderCalendar();
+      });
+    }
+
+    const saveCurrentDayNote = () => {
+      const prev = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
+      const noteText = dayNoteInput ? dayNoteInput.value.trim() : "";
+      studyLog[selectedDayKey] = {
+        studied: true,
+        course: prev.course || "",
+        note: noteText
+      };
+      saveStudyLog();
+      renderCalendar();
+    };
+
+    if (dayToggleBtn) {
+      dayToggleBtn.addEventListener("click", () => {
+        const prev = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
+        if (prev.studied) {
+          studyLog[selectedDayKey] = { ...prev, studied: false };
+        } else {
+          const noteText = dayNoteInput ? dayNoteInput.value.trim() : prev.note;
+          studyLog[selectedDayKey] = { studied: true, course: prev.course || "", note: noteText || "" };
+        }
+        saveStudyLog();
+        renderCalendar();
+      });
+    }
+
+    if (courseChipsEl) {
+      courseChipsEl.querySelectorAll(".pomo-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const prev = studyLog[selectedDayKey] || { studied: false, course: "", note: "" };
+          const selectedCourse = chip.dataset.course || "";
+          const nextCourse = prev.course === selectedCourse ? "" : selectedCourse;
+          const noteText = dayNoteInput ? dayNoteInput.value.trim() : prev.note;
+          studyLog[selectedDayKey] = {
+            studied: nextCourse ? true : prev.studied,
+            course: nextCourse,
+            note: noteText || ""
+          };
+          saveStudyLog();
+          renderCalendar();
+        });
+      });
+    }
+
+    if (daySaveBtn) {
+      daySaveBtn.addEventListener("click", saveCurrentDayNote);
+    }
+
+    if (dayNoteInput) {
+      dayNoteInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          saveCurrentDayNote();
+        }
       });
     }
 

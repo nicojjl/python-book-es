@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=pomo4" />
+  <link rel="stylesheet" href="styles.css?v=pomo5" />
 </head>
 <body>
   <div class="app-shell">
@@ -179,8 +179,8 @@
                   </div>
                 </div>
 
-                <!-- Panel lateral opcional: Calendario de estudio (solo visible al hacer clic) -->
-                <div id="pomo-cal-panel" class="pomo-side-panel hidden" aria-label="Calendario de sesiones Pomodoro">
+                <!-- Panel lateral opcional: Bitácora y Calendario de estudio -->
+                <div id="pomo-cal-panel" class="pomo-side-panel hidden" aria-label="Calendario de estudio">
                   <div class="pomo-side-header">
                     <button id="pomo-cal-prev" class="pomo-icon-btn" type="button" aria-label="Mes anterior">‹</button>
                     <span id="pomo-cal-month" class="pomo-side-title">Noviembre 2026</span>
@@ -190,12 +190,27 @@
                     <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
                   </div>
                   <div id="pomo-cal-grid" class="pomo-cal-grid"></div>
-                  <div id="pomo-cal-detail" class="pomo-cal-detail">Hoy: 0 pomodoros · 0 min</div>
-                  <div class="pomo-cal-stats">
-                    <div class="pomo-stat">
-                      <span class="pomo-stat-val" id="pomo-stat-today">0</span>
-                      <span class="pomo-stat-lbl">Hoy</span>
+
+                  <div class="pomo-day-log">
+                    <div class="pomo-day-log-head">
+                      <span id="pomo-cal-detail" class="pomo-day-label">Hoy</span>
+                      <button id="pomo-day-toggle-btn" class="pomo-day-toggle-btn" type="button" aria-pressed="false">Marcar estudiado</button>
                     </div>
+                    <div class="pomo-course-chips" id="pomo-course-chips" aria-label="Ramo o curso">
+                      <button type="button" class="pomo-chip" data-course="Python">Python</button>
+                      <button type="button" class="pomo-chip" data-course="Redes">Redes</button>
+                      <button type="button" class="pomo-chip" data-course="Algoritmos">Algoritmos</button>
+                      <button type="button" class="pomo-chip" data-course="Mate/Física">Mate/Física</button>
+                      <button type="button" class="pomo-chip" data-course="Telemática">Telemática</button>
+                    </div>
+                    <div class="pomo-note-row">
+                      <input id="pomo-day-note-input" class="pomo-note-input" type="text" maxlength="120" placeholder="¿Qué estudiaste este día?" aria-label="Qué estudiaste este día" />
+                      <button id="pomo-day-save-btn" class="pomo-note-save-btn" type="button" title="Guardar nota del día">Guardar</button>
+                    </div>
+                    <div id="pomo-day-summary" class="pomo-day-summary hidden"></div>
+                  </div>
+
+                  <div class="pomo-cal-stats">
                     <div class="pomo-stat">
                       <span class="pomo-stat-val" id="pomo-stat-streak">0d</span>
                       <span class="pomo-stat-lbl">Racha</span>
@@ -203,6 +218,10 @@
                     <div class="pomo-stat">
                       <span class="pomo-stat-val" id="pomo-stat-month">0</span>
                       <span class="pomo-stat-lbl">Mes</span>
+                    </div>
+                    <div class="pomo-stat">
+                      <span class="pomo-stat-val" id="pomo-stat-total">0</span>
+                      <span class="pomo-stat-lbl">Total</span>
                     </div>
                   </div>
                 </div>
@@ -358,7 +377,7 @@
   <script src="js/algo-sorter-logic.js"></script>
   <script src="js/widgets.js"></script>
   <script src="js/widgets_pro.js"></script>
-  <script src="js/pomodoro.js?v=pomo4"></script>
-  <script src="app.js?v=pomo4"></script>
+  <script src="js/pomodoro.js?v=pomo5"></script>
+  <script src="app.js?v=pomo5"></script>
 </body>
 </html>
