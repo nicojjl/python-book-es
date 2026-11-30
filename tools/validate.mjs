@@ -503,6 +503,7 @@ function extractPlaygrounds(chapters) {
 // 7. ESTRUCTURA HTML
 // ---------------------------------------------------------------------------
 function validateHtmlStructure(chapters) {
+  const validChapterIds = new Set(chapters.map((c) => c.id));
   const widgetsJs =
     fs.readFileSync(path.join(ROOT, "js/widgets.js"), "utf8") +
     "\n" +
@@ -622,6 +623,19 @@ function validateHtmlStructure(chapters) {
         }
         quizNames.add(rname);
       }
+    }
+
+    // 7g. Quizzes diagnósticos (data-diagnostic="true"): toda pregunta debe tener data-lesson válido
+    if (/data-diagnostic="true"/i.test(html)) {
+      const diagStarts = [...html.matchAll(/<div\s+class="quiz-question"([^>]*)>/gi)];
+      diagStarts.forEach((ds, idx) => {
+        const lm = ds[1].match(/data-lesson="([^"]+)"/i);
+        if (!lm) {
+          addError("html-diagnostic", `Diagnóstico '${ch.id}' pregunta #${idx + 1}: falta atributo data-lesson.`);
+        } else if (!validChapterIds.has(lm[1])) {
+          addError("html-diagnostic", `Diagnóstico '${ch.id}' pregunta #${idx + 1}: data-lesson="${lm[1]}" no existe en BOOK_CHAPTERS.`);
+        }
+      });
     }
   }
 }
