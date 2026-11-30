@@ -3938,6 +3938,49 @@
     }
 
     // 5. Visualizador pila factorial(5) (Lección 5)
+    // 4b. Comparador visual Lista vs Generador en RAM (Lección 4)
+    const gvlBox = document.getElementById("m12-gen-vs-list");
+    if (gvlBox) {
+      const sizes = [
+        { n: 10, label: "10", listBytes: 184, genBytes: 208 },
+        { n: 1000, label: "1,000", listBytes: 8856, genBytes: 208 },
+        { n: 1000000, label: "1,000,000", listBytes: 8448728, genBytes: 208 }
+      ];
+      let selIdx = 1;
+      const drawGvl = () => {
+        const cur = sizes[selIdx];
+        const listPct = selIdx === 0 ? 18 : (selIdx === 1 ? 52 : 100);
+        const genPct = 6;
+        gvlBox.innerHTML = `
+          <div class="widget-title">Comparador en RAM: Lista vs. Generador</div>
+          <div class="demo-controls">
+            ${sizes.map((s, i) => `<button type="button" class="code-btn ${i === selIdx ? "btn-viz-copy" : ""}" data-gvl="${i}">N = ${s.label}</button>`).join("")}
+          </div>
+          <div style="display:grid;gap:10px;margin-top:8px;">
+            <div>
+              <div style="font-size:0.84rem;margin-bottom:4px;"><code>[x for x in range(${cur.label})]</code> → <strong>${cur.listBytes.toLocaleString("es-ES")} bytes</strong></div>
+              <div style="height:12px;border-radius:6px;background:var(--border);overflow:hidden;">
+                <div style="height:100%;width:${listPct}%;background:var(--viz-del);transition:width 0.3s ease;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.84rem;margin-bottom:4px;"><code>(x for x in range(${cur.label}))</code> → <strong>${cur.genBytes} bytes (constante O(1))</strong></div>
+              <div style="height:12px;border-radius:6px;background:var(--border);overflow:hidden;">
+                <div style="height:100%;width:${genPct}%;background:var(--viz-add);transition:width 0.3s ease;"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        gvlBox.querySelectorAll("button[data-gvl]").forEach((b) => {
+          b.addEventListener("click", () => {
+            selIdx = Number(b.dataset.gvl);
+            drawGvl();
+          });
+        });
+      };
+      drawGvl();
+    }
+
     const recBox = document.getElementById("m12-rec-viz");
     if (recBox) {
       const frames = [
