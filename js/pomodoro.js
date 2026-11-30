@@ -132,7 +132,16 @@
     const normalizeDayEntry = (raw) => {
       if (!raw || typeof raw !== "object") return { studied: false, items: [] };
       if (Array.isArray(raw.items)) {
-        return { studied: Boolean(raw.studied), items: raw.items };
+        const seen = new Set();
+        const unique = [];
+        raw.items.forEach((it) => {
+          if (!it) return;
+          const k = String(it.topicId || it.topicName || "").toLowerCase();
+          if (!k || seen.has(k)) return;
+          seen.add(k);
+          unique.push(it);
+        });
+        return { studied: Boolean(raw.studied), items: unique };
       }
       // Migrar formato anterior { studied, course, note } -> { studied, items: [...] }
       const items = [];
@@ -524,6 +533,16 @@
         });
         courseChipsEl.appendChild(btn);
       });
+      if (daySaveBtn) {
+        const cur = normalizeDayEntry(studyLog[selectedDayKey]);
+        const selTopic = getTopicById(selectedTopicId);
+        const alreadyInDay = cur.items.some(
+          (x) =>
+            x.topicId === selTopic.id ||
+            String(x.topicName || "").toLowerCase() === selTopic.name.toLowerCase()
+        );
+        daySaveBtn.textContent = alreadyInDay ? "Actualizar" : "+ Agregar";
+      }
     };
 
     const syncDayEditor = () => {
@@ -845,13 +864,24 @@
       const text = dayNoteInput ? dayNoteInput.value.trim() : "";
       const cur = normalizeDayEntry(studyLog[selectedDayKey]);
       cur.studied = true;
-      cur.items.push({
-        id: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        topicId: topic.id,
-        topicName: topic.name,
-        color: topic.color,
-        text
-      });
+      const existing = cur.items.find(
+        (x) =>
+          x.topicId === topic.id ||
+          String(x.topicName || "").toLowerCase() === topic.name.toLowerCase()
+      );
+      if (existing) {
+        if (text) existing.text = text;
+        existing.color = topic.color;
+        existing.topicName = topic.name;
+      } else {
+        cur.items.push({
+          id: `it_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          topicId: topic.id,
+          topicName: topic.name,
+          color: topic.color,
+          text
+        });
+      }
       studyLog[selectedDayKey] = cur;
       if (dayNoteInput) dayNoteInput.value = "";
       saveStudyLog();

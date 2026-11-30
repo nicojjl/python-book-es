@@ -2405,6 +2405,7 @@ body.sidebar-collapsed .sidebar {
 }
 
 .pomo-entry-del {
+  margin-left: auto;
   border: none;
   background: transparent;
   color: var(--fg-muted);
