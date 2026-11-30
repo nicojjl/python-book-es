@@ -13883,151 +13883,725 @@ print(tiene_ciclo_triangulacion(tx), saltos_minimos(tx, 'A', 'A'), saltos_minimo
     ],
     astChecks: [{"requireDefs": ["saltos_minimos", "tiene_ciclo_triangulacion"], "message": "Define ambas funciones de grafo"}, {"requireLoops": ["while", "for"], "message": "Usa BFS (while) y recorridos for sobre el grafo"}, {"requireSet": true, "message": "Usa un conjunto visitados en BFS"}],
   },
-  "ej-e17-1": {
-    id: "ej-e17-1",
-    title: "Ejercicio E17.1: Ticket de compra alineado",
-    description: "Imprime una tabla alineada con f-strings usando <code>&lt;12</code> para el producto y <code>&gt;8.2f</code> para el precio.",
-    filename: "ejercicio_e17_1.py",
-    starterCode: `items = [("Café", 2.5), ("Libro", 19.99)]
-`,
-    solution: `items = [("Café", 2.5), ("Libro", 19.99)]
-for nombre, precio in items:
-    print(f"{nombre:<12} {precio:>8.2f}")`,
-    tests: [{ label: "Alinea columnas y formatea 2 decimales", inputs: [], regex: "Café\\s+2\\.50[\\s\\S]+19\\.99" }],
-    astChecks: [{ requireFString: true, message: "Usa f-strings." }]
-  },
-
   "ej-e17-2": {
     id: "ej-e17-2",
-    title: "Ejercicio E17.2: Quitar tildes con unicodedata",
-    description: "Define <code>sin_tildes(s)</code> usando <code>unicodedata.normalize('NFD', s)</code>.",
-    filename: "ejercicio_e17_2.py",
+    level: 1,
+    title: "Ejercicio E17.2 (Nivel 1): Quitar tildes y normalizar texto con unicodedata",
+    description: "Define <code>normalizar_sin_tildes(texto)</code> usando <code>unicodedata.normalize('NFD', texto)</code> para eliminar todas las marcas diacríticas (categoría <code>'Mn'</code>, preservando las letras base) y devolver el resultado en minúsculas con <code>.casefold()</code> y espacios extremos recortados.",
+    filename: "ej_e17_2.py",
     starterCode: `import unicodedata
-def sin_tildes(s):
-    pass
 
-print(sin_tildes("Canción rápida"))
+
+def normalizar_sin_tildes(texto):
+    # Descompone en NFD, filtra categoria 'Mn' y aplica casefold()
+    pass
 `,
     solution: `import unicodedata
-def sin_tildes(s):
-    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
-print(sin_tildes("Canción rápida"))`,
-    tests: [{ label: "Normaliza tildes", inputs: [], regex: "Cancion rapida" }],
-    astChecks: [{ requireImports: ["unicodedata"], message: "Importa `unicodedata`." }]
-  },
 
-  "ej-e17-3": {
-    id: "ej-e17-3",
-    title: "Ejercicio E17.3: Extraer correos electrónicos",
-    description: "Usa <code>re.findall</code> para extraer los correos de <code>texto</code>.",
-    filename: "ejercicio_e17_3.py",
-    starterCode: `import re
-texto = "Escribe a ana@py.org o luis.p@uni.cl"
+def normalizar_sin_tildes(texto):
+    descompuesto = unicodedata.normalize("NFD", texto.strip())
+    sin_marcas = "".join(ch for ch in descompuesto if unicodedata.category(ch) != "Mn")
+    return sin_marcas.casefold()
 `,
-    solution: `import re
-texto = "Escribe a ana@py.org o luis.p@uni.cl"
-correos = re.findall(r"[\\w.+-]+@[\\w.-]+\\.[a-zA-Z]{2,}", texto)
-print(correos)`,
-    tests: [{ label: "Extrae ambos correos", inputs: [], regex: "ana@py\\.org[\\s\\S]+luis\\.p@uni\\.cl" }],
-    astChecks: [{ requireImports: ["re"], message: "Importa `re`." }, { requireCalls: ["findall"], message: "Usa `re.findall()`." }]
+    hints: [{"level": 1, "text": "Aplica primero `unicodedata.normalize('NFD', texto.strip())` para separar cada tilde de su letra base."}, {"level": 2, "text": "Conserva solo los caracteres cuya `unicodedata.category(ch) != 'Mn'` usando `''.join(...)`."}, {"level": 3, "text": "Al final aplica `.casefold()` para normalizar mayúsculas y casos internacionales."}],
+    tests: [
+      { label: "Caso típico: palabras en español con tildes y eñe", inputs: [], appendCode: `print(normalizar_sin_tildes('  Valparaíso, Ñuñoa y Concepción  '))`, expectedOutput: "valparaiso, nunoa y concepcion" },
+      { label: "Caso borde: NFC vs NFD producen la misma clave y cadena vacía", inputs: [], appendCode: `print(normalizar_sin_tildes('caf\\u00e9') == normalizar_sin_tildes('cafe\\u0301'))
+print(repr(normalizar_sin_tildes('   ')))`, expectedOutput: "True\n''" },
+      { label: "Caso oculto: diéresis y casefold en alemán", inputs: [], hidden: true, appendCode: `print(normalizar_sin_tildes('PINGÜINO'))
+print(normalizar_sin_tildes('Straße'))`, expectedOutput: "pinguino\nstrasse" },
+    ],
+    astChecks: [{"requireDefs": ["normalizar_sin_tildes"], "message": "Define normalizar_sin_tildes(texto)."}, {"requireImports": ["unicodedata"], "message": "Importa unicodedata para normalizar."}, {"requireCalls": ["normalize", "category", "casefold"], "message": "Usa normalize, category y casefold."}, {"forbidConstReturn": true, "message": "Procesa el texto dinámicamente."}],
   },
+  "ej-m17-1-2": {
+    id: "ej-m17-1-2",
+    level: 2,
+    title: "Ejercicio M17.1.2 (Nivel 2): Decodificador seguro UTF-8 con respaldo Latin-1",
+    description: "Define <code>decodificar_texto(datos)</code> que reciba un objeto <code>bytes</code>, intente decodificarlo como <code>'utf-8'</code> y, si lanza <code>UnicodeDecodeError</code>, lo decodifique como <code>'latin-1'</code>. En ambos casos devuelve la cadena normalizada a <code>'NFC'</code> usando <code>unicodedata.normalize</code>.",
+    filename: "ej_m17_1_2.py",
+    starterCode: `import unicodedata
 
-  "ej-e17-4": {
-    id: "ej-e17-4",
-    title: "Ejercicio E17.4: Validar teléfonos con separadores",
-    description: "Usa <code>re.fullmatch</code> para aceptar <code>123-456-7890</code> y <code>123.456.7890</code> y rechazar <code>12345</code>.",
-    filename: "ejercicio_e17_4.py",
-    starterCode: `import re
-def tel_valido(t):
+
+def decodificar_texto(datos):
+    # Intenta UTF-8; si falla con UnicodeDecodeError, usa latin-1 y normaliza a NFC
+    pass
+`,
+    solution: `import unicodedata
+
+
+def decodificar_texto(datos):
+    try:
+        texto = datos.decode("utf-8")
+    except UnicodeDecodeError:
+        texto = datos.decode("latin-1")
+    return unicodedata.normalize("NFC", texto)
+`,
+    hints: [{"level": 1, "text": "Usa un bloque `try ... except UnicodeDecodeError:` alrededor de `datos.decode('utf-8')`."}, {"level": 2, "text": "En el bloque `except`, decodifica con `datos.decode('latin-1')`."}, {"level": 3, "text": "Devuelve siempre `unicodedata.normalize('NFC', texto)`."}],
+    tests: [
+      { label: "Caso típico: bytes UTF-8 y bytes Latin-1", inputs: [], appendCode: `print(decodificar_texto('Valparaíso'.encode('utf-8')))
+print(decodificar_texto('Concepción'.encode('latin-1')))`, expectedOutput: "Valparaíso\nConcepción" },
+      { label: "Caso borde: bytes vacíos y entrada NFD en UTF-8", inputs: [], appendCode: `print(repr(decodificar_texto(b'')))
+res = decodificar_texto('cafe\\u0301'.encode('utf-8'))
+print(res, len(res))`, expectedOutput: "''\ncafé 4" },
+      { label: "Caso oculto: eñe en Latin-1 (0xf1)", inputs: [], hidden: true, appendCode: `print(decodificar_texto(b'a\\xf1o 2026'))`, expectedOutput: "año 2026" },
+    ],
+    astChecks: [{"requireDefs": ["decodificar_texto"], "message": "Define decodificar_texto(datos)."}, {"requireImports": ["unicodedata"], "message": "Importa unicodedata."}, {"requireTryExcept": true, "message": "Captura UnicodeDecodeError con try/except."}, {"requireExceptTypes": ["UnicodeDecodeError"], "message": "Captura explícitamente UnicodeDecodeError."}, {"requireCalls": ["decode", "normalize"], "message": "Usa decode y normalize."}],
+  },
+  "ej-e17-2": {
+    id: "ej-e17-2",
+    level: 1,
+    title: "Ejercicio E17.2 (Nivel 1): Quitar tildes y normalizar texto con unicodedata",
+    description: "Define <code>normalizar_sin_tildes(texto)</code> usando <code>unicodedata.normalize('NFD', texto)</code> para eliminar todas las marcas diacríticas (categoría <code>'Mn'</code>, preservando las letras base) y devolver el resultado en minúsculas con <code>.casefold()</code> y espacios extremos recortados.",
+    filename: "ej_e17_2.py",
+    starterCode: `import unicodedata
+
+
+def normalizar_sin_tildes(texto):
+    # Descompone en NFD, filtra categoria 'Mn' y aplica casefold()
+    pass
+`,
+    solution: `import unicodedata
+
+
+def normalizar_sin_tildes(texto):
+    descompuesto = unicodedata.normalize("NFD", texto.strip())
+    sin_marcas = "".join(ch for ch in descompuesto if unicodedata.category(ch) != "Mn")
+    return sin_marcas.casefold()
+`,
+    hints: [{"level": 1, "text": "Aplica primero `unicodedata.normalize('NFD', texto.strip())` para separar cada tilde de su letra base."}, {"level": 2, "text": "Conserva solo los caracteres cuya `unicodedata.category(ch) != 'Mn'` usando `''.join(...)`."}, {"level": 3, "text": "Al final aplica `.casefold()` para normalizar mayúsculas y casos internacionales."}],
+    tests: [
+      { label: "Caso típico: palabras en español con tildes y eñe", inputs: [], appendCode: `print(normalizar_sin_tildes('  Valparaíso, Ñuñoa y Concepción  '))`, expectedOutput: "valparaiso, nunoa y concepcion" },
+      { label: "Caso borde: NFC vs NFD producen la misma clave y cadena vacía", inputs: [], appendCode: `print(normalizar_sin_tildes('caf\\u00e9') == normalizar_sin_tildes('cafe\\u0301'))
+print(repr(normalizar_sin_tildes('   ')))`, expectedOutput: "True\n''" },
+      { label: "Caso oculto: diéresis y casefold en alemán", inputs: [], hidden: true, appendCode: `print(normalizar_sin_tildes('PINGÜINO'))
+print(normalizar_sin_tildes('Straße'))`, expectedOutput: "pinguino\nstrasse" },
+    ],
+    astChecks: [{"requireDefs": ["normalizar_sin_tildes"], "message": "Define normalizar_sin_tildes(texto)."}, {"requireImports": ["unicodedata"], "message": "Importa unicodedata para normalizar."}, {"requireCalls": ["normalize", "category", "casefold"], "message": "Usa normalize, category y casefold."}, {"forbidConstReturn": true, "message": "Procesa el texto dinámicamente."}],
+  },
+  "ej-m17-1-2": {
+    id: "ej-m17-1-2",
+    level: 2,
+    title: "Ejercicio M17.1.2 (Nivel 2): Decodificador seguro UTF-8 con respaldo Latin-1",
+    description: "Define <code>decodificar_texto(datos)</code> que reciba un objeto <code>bytes</code>, intente decodificarlo como <code>'utf-8'</code> y, si lanza <code>UnicodeDecodeError</code>, lo decodifique como <code>'latin-1'</code>. En ambos casos devuelve la cadena normalizada a <code>'NFC'</code> usando <code>unicodedata.normalize</code>.",
+    filename: "ej_m17_1_2.py",
+    starterCode: `import unicodedata
+
+
+def decodificar_texto(datos):
+    # Intenta UTF-8; si falla con UnicodeDecodeError, usa latin-1 y normaliza a NFC
+    pass
+`,
+    solution: `import unicodedata
+
+
+def decodificar_texto(datos):
+    try:
+        texto = datos.decode("utf-8")
+    except UnicodeDecodeError:
+        texto = datos.decode("latin-1")
+    return unicodedata.normalize("NFC", texto)
+`,
+    hints: [{"level": 1, "text": "Usa un bloque `try ... except UnicodeDecodeError:` alrededor de `datos.decode('utf-8')`."}, {"level": 2, "text": "En el bloque `except`, decodifica con `datos.decode('latin-1')`."}, {"level": 3, "text": "Devuelve siempre `unicodedata.normalize('NFC', texto)`."}],
+    tests: [
+      { label: "Caso típico: bytes UTF-8 y bytes Latin-1", inputs: [], appendCode: `print(decodificar_texto('Valparaíso'.encode('utf-8')))
+print(decodificar_texto('Concepción'.encode('latin-1')))`, expectedOutput: "Valparaíso\nConcepción" },
+      { label: "Caso borde: bytes vacíos y entrada NFD en UTF-8", inputs: [], appendCode: `print(repr(decodificar_texto(b'')))
+res = decodificar_texto('cafe\\u0301'.encode('utf-8'))
+print(res, len(res))`, expectedOutput: "''\ncafé 4" },
+      { label: "Caso oculto: eñe en Latin-1 (0xf1)", inputs: [], hidden: true, appendCode: `print(decodificar_texto(b'a\\xf1o 2026'))`, expectedOutput: "año 2026" },
+    ],
+    astChecks: [{"requireDefs": ["decodificar_texto"], "message": "Define decodificar_texto(datos)."}, {"requireImports": ["unicodedata"], "message": "Importa unicodedata."}, {"requireTryExcept": true, "message": "Captura UnicodeDecodeError con try/except."}, {"requireExceptTypes": ["UnicodeDecodeError"], "message": "Captura explícitamente UnicodeDecodeError."}, {"requireCalls": ["decode", "normalize"], "message": "Usa decode y normalize."}],
+  },
+  "ej-e17-1": {
+    id: "ej-e17-1",
+    level: 1,
+    title: "Ejercicio E17.1 (Nivel 1): Ticket de almacén alineado con f-strings",
+    description: "Define <code>formatear_ticket(items)</code> que reciba una lista de tuplas <code>(producto, cantidad, precio_unit)</code> y devuelva una cadena multilínea: cada ítem en formato <code>f'{producto:&lt;16} {cantidad:&gt;2d} {subtotal:&gt;9,d}'</code> y una línea final <code>f'TOTAL{total:&gt;24,d}'</code>. Si <code>items</code> está vacía, devuelve solo la línea del total en 0.",
+    filename: "ej_e17_1.py",
+    starterCode: `def formatear_ticket(items):
+    # Formatea cada fila y la linea TOTAL usando f-strings alineados
+    pass
+`,
+    solution: `def formatear_ticket(items):
+    lineas = []
+    total = 0
+    for producto, cantidad, precio_unit in items:
+        subtotal = cantidad * precio_unit
+        total += subtotal
+        lineas.append(f"{producto:<16} {cantidad:>2d} {subtotal:>9,d}")
+    lineas.append(f"TOTAL{total:>24,d}")
+    return "\\n".join(lineas)
+`,
+    hints: [{"level": 1, "text": "Recorre `for producto, cantidad, precio_unit in items:` acumulando `subtotal = cantidad * precio_unit` en `total`."}, {"level": 2, "text": "Usa exactamente `f'{producto:<16} {cantidad:>2d} {subtotal:>9,d}'` para cada ítem."}, {"level": 3, "text": "Agrega `f'TOTAL{total:>24,d}'` al final y une todo con `'\\n'.join(lineas)`."}],
+    tests: [
+      { label: "Caso típico: dos productos de almacén", inputs: [], appendCode: `print(formatear_ticket([('Cafe', 2, 3500), ('Pan', 3, 800)]))`, expectedOutput: "Cafe              2     7,000\nPan               3     2,400\nTOTAL                   9,400" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(formatear_ticket([]))`, expectedOutput: "TOTAL                       0" },
+      { label: "Caso oculto: cifras superiores al millón", inputs: [], hidden: true, appendCode: `print(formatear_ticket([('Notebook', 1, 1250000)]))`, expectedOutput: "Notebook          1 1,250,000\nTOTAL               1,250,000" },
+    ],
+    astChecks: [{"requireDefs": ["formatear_ticket"], "message": "Define formatear_ticket(items)."}, {"requireFString": true, "message": "Usa f-strings para alinear el ticket."}, {"requireLoops": ["for"], "message": "Recorre los ítems con un bucle for."}, {"forbidConstReturn": true, "message": "Construye el ticket dinámicamente."}],
+  },
+  "ej-m17-2-2": {
+    id: "ej-m17-2-2",
+    level: 2,
+    title: "Ejercicio M17.2.2 (Nivel 2): Resumen con textwrap y sugerencias con difflib",
+    description: "Define <code>acortar_glosa(texto, ancho=24)</code> usando <code>textwrap.shorten(texto, width=ancho, placeholder='...')</code>, y <code>sugerir_comuna(consulta, catalogo)</code> usando <code>difflib.get_close_matches(consulta, catalogo, n=2, cutoff=0.6)</code>.",
+    filename: "ej_m17_2_2.py",
+    starterCode: `import difflib
+import textwrap
+
+
+def acortar_glosa(texto, ancho=24):
+    # Usa textwrap.shorten con placeholder '...'
     pass
 
-print(bool(tel_valido("123-456-7890")), bool(tel_valido("123.456.7890")), bool(tel_valido("12345")))
+
+def sugerir_comuna(consulta, catalogo):
+    # Usa difflib.get_close_matches con n=2 y cutoff=0.6
+    pass
+`,
+    solution: `import difflib
+import textwrap
+
+
+def acortar_glosa(texto, ancho=24):
+    return textwrap.shorten(texto, width=ancho, placeholder="...")
+
+
+def sugerir_comuna(consulta, catalogo):
+    return difflib.get_close_matches(consulta, catalogo, n=2, cutoff=0.6)
+`,
+    hints: [{"level": 1, "text": "En `acortar_glosa`, retorna `textwrap.shorten(texto, width=ancho, placeholder='...')`."}, {"level": 2, "text": "En `sugerir_comuna`, retorna `difflib.get_close_matches(consulta, catalogo, n=2, cutoff=0.6)`."}, {"level": 3, "text": "Comprueba que ambas funciones conserven los nombres exactos de los parámetros."}],
+    tests: [
+      { label: "Caso típico: glosa larga y sugerencia con error tipográfico", inputs: [], appendCode: `print(acortar_glosa('Transferencia cooperativa regional sur', 24))
+print(sugerir_comuna('Valparaso', ['Valparaíso', 'Concepción', 'Temuco']))`, expectedOutput: "Transferencia...\n['Valparaíso']" },
+      { label: "Caso borde: glosa corta, vacía y sin coincidencias", inputs: [], appendCode: `print(acortar_glosa('Pago luz', 24))
+print(repr(acortar_glosa('', 24)))
+print(sugerir_comuna('zzzz', ['Valparaíso', 'Temuco']))`, expectedOutput: "Pago luz\n''\n[]" },
+      { label: "Caso oculto: espacios repetidos y múltiples sugerencias", inputs: [], hidden: true, appendCode: `print(acortar_glosa('  Pago   cuota   marzo  ', 20))
+print(sugerir_comuna('Santiag', ['Santiago', 'Santigo', 'Arica']))`, expectedOutput: "Pago cuota marzo\n['Santiago', 'Santigo']" },
+    ],
+    astChecks: [{"requireDefs": ["acortar_glosa", "sugerir_comuna"], "message": "Define ambas funciones."}, {"requireImports": ["textwrap", "difflib"], "message": "Importa textwrap y difflib."}, {"requireCalls": ["shorten", "get_close_matches"], "message": "Usa textwrap.shorten y difflib.get_close_matches."}],
+  },
+  "ej-e17-3": {
+    id: "ej-e17-3",
+    level: 1,
+    title: "Ejercicio E17.3 (Nivel 1): Extraer correos válidos de una feria",
+    description: "Define <code>extraer_correos(texto)</code> usando <code>re.findall</code> con un patrón raw string para extraer correos electrónicos válidos (usuario con letras, dígitos, <code>.</code>, <code>_</code>, <code>+</code>, <code>-</code>; arroba; dominio con al menos un punto y extensión de 2 o más letras). No debe capturar cadenas inválidas como <code>@dominio.cl</code> ni <code>usuario@sinpunto</code>.",
+    filename: "ej_e17_3.py",
+    starterCode: `import re
+
+
+def extraer_correos(texto):
+    # Extrae correos validos con re.findall y patron raw string
+    pass
 `,
     solution: `import re
-def tel_valido(t):
-    return re.fullmatch(r"\\d{3}[-.]\\d{3}[-.]\\d{4}", t)
 
-print(bool(tel_valido("123-456-7890")), bool(tel_valido("123.456.7890")), bool(tel_valido("12345")))`,
-    tests: [{ label: "Valida formatos de teléfono", inputs: [], regex: "True True False" }],
-    astChecks: [{ requireCalls: ["fullmatch"], message: "Usa `re.fullmatch()`." }]
+
+def extraer_correos(texto):
+    patron = r"\\b[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}\\b"
+    return re.findall(patron, texto)
+`,
+    hints: [{"level": 1, "text": "Usa `re.findall(patron, texto)` con un patrón raw string `r\"...\"`."}, {"level": 2, "text": "Asegúrate de exigir al menos un carácter válido antes de `@`, un dominio y un punto seguido de `[A-Za-z]{2,}`."}, {"level": 3, "text": "Usa un grupo de no captura `(?:\\.[A-Za-z0-9-]+)*` para subdominios, así `findall` devuelve correos completos y no tuplas."}],
+    tests: [
+      { label: "Caso típico: mezcla de correos válidos e inválidos", inputs: [], appendCode: `t = 'Escribe a ana.perez@feria.cl, ventas@coop.edu.pe, mal@sinpunto y @vacio.cl'
+print(extraer_correos(t))`, expectedOutput: "['ana.perez@feria.cl', 'ventas@coop.edu.pe']" },
+      { label: "Caso borde: texto vacío y texto sin correos", inputs: [], appendCode: `print(extraer_correos(''))
+print(extraer_correos('Sin correos aquí: solo @ y puntos.'))`, expectedOutput: "[]\n[]" },
+      { label: "Caso oculto: correos con + y guiones, rechazando extensión de 1 letra", inputs: [], hidden: true, appendCode: `print(extraer_correos('luis+info@mi-feria.org corto@dom.a ok_1@sub.cl'))`, expectedOutput: "['luis+info@mi-feria.org', 'ok_1@sub.cl']" },
+    ],
+    astChecks: [{"requireDefs": ["extraer_correos"], "message": "Define extraer_correos(texto)."}, {"requireImports": ["re"], "message": "Usa el módulo re."}, {"requireCalls": ["findall"], "message": "Usa re.findall."}, {"forbidConstReturn": true, "message": "Extrae los correos dinámicamente."}],
   },
+  "ej-e17-4": {
+    id: "ej-e17-4",
+    level: 2,
+    title: "Ejercicio E17.4 (Nivel 2): Validar teléfonos chilenos con re.fullmatch",
+    description: "Define <code>es_telefono_valido(texto)</code> usando <code>re.fullmatch</code> que devuelva <code>True</code> solo para teléfonos móviles chilenos con formato <code>+56 9 XXXX XXXX</code> o <code>+569XXXXXXXX</code> (aceptando espacio o guion opcional entre bloques, y 8 dígitos después del 9). Debe devolver <code>False</code> si faltan dígitos, sobran caracteres o el prefijo no es <code>+56</code>.",
+    filename: "ej_e17_4.py",
+    starterCode: `import re
 
+
+def es_telefono_valido(texto):
+    # Valida la cadena completa con re.fullmatch
+    pass
+`,
+    solution: `import re
+
+
+def es_telefono_valido(texto):
+    patron = r"\\+56[\\s-]?9[\\s-]?\\d{4}[\\s-]?\\d{4}"
+    return bool(re.fullmatch(patron, texto.strip()))
+`,
+    hints: [{"level": 1, "text": "Recuerda escapar el signo más como `\\+` porque `+` sin barra es un cuantificador."}, {"level": 2, "text": "Usa `[\\s-]?` para permitir espacio o guion opcional entre `+56`, `9` y los dos bloques de 4 dígitos `\\d{4}`."}, {"level": 3, "text": "Evalúa con `bool(re.fullmatch(patron, texto.strip()))` para rechazar caracteres extra al inicio o final."}],
+    tests: [
+      { label: "Positivos y negativos típicos", inputs: [], appendCode: `for s in ['+56 9 8765 4321', '+56987654321', '+56-9-1234-5678', '+56 2 2345 6789', '+56 9 1234 567']:
+    print(es_telefono_valido(s))`, expectedOutput: "True\nTrue\nTrue\nFalse\nFalse" },
+      { label: "Caso borde: cadena vacía y basura al final", inputs: [], appendCode: `print(es_telefono_valido(''))
+print(es_telefono_valido('+56 9 8765 4321 ext 2'))`, expectedOutput: "False\nFalse" },
+      { label: "Caso oculto: prefijo extranjero y letras", inputs: [], hidden: true, appendCode: `print(es_telefono_valido('+51 9 8765 4321'))
+print(es_telefono_valido('+56 9 8765 ABCD'))`, expectedOutput: "False\nFalse" },
+    ],
+    astChecks: [{"requireDefs": ["es_telefono_valido"], "message": "Define es_telefono_valido(texto)."}, {"requireImports": ["re"], "message": "Importa re."}, {"requireCalls": ["fullmatch"], "message": "Usa re.fullmatch para validar toda la cadena."}, {"forbidConstReturn": true, "message": "Evalúa con regex dinámicamente."}],
+  },
+  "ej-m17-3-3": {
+    id: "ej-m17-3-3",
+    level: 2,
+    title: "Ejercicio M17.3.3 (Nivel 2): Localizar montos de boletas con re.finditer",
+    description: "Define <code>ubicar_montos(texto)</code> usando <code>re.finditer</code> para encontrar todos los montos positivos escritos como <code>$</code> seguido de dígitos (sin aceptar <code>$0</code> ni letras pegadas después) y devolver una lista de tuplas <code>(valor_int, inicio, fin)</code> con sus posiciones exactas en el texto.",
+    filename: "ej_m17_3_3.py",
+    starterCode: `import re
+
+
+def ubicar_montos(texto):
+    # Usa re.finditer y devuelve [(int(monto), m.start(), m.end()), ...]
+    pass
+`,
+    solution: `import re
+
+
+def ubicar_montos(texto):
+    patron = r"\\$([1-9]\\d*)(?!\\w)"
+    return [(int(m.group(1)), m.start(), m.end()) for m in re.finditer(patron, texto)]
+`,
+    hints: [{"level": 1, "text": "Escapa el signo peso como `\\$` y captura el número positivo con `([1-9]\\d*)`."}, {"level": 2, "text": "Agrega `(?!\\w)` o `\\b` al final para no capturar `$100` dentro de `$100abc`."}, {"level": 3, "text": "Recorre `re.finditer(patron, texto)` y construye `(int(m.group(1)), m.start(), m.end())`."}],
+    tests: [
+      { label: "Caso típico: boleta con varios montos y $0 rechazado", inputs: [], appendCode: `print(ubicar_montos('Pan $1200, gratis $0, cafe $3500.'))`, expectedOutput: "[(1200, 4, 9), (3500, 27, 32)]" },
+      { label: "Caso borde: vacío y código alfanumérico $50x rechazado", inputs: [], appendCode: `print(ubicar_montos(''))
+print(ubicar_montos('Codigo $50x y saldo $00'))`, expectedOutput: "[]\n[]" },
+      { label: "Caso oculto: monto al inicio y al final", inputs: [], hidden: true, appendCode: `print(ubicar_montos('$990 y $15000'))`, expectedOutput: "[(990, 0, 4), (15000, 7, 13)]" },
+    ],
+    astChecks: [{"requireDefs": ["ubicar_montos"], "message": "Define ubicar_montos(texto)."}, {"requireImports": ["re"], "message": "Importa re."}, {"requireCalls": ["finditer"], "message": "Usa re.finditer para obtener posiciones exactas."}],
+  },
   "ej-e17-5": {
     id: "ej-e17-5",
-    title: "Ejercicio E17.5: Convertir fechas dd/mm/aaaa a ISO",
-    description: "Usa <code>re.sub</code> con grupos para convertir <code>28/11/2026</code> en <code>2026-11-28</code>.",
-    filename: "ejercicio_e17_5.py",
+    level: 1,
+    title: "Ejercicio E17.5 (Nivel 1): Convertir fechas dd/mm/aaaa a ISO con grupos",
+    description: "Define <code>fechas_a_iso(texto)</code> usando <code>re.sub</code> con grupos de captura para transformar todas las fechas con formato <code>dd/mm/aaaa</code> (día `01–31`, mes `01–12`, año de 4 dígitos) a formato ISO <code>aaaa-mm-dd</code>, sin alterar fechas mal formadas como <code>99/99/2026</code> ni años de 2 dígitos.",
+    filename: "ej_e17_5.py",
     starterCode: `import re
-texto = "Hoy es 28/11/2026"
+
+
+def fechas_a_iso(texto):
+    # Convierte dd/mm/aaaa validas a aaaa-mm-dd usando re.sub
+    pass
 `,
     solution: `import re
-texto = "Hoy es 28/11/2026"
-print(re.sub(r"(\\d{2})/(\\d{2})/(\\d{4})", r"\\3-\\2-\\1", texto))`,
-    tests: [{ label: "Convierte fecha a ISO", inputs: [], regex: "2026-11-28" }],
-    astChecks: [{ requireCalls: ["sub"], message: "Usa `re.sub()`." }]
-  },
 
+
+def fechas_a_iso(texto):
+    patron = r"\\b(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/(\\d{4})\\b"
+    return re.sub(patron, r"\\3-\\2-\\1", texto)
+`,
+    hints: [{"level": 1, "text": "Restringe el día a `(0[1-9]|[12]\\d|3[01])` y el mes a `(0[1-9]|1[0-2])`."}, {"level": 2, "text": "Usa bordes de palabra `\\b` para no tocar fragmentos parciales de cadenas más largas."}, {"level": 3, "text": "En `re.sub`, reemplaza con `r\"\\3-\\2-\\1\"`."}],
+    tests: [
+      { label: "Caso típico: fechas válidas e inválidas mezcladas", inputs: [], appendCode: `print(fechas_a_iso('Inicio 05/03/2026, cierre 31/12/2026, mala 45/13/2026'))`, expectedOutput: "Inicio 2026-03-05, cierre 2026-12-31, mala 45/13/2026" },
+      { label: "Caso borde: vacío y año de 2 dígitos sin modificar", inputs: [], appendCode: `print(repr(fechas_a_iso('')))
+print(fechas_a_iso('Corta 01/02/26'))`, expectedOutput: "''\nCorta 01/02/26" },
+      { label: "Caso oculto: mes 00 rechazado y mes 10 convertido", inputs: [], hidden: true, appendCode: `print(fechas_a_iso('Mal 10/00/2026 y bien 29/10/2026'))`, expectedOutput: "Mal 10/00/2026 y bien 2026-10-29" },
+    ],
+    astChecks: [{"requireDefs": ["fechas_a_iso"], "message": "Define fechas_a_iso(texto)."}, {"requireImports": ["re"], "message": "Importa re."}, {"requireCalls": ["sub"], "message": "Usa re.sub para transformar las fechas."}],
+  },
   "ej-e17-6": {
     id: "ej-e17-6",
-    title: "Ejercicio E17.6: Contraseña segura con lookaheads",
-    description: "Valida con <code>re.fullmatch</code> y lookaheads <code>(?=...)</code> que tenga mínimo 8 caracteres, una mayúscula y un dígito.",
-    filename: "ejercicio_e17_6.py",
+    level: 2,
+    title: "Ejercicio E17.6 (Nivel 2): Validar contraseña segura con lookaheads",
+    description: "Define <code>es_clave_segura(clave)</code> usando <code>re.fullmatch</code> con lookaheads <code>(?=...)</code>: debe exigir al menos 8 caracteres, al menos 1 mayúscula, 1 minúscula, 1 dígito y sin espacios.",
+    filename: "ej_e17_6.py",
     starterCode: `import re
-pat = r""
-print(bool(re.fullmatch(pat, "Clave123")), bool(re.fullmatch(pat, "clave")))
+
+
+def es_clave_segura(clave):
+    # Usa re.fullmatch con lookaheads (?=...)
+    pass
 `,
     solution: `import re
-pat = r"(?=.*[A-Z])(?=.*\\d).{8,}"
-print(bool(re.fullmatch(pat, "Clave123")), bool(re.fullmatch(pat, "clave")))`,
-    tests: [{ label: "Valida contraseña con lookahead", inputs: [], regex: "True False" }],
-    astChecks: [{ requireImports: ["re"], message: "Importa `re`." }]
-  },
 
+
+def es_clave_segura(clave):
+    patron = r"(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)\\S{8,}"
+    return bool(re.fullmatch(patron, clave))
+`,
+    hints: [{"level": 1, "text": "Combina tres lookaheads: `(?=.*[A-Z])`, `(?=.*[a-z])` y `(?=.*\\d)`."}, {"level": 2, "text": "Exige al menos 8 caracteres sin espacios con `\\S{8,}`."}, {"level": 3, "text": "Valida la cadena completa con `bool(re.fullmatch(patron, clave))`."}],
+    tests: [
+      { label: "Positivos y negativos por regla faltante", inputs: [], appendCode: `for c in ['Clave2026', 'clave2026', 'CLAVE2026', 'ClaveSeg', 'Cla1', 'Clave 2026']:
+    print(es_clave_segura(c))`, expectedOutput: "True\nFalse\nFalse\nFalse\nFalse\nFalse" },
+      { label: "Caso borde: cadena vacía y exactamente 8 caracteres", inputs: [], appendCode: `print(es_clave_segura(''))
+print(es_clave_segura('Abcdef12'))`, expectedOutput: "False\nTrue" },
+      { label: "Caso oculto: símbolos permitidos y tabulación rechazada", inputs: [], hidden: true, appendCode: `print(es_clave_segura('Py#2026!'))
+print(es_clave_segura('Py\\t2026abc'))`, expectedOutput: "True\nFalse" },
+    ],
+    astChecks: [{"requireDefs": ["es_clave_segura"], "message": "Define es_clave_segura(clave)."}, {"requireImports": ["re"], "message": "Importa re."}, {"requireCalls": ["fullmatch"], "message": "Usa re.fullmatch."}, {"forbidConstReturn": true, "message": "Evalúa dinámicamente."}],
+  },
   "ej-e17-7": {
     id: "ej-e17-7",
-    title: "Ejercicio E17.7: Parsear logs con grupos con nombre",
-    description: "Usa <code>(?P&lt;nivel&gt;...)</code> y <code>(?P&lt;msg&gt;...)</code> para extraer <code>{'nivel': 'ERROR', 'msg': 'Fallo'}</code> de <code>'ERROR: Fallo'</code>.",
-    filename: "ejercicio_e17_7.py",
+    level: 2,
+    title: "Ejercicio E17.7 (Nivel 2): Parsear logs con grupos con nombre",
+    description: "Define <code>parsear_log(linea)</code> usando <code>re.fullmatch</code> con grupos con nombre <code>(?P&lt;fecha&gt;...)</code>, <code>(?P&lt;nivel&gt;...)</code> y <code>(?P&lt;mensaje&gt;...)</code> (y un grupo opcional <code>(?P&lt;codigo&gt;...)</code> tras <code>#</code>) para líneas con formato <code>YYYY-MM-DD [NIVEL] mensaje</code> (o <code>... #COD</code>). Devuelve <code>m.groupdict()</code> si coincide o <code>None</code> si no cumple.",
+    filename: "ej_e17_7.py",
     starterCode: `import re
-linea = "ERROR: Fallo"
+
+
+def parsear_log(linea):
+    # Usa grupos con nombre (?P<fecha>...), (?P<nivel>...), (?P<mensaje>...), (?P<codigo>...)
+    pass
 `,
     solution: `import re
-linea = "ERROR: Fallo"
-m = re.match(r"(?P<nivel>\\w+):\\s+(?P<msg>.+)", linea)
-print(m.groupdict())`,
-    tests: [{ label: "Extrae diccionario con groupdict()", inputs: [], regex: "'nivel': 'ERROR'.*'msg': 'Fallo'" }],
-    astChecks: [{ requireCalls: ["groupdict"], message: "Usa `.groupdict()`." }]
-  },
 
+PATRON_LOG = re.compile(
+    r"^(?P<fecha>\\d{4}-\\d{2}-\\d{2})\\s+\\[(?P<nivel>INFO|WARN|ERROR)\\]\\s+(?P<mensaje>.+?)(?:\\s+#(?P<codigo>\\w+))?$"
+)
+
+
+def parsear_log(linea):
+    m = PATRON_LOG.fullmatch(linea.strip())
+    return m.groupdict() if m else None
+`,
+    hints: [{"level": 1, "text": "Usa cuantificador perezoso `(?P<mensaje>.+?)` para que no se coma el sufijo opcional `#codigo`."}, {"level": 2, "text": "Haz opcional el sufijo con un grupo de no captura `(?:\\s+#(?P<codigo>\\w+))?`."}, {"level": 3, "text": "Devuelve `m.groupdict()` si coincide o `None` en caso contrario."}],
+    tests: [
+      { label: "Caso típico: con código opcional y sin código (None)", inputs: [], appendCode: `print(parsear_log('2026-11-30 [ERROR] Fallo red #E504'))
+print(parsear_log('2026-11-30 [INFO] Inicio ok'))`, expectedOutput: "{'fecha': '2026-11-30', 'nivel': 'ERROR', 'mensaje': 'Fallo red', 'codigo': 'E504'}\n{'fecha': '2026-11-30', 'nivel': 'INFO', 'mensaje': 'Inicio ok', 'codigo': None}" },
+      { label: "Caso borde: nivel inválido y línea vacía", inputs: [], appendCode: `print(parsear_log('2026-11-30 [DEBUG] No permitido'))
+print(parsear_log(''))`, expectedOutput: "None\nNone" },
+      { label: "Caso oculto: WARN con espacios múltiples", inputs: [], hidden: true, appendCode: `print(parsear_log('2026-01-05 [WARN]  Disco al 90%  #DISK'))`, expectedOutput: "{'fecha': '2026-01-05', 'nivel': 'WARN', 'mensaje': 'Disco al 90%', 'codigo': 'DISK'}" },
+    ],
+    astChecks: [{"requireDefs": ["parsear_log"], "message": "Define parsear_log(linea)."}, {"requireImports": ["re"], "message": "Importa re."}, {"requireCalls": ["groupdict"], "message": "Usa m.groupdict() con grupos con nombre (?P<...>)."}],
+  },
+  "ej-m17-4-4": {
+    id: "ej-m17-4-4",
+    level: 3,
+    title: "Ejercicio M17.4.4 (Nivel 3): Ajustar precios en texto con re.sub y función",
+    description: "Define <code>aplicar_reajuste(texto, porcentaje)</code> usando <code>re.sub</code> con una <strong>función</strong> de reemplazo: busca cada monto positivo <code>$N</code> en <code>texto</code> y lo reemplaza por <code>$nuevo</code> redondeado al entero más cercano (`round(n * (1 + porcentaje / 100))`), dejando intacto el resto del texto.",
+    filename: "ej_m17_4_4.py",
+    starterCode: `import re
+
+
+def aplicar_reajuste(texto, porcentaje):
+    # Usa re.sub con una funcion para reajustar cada monto $N
+    pass
+`,
+    solution: `import re
+
+
+def aplicar_reajuste(texto, porcentaje):
+    def _reemplazar(m):
+        valor = int(m.group(1))
+        nuevo = round(valor * (1 + porcentaje / 100))
+        return f"\${nuevo}"
+
+    return re.sub(r"\\$([1-9]\\d*)\\b", _reemplazar, texto)
+`,
+    hints: [{"level": 1, "text": "Define una función interna `_reemplazar(m)` que convierta `int(m.group(1))` y calcule `round(valor * (1 + porcentaje / 100))`."}, {"level": 2, "text": "Devuelve `f'${nuevo}'` desde la función interna."}, {"level": 3, "text": "Pasa esa función como segundo argumento a `re.sub(r'\\$([1-9]\\d*)\\b', _reemplazar, texto)`."}],
+    tests: [
+      { label: "Caso típico: reajuste +10% en varios precios", inputs: [], appendCode: `print(aplicar_reajuste('Cafe $1000, pan $500, envio $0', 10))`, expectedOutput: "Cafe $1100, pan $550, envio $0" },
+      { label: "Caso borde: descuento -20% y texto sin precios", inputs: [], appendCode: `print(aplicar_reajuste('Entrada $2500', -20))
+print(aplicar_reajuste('Sin montos', 15))`, expectedOutput: "Entrada $2000\nSin montos" },
+      { label: "Caso oculto: reajuste 0% y cadena vacía", inputs: [], hidden: true, appendCode: `print(aplicar_reajuste('Libro $8990', 0))
+print(repr(aplicar_reajuste('', 10)))`, expectedOutput: "Libro $8990\n''" },
+    ],
+    astChecks: [{"requireDefs": ["aplicar_reajuste"], "message": "Define aplicar_reajuste(texto, porcentaje)."}, {"requireMinDefs": 2, "message": "Define una función auxiliar de reemplazo para re.sub."}, {"requireImports": ["re"], "message": "Importa re."}, {"requireCalls": ["sub"], "message": "Usa re.sub con función."}],
+  },
   "ej-e17-8": {
     id: "ej-e17-8",
-    title: "Ejercicio E17.8: Analizador de texto completo",
-    description:
-      "Implementa <code>contar_palabras(t)</code>, <code>oraciones(t)</code> y <code>extraer_urls(t)</code>. <em>Trampa real de regex:</em> si buscas solo <code>[.!?]+</code>, contarás también el punto interno de <code>python.org</code>; usa un lookahead <code>(?=\\s|$)</code> para exigir espacio o fin de texto tras el signo.",
-    filename: "ejercicio_e17_8.py",
+    level: 2,
+    title: "Ejercicio E17.8 (Nivel 2): Analizador de texto completo y determinista",
+    description: "Define <code>analizar_texto(texto, top_n=3)</code> que normalice <code>texto</code> a <code>NFC</code>, extraiga palabras de letras (incluyendo tildes y ñ) en minúsculas con <code>casefold()</code> y devuelva un diccionario con: <code>'total_palabras'</code>, <code>'vocabulario'</code> (cantidad de únicas), <code>'longitud_media'</code> (redondeada a 2 decimales, `0.0` si está vacío) y <code>'top'</code> (lista de las <code>top_n</code> tuplas <code>(palabra, freq)</code> ordenadas por <code>(-freq, palabra)</code>).",
+    filename: "ej_e17_8.py",
     starterCode: `import re
-def contar_palabras(t): pass
-def oraciones(t): pass
-def extraer_urls(t): pass
+import unicodedata
 
-txt = "Hola mundo. Visita https://python.org hoy!"
-print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))
+
+def analizar_texto(texto, top_n=3):
+    # Normaliza a NFC, extrae palabras con regex y calcula metricas deterministas
+    pass
 `,
     solution: `import re
-def contar_palabras(t): return len(re.findall(r"\\b\\w+\\b", t))
-def oraciones(t): return len(re.findall(r"[.!?]+(?=\\s|$)", t))
-def extraer_urls(t): return re.findall(r"https?://\\S+", t)
+import unicodedata
 
-txt = "Hola mundo. Visita https://python.org hoy!"
-print(contar_palabras(txt), oraciones(txt), extraer_urls(txt))`,
+
+def analizar_texto(texto, top_n=3):
+    nfc = unicodedata.normalize("NFC", texto)
+    palabras = [p.casefold() for p in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", nfc)]
+    conteo = {}
+    for p in palabras:
+        conteo[p] = conteo.get(p, 0) + 1
+    promedio = round(sum(len(p) for p in palabras) / len(palabras), 2) if palabras else 0.0
+    top = sorted(conteo.items(), key=lambda par: (-par[1], par[0]))[:max(0, top_n)]
+    return {
+        "total_palabras": len(palabras),
+        "vocabulario": len(conteo),
+        "longitud_media": promedio,
+        "top": top,
+    }
+`,
+    hints: [{"level": 1, "text": "Normaliza primero con `unicodedata.normalize('NFC', texto)` antes de usar `re.findall(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+', nfc)`."}, {"level": 2, "text": "Protege `longitud_media` cuando `palabras` está vacía devolviendo `0.0`."}, {"level": 3, "text": "Ordena `conteo.items()` con `key=lambda par: (-par[1], par[0])` y recorta a `[:max(0, top_n)]`."}],
     tests: [
-      { label: "Analiza palabras, oraciones y URLs", inputs: [], regex: "7 2 \\['https://python\\.org'\\]" },
-      { label: "Caso oculto", inputs: [], hidden: true, regex: "https://python\\.org" }
+      { label: "Caso típico: crónica con puntuación y mayúsculas", inputs: [], appendCode: `res = analizar_texto('Valparaíso, Valparaíso! Café y café en el cerro.', 2)
+print(res['total_palabras'], res['vocabulario'], res['longitud_media'], res['top'])`, expectedOutput: "8 6 4.75 [('café', 2), ('valparaíso', 2)]" },
+      { label: "Caso borde: vacío, solo símbolos y NFD mezclado", inputs: [], appendCode: `print(analizar_texto(''))
+print(analizar_texto('123 !!!'))
+print(analizar_texto('cafe\\u0301 café')['top'])`, expectedOutput: "{'total_palabras': 0, 'vocabulario': 0, 'longitud_media': 0.0, 'top': []}\n{'total_palabras': 0, 'vocabulario': 0, 'longitud_media': 0.0, 'top': []}\n[('café', 2)]" },
+      { label: "Caso oculto: empate exacto con desempate alfabético", inputs: [], hidden: true, appendCode: `print(analizar_texto('sol mar luz sol mar luz', 2)['top'])`, expectedOutput: "[('luz', 2), ('mar', 2)]" },
     ],
-    astChecks: [{ requireDefs: ["contar_palabras", "oraciones", "extraer_urls"], message: "Define las 3 funciones." }]
+    astChecks: [{"requireDefs": ["analizar_texto"], "message": "Define analizar_texto(texto, top_n=3)."}, {"requireImports": ["re", "unicodedata"], "message": "Importa re y unicodedata."}, {"requireCalls": ["normalize", "findall"], "message": "Usa unicodedata.normalize y re.findall."}],
   },
+  "ej-m17-5-2": {
+    id: "ej-m17-5-2",
+    level: 3,
+    title: "Ejercicio M17.5.2 (Nivel 3): Extractor de fichas de eventos desde crónica",
+    description: "Define <code>extraer_agenda(texto)</code> que reciba una crónica con líneas y extraiga, usando regex con grupos con nombre, todos los bloques con formato <code>HH:MM - Título ($MONTO)</code> (el monto puede ser 0 o positivo), devolviendo una lista de diccionarios <code>{'hora': ..., 'titulo': ..., 'monto': int(...)}</code> con los títulos normalizados a <code>NFC</code> y sin espacios sobrantes.",
+    filename: "ej_m17_5_2.py",
+    starterCode: `import re
+import unicodedata
 
+
+def extraer_agenda(texto):
+    # Extrae bloques HH:MM - Titulo ($MONTO) con grupos con nombre
+    pass
+`,
+    solution: `import re
+import unicodedata
+
+PATRON_EVENTO = re.compile(
+    r"(?P<hora>(?:[01]\\d|2[0-3]):[0-5]\\d)\\s*-\\s*(?P<titulo>[^\\n$()]+?)\\s*\\(\\$(?P<monto>\\d+)\\)"
+)
+
+
+def extraer_agenda(texto):
+    nfc = unicodedata.normalize("NFC", texto)
+    eventos = []
+    for m in PATRON_EVENTO.finditer(nfc):
+        d = m.groupdict()
+        eventos.append({
+            "hora": d["hora"],
+            "titulo": " ".join(d["titulo"].split()),
+            "monto": int(d["monto"]),
+        })
+    return eventos
+`,
+    hints: [{"level": 1, "text": "Valida horas reales `00:00–23:59` con `(?:[01]\\d|2[0-3]):[0-5]\\d`."}, {"level": 2, "text": "Usa cuantificador perezoso en `(?P<titulo>[^\\n$()]+?)` para no comerte el monto entre paréntesis."}, {"level": 3, "text": "Normaliza el texto a `NFC` y limpia espacios internos del título con `' '.join(d['titulo'].split())`."}],
+    tests: [
+      { label: "Caso típico: crónica con dos eventos válidos y una hora inválida", inputs: [], appendCode: `t = '10:30 - Taller de Python ($0)\\n25:99 - Hora mala ($500)\\n16:45 - Charla de Redes ($3500)'
+print(extraer_agenda(t))`, expectedOutput: "[{'hora': '10:30', 'titulo': 'Taller de Python', 'monto': 0}, {'hora': '16:45', 'titulo': 'Charla de Redes', 'monto': 3500}]" },
+      { label: "Caso borde: vacío y título en NFD con espacios extra", inputs: [], appendCode: `print(extraer_agenda(''))
+print(extraer_agenda('09:00 -  Poesi\\u0301a   andina  ($1200)'))`, expectedOutput: "[]\n[{'hora': '09:00', 'titulo': 'Poesía andina', 'monto': 1200}]" },
+      { label: "Caso oculto: múltiples eventos en el mismo texto", inputs: [], hidden: true, appendCode: `print(len(extraer_agenda('00:00 - A ($1) y 23:59 - B ($99) y 24:00 - C ($5)')))`, expectedOutput: "2" },
+    ],
+    astChecks: [{"requireDefs": ["extraer_agenda"], "message": "Define extraer_agenda(texto)."}, {"requireImports": ["re", "unicodedata"], "message": "Importa re y unicodedata."}, {"requireCalls": ["finditer", "groupdict", "normalize"], "message": "Usa finditer, groupdict y normalize."}],
+  },
+  "ej-m17-mb-1": {
+    id: "ej-m17-mb-1",
+    level: 1,
+    title: "Mini Banco v5 · Etapa 1: Parser de extracto bancario tolerante a errores",
+    description: "Define <code>parsear_extracto(texto)</code> usando regex con grupos con nombre (<code>fecha</code>, <code>tipo</code>, <code>cuenta</code>, <code>monto</code>, <code>glosa</code>) para líneas <code>YYYY-MM-DD | ABONO/CARGO | XX-NN | MONTO_POS | GLOSA</code>. Normaliza cada línea a <code>NFC</code>, colapsa espacios extra en la glosa, ignora líneas vacías y devuelve <code>(movimientos_validos, errores)</code> donde <code>errores</code> contiene tuplas <code>(num_linea, linea_limpia)</code> de las filas mal formadas sin detener el lote.",
+    filename: "ej_m17_mb_1.py",
+    starterCode: `import re
+import unicodedata
+
+
+def parsear_extracto(texto):
+    # Devuelve (movimientos_validos, errores) sin abortar ante lineas mal formadas
+    pass
+`,
+    solution: `import re
+import unicodedata
+
+PATRON_MOV = re.compile(
+    r"^(?P<fecha>\\d{4}-\\d{2}-\\d{2})\\s*\\|\\s*"
+    r"(?P<tipo>ABONO|CARGO)\\s*\\|\\s*"
+    r"(?P<cuenta>[A-Z]{2}-\\d{2,4})\\s*\\|\\s*"
+    r"(?P<monto>[1-9]\\d*)\\s*\\|\\s*"
+    r"(?P<glosa>.+)$"
+)
+
+
+def parsear_extracto(texto):
+    validos = []
+    errores = []
+    for num, bruto in enumerate(texto.splitlines(), 1):
+        limpia = unicodedata.normalize("NFC", bruto).strip()
+        if not limpia:
+            continue
+        m = PATRON_MOV.fullmatch(limpia)
+        if not m:
+            errores.append((num, limpia))
+            continue
+        d = m.groupdict()
+        d["monto"] = int(d["monto"])
+        d["glosa"] = " ".join(d["glosa"].split())
+        validos.append(d)
+    return (validos, errores)
+`,
+    hints: [{"level": 1, "text": "Recorre `enumerate(texto.splitlines(), 1)` y salta líneas vacías con `if not limpia: continue`."}, {"level": 2, "text": "Usa `[1-9]\\d*` para rechazar montos en 0 o negativos directamente en la regex."}, {"level": 3, "text": "Si `fullmatch` devuelve `None`, agrega `(num, limpia)` a `errores` y sigue con la siguiente línea."}],
+    tests: [
+      { label: "Caso típico: lote con 2 válidas y 1 corrupta en medio", inputs: [], appendCode: `ext = '2026-11-28 | ABONO | CL-01 | 5000 | Depo\\u0301sito   inicial\\nBASURA\\n2026-11-29 | CARGO | CL-01 | 1200 | Cafe'
+v, e = parsear_extracto(ext)
+print(len(v), v[0]['glosa'], v[0]['monto'], e)`, expectedOutput: "2 Depósito inicial 5000 [(2, 'BASURA')]" },
+      { label: "Caso borde: vacío, monto 0 y tipo inválido", inputs: [], appendCode: `print(parsear_extracto('   \\n  '))
+v, e = parsear_extracto('2026-11-30 | ABONO | CL-01 | 0 | Cero\\n2026-11-30 | RETIRO | CL-01 | 500 | Mal')
+print(len(v), len(e))`, expectedOutput: "([], [])\n0 2" },
+      { label: "Caso oculto: cuentas de 4 dígitos y líneas en blanco intercaladas", inputs: [], hidden: true, appendCode: `v, e = parsear_extracto('\\n2026-11-30 | ABONO | PE-1024 | 9900 | Pago\\n\\nMAL')
+print(v[0]['cuenta'], e[0][0])`, expectedOutput: "PE-1024 4" },
+    ],
+    astChecks: [{"requireDefs": ["parsear_extracto"], "message": "Define parsear_extracto(texto)."}, {"requireImports": ["re", "unicodedata"], "message": "Importa re y unicodedata."}, {"requireCalls": ["fullmatch", "groupdict", "normalize"], "message": "Usa fullmatch, groupdict y normalize."}],
+  },
+  "ej-m17-mb-2": {
+    id: "ej-m17-mb-2",
+    level: 2,
+    title: "Mini Banco v5 · Etapa 2: Ingesta sobre IndiceCuentas de M16 manteniendo invariantes",
+    description: "Partiendo de <code>IndiceCuentas</code> de Mini Banco v4 (M16), define <code>importar_extracto(banco, texto)</code> que parsee el extracto con regex, aplique cada <code>ABONO</code> y <code>CARGO</code> válido sobre <code>banco.obtener(cuenta)</code> y rechace sin abortar tanto las líneas mal formadas como los errores de negocio (cuenta inexistente o cargo mayor que saldo disponible). Devuelve <code>{'aplicados': int, 'errores_formato': int, 'errores_negocio': int}</code>.",
+    filename: "ej_m17_mb_2.py",
+    starterCode: `import re
+import unicodedata
+
+
+class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0:
+            raise ValueError("Saldo inicial no puede ser negativo")
+        if cuenta_id in self._cuentas:
+            raise ValueError("Cuenta duplicada")
+        self._cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+
+    def obtener(self, cuenta_id):
+        if cuenta_id not in self._cuentas:
+            raise KeyError(cuenta_id)
+        return self._cuentas[cuenta_id]
+
+
+def importar_extracto(banco, texto):
+    # Aplica movimientos validos sobre banco (IndiceCuentas) respetando invariantes
+    pass
+`,
+    solution: `import re
+import unicodedata
+
+
+class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0:
+            raise ValueError("Saldo inicial no puede ser negativo")
+        if cuenta_id in self._cuentas:
+            raise ValueError("Cuenta duplicada")
+        self._cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+
+    def obtener(self, cuenta_id):
+        if cuenta_id not in self._cuentas:
+            raise KeyError(cuenta_id)
+        return self._cuentas[cuenta_id]
+
+
+PATRON_V5 = re.compile(
+    r"^(?P<fecha>\\d{4}-\\d{2}-\\d{2})\\s*\\|\\s*"
+    r"(?P<tipo>ABONO|CARGO)\\s*\\|\\s*"
+    r"(?P<cuenta>[A-Z]{2}-\\d{2,4})\\s*\\|\\s*"
+    r"(?P<monto>[1-9]\\d*)\\s*\\|\\s*"
+    r"(?P<glosa>.+)$"
+)
+
+
+def importar_extracto(banco, texto):
+    aplicados = 0
+    errores_formato = 0
+    errores_negocio = 0
+    for bruto in texto.splitlines():
+        limpia = unicodedata.normalize("NFC", bruto).strip()
+        if not limpia:
+            continue
+        m = PATRON_V5.fullmatch(limpia)
+        if not m:
+            errores_formato += 1
+            continue
+        d = m.groupdict()
+        monto = int(d["monto"])
+        try:
+            cta = banco.obtener(d["cuenta"])
+        except KeyError:
+            errores_negocio += 1
+            continue
+        if d["tipo"] == "ABONO":
+            cta["saldo"] += monto
+            aplicados += 1
+        elif cta["saldo"] >= monto:
+            cta["saldo"] -= monto
+            aplicados += 1
+        else:
+            errores_negocio += 1
+    return {
+        "aplicados": aplicados,
+        "errores_formato": errores_formato,
+        "errores_negocio": errores_negocio,
+    }
+`,
+    hints: [{"level": 1, "text": "Reutiliza `banco.obtener(cuenta)` dentro de `try ... except KeyError:` para contabilizar cuentas inexistentes en `errores_negocio`."}, {"level": 2, "text": "Antes de aplicar un `CARGO`, comprueba `cta['saldo'] >= monto`; si no alcanza, incrementa `errores_negocio` sin tocar el saldo."}, {"level": 3, "text": "Devuelve exactamente las llaves `'aplicados'`, `'errores_formato'` y `'errores_negocio'`."}],
+    tests: [
+      { label: "Caso típico: abono, cargo válido, sobregiro, cuenta ausente y formato roto", inputs: [], appendCode: `b = IndiceCuentas()
+b.registrar('CL-01', 'Ana', 10000)
+ext = """2026-11-28 | ABONO | CL-01 | 5000 | Sueldo
+2026-11-28 | CARGO | CL-01 | 3000 | Luz
+2026-11-28 | CARGO | CL-01 | 99999 | Sobregiro
+2026-11-28 | ABONO | CL-99 | 1000 | No existe
+LINEA ROTA"""
+print(importar_extracto(b, ext), b.obtener('CL-01')['saldo'])`, expectedOutput: "{'aplicados': 2, 'errores_formato': 1, 'errores_negocio': 2} 12000" },
+      { label: "Caso borde: extracto vacío no altera saldo", inputs: [], appendCode: `b = IndiceCuentas()
+b.registrar('CL-01', 'Ana', 500)
+print(importar_extracto(b, ''), b.obtener('CL-01')['saldo'])`, expectedOutput: "{'aplicados': 0, 'errores_formato': 0, 'errores_negocio': 0} 500" },
+      { label: "Caso oculto: cargo exacto deja saldo en 0", inputs: [], hidden: true, appendCode: `b = IndiceCuentas()
+b.registrar('CL-01', 'Ana', 2000)
+print(importar_extracto(b, '2026-11-30 | CARGO | CL-01 | 2000 | Exacto'), b.obtener('CL-01')['saldo'])`, expectedOutput: "{'aplicados': 1, 'errores_formato': 0, 'errores_negocio': 0} 0" },
+    ],
+    astChecks: [{"requireClasses": ["IndiceCuentas"], "message": "Mantiene IndiceCuentas de Mini Banco v4."}, {"requireDefs": ["importar_extracto"], "message": "Define importar_extracto(banco, texto)."}, {"requireImports": ["re", "unicodedata"], "message": "Importa re y unicodedata."}, {"requireTryExcept": true, "message": "Captura KeyError de IndiceCuentas.obtener."}, {"requireExceptTypes": ["KeyError"], "message": "Captura explícitamente KeyError."}],
+  },
+  "ej-m17-mb-3": {
+    id: "ej-m17-mb-3",
+    level: 3,
+    title: "Mini Banco v5 · Etapa 3: Generador de cartola formateada con textwrap",
+    description: "Define <code>generar_reporte_cartola(cuenta_id, saldo, movimientos)</code> que normalice cada glosa a <code>NFC</code>, la recorte a máximo 20 caracteres con <code>textwrap.shorten(glosa, width=20, placeholder='...')</code> y devuelva una cadena con cabecera <code>f'CARTOLA {cuenta_id} | SALDO: {saldo:,d}'</code>, línea de 46 guiones, cada fila <code>f'{fecha} | {tipo:&lt;5} | {monto:&gt;8,d} | {glosa_corta}'</code> (o <code>'(Sin movimientos)'</code> si la lista está vacía).",
+    filename: "ej_m17_mb_3.py",
+    starterCode: `import textwrap
+import unicodedata
+
+
+def generar_reporte_cartola(cuenta_id, saldo, movimientos):
+    # Formatea la cartola con f-strings, unicodedata.normalize y textwrap.shorten
+    pass
+`,
+    solution: `import textwrap
+import unicodedata
+
+
+def generar_reporte_cartola(cuenta_id, saldo, movimientos):
+    lineas = [
+        f"CARTOLA {cuenta_id} | SALDO: {saldo:,d}",
+        "-" * 46,
+    ]
+    if not movimientos:
+        lineas.append("(Sin movimientos)")
+        return "\\n".join(lineas)
+    for m in movimientos:
+        glosa_nfc = unicodedata.normalize("NFC", m["glosa"])
+        glosa_corta = textwrap.shorten(glosa_nfc, width=20, placeholder="...")
+        lineas.append(f"{m['fecha']} | {m['tipo']:<5} | {m['monto']:>8,d} | {glosa_corta}")
+    return "\\n".join(lineas)
+`,
+    hints: [{"level": 1, "text": "Empieza con `[f'CARTOLA {cuenta_id} | SALDO: {saldo:,d}', '-' * 46]`."}, {"level": 2, "text": "Si `not movimientos`, añade `'(Sin movimientos)'` y retorna `'\\n'.join(lineas)`."}, {"level": 3, "text": "Para cada movimiento normaliza `m['glosa']` a `NFC`, acórtala con `textwrap.shorten(..., width=20, placeholder='...')` y alinea con f-strings."}],
+    tests: [
+      { label: "Caso típico: dos movimientos con glosa larga en NFD", inputs: [], appendCode: `movs = [
+    {"fecha": "2026-11-28", "tipo": "ABONO", "monto": 45000, "glosa": "Depo\\u0301sito sueldo mensual oficina"},
+    {"fecha": "2026-11-29", "tipo": "CARGO", "monto": 1200, "glosa": "Café"},
+]
+print(generar_reporte_cartola("CL-01", 43800, movs))`, expectedOutput: "CARTOLA CL-01 | SALDO: 43,800\n----------------------------------------------\n2026-11-28 | ABONO |   45,000 | Depósito sueldo...\n2026-11-29 | CARGO |    1,200 | Café" },
+      { label: "Caso borde: cuenta sin movimientos", inputs: [], appendCode: `print(generar_reporte_cartola('CL-09', 0, []))`, expectedOutput: "CARTOLA CL-09 | SALDO: 0\n----------------------------------------------\n(Sin movimientos)" },
+      { label: "Caso oculto: saldo millonario y glosa exacta de 20 caracteres", inputs: [], hidden: true, appendCode: `print(generar_reporte_cartola('CO-12', 1200000, [{'fecha': '2026-11-30', 'tipo': 'ABONO', 'monto': 1200000, 'glosa': 'Transferencia exacta'}]))`, expectedOutput: "CARTOLA CO-12 | SALDO: 1,200,000\n----------------------------------------------\n2026-11-30 | ABONO | 1,200,000 | Transferencia exacta" },
+    ],
+    astChecks: [{"requireDefs": ["generar_reporte_cartola"], "message": "Define generar_reporte_cartola."}, {"requireImports": ["textwrap", "unicodedata"], "message": "Importa textwrap y unicodedata."}, {"requireCalls": ["shorten", "normalize"], "message": "Usa textwrap.shorten y unicodedata.normalize."}, {"requireFString": true, "message": "Usa f-strings para formatear la cartola."}],
+  },
   "ej-e18-1": {
     id: "ej-e18-1",
     title: "Ejercicio E18.1: Condición de carrera (análisis)",

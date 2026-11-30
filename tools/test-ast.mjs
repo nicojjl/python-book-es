@@ -748,3 +748,46 @@ test("M16 (ej-e16-1..20, ej-m16-3-2, ej-m16-7-2) y Mini Banco v4 (ej-m16-mb-1..3
 });
 
 console.log(`\n✅ Total actualizado M16 + Mini Banco v4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M17 anti-trampa específico: sin re, sin unicodedata, sin groupdict y sin función en re.sub rechazados", () => {
+  // 1. str.split / in sin re rechazados en ej-e17-3 y ej-e17-4
+  const ex3 = exercises["ej-e17-3"];
+  assert.equal(runAst('def extraer_correos(texto):\n    return [w for w in texto.split() if "@" in w]', ex3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
+
+  const ex4 = exercises["ej-e17-4"];
+  assert.equal(runAst('def es_telefono_valido(texto):\n    return texto.startswith("+56")', ex4.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex4.solution, ex4.astChecks).every((x) => x.ok), true);
+
+  // 2. Normalización omitida rechazada en ej-e17-2 y ej-m17-1-2
+  const ex2 = exercises["ej-e17-2"];
+  assert.equal(runAst('def normalizar_sin_tildes(texto):\n    return texto.lower().replace("á", "a")', ex2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex2.solution, ex2.astChecks).every((x) => x.ok), true);
+
+  // 3. Sin groupdict (grupos sin nombre) rechazado en ej-e17-7 y ej-m17-mb-1
+  const ex7 = exercises["ej-e17-7"];
+  assert.equal(runAst('import re\ndef parsear_log(linea):\n    m = re.fullmatch(r"(.+) (.+) (.+)", linea)\n    return {"fecha": m.group(1)} if m else None', ex7.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex7.solution, ex7.astChecks).every((x) => x.ok), true);
+
+  // 4. re.sub con cadena fija en vez de función rechazado en ej-m17-4-4
+  const ex44 = exercises["ej-m17-4-4"];
+  assert.equal(runAst('import re\ndef aplicar_reajuste(texto, porcentaje):\n    return re.sub(r"\\$\\d+", "$999", texto)', ex44.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex44.solution, ex44.astChecks).every((x) => x.ok), true);
+});
+
+test("M17 (ej-e17-1..8, ej-m17-*) y Mini Banco v5 (ej-m17-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const m17Ids = [
+    "ej-e17-2", "ej-m17-1-2", "ej-e17-1", "ej-m17-2-2",
+    "ej-e17-3", "ej-e17-4", "ej-m17-3-3",
+    "ej-e17-5", "ej-e17-6", "ej-e17-7", "ej-m17-4-4",
+    "ej-e17-8", "ej-m17-5-2",
+    "ej-m17-mb-1", "ej-m17-mb-2", "ej-m17-mb-3"
+  ];
+  for (const id of m17Ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M17 + Mini Banco v5: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

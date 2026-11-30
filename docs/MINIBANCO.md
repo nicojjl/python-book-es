@@ -85,3 +85,11 @@ Sobre la misma API pública de `CuentaBancaria` y `MiniBanco` heredada de M13–
 | **M16** | **Algoritmos sobre movimientos:** búsqueda binaria por fecha/monto, ordenamiento eficiente y análisis de complejidad sobre historiales grandes. |
 | **M17** | **Texto y comprobantes:** validación de RUT/cuentas y extracción de transferencias desde cartolas de texto con expresiones regulares (`re`). |
 | **M18** | **Concurrencia y rendimiento:** procesamiento concurrente de lotes de transferencias, perfilado y comparación de hilos/procesos/async. |
+## 2E. Evolución a Mini Banco v5 (Módulo 17 — Texto, Unicode y Regex)
+
+Mini Banco v5 extiende directamente los módulos de **v4 (Módulo 16)** (`IndiceCuentas`, invariantes de saldo no negativo, montos positivos y bitácora ordenada) sin reescribir ni renombrar sus interfaces públicas. Incorpora una capa de **ingesta de extractos de texto plano y generación de reportes formateados**:
+
+- **Normalización Unicode y limpieza de glosas:** cada descripción/glosa importada se normaliza a `NFC`, colapsa espacios repetidos y permite comparaciones insensibles a mayúsculas/tildes mediante `unicodedata.normalize("NFD", ...)` + `.casefold()`.
+- **Validación e ingesta con expresiones regulares con grupos con nombre (`(?P<...>)`):** analiza líneas de extracto con formato `YYYY-MM-DD | TIPO | CUENTA | MONTO | GLOSA` (donde `TIPO` ∈ `{ABONO, CARGO}` y `MONTO` es entero positivo). Las líneas mal formadas o con campos inválidos se rechazan y se registran en una lista de errores con su número de línea **sin abortar ni corromper el resto del lote**.
+- **Aplicación sobre Mini Banco v4:** cada movimiento válido actualiza el saldo en `IndiceCuentas` respetando las invariantes de v1–v4 (un `CARGO` que excede el saldo disponible se rechaza como error de negocio sin alterar el estado).
+- **Reporte de cartola formateado:** genera un resumen tabular alineado con f-strings avanzados (`:<`, `:>`, `:,.0f`) y ajuste de glosas largas con `textwrap.shorten`.
