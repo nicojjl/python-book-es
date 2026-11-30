@@ -719,7 +719,7 @@
      ======================================================================== */
   function init() {
     initTheme();
-    initPomodoro();
+    if (typeof PyBook.initPomodoro === "function") PyBook.initPomodoro();
     renderSidebar();
     initSidebarControls();
     initSearch();

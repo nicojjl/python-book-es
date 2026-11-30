@@ -1800,7 +1800,7 @@ body.sidebar-collapsed .sidebar {
   transition: width 0.2s ease;
 }
 
-[data-theme="dark"] .pomodoro-menu,
+[data-theme="coal"] .pomodoro-menu,
 [data-theme="ayu"] .pomodoro-menu {
   --pomo-focus: #ff5c5c;
   --pomo-short: #2dd48f;

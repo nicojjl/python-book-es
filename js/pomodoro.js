@@ -48,6 +48,8 @@
     const statMonthEl = document.getElementById("pomo-stat-month");
     const toastEl = document.getElementById("pomodoro-toast");
     if (!toggleBtn || !menuEl) return;
+    if (toggleBtn.dataset.pomoInit) return;
+    toggleBtn.dataset.pomoInit = "1";
 
     const baseTitle = document.title;
 
@@ -269,7 +271,8 @@
         if (key === selectedDayKey) cell.classList.add("is-selected");
         cell.title = `${day} ${MONTHS_ES[calMonth].slice(0, 3).toLowerCase()}: ${count} pomodoro${count === 1 ? "" : "s"}`;
 
-        cell.addEventListener("click", () => {
+        cell.addEventListener("click", (e) => {
+          e.stopPropagation();
           selectedDayKey = key;
           renderCalendar();
         });
@@ -550,4 +553,10 @@
   }
 
   PyBook.initPomodoro = initPomodoro;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPomodoro);
+  } else {
+    initPomodoro();
+  }
 })();
