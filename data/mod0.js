@@ -130,7 +130,7 @@ print("- Aplicaciones web y herramientas")</textarea>
       <section class="quiz-container" aria-label="Comprueba lo aprendido">
         <h2>Comprueba lo aprendido</h2>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-1" data-lesson-title="M0-L1: ¿Qué es programar?">
           <p class="quiz-prompt">1. (Esta lección) ¿Por qué decimos que el computador es un ejecutor literal?</p>
           <label class="quiz-option" data-feedback="Incorrecto: el computador no corrige tus intenciones ni rellena pasos faltantes.">
             <input type="radio" name="q-m0-1-1" value="a" /> Porque corrige automáticamente los pasos que olvidaste escribir.
@@ -144,7 +144,7 @@ print("- Aplicaciones web y herramientas")</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
           <p class="quiz-prompt">2. (Repaso de la portada) ¿Cómo se ejecutan los ejercicios de este libro?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Pyodide corre Python 3 directamente en tu navegador.">
             <input type="radio" name="q-m0-1-2" value="a" /> Directamente en el navegador, sin instalar programas previos.
@@ -158,7 +158,7 @@ print("- Aplicaciones web y herramientas")</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="c">
+        <div class="quiz-question" data-answer="c" data-lesson="m0-leccion-2" data-lesson-title="M0-L2: Pensar como programador">
           <p class="quiz-prompt">3. (Aplicación) Un programa imprime primero "Gracias por su compra" y después "Bienvenido al almacén", sin mostrar errores. ¿Qué tipo de fallo ocurrió?</p>
           <label class="quiz-option" data-feedback="Incorrecto: si fuera SyntaxError, Python no habría imprimido ninguna línea.">
             <input type="radio" name="q-m0-1-3" value="a" /> Un <code>SyntaxError</code> por falta de comillas.
@@ -731,6 +731,7 @@ print("Atajo útil: pulsa / o S fuera del editor para buscar en el libro")</text
     title: "Lección 5. Leer un error",
     isSub: false,
     v: 2,
+    playgroundCountExemption: "M0-L5 demuestra los 5 errores reales más comunes en playgrounds independientes más 1 playground sano de referencia.",
     html: `
       <h1>Módulo 0 · Lección 5: Leer un error</h1>
 
@@ -965,7 +966,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-3" data-lesson-title="M0-L3: Cómo se aprende a programar">
           <p class="quiz-prompt">4. ¿Qué letra del método PRIMM corresponde a anotar qué salida esperas antes de correr el código?</p>
           <label class="quiz-option" data-feedback="Incorrecto: M corresponde a Modify/Make (Modificar/Crear).">
             <input type="radio" name="diag-m0-4" value="a" /> M (Modificar).
@@ -979,7 +980,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-4" data-lesson-title="M0-L4: Tu entorno">
           <p class="quiz-prompt">5. ¿Qué botón debes pulsar en un ejercicio del libro para que el juez evalúe tu solución?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Comprobar corre los tests y el análisis AST.">
             <input type="radio" name="diag-m0-5" value="a" /> ✓ Comprobar.
@@ -993,7 +994,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="c">
+        <div class="quiz-question" data-answer="c" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">6. Si ves <code>NameError: name 'Print' is not defined</code>, ¿qué ocurrió?</p>
           <label class="quiz-option" data-feedback="Incorrecto: una división por cero produce ZeroDivisionError.">
             <input type="radio" name="diag-m0-6" value="a" /> Dividiste un número por cero.
@@ -1007,7 +1008,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="b">
+        <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">7. ¿Qué error lanza <code>print("Precio: " + 1000)</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: la sintaxis de paréntesis y comillas es válida.">
             <input type="radio" name="diag-m0-7" value="a" /> <code>SyntaxError</code>.
@@ -1021,7 +1022,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="quiz-question" data-answer="a">
+        <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">8. ¿Cuál es el primer paso recomendado al depurar un error inesperado?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Leer primero la última línea del traceback y el número de línea te ahorra adivinar.">
             <input type="radio" name="diag-m0-8" value="a" /> Leer la última línea del mensaje de error y ubicar la línea señalada.

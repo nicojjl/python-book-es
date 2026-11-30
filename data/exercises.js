@@ -152,7 +152,7 @@ window.BOOK_EXERCISES = {
     solution: "import sys\nprint(\"Python\", sys.version_info.major, \"Listo en navegador\", sep=\" | \")",
     hints: [
       "Necesitas una única llamada a <code>print()</code> con tres valores y un parámetro con nombre para el separador.",
-      "El segundo valor debe provenir de <code>sys.version_info.major</code> y el separador se fija con <code>sep=\" | \"</code>.",
+      "Necesitas combinar el atributo de versión principal del módulo <code>sys</code> con el parámetro con nombre de <code>print()</code> que personaliza el separador entre argumentos.",
       "Sigue el formato <code>print(\"Python\", sys.version_info.major, \"Listo en navegador\", sep=\" | \")</code>."
     ],
     tests: [
@@ -208,7 +208,7 @@ window.BOOK_EXERCISES = {
     solution: "print(\"Reparto de cuenta\")\nprint(\"Cuota por persona:\", 12000 / 4)",
     hints: [
       "Ejecuta el código y corrige primero el fallo de la línea 2; al volver a ejecutar verás un segundo error en esa misma línea.",
-      "Primero aparece <code>IndentationError: unexpected indent</code> por los espacios al inicio; luego aparece <code>ZeroDivisionError: division by zero</code>.",
+      "En esa misma línea se combinan dos tipos de fallo distintos: primero un problema de sangría al inicio y luego una operación matemática imposible.",
       "Borra los dos espacios al inicio de la línea 2 y reemplaza <code>12000 / 0</code> por <code>12000 / 4</code>."
     ],
     tests: [
@@ -236,7 +236,7 @@ window.BOOK_EXERCISES = {
     solution: "print(\"Resumen semanal\")\nprint(\"Pasajes:\", 3200 + 3200)\nprint(\"Almuerzos:\", 12000)",
     hints: [
       "Corrige un error por vez y vuelve a pulsar Ejecutar tras cada cambio: empieza por la línea 1.",
-      "En orden irás encontrando: una comilla sin cerrar (<code>SyntaxError</code>) en línea 1, sangría sobrante (<code>IndentationError</code>) y mayúscula en <code>Print</code> (<code>NameError</code>) en línea 2, y concatenación con <code>+</code> (<code>TypeError</code>) en línea 3.",
+      "Te enfrentarás a cuatro tipos de fallo distintos en cascada: un error de escritura de cadenas, una sangría inesperada, un nombre no definido y una mezcla incompatible de texto con número.",
       "Cierra <code>\"Resumen semanal\"</code>, quita los espacios y cambia <code>Print</code> por <code>print</code> en la línea 2, y cambia <code>\"Almuerzos: \" + 12000</code> por <code>\"Almuerzos:\", 12000</code>."
     ],
     tests: [

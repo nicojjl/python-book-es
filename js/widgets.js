@@ -4197,12 +4197,32 @@
           resultEl.textContent = `Respuestas acertadas: ${score} de ${questions.length} (sin nota)`;
           const recEl = quizEl.querySelector(".quiz-diagnostic-rec");
           if (recEl) {
+            const missedMap = new Map();
+            questions.forEach((qEl) => {
+              const exp = qEl.dataset.answer;
+              const sel = qEl.querySelector("input[type='radio']:checked");
+              if (!sel || sel.value !== exp) {
+                const lid = qEl.dataset.lesson;
+                if (lid && !missedMap.has(lid)) {
+                  missedMap.set(lid, qEl.dataset.lessonTitle || lid);
+                }
+              }
+            });
+            let rangeMsg = "";
             if (score <= 3) {
-              recEl.innerHTML = '<strong>Recomendación:</strong> empieza con calma desde <a href="#m0-leccion-1">Módulo 0 · Lección 1</a> para afianzar las bases antes de pasar al Módulo 1.';
+              rangeMsg = 'Te conviene recorrer con calma el <a href="#m0-leccion-1">Módulo 0 desde el inicio</a> antes de pasar al Módulo 1.';
             } else if (score <= 6) {
-              recEl.innerHTML = '<strong>Recomendación:</strong> vas por buen camino; repasa <a href="#m0-leccion-4">M0-L4</a> y <a href="#m0-leccion-5">M0-L5</a> (entorno y lectura de errores) y luego continúa con el <a href="#m1-leccion-1">Módulo 1</a>.';
+              rangeMsg = 'Vas por buen camino; repasa los temas marcados y luego continúa con el <a href="#m1-leccion-1">Módulo 1</a>.';
             } else {
-              recEl.innerHTML = '<strong>Recomendación:</strong> ¡tienes las bases listas! Puedes avanzar directamente a <a href="#m1-leccion-1">Módulo 1 · Lección 1</a>.';
+              rangeMsg = '¡Tienes las bases listas! Puedes avanzar directamente a <a href="#m1-leccion-1">Módulo 1 · Lección 1</a>.';
+            }
+            if (missedMap.size > 0) {
+              const links = [...missedMap.entries()]
+                .map(([lid, title]) => `<li><a href="#${lid}">${title}</a></li>`)
+                .join("");
+              recEl.innerHTML = `<strong>Lecciones recomendadas para repasar según tus respuestas:</strong><ul>${links}</ul><p>${rangeMsg}</p>`;
+            } else {
+              recEl.innerHTML = `<strong>Recomendación:</strong> ${rangeMsg}`;
             }
             recEl.classList.remove("hidden");
           }
@@ -4275,15 +4295,12 @@
     }
 
     checkBtn.addEventListener("click", () => {
-      const ok = current.every((s, idx) => s.id === idx + 1);
-      if (ok) {
-        statusEl.textContent = "✅ ¡Exacto! Tu algoritmo es secuencial, lógico y sin pasos imposibles.";
-        statusEl.className = "flow-status is-ok";
-      } else {
-        const firstBad = current.findIndex((s, idx) => s.id !== idx + 1);
-        statusEl.textContent = `Revisa desde el paso ${firstBad + 1}: hay una acción que depende de otra anterior.`;
-        statusEl.className = "flow-status is-bad";
-      }
+      const logic = PyBook.AlgoSorterLogic;
+      const res = logic
+        ? logic.validateOrder(current.map((s) => s.id))
+        : { ok: current.every((s, idx) => s.id === idx + 1), message: "Orden comprobado." };
+      statusEl.textContent = res.message;
+      statusEl.className = res.ok ? "flow-status is-ok" : "flow-status is-bad";
     });
 
     resetBtn.addEventListener("click", () => {
