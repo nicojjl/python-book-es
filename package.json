@@ -5,7 +5,8 @@
   "description": "Libro web interactivo de Python 3 en español con ejecución en el navegador (Pyodide) y juez AST.",
   "scripts": {
     "validate": "node tools/validate.mjs",
-    "report": "node tools/validate.mjs --report"
+    "report": "node tools/validate.mjs --report",
+    "test:hints": "node tools/test-hints.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

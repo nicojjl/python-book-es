@@ -7,6 +7,52 @@
   const STORAGE_DRAFTS = "pybook_exercise_drafts";
   const STORAGE_USED_SOLUTION = "pybook_used_solution_v1";
 
+  function getHintsLogic() {
+    return PyBook.HintsLogic || null;
+  }
+
+  function getHintsUsedMap() {
+    const hl = getHintsLogic();
+    if (!hl) return {};
+    try {
+      const raw = localStorage.getItem(hl.STORAGE_HINTS_USED);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveHintsUsedMap(map) {
+    const hl = getHintsLogic();
+    if (!hl) return;
+    try {
+      localStorage.setItem(hl.STORAGE_HINTS_USED, JSON.stringify(map));
+    } catch {
+      // Ignorar
+    }
+  }
+
+  function getFailedAttemptsMap() {
+    const hl = getHintsLogic();
+    if (!hl) return {};
+    try {
+      const raw = localStorage.getItem(hl.STORAGE_FAILED_ATTEMPTS);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveFailedAttemptsMap(map) {
+    const hl = getHintsLogic();
+    if (!hl) return;
+    try {
+      localStorage.setItem(hl.STORAGE_FAILED_ATTEMPTS, JSON.stringify(map));
+    } catch {
+      // Ignorar
+    }
+  }
+
   function getUsedSolutionSet() {
     try {
       const raw = localStorage.getItem(STORAGE_USED_SOLUTION);
@@ -138,7 +184,7 @@
     const exercises = window.BOOK_EXERCISES || {};
     const solvedSet = getSolvedSet();
 
-    document.querySelectorAll(".exercise-judge").forEach((container) => {
+    document.querySelectorAll(".exercise-judge, .exercise-mount").forEach((container) => {
       const exId = container.dataset.exerciseId;
       const ex = exercises[exId];
       if (!ex) return;
@@ -146,6 +192,10 @@
       const usesInput = (ex.tests || []).some((t) => (t.inputs || []).length > 0);
       const defaultInputs = usesInput ? (ex.tests[0].inputs || []).join(", ") : "";
       const isSolved = solvedSet.has(ex.id);
+      const hl = getHintsLogic();
+      const levelBadge = hl && ex.level ? hl.getLevelBadge(ex.level) : null;
+      const hints = Array.isArray(ex.hints) ? ex.hints : [];
+      const hasHints = hints.length > 0;
       const isMulti = Boolean(ex.starterFiles && typeof ex.starterFiles === "object");
       const fileNames = isMulti ? Object.keys(ex.starterFiles) : [ex.filename || "ejercicio.py"];
       const mainFile = ex.mainFile || (isMulti ? fileNames[fileNames.length - 1] : fileNames[0]);
@@ -158,7 +208,11 @@
       container.innerHTML = `
         <div class="exercise-box">
           <div class="exercise-header-row">
-            <div class="exercise-title">${escapeHtml(ex.title)}</div>
+            <div class="exercise-title">${
+              levelBadge
+                ? `<span class="exercise-level-badge level-${Number(ex.level)}" title="Nivel ${escapeHtml(levelBadge.label)}" aria-label="Nivel ${escapeHtml(levelBadge.label)}">${levelBadge.stars} ${escapeHtml(levelBadge.label)}</span> `
+                : ""
+            }${escapeHtml(ex.title)}</div>
             <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
           </div>
           <p>${ex.description}</p>
@@ -199,17 +253,43 @@
             <div class="judge-report hidden"></div>
           </div>
           ${
-            solutionText
-              ? `<details class="exercise-solution">
-                  <summary class="solution-toggle">Ver respuesta estándar</summary>
-                  <div class="solution-body">
-                    <div class="solution-header">
-                      <span>Respuesta estándar</span>
-                      <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
-                    </div>
-                    <pre class="solution-code"><code>${highlightPython(solutionText)}</code></pre>
+            hasHints
+              ? `<div class="hints-section" aria-label="Pistas progresivas">
+                  <div class="hints-controls">
+                    <button type="button" class="code-btn hint-btn">💡 Pedir pista (0/${hints.length})</button>
+                    <span class="hints-status" role="status" aria-live="polite"></span>
                   </div>
-                </details>`
+                  <ol class="hints-list hidden" aria-live="polite"></ol>
+                </div>`
+              : ""
+          }
+          ${
+            solutionText
+              ? hasHints
+                ? `<div class="solution-gate">
+                    <p class="solution-gate-msg" role="status" aria-live="polite"></p>
+                    <button type="button" class="code-btn unlock-solution-btn hidden">🔓 Confirmar y ver solución oficial</button>
+                    <details class="exercise-solution hidden">
+                      <summary class="solution-toggle">Ver solución oficial</summary>
+                      <div class="solution-body">
+                        <div class="solution-header">
+                          <span>Solución oficial</span>
+                          <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
+                        </div>
+                        <pre class="solution-code"><code>${highlightPython(solutionText)}</code></pre>
+                      </div>
+                    </details>
+                  </div>`
+                : `<details class="exercise-solution">
+                    <summary class="solution-toggle">Ver respuesta estándar</summary>
+                    <div class="solution-body">
+                      <div class="solution-header">
+                        <span>Respuesta estándar</span>
+                        <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
+                      </div>
+                      <pre class="solution-code"><code>${highlightPython(solutionText)}</code></pre>
+                    </div>
+                  </details>`
               : ""
           }
         </div>
@@ -225,6 +305,72 @@
       const runBtn = container.querySelector(".run-btn");
       const checkBtn = container.querySelector(".check-btn");
       const loadSolutionBtn = container.querySelector(".load-solution-btn");
+      const hintBtn = container.querySelector(".hint-btn");
+      const hintsListEl = container.querySelector(".hints-list");
+      const hintsStatusEl = container.querySelector(".hints-status");
+      const solutionGateMsgEl = container.querySelector(".solution-gate-msg");
+      const unlockSolutionBtn = container.querySelector(".unlock-solution-btn");
+      const solutionDetailsEl = container.querySelector(".exercise-solution");
+
+      const refreshHintsAndGate = () => {
+        if (!hasHints || !hl) return;
+        const usedMap = getHintsUsedMap();
+        const attemptsMap = getFailedAttemptsMap();
+        const used = hl.clampHintsCount(usedMap[ex.id] || 0, hints.length);
+        const failed = attemptsMap[ex.id] || 0;
+
+        if (hintsListEl) {
+          hintsListEl.classList.toggle("hidden", used === 0);
+          hintsListEl.innerHTML = hints
+            .slice(0, used)
+            .map((h) => `<li>${h}</li>`)
+            .join("");
+        }
+        if (hintBtn) {
+          hintBtn.textContent = used < hints.length
+            ? `💡 Pedir pista (${used}/${hints.length})`
+            : `💡 Todas las pistas mostradas (${hints.length}/${hints.length})`;
+          hintBtn.disabled = used >= hints.length;
+        }
+        if (hintsStatusEl && used > 0) {
+          hintsStatusEl.textContent = `Pistas usadas: ${used} de ${hints.length}`;
+        }
+
+        const status = hl.canUnlockSolution({
+          hintsUsed: used,
+          totalHints: hints.length,
+          failedAttempts: failed
+        });
+        if (solutionGateMsgEl) {
+          solutionGateMsgEl.textContent = hl.getUnlockMessage(status);
+        }
+        if (unlockSolutionBtn && solutionDetailsEl) {
+          const alreadyConfirmed = solutionDetailsEl.dataset.confirmed === "true";
+          unlockSolutionBtn.classList.toggle("hidden", !status.unlocked || alreadyConfirmed);
+          solutionDetailsEl.classList.toggle("hidden", !alreadyConfirmed);
+        }
+      };
+
+      if (hasHints && hl) {
+        refreshHintsAndGate();
+        if (hintBtn) {
+          hintBtn.addEventListener("click", () => {
+            const current = getHintsUsedMap();
+            const res = hl.revealNextHint(current, ex.id, hints.length);
+            saveHintsUsedMap(res.nextState);
+            refreshHintsAndGate();
+          });
+        }
+        if (unlockSolutionBtn && solutionDetailsEl) {
+          unlockSolutionBtn.addEventListener("click", () => {
+            solutionDetailsEl.dataset.confirmed = "true";
+            solutionDetailsEl.classList.remove("hidden");
+            solutionDetailsEl.open = true;
+            unlockSolutionBtn.classList.add("hidden");
+            markSolutionUsed(ex.id);
+          });
+        }
+      }
 
       const drafts = getDraftsMap();
       let activeFile = mainFile;
@@ -404,6 +550,11 @@
           if (allTestsOk && allAstOk) {
             markExerciseSolved(ex.id);
             solvedBadge.classList.remove("hidden");
+          } else if (hasHints && hl) {
+            const attempts = getFailedAttemptsMap();
+            const res = hl.recordFailedAttempt(attempts, ex.id);
+            saveFailedAttemptsMap(res.nextState);
+            refreshHintsAndGate();
           }
 
           reportEl.innerHTML = `

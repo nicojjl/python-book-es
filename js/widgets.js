@@ -4166,15 +4166,29 @@
             opt.classList.remove("is-correct-answer");
           });
 
+          const feedbackEl = qEl.querySelector(".quiz-feedback");
+          const selectedOpt = selected?.closest(".quiz-option");
+          const optFeedback = selectedOpt?.dataset.feedback || selected?.dataset.feedback || "";
+
           if (selected && selected.value === expected) {
             score += 1;
             qEl.classList.add("is-correct");
+            if (feedbackEl) {
+              feedbackEl.textContent = optFeedback || "¡Correcto!";
+              feedbackEl.className = "quiz-feedback is-correct";
+            }
           } else {
             qEl.classList.add("is-wrong");
             const correctInput = qEl.querySelector(`input[type='radio'][value='${expected}']`);
             const correctLabel = correctInput?.closest(".quiz-option");
             if (correctLabel) {
               correctLabel.classList.add("is-correct-answer");
+            }
+            if (feedbackEl) {
+              feedbackEl.textContent = selected
+                ? (optFeedback || "Respuesta incorrecta. Revisa la opción resaltada.")
+                : "Selecciona una opción antes de comprobar.";
+              feedbackEl.className = "quiz-feedback is-wrong";
             }
           }
         });

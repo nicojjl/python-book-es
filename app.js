@@ -399,7 +399,7 @@
 
   function enhanceCodePlaygrounds() {
     document.querySelectorAll(".code-playground").forEach((box) => {
-      if (box.closest(".exercise-judge")) return;
+      if (box.closest(".exercise-judge, .exercise-mount")) return;
       const textareas = Array.from(box.querySelectorAll(".code-editor"));
       if (!textareas.length) return;
 

@@ -171,10 +171,10 @@ function countPureProseWords(html) {
 function runReport(chapters, modules) {
   console.log("=== INFORME POR LECCIÓN ===\n");
   console.log(
-    "| ID | Módulo | Palabras | h2 | Callouts | Playgrounds | Widgets | Ejercicios |"
+    "| ID | Módulo | v2 | Palabras | h2 | Callouts | Playgrounds | Widgets | Ejercicios |"
   );
   console.log(
-    "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |"
+    "| :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |"
   );
 
   const modStats = new Map();
@@ -187,13 +187,15 @@ function runReport(chapters, modules) {
     const widgets = (ch.html.match(/class="[^"]*\bviz-card\b/gi) || []).length;
     const exs = (ch.html.match(/class="[^"]*\bexercise-mount\b/gi) || []).length;
 
+    const isV2 = ch.v === 2;
     console.log(
-      `| ${ch.id} | ${ch.moduleId} | ${words} | ${h2} | ${callouts} | ${playgrounds} | ${widgets} | ${exs} |`
+      `| ${ch.id} | ${ch.moduleId} | ${isV2 ? "Sí" : "—"} | ${words} | ${h2} | ${callouts} | ${playgrounds} | ${widgets} | ${exs} |`
     );
 
     const st = modStats.get(ch.moduleId) || {
       title: ch.moduleTitle,
       lessons: 0,
+      v2Count: 0,
       words: 0,
       h2: 0,
       callouts: 0,
@@ -202,6 +204,7 @@ function runReport(chapters, modules) {
       exs: 0
     };
     st.lessons += 1;
+    if (isV2) st.v2Count += 1;
     st.words += words;
     st.h2 += h2;
     st.callouts += callouts;
@@ -213,22 +216,24 @@ function runReport(chapters, modules) {
 
   console.log("\n=== RESUMEN POR MÓDULO ===\n");
   console.log(
-    "| Módulo | Secciones | Palabras totales | Prom./sección | h2 | Callouts | Playgrounds | Widgets | Ejercicios |"
+    "| Módulo | Secciones | Cobertura v2 | Palabras totales | Prom./sección | h2 | Callouts | Playgrounds | Widgets | Ejercicios |"
   );
   console.log(
-    "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+    "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
   );
-  let totL = 0, totW = 0, totH2 = 0, totC = 0, totP = 0, totVg = 0, totE = 0;
+  let totL = 0, totV2 = 0, totW = 0, totH2 = 0, totC = 0, totP = 0, totVg = 0, totE = 0;
   for (const [mid, st] of modStats.entries()) {
     const avg = Math.round(st.words / Math.max(1, st.lessons));
+    const covPct = Math.round((st.v2Count / Math.max(1, st.lessons)) * 100);
     console.log(
-      `| ${mid} (${st.title}) | ${st.lessons} | ${st.words} | ${avg} | ${st.h2} | ${st.callouts} | ${st.playgrounds} | ${st.widgets} | ${st.exs} |`
+      `| ${mid} (${st.title}) | ${st.lessons} | ${st.v2Count}/${st.lessons} (${covPct}%) | ${st.words} | ${avg} | ${st.h2} | ${st.callouts} | ${st.playgrounds} | ${st.widgets} | ${st.exs} |`
     );
-    totL += st.lessons; totW += st.words; totH2 += st.h2;
+    totL += st.lessons; totV2 += st.v2Count; totW += st.words; totH2 += st.h2;
     totC += st.callouts; totP += st.playgrounds; totVg += st.widgets; totE += st.exs;
   }
+  const totCovPct = ((totV2 / Math.max(1, totL)) * 100).toFixed(1);
   console.log(
-    `| **TOTAL** | **${totL}** | **${totW}** | **${Math.round(totW / Math.max(1, totL))}** | **${totH2}** | **${totC}** | **${totP}** | **${totVg}** | **${totE}** |`
+    `| **TOTAL** | **${totL}** | **${totV2}/${totL} (${totCovPct}%)** | **${totW}** | **${Math.round(totW / Math.max(1, totL))}** | **${totH2}** | **${totC}** | **${totP}** | **${totVg}** | **${totE}** |`
   );
 }
 
@@ -576,12 +581,25 @@ function validateHtmlStructure(chapters) {
       addError("html-widget", `Capítulo '${ch.id}' referencia id='${wid}' sin handler en js/widgets*.js.`);
     }
 
-    // 7f. Quiz: data-answer válido y name de radios único
+    // 7f. Quiz: data-answer válido y name de radios único (con balanceo real de <div>)
     const quizNames = new Set();
-    const qBlocks = [...html.matchAll(/<div\s+class="quiz-q"([^>]*)>([\s\S]*?)<\/div>/gi)];
-    for (let qi = 0; qi < qBlocks.length; qi++) {
-      const attrs = qBlocks[qi][1];
-      const body = qBlocks[qi][2];
+    const qStarts = [...html.matchAll(/<div\s+class="quiz-(?:question|q)"([^>]*)>/gi)];
+    for (let qi = 0; qi < qStarts.length; qi++) {
+      const attrs = qStarts[qi][1];
+      let depth = 0;
+      const tagRe = /<\/?div\b[^>]*>/gi;
+      tagRe.lastIndex = qStarts[qi].index;
+      let endIdx = html.length;
+      let tm;
+      while ((tm = tagRe.exec(html)) !== null) {
+        if (tm[0].startsWith("</")) depth -= 1;
+        else depth += 1;
+        if (depth === 0) {
+          endIdx = tm.index + tm[0].length;
+          break;
+        }
+      }
+      const body = html.slice(qStarts[qi].index, endIdx);
       const ansMatch = attrs.match(/data-answer="([^"]+)"/);
       const radios = [...body.matchAll(/<input\b[^>]*type="radio"[^>]*>/gi)];
       const values = radios.map((r) => (r[0].match(/value="([^"]+)"/) || [])[1]).filter(Boolean);
@@ -605,6 +623,94 @@ function validateHtmlStructure(chapters) {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// 7b. VALIDACIÓN ESTRICTA DE PLANTILLA v2 (solo capítulos con v: 2)
+// ---------------------------------------------------------------------------
+function validateV2Lessons(chapters, exercises) {
+  for (const ch of chapters) {
+    if (ch.v !== 2) continue;
+    const html = ch.html;
+
+    // .lesson-meta completo (objetivos, prerrequisitos con enlace, tiempo estimado)
+    const metaMatch = html.match(/<section[^>]*class="[^"]*\blesson-meta\b[^"]*"[^>]*>([\s\S]*?)<\/section>/i);
+    if (!metaMatch) {
+      addError("v2-meta", `Lección v2 '${ch.id}' no tiene bloque .lesson-meta.`);
+    } else {
+      const metaBody = metaMatch[1];
+      const objCount = (metaBody.match(/<li\b/gi) || []).length;
+      if (objCount < 3 || objCount > 5) {
+        addError("v2-meta", `Lección v2 '${ch.id}': .lesson-meta debe tener 3–5 objetivos (tiene ${objCount}).`);
+      }
+      if (!/Tiempo estimado/i.test(metaBody)) {
+        addError("v2-meta", `Lección v2 '${ch.id}': .lesson-meta debe indicar el tiempo estimado.`);
+      }
+      if (!/<a\s+href="#[^"]+"/i.test(metaBody)) {
+        addError("v2-meta", `Lección v2 '${ch.id}': .lesson-meta debe enlazar al menos un prerrequisito.`);
+      }
+    }
+
+    // >= 2 h2
+    const h2Count = (html.match(/<h2\b/gi) || []).length;
+    if (h2Count < 2) {
+      addError("v2-estructura", `Lección v2 '${ch.id}' debe tener >= 2 encabezados <h2> (tiene ${h2Count}).`);
+    }
+
+    // >= 1 bloque Predice
+    const predictCount = (html.match(/class="[^"]*\bpredict-box\b/gi) || []).length;
+    if (predictCount < 1) {
+      addError("v2-predice", `Lección v2 '${ch.id}' debe incluir al menos 1 bloque .predict-box.`);
+    }
+
+    // >= 2 trampas comunes
+    const trapCount = (html.match(/class="[^"]*\bcallout-trap\b/gi) || []).length;
+    if (trapCount < 2) {
+      addError("v2-trampas", `Lección v2 '${ch.id}' debe incluir >= 2 trampas comunes (.callout-trap); tiene ${trapCount}.`);
+    }
+
+    // Mini-quiz de 3 preguntas con feedback por opción
+    const qMatches = [...html.matchAll(/<div\s+class="quiz-question"[^>]*>([\s\S]*?)<div\s+class="quiz-feedback"/gi)];
+    if (qMatches.length !== 3) {
+      addError("v2-quiz", `Lección v2 '${ch.id}' debe tener un mini-quiz de exactamente 3 preguntas (tiene ${qMatches.length}).`);
+    } else {
+      qMatches.forEach((qm, idx) => {
+        const opts = [...qm[1].matchAll(/<label\s+class="quiz-option"([^>]*)>/gi)];
+        const withFb = opts.filter((o) => /data-feedback="[^"]+"/i.test(o[1]));
+        if (opts.length === 0 || withFb.length !== opts.length) {
+          addError("v2-quiz", `Lección v2 '${ch.id}' pregunta #${idx + 1}: todas las opciones deben tener data-feedback.`);
+        }
+      });
+    }
+
+    // Palabras de prosa pura en 900-1300
+    const words = countPureProseWords(html);
+    if (words < 900 || words > 1300) {
+      addError("v2-palabras", `Lección v2 '${ch.id}' tiene ${words} palabras de prosa (rango requerido: 900–1300).`);
+    }
+
+    // Ejercicios montados: >= 2 ejercicios, cada uno con >= 3 pistas, >= 3 tests (>= 1 oculto) y level 1-3
+    const mountedIds = [...html.matchAll(/data-exercise-id="([^"]+)"/g)].map((m) => m[1]);
+    if (mountedIds.length < 2) {
+      addError("v2-ejercicios", `Lección v2 '${ch.id}' debe montar al menos 2 ejercicios (tiene ${mountedIds.length}).`);
+    }
+    for (const exId of mountedIds) {
+      const ex = exercises[exId];
+      if (!ex) continue;
+      if (!Array.isArray(ex.hints) || ex.hints.length < 3) {
+        addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener >= 3 pistas en 'hints'.`);
+      }
+      if (!Array.isArray(ex.tests) || ex.tests.length < 3) {
+        addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener >= 3 tests.`);
+      } else if (!ex.tests.some((t) => Boolean(t.hidden))) {
+        addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe tener al menos 1 test oculto (hidden: true).`);
+      }
+      if (![1, 2, 3].includes(Number(ex.level))) {
+        addError("v2-ejercicios", `Ejercicio '${exId}' (en v2 '${ch.id}') debe definir 'level' (1, 2 o 3).`);
+      }
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // MAIN
 // ---------------------------------------------------------------------------
@@ -620,6 +726,7 @@ const astAnalyzerPy = extractAstAnalyzerPy();
 
 validateExercisesIntegrity(chapters, exercises);
 validateHtmlStructure(chapters);
+validateV2Lessons(chapters, exercises);
 
 // Prepare Python tasks: Playgrounds, Solutions vs Tests, Solutions vs AST, Starter vs Tests
 const playgrounds = extractPlaygrounds(chapters);

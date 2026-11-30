@@ -2,6 +2,114 @@
  * Definición de ejercicios autocorregibles (casos de prueba + reglas AST anti-trampa).
  */
 window.BOOK_EXERCISES = {
+  "ej-m1-1-1": {
+    id: "ej-m1-1-1",
+    level: 1,
+    title: "Ejercicio 1.1: Aviso de turno en farmacia",
+    description: "El programa ya lee el nombre de la persona en <code>nombre</code>. Completa el código para imprimir exactamente 2 líneas: primero <code>Farmacia del Barrio</code> y luego <code>Turno confirmado para:</code> seguido del nombre recibido.",
+    filename: "turno_farmacia.py",
+    starterCode: "nombre = input()\nprint(\"Farmacia del Barrio\")\n# Completa la segunda línea usando print() y nombre\n",
+    solution: "nombre = input()\nprint(\"Farmacia del Barrio\")\nprint(\"Turno confirmado para:\", nombre)",
+    hints: [
+      "Ya tienes la primera línea lista; solo te falta una segunda llamada a <code>print()</code>.",
+      "Recuerda que <code>print()</code> puede recibir un texto entre comillas y un segundo valor separados por coma, añadiendo un espacio automático.",
+      "Escribe <code>print(\"Turno confirmado para:\", nombre)</code> en la línea 3."
+    ],
+    tests: [
+      {
+        label: "Nombre simple (Camila)",
+        inputs: ["Camila"],
+        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: Camila"]
+      },
+      {
+        label: "Caso borde: nombre compuesto con espacio",
+        inputs: ["Ana Maria"],
+        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: Ana Maria"]
+      },
+      {
+        label: "Caso oculto: otro cliente",
+        inputs: ["Matias"],
+        expectedLines: ["Farmacia del Barrio", "Turno confirmado para: Matias"],
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print", "input"], message: "Usa `input()` y `print()` sin borrar la lectura inicial." },
+      { forbidHardcoded: ["Turno confirmado para: Camila", "Camila"], message: "No escribas el nombre fijo: usa el dato leído en `nombre`." }
+    ]
+  },
+  "ej-m1-1-2": {
+    id: "ej-m1-1-2",
+    level: 2,
+    title: "Ejercicio 1.2: Reparar el comprobante del almacén",
+    description: "El comprobante inicial tiene un error de sintaxis y le falta la línea final. Corrige el código para que, tras leer <code>producto</code>, imprima en orden: <code>=== Almacen La Esquina ===</code>, <code>Producto: &lt;producto&gt;</code> y <code>Gracias por su compra</code>.",
+    filename: "comprobante_almacen.py",
+    starterCode: "producto = input()\nprint(\"=== Almacen La Esquina ===)\nPrint(\"Producto:\", producto)\n# Agrega aquí el mensaje final\n",
+    solution: "producto = input()\nprint(\"=== Almacen La Esquina ===\")\nprint(\"Producto:\", producto)\nprint(\"Gracias por su compra\")",
+    hints: [
+      "Hay dos errores distintos en el código inicial: una comilla sin cerrar (<code>SyntaxError</code>) y una mayúscula incorrecta en <code>Print</code> (<code>NameError</code>).",
+      "Cierra la comilla al final de <code>=== Almacen La Esquina ===</code> y cambia <code>Print</code> por <code>print</code> en minúsculas.",
+      "Añade al final una tercera llamada: <code>print(\"Gracias por su compra\")</code>."
+    ],
+    tests: [
+      {
+        label: "Producto cotidiano (Pan amasado)",
+        inputs: ["Pan amasado"],
+        expectedLines: ["=== Almacen La Esquina ===", "Producto: Pan amasado", "Gracias por su compra"]
+      },
+      {
+        label: "Caso borde: producto con números y unidad",
+        inputs: ["Cafe molido 250g"],
+        expectedLines: ["=== Almacen La Esquina ===", "Producto: Cafe molido 250g", "Gracias por su compra"]
+      },
+      {
+        label: "Caso oculto: producto distinto",
+        inputs: ["Leche entera"],
+        expectedLines: ["=== Almacen La Esquina ===", "Producto: Leche entera", "Gracias por su compra"],
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print", "input"], message: "Usa `print()` y mantén `input()` para leer el producto." },
+      { forbidHardcoded: ["Producto: Pan amasado", "Pan amasado"], message: "No fijes el nombre del producto: imprime la variable `producto`." }
+    ]
+  },
+  "ej-m1-1-3": {
+    id: "ej-m1-1-3",
+    level: 3,
+    title: "Ejercicio 1.3: Cartel de salida de bus",
+    description: "El programa recibe dos datos: <code>ciudad</code> y <code>anden</code>. Escribe las instrucciones <code>print()</code> necesarias para mostrar un cartel de 3 líneas exactas: <code>Terminal Sur</code>, <code>Destino: &lt;ciudad&gt;</code> y <code>Anden: &lt;anden&gt;</code>.",
+    filename: "cartel_bus.py",
+    starterCode: "ciudad = input()\nanden = input()\n# Escribe aquí tus 3 llamadas a print()\n",
+    solution: "ciudad = input()\nanden = input()\nprint(\"Terminal Sur\")\nprint(\"Destino:\", ciudad)\nprint(\"Anden:\", anden)",
+    hints: [
+      "Necesitas exactamente 3 líneas de salida, así que usarás 3 llamadas secuenciales a <code>print()</code>.",
+      "La primera línea es texto fijo (<code>\"Terminal Sur\"</code>); las otras dos combinan un rótulo fijo con las variables <code>ciudad</code> y <code>anden</code> separadas por coma.",
+      "Usa <code>print(\"Destino:\", ciudad)</code> en la segunda salida y <code>print(\"Anden:\", anden)</code> en la tercera."
+    ],
+    tests: [
+      {
+        label: "Salida a Valparaiso, anden 4",
+        inputs: ["Valparaiso", "4"],
+        expectedLines: ["Terminal Sur", "Destino: Valparaiso", "Anden: 4"]
+      },
+      {
+        label: "Caso borde: ciudad compuesta y anden alfanumerico",
+        inputs: ["Vina del Mar", "12B"],
+        expectedLines: ["Terminal Sur", "Destino: Vina del Mar", "Anden: 12B"]
+      },
+      {
+        label: "Caso oculto: otra ruta",
+        inputs: ["Concepcion", "7"],
+        expectedLines: ["Terminal Sur", "Destino: Concepcion", "Anden: 7"],
+        hidden: true
+      }
+    ],
+    astChecks: [
+      { requireCalls: ["print", "input"], message: "Usa `print()` junto con las lecturas de `input()`." },
+      { forbidHardcoded: ["Valparaiso", "Destino: Valparaiso", "Anden: 4"], message: "No hardcodees ciudad ni anden: usa las variables `ciudad` y `anden`." }
+    ]
+  },
   "ej-2-1": {
     id: "ej-2-1",
     title: "Ejercicio 2-1: Mensaje simple",
