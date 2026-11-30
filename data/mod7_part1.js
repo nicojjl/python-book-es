@@ -1,49 +1,68 @@
 window.MOD7_PART1 = [
   {
     id: "m7-leccion-1",
+    v: 2,
     title: "Lección 1. Definir una función",
     isSub: false,
     html: `
-      <h1>Lección 1 — Definir una función</h1>
-      <p>
-        Imagina que estás construyendo una tienda en línea y necesitas calcular el precio con impuesto, formatear el
-        nombre del cliente y enviar un recibo en diez lugares distintos del programa. Si copias y pegas esas cinco líneas
-        en cada pantalla, el día que cambie la tasa de impuesto tendrás que buscar y editar los diez bloques a mano; si
-        olvidas uno, cobrarás mal a tus usuarios. En ingeniería de software, esa repetición viola el principio
-        <strong>DRY</strong> (<em>Don't Repeat Yourself</em>: no te repitas).
-      </p>
-      <p>
-        La solución es la <strong>abstracción mediante funciones</strong>: empaquetar una tarea concreta bajo un nombre
-        claro, definirla una sola vez y reutilizarla desde cualquier parte del proyecto.
+      <h1>Módulo 7 · Lección 1: Definir una función</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m6-leccion-2">Bucles <code>while</code></a> y <a href="#m6-proyecto-2">Proyecto Integrador 2</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Definir una función en <code>snake_case</code> con <code>def</code>, docstring y llamarla con paréntesis.</li>
+            <li>Distinguir entre <strong>parámetro</strong> (hueco en la definición) y <strong>argumento</strong> (valor pasado al llamar).</li>
+            <li>Explicar el alcance local frente al alcance global y diagnosticar <code>NameError</code> y <code>UnboundLocalError</code>.</li>
+            <li>Trazar paso a paso qué ocurre en memoria al invocar la misma función con distintos argumentos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En el cajero de kiosco del Módulo 6 viste lo cómodo que sería reutilizar un cálculo de descuento o un saludo en
+        distintos puntos del programa sin copiar y pegar las mismas cinco líneas cada vez. Si la tasa de impuesto cambia
+        mañana y pegaste la fórmula en diez lugares, basta olvidar uno para cobrar mal. En esta lección aprenderás a
+        empaquetar tareas con nombre propio mediante <strong>funciones</strong> (<code>def</code>).
       </p>
 
-      <h2>1.1 Anatomía de <code>def</code>, docstrings y <code>help()</code></h2>
+      <h2>1. Una receta con nombre: definir con <code>def</code> y llamar</h2>
       <p>
-        Una función se declara con la palabra reservada <code>def</code>, seguida de un nombre descriptivo en
-        <code>snake_case</code>, paréntesis <code>()</code> y dos puntos <code>:</code>. Justo en la primera línea del
-        bloque indentado se acostumbra escribir un <strong>docstring</strong> entre triples comillas <code>"""..."""</code>
-        que documenta qué hace la función y que Python expone automáticamente mediante <code>help()</code>.
+        El modelo mental más claro de una función es una <strong>receta con nombre</strong> guardada en un cuaderno.
+        Escribir la receta con <code>def nombre_funcion():</code> no cocina nada todavía: Python solo compila el bloque
+        indentado y lo guarda en memoria bajo ese nombre. Recién cuando la <strong>llamas</strong> escribiendo sus
+        paréntesis —por ejemplo <code>saludar_feria()</code>— Python salta al interior de la receta, ejecuta sus
+        instrucciones de arriba abajo y vuelve a la línea siguiente.
       </p>
+      <p>
+        Justo en la primera línea del cuerpo suele escribirse un <strong>docstring</strong> entre triples comillas
+        <code>"""..."""</code>. Ese comentario estructurado explica brevemente qué hace la función y permite consultar su
+        propósito al instante mediante la función integrada <code>help()</code> o el atributo <code>__doc__</code>.
+        Separar el trabajo en funciones cortas cumple el principio de no repetir código: cuando necesitas corregir un
+        mensaje o una fórmula, editas una única definición y todo el programa se actualiza de inmediato.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-1-a">Si borras la línea <code>saludar_feria()</code> del siguiente código y dejas solo el bloque <code>def</code>, ¿aparecerá el saludo en pantalla?</label>
+          <textarea id="pred-m7-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No aparecería ningún saludo. <code>def</code> únicamente registra la función en memoria; solo la llamada con paréntesis ejecuta su cuerpo.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="greeter.py">
-        <textarea class="code-editor" spellcheck="false">def saludar_usuario():
-    """Muestra un saludo simple de bienvenida."""
-    print("¡Hola! Bienvenido al sistema.")
+        <textarea class="code-editor" spellcheck="false">def saludar_feria():
+    """Muestra un saludo de bienvenida para la feria del barrio."""
+    print("¡Bienvenido a la feria libre de Valparaíso!")
 
-saludar_usuario()
-help(saludar_usuario)</textarea>
+saludar_feria()
+print("Documentación:", saludar_feria.__doc__)</textarea>
       </div>
-
-      <p>
-        Cuando Python lee las líneas 1 a 3, <strong>no ejecuta</strong> el <code>print()</code> todavía. Únicamente compila
-        el cuerpo de la función y crea un objeto función en memoria asociado al nombre <code>saludar_usuario</code>.
-      </p>
-      <p>
-        Recién en la línea 5, al escribir los paréntesis <code>saludar_usuario()</code>, Python crea un nuevo marco en la
-        <strong>pila de llamadas</strong> (<em>call stack</em>), salta al interior de la función, ejecuta sus líneas
-        indentadas y, al terminar, destruye ese marco para regresar a la línea 6, donde <code>help()</code> imprime el
-        docstring guardado en el atributo <code>__doc__</code> de la función.
-      </p>
 
       <div class="flow-diagram" id="m7-flow-fn" aria-label="Definir vs llamar una función">
         <div class="flow-node" data-fn-step="0">
@@ -61,33 +80,37 @@ help(saludar_usuario)</textarea>
         </div>
       </div>
 
-      <h2>1.2 Parámetro vs. argumento al pasar datos</h2>
+      <h2>2. Parámetros (huecos) frente a argumentos (valores)</h2>
       <p>
-        Una función realmente útil acepta datos de entrada para adaptar su trabajo. Aunque en el habla cotidiana se usan
-        como sinónimos, técnicamente son distintos: el <strong>parámetro</strong> es la variable receptora declarada dentro
-        de los paréntesis de <code>def</code>, mientras que el <strong>argumento</strong> es el valor concreto que envías
-        cuando invocas la función.
+        Una receta fija sirve poco si siempre cocina lo mismo. Para que una función se adapte a cada situación, le
+        agregamos <strong>parámetros</strong> dentro de los paréntesis de <code>def</code>: son los huecos con nombre que
+        esperan recibir datos. Cuando llamas a la función, entregas <strong>argumentos</strong>: los valores concretos que
+        llenan esos huecos en esa ejecución puntual.
+      </p>
+      <p>
+        Cada llamada crea su propio espacio temporal en la pila de llamadas (<em>call stack</em>). Así puedes llamar a
+        <code>saludar_cliente("camila", "temuco")</code> y enseguida a <code>saludar_cliente("mateo", "córdoba")</code>
+        sin que la segunda llamada pise ni altere las variables de la primera. Cuando termina la ejecución de la función,
+        Python libera ese marco temporal y regresa a la línea siguiente del programa principal.
       </p>
 
       <div class="code-playground" data-filename="parametros_multiples.py">
-        <textarea class="code-editor" spellcheck="false">def saludar(nombre):
-    """Saluda a una persona usando su nombre."""
-    mensaje = f"¡Hola, {nombre.title()}!"
+        <textarea class="code-editor" spellcheck="false">def saludar_cliente(nombre, ciudad):
+    """Imprime un saludo personalizado con nombre y ciudad."""
+    mensaje = f"Hola, {nombre.title()} desde {ciudad.title()}."
     print(mensaje)
 
-saludar("ana")
-saludar("carlos")</textarea>
+saludar_cliente("camila", "temuco")
+saludar_cliente("mateo", "córdoba")</textarea>
       </div>
 
-      <p>
-        En la línea 1, <code>nombre</code> es el parámetro. En la línea 6, <code>"ana"</code> es el argumento: al llamarse
-        <code>saludar("ana")</code>, Python crea un marco temporal en el <em>call stack</em> donde la variable local
-        <code>nombre</code> apunta a <code>"ana"</code> y <code>mensaje</code> apunta a <code>"¡Hola, Ana!"</code>.
-      </p>
-      <p>
-        Cuando termina la línea 6, ese marco se limpia por completo. En la línea 7 se crea un marco nuevo e independiente
-        donde <code>nombre</code> ahora vale <code>"carlos"</code>, sin interferir jamás con la llamada anterior.
-      </p>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega una tercera llamada con tu propio nombre y ciudad. Luego intenta llamar a <code>saludar_cliente("ana")</code>
+          olvidando el segundo argumento y observa el mensaje exacto de <code>TypeError</code> que muestra Python.
+        </p>
+      </div>
 
       <div class="interactive-widget" id="m7-param-viz">
         <div class="widget-title">Visualizador: el argumento viaja hacia el parámetro</div>
@@ -98,217 +121,221 @@ saludar("carlos")</textarea>
         <div class="mem-grid" id="m7-pv-grid"></div>
       </div>
 
-      <h2>1.3 Alcance local vs. global y el <code>NameError</code> de scope</h2>
+      <h2>3. Alcance local frente a alcance global</h2>
       <p>
-        Toda variable creada dentro de una función (como <code>mensaje</code> o el propio parámetro <code>nombre</code>)
-        tiene <strong>alcance local</strong>: nace cuando arranca la llamada y desaparece cuando la función termina. Desde
-        adentro puedes leer variables globales definidas afuera, pero desde afuera jamás puedes acceder a variables locales
-        de una función.
+        Toda variable creada dentro de una función —incluidos sus parámetros— tiene <strong>alcance local</strong>: nace
+        al iniciar la llamada y desaparece por completo cuando la función termina. Desde adentro puedes <em>leer</em> una
+        variable global definida fuera de la función, pero desde afuera nunca puedes leer una variable local. Además, si
+        intentas reasignar una variable global dentro de una función con <code>+=</code> sin recibirla como parámetro,
+        Python detiene el programa con <code>UnboundLocalError</code>.
       </p>
-
-      <div class="code-block"><pre><code>def calcular_doble(x):
-    resultado = x * 2
-    print("Dentro:", resultado)
-
-calcular_doble(5)
-print("Fuera:", resultado)
-
-# Traceback (most recent call last):
-#   File "scope_err.py", line 6, in &lt;module&gt;
-#     print("Fuera:", resultado)
-# NameError: name 'resultado' is not defined</code></pre></div>
-
       <p>
-        Aunque <code>calcular_doble(5)</code> se ejecutó en la línea 5, su variable local <code>resultado</code> murió en
-        cuanto el marco de la pila se cerró. Para sacar un valor hacia afuera, veremos <code>return</code> en la Lección 3.
+        Esta separación entre alcance local y global es una ventaja enorme al depurar programas medianos: si dos funciones
+        distintas usan una variable auxiliar llamada <code>subtotal</code>, nunca chocan entre sí porque cada una vive en
+        su propio marco aislado. Para depurar una función, acostúmbrate a trazar en papel qué argumentos entran, qué valor
+        toma cada variable local línea a línea y qué ocurre al salir del marco.
       </p>
 
       <div class="code-playground" data-filename="scope_demo.py">
-        <textarea class="code-editor" spellcheck="false">tasa_iva = 0.19  # Variable global (solo lectura aquí)
+        <textarea class="code-editor" spellcheck="false">moneda = "CLP"
 
-def mostrar_total(subtotal):
-    """Calcula e imprime el total usando la tasa global."""
-    total = subtotal * (1 + tasa_iva)
-    print(f"Subtotal: \${subtotal} -> Total con IVA: \${total:.2f}")
+def mostrar_precio(monto):
+    etiqueta = f"Precio: {monto} {moneda}"
+    print(etiqueta)
 
-mostrar_total(100)</textarea>
+mostrar_precio(2500)
+print("Moneda global:", moneda)</textarea>
       </div>
 
-      <p>
-        En la línea 5, Python busca <code>subtotal</code> en el ámbito local y lo encuentra; luego busca <code>tasa_iva</code>,
-        no está en el ámbito local y sube al ámbito global del módulo, leyendo <code>0.19</code> sin modificarlo. Este
-        mecanismo de búsqueda escalonada (regla <strong>LEGB</strong>: <em>Local, Enclosing, Global, Built-in</em>)
-        garantiza que las variables locales de una función nunca pisen por accidente a las del resto del programa.
-      </p>
-      <p>
-        Si en cambio intentaras reasignar <code>tasa_iva = 0.21</code> dentro de <code>mostrar_total</code> sin declarar
-        nada especial, Python crearía una variable local nueva con ese mismo nombre que ocultaría temporalmente a la
-        global, dejando intacta la <code>tasa_iva</code> del módulo al terminar la llamada.
-      </p>
+      <div class="code-playground" data-filename="error_scope_local.py" data-expected-error="NameError">
+        <textarea class="code-editor" spellcheck="false">def preparar_clave():
+    secreto = 42
+    print("Dentro:", secreto)
 
-      <div class="callout">
-        <div class="callout-title">Olvidar los paréntesis al llamar: <code>saludar</code> vs. <code>saludar()</code></div>
+preparar_clave()
+print(secreto)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: leer una variable local fuera de la función</div>
         <p>
-          Si escribes <code>saludar_usuario</code> sin paréntesis, Python no ejecuta la función ni lanza error: simplemente
-          evalúa la referencia al objeto función en memoria (<code>&lt;function saludar_usuario&gt;</code>).
+          Intentar imprimir <code>secreto</code> fuera de <code>preparar_clave()</code> produce en Python 3.12:
+        </p>
+        <pre><code>NameError: name 'secreto' is not defined</code></pre>
+        <p>
+          La variable <code>secreto</code> dejó de existir en cuanto terminó la función. Si necesitas usar ese resultado
+          afuera, deberás devolverlo con <code>return</code> (lo verás en la Lección 3).
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">No llames a una función antes de definirla</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: modificar una variable global con <code>+=</code> dentro de <code>def</code></div>
         <p>
-          Python ejecuta el archivo de arriba hacia abajo. Si invocas <code>saludar()</code> en la línea 1 y pones
-          <code>def saludar():</code> en la línea 5, fallará con <code>NameError: name 'saludar' is not defined</code>.
+          Si defines <code>total = 10</code> afuera y escribes <code>total += 1</code> dentro de una función sin pasarla
+          como parámetro, Python 3.12 lanza:
+        </p>
+        <pre><code>UnboundLocalError: cannot access local variable 'total' where it is not associated with a value</code></pre>
+        <p>
+          También recuerda que si olvidas un argumento obligatorio al llamar, verás
+          <code>TypeError: saludar() missing 1 required positional argument: 'nombre'</code>. Pasa siempre los datos
+          necesarios como parámetros y evita depender de variables globales mutables.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Evita modificar variables globales desde dentro de funciones</div>
-        <p>
-          Depender de estado global mutable vuelve impredecibles a las funciones y difíciles de probar. Pasa siempre los
-          datos necesarios como parámetros explícitos.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="callout">
-        <div class="callout-title">El docstring debe ir justo en la primera línea del bloque</div>
-        <p>
-          Si colocas un comentario o asignación antes del string <code>"""..."""</code>, Python lo tratará como un texto
-          suelto ignorado y <code>help(tu_funcion)</code> no mostrará la documentación.
-        </p>
-      </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En <code>def cobrar(monto):</code> y la llamada <code>cobrar(1500)</code>, ¿qué es <code>1500</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: monto es el parámetro en la definición; 1500 es el valor concreto enviado en la llamada.">
+            <input type="radio" name="q-m7-1-1" value="a" /> El parámetro
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El argumento es el valor real que pasas al invocar la función.">
+            <input type="radio" name="q-m7-1-1" value="b" /> El argumento
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el docstring es el texto documental entre triples comillas al inicio de la función.">
+            <input type="radio" name="q-m7-1-1" value="c" /> El docstring
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-8-1"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-2"></div>
-    `
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M6) Si lees una cantidad con <code>input()</code> antes de pasarla a una función que multiplica precios, ¿qué conversión necesitas?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: .strip() devuelve str; multiplicar una cadena por un entero la repite como texto.">
+            <input type="radio" name="q-m7-1-2" value="a" /> Solo <code>.strip()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: str() mantiene el valor como texto.">
+            <input type="radio" name="q-m7-1-2" value="b" /> <code>str()</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! int() o float() convierte el texto de input() en un número operable.">
+            <input type="radio" name="q-m7-1-2" value="c" /> <code>int()</code> o <code>float()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Defines <code>def f(): x = 5</code>, llamas a <code>f()</code> y luego ejecutas <code>print(x)</code> afuera. ¿Qué ocurre?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! x es una variable local de f() y deja de existir al terminar la llamada.">
+            <input type="radio" name="q-m7-1-3" value="a" /> Lanza <code>NameError</code> porque <code>x</code> es local
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: las variables locales no sobreviven fuera de la función.">
+            <input type="radio" name="q-m7-1-3" value="b" /> Imprime <code>5</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no imprime None por una variable inexistente; lanza NameError.">
+            <input type="radio" name="q-m7-1-3" value="c" /> Imprime <code>None</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>def</code> registra una receta en memoria; solo llamarla con paréntesis <code>()</code> ejecuta su cuerpo.</li>
+          <li>El parámetro es la variable en la firma; el argumento es el valor real entregado en cada llamada.</li>
+          <li>Usa docstrings <code>"""..."""</code> para documentar el propósito de cada función.</li>
+          <li>Las variables creadas dentro de una función son locales y desaparecen al terminar la llamada.</li>
+          <li>Evita mutar variables globales con <code>+=</code> dentro de <code>def</code> para no disparar <code>UnboundLocalError</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-2">Lección 2: Pasar argumentos</a> verás cómo combinar
+          argumentos posicionales, con nombre y valores por defecto sin caer en la trampa de los defaults mutables.
+        </p>
+      </section>
+`
   },
   {
     id: "m7-leccion-2",
+    v: 2,
     title: "Lección 2. Pasar argumentos",
     isSub: false,
     html: `
-      <h1>Lección 2 — Pasar argumentos</h1>
-      <p>
-        Cuando una función recibe varios parámetros —por ejemplo, el tipo de mascota, su nombre y su edad—, es muy fácil
-        equivocarse al llamarla. Basta con invertir dos valores en la llamada para que tu programa asegure que tienes un
-        <em>"harry llamado hámster"</em>, o con omitir un parámetro obligatorio para que la aplicación explote en
-        producción. Peor aún: si defines un valor por defecto usando una lista vacía <code>[]</code>, todas las llamadas
-        futuras compartirán los datos entre sí de forma invisible.
-      </p>
-      <p>
-        En esta lección dominarás los argumentos posicionales, los argumentos por palabra clave, los valores
-        predeterminados y cómo evitar la trampa más famosa de las funciones en Python.
+      <h1>Módulo 7 · Lección 2: Pasar argumentos</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">Definir una función</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Pasar argumentos posicionales respetando el orden de la firma y evitar intercambios silenciosos.</li>
+            <li>Usar argumentos con nombre (<em>keyword arguments</em>) para mejorar la claridad de la llamada.</li>
+            <li>Definir valores por defecto seguros en parámetros opcionales colocándolos al final de la firma.</li>
+            <li>Reconocer y corregir la trampa del valor por defecto mutable (<code>lista=[]</code> frente a <code>lista=None</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina una función que calcula pasajes de colectivo o emite etiquetas de envío con origen, destino y tipo de
+        tarifa. Si al llamarla inviertes dos textos por descuido, Python no se queja: simplemente imprime un boleto al
+        revés. En esta lección aprenderás a controlar con precisión cómo viajan los argumentos desde la llamada hacia los
+        parámetros y cómo ofrecer valores por defecto sin trampas ocultas.
       </p>
 
-      <h2>2.1 Argumentos posicionales vs. argumentos por palabra clave</h2>
+      <h2>1. Argumentos posicionales frente a argumentos con nombre</h2>
       <p>
-        Por defecto, Python empareja los argumentos por <strong>posición</strong> (el primero con el primer parámetro, el
-        segundo con el segundo). Sin embargo, también puedes nombrar explícitamente cada parámetro en la llamada mediante
-        <strong>argumentos de palabra clave</strong> (<em>keyword arguments</em>) usando <code>param=valor</code>, lo que
-        hace que el orden deje de importar.
+        Cuando llamas a una función usando <strong>argumentos posicionales</strong>, Python empareja cada valor según su
+        posición exacta de izquierda a derecha: el primer argumento llena el primer parámetro, el segundo llena el segundo,
+        y así sucesivamente. Es compacto, pero si inviertes el orden obtendrás resultados absurdos sin ningún mensaje de
+        error porque ambos valores tienen el mismo tipo de dato.
       </p>
+      <p>
+        Con <strong>argumentos con nombre</strong> (<em>keyword arguments</em>) escribes explícitamente
+        <code>parametro=valor</code> en la llamada. Así el orden deja de importar y cualquier persona que lea el código
+        entiende al instante qué representa cada dato. Si mezclas ambos estilos en una misma llamada, los posicionales
+        siempre deben aparecer antes que los argumentos con nombre.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-2-a">¿Qué pasará en la segunda llamada de <code>describir_ruta</code> donde los argumentos vienen en orden invertido pero con nombre?</label>
+          <textarea id="pred-m7-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Al indicar <code>destino=</code> y <code>origen=</code>, Python asigna cada texto a su parámetro exacto sin importar el orden en la llamada.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="mascotas_posicional.py">
-        <textarea class="code-editor" spellcheck="false">def describir_mascota(tipo, nombre):
-    """Muestra la especie y el nombre de una mascota."""
-    print(f"Tengo un {tipo} llamado {nombre.title()}.")
+        <textarea class="code-editor" spellcheck="false">def describir_ruta(origen, destino):
+    """Muestra el recorrido de un bus interurbano."""
+    print(f"Bus desde {origen.title()} hacia {destino.title()}.")
 
-describir_mascota("hámster", "harry")
-describir_mascota(nombre="willie", tipo="perro")
-# Trampa posicional si inviertes el orden sin nombres:
-describir_mascota("harry", "hámster")</textarea>
+describir_ruta("valparaíso", "santiago")
+describir_ruta(destino="concepción", origen="talca")</textarea>
       </div>
 
+      <h2>2. Valores por defecto para parámetros opcionales</h2>
       <p>
-        En la línea 5, <code>"hámster"</code> se asigna a <code>tipo</code> y <code>"harry"</code> a <code>nombre</code>
-        por orden estricto. En la línea 6 invertimos el orden al llamar, pero al especificar <code>nombre="willie"</code> y
-        <code>tipo="perro"</code>, Python los enlaza correctamente por nombre sin confusión.
+        Muchas veces un parámetro toma casi siempre el mismo valor —por ejemplo, una tarifa normal o un país por defecto—
+        y solo cambia en casos puntuales. Puedes asignar un <strong>valor por defecto</strong> directamente en la firma:
+        <code>def emitir_pasaje(destino, tarifa="general"):</code>. Si quien llama omite <code>tarifa</code>, Python usa
+        <code>"general"</code>; si la especifica, reemplaza el valor por defecto.
       </p>
       <p>
-        En la línea 8, <code>describir_mascota("harry", "hámster")</code> ilustra el error lógico clásico: Python no sabe
-        que <code>"harry"</code> es un nombre y no una especie, así que imprime una frase absurda sin lanzar excepción
-        alguna. Usar argumentos de palabra clave en funciones con dos o más parámetros del mismo tipo (como dos textos o
-        dos números) elimina por completo este tipo de confusión silenciosa en proyectos grandes.
-      </p>
-
-      <h2>2.2 Valores predeterminados y regla sintáctica de orden</h2>
-      <p>
-        Si la mayoría de las mascotas registradas son perros, puedes asignar un <strong>valor predeterminado</strong> en la
-        definición: <code>def describir_mascota(nombre, tipo="perro"):</code>. Regla sintáctica estricta de Python: todos
-        los parámetros con valor por defecto deben ir <strong>después</strong> de los parámetros obligatorios; de lo
-        contrario, Python lanza <code>SyntaxError</code> antes de ejecutar el archivo:
-      </p>
-
-      <div class="code-block"><pre><code>def describir(tipo="perro", nombre):
-    print(tipo, nombre)
-
-# SyntaxError: parameter without a default follows parameter with a default</code></pre></div>
-
-      <p>
-        Asimismo, si al llamar olvidas un argumento obligatorio o pasas argumentos de más, Python aborta en el acto con
-        <code>TypeError</code> indicando cuántos parámetros faltaron o sobraron. Leer ese mensaje con calma te ahorra
-        minutos de depuración: <em>missing 1 required positional argument</em> señala exactamente el parámetro faltante,
-        mientras que <em>takes 2 positional arguments but 3 were given</em> te avisa que enviaste un valor extra sin
-        receptor en la firma.
+        Regla de sintaxis importante: todo parámetro con valor por defecto debe ir <strong>después</strong> de los
+        parámetros obligatorios. Si colocas un parámetro opcional antes de uno obligatorio, Python detiene el programa con
+        <code>SyntaxError</code> antes siquiera de ejecutar la primera línea. Diseñar buenos valores por defecto permite
+        mantener llamadas breves para el caso habitual sin perder flexibilidad para los casos especiales.
       </p>
 
       <div class="code-playground" data-filename="default_calls.py">
-        <textarea class="code-editor" spellcheck="false">def describir_mascota(nombre, tipo="perro"):
-    print(f"Tengo un {tipo} llamado {nombre.title()}.")
+        <textarea class="code-editor" spellcheck="false">def emitir_pasaje(destino, tarifa="general"):
+    """Muestra el destino y la tarifa aplicada."""
+    print(f"Destino: {destino.title()} | Tarifa: {tarifa}")
 
-describir_mascota("willie")
-describir_mascota("harry", "hámster")
-describir_mascota(tipo="gato", nombre="luna")</textarea>
-      </div>
-
-      <p>
-        En la línea 4 omitimos el segundo argumento, por lo que Python usa automáticamente el respaldo <code>"perro"</code>.
-        En las líneas 5 y 6 enviamos un segundo valor que sobrescribe el predeterminado únicamente para esa llamada.
-        Observa cómo las cuatro formas equivalentes —<code>describir_mascota("willie")</code>,
-        <code>describir_mascota(nombre="willie")</code>, <code>describir_mascota("willie", "perro")</code> y
-        <code>describir_mascota(tipo="perro", nombre="willie")</code>— producen exactamente el mismo resultado en
-        pantalla, dándote flexibilidad al diseñar APIs claras.
-      </p>
-
-      <h2>2.3 La trampa clásica del valor por defecto mutable (<code>lista=[]</code>)</h2>
-      <p>
-        En Python, los valores predeterminados de una función se evalúan <strong>una sola vez</strong> en el momento en
-        que se ejecuta <code>def</code>, no en cada llamada. Si pones un objeto mutable como <code>lista=[]</code> o
-        <code>d={}</code> como valor por defecto, todas las llamadas que omitan ese argumento mutarán exactamente la
-        <strong>misma lista compartida</strong> en memoria.
-      </p>
-
-      <div class="code-playground" data-filename="default_mutable_trampa.py">
-        <textarea class="code-editor" spellcheck="false"># Forma segura usando None como centinela
-def agregar_item(item, lista=None):
-    if lista is None:
-        lista = []
-    lista.append(item)
-    return lista
-
-print("Llamada 1:", agregar_item("manzana"))
-print("Llamada 2:", agregar_item("pera"))</textarea>
-      </div>
-
-      <p>
-        Al usar el centinela inmutable <code>lista=None</code> en la línea 2, el cuerpo de la función evalúa
-        <code>if lista is None:</code> en cada invocación y fabrica una lista fresca <code>[]</code> en memoria. Así, la
-        llamada 1 devuelve <code>['manzana']</code> y la llamada 2 devuelve <code>['pera']</code> de forma totalmente
-        aislada. Si además quien llama pasa explícitamente una lista propia como segundo argumento, la función respeta esa
-        lista existente y agrega el elemento sobre ella sin crear una nueva.
-      </p>
-
-      <div class="interactive-widget" id="m7-mutable-default-lab">
-        <div class="widget-title">Trampa del default mutable: <code>lista=[]</code> vs. <code>lista=None</code></div>
-        <div class="demo-controls">
-          <button type="button" class="code-btn btn-viz-del" id="m7-mdl-bad">Modo Trampa: lista=[]</button>
-          <button type="button" class="code-btn btn-viz-add" id="m7-mdl-good">Modo Seguro: lista=None</button>
-          <button type="button" class="code-btn btn-viz-copy" id="m7-mdl-call-a">Llamar agregar('a')</button>
-          <button type="button" class="code-btn btn-viz-copy" id="m7-mdl-call-b">Llamar agregar('b')</button>
-          <button type="button" class="code-btn" id="m7-mdl-reset">↺ Reiniciar</button>
-        </div>
-        <div class="demo-code-line" id="m7-mdl-code"></div>
-        <div class="demo-code-line" id="m7-mdl-out" style="margin-top:6px;"></div>
+emitir_pasaje("viña del mar")
+emitir_pasaje("la serena", "estudiante")
+emitir_pasaje(tarifa="adulto mayor", destino="arica")</textarea>
       </div>
 
       <div class="interactive-widget" id="m7-call-lab">
@@ -334,107 +361,227 @@ print("Llamada 2:", agregar_item("pera"))</textarea>
         <div id="m7-cg-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
       </div>
 
+      <h2>3. La trampa clásica: valores por defecto mutables (<code>lista=[]</code>)</h2>
+      <p>
+        En Python, los valores por defecto se evalúan <strong>una sola vez</strong> cuando se ejecuta el <code>def</code>,
+        no cada vez que llamas a la función. Si pones una lista vacía <code>lista=[]</code> o un diccionario
+        <code>datos={}</code> como valor por defecto y lo modificas con <code>.append()</code>, todas las llamadas
+        futuras compartirán exactamente la misma lista acumulada en memoria.
+      </p>
+      <p>
+        El patrón seguro y estándar en Python es usar <code>None</code> como valor por defecto y crear una lista nueva
+        dentro del cuerpo cuando el parámetro sea <code>None</code>. Así cada llamada que omita el argumento recibe una
+        lista limpia e independiente, evitando que los datos de un cliente se mezclen con los del siguiente.
+      </p>
+
+      <div class="code-playground" data-filename="default_mutable_trampa.py">
+        <textarea class="code-editor" spellcheck="false">def agregar_pedido_seguro(item, carrito=None):
+    if carrito is None:
+        carrito = []
+    carrito.append(item)
+    return carrito
+
+print("Cliente 1:", agregar_pedido_seguro("empanada"))
+print("Cliente 2:", agregar_pedido_seguro("jugo"))</textarea>
+      </div>
+
+      <p>
+        Cuando diseñas una función que recibirá tres o más datos, vale la pena detenerse unos segundos a pensar en cómo
+        la leerá otra persona seis meses después. Si ves una llamada como <code>emitir_pasaje("arica", "adulto mayor")</code>
+        sin nombres de parámetro, tienes que recordar la firma de memoria para confirmar qué significa el segundo valor.
+        Al escribir argumentos con nombre para los parámetros opcionales, el código se vuelve autodocumentado y resistente
+        a reordenamientos futuros. También es una buena costumbre comprobar las llamadas borde —como pasar solo el
+        argumento obligatorio o pasar todos explícitamente— antes de dar la función por terminada.
+      </p>
+
       <div class="callout">
-        <div class="callout-title">Nunca pongas un argumento posicional después de uno keyword en una llamada</div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          En la llamada puedes mezclar ambos, pero los posicionales van siempre primero:
-          <code>fn("harry", tipo="hámster")</code> es válido, mientras que <code>fn(tipo="hámster", "harry")</code> lanza
-          <code>SyntaxError: positional argument follows keyword argument</code>.
+          Cambia <code>carrito=None</code> por <code>carrito=[]</code> y borra el <code>if carrito is None:</code> para ver
+          con tus propios ojos cómo el carrito del Cliente 2 hereda la empanada del Cliente 1. Luego vuelve a dejar la
+          versión segura con <code>None</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">No pases el mismo parámetro dos veces (posicional + keyword)</div>
+      <div class="interactive-widget" id="m7-mutable-default-lab">
+        <div class="widget-title">Trampa del default mutable: <code>lista=[]</code> vs. <code>lista=None</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-del" id="m7-mdl-bad">Modo Trampa: lista=[]</button>
+          <button type="button" class="code-btn btn-viz-add" id="m7-mdl-good">Modo Seguro: lista=None</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m7-mdl-call-a">Llamar agregar('a')</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m7-mdl-call-b">Llamar agregar('b')</button>
+          <button type="button" class="code-btn" id="m7-mdl-reset">↺ Reiniciar</button>
+        </div>
+        <div class="demo-code-line" id="m7-mdl-code"></div>
+        <div class="demo-code-line" id="m7-mdl-out" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="code-playground" data-filename="error_argumento_faltante.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">def saludar(nombre):
+    print(f"Hola, {nombre}")
+
+saludar()</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar un argumento obligatorio o escribir mal su nombre</div>
         <p>
-          Escribir <code>describir_mascota("harry", nombre="willie")</code> provoca
-          <code>TypeError: got multiple values for argument 'nombre'</code>.
+          Si omites un parámetro sin valor por defecto, Python 3.12 detiene la ejecución con:
+        </p>
+        <pre><code>TypeError: saludar() missing 1 required positional argument: 'nombre'</code></pre>
+        <p>
+          Y si pasas un argumento con un nombre que no existe en la firma (por ejemplo <code>f(b=1)</code> cuando el
+          parámetro se llama <code>a</code>), obtendrás:
+        </p>
+        <pre><code>TypeError: f() got an unexpected keyword argument 'b'</code></pre>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>[]</code> o <code>{}</code> como valor por defecto</div>
+        <p>
+          Escribir <code>def registrar(x, historial=[]):</code> no crea una lista nueva por llamada: reutiliza siempre la
+          misma instancia creada al definir la función. Usa siempre <code>historial=None</code> seguido de
+          <code>if historial is None: historial = []</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Cuidado también con diccionarios y conjuntos como defaults</div>
-        <p>
-          La trampa del default mutable aplica igual a <code>{}</code> y <code>set()</code>. Usa siempre <code>None</code>
-          como valor por defecto e inicializa adentro.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="callout">
-        <div class="callout-title">El error <code>TypeError: missing 1 required positional argument</code></div>
-        <p>
-          Cuando veas este mensaje en un traceback, revisa la firma de <code>def</code>: te indica exactamente qué
-          parámetro sin valor por defecto olvidaste enviar en la llamada. También ocurre si envías argumentos de más en
-          una función que no usa <code>*args</code>, en cuyo caso verás el mensaje complementario
-          <code>takes N positional arguments but M were given</code>.
-        </p>
-      </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. Dada <code>def calcular_envio(ciudad, peso=1):</code>, ¿cuál llamada produce <code>TypeError</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: peso tiene valor por defecto 1, así que pasar solo ciudad es válido.">
+            <input type="radio" name="q-m7-2-1" value="a" /> <code>calcular_envio("lima")</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: con argumentos con nombre el orden puede invertirse libremente.">
+            <input type="radio" name="q-m7-2-1" value="b" /> <code>calcular_envio(peso=3, ciudad="quito")</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! ciudad es obligatorio y no tiene valor por defecto; omitirlo lanza TypeError.">
+            <input type="radio" name="q-m7-2-1" value="c" /> <code>calcular_envio(peso=2)</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-8-3"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-4"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-5"></div>
-    `
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M6) Dentro de un bucle <code>while</code>, ¿qué sentencia omite solo la iteración actual y regresa a evaluar la condición?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: break abandona el bucle por completo.">
+            <input type="radio" name="q-m7-2-2" value="a" /> <code>break</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! continue salta el resto de la vuelta actual y vuelve arriba.">
+            <input type="radio" name="q-m7-2-2" value="b" /> <code>continue</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: return sale de la función entera, no solo de una iteración.">
+            <input type="radio" name="q-m7-2-2" value="c" /> <code>return</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Cuál es la forma segura de definir un parámetro opcional que acumula elementos en una lista?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Usar None y crear [] dentro del cuerpo asegura una lista fresca en cada llamada.">
+            <input type="radio" name="q-m7-2-3" value="a" /> <code>def agregar(x, lista=None):</code> y crear <code>[]</code> si es <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: lista=[] se crea una sola vez y comparte datos entre llamadas distintas.">
+            <input type="radio" name="q-m7-2-3" value="b" /> <code>def agregar(x, lista=[]):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el valor por defecto debe ir después de los parámetros obligatorios y no ser mutable.">
+            <input type="radio" name="q-m7-2-3" value="c" /> <code>def agregar(lista=[], x=0):</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-3"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-4"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-5"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Los argumentos posicionales dependen del orden exacto; los argumentos con nombre (<code>clave=valor</code>) no.</li>
+          <li>Los parámetros con valor por defecto van siempre después de los obligatorios.</li>
+          <li>Omitir un argumento obligatorio o equivocar el nombre de un keyword argument lanza <code>TypeError</code>.</li>
+          <li>Los valores por defecto se evalúan una sola vez al definir la función, no en cada llamada.</li>
+          <li>Nunca uses <code>[]</code> ni <code>{}</code> como valor por defecto; usa <code>None</code> e inicializa adentro.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-3">Lección 3: Valores de retorno</a> descubrirás por qué
+          <code>return</code> convierte a tus funciones en bloques componibles y por qué olvidar <code>return</code> devuelve <code>None</code>.
+        </p>
+      </section>
+`
   },
   {
     id: "m7-leccion-3",
+    v: 2,
     title: "Lección 3. Valores de retorno",
     isSub: false,
     html: `
-      <h1>Lección 3 — Valores de retorno</h1>
-      <p>
-        Muchas personas que empiezan a programar escriben funciones que calculan un precio o formatean un nombre y lo
-        muestran con <code>print()</code> al final. Eso funciona si solo quieres verlo en la consola, pero en cuanto
-        intentas guardar ese resultado en una base de datos, sumarle el envío o pasarlo a otra función, descubres que la
-        variable recibió <code>None</code>.
-      </p>
-      <p>
-        La sentencia <code>return</code> es el puente que entrega datos procesados desde el interior de una función de
-        vuelta al código llamador, permitiéndote componer funciones pequeñas como bloques de construcción.
+      <h1>Módulo 7 · Lección 3: Valores de retorno</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-2">Pasar argumentos</a> y <a href="#m5-leccion-1">Diccionarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar la diferencia entre mostrar un dato con <code>print()</code> y entregarlo al llamador con <code>return</code>.</li>
+            <li>Diagnosticar por qué una función sin <code>return</code> entrega <code>None</code> y rompe operaciones posteriores.</li>
+            <li>Devolver estructuras ricas (diccionarios y tuplas) y desempaquetar múltiples valores devueltos.</li>
+            <li>Usar salidas tempranas (<em>early return</em>) para simplificar validaciones y conectar funciones con bucles <code>while</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Piensa en una calculadora de bolsillo: si calculas el descuento de una compra y el resultado solo se pinta en un
+        cartel en la pared, no puedes volver a usarlo para sumarle el envío ni guardarlo en una boleta. Hasta ahora tus
+        funciones imprimían directo en pantalla; en esta lección aprenderás a devolver valores con <code>return</code> para
+        que el resto del programa pueda almacenarlos, combinarlos y probarlos.
       </p>
 
-      <h2>3.1 Diferencia crucial entre <code>return</code> y <code>print()</code></h2>
+      <h2>1. <code>print()</code> muestra; <code>return</code> entrega un valor</h2>
       <p>
-        <code>print()</code> solo dibuja texto en la pantalla y devuelve <code>None</code>. En cambio, <code>return</code>
-        termina inmediatamente la ejecución de la función, destruye su marco local en la pila de llamadas y entrega el
-        objeto resultante al punto exacto donde se hizo la llamada. Si una función llega al final sin ejecutar ningún
-        <code>return</code>, Python devuelve implícitamente <code>None</code>.
+        La distinción entre <code>print()</code> y <code>return</code> es una de las ideas más importantes de toda la
+        programación. <code>print()</code> envía texto a la pantalla para que una persona lo lea, pero no entrega nada al
+        código que llamó a la función: toda función que termina sin ejecutar un <code>return</code> devuelve
+        automáticamente <code>None</code>.
       </p>
+      <p>
+        En cambio, <code>return valor</code> detiene inmediatamente la función y le devuelve ese objeto al punto exacto
+        donde fue llamada. Así puedes guardar el resultado en una variable, pasarlo como argumento a otra función o
+        compararlo dentro de un <code>if</code>. Gracias a <code>return</code>, tus funciones se convierten en piezas
+        reutilizables y verificables automáticamente con muchos casos de prueba distintos.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-3-a">En el siguiente bloque, ¿qué valor queda guardado en la variable <code>r1</code> frente a la variable <code>r2</code>?</label>
+          <textarea id="pred-m7-3-a" class="predict-input" rows="2" placeholder="Escribe qué contiene r1 y qué contiene r2..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>r1</code> recibe <code>None</code> porque <code>doble_impreso</code> solo imprimió y no devolvió nada; <code>r2</code> recibe el entero <code>20</code>.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="return_vs_print.py">
-        <textarea class="code-editor" spellcheck="false">def formatear_con_print(nombre, apellido):
-    print(f"{nombre} {apellido}".title())
+        <textarea class="code-editor" spellcheck="false">def doble_impreso(n):
+    print("Impreso dentro:", n * 2)
 
-def formatear_con_return(nombre, apellido):
-    return f"{nombre} {apellido}".title()
+def doble_devuelto(n):
+    return n * 2
 
-a = formatear_con_print("ada", "lovelace")
-b = formatear_con_return("ada", "lovelace")
-print("Valor guardado en a:", a)
-print("Valor guardado en b:", b)</textarea>
+r1 = doble_impreso(10)
+r2 = doble_devuelto(10)
+print("Valor guardado en r1:", r1)
+print("Valor guardado en r2:", r2)
+print("Puedo seguir operando r2 + 5 =", r2 + 5)</textarea>
       </div>
-
-      <p>
-        En la línea 7, <code>formatear_con_print</code> imprime <code>Ada Lovelace</code> en la consola, pero no retorna
-        nada explícito; por eso la variable <code>a</code> recibe <code>None</code>. Este comportamiento sorprende a
-        quienes vienen de lenguajes con procedimientos separados (<code>void</code>), pero en Python <em>toda</em> función
-        devuelve siempre un objeto: si no escribes <code>return</code>, el intérprete inserta un
-        <code>return None</code> invisible al final del bloque. Si luego intentaras ejecutar <code>a.upper()</code>, tu
-        programa explotaría con:
-      </p>
-
-      <div class="code-block"><pre><code>a = formatear_con_print("ada", "lovelace")
-print(a.upper())
-
-# Traceback (most recent call last):
-#   File "none_err.py", line 2, in &lt;module&gt;
-#     print(a.upper())
-# AttributeError: 'NoneType' object has no attribute 'upper'</code></pre></div>
-
-      <p>
-        En contraste, en la línea 8, <code>formatear_con_return</code> entrega el string <code>"Ada Lovelace"</code> a la
-        variable <code>b</code>, lista para almacenarse en un diccionario, compararse o transformarse después. Piensa en
-        la diferencia así: <code>print()</code> es un altavoz para el usuario humano frente al monitor, mientras que
-        <code>return</code> es el conducto interno mediante el cual las piezas del programa intercambian datos entre sí.
-      </p>
 
       <div class="interactive-widget" id="m7-blackbox">
         <div class="widget-title">Demo "Caja negra": <code>print()</code> vs. <code>return</code></div>
@@ -446,189 +593,270 @@ print(a.upper())
         <div class="demo-code-line" id="m7-bb-out"></div>
       </div>
 
-      <h2>3.2 Argumentos opcionales, diccionarios y retorno múltiple en tupla</h2>
+      <h2>2. Devolver diccionarios y múltiples valores</h2>
       <p>
-        Puedes hacer que un parámetro sea opcional asignándole una cadena vacía <code>segundo_nombre=""</code> o
-        <code>None</code> por defecto y comprobándolo con <code>if</code> antes de construir el retorno. Además, una
-        función puede devolver estructuras completas como un diccionario o incluso <strong>múltiples valores</strong>
-        separados por comas (que Python empaqueta automáticamente en una tupla).
+        <code>return</code> no se limita a números o textos: puede devolver listas, diccionarios o tuplas con varios datos
+        empaquetados a la vez. Cuando construyes un perfil de cliente o el resumen de una boleta, devolver un diccionario
+        permite acceder a cada campo por su clave (<code>boleta["total"]</code>) de manera clara y ordenada, y agregar
+        campos opcionales solo cuando el llamador entregue información adicional.
+      </p>
+      <p>
+        También puedes devolver dos o más valores separados por comas —por ejemplo <code>return minimo, maximo</code>— y
+        Python los empaqueta automáticamente en una tupla que el llamador puede desempaquetar en una sola línea. Este
+        patrón mantiene cada función enfocada en producir datos limpios, dejando al programa principal la decisión de
+        cómo mostrarlos o guardarlos.
       </p>
 
       <div class="code-playground" data-filename="persona_dict.py">
-        <textarea class="code-editor" spellcheck="false">def construir_persona(nombre, apellido, segundo="", edad=None):
-    completo = f"{nombre} {segundo} {apellido}" if segundo else f"{nombre} {apellido}"
-    persona = {"nombre": completo.title()}
-    if edad is not None:
-        persona["edad"] = edad
-    return persona
+        <textarea class="code-editor" spellcheck="false">def construir_boleta(cliente, subtotal, descuento=0):
+    """Devuelve un diccionario con el resumen de compra."""
+    total = subtotal - descuento
+    return {
+        "cliente": cliente.title(),
+        "subtotal": subtotal,
+        "total": total
+    }
 
-def dividir_con_resto(a, b):
-    return a // b, a % b   # Devuelve tupla (cociente, resto)
-
-musico = construir_persona("jimi", "hendrix", edad=27)
-coc, res = dividir_con_resto(17, 5)
-print(musico)
-print(f"Cociente={coc}, Resto={res}")</textarea>
+boleta = construir_boleta("sofía paredes", 8500, 850)
+print(boleta)
+print("Total a pagar:", boleta["total"])</textarea>
       </div>
 
       <p>
-        En la línea 2 usamos una expresión ternaria junto con el hecho de que <code>""</code> es <em>falsy</em> para
-        incluir el segundo nombre solo si fue proporcionado. En la línea 4 comprobamos <code>if edad is not None:</code>
-        (en lugar de <code>if edad:</code>) para que una edad válida igual a <code>0</code> —por ejemplo un recién
-        nacido— sí se incluya en el diccionario en vez de ignorarse por ser <em>falsy</em>.
+        Otro beneficio decisivo de usar valores de retorno aparece cuando encadenas varias funciones pequeñas para
+        construir un flujo completo. Por ejemplo, una primera función limpia el nombre del cliente, una segunda calcula
+        el descuento según el monto y una tercera arma el diccionario final de la boleta. Como cada pieza recibe datos
+        por parámetro y devuelve un resultado limpio en lugar de imprimirlo directo, puedes combinarlas en cualquier
+        orden, reutilizarlas en otros archivos y probar cada una de manera aislada con casos típicos, casos borde y
+        entradas vacías.
       </p>
       <p>
-        En la línea 9, <code>return a // b, a % b</code> empaqueta ambos resultados en una tupla <code>(3, 2)</code>, que
-        en la línea 12 desempaquetamos limpiamente en <code>coc, res</code>. Esta capacidad de devolver múltiples valores
-        sin crear clases auxiliares es una de las características más cómodas de Python.
+        Cuando depures una función que devuelve un resultado inesperado, revisa siempre todas sus ramas condicionales:
+        si un bloque <code>if</code> devuelve un número pero olvidaste el <code>return</code> en el bloque
+        <code>else</code>, Python entregará <code>None</code> únicamente cuando caiga en esa rama secundaria, provocando
+        un error difícil de detectar si no probaste ambos caminos.
       </p>
 
-      <h2>3.3 Combinar funciones limpias dentro de un bucle <code>while</code></h2>
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Llama a <code>construir_boleta("mateo", 4000)</code> sin el tercer argumento y comprueba cómo el valor por
+          defecto <code>descuento=0</code> deja intacto el total en el diccionario devuelto.
+        </p>
+      </div>
+
+      <h2>3. Salida temprana (<em>early return</em>) y funciones dentro de <code>while</code></h2>
       <p>
-        Cuando separas la lógica de formateo en una función pura con <code>return</code> y la interacción con el usuario
-        en un bucle <code>while</code>, tu código queda modular y fácil de probar sin depender de <code>input()</code>
-        dentro de la función.
+        Como <code>return</code> termina la función al instante, puedes validar casos borde arriba del cuerpo y salir
+        temprano sin anidar múltiples <code>else</code>. Además, las funciones que devuelven valores encajan de maravilla
+        dentro de bucles interactivos <code>while</code>: el bucle se encarga de pedir datos al usuario con <code>input()</code>
+        y la función se mantiene pura, dedicada únicamente al cálculo o formato.
       </p>
-
-      <div class="code-playground" data-filename="while_function.py">
-        <textarea class="code-editor" spellcheck="false">def crear_etiqueta(nombre, rol="miembro"):
-    return f"[{rol.upper()}] {nombre.strip().title()}"
-
-for dato in ("ana", "luis", "sofia"):
-    etiqueta = crear_etiqueta(dato)
-    print(etiqueta)</textarea>
-      </div>
-
       <p>
-        Aquí <code>crear_etiqueta</code> no imprime nada por sí sola; se limita a transformar entradas y retornar texto
-        limpio, dejando al bucle exterior decidir si lo imprime, lo guarda en una lista o lo envía por red. Cuando
-        combines esto con un bucle <code>while activo:</code> que pida datos con <code>input()</code>, podrás reutilizar
-        <code>crear_etiqueta</code> tanto en el bucle interactivo como en pruebas unitarias automáticas sin tener que
-        simular entradas de teclado para verificar que el formato funciona bien.
+        Separar la lógica de cálculo de la entrada por teclado hace que tu código sea mucho más fácil de probar: puedes
+        verificar <code>formatear_ubicacion</code> con diez combinaciones de ciudades y países en un segundo sin tener
+        que teclearlas a mano cada vez.
       </p>
 
-      <div class="callout">
-        <div class="callout-title">Código inalcanzable después de <code>return</code></div>
+      <div class="code-playground" data-filename="while_function.py" data-inputs="valparaíso|chile|no">
+        <textarea class="code-editor" spellcheck="false">def formatear_ubicacion(ciudad, pais):
+    """Devuelve 'Ciudad, País' con mayúsculas iniciales."""
+    if not ciudad or not pais:
+        return "Ubicación incompleta"
+    return f"{ciudad.strip().title()}, {pais.strip().title()}"
+
+while True:
+    c = input("Ciudad: ")
+    p = input("País: ")
+    print("Registrado:", formatear_ubicacion(c, p))
+    if input("¿Otra ubicación? (si/no): ").strip().lower() == "no":
+        break</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>return</code> y operar con <code>None</code></div>
         <p>
-          En cuanto Python ejecuta un <code>return</code>, sale de la función inmediatamente y destruye su marco de pila.
-          Cualquier línea escrita debajo de un <code>return</code> incondicional dentro del mismo bloque jamás se
-          ejecutará (código muerto).
+          Si olvidas escribir <code>return</code> en una función de cálculo y luego haces <code>resultado + 500</code>,
+          Python 3.12 detiene el programa con:
+        </p>
+        <pre><code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code></pre>
+        <p>
+          Cada vez que veas <code>NoneType</code> en un error aritmético, revisa la función que produjo esa variable: casi
+          siempre usó <code>print()</code> en lugar de <code>return</code> o le faltó un <code>return</code> en una rama <code>if</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Un <code>return</code> temprano limpia los <code>if-else</code> anidados</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: código inalcanzable después de <code>return</code></div>
         <p>
-          Dentro de una función, si validas un error al principio con <code>if not datos: return None</code>, no necesitas
-          envolver el resto de la función en un <code>else:</code> gigante. Este patrón, llamado <strong>cláusula de
-          guarda</strong>, mantiene la lógica principal alineada con poca sangría y resulta mucho más fácil de leer y
-          mantener.
+          Cualquier línea escrita dentro de la misma rama <em>después</em> de <code>return</code> nunca se ejecuta porque
+          la función ya salió y devolvió el control al llamador. Coloca siempre el <code>return</code> al final de la
+          rama correspondiente.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title"><code>return</code> sin valor equivale a <code>return None</code></div>
-        <p>
-          Escribir <code>return</code> a secas sirve para salir temprano de una función procedimiento, devolviendo
-          <code>None</code> explícitamente al llamador cuando ya no hay nada más que procesar dentro del bloque.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="callout">
-        <div class="callout-title">No olvides desempaquetar o indexar cuando retornas varios valores</div>
-        <p>
-          Si una función hace <code>return x, y</code> y la asignas a una sola variable <code>res = fn()</code>,
-          <code>res</code> será una tupla <code>(x, y)</code>, no el primer número. Si intentas sumarle <code>1</code> a
-          <code>res</code>, Python lanzará <code>TypeError: can only concatenate tuple (not "int") to tuple</code>.
-          Desempaqueta siempre con <code>x, y = fn()</code>.
-        </p>
-      </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué devuelve una función en Python si llega al final de su cuerpo sin ejecutar ningún <code>return</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no inventa 0 como valor de retorno por defecto.">
+            <input type="radio" name="q-m7-3-1" value="a" /> <code>0</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Toda función sin return devuelve implícitamente None.">
+            <input type="radio" name="q-m7-3-1" value="b" /> <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: omitir return es completamente válido en Python y no lanza SyntaxError.">
+            <input type="radio" name="q-m7-3-1" value="c" /> Lanza <code>SyntaxError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
 
-      <div class="exercise-judge" data-exercise-id="ej-8-6"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-7"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-8"></div>
-    `
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M6) Al leer un comando de salida con <code>input()</code> dentro de un <code>while</code>, ¿qué encadenamiento evita fallos por mayúsculas o espacios?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! .strip().lower() elimina espacios en los bordes y normaliza a minúsculas.">
+            <input type="radio" name="q-m7-3-2" value="a" /> <code>.strip().lower()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .title() deja la primera letra en mayúscula y no quita espacios externos.">
+            <input type="radio" name="q-m7-3-2" value="b" /> <code>.title()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: int() fallaría con ValueError al recibir texto como 'no' o 'fin'.">
+            <input type="radio" name="q-m7-3-2" value="c" /> <code>int()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Quieres escribir una función <code>aplicar_iva(monto)</code> cuyo resultado se sumará después al costo de envío. ¿Qué debe hacer al final?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: print() solo muestra en pantalla y devuelve None, impidiendo sumar el envío.">
+            <input type="radio" name="q-m7-3-3" value="a" /> <code>print(monto * 1.19)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: break solo funciona dentro de bucles for o while.">
+            <input type="radio" name="q-m7-3-3" value="b" /> <code>break monto * 1.19</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! return entrega el número calculado para seguir operando con él.">
+            <input type="radio" name="q-m7-3-3" value="c" /> <code>return monto * 1.19</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-7"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-8"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>print()</code> muestra texto para humanos; <code>return</code> entrega un objeto real al código que llamó.</li>
+          <li>Una función que termina sin ejecutar <code>return</code> devuelve automáticamente <code>None</code>.</li>
+          <li>Puedes devolver números, textos, listas, diccionarios o varios valores empaquetados en una tupla.</li>
+          <li>El <em>early return</em> permite resolver casos borde arriba de la función y mantener el código plano.</li>
+          <li>Separa la lógica de cálculo (función con <code>return</code>) de la interacción por teclado (<code>input()</code>/<code>print()</code>).</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-4">Lección 4: Pasar una lista a una función</a> verás qué
+          ocurre cuando una función modifica una lista recibida como argumento y cómo proteger el original con una copia.
+        </p>
+      </section>
+`
   },
   {
     id: "m7-leccion-4",
+    v: 2,
     title: "Lección 4. Pasar una lista a una función",
     isSub: false,
     html: `
-      <h1>Lección 4 — Pasar una lista a una función</h1>
-      <p>
-        Supongamos que escribes una función <code>procesar_cola(pendientes)</code> para imprimir reportes de una lista de
-        pedidos y usas <code>pendientes.pop()</code> dentro de un bucle <code>while</code>. Todo funciona de maravilla
-        hasta que, unas líneas más abajo, otro módulo intenta volver a leer la lista original de pedidos y la encuentra
-        completamente vacía <code>[]</code>.
-      </p>
-      <p>
-        ¿Por qué se vació la lista del llamador si solo la pasaste como argumento? Entender el modelo de paso de argumentos
-        de Python —conocido como <strong>paso por referencia de objeto</strong> (<em>pass-by-object-reference</em>)— es
-        esencial para controlar cuándo una función debe modificar una lista y cuándo debe protegerla.
+      <h1>Módulo 7 · Lección 4: Pasar una lista a una función</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-3">Valores de retorno</a> y <a href="#m5-leccion-4">Referencias y copias</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Pasar listas a funciones para procesar colecciones de pedidos, puntajes o nombres sin repetir código.</li>
+            <li>Explicar por qué mutar una lista dentro de una función afecta directamente a la lista original del llamador.</li>
+            <li>Proteger la lista original enviando una copia con <code>lista[:]</code> o <code>lista.copy()</code>.</li>
+            <li>Distinguir entre una función mutadora (efecto secundario) y una función pura que devuelve una lista nueva.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En el Módulo 5 aprendiste que dos variables pueden apuntar exactamente a la misma lista en memoria. Al pasar una
+        lista como argumento a una función ocurre lo mismo: el parámetro recibe una referencia al objeto original, no una
+        fotocopia. Si la función vacía esa lista con <code>.pop()</code>, la lista original de tu programa también queda
+        vacía. En esta lección aprenderás cuándo aprovechar ese comportamiento y cuándo proteger tus datos.
       </p>
 
-      <h2>4.1 Paso por referencia de objeto: mutación permanente dentro de funciones</h2>
+      <h2>1. Modificar una lista compartida dentro de una función</h2>
       <p>
-        Cuando pasas una lista a una función, Python <strong>no copia</strong> sus elementos en memoria (eso sería lento si
-        la lista tuviera un millón de ítems). En su lugar, pasa la referencia al mismo objeto lista en el <em>heap</em>.
-        Tanto la variable externa como el parámetro interno apuntan exactamente a la misma caja en memoria.
+        Cuando pasas una lista a una función que usa <code>while lista:</code> y <code>.pop()</code> para mover tareas de
+        una cola de pendientes a una lista de completados, la modificación es permanente y visible desde afuera apenas
+        termina la llamada. Esto resulta eficiente porque evita duplicar datos grandes cuando realmente quieres consumir la
+        cola original y actualizar su estado en el programa principal.
       </p>
+      <p>
+        Fíjate en la diferencia respecto a los números o cadenas inmutables: si recibes un entero y lo reasignas adentro,
+        la variable original afuera no cambia; pero si recibes una lista mutable y llamas a métodos como <code>.pop()</code>,
+        <code>.append()</code> o <code>.remove()</code>, estás editando el mismo objeto compartido en memoria.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-4-a">Después de llamar a <code>despachar_pedidos(cola, listos)</code>, ¿cuántos elementos quedarán dentro de <code>cola</code>?</label>
+          <textarea id="pred-m7-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Quedarán <code>0</code> elementos (<code>[]</code>) porque el parámetro apunta a la misma lista <code>cola</code> y <code>.pop()</code> la vació por completo.</p>
+        </div>
+      </details>
 
       <div class="code-playground" data-filename="printing_models.py">
-        <textarea class="code-editor" spellcheck="false">def imprimir_modelos(pendientes, completados):
+        <textarea class="code-editor" spellcheck="false">def despachar_pedidos(pendientes, despachados):
+    """Mueve cada pedido pendiente a la lista de despachados."""
     while pendientes:
         actual = pendientes.pop()
-        print(f"Imprimiendo: {actual}")
-        completados.append(actual)
+        print(f"Despachando: {actual}")
+        despachados.append(actual)
 
-def mostrar_completados(completados):
-    print("\\nModelos completados:")
-    for modelo in completados:
-        print("-", modelo)
-
-pendientes = ["funda", "robot", "dodecaedro"]
-completados = []
-imprimir_modelos(pendientes, completados)
-mostrar_completados(completados)
-print("Pendientes tras llamar:", pendientes)</textarea>
+cola = ["marraqueta", "empanada", "kuchen"]
+listos = []
+despachar_pedidos(cola, listos)
+print("Cola original tras llamar:", cola)
+print("Despachados:", listos)</textarea>
       </div>
 
+      <h2>2. Proteger el original enviando una copia (<code>lista[:]</code>)</h2>
       <p>
-        En la línea 14 pasamos <code>pendientes</code> y <code>completados</code> a <code>imprimir_modelos</code>. Dentro
-        del marco de la función, <code>pendientes.pop()</code> y <code>completados.append(actual)</code> actúan
-        directamente sobre las listas originales del módulo porque ambos parámetros recibieron las direcciones de memoria
-        de esas dos listas en el <em>heap</em> de Python.
+        ¿Y si necesitas conservar intacto el historial de pedidos originales para imprimir un reporte de cierre o para
+        volver a procesarlo con otra regla? Basta con pasar una copia superficial usando <em>slicing</em>
+        (<code>cola[:]</code>) o <code>cola.copy()</code> en la llamada. La función vacía su copia temporal mientras la
+        lista original permanece intacta en memoria, lista para el resto del programa.
       </p>
       <p>
-        Cuando la función termina en la línea 5, sus parámetros locales desaparecen, pero las mutaciones sobre ambos
-        objetos en memoria permanecen intactas: <code>completados</code> ahora tiene los tres modelos y
-        <code>pendientes</code> quedó vacía <code>[]</code>. Aquí ese efecto es deseable porque cada función cumple una
-        sola responsabilidad clara y explícita dentro del flujo de trabajo.
-      </p>
-
-      <h2>4.2 Proteger la lista original pasando una copia (<code>lista[:]</code> / <code>.copy()</code>)</h2>
-      <p>
-        Si necesitas que la función consuma o reordene los datos sin alterar la lista maestra del llamador, pasa una copia
-        superficial mediante slicing <code>funcion(lista[:])</code> o <code>funcion(lista.copy())</code>.
+        Recuerda que esta protección mediante copia superficial funciona a la perfección para listas de textos o números.
+        Si alguna vez trabajas con listas que contienen diccionarios o listas anidadas, ya sabes desde el Módulo 5 que
+        debes recurrir a una copia profunda para evitar referencias compartidas internas.
       </p>
 
       <div class="code-playground" data-filename="proteger_lista.py">
-        <textarea class="code-editor" spellcheck="false">def vaciar_copia(items):
-    while items:
-        print("Procesando:", items.pop())
+        <textarea class="code-editor" spellcheck="false">def despachar_pedidos(pendientes, despachados):
+    while pendientes:
+        despachados.append(pendientes.pop())
 
-original = ["tarea1", "tarea2", "tarea3"]
-vaciar_copia(original[:])
-print("Original intacta:", original)</textarea>
+cola = ["marraqueta", "empanada", "kuchen"]
+listos = []
+despachar_pedidos(cola[:], listos)
+print("Cola original intacta:", cola)
+print("Despachados:", listos)</textarea>
       </div>
-
-      <p>
-        En la línea 6, Python evalúa primero <code>original[:]</code>, creando una segunda lista independiente en memoria
-        con los mismos tres strings. La función <code>vaciar_copia</code> recibe la referencia a esa copia y la vacía con
-        <code>.pop()</code>, dejando <code>original</code> completamente intacta en la línea 7. Si la lista original
-        tuviera pocos cientos o miles de elementos, esta copia rápida en <code>O(n)</code> es un precio mínimo a pagar por la
-        tranquilidad de mantener intactos tus datos maestros.
-      </p>
 
       <div class="interactive-widget" id="m7-fn-copy-viz">
         <div class="widget-title">Visualizador: pasar <code>lista</code> vs. <code>lista[:]</code> a una función</div>
@@ -643,85 +871,145 @@ print("Original intacta:", original)</textarea>
         <div class="list-visualizer" id="m7-fnc-inner"></div>
       </div>
 
-      <h2>4.3 Bug silencioso de mutación accidental vs. costo de memoria</h2>
+      <h2>3. Funciones puras frente a funciones mutadoras</h2>
       <p>
-        Observa qué ocurre cuando una función ordena con <code>.sort()</code> o limpia una lista compartida sin avisar al
-        llamador: el orden original se destruye en silencio sin ningún error en consola:
+        Una <strong>función pura</strong> nunca altera los argumentos que recibe: crea una lista nueva en su interior,
+        transforma los datos y la devuelve con <code>return</code>. Una <strong>función mutadora</strong> modifica la
+        lista recibida <em>in-place</em> y suele devolver <code>None</code> (igual que <code>lista.sort()</code>). En
+        proyectos reales, preferir funciones puras hace el código más predecible y fácil de probar porque cada llamada
+        depende solo de sus entradas y no deja efectos colaterales escondidos.
       </p>
-
-      <div class="code-block"><pre><code>def obtener_mayor(puntajes):
-    puntajes.sort()          # ¡Muta la lista del llamador!
-    return puntajes[-1]
-
-historial = [50, 95, 70]
-print("Mayor:", obtener_mayor(historial))
-print("Historial cronológico:", historial)  # ¡Quedó alterado: [50, 70, 95]!</code></pre></div>
-
       <p>
-        Hacer copias con <code>[:]</code> protege tus datos, pero implica duplicar la lista en memoria (<code>O(n)</code>). Si la
-        lista tiene millones de registros numéricos, copiarla en cada llamada desperdicia RAM y tiempo de CPU. Por eso, en
-        Python profesional se prefiere que las funciones de lectura no muten sus entradas (usando <code>sorted(puntajes)</code>
-        en vez de <code>puntajes.sort()</code>, o iterando sin <code>.pop()</code>), reservando <code>[:]</code> para
-        casos donde realmente quieras aislar una función mutadora.
+        Una buena regla práctica al nombrar tus funciones es reflejar su intención: si modifica la lista recibida, usa un
+        verbo de acción claro (<code>vaciar_cola</code>, <code>ordenar_en_sitio</code>); si devuelve una lista nueva sin
+        tocar el original, nómbrala según el resultado (<code>aplicar_iva</code>, <code>filtrar_aprobados</code>).
       </p>
 
       <div class="code-playground" data-filename="pure_vs_mutating.py">
-        <textarea class="code-editor" spellcheck="false">def obtener_mayor_seguro(puntajes):
-    """Devuelve el mayor sin alterar el orden de la lista recibida."""
-    return sorted(puntajes)[-1]
+        <textarea class="code-editor" spellcheck="false">def aplicar_iva_puro(precios):
+    """Devuelve una lista nueva con 19% de IVA sin tocar la original."""
+    con_iva = []
+    for p in precios:
+        con_iva.append(round(p * 1.19))
+    return con_iva
 
-historial = [50, 95, 70]
-print("Mayor:", obtener_mayor_seguro(historial))
-print("Historial intacto:", historial)</textarea>
+base = [1000, 2000, 3000]
+finales = aplicar_iva_puro(base)
+print("Base intacta:", base)
+print("Con IVA:", finales)</textarea>
       </div>
 
       <p>
-        <code>sorted(puntajes)</code> crea una copia ordenada temporal dentro de la función y devuelve el último elemento,
-        garantizando que <code>historial</code> conserve su orden cronológico original. De este modo evitas efectos
-        secundarios sorpresa: quien llama a <code>obtener_mayor_seguro(historial)</code> obtiene el dato máximo sin
-        descubrir más adelante que su lista histórica fue reordenada en silencio. En general, siempre que una función no
-        tenga como propósito explícito transformar una colección en su lugar, es preferible trabajar sin mutarla.
+        Elegir entre modificar una lista existente o devolver una copia nueva depende siempre del contrato que quieras
+        ofrecer a quien llame tu función. Si estás escribiendo un despachador de turnos cuya única misión es vaciar una
+        cola compartida, mutar la lista en su sitio ahorra memoria y deja claro el nuevo estado. En cambio, si estás
+        calculando precios con impuesto, filtrando notas aprobadas o normalizando nombres para un reporte, devolver una
+        lista nueva sin tocar la original evita sorpresas desagradables en el resto del programa.
+      </p>
+      <p>
+        Cuando te encuentres con una función escrita por otra persona y tengas dudas sobre si alterará tu lista, una
+        estrategia defensiva rápida consiste en pasar una copia en la llamada o revisar su docstring antes de invocarla.
+        Acostumbrarte a documentar explícitamente si una función muta sus argumentos te evitará bugs sutiles en proyectos
+        colaborativos.
       </p>
 
       <div class="callout">
-        <div class="callout-title">Reasignar el parámetro dentro de la función NO cambia la variable externa</div>
+        <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          Si dentro de <code>def f(items):</code> haces <code>items = []</code> (reasignación con <code>=</code>), solo
-          despegas el nombre local hacia una lista nueva en memoria; la lista externa no se vacía. En cambio,
-          <code>items.clear()</code> o <code>items.pop()</code> sí mutan el objeto compartido por referencia.
+          Cambia el porcentaje en <code>aplicar_iva_puro</code> por un segundo parámetro con valor por defecto
+          <code>tasa=0.19</code> y prueba llamarla con dos tasas distintas sobre la misma lista <code>base</code>,
+          verificando que <code>base</code> nunca cambia.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title"><code>lista[:]</code> no protege listas anidadas (copia superficial)</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: creer que pasar una lista hace una copia automática</div>
         <p>
-          Si pasas una matriz <code>[[1, 2], [3, 4]][:]</code> a una función y esta modifica <code>matriz[0][0] = 99</code>,
-          la matriz original también cambiará porque las sublistas internas siguen compartiéndose por referencia. Usa
-          <code>copy.deepcopy()</code> si hay sublistas mutables.
+          En Python pasar <code>f(mi_lista)</code> entrega una referencia al mismo objeto en memoria. Si dentro de
+          <code>f</code> haces <code>.append()</code>, <code>.pop()</code> o <code>.sort()</code>, la variable
+          <code>mi_lista</code> afuera queda modificada. Usa <code>mi_lista[:]</code> o devuelve una lista nueva si
+          quieres preservar el original.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Documenta en el docstring si tu función muta su argumento</div>
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: hacer <code>return lista.sort()</code> o <code>return lista.append(x)</code></div>
         <p>
-          En Python, funciones que mutan <em>in-place</em> (como <code>list.sort()</code> o <code>list.append()</code>)
-          suelen devolver <code>None</code> a propósito para recordar al programador que modificaron el objeto original en
-          lugar de crear una copia nueva. Sigue la misma convención en tus funciones mutadoras.
+          Tanto <code>.sort()</code> como <code>.append()</code> modifican la lista en su sitio y devuelven
+          <code>None</code>. Si escribes <code>return precios.sort()</code>, tu función devolverá <code>None</code> en
+          lugar de la lista ordenada. Si quieres devolver una lista nueva ordenada sin mutar la original, usa
+          <code>return sorted(precios)</code>.
         </p>
       </div>
 
-      <div class="callout">
-        <div class="callout-title">Nunca iteres sobre una lista y la mutes dentro de la función con <code>for</code></div>
-        <p>
-          Incluso dentro de una función, el <code>for</code> sufre el mismo desfase de índices al borrar elementos. Usa
-          <code>while lista:</code> con <code>.pop()</code> para consumir una cola de trabajo, o devuelve una lista
-          filtrada nueva mediante una comprensión cuando quieras conservar los elementos que cumplen cierto criterio.
-        </p>
-      </div>
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
 
-      <div class="exercise-judge" data-exercise-id="ej-8-9"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-10"></div>
-      <div class="exercise-judge" data-exercise-id="ej-8-11"></div>
-    `
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Si llamas a <code>vaciar(cola[:])</code> donde <code>vaciar</code> usa <code>.pop()</code>, ¿cómo queda <code>cola</code> al terminar?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: cola[:] envió una copia independiente, así que .pop() no toca el original.">
+            <input type="radio" name="q-m7-4-1" value="a" /> Vacía (<code>[]</code>)
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El slicing [:] crea una copia superficial y protege la lista original.">
+            <input type="radio" name="q-m7-4-1" value="b" /> Intacta con todos sus elementos originales
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el slicing [:] es sintaxis válida sobre cualquier lista.">
+            <input type="radio" name="q-m7-4-1" value="c" /> Lanza <code>TypeError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M6) ¿Cuál es la forma segura de vaciar una lista de elementos pendientes uno por uno en un bucle?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar con .pop() mientras recorres directamente con for salta elementos.">
+            <input type="radio" name="q-m7-4-2" value="a" /> <code>for x in pendientes: pendientes.pop()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: leer pendientes[0] sin sacar elementos produce un bucle infinito.">
+            <input type="radio" name="q-m7-4-2" value="b" /> <code>while pendientes: print(pendientes[0])</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! while pendientes: con .pop() reduce la lista hasta vaciarla sin desfasar índices.">
+            <input type="radio" name="q-m7-4-2" value="c" /> <code>while pendientes: actual = pendientes.pop()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué devuelve una función que ejecuta <code>return datos.append(99)</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! .append() muta la lista in-place y siempre devuelve None.">
+            <input type="radio" name="q-m7-4-3" value="a" /> <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .append() no devuelve la lista modificada.">
+            <input type="radio" name="q-m7-4-3" value="b" /> La lista con <code>99</code> al final
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .append() no devuelve el elemento agregado.">
+            <input type="radio" name="q-m7-4-3" value="c" /> El entero <code>99</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-9"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-11"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Al pasar una lista a una función, el parámetro apunta al mismo objeto en memoria que el original.</li>
+          <li>Mutar la lista con <code>.pop()</code> o <code>.append()</code> dentro de <code>def</code> modifica la lista del llamador.</li>
+          <li>Pasa <code>lista[:]</code> o <code>lista.copy()</code> cuando necesites conservar el original intacto.</li>
+          <li>Las funciones puras crean y devuelven una lista nueva con <code>return</code> sin efectos secundarios.</li>
+          <li>Nunca escribas <code>return lista.sort()</code> ni <code>return lista.append(x)</code> porque ambos devuelven <code>None</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-5">Lección 5: Número arbitrario de argumentos (<code>*args</code> / <code>**kwargs</code>)</a>
+          aprenderás a crear funciones flexibles capaces de aceptar cualquier cantidad de datos.
+        </p>
+      </section>
+`
   }
 ];

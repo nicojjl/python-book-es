@@ -81,6 +81,10 @@ def _analyze(source, checks_json):
     has_keyword_call = False
     has_docstring = False
     func_defs = set()
+    func_param_counts = {}
+    has_unused_param = False
+    has_non_const_return = False
+    has_mutable_default = False
     class_defs = set()
     has_subclass = False
     has_subscript_assign = False
@@ -122,6 +126,22 @@ def _analyze(source, checks_json):
                     decorators.add(dec.attr)
         elif isinstance(node, ast.FunctionDef):
             func_defs.add(node.name)
+            func_param_counts[node.name] = len(node.args.args)
+            for dflt in list(node.args.defaults) + [d for d in node.args.kw_defaults if d is not None]:
+                if isinstance(dflt, (ast.List, ast.Dict, ast.Set)):
+                    has_mutable_default = True
+            param_names = [a.arg for a in node.args.args + node.args.posonlyargs + node.args.kwonlyargs]
+            if node.args.vararg:
+                param_names.append(node.args.vararg.arg)
+            if node.args.kwarg:
+                param_names.append(node.args.kwarg.arg)
+            body_loads = {
+                sub.id for stmt in node.body for sub in ast.walk(stmt)
+                if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Load)
+            }
+            for pname in param_names:
+                if pname not in ("self", "cls") and pname not in body_loads:
+                    has_unused_param = True
             for dec in node.decorator_list:
                 has_decorator = True
                 if isinstance(dec, ast.Name):
@@ -140,6 +160,8 @@ def _analyze(source, checks_json):
                 has_docstring = True
         elif isinstance(node, ast.Return) and node.value is not None:
             has_return = True
+            if not isinstance(node.value, ast.Constant):
+                has_non_const_return = True
         elif isinstance(node, ast.Delete):
             statements.add("del")
         elif isinstance(node, ast.For):
@@ -329,6 +351,16 @@ def _analyze(source, checks_json):
             ok = all(f in func_defs for f in chk["requireDefs"])
         elif "requireReturn" in chk:
             ok = (not chk["requireReturn"]) or has_return
+        elif "requireDefParams" in chk:
+            ok = all(func_param_counts.get(fn) == cnt for fn, cnt in chk["requireDefParams"].items())
+        elif "requireParamsUsed" in chk:
+            ok = (not chk["requireParamsUsed"]) or (len(func_defs) >= 1 and not has_unused_param)
+        elif "forbidConstReturn" in chk:
+            ok = (not chk["forbidConstReturn"]) or (has_return and has_non_const_return)
+        elif "requireDefCalled" in chk:
+            ok = all((fn in func_defs and fn in calls) for fn in chk["requireDefCalled"])
+        elif "forbidMutableDefaults" in chk:
+            ok = (not chk["forbidMutableDefaults"]) or (not has_mutable_default)
         elif "requireStarArgs" in chk:
             ok = (not chk["requireStarArgs"]) or has_star_args
         elif "requireKwArgs" in chk:

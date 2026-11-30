@@ -314,3 +314,41 @@ test("M6 (ej-7-1..10) y Proyecto Integrador 2 (ej-m6-p2-1..3) rechazan trampas y
 });
 
 console.log(`\n✅ Total actualizado M6 + Proyecto 2: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("M7 trampas de funciones con el analizador real (print sin return, return fijo, param ignorado, no llamada, default mutable)", () => {
+  // 1. Función que imprime en vez de devolver (requireReturn)
+  const ex6 = exercises["ej-8-6"];
+  assert.equal(runAst('def ciudad_pais(ciudad, pais):\n    print(f"{ciudad}, {pais}")', ex6.astChecks).every((x) => x.ok), false);
+  // 2. return de un valor fijo constante (forbidConstReturn)
+  assert.equal(runAst('def ciudad_pais(ciudad, pais):\n    _ = (ciudad, pais)\n    return "Santiago, Chile"', ex6.astChecks).every((x) => x.ok), false);
+  // 3. Parámetros ignorados (requireParamsUsed)
+  assert.equal(runAst('def ciudad_pais(ciudad, pais):\n    return ciudad.title()', ex6.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
+
+  // 4. Función definida pero nunca llamada (requireDefCalled)
+  const ex2 = exercises["ej-8-2"];
+  assert.equal(runAst('def libro_favorito(titulo):\n    print(titulo)', ex2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex2.solution, ex2.astChecks).every((x) => x.ok), true);
+
+  // 5. Valor por defecto mutable def f(x, lista=[]) (forbidMutableDefaults)
+  const ex8 = exercises["ej-8-8"];
+  assert.equal(runAst('def crear_album(artista, titulo, canciones=[]):\n    return {"artista": artista, "titulo": titulo, "canciones": canciones}', ex8.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
+});
+
+test("M7 todos los ejercicios (ej-8-1..17 y ej-m7-7-2) rechazan trampas y aprueban soluciones", () => {
+  const m7Ids = [
+    "ej-8-1", "ej-8-2", "ej-8-3", "ej-8-4", "ej-8-5",
+    "ej-8-6", "ej-8-7", "ej-8-8", "ej-8-9", "ej-8-10",
+    "ej-8-11", "ej-8-12", "ej-8-13", "ej-8-14", "ej-8-15",
+    "ej-8-16", "ej-8-17", "ej-m7-7-2"
+  ];
+  for (const id of m7Ids) {
+    const ex = exercises[id];
+    const sol = ex.solutionFiles ? ex.solutionFiles[ex.mainFile || "main.py"] : ex.solution;
+    assert.equal(runAst('print("trampa sin def")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar salida sin def`);
+    assert.equal(runAst(sol, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado M7: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

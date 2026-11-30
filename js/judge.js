@@ -567,7 +567,7 @@
           const testResults = [];
 
           for (const t of ex.tests || []) {
-            const testCode = applyTestVars(mainCode, t.vars);
+            const testCode = applyTestVars(mainCode, t.vars) + (t.appendCode ? "\n\n" + String(t.appendCode).trim() + "\n" : "");
             const res = await runPythonCode(testCode, t.inputs || [], {
               files,
               timeoutMs: t.timeoutMs

@@ -207,6 +207,7 @@ print("¿10 es mayor que 3?", 10 > 3)</textarea>
       </p>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-8"></div>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-9"></div>
+            <p>Nota: en estos ejercicios trabajas con montos fijos en variables; la lectura interactiva con <code>input()</code> la verás en el <a href="#m6-leccion-1">Módulo 6 · Lección 1</a>.</p>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-suma-input"></div>
 
       <section class="lesson-summary-box">

@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **111 capítulos totales** (71 en M1–M12) y **231 ejercicios totales** (**67 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **111 capítulos totales** (71 en M1–M12) y **232 ejercicios totales** (**50 legacy en M1–M12** y **62 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 
@@ -14,7 +14,7 @@
 | `m1-leccion-1` | mod-1 | Sí | 1213 | 7 | 8 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m1-leccion-2` | mod-1 | Sí | 955 | 6 | 6 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m1-leccion-3` | mod-1 | Sí | 914 | 6 | 6 | 2 | 4 | 1 | 5 | Sí | Sí | Sí | Sí |
-| `m1-leccion-4` | mod-1 | Sí | 906 | 6 | 6 | 2 | 4 | 2 | 3 | Sí | Sí | Sí | Sí |
+| `m1-leccion-4` | mod-1 | Sí | 928 | 6 | 6 | 2 | 4 | 2 | 3 | Sí | Sí | Sí | Sí |
 | `m1-leccion-5` | mod-1 | Sí | 919 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
 | `m1-leccion-6` | mod-1 | Sí | 907 | 6 | 6 | 2 | 3 | 0 | 2 | Sí | Sí | Sí | Sí |
 | `m1-resumen` | mod-1 | No | 562 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
@@ -47,14 +47,14 @@
 | `m6-leccion-3` | mod-6 | Sí | 920 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m6-resumen` | mod-6 | No | 543 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m6-proyecto-2` | mod-6 | Sí | 905 | 6 | 6 | 2 | 3 | 0 | 3 | Sí | Sí | Sí | Sí |
-| `m7-leccion-1` | mod-7 | No | 718 | 3 | 8 | 0 | 3 | 2 | 2 | No | No | No | No |
-| `m7-leccion-2` | mod-7 | No | 721 | 3 | 8 | 0 | 3 | 3 | 3 | No | No | No | No |
-| `m7-leccion-3` | mod-7 | No | 683 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m7-leccion-4` | mod-7 | No | 733 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m7-leccion-5` | mod-7 | No | 651 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m7-leccion-6` | mod-7 | No | 693 | 3 | 8 | 0 | 3 | 1 | 3 | No | No | No | No |
-| `m7-leccion-7` | mod-7 | No | 754 | 3 | 8 | 0 | 3 | 1 | 0 | No | No | No | No |
-| `m7-resumen` | mod-7 | No | 332 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m7-leccion-1` | mod-7 | Sí | 906 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
+| `m7-leccion-2` | mod-7 | Sí | 919 | 6 | 6 | 2 | 4 | 3 | 3 | Sí | Sí | Sí | Sí |
+| `m7-leccion-3` | mod-7 | Sí | 913 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m7-leccion-4` | mod-7 | Sí | 932 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m7-leccion-5` | mod-7 | Sí | 911 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m7-leccion-6` | mod-7 | Sí | 900 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
+| `m7-leccion-7` | mod-7 | Sí | 930 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
+| `m7-resumen` | mod-7 | No | 533 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m8-leccion-1` | mod-8 | No | 704 | 3 | 8 | 0 | 3 | 2 | 3 | No | No | No | No |
 | `m8-leccion-2` | mod-8 | No | 720 | 3 | 8 | 0 | 3 | 2 | 2 | No | No | No | No |
 | `m8-leccion-3` | mod-8 | No | 719 | 3 | 8 | 0 | 3 | 2 | 4 | No | No | No | No |
@@ -87,28 +87,11 @@
 
 ## 2. Ejercicios legacy: M1–M12 frente a M13–M18
 
-- **M1–M12 (alcance Fase 3):** **67** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **65** | **solo regex**: **67** | **con `inputs`**: **10** | starters pre-resueltos: **8** | con test trivial: **2**.
+- **M1–M12 (alcance Fase 3):** **50** ejercicios legacy → con test oculto: **0** | con `hints`: **0** | con `level`: **0** | con **1 solo test**: **48** | **solo regex**: **50** | **con `inputs`**: **9** | starters pre-resueltos: **7** | con test trivial: **1**.
 - **M13–M18 (fuera de alcance en Fase 3):** **62** ejercicios legacy (starters pre-resueltos: **1**, correspondiente a `ej-e15-5`).
 
 | ID | Lección | Tests | Oculto | Hints | Level | Starter pasa tests | Test trivial |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | :--- |
-| `ej-8-1` | `m7-leccion-1` | 1 | No | No | No | No | `^[\s\S]+$` |
-| `ej-8-2` | `m7-leccion-1` | 1 | No | No | No | No | No |
-| `ej-8-3` | `m7-leccion-2` | 1 | No | No | No | No | No |
-| `ej-8-4` | `m7-leccion-2` | 1 | No | No | No | No | No |
-| `ej-8-5` | `m7-leccion-2` | 1 | No | No | No | No | No |
-| `ej-8-6` | `m7-leccion-3` | 1 | No | No | No | No | No |
-| `ej-8-7` | `m7-leccion-3` | 1 | No | No | No | No | No |
-| `ej-8-8` | `m7-leccion-3` | 1 | No | No | No | No | No |
-| `ej-8-9` | `m7-leccion-4` | 1 | No | No | No | No | No |
-| `ej-8-10` | `m7-leccion-4` | 1 | No | No | No | No | No |
-| `ej-8-11` | `m7-leccion-4` | 1 | No | No | No | No | No |
-| `ej-8-12` | `m7-leccion-5` | 1 | No | No | No | No | No |
-| `ej-8-13` | `m7-leccion-5` | 1 | No | No | No | No | No |
-| `ej-8-14` | `m7-leccion-5` | 1 | No | No | No | No | No |
-| `ej-8-15` | `m7-leccion-6` | 1 | No | No | No | No | No |
-| `ej-8-16` | `m7-leccion-6` | 1 | No | No | No | No | No |
-| `ej-8-17` | `m7-leccion-6` | 1 | No | No | No | **Sí** | No |
 | `ej-9-1` | `m8-leccion-1` | 1 | No | No | No | No | No |
 | `ej-9-2` | `m8-leccion-1` | 1 | No | No | No | No | No |
 | `ej-9-3` | `m8-leccion-1` | 1 | No | No | No | No | No |
@@ -218,7 +201,7 @@ Enunciados y secuencias que siguen de cerca *Python Crash Course* (Eric Matthes)
 | **3E** | `mod-4` | 0 lecc. + 1 res. | 15 | 0 | 0 | M (~2 h) | L1–L5 + resumen; corregir starter `ej-5-12` y tests triviales `ej-5-12`, `ej-5-13`; reemplazar alienígenas. |
 | **3F** | `mod-5` | 0 lecc. + 1 res. | 14 | 0 | 0 | M (~2.5 h) | L1–L4 + resumen; **hogar único de referencias, `is` vs `==` y copias (`copy`/`deepcopy`) en M5-L4** (junto a `deepcopy_demo.py`); limpiar `lambda` prematuro en M5-L3; corregir `ej-6-12`. |
 | **3G** | `mod-6` | 0 lecc. + 1 res. | 13 | 0 | 0 | M (~2.5 h) | L1–L3 + resumen + **Proyecto integrador 2** (encuesta/gestor interactivo); añadir `data-inputs` a los 6 playgrounds de M6 hoy en `SKIP`. |
-| **3H** | `mod-7` | 7 lecc. + 1 res. | 17 | 1 | 1 | L (~3 h) | L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial y puente de depuración. |
+| **3H** | `mod-7` | 0 lecc. + 1 res. | 18 | 0 | 0 | L (~3 h) | L1–L7 + resumen; corregir starter `ej-8-17` y test trivial `ej-8-1`; integrar práctica guiada de documentación oficial y puente de depuración. |
 | **3I** | `mod-8` | 6 lecc. + 1 res. | 15 | 0 | 1 | L (~3 h) | L1–L6 + resumen; corregir test trivial `ej-9-15`; reemplazar Restaurante/Usuarios/Helados por dominio propio; práctica de docs stdlib. |
 | **3J** | `mod-9` | 4 lecc. + 1 res. | 13 | 5 | 0 | L (~3 h) | L1–L4 + resumen + **Proyecto integrador 3** (gestor persistente JSON/archivos); corregir 5 starters (`ej-10-3/4/6/9/11`) y añadir `data-inputs` a 4 playgrounds en `SKIP`. |
 | **3K** | `mod-10` | 3 lecc. + 1 res. | 3 | 2 | 0 | M (~2.5 h) | L1–L3 + resumen; **reforzar práctica** (de 3 a 6–9 ejercicios); corregir starters `ej-11-1`, `ej-11-3`; puente de depuración guiada por pruebas. |

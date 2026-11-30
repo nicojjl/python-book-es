@@ -921,7 +921,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
     solTestTasks.push({
       id: `sol::${exId}::${ti}`,
       kind: "exec",
-      code: applyTestVars(mainSol, t.vars),
+      code: applyTestVars(mainSol, t.vars) + (t.appendCode ? "\n\n" + String(t.appendCode).trim() + "\n" : ""),
       files: extraSolFiles,
       useVfs: Boolean(ex.useVfs),
       inputs: t.inputs || [],
@@ -945,7 +945,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
     starterTasks.push({
       id: `starter::${exId}::${ti}`,
       kind: "exec",
-      code: applyTestVars(mainStarter, t.vars),
+      code: applyTestVars(mainStarter, t.vars) + (t.appendCode ? "\n\n" + String(t.appendCode).trim() + "\n" : ""),
       files: extraStarterFiles,
       useVfs: Boolean(ex.useVfs),
       inputs: t.inputs || [],
