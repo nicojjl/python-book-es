@@ -469,3 +469,8 @@ ${lotRows.join("\n")}
 
 fs.writeFileSync(OUT_FILE, md, "utf8");
 console.log(`✅ Generado ${path.relative(ROOT, OUT_FILE)} (M1–M12 legacy=${statsM1M12.total}, M13–M18 legacy=${statsM13M18.total}, AST prematuras=${prematureRows.length}).`);
+
+if (statsM1M12.total > 0 || statsM1M12.preSolved > 0 || statsM1M12.trivial > 0 || statsM13M18.total > 0 || statsM13M18.preSolved > 0 || preSolvedSet.size > 0) {
+  console.error("❌ Auditoría fallida: existen ejercicios legacy, tests triviales o starters pre-resueltos.");
+  process.exit(1);
+}

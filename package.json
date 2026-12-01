@@ -10,7 +10,10 @@
     "test:algo": "node tools/test-algo-sorter.mjs",
     "test:ast": "node tools/test-ast.mjs",
     "audit": "node tools/audit.mjs",
-    "test:eval": "node tools/test-eval.mjs"
+    "test:eval": "node tools/test-eval.mjs",
+    "test:worker": "node tools/test-worker-timeout.mjs",
+    "check:links": "node tools/check-links-and-chain.mjs",
+    "test": "npm run validate && npm run test:hints && npm run test:algo && npm run test:ast && npm run test:eval && npm run test:worker && npm run audit && npm run check:links"
   },
   "engines": {
     "node": ">=18.0.0"

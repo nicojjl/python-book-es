@@ -1,9 +1,11 @@
 (function () {
   "use strict";
 
-  const PyBook = (window.PyBook = window.PyBook || {});
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const PyBook = (root.PyBook = root.PyBook || {});
 
   const EXEC_TIMEOUT_MS = 6000;
+  const LOAD_TIMEOUT_MS = 30000;
   const STORAGE_VFS = "pybook_vfs_v1";
   const DEFAULT_VFS_FILES = {
     "pi_digits.txt": "3.1415926535\n  8979323846\n  2643383279\n",
@@ -98,20 +100,34 @@
   }
   let worker = null;
   let reqSeq = 0;
+  let initPromise = null;
   const pending = new Map();
 
   function setStatus(text) {
+    if (typeof document === "undefined") return;
     const statusEl = document.getElementById("runtime-status");
     if (statusEl) statusEl.textContent = text;
   }
 
+  function clearPendingTimers(p) {
+    if (p.loadTimer) {
+      clearTimeout(p.loadTimer);
+      p.loadTimer = null;
+    }
+    if (p.execTimer) {
+      clearTimeout(p.execTimer);
+      p.execTimer = null;
+    }
+  }
+
   function resetWorker(reasonMsg) {
+    initPromise = null;
     if (worker) {
       worker.terminate();
       worker = null;
     }
     for (const [, p] of pending) {
-      clearTimeout(p.timer);
+      clearPendingTimers(p);
       p.resolve({
         ok: false,
         rawOutput: "",
@@ -121,25 +137,46 @@
     pending.clear();
   }
 
+  function armExecTimer(id, p) {
+    if (!p.timeoutMs || p.action === "init" || p.execTimer) return;
+    p.execTimer = setTimeout(() => {
+      resetWorker(
+        "Tu programa parece estar en un bucle infinito. ¿Olvidaste actualizar la variable de la condición?"
+      );
+      setStatus("Python 3 listo");
+    }, p.timeoutMs);
+  }
+
   function getWorker() {
     if (worker) return worker;
     setStatus("Cargando Python...");
-    worker = new Worker("js/pyodide.worker.js");
+    const WorkerCtor = root.Worker || Worker;
+    worker = new WorkerCtor("js/pyodide.worker.js");
     worker.onmessage = (e) => {
-      const msg = e.data;
+      const msg = e.data || {};
       if (msg.type === "ready") {
         setStatus("Python 3 listo");
+        const p = pending.get(msg.id);
+        if (p) {
+          if (p.loadTimer) {
+            clearTimeout(p.loadTimer);
+            p.loadTimer = null;
+          }
+          armExecTimer(msg.id, p);
+        }
         return;
       }
       const p = pending.get(msg.id);
       if (!p) return;
-      clearTimeout(p.timer);
+      clearPendingTimers(p);
       pending.delete(msg.id);
       p.resolve(msg);
     };
     worker.onerror = (err) => {
-      setStatus("Error en Python");
-      resetWorker(err.message || "Error inesperado en el Web Worker.");
+      setStatus("Error al cargar Python");
+      resetWorker(
+        (err && err.message) || "No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo."
+      );
     };
     return worker;
   }
@@ -148,23 +185,30 @@
     const w = getWorker();
     const id = ++reqSeq;
     return new Promise((resolve) => {
-      const timer = timeoutMs
-        ? setTimeout(() => {
-            pending.delete(id);
-            resetWorker(
-              "Tu programa parece estar en un bucle infinito. ¿Olvidaste actualizar la variable de la condición?"
-            );
-            setStatus("Python 3 listo");
-          }, timeoutMs)
-        : null;
+      const loadTimer = setTimeout(() => {
+        resetWorker("No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo.");
+        setStatus("Error al cargar Python");
+      }, LOAD_TIMEOUT_MS);
 
-      pending.set(id, { resolve, timer });
+      pending.set(id, {
+        resolve,
+        loadTimer,
+        execTimer: null,
+        timeoutMs,
+        action: payload.action
+      });
       w.postMessage({ id, ...payload });
     });
   }
 
   async function ensurePyodide() {
-    return callWorker({ action: "init" }, 30000);
+    if (!initPromise) {
+      initPromise = callWorker({ action: "init" }, 0).then((res) => {
+        if (!res || !res.ok) initPromise = null;
+        return res;
+      });
+    }
+    return initPromise;
   }
 
   async function runPythonCode(code, inputs = null, options = {}) {

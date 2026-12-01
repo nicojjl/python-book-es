@@ -803,9 +803,6 @@ body.sidebar-collapsed .sidebar {
   border-color: var(--accent);
   color: #ffffff !important;
 }
-.nav-course-btn span {
-  color: #ffffff !important;
-}
 
 .code-btn.run-btn:hover {
   background: var(--accent-hover);
@@ -1979,9 +1976,6 @@ body.sidebar-collapsed .sidebar {
   background: var(--pomo-accent);
   color: #ffffff !important;
 }
-.nav-course-btn span {
-  color: #ffffff !important;
-}
 
 .pomo-start-btn:active {
   transform: scale(0.95);
@@ -2212,9 +2206,6 @@ body.sidebar-collapsed .sidebar {
   border-color: var(--pomo-accent);
   color: #ffffff !important;
 }
-.nav-course-btn span {
-  color: #ffffff !important;
-}
 
 .pomo-topics-bar {
   display: flex;
@@ -2375,9 +2366,6 @@ body.sidebar-collapsed .sidebar {
 
 .pomo-note-save-btn:hover {
   background: var(--pomo-accent);
-  color: #ffffff !important;
-}
-.nav-course-btn span {
   color: #ffffff !important;
 }
 
@@ -2599,9 +2587,6 @@ body.sidebar-collapsed .sidebar {
 .pomo-alarm-test-btn:hover,
 .pomo-alarm-test-btn.is-ringing {
   background: var(--pomo-accent);
-  color: #ffffff !important;
-}
-.nav-course-btn span {
   color: #ffffff !important;
 }
 
@@ -2852,9 +2837,6 @@ body.sidebar-collapsed .sidebar {
 .complete-btn.completed {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff !important;
-}
-.nav-course-btn span {
   color: #ffffff !important;
 }
 

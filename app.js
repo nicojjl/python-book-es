@@ -625,6 +625,13 @@
     enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
+    if (
+      chapter.id !== "intro" &&
+      els.content.querySelector(".code-playground, .exercise-mount") &&
+      typeof PyBook.ensurePyodide === "function"
+    ) {
+      PyBook.ensurePyodide().catch(() => {});
+    }
     if (typeof initMod0Widgets === "function") initMod0Widgets();
     initMod1FlowWidget();
     initMod1VarsWidget();
