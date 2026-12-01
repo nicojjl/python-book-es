@@ -32,7 +32,7 @@
   <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
     <p><a href="../index.html#m13-l5">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
     <p><strong>Módulo 13. POO Avanzada</strong></p>
-    
+    <h1>Lección 5. Contratos formales: ABC y Protocol</h1>
     <noscript>
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
@@ -52,7 +52,7 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 5: Contratos formales: <code>ABC</code> y <code>Protocol</code></h1>
+      <h2>Módulo 13 · Lección 5: Contratos formales: <code>ABC</code> y <code>Protocol</code></h2>
 
       <p>Supón que dos equipos de una fintech en Lima programan distintos tipos de cuentas: <code>CuentaAhorro</code> y <code>CuentaCorriente</code>. Si solo dejas una clase base con <code>def retirar(self, monto): pass</code> o <code>raise NotImplementedError</code>, nadie descubrirá que olvidó implementar <code>retirar()</code> hasta que un cliente real intente sacar dinero en producción. Python resuelve esto con dos herramientas complementarias: las <strong>clases base abstractas (<code>ABC</code>)</strong> para contratos exigidos por herencia, y los <strong>protocolos (<code>Protocol</code>)</strong> para contratos estructurales sin herencia obligatoria.</p>
 

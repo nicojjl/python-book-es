@@ -516,165 +516,35 @@ self.onmessage = async (e) => {
     if (action === "debug_trace") {
       const globals = py.toPy({ __dbg_code__: code });
       const tracePy = `
-import builtins, io, json, sys
+import json, sys
 __steps__ = []
-__buf__ = io.StringIO()
-__orig_stdout__ = sys.stdout
-__orig_input__ = builtins.input
-__truncated__ = False
-
-def __dbg_input__(prompt=""):
-    raise RuntimeError("El depurador paso a paso no admite input() interactivo; asigna un valor de prueba en una variable para trazarlo.")
-
-def __safe_repr__(v):
-    try:
-        r = repr(v)
-        return r if len(r) <= 120 else r[:117] + "..."
-    except Exception:
-        return f"<{type(v).__name__}>"
-
 def __tracer__(frame, event, arg):
-    global __truncated__
     if frame.f_code.co_filename == "<debug>" and event in ("line", "call", "return"):
-        if len(__steps__) >= 180:
-            __truncated__ = True
+        if len(__steps__) >= 150:
             return None
-        locs = {
-            k: __safe_repr__(v)
-            for k, v in frame.f_locals.items()
-            if not k.startswith("__") and not callable(v)
-        }
+        locs = {k: repr(v) for k, v in frame.f_locals.items() if not k.startswith("__")}
         __steps__.append({
             "event": event,
             "line": frame.f_lineno,
             "func": frame.f_code.co_name,
-            "locals": locs,
-            "stdout": __buf__.getvalue()
+            "locals": locs
         })
     return __tracer__
 
 __ns__ = {"__name__": "__main__"}
-sys.stdout = __buf__
-builtins.input = __dbg_input__
 sys.settrace(__tracer__)
 try:
     exec(compile(__dbg_code__, "<debug>", "exec"), __ns__)
 except Exception as e:
-    __steps__.append({
-        "event": "error",
-        "line": getattr(e, "lineno", 0) or 0,
-        "func": "<error>",
-        "locals": {type(e).__name__: str(e)},
-        "stdout": __buf__.getvalue()
-    })
+    __steps__.append({"event": "error", "line": 0, "func": "<error>", "locals": {"Error": str(e)}})
 finally:
     sys.settrace(None)
-    sys.stdout = __orig_stdout__
-    builtins.input = __orig_input__
-__trace_json__ = json.dumps({"steps": __steps__, "truncated": __truncated__})
+__trace_json__ = json.dumps(__steps__)
 `;
       try {
         await py.runPythonAsync(tracePy, { globals });
-        const parsed = JSON.parse(globals.get("__trace_json__"));
-        self.postMessage({ id, ok: true, steps: parsed.steps, truncated: parsed.truncated });
-      } finally {
-        globals.destroy();
-      }
-      return;
-    }
-
-    if (action === "style_check") {
-      const globals = py.toPy({ __style_code__: code });
-      const stylePy = `
-import ast, json, re
-
-def _style_audit(source):
-    issues = []
-    penalties = 0
-    lines = source.splitlines()
-
-    def add(line, rule, severity, message, penalty):
-        nonlocal penalties
-        issues.append({"line": line, "rule": rule, "severity": severity, "message": message})
-        penalties += penalty
-
-    long_lines = []
-    trailing_lines = []
-    tab_lines = []
-    for idx, ln in enumerate(lines, 1):
-        if "\t" in ln:
-            tab_lines.append(idx)
-        if ln.endswith(" ") and ln.strip():
-            trailing_lines.append(idx)
-        if len(ln) > 88:
-            long_lines.append((idx, len(ln)))
-
-    if tab_lines:
-        add(tab_lines[0], "pep8-tabs", "warn", f"Usa 4 espacios en lugar de tabuladores (PEP 8) en línea(s) {', '.join(map(str, tab_lines[:4]))}.", 6)
-    if trailing_lines:
-        add(trailing_lines[0], "pep8-trailing-ws", "info", f"Hay espacios sobrantes al final de la línea {', '.join(map(str, trailing_lines[:4]))}.", 2)
-    for ln_no, ln_len in long_lines[:3]:
-        add(ln_no, "pep8-line-length", "info", f"Línea {ln_no} tiene {ln_len} caracteres (PEP 8 sugiere <= 88 para facilitar la lectura).", 4)
-
-    try:
-        tree = ast.parse(source)
-    except SyntaxError:
-        return {"score": 0, "issues": [{"line": 1, "rule": "syntax", "severity": "warn", "message": "Corrige el error de sintaxis antes de evaluar estilo y diseño."}]}
-
-    snake_re = re.compile(r"^_?[a-z][a-z0-9_]*$")
-    pascal_re = re.compile(r"^_?[A-Z][A-Za-z0-9]*$")
-
-    def max_nesting(node, depth=0):
-        best = depth
-        for child in ast.iter_child_nodes(node):
-            inc = 1 if isinstance(child, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith, ast.Try)) else 0
-            best = max(best, max_nesting(child, depth + inc))
-        return best
-
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            name = node.name
-            if not (name.startswith("__") and name.endswith("__")) and not snake_re.match(name):
-                add(node.lineno, "pep8-naming-func", "warn", f"Función '{name}' (línea {node.lineno}): en Python usa snake_case (ej. calcular_total).", 8)
-            for d in list(node.args.defaults) + [x for x in node.args.kw_defaults if x is not None]:
-                if isinstance(d, (ast.List, ast.Dict, ast.Set)):
-                    add(node.lineno, "design-mutable-default", "warn", f"Función '{name}' (línea {node.lineno}): evita usar [], {{}} o set() como valor por defecto; usa None.", 12)
-            end_ln = getattr(node, "end_lineno", node.lineno)
-            fn_len = end_ln - node.lineno + 1
-            if fn_len > 30:
-                add(node.lineno, "design-long-func", "warn", f"Función '{name}' mide {fn_len} líneas (línea {node.lineno}): considera dividirla en subfunciones más pequeñas.", 8)
-            nest = max_nesting(node, 0)
-            if nest >= 4:
-                add(node.lineno, "design-deep-nesting", "warn", f"Función '{name}' alcanza {nest} niveles de anidamiento (línea {node.lineno}): usa retornos tempranos (guard clauses).", 8)
-            if fn_len >= 6 and ast.get_docstring(node) is None and not name.startswith("_"):
-                add(node.lineno, "design-docstring", "info", f"Función '{name}' (línea {node.lineno}): agrega un docstring breve explicando qué hace y qué devuelve.", 4)
-        elif isinstance(node, ast.ClassDef):
-            if not pascal_re.match(node.name):
-                add(node.lineno, "pep8-naming-class", "warn", f"Clase '{node.name}' (línea {node.lineno}): en PEP 8 las clases usan PascalCase (ej. CuentaBancaria).", 8)
-            end_ln = getattr(node, "end_lineno", node.lineno)
-            if (end_ln - node.lineno + 1) >= 6 and ast.get_docstring(node) is None:
-                add(node.lineno, "design-docstring", "info", f"Clase '{node.name}' (línea {node.lineno}): añade un docstring describiendo su responsabilidad.", 4)
-        elif isinstance(node, ast.ExceptHandler) and node.type is None:
-            add(node.lineno, "design-bare-except", "warn", f"Línea {node.lineno}: evita 'except:' sin tipo; especifica la excepción (ej. except ValueError:).", 12)
-        elif isinstance(node, ast.Compare) and len(node.ops) == 1 and len(node.comparators) == 1:
-            op = node.ops[0]
-            comp = node.comparators[0]
-            if isinstance(op, (ast.Eq, ast.NotEq)) and isinstance(comp, ast.Constant) and (comp.value is None or isinstance(comp.value, bool)):
-                if comp.value is None:
-                    add(node.lineno, "pep8-bool-none-cmp", "warn", f"Línea {node.lineno}: usa 'is None' o 'is not None' en vez de '==' / '!='.", 6)
-                else:
-                    add(node.lineno, "pep8-bool-none-cmp", "info", f"Línea {node.lineno}: evita comparar con '== True' o '== False'; evalúa la condición directamente.", 6)
-
-    score = max(0, min(100, 100 - penalties))
-    issues.sort(key=lambda x: (0 if x["severity"] == "warn" else 1, x["line"]))
-    return {"score": score, "issues": issues[:8]}
-
-__style_json__ = json.dumps(_style_audit(__style_code__))
-`;
-      try {
-        await py.runPythonAsync(stylePy, { globals });
-        const report = JSON.parse(globals.get("__style_json__"));
-        self.postMessage({ id, ok: true, report });
+        const steps = JSON.parse(globals.get("__trace_json__"));
+        self.postMessage({ id, ok: true, steps });
       } finally {
         globals.destroy();
       }

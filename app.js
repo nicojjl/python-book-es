@@ -543,7 +543,6 @@
         <div class="code-actions">
           <button type="button" class="code-btn copy-btn">Copiar</button>
           <button type="button" class="code-btn reset-btn">Restablecer</button>
-          <button type="button" class="code-btn debug-btn" title="Ver ejecución línea por línea">🔍 Paso a paso</button>
           <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
         </div>
       `;
@@ -558,14 +557,8 @@
       errorAlertEl.className = "sr-only";
       errorAlertEl.setAttribute("role", "alert");
 
-      const debugPanel = document.createElement("div");
-      debugPanel.className = "debug-panel hidden";
-      debugPanel.setAttribute("role", "region");
-      debugPanel.setAttribute("aria-label", "Depurador paso a paso");
-
       box.insertBefore(header, textareas[0]);
       box.appendChild(outputEl);
-      box.appendChild(debugPanel);
       box.appendChild(errorAlertEl);
 
       const useVfs = box.dataset.vfs === "true";
@@ -610,27 +603,7 @@
 
       const copyBtn = header.querySelector(".copy-btn");
       const resetBtn = header.querySelector(".reset-btn");
-      const debugBtn = header.querySelector(".debug-btn");
       const runBtn = header.querySelector(".run-btn");
-
-      if (debugBtn) {
-        debugBtn.addEventListener("click", async () => {
-          if (typeof PyBook.runDebugTrace !== "function" || typeof PyBook.renderDebugPanel !== "function") return;
-          debugBtn.disabled = true;
-          debugBtn.textContent = "Trazando...";
-          try {
-            const curCode = editors[activeIdx].ta.value;
-            const res = await PyBook.runDebugTrace(curCode);
-            PyBook.renderDebugPanel(debugPanel, curCode, res);
-          } catch (err) {
-            debugPanel.classList.remove("hidden");
-            debugPanel.innerHTML = `<div class="debug-empty" role="alert">Error al trazar: ${escapeHtml(err.message || String(err))}</div>`;
-          } finally {
-            debugBtn.disabled = false;
-            debugBtn.textContent = "🔍 Paso a paso";
-          }
-        });
-      }
 
       copyBtn.addEventListener("click", async () => {
         try {
