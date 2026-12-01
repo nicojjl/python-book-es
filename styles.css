@@ -3531,6 +3531,33 @@ body.sidebar-collapsed .sidebar {
   margin: 0;
   padding: 0;
 }
+.nav-list.nav-children {
+  padding-left: 14px;
+  margin-top: 2px;
+}
+.nav-course-btn {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.nav-track-row {
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 8px 8px;
+}
+.nav-row.is-module:not(.nav-track-row) {
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 5px 8px;
+}
+.nav-row[data-chapter-row] {
+  font-size: 0.82rem;
+  font-weight: 400;
+  padding: 4px 8px;
+}
+.nav-sub-link {
+  font-size: 0.76rem;
+  padding: 3px 8px 3px 20px;
+}
 .chapter-article h1[tabindex="-1"]:focus {
   outline: none;
 }

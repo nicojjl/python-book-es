@@ -1223,6 +1223,7 @@
     }
     if (typeof PyBook.initPomodoro === "function") PyBook.initPomodoro();
     renderSidebar();
+    updateProgressUI();
     initSidebarControls();
     initSearch();
     initServiceWorker();
