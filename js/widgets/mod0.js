@@ -98,28 +98,6 @@
     render();
   }
 
-  PyBook.initMod0Widgets = initMod0Widgets;
-  PyBook.initMod1FlowWidget = initMod1FlowWidget;
-  PyBook.initMod1VarsWidget = initMod1VarsWidget;
-  PyBook.initMod1StringLab = initMod1StringLab;
-  PyBook.initMod1DivLab = initMod1DivLab;
-  PyBook.initMod1IeeeLab = initMod1IeeeLab;
-  PyBook.initMod1CommentsToggle = initMod1CommentsToggle;
-  PyBook.initMod2Widgets = initMod2Widgets;
-  PyBook.initMod2SortStepper = initMod2SortStepper;
-  PyBook.initMod3Widgets = initMod3Widgets;
-  PyBook.initMod4Widgets = initMod4Widgets;
-  PyBook.initMod5Widgets = initMod5Widgets;
-  PyBook.initMod6Widgets = initMod6Widgets;
-  PyBook.initMod7Widgets = initMod7Widgets;
-  PyBook.initMod8Widgets = initMod8Widgets;
-  PyBook.initMod9Widgets = initMod9Widgets;
-  PyBook.initMod10Widgets = initMod10Widgets;
-  PyBook.initMod11Widgets = initMod11Widgets;
-  PyBook.initMod12Widgets = initMod12Widgets;
-  PyBook.initMod13Widgets = initMod13Widgets;
-  PyBook.initMod14Widgets = initMod14Widgets;
-  PyBook.initQuiz = initQuiz;
 
 
   const mountAll = () => {

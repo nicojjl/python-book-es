@@ -514,9 +514,6 @@
     });
   }
 
-  PyBook.clearWidgetTimers = clearWidgetTimers;
-
-
   function enhanceWidgetAccessibility(root) {
     const scope = root || document;
     scope.querySelectorAll(
@@ -541,6 +538,7 @@
   PyBook.initQuiz = initQuiz;
   PyBook.widgets.registerTimeout = registerTimeout;
   PyBook.widgets.registerInterval = registerInterval;
+  PyBook.widgets.clearWidgetTimers = clearWidgetTimers;
   PyBook.widgets.setupCheatAndPrint = setupCheatAndPrint;
   PyBook.widgets.createSimTerminal = createSimTerminal;
   PyBook.widgets.createAlgoAnimator = createAlgoAnimator;

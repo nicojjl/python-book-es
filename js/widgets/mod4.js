@@ -5,6 +5,7 @@
   const {
     registerTimeout,
     registerInterval,
+    clearWidgetTimers,
     setupCheatAndPrint,
     esc,
     hl,

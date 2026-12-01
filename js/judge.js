@@ -309,6 +309,7 @@
 
       const textareas = Array.from(container.querySelectorAll(".code-editor"));
       const outputEl = container.querySelector(".code-output");
+      const errorAlertEl = container.querySelector(".judge-error-alert");
       const reportEl = container.querySelector(".judge-report");
       const solvedBadge = container.querySelector(".exercise-solved-badge");
       const inputsField = container.querySelector(".judge-inputs-field");
@@ -498,10 +499,10 @@
         runBtn.disabled = true;
         runBtn.setAttribute("aria-busy", "true");
         runBtn.textContent = "Ejecutando...";
-        if (errorAlertEl) errorAlertEl.textContent = "";
-        outputEl.classList.remove("hidden", "has-error");
-        outputEl.textContent = "Preparando entorno Python...";
         try {
+          if (errorAlertEl) errorAlertEl.textContent = "";
+          outputEl.classList.remove("hidden", "has-error");
+          outputEl.textContent = "Preparando entorno Python...";
           const inputs = usesInput ? parseUserInputs(inputsField.value) : [];
           const { mainCode, files } = getPayloadFiles();
           const res = await PyBook.runWithInlineInput(mainCode, outputEl, inputs, files, Boolean(ex.useVfs));
@@ -525,11 +526,10 @@
         checkBtn.disabled = true;
         checkBtn.setAttribute("aria-busy", "true");
         checkBtn.textContent = "Comprobando...";
-        if (errorAlertEl) errorAlertEl.textContent = "";
-        reportEl.classList.remove("hidden");
-        reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
-
         try {
+          if (errorAlertEl) errorAlertEl.textContent = "";
+          reportEl.classList.remove("hidden");
+          reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
           const { mainCode, files } = getPayloadFiles();
           const testResults = [];
 
