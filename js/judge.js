@@ -242,6 +242,7 @@
               <div class="code-actions">
                 <button type="button" class="code-btn copy-btn">Copiar</button>
                 <button type="button" class="code-btn reset-btn">Restablecer</button>
+                <button type="button" class="code-btn debug-btn" title="Ver ejecución línea por línea">🔍 Paso a paso</button>
                 <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
                 <button type="button" class="code-btn check-btn">✓ Comprobar</button>
               </div>
@@ -261,6 +262,7 @@
               )
               .join("")}
             <pre class="code-output hidden" role="log" aria-live="polite" aria-atomic="false"></pre>
+            <div class="debug-panel hidden" role="region" aria-label="Depurador paso a paso"></div>
             <div class="judge-error-alert sr-only" role="alert"></div>
             <div class="judge-report hidden"></div>
           </div>
@@ -315,8 +317,29 @@
       const inputsField = container.querySelector(".judge-inputs-field");
       const copyBtn = container.querySelector(".copy-btn");
       const resetBtn = container.querySelector(".reset-btn");
+      const debugBtn = container.querySelector(".debug-btn");
+      const debugPanel = container.querySelector(".debug-panel");
       const runBtn = container.querySelector(".run-btn");
       const checkBtn = container.querySelector(".check-btn");
+
+      if (debugBtn && debugPanel) {
+        debugBtn.addEventListener("click", async () => {
+          if (typeof PyBook.runDebugTrace !== "function" || typeof PyBook.renderDebugPanel !== "function") return;
+          debugBtn.disabled = true;
+          debugBtn.textContent = "Trazando...";
+          try {
+            const curCode = editorsByFile[activeFile]?.ta?.value || "";
+            const res = await PyBook.runDebugTrace(curCode);
+            PyBook.renderDebugPanel(debugPanel, curCode, res);
+          } catch (err) {
+            debugPanel.classList.remove("hidden");
+            debugPanel.innerHTML = `<div class="debug-empty" role="alert">Error al trazar: ${escapeHtml(err.message || String(err))}</div>`;
+          } finally {
+            debugBtn.disabled = false;
+            debugBtn.textContent = "🔍 Paso a paso";
+          }
+        });
+      }
       const loadSolutionBtn = container.querySelector(".load-solution-btn");
       const hintBtn = container.querySelector(".hint-btn");
       const hintsListEl = container.querySelector(".hints-list");
@@ -580,6 +603,42 @@
             refreshHintsAndGate();
           }
 
+          let styleReport = null;
+          if (typeof PyBook.runStyleCheck === "function") {
+            try {
+              const sRes = await PyBook.runStyleCheck(userCode);
+              if (sRes && sRes.report) styleReport = sRes.report;
+            } catch {
+              styleReport = null;
+            }
+          }
+          const styleScoreClass = styleReport
+            ? styleReport.score >= 90
+              ? "is-great"
+              : styleReport.score >= 75
+                ? "is-good"
+                : "is-warn"
+            : "";
+          const styleSectionHtml = styleReport
+            ? `
+            <div class="judge-section judge-style-section">
+              <div class="judge-section-title">
+                3. Estilo y diseño (PEP 8 · tipo style50)
+                <span class="style-score-pill ${styleScoreClass}">${styleReport.score}/100</span>
+              </div>
+              ${
+                styleReport.issues.length === 0
+                  ? `<div class="judge-item"><span aria-hidden="true">✨</span> Código limpio, legible y alineado con PEP 8.</div>`
+                  : `<ul class="judge-list">${styleReport.issues
+                      .map(
+                        (it) =>
+                          `<li class="judge-item"><span aria-hidden="true">${it.severity === "warn" ? "⚠️" : "💡"}</span> ${escapeHtml(it.message)}</li>`
+                      )
+                      .join("")}</ul>`
+              }
+            </div>`
+            : "";
+
           const passedCount = testResults.filter((r) => r.passed).length;
           const firstFailIdx = testResults.findIndex((r) => !r.passed);
           const firstFail = firstFailIdx >= 0 ? testResults[firstFailIdx] : null;
@@ -627,6 +686,7 @@
                   .join("")}
               </ul>
             </div>
+            ${styleSectionHtml}
           `;
         } catch (err) {
           reportEl.innerHTML = `<div class="judge-item" role="alert"><span aria-hidden="true">❌</span> <span class="sr-only">Error:</span> Error al evaluar: ${escapeHtml(
