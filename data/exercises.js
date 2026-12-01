@@ -18704,4 +18704,571 @@ with tempfile.TemporaryDirectory() as tmp:
     astChecks: [{"requireFunctions": ["generar_reporte_minibanco"], "message": "Define generar_reporte_minibanco."}, {"requireImports": ["csv", "decimal", "statistics"], "message": "Importa csv, decimal y statistics."}, {"requireCalls": ["DictReader", "DictWriter", "sorted"], "message": "Usa DictReader, DictWriter y sorted()."}],
   },
 
+  "ej-mportafolio-1": {
+    id: "ej-mportafolio-1",
+    chapterId: "mportafolio-guia",
+    title: "Portafolio Etapa 1: Ingesta CSV de feria con conteo de descartes",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>cargar_catalogo_feria(texto_csv)</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>. Columnas: <code>id,nombre,categoria,precio,stock</code>. Descarta duplicados por <code>id</code> y filas donde <code>precio</code> no sea <code>Decimal &gt; 0</code> o <code>stock</code> no sea entero &gt;= 0. Retorna <code>(catalogo_dict, descartados_formato, descartados_duplicados)</code>.",
+    starterCode: `import csv
+from decimal import Decimal, InvalidOperation
+import io
+
+def cargar_catalogo_feria(texto_csv):
+    pass
+`,
+    solution: `import csv
+from decimal import Decimal, InvalidOperation
+import io
+
+def cargar_catalogo_feria(texto_csv):
+    cat = {}
+    desc_fmt, desc_dup = 0, 0
+    for f in csv.DictReader(io.StringIO(texto_csv)):
+        pid = f["id"].strip()
+        if pid in cat:
+            desc_dup += 1
+            continue
+        try:
+            precio = Decimal(f["precio"].strip())
+            stock = int(f["stock"].strip())
+            if precio <= 0 or stock < 0:
+                raise ValueError()
+        except (InvalidOperation, ValueError):
+            desc_fmt += 1
+            continue
+        cat[pid] = {"id": pid, "nombre": f["nombre"].strip(), "categoria": f["categoria"].strip(), "precio": precio, "stock": stock}
+    return cat, desc_fmt, desc_dup`,
+    hints: [
+      "Usa csv.DictReader(io.StringIO(texto_csv)) para respetar comillas y comas internas.",
+      "Valida precio con Decimal (> 0) y stock con int (>= 0) capturando (InvalidOperation, ValueError).",
+      "Detecta duplicados si pid ya está en cat."
+    ],
+    tests: [
+      { label: "Catálogo con coma interna, duplicado y fila inválida", inputs: [], appendCode: `c = 'id,nombre,categoria,precio,stock\\nP1,"Miel, 500g",Dulces,4800.50,5\\nP1,Miel,Dulces,4800.50,5\\nP2,Pan,Panaderia,mal,3\\n'
+cat, df, dd = cargar_catalogo_feria(c)
+print(len(cat), cat["P1"]["precio"], df, dd)`, expectedOutput: "1 4800.50 1 1" },
+      { label: "Caso borde: CSV vacío", inputs: [], appendCode: `print(cargar_catalogo_feria("id,nombre,categoria,precio,stock\\n"))`, expectedOutput: "({}, 0, 0)" },
+      { label: "Caso oculto: stock negativo descartado como formato", inputs: [], hidden: true, appendCode: `c = "id,nombre,categoria,precio,stock\\nP1,Te,Bebidas,100,-2\\n"
+print(cargar_catalogo_feria(c))`, expectedOutput: "({}, 1, 0)" },
+    ],
+    astChecks: [{"requireFunctions": ["cargar_catalogo_feria"], "message": "Define cargar_catalogo_feria."}, {"requireImports": ["csv", "decimal"], "message": "Importa csv y decimal."}, {"forbidCalls": ["split"], "message": "Usa csv.DictReader en vez de split()."}],
+  },
+  "ej-mportafolio-2": {
+    id: "ej-mportafolio-2",
+    chapterId: "mportafolio-guia",
+    title: "Portafolio Etapa 2: Reporte estadístico con Decimal e histograma",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>resumen_ventas_feria(ventas)</code> donde cada venta es un dict <code>{'categoria': str, 'total': Decimal}</code>. Devuelve un dict con <code>por_categoria</code> (ordenado), <code>media</code> (<code>Decimal</code> a 2 dec o <code>0.00</code> si vacío), <code>mediana</code> (<code>Decimal</code>) y <code>histograma</code> (barras de texto ancho 10 ordenadas por categoría).",
+    starterCode: `from collections import defaultdict
+from decimal import Decimal
+import statistics
+
+def resumen_ventas_feria(ventas):
+    pass
+`,
+    solution: `from collections import defaultdict
+from decimal import Decimal
+import statistics
+
+def resumen_ventas_feria(ventas):
+    if not ventas:
+        return {"por_categoria": {}, "media": Decimal("0.00"), "mediana": Decimal("0.00"), "histograma": ""}
+    por_cat = defaultdict(lambda: Decimal("0"))
+    for v in ventas:
+        por_cat[v["categoria"]] += v["total"]
+    montos = [v["total"] for v in ventas]
+    med = statistics.median(montos)
+    media = statistics.mean(montos).quantize(Decimal("0.01"))
+    max_v = max(por_cat.values())
+    w = max(len(k) for k in por_cat)
+    barras = []
+    for k in sorted(por_cat):
+        n = round(float(por_cat[k] / max_v) * 10) if max_v > 0 else 0
+        barras.append(f"{k.ljust(w)} | {('#' * n).ljust(10)} | {por_cat[k]:.2f}")
+    return {"por_categoria": {k: por_cat[k] for k in sorted(por_cat)}, "media": media, "mediana": med, "histograma": "\\n".join(barras)}`,
+    hints: [
+      "Protege if not ventas: antes de llamar a statistics.",
+      "Acumula con defaultdict(lambda: Decimal('0')).",
+      "Ordena categorías con sorted(por_cat) y alinea etiquetas con ljust."
+    ],
+    tests: [
+      { label: "Resumen con dos categorías y barras", inputs: [], appendCode: `from decimal import Decimal
+v = [{"categoria": "Pan", "total": Decimal("1000.00")}, {"categoria": "Miel", "total": Decimal("500.00")}, {"categoria": "Pan", "total": Decimal("500.00")}]
+r = resumen_ventas_feria(v)
+print(r["por_categoria"], r["media"], r["mediana"])
+print(r["histograma"])`, expectedOutput: "{'Miel': Decimal('500.00'), 'Pan': Decimal('1500.00')} 666.67 500.00\nMiel | ###        | 500.00\nPan  | ########## | 1500.00" },
+      { label: "Caso borde: ventas vacías", inputs: [], appendCode: `print(resumen_ventas_feria([]))`, expectedOutput: "{'por_categoria': {}, 'media': Decimal('0.00'), 'mediana': Decimal('0.00'), 'histograma': ''}" },
+      { label: "Caso oculto: exactitud 0.1 + 0.2", inputs: [], hidden: true, appendCode: `from decimal import Decimal
+r = resumen_ventas_feria([{"categoria": "A", "total": Decimal("0.1")}, {"categoria": "A", "total": Decimal("0.2")}])
+print(r["por_categoria"]["A"])`, expectedOutput: "0.3" },
+    ],
+    astChecks: [{"requireFunctions": ["resumen_ventas_feria"], "message": "Define resumen_ventas_feria."}, {"requireImports": ["collections", "decimal", "statistics"], "message": "Importa collections, decimal y statistics."}, {"requireCalls": ["median", "sorted"], "message": "Usa statistics.median y sorted()."}],
+  },
+  "ej-mportafolio-3": {
+    id: "ej-mportafolio-3",
+    chapterId: "mportafolio-guia",
+    title: "Portafolio Etapa 3 (Arnés Oficial): API completa del Gestor de Feria",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>manejar_feria(solicitud, estado)</code> sobre <code>estado = {'productos': {id: {'id','nombre','categoria','precio':Decimal,'stock':int}}, 'ventas': []}</code>. Soporta: <code>GET /productos/{id}</code> (<code>200</code>/<code>404</code>), <code>POST /ventas</code> con cuerpo JSON <code>{'id': str, 'cantidad': int &gt; 0}</code> (<code>400</code> JSON roto, <code>422</code> esquema/cantidad bool/negativa, <code>404</code> producto inexistente, <code>409</code> stock insuficiente sin mutar, <code>201</code> descontando stock y registrando venta <code>{'categoria', 'total'}</code>) y <code>GET /reporte</code> (<code>200</code> con totales por categoría como str, media y mediana). Serializa respuestas con <code>sort_keys=True</code>.",
+    starterCode: `from collections import defaultdict
+from decimal import Decimal
+import json
+import statistics
+
+def manejar_feria(solicitud, estado):
+    pass
+`,
+    solution: `from collections import defaultdict
+from decimal import Decimal
+import json
+import statistics
+
+def _r(est, datos):
+    return {"estado": est, "cabeceras": {"Content-Type": "application/json; charset=utf-8"}, "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True)}
+
+def manejar_feria(solicitud, estado):
+    m = solicitud.get("metodo", "GET").upper()
+    p = [s for s in solicitud.get("ruta", "").strip("/").split("/") if s]
+    prods = estado["productos"]
+    ventas = estado["ventas"]
+
+    if m == "GET" and len(p) == 2 and p[0] == "productos":
+        pid = p[1]
+        if pid not in prods:
+            return _r(404, {"error": "Producto no encontrado"})
+        item = dict(prods[pid])
+        item["precio"] = f"{item['precio']:.2f}"
+        return _r(200, item)
+
+    if m == "POST" and p == ["ventas"]:
+        try:
+            d = json.loads(solicitud.get("cuerpo", ""))
+        except json.decoder.JSONDecodeError:
+            return _r(400, {"error": "JSON invalido"})
+        if not isinstance(d, dict):
+            return _r(422, {"error": "Objeto requerido"})
+        pid, cant = d.get("id"), d.get("cantidad")
+        if not isinstance(pid, str) or not pid or not isinstance(cant, int) or isinstance(cant, bool) or cant <= 0:
+            return _r(422, {"error": "Datos de venta invalidos"})
+        if pid not in prods:
+            return _r(404, {"error": "Producto no encontrado"})
+        if prods[pid]["stock"] < cant:
+            return _r(409, {"error": "Stock insuficiente"})
+        prods[pid]["stock"] -= cant
+        total = prods[pid]["precio"] * cant
+        ventas.append({"id": pid, "categoria": prods[pid]["categoria"], "cantidad": cant, "total": total})
+        return _r(201, {"id": pid, "stock_restante": prods[pid]["stock"], "total": f"{total:.2f}"})
+
+    if m == "GET" and p == ["reporte"]:
+        if not ventas:
+            return _r(200, {"media": "0.00", "mediana": "0.00", "por_categoria": {}})
+        por_cat = defaultdict(lambda: Decimal("0"))
+        for v in ventas:
+            por_cat[v["categoria"]] += v["total"]
+        montos = [v["total"] for v in ventas]
+        return _r(200, {
+            "media": f"{statistics.mean(montos):.2f}",
+            "mediana": f"{statistics.median(montos):.2f}",
+            "por_categoria": {k: f"{por_cat[k]:.2f}" for k in sorted(por_cat)},
+        })
+
+    return _r(404, {"error": "Ruta no encontrada"})`,
+    hints: [
+      "Valida primero JSON (400), luego tipos y cantidad int > 0 no bool (422), existencia (404) y stock (409).",
+      "En POST /ventas exitoso descuenta prods[pid]['stock'] y agrega {'categoria', 'total'} a ventas.",
+      "En GET /reporte formatea Decimal como string ':.2f' para serializar con json.dumps."
+    ],
+    tests: [
+      { label: "Aceptación 1: GET producto existente (200) y ausente (404)", inputs: [], appendCode: `from decimal import Decimal
+est = {"productos": {"P1": {"id": "P1", "nombre": "Miel", "categoria": "Dulces", "precio": Decimal("4500.00"), "stock": 5}}, "ventas": []}
+print(manejar_feria({"metodo": "GET", "ruta": "/productos/P1"}, est)["estado"], manejar_feria({"metodo": "GET", "ruta": "/productos/X"}, est)["estado"])`, expectedOutput: "200 404" },
+      { label: "Aceptación 2: POST /ventas válido (201) y GET /reporte (200)", inputs: [], appendCode: `from decimal import Decimal
+import json
+est = {"productos": {"P1": {"id": "P1", "nombre": "Miel", "categoria": "Dulces", "precio": Decimal("1000.00"), "stock": 5}}, "ventas": []}
+r1 = manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": '{"id": "P1", "cantidad": 2}'}, est)
+r2 = manejar_feria({"metodo": "GET", "ruta": "/reporte"}, est)
+print(r1["estado"], est["productos"]["P1"]["stock"], json.loads(r2["cuerpo"]))`, expectedOutput: "201 3 {'media': '2000.00', 'mediana': '2000.00', 'por_categoria': {'Dulces': '2000.00'}}" },
+      { label: "Aceptación 3 (borde): stock insuficiente (409) no modifica stock ni ventas", inputs: [], appendCode: `from decimal import Decimal
+est = {"productos": {"P1": {"id": "P1", "nombre": "Miel", "categoria": "Dulces", "precio": Decimal("1000.00"), "stock": 2}}, "ventas": []}
+r = manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": '{"id": "P1", "cantidad": 5}'}, est)
+print(r["estado"], est["productos"]["P1"]["stock"], len(est["ventas"]))`, expectedOutput: "409 2 0" },
+      { label: "Aceptación 4: JSON roto (400) y cantidad bool/negativa (422)", inputs: [], appendCode: `from decimal import Decimal
+est = {"productos": {"P1": {"id": "P1", "nombre": "Miel", "categoria": "Dulces", "precio": Decimal("1000.00"), "stock": 2}}, "ventas": []}
+print(manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": "{"}, est)["estado"], manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": '{"id":"P1","cantidad":true}'}, est)["estado"])`, expectedOutput: "400 422" },
+      { label: "Aceptación 5 (oculta): reporte vacío y producto inexistente en venta (404)", inputs: [], hidden: true, appendCode: `from decimal import Decimal
+est = {"productos": {}, "ventas": []}
+print(manejar_feria({"metodo": "GET", "ruta": "/reporte"}, est)["estado"], manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": '{"id":"NO","cantidad":1}'}, est)["estado"])`, expectedOutput: "200 404" },
+      { label: "Aceptación 6 (oculta): determinismo en dos corridas y exactitud Decimal", inputs: [], hidden: true, appendCode: `from decimal import Decimal
+def correr():
+    e = {"productos": {"A": {"id": "A", "nombre": "Te", "categoria": "Beb", "precio": Decimal("0.10"), "stock": 5}}, "ventas": []}
+    manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": '{"id":"A","cantidad":1}'}, e)
+    manejar_feria({"metodo": "POST", "ruta": "/ventas", "cuerpo": '{"id":"A","cantidad":2}'}, e)
+    return manejar_feria({"metodo": "GET", "ruta": "/reporte"}, e)["cuerpo"]
+print(correr() == correr(), correr())`, expectedOutput: 'True {"media": "0.15", "mediana": "0.15", "por_categoria": {"Beb": "0.30"}}' },
+    ],
+    astChecks: [{"requireFunctions": ["manejar_feria"], "message": "Define manejar_feria."}, {"requireImports": ["decimal", "json", "statistics"], "message": "Importa decimal, json y statistics."}, {"forbidCalls": ["eval", "exec"], "message": "No uses eval ni exec."}],
+  },
+
+  "ej-mexam-fundamentos-1": {
+    id: "ej-mexam-fundamentos-1",
+    chapterId: "mexam-fundamentos",
+    title: "Examen Fundamentos 1: Liquidación de pasajes",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>liquidar_pasajes(tramos, tarifa_base)</code> donde <code>tramos</code> es una lista de enteros (km por viaje). Cada viaje cuesta <code>tarifa_base + km * 10</code>, pero si <code>km &gt; 20</code> se aplica un 10 % de descuento entero (<code>* 9 // 10</code>) sobre ese viaje. Devuelve el total acumulado.",
+    starterCode: `def liquidar_pasajes(tramos, tarifa_base):
+    pass
+`,
+    solution: `def liquidar_pasajes(tramos, tarifa_base):
+    total = 0
+    for km in tramos:
+        costo = tarifa_base + km * 10
+        if km > 20:
+            costo = (costo * 9) // 10
+        total += costo
+    return total`,
+    hints: [
+      "Recorre tramos con un bucle for.",
+      "Calcula costo = tarifa_base + km * 10.",
+      "Si km > 20 aplica (costo * 9) // 10."
+    ],
+    tests: [
+      { label: "Mezcla viajes cortos y largos", inputs: [], appendCode: `print(liquidar_pasajes([10, 30], 500))`, expectedOutput: "1320" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(liquidar_pasajes([], 500))`, expectedOutput: "0" },
+      { label: "Caso oculto: exactamente 20 km sin descuento", inputs: [], hidden: true, appendCode: `print(liquidar_pasajes([20, 21], 100))`, expectedOutput: "579" },
+    ],
+    astChecks: [{"requireFunctions": ["liquidar_pasajes"], "message": "Define liquidar_pasajes."}, {"requireLoops": ["for"], "message": "Usa un bucle for."}],
+  },
+  "ej-mexam-fundamentos-2": {
+    id: "ej-mexam-fundamentos-2",
+    chapterId: "mexam-fundamentos",
+    title: "Examen Fundamentos 2: Inventario agrupado por rubro",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>agrupar_stock(lotes)</code> que reciba una lista de tuplas <code>(rubro, unidades)</code> (ignorando unidades &lt;= 0) y devuelva un diccionario <code>{rubro: total_unidades}</code>.",
+    starterCode: `def agrupar_stock(lotes):
+    pass
+`,
+    solution: `def agrupar_stock(lotes):
+    res = {}
+    for rubro, u in lotes:
+        if u > 0:
+            res[rubro] = res.get(rubro, 0) + u
+    return res`,
+    hints: [
+      "Inicializa un diccionario vacío res = {}.",
+      "Filtra con if u > 0:.",
+      "Acumula con res.get(rubro, 0) + u."
+    ],
+    tests: [
+      { label: "Suma rubros repetidos e ignora negativos", inputs: [], appendCode: `print(sorted(agrupar_stock([("Pan", 5), ("Te", -2), ("Pan", 3)]).items()))`, expectedOutput: "[('Pan', 8)]" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(agrupar_stock([]))`, expectedOutput: "{}" },
+      { label: "Caso oculto: múltiples rubros", inputs: [], hidden: true, appendCode: `print(sorted(agrupar_stock([("A", 1), ("B", 2), ("A", 4)]).items()))`, expectedOutput: "[('A', 5), ('B', 2)]" },
+    ],
+    astChecks: [{"requireFunctions": ["agrupar_stock"], "message": "Define agrupar_stock."}, {"requireLoops": ["for"], "message": "Recorre lotes con for."}],
+  },
+  "ej-mexam-programador-1": {
+    id: "ej-mexam-programador-1",
+    chapterId: "mexam-programador",
+    title: "Examen Programador 1: CajaRegistradora con serialización JSON",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa la clase <code>CajaRegistradora</code> con <code>__init__(self, nombre)</code>, <code>cobrar(self, monto)</code> (lanza <code>ValueError</code> si <code>monto &lt;= 0</code>) y <code>exportar_json(self)</code> que devuelva una cadena JSON con <code>nombre</code> y <code>total</code> usando <code>json.dumps(..., sort_keys=True)</code>.",
+    starterCode: `import json
+
+class CajaRegistradora:
+    pass
+`,
+    solution: `import json
+
+class CajaRegistradora:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.total = 0
+
+    def cobrar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto debe ser positivo")
+        self.total += monto
+
+    def exportar_json(self):
+        return json.dumps({"nombre": self.nombre, "total": self.total}, sort_keys=True)`,
+    hints: [
+      "Inicializa self.total = 0 en __init__.",
+      "Lanza ValueError si monto <= 0 en cobrar.",
+      "Usa json.dumps(..., sort_keys=True) en exportar_json."
+    ],
+    tests: [
+      { label: "Cobros válidos y exportación JSON", inputs: [], appendCode: `c = CajaRegistradora("Sur"); c.cobrar(1500); c.cobrar(500); print(c.exportar_json())`, expectedOutput: '{"nombre": "Sur", "total": 2000}' },
+      { label: "Caso borde: monto <= 0 lanza ValueError", inputs: [], appendCode: `c = CajaRegistradora("Sur")
+try:
+    c.cobrar(0)
+except ValueError:
+    print("ERR_OK")`, expectedOutput: "ERR_OK" },
+      { label: "Caso oculto: sin cobros total es 0", inputs: [], hidden: true, appendCode: `print(CajaRegistradora("Norte").exportar_json())`, expectedOutput: '{"nombre": "Norte", "total": 0}' },
+    ],
+    astChecks: [{"requireClasses": ["CajaRegistradora"], "message": "Define la clase CajaRegistradora."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireRaise": true, "message": "Lanza ValueError ante montos inválidos."}],
+  },
+  "ej-mexam-programador-2": {
+    id: "ej-mexam-programador-2",
+    chapterId: "mexam-programador",
+    title: "Examen Programador 2: Generador filtrado y comprensión",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa el generador <code>pares_positivos(nums)</code> usando <code>yield</code> que emita únicamente los enteros pares estrictamente mayores que cero, y <code>cuadrados_unicos(nums)</code> que devuelva una lista ordenada con los cuadrados únicos de esos pares.",
+    starterCode: `def pares_positivos(nums):
+    pass
+
+def cuadrados_unicos(nums):
+    pass
+`,
+    solution: `def pares_positivos(nums):
+    for n in nums:
+        if n > 0 and n % 2 == 0:
+            yield n
+
+def cuadrados_unicos(nums):
+    return sorted({x * x for x in pares_positivos(nums)})`,
+    hints: [
+      "Usa yield n dentro de pares_positivos.",
+      "Comprueba n > 0 and n % 2 == 0.",
+      "Usa comprensión de conjunto {x * x for x in pares_positivos(nums)} y sorted()."
+    ],
+    tests: [
+      { label: "Generador y cuadrados únicos ordenados", inputs: [], appendCode: `g = pares_positivos([-2, 0, 4, 3, 2, 4])
+print(list(g), cuadrados_unicos([-2, 0, 4, 3, 2, 4]))`, expectedOutput: "[4, 2, 4] [4, 16]" },
+      { label: "Caso borde: sin pares positivos", inputs: [], appendCode: `print(cuadrados_unicos([-4, 0, 1, 3]))`, expectedOutput: "[]" },
+      { label: "Caso oculto: verifica que pares_positivos sea generador", inputs: [], hidden: true, appendCode: `import inspect
+print(inspect.isgeneratorfunction(pares_positivos))`, expectedOutput: "True" },
+    ],
+    astChecks: [{"requireFunctions": ["pares_positivos", "cuadrados_unicos"], "message": "Define ambas funciones."}, {"requireYield": true, "message": "Usa yield en pares_positivos."}],
+  },
+  "ej-mexam-profesional-1": {
+    id: "ej-mexam-profesional-1",
+    chapterId: "mexam-profesional",
+    title: "Examen Profesional 1: Dataclass ordenada y validación",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Define un <code>@dataclass(order=True, frozen=True)</code> llamado <code>Tarea</code> con campos <code>prioridad: int</code> y <code>nombre: str</code>, y una función <code>ordenar_tareas(lista)</code> que las devuelva ordenadas de menor a mayor prioridad.",
+    starterCode: `from dataclasses import dataclass
+
+def ordenar_tareas(lista):
+    pass
+`,
+    solution: `from dataclasses import dataclass
+
+@dataclass(order=True, frozen=True)
+class Tarea:
+    prioridad: int
+    nombre: str
+
+def ordenar_tareas(lista):
+    return sorted(lista)`,
+    hints: [
+      "Decora class Tarea con @dataclass(order=True, frozen=True).",
+      "Declara prioridad: int antes que nombre: str para ordenar por prioridad.",
+      "Retorna sorted(lista)."
+    ],
+    tests: [
+      { label: "Ordena por prioridad e inmutabilidad", inputs: [], appendCode: `t1, t2 = Tarea(2, "B"), Tarea(1, "A")
+print([t.nombre for t in ordenar_tareas([t1, t2])])`, expectedOutput: "['A', 'B']" },
+      { label: "Caso borde: frozen impide mutación", inputs: [], appendCode: `t = Tarea(1, "X")
+try:
+    t.prioridad = 5
+except Exception as e:
+    print(type(e).__name__)`, expectedOutput: "FrozenInstanceError" },
+      { label: "Caso oculto: lista vacía", inputs: [], hidden: true, appendCode: `print(ordenar_tareas([]))`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireClasses": ["Tarea"], "message": "Define la clase Tarea."}, {"requireImports": ["dataclasses"], "message": "Importa dataclass."}, {"requireCalls": ["sorted"], "message": "Ordena con sorted()."}],
+  },
+  "ej-mexam-profesional-2": {
+    id: "ej-mexam-profesional-2",
+    chapterId: "mexam-profesional",
+    title: "Examen Profesional 2: Parseo de pyproject.toml con tomllib",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>leer_version_proyecto(toml_txt)</code> usando <code>tomllib.loads</code> que devuelva una tupla <code>(nombre, version)</code> desde la sección <code>[project]</code>, o <code>None</code> si falta la sección o alguna clave.",
+    starterCode: `import tomllib
+
+def leer_version_proyecto(toml_txt):
+    pass
+`,
+    solution: `import tomllib
+
+def leer_version_proyecto(toml_txt):
+    try:
+        d = tomllib.loads(toml_txt)
+        proj = d["project"]
+        return (proj["name"], proj["version"])
+    except (tomllib.TOMLDecodeError, KeyError):
+        return None`,
+    hints: [
+      "Usa tomllib.loads(toml_txt).",
+      "Extrae d['project']['name'] y d['project']['version'].",
+      "Captura (tomllib.TOMLDecodeError, KeyError) para retornar None."
+    ],
+    tests: [
+      { label: "TOML válido con [project]", inputs: [], appendCode: `print(leer_version_proyecto('[project]\\nname = "app"\\nversion = "1.2.0"\\n'))`, expectedOutput: "('app', '1.2.0')" },
+      { label: "Caso borde: falta version o TOML roto", inputs: [], appendCode: `print(leer_version_proyecto('[project]\\nname = "app"\\n'), leer_version_proyecto("= roto"))`, expectedOutput: "None None" },
+      { label: "Caso oculto: TOML vacío", inputs: [], hidden: true, appendCode: `print(leer_version_proyecto(""))`, expectedOutput: "None" },
+    ],
+    astChecks: [{"requireFunctions": ["leer_version_proyecto"], "message": "Define leer_version_proyecto."}, {"requireImports": ["tomllib"], "message": "Importa tomllib."}, {"requireTryExcept": true, "message": "Maneja errores con try/except."}],
+  },
+  "ej-mexam-algoritmico-1": {
+    id: "ej-mexam-algoritmico-1",
+    chapterId: "mexam-algoritmico",
+    title: "Examen Algorítmico 1: Búsqueda binaria manual",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>buscar_binaria(ordenados, objetivo)</code> sin usar <code>bisect</code> ni búsqueda lineal, devolviendo el índice donde aparece <code>objetivo</code> o <code>-1</code> si no está.",
+    starterCode: `def buscar_binaria(ordenados, objetivo):
+    pass
+`,
+    solution: `def buscar_binaria(ordenados, objetivo):
+    izq, der = 0, len(ordenados) - 1
+    while izq <= der:
+        mid = (izq + der) // 2
+        if ordenados[mid] == objetivo:
+            return mid
+        if ordenados[mid] < objetivo:
+            izq = mid + 1
+        else:
+            der = mid - 1
+    return -1`,
+    hints: [
+      "Mantén dos índices izq = 0 y der = len(ordenados) - 1.",
+      "Calcula mid = (izq + der) // 2 en cada paso.",
+      "Ajusta izq = mid + 1 o der = mid - 1 hasta izq <= der."
+    ],
+    tests: [
+      { label: "Encuentra extremos y centro", inputs: [], appendCode: `a = [2, 5, 8, 12, 16]
+print(buscar_binaria(a, 2), buscar_binaria(a, 16), buscar_binaria(a, 8))`, expectedOutput: "0 4 2" },
+      { label: "Caso borde: ausente y lista vacía", inputs: [], appendCode: `print(buscar_binaria([1, 3, 5], 4), buscar_binaria([], 1))`, expectedOutput: "-1 -1" },
+      { label: "Caso oculto: lista grande O(log n)", inputs: [], hidden: true, appendCode: `a = list(range(0, 20000, 2))
+print(buscar_binaria(a, 14000), buscar_binaria(a, 14001))`, expectedOutput: "7000 -1" },
+    ],
+    astChecks: [{"requireLoops": ["while"], "message": "Usa un bucle while para la búsqueda binaria."}, {"forbidCalls": ["index"], "message": "No uses .index() (búsqueda lineal); implementa búsqueda binaria."}],
+  },
+  "ej-mexam-algoritmico-2": {
+    id: "ej-mexam-algoritmico-2",
+    chapterId: "mexam-algoritmico",
+    title: "Examen Algorítmico 2: Distancia mínima BFS en grafo",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>distancia_bfs(grafo, inicio, fin)</code> usando <code>collections.deque</code> para devolver el número mínimo de aristas entre <code>inicio</code> y <code>fin</code>, o <code>-1</code> si no son alcanzables.",
+    starterCode: `from collections import deque
+
+def distancia_bfs(grafo, inicio, fin):
+    pass
+`,
+    solution: `from collections import deque
+
+def distancia_bfs(grafo, inicio, fin):
+    if inicio == fin:
+        return 0
+    visitados = {inicio}
+    cola = deque([(inicio, 0)])
+    while cola:
+        nodo, dist = cola.popleft()
+        for vec in grafo.get(nodo, []):
+            if vec == fin:
+                return dist + 1
+            if vec not in visitados:
+                visitados.add(vec)
+                cola.append((vec, dist + 1))
+    return -1`,
+    hints: [
+      "Usa deque([(inicio, 0)]) y popleft() para O(1).",
+      "Registra nodos en un conjunto visitados para evitar ciclos.",
+      "Si inicio == fin devuelve 0."
+    ],
+    tests: [
+      { label: "Camino mínimo en grafo con ciclo", inputs: [], appendCode: `g = {"A": ["B", "C"], "B": ["A", "D"], "C": ["D"], "D": ["E"], "E": []}
+print(distancia_bfs(g, "A", "E"))`, expectedOutput: "3" },
+      { label: "Caso borde: inicio == fin y nodo inalcanzable", inputs: [], appendCode: `g = {"A": ["B"], "B": [], "Z": []}
+print(distancia_bfs(g, "A", "A"), distancia_bfs(g, "A", "Z"))`, expectedOutput: "0 -1" },
+      { label: "Caso oculto: grafo vacío", inputs: [], hidden: true, appendCode: `print(distancia_bfs({}, "A", "B"))`, expectedOutput: "-1" },
+    ],
+    astChecks: [{"requireFunctions": ["distancia_bfs"], "message": "Define distancia_bfs."}, {"requireImports": ["collections"], "message": "Importa deque desde collections."}, {"requireCalls": ["deque", "popleft"], "message": "Usa deque y popleft()."}],
+  },
+  "ej-mexam-experto-1": {
+    id: "ej-mexam-experto-1",
+    chapterId: "mexam-experto",
+    title: "Examen Experto 1: Extractor Unicode con regex nombrada",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>extraer_folios(linea)</code> normalizando a <code>NFC</code> y usando <code>re.finditer</code> con grupos con nombre <code>(?P&lt;codigo&gt;[A-Z]{2}-\\d{3})</code> para devolver la lista de códigos encontrados.",
+    starterCode: `import re
+import unicodedata
+
+def extraer_folios(linea):
+    pass
+`,
+    solution: `import re
+import unicodedata
+
+PAT = re.compile(r"(?P<codigo>[A-Z]{2}-\\d{3})")
+
+def extraer_folios(linea):
+    limpia = unicodedata.normalize("NFC", linea)
+    return [m.groupdict()["codigo"] for m in PAT.finditer(limpia)]`,
+    hints: [
+      "Normaliza con unicodedata.normalize('NFC', linea).",
+      "Compila r'(?P<codigo>[A-Z]{2}-\\d{3})'.",
+      "Usa PAT.finditer(limpia) y extrae m.groupdict()['codigo']."
+    ],
+    tests: [
+      { label: "Extrae múltiples códigos ignorando ruido", inputs: [], appendCode: `print(extraer_folios("Folios AB-102 y XY-999, invalido A-1"))`, expectedOutput: "['AB-102', 'XY-999']" },
+      { label: "Caso borde: sin coincidencias", inputs: [], appendCode: `print(extraer_folios("sin codigos"))`, expectedOutput: "[]" },
+      { label: "Caso oculto: Unicode descompuesto previo", inputs: [], hidden: true, appendCode: `print(extraer_folios("Cafe\\u0301 ZX-007"))`, expectedOutput: "['ZX-007']" },
+    ],
+    astChecks: [{"requireFunctions": ["extraer_folios"], "message": "Define extraer_folios."}, {"requireImports": ["re", "unicodedata"], "message": "Importa re y unicodedata."}, {"requireCalls": ["normalize"], "message": "Normaliza Unicode con unicodedata.normalize."}],
+  },
+  "ej-mexam-experto-2": {
+    id: "ej-mexam-experto-2",
+    chapterId: "mexam-experto",
+    title: "Examen Experto 2: Lote asyncio seguro con Lock",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa la corrutina <code>sumar_seguro(deltas)</code> que ejecute tareas concurrentes con <code>asyncio.gather</code> protegiendo la actualización del acumulador compartido con <code>asyncio.Lock()</code> (sin <code>time.sleep</code>) y devuelva el total entero.",
+    starterCode: `import asyncio
+
+async def sumar_seguro(deltas):
+    pass
+`,
+    solution: `import asyncio
+
+async def sumar_seguro(deltas):
+    total = 0
+    lock = asyncio.Lock()
+
+    async def aplicar(d):
+        nonlocal total
+        async with lock:
+            prev = total
+            await asyncio.sleep(0)
+            total = prev + d
+
+    await asyncio.gather(*(aplicar(x) for x in deltas))
+    return total`,
+    hints: [
+      "Crea lock = asyncio.Lock() y usa async with lock:.",
+      "Usa await asyncio.sleep(0) dentro si quieres ceder turno sin time.sleep.",
+      "Lanza todas las tareas con await asyncio.gather(...)."
+    ],
+    tests: [
+      { label: "Suma concurrente sin pérdida de actualizaciones", inputs: [], appendCode: `import asyncio
+print(asyncio.run(sumar_seguro([10, 20, -5, 15])))`, expectedOutput: "40" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `import asyncio
+print(asyncio.run(sumar_seguro([])))`, expectedOutput: "0" },
+      { label: "Caso oculto: 50 deltas iguales", inputs: [], hidden: true, appendCode: `import asyncio
+print(asyncio.run(sumar_seguro([2] * 50)))`, expectedOutput: "100" },
+    ],
+    astChecks: [{"requireFunctions": ["sumar_seguro"], "message": "Define sumar_seguro."}, {"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"requireCalls": ["Lock", "gather"], "message": "Usa asyncio.Lock y asyncio.gather."}],
+  },
+
 };

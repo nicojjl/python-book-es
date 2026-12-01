@@ -275,3 +275,13 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   6. `mdatos-resumen`: Resumen de la Ruta de Datos (tabla pregunta sobre los datos → herramienta estándar).
   7. `mdatos-proyecto-minibanco-v10`: Proyecto: Mini Banco v10 — Reporte estadístico y exportación CSV con `Decimal`.
   - *Efecto sobre índice y `localStorage`:* M0–M18, `mdb`, `mauto` y `mweb` conservan exactamente sus módulos, orden, IDs y progreso guardado. `mdatos` se agrega al final de `track-rutas` sumando 7 capítulos y 16 ejercicios (`ej-mdatos-*`).
+
+## D33. Lote 5E — Portafolio, Evaluación (Diagnóstico, Exámenes, Leitner, Respaldo JSON) y Cierre (2026-11-30)
+
+- **Portafolio (`mportafolio`, `docs/PORTAFOLIO.md`):**
+  - Se eligió la **Opción A (Gestor de Feria Agrícola con API pura y Reporte Estadístico)** como proyecto oficial con arnés automático parcial (`ej-mportafolio-3`, 6 pruebas incluyendo 2 ocultas) porque corre 100 % sin red en Pyodide. Estilo, documentación y decisiones se autoevalúan con la rúbrica de 8 criterios × 4 niveles.
+- **Evaluación (`mdiag`, `mexam`, `js/eval.js`, `docs/COMPETENCIAS.md`):**
+  - Diagnóstico orientativo (`mdiag-inicial`, 16 preguntas enlazadas a lecciones, sin certificación), 5 exámenes acumulativos (`mexam-fundamentos`, `mexam-programador`, `mexam-profesional`, `mexam-algoritmico`, `mexam-experto`) con criterio de aprobación explícito (≥ 8/10 preguntas + 2/2 ejercicios `ej-mexam-<bloque>-1..2`).
+  - Repaso espaciado Leitner de 3 cajas (`pybook_leitner_v1`) y respaldo completo en JSON (`pybook_progress_export_v1`) validando esquema antes de sobrescribir `localStorage`.
+- **Cierre y sincronización:**
+  - `tools/sync-stats.mjs` genera cifras exactas en `index.html`, `README.md` y `docs/PEDAGOGIA.md`; `tools/check-links-and-chain.mjs` verifica enlaces internos y la cadena Mini Banco M13 → v10; `docs/ESTADO_FINAL.md` resume alcance, verificaciones y deuda conocida.

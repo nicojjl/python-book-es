@@ -980,3 +980,39 @@ test("MDATOS (ej-mdatos-1..5) y Mini Banco v10 (ej-mdatos-mb-1..3) rechazan tram
 });
 
 console.log(`\n✅ Total actualizado MDATOS + Mini Banco v10: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("MPORTAFOLIO + MEXAM anti-trampa específico: split en CSV, eval/exec, index() lineal, sin yield, sin Lock rechazados", () => {
+  const p1 = exercises["ej-mportafolio-1"];
+  assert.equal(runAst('import csv, decimal\ndef cargar_catalogo_feria(t):\n    return {l.split(",")[0]: 1 for l in t.splitlines()}, 0, 0', p1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(p1.solution, p1.astChecks).every((x) => x.ok), true);
+
+  const p3 = exercises["ej-mportafolio-3"];
+  assert.equal(runAst('import decimal, json, statistics\ndef manejar_feria(s, e):\n    return eval(s["cuerpo"])', p3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(p3.solution, p3.astChecks).every((x) => x.ok), true);
+
+  const a1 = exercises["ej-mexam-algoritmico-1"];
+  assert.equal(runAst('def buscar_binaria(o, obj):\n    return o.index(obj)', a1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(a1.solution, a1.astChecks).every((x) => x.ok), true);
+
+  const e2 = exercises["ej-mexam-experto-2"];
+  assert.equal(runAst('import asyncio\nasync def sumar_seguro(d):\n    return sum(d)', e2.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(e2.solution, e2.astChecks).every((x) => x.ok), true);
+});
+
+test("MPORTAFOLIO (ej-mportafolio-1..3) y MEXAM (ej-mexam-*) rechazan trampas y aprueban soluciones", () => {
+  const ids = [
+    "ej-mportafolio-1", "ej-mportafolio-2", "ej-mportafolio-3",
+    "ej-mexam-fundamentos-1", "ej-mexam-fundamentos-2",
+    "ej-mexam-programador-1", "ej-mexam-programador-2",
+    "ej-mexam-profesional-1", "ej-mexam-profesional-2",
+    "ej-mexam-algoritmico-1", "ej-mexam-algoritmico-2",
+    "ej-mexam-experto-1", "ej-mexam-experto-2"
+  ];
+  for (const id of ids) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado MPORTAFOLIO + MEXAM: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

@@ -171,6 +171,21 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mdatos",
     moduleTitle: ch.moduleTitle || "Ruta: Datos"
+  })),
+  ...(window.MOD_PORTAFOLIO_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mportafolio",
+    moduleTitle: ch.moduleTitle || "Proyecto final"
+  })),
+  ...(window.MOD_DIAG_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mdiag",
+    moduleTitle: ch.moduleTitle || "Evaluación diagnóstica"
+  })),
+  ...(window.MOD_EXAM_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mexam",
+    moduleTitle: ch.moduleTitle || "Exámenes y competencias"
   }))
 ];
 

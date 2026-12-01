@@ -213,35 +213,51 @@
     const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
     const isProMod = (modId) => ["mod-15", "mod-16", "mod-17", "mod-18"].includes(modId);
     const isSpecialtyRoute = (modId) => ["mdb", "mauto", "mweb", "mdatos"].includes(modId);
-    const activeTrack = isSpecialtyRoute(activeChapter?.moduleId)
-      ? "track-rutas"
-      : isProMod(activeChapter?.moduleId)
-        ? "track-profesional"
-        : isIntermediateMod(activeChapter?.moduleId)
-          ? "track-intermedio"
-          : "track-basico";
+    const isPortafolioMod = (modId) => modId === "mportafolio";
+    const isEvalMod = (modId) => ["mdiag", "mexam"].includes(modId);
+    const activeTrack = isEvalMod(activeChapter?.moduleId)
+      ? "track-evaluacion"
+      : isPortafolioMod(activeChapter?.moduleId)
+        ? "track-portafolio"
+        : isSpecialtyRoute(activeChapter?.moduleId)
+          ? "track-rutas"
+          : isProMod(activeChapter?.moduleId)
+            ? "track-profesional"
+            : isIntermediateMod(activeChapter?.moduleId)
+              ? "track-intermedio"
+              : "track-basico";
     expandedNodes.add(activeTrack);
 
     const tracks = [
       {
         id: "track-basico",
-        title: "📁 Python - Básico",
-        mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id))
+        title: "📁 Python - Básico (M0–M10)",
+        mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id))
       },
       {
         id: "track-intermedio",
-        title: "📁 Python - Intermedio",
+        title: "📁 Python - Intermedio (M11–M14)",
         mods: modules.filter((m) => isIntermediateMod(m.id))
       },
       {
         id: "track-profesional",
-        title: "📁 Python - Profesional y Experto",
+        title: "📁 Python - Profesional y Experto (M15–M18)",
         mods: modules.filter((m) => isProMod(m.id))
       },
       {
         id: "track-rutas",
         title: "📁 Rutas de Especialización (Opcional)",
         mods: modules.filter((m) => isSpecialtyRoute(m.id))
+      },
+      {
+        id: "track-portafolio",
+        title: "📁 Proyecto Final de Portafolio",
+        mods: modules.filter((m) => isPortafolioMod(m.id))
+      },
+      {
+        id: "track-evaluacion",
+        title: "📁 Evaluación, Diagnóstico y Repaso",
+        mods: modules.filter((m) => isEvalMod(m.id))
       }
     ].filter((t) => t.mods.length > 0);
 
@@ -613,6 +629,7 @@
     initMod10Widgets();
     if (typeof initMod11Widgets === "function") initMod11Widgets();
     if (typeof initMod12Widgets === "function") initMod12Widgets();
+    if (typeof initEvalLeitnerWidget === "function") initEvalLeitnerWidget();
     if (typeof initMod13Widgets === "function") initMod13Widgets();
     if (typeof initMod14Widgets === "function") initMod14Widgets();
     if (typeof initMod15Widgets === "function") initMod15Widgets();

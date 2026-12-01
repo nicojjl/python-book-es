@@ -770,10 +770,11 @@ function validateV2Lessons(chapters, exercises) {
       addError("v2-trampas", `Lección v2 '${ch.id}' debe incluir >= 2 trampas comunes (.callout-trap); tiene ${trapCount}.`);
     }
 
-    // Mini-quiz de 3 preguntas con feedback por opción
+    // Mini-quiz de 3 preguntas (o 16 en diagnóstico / 10 en exámenes) con feedback por opción
     const qMatches = [...html.matchAll(/<div\s+class="quiz-question"[^>]*>([\s\S]*?)<div\s+class="quiz-feedback"/gi)];
-    if (qMatches.length !== 3) {
-      addError("v2-quiz", `Lección v2 '${ch.id}' debe tener un mini-quiz de exactamente 3 preguntas (tiene ${qMatches.length}).`);
+    const expectedQ = ch.id === "mdiag-inicial" ? 16 : /^mexam-(?!competencias)/.test(ch.id) ? 10 : 3;
+    if (qMatches.length !== expectedQ) {
+      addError("v2-quiz", `Lección v2 '${ch.id}' debe tener un mini-quiz de exactamente ${expectedQ} preguntas (tiene ${qMatches.length}).`);
     } else {
       qMatches.forEach((qm, idx) => {
         const opts = [...qm[1].matchAll(/<label\s+class="quiz-option"([^>]*)>/gi)];
