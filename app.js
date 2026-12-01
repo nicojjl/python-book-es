@@ -41,12 +41,20 @@
     initPomodoro
   } = PyBook;
 
-  const chapters = window.BOOK_CHAPTERS || [];
-  const modules = window.BOOK_MODULES || [];
+  const manifest = window.BOOK_MANIFEST || null;
+  const chapters = window.BOOK_CHAPTERS || (manifest ? manifest.chapters : []);
+  const modules = window.BOOK_MODULES || (manifest
+    ? manifest.modules.map((m) => ({
+        id: m.id,
+        title: m.title,
+        chapters: chapters.filter((c) => c.moduleId === m.id)
+      }))
+    : []);
   const STORAGE_THEME = "pybook_theme";
   const STORAGE_PROGRESS = "pybook_progress";
   const expandedNodes = new Set();
   let pendingSectionId = null;
+  let activeRenderToken = 0;
 
   const els = {
     nav: document.getElementById("chapter-nav"),
@@ -64,6 +72,7 @@
     searchToggle: document.getElementById("search-toggle"),
     searchBar: document.getElementById("search-bar"),
     searchInput: document.getElementById("search-input"),
+    searchStatus: document.getElementById("search-status"),
     searchResults: document.getElementById("search-results"),
     markCompleteBtn: document.getElementById("mark-complete-btn"),
     progressSummary: document.getElementById("progress-summary"),
@@ -180,11 +189,10 @@
     });
 
     if (els.exercisesCounter) {
-      const totalEx = Object.keys(window.BOOK_EXERCISES || {}).length;
+      const allExIds = manifest?.exerciseIds || Object.keys(window.BOOK_EXERCISES || {});
+      const totalEx = allExIds.length;
       const solvedSet = getSolvedSet();
-      const solvedCount = Object.keys(window.BOOK_EXERCISES || {}).filter((id) =>
-        solvedSet.has(id)
-      ).length;
+      const solvedCount = allExIds.filter((id) => solvedSet.has(id)).length;
       els.exercisesCounter.textContent = `Ejercicios: ${solvedCount}/${totalEx}`;
     }
   }
@@ -271,7 +279,7 @@
             const modExpanded = expandedNodes.has(mod.id);
             const chaptersHtml = mod.chapters
               .map((ch) => {
-                const headings = extractHeadings(ch.html, ch.id);
+                const headings = Array.isArray(ch.headings) ? ch.headings : extractHeadings(ch.html || "", ch.id);
                 const hasChildren = headings.length > 0;
                 const chExpanded = expandedNodes.has(ch.id);
                 const subHtml = hasChildren
@@ -578,28 +586,25 @@
   /* ========================================================================
      Renderizado de Capítulo
      ======================================================================== */
-  function renderChapter(chapterId) {
+  async function renderChapter(chapterId) {
     const idx = chapters.findIndex((c) => c.id === chapterId);
     const safeIdx = idx >= 0 ? idx : 0;
-    const chapter = chapters[safeIdx];
-    if (!chapter) return;
+    const chapterMeta = chapters[safeIdx];
+    if (!chapterMeta) return;
 
-    currentChapterId = chapter.id;
-    els.article.innerHTML = chapter.html;
-    els.article.querySelectorAll("h2").forEach((h2, i) => {
-      if (!h2.id) h2.id = `sec-${chapter.id}-${i + 1}`;
-    });
-    els.topbarTitle.textContent = chapter.title;
-    document.title = `${chapter.title} — Libro de Python`;
+    const myToken = ++activeRenderToken;
+    currentChapterId = chapterMeta.id;
+    els.topbarTitle.textContent = chapterMeta.title;
+    document.title = `${chapterMeta.title} — Libro de Python`;
 
-    if (chapter.moduleId && !expandedNodes.has(chapter.moduleId)) {
-      expandedNodes.add(chapter.moduleId);
-      const modGroup = els.nav.querySelector(`.nav-group[data-node-id="${chapter.moduleId}"]`);
+    if (chapterMeta.moduleId && !expandedNodes.has(chapterMeta.moduleId)) {
+      expandedNodes.add(chapterMeta.moduleId);
+      const modGroup = els.nav.querySelector(`.nav-group[data-node-id="${chapterMeta.moduleId}"]`);
       if (modGroup) modGroup.classList.add("is-expanded");
     }
 
     els.nav.querySelectorAll(".nav-row[data-chapter-row]").forEach((row) => {
-      row.classList.toggle("active", row.dataset.chapterRow === chapter.id);
+      row.classList.toggle("active", row.dataset.chapterRow === chapterMeta.id);
     });
 
     const prev = chapters[safeIdx - 1];
@@ -621,13 +626,40 @@
       els.nextLink.classList.add("hidden");
     }
 
+    let chapter = chapterMeta.html
+      ? chapterMeta
+      : (typeof PyBook.getChapterData === "function" ? PyBook.getChapterData(chapterMeta.id) : null);
+
+    if (!chapter && typeof PyBook.ensureModule === "function") {
+      clearWidgetTimers();
+      els.article.innerHTML = '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando módulo...</span></div>';
+      try {
+        await PyBook.ensureModule(chapterMeta.moduleId);
+      } catch (err) {
+        if (myToken !== activeRenderToken) return;
+        els.article.innerHTML = `<div class="module-load-error" role="alert"><p>No se pudo cargar este módulo. Revisa tu conexión e inténtalo de nuevo.</p><button type="button" class="module-retry-btn">Reintentar</button></div>`;
+        const retryBtn = els.article.querySelector(".module-retry-btn");
+        if (retryBtn) retryBtn.addEventListener("click", () => renderChapter(chapterMeta.id));
+        return;
+      }
+      if (myToken !== activeRenderToken) return;
+      chapter = PyBook.getChapterData(chapterMeta.id);
+    }
+
+    if (!chapter) return;
+
+    els.article.innerHTML = chapter.html;
+    els.article.querySelectorAll("h2").forEach((h2, i) => {
+      if (!h2.id) h2.id = `sec-${chapter.id}-${i + 1}`;
+    });
+
     clearWidgetTimers();
     enhanceCodeBlocks();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
     if (
-      chapter.id !== "intro" &&
-      els.content.querySelector(".code-playground, .exercise-mount") &&
+      chapter.id !== "portada" &&
+      els.article.querySelector(".code-playground, .exercise-mount") &&
       typeof PyBook.ensurePyodide === "function"
     ) {
       PyBook.ensurePyodide().catch(() => {});
@@ -668,78 +700,262 @@
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+    if (typeof PyBook.prefetchNext === "function") {
+      PyBook.prefetchNext(chapter.id);
+    }
   }
 
   /* ========================================================================
      Búsqueda y Atajos de Teclado
      ======================================================================== */
-  function stripHtml(html) {
-    const tmp = document.createElement("div");
-    tmp.innerHTML = html;
-    return (tmp.textContent || "").replace(/\s+/g, " ").trim();
+  function normalizeSearchText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function findNormalizedRange(text, normQuery) {
+    if (!normQuery) return null;
+    const chars = Array.from(String(text || ""));
+    let norm = "";
+    const origStarts = [];
+    const origEnds = [];
+    let offset = 0;
+    for (const ch of chars) {
+      const nextOffset = offset + ch.length;
+      const n = ch
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+      for (let k = 0; k < n.length; k++) {
+        norm += n[k];
+        origStarts.push(offset);
+        origEnds.push(nextOffset);
+      }
+      offset = nextOffset;
+    }
+    const idx = norm.indexOf(normQuery);
+    if (idx < 0) return null;
+    return {
+      start: origStarts[idx],
+      end: origEnds[idx + normQuery.length - 1]
+    };
+  }
+
+  function highlightMatch(text, normQuery) {
+    const raw = String(text || "");
+    const range = findNormalizedRange(raw, normQuery);
+    if (!range) return escapeHtml(raw);
+    const before = raw.slice(0, range.start);
+    const hit = raw.slice(range.start, range.end);
+    const after = raw.slice(range.end);
+    return `${escapeHtml(before)}<mark>${escapeHtml(hit)}</mark>${escapeHtml(after)}`;
   }
 
   function initSearch() {
-    els.searchToggle.addEventListener("click", () => {
-      els.searchBar.classList.toggle("hidden");
-      if (!els.searchBar.classList.contains("hidden")) {
-        els.searchInput.focus();
-      }
-    });
+    let searchIndex = null;
+    let searchIndexPromise = null;
+    let debounceTimer = null;
+    let activeResultIdx = -1;
 
-    els.searchInput.addEventListener("input", () => {
-      const q = els.searchInput.value.trim().toLowerCase();
+    function ensureSearchIndex() {
+      if (searchIndex) return Promise.resolve(searchIndex);
+      if (searchIndexPromise) return searchIndexPromise;
+      const hash = manifest?.assetHashes?.["data/search-index.json"];
+      const url = hash ? `data/search-index.json?v=${encodeURIComponent(hash)}` : "data/search-index.json";
+      searchIndexPromise = fetch(url)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((items) => {
+          searchIndex = (Array.isArray(items) ? items : []).map((item) => ({
+            ...item,
+            normTitle: normalizeSearchText(item.title),
+            normText: normalizeSearchText(item.text)
+          }));
+          return searchIndex;
+        })
+        .catch((err) => {
+          searchIndexPromise = null;
+          throw err;
+        });
+      return searchIndexPromise;
+    }
+
+    function setActiveResult(nextIdx) {
+      const items = Array.from(els.searchResults.querySelectorAll(".search-result-item"));
+      if (!items.length) {
+        activeResultIdx = -1;
+        return;
+      }
+      const clamped = ((nextIdx % items.length) + items.length) % items.length;
+      activeResultIdx = clamped;
+      items.forEach((el, i) => {
+        const isSel = i === clamped;
+        el.classList.toggle("is-active", isSel);
+        el.setAttribute("aria-selected", isSel ? "true" : "false");
+        if (isSel) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function runSearchQuery() {
+      const rawQuery = els.searchInput.value.trim();
+      const q = normalizeSearchText(rawQuery);
+      activeResultIdx = -1;
+
       if (!q) {
+        if (els.searchStatus) els.searchStatus.textContent = "";
         els.searchResults.innerHTML = "";
         return;
       }
 
-      const matches = chapters
-        .map((ch) => {
-          const text = stripHtml(ch.html);
-          const idx = text.toLowerCase().indexOf(q);
-          const titleMatch = ch.title.toLowerCase().includes(q);
-          if (!titleMatch && idx === -1) return null;
+      if (!searchIndex) {
+        if (els.searchStatus) els.searchStatus.textContent = "Preparando búsqueda...";
+        els.searchResults.innerHTML = "";
+        ensureSearchIndex()
+          .then(() => runSearchQuery())
+          .catch(() => {
+            if (els.searchStatus) {
+              els.searchStatus.textContent = "No se pudo cargar el índice de búsqueda.";
+            }
+          });
+        return;
+      }
 
-          const start = Math.max(0, idx - 40);
-          const snippet =
-            idx >= 0
-              ? (start > 0 ? "..." : "") + text.slice(start, start + 120) + "..."
-              : text.slice(0, 110) + "...";
+      const titleMatches = [];
+      const bodyMatches = [];
 
-          return { ch, snippet };
-        })
-        .filter(Boolean);
+      for (const item of searchIndex) {
+        const titleHit = item.normTitle.includes(q);
+        const bodyRange = findNormalizedRange(item.text, q);
+        if (!titleHit && !bodyRange) continue;
+
+        let snippet = "";
+        if (bodyRange) {
+          const start = Math.max(0, bodyRange.start - 45);
+          const end = Math.min(item.text.length, bodyRange.end + 85);
+          snippet =
+            (start > 0 ? "..." : "") +
+            item.text.slice(start, end) +
+            (end < item.text.length ? "..." : "");
+        } else {
+          snippet = item.text.slice(0, 115) + (item.text.length > 115 ? "..." : "");
+        }
+
+        const entry = { item, snippet };
+        if (titleHit) titleMatches.push(entry);
+        else bodyMatches.push(entry);
+      }
+
+      const matches = [...titleMatches, ...bodyMatches].slice(0, 20);
+      const totalFound = titleMatches.length + bodyMatches.length;
+
+      if (els.searchStatus) {
+        if (totalFound === 0) {
+          els.searchStatus.textContent = `Sin resultados para "${rawQuery}".`;
+        } else if (totalFound > matches.length) {
+          els.searchStatus.textContent = `${totalFound} resultados (mostrando los primeros ${matches.length})`;
+        } else {
+          els.searchStatus.textContent = `${totalFound} ${totalFound === 1 ? "resultado" : "resultados"}`;
+        }
+      }
 
       els.searchResults.innerHTML = matches.length
         ? matches
             .map(
-              ({ ch, snippet }) => `
-            <a class="search-result-item" href="#${escapeHtml(ch.id)}">
-              <div class="search-result-title">${escapeHtml(ch.title)}</div>
-              <div class="search-result-snippet">${escapeHtml(snippet)}</div>
+              ({ item, snippet }) => `
+            <a class="search-result-item" role="option" aria-selected="false" href="#${escapeHtml(item.id)}">
+              <div class="search-result-title">${highlightMatch(item.title, q)}</div>
+              <div class="search-result-snippet">${highlightMatch(snippet, q)}</div>
             </a>
           `
             )
             .join("")
-        : `<div class="search-result-snippet">Sin resultados para "${escapeHtml(q)}".</div>`;
+        : `<div class="search-result-snippet">Sin resultados para "${escapeHtml(rawQuery)}".</div>`;
+    }
+
+    function openSearchBar() {
+      els.searchBar.classList.remove("hidden");
+      els.searchInput.focus();
+      if (!searchIndex) {
+        if (els.searchStatus && !els.searchInput.value.trim()) {
+          els.searchStatus.textContent = "Preparando búsqueda...";
+        }
+        ensureSearchIndex()
+          .then(() => {
+            if (els.searchInput.value.trim()) {
+              runSearchQuery();
+            } else if (els.searchStatus) {
+              els.searchStatus.textContent = "";
+            }
+          })
+          .catch(() => {
+            if (els.searchStatus) {
+              els.searchStatus.textContent = "No se pudo cargar el índice de búsqueda.";
+            }
+          });
+      }
+    }
+
+    function closeSearchBar({ returnFocus = false } = {}) {
+      els.searchBar.classList.add("hidden");
+      activeResultIdx = -1;
+      if (returnFocus) {
+        els.searchToggle.focus();
+      } else if (document.activeElement === els.searchInput) {
+        els.searchInput.blur();
+      }
+    }
+
+    els.searchToggle.addEventListener("click", () => {
+      if (els.searchBar.classList.contains("hidden")) {
+        openSearchBar();
+      } else {
+        closeSearchBar({ returnFocus: true });
+      }
+    });
+
+    els.searchInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runSearchQuery, 150);
+    });
+
+    els.searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveResult(activeResultIdx + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveResult(activeResultIdx < 0 ? -1 : activeResultIdx - 1);
+      } else if (e.key === "Enter" && activeResultIdx >= 0) {
+        const items = els.searchResults.querySelectorAll(".search-result-item");
+        const target = items[activeResultIdx];
+        if (target) {
+          e.preventDefault();
+          const href = target.getAttribute("href");
+          closeSearchBar({ returnFocus: false });
+          if (href) window.location.hash = href;
+        }
+      }
     });
 
     els.searchResults.addEventListener("click", (e) => {
       if (e.target.closest(".search-result-item")) {
-        els.searchBar.classList.add("hidden");
+        closeSearchBar({ returnFocus: false });
       }
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        els.searchBar.classList.add("hidden");
+        const wasSearchOpen = !els.searchBar.classList.contains("hidden");
+        if (wasSearchOpen) {
+          closeSearchBar({ returnFocus: true });
+        }
         els.themeMenu.classList.add("hidden");
         const pomoMenu = document.getElementById("pomodoro-menu");
         if (pomoMenu) pomoMenu.classList.add("hidden");
-        if (document.activeElement === els.searchInput) {
-          els.searchInput.blur();
-        }
         return;
       }
 
@@ -747,8 +963,7 @@
 
       if (e.key === "/" || e.key === "s" || e.key === "S") {
         e.preventDefault();
-        els.searchBar.classList.remove("hidden");
-        els.searchInput.focus();
+        openSearchBar();
       } else if (e.key === "ArrowLeft" && !e.altKey && !e.ctrlKey && !e.metaKey) {
         const idx = chapters.findIndex((c) => c.id === currentChapterId);
         if (idx > 0) {
@@ -793,5 +1008,9 @@
     handleHash();
   }
 
-  init();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

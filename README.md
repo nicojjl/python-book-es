@@ -82,6 +82,18 @@ Para comprobar en navegador real que ninguna lección arroja errores de consola 
 - **Computer Modern Web Font:** fijada al commit inmutable `e9977be1283466992a2dede47a342655d8426fee` en jsDelivr (no se vendorizó en el repo porque el repositorio de origen no declara archivo de licencia explícito).
 - **Google Fonts:** `JetBrains Mono` y `STIX Two Text`.
 
+## Flujo de trabajo al editar
+
+El sitio publicado no requiere paso de *build* en el servidor, pero cuando edites capítulos, ejercicios, CSS o JavaScript antes de hacer *commit*, ejecuta:
+
+```bash
+# Regenera data/manifest.js, data/exercises/*.js, data/search-index.json y hashes ?v=...
+npm run build
+
+# Verifica contenido, AST, manifiesto, índice de búsqueda, hashes y enlaces
+npm test
+```
+
 ## Cómo contribuir
 
 1. Crea una rama descriptiva desde `main` (por ejemplo, `fix/typo-m3`).

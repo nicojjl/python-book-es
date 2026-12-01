@@ -1,21 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
+import { loadAllBookData } from "./load-book.mjs";
 
-const ROOT = process.cwd();
-const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const scriptMatches = [...idxHtml.matchAll(/<script\s+src="(data\/[^"]+)"><\/script>/g)].map((m) => m[1]);
-
-const ctx = { window: {} };
-vm.createContext(ctx);
-for (const rel of scriptMatches) {
-  const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
-  vm.runInContext(code, ctx);
-}
-
-const chapters = ctx.window.BOOK_CHAPTERS || [];
-const modules = ctx.window.BOOK_MODULES || [];
-const exercises = ctx.window.BOOK_EXERCISES || {};
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const { chapters, modules, exercises } = loadAllBookData(ROOT);
 
 const modCount = modules.filter((m) => m.id !== "intro").length;
 const chCount = chapters.length;

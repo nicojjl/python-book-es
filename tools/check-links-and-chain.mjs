@@ -1,20 +1,9 @@
-import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { spawnSync } from "node:child_process";
+import { loadAllBookData } from "./load-book.mjs";
 
-const ROOT = process.cwd();
-const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const scriptMatches = [...idxHtml.matchAll(/<script\s+src="(data\/[^"]+)"><\/script>/g)].map((m) => m[1]);
-
-const ctx = { window: {} };
-vm.createContext(ctx);
-for (const rel of scriptMatches) {
-  const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
-  vm.runInContext(code, ctx);
-}
-
-const chapters = ctx.window.BOOK_CHAPTERS || [];
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const { chapters } = loadAllBookData(ROOT);
 const validIds = new Set(chapters.map((c) => c.id));
 const broken = [];
 

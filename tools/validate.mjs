@@ -13,6 +13,7 @@ import path from "node:path";
 import vm from "node:vm";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
+import { loadAllBookData } from "./load-book.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const REPORT_ONLY = process.argv.includes("--report");
@@ -133,36 +134,17 @@ function matchTestOutput(actualRaw, test) {
 // 1. CARGA DE DATOS EN SANDBOX VM
 // ---------------------------------------------------------------------------
 function loadBookData() {
-  const indexPath = path.join(ROOT, "index.html");
-  const indexHtml = fs.readFileSync(indexPath, "utf8");
-  const scriptMatches = [...indexHtml.matchAll(/<script\s+src="(data\/[^"]+)"><\/script>/g)];
-  const dataScripts = scriptMatches.map((m) => m[1]);
-
-  if (dataScripts.length === 0) {
-    addError("carga", "No se encontraron <script src=\"data/...\"> en index.html.");
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  let loaded;
+  try {
+    loaded = loadAllBookData(ROOT);
+  } catch (err) {
+    addError("carga", `Error al cargar datos del libro: ${err.message}`);
+    loaded = { chapters: [], modules: [], exercises: {} };
   }
-
-  const sandbox = { window: {} };
-  sandbox.window = sandbox;
-  vm.createContext(sandbox);
-
-  for (const rel of dataScripts) {
-    const fullPath = path.join(ROOT, rel);
-    if (!fs.existsSync(fullPath)) {
-      addError("carga", `Archivo referenciado en index.html no existe: ${rel}`);
-      continue;
-    }
-    try {
-      const code = fs.readFileSync(fullPath, "utf8");
-      vm.runInContext(code, sandbox, { filename: rel });
-    } catch (err) {
-      addError("carga", `Error de sintaxis/ejecución al cargar ${rel}: ${err.message}`);
-    }
-  }
-
-  const chapters = sandbox.BOOK_CHAPTERS || [];
-  const modules = sandbox.BOOK_MODULES || [];
-  const exercises = sandbox.BOOK_EXERCISES || {};
+  const chapters = loaded.chapters || [];
+  const modules = loaded.modules || [];
+  const exercises = loaded.exercises || {};
 
   if (!Array.isArray(chapters) || chapters.length === 0) {
     addError("carga", "window.BOOK_CHAPTERS está vacío o no es un arreglo.");

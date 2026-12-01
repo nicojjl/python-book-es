@@ -13,7 +13,14 @@
     "test:eval": "node tools/test-eval.mjs",
     "test:worker": "node tools/test-worker-timeout.mjs",
     "check:links": "node tools/check-links-and-chain.mjs",
-    "test": "npm run validate && npm run test:hints && npm run test:algo && npm run test:ast && npm run test:eval && npm run test:worker && npm run audit && npm run check:links"
+    "test": "npm run validate && npm run test:hints && npm run test:algo && npm run test:ast && npm run test:eval && npm run test:worker && npm run audit && npm run test:manifest && npm run test:search && npm run test:stamp && npm run check:links",
+    "build:manifest": "node tools/build-manifest.mjs",
+    "test:manifest": "node tools/test-manifest.mjs",
+    "build:search": "node tools/build-search-index.mjs",
+    "test:search": "node tools/test-search.mjs",
+    "stamp": "node tools/stamp-assets.mjs",
+    "test:stamp": "node tools/test-stamp.mjs",
+    "build": "npm run build:manifest && npm run build:search && npm run stamp"
   },
   "engines": {
     "node": ">=18.0.0"

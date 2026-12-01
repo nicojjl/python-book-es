@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
+import { loadAllBookData } from "./load-book.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT_FILE = path.join(ROOT, "docs/AUDITORIA_M1_M12.md");
@@ -69,21 +70,14 @@ function matchTestOutput(actualRaw, test) {
 }
 
 function loadBookData() {
-  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const scripts = [...indexHtml.matchAll(/<script\s+src="(data\/[^"]+)"><\/script>/g)].map((m) => m[1]);
-  const sb = { window: {} };
-  sb.window = sb;
-  vm.createContext(sb);
-  for (const rel of scripts) {
-    vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8"), sb, { filename: rel });
-  }
+  const loaded = loadAllBookData(ROOT);
   const pyodideJs = fs.readFileSync(path.join(ROOT, "js/pyodide.js"), "utf8");
   const vmMatch = pyodideJs.match(/const\s+DEFAULT_VFS_FILES\s*=\s*(\{[\s\S]*?\n\s*\});/);
   const vfs = vmMatch ? vm.runInNewContext(`(${vmMatch[1]})`) : {};
   return {
-    chapters: sb.BOOK_CHAPTERS || [],
-    modules: sb.BOOK_MODULES || [],
-    exercises: sb.BOOK_EXERCISES || {},
+    chapters: loaded.chapters || [],
+    modules: loaded.modules || [],
+    exercises: loaded.exercises || {},
     vfs
   };
 }

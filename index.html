@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=5e4" />
+  <link rel="stylesheet" href="styles.css?v=58430ecf" />
 </head>
 <body>
   <div class="app-shell">
@@ -315,8 +315,11 @@
             type="search"
             placeholder="Buscar en el libro..."
             autocomplete="off"
+            aria-label="Buscar en el libro"
+            aria-controls="search-results"
           />
-          <div id="search-results" class="search-results"></div>
+          <div id="search-status" class="search-status" role="status" aria-live="polite"></div>
+          <div id="search-results" class="search-results" role="listbox" aria-label="Resultados de búsqueda"></div>
         </div>
       </div>
 
@@ -348,54 +351,17 @@
     <span id="pomodoro-toast-msg" class="pomodoro-toast-msg"></span>
     <button id="pomodoro-stop-alarm-btn" class="pomodoro-stop-alarm-btn hidden" type="button">Detener alarma</button>
   </div>
-
-  <script src="data/intro.js"></script>
-  <script src="data/mod0.js"></script>
-  <script src="data/mod1_part1.js"></script>
-  <script src="data/mod1_part2.js"></script>
-  <script src="data/mod2_part1.js"></script>
-  <script src="data/mod2_part2.js"></script>
-  <script src="data/mod3_part1.js"></script>
-  <script src="data/mod3_part2.js"></script>
-  <script src="data/mod4_part1.js"></script>
-  <script src="data/mod4_part2.js"></script>
-  <script src="data/mod5_part1.js"></script>
-  <script src="data/mod5_part2.js"></script>
-  <script src="data/mod6_part1.js"></script>
-  <script src="data/mod6_part2.js"></script>
-  <script src="data/mod7_part1.js"></script>
-  <script src="data/mod7_part2.js"></script>
-  <script src="data/mod8_part1.js"></script>
-  <script src="data/mod8_part2.js"></script>
-  <script src="data/mod9_part1.js"></script>
-  <script src="data/mod9_part2.js"></script>
-  <script src="data/mod10_part1.js"></script>
-  <script src="data/mod10_part2.js"></script>
-  <script src="data/mod11.js"></script>
-  <script src="data/mod12.js"></script>
-  <script src="data/mod13.js"></script>
-  <script src="data/mod14.js"></script>
-  <script src="data/mod15.js"></script>
-  <script src="data/mod16.js"></script>
-  <script src="data/mod17.js"></script>
-  <script src="data/mod18.js"></script>
-  <script src="data/mod_db.js"></script>
-  <script src="data/mod_auto.js"></script>
-  <script src="data/mod_web.js"></script>
-  <script src="data/mod_datos.js"></script>
-  <script src="data/mod_portafolio.js"></script>
-  <script src="data/mod_evaluacion.js"></script>
-  <script src="data/chapters.js"></script>
-  <script src="data/exercises.js"></script>
-  <script src="js/highlighter.js"></script>
-  <script src="js/eval.js"></script>
-  <script src="js/pyodide.js"></script>
-  <script src="js/hints-logic.js"></script>
-  <script src="js/judge.js"></script>
-  <script src="js/algo-sorter-logic.js"></script>
-  <script src="js/widgets.js"></script>
-  <script src="js/widgets_pro.js"></script>
-  <script src="js/pomodoro.js?v=pomo8"></script>
-  <script src="app.js?v=5e4"></script>
+  <script defer src="data/manifest.js?v=88e5868c"></script>
+  <script defer src="js/loader.js?v=2d69dab4"></script>
+  <script defer src="js/highlighter.js?v=28f30255"></script>
+  <script defer src="js/eval.js?v=8c0b393c"></script>
+  <script defer src="js/pyodide.js?v=cb411d99"></script>
+  <script defer src="js/hints-logic.js?v=6bbbc890"></script>
+  <script defer src="js/judge.js?v=8b162f5d"></script>
+  <script defer src="js/algo-sorter-logic.js?v=862e4127"></script>
+  <script defer src="js/widgets.js?v=71babf7c"></script>
+  <script defer src="js/widgets_pro.js?v=a4405412"></script>
+  <script defer src="js/pomodoro.js?v=18024245"></script>
+  <script defer src="app.js?v=f0ffc21f"></script>
 </body>
 </html>
