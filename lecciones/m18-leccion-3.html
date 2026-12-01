@@ -102,7 +102,7 @@ try:
 except Exception as err:
     print("Error real con lambda:", type(err).__name__, "->", str(err).splitlines()[0])</textarea>
 </div>
-<p>Otra ventaja clave del administrador de contexto <code>with ProcessPoolExecutor() as pool:</code> es el cierre ordenado automático: al salir del bloque, Python espera a que concluyan todas las tareas enviadas y libera los procesos hijos del sistema operativo sin dejar procesos huérfanos consumiendo memoria. Cuando el trabajo se divide en lotes homogéneos y las funciones trabajadoras son puras, el código queda limpio, fácil de probar en un solo proceso y listo para escalar a múltiples núcleos en tu computador.</p>
+<p>Otra ventaja clave del administrador de contexto <code>with ProcessPoolExecutor() as pool:</code> es el cierre ordenado automático. Al salir del bloque, Python espera a que concluyan todas las tareas enviadas y libera los procesos hijos del sistema operativo sin dejar procesos huérfanos consumiendo memoria. Cuando el trabajo se divide en lotes homogéneos y las funciones trabajadoras son puras, el código queda limpio, fácil de probar en un solo proceso y listo para escalar a múltiples núcleos en tu computador.</p>
 <h2>3. Cuándo usar <code>ThreadPoolExecutor</code> vs <code>ProcessPoolExecutor</code></h2>
 <p>Ambos ejecutores comparten exactamente la misma API (<code>with Executor(max_workers=...) as pool: list(pool.map(fn, datos))</code>), lo que te permite cambiar de estrategia en una sola línea una vez medido el perfil real de tu tarea. Usa el siguiente verificador determinista para comprobar que el orden de salida de <code>map()</code> siempre respeta el orden de entrada, independientemente del orden interno de cálculo.</p>
 <div class="code-playground" data-filename="orden_map_pool.py">

@@ -37,7 +37,7 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     <h1>Resumen del Módulo 18</h1>
-<p>En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en Python 3.12: cuándo el GIL importa y cuándo no, cómo evitar condiciones de carrera y deadlocks con <code>Lock</code> y colas, cómo escalar tareas <em>CPU-bound</em> con procesos y cómo manejar concurrencia masiva de E/S con <code>asyncio</code> de forma segura y determinista.</p>
+<p>En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en Python 3.12. Cuándo el GIL importa y cuándo no, cómo evitar condiciones de carrera y deadlocks con <code>Lock</code> y colas, cómo escalar tareas <em>CPU-bound</em> con procesos y cómo manejar concurrencia masiva de E/S con <code>asyncio</code> de forma segura y determinista.</p>
 <h2>Tabla maestra: tipo de tarea → herramienta recomendada</h2>
 <table class="summary-table">
   <thead><tr><th scope="col">Tipo de tarea</th><th scope="col">Herramienta recomendada</th><th scope="col">Por qué</th><th scope="col">En Pyodide 0.26.4</th></tr></thead>
@@ -51,8 +51,8 @@
   </tbody>
 </table>
 <h2>Criterios finales de ingeniería antes de cerrar el libro</h2>
-<p>Recuerda siempre las tres reglas de oro de este módulo: primero mide dónde está el cuello de botella real (nunca optimices a ciegas); segundo, elige el modelo de concurrencia más sencillo que encaje con el tipo de carga y protege toda mutación compartida con <code>with lock:</code> o colas explícitas; y tercero, diseña tus pruebas concurrentes para que sean independientes de tiempos de reloj y del orden aleatorio de finalización.</p>
-<p>También aprendiste honestidad técnica sobre el entorno de ejecución: distinguir qué capacidades ofrece Python dentro del navegador (WebAssembly) frente a CPython 3.12 nativo en tu computador te permite escribir código portable y probar cada pieza en el entorno adecuado sin falsas expectativas.</p>
+<p>Recuerda siempre las tres reglas de oro de este módulo: primero mide dónde está el cuello de botella real (nunca optimices a ciegas). Segundo, elige el modelo de concurrencia más sencillo que encaje con el tipo de carga y protege toda mutación compartida con <code>with lock:</code> o colas explícitas. Finalmente, tercero, diseña tus pruebas concurrentes para que sean independientes de tiempos de reloj y del orden aleatorio de finalización.</p>
+<p>También aprendiste honestidad técnica sobre el entorno de ejecución. Distinguir qué capacidades ofrece Python dentro del navegador (WebAssembly) frente a CPython 3.12 nativo en tu computador te permite escribir código portable y probar cada pieza en el entorno adecuado sin falsas expectativas.</p>
 <h2>Insignias, hoja de trucos y quiz final</h2>
 <div id="m18-badges-grid" class="badge-grid">
         <div class="mod-badge" data-badge-id="m18-b1"><div class="mod-badge-title">🔐 Entiende el GIL</div><div class="mod-badge-desc">Completa la Lección 1.</div></div>

@@ -16,7 +16,7 @@
   </tbody>
 </table>
 <h2>Lista de verificación antes de pasar a Mini Banco v8</h2>
-<p>Antes de construir la CLI final de Mini Banco v8, verifica que tus funciones sigan estas cuatro reglas: nunca uses rutas absolutas ni <code>os.getcwd()</code> implícito, acepta siempre una lista de argumentos opcional <code>argv=None</code> para poder probar cada subcomando sin tocar <code>sys.argv</code> global, devuelve códigos de salida distintos de cero ante errores del dominio y asegúrate de que correr la exportación o la organización dos veces seguidas sea completamente idempotente.</p>
+<p>Antes de construir la CLI final de Mini Banco v8, verifica que tus funciones sigan estas cuatro reglas. Nunca uses rutas absolutas ni <code>os.getcwd()</code> implícito, acepta siempre una lista de argumentos opcional <code>argv=None</code> para poder probar cada subcomando sin tocar <code>sys.argv</code> global, devuelve códigos de salida distintos de cero ante errores del dominio y asegúrate de que correr la exportación o la organización dos veces seguidas sea completamente idempotente.</p>
 <p>Recuerda también separar con claridad los mensajes de error (hacia <code>sys.stderr</code>) de los datos estructurados (hacia <code>sys.stdout</code> o archivo), de modo que cualquier otro programa o flujo automatizado pueda consumir la salida sin fallos de parseo.</p>
 <h2>Patrones clave de diseño para scripts confiables</h2>
 <ul>
@@ -25,4 +25,4 @@
   <li><strong>Determinismo y portabilidad:</strong> usa <code>pathlib.Path</code>, rutas relativas y <code>sorted()</code> sobre listados de directorios para evitar diferencias entre Linux, macOS, Windows y el navegador.</li>
   <li><strong>Honestidad de entorno:</strong> prueba en el navegador toda la lógica de Python puro, archivos temporales y CLI; reserva la programación con <code>cron</code>, Programador de tareas o <code>subprocess</code> para tu terminal local con Python 3.12.</li>
 </ul>
-<p>Con estas herramientas cubres el ciclo completo de cualquier script de automatización: recibir parámetros validados, recorrer carpetas sin sorpresas, simular cambios antes de aplicarlos, separar salida de datos y errores, y registrar cada corrida de forma ordenada en cualquier computador con Python 3.12 o superior instalado.</p>
+<p>Con estas herramientas cubres el ciclo completo de cualquier script de automatización: recibir parámetros validados, recorrer carpetas sin sorpresas, simular cambios antes de aplicarlos, separar salida de datos y errores. Además, registrar cada corrida de forma ordenada en cualquier computador con Python 3.12 o superior instalado.</p>

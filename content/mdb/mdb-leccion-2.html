@@ -75,7 +75,7 @@ print("Puestos >= 8000:", resumen)
 con.close()</textarea>
 </div>
 <p>Otra ventaja enorme de trabajar con <code>SELECT</code> declarativo es que puedes combinar múltiples filtros y cálculos en una sola lectura atómica sin preocuparte por el orden interno en que SQLite guarda las páginas en disco. Mientras recuerdes proyectar únicamente las columnas necesarias, proteger tus agregaciones con <code>COALESCE</code> cuando el resultado pueda estar vacío y cerrar la consulta con un <code>ORDER BY</code> determinista, tus reportes serán rápidos, claros y reproducibles tanto en el navegador como en cualquier servidor local.</p>
-<p>Cuando necesites buscar subcadenas parciales de texto, recuerda también que el operador <code>LIKE</code> en SQLite es insensible a mayúsculas para caracteres ASCII (<code>%cafe%</code>), mientras que para búsquedas insensibles a tildes en español conviene guardar o normalizar una columna auxiliar en forma <code>NFC</code> sin marcas combinantes tal como aprendiste en el Módulo 17.</p>
+<p>Cuando necesites buscar subcadenas parciales de texto, recuerda también que el operador <code>LIKE</code> en SQLite es insensible a mayúsculas para caracteres ASCII (<code>%cafe%</code>). En cambio, para búsquedas insensibles a tildes en español conviene guardar o normalizar una columna auxiliar en forma <code>NFC</code> sin marcas combinantes tal como aprendiste en el Módulo 17.</p>
 <p>Finalmente, si una consulta usa alias claros en cada cálculo agregado y proyecta únicamente los campos necesarios para la vista, el consumo de memoria se mantiene bajo incluso al consultar catálogos de miles de ítems en ferias regionales.</p>
 <h2>3. Trampas reales al consultar en SQLite</h2>
 <div class="callout callout-trap">

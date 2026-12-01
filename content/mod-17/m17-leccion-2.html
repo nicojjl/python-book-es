@@ -24,7 +24,7 @@
   <li><strong>Cuantificadores:</strong> <code>+</code> exige 1 o más repeticiones; <code>*</code> acepta 0 o más; <code>?</code> hace el elemento opcional (0 o 1); <code>{n}</code> y <code>{m,n}</code> fijan cantidades exactas o rangos.</li>
   <li><strong>Anclas:</strong> <code>^</code> ancla al inicio, <code>$</code> al final y <code>\b</code> a un borde de palabra (útil para que <code>\bsol\b</code> coincida con <code>"sol"</code> pero no con <code>"girasol"</code>).</li>
 </ul>
-<p><strong>Traza mínima:</strong> al deslizar <code>r"\b[A-Z]{2}-\d{3}\b"</code> sobre <code>"Pedido AB-402 y X-9"</code>, el motor descarta <code>"Pedido "</code>, alinea <code>AB</code> con <code>[A-Z]{2}</code>, el guion <code>-</code> literal y <code>402</code> con <code>\d{3}</code>, logrando una coincidencia exacta en los índices <code>7..13</code>; luego descarta <code>X-9</code> porque solo tiene 1 letra y 1 dígito.</p>
+<p><strong>Traza mínima:</strong> al deslizar <code>r"\b[A-Z]{2}-\d{3}\b"</code> sobre <code>"Pedido AB-402 y X-9"</code>, el motor descarta <code>"Pedido "</code>, alinea <code>AB</code> con <code>[A-Z]{2}</code>, el guion <code>-</code> literal y <code>402</code> con <code>\d{3}</code>, logrando una coincidencia exacta en los índices <code>7..13</code>. Luego descarta <code>X-9</code> porque solo tiene 1 letra y 1 dígito.</p>
 <div class="code-playground" data-filename="regex_basicos.py">
   <textarea class="code-editor" spellcheck="false">import re
 

@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resumen del Módulo 17 — Libro de Python</title>
-  <meta name="description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str..." />
+  <meta name="description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12. La frontera estricta entre str..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Resumen del Módulo 17 — Libro de Python" />
-  <meta property="og:description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str..." />
+  <meta property="og:description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12. La frontera estricta entre str..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Resumen del Módulo 17 — Libro de Python" />
-  <meta name="twitter:description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str..." />
+  <meta name="twitter:description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12. La frontera estricta entre str..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 17","description":"Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 17","description":"Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12. La frontera estricta entre str...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m17-resumen";
@@ -37,7 +37,7 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     <h1>Resumen del Módulo 17</h1>
-<p>En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre <code>str</code> (puntos de código Unicode) y <code>bytes</code> (octeto en disco o red), el formateo tabular y comparación con <code>f-strings</code>, <code>textwrap</code> y <code>difflib</code>, y la búsqueda, validación y transformación estructurada mediante expresiones regulares (<code>re</code>).</p>
+<p>En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12. La frontera estricta entre <code>str</code> (puntos de código Unicode) y <code>bytes</code> (octeto en disco o red), el formateo tabular y comparación con <code>f-strings</code>, <code>textwrap</code> y <code>difflib</code>. Además, la búsqueda, validación y transformación estructurada mediante expresiones regulares (<code>re</code>).</p>
 
 <h2>Tabla maestra de construcciones regex</h2>
 <table class="summary-table">
@@ -60,7 +60,7 @@
 
 <h2>Criterios rápidos para elegir la herramienta de texto</h2>
 <p>Antes de escribir una expresión regular compleja, pregúntate si basta un método de cadena (<code>.startswith()</code>, <code>.strip()</code>, <code>.casefold()</code>) o una normalización con <code>unicodedata.normalize("NFC", s)</code>: las operaciones nativas son más legibles y más rápidas. Reserva <code>re</code> para patrones variables (fechas, correos, logs, extractos), compila patrones reutilizados con <code>re.compile(..., re.VERBOSE)</code>, usa siempre <code>r"..."</code> y prueba tanto casos positivos como negativos para evitar patrones demasiado permisivos como <code>.*</code>.</p>
-<p>Recuerda también las tres salvaguardas de producción que practicaste en este módulo: especifica <code>encoding="utf-8"</code> explícitamente en toda lectura o escritura, valida que los grupos opcionales no sean <code>None</code> antes de operar sobre ellos y nunca anides cuantificadores ambiguos como <code>(a+)+</code> para evitar bloqueos por backtracking catastrófico.</p>
+<p>Recuerda también las tres salvaguardas de producción que practicaste en este módulo. Especifica <code>encoding="utf-8"</code> explícitamente en toda lectura o escritura, valida que los grupos opcionales no sean <code>None</code> antes de operar sobre ellos y nunca anides cuantificadores ambiguos como <code>(a+)+</code> para evitar bloqueos por backtracking catastrófico.</p>
 
 <h2>Insignias, hoja de trucos y quiz final</h2>
 <div id="m17-badges-grid" class="badge-grid">

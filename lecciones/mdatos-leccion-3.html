@@ -72,7 +72,7 @@ print("Cuartiles:", [round(q, 2) for q in statistics.quantiles(ventas, n=4)])</t
   <strong>Muestras pequeñas:</strong> si solo tienes 4 o 5 datos, evita sacar conclusiones definitivas o generalizaciones fuertes; indícalo explícitamente en tu reporte.
 </div>
 <h2>2. Honestidad estadística: correlación no es causalidad</h2>
-<p>Con <code>statistics.correlation(x, y)</code> puedes medir si dos variables suben o bajan juntas (un valor cercano a <code>1.0</code> o <code>-1.0</code>). Sin embargo, <strong>correlación no implica causalidad</strong>: en nuestros datos de ejemplo inventados sobre temperaturas mensuales, las ventas de helados y el consumo de protector solar tienen una correlación cercana a <code>0.99</code>, pero comprar helados no causa quemaduras solares; ambas variables responden a una tercera causa común (el calor del verano).</p>
+<p>Con <code>statistics.correlation(x, y)</code> puedes medir si dos variables suben o bajan juntas (un valor cercano a <code>1.0</code> o <code>-1.0</code>). Sin embargo, <strong>correlación no implica causalidad</strong>: en nuestros datos de ejemplo inventados sobre temperaturas mensuales, las ventas de helados y el consumo de protector solar tienen una correlación cercana a <code>0.99</code>, pero comprar helados no causa quemaduras solares. Ambas variables responden a una tercera causa común (el calor del verano).</p>
 <div class="code-playground" data-filename="correlacion_no_es_causalidad.py">
   <textarea class="code-editor" spellcheck="false">import statistics
 

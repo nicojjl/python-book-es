@@ -53,7 +53,7 @@
 </section>
 <p>Un script que funciona solo la primera vez que lo corres es una trampa esperando explotar. Si un programador de tareas vuelve a lanzar tu script porque la primera corrida se cortó a mitad de camino, ¿duplica carpetas, falla porque el destino ya existe o sobrescribe archivos? En esta lección final de la ruta construirás scripts <strong>idempotentes</strong>, con validación estricta de errores y listos para automatización desatendida.</p>
 <h2>1. Idempotencia y validación temprana (<em>fail-fast</em>)</h2>
-<p>Decimos que una operación es <strong>idempotente</strong> cuando aplicarla una vez o aplicarla diez veces seguidas sobre los mismos datos deja exactamente el mismo resultado final. En un organizador de archivos, eso significa que si la carpeta <code>jpg/</code> ya existe y los archivos ya fueron movidos allí, una segunda ejecución no falla con <code>FileExistsError</code> ni mueve <code>jpg/foto.jpg</code> dentro de <code>jpg/jpg/foto.jpg</code>: solo organiza los archivos nuevos que estén en la raíz (ignorando subcarpetas ya creadas) y reporta cero cambios adicionales.</p>
+<p>Decimos que una operación es <strong>idempotente</strong> cuando aplicarla una vez o aplicarla diez veces seguidas sobre los mismos datos deja exactamente el mismo resultado final. En un organizador de archivos, eso significa que si la carpeta <code>jpg/</code> ya existe y los archivos ya fueron movidos allí, una segunda ejecución no falla con <code>FileExistsError</code> ni mueve <code>jpg/foto.jpg</code> dentro de <code>jpg/jpg/foto.jpg</code>. Solo organiza los archivos nuevos que estén en la raíz (ignorando subcarpetas ya creadas) y reporta cero cambios adicionales.</p>
 <p>Junto con la idempotencia, aplica <strong>validación temprana</strong>: antes de crear carpetas o abrir archivos de salida, comprueba que la carpeta origen exista y sea un directorio; si no, escribe en <code>stderr</code> y retorna código <code>1</code>.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -127,7 +127,7 @@ print("Codigo retornado:", codigo, "| stderr:", buf.getvalue().strip())</textare
 </div>
 <h2>3. Proyecto integrador de la ruta: organizador CLI completo</h2>
 <p>Este proyecto integra <code>argparse</code>, <code>pathlib</code>, <code>shutil</code>, <code>--dry-run</code>, idempotencia y códigos de salida en una sola función <code>main(argv=None)</code> verificable.</p>
-<p>En el proyecto integrador de abajo verás cómo todas las piezas de la ruta encajan juntas: <code>argparse</code> fija <code>prog="organizar.py"</code> y la bandera <code>--dry-run</code>; el bloque <code>try ... except SystemExit</code> captura errores de sintaxis; la validación temprana comprueba que el directorio exista antes de iterar; y el bucle ordenado con <code>sorted()</code> solo inspecciona archivos en primer nivel para garantizar idempotencia total entre corridas consecutivas.</p>
+<p>En el proyecto integrador de abajo verás cómo todas las piezas de la ruta encajan juntas: <code>argparse</code> fija <code>prog="organizar.py"</code> y la bandera <code>--dry-run</code>. El bloque <code>try ... except SystemExit</code> captura errores de sintaxis; la validación temprana comprueba que el directorio exista antes de iterar. Finalmente, el bucle ordenado con <code>sorted()</code> solo inspecciona archivos en primer nivel para garantizar idempotencia total entre corridas consecutivas.</p>
 <div class="code-playground" data-filename="proyecto_organizador_cli.py">
   <textarea class="code-editor" spellcheck="false">import argparse
 from pathlib import Path
@@ -171,7 +171,7 @@ with tempfile.TemporaryDirectory() as tmp:
     print("Idempotente: ", main([str(p)]))
     print("Ausente exit:", main([str(p / "nada")]))</textarea>
 </div>
-<p>Por último, fíjate en que devolver siempre un código entero desde <code>main(argv=None)</code> te permite encadenar este organizador con alertas o respaldos posteriores: si el código es <code>0</code>, el siguiente paso del flujo se ejecuta; si es <code>1</code> o <code>2</code>, el flujo se detiene de forma segura sin propagar un estado inconsistente.</p>
+<p>Por último, fíjate en que devolver siempre un código entero desde <code>main(argv=None)</code> te permite encadenar este organizador con alertas o respaldos posteriores: si el código es <code>0</code>, el siguiente paso del flujo se ejecuta. Si es <code>1</code> o <code>2</code>, el flujo se detiene de forma segura sin propagar un estado inconsistente.</p>
 <div class="callout callout-info">
   <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> ejecuta <code>python3 organizar.py ./descargas --dry-run</code> y luego <code>python3 organizar.py ./descargas</code>; volver a ejecutarlo imprimirá <code>Procesados: 0 (dry_run=False)</code> con código de salida <code>0</code>.
 </div>

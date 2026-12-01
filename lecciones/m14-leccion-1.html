@@ -83,7 +83,7 @@ print(cuota_mensual(120000, 0))</textarea>
       </div>
 
       <h2>2. Flujo completo: <code>try / except / else / finally</code></h2>
-      <p>En el Módulo 9 viste lo básico de <code>try / except</code>. En código profesional cada una de las cuatro cláusulas tiene una misión exacta: <code>try</code> encierra <em>únicamente</em> la operación que puede fallar; <code>except TipoError as err:</code> atiende el fallo previsto; <code>else</code> corre solo si <code>try</code> terminó limpio (evitando capturar por accidente errores de pasos posteriores); y <code>finally</code> corre <strong>siempre</strong>, haya error, éxito o incluso un <code>return</code> previo, lo que lo hace ideal para liberar recursos o cerrar sesiones.</p>
+      <p>En el Módulo 9 viste lo básico de <code>try / except</code>. En código profesional cada una de las cuatro cláusulas tiene una misión exacta: <code>try</code> encierra <em>únicamente</em> la operación que puede fallar. <code>except TipoError as err:</code> atiende el fallo previsto; <code>else</code> corre solo si <code>try</code> terminó limpio (evitando capturar por accidente errores de pasos posteriores). Finalmente, <code>finally</code> corre <strong>siempre</strong>, haya error, éxito o incluso un <code>return</code> previo, lo que lo hace ideal para liberar recursos o cerrar sesiones.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>

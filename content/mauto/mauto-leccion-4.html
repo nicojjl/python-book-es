@@ -105,7 +105,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     print("Contenido del log:\n" + log_path.read_text(encoding="utf-8").strip())</textarea>
 </div>
-<p>Recuerda además que en scripts de consola no debes mezclar texto decorativo con datos estructurados: si tu usuario pide <code>--formato json</code>, todo lo que salga por <code>stdout</code> debe ser JSON válido de principio a fin, mientras los conteos de progreso o avisos van por <code>stderr</code> o al archivo de bitácora.</p>
+<p>Recuerda además que en scripts de consola no debes mezclar texto decorativo con datos estructurados: si tu usuario pide <code>--formato json</code>, todo lo que salga por <code>stdout</code> debe ser JSON válido de principio a fin. Mientras tanto, los conteos de progreso o avisos van por <code>stderr</code> o al archivo de bitácora.</p>
 <div class="callout callout-info">
   <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> puedes encadenar scripts en terminal con tuberías reales como <code>cat ventas.txt | python3 procesar.py &gt; salida.json 2&gt; errores.log</code>: <code>&gt;</code> captura solo <code>stdout</code> en <code>salida.json</code> y <code>2&gt;</code> redirige <code>stderr</code> a <code>errores.log</code>.
 </div>

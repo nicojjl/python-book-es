@@ -60,7 +60,7 @@ print("Saldo final seguro:", cuenta.saldo)</textarea>
       </div>
 
       <h2>2. La forma concisa: <code>@contextlib.contextmanager</code></h2>
-      <p>Para gestores ligeros no siempre necesitas escribir una clase entera. El decorador <code>@contextmanager</code> del módulo estándar <code>contextlib</code> convierte una función generadora con un único <code>yield</code> en un administrador de contexto completo: todo lo que está <strong>antes</strong> de <code>yield</code> es <code>__enter__</code>, el valor entregado por <code>yield</code> llega a la variable <code>as</code>, y todo lo que está <strong>después</strong> de <code>yield</code> es <code>__exit__</code>.</p>
+      <p>Para gestores ligeros no siempre necesitas escribir una clase entera. El decorador <code>@contextmanager</code> del módulo estándar <code>contextlib</code> convierte una función generadora con un único <code>yield</code> en un administrador de contexto completo. Todo lo que está <strong>antes</strong> de <code>yield</code> es <code>__enter__</code>, el valor entregado por <code>yield</code> llega a la variable <code>as</code>, y todo lo que está <strong>después</strong> de <code>yield</code> es <code>__exit__</code>.</p>
       <p>Regla crítica: envuelve siempre el <code>yield</code> en un bloque <code>try / finally</code> dentro de tu función <code>@contextmanager</code>. Si ocurre una excepción dentro del <code>with</code> del usuario, Python la inyecta exactamente en la línea del <code>yield</code>; sin <code>try / finally</code>, tu código de limpieza posterior nunca se ejecutaría.</p>
 
       <details class="predict-box">

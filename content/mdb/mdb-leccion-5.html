@@ -17,7 +17,7 @@
 <p>Cerrar esta ruta conectando atomicidad transaccional e índices verificados con <code>EXPLAIN QUERY PLAN</code> te permite construir sistemas de inventario y pagos donde ni una caída inesperada ni el crecimiento de los datos comprometen la integridad.</p>
 <p>Mantener las transacciones cortas y enfocadas en las operaciones indivisibles reduce bloqueos en disco y garantiza consistencia contable permanente.</p>
 <h2>1. Transacciones atómicas: «todo o nada»</h2>
-<p>En Python <code>sqlite3</code>, el administrador de contexto <code>with con:</code> envuelve automáticamente tus operaciones en una transacción: si el bloque termina sin excepciones, ejecuta <code>con.commit()</code>; si ocurre cualquier excepción dentro del bloque <code>with</code>, ejecuta automáticamente <code>con.rollback()</code> y propaga el error, dejando la base exactamente igual que antes de empezar.</p>
+<p>En Python <code>sqlite3</code>, el administrador de contexto <code>with con:</code> envuelve automáticamente tus operaciones en una transacción: si el bloque termina sin excepciones, ejecuta <code>con.commit()</code>. Si ocurre cualquier excepción dentro del bloque <code>with</code>, ejecuta automáticamente <code>con.rollback()</code> y propaga el error, dejando la base exactamente igual que antes de empezar.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
   <p>Si dentro de <code>with con:</code> descuentas 3.000 de la cuenta A y luego intentas descontar 99.000 de la cuenta B (que solo tiene 5.000 y viola <code>CHECK (saldo &gt;= 0)</code>), ¿en cuánto queda el saldo de la cuenta A?</p>

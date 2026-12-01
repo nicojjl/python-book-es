@@ -1,5 +1,5 @@
 <h1>Resumen del Módulo 17</h1>
-<p>En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre <code>str</code> (puntos de código Unicode) y <code>bytes</code> (octeto en disco o red), el formateo tabular y comparación con <code>f-strings</code>, <code>textwrap</code> y <code>difflib</code>, y la búsqueda, validación y transformación estructurada mediante expresiones regulares (<code>re</code>).</p>
+<p>En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12. La frontera estricta entre <code>str</code> (puntos de código Unicode) y <code>bytes</code> (octeto en disco o red), el formateo tabular y comparación con <code>f-strings</code>, <code>textwrap</code> y <code>difflib</code>. Además, la búsqueda, validación y transformación estructurada mediante expresiones regulares (<code>re</code>).</p>
 
 <h2>Tabla maestra de construcciones regex</h2>
 <table class="summary-table">
@@ -22,7 +22,7 @@
 
 <h2>Criterios rápidos para elegir la herramienta de texto</h2>
 <p>Antes de escribir una expresión regular compleja, pregúntate si basta un método de cadena (<code>.startswith()</code>, <code>.strip()</code>, <code>.casefold()</code>) o una normalización con <code>unicodedata.normalize("NFC", s)</code>: las operaciones nativas son más legibles y más rápidas. Reserva <code>re</code> para patrones variables (fechas, correos, logs, extractos), compila patrones reutilizados con <code>re.compile(..., re.VERBOSE)</code>, usa siempre <code>r"..."</code> y prueba tanto casos positivos como negativos para evitar patrones demasiado permisivos como <code>.*</code>.</p>
-<p>Recuerda también las tres salvaguardas de producción que practicaste en este módulo: especifica <code>encoding="utf-8"</code> explícitamente en toda lectura o escritura, valida que los grupos opcionales no sean <code>None</code> antes de operar sobre ellos y nunca anides cuantificadores ambiguos como <code>(a+)+</code> para evitar bloqueos por backtracking catastrófico.</p>
+<p>Recuerda también las tres salvaguardas de producción que practicaste en este módulo. Especifica <code>encoding="utf-8"</code> explícitamente en toda lectura o escritura, valida que los grupos opcionales no sean <code>None</code> antes de operar sobre ellos y nunca anides cuantificadores ambiguos como <code>(a+)+</code> para evitar bloqueos por backtracking catastrófico.</p>
 
 <h2>Insignias, hoja de trucos y quiz final</h2>
 <div id="m17-badges-grid" class="badge-grid">
