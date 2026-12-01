@@ -84,6 +84,9 @@ assert.match(highlighterSrc, /code-gutter/, "highlighter.js debe crear .code-gut
 assert.match(highlighterSrc, /AUTO_PAIRS/, "highlighter.js debe soportar autocierre de pares");
 assert.match(pyodideSrc, /runStyleCheck/, "pyodide.js debe exportar runStyleCheck");
 assert.match(pyodideSrc, /renderDebugPanel/, "pyodide.js debe exportar renderDebugPanel");
+assert.match(pyodideSrc, /debug-var-card/, "renderDebugPanel debe renderizar tarjetas de memoria (.debug-var-card)");
+assert.match(pyodideSrc, /debug-console-line/, "renderDebugPanel debe renderizar consola animada (.debug-console-line)");
+assert.match(pyodideSrc, /debug-play/, "renderDebugPanel debe incluir reproducción automática (.debug-play)");
 assert.match(appSrc, /debug-btn/, "app.js debe integrar botón Paso a paso en playgrounds");
 assert.match(judgeSrc, /debug-btn/, "judge.js debe integrar botón Paso a paso en ejercicios");
 assert.match(judgeSrc, /Estilo y diseño \(PEP 8/, "judge.js debe mostrar sección de estilo PEP 8");

@@ -382,16 +382,25 @@
   function renderDebugPanel(panelEl, code, traceRes) {
     if (!panelEl) return;
     const { escapeHtml } = PyBook;
+    const highlightLine =
+      typeof PyBook.highlightPython === "function"
+        ? (ln) => PyBook.highlightPython(ln || " ")
+        : (ln) => escapeHtml(ln || " ");
     const steps = Array.isArray(traceRes && traceRes.steps) ? traceRes.steps : [];
     const truncated = Boolean(traceRes && traceRes.truncated);
     const codeLines = String(code || "").split("\n");
+
+    if (panelEl._debugTimer) {
+      clearInterval(panelEl._debugTimer);
+      panelEl._debugTimer = null;
+    }
 
     panelEl.classList.remove("hidden");
     if (!steps.length) {
       panelEl.innerHTML = `
         <div class="debug-header">
-          <span>🔍 Depurador paso a paso</span>
-          <button type="button" class="code-btn debug-close-btn" aria-label="Cerrar depurador">✕</button>
+          <span>🔍 Visualizador paso a paso</span>
+          <button type="button" class="code-btn debug-close-btn" aria-label="Cerrar visualizador">✕</button>
         </div>
         <div class="debug-empty">No se registraron pasos ejecutables en este fragmento.</div>
       `;
@@ -402,6 +411,48 @@
     }
 
     let idx = 0;
+    let isPlaying = false;
+
+    const stopPlay = () => {
+      isPlaying = false;
+      if (panelEl._debugTimer) {
+        clearInterval(panelEl._debugTimer);
+        panelEl._debugTimer = null;
+      }
+    };
+
+    const splitStdoutLines = (txt) => {
+      if (!txt) return [];
+      const arr = String(txt).split("\n");
+      if (arr.length && arr[arr.length - 1] === "") arr.pop();
+      return arr;
+    };
+
+    const buildNarration = (cur, prev, createdVars, updatedVars, newOutLines, isLast) => {
+      if (cur.event === "error") {
+        return `Se detectó un error en la línea ${cur.line || "-"}. Revisa la traza y los valores en memoria.`;
+      }
+      if (isLast && cur.event === "return" && cur.func === "<module>") {
+        return "¡Programa terminado! Pulsa «Reiniciar» para volver a recorrerlo paso a paso.";
+      }
+      const notes = [];
+      if (createdVars.length) {
+        const k = createdVars[0];
+        notes.push(`Se creó ${k} = ${cur.locals[k]}`);
+      } else if (updatedVars.length) {
+        const k = updatedVars[0];
+        notes.push(`Se actualizó ${k}: ${prev.locals[k]} → ${cur.locals[k]}`);
+      }
+      if (newOutLines.length) {
+        notes.push(`Salida nueva: «${newOutLines[newOutLines.length - 1]}»`);
+      }
+      if (notes.length) return notes.join(" · ");
+      const scope = cur.func && cur.func !== "<module>" ? ` en ${cur.func}()` : "";
+      if (cur.event === "call") return `Entrando a la función ${cur.func}() (línea ${cur.line || "-"}).`;
+      if (cur.event === "return") return `Saliendo de ${cur.func || "el bloque"} (línea ${cur.line || "-"}).`;
+      return `Ejecutando línea ${cur.line || "-"}${scope}. Pulsa «Siguiente Paso» o «Auto» para avanzar.`;
+    };
+
     const draw = () => {
       const cur = steps[idx];
       const prev = idx > 0 ? steps[idx - 1] : null;
@@ -409,54 +460,133 @@
       const curLocs = (cur && cur.locals) || {};
       const varNames = Object.keys(curLocs);
       const isErr = cur.event === "error";
+      const isLast = idx >= steps.length - 1;
+      const pct = Math.round(((idx + 1) / steps.length) * 100);
+
+      const createdVars = [];
+      const updatedVars = [];
+      for (const k of varNames) {
+        if (!(k in prevLocs)) createdVars.push(k);
+        else if (prevLocs[k] !== curLocs[k]) updatedVars.push(k);
+      }
+
+      const prevOutLines = splitStdoutLines(prev ? prev.stdout : "");
+      const curOutLines = splitStdoutLines(cur.stdout);
+      const newOutLines = curOutLines.slice(prevOutLines.length);
+      const narration = buildNarration(cur, prev, createdVars, updatedVars, newOutLines, isLast);
 
       const codeViewHtml = codeLines
         .map((ln, i) => {
           const lineNo = i + 1;
           const active = lineNo === cur.line;
-          return `<div class="debug-code-line ${active ? "is-active" : ""}" data-line="${lineNo}"><span class="debug-ln">${lineNo}</span><span class="debug-src">${escapeHtml(ln || " ")}</span></div>`;
+          return `<div class="debug-code-line ${active ? "is-active" : ""}" data-line="${lineNo}"><span class="debug-arrow" aria-hidden="true">${active ? "▶" : ""}</span><span class="debug-ln">${lineNo}</span><span class="debug-src">${highlightLine(ln)}</span></div>`;
         })
         .join("");
 
       const varsHtml = varNames.length
-        ? `<table class="debug-vars-table"><thead><tr><th scope="col">Variable</th><th scope="col">Valor</th></tr></thead><tbody>${varNames
+        ? `<div class="debug-vars-list">${varNames
             .map((k) => {
-              const changed = prevLocs[k] !== curLocs[k];
-              return `<tr class="${changed ? "debug-var-changed" : ""}"><td><code>${escapeHtml(k)}</code></td><td><code>${escapeHtml(curLocs[k])}</code></td></tr>`;
+              const isNew = !(k in prevLocs);
+              const isChanged = !isNew && prevLocs[k] !== curLocs[k];
+              const cls = isNew ? "is-new" : isChanged ? "is-changed" : "";
+              const tag = isNew
+                ? `<span class="debug-var-tag is-new">nueva</span>`
+                : isChanged
+                ? `<span class="debug-var-tag is-changed">cambió</span>`
+                : "";
+              return `<div class="debug-var-card ${cls}"><span class="debug-var-name"><code>${escapeHtml(k)}</code> = ${tag}</span><span class="debug-var-val"><code>${escapeHtml(curLocs[k])}</code></span></div>`;
             })
-            .join("")}</tbody></table>`
-        : `<div class="debug-empty">Sin variables locales en este paso.</div>`;
+            .join("")}</div>`
+        : `<div class="debug-empty">Sin variables en memoria todavía.</div>`;
+
+      const consoleHtml = curOutLines.length
+        ? curOutLines
+            .map((line, i) => {
+              const isFresh = i >= prevOutLines.length;
+              return `<div class="debug-console-line ${isFresh ? "is-new" : ""}">${escapeHtml(line || " ")}</div>`;
+            })
+            .join("")
+        : `<div class="debug-console-placeholder">Esperando salida de print()...</div>`;
 
       panelEl.innerHTML = `
         <div class="debug-header">
-          <span>🔍 Paso <strong>${idx + 1}/${steps.length}</strong>${truncated ? " (límite 180)" : ""} · Línea <strong>${cur.line || "-"}</strong> · <code>${escapeHtml(cur.func)}</code> (${escapeHtml(cur.event)})</span>
-          <div class="debug-controls">
-            <button type="button" class="code-btn debug-first" ${idx === 0 ? "disabled" : ""} aria-label="Primer paso">⏮</button>
-            <button type="button" class="code-btn debug-prev" ${idx === 0 ? "disabled" : ""} aria-label="Paso anterior">◀ Anterior</button>
-            <button type="button" class="code-btn debug-next" ${idx >= steps.length - 1 ? "disabled" : ""} aria-label="Paso siguiente">Siguiente ▶</button>
-            <button type="button" class="code-btn debug-last" ${idx >= steps.length - 1 ? "disabled" : ""} aria-label="Último paso">⏭</button>
-            <button type="button" class="code-btn debug-close-btn" aria-label="Cerrar depurador">✕</button>
+          <div class="debug-title-group">
+            <span class="debug-badge">🔍 Paso <strong>${idx + 1}/${steps.length}</strong>${truncated ? " (máx. 180)" : ""}</span>
+            <span class="debug-meta">Línea <strong>${cur.line || "-"}</strong> · <code>${escapeHtml(cur.func)}</code></span>
           </div>
+          <button type="button" class="code-btn debug-close-btn" aria-label="Cerrar visualizador">✕</button>
+        </div>
+        <div class="debug-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de ejecución paso a paso">
+          <div class="debug-progress-fill" style="width: ${pct}%"></div>
         </div>
         <div class="debug-grid">
-          <div class="debug-code-box" aria-label="Código trazado">${codeViewHtml}</div>
-          <div class="debug-state-box">
-            <div class="debug-subhead">${isErr ? "Error detectado" : "Variables locales"}</div>
+          <div class="debug-card debug-card-left">
+            <div class="debug-subhead">Editor de Código</div>
+            <div class="debug-code-box" aria-label="Código trazado">${codeViewHtml}</div>
+            <div class="debug-subhead debug-subhead-mem">${isErr ? "Estado al detectar error" : "Memoria (Variables)"}</div>
             ${varsHtml}
-            ${
-              cur.stdout
-                ? `<div class="debug-subhead">Salida acumulada (stdout)</div><pre class="debug-stdout">${escapeHtml(cur.stdout)}</pre>`
-                : ""
-            }
+          </div>
+          <div class="debug-card debug-card-right">
+            <div class="debug-subhead">Terminal de Salida</div>
+            <div class="debug-stdout" role="log" aria-live="polite">${consoleHtml}</div>
+            <div class="debug-controls">
+              <button type="button" class="code-btn debug-prev" ${idx === 0 ? "disabled" : ""} aria-label="Paso anterior" title="Paso anterior">◀</button>
+              <button type="button" class="code-btn debug-btn-primary debug-next" ${isLast ? "disabled" : ""} aria-label="Siguiente paso">▶ Siguiente Paso</button>
+              <button type="button" class="code-btn debug-play" ${isLast && !isPlaying ? "disabled" : ""} aria-label="${isPlaying ? "Pausar reproducción automática" : "Reproducir automáticamente"}">${isPlaying ? "⏸ Pausar" : "⏯ Auto"}</button>
+              <button type="button" class="code-btn debug-first" ${idx === 0 ? "disabled" : ""} aria-label="Reiniciar visualización">↺ Reiniciar</button>
+            </div>
+            <p class="debug-narration ${isErr ? "is-err" : isLast ? "is-done" : ""}" role="status" aria-live="polite">${escapeHtml(narration)}</p>
           </div>
         </div>
       `;
 
-      panelEl.querySelector(".debug-first")?.addEventListener("click", () => { idx = 0; draw(); });
-      panelEl.querySelector(".debug-prev")?.addEventListener("click", () => { if (idx > 0) { idx--; draw(); } });
-      panelEl.querySelector(".debug-next")?.addEventListener("click", () => { if (idx < steps.length - 1) { idx++; draw(); } });
-      panelEl.querySelector(".debug-last")?.addEventListener("click", () => { idx = steps.length - 1; draw(); });
-      panelEl.querySelector(".debug-close-btn")?.addEventListener("click", () => { panelEl.classList.add("hidden"); });
+      const activeLineEl = panelEl.querySelector(".debug-code-line.is-active");
+      if (activeLineEl && typeof activeLineEl.scrollIntoView === "function") {
+        activeLineEl.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+
+      panelEl.querySelector(".debug-first")?.addEventListener("click", () => {
+        stopPlay();
+        idx = 0;
+        draw();
+      });
+      panelEl.querySelector(".debug-prev")?.addEventListener("click", () => {
+        stopPlay();
+        if (idx > 0) {
+          idx--;
+          draw();
+        }
+      });
+      panelEl.querySelector(".debug-next")?.addEventListener("click", () => {
+        stopPlay();
+        if (idx < steps.length - 1) {
+          idx++;
+          draw();
+        }
+      });
+      panelEl.querySelector(".debug-play")?.addEventListener("click", () => {
+        if (isPlaying) {
+          stopPlay();
+          draw();
+          return;
+        }
+        if (idx >= steps.length - 1) idx = 0;
+        isPlaying = true;
+        draw();
+        panelEl._debugTimer = setInterval(() => {
+          if (idx < steps.length - 1) {
+            idx++;
+            draw();
+          } else {
+            stopPlay();
+            draw();
+          }
+        }, 850);
+      });
+      panelEl.querySelector(".debug-close-btn")?.addEventListener("click", () => {
+        stopPlay();
+        panelEl.classList.add("hidden");
+      });
     };
     draw();
   }
