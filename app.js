@@ -56,8 +56,20 @@
   let pendingSectionId = null;
   let activeRenderToken = 0;
   let backupCtrl = null;
+  let isInitialPageLoad = true;
+
+  function announce(text) {
+    if (!els.announcer || !text) return;
+    els.announcer.textContent = "";
+    setTimeout(() => {
+      if (els.announcer) els.announcer.textContent = text;
+    }, 30);
+  }
 
   const els = {
+    sidebar: document.getElementById("sidebar"),
+    main: document.getElementById("contenido") || document.getElementById("main-content"),
+    announcer: document.getElementById("a11y-announcer"),
     nav: document.getElementById("chapter-nav"),
     article: document.getElementById("chapter-article"),
     topbarTitle: document.getElementById("topbar-title"),
@@ -92,26 +104,62 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     PyBook.storage.set(STORAGE_THEME, theme);
+    document.querySelectorAll(".theme-option").forEach((btn) => {
+      btn.setAttribute("aria-checked", btn.dataset.themeValue === theme ? "true" : "false");
+    });
+  }
+
+  function closeThemeMenu({ returnFocus = false } = {}) {
+    els.themeMenu.classList.add("hidden");
+    els.themeToggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) els.themeToggle.focus();
   }
 
   function initTheme() {
     const saved = PyBook.storage.get(STORAGE_THEME, "paper") || "paper";
     applyTheme(saved);
 
+    const options = Array.from(document.querySelectorAll(".theme-option"));
+
     els.themeToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      els.themeMenu.classList.toggle("hidden");
+      const opening = els.themeMenu.classList.contains("hidden");
+      els.themeMenu.classList.toggle("hidden", !opening);
+      els.themeToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (opening) {
+        const checked = options.find((b) => b.getAttribute("aria-checked") === "true") || options[0];
+        if (checked) checked.focus();
+      }
     });
 
-    document.querySelectorAll(".theme-option").forEach((btn) => {
+    options.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         applyTheme(btn.dataset.themeValue);
-        els.themeMenu.classList.add("hidden");
+        closeThemeMenu({ returnFocus: true });
+      });
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          options[(idx + 1) % options.length].focus();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          options[(idx - 1 + options.length) % options.length].focus();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          options[0].focus();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          options[options.length - 1].focus();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          closeThemeMenu({ returnFocus: true });
+        }
       });
     });
 
     document.addEventListener("click", () => {
-      els.themeMenu.classList.add("hidden");
+      closeThemeMenu({ returnFocus: false });
     });
   }
 
@@ -150,6 +198,7 @@
 
     const isDone = completed.has(currentChapterId);
     els.markCompleteBtn.classList.toggle("completed", isDone);
+    els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
     els.markCompleteBtn.textContent = isDone
       ? "✓ Completado"
       : "✓ Marcar como completado";
@@ -263,36 +312,40 @@
     const tracksHtml = tracks
       .map((track) => {
         const trackExpanded = expandedNodes.has(track.id);
+        const trackListId = `nav-children-${track.id}`;
         const modsHtml = track.mods
           .map((mod) => {
             const modExpanded = expandedNodes.has(mod.id);
+            const modListId = `nav-children-${mod.id}`;
             const chaptersHtml = mod.chapters
               .map((ch) => {
                 const headings = Array.isArray(ch.headings) ? ch.headings : extractHeadings(ch.html || "", ch.id);
                 const hasChildren = headings.length > 0;
                 const chExpanded = expandedNodes.has(ch.id);
+                const chListId = `nav-children-${ch.id}`;
                 const subHtml = hasChildren
-                  ? `<div class="nav-children">${headings
+                  ? `<ul id="${escapeHtml(chListId)}" class="nav-list nav-children">${headings
                       .map(
                         (h) =>
-                          `<a href="#${escapeHtml(ch.id)}" class="nav-sub-link" data-chapter-id="${escapeHtml(ch.id)}" data-section-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`
+                          `<li><a href="#${escapeHtml(ch.id)}" class="nav-sub-link" data-chapter-id="${escapeHtml(ch.id)}" data-section-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a></li>`
                       )
-                      .join("")}</div>`
+                      .join("")}</ul>`
                   : "";
 
+                const isCurrent = ch.id === currentChapterId;
                 return `
-                  <div class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(ch.id)}">
-                    <div class="nav-row ${ch.id === currentChapterId ? "active" : ""}" data-chapter-row="${escapeHtml(ch.id)}">
+                  <li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(ch.id)}">
+                    <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(ch.id)}">
                       ${
                         hasChildren
-                          ? `<button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar lección">▸</button>`
+                          ? `<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${escapeHtml(chListId)}" aria-label="Expandir o colapsar lección">▸</button>`
                           : `<span class="nav-caret-spacer" aria-hidden="true"></span>`
                       }
-                      <a href="#${escapeHtml(ch.id)}" class="nav-label" data-id="${escapeHtml(ch.id)}">${escapeHtml(ch.title)}</a>
+                      <a href="#${escapeHtml(ch.id)}" class="nav-label" data-id="${escapeHtml(ch.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(ch.title)}</a>
                       <span class="nav-status-icon" data-chapter-status="${escapeHtml(ch.id)}" aria-hidden="true"></span>
                     </div>
                     ${subHtml}
-                  </div>
+                  </li>
                 `;
               })
               .join("");
@@ -308,58 +361,75 @@
                   : "";
 
             return `
-              <div class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(mod.id)}">
+              <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(mod.id)}">
                 <div class="nav-row is-module">
-                  <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar módulo">▸</button>
-                  <button type="button" class="nav-module-btn">${escapeHtml(mod.title)} ${extraTag}</button>
+                  <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${escapeHtml(modListId)}" aria-label="Expandir o colapsar módulo">▸</button>
+                  <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${escapeHtml(modListId)}">${escapeHtml(mod.title)} ${extraTag}</button>
                   <span class="nav-status-icon" data-module-status="${escapeHtml(mod.id)}" aria-hidden="true"></span>
                 </div>
-                <div class="nav-children">
+                <ul id="${escapeHtml(modListId)}" class="nav-list nav-children">
                   ${chaptersHtml}
-                </div>
-              </div>
+                </ul>
+              </li>
             `;
           })
           .join("");
 
         return `
-          <div class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(track.id)}">
+          <li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(track.id)}">
             <div class="nav-row is-module nav-track-row">
-              <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar bloque">▸</button>
-              <button type="button" class="nav-module-btn">${escapeHtml(track.title)}</button>
+              <button type="button" class="nav-toggle-caret" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${escapeHtml(trackListId)}" aria-label="Expandir o colapsar bloque">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${escapeHtml(trackListId)}">${escapeHtml(track.title)}</button>
             </div>
-            <div class="nav-children">
+            <ul id="${escapeHtml(trackListId)}" class="nav-list nav-children">
               ${modsHtml}
-            </div>
-          </div>
+            </ul>
+          </li>
         `;
       })
       .join("");
 
     const courseExpanded = expandedNodes.has("course-python");
     els.nav.innerHTML = `
-      <div class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
-        <div class="nav-row is-module nav-track-row nav-course-root">
-          <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar curso Python">▸</button>
-          <button type="button" class="nav-module-btn nav-course-btn">${pythonLogoSvg}<span>Python</span></button>
-        </div>
-        <div class="nav-children">
-          ${tracksHtml}
-        </div>
-      </div>
+      <ul class="nav-list">
+        <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
+          <div class="nav-row is-module nav-track-row nav-course-root">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python" aria-label="Expandir o colapsar curso Python">▸</button>
+            <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${pythonLogoSvg}<span>Python</span></button>
+          </div>
+          <ul id="nav-children-course-python" class="nav-list nav-children">
+            ${tracksHtml}
+          </ul>
+        </li>
+      </ul>
     `;
   }
 
-  function closeMobileSidebar() {
-    document.body.classList.remove("sidebar-open-mobile");
-    els.sidebarOverlay.classList.add("hidden");
+  function setMainInert(state) {
+    if (els.main && "inert" in HTMLElement.prototype) {
+      els.main.inert = Boolean(state);
+    }
   }
 
-  function scrollToSection(sectionId) {
+  function closeMobileSidebar({ returnFocus = false } = {}) {
+    const wasOpen = document.body.classList.contains("sidebar-open-mobile");
+    document.body.classList.remove("sidebar-open-mobile");
+    els.sidebarOverlay.classList.add("hidden");
+    setMainInert(false);
+    if (returnFocus && wasOpen && els.sidebarToggle) {
+      els.sidebarToggle.focus();
+    }
+  }
+
+  function scrollToSection(sectionId, { focusTarget = false } = {}) {
     const target = document.getElementById(sectionId);
     if (!target) return;
     const top = target.getBoundingClientRect().top + window.scrollY - 64;
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (focusTarget) {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
   }
 
   function initSidebarControls() {
@@ -371,13 +441,17 @@
         const group = (caret || modBtn).closest(".nav-group");
         const nodeId = group?.dataset.nodeId;
         if (nodeId) {
-          if (expandedNodes.has(nodeId)) {
-            expandedNodes.delete(nodeId);
-            group.classList.remove("is-expanded");
-          } else {
+          const nextExpanded = !expandedNodes.has(nodeId);
+          if (nextExpanded) {
             expandedNodes.add(nodeId);
             group.classList.add("is-expanded");
+          } else {
+            expandedNodes.delete(nodeId);
+            group.classList.remove("is-expanded");
           }
+          group.querySelectorAll(":scope > .nav-row > .nav-toggle-caret, :scope > .nav-row > .nav-module-btn").forEach((b) => {
+            b.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+          });
         }
         return;
       }
@@ -388,8 +462,8 @@
         const chId = subLink.dataset.chapterId;
         const secId = subLink.dataset.sectionId;
         if (chId === currentChapterId) {
-          scrollToSection(secId);
           closeMobileSidebar();
+          scrollToSection(secId, { focusTarget: true });
         } else {
           pendingSectionId = secId;
           window.location.hash = `#${chId}`;
@@ -402,13 +476,43 @@
         const opening = !document.body.classList.contains("sidebar-open-mobile");
         document.body.classList.toggle("sidebar-open-mobile", opening);
         els.sidebarOverlay.classList.toggle("hidden", !opening);
+        setMainInert(opening);
+        if (opening && els.sidebarClose) {
+          els.sidebarClose.focus();
+        }
       } else {
         document.body.classList.toggle("sidebar-collapsed");
       }
     });
 
-    els.sidebarClose.addEventListener("click", closeMobileSidebar);
-    els.sidebarOverlay.addEventListener("click", closeMobileSidebar);
+    if (els.sidebar) {
+      els.sidebar.addEventListener("keydown", (e) => {
+        if (!document.body.classList.contains("sidebar-open-mobile")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeMobileSidebar({ returnFocus: true });
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = Array.from(
+            els.sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          ).filter((el) => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+
+    els.sidebarClose.addEventListener("click", () => closeMobileSidebar({ returnFocus: true }));
+    els.sidebarOverlay.addEventListener("click", () => closeMobileSidebar({ returnFocus: true }));
 
     els.resetProgressBtn.addEventListener("click", () => {
       PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
@@ -471,9 +575,17 @@
 
       const outputEl = document.createElement("pre");
       outputEl.className = "code-output hidden";
+      outputEl.setAttribute("role", "log");
+      outputEl.setAttribute("aria-live", "polite");
+      outputEl.setAttribute("aria-atomic", "false");
+
+      const errorAlertEl = document.createElement("div");
+      errorAlertEl.className = "sr-only";
+      errorAlertEl.setAttribute("role", "alert");
 
       box.insertBefore(header, textareas[0]);
       box.appendChild(outputEl);
+      box.appendChild(errorAlertEl);
 
       const useVfs = box.dataset.vfs === "true";
       if (useVfs && typeof PyBook.renderVfsPanel === "function") {
@@ -491,6 +603,9 @@
       }
 
       editors.forEach((ed, i) => {
+        if (!ed.ta.getAttribute("aria-label") && !ed.ta.getAttribute("aria-labelledby")) {
+          ed.ta.setAttribute("aria-label", `Editor de código del archivo ${ed.file}`);
+        }
         ed.api = setupHighlightedEditor(ed.ta);
         const wrap = ed.ta.closest(".code-editor-wrap");
         if (wrap && i !== activeIdx) wrap.classList.add("hidden");
@@ -537,7 +652,9 @@
 
       runBtn.addEventListener("click", async () => {
         runBtn.disabled = true;
+        runBtn.setAttribute("aria-busy", "true");
         runBtn.textContent = "Ejecutando...";
+        errorAlertEl.textContent = "";
         outputEl.classList.remove("hidden", "has-error");
         outputEl.textContent = "Preparando entorno Python...";
 
@@ -554,14 +671,20 @@
               )
             : baseVfs;
           const res = await runWithInlineInput(mainEd.ta.value, outputEl, [], files, useVfs);
+          if (res && !res.ok && res.output) {
+            errorAlertEl.textContent = res.output;
+          }
           if (utPanel && typeof PyBook.renderUnittestPanel === "function") {
             PyBook.renderUnittestPanel(utPanel, res?.rawOutput || res?.output || "");
           }
         } catch (err) {
           outputEl.classList.add("has-error");
-          outputEl.textContent = err.message || String(err);
+          const msg = err.message || String(err);
+          outputEl.textContent = msg;
+          errorAlertEl.textContent = msg;
         } finally {
           runBtn.disabled = false;
+          runBtn.removeAttribute("aria-busy");
           runBtn.textContent = "▶ Ejecutar";
         }
       });
@@ -589,7 +712,13 @@
     }
 
     els.nav.querySelectorAll(".nav-row[data-chapter-row]").forEach((row) => {
-      row.classList.toggle("active", row.dataset.chapterRow === chapterMeta.id);
+      const active = row.dataset.chapterRow === chapterMeta.id;
+      row.classList.toggle("active", active);
+      const link = row.querySelector("a.nav-label");
+      if (link) {
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
     });
 
     const prev = chapters[safeIdx - 1];
@@ -617,6 +746,7 @@
 
     if (!chapter && typeof PyBook.ensureModule === "function") {
       clearWidgetTimers();
+      announce("Cargando módulo...");
       els.article.innerHTML = '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando módulo...</span></div>';
       try {
         await PyBook.ensureModule(chapterMeta.moduleId);
@@ -678,12 +808,23 @@
     initQuiz();
     updateProgressUI();
     closeMobileSidebar();
+    const wasInitial = isInitialPageLoad;
+    isInitialPageLoad = false;
+
     if (pendingSectionId) {
       const targetSec = pendingSectionId;
       pendingSectionId = null;
-      scrollToSection(targetSec);
+      scrollToSection(targetSec, { focusTarget: true });
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
+      if (!wasInitial) {
+        const h1 = els.article.querySelector("h1");
+        if (h1) {
+          h1.setAttribute("tabindex", "-1");
+          h1.focus({ preventScroll: true });
+        }
+        announce(`Lección cargada: ${chapter.title}`);
+      }
     }
     if (typeof PyBook.prefetchNext === "function") {
       PyBook.prefetchNext(chapter.id);
@@ -863,6 +1004,7 @@
 
     function openSearchBar() {
       els.searchBar.classList.remove("hidden");
+      els.searchToggle.setAttribute("aria-expanded", "true");
       els.searchInput.focus();
       if (!searchIndex) {
         if (els.searchStatus && !els.searchInput.value.trim()) {
@@ -886,6 +1028,7 @@
 
     function closeSearchBar({ returnFocus = false } = {}) {
       els.searchBar.classList.add("hidden");
+      els.searchToggle.setAttribute("aria-expanded", "false");
       activeResultIdx = -1;
       if (returnFocus) {
         els.searchToggle.focus();
@@ -938,9 +1081,21 @@
         if (wasSearchOpen) {
           closeSearchBar({ returnFocus: true });
         }
-        els.themeMenu.classList.add("hidden");
+        if (!els.themeMenu.classList.contains("hidden")) {
+          closeThemeMenu({ returnFocus: !wasSearchOpen });
+        }
         const pomoMenu = document.getElementById("pomodoro-menu");
-        if (pomoMenu) pomoMenu.classList.add("hidden");
+        const pomoToggle = document.getElementById("pomodoro-toggle");
+        if (pomoMenu && !pomoMenu.classList.contains("hidden")) {
+          pomoMenu.classList.add("hidden");
+          if (pomoToggle) {
+            pomoToggle.setAttribute("aria-expanded", "false");
+            if (!wasSearchOpen) pomoToggle.focus();
+          }
+        }
+        if (document.body.classList.contains("sidebar-open-mobile")) {
+          closeMobileSidebar({ returnFocus: true });
+        }
         return;
       }
 
@@ -1074,13 +1229,15 @@
 
     els.markCompleteBtn.addEventListener("click", () => {
       const completed = getCompletedSet();
-      if (completed.has(currentChapterId)) {
-        completed.delete(currentChapterId);
-      } else {
+      const willBeDone = !completed.has(currentChapterId);
+      if (willBeDone) {
         completed.add(currentChapterId);
+      } else {
+        completed.delete(currentChapterId);
       }
       saveCompletedSet(completed);
       updateProgressUI();
+      announce(willBeDone ? "Lección marcada como completada" : "Lección desmarcada");
     });
 
     const handleHash = () => {

@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const indexHtml = fs.readFileSync("index.html", "utf8");
+const stylesCss = fs.readFileSync("styles.css", "utf8");
+const highlighterJs = fs.readFileSync("js/highlighter.js", "utf8");
+const judgeJs = fs.readFileSync("js/judge.js", "utf8");
+const widgetsJs = fs.readFileSync("js/widgets.js", "utf8");
+const widgetsProJs = fs.readFileSync("js/widgets_pro.js", "utf8");
+
+console.log("=== TESTS ESTÁTICOS DE ACCESIBILIDAD (WCAG 2.2 AA) ===");
+
+// 1. index.html
+assert.match(indexHtml, /<html[^>]*\blang="es"/i, "index.html debe tener lang='es'");
+assert.match(indexHtml, /<a[^>]*href="#contenido"[^>]*class="skip-link"|<a[^>]*class="skip-link"[^>]*href="#contenido"/, "Debe existir skip-link hacia #contenido");
+assert.match(indexHtml, /<main[^>]*\bid="contenido"/, "Debe existir <main id='contenido'>");
+assert.match(indexHtml, /<nav[^>]*\baria-label=/, "<nav> debe tener aria-label");
+assert.match(indexHtml, /id="a11y-announcer"[^>]*role="status"[^>]*aria-live="polite"/, "Debe existir #a11y-announcer");
+assert.match(indexHtml, /<footer class="sidebar-footer">/, "Debe existir <footer class='sidebar-footer'>");
+console.log("  ✅ Estructura de index.html (lang, skip-link, landmarks, announcer)");
+
+// 2. data/mod*.js (165 capítulos)
+const dataFiles = fs
+  .readdirSync("data")
+  .filter((f) => f.endsWith(".js") && f.startsWith("mod"))
+  .sort();
+
+let chaptersChecked = 0;
+for (const f of dataFiles) {
+  const src = fs.readFileSync(path.join("data", f), "utf8");
+  const htmlBlocks = [...src.matchAll(/\bhtml\s*:\s*`([\s\S]*?)`(?:\s*,|\s*\})/g)];
+  for (const m of htmlBlocks) {
+    chaptersChecked++;
+    const html = m[1]
+      .replace(/<textarea\b[\s\S]*?<\/textarea>/gi, '')
+      .replace(/<pre\b[\s\S]*?<\/pre>/gi, '')
+      .replace(/<code\b[\s\S]*?<\/code>/gi, '');
+    // No <img> sin alt
+    const imgs = html.match(/<img\b[^>]*>/gi) || [];
+    for (const img of imgs) {
+      assert.match(img, /\balt\s*=/i, `${f}: <img> sin alt`);
+    }
+    // No <th> sin scope=
+    const ths = html.match(/<th\b[^>]*>/gi) || [];
+    for (const th of ths) {
+      assert.match(th, /\bscope\s*=/i, `${f}: <th> sin scope`);
+    }
+    // No <svg> sin label o aria-hidden
+    const svgs = html.match(/<svg\b[^>]*>/gi) || [];
+    for (const svg of svgs) {
+      assert.ok(
+        /\b(aria-label|aria-labelledby|aria-hidden)\s*=/i.test(svg),
+        `${f}: <svg> sin etiqueta accesible ni aria-hidden`
+      );
+    }
+    // Sin saltos de nivel de encabezado (h2 -> h4 sin h3, etc.; app.js provee h1)
+    const levels = [...html.matchAll(/<h([1-6])\b/gi)].map((x) => Number(x[1]));
+    let prev = 1;
+    for (const lvl of levels) {
+      assert.ok(lvl <= prev + 1, `${f}: salto de encabezado h${prev} -> h${lvl}`);
+      prev = lvl;
+    }
+  }
+}
+assert.ok(chaptersChecked >= 164, `Se esperaban >= 165 capítulos, se revisaron ${chaptersChecked}`);
+console.log(`  ✅ ${chaptersChecked} capítulos verificados (img alt, th scope, svg label, jerarquía de encabezados)`);
+
+// 3. Editores, juez y widgets
+assert.match(highlighterJs, /Escape/, "highlighter.js debe permitir salir con Escape");
+assert.match(highlighterJs, /aria-describedby/, "highlighter.js debe enlazar ayuda con aria-describedby");
+assert.match(judgeJs, /role="log"/, "judge.js debe usar role='log' en .code-output");
+assert.match(judgeJs, /role="alert"/, "judge.js debe usar role='alert' para errores");
+assert.match(judgeJs, /class="judge-summary/, "judge.js debe renderizar resumen vivo .judge-summary");
+assert.match(widgetsJs, /createElement\("fieldset"\)/, "widgets.js debe convertir .quiz-question a <fieldset>");
+assert.match(widgetsJs, /createElement\("legend"\)/, "widgets.js debe convertir .quiz-prompt a <legend>");
+assert.match(widgetsProJs, /aria-label="Velocidad de la animación"/, "widgets_pro.js debe etiquetar controles de animación");
+console.log("  ✅ Editores, juez, quizzes y widgets cumplen contratos ARIA");
+
+// 4. styles.css
+assert.match(stylesCss, /:focus-visible\s*\{/, "styles.css debe definir :focus-visible global");
+const prmCount = (stylesCss.match(/@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/g) || []).length;
+assert.equal(prmCount, 1, `styles.css debe tener exactamente 1 bloque prefers-reduced-motion (actual: ${prmCount})`);
+assert.match(stylesCss, /@media\s*\(\s*forced-colors:\s*active\s*\)/, "styles.css debe incluir @media (forced-colors: active)");
+console.log("  ✅ styles.css (:focus-visible global, prefers-reduced-motion único, forced-colors)");
+
+console.log("\n✅ test:a11y OK.");

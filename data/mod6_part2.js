@@ -295,7 +295,7 @@ for nombre, destino in respuestas.items():
 
       <table>
         <thead>
-          <tr><th>Herramienta</th><th>Sintaxis</th><th>Uso principal</th></tr>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
         </thead>
         <tbody>
           <tr><td><code>input()</code></td><td><code>x = input("Nombre: ").strip()</code></td><td>Lee texto del usuario (<code>str</code>) y limpia espacios.</td></tr>

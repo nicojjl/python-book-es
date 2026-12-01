@@ -22,7 +22,7 @@ window.MOD18_DATA = [
 <p>Imagina un servicio de monitoreo en Santiago que debe consultar el estado de veinte sucursales por red mientras calcula indicadores financieros en lote. Si consulta una sucursal tras otra esperando cada respuesta, el programa pasa el noventa por ciento del tiempo sin hacer nada esperando a la red. Pero si intentas acelerar un cálculo matemático intensivo agregando diez hilos en CPython, descubrirás con sorpresa que no corre más rápido. Entender por qué ocurre eso requiere separar tres conceptos que suelen confundirse: <strong>concurrencia</strong>, <strong>paralelismo</strong> y el <strong>GIL</strong>.</p>
 <h2>1. Modelo mental: la cocina, los cocineros y una sola llave</h2>
 <p>Piensa en tu programa como una cocina profesional. <strong>Concurrencia</strong> es un solo cocinero atendiendo varias ollas a la vez: mientras el arroz hierve (espera de entrada/salida o <em>I/O-bound</em>), pica las verduras y revisa la salsa; no hace dos acciones en el mismo microsegundo, pero avanza varias tareas sin quedarse inmóvil mirando una olla. <strong>Paralelismo</strong>, en cambio, son varios cocineros trabajando al mismo tiempo en mesones distintos (varios núcleos de CPU), ideal para trabajo pesado de cálculo (<em>CPU-bound</em>) como comprimir imágenes o procesar millones de filas.</p>
-<p>¿Qué es entonces el <strong>GIL</strong> (<em>Global Interpreter Lock</em>) de CPython? Imagina que la cocina tiene una sola llave maestra para tocar el inventario de ingredientes (la memoria interna y el conteo de referencias de objetos Python). Aunque contrates cuatro cocineros (hilos de <code>threading</code>), solo uno puede sostener la llave a la vez cuando ejecuta bytecode Python. En tareas de red o disco, el cocinero suelta la llave mientras espera la respuesta y otro avanza; en cálculo puro de CPU en Python, todos hacen fila por la misma llave y el paralelismo real exige procesos separados (<code>multiprocessing</code>), cada uno con su propia cocina y su propia llave.</p>
+<p>¿Qué es entonces el <strong>GIL</strong> (<em>Global Interpreter Lock</em>) de CPython? Imagina que la cocina tiene una sola llave maestra para tocar el inventario de ingredientes (la memoria interna y el conteo de referencias de objetos Python). Aunque contrates cuatro cocineros (hilos de <code>threading</code>), solo uno puede sostener la llave a la vez cuando ejecuta <span lang="en">bytecode</span> Python. En tareas de red o disco, el cocinero suelta la llave mientras espera la respuesta y otro avanza; en cálculo puro de CPU en Python, todos hacen fila por la misma llave y el paralelismo real exige procesos separados (<code>multiprocessing</code>), cada uno con su propia cocina y su propia llave.</p>
 <div id="m18-timeline-anim" class="viz-card"></div>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -42,7 +42,7 @@ print("Pasos concurrentes:  ", pasos_concurrente)
 print("Pasos ahorrados:     ", pasos_serie - pasos_concurrente)</textarea>
 </div>
 <h2>2. El GIL con evidencia determinista (sin tiempos de reloj)</h2>
-<p>Medir el GIL con <code>time.perf_counter()</code> dentro del navegador es engañoso porque Pyodide 0.26.4 corre en un único hilo WebAssembly y las marcas de tiempo fluctúan según el equipo. En su lugar, podemos modelar de forma <strong>100 % determinista</strong> cómo el GIL serializa los pasos de bytecode entre dos hilos ligados a CPU frente a dos procesos independientes con dos núcleos:</p>
+<p>Medir el GIL con <code>time.perf_counter()</code> dentro del navegador es engañoso porque Pyodide 0.26.4 corre en un único hilo WebAssembly y las marcas de tiempo fluctúan según el equipo. En su lugar, podemos modelar de forma <strong>100 % determinista</strong> cómo el GIL serializa los pasos de <span lang="en">bytecode</span> entre dos hilos ligados a CPU frente a dos procesos independientes con dos núcleos:</p>
 <div class="code-playground" data-filename="gil_modelo_determinista.py">
   <textarea class="code-editor" spellcheck="false"># Simulacion determinista del GIL (reproducible en navegador y Python local):
 # cada unidad de trabajo CPU exige 1 turno exclusivo bajo el GIL.
@@ -94,7 +94,7 @@ for caso in [("cpu", 4), ("io", 50), ("io", 5), ("cpu", 1)]:
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Por qué 4 hilos de <code>threading</code> no aceleran un cálculo matemático puro en Python en CPython?</p>
-  <label class="quiz-option" data-feedback="¡Exacto! Para paralelismo CPU real en Python puro se usan procesos separados."><input type="radio" name="m18l1q1" value="a" /> Porque el GIL permite que solo un hilo ejecute bytecode Python a la vez dentro del mismo proceso.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Para paralelismo CPU real en Python puro se usan procesos separados."><input type="radio" name="m18l1q1" value="a" /> Porque el GIL permite que solo un hilo ejecute <span lang="en">bytecode</span> Python a la vez dentro del mismo proceso.</label>
   <label class="quiz-option" data-feedback="Incorrecto: CPython sí crea múltiples hilos del SO, útiles para tareas ligadas a E/S."><input type="radio" name="m18l1q1" value="b" /> Porque Python prohíbe crear más de un hilo.</label>
   <label class="quiz-option" data-feedback="Incorrecto: los hilos comparten el mismo espacio de memoria."><input type="radio" name="m18l1q1" value="c" /> Porque los hilos no pueden leer variables globales.</label>
   <div class="quiz-feedback"></div>
@@ -115,7 +115,7 @@ for caso in [("cpu", 4), ("io", 50), ("io", 5), ("cpu", 1)]:
 </div>
 </section>
 <div class="callout callout-note">
-  <strong>Resumen en 5 líneas:</strong> (1) Concurrencia es gestionar varias tareas intercaladas; paralelismo es ejecutar varias a la vez en distintos núcleos. (2) Distingue siempre entre cuello de botella CPU-bound e I/O-bound. (3) El GIL serializa bytecode Python entre hilos del mismo proceso, pero se libera en esperas de E/S. (4) En Pyodide 0.26.4 los modelos de hilos/procesos se simulan de forma determinista y <code>asyncio</code> se ejecuta de verdad. (5) Elige siempre la herramienta más simple que resuelva el cuello de botella.<br>
+  <strong>Resumen en 5 líneas:</strong> (1) Concurrencia es gestionar varias tareas intercaladas; paralelismo es ejecutar varias a la vez en distintos núcleos. (2) Distingue siempre entre cuello de botella CPU-bound e I/O-bound. (3) El GIL serializa <span lang="en">bytecode</span> Python entre hilos del mismo proceso, pero se libera en esperas de E/S. (4) En Pyodide 0.26.4 los modelos de hilos/procesos se simulan de forma determinista y <code>asyncio</code> se ejecuta de verdad. (5) Elige siempre la herramienta más simple que resuelva el cuello de botella.<br>
   <strong>Qué sigue:</strong> en la Lección 2 estudiarás condiciones de carrera y cómo proteger estado compartido con <code>Lock</code>.
 </div>
 <h2>Práctica</h2>
@@ -139,7 +139,7 @@ for caso in [("cpu", 4), ("io", 50), ("io", 5), ("cpu", 1)]:
     <ul>
       <li>Entender el ciclo de vida de un hilo (<code>Thread</code>, <code>start</code>, <code>join</code>) y el estado compartido.</li>
       <li>Reproducir de forma determinista una condición de carrera y corregirla con <code>threading.Lock</code>.</li>
-      <li>Reconocer un <em>deadlock</em> y usar colas seguras (<code>queue.Queue</code>) para comunicar trabajadores.</li>
+      <li>Reconocer un <em><span lang="en">deadlock</span></em> y usar colas seguras (<code>queue.Queue</code>) para comunicar trabajadores.</li>
     </ul>
   </div>
 </section>
@@ -188,8 +188,8 @@ print("Saldo CON Lock (correcto):            ", ejecutar_con_lock())</textarea>
 </div>
 <p>Observa por qué las condiciones de carrera son tan difíciles de depurar en sistemas reales de producción: cuando ejecutas tu código en pruebas locales con diez operaciones, rara vez ocurre un cambio de hilo justo entre la lectura y la escritura, de modo que el programa parece funcionar sin errores durante semanas. Pero bajo carga real —por ejemplo, en el cierre de mes de una cooperativa con cientos de usuarios simultáneos— el intercalado indeseado ocurre varias veces por minuto y corrompe los saldos sin lanzar ninguna excepción.</p>
 <p>Una forma disciplinada de razonar sobre <code>threading.Lock</code> consiste en identificar primero cuál es exactamente el <strong>recurso compartido mutable</strong> y cuál es la <strong>invariante</strong> que nunca puede romperse (por ejemplo, que el saldo nunca sea negativo y que toda escritura refleje el último saldo confirmado). Todo fragmento de código que lee ese recurso para decidir cómo modificarlo forma una <em>sección crítica</em> y debe ejecutarse dentro de <code>with candado:</code>. Mantén la sección crítica lo más corta posible: prepara los datos, valida el formato de entrada y registra trazas fuera del candado, y reserva el bloqueo exclusivamente para la operación atómica sobre el estado compartido.</p>
-<h2>2. <em>Deadlock</em> (abrazo mortal) y comunicación con <code>queue.Queue</code></h2>
-<p>Un <strong>deadlock</strong> ocurre cuando el hilo A adquiere <code>lock_1</code> y espera por <code>lock_2</code>, mientras simultáneamente el hilo B adquirió <code>lock_2</code> y espera por <code>lock_1</code>: ninguno puede avanzar jamás (explicado aquí <strong>sin ejecutarlo</strong> para no colgar el proceso). La regla preventiva más simple es establecer un <strong>orden global fijo</strong> para adquirir candados (por ejemplo, ordenar siempre las cuentas por su identificador antes de bloquear ambas) o evitar compartir memoria mutable usando una cola segura <code>queue.Queue</code>.</p>
+<h2>2. <em><span lang="en">Deadlock</span></em> (abrazo mortal) y comunicación con <code>queue.Queue</code></h2>
+<p>Un <strong><span lang="en">deadlock</span></strong> ocurre cuando el hilo A adquiere <code>lock_1</code> y espera por <code>lock_2</code>, mientras simultáneamente el hilo B adquirió <code>lock_2</code> y espera por <code>lock_1</code>: ninguno puede avanzar jamás (explicado aquí <strong>sin ejecutarlo</strong> para no colgar el proceso). La regla preventiva más simple es establecer un <strong>orden global fijo</strong> para adquirir candados (por ejemplo, ordenar siempre las cuentas por su identificador antes de bloquear ambas) o evitar compartir memoria mutable usando una cola segura <code>queue.Queue</code>.</p>
 <div class="callout callout-trap">
   <strong>Trampa 2 — Lanzar un hilo sin <code>.join()</code>:</strong> en CPython local, si el programa principal imprime el resultado antes de llamar a <code>hilo.join()</code>, leerá datos incompletos porque los hilos secundarios aún no han terminado su trabajo.
 </div>
@@ -249,7 +249,7 @@ candado.release()</textarea>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
-  <p class="quiz-prompt">3. ¿Cómo se previene un deadlock cuando una transferencia necesita bloquear tanto la cuenta origen como la cuenta destino?</p>
+  <p class="quiz-prompt">3. ¿Cómo se previene un <span lang="en">deadlock</span> cuando una transferencia necesita bloquear tanto la cuenta origen como la cuenta destino?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Rompe la espera circular que origina el deadlock."><input type="radio" name="m18l2q3" value="a" /> Adquiriendo siempre ambos candados en un orden global determinista (por ejemplo, ordenando los IDs de cuenta).</label>
   <label class="quiz-option" data-feedback="Incorrecto: eso reintroduce condiciones de carrera."><input type="radio" name="m18l2q3" value="b" /> Eliminando los candados por completo.</label>
   <label class="quiz-option" data-feedback="Incorrecto: dormir no garantiza exclusión mutua ni elimina deadlocks."><input type="radio" name="m18l2q3" value="c" /> Usando <code>time.sleep(1)</code> antes de cada transferencia.</label>
@@ -440,7 +440,7 @@ async def main():
 
 asyncio.run(main())</textarea>
 </div>
-<p>Entender el papel del <strong>bucle de eventos</strong> (<em>event loop</em>) elimina casi toda la confusión inicial con <code>asyncio</code>. A diferencia de los hilos del sistema operativo —donde el kernel interrumpe tu código en cualquier instrucción sin avisar (multitarea expropiativa)—, en <code>asyncio</code> la multitarea es <strong>cooperativa</strong>: una corrutina nunca es interrumpida mientras ejecuta código Python normal; solo cede el control en los puntos explícitos marcados con <code>await</code>. Esa propiedad vuelve mucho más fácil razonar sobre tu programa porque sabes exactamente en qué líneas puede entrar otra tarea.</p>
+<p>Entender el papel del <strong>bucle de eventos</strong> (<em><span lang="en">event loop</span></em>) elimina casi toda la confusión inicial con <code>asyncio</code>. A diferencia de los hilos del sistema operativo —donde el kernel interrumpe tu código en cualquier instrucción sin avisar (multitarea expropiativa)—, en <code>asyncio</code> la multitarea es <strong>cooperativa</strong>: una corrutina nunca es interrumpida mientras ejecuta código Python normal; solo cede el control en los puntos explícitos marcados con <code>await</code>. Esa propiedad vuelve mucho más fácil razonar sobre tu programa porque sabes exactamente en qué líneas puede entrar otra tarea.</p>
 <p>Sin embargo, esa misma cooperación conlleva una responsabilidad estricta: cualquier operación bloqueante dentro de una corrutina —como <code>time.sleep()</code>, una lectura de archivo enorme sin delegar o un bucle matemático de varios segundos sin pausas— monopoliza el único hilo del bucle de eventos y congela todas las demás tareas pendientes. Cuando necesites combinar una librería bloqueante antigua dentro de un flujo <code>asyncio</code> en CPython local, la biblioteca estándar ofrece <code>await asyncio.to_thread(funcion_bloqueante, *args)</code> para enviarla a un hilo auxiliar sin detener el bucle principal.</p>
 <p>En la práctica diaria, organiza siempre tu aplicación asíncrona con una única función raíz <code>async def main():</code> invocada una sola vez con <code>asyncio.run(main())</code>, y coordina las operaciones concurrentes internas con <code>asyncio.gather()</code> o tareas explícitas.</p>
 <h2>2. Serie (<code>await</code> uno tras otro) frente a concurrencia (<code>asyncio.gather</code>)</h2>
@@ -616,7 +616,7 @@ async def main():
 
 asyncio.run(main())</textarea>
 </div>
-<p>En sistemas reales de backend e ingeniería de datos, combinar <code>asyncio.Semaphore</code>, <code>asyncio.Queue</code> y <code>asyncio.wait_for</code> cubre la inmensa mayoría de los patrones de concurrencia asíncrona que verás en producción: el semáforo protege los servicios externos limitando peticiones simultáneas, la cola absorbe ráfagas de eventos con contrapresión controlada y <code>wait_for</code> acota el tiempo máximo que estás dispuesto a esperar por cualquier dependencia lenta o caída.</p>
+<p>En sistemas reales de <span lang="en">backend</span> e ingeniería de datos, combinar <code>asyncio.Semaphore</code>, <code>asyncio.Queue</code> y <code>asyncio.wait_for</code> cubre la inmensa mayoría de los patrones de concurrencia asíncrona que verás en producción: el semáforo protege los servicios externos limitando peticiones simultáneas, la cola absorbe ráfagas de eventos con contrapresión controlada y <code>wait_for</code> acota el tiempo máximo que estás dispuesto a esperar por cualquier dependencia lenta o caída.</p>
 <p>Una buena práctica al usar <code>asyncio.wait_for</code> dentro de un lote de varias sucursales es envolver cada consulta individual en su propio bloque <code>try ... except TimeoutError:</code> en lugar de envolver el <code>gather</code> completo. Así, si una sola sucursal tarda demasiado, se cancela únicamente esa consulta y se registra un valor de respaldo sin perder las respuestas válidas que ya devolvieron las demás sucursales del lote. Además, durante las pruebas unitarias puedes inyectar corrutinas rápidas con <code>await asyncio.sleep(0)</code> para verificar el flujo normal y una corrutina lenta con un plazo mínimo para probar la ruta de <code>TimeoutError</code> en milisegundos; de esta forma tus pruebas unitarias verifican tanto el camino feliz como los fallos de latencia sin hacer esperar al equipo ni depender de conexiones externas.</p>
 <h2>3. Tiempos de espera con <code>asyncio.wait_for</code> y cancelación limpia</h2>
 <p>Cuando una corrutina puede demorar demasiado, envuélvela con <code>await asyncio.wait_for(coro, timeout=...)</code>. Si excede el plazo, Python 3.12 cancela automáticamente la tarea interna (inyectando <code>asyncio.CancelledError</code>) y lanza <code>TimeoutError</code> al llamador. También puedes crear tareas explícitas con <code>asyncio.create_task()</code> y cancelarlas con <code>tarea.cancel()</code>.</p>
@@ -760,13 +760,13 @@ print("Total:", total, "| Llamadas registradas:", stats.total_calls)</textarea>
   <li><strong>Criterios de aceptación:</strong> (1) 100 % portable en Pyodide y Python 3.12 local; (2) resiliente ante líneas corruptas y lotes vacíos; (3) sin condiciones de carrera; (4) salidas idénticas en dos ejecuciones consecutivas.</li>
 </ul>
 <table class="summary-table">
-  <thead><tr><th>#</th><th>Rúbrica de autoevaluación (5 ítems)</th><th>Módulos integrados</th></tr></thead>
+  <thead><tr><th scope="col">#</th><th scope="col">Rúbrica de autoevaluación (5 ítems)</th><th scope="col">Módulos integrados</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>Funciones pequeñas con contratos claros y sin estado global oculto</td><td>M7, M13, M15</td></tr>
     <tr><td>2</td><td>Normalización <code>NFC</code>, regex con grupos con nombre y captura de errores</td><td>M14, M17</td></tr>
     <tr><td>3</td><td>Uso de <code>dict</code>/<code>set</code> en O(1) en vez de búsquedas anidadas O(n²)</td><td>M16, M18</td></tr>
     <tr><td>4</td><td><code>asyncio.gather</code> + <code>Semaphore</code>/<code>Lock</code> + <code>wait_for</code> sin corrutinas sin esperar</td><td>M18</td></tr>
-    <tr><td>5</td><td>Pruebas de casos típicos y bordes + reporte alineado con f-strings</td><td>M10, M17</td></tr>
+    <tr><td>5</td><td>Pruebas de casos típicos y bordes + reporte alineado con <span lang="en">f-strings</span></td><td>M10, M17</td></tr>
   </tbody>
 </table>
 <div class="code-playground" data-filename="proyecto_final_mini_demo.py">
@@ -849,7 +849,7 @@ asyncio.run(main())</textarea>
 <p>En este último módulo del libro construiste el criterio profesional para razonar sobre concurrencia, paralelismo y rendimiento en Python 3.12: cuándo el GIL importa y cuándo no, cómo evitar condiciones de carrera y deadlocks con <code>Lock</code> y colas, cómo escalar tareas <em>CPU-bound</em> con procesos y cómo manejar concurrencia masiva de E/S con <code>asyncio</code> de forma segura y determinista.</p>
 <h2>Tabla maestra: tipo de tarea → herramienta recomendada</h2>
 <table class="summary-table">
-  <thead><tr><th>Tipo de tarea</th><th>Herramienta recomendada</th><th>Por qué</th><th>En Pyodide 0.26.4</th></tr></thead>
+  <thead><tr><th scope="col">Tipo de tarea</th><th scope="col">Herramienta recomendada</th><th scope="col">Por qué</th><th scope="col">En Pyodide 0.26.4</th></tr></thead>
   <tbody>
     <tr><td>I/O-bound con muchas esperas (APIs, sockets)</td><td><code>asyncio</code> (<code>gather</code>, <code>Semaphore</code>, <code>Queue</code>)</td><td>Miles de tareas cooperativas en un solo hilo con bajo consumo de RAM</td><td>Ejecutable real</td></tr>
     <tr><td>I/O-bound con librerías síncronas bloqueantes</td><td><code>threading</code> / <code>ThreadPoolExecutor</code></td><td>El GIL se libera en esperas de red/disco</td><td>Simulado (hilos en CPython local)</td></tr>
@@ -1073,7 +1073,7 @@ print("Resultado con respaldo:", asyncio.run(consultar_con_respaldo()))</textare
   ☐ Procesaste múltiples sucursales con <code>asyncio.gather</code> y <code>asyncio.Semaphore</code> sin depender de tiempos reales.<br>
   ☐ Integraste <code>IndiceCuentas</code> (M16) + <code>parsear_extracto</code> (M17) + <code>asyncio.Lock</code> (M18) respetando todas las invariantes.<br>
   ☐ Verificaste la ecuación contable y la ausencia de saldos negativos.<br>
-  <strong>Qué sigue (cierre del libro):</strong> ¡felicitaciones por completar los 18 módulos de <em>python-book-es</em>! Con una base sólida de Python 3.12, algoritmos, texto, pruebas y concurrencia, puedes continuar hacia rutas de especialización según tus metas: desarrollo backend y APIs web (FastAPI/Django y bases de datos SQL), ciencia de datos e ingeniería de datos (NumPy, pandas, SQL y visualización), redes y automatización de sistemas (sockets, CLI y DevOps) o aprendizaje automático. El mejor siguiente paso es construir un proyecto real propio aplicando la misma disciplina de pruebas, legibilidad y medición que practicaste aquí.
+  <strong>Qué sigue (cierre del libro):</strong> ¡felicitaciones por completar los 18 módulos de <em>python-book-es</em>! Con una base sólida de Python 3.12, algoritmos, texto, pruebas y concurrencia, puedes continuar hacia rutas de especialización según tus metas: desarrollo <span lang="en">backend</span> y APIs web (FastAPI/Django y bases de datos SQL), ciencia de datos e ingeniería de datos (NumPy, pandas, SQL y visualización), redes y automatización de sistemas (sockets, CLI y DevOps) o aprendizaje automático. El mejor siguiente paso es construir un proyecto real propio aplicando la misma disciplina de pruebas, legibilidad y medición que practicaste aquí.
 </div>
 `
   },

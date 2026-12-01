@@ -90,7 +90,7 @@ print("Clave repetida:", duplicado)</textarea>
 
       <h2>3. Qué tipos pueden ser claves y el error <code>unhashable type</code></h2>
       <p>
-        Para que la tabla hash encuentre siempre cada clave en la misma casilla, la clave debe ser <strong>inmutable (<em>hashable</em>)</strong>: strings, enteros, flotantes, booleanos o tuplas compuestas solo de valores inmutables. Si intentas usar una lista mutable como clave, Python 3.12 detiene la ejecución con el mensaje real <code>TypeError: unhashable type: 'list'</code>:
+        Para que la tabla hash encuentre siempre cada clave en la misma casilla, la clave debe ser <strong>inmutable (<em><span lang="en">hashable</span></em>)</strong>: strings, enteros, flotantes, booleanos o tuplas compuestas solo de valores inmutables. Si intentas usar una lista mutable como clave, Python 3.12 detiene la ejecución con el mensaje real <code>TypeError: unhashable type: 'list'</code>:
       </p>
 
       <div class="code-playground" data-filename="error_clave_lista.py" data-expected-error="TypeError">

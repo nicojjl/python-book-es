@@ -71,7 +71,7 @@ print("Potencia (2**10):", 2 ** 10, "| Millón legible:", 1_000_000)</textarea>
         Cualquier número con punto decimal (<code>3.14</code>, <code>2.0</code>) o resultado de una división con <code>/</code> es de tipo <strong>punto flotante</strong> (<code>float</code>). Como el computador representa los decimales en binario (estándar IEEE 754), fracciones simples en base 10 como <code>0.1</code> o <code>0.2</code> tienen una representación binaria periódica aproximada.
       </p>
       <p>
-        Por eso al sumar <code>0.1 + 0.2</code> aparece <code>0.30000000000000004</code>. No es un error de Python, sino una propiedad física de los procesadores modernos. Para mostrar precios o notas limpias usa <code>round(valor, 2)</code> o formato en <em>f-strings</em> (<code>f"{valor:.2f}"</code>). Ten presente además que comparar dos decimales con igualdad exacta (<code>0.1 + 0.2 == 0.3</code>) devuelve <code>False</code> precisamente por esa diferencia mínima en el último dígito binario; en aplicaciones reales de física, ingeniería o precios siempre se redondea a la precisión deseada o se compara dentro de un margen de tolerancia pequeño.
+        Por eso al sumar <code>0.1 + 0.2</code> aparece <code>0.30000000000000004</code>. No es un error de Python, sino una propiedad física de los procesadores modernos. Para mostrar precios o notas limpias usa <code>round(valor, 2)</code> o formato en <em><span lang="en">f-strings</span></em> (<code>f"{valor:.2f}"</code>). Ten presente además que comparar dos decimales con igualdad exacta (<code>0.1 + 0.2 == 0.3</code>) devuelve <code>False</code> precisamente por esa diferencia mínima en el último dígito binario; en aplicaciones reales de física, ingeniería o precios siempre se redondea a la precisión deseada o se compara dentro de un margen de tolerancia pequeño.
       </p>
 
       <div class="code-playground" data-filename="floats_y_decimal.py">
@@ -170,7 +170,7 @@ print("¿10 es mayor que 3?", 10 > 3)</textarea>
         </div>
 
         <div class="quiz-question" data-answer="c">
-          <p class="quiz-prompt">2. (Repaso de M1-L3) Si tienes <code>total = 1500.5</code>, ¿cómo lo muestras con exactamente dos decimales en una <em>f-string</em>?</p>
+          <p class="quiz-prompt">2. (Repaso de M1-L3) Si tienes <code>total = 1500.5</code>, ¿cómo lo muestras con exactamente dos decimales en una <em><span lang="en">f-string</span></em>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: sin el especificador :.2f solo mostrará 1500.5.">
             <input type="radio" name="q-m1-4-2" value="a" /> <code>f"{total}"</code>
           </label>
@@ -302,7 +302,7 @@ print(f"Total con IVA: \${total:.0f}")</textarea>
 
       <h2>3. Cadenas de documentación y comentarios de bloque</h2>
       <p>
-        Python no tiene un símbolo especial para comentarios multilínea; cuando necesitas explicar una idea en dos o tres renglones, la convención PEP 8 es iniciar cada renglón con <code>#</code>. Por otro lado, si colocas un texto entre comillas triples (<code>"""..."""</code>) al principio de un archivo, Python lo almacena como <strong>cadena de documentación</strong> (<em>docstring</em>) en la variable especial <code>__doc__</code>. Esta diferencia es muy importante en proyectos reales: los comentarios con <code>#</code> están pensados para quien mantiene el archivo por dentro (decisiones técnicas, casos borde, advertencias), mientras que las cadenas de documentación describen qué hace un archivo o herramienta para quien solo quiere utilizarla sin leer toda su implementación.
+        Python no tiene un símbolo especial para comentarios multilínea; cuando necesitas explicar una idea en dos o tres renglones, la convención PEP 8 es iniciar cada renglón con <code>#</code>. Por otro lado, si colocas un texto entre comillas triples (<code>"""..."""</code>) al principio de un archivo, Python lo almacena como <strong>cadena de documentación</strong> (<em><span lang="en">docstring</span></em>) en la variable especial <code>__doc__</code>. Esta diferencia es muy importante en proyectos reales: los comentarios con <code>#</code> están pensados para quien mantiene el archivo por dentro (decisiones técnicas, casos borde, advertencias), mientras que las cadenas de documentación describen qué hace un archivo o herramienta para quien solo quiere utilizarla sin leer toda su implementación.
       </p>
       <p>
         Otra buena práctica diaria consiste en usar comentarios breves para marcar encabezados de bloques lógicos cuando un script todavía no usa funciones (por ejemplo, <code># 1. Datos de entrada</code>, <code># 2. Cálculo de totales</code>, <code># 3. Salida formateada</code>). Esta organización visual facilita que cualquier lector ubique en segundos dónde ajustar un parámetro o buscar un fallo. Recuerda también mantener los comentarios en el mismo idioma que tu equipo y escribirlos con oraciones completas y claras: un buen comentario ahorra preguntas repetidas durante las revisiones de código y convierte cualquier archivo pequeño en una pieza fácil de mantener.
@@ -622,7 +622,7 @@ print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semana
       <ul>
         <li><strong>Intérprete y ejecución secuencial (L1):</strong> Python revisa primero la sintaxis completa del archivo antes de ejecutar la primera línea. <code>print()</code> envía salidas a pantalla, admite múltiples argumentos separados por coma, soporta <code>sep</code> y <code>end</code>, y evalúa operaciones numéricas como <code>+</code> antes de imprimir.</li>
         <li><strong>Variables como etiquetas (L2):</strong> todo dato es un objeto con identidad (<code>id()</code>), tipo (<code>type()</code>) y valor. Reasignar una etiqueta no altera otras variables que apuntaban al objeto original. Por convención PEP 8 usamos <code>snake_case</code> para variables y <code>MAYÚSCULAS</code> para constantes.</li>
-        <li><strong>Cadenas inmutables y <em>f-strings</em> (L3):</strong> los métodos de texto (<code>.strip()</code>, <code>.lower()</code>, <code>.upper()</code>, <code>.title()</code>, <code>.removeprefix()</code>, <code>.split()</code>, <code>.join()</code>) siempre devuelven una cadena nueva. El rebanado <code>[inicio:fin:paso]</code> extrae tramos con <code>fin</code> exclusivo, y las <em>f-strings</em> (<code>f"...{valor:.2f}..."</code>) permiten insertar y dar formato a variables con claridad.</li>
+        <li><strong>Cadenas inmutables y <em><span lang="en">f-strings</span></em> (L3):</strong> los métodos de texto (<code>.strip()</code>, <code>.lower()</code>, <code>.upper()</code>, <code>.title()</code>, <code>.removeprefix()</code>, <code>.split()</code>, <code>.join()</code>) siempre devuelven una cadena nueva. El rebanado <code>[inicio:fin:paso]</code> extrae tramos con <code>fin</code> exclusivo, y las <em><span lang="en">f-strings</span></em> (<code>f"...{valor:.2f}..."</code>) permiten insertar y dar formato a variables con claridad.</li>
         <li><strong>Números y conversiones explícitas (L4):</strong> distingue división decimal (<code>/</code>), división entera (<code>//</code>), módulo (<code>%</code>) y potencia (<code>**</code>). Recuerda la precisión binaria de los <code>float</code> (<code>0.1 + 0.2</code>) y convierte siempre texto numérico con <code>int()</code> o <code>float()</code> antes de sumar.</li>
         <li><strong>Comentarios y Zen de Python (L5–L6):</strong> usa <code>#</code> para explicar el <em>porqué</em> (reglas de negocio o decisiones), nunca para repetir el <em>qué</em> obvio. Prefiere código explícito, simple y dividido en pasos legibles frente a expresiones comprimidas difíciles de depurar.</li>
       </ul>
@@ -631,9 +631,9 @@ print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semana
       <table>
         <thead>
           <tr>
-            <th>Error real de Python</th>
-            <th>Causa habitual</th>
-            <th>Cómo corregirlo</th>
+            <th scope="col">Error real de Python</th>
+            <th scope="col">Causa habitual</th>
+            <th scope="col">Cómo corregirlo</th>
           </tr>
         </thead>
         <tbody>
@@ -650,7 +650,7 @@ print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semana
           <tr>
             <td><code>TypeError</code></td>
             <td>Mezclar <code>str</code> e <code>int</code> con <code>+</code> o sobrescribir <code>print</code> con un valor.</td>
-            <td>Usa <em>f-strings</em>, comas en <code>print()</code> o convierte con <code>int()</code>/<code>str()</code>.</td>
+            <td>Usa <em><span lang="en">f-strings</span></em>, comas en <code>print()</code> o convierte con <code>int()</code>/<code>str()</code>.</td>
           </tr>
           <tr>
             <td><code>ValueError</code></td>
@@ -671,7 +671,7 @@ print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semana
           <div class="quiz-question-title">1. ¿Qué hace el intérprete al ejecutar <code>hello_world.py</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="q1" value="a" /> Genera un archivo .exe independiente antes de correr.</label>
-            <label class="quiz-option"><input type="radio" name="q1" value="b" /> Compila el código a bytecode y lo ejecuta en la Máquina Virtual de Python.</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b" /> Compila el código a <span lang="en">bytecode</span> y lo ejecuta en la Máquina Virtual de Python.</label>
             <label class="quiz-option"><input type="radio" name="q1" value="c" /> Ignora los errores de sintaxis hasta el final.</label>
           </div>
         </div>
@@ -686,7 +686,7 @@ print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semana
         </div>
 
         <div class="quiz-question" data-answer="a">
-          <div class="quiz-question-title">3. ¿Qué indica un <code>NameError</code> en un traceback?</div>
+          <div class="quiz-question-title">3. ¿Qué indica un <code>NameError</code> en un <span lang="en">traceback</span>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="q3" value="a" /> Que se usó una variable no definida o mal escrita.</label>
             <label class="quiz-option"><input type="radio" name="q3" value="b" /> Que falta cerrar un paréntesis.</label>
@@ -735,7 +735,7 @@ print(f"Resumen semanal -> Pasajes: \${total_pasajes:,} | Total: \${total_semana
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="q8" value="a" /> Usando <code>int()</code> sobre el texto.</label>
             <label class="quiz-option"><input type="radio" name="q8" value="b" /> Usando <code>//</code> en lugar de <code>+</code>.</label>
-            <label class="quiz-option"><input type="radio" name="q8" value="c" /> Convirtiendo el número con <code>str()</code> (o usando f-strings).</label>
+            <label class="quiz-option"><input type="radio" name="q8" value="c" /> Convirtiendo el número con <code>str()</code> (o usando <span lang="en">f-strings</span>).</label>
           </div>
         </div>
 

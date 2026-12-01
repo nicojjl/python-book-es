@@ -15,7 +15,7 @@ window.MOD7_PART1 = [
         <div class="lesson-meta-objectives">
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
-            <li>Definir una función en <code>snake_case</code> con <code>def</code>, docstring y llamarla con paréntesis.</li>
+            <li>Definir una función en <code>snake_case</code> con <code>def</code>, <span lang="en">docstring</span> y llamarla con paréntesis.</li>
             <li>Distinguir entre <strong>parámetro</strong> (hueco en la definición) y <strong>argumento</strong> (valor pasado al llamar).</li>
             <li>Explicar el alcance local frente al alcance global y diagnosticar <code>NameError</code> y <code>UnboundLocalError</code>.</li>
             <li>Trazar paso a paso qué ocurre en memoria al invocar la misma función con distintos argumentos.</li>
@@ -39,7 +39,7 @@ window.MOD7_PART1 = [
         instrucciones de arriba abajo y vuelve a la línea siguiente.
       </p>
       <p>
-        Justo en la primera línea del cuerpo suele escribirse un <strong>docstring</strong> entre triples comillas
+        Justo en la primera línea del cuerpo suele escribirse un <strong><span lang="en">docstring</span></strong> entre triples comillas
         <code>"""..."""</code>. Ese comentario estructurado explica brevemente qué hace la función y permite consultar su
         propósito al instante mediante la función integrada <code>help()</code> o el atributo <code>__doc__</code>.
         Separar el trabajo en funciones cortas cumple el principio de no repetir código: cuando necesitas corregir un
@@ -194,7 +194,7 @@ print(secreto)</textarea>
             <input type="radio" name="q-m7-1-1" value="b" /> El argumento
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: el docstring es el texto documental entre triples comillas al inicio de la función.">
-            <input type="radio" name="q-m7-1-1" value="c" /> El docstring
+            <input type="radio" name="q-m7-1-1" value="c" /> El <span lang="en">docstring</span>
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -836,7 +836,7 @@ print("Despachados:", listos)</textarea>
       <h2>2. Proteger el original enviando una copia (<code>lista[:]</code>)</h2>
       <p>
         ¿Y si necesitas conservar intacto el historial de pedidos originales para imprimir un reporte de cierre o para
-        volver a procesarlo con otra regla? Basta con pasar una copia superficial usando <em>slicing</em>
+        volver a procesarlo con otra regla? Basta con pasar una copia superficial usando <em><span lang="en">slicing</span></em>
         (<code>cola[:]</code>) o <code>cola.copy()</code> en la llamada. La función vacía su copia temporal mientras la
         lista original permanece intacta en memoria, lista para el resto del programa.
       </p>
@@ -908,7 +908,7 @@ print("Con IVA:", finales)</textarea>
       </p>
       <p>
         Cuando te encuentres con una función escrita por otra persona y tengas dudas sobre si alterará tu lista, una
-        estrategia defensiva rápida consiste en pasar una copia en la llamada o revisar su docstring antes de invocarla.
+        estrategia defensiva rápida consiste en pasar una copia en la llamada o revisar su <span lang="en">docstring</span> antes de invocarla.
         Acostumbrarte a documentar explícitamente si una función muta sus argumentos te evitará bugs sutiles en proyectos
         colaborativos.
       </p>

@@ -740,7 +740,7 @@ print(describir(Estado.PENDIENTE))</textarea>
       <h2>Comparativa rápida: forma clásica frente a forma pythónica</h2>
       <table>
         <thead>
-          <tr><th>Objetivo</th><th>Forma clásica (más ruido)</th><th>Forma pythónica (más clara)</th></tr>
+          <tr><th scope="col">Objetivo</th><th scope="col">Forma clásica (más ruido)</th><th scope="col">Forma pythónica (más clara)</th></tr>
         </thead>
         <tbody>
           <tr><td>Índice + elemento</td><td><code>for i in range(len(xs)):</code></td><td><code>for pos, x in enumerate(xs, start=1):</code></td></tr>

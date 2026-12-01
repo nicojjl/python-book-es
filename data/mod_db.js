@@ -289,16 +289,16 @@ con.close()</textarea>
     <strong>Al terminar esta lección podrás:</strong>
     <ul>
       <li>Insertar lotes con <code>executemany</code> y modificar o borrar filas específicas mediante <code>UPDATE</code> y <code>DELETE</code> con <code>WHERE</code>.</li>
-      <li>Demostrar el peligro real de la inyección SQL al armar consultas con f-strings y erradicarla con marcadores <code>?</code>.</li>
+      <li>Demostrar el peligro real de la inyección SQL al armar consultas con <span lang="en">f-strings</span> y erradicarla con marcadores <code>?</code>.</li>
       <li>Manejar errores reales de enlace de parámetros (<code>ProgrammingError</code>) y confirmar cambios con <code>commit()</code>.</li>
     </ul>
   </div>
 </section>
-<p>Uno de los fallos de seguridad más costosos de la historia informática —la <strong>inyección SQL</strong>— nace de una línea de código aparentemente inocente: construir una consulta pegando texto del usuario con un f-string (<code>f"SELECT * FROM usuarios WHERE rut = '{rut}'"</code>). Si un atacante escribe <code>"' OR '1'='1"</code>, altera la lógica completa de tu consulta y puede leer o borrar toda la base de datos. En esta lección aprenderás a escribir sentencias de modificación seguras desde el primer día.</p>
+<p>Uno de los fallos de seguridad más costosos de la historia informática —la <strong>inyección SQL</strong>— nace de una línea de código aparentemente inocente: construir una consulta pegando texto del usuario con un <span lang="en">f-string</span> (<code>f"SELECT * FROM usuarios WHERE rut = '{rut}'"</code>). Si un atacante escribe <code>"' OR '1'='1"</code>, altera la lógica completa de tu consulta y puede leer o borrar toda la base de datos. En esta lección aprenderás a escribir sentencias de modificación seguras desde el primer día.</p>
 <p>Dominar la parametrización de consultas y el uso controlado de <code>executemany()</code>, <code>UPDATE</code> y <code>DELETE</code> con <code>WHERE</code> específico marca la frontera entre un script frágil y un sistema seguro apto para producción.</p>
 <p>Antes de ejecutar cualquier sentencia que modifique filas existentes, tómate el hábito de comprobar la condición <code>WHERE</code> primero con un <code>SELECT</code> equivalente para confirmar qué registros exactos serán modificados o eliminados.</p>
 <p>Separar estrictamente la plantilla SQL compilada de los datos proporcionados por el usuario protege tanto la confidencialidad como la integridad de cada tabla, incluso cuando los textos incluyen comillas simples, guiones o palabras reservadas del lenguaje SQL como <code>SELECT</code>, <code>DROP</code> o <code>UNION</code> enviadas desde formularios reales, cajas vecinas o archivos externos sin validación previa de formato ni longitud.</p>
-<h2>1. Demostración real: consulta vulnerable con f-string vs parámetros <code>?</code></h2>
+<h2>1. Demostración real: consulta vulnerable con <span lang="en">f-string</span> vs parámetros <code>?</code></h2>
 <p>Cuando pasas valores mediante una tupla al segundo argumento de <code>con.execute(sql, (val1, val2))</code>, SQLite compila primero la estructura de la sentencia SQL y luego enlaza cada marcador <code>?</code> como un dato literal aislado. Es físicamente imposible que el contenido del parámetro se interprete como instrucción SQL, sin importar cuántas comillas o palabras clave contenga.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
@@ -329,7 +329,7 @@ con.close()</textarea>
   <strong>Trampa 1 — Tupla de un solo elemento sin coma final o número incorrecto de parámetros:</strong> en Python, <code>("CL-01")</code> es un <code>str</code>, NO una tupla; la tupla de un elemento se escribe <code>("CL-01",)</code>. Si pasas un argumento incorrecto, Python 3.12 lanza <code>sqlite3.ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 5 supplied.</code>
 </div>
 <p>La inyección SQL no es un problema exclusivo de grandes sitios web: ocurre en cualquier script interno, bot o herramienta de escritorio que construya sentencias SQL concatenando cadenas de entrada. Bastan unas comillas simples y un operador <code>OR</code> o un punto y coma en un campo de búsqueda para transformar una consulta de lectura inocente en una fuga masiva de registros o en una modificación no autorizada.</p>
-<p>La regla de oro en Python es absoluta y no admite excepciones: <strong>todo valor variable</strong> (cadenas, números, fechas, filtros <code>LIKE</code>) debe viajar como parámetro <code>?</code> en el segundo argumento de <code>execute()</code> o <code>executemany()</code>, jamás dentro de un f-string ni unido con <code>+</code>. Incluso si primero construyes el patrón de búsqueda <code>f"%{termino}%"</code> en una variable de Python, esa variable completa se pasa después mediante <code>WHERE nombre LIKE ?</code> como un único parámetro seguro.</p>
+<p>La regla de oro en Python es absoluta y no admite excepciones: <strong>todo valor variable</strong> (cadenas, números, fechas, filtros <code>LIKE</code>) debe viajar como parámetro <code>?</code> en el segundo argumento de <code>execute()</code> o <code>executemany()</code>, jamás dentro de un <span lang="en">f-string</span> ni unido con <code>+</code>. Incluso si primero construyes el patrón de búsqueda <code>f"%{termino}%"</code> en una variable de Python, esa variable completa se pasa después mediante <code>WHERE nombre LIKE ?</code> como un único parámetro seguro.</p>
 <p>Si alguna vez necesitas parametrizar el nombre de una tabla o columna (algo que SQLite no permite poner en un <code>?</code>), nunca lo tomes directamente del usuario: valídalo contra una lista blanca cerrada en Python (<code>if col not in ("nombre", "precio"): raise ValueError(...)</code>) antes de interpolarlo.</p>
 <h2>2. <code>executemany</code>, <code>UPDATE</code> y <code>DELETE</code> con <code>WHERE</code> obligatorio</h2>
 <p>Para insertar decenas o miles de filas de una vez, <code>con.executemany(sql, lista_de_tuplas)</code> reutiliza la misma sentencia compilada y resulta mucho más limpio y rápido que llamar <code>execute</code> en un bucle. Al usar <code>UPDATE</code> o <code>DELETE</code>, incluye <strong>siempre</strong> una cláusula <code>WHERE</code> específica (idealmente por clave primaria); omitir el <code>WHERE</code> actualiza o borra todas las filas de la tabla sin pedir confirmación. Además, revisa <code>cur.rowcount</code> para saber cuántas filas fueron realmente afectadas.</p>
@@ -382,7 +382,7 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: si un usuario ingresa una glosa como <code>'Depo\\u0301sito'</code> antes de insertarla con <code>?</code>, ¿qué conviene aplicar en Python para mantener consistencia en búsquedas futuras?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evitas almacenar dos representaciones binarias distintas para la misma palabra."><input type="radio" name="mdbl3q2" value="a" /> Normalizar a <code>NFC</code> con <code>unicodedata.normalize('NFC', texto)</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: eso abriría una vulnerabilidad de inyección SQL."><input type="radio" name="mdbl3q2" value="b" /> Usar un f-string dentro de <code>execute()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso abriría una vulnerabilidad de inyección SQL."><input type="radio" name="mdbl3q2" value="b" /> Usar un <span lang="en">f-string</span> dentro de <code>execute()</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: SQLite trabaja nativamente en UTF-8."><input type="radio" name="mdbl3q2" value="c" /> Convertir toda la tabla a Latin-1.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -395,7 +395,7 @@ con.close()</textarea>
 </div>
 </section>
 <div class="callout callout-note">
-  <strong>Resumen en 5 líneas:</strong> (1) Jamás construyas consultas SQL concatenando entradas con f-strings o <code>+</code>. (2) Usa siempre marcadores <code>?</code> y recuerda la coma en tuplas de un elemento <code>(x,)</code>. (3) Utiliza <code>executemany()</code> para inserciones en lote. (4) Incluye siempre <code>WHERE</code> en <code>UPDATE</code> y <code>DELETE</code> y confirma con <code>commit()</code>. (5) Desajustar los <code>?</code> lanza <code>sqlite3.ProgrammingError</code>.<br>
+  <strong>Resumen en 5 líneas:</strong> (1) Jamás construyas consultas SQL concatenando entradas con <span lang="en">f-strings</span> o <code>+</code>. (2) Usa siempre marcadores <code>?</code> y recuerda la coma en tuplas de un elemento <code>(x,)</code>. (3) Utiliza <code>executemany()</code> para inserciones en lote. (4) Incluye siempre <code>WHERE</code> en <code>UPDATE</code> y <code>DELETE</code> y confirma con <code>commit()</code>. (5) Desajustar los <code>?</code> lanza <code>sqlite3.ProgrammingError</code>.<br>
   <strong>Qué sigue:</strong> en la Lección 4 conectarás tablas mediante claves foráneas (<code>FOREIGN KEY</code>), restricciones y <code>JOIN</code>.
 </div>
 <h2>Práctica</h2>
@@ -701,12 +701,12 @@ bd.close()</textarea>
 <p>Consulta esta guía rápida siempre que necesites verificar la sintaxis exacta de conexión, restricciones, consultas parametrizadas o transacciones en <code>sqlite3</code>.</p>
 <h2>Tabla rápida de comandos y patrones en sqlite3</h2>
 <table class="summary-table">
-  <thead><tr><th>Necesidad</th><th>Construcción SQL / Python</th><th>Regla clave</th></tr></thead>
+  <thead><tr><th scope="col">Necesidad</th><th scope="col">Construcción SQL / Python</th><th scope="col">Regla clave</th></tr></thead>
   <tbody>
     <tr><td>Conexión efímera o en disco</td><td><code>sqlite3.connect(":memory:")</code> / <code>"datos.db"</code></td><td>En Pyodide <code>:memory:</code> es efímero</td></tr>
     <tr><td>Leer columnas por nombre</td><td><code>con.row_factory = sqlite3.Row</code></td><td>Convierte con <code>dict(fila)</code></td></tr>
     <tr><td>Activar claves foráneas</td><td><code>PRAGMA foreign_keys = ON</code></td><td>Ejecutar en cada nueva conexión</td></tr>
-    <tr><td>Evitar inyección SQL</td><td><code>con.execute(sql, (val,))</code></td><td>Nunca usar f-strings; coma en tupla de 1</td></tr>
+    <tr><td>Evitar inyección SQL</td><td><code>con.execute(sql, (val,))</code></td><td>Nunca usar <span lang="en">f-strings</span>; coma en tupla de 1</td></tr>
     <tr><td>Orden determinista y nulos</td><td><code>ORDER BY col, id</code> / <code>COALESCE(SUM(x), 0)</code></td><td><code>SUM</code> vacío devuelve <code>None</code> sin <code>COALESCE</code></td></tr>
     <tr><td>Transacción «todo o nada»</td><td><code>with con:</code></td><td><code>commit</code> al salir bien; <code>rollback</code> al fallar</td></tr>
     <tr><td>Verificar uso de índice</td><td><code>EXPLAIN QUERY PLAN SELECT ...</code></td><td>Busca <code>SEARCH ... USING INDEX</code></td></tr>

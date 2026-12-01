@@ -31,7 +31,7 @@ window.MOD16_DATA = [
       <p><strong>Problema:</strong> predecir si una función aguantará un millón de datos sin esperar a que falle en producción. <strong>Idea:</strong> en vez de medir milisegundos, cuenta cuántas veces se ejecuta la línea dominante (la comparación o suma más repetida) en función de <code>n</code>, luego aplica dos reglas de simplificación: (1) conserva solo el término que crece más rápido (<code>n² + 5n + 10</code> se simplifica a <code>O(n²)</code>); (2) descarta constantes multiplicativas (<code>3n</code> sigue siendo <code>O(n)</code>).</p>
       <table>
         <thead>
-          <tr><th>Tamaño <code>n</code></th><th><code>O(log n)</code> (dividir a la mitad)</th><th><code>O(n)</code> (un bucle)</th><th><code>O(n²)</code> (bucle anidado)</th></tr>
+          <tr><th scope="col">Tamaño <code>n</code></th><th scope="col"><code>O(log n)</code> (dividir a la mitad)</th><th scope="col"><code>O(n)</code> (un bucle)</th><th scope="col"><code>O(n²)</code> (bucle anidado)</th></tr>
         </thead>
         <tbody>
           <tr><td>10</td><td>4 pasos</td><td>10 pasos</td><td>100 pasos</td></tr>
@@ -201,7 +201,7 @@ print(datos[len(datos)])</textarea>
       <p><strong>Problema:</strong> atender turnos en orden de llegada sin pagar <code>O(n)</code> en cada extracción del frente. <strong>Idea:</strong> una pila apila y extrae por el extremo superior con <code>append</code> y <code>pop</code> (<code>O(1)</code>). Para una cola propia en <code>O(1)</code> sin usar <code>collections.deque</code>, mantenemos nodos enlazados con dos punteros —<code>frente</code> y <code>final</code>—: encolar añade al <code>final</code> y desencolar avanza <code>frente = frente.siguiente</code> en tiempo constante exacto.</p>
       <table>
         <thead>
-          <tr><th>Operación en Cola</th><th><code>frente</code></th><th><code>final</code></th><th>Contenido</th></tr>
+          <tr><th scope="col">Operación en Cola</th><th scope="col"><code>frente</code></th><th scope="col"><code>final</code></th><th scope="col">Contenido</th></tr>
         </thead>
         <tbody>
           <tr><td><code>encolar("Ana")</code></td><td>Ana</td><td>Ana</td><td>Ana</td></tr>
@@ -428,7 +428,7 @@ pila.pop()</textarea>
       <p><strong>Problema:</strong> almacenar pares clave-valor con búsqueda promedio <code>O(1)</code> aunque dos claves distintas caigan en la misma cubeta (una <strong>colisión</strong>). <strong>Idea:</strong> cada posición del arreglo interno guarda una pequeña lista de pares <code>[clave, valor]</code> (<em>encadenamiento</em>). Para calcular la cubeta de forma determinista usamos una función hash sencilla basada en la suma de códigos de caracteres módulo la capacidad. Mientras el <strong>factor de carga</strong> (<code>n / capacidad</code>) se mantenga bajo (idealmente menor a <code>0.75</code>), cada cubeta tiene en promedio menos de un elemento y la búsqueda cuesta <code>O(1)</code>; si todas las claves colisionaran en una sola cubeta, el peor caso se degradaría a <code>O(n)</code>.</p>
       <table>
         <thead>
-          <tr><th>Clave</th><th>Suma ASCII mod 5</th><th>Cubeta</th><th>Estado de la cubeta</th></tr>
+          <tr><th scope="col">Clave</th><th scope="col">Suma ASCII mod 5</th><th scope="col">Cubeta</th><th scope="col">Estado de la cubeta</th></tr>
         </thead>
         <tbody>
           <tr><td><code>"Ana"</code></td><td>2</td><td>2</td><td><code>[["Ana", 10000]]</code></td></tr>
@@ -603,7 +603,7 @@ print(cuentas["Fantasma"])</textarea>
       <p><strong>Problema:</strong> encontrar la posición de <code>objetivo</code> en una lista ordenada ascendentemente. <strong>Idea:</strong> mantén el intervalo cerrado <code>[izq, der]</code> donde todavía puede vivir el objetivo. Calcula <code>medio = (izq + der) // 2</code>: si <code>lista[medio] == objetivo</code> terminas; si es menor, descartas toda la mitad izquierda haciendo <code>izq = medio + 1</code>; si es mayor, haces <code>der = medio - 1</code>. Si el bucle termina (<code>izq &gt; der</code>), el elemento no existe y devuelves <code>-1</code>.</p>
       <table>
         <thead>
-          <tr><th>Paso</th><th><code>izq</code></th><th><code>der</code></th><th><code>medio</code></th><th><code>lista[medio]</code> vs <code>23</code></th></tr>
+          <tr><th scope="col">Paso</th><th scope="col"><code>izq</code></th><th scope="col"><code>der</code></th><th scope="col"><code>medio</code></th><th scope="col"><code>lista[medio]</code> vs <code>23</code></th></tr>
         </thead>
         <tbody>
           <tr><td>1</td><td>0</td><td>6</td><td>3</td><td><code>16 &lt; 23</code> → <code>izq = 4</code></td></tr>
@@ -796,7 +796,7 @@ print("Ana sigue antes que Sofía (estable):", [p["cliente"] for p in ordenados]
       <p><strong>Problema:</strong> mantener una colección ordenada dinámica con inserción y búsqueda rápidas. <strong>Idea:</strong> cada <code>NodoBST</code> guarda <code>valor</code>, <code>izq</code> y <code>der</code>. Para insertar un valor nuevo partiendo desde <code>raiz</code>, bajas a la izquierda si es menor o a la derecha si es mayor hasta encontrar un hueco <code>None</code>. Para buscar haces el mismo descenso descartando la mitad del árbol en cada nivel.</p>
       <table>
         <thead>
-          <tr><th>Inserción</th><th>Camino recorrido</th><th>Posición final</th></tr>
+          <tr><th scope="col">Inserción</th><th scope="col">Camino recorrido</th><th scope="col">Posición final</th></tr>
         </thead>
         <tbody>
           <tr><td><code>50</code></td><td>Árbol vacío</td><td>Raíz = <code>50</code></td></tr>
@@ -1017,7 +1017,7 @@ contar_sin_base(5)</textarea>
       <p><strong>Problema:</strong> encontrar la ruta con menor cantidad de transbordos entre dos ciudades. <strong>Idea:</strong> representamos el grafo como un diccionario <code>{nodo: [vecinos]}</code> (lista de adyacencia, espacio <code>O(V + E)</code>). <strong>BFS (Breadth-First Search)</strong> explora el grafo en ondas concéntricas usando una <strong>cola FIFO</strong> y un conjunto <code>visitados</code> (<code>O(1)</code>). Como visita primero todos los nodos a distancia 1, luego a distancia 2, etc., la primera vez que alcanza el destino garantiza el <strong>camino más corto en número de aristas</strong> en tiempo <code>O(V + E)</code>.</p>
       <table>
         <thead>
-          <tr><th>Paso BFS</th><th>Cola <code>(nodo, dist)</code></th><th><code>visitados</code></th></tr>
+          <tr><th scope="col">Paso BFS</th><th scope="col">Cola <code>(nodo, dist)</code></th><th scope="col"><code>visitados</code></th></tr>
         </thead>
         <tbody>
           <tr><td>Inicio</td><td><code>[("Temuco", 0)]</code></td><td><code>{"Temuco"}</code></td></tr>
@@ -1225,7 +1225,7 @@ print("Islas detectadas:", contar_islas(mapa))</textarea>
       <p><strong>Problema:</strong> calcular Fibonacci o formas de subir <code>n</code> peldaños dando saltos de 1 o 2. <strong>Idea:</strong> la recursión ingenua recalcula los mismos subproblemas miles de veces en tiempo exponencial <code>O(2^n)</code>. Con <strong>memoización manual</strong> guardas cada resultado en un diccionario <code>memo</code> (<code>O(n)</code> llamadas totales). Con <strong>tabulación</strong> (de abajo hacia arriba) llenas una tabla <code>dp</code> iterativamente sin riesgo de <code>RecursionError</code>.</p>
       <table>
         <thead>
-          <tr><th>Peldaño <code>i</code></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><th scope="col">Peldaño <code>i</code></th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr>
         </thead>
         <tbody>
           <tr><td><code>dp[i] = dp[i-1] + dp[i-2]</code></td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td></tr>
@@ -1412,7 +1412,7 @@ print("Escalones n=10:", escalones_dp(10))</textarea>
       <p>Antes de escribir una sola línea de código, identifica la pista clave del enunciado en esta tabla (todos los patrones fueron enseñados y practicados en las lecciones anteriores):</p>
       <table>
         <thead>
-          <tr><th>Tipo de problema</th><th>Patrón recomendado</th><th>Complejidad</th><th>Lección de origen</th></tr>
+          <tr><th scope="col">Tipo de problema</th><th scope="col">Patrón recomendado</th><th scope="col">Complejidad</th><th scope="col">Lección de origen</th></tr>
         </thead>
         <tbody>
           <tr><td>Buscar par que sume un objetivo (lista sin ordenar)</td><td>Complemento en tabla hash (<code>dict</code>)</td><td><code>O(n)</code></td><td><a href="#m16-l3">Lección 3 (Tablas hash)</a></td></tr>
@@ -1519,7 +1519,7 @@ print("Todos negativos:", mejor_racha_kadane([-8, -2, -5, -3]))</textarea>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M15) Antes de entregar tu solución de entrevista, ¿qué buena práctica de pruebas del Módulo 15 te ayuda a cazar bugs en bordes?</p>
           <label class="quiz-option" data-feedback="Incorrecto: omitir casos vacíos es justo donde fallan muchas soluciones."><input type="radio" name="m16l8q2" value="a" /> Probar únicamente el ejemplo feliz del enunciado.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: eliminar las anotaciones no prueba la lógica."><input type="radio" name="m16l8q2" value="b" /> Borrar todos los <em>type hints</em>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: eliminar las anotaciones no prueba la lógica."><input type="radio" name="m16l8q2" value="b" /> Borrar todos los <em><span lang="en">type hints</span></em>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: parametrizar casos típicos y bordes (vacío, un elemento, duplicados, negativos) detecta fallos al instante."><input type="radio" name="m16l8q2" value="c" /> Ejecutar casos parametrizados cubriendo vacío, un elemento, duplicados y negativos.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -1565,7 +1565,7 @@ print("Todos negativos:", mejor_racha_kadane([-8, -2, -5, -3]))</textarea>
       <p>Con este módulo adquiriste el criterio fundamental para elegir estructuras de datos y algoritmos que escalen sin colapsar cuando tus datos crecen de decenas a millones de registros. Conserva esta tabla como referencia rápida:</p>
       <table>
         <thead>
-          <tr><th>Estructura / Algoritmo</th><th>Búsqueda / Acceso</th><th>Inserción / Extracción</th><th>Espacio extra</th></tr>
+          <tr><th scope="col">Estructura / Algoritmo</th><th scope="col">Búsqueda / Acceso</th><th scope="col">Inserción / Extracción</th><th scope="col">Espacio extra</th></tr>
         </thead>
         <tbody>
           <tr><td>Lista Python (<code>list</code>)</td><td>Índice <code>O(1)</code> / Valor <code>O(n)</code></td><td>Final <code>O(1)</code> / Inicio <code>O(n)</code></td><td><code>O(n)</code></td></tr>

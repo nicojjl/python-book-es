@@ -209,7 +209,7 @@ for texto in ('{malo', '{"nombre": "Café"}'):
         print("Error real KeyError por campo ausente:", type(err).__name__, "->", err)</textarea>
 </div>
 <p>Observa también el segundo caso del ejemplo anterior: cuando el texto sí es JSON válido (<code>{"nombre": "Café"}</code>), pero falta la clave <code>"precio"</code>, acceder directo con <code>obj["precio"]</code> dispara <code>KeyError</code>. Por eso una API bien diseñada comprueba explícitamente cada campo obligatorio antes de operar y devuelve <code>422 Unprocessable Entity</code> con un mensaje claro indicando qué campo faltó o qué regla de tipo fue incumplida, evitando que el servidor caiga con un error interno <code>500</code>.</p>
-<p>Además, documentar desde el principio qué estructura JSON espera cada ruta (por ejemplo <code>{"paciente": str, "hora": str}</code>) permite que tanto quien programa el cliente móvil como quien mantiene el servidor trabajen en paralelo con la certeza de que ambos hablan exactamente el mismo contrato de datos, reduciendo errores de integración y facilitando el mantenimiento a largo plazo y evitando ambigüedades cuando nuevos desarrolladores se integran al equipo del proyecto y deben entender rápidamente cómo responde cada endpoint ante entradas válidas o inválidas.</p>
+<p>Además, documentar desde el principio qué estructura JSON espera cada ruta (por ejemplo <code>{"paciente": str, "hora": str}</code>) permite que tanto quien programa el cliente móvil como quien mantiene el servidor trabajen en paralelo con la certeza de que ambos hablan exactamente el mismo contrato de datos, reduciendo errores de integración y facilitando el mantenimiento a largo plazo y evitando ambigüedades cuando nuevos desarrolladores se integran al equipo del proyecto y deben entender rápidamente cómo responde cada <span lang="en">endpoint</span> ante entradas válidas o inválidas.</p>
 <div class="callout callout-info">
   <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> puedes validar cualquier archivo JSON desde la terminal con <code>python3 -m json.tool datos.json</code>; si el JSON es inválido imprime el mismo mensaje de <code>JSONDecodeError</code> con línea y columna.
 </div>
@@ -496,7 +496,7 @@ def retirar_seguro(s, monto):
 print("Entrada -100 ->", retirar_seguro(saldo, -100))
 print("Sobregiro 9000 ->", retirar_seguro(saldo, 9000))</textarea>
 </div>
-<p>Observa cómo la función <code>retirar_seguro</code> del ejemplo anterior aplica el principio de validación temprana: rechaza montos negativos o no enteros con <code>422</code> y saldos insuficientes con <code>409</code>, devolviendo en ambos casos el saldo original sin alterarlo. Esta disciplina de no mutar el estado hasta haber superado todas las comprobaciones es la base de la confiabilidad en cualquier backend.</p>
+<p>Observa cómo la función <code>retirar_seguro</code> del ejemplo anterior aplica el principio de validación temprana: rechaza montos negativos o no enteros con <code>422</code> y saldos insuficientes con <code>409</code>, devolviendo en ambos casos el saldo original sin alterarlo. Esta disciplina de no mutar el estado hasta haber superado todas las comprobaciones es la base de la confiabilidad en cualquier <span lang="en">backend</span>.</p>
 <p>Por otra parte, comprender WSGI te quita el misterio de encima: cuando más adelante instales Flask o Django en tu computador, verás que por debajo siguen recibiendo un diccionario de entorno similar y devolviendo un estado, cabeceras y cuerpo en bytes UTF-8. Haber construido un enrutador puro y una app WSGI mínima te da criterio técnico para entender qué ocurre realmente detrás de cada decorador y cómo depurar cabeceras, rutas o códigos HTTP en cualquier proyecto web futuro. Recuerda además documentar qué códigos devuelve cada ruta y mantener tus funciones pequeñas y fáciles de leer para que cualquier miembro del equipo pueda extenderlas con nuevas rutas o reglas de validación sin romper las existentes ni introducir efectos secundarios inesperados en el repositorio compartido ni romper los contratos acordados con los clientes de tu API en producción.</p>
 <div class="callout callout-info">
   <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> con <code>wsgiref.simple_server.make_server("127.0.0.1", 8000, app_wsgi).serve_forever()</code> puedes servir la misma función WSGI anterior en el puerto 8000 de tu máquina sin instalar nada externo.
@@ -673,7 +673,7 @@ except json.decoder.JSONDecodeError as err:
 <p>En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo probar tanto clientes como servidores en memoria sin depender de la red real ni de librerías externas.</p>
 <h2>Tabla maestra: situación en la API → código de estado HTTP</h2>
 <table class="summary-table">
-  <thead><tr><th>Situación</th><th>Código HTTP</th><th>Qué debe hacer tu API o cliente</th></tr></thead>
+  <thead><tr><th scope="col">Situación</th><th scope="col">Código HTTP</th><th scope="col">Qué debe hacer tu API o cliente</th></tr></thead>
   <tbody>
     <tr><td>Consulta exitosa (<code>GET</code>)</td><td><code>200 OK</code></td><td>Devolver el JSON del recurso con <code>Content-Type: application/json; charset=utf-8</code>.</td></tr>
     <tr><td>Recurso creado (<code>POST</code> válido)</td><td><code>201 Created</code></td><td>Confirmar la creación o movimiento con el nuevo estado serializado.</td></tr>
@@ -695,8 +695,8 @@ except json.decoder.JSONDecodeError as err:
   <li>Toda petición de escritura inválida (<code>400</code>, <code>401</code>, <code>409</code>, <code>422</code>) deja el estado del repositorio exactamente igual que antes.</li>
   <li>Cualquier ejemplo de servidor con puerto (<code>http.server</code>, Flask, FastAPI) o llamada a red real está claramente separado como referencia de ejecución local en tu computador con Python 3.12.</li>
 </ul>
-<p>Al dominar estos principios puedes diseñar, probar y mantener APIs limpias y seguras en cualquier framework moderno, conservando siempre una separación clara entre la capa HTTP, la validación de entradas y el repositorio de persistencia.</p>
-<p>Recuerda además que probar tus clientes con transporte inyectable y tus endpoints con funciones puras te permite verificar cada código de estado (<code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>404</code>, <code>409</code>, <code>413</code>, <code>422</code>) en milisegundos sin depender de redes externas ni exponer secretos reales en tu repositorio.</p>
+<p>Al dominar estos principios puedes diseñar, probar y mantener APIs limpias y seguras en cualquier <span lang="en">framework</span> moderno, conservando siempre una separación clara entre la capa HTTP, la validación de entradas y el repositorio de persistencia.</p>
+<p>Recuerda además que probar tus clientes con transporte inyectable y tus <span lang="en">endpoints</span> con funciones puras te permite verificar cada código de estado (<code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>404</code>, <code>409</code>, <code>413</code>, <code>422</code>) en milisegundos sin depender de redes externas ni exponer secretos reales en tu repositorio.</p>
 `
   },
   {

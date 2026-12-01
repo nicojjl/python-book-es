@@ -65,9 +65,19 @@
     const codeEl = document.createElement("code");
     pre.appendChild(codeEl);
 
+    const helpId = `editor-help-${Math.random().toString(36).slice(2, 8)}`;
+    const helpEl = document.createElement("div");
+    helpEl.id = helpId;
+    helpEl.className = "sr-only";
+    helpEl.textContent = "Pulsa Escape y luego Tab para salir del editor, o Control más M para activar o desactivar la indentación con Tab.";
+
     textarea.parentNode.insertBefore(wrap, textarea);
     wrap.appendChild(pre);
     wrap.appendChild(textarea);
+    wrap.appendChild(helpEl);
+
+    const prevDesc = textarea.getAttribute("aria-describedby");
+    textarea.setAttribute("aria-describedby", prevDesc ? `${prevDesc} ${helpId}` : helpId);
 
     const syncScroll = () => {
       pre.scrollTop = textarea.scrollTop;
@@ -82,8 +92,27 @@
 
     textarea.addEventListener("input", sync);
     textarea.addEventListener("scroll", syncScroll);
+    let tabCaptures = true;
+    let escapePressed = false;
+    textarea.addEventListener("blur", () => {
+      escapePressed = false;
+    });
     textarea.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        escapePressed = true;
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        tabCaptures = !tabCaptures;
+        escapePressed = false;
+        return;
+      }
       if (e.key === "Tab") {
+        if (!tabCaptures || escapePressed) {
+          escapePressed = false;
+          return;
+        }
         e.preventDefault();
         const start = textarea.selectionStart;
         const end = textarea.selectionEnd;
@@ -93,6 +122,8 @@
           textarea.value.substring(end);
         textarea.selectionStart = textarea.selectionEnd = start + 4;
         sync();
+      } else {
+        escapePressed = false;
       }
     });
 

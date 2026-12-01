@@ -16,7 +16,7 @@ window.MOD14_DATA = [
         <div class="lesson-meta-objectives">
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
-            <li>Leer un <em>traceback</em> real de Python 3.12 de abajo hacia arriba para aislar la causa raíz en segundos.</li>
+            <li>Leer un <em><span lang="en">traceback</span></em> real de Python 3.12 de abajo hacia arriba para aislar la causa raíz en segundos.</li>
             <li>Usar con precisión las cuatro cláusulas <code>try / except / else / finally</code> sin ocultar errores ni valores de retorno.</li>
             <li>Decidir qué capa del programa debe capturar una excepción y cuándo conviene dejarla propagar.</li>
           </ul>
@@ -25,9 +25,9 @@ window.MOD14_DATA = [
 
       <h1>Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks</h1>
 
-      <p>Imagina que a las dos de la madrugada un proceso nocturno de transferencias en una cooperativa de Córdoba falla y deja en la pantalla diez líneas de <em>traceback</em>. Quien empieza a programar suele entrar en pánico y lee el mensaje de arriba hacia abajo intentando adivinar qué archivo rompió todo. En realidad, una excepción en Python funciona como una <strong>alarma que sube por la pila de llamadas</strong> desde la función más interna hasta que alguna capa decide atenderla con un <code>except</code> compatible. Dominar ese viaje —y saber leer un traceback al revés— convierte los fallos en tu mejor herramienta de diagnóstico.</p>
+      <p>Imagina que a las dos de la madrugada un proceso nocturno de transferencias en una cooperativa de Córdoba falla y deja en la pantalla diez líneas de <em><span lang="en">traceback</span></em>. Quien empieza a programar suele entrar en pánico y lee el mensaje de arriba hacia abajo intentando adivinar qué archivo rompió todo. En realidad, una excepción en Python funciona como una <strong>alarma que sube por la pila de llamadas</strong> desde la función más interna hasta que alguna capa decide atenderla con un <code>except</code> compatible. Dominar ese viaje —y saber leer un <span lang="en">traceback</span> al revés— convierte los fallos en tu mejor herramienta de diagnóstico.</p>
 
-      <h2>1. Lectura guiada de un <em>traceback</em> real (de abajo hacia arriba)</h2>
+      <h2>1. Lectura guiada de un <em><span lang="en">traceback</span></em> real (de abajo hacia arriba)</h2>
       <p>Cuando una excepción no se captura, Python imprime la pila de llamadas en orden cronológico: la primera función que llamó arriba y el punto exacto donde estalló el error abajo. Por eso la regla práctica es leer siempre <strong>de abajo hacia arriba</strong>: primero miras la última línea (tipo de excepción y mensaje, por ejemplo <code>ZeroDivisionError: division by zero</code>), luego la línea inmediatamente superior (archivo, número de línea y expresión culpable) y solo después subes para entender con qué argumentos llegó tu programa hasta ahí.</p>
       <pre><code>Traceback (most recent call last):
   File "caja.py", line 8, in &lt;module&gt;
@@ -122,7 +122,7 @@ print("Correcto devuelve:", ejemplo_correcto())</textarea>
       <section class="quiz-container" aria-label="Comprueba lo aprendido">
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
-          <p class="quiz-prompt">1. Al leer un <em>traceback</em> de Python 3.12 con cinco llamadas anidadas, ¿por dónde conviene empezar?</p>
+          <p class="quiz-prompt">1. Al leer un <em><span lang="en">traceback</span></em> de Python 3.12 con cinco llamadas anidadas, ¿por dónde conviene empezar?</p>
           <label class="quiz-option" data-feedback="Incorrecto: la primera línea arriba suele ser el punto de entrada general, no la causa inmediata."><input type="radio" name="m14l1q1" value="a" /> Por la primera línea de arriba.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Abajo aparecen el tipo exacto de excepción, el mensaje y la línea inmediata donde se produjo el error."><input type="radio" name="m14l1q1" value="b" /> Por la última línea de abajo (tipo de error y mensaje) subiendo por la pila.</label>
           <label class="quiz-option" data-feedback="Incorrecto: la línea media no indica ni el tipo de error ni el origen exacto."><input type="radio" name="m14l1q1" value="c" /> Por la línea del medio.</label>
@@ -152,7 +152,7 @@ print("Correcto devuelve:", ejemplo_correcto())</textarea>
         <h3>Resumen en 5 puntos</h3>
         <ul>
           <li>Una excepción viaja hacia arriba por la pila de llamadas hasta encontrar un <code>except</code> compatible.</li>
-          <li>Lee todo <em>traceback</em> de abajo hacia arriba: tipo y mensaje primero, luego la línea culpable.</li>
+          <li>Lee todo <em><span lang="en">traceback</span></em> de abajo hacia arriba: tipo y mensaje primero, luego la línea culpable.</li>
           <li>Usa <code>try</code> pequeño, <code>except</code> específico, <code>else</code> para el camino feliz y <code>finally</code> para limpieza.</li>
           <li>Nunca pongas <code>return</code> dentro de <code>finally</code> ni uses <code>except:</code> desnudo que oculte bugs.</li>
           <li>Solo captura una excepción en la capa que realmente sabe recuperarse o traducirla.</li>
@@ -233,7 +233,7 @@ except SaldoInsuficienteError as err:
       </div>
 
       <h2>2. Encadenamiento de excepciones con <code>raise ... from err</code></h2>
-      <p>Supón que una función de alto nivel <code>cargar_config_banco(texto)</code> llama a <code>int(texto)</code> y ocurre un <code>ValueError</code> interno. Si quieres traducir ese error técnico a un error claro de tu dominio (<code>ConfigBancoError</code>) sin perder la pista de qué lo causó realmente, usas <code>raise ConfigBancoError("Tasa inválida") from err</code>. Python guarda el error original en el atributo <code>__cause__</code> e imprime ambos en el traceback conectados por <em>«The above exception was the direct cause of the following exception»</em>. En cambio, si escribes <code>raise ... from None</code>, ocultas deliberadamente el detalle interno.</p>
+      <p>Supón que una función de alto nivel <code>cargar_config_banco(texto)</code> llama a <code>int(texto)</code> y ocurre un <code>ValueError</code> interno. Si quieres traducir ese error técnico a un error claro de tu dominio (<code>ConfigBancoError</code>) sin perder la pista de qué lo causó realmente, usas <code>raise ConfigBancoError("Tasa inválida") from err</code>. Python guarda el error original en el atributo <code>__cause__</code> e imprime ambos en el <span lang="en">traceback</span> conectados por <em>«The above exception was the direct cause of the following exception»</em>. En cambio, si escribes <code>raise ... from None</code>, ocultas deliberadamente el detalle interno.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -472,7 +472,7 @@ print("Programa continuó sin error:", datos)</textarea>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M13) ¿Por qué <code>__enter__</code> y <code>__exit__</code> llevan dobles guiones bajos?</p>
-          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: son métodos especiales (dunder) que definen el protocolo del gestor de contexto invocado por with."><input type="radio" name="m14l3q2" value="a" /> Porque son métodos especiales (<em>dunder</em>) que implementan el protocolo de contexto de Python.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: son métodos especiales (dunder) que definen el protocolo del gestor de contexto invocado por with."><input type="radio" name="m14l3q2" value="a" /> Porque son métodos especiales (<em><span lang="en">dunder</span></em>) que implementan el protocolo de contexto de Python.</label>
           <label class="quiz-option" data-feedback="Incorrecto: los nombres con doble guion bajo a ambos lados no activan name mangling."><input type="radio" name="m14l3q2" value="b" /> Para activar <em>name mangling</em> privado.</label>
           <label class="quiz-option" data-feedback="Incorrecto: funcionan en cualquier clase, no solo en dataclasses."><input type="radio" name="m14l3q2" value="c" /> Porque solo existen dentro de <code>@dataclass</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
@@ -561,7 +561,7 @@ logger.error("Archivo de respaldo dañado")</textarea>
 
       <h2>2. Loggers por módulo y formateo perezoso (<code>%s</code>)</h2>
       <p>En aplicaciones con varios módulos, evita llamar directamente a <code>logging.info()</code> sobre el logger raíz; crea un logger con nombre mediante <code>logger = logging.getLogger(__name__)</code> (o un nombre de dominio como <code>"minibanco"</code>). Así cada registro identifica inmediatamente qué componente lo emitió y puedes silenciar o detallar módulos por separado.</p>
-      <p>Observa también cómo pasamos variables: <code>logger.debug("Saldo=%s", saldo)</code> en vez de un f-string <code>f"Saldo={saldo}"</code>. A esto se le llama <strong>formateo perezoso</strong>: si el nivel está en <code>INFO</code>, Python ni siquiera pierde tiempo formateando la cadena de un mensaje <code>DEBUG</code> descartado.</p>
+      <p>Observa también cómo pasamos variables: <code>logger.debug("Saldo=%s", saldo)</code> en vez de un <span lang="en">f-string</span> <code>f"Saldo={saldo}"</code>. A esto se le llama <strong>formateo perezoso</strong>: si el nivel está en <code>INFO</code>, Python ni siquiera pierde tiempo formateando la cadena de un mensaje <code>DEBUG</code> descartado.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -644,8 +644,8 @@ print("Servicio sigue activo.")</textarea>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">
-          <p class="quiz-prompt">3. ¿Por qué se prefiere <code>logger.debug("Monto=%s", monto)</code> frente a un f-string en logs de alta frecuencia?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: ambos producen el mismo texto cuando DEBUG está activo; la ventaja es cuando está desactivado."><input type="radio" name="m14l4q3" value="a" /> Porque los f-strings están prohibidos en <code>logging</code>.</label>
+          <p class="quiz-prompt">3. ¿Por qué se prefiere <code>logger.debug("Monto=%s", monto)</code> frente a un <span lang="en">f-string</span> en logs de alta frecuencia?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: ambos producen el mismo texto cuando DEBUG está activo; la ventaja es cuando está desactivado."><input type="radio" name="m14l4q3" value="a" /> Porque los <span lang="en">f-strings</span> están prohibidos en <code>logging</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Con formateo perezoso, Python evita interpolar la cadena si el nivel DEBUG está desactivado."><input type="radio" name="m14l4q3" value="b" /> Porque evita formatear la cadena si el nivel <code>DEBUG</code> está desactivado.</label>
           <label class="quiz-option" data-feedback="Incorrecto: no cambia el nivel del mensaje."><input type="radio" name="m14l4q3" value="c" /> Porque convierte automáticamente el nivel a <code>INFO</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
@@ -1022,8 +1022,8 @@ print("Tipo recuperado:", type(cargado["fecha"]).__name__, "| Año:", cargado["f
         <div class="quiz-question" data-answer="c"><div class="quiz-question-title">2. ¿Cuándo se ejecuta el bloque <code>finally</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q2" value="a" /> Solo si hay error.</label><label class="quiz-option"><input type="radio" name="m14q2" value="b" /> Solo si no hay error.</label><label class="quiz-option"><input type="radio" name="m14q2" value="c" /> Siempre, ocurra o no una excepción.</label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">3. ¿Qué significa EAFP en Python?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q3" value="a" /> Intentar la operación dentro de <code>try-except</code> en lugar de comprobar todo antes.</label><label class="quiz-option"><input type="radio" name="m14q3" value="b" /> Usar solo <code>assert</code> para validar.</label><label class="quiz-option"><input type="radio" name="m14q3" value="c" /> Usar <code>except:</code> desnudo.</label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">4. ¿Qué dos métodos definen el protocolo de un administrador de contexto en una clase?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q4" value="a" /> <code>__open__</code> y <code>__close__</code></label><label class="quiz-option"><input type="radio" name="m14q4" value="b" /> <code>__enter__</code> y <code>__exit__</code></label><label class="quiz-option"><input type="radio" name="m14q4" value="c" /> <code>__start__</code> y <code>__stop__</code></label></div></div>
-        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">5. ¿Qué decorador permite crear un context manager usando una función con <code>yield</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q5" value="a" /> <code>@dataclass</code></label><label class="quiz-option"><input type="radio" name="m14q5" value="b" /> <code>@wraps</code></label><label class="quiz-option"><input type="radio" name="m14q5" value="c" /> <code>@contextlib.contextmanager</code></label></div></div>
-        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">6. ¿Qué método de <code>logging</code> registra además el traceback dentro de un bloque <code>except</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q6" value="a" /> <code>logger.exception(...)</code></label><label class="quiz-option"><input type="radio" name="m14q6" value="b" /> <code>logger.debug(...)</code></label><label class="quiz-option"><input type="radio" name="m14q6" value="c" /> <code>logger.print(...)</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">5. ¿Qué decorador permite crear un <span lang="en">context manager</span> usando una función con <code>yield</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q5" value="a" /> <code>@dataclass</code></label><label class="quiz-option"><input type="radio" name="m14q5" value="b" /> <code>@wraps</code></label><label class="quiz-option"><input type="radio" name="m14q5" value="c" /> <code>@contextlib.contextmanager</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">6. ¿Qué método de <code>logging</code> registra además el <span lang="en">traceback</span> dentro de un bloque <code>except</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q6" value="a" /> <code>logger.exception(...)</code></label><label class="quiz-option"><input type="radio" name="m14q6" value="b" /> <code>logger.debug(...)</code></label><label class="quiz-option"><input type="radio" name="m14q6" value="c" /> <code>logger.print(...)</code></label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">7. En <code>pathlib</code>, ¿qué método lee todo el texto de un <code>Path</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q7" value="a" /> <code>read_all()</code></label><label class="quiz-option"><input type="radio" name="m14q7" value="b" /> <code>read_text()</code></label><label class="quiz-option"><input type="radio" name="m14q7" value="c" /> <code>load_str()</code></label></div></div>
         <div class="quiz-question" data-answer="c"><div class="quiz-question-title">8. ¿Qué clase del módulo <code>csv</code> devuelve cada fila como un diccionario usando la cabecera?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q8" value="a" /> <code>csv.reader</code></label><label class="quiz-option"><input type="radio" name="m14q8" value="b" /> <code>csv.writer</code></label><label class="quiz-option"><input type="radio" name="m14q8" value="c" /> <code>csv.DictReader</code></label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">9. ¿Qué parámetro de <code>json.dumps()</code> mantiene tildes y ñ sin escaparlas como <code>\\\\u00f1</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q9" value="a" /> <code>ensure_ascii=False</code></label><label class="quiz-option"><input type="radio" name="m14q9" value="b" /> <code>indent=2</code></label><label class="quiz-option"><input type="radio" name="m14q9" value="c" /> <code>utf8=True</code></label></div></div>

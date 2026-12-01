@@ -115,7 +115,7 @@ print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", 
 
 <div class="callout callout-note">
   <strong>Resumen en 5 líneas:</strong> (1) <code>str</code> representa puntos de código Unicode; <code>bytes</code> representa octetos en disco o red. (2) Usa <code>.encode("utf-8")</code> al salir y <code>.decode("utf-8")</code> al entrar. (3) <code>UnicodeDecodeError</code> indica desajuste entre la codificación real del archivo y la asumida. (4) <code>unicodedata.normalize("NFC", s)</code> resuelve diferencias invisibles entre tildes compuestas y descompuestas. (5) Prefiere <code>.casefold()</code> sobre <code>.lower()</code> al comparar texto sin distinguir mayúsculas.<br>
-  <strong>Qué sigue:</strong> en la Lección 2 aprenderás a formatear reportes tabulares con f-strings avanzados, ajustar párrafos con <code>textwrap</code> y comparar diferencias con <code>difflib</code>.
+  <strong>Qué sigue:</strong> en la Lección 2 aprenderás a formatear reportes tabulares con <span lang="en">f-strings</span> avanzados, ajustar párrafos con <code>textwrap</code> y comparar diferencias con <code>difflib</code>.
 </div>
 
 <h2>Práctica</h2>
@@ -137,7 +137,7 @@ print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", 
   <div class="lesson-meta-objectives">
     <strong>Al terminar esta lección podrás:</strong>
     <ul>
-      <li>Construir tablas alineadas y cifras con separador de miles usando el mini-lenguaje de f-strings.</li>
+      <li>Construir tablas alineadas y cifras con separador de miles usando el mini-lenguaje de <span lang="en">f-strings</span>.</li>
       <li>Envolver párrafos y acortar glosas largas respetando palabras mediante <code>textwrap</code>.</li>
       <li>Sugerir coincidencias aproximadas y generar diffs legibles con <code>difflib</code>.</li>
     </ul>
@@ -146,7 +146,7 @@ print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", 
 
 <p>Un dato correcto presentado en una salida caótica —columnas chuecas, montos sin separador de miles o párrafos que desbordan la consola— cuesta horas de revisión en cualquier equipo de operaciones. Piensa en una boleta de almacén en Valdivia o una cartola bancaria en Lima: alinear textos a la izquierda, cifras a la derecha, envolver glosas largas sin cortar palabras y mostrar qué cambió entre dos versiones de un contrato son tareas diarias que la biblioteca estándar de Python resuelve sin instalar nada.</p>
 
-<h2>1. Mini-lenguaje de formato en f-strings</h2>
+<h2>1. Mini-lenguaje de formato en <span lang="en">f-strings</span></h2>
 <p>Después de los dos puntos dentro de una llave (<code>{valor:especificacion}</code>), Python ofrece un mini-lenguaje preciso para controlar relleno, alineación (<code>&lt;</code> izquierda, <code>&gt;</code> derecha, <code>^</code> centrado), ancho mínimo, signo, separador de miles (<code>,</code>) y precisión decimal (<code>.2f</code>). Así evitas sumar espacios a mano con <code>" " * n</code> y garantizas columnas perfectamente rectas con fuentes monoespaciadas.</p>
 <details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿hacia qué lado se alinea por defecto un texto frente a un número si solo indicas el ancho <code>{x:10}</code>?</p></details>
 <div class="code-playground" data-filename="fstrings_tabla.py">
@@ -174,7 +174,7 @@ print(f"{'TOTAL':<23} {total:>10,d}")</textarea>
 
 <p>Dominar el mini-lenguaje de formato te ahorra escribir lógica frágil de concatenación cada vez que generas boletas, reportes diarios de caja, recibos de transferencia o tablas de diagnóstico en consola. Fíjate en el orden estricto de los componentes dentro de la especificación de formato: primero el carácter de relleno y la alineación (<code>&lt;</code>, <code>&gt;</code>, <code>^</code>), luego el signo (<code>+</code> para mostrar siempre el signo en variaciones financieras), después el ancho total de columna, el separador de miles (<code>,</code> o <code>_</code>), la precisión decimal (<code>.2f</code>) y finalmente el código de tipo (<code>d</code>, <code>f</code>, <code>s</code>, <code>%</code>). Por ejemplo, <code>f"{0.045:+.1%}"</code> produce <code>"+4.5%"</code> en una sola expresión legible.</p>
 <p>En reportes financieros de Chile, Perú o Colombia donde las cifras enteras superan con facilidad el millón, alinear los montos a la derecha con separador de miles permite comparar órdenes de magnitud de un solo vistazo: las unidades, decenas y centenas quedan en la misma vertical y cualquier error de un cero extra salta a la vista de inmediato. Además, el ancho y la precisión también pueden ser variables dinámicas anidadas (<code>f"{valor:>{ancho},d}"</code>), lo que permite adaptar automáticamente el ancho de una tabla al título más largo de tus datos sin recalcular espacios a mano.</p>
-<p>Un detalle práctico importante al alinear texto en español: el ancho de columna en f-strings cuenta puntos de código Unicode, por lo que si una cadena llega en forma descompuesta (NFD), una sola letra con tilde ocupará dos posiciones lógicas y desplazará la columna un espacio hacia la izquierda. Por eso, normalizar a <code>NFC</code> antes de formatear tablas es una buena práctica que conecta directamente la Lección 1 con esta lección.</p>
+<p>Un detalle práctico importante al alinear texto en español: el ancho de columna en <span lang="en">f-strings</span> cuenta puntos de código Unicode, por lo que si una cadena llega en forma descompuesta (NFD), una sola letra con tilde ocupará dos posiciones lógicas y desplazará la columna un espacio hacia la izquierda. Por eso, normalizar a <code>NFC</code> antes de formatear tablas es una buena práctica que conecta directamente la Lección 1 con esta lección.</p>
 <h2>2. Ajuste de párrafos y glosas con <code>textwrap</code></h2>
 <p>Al escribir plantillas multilínea dentro de funciones indentadas, las comillas triples arrastran los espacios de sangría del código fuente. <code>textwrap.dedent()</code> elimina la sangría común sin tocar el contenido; <code>textwrap.fill(texto, width=40)</code> envuelve párrafos respetando límites de palabra; y <code>textwrap.shorten(texto, width=28, placeholder="...")</code> recorta glosas demasiado largas para que nunca rompan una tabla de ancho fijo.</p>
 <div class="code-playground" data-filename="textwrap_demo.py">
@@ -213,7 +213,7 @@ for linea in diff:
 </div>
 
 <div class="callout callout-info">
-  <strong>Mini banco: paso 2.</strong> En Mini Banco v5, las cartolas de clientes tienen glosas de longitud variable y montos de hasta siete cifras. Combinar f-strings alineados (<code>:&lt;10</code>, <code>:&gt;12,d</code>) con <code>textwrap.shorten</code> garantiza que el reporte final de Mini Banco v5 se imprima impecable incluso con descripciones de 90 caracteres.
+  <strong>Mini banco: paso 2.</strong> En Mini Banco v5, las cartolas de clientes tienen glosas de longitud variable y montos de hasta siete cifras. Combinar <span lang="en">f-strings</span> alineados (<code>:&lt;10</code>, <code>:&gt;12,d</code>) con <code>textwrap.shorten</code> garantiza que el reporte final de Mini Banco v5 se imprima impecable incluso con descripciones de 90 caracteres.
 </div>
 
 <section class="quiz-container" aria-label="Comprueba lo aprendido">
@@ -242,7 +242,7 @@ for linea in diff:
 </section>
 
 <div class="callout callout-note">
-  <strong>Resumen en 5 líneas:</strong> (1) El mini-lenguaje de f-strings (<code>:&lt;</code>, <code>:&gt;</code>, <code>:^</code>, <code>:,</code>, <code>:.2f</code>) construye tablas alineadas sin concatenar espacios a mano. (2) Evita aplicar códigos numéricos a cadenas para prevenir <code>ValueError</code>. (3) <code>textwrap.dedent</code>, <code>fill</code> y <code>shorten</code> limpian y ajustan texto multilínea respetando palabras. (4) <code>difflib.get_close_matches</code> sugiere correcciones y <code>unified_diff</code> compara versiones línea a línea. (5) Todas estas utilidades son deterministas y parte de la biblioteca estándar.<br>
+  <strong>Resumen en 5 líneas:</strong> (1) El mini-lenguaje de <span lang="en">f-strings</span> (<code>:&lt;</code>, <code>:&gt;</code>, <code>:^</code>, <code>:,</code>, <code>:.2f</code>) construye tablas alineadas sin concatenar espacios a mano. (2) Evita aplicar códigos numéricos a cadenas para prevenir <code>ValueError</code>. (3) <code>textwrap.dedent</code>, <code>fill</code> y <code>shorten</code> limpian y ajustan texto multilínea respetando palabras. (4) <code>difflib.get_close_matches</code> sugiere correcciones y <code>unified_diff</code> compara versiones línea a línea. (5) Todas estas utilidades son deterministas y parte de la biblioteca estándar.<br>
   <strong>Qué sigue:</strong> en la Lección 3 entrarás a las expresiones regulares (<code>re</code>) para buscar y validar patrones complejos en texto libre.
 </div>
 
@@ -531,14 +531,14 @@ print("Configuracion:", [m.groupdict() for m in patron_legible.finditer(cfg)])</
   </div>
 </section>
 
-<p>En lugar de depender de archivos externos que fallan fuera del navegador, en esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con f-strings.</p>
+<p>En lugar de depender de archivos externos que fallan fuera del navegador, en esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con <span lang="en">f-strings</span>.</p>
 
 <h2>1. Enunciado, objetivos y criterios de aceptación</h2>
 <p>El texto de práctica está incrustado como constante en Python para que cada bloque se ejecute de forma idéntica en el navegador (Pyodide), en el validador automático y en cualquier instalación local de Python 3.12, sin depender de <code>alicia.txt</code> ni de archivos ausentes.</p>
 <ul>
   <li><strong>Objetivo 1 (Limpieza Unicode):</strong> normalizar el texto a <code>NFC</code> antes de tokenizar para que palabras con tildes o eñes (como <code>Valparaíso</code> o <code>reseña</code>) nunca se cuenten dos veces.</li>
   <li><strong>Objetivo 2 (Tokenización y métricas):</strong> separar oraciones, contar palabras reales mediante <code>re.findall(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+", texto)</code>, calcular longitud media y detectar menciones estructuradas (fechas, horarios y precios).</li>
-  <li><strong>Objetivo 3 (Reporte determinista):</strong> ordenar las palabras más frecuentes por <code>(-conteo, palabra)</code> para desempatar alfabéticamente y presentar el resumen alineado con f-strings.</li>
+  <li><strong>Objetivo 3 (Reporte determinista):</strong> ordenar las palabras más frecuentes por <code>(-conteo, palabra)</code> para desempatar alfabéticamente y presentar el resumen alineado con <span lang="en">f-strings</span>.</li>
   <li><strong>Criterios de aceptación:</strong> (a) funciona con texto vacío sin lanzar <code>ZeroDivisionError</code>; (b) ignora signos de puntuación y diferencias de mayúsculas; (c) dos ejecuciones consecutivas producen exactamente la misma salida carácter por carácter.</li>
 </ul>
 
@@ -576,7 +576,7 @@ for palabra, freq in top5:
 
 <p>Comprueba también cómo el diccionario de frecuencias crece únicamente con el número de palabras distintas del texto (el vocabulario), no con el largo total del archivo: incluso un ensayo de veinte mil palabras en español suele tener apenas unos pocos miles de vocablos únicos.</p>
 <h2>3. Paso 2: Extracción de entidades y reporte alineado</h2>
-<p>Además de frecuencias léxicas, un analizador útil extrae datos estructurados del mismo documento: fechas (<code>dd/mm/aaaa</code>), horas (<code>hh:mm</code>) y montos (<code>$...</code>), y presenta un tablero compacto con <code>textwrap</code> y f-strings.</p>
+<p>Además de frecuencias léxicas, un analizador útil extrae datos estructurados del mismo documento: fechas (<code>dd/mm/aaaa</code>), horas (<code>hh:mm</code>) y montos (<code>$...</code>), y presenta un tablero compacto con <code>textwrap</code> y <span lang="en">f-strings</span>.</p>
 <div class="code-playground" data-filename="proyecto_texto_reporte.py">
   <textarea class="code-editor" spellcheck="false">import re
 import textwrap
@@ -668,7 +668,7 @@ for caso in ["", "12345 !!!", "Cafe\\\\u0301 y café"]:
 <h2>Tabla maestra de construcciones regex</h2>
 <table class="summary-table">
   <thead>
-    <tr><th>Construcción</th><th>Significado</th><th>Ejemplo mínimo</th><th>Qué coincide</th></tr>
+    <tr><th scope="col">Construcción</th><th scope="col">Significado</th><th scope="col">Ejemplo mínimo</th><th scope="col">Qué coincide</th></tr>
   </thead>
   <tbody>
     <tr><td><code>\\d</code> / <code>\\w</code> / <code>\\s</code></td><td>Dígito / alfanumérico / espacio</td><td><code>r"\\d{4}"</code></td><td><code>"2026"</code></td></tr>
@@ -743,11 +743,11 @@ for caso in ["", "12345 !!!", "Cafe\\\\u0301 y café"]:
 <ul>
   <li><strong>Etapa 1 (Normalización y validación de líneas con regex):</strong> normaliza cada línea a <code>NFC</code>, valida el formato <code>YYYY-MM-DD | TIPO | CUENTA | MONTO | GLOSA</code> mediante un patrón compilado con grupos con nombre y rechaza líneas mal formadas registrando su número de línea sin interrumpir el resto del lote.</li>
   <li><strong>Etapa 2 (Ingesta sobre <code>IndiceCuentas</code> de M16):</strong> aplica cada movimiento válido (<code>ABONO</code> suma saldo, <code>CARGO</code> descuenta saldo solo si hay fondos suficientes) manteniendo intactas las invariantes de v4 y reportando por separado los rechazos de formato y los rechazos de negocio.</li>
-  <li><strong>Etapa 3 (Reporte tabular formateado):</strong> produce una cartola profesional alineada con f-strings (<code>:&lt;</code>, <code>:&gt;</code>, <code>:,d</code>) y glosas recortadas con <code>textwrap.shorten</code> para que ninguna columna se desborde.</li>
+  <li><strong>Etapa 3 (Reporte tabular formateado):</strong> produce una cartola profesional alineada con <span lang="en">f-strings</span> (<code>:&lt;</code>, <code>:&gt;</code>, <code>:,d</code>) y glosas recortadas con <code>textwrap.shorten</code> para que ninguna columna se desborde.</li>
 </ul>
 
 <p>Esta evolución refleja un escenario muy frecuente en ingeniería de software real: el núcleo del negocio ya funciona y tiene pruebas sólidas (tu <code>IndiceCuentas</code> y las invariantes de Mini Banco v1–v4), pero aparece un nuevo canal de entrada externo que no puedes controlar —en este caso, extractos de texto enviados por corresponsales o cajas vecinas—. Reescribir el núcleo desde cero introduciría regresiones innecesarias; en cambio, construir una <strong>capa adaptadora de texto</strong> delante de <code>IndiceCuentas</code> aísla toda la complejidad de Unicode, expresiones regulares y limpieza de glosas en funciones pequeñas, puras y fáciles de probar.</p>
-<p>Observa cómo cada pieza del Módulo 17 cumple un rol específico dentro de esta capa adaptadora: la normalización <code>NFC</code> evita que una glosa con tilde descompuesta desalinee el reporte o rompa una búsqueda por texto; el patrón compilado con <code>re.VERBOSE</code> y grupos con nombre valida fecha, tipo de operación, formato de cuenta, monto entero positivo y glosa no vacía en un solo paso verificable; el manejo explícito de errores por fila separa rechazos de formato de rechazos de negocio (como cuenta inexistente o saldo insuficiente); y el formateador final con f-strings y <code>textwrap.shorten</code> entrega una cartola legible tanto para auditoría humana como para pruebas automatizadas.</p>
+<p>Observa cómo cada pieza del Módulo 17 cumple un rol específico dentro de esta capa adaptadora: la normalización <code>NFC</code> evita que una glosa con tilde descompuesta desalinee el reporte o rompa una búsqueda por texto; el patrón compilado con <code>re.VERBOSE</code> y grupos con nombre valida fecha, tipo de operación, formato de cuenta, monto entero positivo y glosa no vacía en un solo paso verificable; el manejo explícito de errores por fila separa rechazos de formato de rechazos de negocio (como cuenta inexistente o saldo insuficiente); y el formateador final con <span lang="en">f-strings</span> y <code>textwrap.shorten</code> entrega una cartola legible tanto para auditoría humana como para pruebas automatizadas.</p>
 <details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>Si un extracto tiene 2 líneas válidas y 1 línea corrupta en la fila 2, ¿qué saldo final debe quedar en <code>CL-01</code> y cuántas líneas se rechazan?</p></details>
 <h2>2. Demostración integrada sobre Mini Banco v4</h2>
 <p>Ejecuta este playground para observar cómo Mini Banco v5 importa un extracto con tildes descompuestas (NFD) y una línea mal formada, aplica los movimientos válidos sobre <code>IndiceCuentas</code> de M16 y genera el reporte final sin caerse.</p>

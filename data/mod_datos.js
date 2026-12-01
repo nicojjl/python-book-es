@@ -553,7 +553,7 @@ print(barras_texto(totales))</textarea>
   <strong>Alternativa textual obligatoria:</strong> todo gráfico visual debe ir acompañado de los números exactos o una tabla legible para personas que usan lectores de pantalla o trabajan solo en consola.
 </div>
 <h2>2. Generador de SVG determinista y accesible</h2>
-<p>Un gráfico <strong>SVG</strong> no es más que texto XML con etiquetas <code>&lt;svg&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, <code>&lt;rect&gt;</code> y <code>&lt;text&gt;</code>. Al construirlo con f-strings y coordenadas redondeadas de forma fija, obtienes exactamente la misma cadena SVG en cada ejecución. Incluir <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> y <code>role="img"</code> asegura accesibilidad, mientras <code>html.escape()</code> protege las etiquetas contra caracteres especiales como <code>&amp;</code> o <code>&lt;</code>.</p>
+<p>Un gráfico <strong>SVG</strong> no es más que texto XML con etiquetas <code>&lt;svg&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, <code>&lt;rect&gt;</code> y <code>&lt;text&gt;</code>. Al construirlo con <span lang="en">f-strings</span> y coordenadas redondeadas de forma fija, obtienes exactamente la misma cadena SVG en cada ejecución. Incluir <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> y <code>role="img"</code> asegura accesibilidad, mientras <code>html.escape()</code> protege las etiquetas contra caracteres especiales como <code>&amp;</code> o <code>&lt;</code>.</p>
 <div class="code-playground" data-filename="generador_svg_accesible.py">
   <textarea class="code-editor" spellcheck="false">import html
 
@@ -649,7 +649,7 @@ print("Etiqueta segura en SVG:", html.escape("Café & Té <2026>"))</textarea>
 <p>En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar— usando únicamente la biblioteca estándar de Python 3.12, sentando bases sólidas para trabajar luego con herramientas como <code>pandas</code>.</p>
 <h2>Tabla maestra: pregunta sobre los datos → herramienta estándar</h2>
 <table class="summary-table">
-  <thead><tr><th>Pregunta o tarea sobre los datos</th><th>Herramienta estándar</th><th>Cuidado clave</th></tr></thead>
+  <thead><tr><th scope="col">Pregunta o tarea sobre los datos</th><th scope="col">Herramienta estándar</th><th scope="col">Cuidado clave</th></tr></thead>
   <tbody>
     <tr><td>Leer CSV con comas y comillas</td><td><code>csv.DictReader</code> + <code>io.StringIO</code></td><td>Nunca uses <code>split(",")</code>; valida celdas vacías antes de convertir.</td></tr>
     <tr><td>Sumar y restar dinero exacto</td><td><code>decimal.Decimal("...")</code></td><td>Construye desde <code>str</code>, nunca desde <code>float</code> binario.</td></tr>

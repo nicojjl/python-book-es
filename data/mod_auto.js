@@ -743,7 +743,7 @@ with tempfile.TemporaryDirectory() as tmp:
 <p>En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos confiables, probables e idempotentes usando únicamente la biblioteca estándar de Python 3.12.</p>
 <h2>Tabla maestra: tarea de automatización → herramienta de la biblioteca estándar</h2>
 <table class="summary-table">
-  <thead><tr><th>Tarea</th><th>Herramienta estándar</th><th>En Pyodide / navegador</th></tr></thead>
+  <thead><tr><th scope="col">Tarea</th><th scope="col">Herramienta estándar</th><th scope="col">En Pyodide / navegador</th></tr></thead>
   <tbody>
     <tr><td>Punto de entrada importable</td><td><code>if __name__ == "__main__":</code> + <code>main(argv=None)</code></td><td>Ejecutable real (<code>__name__ == "__main__"</code>)</td></tr>
     <tr><td>Parsear flags, opciones y subcomandos</td><td><code>argparse.ArgumentParser(prog=...)</code></td><td>Ejecutable real con lista explícita o <code>data-args</code></td></tr>

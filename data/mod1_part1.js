@@ -133,9 +133,9 @@ print("Gracias por su visita")</textarea>
       </p>
 
       <details class="under-the-hood">
-        <summary>🔧 Mira bajo el capó (opcional): bytecode y la PVM</summary>
+        <summary>🔧 Mira bajo el capó (opcional): <span lang="en">bytecode</span> y la PVM</summary>
         <p>
-          Por dentro, CPython combina compilación e interpretación: primero traduce tu archivo <code>.py</code> a un formato compacto llamado <strong>código de bytes</strong> (<em>bytecode</em>) que a veces guarda en la carpeta <code>__pycache__</code> con extensión <code>.pyc</code> para arrancar más rápido. Después, una máquina virtual llamada <strong>PVM</strong> (<em>Python Virtual Machine</em>) ejecuta ese código de bytes instrucción por instrucción. Si tienes curiosidad, puedes inspeccionarlo con el módulo estándar <code>dis</code>:
+          Por dentro, CPython combina compilación e interpretación: primero traduce tu archivo <code>.py</code> a un formato compacto llamado <strong>código de bytes</strong> (<em><span lang="en">bytecode</span></em>) que a veces guarda en la carpeta <code>__pycache__</code> con extensión <code>.pyc</code> para arrancar más rápido. Después, una máquina virtual llamada <strong>PVM</strong> (<em>Python Virtual Machine</em>) ejecuta ese código de bytes instrucción por instrucción. Si tienes curiosidad, puedes inspeccionarlo con el módulo estándar <code>dis</code>:
         </p>
         <div class="code-playground" data-filename="inspeccionar_bytecode.py">
           <textarea class="code-editor" spellcheck="false">import dis
@@ -148,11 +148,11 @@ dis.dis('print("Hola")')</textarea>
 
       <h2>4. Leer tu primer error sin miedo</h2>
       <p>
-        Equivocarse es normal al programar. Cuando rompes una regla de escritura, Python muestra una <strong>traza de error</strong> (<em>traceback</em>) con el archivo, la línea y un puntero <code>^</code> que señala el problema.
+        Equivocarse es normal al programar. Cuando rompes una regla de escritura, Python muestra una <strong>traza de error</strong> (<em><span lang="en">traceback</span></em>) con el archivo, la línea y un puntero <code>^</code> que señala el problema.
       </p>
 
       <div class="code-block">
-        <div class="code-block-header"><span>error_sintaxis.py (Traceback real)</span><span>SyntaxError</span></div>
+        <div class="code-block-header"><span>error_sintaxis.py (<span lang="en">Traceback</span> real)</span><span>SyntaxError</span></div>
         <pre><code>  File "error_sintaxis.py", line 2
     print("Esta línea nunca cerrará"
          ^
@@ -479,7 +479,7 @@ print(mesage)</textarea>
           <li>Un <code>NameError</code> indica una variable mal escrita o usada antes de definirla.</li>
         </ul>
         <p class="lesson-next">
-          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-3">Lección 3: Cadenas de texto (Strings)</a> aprenderás a limpiar, combinar y cortar texto con métodos modernos y <em>f-strings</em>.
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-3">Lección 3: Cadenas de texto (Strings)</a> aprenderás a limpiar, combinar y cortar texto con métodos modernos y <em><span lang="en">f-strings</span></em>.
         </p>
       </section>
     `
@@ -502,8 +502,8 @@ print(mesage)</textarea>
           <ul>
             <li>Transformar y limpiar texto usando métodos de cadenas (<code>strip</code>, <code>lower</code>, <code>upper</code>, <code>title</code>, <code>removeprefix</code>).</li>
             <li>Explicar por qué las cadenas en Python son inmutables y cómo conservar los cambios al asignar.</li>
-            <li>Extraer subcadenas mediante rebanado (<em>slicing</em>) y dividir o unir texto con <code>split()</code> y <code>join()</code>.</li>
-            <li>Formatear mensajes legibles combinando variables con <em>f-strings</em> y cadenas crudas (<em>raw strings</em>).</li>
+            <li>Extraer subcadenas mediante rebanado (<em><span lang="en">slicing</span></em>) y dividir o unir texto con <code>split()</code> y <code>join()</code>.</li>
+            <li>Formatear mensajes legibles combinando variables con <em><span lang="en">f-strings</span></em> y cadenas crudas (<em>raw strings</em>).</li>
           </ul>
         </div>
       </section>
@@ -539,9 +539,9 @@ url = "https://python.org"
 print("Sin prefijo:", url.removeprefix("https://"))</textarea>
       </div>
 
-      <h2>2. Rebanado (<em>slicing</em>), <code>split()</code> y <code>join()</code></h2>
+      <h2>2. Rebanado (<em><span lang="en">slicing</span></em>), <code>split()</code> y <code>join()</code></h2>
       <p>
-        Cada carácter de una cadena ocupa una posición llamada <strong>índice</strong> (<em>index</em>), empezando en <code>0</code> desde la izquierda y en <code>-1</code> desde la derecha. Con la sintaxis de <strong>rebanado</strong> (<em>slicing</em>) <code>texto[inicio:fin:paso]</code> extraes cualquier tramo (el índice <code>fin</code> no se incluye). Además, <code>.split()</code> parte una frase en trozos y <code>"-".join(...)</code> vuelve a unirlos con el separador que elijas. Para no equivocarte con los índices negativos, imagina la cadena como una fila de casillas numeradas desde <code>0</code> hacia la derecha y desde <code>-1</code> hacia la izquierda: así <code>texto[0]</code> siempre es el primer carácter y <code>texto[-1]</code> siempre es el último, sin importar cuán larga sea la palabra.
+        Cada carácter de una cadena ocupa una posición llamada <strong>índice</strong> (<em>index</em>), empezando en <code>0</code> desde la izquierda y en <code>-1</code> desde la derecha. Con la sintaxis de <strong>rebanado</strong> (<em><span lang="en">slicing</span></em>) <code>texto[inicio:fin:paso]</code> extraes cualquier tramo (el índice <code>fin</code> no se incluye). Además, <code>.split()</code> parte una frase en trozos y <code>"-".join(...)</code> vuelve a unirlos con el separador que elijas. Para no equivocarte con los índices negativos, imagina la cadena como una fila de casillas numeradas desde <code>0</code> hacia la derecha y desde <code>-1</code> hacia la izquierda: así <code>texto[0]</code> siempre es el primer carácter y <code>texto[-1]</code> siempre es el último, sin importar cuán larga sea la palabra.
       </p>
       <p>
         Cuando omites el inicio (<code>texto[:4]</code>), Python comienza automáticamente desde el índice <code>0</code>; cuando omites el final (<code>texto[2:]</code>), continúa hasta el último carácter inclusive. El tercer valor, llamado <strong>paso</strong> (<em>step</em>), indica de cuánto en cuánto avanzar: un paso <code>2</code> salta de dos en dos y un paso negativo <code>-1</code> recorre la cadena en sentido inverso. Dominar <code>split()</code> y <code>join()</code> te permitirá separar correos por <code>@</code>, dividir nombres completos en palabras o reconstruir rutas y etiquetas con un solo renglón de código.
@@ -565,7 +565,7 @@ print("Unidas con guion:", "-".join(palabras))</textarea>
       </div>
 
       <div class="interactive-widget" id="m1-string-lab">
-        <div class="widget-title">Laboratorio visual de Strings y Slicing</div>
+        <div class="widget-title">Laboratorio visual de Strings y <span lang="en">Slicing</span></div>
         <input type="text" class="str-lab-input" id="m1-str-input" value="  ada lovelace  " aria-label="Texto de prueba" />
         <div class="demo-controls">
           <button type="button" class="code-btn btn-viz-add" data-str-op="strip">.strip()</button>
@@ -589,9 +589,9 @@ print("Unidas con guion:", "-".join(palabras))</textarea>
         <div class="demo-code-line" id="m1-str-code"></div>
       </div>
 
-      <h2>3. Normalización, <em>f-strings</em> y secuencias de escape</h2>
+      <h2>3. Normalización, <em><span lang="en">f-strings</span></em> y secuencias de escape</h2>
       <p>
-        Para insertar variables dentro de un texto de forma limpia, Python ofrece las <strong>cadenas formateadas</strong> o <strong><em>f-strings</em></strong>: antepones la letra <code>f</code> antes de las comillas y colocas cualquier variable o expresión dentro de llaves <code>{...}</code>. Incluso puedes dar formato a decimales (<code>:.2f</code>) o separadores de miles (<code>:,</code>). Antes de las <em>f-strings</em> (introducidas en Python 3.6), había que concatenar textos con <code>+</code> y convertir números a mano con <code>str()</code>, lo que generaba código difícil de leer y propenso a <code>TypeError</code>. Hoy las <em>f-strings</em> son el estándar indiscutido en Python moderno porque evalúan expresiones directamente dentro de las llaves, son más rápidas y dejan claro a simple vista cómo quedará la salida final.
+        Para insertar variables dentro de un texto de forma limpia, Python ofrece las <strong>cadenas formateadas</strong> o <strong><em><span lang="en">f-strings</span></em></strong>: antepones la letra <code>f</code> antes de las comillas y colocas cualquier variable o expresión dentro de llaves <code>{...}</code>. Incluso puedes dar formato a decimales (<code>:.2f</code>) o separadores de miles (<code>:,</code>). Antes de las <em><span lang="en">f-strings</span></em> (introducidas en Python 3.6), había que concatenar textos con <code>+</code> y convertir números a mano con <code>str()</code>, lo que generaba código difícil de leer y propenso a <code>TypeError</code>. Hoy las <em><span lang="en">f-strings</span></em> son el estándar indiscutido en Python moderno porque evalúan expresiones directamente dentro de las llaves, son más rápidas y dejan claro a simple vista cómo quedará la salida final.
       </p>
 
       <div class="code-playground" data-filename="metodos_limpieza_extra.py">
@@ -631,7 +631,7 @@ print(r"Raw string (sin escape): C:\\nuevo\\archivo.txt")</textarea>
       </div>
 
       <div class="callout callout-trap">
-        <div class="callout-title">⚠️ Trampa común 2: olvidar la <code>f</code> delante de una <em>f-string</em> o intentar modificar un índice</div>
+        <div class="callout-title">⚠️ Trampa común 2: olvidar la <code>f</code> delante de una <em><span lang="en">f-string</span></em> o intentar modificar un índice</div>
         <p>
           Si escribes <code>print("Hola {nombre}")</code> sin la <code>f</code>, Python imprimirá literalmente las llaves. Y si intentas cambiar una letra con <code>texto[0] = "P"</code>, lanzará:
         </p>
@@ -689,7 +689,7 @@ print(r"Raw string (sin escape): C:\\nuevo\\archivo.txt")</textarea>
 
       <h2>Practica lo aprendido</h2>
       <p>
-        Resuelve estos cinco ejercicios progresivos usando <em>f-strings</em> y métodos de limpieza de texto.
+        Resuelve estos cinco ejercicios progresivos usando <em><span lang="en">f-strings</span></em> y métodos de limpieza de texto.
       </p>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-3"></div>
       <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-4"></div>
@@ -703,7 +703,7 @@ print(r"Raw string (sin escape): C:\\nuevo\\archivo.txt")</textarea>
           <li>Las cadenas (<code>str</code>) son inmutables: sus métodos siempre devuelven una cadena nueva.</li>
           <li>Usa <code>.strip()</code>, <code>.lower()</code>, <code>.upper()</code>, <code>.title()</code> y <code>.removeprefix()</code> para normalizar texto.</li>
           <li>El rebanado <code>[inicio:fin:paso]</code> extrae subcadenas con <code>fin</code> exclusivo.</li>
-          <li>Las <em>f-strings</em> (<code>f"...{var}..."</code>) insertan y formatean variables con máxima claridad.</li>
+          <li>Las <em><span lang="en">f-strings</span></em> (<code>f"...{var}..."</code>) insertan y formatean variables con máxima claridad.</li>
           <li>Usa cadenas crudas (<code>r"..."</code>) cuando necesites barras invertidas literales.</li>
         </ul>
         <p class="lesson-next">

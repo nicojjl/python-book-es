@@ -229,10 +229,10 @@ print(sorted(mezcla))</textarea>
         <div class="lesson-meta-objectives">
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
-            <li>Leer un traceback de <code>IndexError: list index out of range</code> e identificar la línea y el índice culpable.</li>
+            <li>Leer un <span lang="en">traceback</span> de <code>IndexError: list index out of range</code> e identificar la línea y el índice culpable.</li>
             <li>Calcular los límites exactos de índices positivos (<code>0..n-1</code>) y negativos (<code>-n..-1</code>) de cualquier lista.</li>
             <li>Comprobar si un índice cae dentro de rango mediante una expresión booleana con <code>len()</code>.</li>
-            <li>Entender por qué un subrango con <em>slicing</em> (<code>lista[a:b]</code>) nunca lanza <code>IndexError</code>.</li>
+            <li>Entender por qué un subrango con <em><span lang="en">slicing</span></em> (<code>lista[a:b]</code>) nunca lanza <code>IndexError</code>.</li>
           </ul>
         </div>
       </section>
@@ -250,7 +250,7 @@ print(sorted(mezcla))</textarea>
         <li><strong>Lista vacía (<code>[]</code>):</strong> cuando <code>len(lista)</code> es <code>0</code>, no existe ninguna casilla válida, ni siquiera <code>lista[0]</code> ni <code>lista[-1]</code>.</li>
       </ul>
       <p>
-        Para depurarlo con el método del Módulo 0 y Módulo 1, mira la última línea del traceback (<code>IndexError</code>), ubica la expresión señalada con <code>^^^</code> y agrega un <code>print(lista, len(lista))</code> justo encima para ver qué tamaño tenía realmente la lista en ese instante.
+        Para depurarlo con el método del Módulo 0 y Módulo 1, mira la última línea del <span lang="en">traceback</span> (<code>IndexError</code>), ubica la expresión señalada con <code>^^^</code> y agrega un <code>print(lista, len(lista))</code> justo encima para ver qué tamaño tenía realmente la lista en ese instante.
       </p>
 
       <div class="code-playground" data-filename="provocar_index_error.py" data-expected-error="IndexError">
@@ -430,7 +430,7 @@ except IndexError:
         Antes de avanzar al siguiente módulo, conviene fijar tres reglas de oro que evitarán la mayoría de los bugs al usar listas en proyectos reales. Primero, recuerda qué operaciones mutan la lista en su sitio y devuelven <code>None</code> (<code>append</code>, <code>insert</code>, <code>remove</code>, <code>sort</code>, <code>reverse</code>) frente a las que devuelven un valor útil (<code>pop</code>, <code>sorted</code>, <code>len</code>). Segundo, prefiere operar al final de la lista con <code>append()</code> y <code>pop()</code> porque cuestan tiempo constante <code>O(1)</code>, y reserva <code>insert(0, x)</code> o <code>pop(0)</code> para listas pequeñas. Tercero, cuando más adelante necesites copiar listas o entender qué pasa al escribir <code>otra = lista</code> (referencias, <code>is</code> frente a <code>==</code>, copia superficial y profunda), lo estudiarás en profundidad en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>.
       </p>
       <p>
-        Hasta aquí modificaste y leíste elementos uno por uno indicando su índice a mano. En el <a href="#m3-leccion-1">Módulo 3 (Bucles, Rangos y Tuplas)</a> darás el siguiente gran salto: recorrer listas de cualquier tamaño automáticamente con bucles <code>for</code>, generar secuencias con <code>range()</code> y dominar el <em>slicing</em>.
+        Hasta aquí modificaste y leíste elementos uno por uno indicando su índice a mano. En el <a href="#m3-leccion-1">Módulo 3 (Bucles, Rangos y Tuplas)</a> darás el siguiente gran salto: recorrer listas de cualquier tamaño automáticamente con bucles <code>for</code>, generar secuencias con <code>range()</code> y dominar el <em><span lang="en">slicing</span></em>.
       </p>
 
       <h2>Insignias del Módulo 2</h2>
@@ -458,9 +458,9 @@ except IndexError:
       <table id="m2-cheat-table">
         <thead>
           <tr>
-            <th>Operación</th>
-            <th>Sintaxis</th>
-            <th>Efecto</th>
+            <th scope="col">Operación</th>
+            <th scope="col">Sintaxis</th>
+            <th scope="col">Efecto</th>
           </tr>
         </thead>
         <tbody>

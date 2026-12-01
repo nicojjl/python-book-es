@@ -100,7 +100,7 @@ for clave in ["iva", "descuento"]:
       </p>
       <p>
         Usa <code>lambda</code> únicamente para expresiones cortas y evidentes. Si la lógica necesita más de una línea,
-        condicionales complejos o un docstring, define siempre una función normal con <code>def</code> y un nombre claro.
+        condicionales complejos o un <span lang="en">docstring</span>, define siempre una función normal con <code>def</code> y un nombre claro.
       </p>
 
       <div class="code-playground" data-filename="orden_superior_lambda.py">
@@ -134,7 +134,7 @@ valor()</textarea>
         cuando una expresión corta cabe cómodamente dentro de una llamada a ordenar o filtrar y su intención salta a la
         vista en medio segundo, la forma anónima ahorra ruido visual. Apenas necesites un nombre descriptivo, varias
         ramas condicionales o documentación reutilizable en varios sitios del módulo, crea una función con nombre claro y
-        docstring. Así combinas la concisión del estilo funcional con la claridad que exige el mantenimiento en equipo.
+        <span lang="en">docstring</span>. Así combinas la concisión del estilo funcional con la claridad que exige el mantenimiento en equipo.
       </p>
       <p>
         También vale la pena observar que muchas funciones de la biblioteca estándar esperan recibir funciones como
@@ -232,7 +232,7 @@ valor()</textarea>
           <li><code>f</code> referencia la función; <code>f()</code> la ejecuta. Confundirlos produce <code>TypeError: ... is not callable</code>.</li>
           <li>Las tablas de despacho en diccionarios reemplazan cadenas largas de <code>if-elif</code> de forma extensible.</li>
           <li><code>lambda</code> crea funciones anónimas breves de una sola expresión, ideales para <code>sorted(..., key=...)</code>.</li>
-          <li>Usa <code>def</code> siempre que una función necesite nombre propio, docstring o más de una línea.</li>
+          <li>Usa <code>def</code> siempre que una función necesite nombre propio, <span lang="en">docstring</span> o más de una línea.</li>
         </ul>
         <p class="lesson-next">
           <strong>Qué sigue:</strong> En la <a href="#m12-leccion-2">Lección 2: Alcance (LEGB) y closures</a> verás cómo
@@ -269,7 +269,7 @@ valor()</textarea>
         Imagina que necesitas fabricar varias calculadoras de descuento distintas —una del 10 % para estudiantes y otra
         del 25 % para convenios— sin escribir una clase completa ni usar variables globales. En Python puedes devolver una
         función desde otra función y dejar que la función devuelta "recuerde" su tasa en una mochila privada llamada
-        <strong>closure</strong>.
+        <strong><span lang="en">closure</span></strong>.
       </p>
 
       <h2>1. La regla LEGB: en qué orden busca Python un nombre</h2>
@@ -301,7 +301,7 @@ print("Desde módulo:", x)</textarea>
 
       <h2>2. Closures y la palabra clave <code>nonlocal</code></h2>
       <p>
-        Un <strong>closure</strong> nace cuando una función interna usa variables definidas en su función externa y esa
+        Un <strong><span lang="en">closure</span></strong> nace cuando una función interna usa variables definidas en su función externa y esa
         función interna es devuelta al exterior. Aunque la función externa ya terminó, Python mantiene vivas las celdas
         de memoria que necesita la función interna. Si la función interna solo <em>lee</em> la variable externa, no hace
         falta declarar nada especial; pero si necesita <em>reasignarla</em> (como un contador <code>n += 1</code>), debe
@@ -374,7 +374,7 @@ externa()</textarea>
       <p>
         Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia:
         recordar que las funciones creadas dentro de un bucle comparten la misma referencia de la variable de iteración
-        y fijar su valor mediante un parámetro por defecto te evitará bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un closure limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
+        y fijar su valor mediante un parámetro por defecto te evitará bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un <span lang="en">closure</span> limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
       </p>
 
       <div class="callout">
@@ -438,7 +438,7 @@ externa()</textarea>
         </div>
 
         <div class="quiz-question" data-answer="a">
-          <p class="quiz-prompt">3. Dentro de un closure, ¿qué palabra clave necesitas para reasignar una variable definida en la función externa?</p>
+          <p class="quiz-prompt">3. Dentro de un <span lang="en">closure</span>, ¿qué palabra clave necesitas para reasignar una variable definida en la función externa?</p>
           <label class="quiz-option" data-feedback="¡Correcto! nonlocal vincula la variable al ámbito envolvente más cercano.">
             <input type="radio" name="q-m12-2-3" value="a" /> <code>nonlocal</code>
           </label>
@@ -463,8 +463,8 @@ externa()</textarea>
         <h2>Resumen en 5 líneas</h2>
         <ul>
           <li>Python resuelve nombres en orden LEGB: Local → Enclosing → Global → Built-in.</li>
-          <li>Un closure es una función interna que recuerda variables del ámbito envolvente tras finalizar la función externa.</li>
-          <li>Usa <code>nonlocal</code> si el closure necesita reasignar una variable envolvente.</li>
+          <li>Un <span lang="en">closure</span> es una función interna que recuerda variables del ámbito envolvente tras finalizar la función externa.</li>
+          <li>Usa <code>nonlocal</code> si el <span lang="en">closure</span> necesita reasignar una variable envolvente.</li>
           <li>En bucles <code>for</code>, fija el valor de cada iteración con un parámetro por defecto (<code>k=i</code>) para evitar <em>late binding</em>.</li>
           <li>Nunca uses nombres integrados (<code>list</code>, <code>sum</code>, <code>str</code>) como variables propias.</li>
         </ul>
@@ -1208,11 +1208,11 @@ contar_sin_fin(1)</textarea>
 
       <table>
         <thead>
-          <tr><th>Concepto</th><th>Sintaxis</th><th>Uso principal</th></tr>
+          <tr><th scope="col">Concepto</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
         </thead>
         <tbody>
           <tr><td><code>lambda</code></td><td><code>sorted(l, key=lambda x: x[1])</code></td><td>Función anónima breve de una expresión.</td></tr>
-          <tr><td>Closure + <code>nonlocal</code></td><td><code>nonlocal cuenta</code></td><td>Reasigna una variable del ámbito envolvente.</td></tr>
+          <tr><td><span lang="en">Closure</span> + <code>nonlocal</code></td><td><code>nonlocal cuenta</code></td><td>Reasigna una variable del ámbito envolvente.</td></tr>
           <tr><td>Decorador</td><td><code>@wraps(fn)</code> + <code>@mi_deco</code></td><td>Envuelve funciones conservando metadatos.</td></tr>
           <tr><td>Generador</td><td><code>yield valor</code></td><td>Produce elementos bajo demanda en memoria <code>O(1)</code>.</td></tr>
           <tr><td>Recursividad + caché</td><td><code>@lru_cache(maxsize=None)</code></td><td>Resuelve problemas anidados sin recalcular subproblemas.</td></tr>
@@ -1222,7 +1222,7 @@ contar_sin_fin(1)</textarea>
       <h2>Errores típicos para recordar</h2>
       <ul>
         <li>Pasar <code>fn()</code> con paréntesis en vez de <code>fn</code> y disparar <code>TypeError: ... is not callable</code>.</li>
-        <li>Olvidar <code>nonlocal</code> en un closure (<code>UnboundLocalError</code>) o <code>return</code> en un decorador (devuelve <code>None</code>).</li>
+        <li>Olvidar <code>nonlocal</code> en un <span lang="en">closure</span> (<code>UnboundLocalError</code>) o <code>return</code> en un decorador (devuelve <code>None</code>).</li>
         <li>Reutilizar un generador agotado o llamar a <code>next()</code> sin defecto (<code>StopIteration</code>).</li>
         <li>Omitir el caso base en una función recursiva (<code>RecursionError</code>).</li>
       </ul>

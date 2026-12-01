@@ -10,14 +10,14 @@ window.MOD2_PART1 = [
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
-          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-2">M1-L2 (Variables)</a> y <a href="#m1-leccion-3">M1-L3 (Strings y f-strings)</a></span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-2">M1-L2 (Variables)</a> y <a href="#m1-leccion-3">M1-L3 (Strings y <span lang="en">f-strings</span>)</a></span>
         </div>
         <div class="lesson-meta-objectives">
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
             <li>Crear una lista (<code>list</code>) con corchetes y medir su tamaño con <code>len()</code>.</li>
             <li>Acceder a cualquier elemento usando índices positivos (desde <code>0</code>) y negativos (desde <code>-1</code>).</li>
-            <li>Combinar elementos de una lista con métodos de texto y f-strings aprendidos en el Módulo 1.</li>
+            <li>Combinar elementos de una lista con métodos de texto y <span lang="en">f-strings</span> aprendidos en el Módulo 1.</li>
             <li>Distinguir las causas de un <code>IndexError</code> y un <code>TypeError</code> al indexar una lista.</li>
           </ul>
         </div>
@@ -93,12 +93,12 @@ print("Lista intacta:", estaciones)</textarea>
         </p>
       </div>
 
-      <h2>3. Índices negativos y combinación con f-strings</h2>
+      <h2>3. Índices negativos y combinación con <span lang="en">f-strings</span></h2>
       <p>
         Con frecuencia necesitas leer el último elemento de una lista cuyo tamaño cambia durante la ejecución. Escribir <code>paraderos[len(paraderos) - 1]</code> funciona, pero recarga la lectura. Python ofrece los <strong>índices negativos</strong>, que cuentan desde el final hacia atrás: <code>-1</code> siempre apunta al último elemento, <code>-2</code> al penúltimo y <code>-len(lista)</code> al primero.
       </p>
       <p>
-        Además, cualquier acceso por índice es una expresión válida dentro de las llaves de una f-string. Así puedes redactar avisos claros para el usuario combinando la primera y la última parada de un recorrido en una sola línea legible.
+        Además, cualquier acceso por índice es una expresión válida dentro de las llaves de una <span lang="en">f-string</span>. Así puedes redactar avisos claros para el usuario combinando la primera y la última parada de un recorrido en una sola línea legible.
       </p>
 
       <div class="code-playground" data-filename="paraderos_micro.py">
@@ -111,7 +111,7 @@ print(aviso)</textarea>
       </div>
 
       <p>
-        Cuando Python evalúa <code>paraderos[-1]</code>, suma internamente la longitud de la lista (<code>4 + (-1) = 3</code>) y salta en tiempo constante a la última casilla. Dentro de la f-string de la línea 5, primero se resuelven las expresiones entre llaves y después se ensambla el texto definitivo.
+        Cuando Python evalúa <code>paraderos[-1]</code>, suma internamente la longitud de la lista (<code>4 + (-1) = 3</code>) y salta en tiempo constante a la última casilla. Dentro de la <span lang="en">f-string</span> de la línea 5, primero se resuelven las expresiones entre llaves y después se ensambla el texto definitivo.
       </p>
 
       <h2>4. Errores típicos al indexar: <code>IndexError</code> y <code>TypeError</code></h2>
@@ -189,7 +189,7 @@ print(estaciones[3])</textarea>
         <li>Una lista (<code>list</code>) agrupa valores ordenados entre corchetes <code>[...]</code> bajo un nombre en plural.</li>
         <li>Los índices positivos parten en <code>0</code> y terminan en <code>len(lista) - 1</code>.</li>
         <li>Los índices negativos cuentan desde el final: <code>-1</code> es el último y <code>-2</code> el penúltimo.</li>
-        <li>Puedes encadenar métodos del elemento extraído (como <code>lista[0].title()</code>) e insertarlo en f-strings.</li>
+        <li>Puedes encadenar métodos del elemento extraído (como <code>lista[0].title()</code>) e insertarlo en <span lang="en">f-strings</span>.</li>
         <li>Un índice fuera de rango produce <code>IndexError</code>; un índice que no es entero produce <code>TypeError</code>.</li>
       </ul>
       <p>

@@ -389,7 +389,7 @@ print(p2.nombre, p2.etiquetas, p2.moneda)</textarea>
         Si imprimes directamente una instancia sin definir <code>__str__(self)</code>, Python muestra una cadena técnica
         poco legible con la dirección de memoria (como <code>&lt;__main__.Bus object at 0x...&gt;</code>). Al definir
         <code>__str__(self)</code> devolviendo una cadena descriptiva, cualquier <code>print(instancia)</code> o
-        f-string mostrará un resumen claro y determinista.
+        <span lang="en">f-string</span> mostrará un resumen claro y determinista.
       </p>
 
       <p>
@@ -453,7 +453,7 @@ print(t)</textarea>
         </p>
         <pre><code>TypeError: __str__ returned non-string (type int)</code></pre>
         <p>
-          Asegúrate de que <code>__str__</code> devuelva siempre una cadena (<code>str</code>), por ejemplo usando una f-string.
+          Asegúrate de que <code>__str__</code> devuelva siempre una cadena (<code>str</code>), por ejemplo usando una <span lang="en">f-string</span>.
         </p>
       </div>
 
@@ -663,7 +663,7 @@ print(f"{bus.marca} -> autonomía: {bus.bateria.autonomia_km()} km")</textarea>
       <h2>3. Herencia vs. composición en la práctica</h2>
       <table>
         <thead>
-          <tr><th>Criterio</th><th>Herencia (<code>es un</code>)</th><th>Composición (<code>tiene un</code>)</th></tr>
+          <tr><th scope="col">Criterio</th><th scope="col">Herencia (<code>es un</code>)</th><th scope="col">Composición (<code>tiene un</code>)</th></tr>
         </thead>
         <tbody>
           <tr><td>Relación natural</td><td><code>Admin</code> es un <code>Usuario</code>.</td><td><code>BusElectrico</code> tiene una <code>Bateria</code>.</td></tr>

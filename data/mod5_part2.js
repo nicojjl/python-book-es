@@ -278,7 +278,7 @@ print("Clon modificado:", clon_total)</textarea>
 
       <table>
         <thead>
-          <tr><th>Operación</th><th>Sintaxis</th><th>Resultado / Uso</th></tr>
+          <tr><th scope="col">Operación</th><th scope="col">Sintaxis</th><th scope="col">Resultado / Uso</th></tr>
         </thead>
         <tbody>
           <tr><td>Crear / Vacío</td><td><code>d = {"a": 1}</code> / <code>d = {}</code></td><td>Define pares clave → valor.</td></tr>

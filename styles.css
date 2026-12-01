@@ -16,6 +16,8 @@
   --sidebar-done: #34d399;
   --border: #dcd8d0;
   --accent: #b8561c;
+  --accent-link: #963f0e;
+  --control-border: #857f76;
   --accent-hover: #9c4614;
   --accent-soft: rgba(184, 86, 28, 0.1);
   --inline-code-bg: #e7e4dc;
@@ -63,6 +65,8 @@
   --sidebar-done: #16a34a;
   --border: #d0d7de;
   --accent: #0969da;
+  --accent-link: #0969da;
+  --control-border: #767d85;
   --accent-hover: #0550ae;
   --accent-soft: rgba(9, 105, 218, 0.1);
   --inline-code-bg: #eff1f3;
@@ -109,6 +113,8 @@
   --sidebar-border: #2e3339;
   --border: #2e3339;
   --accent: #60a5fa;
+  --accent-link: #60a5fa;
+  --control-border: #6b7280;
   --accent-hover: #3b82f6;
   --accent-soft: rgba(96, 165, 250, 0.14);
   --inline-code-bg: #23272c;
@@ -155,6 +161,8 @@
   --sidebar-border: #252d38;
   --border: #252d38;
   --accent: #ffb454;
+  --accent-link: #ffb454;
+  --control-border: #647082;
   --accent-hover: #f59e0b;
   --accent-soft: rgba(255, 180, 84, 0.14);
   --inline-code-bg: #1b222c;
@@ -218,7 +226,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-link);
   text-decoration: none;
 }
 
@@ -1447,25 +1455,6 @@ body.sidebar-collapsed .sidebar {
   to { opacity: 0; transform: scale(0.85); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .flow-node.is-active,
-  .list-cell.is-added,
-  .list-cell.is-updated,
-  .list-cell.is-removing,
-  .list-cell.is-copy {
-    animation: none !important;
-  }
-  .list-cell,
-  .flow-node,
-  .flow-arrow,
-  .pomo-ring-fg,
-  .mem-obj-pill,
-  .char-cell,
-  .div-group-box {
-    transition: none !important;
-  }
-}
-
 /* ==========================================================================
    Nuevos Widgets Interactivos (Ordenamiento, Memoria, Strings, División)
    ========================================================================== */
@@ -2309,8 +2298,8 @@ body.sidebar-collapsed .sidebar {
 }
 
 .pomo-swatch {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
@@ -2507,7 +2496,6 @@ body.sidebar-collapsed .sidebar {
   color: var(--fg);
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 0.78rem;
-  outline: none;
   transition: border-color 0.15s ease;
 }
 
@@ -2562,7 +2550,6 @@ body.sidebar-collapsed .sidebar {
   font-family: inherit;
   font-size: 0.74rem;
   cursor: pointer;
-  outline: none;
   transition: border-color 0.15s ease;
 }
 
@@ -2619,7 +2606,6 @@ body.sidebar-collapsed .sidebar {
   height: 5px;
   border-radius: 999px;
   background: var(--border);
-  outline: none;
   cursor: pointer;
 }
 
@@ -3085,7 +3071,7 @@ body.sidebar-collapsed .sidebar {
 .sim-term-prompt { color: #34d399; font-weight: 700; white-space: nowrap; }
 .sim-term-input {
   flex: 1; background: transparent; border: none; border-bottom: 1px solid #475569;
-  color: #f8fafc; font-family: monospace; font-size: 0.86rem; outline: none; padding: 3px 4px;
+  color: #f8fafc; font-family: monospace; font-size: 0.86rem; padding: 3px 4px;
 }
 
 .algo-bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--code-card-bg); }
@@ -3271,16 +3257,6 @@ body.sidebar-collapsed .sidebar {
   border-top: 1px solid var(--border);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lesson-meta,
-  .predict-box,
-  .under-the-hood,
-  .solution-gate {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
 /* ==========================================================================
    Módulo 0 — Widget ordenamiento de algoritmos y diagnóstico (Fase 2)
    ========================================================================== */
@@ -3339,14 +3315,6 @@ body.sidebar-collapsed .sidebar {
   font-weight: 600;
   text-decoration: underline;
 }
-@media (prefers-reduced-motion: reduce) {
-  .algo-step-row,
-  .quiz-diagnostic-rec {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
 .nav-course-root {
   border-bottom: 1px solid var(--sidebar-border);
   padding: 6px 8px;
@@ -3419,12 +3387,6 @@ body.sidebar-collapsed .sidebar {
 .module-retry-btn:hover {
   opacity: 0.9;
 }
-@media (prefers-reduced-motion: reduce) {
-  .module-loading-spinner {
-    animation: none;
-  }
-}
-
 .search-status {
   font-size: 0.78rem;
   color: var(--fg-muted);
@@ -3530,4 +3492,148 @@ body.sidebar-collapsed .sidebar {
 }
 .runtime-retry-btn:hover {
   background: var(--sidebar-active-bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: top 0.12s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid var(--fg);
+  outline-offset: 2px;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chapter-article h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Accesibilidad: quiz fieldset/legend y resumen del juez */
+fieldset.quiz-question {
+  min-width: 0;
+}
+
+legend.quiz-prompt,
+legend.quiz-question-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.judge-summary {
+  font-weight: 600;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+  background: var(--code-card-bg);
+}
+
+.judge-summary.is-ok {
+  border-left-color: #10b981;
+}
+
+.judge-summary.is-fail {
+  border-left-color: #ef4444;
+}
+
+/* ==========================================================================
+   Accesibilidad WCAG 2.2 AA (Foco, Contraste de Controles, Reflujo, Movimiento)
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 2px;
+}
+
+.code-editor-wrap:focus-within {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 2px;
+}
+
+.code-btn,
+.judge-inputs-field,
+.search-input,
+.pomo-btn,
+.pomo-input,
+.pomo-select,
+.quiz-option,
+.chapter-article input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.chapter-article select,
+.chapter-article textarea:not(.code-editor) {
+  border-color: var(--control-border);
+}
+
+.chapter-article {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.chapter-article pre {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .topbar,
+  .chapter-article,
+  .demo-controls {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible,
+  .code-editor-wrap:focus-within {
+    outline: 2px solid Highlight;
+  }
+  .code-btn,
+  .complete-btn,
+  .nav-btn,
+  .quiz-question,
+  .code-playground,
+  .callout {
+    border: 1px solid CanvasText;
+  }
+  .progress-bar-fill {
+    background-color: Highlight;
+  }
 }

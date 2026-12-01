@@ -298,15 +298,17 @@
       box.innerHTML = `
         <div class="widget-title">Comparador: Comentarios redundantes vs. código autoexplicativo</div>
         <div class="demo-controls" style="gap:8px;margin-bottom:8px;">
-          <button type="button" class="code-btn ${isBad ? "is-active" : ""}" data-cm="bad">Mal comentado ❌</button>
-          <button type="button" class="code-btn ${!isBad ? "is-active" : ""}" data-cm="good">Autoexplicativo ✅</button>
+          <button type="button" class="code-btn ${isBad ? "is-active" : ""}" data-cm="bad" aria-pressed="${isBad ? "true" : "false"}">Mal comentado <span aria-hidden="true">❌</span></button>
+          <button type="button" class="code-btn ${!isBad ? "is-active" : ""}" data-cm="good" aria-pressed="${!isBad ? "true" : "false"}">Autoexplicativo <span aria-hidden="true">✅</span></button>
         </div>
         <pre style="margin:0;padding:10px;border:2px solid ${isBad ? "var(--viz-del)" : "var(--viz-add)"};border-radius:6px;background:var(--code-card-bg);overflow-x:auto;"><code>${highlightPython(code)}</code></pre>
       `;
       box.querySelectorAll("button[data-cm]").forEach((b) => {
         b.addEventListener("click", () => {
-          mode = b.dataset.cm;
+          const cm = b.dataset.cm;
+          mode = cm;
           draw();
+          box.querySelector(`button[data-cm="${cm}"]`)?.focus();
         });
       });
     };
@@ -477,7 +479,7 @@
         idxCells.innerHTML = items
           .map(
             (val, i) => `
-          <button type="button" class="list-cell ${i === selected ? "is-selected" : ""}" data-idx="${i}">
+          <button type="button" class="list-cell ${i === selected ? "is-selected" : ""}" data-idx="${i}" aria-pressed="${i === selected ? "true" : "false"}">
             <div class="list-cell-idx">[${i}]</div>
             <div class="list-cell-val">"${escapeHtml(val)}"</div>
             <div class="list-cell-neg">[${i - items.length}]</div>
@@ -495,6 +497,7 @@
         if (!cell) return;
         selected = Number(cell.dataset.idx);
         renderIdx();
+        idxCells.querySelector(`.list-cell[data-idx="${selected}"]`)?.focus();
       });
       renderIdx();
     }
@@ -673,7 +676,7 @@
           <div class="widget-title">Detector de límite seguro (<code>-len &lt;= i &lt; len</code>)</div>
           <div class="slice-sliders">
             <label>Índice <code>i</code> = <strong>${idx}</strong>
-              <input type="range" id="m2-bounds-slider" min="-5" max="5" value="${idx}" />
+              <input type="range" id="m2-bounds-slider" aria-label="Índice de la lista (de -5 a 5)" min="-5" max="5" value="${idx}" />
             </label>
           </div>
           <div class="list-visualizer">
@@ -2590,8 +2593,8 @@
       const renderFactory = () => {
         factoryBox.innerHTML = `
           <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
-            <input type="text" id="m8-fac-name" placeholder="Nombre (ej. Toby)" value="Toby" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;max-width:150px;" />
-            <input type="number" id="m8-fac-age" placeholder="Edad" value="4" min="0" max="30" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:80px;" />
+            <input type="text" id="m8-fac-name" aria-label="Nombre de la mascota" placeholder="Nombre (ej. Toby)" value="Toby" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;max-width:150px;" />
+            <input type="number" id="m8-fac-age" aria-label="Edad de la mascota" placeholder="Edad" value="4" min="0" max="30" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:80px;" />
             <button type="button" class="code-btn" id="m8-fac-create">+ Crear instancia</button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px;">
@@ -2651,7 +2654,7 @@
             <div><strong>2024 Subaru Outback</strong> · <code>cuentakilometros</code> = <strong style="color:var(--viz-pos);">${kms} km</strong></div>
           </div>
           <div class="demo-controls" style="margin-top:10px;flex-wrap:wrap;gap:8px;align-items:center;">
-            <input type="number" id="m8-car-val" value="250" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:95px;" />
+            <input type="number" id="m8-car-val" aria-label="Valor numérico para el coche" value="250" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:95px;" />
             <button type="button" class="code-btn" id="m8-car-direct">1. Asignación directa (=)</button>
             <button type="button" class="code-btn" id="m8-car-update">2. actualizar_cuentakilometros()</button>
             <button type="button" class="code-btn" id="m8-car-inc">3. incrementar_cuentakilometros()</button>
@@ -3116,7 +3119,7 @@
       let status = "Elige 'w' o 'a' y pulsa Ejecutar.";
       modesBox.innerHTML = `
         <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
-          <input type="text" id="m9-mode-line" value="Nueva nota de prueba" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;min-width:190px;" />
+          <input type="text" id="m9-mode-line" aria-label="Línea de texto a escribir en el archivo" value="Nueva nota de prueba" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;min-width:190px;" />
           <button type="button" class="code-btn is-active" data-open-mode="w">Modo 'w' (sobrescribe)</button>
           <button type="button" class="code-btn" data-open-mode="a">Modo 'a' (añade)</button>
           <button type="button" class="code-btn" id="m9-mode-run">▶ Escribir en diario.txt</button>
@@ -3229,8 +3232,8 @@
     if (jsonBox) {
       jsonBox.innerHTML = `
         <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
-          <input type="text" id="m9-j-name" value="Ada" placeholder="Nombre" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:120px;" />
-          <input type="text" id="m9-j-lang" value="Python" placeholder="Lenguaje" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:120px;" />
+          <input type="text" id="m9-j-name" aria-label="Nombre para serializar en JSON" value="Ada" placeholder="Nombre" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:120px;" />
+          <input type="text" id="m9-j-lang" aria-label="Lenguaje para serializar en JSON" value="Python" placeholder="Lenguaje" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:120px;" />
           <button type="button" class="code-btn" id="m9-j-dump">💾 Guardar con json.dump()</button>
           <button type="button" class="code-btn" id="m9-j-load">📂 Cargar con json.load()</button>
         </div>
@@ -3367,7 +3370,7 @@
     if (tlBox) {
       tlBox.innerHTML = `
         <div style="margin-bottom:6px;"><strong>Edita la función y ejecuta las 2 pruebas:</strong></div>
-        <textarea id="m10-tl-code" spellcheck="false" style="width:100%;min-height:92px;padding:8px;font-family:monospace;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);">def obtener_nombre_formateado(nombre, apellido, segundo_nombre=""):
+        <textarea id="m10-tl-code" aria-label="Editor de código de prueba unitaria" spellcheck="false" style="width:100%;min-height:92px;padding:8px;font-family:monospace;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);">def obtener_nombre_formateado(nombre, apellido, segundo_nombre=""):
     if segundo_nombre:
         return f"{nombre} {segundo_nombre} {apellido}".title()
     return f"{nombre} {apellido}".title()</textarea>
@@ -3703,8 +3706,8 @@
         if (!vennBox.querySelector("#m11-set-a")) {
           vennBox.innerHTML = `
             <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
-              A: <input id="m11-set-a" value="1, 2, 3, 4" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:130px;" />
-              B: <input id="m11-set-b" value="3, 4, 5, 6" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:130px;" />
+              A: <input id="m11-set-a" aria-label="Elementos del conjunto A separados por coma" value="1, 2, 3, 4" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:130px;" />
+              B: <input id="m11-set-b" aria-label="Elementos del conjunto B separados por coma" value="3, 4, 5, 6" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:130px;" />
               <button type="button" class="code-btn is-active" data-vop="|">Unión (A | B)</button>
               <button type="button" class="code-btn" data-vop="&">Intersección (A &amp; B)</button>
               <button type="button" class="code-btn" data-vop="-">Diferencia (A - B)</button>
@@ -3753,7 +3756,7 @@
     if (matchBox) {
       matchBox.innerHTML = `
         <div class="demo-controls" style="gap:8px;flex-wrap:wrap;align-items:center;">
-          <input id="m11-cmd-in" value="ir norte" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:180px;" />
+          <input id="m11-cmd-in" aria-label="Comando de prueba para match/case" value="ir norte" style="padding:5px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;width:180px;" />
           <button type="button" class="code-btn" id="m11-cmd-run">▶ Evaluar con match</button>
         </div>
         <pre id="m11-cmd-out" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"></pre>
@@ -4146,6 +4149,34 @@
       const resultEl = quizEl.querySelector(".quiz-result");
       if (!submitBtn || !resultEl) return;
 
+      if (!resultEl.hasAttribute("role")) resultEl.setAttribute("role", "status");
+      if (!resultEl.hasAttribute("aria-live")) resultEl.setAttribute("aria-live", "polite");
+
+      quizEl.querySelectorAll(".quiz-question").forEach((qEl) => {
+        const fb = qEl.querySelector(".quiz-feedback");
+        if (fb) {
+          if (!fb.hasAttribute("role")) fb.setAttribute("role", "status");
+          if (!fb.hasAttribute("aria-live")) fb.setAttribute("aria-live", "polite");
+        }
+        if (qEl.tagName !== "FIELDSET") {
+          const fs = document.createElement("fieldset");
+          for (const attr of Array.from(qEl.attributes)) {
+            fs.setAttribute(attr.name, attr.value);
+          }
+          const promptEl = qEl.querySelector(".quiz-prompt, .quiz-question-title, p");
+          if (promptEl && promptEl.tagName !== "LEGEND") {
+            const legend = document.createElement("legend");
+            for (const attr of Array.from(promptEl.attributes)) {
+              legend.setAttribute(attr.name, attr.value);
+            }
+            while (promptEl.firstChild) legend.appendChild(promptEl.firstChild);
+            promptEl.replaceWith(legend);
+          }
+          while (qEl.firstChild) fs.appendChild(qEl.firstChild);
+          qEl.replaceWith(fs);
+        }
+      });
+
       submitBtn.addEventListener("click", () => {
         const questions = quizEl.querySelectorAll(".quiz-question");
         let score = 0;
@@ -4220,6 +4251,14 @@
           }
         } else {
           resultEl.textContent = `Puntuación: ${score} / ${questions.length}`;
+        }
+
+        const firstWrong = quizEl.querySelector(".quiz-question.is-wrong");
+        if (firstWrong) {
+          const targetRadio =
+            firstWrong.querySelector("input[type='radio']:checked") ||
+            firstWrong.querySelector("input[type='radio']");
+          if (targetRadio) targetRadio.focus({ preventScroll: false });
         }
       });
     });
@@ -4333,4 +4372,23 @@
   PyBook.initMod13Widgets = initMod13Widgets;
   PyBook.initMod14Widgets = initMod14Widgets;
   PyBook.initQuiz = initQuiz;
+
+  function enhanceWidgetAccessibility(root) {
+    const scope = root || document;
+    scope.querySelectorAll(
+      ".flow-status, .demo-status, .demo-readout, .quiz-result, .quiz-feedback, [id$='-status'], [id$='-fb'], [id$='-out'], [id$='-readout'], [id$='-feedback']"
+    ).forEach((el) => {
+      if (!el.hasAttribute("aria-live")) {
+        el.setAttribute("aria-live", "polite");
+      }
+      if (!el.hasAttribute("role") && el.tagName !== "OUTPUT" && el.tagName !== "PRE") {
+        el.setAttribute("role", "status");
+      }
+    });
+    scope.querySelectorAll("pre.demo-code, .code-block pre").forEach((pre) => {
+      if (!pre.hasAttribute("tabindex")) pre.setAttribute("tabindex", "0");
+      if (!pre.hasAttribute("aria-label")) pre.setAttribute("aria-label", "Bloque de código desplazable");
+    });
+  }
+  PyBook.enhanceWidgetAccessibility = enhanceWidgetAccessibility;
 })();

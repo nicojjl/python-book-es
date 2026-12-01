@@ -859,7 +859,7 @@ print("Suma verificada:", sum(datos))</textarea>
   <p class="quiz-prompt">6. ¿Por qué nunca debes llamar a <code>time.sleep(1)</code> dentro de una corrutina <code>async def</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L4)."><input type="radio" name="mexamexpertoq6" value="a" /> Bloquea todo el bucle de eventos impidiendo que otras tareas avancen; usa <code>await asyncio.sleep(...)</code>.</label>
   <label class="quiz-option" data-feedback="Revisa asyncio en M18-L4."><input type="radio" name="mexamexpertoq6" value="b" /> Lanza SyntaxError.</label>
-  <label class="quiz-option" data-feedback="Revisa M18-L4."><input type="radio" name="mexamexpertoq6" value="c" /> Borra el event loop.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L4."><input type="radio" name="mexamexpertoq6" value="c" /> Borra el <span lang="en">event loop</span>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
@@ -922,7 +922,7 @@ print("Suma verificada:", sum(datos))</textarea>
 <p>Esta página reúne la versión visible de la rúbrica de competencias (<code>docs/COMPETENCIAS.md</code>), tu panel interactivo de <strong>repaso espaciado Leitner (3 cajas)</strong> y la herramienta de <strong>respaldo completo en JSON</strong> para que nunca pierdas tu avance guardado en <code>localStorage</code>.</p>
 <h2>1. Rúbrica de competencias observables</h2>
 <table class="summary-table">
-  <thead><tr><th>Nivel</th><th>Conducta observable</th><th>Evidencia en el libro</th></tr></thead>
+  <thead><tr><th scope="col">Nivel</th><th scope="col">Conducta observable</th><th scope="col">Evidencia en el libro</th></tr></thead>
   <tbody>
     <tr><td><strong>Fundamentos (M1–M7)</strong></td><td>Escribe scripts, bucles, diccionarios y funciones puras con <code>return</code>.</td><td><a href="#m1-leccion-1">M1</a>–<a href="#m7-leccion-1">M7</a> · <a href="#mexam-fundamentos">Examen 1</a></td></tr>
     <tr><td><strong>Programador (M8–M12)</strong></td><td>Modela clases, archivos JSON con <code>with</code>, pruebas y comprensiones/generadores.</td><td><a href="#m8-leccion-1">M8</a>–<a href="#m12-leccion-1">M12</a> · <a href="#mexam-programador">Examen 2</a></td></tr>

@@ -106,7 +106,7 @@ print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
 
       <table>
         <thead>
-          <tr><th>Aserción</th><th>Qué verifica</th><th>Cuándo usarla</th></tr>
+          <tr><th scope="col">Aserción</th><th scope="col">Qué verifica</th><th scope="col">Cuándo usarla</th></tr>
         </thead>
         <tbody>
           <tr><td><code>assertEqual(a, b)</code></td><td><code>a == b</code></td><td>Enteros, textos, listas y diccionarios exactos.</td></tr>
@@ -579,7 +579,7 @@ assert es_mayor_edad(18) is True, "El borde 18 fue detectado por la prueba"</tex
 
       <table>
         <thead>
-          <tr><th>Herramienta</th><th>Sintaxis</th><th>Uso principal</th></tr>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
         </thead>
         <tbody>
           <tr><td>Caso de prueba</td><td><code>class TestX(unittest.TestCase):</code></td><td>Agrupa métodos <code>test_*</code> verificables.</td></tr>

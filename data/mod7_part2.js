@@ -325,7 +325,7 @@ print("Con alias:", cp(800, 1))</textarea>
         Además de tus propios archivos, Python trae una enorme <strong>biblioteca estándar</strong> (como <code>math</code>
         o <code>statistics</code>). Dar un alias corto a un módulo con <code>import statistics as st</code> mantiene el
         código limpio sin perder claridad sobre el origen de cada función. Cuando no recuerdes el orden exacto de los
-        parámetros de una función estándar, puedes inspeccionar su firma y docstring directamente con <code>help()</code>
+        parámetros de una función estándar, puedes inspeccionar su firma y <span lang="en">docstring</span> directamente con <code>help()</code>
         o revisar la documentación oficial en <code>docs.python.org/es/3/</code>.
       </p>
 
@@ -517,7 +517,7 @@ print("Total boleta:", formatear_peso(4500))</textarea>
         La guía oficial <strong>PEP 8</strong> establece cuatro reglas de oro para escribir funciones en Python: los
         nombres usan minúsculas y guiones bajos (<code>calcular_descuento</code>, nunca <code>CalcularDescuento</code>);
         los valores por defecto y argumentos con nombre se escriben <strong>sin espacios alrededor del signo
-        <code>=</code></strong> (<code>tasa=0.19</code>); cada función pública lleva un docstring conciso en imperativo;
+        <code>=</code></strong> (<code>tasa=0.19</code>); cada función pública lleva un <span lang="en">docstring</span> conciso en imperativo;
         y las funciones al nivel superior del archivo se separan con <strong>dos líneas en blanco</strong> para que el ojo
         distinga rápido dónde empieza cada pieza.
       </p>
@@ -525,7 +525,7 @@ print("Total boleta:", formatear_peso(4500))</textarea>
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
         <div class="predict-body">
-          <label for="pred-m7-7-a">¿Cambiaría la salida del siguiente programa si quitáramos el docstring y escribiéramos <code>tasa = 0.19</code> con espacios?</label>
+          <label for="pred-m7-7-a">¿Cambiaría la salida del siguiente programa si quitáramos el <span lang="en">docstring</span> y escribiéramos <code>tasa = 0.19</code> con espacios?</label>
           <textarea id="pred-m7-7-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
           <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La salida numérica sería idéntica, pero el código violaría PEP 8 y perdería su documentación accesible con <code>help()</code>.</p>
         </div>
@@ -732,7 +732,7 @@ print(resumir_compra(8000, porcentaje=15))</textarea>
         <ul>
           <li>Nombra funciones en <code>snake_case</code> usando verbos claros y descriptivos.</li>
           <li>No pongas espacios alrededor de <code>=</code> en parámetros por defecto ni en argumentos con nombre.</li>
-          <li>Separa las funciones de nivel superior con dos líneas en blanco e incluye un docstring breve.</li>
+          <li>Separa las funciones de nivel superior con dos líneas en blanco e incluye un <span lang="en">docstring</span> breve.</li>
           <li>Divide firmas que superen los 79 caracteres con sangría colgante limpia.</li>
           <li>Aplica responsabilidad única: una función pequeña y clara por tarea.</li>
         </ul>
@@ -796,7 +796,7 @@ print(resumir_compra(8000, porcentaje=15))</textarea>
 
       <table>
         <thead>
-          <tr><th>Herramienta</th><th>Sintaxis</th><th>Uso principal</th></tr>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
         </thead>
         <tbody>
           <tr><td>Definir función</td><td><code>def f(a, b=1):</code></td><td>Declara receta con parámetro obligatorio y opcional.</td></tr>

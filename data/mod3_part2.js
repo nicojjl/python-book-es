@@ -24,7 +24,7 @@ window.MOD3_PART2 = [
       </section>
 
       <p class="lesson-hook">
-        Imagina que tienes la tabla ordenada de un campeonato escolar con cincuenta participantes, pero en la portada solo quieres mostrar el podio con los tres primeros lugares. Extraer posiciones una por una es lento y frágil. Con la <strong>segmentación</strong> (<em>slicing</em>) recortas porciones exactas de cualquier lista en una sola expresión y sin modificar los datos originales.
+        Imagina que tienes la tabla ordenada de un campeonato escolar con cincuenta participantes, pero en la portada solo quieres mostrar el podio con los tres primeros lugares. Extraer posiciones una por una es lento y frágil. Con la <strong>segmentación</strong> (<em><span lang="en">slicing</span></em>) recortas porciones exactas de cualquier lista en una sola expresión y sin modificar los datos originales.
       </p>
 
       <h2>1. El semi-intervalo <code>[inicio:fin)</code>, extremos omitidos y paso</h2>
@@ -54,7 +54,7 @@ print("Invertida ([::-1]):", corredores[::-1])</textarea>
       </p>
 
       <div class="interactive-widget" id="m3-slice-lab">
-        <div class="widget-title">Visualizador interactivo de slicing en listas</div>
+        <div class="widget-title">Visualizador interactivo de <span lang="en">slicing</span> en listas</div>
         <div class="slice-sliders">
           <label>inicio: <strong id="m3-sl-s-val">1</strong> <input type="range" id="m3-sl-s" min="0" max="5" value="1" /></label>
           <label>fin: <strong id="m3-sl-e-val">4</strong> <input type="range" id="m3-sl-e" min="0" max="5" value="4" /></label>
@@ -304,7 +304,7 @@ print("Menú martes:", menu)</textarea>
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
         <p>
-          En <code>reasignar_tupla.py</code>, imprime <code>len(menu)</code> después de reasignar y agrega un bucle <code>for plato in menu:</code> para listar el menú del martes uno debajo del otro. Prueba también desempaquetar la tupla en tres variables (<code>plato1, plato2, plato3 = menu</code>) e imprimirlas en una sola f-string para comprobar lo limpio que resulta leer registros fijos sin índices numéricos.
+          En <code>reasignar_tupla.py</code>, imprime <code>len(menu)</code> después de reasignar y agrega un bucle <code>for plato in menu:</code> para listar el menú del martes uno debajo del otro. Prueba también desempaquetar la tupla en tres variables (<code>plato1, plato2, plato3 = menu</code>) e imprimirlas en una sola <span lang="en">f-string</span> para comprobar lo limpio que resulta leer registros fijos sin índices numéricos.
         </p>
       </div>
 
@@ -569,10 +569,10 @@ for nombre in nombres:
         En este módulo diste un salto fundamental: dejaste de repetir instrucciones una por una y aprendiste a automatizar recorridos completos con bucles <code>for</code>. Dominaste cómo distinguir errores sintácticos de indentación (<code>IndentationError</code>, <code>SyntaxError: expected ':'</code>, <code>TabError</code>) de los errores lógicos silenciosos que ocurren al dejar una línea dentro o fuera del bloque equivocado.
       </p>
       <p>
-        También aprendiste a generar secuencias numéricas eficientes con <code>range(inicio, fin, paso)</code>, calcular métricas al instante con <code>min()</code>, <code>max()</code> y <code>sum()</code>, recortar subconjuntos y copias independientes con <em>slicing</em> (<code>[:3]</code>, <code>[-2:]</code>, <code>[:]</code>), proteger datos fijos mediante tuplas inmutables (<code>(a, b)</code> y <code>(5,)</code>) y presentar todo tu código siguiendo el estándar profesional <strong>PEP 8</strong>.
+        También aprendiste a generar secuencias numéricas eficientes con <code>range(inicio, fin, paso)</code>, calcular métricas al instante con <code>min()</code>, <code>max()</code> y <code>sum()</code>, recortar subconjuntos y copias independientes con <em><span lang="en">slicing</span></em> (<code>[:3]</code>, <code>[-2:]</code>, <code>[:]</code>), proteger datos fijos mediante tuplas inmutables (<code>(a, b)</code> y <code>(5,)</code>) y presentar todo tu código siguiendo el estándar profesional <strong>PEP 8</strong>.
       </p>
       <p>
-        Antes de pasar a las decisiones con <code>if</code> en el Módulo 4, cierra esta primera etapa resolviendo el <a href="#m3-proyecto-1">Proyecto Integrador 1: Mini-libreta semanal de gastos</a>, donde combinarás variables, f-strings, listas, bucles <code>for</code>, <code>range()</code>, slices y tuplas en un caso real sin conceptos nuevos.
+        Antes de pasar a las decisiones con <code>if</code> en el Módulo 4, cierra esta primera etapa resolviendo el <a href="#m3-proyecto-1">Proyecto Integrador 1: Mini-libreta semanal de gastos</a>, donde combinarás variables, <span lang="en">f-strings</span>, listas, bucles <code>for</code>, <code>range()</code>, slices y tuplas en un caso real sin conceptos nuevos.
       </p>
 
       <h2>Insignias del Módulo 3</h2>
@@ -607,7 +607,7 @@ for nombre in nombres:
 
       <table>
         <thead>
-          <tr><th>Herramienta</th><th>Sintaxis</th><th>Uso principal</th></tr>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
         </thead>
         <tbody>
           <tr><td>Bucle <code>for</code></td><td><code>for x in lista:</code></td><td>Recorrer cada elemento uno por uno.</td></tr>
@@ -740,7 +740,7 @@ for nombre in nombres:
           <ul>
             <li>Modelar gastos diarios como tuplas inmutables <code>(concepto, monto)</code> dentro de una lista mutable.</li>
             <li>Recorrer registros con <code>for</code>, desempaquetar pares y acumular totales sin errores de indentación.</li>
-            <li>Calcular estadísticas (<code>sum()</code>, <code>min()</code>, <code>max()</code>, promedio) y extraer el top 3 con <code>sorted()</code> y <em>slicing</em>.</li>
+            <li>Calcular estadísticas (<code>sum()</code>, <code>min()</code>, <code>max()</code>, promedio) y extraer el top 3 con <code>sorted()</code> y <em><span lang="en">slicing</span></em>.</li>
             <li>Entregar un reporte semanal limpio siguiendo PEP 8 y verificable contra criterios objetivos.</li>
           </ul>
         </div>

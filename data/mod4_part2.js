@@ -433,7 +433,7 @@ elif edad < 18:
 
       <table>
         <thead>
-          <tr><th>Concepto</th><th>Sintaxis</th><th>Descripción</th></tr>
+          <tr><th scope="col">Concepto</th><th scope="col">Sintaxis</th><th scope="col">Descripción</th></tr>
         </thead>
         <tbody>
           <tr><td>Comparación</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Devuelve <code>True</code> o <code>False</code>.</td></tr>

@@ -28,7 +28,7 @@ window.MOD13_DATA = [
       <p>Cuando imprimes una instancia de una clase que escribiste en el Módulo 8, Python muestra algo como <code>&lt;Cuenta object at 0x...&gt;</code>: un mensaje útil para el intérprete, pero inútil para una persona que depura una transferencia en una cooperativa de ahorro en Santiago. Peor aún, si comparas dos objetos con los mismos datos mediante <code>==</code>, Python responde <code>False</code> porque por defecto compara direcciones de memoria, no valores. En esta primera lección del Módulo 13 aprenderás a enseñar a tus clases a presentarse y compararse como tipos nativos de Python.</p>
 
       <h2>1. Representación legible: <code>__repr__</code> frente a <code>__str__</code></h2>
-      <p>Los <strong>métodos especiales</strong> (o <em>dunder</em>, por <em>double underscore</em>) son el protocolo interno que Python invoca cuando usas <code>print()</code>, <code>str()</code>, <code>repr()</code>, <code>==</code> o <code>&lt;</code>. Antes de definir ninguno, tendrías que llamar manualmente a métodos ad hoc como <code>dinero.mostrar()</code> en todo tu programa. Al implementar <code>__repr__(self)</code> defines una representación técnica inequívoca pensada para desarrolladores (idealmente válida como expresión Python, por ejemplo <code>Dinero(15000, 'CLP')</code>). Al implementar <code>__str__(self)</code> defines el formato amigable para personas (por ejemplo <code>$15.000 CLP</code>). Si solo escribes <code>__repr__</code>, Python lo reutiliza automáticamente cuando alguien llama a <code>str()</code> o <code>print()</code>.</p>
+      <p>Los <strong>métodos especiales</strong> (o <em><span lang="en">dunder</span></em>, por <em>double underscore</em>) son el protocolo interno que Python invoca cuando usas <code>print()</code>, <code>str()</code>, <code>repr()</code>, <code>==</code> o <code>&lt;</code>. Antes de definir ninguno, tendrías que llamar manualmente a métodos ad hoc como <code>dinero.mostrar()</code> en todo tu programa. Al implementar <code>__repr__(self)</code> defines una representación técnica inequívoca pensada para desarrolladores (idealmente válida como expresión Python, por ejemplo <code>Dinero(15000, 'CLP')</code>). Al implementar <code>__str__(self)</code> defines el formato amigable para personas (por ejemplo <code>$15.000 CLP</code>). Si solo escribes <code>__repr__</code>, Python lo reutiliza automáticamente cuando alguien llama a <code>str()</code> o <code>print()</code>.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -219,7 +219,7 @@ print(p1 < p2)</textarea>
       <p>Piensa en una cartelera de movimientos bancarios o un mazo de cartas de truco argentino: en vez de obligar a quien usa tu clase a escribir <code>len(cuenta.movimientos)</code> o <code>for m in cuenta.obtener_todos():</code>, ¿no sería mucho más natural escribir <code>len(cuenta)</code>, <code>cuenta[0]</code>, <code>for m in cuenta:</code> y <code>monto1 + monto2</code>? Python no reserva esos operadores solo para listas y números incorporados: cualquier clase puede adoptarlos implementando el <strong>protocolo contenedor</strong> y los métodos aritméticos.</p>
 
       <h2>1. Protocolo contenedor: <code>__len__</code>, <code>__getitem__</code>, <code>__iter__</code> y <code>__contains__</code></h2>
-      <p>En la versión manual, cada operación exige recordar nombres de métodos distintos (<code>cantidad()</code>, <code>obtener(i)</code>, <code>existe(x)</code>). Al implementar los métodos dunder estándar, tu clase se integra de golpe con todo el ecosistema de Python (<code>len()</code>, rebanadas <code>c[:2]</code>, <code>for</code>, <code>in</code> y <code>bool()</code>):</p>
+      <p>En la versión manual, cada operación exige recordar nombres de métodos distintos (<code>cantidad()</code>, <code>obtener(i)</code>, <code>existe(x)</code>). Al implementar los métodos <span lang="en">dunder</span> estándar, tu clase se integra de golpe con todo el ecosistema de Python (<code>len()</code>, rebanadas <code>c[:2]</code>, <code>for</code>, <code>in</code> y <code>bool()</code>):</p>
       <ul>
         <li><code>__len__(self)</code>: responde a <code>len(obj)</code> y debe devolver un entero <code>&gt;= 0</code>.</li>
         <li><code>__getitem__(self, indice)</code>: responde a <code>obj[i]</code> y también a rebanadas <code>obj[1:3]</code> si delegas sobre una lista interna.</li>
@@ -587,7 +587,7 @@ print("¿-5 válido?:", Cuenta.es_monto_valido(-5))</textarea>
 
       <p>Imagina que tu cooperativa bancaria tiene cuentas, clientes y préstamos, y quieres que los tres lleven un registro de auditoría y se puedan exportar a diccionario sin copiar y pegar el mismo código en tres clases distintas. Antes de duplicar métodos a mano, Python permite combinar capacidades pequeñas mediante <strong>herencia múltiple</strong> y <strong>mixins</strong>. Eso sí: cuando una clase hereda de varias madres a la vez, necesitas entender exactamente en qué orden busca Python cada método.</p>
 
-      <h2>1. Polimorfismo por <em>Duck Typing</em> y herencia múltiple</h2>
+      <h2>1. Polimorfismo por <em><span lang="en">Duck Typing</span></em> y herencia múltiple</h2>
       <p>En Python, si un objeto camina como pato y grazna como pato, se trata como pato: cualquier función que recorre una lista y llama a <code>item.describir()</code> funciona con todas las clases que implementen ese método, aunque no compartan herencia. Cuando sí compartes código mediante herencia múltiple —<code>class Hija(BaseA, BaseB):</code>—, el peligro clásico es el <strong>problema del diamante</strong>: dos ramas heredan de una misma clase raíz y ambas sobrescriben un método. Python resuelve la ambigüedad de forma determinista con el algoritmo <strong>C3 Linearization</strong>, que calcula el <strong>MRO</strong> (<em>Method Resolution Order</em>), inspeccionable en <code>Clase.__mro__</code>.</p>
 
       <details class="predict-box">
@@ -725,7 +725,7 @@ class Conflicto(A, B):
       <div class="lesson-summary">
         <h3>Resumen en 5 puntos</h3>
         <ul>
-          <li>El polimorfismo en Python se apoya en <em>duck typing</em>: importa qué métodos responde el objeto.</li>
+          <li>El polimorfismo en Python se apoya en <em><span lang="en">duck typing</span></em>: importa qué métodos responde el objeto.</li>
           <li>El algoritmo C3 calcula un MRO determinista que puedes inspeccionar con <code>Clase.__mro__</code>.</li>
           <li><code>super()</code> delega en la siguiente clase del MRO, evitando ejecutar dos veces la base común en un diamante.</li>
           <li>Los mixins aportan una sola capacidad transversal, van a la izquierda y no se instancian solos.</li>
@@ -832,7 +832,7 @@ CuentaIncompleta()</textarea>
       </div>
 
       <h2>2. Subtipado estructural con <code>typing.Protocol</code></h2>
-      <p>A veces quieres aceptar cualquier objeto que tenga un método <code>resumen() -&gt; str</code> (por ejemplo una cuenta, una tarjeta o un recibo creado por una librería externa que tú no puedes modificar para que herede de tu <code>ABC</code>). Ahí entra <code>typing.Protocol</code>: formaliza el <em>duck typing</em> declarando qué métodos y firmas debe tener un objeto <strong>sin exigir herencia</strong>. Si además decoras el protocolo con <code>@runtime_checkable</code>, puedes comprobarlo en ejecución con <code>isinstance(obj, Resumible)</code>.</p>
+      <p>A veces quieres aceptar cualquier objeto que tenga un método <code>resumen() -&gt; str</code> (por ejemplo una cuenta, una tarjeta o un recibo creado por una librería externa que tú no puedes modificar para que herede de tu <code>ABC</code>). Ahí entra <code>typing.Protocol</code>: formaliza el <em><span lang="en">duck typing</span></em> declarando qué métodos y firmas debe tener un objeto <strong>sin exigir herencia</strong>. Si además decoras el protocolo con <code>@runtime_checkable</code>, puedes comprobarlo en ejecución con <code>isinstance(obj, Resumible)</code>.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -920,7 +920,7 @@ imprimir_resumen(b)</textarea>
         <ul>
           <li><code>abc.ABC</code> + <code>@abstractmethod</code> impiden instanciar clases incompletas lanzando <code>TypeError</code> al instante.</li>
           <li>Una clase abstracta puede mezclar métodos abstractos obligatorios con métodos concretos reutilizables.</li>
-          <li><code>typing.Protocol</code> formaliza el <em>duck typing</em> sin exigir herencia entre clases.</li>
+          <li><code>typing.Protocol</code> formaliza el <em><span lang="en">duck typing</span></em> sin exigir herencia entre clases.</li>
           <li><code>@runtime_checkable</code> permite usar <code>isinstance()</code> con protocolos, pero solo verifica nombres de miembros.</li>
           <li>Evita crear <code>ABC</code> o <code>Protocol</code> cuando solo existe una implementación concreta.</li>
         </ul>
@@ -958,7 +958,7 @@ imprimir_resumen(b)</textarea>
       <p>Piensa en cuántas líneas repetitivas escribiste en la Lección 1 solo para declarar una clase que guarda tres campos: <code>__init__</code> asignando cada parámetro, <code>__repr__</code> formateando cada atributo y <code>__eq__</code> comparándolos uno por uno. Si una feria de artesanías o un banco maneja diez modelos de datos distintos (<code>Producto</code>, <code>Transaccion</code>, <code>Cliente</code>), ese código repetitivo se convierte en una fuente constante de errores. El decorador <code>@dataclass</code> genera esos métodos automáticamente a partir de anotaciones de tipo, y <code>__slots__</code> te permite controlar la huella de memoria cuando creas cientos de miles de instancias.</p>
 
       <h2>1. De clase manual a <code>@dataclass</code>, <code>frozen=True</code> y <code>default_factory</code></h2>
-      <p>Una clase escrita a mano de 20 líneas se reduce con <code>@dataclass</code> a cinco líneas declarativas. Además puedes activar opciones poderosas: <code>frozen=True</code> vuelve cada instancia <strong>inmutable</strong> y automáticamente hashable (lista para entrar en un <code>set</code> o clave de <code>dict</code>); <code>order=True</code> genera <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code> comparando los campos en orden; y <code>__post_init__(self)</code> se ejecuta justo después de <code>__init__</code> para validar invariantes (como exigir <code>monto &gt; 0</code>). Cuando un campo tenga un valor por defecto mutable como una lista, usa siempre <code>field(default_factory=list)</code>.</p>
+      <p>Una clase escrita a mano de 20 líneas se reduce con <code>@dataclass</code> a cinco líneas declarativas. Además puedes activar opciones poderosas: <code>frozen=True</code> vuelve cada instancia <strong>inmutable</strong> y automáticamente <span lang="en">hashable</span> (lista para entrar en un <code>set</code> o clave de <code>dict</code>); <code>order=True</code> genera <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code> comparando los campos en orden; y <code>__post_init__(self)</code> se ejecuta justo después de <code>__init__</code> para validar invariantes (como exigir <code>monto &gt; 0</code>). Cuando un campo tenga un valor por defecto mutable como una lista, usa siempre <code>field(default_factory=list)</code>.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -1128,7 +1128,7 @@ item.descuento = 10</textarea>
 
       <h2>Insignias del Módulo 13</h2>
       <div id="m13-badges-grid" class="badge-grid">
-        <div class="mod-badge" data-badge-id="m13-b1"><div class="mod-badge-title">🪄 Mago de los dunder</div><div class="mod-badge-desc">Lección 1 o E13.1 y E13.2.</div></div>
+        <div class="mod-badge" data-badge-id="m13-b1"><div class="mod-badge-title">🪄 Mago de los <span lang="en">dunder</span></div><div class="mod-badge-desc">Lección 1 o E13.1 y E13.2.</div></div>
         <div class="mod-badge" data-badge-id="m13-b2"><div class="mod-badge-title">🔒 Encapsulador</div><div class="mod-badge-desc">Lección 2 o E13.3 y E13.4.</div></div>
         <div class="mod-badge" data-badge-id="m13-b3"><div class="mod-badge-title">🦆 Polimorfista</div><div class="mod-badge-desc">Lección 3 o E13.5.</div></div>
         <div class="mod-badge" data-badge-id="m13-b4"><div class="mod-badge-title">🏛️ Arquitecto</div><div class="mod-badge-desc">Lección 4 o E13.6 y E13.7.</div></div>
@@ -1142,8 +1142,8 @@ item.descuento = 10</textarea>
 
       <h2>Quiz final del Módulo 13 (10 preguntas)</h2>
       <div id="mod13-quiz" class="quiz-container">
-        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">1. ¿Qué método dunder se llama al hacer <code>print(obj)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q1" value="a" /> <code>__str__</code> (si existe; si no, <code>__repr__</code>).</label><label class="quiz-option"><input type="radio" name="m13q1" value="b" /> <code>__len__</code></label><label class="quiz-option"><input type="radio" name="m13q1" value="c" /> <code>__eq__</code></label></div></div>
-        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">2. ¿Qué método dunder implementa el operador <code>+</code> entre dos objetos?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q2" value="a" /> <code>__plus__</code></label><label class="quiz-option"><input type="radio" name="m13q2" value="b" /> <code>__add__</code></label><label class="quiz-option"><input type="radio" name="m13q2" value="c" /> <code>__sum__</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">1. ¿Qué método <span lang="en">dunder</span> se llama al hacer <code>print(obj)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q1" value="a" /> <code>__str__</code> (si existe; si no, <code>__repr__</code>).</label><label class="quiz-option"><input type="radio" name="m13q1" value="b" /> <code>__len__</code></label><label class="quiz-option"><input type="radio" name="m13q1" value="c" /> <code>__eq__</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">2. ¿Qué método <span lang="en">dunder</span> implementa el operador <code>+</code> entre dos objetos?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q2" value="a" /> <code>__plus__</code></label><label class="quiz-option"><input type="radio" name="m13q2" value="b" /> <code>__add__</code></label><label class="quiz-option"><input type="radio" name="m13q2" value="c" /> <code>__sum__</code></label></div></div>
         <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Qué método permite que <code>len(mi_objeto)</code> funcione?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q3" value="a" /> <code>__size__</code></label><label class="quiz-option"><input type="radio" name="m13q3" value="b" /> <code>__count__</code></label><label class="quiz-option"><input type="radio" name="m13q3" value="c" /> <code>__len__</code></label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">4. ¿Para qué sirve el decorador <code>@property</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q4" value="a" /> Exponer un método como atributo de lectura (y permitir setter con validación).</label><label class="quiz-option"><input type="radio" name="m13q4" value="b" /> Hacer la clase abstracta.</label><label class="quiz-option"><input type="radio" name="m13q4" value="c" /> Convertir en diccionario.</label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">5. ¿Qué primer parámetro recibe un <code>@classmethod</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q5" value="a" /> <code>self</code></label><label class="quiz-option"><input type="radio" name="m13q5" value="b" /> <code>cls</code></label><label class="quiz-option"><input type="radio" name="m13q5" value="c" /> Ninguno</label></div></div>

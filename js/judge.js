@@ -249,18 +249,19 @@
             ${
               usesInput
                 ? `<div class="judge-inputs-bar">
-                    <label>Entradas de prueba (una por línea o separadas por coma):</label>
-                    <input type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
+                    <label for="inputs-${escapeHtml(ex.id)}">Entradas de prueba (una por línea o separadas por coma):</label>
+                    <input id="inputs-${escapeHtml(ex.id)}" type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
                   </div>`
                 : ""
             }
             ${fileNames
               .map(
                 (fn) =>
-                  `<textarea class="code-editor" data-file="${escapeHtml(fn)}" spellcheck="false"></textarea>`
+                  `<textarea class="code-editor" data-file="${escapeHtml(fn)}" aria-label="Editor de código del ejercicio ${escapeHtml(ex.title)}, archivo ${escapeHtml(fn)}" spellcheck="false"></textarea>`
               )
               .join("")}
-            <pre class="code-output hidden"></pre>
+            <pre class="code-output hidden" role="log" aria-live="polite" aria-atomic="false"></pre>
+            <div class="judge-error-alert sr-only" role="alert"></div>
             <div class="judge-report hidden"></div>
           </div>
           ${
@@ -270,7 +271,7 @@
                     <button type="button" class="code-btn hint-btn">💡 Pedir pista (0/${hints.length})</button>
                     <span class="hints-status" role="status" aria-live="polite"></span>
                   </div>
-                  <ol class="hints-list hidden" aria-live="polite"></ol>
+                  <ol class="hints-list hidden"></ol>
                 </div>`
               : ""
           }
@@ -495,7 +496,9 @@
 
       runBtn.addEventListener("click", async () => {
         runBtn.disabled = true;
+        runBtn.setAttribute("aria-busy", "true");
         runBtn.textContent = "Ejecutando...";
+        if (errorAlertEl) errorAlertEl.textContent = "";
         outputEl.classList.remove("hidden", "has-error");
         outputEl.textContent = "Preparando entorno Python...";
         try {
@@ -508,15 +511,23 @@
         } catch (err) {
           outputEl.classList.add("has-error");
           outputEl.textContent = err.message || String(err);
+          if (errorAlertEl && outputEl.classList.contains("has-error")) {
+            errorAlertEl.textContent = outputEl.textContent || "";
+          }
+        } catch (err) {
+          if (errorAlertEl) errorAlertEl.textContent = err.message || String(err);
         } finally {
           runBtn.disabled = false;
+          runBtn.removeAttribute("aria-busy");
           runBtn.textContent = "▶ Ejecutar";
         }
       });
 
       checkBtn.addEventListener("click", async () => {
         checkBtn.disabled = true;
+        checkBtn.setAttribute("aria-busy", "true");
         checkBtn.textContent = "Comprobando...";
+        if (errorAlertEl) errorAlertEl.textContent = "";
         reportEl.classList.remove("hidden");
         reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
 
@@ -571,7 +582,18 @@
             refreshHintsAndGate();
           }
 
+          const passedCount = testResults.filter((r) => r.passed).length;
+          const firstFailIdx = testResults.findIndex((r) => !r.passed);
+          const firstFail = firstFailIdx >= 0 ? testResults[firstFailIdx] : null;
+          const summaryText =
+            allTestsOk && allAstOk
+              ? `Aprobado: ${passedCount} de ${testResults.length} pruebas y revisión de código aprobadas.`
+              : firstFail
+                ? `Prueba ${firstFailIdx + 1} de ${testResults.length} fallida: esperado ${firstFail.expected}, obtenido ${firstFail.actual}`
+                : "Revisión de código no aprobada. Revisa los requisitos.";
+
           reportEl.innerHTML = `
+            <div class="judge-summary ${allTestsOk && allAstOk ? "is-ok" : "is-fail"}" role="status" aria-live="polite">${escapeHtml(summaryText)}</div>
             <div class="judge-section">
               <div class="judge-section-title">1. Resultados (Casos de prueba)</div>
               <ul class="judge-list">
@@ -579,7 +601,7 @@
                   .map(
                     (r) => `
                   <li class="judge-item">
-                    <div>${r.passed ? "✅" : "❌"} ${escapeHtml(r.label)}</div>
+                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}</div>
                     ${
                       r.passed
                         ? ""
@@ -601,7 +623,7 @@
                   .map(
                     (a) => `
                   <li class="judge-item">
-                    ${a.ok ? "✅" : "❌"} ${escapeHtml(a.message).replace(/`([^`]+)`/g, "<code>$1</code>")}
+                    <span aria-hidden="true">${a.ok ? "✅" : "❌"}</span> <span class="sr-only">${a.ok ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(a.message).replace(/`([^`]+)`/g, "<code>$1</code>")}
                   </li>`
                   )
                   .join("")}
@@ -609,11 +631,12 @@
             </div>
           `;
         } catch (err) {
-          reportEl.innerHTML = `<div class="judge-item">❌ Error al evaluar: ${escapeHtml(
+          reportEl.innerHTML = `<div class="judge-item" role="alert"><span aria-hidden="true">❌</span> <span class="sr-only">Error:</span> Error al evaluar: ${escapeHtml(
             err.message || String(err)
           )}</div>`;
         } finally {
           checkBtn.disabled = false;
+          checkBtn.removeAttribute("aria-busy");
           checkBtn.textContent = "✓ Comprobar";
         }
       });

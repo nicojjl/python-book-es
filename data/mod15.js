@@ -215,7 +215,7 @@ print("Importado desde paquete:", Dinero(5000).m)</textarea>
       <p>Durante años la comunidad repartía la configuración en media docena de archivos (<code>setup.py</code>, <code>requirements.txt</code>, <code>pytest.ini</code>, <code>.flake8</code>). Hoy el estándar oficial (PEP 518 y PEP 621) unifica todo en <code>pyproject.toml</code>:</p>
       <table>
         <thead>
-          <tr><th>Aspecto</th><th><code>requirements.txt</code></th><th><code>pyproject.toml</code> (estándar actual)</th></tr>
+          <tr><th scope="col">Aspecto</th><th scope="col"><code>requirements.txt</code></th><th scope="col"><code>pyproject.toml</code> (estándar actual)</th></tr>
         </thead>
         <tbody>
           <tr><td>Propósito principal</td><td>Lista plana de paquetes para <code>pip install -r</code></td><td>Metadatos del proyecto, dependencias y configuración de herramientas</td></tr>
@@ -342,18 +342,18 @@ tomllib.loads(roto)</textarea>
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
             <li>Aplicar el método científico de depuración: reproducir, aislar hipótesis, observar estado y confirmar corrección.</li>
-            <li>Inspeccionar variables con f-strings de depuración (<code>f"{var=}"</code>), aserciones de invariantes (<code>assert</code>) y trazado con <code>sys.settrace</code>.</li>
+            <li>Inspeccionar variables con <span lang="en">f-strings</span> de depuración (<code>f"{var=}"</code>), aserciones de invariantes (<code>assert</code>) y trazado con <code>sys.settrace</code>.</li>
             <li>Usar los comandos esenciales de <code>pdb</code> (<code>n</code>, <code>s</code>, <code>p</code>, <code>c</code>, <code>q</code>) en sesiones locales de Python 3.12.</li>
           </ul>
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 3: Depuración (debugging)</h1>
+      <h1>Módulo 15 · Lección 3: Depuración (<span lang="en">debugging</span>)</h1>
 
       <p>Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario: primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees, la <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
 
       <h2>1. Inspección rápida con <code>f"{x=}"</code> y trazado real con <code>sys.settrace</code></h2>
-      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier f-string: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior, la biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
+      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior, la biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -512,7 +512,7 @@ print("Promedio:", promedio_seguro([10, 20, 35]))</textarea>
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 4: Anotaciones de tipos (type hints)</h1>
+      <h1>Módulo 15 · Lección 4: Anotaciones de tipos (<span lang="en">type hints</span>)</h1>
 
       <p>Piensa en una anotación de tipo como un <strong>comentario estructurado que otra herramienta puede comprobar automáticamente antes de ejecutar tu código</strong>. Cuando lees <code>def transferir(origen: str, destino: str, monto: int) -&gt; bool:</code>, sabes en un segundo qué recibe y qué devuelve la función sin abrir su implementación. En Python 3.10+ ya no necesitas importar <code>List</code>, <code>Dict</code> ni <code>Optional</code> para lo cotidiano: puedes usar directamente <code>list[int]</code>, <code>dict[str, float]</code> y el operador unión <code>str | None</code>.</p>
 
@@ -542,7 +542,7 @@ print("Resultado:", operar(1000, aplicar_impuesto, "bruto"))</textarea>
       <div id="m15-type-checker" class="viz-card"></div>
 
       <h2>2. Lo más importante: Python NO verifica tipos en tiempo de ejecución</h2>
-      <p>Esta es la confusión número uno sobre los <em>type hints</em>: anotar <code>def duplicar(n: int) -&gt; int:</code> <strong>NO impide</strong> que alguien llame a <code>duplicar("hola")</code> en tiempo de ejecución. El intérprete de Python guarda las anotaciones en el atributo <code>__annotations__</code>, pero ejecuta la función con tipado dinámico exactamente igual que antes. Quien detecta el error <code>Argument 1 to "duplicar" has incompatible type "str"; expected "int"</code> antes de desplegar es un <strong>verificador estático</strong> externo como <code>mypy</code> o <code>pyright</code> ejecutado en tu editor o en CI.</p>
+      <p>Esta es la confusión número uno sobre los <em><span lang="en">type hints</span></em>: anotar <code>def duplicar(n: int) -&gt; int:</code> <strong>NO impide</strong> que alguien llame a <code>duplicar("hola")</code> en tiempo de ejecución. El intérprete de Python guarda las anotaciones en el atributo <code>__annotations__</code>, pero ejecuta la función con tipado dinámico exactamente igual que antes. Quien detecta el error <code>Argument 1 to "duplicar" has incompatible type "str"; expected "int"</code> antes de desplegar es un <strong>verificador estático</strong> externo como <code>mypy</code> o <code>pyright</code> ejecutado en tu editor o en CI.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -577,7 +577,7 @@ print("Retorno anotado:", hints["return"])</textarea>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: creer que anotar <code>monto: int</code> sustituye la validación de negocio</div>
-        <p>Como Python ignora las anotaciones al ejecutar, nunca elimines tus comprobaciones de invariantes (<code>if monto &lt;= 0: raise MontoInvalidoError(...)</code>) confiando en que el <em>type hint</em> protegerá la función frente a entradas externas o JSON malformados.</p>
+        <p>Como Python ignora las anotaciones al ejecutar, nunca elimines tus comprobaciones de invariantes (<code>if monto &lt;= 0: raise MontoInvalidoError(...)</code>) confiando en que el <em><span lang="en">type hint</span></em> protegerá la función frente a entradas externas o JSON malformados.</p>
       </div>
 
       <div class="callout callout-trap">
@@ -586,7 +586,7 @@ print("Retorno anotado:", hints["return"])</textarea>
       </div>
 
       <p>¿Conviene anotar absolutamente todas las variables locales de una función? En la práctica, el mayor retorno de inversión está en anotar las <strong>fronteras públicas</strong>: parámetros y tipos de retorno de funciones, métodos de clases y campos de dataclasses. Dentro del cuerpo de la función, los verificadores estáticos como <code>mypy</code> y <code>pyright</code> suelen inferir automáticamente el tipo de las variables locales a partir de la expresión asignada (solo necesitas anotar una variable local cuando empieza vacía, por ejemplo <code>movimientos: list[str] = []</code>). Así obtienes autocompletado preciso en tu editor y detección temprana de errores sin llenar el código de ruido innecesario.</p>
-      <p>Recuerda además que en proyectos reales que se ejecutan en equipos grandes, ejecutar <code>mypy</code> dentro de la integración continua (CI) convierte los <em>type hints</em> en una red de seguridad automática junto a las pruebas unitarias: antes de fusionar un cambio a <code>main</code>, el verificador confirma que ningún módulo llama a <code>transferir()</code> pasando una cadena donde se esperaba un entero. Otro caso práctico habitual al anotar funciones que reciben colecciones de solo lectura es preferir <code>Sequence[int]</code> o <code>Iterable[int]</code> (de <code>collections.abc</code>) en lugar de <code>list[int]</code> cuando tu función no necesita mutar la colección: así aceptas listas, tuplas y generadores sin perder seguridad de tipos. Y cuando una clase todavía está definiéndose y un método se referencia a sí misma (como <code>def __add__(self, otro: "Dinero") -&gt; "Dinero":</code>), escribir el nombre entre comillas o añadir <code>from __future__ import annotations</code> al inicio del archivo resuelve la referencia adelantada limpiamente en Python 3.12. Al combinar <em>type hints</em> claros en tus firmas públicas con herramientas como <code>mypy</code> en tu computador local, transformas documentación que antes quedaba desactualizada en contratos vivos que se comprueban automáticamente cada vez que modificas un archivo del repositorio. Además, cuanto más explícitas sean las anotaciones en tus funciones y clases públicas, más rápido entenderán el proyecto quienes se sumen al equipo meses después y menos errores silenciosos de tipo se colarán en tus integraciones diarias de código en producción.</p>
+      <p>Recuerda además que en proyectos reales que se ejecutan en equipos grandes, ejecutar <code>mypy</code> dentro de la integración continua (CI) convierte los <em><span lang="en">type hints</span></em> en una red de seguridad automática junto a las pruebas unitarias: antes de fusionar un cambio a <code>main</code>, el verificador confirma que ningún módulo llama a <code>transferir()</code> pasando una cadena donde se esperaba un entero. Otro caso práctico habitual al anotar funciones que reciben colecciones de solo lectura es preferir <code>Sequence[int]</code> o <code>Iterable[int]</code> (de <code>collections.abc</code>) en lugar de <code>list[int]</code> cuando tu función no necesita mutar la colección: así aceptas listas, tuplas y generadores sin perder seguridad de tipos. Y cuando una clase todavía está definiéndose y un método se referencia a sí misma (como <code>def __add__(self, otro: "Dinero") -&gt; "Dinero":</code>), escribir el nombre entre comillas o añadir <code>from __future__ import annotations</code> al inicio del archivo resuelve la referencia adelantada limpiamente en Python 3.12. Al combinar <em><span lang="en">type hints</span></em> claros en tus firmas públicas con herramientas como <code>mypy</code> en tu computador local, transformas documentación que antes quedaba desactualizada en contratos vivos que se comprueban automáticamente cada vez que modificas un archivo del repositorio. Además, cuanto más explícitas sean las anotaciones en tus funciones y clases públicas, más rápido entenderán el proyecto quienes se sumen al equipo meses después y menos errores silenciosos de tipo se colarán en tus integraciones diarias de código en producción.</p>
 
       <div class="callout">
         <div class="callout-title">🏦 Mini banco: paso 4</div>
@@ -598,7 +598,7 @@ print("Retorno anotado:", hints["return"])</textarea>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. Si defines <code>def doble(x: int) -&gt; int: return x * 2</code> y ejecutas <code>doble("ab")</code>, ¿qué ocurre en Python 3.12?</p>
           <label class="quiz-option" data-feedback="Incorrecto: Python no valida type hints en tiempo de ejecución."><input type="radio" name="m15l4q1" value="a" /> Lanza <code>TypeError</code> automáticamente.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Devuelve 'abab' porque Python ignora los type hints en runtime; para atraparlo antes se usa mypy o pyright."><input type="radio" name="m15l4q1" value="b" /> Devuelve <code>"abab"</code> porque los <em>type hints</em> no se aplican en tiempo de ejecución.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Devuelve 'abab' porque Python ignora los type hints en runtime; para atraparlo antes se usa mypy o pyright."><input type="radio" name="m15l4q1" value="b" /> Devuelve <code>"abab"</code> porque los <em><span lang="en">type hints</span></em> no se aplican en tiempo de ejecución.</label>
           <label class="quiz-option" data-feedback="Incorrecto: las anotaciones son sintaxis válida y nunca producen SyntaxError al llamar."><input type="radio" name="m15l4q1" value="c" /> Lanza <code>SyntaxError</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -626,9 +626,9 @@ print("Retorno anotado:", hints["return"])</textarea>
         <h3>Resumen en 5 puntos</h3>
         <ul>
           <li>Usa sintaxis moderna 3.10+: <code>list[int]</code>, <code>dict[str, int]</code> y <code>int | None</code>.</li>
-          <li>Python no impone los <em>type hints</em> en tiempo de ejecución; sirven para documentación, editores y verificadores estáticos (<code>mypy</code>/<code>pyright</code>).</li>
+          <li>Python no impone los <em><span lang="en">type hints</span></em> en tiempo de ejecución; sirven para documentación, editores y verificadores estáticos (<code>mypy</code>/<code>pyright</code>).</li>
           <li><code>Callable</code>, <code>Literal</code> y <code>TypedDict</code> expresan contratos precisos sin caer en <code>Any</code>.</li>
-          <li><code>typing.get_type_hints()</code> e <code>inspect.signature()</code> permiten inspeccionar anotaciones en runtime.</li>
+          <li><code>typing.get_type_hints()</code> e <code>inspect.signature()</code> permiten inspeccionar anotaciones en <span lang="en">runtime</span>.</li>
           <li>Nunca reemplaces validaciones de negocio (<code>ValueError</code>/excepciones propias) por simples anotaciones de tipo.</li>
         </ul>
         <p><strong>Qué sigue:</strong> en la <a href="#m15-leccion-4">Lección 5</a> dominarás el modelo de pruebas estilo <code>pytest</code>: funciones <code>test_*</code>, <code>assert</code> limpio, parametrización y <em>fixtures</em>.</p>
@@ -998,7 +998,7 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
         <li><strong><a href="#m15-leccion-1">Lección 1 — Entornos virtuales y paquetes</a>:</strong> aislamiento con <code>venv</code>, fijación de versiones (<code>==</code>, <code>&gt;=</code>, <code>~=</code>) y diagnóstico de <code>ModuleNotFoundError</code>.</li>
         <li><strong><a href="#m15-l2">Lección 2 — Estructura de proyecto y <code>pyproject.toml</code></a>:</strong> paquetes con <code>__init__.py</code>, tabla comparativa frente a <code>requirements.txt</code> y parseo real con <code>tomllib</code>.</li>
         <li><strong><a href="#m15-leccion-2">Lección 3 — Depuración con método</a>:</strong> <code>f"{x=}"</code>, <code>sys.settrace</code>, sesión real de <code>pdb</code> y uso correcto de <code>assert</code>.</li>
-        <li><strong><a href="#m15-leccion-3">Lección 4 — Anotaciones de tipos</a>:</strong> sintaxis 3.10+ (<code>list[int]</code>, <code>int | None</code>), por qué no se aplican en runtime y verificación con <code>get_type_hints()</code>.</li>
+        <li><strong><a href="#m15-leccion-3">Lección 4 — Anotaciones de tipos</a>:</strong> sintaxis 3.10+ (<code>list[int]</code>, <code>int | None</code>), por qué no se aplican en <span lang="en">runtime</span> y verificación con <code>get_type_hints()</code>.</li>
         <li><strong><a href="#m15-leccion-4">Lección 5 — Pruebas estilo <code>pytest</code></a>:</strong> funciones <code>test_*</code>, <code>assert</code> limpios, verificación de excepciones, parametrización, <em>fixtures</em> y pruebas contra mutantes.</li>
         <li><strong><a href="#m15-leccion-5">Lección 6 — Control de versiones con Git</a>:</strong> tres áreas, ramas, <code>.gitignore</code> y detección de marcadores de conflicto.</li>
       </ul>
@@ -1007,7 +1007,7 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
       <ul>
         <li><code>ModuleNotFoundError</code> por ejecutar el Python global en vez del entorno virtual <code>.venv</code> activado.</li>
         <li><code>tomllib.TOMLDecodeError</code> al escribir claves duplicadas o cadenas sin cerrar en <code>pyproject.toml</code>.</li>
-        <li>Confiar en <em>type hints</em> para validar datos en runtime o usar <code>assert</code> para reglas de negocio desactivables con <code>-O</code>.</li>
+        <li>Confiar en <em><span lang="en">type hints</span></em> para validar datos en <span lang="en">runtime</span> o usar <code>assert</code> para reglas de negocio desactivables con <code>-O</code>.</li>
         <li>Escribir pruebas <code>test_*</code> sin aserciones efectivas que dejan pasar mutantes defectuosos, o dejar marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> de Git sin resolver.</li>
       </ul>
 
@@ -1033,9 +1033,9 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
       <div id="mod15-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Para qué sirve <code>python -m venv .venv</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q1" value="a" /> Borrar paquetes.</label><label class="quiz-option"><input type="radio" name="m15q1" value="b" /> Crear un entorno virtual aislado por proyecto.</label><label class="quiz-option"><input type="radio" name="m15q1" value="c" /> Iniciar Git.</label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">2. ¿Qué comando exporta las versiones exactas instaladas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q2" value="a" /> <code>pip freeze</code></label><label class="quiz-option"><input type="radio" name="m15q2" value="b" /> <code>pip show</code></label><label class="quiz-option"><input type="radio" name="m15q2" value="c" /> <code>pip init</code></label></div></div>
-        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿En qué dirección se lee un traceback de Python?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q3" value="a" /> Solo la primera línea.</label><label class="quiz-option"><input type="radio" name="m15q3" value="b" /> Alfabéticamente.</label><label class="quiz-option"><input type="radio" name="m15q3" value="c" /> De abajo hacia arriba.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿En qué dirección se lee un <span lang="en">traceback</span> de Python?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q3" value="a" /> Solo la primera línea.</label><label class="quiz-option"><input type="radio" name="m15q3" value="b" /> Alfabéticamente.</label><label class="quiz-option"><input type="radio" name="m15q3" value="c" /> De abajo hacia arriba.</label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">4. En <code>pdb</code>, ¿qué comando entra dentro de una llamada a función?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q4" value="a" /> <code>n</code></label><label class="quiz-option"><input type="radio" name="m15q4" value="b" /> <code>s</code></label><label class="quiz-option"><input type="radio" name="m15q4" value="c" /> <code>c</code></label></div></div>
-        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">5. ¿Python exige los type hints en tiempo de ejecución?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q5" value="a" /> No, los verifican herramientas estáticas como mypy o tu IDE.</label><label class="quiz-option"><input type="radio" name="m15q5" value="b" /> Sí, lanza TypeError automáticamente.</label><label class="quiz-option"><input type="radio" name="m15q5" value="c" /> Solo en listas.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">5. ¿Python exige los <span lang="en">type hints</span> en tiempo de ejecución?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q5" value="a" /> No, los verifican herramientas estáticas como mypy o tu IDE.</label><label class="quiz-option"><input type="radio" name="m15q5" value="b" /> Sí, lanza TypeError automáticamente.</label><label class="quiz-option"><input type="radio" name="m15q5" value="c" /> Solo en listas.</label></div></div>
         <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Cómo se anota un parámetro entero que también puede ser <code>None</code> en Python 3.10+?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q6" value="a" /> <code>int &amp; None</code></label><label class="quiz-option"><input type="radio" name="m15q6" value="b" /> <code>Maybe[int]</code></label><label class="quiz-option"><input type="radio" name="m15q6" value="c" /> <code>int | None</code></label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">7. En <code>pytest</code>, ¿qué reemplaza al método <code>setUp()</code> de <code>unittest</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q7" value="a" /> <code>@pytest.init</code></label><label class="quiz-option"><input type="radio" name="m15q7" value="b" /> <code>@pytest.fixture</code></label><label class="quiz-option"><input type="radio" name="m15q7" value="c" /> <code>TestCase</code></label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">8. ¿Qué decorador de <code>pytest</code> ejecuta un test con múltiples entradas distintas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q8" value="a" /> <code>@pytest.mark.parametrize</code></label><label class="quiz-option"><input type="radio" name="m15q8" value="b" /> <code>@pytest.loop</code></label><label class="quiz-option"><input type="radio" name="m15q8" value="c" /> <code>@pytest.repeat</code></label></div></div>
@@ -1060,7 +1060,7 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
           <strong>Al completar Mini Banco v3 podrás:</strong>
           <ul>
             <li>Empaquetar Mini Banco de M14 con un manifiesto <code>pyproject.toml</code> válido (parseable con <code>tomllib</code>) y estructura de paquete.</li>
-            <li>Anotar la API pública de <code>CuentaBancaria</code> y <code>MiniBanco</code> con <em>type hints</em> verificables mediante <code>typing.get_type_hints()</code>.</li>
+            <li>Anotar la API pública de <code>CuentaBancaria</code> y <code>MiniBanco</code> con <em><span lang="en">type hints</span></em> verificables mediante <code>typing.get_type_hints()</code>.</li>
             <li>Construir una suite de pruebas estilo <code>pytest</code> (funciones <code>test_*</code> con <code>assert</code>) verificada contra la implementación sana y contra ≥ 2 mutantes defectuosos.</li>
           </ul>
         </div>
@@ -1068,7 +1068,7 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
 
       <h1>Módulo 15 · Proyecto Mini Banco v3</h1>
 
-      <p>Siguiendo <code>docs/MINIBANCO.md</code>, en <strong>Mini Banco v3</strong> no reescribimos las reglas de negocio de M13 ni las excepciones de M14: profesionalizamos el proyecto alrededor del código existente. Vas a definir su configuración <code>pyproject.toml</code> y estructura de paquete, añadir <em>type hints</em> completos a su API pública y blindar las operaciones bancarias con una suite de pruebas estilo <code>pytest</code> verificada automáticamente contra implementaciones mutantes.</p>
+      <p>Siguiendo <code>docs/MINIBANCO.md</code>, en <strong>Mini Banco v3</strong> no reescribimos las reglas de negocio de M13 ni las excepciones de M14: profesionalizamos el proyecto alrededor del código existente. Vas a definir su configuración <code>pyproject.toml</code> y estructura de paquete, añadir <em><span lang="en">type hints</span></em> completos a su API pública y blindar las operaciones bancarias con una suite de pruebas estilo <code>pytest</code> verificada automáticamente contra implementaciones mutantes.</p>
 
       <h2>1. Etapa 1 (Guiada): Manifiesto <code>pyproject.toml</code> y verificación de paquete</h2>
       <p>Todo paquete Python distribuible parte de un manifiesto <code>pyproject.toml</code> válido. En esta etapa completarás una función que lee el archivo <code>pyproject.toml</code> con <code>tomllib.loads()</code>, valida que existan los campos obligatorios (<code>name</code>, <code>version</code>, <code>requires-python</code>) y verifica que las dependencias de desarrollo incluyan <code>pytest</code>.</p>
@@ -1184,7 +1184,7 @@ print("Prueba verificada: OK")</textarea>
         <h3>Checklist de autoevaluación (5 ítems)</h3>
         <ul>
           <li><code>pyproject.toml</code> se valida con <code>tomllib.loads()</code> sin errores de sintaxis.</li>
-          <li>La API pública de <code>CuentaBancaria</code> y <code>MiniBanco</code> mantiene compatibilidad con M13–M14 y tiene <em>type hints</em> completos.</li>
+          <li>La API pública de <code>CuentaBancaria</code> y <code>MiniBanco</code> mantiene compatibilidad con M13–M14 y tiene <em><span lang="en">type hints</span></em> completos.</li>
           <li>Todas las pruebas usan funciones <code>test_*</code> y <code>assert</code> claros sin compartir estado mutable.</li>
           <li>La suite verifica tanto operaciones válidas como excepciones (<code>MontoInvalidoError</code>, <code>SaldoInsuficienteError</code>).</li>
           <li>La suite atrapa al menos dos mutantes defectuosos del banco.</li>

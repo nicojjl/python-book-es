@@ -25,7 +25,7 @@ window.MOD9_PART2 = [
 
       <h1>Módulo 9 · Lección 3: Excepciones</h1>
 
-      <p>Imagina una caja rápida en un café de Montevideo donde el personal divide la cuenta entre los comensales: tarde o temprano alguien escribirá <code>0</code> personas o tecleará <code>"dos"</code> en lugar de <code>2</code>. Sin manejo de excepciones, el programa se detiene de golpe mostrando un <em>traceback</em> técnico incomprensible y pierde el trabajo de la sesión. Python representa estos imprevistos como objetos llamados <strong>excepciones</strong> que puedes interceptar y resolver limpiamente sin que el programa colapse.</p>
+      <p>Imagina una caja rápida en un café de Montevideo donde el personal divide la cuenta entre los comensales: tarde o temprano alguien escribirá <code>0</code> personas o tecleará <code>"dos"</code> en lugar de <code>2</code>. Sin manejo de excepciones, el programa se detiene de golpe mostrando un <em><span lang="en">traceback</span></em> técnico incomprensible y pierde el trabajo de la sesión. Python representa estos imprevistos como objetos llamados <strong>excepciones</strong> que puedes interceptar y resolver limpiamente sin que el programa colapse.</p>
 
       <h2>1. Flujo completo de <code>try / except / else / finally</code></h2>
       <p>Un bloque defensivo bien escrito mantiene el bloque <code>try</code> lo más pequeño posible: solo las líneas que realmente pueden fallar. Si ocurre el error previsto, Python salta al bloque <code>except TipoDeError:</code>. Si <strong>no</strong> ocurrió ningún error en <code>try</code>, se ejecuta el bloque <code>else:</code> (ideal para continuar usando las variables que sí se calcularon bien). Por último, <code>finally:</code> se ejecuta <em>siempre</em>, haya habido error o no, para tareas de limpieza.</p>
@@ -55,7 +55,7 @@ while True:
       </div>
 
       <p>¿Por qué separar <code>try</code> y <code>else</code> en vez de meter todo dentro de <code>try</code>? Porque cuanto más corto es el bloque <code>try</code>, más seguro estás de qué línea exacta provocó la excepción que capturas. Si pusieras veinte líneas dentro de <code>try</code> con un <code>except ValueError:</code>, podrías atrapar por accidente un error de una función completamente distinta que ocurrió diez líneas después. La disciplina profesional consiste en poner en <code>try</code> únicamente la operación riesgosa (como convertir texto con <code>int()</code> o abrir un archivo), atender el fallo en <code>except</code>, continuar el flujo exitoso en <code>else</code> y liberar recursos compartidos en <code>finally</code>.</p>
-      <p>Además, puedes inspeccionar el mensaje exacto del error usando la cláusula <code>as</code>, por ejemplo <code>except ValueError as err:</code>, lo cual resulta muy útil para registrar detalles claros en un archivo de bitácora sin exponer un traceback crudo al usuario final.</p>
+      <p>Además, puedes inspeccionar el mensaje exacto del error usando la cláusula <code>as</code>, por ejemplo <code>except ValueError as err:</code>, lo cual resulta muy útil para registrar detalles claros en un archivo de bitácora sin exponer un <span lang="en">traceback</span> crudo al usuario final.</p>
 
       <h3>Diagrama interactivo del flujo <code>try / except / else / finally</code></h3>
       <div id="m9-try-flow" class="viz-card"></div>
@@ -65,7 +65,7 @@ while True:
 
       <table>
         <thead>
-          <tr><th>Excepción</th><th>Cuándo ocurre</th><th>Ejemplo mínimo</th></tr>
+          <tr><th scope="col">Excepción</th><th scope="col">Cuándo ocurre</th><th scope="col">Ejemplo mínimo</th></tr>
         </thead>
         <tbody>
           <tr><td><code>ZeroDivisionError</code></td><td>Dividir o módulo entre cero.</td><td><code>5 / 0</code></td></tr>
@@ -202,7 +202,7 @@ for nombre in archivos:
 
       <table>
         <thead>
-          <tr><th>Tipo en Python</th><th>Equivalente en JSON</th><th>Ejemplo en JSON</th></tr>
+          <tr><th scope="col">Tipo en Python</th><th scope="col">Equivalente en JSON</th><th scope="col">Ejemplo en JSON</th></tr>
         </thead>
         <tbody>
           <tr><td><code>dict</code></td><td>object</td><td><code>{"nombre": "Ana"}</code></td></tr>
@@ -397,7 +397,7 @@ saludar_usuario()</textarea>
       <h2>Guía rápida de referencia</h2>
       <table>
         <thead>
-          <tr><th>Tema</th><th>Sintaxis</th><th>Nota clave</th></tr>
+          <tr><th scope="col">Tema</th><th scope="col">Sintaxis</th><th scope="col">Nota clave</th></tr>
         </thead>
         <tbody>
           <tr><td>Leer todo</td><td><code>with open("a.txt") as f: txt = f.read()</code></td><td><code>with</code> cierra el archivo; usa <code>rstrip()</code>.</td></tr>
@@ -703,7 +703,7 @@ with open("resumen_demo.txt", encoding="utf-8") as f:
           <li>Solo capturas excepciones específicas (<code>FileNotFoundError</code>, <code>json.JSONDecodeError</code>, <code>KeyError</code>, <code>TypeError</code>, <code>ValueError</code>).</li>
           <li><code>cargar_gastos</code>, <code>guardar_gastos</code>, <code>BitacoraViaje</code> y <code>exportar_resumen</code> colaboran con responsabilidades claras.</li>
           <li>Crear una segunda instancia de <code>BitacoraViaje</code> sobre la misma ruta recupera los datos guardados.</li>
-          <li>Un archivo faltante, JSON corrupto o registro incompleto nunca rompe el programa con un traceback.</li>
+          <li>Un archivo faltante, JSON corrupto o registro incompleto nunca rompe el programa con un <span lang="en">traceback</span>.</li>
         </ul>
         <p><strong>Qué sigue:</strong> ahora que escribes sistemas con varias funciones y persistencia real, en el <a href="#m10-leccion-1">Módulo 10: Probar tu código</a> aprenderás a blindarlos con pruebas unitarias automatizadas en <code>unittest</code>.</p>
       </div>

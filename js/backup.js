@@ -147,7 +147,7 @@
 
     function renderUnavailableBanner() {
       if (storage.isAvailable()) return;
-      const main = document.getElementById("main-content");
+      const main = document.getElementById("contenido") || document.getElementById("main-content");
       if (!main || document.getElementById("storage-unavailable-banner")) return;
 
       const banner = document.createElement("div");

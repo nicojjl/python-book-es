@@ -131,7 +131,7 @@ print(v2.describir())</textarea>
       <h2>3. Comparativa rápida de estrategias de importación de clases</h2>
       <table>
         <thead>
-          <tr><th>Sintaxis</th><th>Uso recomendado</th><th>Riesgo principal</th></tr>
+          <tr><th scope="col">Sintaxis</th><th scope="col">Uso recomendado</th><th scope="col">Riesgo principal</th></tr>
         </thead>
         <tbody>
           <tr><td><code>from mod import Clase</code></td><td>Cuando usas 1–3 clases concretas en el archivo.</td><td>Puede chocar si ya existe otra clase con el mismo nombre.</td></tr>
@@ -354,7 +354,7 @@ print("Top 2 ventas:", conteo.most_common(2))</textarea>
 
       <table>
         <thead>
-          <tr><th>Módulo estándar</th><th>Clase / función clave</th><th>Para qué sirve</th></tr>
+          <tr><th scope="col">Módulo estándar</th><th scope="col">Clase / función clave</th><th scope="col">Para qué sirve</th></tr>
         </thead>
         <tbody>
           <tr><td><code>random</code></td><td><code>randint(a, b)</code>, <code>choice(seq)</code></td><td>Simulaciones, dados y sorteos (no criptográficos).</td></tr>
@@ -533,7 +533,7 @@ print(random.choice(vacia))</textarea>
         <code>snake_case</code> (<code>mi_cuenta</code>, <code>calcular_saldo()</code>, <code>flota_buses.py</code>).
       </p>
       <p>
-        Además, toda clase pública debe comenzar con un <strong>docstring</strong> conciso que resuma qué entidad modela,
+        Además, toda clase pública debe comenzar con un <strong><span lang="en">docstring</span></strong> conciso que resuma qué entidad modela,
         seguido de una línea en blanco antes de <code>__init__</code>. Esta disciplina hace que herramientas de
         documentación y editores de código muestren descripciones útiles automáticamente.
       </p>
@@ -658,7 +658,7 @@ print(cli.ficha())</textarea>
       </p>
       <p>
         Antes de cerrar cualquier archivo con clases nuevas, haz una pasada rápida de calidad con cuatro preguntas
-        concretas: todas las clases están en <code>PascalCase</code> con docstring; todos los métodos, atributos e
+        concretas: todas las clases están en <code>PascalCase</code> con <span lang="en">docstring</span>; todos los métodos, atributos e
         instancias están en <code>snake_case</code>; dejaste una línea en blanco entre métodos y dos entre clases; y las
         importaciones estándar aparecen separadas arriba de tus módulos locales. Convertir esa lista breve en rutina
         hará que tu código Python se sienta profesional desde el primer vistazo.
@@ -747,7 +747,7 @@ print(cli.ficha())</textarea>
         <h2>Resumen en 5 líneas</h2>
         <ul>
           <li>Usa <code>PascalCase</code> para clases y <code>snake_case</code> para módulos, atributos, métodos e instancias.</li>
-          <li>Documenta cada clase y método público con un docstring breve entre triples comillas.</li>
+          <li>Documenta cada clase y método público con un <span lang="en">docstring</span> breve entre triples comillas.</li>
           <li>Deja 1 línea en blanco entre métodos dentro de una clase y 2 líneas en blanco entre clases.</li>
           <li>Ordena las importaciones: biblioteca estándar primero, línea en blanco, luego módulos propios.</li>
           <li>Mantén cada clase enfocada en una responsabilidad clara usando composición cuando crezca.</li>
@@ -812,7 +812,7 @@ print(cli.ficha())</textarea>
 
       <table>
         <thead>
-          <tr><th>Herramienta</th><th>Sintaxis</th><th>Uso principal</th></tr>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
         </thead>
         <tbody>
           <tr><td>Definir clase</td><td><code>class CuentaBip:</code></td><td>Crea un molde en <code>PascalCase</code>.</td></tr>

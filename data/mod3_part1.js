@@ -232,7 +232,7 @@ print(paradero)</textarea>
         El error hermano ocurre cuando olvidas los dos puntos al final del encabezado (<code>for paradero in paraderos</code>): en ese caso el analizador sintáctico detiene el programa antes siquiera de leer la línea siguiente con <code>SyntaxError: expected ':'</code>. Y el caso inverso —poner 4 espacios en una línea suelta después de una asignación simple como <code>titulo = "Valparaíso"</code>— dispara <code>IndentationError: unexpected indent</code> porque no había ningún encabezado abierto esperando un sub-bloque.
       </p>
       <p>
-        Una buena costumbre al depurar estos tres mensajes es leer siempre la línea indicada por el traceback y la línea inmediatamente anterior: casi siempre el problema está en un carácter <code>:</code> olvidado arriba o en una sangría sobrante o faltante justo debajo. Configurar tu editor para mostrar guías verticales de indentación ayuda a detectar al instante qué instrucciones pertenecen a cada bloque.
+        Una buena costumbre al depurar estos tres mensajes es leer siempre la línea indicada por el <span lang="en">traceback</span> y la línea inmediatamente anterior: casi siempre el problema está en un carácter <code>:</code> olvidado arriba o en una sangría sobrante o faltante justo debajo. Configurar tu editor para mostrar guías verticales de indentación ayuda a detectar al instante qué instrucciones pertenecen a cada bloque.
       </p>
 
       <h2>2. El error lógico silencioso: indentar de menos</h2>
@@ -479,7 +479,7 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
           Más adelante, en el <a href="#m11-leccion-2">Módulo 11 · Lección 2 (Comprensiones de listas)</a>, verás una forma compacta de escribir ese mismo bucle en una sola línea: <code>[v ** 2 for v in range(1, 6)]</code>. Aquí puedes explorarlo visualmente sin necesidad de usarlo todavía en los ejercicios de este módulo:
         </p>
         <div class="interactive-widget" id="m3-comp-lab">
-          <div class="widget-title">Demo interactiva (adelanto M11): expresiones de list comprehension</div>
+          <div class="widget-title">Demo interactiva (adelanto M11): expresiones de <span lang="en">list comprehension</span></div>
           <div class="demo-controls">
             <select id="m3-comp-expr" class="code-btn" aria-label="Expresión">
               <option value="v ** 2">v ** 2 (cuadrados)</option>

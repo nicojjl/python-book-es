@@ -194,7 +194,7 @@ print("Contenido:", ruta.read_text(encoding="utf-8").strip())</textarea>
 
       <table>
         <thead>
-          <tr><th>Modo</th><th>Significado</th><th>Comportamiento si el archivo ya existe</th></tr>
+          <tr><th scope="col">Modo</th><th scope="col">Significado</th><th scope="col">Comportamiento si el archivo ya existe</th></tr>
         </thead>
         <tbody>
           <tr><td><code>'r'</code></td><td>Lectura (por defecto)</td><td>Lee sin modificar; falla con <code>FileNotFoundError</code> si falta.</td></tr>
@@ -266,7 +266,7 @@ with open("respaldo.txt", "x", encoding="utf-8") as f:
       </div>
 
       <h2>3. Escribir múltiples líneas con <code>writelines()</code> y persistencia en VFS</h2>
-      <p>El método <code>f.write(texto)</code> solo acepta cadenas (<code>str</code>); si necesitas guardar números, conviértelos antes con <code>str()</code> o con un f-string. Si ya tienes una lista de líneas preparadas, <code>f.writelines(lista)</code> escribe todos sus elementos seguidos. Ten mucho cuidado con un detalle clásico: ni <code>write()</code> ni <code>writelines()</code> agregan saltos de línea <code>
+      <p>El método <code>f.write(texto)</code> solo acepta cadenas (<code>str</code>); si necesitas guardar números, conviértelos antes con <code>str()</code> o con un <span lang="en">f-string</span>. Si ya tienes una lista de líneas preparadas, <code>f.writelines(lista)</code> escribe todos sus elementos seguidos. Ten mucho cuidado con un detalle clásico: ni <code>write()</code> ni <code>writelines()</code> agregan saltos de línea <code>
 </code> por su cuenta; si los omites, todas las palabras quedarán pegadas en una sola línea.</p>
 
       <details class="predict-box">

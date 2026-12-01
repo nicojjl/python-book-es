@@ -57,7 +57,7 @@
         <div class="sim-term-log"></div>
         <div class="sim-term-row">
           <span class="sim-term-prompt"></span>
-          <input type="text" class="sim-term-input" placeholder="${esc(opts.placeholder || "Escribe un comando y pulsa Enter...")}" />
+          <input type="text" class="sim-term-input" aria-label="${esc(opts.placeholder || "Terminal simulada: escribe un comando y pulsa Enter")}" placeholder="${esc(opts.placeholder || "Escribe un comando y pulsa Enter...")}" />
         </div>
       </div>
       ${opts.quickBtns ? `<div class="demo-controls" style="margin-top:8px;flex-wrap:wrap;gap:6px;">${opts.quickBtns.map((b) => `<button type="button" class="code-btn" data-qcmd="${esc(b)}">${esc(b)}</button>`).join("")}</div>` : ""}
@@ -176,7 +176,7 @@
           <button type="button" class="code-btn" id="aa-pause">⏸ Pausa</button>
           <button type="button" class="code-btn" id="aa-step">Paso</button>
           <button type="button" class="code-btn" id="aa-reset">↺ Reiniciar</button>
-          <select id="aa-speed" style="padding:4px 6px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">
+          <select id="aa-speed" aria-label="Velocidad de la animación" style="padding:4px 6px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">
             <option value="500" ${speedMs === 500 ? "selected" : ""}>1x</option>
             <option value="250" ${speedMs === 250 ? "selected" : ""}>2x</option>
             <option value="120" ${speedMs === 120 ? "selected" : ""}>4x</option>
@@ -197,7 +197,7 @@
             })
             .join("")}
         </div>
-        <div style="margin-top:6px;font-size:0.88em;color:var(--viz-pos);">${esc(f.note || "")}</div>
+        <div role="status" aria-live="polite" style="margin-top:6px;font-size:0.88em;color:var(--viz-pos);">${esc(f.note || "")}</div>
         ${
           opts.codeLines
             ? `<pre style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);font-size:0.82em;overflow-x:auto;">${opts.codeLines
@@ -231,6 +231,7 @@
         if (idx < frames.length - 1) {
           idx += 1;
           draw();
+          container.querySelector("#aa-step")?.focus();
         }
       });
       container.querySelector("#aa-reset")?.addEventListener("click", () => {
@@ -241,6 +242,7 @@
         frames = opts.buildFrames();
         idx = 0;
         draw();
+        container.querySelector("#aa-reset")?.focus();
       });
       container.querySelector("#aa-speed")?.addEventListener("change", (e) => {
         speedMs = Number(e.target.value);
@@ -274,11 +276,11 @@
     if (!container) return;
     container.innerHTML = `
       <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
-        <input id="rx-pat" value="${esc(opts.pattern || "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b")}" style="flex:1;min-width:220px;padding:6px 8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" />
-        <label style="font-size:0.85em;"><input type="checkbox" id="rx-ign" /> IGNORECASE</label>
+        <input id="rx-pat" aria-label="Patrón de expresión regular" value="${esc(opts.pattern || "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b")}" style="flex:1;min-width:220px;padding:6px 8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" />
+        <label style="font-size:0.85em;"><input type="checkbox" id="rx-ign" aria-label="Ignorar mayúsculas y minúsculas (re.IGNORECASE)" /> IGNORECASE</label>
         <button type="button" class="code-btn" id="rx-run">▶ Probar con Python re</button>
       </div>
-      <textarea id="rx-text" rows="3" style="width:100%;margin-top:8px;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">${esc(opts.text || "Contacto: ana@python.org o soporte@empresa.cl para dudas.")}</textarea>
+      <textarea id="rx-text" aria-label="Texto de prueba para la expresión regular" rows="3" style="width:100%;margin-top:8px;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">${esc(opts.text || "Contacto: ana@python.org o soporte@empresa.cl para dudas.")}</textarea>
       <div id="rx-explain" style="margin-top:6px;font-size:0.84em;color:var(--fg-muted);"></div>
       <div id="rx-hl" class="rx-highlight" style="margin-top:8px;"></div>
       <pre id="rx-groups" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);font-size:0.84em;white-space:pre-wrap;"></pre>
@@ -364,7 +366,7 @@
     if (dbgEl) {
       const defaultCode = `def sumar_hasta(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n\nres = sumar_hasta(3)\nprint(res)`;
       dbgEl.innerHTML = `
-        <textarea id="m15-dbg-code" rows="7" spellcheck="false" style="width:100%;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;">${esc(defaultCode)}</textarea>
+        <textarea id="m15-dbg-code" aria-label="Código Python para el depurador visual" rows="7" spellcheck="false" style="width:100%;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;">${esc(defaultCode)}</textarea>
         <div class="demo-controls" style="margin-top:8px;gap:6px;flex-wrap:wrap;">
           <button type="button" class="code-btn" id="m15-dbg-start">▶ Iniciar traza (sys.settrace)</button>
           <button type="button" class="code-btn" id="m15-dbg-next">Siguiente línea</button>
@@ -418,7 +420,7 @@
     const tcEl = document.getElementById("m15-type-checker");
     if (tcEl) {
       tcEl.innerHTML = `
-        <textarea id="m15-tc-in" rows="4" spellcheck="false" style="width:100%;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;">def doble(x: int) -> int:\n    return x * 2\n\ndoble("hola")</textarea>
+        <textarea id="m15-tc-in" aria-label="Código Python para verificar anotaciones de tipo" rows="4" spellcheck="false" style="width:100%;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;">def doble(x: int) -> int:\n    return x * 2\n\ndoble("hola")</textarea>
         <div class="demo-controls" style="margin-top:8px;"><button type="button" class="code-btn" id="m15-tc-run">▶ Analizar tipos (AST)</button></div>
         <pre id="m15-tc-out" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);white-space:pre-wrap;"></pre>
       `;
@@ -479,7 +481,7 @@
     const bigoEl = document.getElementById("m16-bigo-chart");
     if (bigoEl) {
       bigoEl.innerHTML = `
-        <div class="demo-controls"><label>Tamaño n = <strong id="m16-n-val">20</strong></label><input type="range" id="m16-n-range" min="2" max="50" value="20" /></div>
+        <div class="demo-controls"><label>Tamaño n = <strong id="m16-n-val">20</strong></label><input type="range" id="m16-n-range" aria-label="Tamaño de entrada n para comparar complejidad" min="2" max="50" value="20" /></div>
         <div id="m16-bigo-bars" style="margin-top:8px;display:grid;gap:4px;font-family:monospace;font-size:0.84em;"></div>
       `;
       const rng = bigoEl.querySelector("#m16-n-range");
@@ -507,7 +509,7 @@
       bgGame.innerHTML = `
         <pre style="margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);"><code>for i in lista:\n    for j in lista:\n        print(i, j)</code></pre>
         <div class="demo-controls" style="gap:6px;"><button type="button" class="code-btn" data-bo="n">O(n)</button><button type="button" class="code-btn" data-bo="n2">O(n²)</button></div>
-        <div id="m16-bg-fb" style="margin-top:6px;font-size:0.9em;"></div>
+        <div id="m16-bg-fb" role="status" aria-live="polite" style="margin-top:6px;font-size:0.9em;"></div>
       `;
       bgGame.addEventListener("click", (e) => {
         const b = e.target.closest("button[data-bo]");
@@ -579,7 +581,7 @@
       const drawBst = () => {
         const sorted = [...new Set(vals)].sort((a, b) => a - b);
         bstEl.innerHTML = `
-          <div class="demo-controls" style="gap:6px;"><input id="m16-bst-in" type="number" value="60" style="width:80px;padding:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" /><button type="button" class="code-btn" id="m16-bst-add">Insertar en BST</button></div>
+          <div class="demo-controls" style="gap:6px;"><input id="m16-bst-in" aria-label="Valor numérico para insertar en el árbol BST" type="number" value="60" style="width:80px;padding:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" /><button type="button" class="code-btn" id="m16-bst-add">Insertar en BST</button></div>
           <div style="margin-top:8px;font-family:monospace;">Nodos (inorden): [${sorted.join(", ")}]</div>
         `;
         bstEl.querySelector("#m16-bst-add")?.addEventListener("click", () => {
@@ -634,8 +636,8 @@
     if (fmtEl) {
       fmtEl.innerHTML = `
         <div class="demo-controls" style="gap:8px;flex-wrap:wrap;align-items:center;">
-          <input id="m17-num" type="number" step="any" value="12345.678" style="width:120px;padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" />
-          <select id="m17-spec" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">
+          <input id="m17-num" aria-label="Número de entrada para formatear" type="number" step="any" value="12345.678" style="width:120px;padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" />
+          <select id="m17-spec" aria-label="Especificador de formato Python" style="padding:4px 8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">
             <option value=",.2f">Miles y 2 decimales (,.2f)</option>
             <option value=">12.2f">Alineado derecha (>12.2f)</option>
             <option value=".1%">Porcentaje (.1%)</option>
@@ -665,7 +667,7 @@
     if (phEl) {
       phEl.innerHTML = `
         <div>Texto: <code>"ID: 404, Código: 200"</code> — escribe una regex para capturar solo los números:</div>
-        <div class="demo-controls" style="margin-top:6px;gap:6px;"><input id="m17-ph-in" value="\\d+" style="padding:4px 8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" /><button type="button" class="code-btn" id="m17-ph-chk">Probar</button></div>
+        <div class="demo-controls" style="margin-top:6px;gap:6px;"><input id="m17-ph-in" aria-label="Expresión regular para buscar coincidencias" value="\\d+" style="padding:4px 8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" /><button type="button" class="code-btn" id="m17-ph-chk">Probar</button></div>
         <div id="m17-ph-fb" style="margin-top:6px;font-size:0.9em;"></div>
       `;
       phEl.querySelector("#m17-ph-chk")?.addEventListener("click", async () => {
@@ -714,7 +716,7 @@
       tgEl.innerHTML = `
         <div><strong>Escenario:</strong> Descargar 100 páginas web esperando respuesta de red. ¿Qué eliges?</div>
         <div class="demo-controls" style="margin-top:6px;gap:6px;"><button type="button" class="code-btn" data-tg="async">asyncio</button><button type="button" class="code-btn" data-tg="mp">multiprocessing</button></div>
-        <div id="m18-tg-fb" style="margin-top:6px;font-size:0.9em;"></div>
+        <div id="m18-tg-fb" role="status" aria-live="polite" style="margin-top:6px;font-size:0.9em;"></div>
       `;
       tgEl.addEventListener("click", (e) => {
         const b = e.target.closest("button[data-tg]");
@@ -730,12 +732,12 @@
         raceEl.innerHTML = `
           <span class="sim-badge">Simulación de condición de carrera</span>
           <div class="demo-controls" style="margin-top:6px;gap:8px;">
-            <button type="button" class="code-btn" id="m18-race-toggle">${useLock ? "🔒 Lock ACTIVADO" : "🔓 Lock DESACTIVADO"}</button>
+            <button type="button" class="code-btn" id="m18-race-toggle" aria-pressed="${useLock ? "true" : "false"}">${useLock ? "🔒 Lock ACTIVADO" : "🔓 Lock DESACTIVADO"}</button>
             <button type="button" class="code-btn" id="m18-race-run">Simular 2 hilos (+1000 c/u)</button>
           </div>
-          <div id="m18-race-out" style="margin-top:6px;font-family:monospace;"></div>
+          <div id="m18-race-out" role="status" aria-live="polite" style="margin-top:6px;font-family:monospace;"></div>
         `;
-        raceEl.querySelector("#m18-race-toggle")?.addEventListener("click", () => { useLock = !useLock; drawRace(); });
+        raceEl.querySelector("#m18-race-toggle")?.addEventListener("click", () => { useLock = !useLock; drawRace(); raceEl.querySelector("#m18-race-toggle")?.focus(); });
         raceEl.querySelector("#m18-race-run")?.addEventListener("click", () => {
           const finalVal = useLock ? 2000 : 1483;
           raceEl.querySelector("#m18-race-out").textContent = useLock
@@ -750,7 +752,7 @@
     if (mpEl) {
       mpEl.innerHTML = `
         <span class="sim-badge">Simulación multiprocessing (CPU-bound)</span>
-        <div class="demo-controls" style="margin-top:6px;"><label>Procesos N = <strong id="m18-mp-n">4</strong></label><input id="m18-mp-rng" type="range" min="1" max="8" value="4" /></div>
+        <div class="demo-controls" style="margin-top:6px;"><label>Procesos N = <strong id="m18-mp-n">4</strong></label><input id="m18-mp-rng" aria-label="Número de procesos paralelos" type="range" min="1" max="8" value="4" /></div>
         <div id="m18-mp-out" style="margin-top:6px;font-family:monospace;">Tiempo estimado: 2.5s (10s / 4 procesos)</div>
       `;
       const rng = mpEl.querySelector("#m18-mp-rng");

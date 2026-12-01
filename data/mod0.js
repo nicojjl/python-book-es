@@ -446,7 +446,7 @@ print("- Aplicaciones web y herramientas")</textarea>
         <li><strong>Qué probaste ya</strong> para intentar resolverlo.</li>
       </ul>
       <p>
-        A menudo, mientras redactas esos cuatro puntos, tú mismo descubres el error antes de enviar la pregunta (técnica conocida como <em>depuración del patito de goma</em> o <em>rubber duck debugging</em>). Además, cuando quieras confirmar cómo funciona una función estándar como <code>print()</code> o sus parámetros <code>sep</code> y <code>end</code>, acostúmbrate a consultar la <strong>documentación oficial de Python</strong> (<code>docs.python.org/es/3/</code>), que cuenta con tutorial y referencia en español.
+        A menudo, mientras redactas esos cuatro puntos, tú mismo descubres el error antes de enviar la pregunta (técnica conocida como <em>depuración del patito de goma</em> o <em>rubber duck <span lang="en">debugging</span></em>). Además, cuando quieras confirmar cómo funciona una función estándar como <code>print()</code> o sus parámetros <code>sep</code> y <code>end</code>, acostúmbrate a consultar la <strong>documentación oficial de Python</strong> (<code>docs.python.org/es/3/</code>), que cuenta con tutorial y referencia en español.
       </p>
 
       <details class="predict-box">
@@ -743,7 +743,7 @@ print("Atajo útil: pulsa / o S fuera del editor para buscar en el libro")</text
         <div class="lesson-meta-objectives">
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
-            <li>Identificar las partes clave de una traza de error (<em>traceback</em>): archivo, línea, tipo y mensaje.</li>
+            <li>Identificar las partes clave de una traza de error (<em><span lang="en">traceback</span></em>): archivo, línea, tipo y mensaje.</li>
             <li>Reconocer y corregir los 5 errores más comunes de principiante en Python.</li>
             <li>Aplicar un método de depuración en 4 pasos (leer, reproducir, aislar y corregir) ante cualquier fallo.</li>
           </ul>
@@ -751,15 +751,15 @@ print("Atajo útil: pulsa / o S fuera del editor para buscar en el libro")</text
       </section>
 
       <p class="lesson-hook">
-        Cuando aparece un bloque rojo en la pantalla, el impulso instintivo de cualquier principiante es pensar que "rompió algo" y cerrar el mensaje sin leerlo. Sin embargo, ese mensaje —llamado <strong>traza de error</strong> (<em>traceback</em>)— no es un regaño: es el informe más honesto y útil que Python puede darte para decirte exactamente dónde mirar. Aprender a leer errores desde el día cero te ahorrará horas de frustración a lo largo de todo tu aprendizaje.
+        Cuando aparece un bloque rojo en la pantalla, el impulso instintivo de cualquier principiante es pensar que "rompió algo" y cerrar el mensaje sin leerlo. Sin embargo, ese mensaje —llamado <strong>traza de error</strong> (<em><span lang="en">traceback</span></em>)— no es un regaño: es el informe más honesto y útil que Python puede darte para decirte exactamente dónde mirar. Aprender a leer errores desde el día cero te ahorrará horas de frustración a lo largo de todo tu aprendizaje.
       </p>
 
-      <h2>1. Anatomía de una traza de error (<em>traceback</em>)</h2>
+      <h2>1. Anatomía de una traza de error (<em><span lang="en">traceback</span></em>)</h2>
       <p>
         Todo mensaje de error en Python se lee mejor <strong>de abajo hacia arriba</strong>. En la <strong>última línea</strong> siempre aparecen dos piezas esenciales: el <strong>tipo de error</strong> (antes de los dos puntos, como <code>NameError</code>) y una <strong>explicación concreta</strong> en inglés breve (después de los dos puntos). Justo encima, Python indica el <strong>archivo</strong>, el <strong>número de línea</strong> y, en errores de escritura, un puntero <code>^</code> que marca la posición exacta donde se detuvo.
       </p>
       <p>
-        Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>, durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em>runtime errors</em>, como <code>NameError</code>, <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.
+        Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>, durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em><span lang="en">runtime</span> errors</em>, como <code>NameError</code>, <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.
       </p>
 
       <div class="code-playground" data-filename="codigo_sano.py">
@@ -809,7 +809,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
 
       <h2>3. Método de depuración en 4 pasos</h2>
       <p>
-        Cuando aparezca un error que no esperabas, evita cambiar líneas al azar. Sigue siempre esta secuencia ordenada de <strong>depuración</strong> (<em>debugging</em>):
+        Cuando aparezca un error que no esperabas, evita cambiar líneas al azar. Sigue siempre esta secuencia ordenada de <strong>depuración</strong> (<em><span lang="en">debugging</span></em>):
       </p>
       <ol>
         <li><strong>Leer:</strong> lee primero la última línea del error (tipo + mensaje) y anota el número de línea señalado.</li>
@@ -843,7 +843,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
         <h2>Comprueba lo aprendido</h2>
 
         <div class="quiz-question" data-answer="b">
-          <p class="quiz-prompt">1. (Esta lección) ¿Por qué parte conviene empezar a leer una traza de error (<em>traceback</em>) de Python?</p>
+          <p class="quiz-prompt">1. (Esta lección) ¿Por qué parte conviene empezar a leer una traza de error (<em><span lang="en">traceback</span></em>) de Python?</p>
           <label class="quiz-option" data-feedback="Incorrecto: las primeras líneas muestran rutas internas; el diagnóstico directo está al final.">
             <input type="radio" name="q-m0-5-1" value="a" /> Por la primera línea, ignorando el final.
           </label>
@@ -899,7 +899,7 @@ print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
       <section class="lesson-summary-box">
         <h2>Resumen en 5 líneas</h2>
         <ul>
-          <li>Una traza de error (<em>traceback</em>) se lee desde la última línea hacia arriba: tipo, mensaje y número de línea.</li>
+          <li>Una traza de error (<em><span lang="en">traceback</span></em>) se lee desde la última línea hacia arriba: tipo, mensaje y número de línea.</li>
           <li><code>SyntaxError</code> e <code>IndentationError</code> ocurren antes de ejecutar por fallos de escritura o sangría.</li>
           <li><code>NameError</code>, <code>TypeError</code> y <code>ZeroDivisionError</code> ocurren al ejecutar una operación inválida.</li>
           <li>Depura siempre en 4 pasos: leer, reproducir, aislar y corregir un cambio a la vez.</li>
