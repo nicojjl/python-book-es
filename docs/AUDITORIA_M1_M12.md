@@ -64,7 +64,7 @@
 | `m8-resumen` | mod-8 | No | 611 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m9-leccion-1` | mod-9 | Sí | 902 | 5 | 6 | 2 | 4 | 2 | 2 | No | Sí | Sí | Sí |
 | `m9-leccion-2` | mod-9 | Sí | 909 | 5 | 6 | 2 | 3 | 2 | 3 | No | Sí | Sí | Sí |
-| `m9-leccion-3` | mod-9 | Sí | 905 | 5 | 6 | 2 | 3 | 2 | 5 | No | Sí | Sí | Sí |
+| `m9-leccion-3` | mod-9 | Sí | 975 | 6 | 6 | 2 | 4 | 2 | 5 | No | Sí | Sí | Sí |
 | `m9-leccion-4` | mod-9 | Sí | 904 | 5 | 6 | 2 | 4 | 1 | 3 | No | Sí | Sí | Sí |
 | `m9-resumen` | mod-9 | No | 639 | 7 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m9-proyecto-3` | mod-9 | Sí | 915 | 5 | 4 | 2 | 3 | 0 | 4 | No | Sí | Sí | Sí |

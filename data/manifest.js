@@ -3343,10 +3343,14 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-m9-leccion-3-4",
-          "text": "Comprueba lo aprendido"
+          "text": "4. Lanzar tus propios errores con raise"
         },
         {
           "id": "sec-m9-leccion-3-5",
+          "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m9-leccion-3-6",
           "text": "Práctica"
         }
       ]
@@ -7123,7 +7127,7 @@ window.BOOK_MANIFEST = {
     "data/exercises/mod-6.js": "cac4784b",
     "data/exercises/mod-7.js": "a45a9289",
     "data/exercises/mod-8.js": "3afeb099",
-    "data/exercises/mod-9.js": "0ee23783",
+    "data/exercises/mod-9.js": "b565a43e",
     "data/exercises/mportafolio.js": "d9c81a2e",
     "data/exercises/mweb.js": "a14a3aaf",
     "data/intro.js": "e4f09022",
@@ -7136,7 +7140,7 @@ window.BOOK_MANIFEST = {
     "data/mod14.js": "d6fd60ce",
     "data/mod15.js": "65e571c6",
     "data/mod16.js": "cd636556",
-    "data/mod17.js": "91ab44ff",
+    "data/mod17.js": "4f990853",
     "data/mod18.js": "adeca171",
     "data/mod1_part1.js": "626489a8",
     "data/mod1_part2.js": "a7879a99",
@@ -7155,14 +7159,14 @@ window.BOOK_MANIFEST = {
     "data/mod8_part1.js": "5d100a0a",
     "data/mod8_part2.js": "50edc5ad",
     "data/mod9_part1.js": "21f5274e",
-    "data/mod9_part2.js": "5b67f3b5",
+    "data/mod9_part2.js": "8ecf48a0",
     "data/mod_auto.js": "388ab762",
     "data/mod_datos.js": "8c60b410",
     "data/mod_db.js": "398612f4",
     "data/mod_evaluacion.js": "8e1b6f7f",
     "data/mod_portafolio.js": "d63e279c",
     "data/mod_web.js": "2d711937",
-    "data/search-index.json": "026c8c43",
+    "data/search-index.json": "22b71c20",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "f34fa9bb",
     "js/widgets/mod0.js": "5c5d2e74",

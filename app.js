@@ -504,6 +504,40 @@
   /* ========================================================================
      Bloques de Código y Playgrounds de Teoría
      ======================================================================== */
+  function enhancePredictBoxes() {
+    if (!els.article) return;
+    const boxes = els.article.querySelectorAll(".predict-box");
+    boxes.forEach((box) => {
+      const reveal = box.querySelector(".predict-reveal");
+      if (!reveal || box.querySelector(".predict-reveal-btn")) return;
+
+      reveal.classList.add("is-concealed");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-btn predict-reveal-btn";
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "👁 Revelar respuesta";
+
+      const input = box.querySelector(".predict-input");
+      if (input) {
+        input.addEventListener("input", () => {
+          if (reveal.classList.contains("is-concealed")) {
+            btn.classList.toggle("is-ready", input.value.trim().length > 0);
+          }
+        });
+      }
+
+      btn.addEventListener("click", () => {
+        const concealed = reveal.classList.toggle("is-concealed");
+        btn.setAttribute("aria-expanded", concealed ? "false" : "true");
+        btn.textContent = concealed ? "👁 Revelar respuesta" : "🙈 Ocultar respuesta";
+        if (!concealed) btn.classList.remove("is-ready");
+      });
+
+      reveal.parentNode.insertBefore(btn, reveal);
+    });
+  }
+
   function enhanceCodeBlocks() {
     document.querySelectorAll(".code-block").forEach((block) => {
       const header = block.querySelector(".code-block-header");
@@ -777,6 +811,7 @@
 
     clearWidgetTimers();
     enhanceCodeBlocks();
+    enhancePredictBoxes();
     enhanceCodePlaygrounds();
     enhanceExerciseJudges();
     if (

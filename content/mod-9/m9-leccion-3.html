@@ -114,6 +114,26 @@ for nombre in archivos:
         <p>Si colocas <code>try:</code> antes del <code>for</code>, apenas falle <code>peces.txt</code> el bucle entero se abortará y nunca llegarás a leer <code>perros.txt</code>. Cuando cada iteración es independiente, el <code>try / except</code> siempre va <strong>dentro</strong> del bucle. Así una incidencia aislada en un archivo opcional se registra o se omite sin perder el trabajo del resto del lote. Esta misma técnica se aplica al consultar registros de bases de datos, leer múltiples reportes mensuales o procesar envíos de varias sucursales en paralelo sin interrumpir todo el proceso nocturno. Documentar con un comentario breve por qué se ignora un error concreto ayuda a que tu equipo entienda que el silencio fue intencional y no un descuido.</p>
       </div>
 
+      <h2>4. Lanzar tus propios errores con <code>raise</code></h2>
+      <p>
+        Además de capturar excepciones con <code>try / except</code>, a veces necesitas rechazar datos inválidos dentro de tus propias funciones. Para eso sirve la palabra clave <code>raise</code>: detiene la función y dispara una excepción con un mensaje claro (por ejemplo, <code>raise ValueError("El monto debe ser positivo")</code>).
+      </p>
+      <div class="code-playground" data-filename="validar_monto_raise.py">
+        <textarea class="code-editor" spellcheck="false">def validar_monto(monto):
+    if monto <= 0:
+        raise ValueError("El monto debe ser mayor que cero")
+    return monto
+
+for prueba in [1500, -200]:
+    try:
+        print("Válido:", validar_monto(prueba))
+    except ValueError as err:
+        print("Rechazado:", err)</textarea>
+      </div>
+      <p>
+        Más adelante, en el Módulo 14, crearás jerarquías de excepciones propias. Por ahora, lanzar <code>ValueError</code> cuando un argumento viola una regla te permite proteger tus funciones desde el bloque básico.
+      </p>
+
       <section class="quiz-container" aria-label="Comprueba lo aprendido">
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">

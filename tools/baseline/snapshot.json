@@ -2,7 +2,7 @@
   "counts": {
     "chapters": 165,
     "exercises": 376,
-    "playgrounds": 445,
+    "playgrounds": 446,
     "solutions": 360,
     "astChecks": 1481
   },
@@ -742,7 +742,7 @@
       ]
     },
     "m9-leccion-3": {
-      "htmlSha256": "b0cb83267c6b46f47b8b77a8fa645e3c035155c3b76c656f8e7657b592ef772e",
+      "htmlSha256": "36e15f853636a895c9c310e0c3996e24b0023df25c30dc4a3bf23b319de09866",
       "widgets": [
         "exercise:ej-10-10",
         "exercise:ej-10-6",
@@ -1236,7 +1236,7 @@
       ]
     },
     "m17-leccion-1": {
-      "htmlSha256": "5d2279bf777670c1ee020af76be78523be0015fa9d91ff452ebe59de0d792625",
+      "htmlSha256": "9ddc8d69ea43ec55b1cacf8e4f72e334736e02611df050b06c888c02cb6dec98",
       "widgets": [
         "exercise:ej-e17-2",
         "exercise:ej-m17-1-2"
@@ -1987,7 +1987,7 @@
     "ej-mexam-algoritmico-2": "59a80679d2f08649228684a2c474609c97480cc76644cf378ea8a79ca2f317fe",
     "ej-mexam-experto-1": "ac1fbf036a1c16261b08d2ae2295d5e39e408deb22c7cf20531c8835c2e29c68",
     "ej-mexam-experto-2": "948e8fc370f1d6f58c80b0056f540e2908bbd65e1eeb1f352af345d212d2d5e8",
-    "ej-pset-m9": "41cec55854c3fa08c0c859ccd660b412e39d1806bd244ab9989805c59254d7b0",
+    "ej-pset-m9": "0d8a2202ad6bc82899c02abe8246e93fc04b87e076580df52838da9423583af7",
     "ej-pset-m12": "6d0da866d63436a92474333af6d000f6a1be74f0a79625ff3ebd5c3530d21996",
     "ej-pset-m13": "dfa794303048d2ec8e1b967c3975d8c51654340c83e36c6e05ff49412990a85f",
     "ej-pset-m14": "14ed8556171e521b62c3cf528c26c96b1f53ff126f6481fa4e522b859f1e1d8c",
@@ -2513,6 +2513,9 @@
       ".predict-box summary:focus-visible",
       ".predict-input",
       ".predict-reveal",
+      ".predict-reveal-btn",
+      ".predict-reveal-btn.is-ready",
+      ".predict-reveal.is-concealed",
       ".progress-bar-fill",
       ".progress-summary",
       ".pset-badge",

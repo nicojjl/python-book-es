@@ -1,16 +1,16 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "cc7ed9241b";
+const CACHE_VERSION = "2f907f7da9";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=707e461b",
+  "app.js?v=7ce44efb",
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=2e2b6677",
+  "data/manifest.js?v=13dd00d1",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=b9fd9455",
@@ -23,7 +23,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=e376cff6",
   "js/widgets/core.js?v=8c2687a8",
   "manifest.webmanifest?v=a912f64f",
-  "styles.css?v=9bb9bb90"
+  "styles.css?v=f4d72d58"
 ];
 
 const OFFLINE_DATA_ASSETS = [
@@ -50,7 +50,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-6.js?v=cac4784b",
   "data/exercises/mod-7.js?v=a45a9289",
   "data/exercises/mod-8.js?v=3afeb099",
-  "data/exercises/mod-9.js?v=0ee23783",
+  "data/exercises/mod-9.js?v=b565a43e",
   "data/exercises/mportafolio.js?v=d9c81a2e",
   "data/exercises/mweb.js?v=a14a3aaf",
   "data/intro.js?v=e4f09022",
@@ -63,7 +63,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod14.js?v=d6fd60ce",
   "data/mod15.js?v=65e571c6",
   "data/mod16.js?v=cd636556",
-  "data/mod17.js?v=91ab44ff",
+  "data/mod17.js?v=4f990853",
   "data/mod18.js?v=adeca171",
   "data/mod1_part1.js?v=626489a8",
   "data/mod1_part2.js?v=a7879a99",
@@ -82,14 +82,14 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod8_part1.js?v=5d100a0a",
   "data/mod8_part2.js?v=50edc5ad",
   "data/mod9_part1.js?v=21f5274e",
-  "data/mod9_part2.js?v=5b67f3b5",
+  "data/mod9_part2.js?v=8ecf48a0",
   "data/mod_auto.js?v=388ab762",
   "data/mod_datos.js?v=8c60b410",
   "data/mod_db.js?v=398612f4",
   "data/mod_evaluacion.js?v=8e1b6f7f",
   "data/mod_portafolio.js?v=d63e279c",
   "data/mod_web.js?v=2d711937",
-  "data/search-index.json?v=026c8c43",
+  "data/search-index.json?v=22b71c20",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",

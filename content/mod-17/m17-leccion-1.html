@@ -62,7 +62,7 @@ print("Lectura correcta:", crudo_latin.decode("latin-1"))</textarea>
 <div class="callout callout-trap">
   <strong>Trampa 2 — Cadenas «idénticas» que dan <code>False</code>:</strong> en Python 3.12, <code>"caf\u00e9" == "cafe\u0301"</code> imprime <code>False</code>, mientras <code>len("caf\u00e9")</code> es <code>4</code> y <code>len("cafe\u0301")</code> es <code>5</code>. Además, para comparaciones sin distinción de mayúsculas en texto internacional, <code>.lower()</code> no siempre basta (por ejemplo, la letra alemana <code>"ß".lower()</code> sigue siendo <code>"ß"</code>, mientras <code>"ß".casefold()</code> produce <code>"ss"</code>).
 </div>
-<p>La biblioteca estándar incluye <code>unicodedata.normalize("NFC", texto)</code> para unificar representaciones antes de comparar, indexar en un diccionario o guardar en disco. Y si necesitas comparar nombres ignorando tildes, descomponer a <code>NFD</code> y filtrar las marcas de categoría <code>"Mn"</code> (<em>Nonspacing Mark</em>) seguido de <code>.casefold()</code> es el patrón limpio y determinista.</p>
+<p>La biblioteca estándar incluye <code>unicodedata.normalize("NFC", texto)</code> para unificar representaciones antes de comparar, indexar en un diccionario o guardar en disco. Y si necesitas comparar nombres ignorando tildes, descompón a <code>NFD</code> y filtra cada carácter con <code>unicodedata.category(c) != "Mn"</code> (<em>Nonspacing Mark</em>) seguido de <code>.casefold()</code>.</p>
 <div class="code-playground" data-filename="normalizacion_unicode.py">
   <textarea class="code-editor" spellcheck="false">import unicodedata
 
@@ -75,7 +75,9 @@ nfc_a = unicodedata.normalize("NFC", compuesta)
 nfc_b = unicodedata.normalize("NFC", descompuesta)
 print("Iguales tras NFC:", nfc_a == nfc_b, "len:", len(nfc_b))
 
-print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", "straße".casefold() == "STRASSE".casefold())</textarea>
+print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", "straße".casefold() == "STRASSE".casefold())
+sin_tildes = "".join(c for c in unicodedata.normalize("NFD", "Canción") if unicodedata.category(c) != "Mn")
+print("Sin tildes con unicodedata.category:", sin_tildes)</textarea>
 </div>
 
 <div class="callout callout-info">

@@ -69,7 +69,7 @@ Este documento fija las reglas operativas para diseñar, escribir y revisar lecc
 | 4 | 2–4 secciones `<h2>` numeradas con 1 concepto nuevo por sección | Automática (`≥ 2 h2`) + editorial |
 | 5 | Ejemplos introductorios ≤ 7 líneas, PEP 8 y deterministas | Revisión + ejecución automática |
 | 6 | Al menos 1 bloque **Predice** (`.predict-box`) antes de un playground | Automática (`validate.mjs`) |
-| 7 | 3–445 playgrounds ejecutables sin errores en Python 3.12 / Pyodide | Automática (`validate.mjs`) |
+| 7 | 3–446 playgrounds ejecutables sin errores en Python 3.12 / Pyodide | Automática (`validate.mjs`) |
 | 8 | ≥ 2 trampas comunes (`.callout.callout-trap`) con mensaje de error real | Automática (`validate.mjs`) |
 | 9 | Widget presente solo si aclara un modelo mental, nunca decorativo | Revisión editorial |
 | 10 | Mini-quiz "Comprueba lo aprendido" con exactamente 3 preguntas y feedback por opción | Automática (`validate.mjs`) |
@@ -79,6 +79,6 @@ Este documento fija las reglas operativas para diseñar, escribir y revisar lecc
 | 14 | Resumen de cierre en 5 líneas + bloque "Qué sigue" con enlace a la siguiente lección | Revisión editorial |
 ## Cierre de Fase 4 (2026-11-30)
 
-- **Cifras finales verificadas:** 26 módulos (M0–M18), 165 capítulos, 376 ejercicios autocorregibles, 445 playgrounds, 6 versiones evolutivas de Mini Banco (M13–M18) y Proyecto Final del Libro (`docs/PROYECTO_FINAL.md`).
+- **Cifras finales verificadas:** 26 módulos (M0–M18), 165 capítulos, 376 ejercicios autocorregibles, 446 playgrounds, 6 versiones evolutivas de Mini Banco (M13–M18) y Proyecto Final del Libro (`docs/PROYECTO_FINAL.md`).
 - **Cobertura v2:** 100 % en lecciones y proyectos de M0–M18; `0` ejercicios legacy en M1–M18 (`npm run audit`).
 - **Prueba con personas (`docs/PILOTO.md`):** guion documentado; sesiones presenciales/remotas pendientes de ejecución (riesgo abierto registrado en `docs/ESTADO_FASE4.md`).

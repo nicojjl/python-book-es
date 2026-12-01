@@ -2584,6 +2584,24 @@ details[open] > *:not(summary) {
   animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.predict-reveal.is-concealed {
+  display: none;
+}
+
+.predict-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 6px;
+  font-size: 0.84rem;
+}
+
+.predict-reveal-btn.is-ready {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 /* ==========================================================================
    Widgets interactivos del Módulo 2 (Listas)
    ========================================================================== */
