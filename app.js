@@ -212,7 +212,7 @@
 
     const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
     const isProMod = (modId) => ["mod-15", "mod-16", "mod-17", "mod-18"].includes(modId);
-    const isSpecialtyRoute = (modId) => ["mdb"].includes(modId);
+    const isSpecialtyRoute = (modId) => ["mdb", "mauto"].includes(modId);
     const activeTrack = isSpecialtyRoute(activeChapter?.moduleId)
       ? "track-rutas"
       : isProMod(activeChapter?.moduleId)

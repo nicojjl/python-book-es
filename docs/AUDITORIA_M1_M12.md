@@ -1,7 +1,7 @@
 # Auditoría Integral M1–M12 (Fase 3)
 
 > Generado automáticamente con `npm run audit` (`tools/audit.mjs`).
-> Base auditada: **136 capítulos totales** (73 en M1–M12) y **305 ejercicios totales** (**0 legacy en M1–M12** y **0 legacy en M13–M18**; fuera de alcance en Fase 3).
+> Base auditada: **143 capítulos totales** (73 en M1–M12) y **321 ejercicios totales** (**0 legacy en M1–M12** y **0 legacy en M13–M18**; fuera de alcance en Fase 3).
 
 ---
 

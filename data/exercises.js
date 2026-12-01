@@ -16242,4 +16242,977 @@ b.con.close()`, expectedOutput: "VAL_ERR\nVAL_ERR" },
     ],
     astChecks: [{"requireClasses": ["BancoSQLite"], "message": "Define la clase BancoSQLite."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireWith": true, "message": "Usa with self.con: para garantizar atomicidad."}, {"requireRaise": true, "message": "Lanza ValueError y KeyError según reglas."}],
   },
+
+  "ej-mauto-1-1": {
+    id: "ej-mauto-1-1",
+    chapterId: "mauto-leccion-1",
+    title: "1.1 Punto de entrada main(argv=None)",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>main(argv=None)</code> que use <code>sys.argv[1:]</code> cuando <code>argv is None</code>. Si recibe al menos un argumento, imprime <code>OK: &lt;primer_arg&gt;</code> y retorna <code>0</code>; si está vacío, imprime un mensaje en <code>sys.stderr</code> y retorna <code>1</code>.",
+    starterCode: `import sys
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    # Completa aquí
+`,
+    solution: `import sys
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if not args:
+        print("Error: falta argumento", file=sys.stderr)
+        return 1
+    print(f"OK: {args[0]}")
+    return 0`,
+    hints: [
+      "Comprueba if not args: antes de acceder a args[0].",
+      "Usa print(..., file=sys.stderr) y return 1 cuando falten argumentos.",
+      "Imprime f'OK: {args[0]}' y retorna 0 cuando haya al menos un argumento."
+    ],
+    tests: [
+      { label: "Con argumento explícito", inputs: [], appendCode: `print("RET", main(["Valdivia"]))`, expectedOutput: "OK: Valdivia\nRET 0" },
+      { label: "Con args inyectados en sys.argv", inputs: [], args: ["Quito"], appendCode: `print("RET", main())`, expectedOutput: "OK: Quito\nRET 0" },
+      { label: "Caso oculto: sin argumentos retorna 1", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    code = main([])
+print("RET", code, bool(err.getvalue().strip()))`, expectedOutput: "RET 1 True" },
+    ],
+    astChecks: [{"requireFunctions": ["main"], "message": "Define la función main(argv=None)."}, {"requireImports": ["sys"], "message": "Importa sys para leer sys.argv y escribir en sys.stderr."}],
+  },
+  "ej-mauto-1-2": {
+    id: "ej-mauto-1-2",
+    chapterId: "mauto-leccion-1",
+    title: "1.2 Configuración con os.environ y código de salida",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>leer_modo(env)</code> que lea <code>env.get('MODO', 'seguro')</code>. Si el valor está en <code>('seguro', 'produccion')</code> lo retorna; si no, escribe un aviso en <code>sys.stderr</code> y llama a <code>sys.exit(2)</code>.",
+    starterCode: `import sys
+
+def leer_modo(env):
+    pass
+`,
+    solution: `import sys
+
+def leer_modo(env):
+    modo = env.get("MODO", "seguro")
+    if modo not in ("seguro", "produccion"):
+        print(f"Modo invalido: {modo}", file=sys.stderr)
+        sys.exit(2)
+    return modo`,
+    hints: [
+      "Usa env.get('MODO', 'seguro') para obtener el valor por defecto.",
+      "Valida con if modo not in ('seguro', 'produccion'):",
+      "Imprime el error en sys.stderr y ejecuta sys.exit(2)."
+    ],
+    tests: [
+      { label: "Valor por defecto y modo producción", inputs: [], appendCode: `print(leer_modo({}), leer_modo({"MODO": "produccion"}))`, expectedOutput: "seguro produccion" },
+      { label: "Modo inválido lanza SystemExit(2)", inputs: [], appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    try:
+        leer_modo({"MODO": "test"})
+    except SystemExit as e:
+        print("CODE", e.code, bool(err.getvalue().strip()))`, expectedOutput: "CODE 2 True" },
+      { label: "Caso oculto: modo seguro explícito", inputs: [], hidden: true, appendCode: `print(leer_modo({"MODO": "seguro"}))`, expectedOutput: "seguro" },
+    ],
+    astChecks: [{"requireFunctions": ["leer_modo"], "message": "Define la función leer_modo(env)."}, {"requireImports": ["sys"], "message": "Importa sys para sys.stderr y sys.exit."}],
+  },
+  "ej-mauto-2-1": {
+    id: "ej-mauto-2-1",
+    chapterId: "mauto-leccion-2",
+    title: "2.1 Parser básico con argparse y prog",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>construir_parser()</code> que devuelva un <code>argparse.ArgumentParser(prog='feria.py')</code> con el posicional <code>archivo</code>, <code>--limite</code> (<code>type=int, default=10</code>), <code>--formato</code> (<code>choices=['csv', 'json'], default='csv'</code>) y la bandera <code>--dry-run</code> (<code>action='store_true'</code>).",
+    starterCode: `import argparse
+
+def construir_parser():
+    pass
+`,
+    solution: `import argparse
+
+def construir_parser():
+    p = argparse.ArgumentParser(prog="feria.py")
+    p.add_argument("archivo")
+    p.add_argument("--limite", type=int, default=10)
+    p.add_argument("--formato", choices=["csv", "json"], default="csv")
+    p.add_argument("--dry-run", action="store_true")
+    return p`,
+    hints: [
+      "Crea el parser con argparse.ArgumentParser(prog='feria.py').",
+      "Usa choices=['csv', 'json'] en --formato y action='store_true' en --dry-run.",
+      "Devuelve el objeto parser al final."
+    ],
+    tests: [
+      { label: "Valores por defecto y prog", inputs: [], appendCode: `p = construir_parser()
+ns = p.parse_args(["ventas.csv"])
+print(p.prog, ns.archivo, ns.limite, ns.formato, ns.dry_run)`, expectedOutput: "feria.py ventas.csv 10 csv False" },
+      { label: "Con args inyectados vía sys.argv", inputs: [], args: ["datos.json", "--limite", "4", "--formato", "json", "--dry-run"], appendCode: `ns = construir_parser().parse_args()
+print(ns.archivo, ns.limite, ns.formato, ns.dry_run)`, expectedOutput: "datos.json 4 json True" },
+      { label: "Caso oculto: formato inválido lanza SystemExit(2)", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    try:
+        construir_parser().parse_args(["a.csv", "--formato", "xml"])
+    except SystemExit as e:
+        print("EXIT", e.code)`, expectedOutput: "EXIT 2" },
+    ],
+    astChecks: [{"requireFunctions": ["construir_parser"], "message": "Define construir_parser()."}, {"requireImports": ["argparse"], "message": "Usa el módulo argparse."}, {"requireCalls": ["add_argument"], "message": "Configura los argumentos con add_argument()."}],
+  },
+  "ej-mauto-2-2": {
+    id: "ej-mauto-2-2",
+    chapterId: "mauto-leccion-2",
+    title: "2.2 CLI de inventario con captura de SystemExit",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>ejecutar_cli(argv=None)</code> usando <code>argparse.ArgumentParser(prog='inventario.py')</code> con <code>--producto</code> (requerido), <code>--cantidad</code> (<code>type=int</code>, requerido) y <code>--urgente</code> (<code>action='store_true'</code>). Si el parseo falla, retorna <code>err.code</code> (<code>2</code>); si tiene éxito, imprime <code>&lt;producto&gt;:&lt;cantidad&gt;:&lt;urgente&gt;</code> y retorna <code>0</code>.",
+    starterCode: `import argparse
+
+def ejecutar_cli(argv=None):
+    pass
+`,
+    solution: `import argparse
+
+def ejecutar_cli(argv=None):
+    p = argparse.ArgumentParser(prog="inventario.py")
+    p.add_argument("--producto", required=True)
+    p.add_argument("--cantidad", type=int, required=True)
+    p.add_argument("--urgente", action="store_true")
+    try:
+        ns = p.parse_args(argv)
+    except SystemExit as err:
+        return err.code if isinstance(err.code, int) else 2
+    print(f"{ns.producto}:{ns.cantidad}:{ns.urgente}")
+    return 0`,
+    hints: [
+      "Pasa argv directamente a p.parse_args(argv).",
+      "Envuelve p.parse_args(argv) en try ... except SystemExit as err: return err.code.",
+      "Imprime f'{ns.producto}:{ns.cantidad}:{ns.urgente}' y retorna 0."
+    ],
+    tests: [
+      { label: "Argumentos válidos con lista explícita", inputs: [], appendCode: `print("RET", ejecutar_cli(["--producto", "Cafe", "--cantidad", "5", "--urgente"]))`, expectedOutput: "Cafe:5:True\nRET 0" },
+      { label: "Con args inyectados en sys.argv", inputs: [], args: ["--producto", "Miel", "--cantidad", "3"], appendCode: `print("RET", ejecutar_cli())`, expectedOutput: "Miel:3:False\nRET 0" },
+      { label: "Caso oculto: tipo inválido retorna código 2", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    print("RET", ejecutar_cli(["--producto", "Te", "--cantidad", "abc"]))`, expectedOutput: "RET 2" },
+    ],
+    astChecks: [{"requireFunctions": ["ejecutar_cli"], "message": "Define ejecutar_cli(argv=None)."}, {"requireImports": ["argparse"], "message": "Importa argparse."}, {"requireTryExcept": true, "message": "Captura SystemExit con try/except para devolver el código de salida."}],
+  },
+  "ej-mauto-2-3": {
+    id: "ej-mauto-2-3",
+    chapterId: "mauto-leccion-2",
+    title: "2.3 Subcomandos con add_subparsers",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>parsear_banco(argv=None)</code> con <code>ArgumentParser(prog='cooperativa.py')</code> y <code>add_subparsers(dest='cmd', required=True)</code> para los subcomandos <code>depositar</code> (<code>--cuenta</code> y <code>--monto</code> int requeridos) y <code>saldo</code> (<code>--cuenta</code> requerido), retornando una tupla con los valores parseados o el código de salida si falla.",
+    starterCode: `import argparse
+
+def parsear_banco(argv=None):
+    pass
+`,
+    solution: `import argparse
+
+def parsear_banco(argv=None):
+    p = argparse.ArgumentParser(prog="cooperativa.py")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    pd = sub.add_parser("depositar")
+    pd.add_argument("--cuenta", required=True)
+    pd.add_argument("--monto", type=int, required=True)
+    ps = sub.add_parser("saldo")
+    ps.add_argument("--cuenta", required=True)
+    try:
+        ns = p.parse_args(argv)
+    except SystemExit as err:
+        return err.code if isinstance(err.code, int) else 2
+    if ns.cmd == "depositar":
+        return ("depositar", ns.cuenta, ns.monto)
+    return ("saldo", ns.cuenta)`,
+    hints: [
+      "Usa p.add_subparsers(dest='cmd', required=True).",
+      "Crea ambos subparsers con sub.add_parser('depositar') y sub.add_parser('saldo').",
+      "Captura SystemExit para retornar err.code si falta el subcomando."
+    ],
+    tests: [
+      { label: "Subcomando depositar", inputs: [], appendCode: `print(parsear_banco(["depositar", "--cuenta", "CL-01", "--monto", "5000"]))`, expectedOutput: "('depositar', 'CL-01', 5000)" },
+      { label: "Subcomando saldo vía args inyectados", inputs: [], args: ["saldo", "--cuenta", "CL-02"], appendCode: `print(parsear_banco())`, expectedOutput: "('saldo', 'CL-02')" },
+      { label: "Caso oculto: sin subcomando retorna 2", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    print(parsear_banco([]))`, expectedOutput: "2" },
+    ],
+    astChecks: [{"requireFunctions": ["parsear_banco"], "message": "Define parsear_banco(argv=None)."}, {"requireImports": ["argparse"], "message": "Usa argparse."}, {"requireCalls": ["add_subparsers"], "message": "Usa add_subparsers para definir los subcomandos."}],
+  },
+  "ej-mauto-3-1": {
+    id: "ej-mauto-3-1",
+    chapterId: "mauto-leccion-3",
+    title: "3.1 Recorrido determinista con pathlib y sorted",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>listar_por_extension(carpeta, ext)</code> usando <code>pathlib.Path</code> para buscar recursivamente archivos cuya extensión coincida con <code>ext</code> (ej. <code>'.jpg'</code> o <code>'jpg'</code>, sin importar mayúsculas) y devolver una lista ordenada con sus rutas relativas en formato POSIX.",
+    starterCode: `from pathlib import Path
+
+def listar_por_extension(carpeta, ext):
+    pass
+`,
+    solution: `from pathlib import Path
+
+def listar_por_extension(carpeta, ext):
+    base = Path(carpeta)
+    objetivo = "." + ext.lstrip(".").lower()
+    rutas = [
+        p.relative_to(base).as_posix()
+        for p in base.rglob("*")
+        if p.is_file() and p.suffix.lower() == objetivo
+    ]
+    return sorted(rutas)`,
+    hints: [
+      "Normaliza la extensión con '.' + ext.lstrip('.').lower().",
+      "Usa base.rglob('*') y comprueba p.is_file() and p.suffix.lower() == objetivo.",
+      "Devuelve sorted(rutas) con p.relative_to(base).as_posix()."
+    ],
+    tests: [
+      { label: "Recorrido recursivo ordenado", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "sub").mkdir()
+    for r in ["z.jpg", "a.JPG", "b.csv", "sub/c.jpg"]:
+        (b / r).write_text("x", encoding="utf-8")
+    print(listar_por_extension(b, "jpg"))`, expectedOutput: "['a.JPG', 'sub/c.jpg', 'z.jpg']" },
+      { label: "Carpeta sin coincidencias", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "nota.txt").write_text("x", encoding="utf-8")
+    print(listar_por_extension(tmp, ".pdf"))`, expectedOutput: "[]" },
+      { label: "Caso oculto: ignora directorios con punto en el nombre", inputs: [], hidden: true, appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "carpeta.jpg").mkdir()
+    (b / "real.jpg").write_text("1", encoding="utf-8")
+    print(listar_por_extension(b, "jpg"))`, expectedOutput: "['real.jpg']" },
+    ],
+    astChecks: [{"requireFunctions": ["listar_por_extension"], "message": "Define listar_por_extension(carpeta, ext)."}, {"requireImports": ["pathlib"], "message": "Usa pathlib."}, {"requireCalls": ["sorted"], "message": "Ordena las rutas explícitamente con sorted()."}],
+  },
+  "ej-mauto-3-2": {
+    id: "ej-mauto-3-2",
+    chapterId: "mauto-leccion-3",
+    title: "3.2 Organizar por extensión con --dry-run",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>organizar_archivos(carpeta, dry_run=False)</code> que recorra en orden los archivos de primer nivel de <code>carpeta</code>, planifique mover cada uno a <code>&lt;ext&gt;/&lt;nombre&gt;</code> (<code>'sin_ext'</code> si no tiene extensión) y devuelva la lista de tuplas <code>(nombre, destino_relativo)</code>. Si <code>dry_run=True</code>, NO debe crear carpetas ni mover archivos.",
+    starterCode: `from pathlib import Path
+import shutil
+
+def organizar_archivos(carpeta, dry_run=False):
+    pass
+`,
+    solution: `from pathlib import Path
+import shutil
+
+def organizar_archivos(carpeta, dry_run=False):
+    base = Path(carpeta)
+    acciones = []
+    for item in sorted(base.iterdir(), key=lambda p: p.name):
+        if not item.is_file():
+            continue
+        ext = item.suffix.lstrip(".").lower() or "sin_ext"
+        destino = base / ext / item.name
+        acciones.append((item.name, f"{ext}/{item.name}"))
+        if not dry_run:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(item), str(destino))
+    return acciones`,
+    hints: [
+      "Ordena base.iterdir() por p.name y filtra con item.is_file().",
+      "Calcula ext = item.suffix.lstrip('.').lower() or 'sin_ext'.",
+      "Ejecuta mkdir y shutil.move solo cuando not dry_run."
+    ],
+    tests: [
+      { label: "dry_run=True no modifica el VFS", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "boleta.pdf").write_text("p", encoding="utf-8")
+    (b / "README").write_text("r", encoding="utf-8")
+    act = organizar_archivos(b, dry_run=True)
+    print("PLAN", act)
+    print("RAIZ", sorted(x.name for x in b.iterdir()))`, expectedOutput: "PLAN [('README', 'sin_ext/README'), ('boleta.pdf', 'pdf/boleta.pdf')]\nRAIZ ['README', 'boleta.pdf']" },
+      { label: "dry_run=False mueve los archivos a subcarpetas", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "foto.JPG").write_text("f", encoding="utf-8")
+    (b / "datos.csv").write_text("c", encoding="utf-8")
+    organizar_archivos(b, dry_run=False)
+    print(sorted(x.relative_to(b).as_posix() for x in b.rglob("*") if x.is_file()))`, expectedOutput: "['csv/datos.csv', 'jpg/foto.JPG']" },
+      { label: "Caso oculto: carpeta vacía retorna lista vacía", inputs: [], hidden: true, appendCode: `import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    print(organizar_archivos(tmp, dry_run=False))`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireFunctions": ["organizar_archivos"], "message": "Define organizar_archivos(carpeta, dry_run=False)."}, {"requireImports": ["pathlib", "shutil"], "message": "Usa pathlib y shutil."}, {"requireCalls": ["sorted"], "message": "Ordena con sorted()."}],
+  },
+  "ej-mauto-3-3": {
+    id: "ej-mauto-3-3",
+    chapterId: "mauto-leccion-3",
+    title: "3.3 Copia segura sin sobrescribir",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>copiar_seguro(origen, destino)</code> usando <code>pathlib.Path</code> y <code>shutil.copy2</code>. Si <code>origen</code> no existe, lanza <code>FileNotFoundError</code>; si <code>destino</code> ya existe, lanza <code>FileExistsError</code>; en caso contrario crea las carpetas padre de <code>destino</code> y copia el archivo.",
+    starterCode: `from pathlib import Path
+import shutil
+
+def copiar_seguro(origen, destino):
+    pass
+`,
+    solution: `from pathlib import Path
+import shutil
+
+def copiar_seguro(origen, destino):
+    src = Path(origen)
+    dst = Path(destino)
+    if not src.exists():
+        raise FileNotFoundError(str(src))
+    if dst.exists():
+        raise FileExistsError(str(dst))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(str(src), str(dst))`,
+    hints: [
+      "Verifica primero if not src.exists(): raise FileNotFoundError(...).",
+      "Verifica luego if dst.exists(): raise FileExistsError(...).",
+      "Crea dst.parent.mkdir(parents=True, exist_ok=True) antes de llamar a shutil.copy2."
+    ],
+    tests: [
+      { label: "Copia creando carpeta padre", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "a.txt").write_text("hola", encoding="utf-8")
+    copiar_seguro(b / "a.txt", b / "respaldo" / "b.txt")
+    print((b / "respaldo" / "b.txt").read_text(encoding="utf-8"))`, expectedOutput: "hola" },
+      { label: "Error si origen falta o destino existe", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "a.txt").write_text("1", encoding="utf-8")
+    (b / "b.txt").write_text("2", encoding="utf-8")
+    try:
+        copiar_seguro(b / "no.txt", b / "c.txt")
+    except FileNotFoundError:
+        print("FNF")
+    try:
+        copiar_seguro(b / "a.txt", b / "b.txt")
+    except FileExistsError:
+        print("FEX")
+    print((b / "b.txt").read_text(encoding="utf-8"))`, expectedOutput: "FNF\nFEX\n2" },
+      { label: "Caso oculto: destino en raíz existente funciona", inputs: [], hidden: true, appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "x.txt").write_text("ok", encoding="utf-8")
+    copiar_seguro(b / "x.txt", b / "y.txt")
+    print((b / "y.txt").read_text(encoding="utf-8"))`, expectedOutput: "ok" },
+    ],
+    astChecks: [{"requireFunctions": ["copiar_seguro"], "message": "Define copiar_seguro(origen, destino)."}, {"requireImports": ["pathlib", "shutil"], "message": "Usa pathlib y shutil."}, {"requireRaise": true, "message": "Lanza FileNotFoundError y FileExistsError según corresponda."}],
+  },
+  "ej-mauto-4-1": {
+    id: "ej-mauto-4-1",
+    chapterId: "mauto-leccion-4",
+    title: "4.1 Separar stdout JSON de stderr",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>filtrar_flujo(flujo_in, flujo_out, flujo_err)</code> que lea líneas <code>item:valor</code> desde <code>flujo_in</code>. Las válidas (con <code>:</code> y entero válido) se acumulan como diccionarios <code>{'item': ..., 'valor': ...}</code> y se escriben en <code>flujo_out</code> como JSON. Las inválidas se reportan en <code>flujo_err</code>. Retorna <code>0</code> si no hubo errores de línea y <code>1</code> si hubo al menos uno.",
+    starterCode: `import json
+
+def filtrar_flujo(flujo_in, flujo_out, flujo_err):
+    pass
+`,
+    solution: `import json
+
+def filtrar_flujo(flujo_in, flujo_out, flujo_err):
+    validos = []
+    hubo_error = False
+    for num, linea in enumerate(flujo_in, 1):
+        txt = linea.strip()
+        if not txt:
+            continue
+        if ":" not in txt:
+            print(f"Linea {num} invalida", file=flujo_err)
+            hubo_error = True
+            continue
+        k, v = txt.split(":", 1)
+        try:
+            validos.append({"item": k.strip(), "valor": int(v.strip())})
+        except ValueError:
+            print(f"Linea {num} valor no entero", file=flujo_err)
+            hubo_error = True
+    flujo_out.write(json.dumps(validos, ensure_ascii=False))
+    return 1 if hubo_error else 0`,
+    hints: [
+      "Ignora líneas vacías después de .strip().",
+      "Usa print(..., file=flujo_err) para reportar líneas sin ':' o con valor no entero.",
+      "Escribe json.dumps(validos, ensure_ascii=False) en flujo_out."
+    ],
+    tests: [
+      { label: "Flujo mixto produce JSON válido en stdout y aviso en stderr", inputs: [], appendCode: `import io, json
+inp = io.StringIO("cafe: 6500\\nlinea_mala\\nmiel: 4800\\n")
+out, err = io.StringIO(), io.StringIO()
+code = filtrar_flujo(inp, out, err)
+print("CODE", code)
+print("JSON", json.loads(out.getvalue()))
+print("ERR", bool(err.getvalue().strip()))`, expectedOutput: "CODE 1\nJSON [{'item': 'cafe', 'valor': 6500}, {'item': 'miel', 'valor': 4800}]\nERR True" },
+      { label: "Flujo limpio retorna 0 y stderr vacío", inputs: [], appendCode: `import io, json
+inp = io.StringIO("pan: 1200\\n")
+out, err = io.StringIO(), io.StringIO()
+code = filtrar_flujo(inp, out, err)
+print(code, json.loads(out.getvalue()), err.getvalue())`, expectedOutput: "0 [{'item': 'pan', 'valor': 1200}] " },
+      { label: "Caso oculto: valor no entero reporta error", inputs: [], hidden: true, appendCode: `import io, json
+inp = io.StringIO("pan: abc\\n")
+out, err = io.StringIO(), io.StringIO()
+print(filtrar_flujo(inp, out, err), json.loads(out.getvalue()), bool(err.getvalue().strip()))`, expectedOutput: "1 [] True" },
+    ],
+    astChecks: [{"requireFunctions": ["filtrar_flujo"], "message": "Define filtrar_flujo."}, {"requireImports": ["json"], "message": "Usa el módulo json."}],
+  },
+  "ej-mauto-4-2": {
+    id: "ej-mauto-4-2",
+    chapterId: "mauto-leccion-4",
+    title: "4.2 Exportar CSV y registrar con logging a archivo",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>exportar_y_registrar(registros, csv_path, log_path)</code> que guarde <code>registros</code> (lista de dicts con claves <code>id</code>, <code>nombre</code>, <code>monto</code>) en <code>csv_path</code> usando <code>csv.DictWriter</code> con <code>newline=''</code> y UTF-8, y registre un mensaje <code>INFO</code> con la cantidad exportada en <code>log_path</code> mediante <code>logging.FileHandler</code> (cerrando y removiendo el handler al terminar).",
+    starterCode: `import csv
+import logging
+from pathlib import Path
+
+def exportar_y_registrar(registros, csv_path, log_path):
+    pass
+`,
+    solution: `import csv
+import logging
+from pathlib import Path
+
+def exportar_y_registrar(registros, csv_path, log_path):
+    cp = Path(csv_path)
+    lp = Path(log_path)
+    cp.parent.mkdir(parents=True, exist_ok=True)
+    lp.parent.mkdir(parents=True, exist_ok=True)
+    with cp.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["id", "nombre", "monto"])
+        w.writeheader()
+        w.writerows(registros)
+    logger = logging.getLogger("exportador_auto")
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+    logger.handlers.clear()
+    h = logging.FileHandler(lp, encoding="utf-8")
+    h.setFormatter(logging.Formatter("%(levelname)s:%(message)s"))
+    logger.addHandler(h)
+    logger.info(f"Exportados {len(registros)} registros")
+    h.close()
+    logger.removeHandler(h)`,
+    hints: [
+      "Abre cp.open('w', encoding='utf-8', newline='') para evitar filas en blanco.",
+      "Configura logger.propagate = False para no ensuciar stdout.",
+      "Llama a h.close() y logger.removeHandler(h) al finalizar."
+    ],
+    tests: [
+      { label: "Escribe CSV y log en VFS", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    datos = [{"id": 1, "nombre": "Ñandú", "monto": 3000}]
+    exportar_y_registrar(datos, b / "out.csv", b / "app.log")
+    print("CSV:", "|".join((b / "out.csv").read_text(encoding="utf-8").strip().splitlines()))
+    print("LOG:", (b / "app.log").read_text(encoding="utf-8").strip())`, expectedOutput: "CSV: id,nombre,monto|1,Ñandú,3000\nLOG: INFO:Exportados 1 registros" },
+      { label: "Lista vacía exporta cabecera y log 0", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    exportar_y_registrar([], b / "out.csv", b / "app.log")
+    print((b / "out.csv").read_text(encoding="utf-8").strip())
+    print("0 registros" in (b / "app.log").read_text(encoding="utf-8"))`, expectedOutput: "id,nombre,monto\nTrue" },
+      { label: "Caso oculto: llamadas sucesivas no duplican líneas de log", inputs: [], hidden: true, appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    exportar_y_registrar([{"id": 1, "nombre": "A", "monto": 10}], b / "1.csv", b / "l.log")
+    exportar_y_registrar([{"id": 2, "nombre": "B", "monto": 20}], b / "2.csv", b / "l.log")
+    print(len((b / "l.log").read_text(encoding="utf-8").strip().splitlines()))`, expectedOutput: "2" },
+    ],
+    astChecks: [{"requireFunctions": ["exportar_y_registrar"], "message": "Define exportar_y_registrar."}, {"requireImports": ["csv", "logging"], "message": "Importa csv y logging."}],
+  },
+  "ej-mauto-5-1": {
+    id: "ej-mauto-5-1",
+    chapterId: "mauto-leccion-5",
+    title: "5.1 Validación temprana e idempotencia",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>validar_y_ejecutar(carpeta, dry_run=False, err_stream=None)</code>. Si <code>carpeta</code> no existe o no es un directorio, escribe el error en <code>err_stream</code> (o <code>sys.stderr</code>) y retorna <code>(1, [])</code>. Si existe, organiza los archivos del primer nivel en subcarpetas por extensión de forma <strong>idempotente</strong> (sin re-procesar subcarpetas ni sobrescribir si ya existe en destino) y retorna <code>(0, movidos)</code>.",
+    starterCode: `from pathlib import Path
+import shutil
+import sys
+
+def validar_y_ejecutar(carpeta, dry_run=False, err_stream=None):
+    pass
+`,
+    solution: `from pathlib import Path
+import shutil
+import sys
+
+def validar_y_ejecutar(carpeta, dry_run=False, err_stream=None):
+    err = err_stream or sys.stderr
+    raiz = Path(carpeta)
+    if not raiz.exists() or not raiz.is_dir():
+        print(f"Error: directorio invalido {raiz.name}", file=err)
+        return 1, []
+    movidos = []
+    for item in sorted(raiz.iterdir(), key=lambda p: p.name):
+        if not item.is_file():
+            continue
+        ext = item.suffix.lstrip(".").lower() or "otros"
+        dest = raiz / ext / item.name
+        if dest.exists():
+            continue
+        movidos.append((item.name, f"{ext}/{item.name}"))
+        if not dry_run:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(item), str(dest))
+    return 0, movidos`,
+    hints: [
+      "Valida primero if not raiz.exists() or not raiz.is_dir(): return 1, [].",
+      "Usa raiz.iterdir() (no rglob) para no entrar a subcarpetas ya organizadas.",
+      "Si dest.exists() es True, sáltalo con continue."
+    ],
+    tests: [
+      { label: "Dos corridas seguidas muestran idempotencia", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "a.txt").write_text("1", encoding="utf-8")
+    print("R1", validar_y_ejecutar(b))
+    print("R2", validar_y_ejecutar(b))`, expectedOutput: "R1 (0, [('a.txt', 'txt/a.txt')])\nR2 (0, [])" },
+      { label: "Directorio inexistente retorna código 1 y escribe en stderr", inputs: [], appendCode: `import io
+from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    err = io.StringIO()
+    print(validar_y_ejecutar(Path(tmp) / "fantasma", err_stream=err), bool(err.getvalue().strip()))`, expectedOutput: "(1, []) True" },
+      { label: "Caso oculto: archivo en destino no se sobrescribe", inputs: [], hidden: true, appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "txt").mkdir()
+    (b / "txt" / "a.txt").write_text("viejo", encoding="utf-8")
+    (b / "a.txt").write_text("nuevo", encoding="utf-8")
+    print(validar_y_ejecutar(b), (b / "txt" / "a.txt").read_text(encoding="utf-8"))`, expectedOutput: "(0, []) viejo" },
+    ],
+    astChecks: [{"requireFunctions": ["validar_y_ejecutar"], "message": "Define validar_y_ejecutar."}, {"requireImports": ["pathlib", "shutil", "sys"], "message": "Importa pathlib, shutil y sys."}, {"requireCalls": ["sorted"], "message": "Ordena los archivos con sorted()."}],
+  },
+  "ej-mauto-5-2": {
+    id: "ej-mauto-5-2",
+    chapterId: "mauto-leccion-5",
+    title: "5.2 Organizador CLI completo",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>main(argv=None)</code> con <code>argparse.ArgumentParser(prog='organizar.py')</code> que acepte <code>carpeta</code> (posicional) y <code>--dry-run</code>. Captura <code>SystemExit</code> retornando <code>err.code</code>, retorna <code>1</code> si la carpeta no existe (con mensaje en <code>sys.stderr</code>), organiza por extensión de forma idempotente y retorna <code>0</code>.",
+    starterCode: `import argparse
+from pathlib import Path
+import shutil
+import sys
+
+def main(argv=None):
+    pass
+`,
+    solution: `import argparse
+from pathlib import Path
+import shutil
+import sys
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="organizar.py")
+    p.add_argument("carpeta")
+    p.add_argument("--dry-run", action="store_true")
+    try:
+        ns = p.parse_args(argv)
+    except SystemExit as err:
+        return err.code if isinstance(err.code, int) else 2
+    raiz = Path(ns.carpeta)
+    if not raiz.exists() or not raiz.is_dir():
+        print("Error: carpeta inexistente", file=sys.stderr)
+        return 1
+    conteo = 0
+    for item in sorted(raiz.iterdir(), key=lambda x: x.name):
+        if not item.is_file():
+            continue
+        ext = item.suffix.lstrip(".").lower() or "otros"
+        dest = raiz / ext / item.name
+        if not dest.exists():
+            conteo += 1
+            if not ns.dry_run:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(item), str(dest))
+    print(f"Procesados: {conteo}")
+    return 0`,
+    hints: [
+      "Usa p.parse_args(argv) dentro de try/except SystemExit.",
+      "Imprime en sys.stderr y retorna 1 si raiz no es un directorio existente.",
+      "Imprime f'Procesados: {conteo}' y retorna 0."
+    ],
+    tests: [
+      { label: "Dry-run, ejecución real e idempotencia", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "boleta.pdf").write_text("pdf", encoding="utf-8")
+    print("DRY", main([str(b), "--dry-run"]), (b / "boleta.pdf").exists())
+    print("REAL", main([str(b)]), (b / "pdf" / "boleta.pdf").exists())
+    print("IDEM", main([str(b)]))`, expectedOutput: "Procesados: 1\nDRY 0 True\nProcesados: 1\nREAL 0 True\nProcesados: 0\nIDEM 0" },
+      { label: "Con args inyectados inválidos (sin carpeta)", inputs: [], args: [], appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    print("EXIT", main())`, expectedOutput: "EXIT 2" },
+      { label: "Caso oculto: carpeta inexistente retorna 1", inputs: [], hidden: true, appendCode: `import io, contextlib
+from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        print("RET", main([str(Path(tmp) / "ausente")]), bool(err.getvalue().strip()))`, expectedOutput: "RET 1 True" },
+    ],
+    astChecks: [{"requireFunctions": ["main"], "message": "Define main(argv=None)."}, {"requireImports": ["argparse", "pathlib", "shutil"], "message": "Importa argparse, pathlib y shutil."}, {"requireTryExcept": true, "message": "Captura SystemExit en try/except."}],
+  },
+  "ej-mauto-5-3": {
+    id: "ej-mauto-5-3",
+    chapterId: "mauto-leccion-5",
+    title: "5.3 CLI de resumen CSV a JSON con --dry-run",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>reporte_cli(argv=None, err_stream=None)</code> con <code>prog='reporte.py'</code> y opciones <code>--entrada</code> (requerida), <code>--salida</code> (requerida) y <code>--dry-run</code>. Si <code>--entrada</code> no existe, escribe en <code>err_stream</code> (o <code>sys.stderr</code>) y retorna <code>1</code>. Lee el CSV de entrada, calcula <code>{'filas': n}</code> y, salvo que <code>--dry-run</code> esté activo, escribe el JSON en <code>--salida</code>. Retorna <code>0</code>.",
+    starterCode: `import argparse
+import csv
+import json
+from pathlib import Path
+import sys
+
+def reporte_cli(argv=None, err_stream=None):
+    pass
+`,
+    solution: `import argparse
+import csv
+import json
+from pathlib import Path
+import sys
+
+def reporte_cli(argv=None, err_stream=None):
+    err = err_stream or sys.stderr
+    p = argparse.ArgumentParser(prog="reporte.py")
+    p.add_argument("--entrada", required=True)
+    p.add_argument("--salida", required=True)
+    p.add_argument("--dry-run", action="store_true")
+    try:
+        ns = p.parse_args(argv)
+    except SystemExit as e:
+        return e.code if isinstance(e.code, int) else 2
+    src = Path(ns.entrada)
+    if not src.exists():
+        print(f"Error: no existe {src.name}", file=err)
+        return 1
+    with src.open("r", encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    resumen = {"filas": len(filas)}
+    if not ns.dry_run:
+        dst = Path(ns.salida)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(json.dumps(resumen, ensure_ascii=False), encoding="utf-8")
+    return 0`,
+    hints: [
+      "Valida src.exists() antes de abrir el archivo.",
+      "Usa csv.DictReader para contar filas de datos sin contar la cabecera.",
+      "Solo escribe dst si not ns.dry_run."
+    ],
+    tests: [
+      { label: "Dry-run no crea salida; ejecución real sí", inputs: [], appendCode: `import json
+from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    b = Path(tmp)
+    (b / "v.csv").write_text("item,monto\\ncafe,1000\\nmiel,2000\\n", encoding="utf-8")
+    out = b / "sub" / "res.json"
+    c1 = reporte_cli(["--entrada", str(b / "v.csv"), "--salida", str(out), "--dry-run"])
+    print("DRY", c1, out.exists())
+    c2 = reporte_cli(["--entrada", str(b / "v.csv"), "--salida", str(out)])
+    print("REAL", c2, json.loads(out.read_text(encoding="utf-8")))`, expectedOutput: "DRY 0 False\nREAL 0 {'filas': 2}" },
+      { label: "Entrada inexistente retorna 1", inputs: [], appendCode: `import io
+from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    err = io.StringIO()
+    c = reporte_cli(["--entrada", str(Path(tmp) / "x.csv"), "--salida", str(Path(tmp) / "o.json")], err_stream=err)
+    print(c, bool(err.getvalue().strip()))`, expectedOutput: "1 True" },
+      { label: "Caso oculto: falta --salida retorna 2", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    print(reporte_cli(["--entrada", "x.csv"], err_stream=err))`, expectedOutput: "2" },
+    ],
+    astChecks: [{"requireFunctions": ["reporte_cli"], "message": "Define reporte_cli."}, {"requireImports": ["argparse", "csv", "json", "pathlib"], "message": "Usa argparse, csv, json y pathlib."}],
+  },
+  "ej-mauto-mb-1": {
+    id: "ej-mauto-mb-1",
+    chapterId: "mauto-proyecto-minibanco-v8",
+    title: "Mini Banco v8 — Etapa 1: Parser CLI con 4 subcomandos",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>crear_parser_minibanco()</code> que devuelva un <code>argparse.ArgumentParser(prog='minibanco')</code> con <code>add_subparsers(dest='cmd', required=True)</code> y los cuatro subcomandos: <code>depositar</code> (<code>--cuenta</code>, <code>--monto</code> int), <code>retirar</code> (<code>--cuenta</code>, <code>--monto</code> int), <code>saldo</code> (<code>--cuenta</code>) y <code>exportar</code> (<code>--salida</code>).",
+    starterCode: `import argparse
+
+def crear_parser_minibanco():
+    pass
+`,
+    solution: `import argparse
+
+def crear_parser_minibanco():
+    p = argparse.ArgumentParser(prog="minibanco")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for nombre in ("depositar", "retirar"):
+        sp = sub.add_parser(nombre)
+        sp.add_argument("--cuenta", required=True)
+        sp.add_argument("--monto", type=int, required=True)
+    ps = sub.add_parser("saldo")
+    ps.add_argument("--cuenta", required=True)
+    pe = sub.add_parser("exportar")
+    pe.add_argument("--salida", required=True)
+    return p`,
+    hints: [
+      "Fija prog='minibanco' en ArgumentParser.",
+      "Usa add_subparsers(dest='cmd', required=True).",
+      "Recuerda type=int y required=True en --monto para depositar y retirar."
+    ],
+    tests: [
+      { label: "Parsea los 4 subcomandos y prog", inputs: [], appendCode: `p = crear_parser_minibanco()
+a1 = p.parse_args(["depositar", "--cuenta", "CL-01", "--monto", "5000"])
+a2 = p.parse_args(["retirar", "--cuenta", "CL-01", "--monto", "1000"])
+a3 = p.parse_args(["saldo", "--cuenta", "CL-01"])
+a4 = p.parse_args(["exportar", "--salida", "rep.csv"])
+print(p.prog, a1.cmd, a1.monto, a2.cmd, a3.cmd, a4.cmd, a4.salida)`, expectedOutput: "minibanco depositar 5000 retirar saldo exportar rep.csv" },
+      { label: "Subcomando faltante falla con código 2", inputs: [], appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    try:
+        crear_parser_minibanco().parse_args([])
+    except SystemExit as e:
+        print("EXIT", e.code)`, expectedOutput: "EXIT 2" },
+      { label: "Caso oculto: monto no entero en depositar falla con código 2", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    try:
+        crear_parser_minibanco().parse_args(["depositar", "--cuenta", "A", "--monto", "xyz"])
+    except SystemExit as e:
+        print("EXIT", e.code)`, expectedOutput: "EXIT 2" },
+    ],
+    astChecks: [{"requireFunctions": ["crear_parser_minibanco"], "message": "Define crear_parser_minibanco()."}, {"requireImports": ["argparse"], "message": "Usa argparse."}, {"requireCalls": ["add_subparsers"], "message": "Usa add_subparsers."}],
+  },
+  "ej-mauto-mb-2": {
+    id: "ej-mauto-mb-2",
+    chapterId: "mauto-proyecto-minibanco-v8",
+    title: "Mini Banco v8 — Etapa 2: Operaciones y errores de dominio",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>main(argv=None, repo=None, err_stream=None)</code> para los subcomandos <code>depositar</code>, <code>retirar</code> y <code>saldo</code> sobre cualquier <code>repo</code> con métodos <code>depositar</code>, <code>retirar</code> y <code>obtener</code>. Retorna <code>0</code> en éxito (imprimiendo <code>OK saldo=&lt;n&gt;</code> en depositar/retirar o <code>&lt;n&gt;</code> en saldo), <code>1</code> ante <code>KeyError</code>, <code>ValueError</code> o <code>sqlite3.IntegrityError</code> (escribiendo en <code>err_stream</code>/<code>stderr</code>), y <code>err.code</code> ante <code>SystemExit</code>.",
+    starterCode: `import argparse
+import sqlite3
+import sys
+
+def main(argv=None, repo=None, err_stream=None):
+    pass
+`,
+    solution: `import argparse
+import sqlite3
+import sys
+
+def main(argv=None, repo=None, err_stream=None):
+    err_out = err_stream or sys.stderr
+    p = argparse.ArgumentParser(prog="minibanco")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for nombre in ("depositar", "retirar"):
+        sp = sub.add_parser(nombre)
+        sp.add_argument("--cuenta", required=True)
+        sp.add_argument("--monto", type=int, required=True)
+    ps = sub.add_parser("saldo")
+    ps.add_argument("--cuenta", required=True)
+    try:
+        ns = p.parse_args(argv)
+    except SystemExit as e:
+        return e.code if isinstance(e.code, int) else 2
+    try:
+        if ns.cmd == "depositar":
+            repo.depositar(ns.cuenta, ns.monto)
+            print(f"OK saldo={repo.obtener(ns.cuenta)['saldo']}")
+        elif ns.cmd == "retirar":
+            repo.retirar(ns.cuenta, ns.monto)
+            print(f"OK saldo={repo.obtener(ns.cuenta)['saldo']}")
+        elif ns.cmd == "saldo":
+            print(repo.obtener(ns.cuenta)["saldo"])
+        return 0
+    except (KeyError, ValueError, sqlite3.IntegrityError) as err:
+        print(f"Error: {err}", file=err_out)
+        return 1`,
+    hints: [
+      "Captura SystemExit al parsear argv para retornar 2 ante sintaxis inválida.",
+      "Captura (KeyError, ValueError, sqlite3.IntegrityError) al invocar repo.",
+      "Imprime el error en err_out (por defecto sys.stderr) y retorna 1."
+    ],
+    tests: [
+      { label: "Depósito, retiro válido, sobregiro y saldo", inputs: [], appendCode: `import io
+class R:
+    def __init__(self): self.c = {"A": {"id": "A", "titular": "Ana", "saldo": 1000}}
+    def obtener(self, i):
+        if i not in self.c: raise KeyError(i)
+        return self.c[i]
+    def depositar(self, i, m):
+        if m <= 0: raise ValueError("monto")
+        self.obtener(i)["saldo"] += m
+    def retirar(self, i, m):
+        if self.obtener(i)["saldo"] < m: raise ValueError("saldo")
+        self.c[i]["saldo"] -= m
+r, err = R(), io.StringIO()
+print("D", main(["depositar", "--cuenta", "A", "--monto", "500"], r, err))
+print("R", main(["retirar", "--cuenta", "A", "--monto", "9999"], r, err), bool(err.getvalue().strip()))
+print("S", main(["saldo", "--cuenta", "A"], r, err))`, expectedOutput: "OK saldo=1500\nD 0\nR 1 True\n1500\nS 0" },
+      { label: "Cuenta inexistente retorna 1", inputs: [], appendCode: `import io
+class R:
+    def obtener(self, i): raise KeyError(i)
+err = io.StringIO()
+print(main(["saldo", "--cuenta", "NO"], R(), err), bool(err.getvalue().strip()))`, expectedOutput: "1 True" },
+      { label: "Caso oculto: subcomando inválido retorna 2", inputs: [], hidden: true, appendCode: `import io, contextlib
+err = io.StringIO()
+with contextlib.redirect_stderr(err):
+    print(main(["invalido"], None, err))`, expectedOutput: "2" },
+    ],
+    astChecks: [{"requireFunctions": ["main"], "message": "Define main(argv=None, repo=None, err_stream=None)."}, {"requireImports": ["argparse", "sqlite3"], "message": "Importa argparse y sqlite3."}, {"requireTryExcept": true, "message": "Maneja errores con try/except."}],
+  },
+  "ej-mauto-mb-3": {
+    id: "ej-mauto-mb-3",
+    chapterId: "mauto-proyecto-minibanco-v8",
+    title: "Mini Banco v8 — Etapa 3: CLI completa (JSON/Memoria + SQLite)",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Completa <code>main(argv=None, repo=None, err_stream=None)</code> agregando el subcomando <code>exportar --salida &lt;ruta&gt;</code>, que exporte las cuentas obtenidas con <code>repo.listar_ordenadas()</code> (o ordenadas por <code>id</code>) a un CSV con cabeceras <code>id,titular,saldo</code>, <code>newline=''</code> y UTF-8 de forma idempotente, devolviendo <code>0</code>.",
+    starterCode: `import argparse
+import csv
+from pathlib import Path
+import sqlite3
+import sys
+
+def main(argv=None, repo=None, err_stream=None):
+    pass
+`,
+    solution: `import argparse
+import csv
+from pathlib import Path
+import sqlite3
+import sys
+
+def main(argv=None, repo=None, err_stream=None):
+    err_out = err_stream or sys.stderr
+    p = argparse.ArgumentParser(prog="minibanco")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for nombre in ("depositar", "retirar"):
+        sp = sub.add_parser(nombre)
+        sp.add_argument("--cuenta", required=True)
+        sp.add_argument("--monto", type=int, required=True)
+    ps = sub.add_parser("saldo")
+    ps.add_argument("--cuenta", required=True)
+    pe = sub.add_parser("exportar")
+    pe.add_argument("--salida", required=True)
+    try:
+        ns = p.parse_args(argv)
+    except SystemExit as e:
+        return e.code if isinstance(e.code, int) else 2
+    try:
+        if ns.cmd == "depositar":
+            repo.depositar(ns.cuenta, ns.monto)
+            print(f"OK saldo={repo.obtener(ns.cuenta)['saldo']}")
+        elif ns.cmd == "retirar":
+            repo.retirar(ns.cuenta, ns.monto)
+            print(f"OK saldo={repo.obtener(ns.cuenta)['saldo']}")
+        elif ns.cmd == "saldo":
+            print(repo.obtener(ns.cuenta)["saldo"])
+        elif ns.cmd == "exportar":
+            out = Path(ns.salida)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            filas = sorted(repo.listar_ordenadas(), key=lambda c: c["id"])
+            with out.open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=["id", "titular", "saldo"])
+                w.writeheader()
+                w.writerows(filas)
+            print(f"Exportadas {len(filas)}")
+        return 0
+    except (KeyError, ValueError, sqlite3.IntegrityError) as err:
+        print(f"Error: {err}", file=err_out)
+        return 1`,
+    hints: [
+      "Crea los directorios padre con out.parent.mkdir(parents=True, exist_ok=True).",
+      "Ordena siempre con sorted(repo.listar_ordenadas(), key=lambda c: c['id']).",
+      "Usa csv.DictWriter con fieldnames=['id', 'titular', 'saldo'] y newline=''."
+    ],
+    tests: [
+      { label: "Idéntico comportamiento en RepoMemoria y RepoSQLite + exportación idempotente", inputs: [], appendCode: `import io, sqlite3, tempfile
+from pathlib import Path
+
+class RepoMem:
+    def __init__(self): self.c = {"CL-02": {"id": "CL-02", "titular": "Diego", "saldo": 3000}, "CL-01": {"id": "CL-01", "titular": "Camila", "saldo": 10000}}
+    def obtener(self, i): return self.c[i]
+    def depositar(self, i, m): self.c[i]["saldo"] += m
+    def retirar(self, i, m):
+        if self.c[i]["saldo"] < m: raise ValueError("saldo")
+        self.c[i]["saldo"] -= m
+    def listar_ordenadas(self): return list(self.c.values())
+
+class RepoSQL:
+    def __init__(self):
+        self.con = sqlite3.connect(":memory:")
+        self.con.row_factory = sqlite3.Row
+        self.con.execute("CREATE TABLE c(id TEXT PRIMARY KEY, titular TEXT, saldo INTEGER CHECK(saldo>=0))")
+        self.con.executemany("INSERT INTO c VALUES (?,?,?)", [("CL-02","Diego",3000),("CL-01","Camila",10000)])
+    def obtener(self, i):
+        r = self.con.execute("SELECT * FROM c WHERE id=?", (i,)).fetchone()
+        if not r: raise KeyError(i)
+        return dict(r)
+    def depositar(self, i, m): self.con.execute("UPDATE c SET saldo=saldo+? WHERE id=?", (m, i))
+    def retirar(self, i, m): self.con.execute("UPDATE c SET saldo=saldo-? WHERE id=?", (m, i))
+    def listar_ordenadas(self): return [dict(r) for r in self.con.execute("SELECT * FROM c ORDER BY id")]
+
+with tempfile.TemporaryDirectory() as tmp:
+    rm, rs = RepoMem(), RepoSQL()
+    err = io.StringIO()
+    for r in (rm, rs):
+        main(["depositar", "--cuenta", "CL-01", "--monto", "5000"], r, err)
+        main(["retirar", "--cuenta", "CL-01", "--monto", "99999"], r, err)
+    p1, p2 = Path(tmp) / "m.csv", Path(tmp) / "s.csv"
+    c1 = main(["exportar", "--salida", str(p1)], rm, err)
+    c2 = main(["exportar", "--salida", str(p2)], rs, err)
+    c3 = main(["exportar", "--salida", str(p2)], rs, err)
+    print(c1, c2, c3, p1.read_text(encoding="utf-8") == p2.read_text(encoding="utf-8"))
+    rs.con.close()`, expectedOutput: "OK saldo=15000\nOK saldo=15000\nExportadas 2\nExportadas 2\nExportadas 2\n0 0 0 True" },
+      { label: "Lista vacía exporta cabecera", inputs: [], appendCode: `import tempfile
+from pathlib import Path
+class R:
+    def listar_ordenadas(self): return []
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp) / "vacio.csv"
+    print(main(["exportar", "--salida", str(out)], R()), out.read_text(encoding="utf-8").strip())`, expectedOutput: "Exportadas 0\n0 id,titular,saldo" },
+      { label: "Caso oculto: exporta en subcarpeta nueva", inputs: [], hidden: true, appendCode: `import tempfile
+from pathlib import Path
+class R:
+    def listar_ordenadas(self): return [{"id": "X-1", "titular": "Sol", "saldo": 500}]
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp) / "a" / "b" / "rep.csv"
+    print(main(["exportar", "--salida", str(out)], R()), out.exists())`, expectedOutput: "Exportadas 1\n0 True" },
+    ],
+    astChecks: [{"requireFunctions": ["main"], "message": "Define main."}, {"requireImports": ["argparse", "csv", "pathlib", "sqlite3"], "message": "Importa argparse, csv, pathlib y sqlite3."}, {"requireCalls": ["sorted"], "message": "Ordena por id con sorted()."}],
+  },
+
 };

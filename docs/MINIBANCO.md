@@ -107,3 +107,14 @@ Mini Banco v7 extiende la arquitectura de **v6 (Módulo 18)** añadiendo persist
 - **Interfaz de repositorio intercambiable (JSON / SQLite):** define los métodos comunes `registrar_cuenta(cuenta_id, titular, saldo)`, `obtener_cuenta(cuenta_id)` y `transferir(origen_id, destino_id, monto)` para que tanto el repositorio en memoria/JSON como `RepositorioSQLite(ruta_o_memoria)` compartan exactamente el mismo contrato y puedan intercambiarse sin tocar la lógica de negocio.
 - **Esquema relacional con restricciones:** tablas `cuentas (id TEXT PRIMARY KEY, titular TEXT NOT NULL, saldo INTEGER NOT NULL CHECK (saldo >= 0))` y `transacciones (id INTEGER PRIMARY KEY AUTOINCREMENT, origen_id TEXT REFERENCES cuentas(id), destino_id TEXT REFERENCES cuentas(id), monto INTEGER NOT NULL CHECK (monto > 0), glosa TEXT NOT NULL)` con `PRAGMA foreign_keys = ON`.
 - **Transferencia atómica (todo o nada):** ejecuta el débito en origen, el crédito en destino y el registro en `transacciones` dentro de una única transacción (`with con:` / `commit()` / `rollback()`). Si cualquier paso falla (por saldo insuficiente o cuenta inexistente), toda la transferencia se revierte dejando ambos saldos intactos.
+## 2H. Evolución a Mini Banco v8 (Ruta Automatización — CLI con `argparse`)
+
+Mini Banco v8 añade una interfaz de línea de comandos (`CLI`) sobre el contrato de repositorio común de **v7 (SQLite / Memoria-JSON)** sin reescribir ni cambiar los nombres públicos previos:
+
+- **Punto de entrada verificable `main(argv=None, repo=None)`:** recibe una lista de argumentos explícita (o usa `sys.argv[1:]` si `argv is None`) y un repositorio cualquiera compatible con el contrato de v7 (`registrar`, `obtener`, `transferir` / `depositar` / `retirar`).
+- **Subcomandos con `argparse` (`prog="minibanco"`):**
+  - `depositar --cuenta ID --monto N`: abona `N > 0` y devuelve código de salida `0`.
+  - `retirar --cuenta ID --monto N`: descuenta `N > 0` si hay saldo suficiente; ante error de dominio (`KeyError`, `ValueError` o sobregiro) escribe en `stderr` y devuelve código distinto de `0` (por ejemplo `1`).
+  - `saldo --cuenta ID`: imprime el saldo actual y devuelve `0` (o `1` si la cuenta no existe).
+  - `exportar --salida RUTA`: exporta las cuentas ordenadas por `id` en formato CSV o JSON hacia el archivo indicado en el VFS/disco.
+- **Intercambiabilidad verificada:** ejecutar exactamente la misma secuencia de subcomandos CLI produce idéntica salida y códigos de retorno tanto con `RepositorioMemoria` como con `RepositorioSQLite` de v7.

@@ -344,16 +344,18 @@ payload = json.load(sys.stdin)
 vfs_default = payload["vfs"]
 out_results = []
 
-def run_code_isolated(code, inputs, extra_files, allow_top_level_await=False):
+def run_code_isolated(code, inputs, extra_files, allow_top_level_await=False, cli_args=None):
     tmp = tempfile.mkdtemp(prefix="pybook_val_")
     orig_cwd = os.getcwd()
     orig_path = list(sys.path)
+    orig_argv = list(sys.argv)
     orig_stdout, orig_stderr = sys.stdout, sys.stderr
     orig_input = builtins.input
     buf = io.StringIO()
     try:
         os.chdir(tmp)
         sys.path.insert(0, tmp)
+        sys.argv = ["script.py"] + [str(a) for a in (cli_args or [])]
         for fname, content in (extra_files or {}).items():
             parent = os.path.dirname(fname)
             if parent:
@@ -410,6 +412,7 @@ def run_code_isolated(code, inputs, extra_files, allow_top_level_await=False):
         sys.stdout, sys.stderr = orig_stdout, orig_stderr
         os.chdir(orig_cwd)
         sys.path[:] = orig_path
+        sys.argv = orig_argv
         # Cleanup modules imported from tmp
         for mname, mod in list(sys.modules.items()):
             mfile = getattr(mod, "__file__", None)
@@ -432,7 +435,8 @@ for task in payload["tasks"]:
             task["code"],
             task.get("inputs", []),
             files,
-            allow_top_level_await=task.get("allowTopLevelAwait", False)
+            allow_top_level_await=task.get("allowTopLevelAwait", False),
+            cli_args=task.get("args")
         )
         r["id"] = task["id"]
         r["kind"] = "exec"
@@ -511,6 +515,17 @@ function extractPlaygrounds(chapters) {
       const useVfs = /data-vfs="true"/i.test(attrs);
       const expErrMatch = attrs.match(/data-expected-error="([^"]+)"/i);
       const expectedError = expErrMatch ? expErrMatch[1].trim() : null;
+      const argsMatch = attrs.match(/data-args=(?:"([^"]*)"|'([^']*)')/i);
+      let args = null;
+      if (argsMatch) {
+        const rawArgs = decodeHtmlEntities(argsMatch[1] ?? argsMatch[2] ?? "").trim();
+        if (rawArgs.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(rawArgs);
+            if (Array.isArray(parsed)) args = parsed.map((x) => String(x));
+          } catch {}
+        }
+      }
       const inputsMatch = attrs.match(/data-inputs="([^"]*)"/i);
       let inputs = [];
       if (inputsMatch) {
@@ -561,7 +576,8 @@ function extractPlaygrounds(chapters) {
         extraFiles,
         useVfs,
         expectedError,
-        inputs
+        inputs,
+        args
       });
     }
   }
@@ -884,6 +900,7 @@ for (const pg of playgrounds) {
     files: pg.extraFiles,
     useVfs: pg.useVfs,
     inputs: pg.inputs || [],
+    args: pg.args || null,
     allowTopLevelAwait: true,
     meta: pg
   });
@@ -925,6 +942,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
       files: t.filesOverride ? { ...extraSolFiles, ...t.filesOverride } : extraSolFiles,
       useVfs: Boolean(ex.useVfs),
       inputs: t.inputs || [],
+      args: t.args || null,
       allowTopLevelAwait: true,
       exId,
       testIdx: ti,
@@ -949,6 +967,7 @@ for (const [exId, ex] of Object.entries(exercises)) {
       files: t.filesOverride ? { ...extraStarterFiles, ...t.filesOverride } : extraStarterFiles,
       useVfs: Boolean(ex.useVfs),
       inputs: t.inputs || [],
+      args: t.args || null,
       allowTopLevelAwait: true,
       exId,
       testIdx: ti,

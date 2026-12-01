@@ -176,7 +176,8 @@
         code,
         inputs: Array.isArray(inputs) ? inputs : [],
         interactive,
-        files: options.files || null
+        files: options.files || null,
+        args: Array.isArray(options.args) ? options.args.map(String) : []
       },
       timeoutMs
     );
@@ -209,7 +210,7 @@
     return res.report || [];
   }
 
-  async function runWithInlineInput(code, outputEl, initialInputs = [], files = null, syncVfs = false) {
+  async function runWithInlineInput(code, outputEl, initialInputs = [], files = null, syncVfs = false, args = []) {
     const { escapeHtml } = PyBook;
     const collected = Array.isArray(initialInputs) ? [...initialInputs] : [];
 
@@ -217,7 +218,7 @@
     if (existingPrompt) existingPrompt.remove();
 
     while (true) {
-      const res = await runPythonCode(code, collected, { interactive: true, files, syncVfs });
+      const res = await runPythonCode(code, collected, { interactive: true, files, syncVfs, args });
       if (!res.needInput) {
         outputEl.textContent = res.output;
         if (!res.ok) outputEl.classList.add("has-error");

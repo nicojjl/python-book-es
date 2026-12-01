@@ -865,3 +865,38 @@ test("MDB (ej-mdb-1..5) y Mini Banco v7 (ej-mdb-mb-1..3) rechazan trampas y apru
 });
 
 console.log(`\n✅ Total actualizado MDB + Mini Banco v7: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("MAUTO anti-trampa específico: parseo manual con split(), sin sorted(), sin shutil/argparse rechazados", () => {
+  // 1. split() en vez de argparse (ej-mauto-2-1)
+  const ex21 = exercises["ej-mauto-2-1"];
+  assert.equal(runAst('import argparse\ndef construir_parser():\n    return "a,b".split(",")', ex21.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex21.solution, ex21.astChecks).every((x) => x.ok), true);
+
+  // 2. Sin sorted() en recorridos de archivos (ej-mauto-3-1, ej-mauto-3-2)
+  const ex31 = exercises["ej-mauto-3-1"];
+  assert.equal(runAst('from pathlib import Path\ndef listar_por_extension(c, e):\n    return [p.name for p in Path(c).rglob("*")]', ex31.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex31.solution, ex31.astChecks).every((x) => x.ok), true);
+
+  // 3. Sin add_subparsers en Mini Banco v8 (ej-mauto-mb-1)
+  const mb1 = exercises["ej-mauto-mb-1"];
+  assert.equal(runAst('import argparse\ndef crear_parser_minibanco():\n    return argparse.ArgumentParser()', mb1.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb1.solution, mb1.astChecks).every((x) => x.ok), true);
+});
+
+test("MAUTO (ej-mauto-1..5) y Mini Banco v8 (ej-mauto-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const mautoIds = [
+    "ej-mauto-1-1", "ej-mauto-1-2",
+    "ej-mauto-2-1", "ej-mauto-2-2", "ej-mauto-2-3",
+    "ej-mauto-3-1", "ej-mauto-3-2", "ej-mauto-3-3",
+    "ej-mauto-4-1", "ej-mauto-4-2",
+    "ej-mauto-5-1", "ej-mauto-5-2", "ej-mauto-5-3",
+    "ej-mauto-mb-1", "ej-mauto-mb-2", "ej-mauto-mb-3"
+  ];
+  for (const id of mautoIds) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado MAUTO + Mini Banco v8: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

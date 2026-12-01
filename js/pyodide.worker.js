@@ -477,7 +477,7 @@ def _analyze(source, checks_json):
 `;
 
 self.onmessage = async (e) => {
-  const { id, action, code, inputs, interactive, checksJson, files } = e.data;
+  const { id, action, code, inputs, interactive, checksJson, files, args } = e.data;
   try {
     const py = await getPyodide();
     self.postMessage({ id, type: "ready" });
@@ -594,6 +594,10 @@ __tc_json__ = json.dumps(__issues__)
     globals.set("__judge_inputs__", pyInputs);
     pyInputs.destroy();
     globals.set("__interactive_mode__", Boolean(interactive));
+    const argList = Array.isArray(args) ? args.map(String) : [];
+    const pyArgs = py.toPy(argList);
+    globals.set("__judge_args__", pyArgs);
+    pyArgs.destroy();
 
     const pyFiles = py.toPy(files && typeof files === "object" ? files : {});
     globals.set("__virtual_files__", pyFiles);
@@ -602,6 +606,8 @@ __tc_json__ = json.dumps(__issues__)
     const wrapper = `
 import builtins as __builtins_mod__, importlib as __importlib__, os as __os_mod__, sys as __sys_mod__
 __sys_mod__.modules.pop("this", None)
+__orig_argv__ = list(__sys_mod__.argv)
+__sys_mod__.argv = ["script.py"] + list(__judge_args__)
 if "." not in __sys_mod__.path:
     __sys_mod__.path.insert(0, ".")
 for __fname__, __fcontent__ in __virtual_files__.items():
@@ -634,13 +640,17 @@ def __judge_input__(prompt=""):
 
 __builtins_mod__.input = __judge_input__
 __need_prompt__ = None
+__exit_code__ = 0
 try:
     _ns = {"__name__": "__main__"}
     exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)
 except __NeedInputSignal__ as sig:
     __need_prompt__ = sig.prompt
+except SystemExit as __se__:
+    __exit_code__ = 0 if __se__.code is None else __se__.code
 finally:
     __builtins_mod__.input = __orig_input__
+    __sys_mod__.argv = __orig_argv__
 
 __vfs_snapshot__ = {}
 for __root__, __dirs__, __fnames__ in __os_mod__.walk("."):
@@ -675,13 +685,16 @@ for __root__, __dirs__, __fnames__ in __os_mod__.walk("."):
           vfsSnapshot
         });
       } else {
+        const exitCode = globals.get("__exit_code__");
+        const exitOk = exitCode === 0 || exitCode === null || exitCode === undefined;
         const rawOutput = logs.join("\n");
         self.postMessage({
           id,
-          ok: true,
+          ok: exitOk,
+          exitCode: exitOk ? 0 : exitCode,
           needInput: false,
           rawOutput,
-          output: logs.length ? rawOutput : "(Ejecución completada sin salida)",
+          output: logs.length ? rawOutput : (exitOk ? "(Ejecución completada sin salida)" : `SystemExit(${exitCode})`),
           vfsSnapshot
         });
       }

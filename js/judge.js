@@ -571,7 +571,8 @@
             const testFiles = t.filesOverride ? { ...(files || {}), ...t.filesOverride } : files;
             const res = await runPythonCode(testCode, t.inputs || [], {
               files: testFiles,
-              timeoutMs: t.timeoutMs
+              timeoutMs: t.timeoutMs,
+              args: Array.isArray(t.args) ? t.args : []
             });
             const passed = res.ok && matchTestOutput(res.rawOutput, t);
             const expectedText = t.hidden

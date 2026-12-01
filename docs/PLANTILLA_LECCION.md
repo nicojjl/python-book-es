@@ -172,3 +172,9 @@ En `data/exercises.js`:
 
 - `data-expected-error="TipoError"`: declara que un playground está diseñado para provocar una excepción controlada (por ejemplo `ValueError`, `TypeError`, `KeyError`). El validador exige que falle exactamente con ese tipo de error.
 - `data-inputs="val1|val2|..."`: proporciona entradas simuladas (separadas por `|` o como arreglo JSON) para que `npm run validate` ejecute playgrounds con `input()` sin marcarlos como `SKIP`. En el navegador, el estudiante sigue respondiendo de forma interactiva.
+
+
+## Inyección uniforme de argumentos CLI (`data-args` y `t.args`)
+
+- **Playgrounds (`.code-playground`):** admite opcionalmente `data-args='["--opcion", "valor"]'` (JSON válido de cadenas). Tanto el navegador (`app.js` → `js/pyodide.js` → `js/pyodide.worker.js`) como `tools/validate.mjs` establecen `sys.argv = ["script.py", *args]` antes de ejecutar el bloque.
+- **Tests de ejercicios (`data/exercises.js`):** cada caso `t` puede incluir `args: ["--opcion", "valor"]`, inyectado con exactamente el mismo formato en `js/judge.js` y `tools/validate.mjs`.

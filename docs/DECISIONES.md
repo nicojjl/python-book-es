@@ -222,3 +222,18 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   6. `mdb-resumen`: Resumen de la Ruta de Bases de Datos.
   7. `mdb-proyecto-minibanco-v7`: Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable.
   - *Efecto sobre índice y `localStorage`:* M0–M18 conservan exactamente sus módulos, orden, IDs y progreso guardado. `mdb` se muestra en una carpeta separada al final del índice («Rutas de Especialización (Opcional)»), sumando 7 capítulos y 16 ejercicios (`ej-mdb-*`) sin tocar M0–M18.
+## D30. Lote 5B — Ruta opcional de Automatización (`mauto`), inyección uniforme de `sys.argv` y Mini Banco v8 (2026-11-30)
+
+- **Tabla de viabilidad técnica en Pyodide 0.26.4 vs CPython 3.12 local:**
+  - *Ejecutable real (biblioteca estándar en ambos):* `if __name__ == "__main__":`, `sys.argv` (inyectado uniformemente vía `args` / `data-args`), `argparse.ArgumentParser(prog=...).parse_args(lista)`, `SystemExit(n)` (capturado por worker y validador), `sys.stdout` y `sys.stderr`, `pathlib.Path`, `shutil` (`copy2`, `move`), `os.walk`, `glob.glob`, `tempfile.TemporaryDirectory`, `os.environ`, `csv`, `json` y `logging` a archivo en el VFS.
+  - *Solo lectura / referencia CPython 3.12 local (no ejecutable o sin efecto real en navegador):* `subprocess`, `os.system`, programación de tareas (`cron`, Programador de tareas de Windows), permisos POSIX reales (`PermissionError` en disco real) y `signal`/`sched` con esperas reales. En el navegador nunca se finge su ejecución: se documentan con salidas reales de CPython 3.12 en bloque rotulado «En tu computador».
+- **Formato uniforme de argumentos CLI (`a4cc7cd`):** `js/pyodide.js`, `js/pyodide.worker.js`, `js/judge.js`, `app.js` y `tools/validate.mjs` soportan `data-args='[...]'` en playgrounds y `args: [...]` en tests de ejercicios estableciendo `sys.argv = ["script.py", *args]`. Documentado en `docs/PLANTILLA_LECCION.md`.
+- **Estructura de `mauto` ("Ruta: Automatización", `track-rutas` opcional):**
+  1. `mauto-leccion-1`: Del script al programa reutilizable (`__main__`, `main()`, códigos de salida).
+  2. `mauto-leccion-2`: `sys.argv` y `argparse` (posicionales, opciones, banderas, `choices`, `--help`).
+  3. `mauto-leccion-3`: Automatizar archivos (`pathlib`, `os.walk`, `shutil`, modo `--dry-run`).
+  4. `mauto-leccion-4`: Entrada, salida y bitácoras (`stdin`, `stdout` vs `stderr`, CSV/JSON, `logging` a archivo).
+  5. `mauto-leccion-5`: Scripts robustos, idempotencia y proyecto organizador con `--dry-run`.
+  6. `mauto-resumen`: Resumen de la Ruta de Automatización (tabla tarea → herramienta).
+  7. `mauto-proyecto-minibanco-v8`: Proyecto: Mini Banco v8 — CLI con `argparse` sobre JSON y SQLite.
+  - *Efecto sobre índice y `localStorage`:* M0–M18 y `mdb` permanecen intactos; `mauto` se agrega en `track-rutas` sumando 7 capítulos y 16 ejercicios (`ej-mauto-*`). Totales finales del libro: **21 módulos**, **143 capítulos** y **321 ejercicios**.
