@@ -87,6 +87,9 @@ assert.match(pyodideSrc, /renderDebugPanel/, "pyodide.js debe exportar renderDeb
 assert.match(appSrc, /debug-btn/, "app.js debe integrar botón Paso a paso en playgrounds");
 assert.match(judgeSrc, /debug-btn/, "judge.js debe integrar botón Paso a paso en ejercicios");
 assert.match(judgeSrc, /Estilo y diseño \(PEP 8/, "judge.js debe mostrar sección de estilo PEP 8");
+assert.ok(!judgeSrc.includes("editorsByFile"), "judge.js no debe referenciar editorsByFile inexistente");
+assert.ok(!judgeSrc.includes("test.hidden"), "judge.js debe usar t.hidden en el bucle de tests");
+assert.ok(judgeSrc.includes("runStyleCheck(mainCode)"), "judge.js debe pasar mainCode a runStyleCheck");
 console.log("  ✅ Contratos de editor, depurador y style50 verificados en todos los módulos");
 
 console.log("\n✅ test:fase2 OK.");

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "0890ff1c61";
+const CACHE_VERSION = "205b7f4713";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -17,7 +17,7 @@ const PRECACHE_SHELL = [
   "js/eval.js?v=8c0b393c",
   "js/highlighter.js?v=0e0af63f",
   "js/hints-logic.js?v=6bbbc890",
-  "js/judge.js?v=db15f55f",
+  "js/judge.js?v=6de7463c",
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=05b61603",
   "js/storage.js?v=8311978f",

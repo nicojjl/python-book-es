@@ -346,7 +346,7 @@
           debugBtn.disabled = true;
           debugBtn.textContent = "Trazando...";
           try {
-            const curCode = editorsByFile[activeFile]?.ta?.value || "";
+            const { mainCode: curCode } = getPayloadFiles();
             const res = await PyBook.runDebugTrace(curCode);
             PyBook.renderDebugPanel(debugPanel, curCode, res);
           } catch (err) {
@@ -591,8 +591,8 @@
                   ? t.expectedLines.join("\n")
                   : t.expectedOutput ?? "(Salida esperada)";
             testResults.push({
-              label: t.hidden ? `${t.label} [Oculto]` : t.label,
-                hidden: Boolean(test.hidden),
+              label: t.label,
+              hidden: Boolean(t.hidden),
               passed,
               inputs: t.hidden ? [] : t.inputs || [],
               expected: expectedText,
@@ -625,7 +625,7 @@
           let styleReport = null;
           if (typeof PyBook.runStyleCheck === "function") {
             try {
-              const sRes = await PyBook.runStyleCheck(userCode);
+              const sRes = await PyBook.runStyleCheck(mainCode);
               if (sRes && sRes.report) styleReport = sRes.report;
             } catch {
               styleReport = null;
