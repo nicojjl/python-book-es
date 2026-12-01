@@ -93,13 +93,13 @@ except json.decoder.JSONDecodeError as err:
   <p class="quiz-prompt">1. ¿Por qué nunca debes usar <code>eval()</code> para convertir el cuerpo de una petición HTTP en diccionario?</p>
   <label class="quiz-option" data-feedback="¡Exacto! json.loads() solo parsea datos JSON sin ejecutar código."><input type="radio" name="mwebl5q1" value="a" /> Porque ejecuta código Python arbitrario enviado por el atacante; debes usar <code>json.loads()</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: el problema crítico es la ejecución remota de código."><input type="radio" name="mwebl5q1" value="b" /> Porque <code>eval()</code> no acepta números enteros.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: corre localmente y es muy peligroso sobre entradas externas."><input type="radio" name="mwebl5q1" value="c" /> Porque <code>eval()</code> requiere conexión a internet.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: corre localmente y es muy peligroso sobre entradas externas."><input type="radio" name="mwebl5q1" value="c" /> Porque <code>eval()</code> requiere conexión a internet activa para descargar el esquema JSON antes de validar los tipos.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso AUTO-L1: ¿dónde deben almacenarse los tokens o contraseñas reales de una API?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita filtrar credenciales al compartir o subir el código."><input type="radio" name="mwebl5q2" value="a" /> En variables de entorno (<code>os.environ</code>) o gestores de secretos, nunca escritos en el código fuente.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: quedaría expuesta en el repositorio."><input type="radio" name="mwebl5q2" value="b" /> En una variable global al inicio de <code>app.py</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: quedaría expuesta en el repositorio."><input type="radio" name="mwebl5q2" value="b" /> En una variable global escrita en mayúsculas al inicio de <code>app.py</code> para que Git la respalde en cada commit.</label>
   <label class="quiz-option" data-feedback="Incorrecto: jamás se deben exponer secretos en respuestas."><input type="radio" name="mwebl5q2" value="c" /> Dentro de los mensajes de error <code>401</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

@@ -107,14 +107,14 @@ candado.release()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué garantiza el uso de <code>with lock:</code> frente a llamar a <code>lock.acquire()</code> y <code>lock.release()</code> por separado?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Evita candados huérfanos que bloquean el resto del programa."><input type="radio" name="m18l2q1" value="a" /> Que el candado siempre se libera al salir del bloque, incluso si ocurre una excepción.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: Lock sincroniza memoria compartida, no elimina el GIL."><input type="radio" name="m18l2q1" value="b" /> Que el código corre en varios núcleos saltándose el GIL.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: Lock sincroniza memoria compartida, no elimina el GIL."><input type="radio" name="m18l2q1" value="b" /> Que el código protegido se ejecuta en varios núcleos de CPU simultáneamente saltándose el GIL.</label>
   <label class="quiz-option" data-feedback="Incorrecto: join() sigue siendo necesario para esperar la finalización."><input type="radio" name="m18l2q1" value="c" /> Que los hilos no necesitan <code>.join()</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: si dos hilos escriben logs concurrentes con formato <code>YYYY-MM-DD [NIVEL] msg</code>, ¿qué herramienta de M17 permite extraer esos campos por nombre al auditarlos?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Mantienen el parser legible y resistente a cambios."><input type="radio" name="m18l2q2" value="a" /> Grupos con nombre <code>(?P&lt;campo&gt;...)</code> y <code>m.groupdict()</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: dedent solo quita sangría común."><input type="radio" name="m18l2q2" value="b" /> <code>textwrap.dedent()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: dedent solo quita sangría común."><input type="radio" name="m18l2q2" value="b" /> La función <code>textwrap.dedent()</code> combinada con <code>str.split()</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: eso solo codifica caracteres ASCII a bytes."><input type="radio" name="m18l2q2" value="c" /> <code>.encode('ascii')</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -122,7 +122,7 @@ candado.release()</textarea>
   <p class="quiz-prompt">3. ¿Cómo se previene un <span lang="en">deadlock</span> cuando una transferencia necesita bloquear tanto la cuenta origen como la cuenta destino?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Rompe la espera circular que origina el deadlock."><input type="radio" name="m18l2q3" value="a" /> Adquiriendo siempre ambos candados en un orden global determinista (por ejemplo, ordenando los IDs de cuenta).</label>
   <label class="quiz-option" data-feedback="Incorrecto: eso reintroduce condiciones de carrera."><input type="radio" name="m18l2q3" value="b" /> Eliminando los candados por completo.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: dormir no garantiza exclusión mutua ni elimina deadlocks."><input type="radio" name="m18l2q3" value="c" /> Usando <code>time.sleep(1)</code> antes de cada transferencia.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: dormir no garantiza exclusión mutua ni elimina deadlocks."><input type="radio" name="m18l2q3" value="c" /> Usando <code>time.sleep(1)</code> antes de adquirir cada candado para garantizar que ningún otro hilo esté esperando al mismo tiempo.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

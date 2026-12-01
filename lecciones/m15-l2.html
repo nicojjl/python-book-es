@@ -165,13 +165,13 @@ tomllib.loads(roto)</textarea>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M14) Si quisieras traducir un <code>tomllib.TOMLDecodeError</code> a una excepción propia <code>ConfigInvalidaError</code> sin perder la causa, ¿qué sintaxis usas?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: raise ConfigInvalidaError(...) from err preserva el TOMLDecodeError en __cause__."><input type="radio" name="m15l2q2" value="a" /> <code>raise ConfigInvalidaError("TOML roto") from err</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: except: pass ocultaría por completo el error de configuración."><input type="radio" name="m15l2q2" value="b" /> <code>except: pass</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: except: pass ocultaría por completo el error de configuración."><input type="radio" name="m15l2q2" value="b" /> Capturar el error con <code>except Exception: pass</code> y continuar.</label>
           <label class="quiz-option" data-feedback="Incorrecto: return None pierde la información de dónde falló el archivo TOML."><input type="radio" name="m15l2q2" value="c" /> <code>return None</code></label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Qué ventaja central tiene <code>pyproject.toml</code> frente a mantener solo <code>requirements.txt</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: pyproject.toml no ejecuta código por sí solo; es un formato declarativo."><input type="radio" name="m15l2q3" value="a" /> Compila Python a código máquina automáticamente.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: pyproject.toml no ejecuta código por sí solo; es un formato declarativo."><input type="radio" name="m15l2q3" value="a" /> Compila automáticamente todos los módulos Python del repositorio a código máquina nativo antes de instalar dependencias.</label>
           <label class="quiz-option" data-feedback="Incorrecto: los entornos virtuales siguen siendo igual de necesarios."><input type="radio" name="m15l2q3" value="b" /> Elimina la necesidad de usar entornos virtuales.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Centraliza metadatos del paquete, dependencias principales, dependencias opcionales y configuración de herramientas en un estándar único."><input type="radio" name="m15l2q3" value="c" /> Unifica metadatos, dependencias principales/opcionales y configuración de herramientas en un solo estándar.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

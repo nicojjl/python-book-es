@@ -141,14 +141,14 @@ with open("faltante.csv", encoding="utf-8", newline="") as f:
           <p class="quiz-prompt">1. ¿Por qué conviene pasar <code>newline=""</code> al abrir un archivo para <code>csv.DictWriter</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: no elimina los encabezados; controla cómo se traducen los saltos de línea."><input type="radio" name="m14l5q1" value="a" /> Para omitir los encabezados de columna.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Permite que el módulo csv gestione los saltos de línea sin insertar filas en blanco dobles en Windows."><input type="radio" name="m14l5q1" value="b" /> Para evitar líneas en blanco duplicadas al delegar los saltos de línea al módulo <code>csv</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: csv siempre lee cadenas; newline='' no cambia los tipos de datos."><input type="radio" name="m14l5q1" value="c" /> Para convertir automáticamente los números a <code>int</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: csv siempre lee cadenas; newline='' no cambia los tipos de datos."><input type="radio" name="m14l5q1" value="c" /> Para que Python convierta automáticamente las columnas numéricas a <code>int</code> al leer filas del archivo.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M13) Al escribir <code>Path("datos") / "ventas.csv"</code>, ¿qué método especial de Python implementa el operador <code>/</code> en <code>Path</code>?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: Path sobrecarga __truediv__ para unir segmentos de ruta con el operador /."><input type="radio" name="m14l5q2" value="a" /> Sobrecarga de operadores (<code>__truediv__</code>).</label>
           <label class="quiz-option" data-feedback="Incorrecto: __len__ responde a len(), no al operador /."><input type="radio" name="m14l5q2" value="b" /> <code>__len__</code></label>
-          <label class="quiz-option" data-feedback="Incorrecto: __slots__ gestiona atributos en memoria."><input type="radio" name="m14l5q2" value="c" /> <code>__slots__</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: __slots__ gestiona atributos en memoria."><input type="radio" name="m14l5q2" value="c" /> La optimización de memoria con <code>__slots__</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">

@@ -124,13 +124,13 @@ except ValueError as err:
   <p class="quiz-prompt">1. ¿Por qué debes usar <code>csv.DictReader</code> en lugar de <code>linea.split(',')</code> al leer tablas CSV?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Evita desalinear columnas cuando un texto contiene comas."><input type="radio" name="mdatosl1q1" value="a" /> Porque <code>csv</code> respeta campos con comas internas entre comillas y asocia cada valor al nombre de su columna.</label>
   <label class="quiz-option" data-feedback="Incorrecto: existe, pero no entiende el formato RFC de comillas CSV."><input type="radio" name="mdatosl1q1" value="b" /> Porque <code>split(',')</code> no existe en Python 3.12.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: csv entrega cadenas y tú conviertes cada tipo explícitamente."><input type="radio" name="mdatosl1q1" value="c" /> Para convertir automáticamente todas las cadenas en <code>float</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: csv entrega cadenas y tú conviertes cada tipo explícitamente."><input type="radio" name="mdatosl1q1" value="c" /> Para convertir automáticamente todas las cadenas numéricas del archivo en <code>float</code> y eliminar las filas con valores faltantes.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M14: ¿qué ventaja ofrece <code>Decimal('0.1') + Decimal('0.2')</code> frente a <code>0.1 + 0.2</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita sorpresas como 0.30000000000000004 en montos."><input type="radio" name="mdatosl1q2" value="a" /> Calcula aritmética decimal exacta sin errores binarios de redondeo, ideal para dinero.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: su propósito es la exactitud decimal, no el cálculo vectorial."><input type="radio" name="mdatosl1q2" value="b" /> Es más rápido en cálculos de matrices 3D.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: su propósito es la exactitud decimal, no el cálculo vectorial."><input type="radio" name="mdatosl1q2" value="b" /> Es más rápido en cálculos de matrices 3D porque utiliza instrucciones de hardware flotante de 64 bits.</label>
   <label class="quiz-option" data-feedback="Incorrecto: debes validar cadenas vacías antes de construir un Decimal."><input type="radio" name="mdatosl1q2" value="c" /> Ignora las celdas vacías automáticamente.</label>
   <div class="quiz-feedback"></div>
 </div>

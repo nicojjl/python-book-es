@@ -101,13 +101,13 @@ for texto in ('{malo', '{"nombre": "Café"}'):
   <p class="quiz-prompt">2. Repaso M14: ¿qué excepción lanza <code>json.loads</code> cuando recibe un texto que no es JSON válido?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Capturarla te permite devolver 400 Bad Request de forma controlada."><input type="radio" name="mwebl2q2" value="a" /> <code>json.decoder.JSONDecodeError</code> (subclase de <code>ValueError</code>).</label>
   <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre al acceder a una clave faltante en un diccionario."><input type="radio" name="mwebl2q2" value="b" /> <code>KeyError</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con JSON."><input type="radio" name="mwebl2q2" value="c" /> <code>ZeroDivisionError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con JSON."><input type="radio" name="mwebl2q2" value="c" /> <code>ZeroDivisionError</code> (subclase directa de <code>ArithmeticError</code>).</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Por qué conviene usar <code>sort_keys=True</code> en <code>json.dumps</code> dentro de una API didáctica y pruebas?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Evita falsos fallos al comparar respuestas JSON."><input type="radio" name="mwebl2q3" value="a" /> Garantiza que la cadena JSON resultante tenga siempre el mismo orden determinista de claves.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: solo ordena las claves alfabéticamente."><input type="radio" name="mwebl2q3" value="b" /> Cifra el contenido con contraseña.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo ordena las claves alfabéticamente."><input type="radio" name="mwebl2q3" value="b" /> Cifra automáticamente el contenido JSON con contraseña para que pueda viajar seguro por redes públicas.</label>
   <label class="quiz-option" data-feedback="Incorrecto: conserva exactamente la estructura JSON."><input type="radio" name="mwebl2q3" value="c" /> Convierte listas en tuplas.</label>
   <div class="quiz-feedback"></div>
 </div>

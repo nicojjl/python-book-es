@@ -206,7 +206,7 @@ print("Codigo retorno:", code, "| stderr:", buf.getvalue().strip())</textarea>
   <p class="quiz-prompt">1. ¿Por qué <code>main(argv=None, repo=None)</code> recibe ambos parámetros opcionales en Mini Banco v8?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Permite verificar la CLI de forma determinista con ambos backends."><input type="radio" name="mautombq1" value="a" /> Para ejecutar con <code>sys.argv[1:]</code> en consola real y poder inyectar listas y repositorios JSON o SQLite en pruebas.</label>
   <label class="quiz-option" data-feedback="Incorrecto: argparse funciona con cualquier objeto."><input type="radio" name="mautombq1" value="b" /> Porque <code>argparse</code> prohíbe usar clases.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: RepositorioSQLite mantiene todas sus restricciones activas."><input type="radio" name="mautombq1" value="c" /> Para desactivar las restricciones de SQLite.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: RepositorioSQLite mantiene todas sus restricciones activas."><input type="radio" name="mautombq1" value="c" /> Para desactivar las restricciones de integridad de SQLite y evitar que <code>argparse</code> valide los subcomandos al correr pruebas.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">

@@ -107,7 +107,7 @@ asyncio.run(main())</textarea>
   <p class="quiz-prompt">1. ¿Para qué sirve <code>asyncio.Semaphore(3)</code> al consultar 50 sucursales con <code>asyncio.gather</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Protege los servicios externos contra saturación."><input type="radio" name="m18l5q1" value="a" /> Para garantizar que a lo sumo 3 corrutinas estén activas simultáneamente dentro de la sección controlada.</label>
   <label class="quiz-option" data-feedback="Incorrecto: todas las 50 se ejecutan, solo que por turnos de a 3."><input type="radio" name="m18l5q1" value="b" /> Para cancelar automáticamente las otras 47 sucursales.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: asyncio sigue corriendo en un único bucle de eventos."><input type="radio" name="m18l5q1" value="c" /> Para ejecutar el código en 3 procesos del sistema operativo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: asyncio sigue corriendo en un único bucle de eventos."><input type="radio" name="m18l5q1" value="c" /> Para distribuir automáticamente el código en 3 procesos independientes del sistema operativo y evitar el GIL.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
@@ -121,7 +121,7 @@ asyncio.run(main())</textarea>
   <p class="quiz-prompt">3. ¿Qué excepción lanza <code>asyncio.wait_for(coro, timeout=0.01)</code> en Python 3.12 cuando la corrutina excede el límite?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Puedes capturar TimeoutError para devolver un valor de respaldo."><input type="radio" name="m18l5q3" value="a" /> <code>TimeoutError</code> (y cancela la corrutina interna).</label>
   <label class="quiz-option" data-feedback="Incorrecto: KeyError corresponde a claves faltantes en diccionarios."><input type="radio" name="m18l5q3" value="b" /> <code>KeyError</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: lanza TimeoutError explícitamente."><input type="radio" name="m18l5q3" value="c" /> Ninguna; devuelve <code>None</code> silenciosamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: lanza TimeoutError explícitamente."><input type="radio" name="m18l5q3" value="c" /> Ninguna; devuelve <code>None</code> silenciosamente sin cancelar la tarea.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

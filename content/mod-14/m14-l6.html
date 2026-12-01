@@ -101,7 +101,7 @@ print("Tipo recuperado:", type(cargado["fecha"]).__name__, "| Año:", cargado["f
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Por qué conviene escribir una función <code>default=</code> propia en lugar de pasar <code>default=str</code> a <code>json.dumps()</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: default=str funciona en Python 3.12, pero es demasiado permisivo y enmascara bugs."><input type="radio" name="m14l6q1" value="a" /> Porque <code>default=str</code> fue eliminado en Python 3.12.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: default=str funciona en Python 3.12, pero es demasiado permisivo y enmascara bugs."><input type="radio" name="m14l6q1" value="a" /> Porque <code>default=str</code> fue eliminado en Python 3.12 y el módulo <code>json</code> ahora exige una función personalizada para cualquier cadena.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Un serializador propio convierte solo los tipos esperados (como datetime a ISO 8601) y lanza TypeError ante objetos inesperados."><input type="radio" name="m14l6q1" value="b" /> Porque controla exactamente qué tipos se serializan (como <code>datetime</code> a ISO 8601) y rechaza objetos inesperados con <code>TypeError</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: ambos producen JSON de texto; la diferencia es la validación estricta de tipos."><input type="radio" name="m14l6q1" value="c" /> Porque <code>default=str</code> genera archivos binarios.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

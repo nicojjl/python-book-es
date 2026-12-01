@@ -90,7 +90,7 @@ print("Ejemplo de comprension:", [n * n for n in range(1, 5)])</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">4. ¿Cuál es la diferencia clave entre <code>if/elif</code> y múltiples <code>if</code> seguidos? (<a href='#m4-leccion-1'>M4-L1</a>)</p>
   <label class="quiz-option" data-feedback="Correcto: las ramas elif son mutuamente excluyentes (M4-L1)."><input type="radio" name="mdiagqq4" value="a" /> Con <code>if/elif</code> se ejecuta como máximo una rama.</label>
-  <label class="quiz-option" data-feedback="Revisa condicionales en M4-L1."><input type="radio" name="mdiagqq4" value="b" /> <code>elif</code> repite el bloque varias veces.</label>
+  <label class="quiz-option" data-feedback="Revisa condicionales en M4-L1."><input type="radio" name="mdiagqq4" value="b" /> <code>elif</code> repite el bloque en bucle mientras la condición sea cierta.</label>
   <label class="quiz-option" data-feedback="Revisa control de flujo en M4-L1."><input type="radio" name="mdiagqq4" value="c" /> No hay diferencia.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -126,7 +126,7 @@ print("Ejemplo de comprension:", [n * n for n in range(1, 5)])</textarea>
   <p class="quiz-prompt">9. ¿Por qué conviene abrir archivos con <code>with open(...) as f:</code>? (<a href='#m9-leccion-1'>M9-L1</a>)</p>
   <label class="quiz-option" data-feedback="Correcto: el gestor de contexto garantiza el cierre (M9-L1)."><input type="radio" name="mdiagqq9" value="a" /> Cierra el archivo automáticamente incluso si ocurre un error.</label>
   <label class="quiz-option" data-feedback="Revisa manejo de archivos en M9-L1."><input type="radio" name="mdiagqq9" value="b" /> Convierte el archivo en JSON.</label>
-  <label class="quiz-option" data-feedback="Revisa M9-L1."><input type="radio" name="mdiagqq9" value="c" /> Evita tener que pasar la ruta.</label>
+  <label class="quiz-option" data-feedback="Revisa M9-L1."><input type="radio" name="mdiagqq9" value="c" /> Evita tener que pasar la ruta del archivo y crea una copia comprimida automáticamente.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
@@ -161,7 +161,7 @@ print("Ejemplo de comprension:", [n * n for n in range(1, 5)])</textarea>
   <p class="quiz-prompt">14. ¿Por qué se usa <code>Decimal</code> en lugar de <code>float</code> para montos monetarios? (<a href='#mdatos-leccion-1'>DAT-L1</a> / <a href='#m14-leccion-4'>M14-L4</a>)</p>
   <label class="quiz-option" data-feedback="Correcto: aritmética decimal exacta en base 10."><input type="radio" name="mdiagqq14" value="a" /> Evita errores binarios como <code>0.1 + 0.2 = 0.30000000000000004</code>.</label>
   <label class="quiz-option" data-feedback="Revisa tipos numéricos para dinero."><input type="radio" name="mdiagqq14" value="b" /> No existe división en Decimal.</label>
-  <label class="quiz-option" data-feedback="Revisa DAT-L1."><input type="radio" name="mdiagqq14" value="c" /> Es obligatorio para usar print().</label>
+  <label class="quiz-option" data-feedback="Revisa DAT-L1."><input type="radio" name="mdiagqq14" value="c" /> Es obligatorio para imprimir números en consola porque <code>float</code> no funciona con <code>print()</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
@@ -175,7 +175,7 @@ print("Ejemplo de comprension:", [n * n for n in range(1, 5)])</textarea>
   <p class="quiz-prompt">16. En expresiones regulares, ¿qué hace <code>(?P&lt;monto&gt;\d+)</code>? (<a href='#m17-leccion-3'>M17-L3</a>)</p>
   <label class="quiz-option" data-feedback="Correcto: nombra capturas para leerlas con claridad (M17-L3)."><input type="radio" name="mdiagqq16" value="a" /> Define un grupo con nombre <code>monto</code> accesible vía <code>.groupdict()</code>.</label>
   <label class="quiz-option" data-feedback="Revisa regex con nombre en M17-L3."><input type="radio" name="mdiagqq16" value="b" /> Borra todos los dígitos.</label>
-  <label class="quiz-option" data-feedback="Revisa M17-L3."><input type="radio" name="mdiagqq16" value="c" /> Ejecuta una corrutina asyncio.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L3."><input type="radio" name="mdiagqq16" value="c" /> Ejecuta una corrutina de <code>asyncio</code> en paralelo y devuelve el texto formateado.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

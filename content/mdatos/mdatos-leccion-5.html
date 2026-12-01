@@ -102,7 +102,7 @@ print("Etiqueta segura en SVG:", html.escape("Café & Té <2026>"))</textarea>
   <p class="quiz-prompt">1. ¿Qué debes comprobar antes de dividir <code>valor / max_val * ancho</code> al escalar una barra?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Protege el gráfico cuando todos los valores son cero."><input type="radio" name="mdatosl5q1" value="a" /> Que <code>max_val &gt; 0</code>; si es <code>0</code>, la barra mide <code>0</code> y evitas <code>ZeroDivisionError</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: trabajamos con números reales o decimales."><input type="radio" name="mdatosl5q1" value="b" /> Que <code>valor</code> sea un número complejo.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: una lista vacía también debe manejarse antes."><input type="radio" name="mdatosl5q1" value="c" /> Que la lista esté vacía sin comprobarla.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: una lista vacía también debe manejarse antes."><input type="radio" name="mdatosl5q1" value="c" /> Que la lista esté vacía y dividir cada valor por cero para dibujar barras invisibles.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
@@ -115,7 +115,7 @@ print("Etiqueta segura en SVG:", html.escape("Café & Té <2026>"))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Por qué incluimos etiquetas <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> y los valores numéricos junto al gráfico?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Todo gráfico debe tener alternativa textual accesible."><input type="radio" name="mdatosl5q3" value="a" /> Para garantizar accesibilidad (lectores de pantalla) y lectura exacta sin depender solo del dibujo.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no se instala ninguna librería externa."><input type="radio" name="mdatosl5q3" value="b" /> Para instalar <code>matplotlib</code> automáticamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no se instala ninguna librería externa."><input type="radio" name="mdatosl5q3" value="b" /> Para que el navegador descargue e instale <code>matplotlib</code> automáticamente al abrir el archivo SVG generado.</label>
   <label class="quiz-option" data-feedback="Incorrecto: todos los gráficos deben ser deterministas."><input type="radio" name="mdatosl5q3" value="c" /> Para activar aleatoriedad sin semilla.</label>
   <div class="quiz-feedback"></div>
 </div>

@@ -150,19 +150,19 @@ for caso in ["", "12345 !!!", "Cafe\\u0301 y café"]:
   <p class="quiz-prompt">1. ¿Por qué conviene desempatar las frecuencias con <code>key=lambda par: (-par[1], par[0])</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Ordena primero por frecuencia descendente y, en empate, alfabéticamente."><input type="radio" name="m17l5q1" value="a" /> Para que el orden sea 100 % determinista cuando dos palabras tienen la misma frecuencia.</label>
   <label class="quiz-option" data-feedback="Incorrecto: Python sí ordena tuplas, pero sin invertir el signo ordenaría de menor a mayor."><input type="radio" name="m17l5q1" value="b" /> Porque Python prohíbe ordenar tuplas sin <code>lambda</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: la clave solo define el orden, no filtra palabras."><input type="radio" name="m17l5q1" value="c" /> Para eliminar automáticamente las palabras con tilde.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: la clave solo define el orden, no filtra palabras."><input type="radio" name="m17l5q1" value="c" /> Para eliminar automáticamente las palabras con tilde o signos de puntuación antes de contarlas.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">2. Repaso M16: ¿cuál es la complejidad temporal de contar las frecuencias de <em>n</em> palabras usando un diccionario <code>conteo</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: el diccionario busca en O(1) promedio."><input type="radio" name="m17l5q2" value="a" /> O(n²) por buscar cada palabra desde el inicio.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el diccionario busca en O(1) promedio."><input type="radio" name="m17l5q2" value="a" /> O(n²) cuadrática porque el diccionario recorre todas las claves existentes en cada actualización.</label>
   <label class="quiz-option" data-feedback="¡Correcto! Solo al ordenar los u vocablos únicos al final se paga O(u log u)."><input type="radio" name="m17l5q2" value="b" /> O(n) promedio, porque cada inserción o actualización en el diccionario es O(1).</label>
   <label class="quiz-option" data-feedback="Incorrecto: es un solo recorrido lineal sobre los tokens."><input type="radio" name="m17l5q2" value="c" /> O(2ⁿ) exponencial.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Por qué reemplazamos <code>alicia.txt</code> por un texto original embebido en M17?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: re funciona sobre cualquier str leído de un archivo o variable."><input type="radio" name="m17l5q3" value="a" /> Porque <code>re</code> no puede procesar archivos de texto.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: re funciona sobre cualquier str leído de un archivo o variable."><input type="radio" name="m17l5q3" value="a" /> Porque el módulo <code>re</code> solo funciona con texto en memoria y lanza error si recibe cadenas leídas desde un archivo local.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Además asegura autoría original y trazabilidad completa."><input type="radio" name="m17l5q3" value="b" /> Para que cada ejemplo sea 100 % portable en Pyodide, el validador y Python local sin fallar con <code>FileNotFoundError</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: open() sigue vigente en Python 3.12."><input type="radio" name="m17l5q3" value="c" /> Porque Python 3.12 eliminó la función <code>open()</code>.</label>
   <div class="quiz-feedback"></div>

@@ -106,20 +106,20 @@ for valor in ("1500", "N/A", ""):
   <p class="quiz-prompt">1. ¿Por qué conviene que una función de limpieza devuelva también el conteo de filas descartadas y su motivo?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Nunca se deben descartar datos en silencio."><input type="radio" name="mdatosl2q1" value="a" /> Para mantener la transparencia del análisis y detectar si una fuente de datos viene muy corrupta.</label>
   <label class="quiz-option" data-feedback="Incorrecto: es para auditar la calidad de los datos."><input type="radio" name="mdatosl2q1" value="b" /> Para aumentar el tamaño del archivo CSV.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: es una buena práctica de ingeniería de datos."><input type="radio" name="mdatosl2q1" value="c" /> Porque Python prohíbe retornar listas simples.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es una buena práctica de ingeniería de datos."><input type="radio" name="mdatosl2q1" value="c" /> Porque Python prohíbe retornar listas simples desde funciones de limpieza y exige devolver diccionarios anidados.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: ¿qué combinación de M17 permite tratar <code>'Panadería'</code> y <code>'panaderia'</code> como la misma categoría?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Elimina tildes y diferencias de mayúsculas de forma limpia."><input type="radio" name="mdatosl2q2" value="a" /> <code>unicodedata.normalize('NFD', ...)</code> quitando marcas <code>'Mn'</code> más <code>.casefold()</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: solo comprueba si hay dígitos."><input type="radio" name="mdatosl2q2" value="b" /> <code>str.isdigit()</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con limpieza de texto."><input type="radio" name="mdatosl2q2" value="c" /> <code>random.seed(42)</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con limpieza de texto."><input type="radio" name="mdatosl2q2" value="c" /> Fijar la semilla con <code>random.seed(42)</code> antes de ordenar todas las cadenas.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. Si usas un <code>set</code> para detectar duplicados, ¿cómo evitas perder el determinismo del orden?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Iterar directo sobre un set produce orden variable."><input type="radio" name="mdatosl2q3" value="a" /> Usa el <code>set</code> solo para consultar membresía y guarda los elementos válidos en una <code>list</code> (o ordena con <code>sorted()</code>).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: perderías los datos."><input type="radio" name="mdatosl2q3" value="b" /> Convierte el <code>set</code> en diccionario vacío.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: perderías los datos."><input type="radio" name="mdatosl2q3" value="b" /> Convierte el <code>set</code> directamente en una tupla sin ordenar porque las tuplas siempre recuerdan el orden original de inserción.</label>
   <label class="quiz-option" data-feedback="Incorrecto: ocultaría errores."><input type="radio" name="mdatosl2q3" value="c" /> Usa <code>except: pass</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

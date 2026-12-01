@@ -124,14 +124,14 @@ item.descuento = 10</textarea>
           <p class="quiz-prompt">2. (Repaso M12) Cuando pasas <code>default_factory=list</code> a <code>field()</code>, ¿por qué escribes <code>list</code> sin paréntesis?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: pasas la función constructora como objeto para que dataclass la invoque creando una lista nueva en cada instancia."><input type="radio" name="m13l6q2" value="a" /> Para pasar la fábrica como función invocable y que cree una lista nueva por cada instancia.</label>
           <label class="quiz-option" data-feedback="Incorrecto: list() con paréntesis crearía una sola lista compartida y además default_factory exige un callable."><input type="radio" name="m13l6q2" value="b" /> Porque en Python no se puede escribir <code>list()</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no convierte la lista en tupla."><input type="radio" name="m13l6q2" value="c" /> Para convertir el campo en una tupla inmutable.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no convierte la lista en tupla."><input type="radio" name="m13l6q2" value="c" /> Para convertir automáticamente el campo en una tupla inmutable compartida entre todas las instancias creadas.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. ¿Qué efecto tiene declarar <code>__slots__ = ("x", "y")</code> en una clase?</p>
           <label class="quiz-option" data-feedback="Incorrecto: __slots__ no vuelve inmutables los atributos existentes; solo impide añadir nuevos fuera de la tupla."><input type="radio" name="m13l6q3" value="a" /> Impide modificar el valor de <code>x</code> e <code>y</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Elimina __dict__ reduciendo memoria y lanza AttributeError si intentas crear atributos fuera de ('x', 'y')."><input type="radio" name="m13l6q3" value="b" /> Elimina <code>__dict__</code>, ahorra memoria y lanza <code>AttributeError</code> ante atributos no declarados.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no genera __eq__ ni __repr__ por sí solo (para eso está @dataclass)."><input type="radio" name="m13l6q3" value="c" /> Genera automáticamente <code>__eq__</code> y <code>__repr__</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no genera __eq__ ni __repr__ por sí solo (para eso está @dataclass)."><input type="radio" name="m13l6q3" value="c" /> Genera automáticamente <code>__eq__</code>, <code>__repr__</code> y un diccionario interno dinámico por instancia.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-footer">

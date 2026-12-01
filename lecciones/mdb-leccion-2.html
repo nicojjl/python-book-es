@@ -154,7 +154,7 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M16: si ya creaste un índice o clave primaria en SQLite y buscas por esa clave con <code>WHERE id = ?</code>, ¿con qué algoritmo interno evita SQLite escanear toda la tabla?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Aplica directamente la ventaja de búsqueda ordenada que viste en M16."><input type="radio" name="mdbl2q2" value="a" /> Búsqueda en árbol (B-Tree) en tiempo logarítmico O(log n) en vez de escaneo lineal O(n).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: los índices mantienen la estructura ordenada continuamente."><input type="radio" name="mdbl2q2" value="b" /> Ordenamiento burbuja en cada consulta.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los índices mantienen la estructura ordenada continuamente."><input type="radio" name="mdbl2q2" value="b" /> Un algoritmo de ordenamiento burbuja que reorganiza toda la tabla antes de cada consulta <code>SELECT</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: los B-Trees tienen altura logarítmica muy pequeña."><input type="radio" name="mdbl2q2" value="c" /> Recursión infinita.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -162,7 +162,7 @@ con.close()</textarea>
   <p class="quiz-prompt">3. ¿Cuál es la diferencia entre <code>WHERE</code> y <code>HAVING</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Usar funciones agregadas dentro de WHERE lanza OperationalError."><input type="radio" name="mdbl2q3" value="a" /> <code>WHERE</code> filtra filas antes de agrupar; <code>HAVING</code> filtra grupos después de <code>GROUP BY</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: cumplen etapas distintas de la consulta."><input type="radio" name="mdbl2q3" value="b" /> Son sinónimos intercambiables.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: HAVING acompaña precisamente a GROUP BY."><input type="radio" name="mdbl2q3" value="c" /> <code>HAVING</code> solo funciona sin <code>GROUP BY</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: HAVING acompaña precisamente a GROUP BY."><input type="radio" name="mdbl2q3" value="c" /> <code>HAVING</code> filtra filas individuales antes de agrupar y <code>WHERE</code> solo se usa después de <code>GROUP BY</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

@@ -118,7 +118,7 @@ print("Programa continuó sin error:", datos)</textarea>
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. En una clase que implementa <code>__enter__</code> y <code>__exit__</code>, ¿qué sucede si <code>__exit__</code> devuelve <code>True</code> cuando ocurrió un <code>ValueError</code> dentro del <code>with</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: para propagar el error debes devolver False o None."><input type="radio" name="m14l3q1" value="a" /> El <code>ValueError</code> se propaga hacia afuera normalmente.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: para propagar el error debes devolver False o None."><input type="radio" name="m14l3q1" value="a" /> El <code>ValueError</code> se propaga hacia afuera normalmente después de reintentar el bloque <code>with</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Devolver True le indica a Python que el gestor ya atendió la excepción y debe suprimirla."><input type="radio" name="m14l3q1" value="b" /> El <code>ValueError</code> queda suprimido y la ejecución continúa después del bloque <code>with</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: Python no relanza RuntimeError por devolver True en __exit__."><input type="radio" name="m14l3q1" value="c" /> Python lanza <code>RuntimeError</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
@@ -127,13 +127,13 @@ print("Programa continuó sin error:", datos)</textarea>
           <p class="quiz-prompt">2. (Repaso M13) ¿Por qué <code>__enter__</code> y <code>__exit__</code> llevan dobles guiones bajos?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: son métodos especiales (dunder) que definen el protocolo del gestor de contexto invocado por with."><input type="radio" name="m14l3q2" value="a" /> Porque son métodos especiales (<em><span lang="en">dunder</span></em>) que implementan el protocolo de contexto de Python.</label>
           <label class="quiz-option" data-feedback="Incorrecto: los nombres con doble guion bajo a ambos lados no activan name mangling."><input type="radio" name="m14l3q2" value="b" /> Para activar <em>name mangling</em> privado.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: funcionan en cualquier clase, no solo en dataclasses."><input type="radio" name="m14l3q2" value="c" /> Porque solo existen dentro de <code>@dataclass</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: funcionan en cualquier clase, no solo en dataclasses."><input type="radio" name="m14l3q2" value="c" /> Porque son nombres reservados que solo existen dentro de clases decoradas con <code>@dataclass</code> en Python 3.12.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. En una función decorada con <code>@contextmanager</code>, ¿qué debes poner alrededor de <code>yield</code> para asegurar que la limpieza corra aunque falle el bloque <code>with</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: un simple if no captura ni sobrevive a una excepción inyectada en yield."><input type="radio" name="m14l3q3" value="a" /> Un condicional <code>if True:</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: un segundo yield rompe el contrato de @contextmanager (lanza RuntimeError)."><input type="radio" name="m14l3q3" value="b" /> Un segundo <code>yield</code> al final.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un segundo yield rompe el contrato de @contextmanager (lanza RuntimeError)."><input type="radio" name="m14l3q3" value="b" /> Un segundo <code>yield</code> al final del generador para cerrar.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Envolver yield en try / finally garantiza que el código posterior siempre se ejecute."><input type="radio" name="m14l3q3" value="c" /> Un bloque <code>try: yield ... finally: ...</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

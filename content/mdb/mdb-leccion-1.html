@@ -95,14 +95,14 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué ocurre en el navegador (Pyodide) cuando te conectas con <code>sqlite3.connect(':memory:')</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Para persistir en disco real entre ejecuciones debes usar Python local con una ruta de archivo .db."><input type="radio" name="mdbl1q1" value="a" /> La base vive únicamente en RAM durante la sesión y se reinicia al recargar la página.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no existe comunicación con servidores externos."><input type="radio" name="mdbl1q1" value="b" /> Se guarda automáticamente en GitHub.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no existe comunicación con servidores externos."><input type="radio" name="mdbl1q1" value="b" /> Se guarda automáticamente en un archivo binario oculto dentro de tu repositorio de GitHub.</label>
   <label class="quiz-option" data-feedback="Incorrecto: :memory: soporta todo el lenguaje SQL de SQLite."><input type="radio" name="mdbl1q1" value="c" /> No soporta <code>CREATE TABLE</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M14: ¿por qué conviene envolver la conexión o las operaciones en un gestor <code>with</code> y capturar <code>sqlite3.IntegrityError</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Aplica directamente las buenas prácticas de manejo de recursos y excepciones de M14."><input type="radio" name="mdbl1q2" value="a" /> Para garantizar cierre/transacción segura y responder explícitamente a violaciones de reglas sin dejar estado corrupto.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: funciona también fuera, pero sin gestión automática de transacciones."><input type="radio" name="mdbl1q2" value="b" /> Porque SQLite solo funciona dentro de bloques <code>with</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: funciona también fuera, pero sin gestión automática de transacciones."><input type="radio" name="mdbl1q2" value="b" /> Porque SQLite exige abrir toda conexión dentro de <code>with</code> y desactiva las restricciones de tabla si no se captura <code>IntegrityError</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: with gestiona transacciones/recursos, no índices."><input type="radio" name="mdbl1q2" value="c" /> Para acelerar las consultas a O(1).</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -110,7 +110,7 @@ con.close()</textarea>
   <p class="quiz-prompt">3. ¿Qué ventaja ofrece <code>con.row_factory = sqlite3.Row</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Y facilita convertir cada fila a dict(fila)."><input type="radio" name="mdbl1q3" value="a" /> Permite acceder a cada columna por su nombre (<code>fila['nombre']</code>) en vez de índices frágiles.</label>
   <label class="quiz-option" data-feedback="Incorrecto: para ordenar debes usar ORDER BY en SQL."><input type="radio" name="mdbl1q3" value="b" /> Ordena automáticamente las filas.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: solo cambia cómo se representan las filas devueltas."><input type="radio" name="mdbl1q3" value="c" /> Elimina la necesidad de <code>PRIMARY KEY</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo cambia cómo se representan las filas devueltas."><input type="radio" name="mdbl1q3" value="c" /> Elimina la necesidad de declarar claves primarias porque genera identificadores únicos en cada consulta.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

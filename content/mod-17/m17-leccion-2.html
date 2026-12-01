@@ -90,19 +90,19 @@ except re.error as err:
   <p class="quiz-prompt">1. ¿Qué función de <code>re</code> debes usar para validar que una patente chilena completa cumpla exactamente el patrón sin caracteres sobrantes?</p>
   <label class="quiz-option" data-feedback="Incorrecto: match() solo exige coincidencia al inicio y permite basura al final."><input type="radio" name="m17l3q1" value="a" /> <code>re.match()</code>, porque valida toda la cadena.</label>
   <label class="quiz-option" data-feedback="¡Exacto! fullmatch() evita falsos positivos por caracteres extra."><input type="radio" name="m17l3q1" value="b" /> <code>re.fullmatch()</code>, porque exige que coincida desde el primer hasta el último carácter.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: search() aceptaría cualquier cadena que contenga una subcadena válida."><input type="radio" name="m17l3q1" value="c" /> <code>re.search()</code>, porque busca en toda la cadena.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: search() aceptaría cualquier cadena que contenga una subcadena válida."><input type="radio" name="m17l3q1" value="c" /> <code>re.search()</code>, porque exige que el patrón coincida exactamente desde el inicio hasta el final.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M16: al recorrer un archivo de 100.000 líneas con <code>re.finditer()</code> en vez de acumular todas las coincidencias con <code>re.findall()</code>, ¿qué recurso ahorras principalmente?</p>
   <label class="quiz-option" data-feedback="¡Correcto! finditer() entrega un Match por vez sin materializar una lista gigante."><input type="radio" name="m17l3q2" value="a" /> Memoria auxiliar (complejidad espacial O(1) frente a O(k) coincidencias en RAM).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: leer un texto completo sigue siendo O(n)."><input type="radio" name="m17l3q2" value="b" /> Tiempo asintótico de lectura de disco a O(log n).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: leer un texto completo sigue siendo O(n)."><input type="radio" name="m17l3q2" value="b" /> Tiempo asintótico de lectura secuencial del texto completo en disco reduciéndolo a O(log n).</label>
   <label class="quiz-option" data-feedback="Incorrecto: findall() devuelve una lista completa; finditer() devuelve un iterador."><input type="radio" name="m17l3q2" value="c" /> Ninguno, ambas crean exactamente la misma lista.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Por qué <code>re.findall('\bpan\b', 'pan tostado')</code> devuelve <code>[]</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: \b sí coincide al inicio de la cadena si se pasa como raw string."><input type="radio" name="m17l3q3" value="a" /> Porque <code>pan</code> está al inicio de la cadena.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \b sí coincide al inicio de la cadena si se pasa como raw string."><input type="radio" name="m17l3q3" value="a" /> Porque <code>pan</code> está al inicio de la cadena y los bordes de palabra solo funcionan al final.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Siempre escribe patrones regex con r'...'."><input type="radio" name="m17l3q3" value="b" /> Porque sin el prefijo <code>r</code>, Python convierte <code>\b</code> en el carácter de retroceso ASCII.</label>
   <label class="quiz-option" data-feedback="Incorrecto: ambas cadenas están en minúsculas."><input type="radio" name="m17l3q3" value="c" /> Porque <code>findall</code> exige <code>re.IGNORECASE</code>.</label>
   <div class="quiz-feedback"></div>

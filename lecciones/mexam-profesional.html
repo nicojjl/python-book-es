@@ -102,14 +102,14 @@ print("Suma verificada:", sum(datos))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. ¿Qué logra <code>@property</code> junto a <code>@prop.setter</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M13-L2)."><input type="radio" name="mexamprofesionalq2" value="a" /> Validar asignaciones manteniendo sintaxis de atributo.</label>
-  <label class="quiz-option" data-feedback="Revisa propiedades en M13-L2."><input type="radio" name="mexamprofesionalq2" value="b" /> Ocultar todos los errores.</label>
+  <label class="quiz-option" data-feedback="Revisa propiedades en M13-L2."><input type="radio" name="mexamprofesionalq2" value="b" /> Ocultar todos los errores de asignación convirtiendo valores inválidos en <code>None</code>.</label>
   <label class="quiz-option" data-feedback="Revisa M13-L2."><input type="radio" name="mexamprofesionalq2" value="c" /> Hacer la clase abstracta.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Para qué se define <code>__slots__</code> en una clase con millones de instancias?</p>
   <label class="quiz-option" data-feedback="Correcto (M13-L5)."><input type="radio" name="mexamprofesionalq3" value="a" /> Reduce memoria evitando crear un diccionario <code>__dict__</code> por instancia.</label>
-  <label class="quiz-option" data-feedback="Revisa __slots__ en M13-L5."><input type="radio" name="mexamprofesionalq3" value="b" /> Permite herencia múltiple automática.</label>
+  <label class="quiz-option" data-feedback="Revisa __slots__ en M13-L5."><input type="radio" name="mexamprofesionalq3" value="b" /> Permite herencia múltiple automática y agrega atributos dinámicos ilimitados en tiempo de ejecución.</label>
   <label class="quiz-option" data-feedback="Revisa M13-L5."><input type="radio" name="mexamprofesionalq3" value="c" /> Serializa a JSON.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -123,7 +123,7 @@ print("Suma verificada:", sum(datos))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">5. Al abrir un archivo CSV en escritura, ¿por qué se pasa <code>newline=''</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M14-L4)."><input type="radio" name="mexamprofesionalq5" value="a" /> Evita filas en blanco dobles en Windows.</label>
-  <label class="quiz-option" data-feedback="Revisa M14-L4."><input type="radio" name="mexamprofesionalq5" value="b" /> Borra la cabecera.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L4."><input type="radio" name="mexamprofesionalq5" value="b" /> Borra automáticamente la cabecera del archivo CSV al abrirlo.</label>
   <label class="quiz-option" data-feedback="Revisa M14-L4."><input type="radio" name="mexamprofesionalq5" value="c" /> Cifra el CSV.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -138,20 +138,20 @@ print("Suma verificada:", sum(datos))</textarea>
   <p class="quiz-prompt">7. ¿Qué ventaja ofrece <code>logging</code> frente a usar <code>print()</code> en producción?</p>
   <label class="quiz-option" data-feedback="Correcto (M14-L3)."><input type="radio" name="mexamprofesionalq7" value="a" /> Soporta niveles (INFO, WARNING, ERROR), formatos y múltiples destinos.</label>
   <label class="quiz-option" data-feedback="Revisa logging en M14-L3."><input type="radio" name="mexamprofesionalq7" value="b" /> Es más corto de escribir.</label>
-  <label class="quiz-option" data-feedback="Revisa M14-L3."><input type="radio" name="mexamprofesionalq7" value="c" /> Elimina errores de sintaxis.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L3."><input type="radio" name="mexamprofesionalq7" value="c" /> Elimina errores de sintaxis automáticamente y acelera la ejecución de los bucles del programa.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">8. ¿Qué hace <code>raise ErrorNegocio('detalle') from err</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M14-L1)."><input type="radio" name="mexamprofesionalq8" value="a" /> Encadena la causa original preservando el contexto del fallo.</label>
   <label class="quiz-option" data-feedback="Revisa encadenamiento en M14-L1."><input type="radio" name="mexamprofesionalq8" value="b" /> Ignora la excepción.</label>
-  <label class="quiz-option" data-feedback="Revisa M14-L1."><input type="radio" name="mexamprofesionalq8" value="c" /> Convierte el error en warning.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L1."><input type="radio" name="mexamprofesionalq8" value="c" /> Convierte la excepción capturada en una advertencia silenciosa que no detiene el programa.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">9. ¿Por qué fijar versiones exactas (<code>==</code>) en un entorno profesional?</p>
   <label class="quiz-option" data-feedback="Correcto (M15-L1)."><input type="radio" name="mexamprofesionalq9" value="a" /> Asegura builds reproducibles sin roturas inesperadas por actualizaciones.</label>
-  <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq9" value="b" /> Impide usar Git.</label>
+  <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq9" value="b" /> Impide usar Git o entornos virtuales porque obliga a instalar paquetes en el sistema global.</label>
   <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq9" value="c" /> Acelera la CPU.</label>
   <div class="quiz-feedback"></div>
 </div>

@@ -164,12 +164,12 @@ print("Servicio sigue activo.")</textarea>
           <p class="quiz-prompt">2. (Repaso M13) Si quisieras inyectar un logger común en varias clases de negocio sin duplicar código, ¿qué patrón del Módulo 13 encajaría bien?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: un mixin pequeño (como AuditoriaMixin) o composición con un colaborador compartido."><input type="radio" name="m14l4q2" value="a" /> Un <em>mixin</em> ligero o composición con un logger nombrado.</label>
           <label class="quiz-option" data-feedback="Incorrecto: __add__ sirve para operadores aritméticos, no para logging."><input type="radio" name="m14l4q2" value="b" /> Sobrecargar <code>__add__</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: frozen=True hace inmutables los campos, no agrega logging."><input type="radio" name="m14l4q2" value="c" /> Marcar la clase con <code>frozen=True</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: frozen=True hace inmutables los campos, no agrega logging."><input type="radio" name="m14l4q2" value="c" /> Marcar la clase con <code>frozen=True</code> para que registre cambios automáticamente.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. ¿Por qué se prefiere <code>logger.debug("Monto=%s", monto)</code> frente a un <span lang="en">f-string</span> en logs de alta frecuencia?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: ambos producen el mismo texto cuando DEBUG está activo; la ventaja es cuando está desactivado."><input type="radio" name="m14l4q3" value="a" /> Porque los <span lang="en">f-strings</span> están prohibidos en <code>logging</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: ambos producen el mismo texto cuando DEBUG está activo; la ventaja es cuando está desactivado."><input type="radio" name="m14l4q3" value="a" /> Porque los <span lang="en">f-strings</span> lanzan <code>TypeError</code> dentro de cualquier método del módulo <code>logging</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Con formateo perezoso, Python evita interpolar la cadena si el nivel DEBUG está desactivado."><input type="radio" name="m14l4q3" value="b" /> Porque evita formatear la cadena si el nivel <code>DEBUG</code> está desactivado.</label>
           <label class="quiz-option" data-feedback="Incorrecto: no cambia el nivel del mensaje."><input type="radio" name="m14l4q3" value="c" /> Porque convierte automáticamente el nivel a <code>INFO</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

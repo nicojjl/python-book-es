@@ -164,12 +164,12 @@ for retiro in [14000, 2000]:
           <p class="quiz-prompt">1. ¿Por qué <code>transferir(origen, destino, monto)</code> debe llamar primero a <code>origen.retirar(monto)</code>?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Si el retiro falla por fondos insuficientes, se lanza ValueError antes de tocar el saldo de destino."><input type="radio" name="m13mbq1" value="a" /> Para no acreditar dinero en <code>destino</code> si <code>origen</code> no tiene fondos suficientes.</label>
           <label class="quiz-option" data-feedback="Incorrecto: el orden sí afecta la consistencia ante excepciones."><input type="radio" name="m13mbq1" value="b" /> Da exactamente igual el orden.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el orden responde a consistencia financiera, no a sintaxis de ABC."><input type="radio" name="m13mbq1" value="c" /> Porque <code>ABC</code> prohíbe llamar a <code>depositar</code> primero.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el orden responde a consistencia financiera, no a sintaxis de ABC."><input type="radio" name="m13mbq1" value="c" /> Porque la clase base <code>ABC</code> exige invocar los métodos de retiro antes que cualquier depósito.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">2. (Repaso M12) ¿Cómo mantuvimos compatibilidad directa entre el Proyecto 4 de M12 y Mini Banco v1?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: justamente la regla es crecer sin borrar ni renombrar la interfaz pública."><input type="radio" name="m13mbq2" value="a" /> Borrando <code>CuentaBancaria</code> y renombrando todos sus métodos.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: justamente la regla es crecer sin borrar ni renombrar la interfaz pública."><input type="radio" name="m13mbq2" value="a" /> Borrando <code>CuentaBancaria</code>, cambiando <code>moneda</code> a un entero y renombrando todos sus métodos públicos para empezar desde cero.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Conservamos moneda='CLP', CuentaBancaria, MiniBanco y los métodos depositar/retirar/transferir ampliándolos con POO avanzada."><input type="radio" name="m13mbq2" value="b" /> Conservando los nombres de clases, <code>moneda="CLP"</code> y métodos públicos mientras añadimos <code>ABC</code>, <code>@property</code> y <code>@dataclass</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: M13 usa POO avanzada en vez de variables globales sueltas."><input type="radio" name="m13mbq2" value="c" /> Guardando los saldos en variables globales.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

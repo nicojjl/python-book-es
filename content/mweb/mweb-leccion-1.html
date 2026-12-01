@@ -95,13 +95,13 @@ print("URL sana parseada:", parse_qs(urlparse(url_sana).query))</textarea>
   <p class="quiz-prompt">2. Repaso M14: ¿por qué conviene incluir <code>charset=utf-8</code> junto a <code>Content-Type: application/json</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita errores de codificación entre clientes y servidores."><input type="radio" name="mwebl1q2" value="a" /> Para garantizar que tildes y eñes en español se decodifiquen correctamente sin ambigüedad.</label>
   <label class="quiz-option" data-feedback="Incorrecto: solo declara el formato y la codificación del texto."><input type="radio" name="mwebl1q2" value="b" /> Para comprimir el archivo en ZIP.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el método va en la línea de petición, no en el charset."><input type="radio" name="mwebl1q2" value="c" /> Para cambiar el método de <code>GET</code> a <code>POST</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el método va en la línea de petición, no en el charset."><input type="radio" name="mwebl1q2" value="c" /> Para cambiar automáticamente el método HTTP de <code>GET</code> a <code>POST</code> cuando el servidor devuelve texto.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. En la metáfora de HTTP, ¿qué representa el código de estado (<code>200</code>, <code>404</code>, <code>500</code>)?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Permite decidir rápidamente cómo reaccionar sin adivinar."><input type="radio" name="mwebl1q3" value="a" /> El sello oficial en la respuesta que resume si la gestión tuvo éxito, tuvo un error del cliente o falló en el servidor.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: es el resultado resumido de la respuesta HTTP."><input type="radio" name="mwebl1q3" value="b" /> La dirección IP física del usuario.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es el resultado resumido de la respuesta HTTP."><input type="radio" name="mwebl1q3" value="b" /> La dirección IP física del cliente y el puerto interno del sistema operativo que abrió la conexión hacia el servidor web.</label>
   <label class="quiz-option" data-feedback="Incorrecto: eso se controla aparte en la validación del servidor."><input type="radio" name="mwebl1q3" value="c" /> El tamaño máximo de un archivo.</label>
   <div class="quiz-feedback"></div>
 </div>

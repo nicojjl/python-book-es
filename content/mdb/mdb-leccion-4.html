@@ -119,14 +119,14 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M13: ¿qué relación guarda una clave foránea en SQL con la composición entre objetos de POO vista en M13?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Conecta entidades distintas sin duplicar atributos."><input type="radio" name="mdbl4q2" value="a" /> Modela una relación «tiene muchos / pertenece a» manteniendo referencias válidas entre entidades separadas.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: las claves foráneas modelan relaciones de datos."><input type="radio" name="mdbl4q2" value="b" /> Reemplaza el uso de funciones.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las claves foráneas modelan relaciones de datos."><input type="radio" name="mdbl4q2" value="b" /> Reemplaza el uso de funciones en Python permitiendo ejecutar código arbitrario directamente dentro de cada fila de la tabla.</label>
   <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con tipos de colección."><input type="radio" name="mdbl4q2" value="c" /> Convierte listas en tuplas.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. En un <code>LEFT JOIN</code> de <code>socios</code> con <code>pedidos</code>, ¿por qué debes usar <code>COUNT(p.id)</code> en vez de <code>COUNT(*)</code> para contar los pedidos de cada socio?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Es una diferencia crítica al reportar elementos con cero ocurrencias."><input type="radio" name="mdbl4q3" value="a" /> Porque <code>COUNT(*)</code> cuenta la fila vacía de un socio sin pedidos como 1, mientras <code>COUNT(p.id)</code> ignora <code>NULL</code> y da 0.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: sí funciona, pero cuenta filas con NULL."><input type="radio" name="mdbl4q3" value="b" /> Porque <code>COUNT(*)</code> no funciona con <code>GROUP BY</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sí funciona, pero cuenta filas con NULL."><input type="radio" name="mdbl4q3" value="b" /> Porque <code>COUNT(*)</code> produce un error de sintaxis con <code>LEFT JOIN</code> y solo puede utilizarse sobre tablas sin valores nulos.</label>
   <label class="quiz-option" data-feedback="Incorrecto: COUNT solo cuenta valores no nulos."><input type="radio" name="mdbl4q3" value="c" /> Porque <code>COUNT(p.id)</code> suma los montos.</label>
   <div class="quiz-feedback"></div>
 </div>

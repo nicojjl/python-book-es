@@ -132,12 +132,12 @@ print("Configuracion:", [m.groupdict() for m in patron_legible.finditer(cfg)])</
   <p class="quiz-prompt">1. ¿Qué devuelve <code>re.findall(r'&lt;.*&gt;', '&lt;p&gt;uno&lt;/p&gt;')</code>?</p>
   <label class="quiz-option" data-feedback="Incorrecto: .* es voraz y absorbe desde el primer &lt; hasta el último &gt;."><input type="radio" name="m17l4q1" value="a" /> <code>['&lt;p&gt;', '&lt;/p&gt;']</code>.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Para detenerte en cada etiqueta usa &lt;.*?&gt; o &lt;[^&gt;]+&gt;."><input type="radio" name="m17l4q1" value="b" /> <code>['&lt;p&gt;uno&lt;/p&gt;']</code> porque <code>.*</code> es voraz.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no hay saltos de línea en la cadena."><input type="radio" name="m17l4q1" value="c" /> <code>[]</code> porque falta <code>re.MULTILINE</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no hay saltos de línea en la cadena."><input type="radio" name="m17l4q1" value="c" /> <code>[]</code> porque falta pasar el indicador <code>re.MULTILINE</code> al método.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">2. Repaso M16: ¿a qué clase de complejidad se parece el peor caso del backtracking catastrófico de <code>(a+)+$</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: el retroceso ambiguo no descarta mitades."><input type="radio" name="m17l4q2" value="a" /> O(log n), porque divide la cadena por la mitad.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el retroceso ambiguo no descarta mitades."><input type="radio" name="m17l4q2" value="a" /> O(log n) logarítmica, porque el motor divide la cadena por la mitad en cada paso.</label>
   <label class="quiz-option" data-feedback="¡Correcto! Igual que una recursión sin memoización en M16, crece exponencialmente y bloquea la CPU."><input type="radio" name="m17l4q2" value="b" /> O(2ⁿ) exponencial, porque explora combinaciones repetidas de subcadenas.</label>
   <label class="quiz-option" data-feedback="Incorrecto: crece drásticamente con el largo de la entrada."><input type="radio" name="m17l4q2" value="c" /> O(1) constante.</label>
   <div class="quiz-feedback"></div>

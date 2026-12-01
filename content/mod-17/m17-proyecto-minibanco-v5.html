@@ -144,7 +144,7 @@ print(render_cartola("CL-99", 0, []))</textarea>
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">1. ¿Qué debe hacer el importador de Mini Banco v5 cuando encuentra una línea mal formada en la fila 3 de un extracto de 20 líneas?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: una línea defectuosa no debe impedir procesar las líneas válidas."><input type="radio" name="m17mbq1" value="a" /> Detener el proceso y descartar las 17 líneas siguientes.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: una línea defectuosa no debe impedir procesar las líneas válidas."><input type="radio" name="m17mbq1" value="a" /> Detener inmediatamente el proceso con excepción y descartar las 17 líneas válidas siguientes.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Así se conserva la resiliencia y la trazabilidad del lote."><input type="radio" name="m17mbq1" value="b" /> Registrar la fila 3 en la lista de errores y continuar procesando el resto.</label>
   <label class="quiz-option" data-feedback="Incorrecto: viola la invariante de montos estrictamente positivos."><input type="radio" name="m17mbq1" value="c" /> Reemplazar el monto por 0 e insertarla igual.</label>
   <div class="quiz-feedback"></div>
@@ -158,7 +158,7 @@ print(render_cartola("CL-99", 0, []))</textarea>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Por qué el patrón de monto usa <code>[1-9]\d*</code> en lugar de <code>\d+</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: \d+ acepta cualquier secuencia de dígitos, incluido 0."><input type="radio" name="m17mbq3" value="a" /> Porque <code>\d+</code> no acepta números mayores que 9.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \d+ acepta cualquier secuencia de dígitos, incluido 0."><input type="radio" name="m17mbq3" value="a" /> Porque el cuantificador <code>\d+</code> solo coincide con un dígito aislado y rechaza números de varias cifras.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Refuerza directamente la invariante de montos positivos."><input type="radio" name="m17mbq3" value="b" /> Para rechazar montos iguales a 0 o con ceros iniciales desde la validación regex.</label>
   <label class="quiz-option" data-feedback="Incorrecto: \d+ es completamente válido."><input type="radio" name="m17mbq3" value="c" /> Porque Python 3.12 eliminó <code>\d+</code>.</label>
   <div class="quiz-feedback"></div>

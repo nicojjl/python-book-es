@@ -149,7 +149,7 @@ print(Dinero(1000) + 500)</textarea>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Qué regla fundamental debe respetar <code>__add__(self, otro)</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: modificar self en __add__ provoca efectos secundarios inesperados en a + b."><input type="radio" name="m13l2q3" value="a" /> Modificar <code>self</code> en el sitio y devolver <code>None</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: modificar self en __add__ provoca efectos secundarios inesperados en a + b."><input type="radio" name="m13l2q3" value="a" /> Modificar <code>self</code> directamente en memoria y devolver <code>None</code> al llamador.</label>
           <label class="quiz-option" data-feedback="Incorrecto: imprimir no devuelve un valor que pueda asignarse a total = a + b."><input type="radio" name="m13l2q3" value="b" /> Imprimir la suma en pantalla.</label>
           <label class="quiz-option" data-feedback="¡Correcto! __add__ debe devolver un objeto nuevo sin mutar ninguno de los dos operandos."><input type="radio" name="m13l2q3" value="c" /> Devolver una nueva instancia sin mutar <code>self</code> ni <code>otro</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

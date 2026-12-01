@@ -129,7 +129,7 @@ for linea in diff:
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué produce <code>f'{4500:>8,d}'</code> en Python 3.12?</p>
   <label class="quiz-option" data-feedback="¡Exacto! &gt; alinea a la derecha, 8 fija el ancho y ,d agrega separador de miles entero."><input type="radio" name="m17l2q1" value="a" /> <code>'   4,500'</code> (alineado a la derecha en 8 caracteres con separador de miles).</label>
-  <label class="quiz-option" data-feedback="Incorrecto:  es izquierda; &gt; alinea a la derecha."><input type="radio" name="m17l2q1" value="b" /> <code>'4,500   '</code> (alineado a la izquierda).</label>
+  <label class="quiz-option" data-feedback="Incorrecto:  es izquierda; &gt; alinea a la derecha."><input type="radio" name="m17l2q1" value="b" /> <code>'4,500   '</code> (alineado a la izquierda en 8 caracteres con espacios al final).</label>
   <label class="quiz-option" data-feedback="Incorrecto: d formatea enteros, no flotantes."><input type="radio" name="m17l2q1" value="c" /> <code>'4500.00'</code> con dos decimales.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -144,7 +144,7 @@ for linea in diff:
   <p class="quiz-prompt">3. ¿Qué hace <code>textwrap.shorten('Pago de arriendo mensual', width=16, placeholder='...')</code>?</p>
   <label class="quiz-option" data-feedback="Incorrecto: shorten() nunca corta palabras por la mitad."><input type="radio" name="m17l2q3" value="a" /> Corta a la mitad la palabra <code>'arriendo'</code>.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Encaja las palabras completas que caben junto al placeholder."><input type="radio" name="m17l2q3" value="b" /> Devuelve <code>'Pago de...'</code> respetando límites de palabra dentro de 16 caracteres.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: shorten() normaliza espacios y solo falla si placeholder excede width."><input type="radio" name="m17l2q3" value="c" /> Lanza <code>ValueError</code> porque el texto tiene espacios.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: shorten() normaliza espacios y solo falla si placeholder excede width."><input type="radio" name="m17l2q3" value="c" /> Lanza <code>ValueError</code> porque el texto contiene espacios y supera los 16 caracteres.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

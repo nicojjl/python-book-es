@@ -151,12 +151,12 @@ print(p1 < p2)</textarea>
           <p class="quiz-prompt">2. (Repaso M12) Cuando aplicas <code>@total_ordering</code> encima de una clase, ¿qué mecanismo de Python estás usando?</p>
           <label class="quiz-option" data-feedback="Incorrecto: un generador usa yield para producir valores uno a uno."><input type="radio" name="m13l1q2" value="a" /> Un generador con <code>yield</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: un decorador (aquí decorador de clase) recibe la clase y la devuelve enriquecida con los métodos faltantes."><input type="radio" name="m13l1q2" value="b" /> Un decorador que añade automáticamente los métodos de comparación faltantes.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: un comentario no altera el comportamiento de la clase."><input type="radio" name="m13l1q2" value="c" /> Un comentario de documentación.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un comentario no altera el comportamiento de la clase."><input type="radio" name="m13l1q2" value="c" /> Un comentario especial de documentación que los editores leen para ordenar los métodos del archivo.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Defines <code>__eq__</code> en tu clase <code>Boleta</code> y luego intentas ejecutar <code>{boleta1, boleta2}</code>. ¿Qué ocurre?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: Python desactiva __hash__ automáticamente al definir __eq__ sin __hash__."><input type="radio" name="m13l1q3" value="a" /> Se crea el conjunto sin problemas.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python desactiva __hash__ automáticamente al definir __eq__ sin __hash__."><input type="radio" name="m13l1q3" value="a" /> Se crea el conjunto sin problemas usando <code>__eq__</code> como hash.</label>
           <label class="quiz-option" data-feedback="Incorrecto: no se convierte en lista automáticamente."><input type="radio" name="m13l1q3" value="b" /> Python lo convierte en una lista.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Lanza TypeError: unhashable type: 'Boleta' porque definir __eq__ pone __hash__ = None."><input type="radio" name="m13l1q3" value="c" /> Lanza <code>TypeError: unhashable type: 'Boleta'</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

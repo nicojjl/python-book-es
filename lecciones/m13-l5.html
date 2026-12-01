@@ -184,13 +184,13 @@ imprimir_resumen(b)</textarea>
           <p class="quiz-prompt">1. ¿En qué momento detecta Python que una subclase de <code>ABC</code> olvidó implementar un <code>@abstractmethod</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: definir la clase incompleta todavía está permitido (podría ser otra clase abstracta intermedia)."><input type="radio" name="m13l5q1" value="a" /> Al escribir la línea <code>class Sub(Base):</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Python lanza TypeError en cuanto intentas instanciar la subclase incompleta."><input type="radio" name="m13l5q1" value="b" /> Al intentar instanciar la subclase, lanzando <code>TypeError</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: nunca espera hasta llamar al método; falla antes, al crear el objeto."><input type="radio" name="m13l5q1" value="c" /> Solo cuando alguien invoca el método faltante.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: nunca espera hasta llamar al método; falla antes, al crear el objeto."><input type="radio" name="m13l5q1" value="c" /> Únicamente en tiempo de ejecución cuando alguien invoca el método faltante.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M12) ¿Por qué conviene combinar <code>@property</code> encima de <code>@abstractmethod</code> en ese orden exacto?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: los decoradores se aplican de abajo hacia arriba; @abstractmethod debe ser el decorador más interno junto a def."><input type="radio" name="m13l5q2" value="a" /> Porque los decoradores se aplican de abajo hacia arriba y <code>@abstractmethod</code> debe quedar más cerca de <code>def</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: en decoradores el orden siempre importa."><input type="radio" name="m13l5q2" value="b" /> Porque el orden de los decoradores nunca importa en Python.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: en decoradores el orden siempre importa."><input type="radio" name="m13l5q2" value="b" /> Porque Python evalúa todos los decoradores de arriba hacia abajo sin importar qué tan cerca quede <code>@abstractmethod</code> de <code>def</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: @abstractmethod no requiere lambdas."><input type="radio" name="m13l5q2" value="c" /> Porque <code>@property</code> solo acepta funciones <code>lambda</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

@@ -134,14 +134,14 @@ print("Ordenado:   ", [(k, len(list(g))) for k, g in itertools.groupby(sorted(da
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué debes hacer SIEMPRE antes de pasar una lista a <code>itertools.groupby(datos, key=fn)</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! groupby solo fusiona elementos consecutivos iguales."><input type="radio" name="mdatosl4q1" value="a" /> Ordenar la lista previamente usando la misma clave (<code>sorted(datos, key=fn)</code>).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: perderías duplicados y orden."><input type="radio" name="mdatosl4q1" value="b" /> Convertir la lista en un <code>set</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: perderías duplicados y orden."><input type="radio" name="mdatosl4q1" value="b" /> Convertir la lista en un <code>set</code> para que <code>groupby</code> agrupe elementos iguales sin ordenarlos.</label>
   <label class="quiz-option" data-feedback="Incorrecto: desordenaría aún más los grupos."><input type="radio" name="mdatosl4q1" value="c" /> Llamar a <code>random.shuffle</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M11: ¿para qué sirve <code>operator.itemgetter(0)</code> dentro de <code>sorted(..., key=...)</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita escribir lambdas triviales repetidas."><input type="radio" name="mdatosl4q2" value="a" /> Para extraer el primer elemento de cada tupla o fila de forma limpia y rápida como clave de orden.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: solo lee el índice 0 al comparar."><input type="radio" name="mdatosl4q2" value="b" /> Para eliminar el primer elemento de la lista.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo lee el índice 0 al comparar."><input type="radio" name="mdatosl4q2" value="b" /> Para eliminar el primer elemento de cada tupla y convertir automáticamente los valores restantes en cadenas de texto.</label>
   <label class="quiz-option" data-feedback="Incorrecto: no realiza aritmética."><input type="radio" name="mdatosl4q2" value="c" /> Para redondear números <code>Decimal</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

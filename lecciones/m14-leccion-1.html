@@ -152,7 +152,7 @@ print("Correcto devuelve:", ejemplo_correcto())</textarea>
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. Al leer un <em><span lang="en">traceback</span></em> de Python 3.12 con cinco llamadas anidadas, ¿por dónde conviene empezar?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: la primera línea arriba suele ser el punto de entrada general, no la causa inmediata."><input type="radio" name="m14l1q1" value="a" /> Por la primera línea de arriba.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: la primera línea arriba suele ser el punto de entrada general, no la causa inmediata."><input type="radio" name="m14l1q1" value="a" /> Por la primera línea de arriba del archivo principal, ignorando las llamadas internas de la pila.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Abajo aparecen el tipo exacto de excepción, el mensaje y la línea inmediata donde se produjo el error."><input type="radio" name="m14l1q1" value="b" /> Por la última línea de abajo (tipo de error y mensaje) subiendo por la pila.</label>
           <label class="quiz-option" data-feedback="Incorrecto: la línea media no indica ni el tipo de error ni el origen exacto."><input type="radio" name="m14l1q1" value="c" /> Por la línea del medio.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
@@ -167,7 +167,7 @@ print("Correcto devuelve:", ejemplo_correcto())</textarea>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">3. ¿Qué ocurre si una función tiene <code>return 10</code> en <code>try</code> y <code>return 20</code> en <code>finally</code>?</p>
           <label class="quiz-option" data-feedback="¡Correcto! El return dentro de finally sobrescribe el 10 y devuelve 20, ocultando incluso excepciones."><input type="radio" name="m14l1q3" value="a" /> Devuelve <code>20</code> porque <code>finally</code> enmascara el <code>return</code> anterior.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python ejecuta finally antes de abandonar la función, reemplazando el retorno."><input type="radio" name="m14l1q3" value="b" /> Devuelve <code>10</code> e ignora <code>finally</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python ejecuta finally antes de abandonar la función, reemplazando el retorno."><input type="radio" name="m14l1q3" value="b" /> Devuelve <code>10</code> porque el primer <code>return</code> cancela el bloque <code>finally</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: es sintaxis válida pero una trampa lógica muy peligrosa."><input type="radio" name="m14l1q3" value="c" /> Lanza <code>SyntaxError</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

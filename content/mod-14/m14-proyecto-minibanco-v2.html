@@ -131,7 +131,7 @@ print("Actualizado:", cargado["actualizado"], "| Cuentas:", len(cargado["cuentas
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">1. ¿Por qué <code>SaldoInsuficienteError</code> hereda de <code>(ErrorBanco, ValueError)</code> en Mini Banco v2?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Permite atrapar específicamente ErrorBanco/SaldoInsuficienteError sin romper código de M13 que aún captura ValueError."><input type="radio" name="m14mbq1" value="a" /> Para distinguir errores de dominio sin romper compatibilidad con código de M13 que captura <code>ValueError</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: Python permite herencia simple de Exception; aquí es una decisión deliberada de compatibilidad."><input type="radio" name="m14mbq1" value="b" /> Porque Python exige dos padres en toda excepción.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python permite herencia simple de Exception; aquí es una decisión deliberada de compatibilidad."><input type="radio" name="m14mbq1" value="b" /> Porque Python 3.12 exige herencia múltiple en cualquier excepción personalizada para poder capturarla con <code>except</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: logging funciona con cualquier excepción."><input type="radio" name="m14mbq1" value="c" /> Porque <code>logging</code> solo acepta <code>ValueError</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -144,7 +144,7 @@ print("Actualizado:", cargado["actualizado"], "| Cuentas:", len(cargado["cuentas
         </div>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. Al cargar un archivo JSON corrupto en <code>cargar_json</code>, ¿qué debe ocurrir?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: usar default=str es de escritura, no de lectura."><input type="radio" name="m14mbq3" value="a" /> Ignorarlo en silencio con <code>except: pass</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: usar default=str es de escritura, no de lectura."><input type="radio" name="m14mbq3" value="a" /> Ignorarlo en silencio con <code>except: pass</code> y devolver un diccionario vacío.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Encadenar con raise PersistenciaBancoError(...) from err informa claramente el fallo preservando __cause__."><input type="radio" name="m14mbq3" value="b" /> Lanzar <code>PersistenciaBancoError</code> encadenado con <code>from err</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: borrar el archivo del usuario sin aviso haría perder evidencia del fallo."><input type="radio" name="m14mbq3" value="c" /> Borrar el archivo automáticamente.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

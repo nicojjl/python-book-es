@@ -128,14 +128,14 @@ print("Todos negativos:", mejor_racha_kadane([-8, -2, -5, -3]))</textarea>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M15) Antes de entregar tu solución de entrevista, ¿qué buena práctica de pruebas del Módulo 15 te ayuda a cazar bugs en bordes?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: omitir casos vacíos es justo donde fallan muchas soluciones."><input type="radio" name="m16l8q2" value="a" /> Probar únicamente el ejemplo feliz del enunciado.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: omitir casos vacíos es justo donde fallan muchas soluciones."><input type="radio" name="m16l8q2" value="a" /> Probar únicamente el ejemplo feliz del enunciado con una lista de cinco enteros positivos.</label>
           <label class="quiz-option" data-feedback="Incorrecto: eliminar las anotaciones no prueba la lógica."><input type="radio" name="m16l8q2" value="b" /> Borrar todos los <em><span lang="en">type hints</span></em>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: parametrizar casos típicos y bordes (vacío, un elemento, duplicados, negativos) detecta fallos al instante."><input type="radio" name="m16l8q2" value="c" /> Ejecutar casos parametrizados cubriendo vacío, un elemento, duplicados y negativos.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">3. ¿Por qué <code>mejor_racha_kadane([-5, -1, -3])</code> debe inicializarse con <code>nums[0]</code> en vez de <code>0</code>?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: 0 es un entero perfectamente válido, el problema es de lógica matemática."><input type="radio" name="m16l8q3" value="a" /> Porque Python no permite asignar <code>0</code> a dos variables.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 0 es un entero perfectamente válido, el problema es de lógica matemática."><input type="radio" name="m16l8q3" value="a" /> Porque Python no permite inicializar dos acumuladores numéricos en <code>0</code> dentro del mismo ámbito de función.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Si todos los elementos son negativos, inicializar en 0 ocultaría la respuesta real (-1)."><input type="radio" name="m16l8q3" value="b" /> Porque cuando todos los valores son negativos, la mejor suma no vacía es negativa (<code>-1</code>), no <code>0</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: Kadane siempre corre en O(n) independientemente de la inicialización."><input type="radio" name="m16l8q3" value="c" /> Porque inicializar en <code>0</code> lo vuelve <code>O(n²)</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

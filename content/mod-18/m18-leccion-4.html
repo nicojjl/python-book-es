@@ -110,21 +110,21 @@ asyncio.run(main())</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué ocurre si ejecutas <code>r1 = await f(); r2 = await g()</code> en vez de <code>await asyncio.gather(f(), g())</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Para que avancen concurrentemente debes usar gather o create_task."><input type="radio" name="m18l4q1" value="a" /> <code>g()</code> no empieza hasta que <code>f()</code> termine por completo (ejecución secuencial).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: await seguido espera secuencialmente y asyncio usa un solo hilo."><input type="radio" name="m18l4q1" value="b" /> Ambas corren en paralelo en dos núcleos distintos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: await seguido espera secuencialmente y asyncio usa un solo hilo."><input type="radio" name="m18l4q1" value="b" /> Ambas corren en paralelo en dos núcleos distintos del procesador desde el primer milisegundo.</label>
   <label class="quiz-option" data-feedback="Incorrecto: es sintácticamente válido, solo que pierde la concurrencia."><input type="radio" name="m18l4q1" value="c" /> Lanza <code>RuntimeError</code> automáticamente.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: ¿por qué los extractos recibidos desde sucursales externas deben normalizarse con <code>unicodedata.normalize('NFC', texto)</code> antes de compararse?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Normalizar en la frontera evita duplicados invisibles."><input type="radio" name="m18l4q2" value="a" /> Porque tildes compuestas y descompuestas (NFD) se ven iguales pero fallan al comparar con <code>==</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: asyncio maneja str Unicode sin problemas."><input type="radio" name="m18l4q2" value="b" /> Porque <code>asyncio</code> no soporta cadenas Unicode.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: asyncio maneja str Unicode sin problemas."><input type="radio" name="m18l4q2" value="b" /> Porque <code>asyncio</code> solo transmite cadenas ASCII puras y elimina automáticamente las tildes al usar <code>await</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: normalize recibe y devuelve str."><input type="radio" name="m18l4q2" value="c" /> Porque convierte texto a bytes.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Por qué nunca debes usar <code>time.sleep(2)</code> dentro de una corrutina <code>async def</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Usa siempre await asyncio.sleep(...) para ceder el control."><input type="radio" name="m18l4q3" value="a" /> Porque bloquea todo el hilo del bucle de eventos e impide que cualquier otra corrutina avance.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: sí existe, pero es bloqueante."><input type="radio" name="m18l4q3" value="b" /> Porque <code>time.sleep</code> no existe en Python 3.12.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sí existe, pero es bloqueante."><input type="radio" name="m18l4q3" value="b" /> Porque <code>time.sleep</code> fue eliminado en Python 3.12 y lanza <code>RuntimeError</code> al importarse junto a <code>asyncio</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: funciona en cualquier hilo, pero congela el bucle de eventos."><input type="radio" name="m18l4q3" value="c" /> Porque solo funciona en <code>multiprocessing</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

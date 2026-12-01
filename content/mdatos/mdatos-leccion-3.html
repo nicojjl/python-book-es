@@ -77,14 +77,14 @@ for fn in (lambda: statistics.mean([]), lambda: statistics.stdev([10]), lambda: 
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. Cuando un conjunto de ingresos contiene un único valor 100 veces mayor que el resto, ¿qué medida representa mejor el caso típico?</p>
   <label class="quiz-option" data-feedback="¡Exacto! La media se dispara hacia el valor atípico."><input type="radio" name="mdatosl3q1" value="a" /> La mediana (<code>statistics.median</code>), porque no se deja arrastrar por extremos.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el promedio queda distorsionado."><input type="radio" name="mdatosl3q1" value="b" /> La media aritmética exclusivamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el promedio queda distorsionado."><input type="radio" name="mdatosl3q1" value="b" /> La media aritmética exclusivamente, porque ignora automáticamente los valores atípicos extremos.</label>
   <label class="quiz-option" data-feedback="Incorrecto: produce ZeroDivisionError."><input type="radio" name="mdatosl3q1" value="c" /> Dividir por cero.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso DAT-L2: ¿qué ocurre si un filtro previo deja 0 filas válidas y llamas a <code>statistics.mean(valores)</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita caídas en reportes vacíos."><input type="radio" name="mdatosl3q2" value="a" /> Lanza <code>statistics.StatisticsError</code>; debes comprobar <code>if not valores:</code> antes.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: Python rechaza calcular media sin datos."><input type="radio" name="mdatosl3q2" value="b" /> Devuelve <code>0.0</code> silenciosamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: Python rechaza calcular media sin datos."><input type="radio" name="mdatosl3q2" value="b" /> Devuelve <code>0.0</code> silenciosamente para no interrumpir el flujo del análisis estadístico.</label>
   <label class="quiz-option" data-feedback="Incorrecto: lanza StatisticsError."><input type="radio" name="mdatosl3q2" value="c" /> Devuelve <code>None</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -92,7 +92,7 @@ for fn in (lambda: statistics.mean([]), lambda: statistics.stdev([10]), lambda: 
   <p class="quiz-prompt">3. Si dos series inventadas tienen <code>statistics.correlation(x, y) == 0.98</code>, ¿qué puedes concluir con rigor?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Puede existir una tercera variable o coincidencia."><input type="radio" name="mdatosl3q3" value="a" /> Que varían juntas de forma lineal, pero eso por sí solo NO demuestra que una cause a la otra.</label>
   <label class="quiz-option" data-feedback="Incorrecto: correlación no implica causalidad."><input type="radio" name="mdatosl3q3" value="b" /> Que <code>x</code> causa obligatoriamente a <code>y</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación."><input type="radio" name="mdatosl3q3" value="c" /> Que la mediana es igual a la moda.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación."><input type="radio" name="mdatosl3q3" value="c" /> Que la variable A causa directamente el aumento de la variable B sin necesidad de ningún experimento adicional.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

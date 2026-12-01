@@ -127,13 +127,13 @@ print("Orden preservado:", resultados)</textarea>
   <p class="quiz-prompt">1. ¿Por qué <code>ProcessPoolExecutor</code> logra paralelismo real en tareas <em>CPU-bound</em> de Python?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Al aislar procesos se elimina la contención por un único GIL."><input type="radio" name="m18l3q1" value="a" /> Porque cada proceso tiene su propio intérprete de Python y su propio GIL en núcleos separados.</label>
   <label class="quiz-option" data-feedback="Incorrecto: cada proceso conserva su propia gestión de memoria."><input type="radio" name="m18l3q1" value="b" /> Porque desactiva el recolector de basura.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: los procesos tienen memoria aislada y comunican datos serializados."><input type="radio" name="m18l3q1" value="c" /> Porque comparte todas las variables globales automáticamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los procesos tienen memoria aislada y comunican datos serializados."><input type="radio" name="m18l3q1" value="c" /> Porque todos los procesos hijos comparten el mismo espacio de memoria RAM y las mismas variables globales.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: si un proceso trabajador devuelve una cadena formateada con <code>f'{monto:&gt;10,d}'</code>, ¿qué ocurre si le pasas una cadena en vez de un entero?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Debes convertir a int antes de aplicar formato entero."><input type="radio" name="m18l3q2" value="a" /> Python 3.12 lanza <code>ValueError: Unknown format code 'd' for object of type 'str'</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: los f-strings no hacen conversión implícita de str a int."><input type="radio" name="m18l3q2" value="b" /> Lo convierte automáticamente a entero.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los f-strings no hacen conversión implícita de str a int."><input type="radio" name="m18l3q2" value="b" /> Lo convierte automáticamente a entero antes de aplicar el formato numérico solicitado.</label>
   <label class="quiz-option" data-feedback="Incorrecto: falla con ValueError."><input type="radio" name="m18l3q2" value="c" /> Imprime <code>0</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -141,7 +141,7 @@ print("Orden preservado:", resultados)</textarea>
   <p class="quiz-prompt">3. ¿Qué ocurre si pasas una función <code>lambda</code> a <code>ProcessPoolExecutor.map()</code> en CPython?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Define siempre la función trabajadora con def en el nivel superior."><input type="radio" name="m18l3q3" value="a" /> Falla porque las <code>lambda</code> no son serializables con <code>pickle</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: falla al intentar serializar la tarea."><input type="radio" name="m18l3q3" value="b" /> Corre el doble de rápido.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: lambda no tiene relación con corrutinas."><input type="radio" name="m18l3q3" value="c" /> Se convierte en corrutina automáticamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: lambda no tiene relación con corrutinas."><input type="radio" name="m18l3q3" value="c" /> Se convierte en corrutina asíncrona automáticamente al pasarla al pool.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

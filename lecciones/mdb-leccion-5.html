@@ -143,7 +143,7 @@ bd.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué hace <code>with con:</code> en <code>sqlite3</code> cuando ocurre una excepción en la segunda sentencia del bloque?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Garantiza atomicidad «todo o nada»."><input type="radio" name="mdbl5q1" value="a" /> Ejecuta <code>rollback()</code> automáticamente deshaciendo también la primera sentencia.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: eso rompería la atomicidad de la transacción."><input type="radio" name="mdbl5q1" value="b" /> Guarda la primera sentencia y solo ignora la segunda.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso rompería la atomicidad de la transacción."><input type="radio" name="mdbl5q1" value="b" /> Confirma y guarda definitivamente la primera sentencia en disco y solo ignora la segunda.</label>
   <label class="quiz-option" data-feedback="Incorrecto: solo revierte la transacción pendiente."><input type="radio" name="mdbl5q1" value="c" /> Borra toda la base de datos.</label>
   <div class="quiz-feedback"></div>
 </div>

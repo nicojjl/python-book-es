@@ -110,14 +110,14 @@ except KeyError as err:
   <p class="quiz-prompt">1. ¿Por qué inyectar una función <code>transporte</code> en un cliente HTTP mejora la calidad de las pruebas?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Desacopla tu lógica de negocio de la red física."><input type="radio" name="mwebl3q1" value="a" /> Permite probar éxito, 404, 500, JSON corrupto y timeouts de forma determinista sin depender de internet.</label>
   <label class="quiz-option" data-feedback="Incorrecto: es una técnica de diseño de software."><input type="radio" name="mwebl3q1" value="b" /> Aumenta la velocidad del Wi-Fi.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el cliente sigue parseando y validando el JSON."><input type="radio" name="mwebl3q1" value="c" /> Elimina la necesidad de usar <code>json.loads</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el cliente sigue parseando y validando el JSON."><input type="radio" name="mwebl3q1" value="c" /> Elimina la necesidad de usar <code>json.loads</code> porque convierte automáticamente cada respuesta HTTP en una tabla SQLite.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M14: ante un error <code>404 Not Found</code> en un cliente <code>GET</code>, ¿qué debe hacer la lógica de reintentos?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Solo se reintentan fallos transitorios (5xx o timeouts en lecturas)."><input type="radio" name="mwebl3q2" value="a" /> Detenerse de inmediato sin reintentar, porque es un error definitivo del recurso solicitado.</label>
   <label class="quiz-option" data-feedback="Incorrecto: desperdicia recursos y no cambiará el 404."><input type="radio" name="mwebl3q2" value="b" /> Reintentar 10 veces seguidas.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: silenciar errores oculta el problema."><input type="radio" name="mwebl3q2" value="c" /> Capturar el error con <code>except: pass</code> y devolver <code>None</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: silenciar errores oculta el problema."><input type="radio" name="mwebl3q2" value="c" /> Reintentar automáticamente diez veces seguidas con espera exponencial hasta que el recurso aparezca en el servidor.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">

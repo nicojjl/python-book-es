@@ -162,13 +162,13 @@ con.close()</textarea>
   <p class="quiz-prompt">2. Repaso MDB: ¿qué garantiza que un fallo <code>409 Conflict</code> en <code>POST /transferencias</code> sobre SQLite deje ambos saldos intactos?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Preserva la atomicidad de v7 en la API v9."><input type="radio" name="mwebmbq2" value="a" /> Ejecutar débito y crédito dentro de una transacción <code>with con:</code> que hace rollback automático ante excepción.</label>
   <label class="quiz-option" data-feedback="Incorrecto: el rollback depende del manejo transaccional."><input type="radio" name="mwebmbq2" value="b" /> Imprimir el error por <code>stdout</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: las restricciones protegen la integridad."><input type="radio" name="mwebmbq2" value="c" /> Desactivar las claves primarias.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las restricciones protegen la integridad."><input type="radio" name="mwebmbq2" value="c" /> Desactivar las claves primarias de la tabla y ejecutar primero el crédito y después el débito en conexiones separadas.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Qué cambiaría al llevar Mini Banco v9 a un servidor real con un framework como FastAPI o Flask en tu computador?</p>
   <label class="quiz-option" data-feedback="¡Exacto! La lógica de negocio y el repositorio permanecen desacoplados."><input type="radio" name="mwebmbq3" value="a" /> El framework recibiría las conexiones TCP reales, enrutaría automáticamente y validaría esquemas, manteniendo intacto el repositorio de v7/v8.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el repositorio SQLite se reutiliza tal cual."><input type="radio" name="mwebmbq3" value="b" /> Tendrías que reescribir todas las tablas SQLite.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el repositorio SQLite se reutiliza tal cual."><input type="radio" name="mwebmbq3" value="b" /> Tendrías que borrar el repositorio de v7/v8, reescribir todas las tablas SQLite y reemplazar las transacciones por archivos de texto plano.</label>
   <label class="quiz-option" data-feedback="Incorrecto: HTTP sigue usando los mismos códigos de estado."><input type="radio" name="mwebmbq3" value="c" /> Desaparecerían los códigos <code>404</code> y <code>409</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

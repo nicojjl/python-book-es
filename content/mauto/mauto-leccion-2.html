@@ -91,7 +91,7 @@ print(parser.parse_args(["saldo", "--cuenta", "CL-01"]))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué código de salida produce <code>argparse</code> cuando el usuario pasa texto a un argumento con <code>type=int</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! argparse estandariza el código 2 para errores de sintaxis o uso en CLI."><input type="radio" name="mautol2q1" value="a" /> <code>SystemExit(2)</code> con mensaje de error en <code>stderr</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: rechaza el argumento inválido antes de ejecutar el cuerpo."><input type="radio" name="mautol2q1" value="b" /> <code>0</code> y asigna <code>None</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: rechaza el argumento inválido antes de ejecutar el cuerpo."><input type="radio" name="mautol2q1" value="b" /> Termina con código <code>0</code> y asigna <code>None</code> a los argumentos faltantes.</label>
   <label class="quiz-option" data-feedback="Incorrecto: imprime el error y lanza SystemExit(2)."><input type="radio" name="mautol2q1" value="c" /> <code>KeyError</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -99,7 +99,7 @@ print(parser.parse_args(["saldo", "--cuenta", "CL-01"]))</textarea>
   <p class="quiz-prompt">2. Repaso M7: ¿por qué fijar <code>prog='mi_script.py'</code> y recibir <code>argv=None</code> en <code>parse_args(argv)</code> sigue las buenas prácticas de funciones de M7?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita depender del nombre temporal del archivo o del estado global."><input type="radio" name="mautol2q2" value="a" /> Hace que la función sea pura frente a sus argumentos y 100 % determinista en pruebas unitarias.</label>
   <label class="quiz-option" data-feedback="Incorrecto: organiza la función para que sea testable."><input type="radio" name="mautol2q2" value="b" /> Elimina la necesidad de <code>def</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: solo controla el nombre mostrado en usage:."><input type="radio" name="mautol2q2" value="c" /> Convierte todas las cadenas en enteros.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo controla el nombre mostrado en usage:."><input type="radio" name="mautol2q2" value="c" /> Convierte automáticamente todas las cadenas recibidas en enteros y guarda el resultado en una variable global.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">

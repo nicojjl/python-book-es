@@ -94,7 +94,7 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Por qué las consultas parametrizadas con <code>?</code> previenen la inyección SQL?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Ninguna comilla o comando dentro del parámetro puede alterar la estructura de la consulta."><input type="radio" name="mdbl3q1" value="a" /> Porque SQLite separa el código SQL compilado de los valores literales enlazados.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el texto con comillas se guarda tal cual como dato literal."><input type="radio" name="mdbl3q1" value="b" /> Porque borran automáticamente todas las comillas.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el texto con comillas se guarda tal cual como dato literal."><input type="radio" name="mdbl3q1" value="b" /> Porque borran automáticamente todas las comillas y símbolos especiales antes de guardar el texto.</label>
   <label class="quiz-option" data-feedback="Incorrecto: aceptan cadenas, enteros, reales, bytes y None."><input type="radio" name="mdbl3q1" value="c" /> Porque solo aceptan números enteros.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -108,7 +108,7 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Qué ocurre si ejecutas <code>con.execute('SELECT * FROM usuarios WHERE id = ?', ('U-1'))</code> olvidando la coma en <code>('U-1',)</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Una tupla de 1 elemento en Python siempre requiere coma final: ('U-1',)."><input type="radio" name="mdbl3q3" value="a" /> Python pasa la cadena <code>'U-1'</code> de 3 caracteres y SQLite lanza <code>ProgrammingError</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: falla por cantidad incorrecta de parámetros."><input type="radio" name="mdbl3q3" value="b" /> Funciona exactamente igual.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: falla por cantidad incorrecta de parámetros."><input type="radio" name="mdbl3q3" value="b" /> Funciona exactamente igual porque SQLite convierte cualquier cadena de texto en una tupla de un elemento.</label>
   <label class="quiz-option" data-feedback="Incorrecto: lanza ProgrammingError antes de ejecutar."><input type="radio" name="mdbl3q3" value="c" /> Borra la tabla.</label>
   <div class="quiz-feedback"></div>
 </div>

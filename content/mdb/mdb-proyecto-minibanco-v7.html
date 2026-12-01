@@ -161,7 +161,7 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Por qué <code>RepositorioSQLite.obtener_cuenta()</code> convierte el resultado con <code>dict(fila)</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Garantiza que ambos repositorios sean intercambiables sin cambiar el código cliente."><input type="radio" name="mdbmbq1" value="a" /> Para devolver exactamente el mismo tipo <code>dict</code> que la versión en memoria/JSON y soportar <code>.get()</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: sí soporta texto UTF-8."><input type="radio" name="mdbmbq1" value="b" /> Porque SQLite no soporta cadenas de texto.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sí soporta texto UTF-8."><input type="radio" name="mdbmbq1" value="b" /> Porque SQLite no soporta cadenas de texto UTF-8 y solo devuelve enteros cuando se consultan filas desde Python.</label>
   <label class="quiz-option" data-feedback="Incorrecto: dict(fila) solo copia los datos en memoria."><input type="radio" name="mdbmbq1" value="c" /> Para borrar la fila de la base.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -175,7 +175,7 @@ con.close()</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. Si una transferencia descuenta de origen y falla al intentar acreditar en una cuenta destino inexistente (con <code>PRAGMA foreign_keys = ON</code>), ¿qué debe ocurrir?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Nunca puede quedar dinero descontado sin destino."><input type="radio" name="mdbmbq3" value="a" /> La transacción hace <code>rollback()</code> y el saldo de origen vuelve exactamente a su valor previo.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: eso destruiría dinero del sistema."><input type="radio" name="mdbmbq3" value="b" /> El descuento de origen se mantiene guardado.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso destruiría dinero del sistema."><input type="radio" name="mdbmbq3" value="b" /> El descuento de origen queda guardado permanentemente aunque el abono en la cuenta de destino haya fallado.</label>
   <label class="quiz-option" data-feedback="Incorrecto: las claves foráneas rechazan cuentas inexistentes."><input type="radio" name="mdbmbq3" value="c" /> Se crea automáticamente la cuenta destino.</label>
   <div class="quiz-feedback"></div>
 </div>

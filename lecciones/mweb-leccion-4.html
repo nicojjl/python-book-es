@@ -145,21 +145,21 @@ print("Sobregiro 9000 ->", retirar_seguro(saldo, 9000))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Por qué un enrutador debe extraer parámetros de ruta (como <code>/cuentas/{id}</code>) en lugar de comparar cadenas fijas?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Escala a miles de cuentas sin duplicar condicionales."><input type="radio" name="mwebl4q1" value="a" /> Porque permite atender cualquier identificador de recurso con una única regla limpia.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: es por diseño general del enrutamiento."><input type="radio" name="mwebl4q1" value="b" /> Porque Python prohíbe usar <code>==</code> con strings.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es por diseño general del enrutamiento."><input type="radio" name="mwebl4q1" value="b" /> Porque Python prohíbe comparar rutas con <code>==</code> y exige expresiones regulares para cualquier servidor WSGI.</label>
   <label class="quiz-option" data-feedback="Incorrecto: solo afecta cómo se identifican rutas y parámetros."><input type="radio" name="mwebl4q1" value="c" /> Para acelerar <code>json.dumps</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso MDB: ¿qué debes garantizar antes de modificar el estado del repositorio en un <code>POST</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evita estados inconsistentes ante peticiones erróneas."><input type="radio" name="mwebl4q2" value="a" /> Validar que el JSON sea válido y cumpla todas las reglas de negocio; si falla, el repositorio no debe cambiar nada.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: corrompería los datos si la validación falla."><input type="radio" name="mwebl4q2" value="b" /> Guardar primero y validar después.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: corrompería los datos si la validación falla."><input type="radio" name="mwebl4q2" value="b" /> Guardar primero el registro en el repositorio para obtener un ID y validar después si el cuerpo JSON tenía el formato correcto.</label>
   <label class="quiz-option" data-feedback="Incorrecto: los errores de validación deben devolver 400, 409 o 422."><input type="radio" name="mwebl4q2" value="c" /> Devolver siempre <code>200 OK</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. En el estándar WSGI de Python, ¿qué tipo de dato debe entregar la función aplicación al servidor?</p>
   <label class="quiz-option" data-feedback="¡Exacto! WSGI trabaja con bytes codificados."><input type="radio" name="mwebl4q3" value="a" /> Un iterable de objetos <code>bytes</code> (por ejemplo <code>[texto.encode('utf-8')]</code>).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: debe serializarse y codificarse en bytes."><input type="radio" name="mwebl4q3" value="b" /> Un diccionario de Python sin serializar.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: debe serializarse y codificarse en bytes."><input type="radio" name="mwebl4q3" value="b" /> Un diccionario de Python sin serializar que el servidor convierte en HTML automáticamente.</label>
   <label class="quiz-option" data-feedback="Incorrecto: el estado y cabeceras se pasan a start_response."><input type="radio" name="mwebl4q3" value="c" /> Un entero con el código HTTP únicamente.</label>
   <div class="quiz-feedback"></div>
 </div>

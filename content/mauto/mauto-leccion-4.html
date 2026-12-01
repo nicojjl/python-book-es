@@ -118,13 +118,13 @@ with tempfile.TemporaryDirectory() as tmp:
   <p class="quiz-prompt">1. ¿Por qué un script que produce JSON debe enviar sus mensajes de diagnóstico a <code>sys.stderr</code> y no a <code>sys.stdout</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Mantiene los canales de datos y diagnóstico completamente separados."><input type="radio" name="mautol4q1" value="a" /> Para no corromper la salida JSON en <code>stdout</code> que consumirá otro programa.</label>
   <label class="quiz-option" data-feedback="Incorrecto: stdout acepta UTF-8 normalmente."><input type="radio" name="mautol4q1" value="b" /> Porque <code>stdout</code> no acepta texto UTF-8.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: stderr va a la consola salvo redirección explícita."><input type="radio" name="mautol4q1" value="c" /> Porque <code>stderr</code> guarda archivos automáticamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: stderr va a la consola salvo redirección explícita."><input type="radio" name="mautol4q1" value="c" /> Porque <code>stderr</code> guarda automáticamente un archivo de respaldo JSON en el directorio actual.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M14: ¿por qué al abrir un CSV en modo escritura debes pasar <code>newline=''</code>?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Es un requisito estándar de la biblioteca csv de Python."><input type="radio" name="mautol4q2" value="a" /> Para evitar que <code>csv.writer</code> introduzca filas en blanco dobles en Windows.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: las comas separan las columnas."><input type="radio" name="mautol4q2" value="b" /> Para eliminar todas las comas del archivo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las comas separan las columnas."><input type="radio" name="mautol4q2" value="b" /> Para eliminar automáticamente todas las comas y saltos de línea internos dentro de cada celda.</label>
   <label class="quiz-option" data-feedback="Incorrecto: eso pertenece a SQLite."><input type="radio" name="mautol4q2" value="c" /> Para habilitar claves foráneas.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -132,7 +132,7 @@ with tempfile.TemporaryDirectory() as tmp:
   <p class="quiz-prompt">3. ¿Qué evita cerrar y remover el <code>FileHandler</code> tras escribir un log en una función reutilizable?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Mantiene limpio el estado del logger."><input type="radio" name="mautol4q3" value="a" /> Evita fugas de descriptores y mensajes duplicados en llamadas posteriores.</label>
   <label class="quiz-option" data-feedback="Incorrecto: solo gestiona recursos del logger."><input type="radio" name="mautol4q3" value="b" /> Acelera las expresiones regulares.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: sigue siendo texto UTF-8."><input type="radio" name="mautol4q3" value="c" /> Convierte el archivo log a binario.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sigue siendo texto UTF-8."><input type="radio" name="mautol4q3" value="c" /> Convierte el archivo de registro a formato binario comprimido para ahorrar espacio en disco.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

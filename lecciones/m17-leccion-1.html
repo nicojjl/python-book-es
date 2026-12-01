@@ -138,7 +138,7 @@ print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", 
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. Tienes dos cadenas: <code>a = 'ma\u00f1ana'</code> y <code>b = 'man\u0303ana'</code>. ¿Cómo las comparas correctamente en español?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: .lower() no unifica formas compuestas (NFC) y descompuestas (NFD)."><input type="radio" name="m17l1q3" value="a" /> Usando <code>a.lower() == b.lower()</code> directamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: .lower() no unifica formas compuestas (NFC) y descompuestas (NFD)."><input type="radio" name="m17l1q3" value="a" /> Usando <code>a.lower() == b.lower()</code> directamente sin normalizar los caracteres combinados.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Unifica la forma Unicode y aplica plegado de mayúsculas completo."><input type="radio" name="m17l1q3" value="b" /> Aplicando <code>unicodedata.normalize('NFC', s).casefold()</code> a ambas antes de comparar.</label>
   <label class="quiz-option" data-feedback="Incorrecto: en NFD la ñ ocupa 2 puntos de código y las longitudes no coinciden."><input type="radio" name="m17l1q3" value="c" /> Comparando <code>len(a) == len(b)</code>.</label>
   <div class="quiz-feedback"></div>

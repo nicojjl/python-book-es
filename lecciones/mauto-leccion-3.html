@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory() as tmp:
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Por qué conviene envolver <code>base.iterdir()</code> con <code>sorted(..., key=lambda p: p.name)</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Evita pruebas inestables entre sistemas operativos."><input type="radio" name="mautol3q1" value="a" /> Porque el sistema de archivos no garantiza el orden de recorrido y <code>sorted()</code> hace el resultado 100 % determinista.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: funciona, pero en orden arbitrario."><input type="radio" name="mautol3q1" value="b" /> Porque sin <code>sorted()</code> Python lanza <code>FileNotFoundError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: funciona, pero en orden arbitrario."><input type="radio" name="mautol3q1" value="b" /> Porque sin <code>sorted()</code> el método <code>glob()</code> de <code>pathlib</code> lanza <code>FileNotFoundError</code> al encontrar subcarpetas vacías.</label>
   <label class="quiz-option" data-feedback="Incorrecto: sorted() solo ordena la secuencia."><input type="radio" name="mautol3q1" value="c" /> Para borrar archivos duplicados.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -161,7 +161,7 @@ with tempfile.TemporaryDirectory() as tmp:
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Qué debe ocurrir exactamente cuando el usuario pasa <code>--dry-run</code> a un organizador de archivos?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Permite auditar el impacto antes de modificar nada."><input type="radio" name="mautol3q3" value="a" /> Debe reportar las acciones planificadas sin mover, copiar, renombrar ni crear ningún archivo en disco.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: destruiría datos."><input type="radio" name="mautol3q3" value="b" /> Debe mover los archivos y luego borrarlos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: destruiría datos."><input type="radio" name="mautol3q3" value="b" /> Debe mover primero todos los archivos a una carpeta temporal oculta y luego borrarlos antes de imprimir el resumen.</label>
   <label class="quiz-option" data-feedback="Incorrecto: es una ejecución normal en modo simulación."><input type="radio" name="mautol3q3" value="c" /> Debe lanzar <code>PermissionError</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

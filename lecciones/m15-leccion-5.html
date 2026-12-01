@@ -161,20 +161,20 @@ print("¿Bloque 2 tiene conflicto?:", tiene_conflicto(resuelto))</textarea>
           <p class="quiz-prompt">1. Modificaste <code>cuentas.py</code> y corriste <code>git commit -m "fix"</code> directamente, pero Git dice <code>no changes added to commit</code>. ¿Qué faltó?</p>
           <label class="quiz-option" data-feedback="Incorrecto: git init solo se ejecuta una vez al crear el repositorio."><input type="radio" name="m15l6q1" value="a" /> Ejecutar <code>git init</code> otra vez.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Debes pasar los cambios al Staging Area con git add cuentas.py antes de hacer commit."><input type="radio" name="m15l6q1" value="b" /> Añadir el archivo al Staging Area con <code>git add cuentas.py</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: borrar .gitignore no agrega archivos al staging."><input type="radio" name="m15l6q1" value="c" /> Borrar el archivo <code>.gitignore</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar .gitignore no agrega archivos al staging."><input type="radio" name="m15l6q1" value="c" /> Borrar el archivo <code>.gitignore</code> y ejecutar <code>git push --force</code> de inmediato.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M14) ¿Por qué conviene guardar las contraseñas o tokens en un archivo <code>.env</code> listado en <code>.gitignore</code> y nunca escribirlos en <code>logging</code>?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: evita exponer credenciales en el historial público de Git y en los archivos de logs."><input type="radio" name="m15l6q2" value="a" /> Para no exponer credenciales ni en el historial de Git ni en los registros de <code>logging</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: Git puede almacenar cualquier archivo de texto; el motivo es estrictamente de seguridad."><input type="radio" name="m15l6q2" value="b" /> Porque Git no soporta archivos que empiecen por punto.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Git puede almacenar cualquier archivo de texto; el motivo es estrictamente de seguridad."><input type="radio" name="m15l6q2" value="b" /> Porque Git ignora automáticamente cualquier archivo que empiece por punto y corrompe el repositorio local.</label>
           <label class="quiz-option" data-feedback="Incorrecto: logging puede imprimir cadenas sin error, por eso es responsabilidad tuya filtrar secretos."><input type="radio" name="m15l6q2" value="c" /> Porque <code>logging</code> lanza <code>SyntaxError</code> con claves.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Al aparecer un conflicto de fusión con <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>, ¿cuál es la secuencia correcta para resolverlo?</p>
           <label class="quiz-option" data-feedback="Incorrecto: borrar toda la carpeta perdería el repositorio."><input type="radio" name="m15l6q3" value="a" /> Borrar toda la carpeta del proyecto.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: dejar los marcadores rompe la sintaxis de Python."><input type="radio" name="m15l6q3" value="b" /> Dejar los marcadores y hacer <code>git push --force</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: dejar los marcadores rompe la sintaxis de Python."><input type="radio" name="m15l6q3" value="b" /> Dejar los marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> intactos en el archivo, omitir las pruebas y ejecutar <code>git push --force</code> hacia el remoto.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Editas el archivo dejando la versión definitiva sin marcadores, pruebas el código y ejecutas git add + git commit."><input type="radio" name="m15l6q3" value="c" /> Elegir el código definitivo eliminando los marcadores, verificar pruebas y ejecutar <code>git add</code> + <code>git commit</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

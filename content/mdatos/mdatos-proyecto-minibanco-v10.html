@@ -128,7 +128,7 @@ print("Historial vacio:", resumir_seguro([]))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso DAT-L2: si un CSV trae 2 filas con monto vacío y 1 duplicada por <code>id_tx</code>, ¿qué debe hacer el informe de Mini Banco v10?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Mantiene trazabilidad total de la limpieza."><input type="radio" name="mdatosmbq2" value="a" /> Descartarlas sin modificar el resto y reportar exactamente cuántas se descartaron por formato y cuántas por duplicado.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: ocultaría los descartes."><input type="radio" name="mdatosmbq2" value="b" /> Detener todo con <code>except: pass</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: ocultaría los descartes."><input type="radio" name="mdatosmbq2" value="b" /> Detener todo el procesamiento con <code>except: pass</code> y sobrescribir las filas inválidas con ceros para no alterar el total de registros.</label>
   <label class="quiz-option" data-feedback="Incorrecto: corrompería los totales reales."><input type="radio" name="mdatosmbq2" value="c" /> Inventar montos aleatorios.</label>
   <div class="quiz-feedback"></div>
 </div>

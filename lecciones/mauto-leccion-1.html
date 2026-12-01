@@ -134,14 +134,14 @@ print("Con script seguro usando data-args:", sys.argv)</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Para qué sirve envolver la ejecución principal de un script dentro de <code>if __name__ == '__main__':</code>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Separa la librería reutilizable del punto de entrada."><input type="radio" name="mautol1q1" value="a" /> Para que puedas importar funciones del archivo desde otro módulo o prueba sin disparar la ejecución CLI.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: no cambia la compilación del bytecode."><input type="radio" name="mautol1q1" value="b" /> Para que Python compile el archivo en C.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no cambia la compilación del bytecode."><input type="radio" name="mautol1q1" value="b" /> Para que Python compile el script a código C nativo y permita pasarle argumentos posicionales desde la terminal.</label>
   <label class="quiz-option" data-feedback="Incorrecto: controla únicamente cuándo se ejecuta el bloque principal."><input type="radio" name="mautol1q1" value="c" /> Para acelerar los bucles <code>for</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M14: si un script falla al validar sus argumentos, ¿qué combinación sigue las buenas prácticas de M14 y automatización?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Separa mensajes de error de la salida útil y avisa al sistema que falló."><input type="radio" name="mautol1q2" value="a" /> Escribir el mensaje en <code>sys.stderr</code> y terminar con código de salida distinto de <code>0</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: silenciar errores oculta fallos críticos."><input type="radio" name="mautol1q2" value="b" /> Capturar el error con <code>except: pass</code> y devolver <code>0</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: silenciar errores oculta fallos críticos."><input type="radio" name="mautol1q2" value="b" /> Capturar cualquier error con <code>except: pass</code>, imprimir un aviso en <code>stdout</code> y salir con código <code>0</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: devuelve falso éxito al sistema."><input type="radio" name="mautol1q2" value="c" /> Usar <code>print</code> normal y retornar <code>0</code>.</label>
   <div class="quiz-feedback"></div>
 </div>

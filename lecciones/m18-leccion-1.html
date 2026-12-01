@@ -128,21 +128,21 @@ for caso in [("cpu", 4), ("io", 50), ("io", 5), ("cpu", 1)]:
   <p class="quiz-prompt">1. ¿Por qué 4 hilos de <code>threading</code> no aceleran un cálculo matemático puro en Python en CPython?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Para paralelismo CPU real en Python puro se usan procesos separados."><input type="radio" name="m18l1q1" value="a" /> Porque el GIL permite que solo un hilo ejecute <span lang="en">bytecode</span> Python a la vez dentro del mismo proceso.</label>
   <label class="quiz-option" data-feedback="Incorrecto: CPython sí crea múltiples hilos del SO, útiles para tareas ligadas a E/S."><input type="radio" name="m18l1q1" value="b" /> Porque Python prohíbe crear más de un hilo.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: los hilos comparten el mismo espacio de memoria."><input type="radio" name="m18l1q1" value="c" /> Porque los hilos no pueden leer variables globales.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los hilos comparten el mismo espacio de memoria."><input type="radio" name="m18l1q1" value="c" /> Porque en Python los hilos no pueden compartir memoria ni leer variables globales dentro del mismo proceso.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: si un extracto bancario llega con 10.000 líneas de texto para validar con regex, ¿qué optimización simple de M17 debes aplicar antes de pensar en concurrencia?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Evitas recompilar y mejoras la claridad antes de introducir complejidad concurrente."><input type="radio" name="m18l1q2" value="a" /> Compilar el patrón una sola vez fuera del bucle con <code>re.compile()</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: .* acepta cualquier cadena y rompe la validación."><input type="radio" name="m18l1q2" value="b" /> Cambiar <code>re.fullmatch</code> por <code>.*</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: omitir la normalización introduce bugs silenciosos con NFC/NFD."><input type="radio" name="m18l1q2" value="c" /> Eliminar <code>unicodedata.normalize</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: omitir la normalización introduce bugs silenciosos con NFC/NFD."><input type="radio" name="m18l1q2" value="c" /> Eliminar <code>unicodedata.normalize</code> y convertir todas las cadenas a listas de bytes.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. Tu servicio debe consultar 80 APIs HTTP de sucursales sin bloquear el hilo principal. ¿Qué herramienta encaja mejor?</p>
   <label class="quiz-option" data-feedback="Incorrecto: 80 procesos consumen mucha RAM para tareas que solo esperan red."><input type="radio" name="m18l1q3" value="a" /> <code>multiprocessing</code> con 80 procesos.</label>
   <label class="quiz-option" data-feedback="¡Exacto! asyncio sobresale en concurrencia masiva ligada a E/S."><input type="radio" name="m18l1q3" value="b" /> <code>asyncio</code>, porque maneja decenas o cientos de esperas de E/S en un solo bucle de eventos.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: sumaría las 80 latencias una detrás de otra."><input type="radio" name="m18l1q3" value="c" /> Un bucle <code>for</code> secuencial con <code>time.sleep</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sumaría las 80 latencias una detrás de otra."><input type="radio" name="m18l1q3" value="c" /> Un bucle <code>for</code> secuencial con <code>time.sleep</code> para esperar cada respuesta de red en orden.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

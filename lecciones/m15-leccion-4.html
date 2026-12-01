@@ -172,13 +172,13 @@ assert obtenido == esperado, f"esperado={esperado}, obtenido={obtenido}"</textar
           <p class="quiz-prompt">2. (Repaso M14) ¿Qué mecanismo del Módulo 14 permite implementar <code>with exigir_error(ValueError):</code> igual que <code>pytest.raises</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: csv.DictReader lee tablas CSV."><input type="radio" name="m15l5q2" value="a" /> <code>csv.DictReader</code></label>
           <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: un administrador de contexto (@contextmanager o __enter__/__exit__) envuelve el bloque with y verifica la excepción."><input type="radio" name="m15l5q2" value="b" /> Un administrador de contexto (<code>@contextmanager</code> o <code>__enter__</code>/<code>__exit__</code>).</label>
-          <label class="quiz-option" data-feedback="Incorrecto: logging emite mensajes pero no captura excepciones de un bloque with."><input type="radio" name="m15l5q2" value="c" /> <code>logging.basicConfig</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: logging emite mensajes pero no captura excepciones de un bloque with."><input type="radio" name="m15l5q2" value="c" /> Una llamada global a <code>logging.basicConfig()</code> al inicio del archivo de pruebas.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Cómo sabes con certeza que tu suite de pruebas realmente protege contra regresiones y no pasa solo por casualidad?</p>
           <label class="quiz-option" data-feedback="Incorrecto: correr la misma prueba vacía diez veces no añade cobertura real."><input type="radio" name="m15l5q3" value="a" /> Ejecutándola diez veces seguidas.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: assert True siempre pasa sin probar el código."><input type="radio" name="m15l5q3" value="b" /> Añadiendo <code>assert True</code> al final de cada función.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: assert True siempre pasa sin probar el código."><input type="radio" name="m15l5q3" value="b" /> Añadiendo <code>assert True</code> al final de cada función de prueba para confirmar que terminó sin errores.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Introducir un cambio erróneo (mutante) en la implementación debe hacer que al menos una prueba falle."><input type="radio" name="m15l5q3" value="c" /> Verificando que falla cuando introduces un defecto (mutante) en la implementación.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

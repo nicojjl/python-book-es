@@ -108,7 +108,7 @@ print("Dependencias:", parsear_requisitos(contenido))</textarea>
         <h2>Comprueba lo aprendido</h2>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Por qué conviene crear un entorno virtual (<code>venv</code>) distinto para cada proyecto Python?</p>
-          <label class="quiz-option" data-feedback="Incorrecto: venv no acelera la CPU; su propósito es el aislamiento de dependencias."><input type="radio" name="m15l1q1" value="a" /> Porque hace que el código se ejecute diez veces más rápido.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: venv no acelera la CPU; su propósito es el aislamiento de dependencias."><input type="radio" name="m15l1q1" value="a" /> Porque hace que el intérprete compile el proyecto y lo ejecute diez veces más rápido.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Aísla las versiones de paquetes de cada proyecto evitando conflictos globales."><input type="radio" name="m15l1q1" value="b" /> Para aislar las librerías y versiones de cada proyecto sin romper los demás.</label>
           <label class="quiz-option" data-feedback="Incorrecto: nunca debes subir .venv a Git; se versiona pyproject.toml o requirements.txt."><input type="radio" name="m15l1q1" value="c" /> Para subir toda la carpeta <code>.venv/</code> directamente a GitHub.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
@@ -123,7 +123,7 @@ print("Dependencias:", parsear_requisitos(contenido))</textarea>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. Instalaste <code>requests</code> en <code>.venv</code>, pero al correr tu script obtienes <code>ModuleNotFoundError</code>. ¿Cuál es la causa más probable?</p>
           <label class="quiz-option" data-feedback="Incorrecto: requests funciona en Python 3.12 sin problema."><input type="radio" name="m15l1q3" value="a" /> Que <code>requests</code> no existe para Python 3.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: los comentarios no impiden importar librerías."><input type="radio" name="m15l1q3" value="b" /> Que dejaste un comentario al inicio del archivo.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los comentarios no impiden importar librerías."><input type="radio" name="m15l1q3" value="b" /> Que dejaste un comentario sin cerrar al inicio del archivo principal.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Estás ejecutando el Python global en vez del intérprete de .venv activado."><input type="radio" name="m15l1q3" value="c" /> Que ejecutaste el script sin activar el entorno virtual <code>.venv</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

@@ -145,21 +145,21 @@ with tempfile.TemporaryDirectory() as tmp:
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué significa que un script de automatización de archivos sea <em>idempotente</em>?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Es clave para scripts programados o reintentados tras un fallo."><input type="radio" name="mautol5q1" value="a" /> Que ejecutarlo dos o más veces sobre los mismos datos produce el mismo estado final sin errores ni duplicados.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: eso destruiría los datos."><input type="radio" name="mautol5q1" value="b" /> Que borra todos los archivos al terminar.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso destruiría los datos."><input type="radio" name="mautol5q1" value="b" /> Que borra automáticamente todos los archivos de entrada al terminar para impedir que el usuario vuelva a ejecutar el proceso.</label>
   <label class="quiz-option" data-feedback="Incorrecto: todo lo contrario, soporta re-ejecuciones seguras."><input type="radio" name="mautol5q1" value="c" /> Que solo funciona una vez.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M14: ¿por qué debes evitar <code>except Exception: pass</code> en scripts desatendidos?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Registra el error en stderr y retorna un código distinto de 0."><input type="radio" name="mautol5q2" value="a" /> Porque oculta errores reales y hace que el script devuelva código 0 como si hubiera tenido éxito.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el problema es silenciar fallos."><input type="radio" name="mautol5q2" value="b" /> Porque <code>pass</code> consume mucha memoria RAM.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el problema es silenciar fallos."><input type="radio" name="mautol5q2" value="b" /> Porque la sentencia <code>pass</code> bloquea el recolector de basura de Python y consume memoria RAM hasta cerrar el script.</label>
   <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con argparse."><input type="radio" name="mautol5q2" value="c" /> Porque impide usar <code>argparse</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Por qué el bloque sobre <code>cron</code> y <code>schtasks</code> se presenta como referencia de solo lectura en el navegador?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Se explica honestamente cómo aplicarlo en tu computador local."><input type="radio" name="mautol5q3" value="a" /> Porque Pyodide en el navegador no puede registrar tareas en el sistema operativo del usuario ni ejecutar <code>subprocess</code> real.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: sys.exit funciona normalmente."><input type="radio" name="mautol5q3" value="b" /> Porque Python 3.12 eliminó <code>sys.exit</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sys.exit funciona normalmente."><input type="radio" name="mautol5q3" value="b" /> Porque Python 3.12 eliminó <code>sys.exit</code> y reemplazó <code>cron</code> por una función incorporada que solo corre en sistemas Linux.</label>
   <label class="quiz-option" data-feedback="Incorrecto: pathlib es multiplataforma."><input type="radio" name="mautol5q3" value="c" /> Porque <code>pathlib</code> solo corre en Linux.</label>
   <div class="quiz-feedback"></div>
 </div>

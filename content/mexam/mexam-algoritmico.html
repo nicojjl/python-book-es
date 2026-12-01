@@ -71,14 +71,14 @@ print("Suma verificada:", sum(datos))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">3. ¿Por qué <code>list.pop(0)</code> es ineficiente en colas grandes frente a <code>collections.deque.popleft()</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M16-L3)."><input type="radio" name="mexamalgoritmicoq3" value="a" /> <code>pop(0)</code> desplaza todos los elementos (<code>O(n)</code>) mientras <code>popleft()</code> es <code>O(1)</code>.</label>
-  <label class="quiz-option" data-feedback="Revisa M16-L3."><input type="radio" name="mexamalgoritmicoq3" value="b" /> <code>pop(0)</code> borra el último elemento.</label>
+  <label class="quiz-option" data-feedback="Revisa M16-L3."><input type="radio" name="mexamalgoritmicoq3" value="b" /> <code>pop(0)</code> borra el último elemento de la lista y ordena los restantes en <code>O(n log n)</code>.</label>
   <label class="quiz-option" data-feedback="Revisa M16-L3."><input type="radio" name="mexamalgoritmicoq3" value="c" /> <code>deque</code> no permite strings.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">4. ¿Qué condición es obligatoria en toda función recursiva para evitar desbordamiento de pila?</p>
   <label class="quiz-option" data-feedback="Correcto (M16-L4)."><input type="radio" name="mexamalgoritmicoq4" value="a" /> Un caso base que detenga las llamadas acercándose en cada paso.</label>
-  <label class="quiz-option" data-feedback="Revisa recursión en M16-L4."><input type="radio" name="mexamalgoritmicoq4" value="b" /> Usar un bucle while True.</label>
+  <label class="quiz-option" data-feedback="Revisa recursión en M16-L4."><input type="radio" name="mexamalgoritmicoq4" value="b" /> Usar un bucle <code>while True</code> dentro de la función para impedir que el stack crezca.</label>
   <label class="quiz-option" data-feedback="Revisa M16-L4."><input type="radio" name="mexamalgoritmicoq4" value="c" /> Importar random.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -99,14 +99,14 @@ print("Suma verificada:", sum(datos))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">7. ¿Qué problema resuelve la memoización en programación dinámica?</p>
   <label class="quiz-option" data-feedback="Correcto (M16-L7)."><input type="radio" name="mexamalgoritmicoq7" value="a" /> Evita recalcular subproblemas repetidos guardando resultados previos.</label>
-  <label class="quiz-option" data-feedback="Revisa DP en M16-L7."><input type="radio" name="mexamalgoritmicoq7" value="b" /> Ordena diccionarios.</label>
+  <label class="quiz-option" data-feedback="Revisa DP en M16-L7."><input type="radio" name="mexamalgoritmicoq7" value="b" /> Ordena automáticamente todos los diccionarios internos de la función antes de ejecutarla.</label>
   <label class="quiz-option" data-feedback="Revisa M16-L7."><input type="radio" name="mexamalgoritmicoq7" value="c" /> Cierra archivos.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">8. ¿Qué ocurre si aplicas búsqueda binaria sobre una lista NO ordenada?</p>
   <label class="quiz-option" data-feedback="Correcto (M16-L2)."><input type="radio" name="mexamalgoritmicoq8" value="a" /> Puede fallar devolviendo índice incorrecto o no encontrar un elemento existente.</label>
-  <label class="quiz-option" data-feedback="No ordena (M16-L2)."><input type="radio" name="mexamalgoritmicoq8" value="b" /> La ordena automáticamente.</label>
+  <label class="quiz-option" data-feedback="No ordena (M16-L2)."><input type="radio" name="mexamalgoritmicoq8" value="b" /> Ordena la lista automáticamente con Timsort antes de iniciar la búsqueda y devuelve el índice original.</label>
   <label class="quiz-option" data-feedback="Revisa M16-L2."><input type="radio" name="mexamalgoritmicoq8" value="c" /> Lanza SyntaxError.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -121,7 +121,7 @@ print("Suma verificada:", sum(datos))</textarea>
   <p class="quiz-prompt">10. ¿Para qué se usa un conjunto <code>visitados</code> al recorrer un grafo con ciclos?</p>
   <label class="quiz-option" data-feedback="Correcto (M16-L6)."><input type="radio" name="mexamalgoritmicoq10" value="a" /> Para no quedar atrapado en ciclos infinitos.</label>
   <label class="quiz-option" data-feedback="Revisa M16-L6."><input type="radio" name="mexamalgoritmicoq10" value="b" /> Para borrar nodos.</label>
-  <label class="quiz-option" data-feedback="Revisa M16-L6."><input type="radio" name="mexamalgoritmicoq10" value="c" /> Para duplicar aristas.</label>
+  <label class="quiz-option" data-feedback="Revisa M16-L6."><input type="radio" name="mexamalgoritmicoq10" value="c" /> Para duplicar automáticamente las aristas dirigidas del grafo.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>

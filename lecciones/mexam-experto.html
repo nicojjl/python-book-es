@@ -96,13 +96,13 @@ print("Suma verificada:", sum(datos))</textarea>
   <p class="quiz-prompt">1. ¿Por qué <code>'café' == 'cafe\u0301'</code> puede dar <code>False</code> sin normalizar?</p>
   <label class="quiz-option" data-feedback="Correcto (M17-L1)."><input type="radio" name="mexamexpertoq1" value="a" /> Tienen distinta representación Unicode (NFC precompuesto vs NFD descompuesto).</label>
   <label class="quiz-option" data-feedback="Revisa Unicode en M17-L1."><input type="radio" name="mexamexpertoq1" value="b" /> Porque Python no soporta tildes.</label>
-  <label class="quiz-option" data-feedback="Revisa M17-L1."><input type="radio" name="mexamexpertoq1" value="c" /> Porque == compara longitudes de archivo.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L1."><input type="radio" name="mexamexpertoq1" value="c" /> Porque el operador <code>==</code> compara únicamente la longitud en bytes y falla con letras acentuadas.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. En regex, ¿cuál es el riesgo del cuantificador codicioso <code>.*</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M17-L2)."><input type="radio" name="mexamexpertoq2" value="a" /> Consume todo hasta el último delimitador posible capturando de más.</label>
-  <label class="quiz-option" data-feedback="Revisa cuantificadores en M17-L2."><input type="radio" name="mexamexpertoq2" value="b" /> No coincide con ningún carácter.</label>
+  <label class="quiz-option" data-feedback="Revisa cuantificadores en M17-L2."><input type="radio" name="mexamexpertoq2" value="b" /> No coincide con ningún carácter y detiene la búsqueda apenas encuentra un espacio en blanco.</label>
   <label class="quiz-option" data-feedback="Revisa M17-L2."><input type="radio" name="mexamexpertoq2" value="c" /> Solo coincide con dígitos.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -116,7 +116,7 @@ print("Suma verificada:", sum(datos))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">4. ¿Qué permite pasar una función como reemplazo a <code>re.sub(patron, fn, texto)</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M17-L4)."><input type="radio" name="mexamexpertoq4" value="a" /> Transformar dinámicamente cada coincidencia (<code>Match</code>) según su contenido.</label>
-  <label class="quiz-option" data-feedback="Revisa M17-L4."><input type="radio" name="mexamexpertoq4" value="b" /> Reemplazar solo la primera letra del archivo.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L4."><input type="radio" name="mexamexpertoq4" value="b" /> Reemplazar únicamente la primera aparición literal sin permitir acceso al objeto coincidencia.</label>
   <label class="quiz-option" data-feedback="Revisa M17-L4."><input type="radio" name="mexamexpertoq4" value="c" /> Desactivar grupos con nombre.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -124,41 +124,41 @@ print("Suma verificada:", sum(datos))</textarea>
   <p class="quiz-prompt">5. ¿Qué diferencia a una tarea limitada por E/S (I/O) de una limitada por CPU?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L1)."><input type="radio" name="mexamexpertoq5" value="a" /> E/S espera red o disco (ideal para <code>asyncio</code>/hilos); CPU computa intensamente.</label>
   <label class="quiz-option" data-feedback="Revisa M18-L1."><input type="radio" name="mexamexpertoq5" value="b" /> No hay diferencia en Python.</label>
-  <label class="quiz-option" data-feedback="Revisa M18-L1."><input type="radio" name="mexamexpertoq5" value="c" /> CPU se acelera con <code>time.sleep</code>.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L1."><input type="radio" name="mexamexpertoq5" value="c" /> Las tareas de CPU se aceleran siempre con <code>time.sleep</code> y las de E/S requieren <code>multiprocessing</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">6. ¿Por qué nunca debes llamar a <code>time.sleep(1)</code> dentro de una corrutina <code>async def</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L4)."><input type="radio" name="mexamexpertoq6" value="a" /> Bloquea todo el bucle de eventos impidiendo que otras tareas avancen; usa <code>await asyncio.sleep(...)</code>.</label>
   <label class="quiz-option" data-feedback="Revisa asyncio en M18-L4."><input type="radio" name="mexamexpertoq6" value="b" /> Lanza SyntaxError.</label>
-  <label class="quiz-option" data-feedback="Revisa M18-L4."><input type="radio" name="mexamexpertoq6" value="c" /> Borra el <span lang="en">event loop</span>.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L4."><input type="radio" name="mexamexpertoq6" value="c" /> Borra el <span lang="en">event loop</span> actual y lanza automáticamente un nuevo hilo del sistema operativo por cada corrutina activa.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">7. ¿Qué resuelve <code>asyncio.Lock()</code> o <code>threading.Lock()</code> en una sección crítica?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L3)."><input type="radio" name="mexamexpertoq7" value="a" /> Evita condiciones de carrera garantizando exclusión mutua al leer y actualizar estado.</label>
   <label class="quiz-option" data-feedback="Revisa Lock en M18-L3."><input type="radio" name="mexamexpertoq7" value="b" /> Acelera las regex.</label>
-  <label class="quiz-option" data-feedback="Revisa M18-L3."><input type="radio" name="mexamexpertoq7" value="c" /> Reemplaza a try/except.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L3."><input type="radio" name="mexamexpertoq7" value="c" /> Reemplaza a <code>try/except</code> y ejecuta automáticamente cada corrutina en un núcleo separado del procesador.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">8. ¿Para qué sirve <code>await asyncio.wait_for(coro, timeout=...)</code>?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L5)."><input type="radio" name="mexamexpertoq8" value="a" /> Limita el tiempo máximo de espera lanzando <code>TimeoutError</code> si se excede.</label>
-  <label class="quiz-option" data-feedback="Revisa wait_for en M18-L5."><input type="radio" name="mexamexpertoq8" value="b" /> Ejecuta en paralelo infinito.</label>
+  <label class="quiz-option" data-feedback="Revisa wait_for en M18-L5."><input type="radio" name="mexamexpertoq8" value="b" /> Ejecuta la corrutina en paralelo infinito y reinicia el bucle de eventos sin lanzar ninguna excepción.</label>
   <label class="quiz-option" data-feedback="Revisa M18-L5."><input type="radio" name="mexamexpertoq8" value="c" /> Desactiva semáforos.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">9. ¿Cómo limita <code>asyncio.Semaphore(k)</code> un lote concurrente?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L5)."><input type="radio" name="mexamexpertoq9" value="a" /> Permite como máximo <code>k</code> tareas activas simultáneamente dentro del bloque.</label>
-  <label class="quiz-option" data-feedback="Revisa Semaphore en M18-L5."><input type="radio" name="mexamexpertoq9" value="b" /> Detiene todas las tareas para siempre.</label>
+  <label class="quiz-option" data-feedback="Revisa Semaphore en M18-L5."><input type="radio" name="mexamexpertoq9" value="b" /> Detiene todas las tareas del programa para siempre apenas se alcanza el límite de memoria RAM.</label>
   <label class="quiz-option" data-feedback="Revisa M18-L5."><input type="radio" name="mexamexpertoq9" value="c" /> Convierte corrutinas en procesos.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">10. ¿Qué ocurre en Pyodide (navegador) respecto a hilos/procesos reales del sistema operativo?</p>
   <label class="quiz-option" data-feedback="Correcto (M18-L2)."><input type="radio" name="mexamexpertoq10" value="a" /> Están restringidos por el sandbox WASM; <code>asyncio</code> cooperativo sí corre real.</label>
-  <label class="quiz-option" data-feedback="Revisa viabilidad en M18-L2."><input type="radio" name="mexamexpertoq10" value="b" /> Crea procesos Linux nativos.</label>
+  <label class="quiz-option" data-feedback="Revisa viabilidad en M18-L2."><input type="radio" name="mexamexpertoq10" value="b" /> Crea procesos Linux nativos directamente en el navegador y desactiva el GIL de CPython.</label>
   <label class="quiz-option" data-feedback="asyncio sí corre en Pyodide (M18-L2)."><input type="radio" name="mexamexpertoq10" value="c" /> No existe asyncio.</label>
   <div class="quiz-feedback"></div>
 </div>

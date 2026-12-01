@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Auditoría automática anti-sesgo de longitud en quizzes (M0–M12):
- * Verifica que en todo el bloque Básico + Intermedio inicial (257 preguntas)
+ * Auditoría automática anti-sesgo de longitud en quizzes (TODO EL LIBRO — 581 preguntas):
+ * Verifica que en todo el libro (M0–M18, Rutas, Portafolio, Diagnóstico y Exámenes)
  * la respuesta correcta NO sea sistemáticamente la opción más larga (<= 40%).
  */
 import assert from "node:assert/strict";
@@ -9,18 +9,21 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const COVERED_MODS = [
-  "mod-0", "mod-1", "mod-2", "mod-3", "mod-4", "mod-5",
-  "mod-6", "mod-7", "mod-8", "mod-9", "mod-10", "mod-11", "mod-12",
-];
+const CONTENT_DIR = path.join(ROOT, "content");
 
-console.log("=== AUDITORÍA ANTI-SESGO DE LONGITUD EN QUIZZES (M0–M12) ===");
+const MODS = fs
+  .readdirSync(CONTENT_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+  .sort();
+
+console.log("=== AUDITORÍA ANTI-SESGO DE LONGITUD EN QUIZZES (LIBRO COMPLETO) ===");
 
 let total = 0;
 let strictlyLongest = 0;
 
-for (const mod of COVERED_MODS) {
-  const dir = path.join(ROOT, "content", mod);
+for (const mod of MODS) {
+  const dir = path.join(CONTENT_DIR, mod);
   let mTot = 0;
   let mLong = 0;
   for (const f of fs.readdirSync(dir).sort()) {
@@ -48,10 +51,13 @@ for (const mod of COVERED_MODS) {
       }
     }
   }
-  console.log(`  ${mod.padEnd(7)}: ${String(mLong).padStart(2)}/${String(mTot).padStart(2)} (${((100 * mLong) / Math.max(1, mTot)).toFixed(1)}%)`);
+  if (mTot > 0) {
+    console.log(`  ${mod.padEnd(13)}: ${String(mLong).padStart(2)}/${String(mTot).padStart(2)} (${((100 * mLong) / Math.max(1, mTot)).toFixed(1)}%)`);
+  }
 }
 
 const pct = (100 * strictlyLongest) / Math.max(1, total);
-console.log(`  TOTAL M0–M12: ${strictlyLongest}/${total} (${pct.toFixed(1)}%)`);
-assert.ok(pct <= 40.0, `Sesgo de longitud demasiado alto en M0–M12: ${pct.toFixed(1)}% (máximo permitido: 40%)`);
+console.log(`  TOTAL LIBRO  : ${strictlyLongest}/${total} (${pct.toFixed(1)}%)`);
+assert.ok(total >= 580, `Se esperaban >= 580 preguntas auditadas, se encontraron ${total}`);
+assert.ok(pct <= 40.0, `Sesgo de longitud demasiado alto en el libro: ${pct.toFixed(1)}% (máximo permitido: 40%)`);
 console.log("\n✅ test:quiz-bias OK.");

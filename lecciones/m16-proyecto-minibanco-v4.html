@@ -139,14 +139,14 @@ for n in (16, 256, 2048):
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">2. (Repaso M15) Al añadir <code>merge_sort_transacciones</code> a Mini Banco v4, ¿qué conservas de Mini Banco v3?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Mismo paquete minibanco, mismos nombres públicos, anotaciones de tipos y suite de pruebas sin reescribir nada."><input type="radio" name="m16mbq2" value="a" /> La API pública, las anotaciones de tipos y las pruebas unitarias existentes.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: Mini Banco nunca se reescribe desde cero entre módulos."><input type="radio" name="m16mbq2" value="b" /> Nada, se borran las clases de M13–M15.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Mini Banco nunca se reescribe desde cero entre módulos."><input type="radio" name="m16mbq2" value="b" /> Nada: se borran todas las clases, anotaciones y pruebas unitarias de M13–M15 para reescribirlas.</label>
           <label class="quiz-option" data-feedback="Incorrecto: las excepciones de M14 siguen vigentes."><input type="radio" name="m16mbq2" value="c" /> Solo los comentarios.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">3. ¿Por qué <code>merge_sort_transacciones</code> debe ser estable?</p>
           <label class="quiz-option" data-feedback="Incorrecto: la estabilidad no reduce el uso de memoria."><input type="radio" name="m16mbq3" value="a" /> Para usar memoria <code>O(1)</code>.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: Merge Sort siempre es O(n log n)."><input type="radio" name="m16mbq3" value="b" /> Para convertirlo en <code>O(1)</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Merge Sort siempre es O(n log n)."><input type="radio" name="m16mbq3" value="b" /> Para reducir automáticamente la complejidad temporal del ordenamiento de <code>O(n log n)</code> a <code>O(1)</code>.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Así las transacciones con el mismo monto mantienen su orden cronológico original."><input type="radio" name="m16mbq3" value="c" /> Para conservar el orden relativo original entre transacciones con el mismo monto.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

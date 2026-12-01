@@ -153,13 +153,13 @@ print("Resultado con respaldo:", asyncio.run(consultar_con_respaldo()))</textare
   <p class="quiz-prompt">1. ¿Por qué puede existir una condición de carrera incluso dentro de <code>asyncio</code> en un solo hilo?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Protege la secuencia leer-validar-escribir con async with lock:."><input type="radio" name="m18mbq1" value="a" /> Porque un <code>await</code> entre leer un saldo y escribirlo cede el control a otra corrutina que lee el mismo saldo viejo.</label>
   <label class="quiz-option" data-feedback="Incorrecto: asyncio corre en un único hilo y un único bucle de eventos."><input type="radio" name="m18mbq1" value="b" /> Porque <code>asyncio</code> crea procesos en paralelo automáticamente.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: el problema es ceder el control en medio de una operación compuesta."><input type="radio" name="m18mbq1" value="c" /> Porque los diccionarios de Python pierden datos en <code>asyncio</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el problema es ceder el control en medio de una operación compuesta."><input type="radio" name="m18mbq1" value="c" /> Porque los diccionarios estándar de Python pierden claves aleatoriamente cuando se accede a ellos desde una corrutina de <code>asyncio</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M17: ¿qué debe ocurrir en Mini Banco v6 si una sucursal envía una línea corrupta en medio de 10 movimientos válidos?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Se mantiene intacta la resiliencia heredada de Mini Banco v5."><input type="radio" name="m18mbq2" value="a" /> Se contabiliza como rechazada sin interrumpir los 10 movimientos válidos ni alterar los saldos indebidamente.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: una fila corrupta no debe abortar el lote."><input type="radio" name="m18mbq2" value="b" /> Se detiene todo el servidor con una excepción no capturada.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: una fila corrupta no debe abortar el lote."><input type="radio" name="m18mbq2" value="b" /> Se detiene inmediatamente todo el lote de procesamiento con una excepción no capturada y se pierden los movimientos previos.</label>
   <label class="quiz-option" data-feedback="Incorrecto: viola la invariante de montos estrictamente positivos."><input type="radio" name="m18mbq2" value="c" /> Se inserta con monto 0.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -167,7 +167,7 @@ print("Resultado con respaldo:", asyncio.run(consultar_con_respaldo()))</textare
   <p class="quiz-prompt">3. ¿Dónde conviene colocar <code>async with lock:</code> al procesar lotes de sucursales?</p>
   <label class="quiz-option" data-feedback="¡Exacto! Así mantienes concurrencia en el parseo/espera y atomicidad en el saldo."><input type="radio" name="m18mbq3" value="a" /> Solo alrededor de la sección crítica que lee, valida y actualiza el saldo en <code>IndiceCuentas</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: eso anularía toda la concurrencia."><input type="radio" name="m18mbq3" value="b" /> Alrededor de todo <code>main()</code> antes de <code>asyncio.gather</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: con Semaphore(2) entran 2 corrutinas a la vez; solo Lock garantiza exclusión mutua (1 a la vez)."><input type="radio" name="m18mbq3" value="c" /> En ningún lugar, porque <code>Semaphore(2)</code> ya garantiza exclusión mutua.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: con Semaphore(2) entran 2 corrutinas a la vez; solo Lock garantiza exclusión mutua (1 a la vez)."><input type="radio" name="m18mbq3" value="c" /> En ningún lugar, porque <code>Semaphore(2)</code> ya garantiza exclusión mutua estricta en cada actualización de saldo.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>
