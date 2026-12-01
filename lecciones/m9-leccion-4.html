@@ -202,7 +202,7 @@ saludar_usuario()</textarea>
           <p class="quiz-prompt">2. (Repaso M8) Si tienes una instancia <code>libro = Libro("Rayuela", 1963)</code> y quieres guardarla en JSON, ¿qué estrategia limpia usas?</p>
           <label class="quiz-option" data-feedback="Incorrecto: json.dump(libro, f) lanza TypeError porque Libro no es serializable por defecto."><input type="radio" name="m9l4q2" value="a" /> Pasar <code>libro</code> directamente a <code>json.dump(libro, f)</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: guardar el número de memoria no recupera los atributos del objeto."><input type="radio" name="m9l4q2" value="b" /> Guardar <code>id(libro)</code> en el archivo.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: un método como a_diccionario() traduce los atributos de la instancia a tipos nativos serializables en JSON."><input type="radio" name="m9l4q2" value="c" /> Añadir un método <code>a_diccionario()</code> que devuelva sus atributos en un <code>dict</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: un método como a_diccionario() traduce los atributos de la instancia a tipos nativos serializables en JSON."><input type="radio" name="m9l4q2" value="c" /> Convertirlo a <code>dict</code> con un método propio.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="b">

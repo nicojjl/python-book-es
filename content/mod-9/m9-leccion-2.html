@@ -130,15 +130,15 @@ for c in lineas:
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Qué ocurre si abres un archivo existente que contiene 50 líneas con <code>open("notas.txt", "w")</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: para conservar las 50 líneas y escribir al final debes usar el modo 'a'."><input type="radio" name="m9l2q1" value="a" /> Conserva las 50 líneas y añade al final.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! El modo 'w' vacía el archivo existente inmediatamente antes de escribir."><input type="radio" name="m9l2q1" value="b" /> Borra todo el contenido previo y deja el archivo listo para escribir desde cero.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El modo 'w' vacía el archivo existente inmediatamente antes de escribir."><input type="radio" name="m9l2q1" value="b" /> Sobrescribe el archivo desde cero.</label>
           <label class="quiz-option" data-feedback="Incorrecto: quien lanza FileExistsError cuando el archivo ya existe es el modo 'x'."><input type="radio" name="m9l2q1" value="c" /> Lanza <code>FileExistsError</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="c">
           <p class="quiz-prompt">2. (Repaso M8) Si una clase <code>RegistroVisitas</code> tiene un método <code>guardar(self, nombre)</code> que escribe en disco, ¿qué referencia representa <code>self</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: self no es el archivo; el archivo se abre dentro del método con with open(...)."><input type="radio" name="m9l2q2" value="a" /> El archivo abierto en el disco.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el nombre recibido viene en el segundo parámetro nombre."><input type="radio" name="m9l2q2" value="b" /> La cadena de texto del visitante.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: self siempre apunta a la instancia concreta de la clase sobre la que se invoca el método."><input type="radio" name="m9l2q2" value="c" /> La instancia actual de <code>RegistroVisitas</code> que invocó el método.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el nombre recibido viene en el segundo parámetro nombre."><input type="radio" name="m9l2q2" value="b" /> El texto completo del visitante que se guardará en el archivo.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: self siempre apunta a la instancia concreta de la clase sobre la que se invoca el método."><input type="radio" name="m9l2q2" value="c" /> La instancia actual de <code>RegistroVisitas</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">

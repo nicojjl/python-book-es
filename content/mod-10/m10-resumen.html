@@ -77,7 +77,7 @@
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Qué significa un punto (<code>.</code>) en la salida de <code>unittest</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m10q2" value="a" /> Que una prueba unitaria pasó correctamente.</label>
+            <label class="quiz-option"><input type="radio" name="m10q2" value="a" /> Prueba aprobada.</label>
             <label class="quiz-option"><input type="radio" name="m10q2" value="b" /> Que la prueba fue omitida.</label>
             <label class="quiz-option"><input type="radio" name="m10q2" value="c" /> Que ocurrió un error de sintaxis.</label>
           </div>
@@ -88,7 +88,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m10q3" value="a" /> Son sinónimos.</label>
             <label class="quiz-option"><input type="radio" name="m10q3" value="b" /> <code>F</code> es error de sintaxis y <code>E</code> es éxito.</label>
-            <label class="quiz-option"><input type="radio" name="m10q3" value="c" /> <code>F</code> indica que falló una aserción (<code>assert*</code>); <code>E</code> indica que el código lanzó una excepción no capturada.</label>
+            <label class="quiz-option"><input type="radio" name="m10q3" value="c" /> <code>F</code> es fallo de aserción; <code>E</code> es excepción.</label>
           </div>
         </div>
 
@@ -115,7 +115,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m10q6" value="a" /> Solo una vez al final de todas las pruebas.</label>
             <label class="quiz-option"><input type="radio" name="m10q6" value="b" /> Únicamente si una prueba falla.</label>
-            <label class="quiz-option"><input type="radio" name="m10q6" value="c" /> Antes de cada método <code>test_*</code>, creando objetos limpios e independientes.</label>
+            <label class="quiz-option"><input type="radio" name="m10q6" value="c" /> Antes de cada método <code>test_*</code>.</label>
           </div>
         </div>
 
@@ -123,15 +123,15 @@
           <div class="quiz-question-title">7. ¿Por qué añadimos <code>argv=[""], exit=False</code> en <code>unittest.main(...)</code> en Pyodide?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m10q7" value="a" /> Para desactivar las aserciones.</label>
-            <label class="quiz-option"><input type="radio" name="m10q7" value="b" /> Para que <code>unittest</code> no intente leer argumentos CLI ni cerrar el intérprete con <code>SystemExit</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m10q7" value="c" /> Para ejecutar solo la primera prueba.</label>
+            <label class="quiz-option"><input type="radio" name="m10q7" value="b" /> Evita leer argumentos CLI y lanzar <code>SystemExit</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m10q7" value="c" /> Para que <code>unittest</code> ejecute únicamente la primera prueba definida en la clase.</label>
           </div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. ¿Qué son los "casos límite" al diseñar pruebas?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m10q8" value="a" /> Entradas extremas o especiales como cadenas vacías, cero o números negativos.</label>
+            <label class="quiz-option"><input type="radio" name="m10q8" value="a" /> Entradas límite (vacío, cero o negativos).</label>
             <label class="quiz-option"><input type="radio" name="m10q8" value="b" /> Pruebas que siempre deben fallar.</label>
             <label class="quiz-option"><input type="radio" name="m10q8" value="c" /> Comentarios al final del archivo.</label>
           </div>
@@ -142,7 +142,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m10q9" value="a" /> Escribir todo el programa y probarlo al mes siguiente.</label>
             <label class="quiz-option"><input type="radio" name="m10q9" value="b" /> Borrar pruebas → Escribir código → Imprimir.</label>
-            <label class="quiz-option"><input type="radio" name="m10q9" value="c" /> Prueba que falla (Rojo) → Código mínimo que pasa (Verde) → Refactorizar.</label>
+            <label class="quiz-option"><input type="radio" name="m10q9" value="c" /> Rojo → Verde → Refactorizar.</label>
           </div>
         </div>
 

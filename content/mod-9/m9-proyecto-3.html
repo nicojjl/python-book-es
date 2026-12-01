@@ -113,7 +113,7 @@ with open("resumen_demo.txt", encoding="utf-8") as f:
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Por qué conviene separar <code>cargar_gastos</code> y <code>guardar_gastos</code> de la clase <code>BitacoraViaje</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: las funciones colaboran con la clase; no sustituyen los métodos de negocio."><input type="radio" name="m9p3q1" value="a" /> Porque las clases no pueden abrir archivos en Python.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Separar persistencia y lógica facilita reutilizar cargar_gastos en exportar_resumen y probar cada pieza por separado."><input type="radio" name="m9p3q1" value="b" /> Porque permite reutilizar la lectura/escritura segura en otras funciones como <code>exportar_resumen</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Separar persistencia y lógica facilita reutilizar cargar_gastos en exportar_resumen y probar cada pieza por separado."><input type="radio" name="m9p3q1" value="b" /> Para reutilizar lectura y escritura segura.</label>
           <label class="quiz-option" data-feedback="Incorrecto: json.dump funciona igual dentro de funciones o métodos."><input type="radio" name="m9p3q1" value="c" /> Porque <code>json.dump</code> solo funciona fuera de clases.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>

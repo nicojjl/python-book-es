@@ -122,7 +122,7 @@
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Cuándo se ejecuta el método <code>__init__()</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m8q2" value="a" /> Automáticamente cada vez que creas una nueva instancia de la clase.</label>
+            <label class="quiz-option"><input type="radio" name="m8q2" value="a" /> Al crear cada nueva instancia.</label>
             <label class="quiz-option"><input type="radio" name="m8q2" value="b" /> Solo cuando lo llamas manualmente con <code>obj.__init__()</code>.</label>
             <label class="quiz-option"><input type="radio" name="m8q2" value="c" /> Únicamente al importar el módulo.</label>
           </div>
@@ -133,7 +133,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m8q3" value="a" /> El nombre del archivo actual.</label>
             <label class="quiz-option"><input type="radio" name="m8q3" value="b" /> Una palabra reservada obligatoria para importar módulos.</label>
-            <label class="quiz-option"><input type="radio" name="m8q3" value="c" /> La referencia a la instancia concreta sobre la que se llama el método.</label>
+            <label class="quiz-option"><input type="radio" name="m8q3" value="c" /> La instancia actual que llama al método.</label>
           </div>
         </div>
 
@@ -141,7 +141,7 @@
           <div class="quiz-question-title">4. ¿Cuál es la ventaja principal de modificar un atributo mediante un método en lugar de hacerlo directamente?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m8q4" value="a" /> Hace que el atributo sea invisible.</label>
-            <label class="quiz-option"><input type="radio" name="m8q4" value="b" /> Permite añadir lógica de validación (por ejemplo, impedir valores inválidos).</label>
+            <label class="quiz-option"><input type="radio" name="m8q4" value="b" /> Permite validar antes de cambiar el dato.</label>
             <label class="quiz-option"><input type="radio" name="m8q4" value="c" /> Es la única forma permitida en Python 3.</label>
           </div>
         </div>
@@ -149,7 +149,7 @@
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">5. En una clase hija <code>class Hija(Padre):</code>, ¿para qué sirve <code>super().__init__(...)</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m8q5" value="a" /> Para llamar al <code>__init__()</code> de la clase padre y reutilizar su inicialización.</label>
+            <label class="quiz-option"><input type="radio" name="m8q5" value="a" /> Para invocar al <code>__init__()</code> del padre.</label>
             <label class="quiz-option"><input type="radio" name="m8q5" value="b" /> Para borrar los atributos heredados.</label>
             <label class="quiz-option"><input type="radio" name="m8q5" value="c" /> Para convertir la clase en un módulo.</label>
           </div>
@@ -159,8 +159,8 @@
           <div class="quiz-question-title">6. ¿Qué ocurre cuando una clase hija define un método con el mismo nombre que uno de su clase padre?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m8q6" value="a" /> Python lanza un <code>SyntaxError</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m8q6" value="b" /> Se ejecutan ambos métodos automáticamente.</label>
-            <label class="quiz-option"><input type="radio" name="m8q6" value="c" /> La clase hija sobrescribe el método para sus instancias, sin alterar al padre.</label>
+            <label class="quiz-option"><input type="radio" name="m8q6" value="b" /> Python ejecuta primero el método del padre y luego el de la hija.</label>
+            <label class="quiz-option"><input type="radio" name="m8q6" value="c" /> La hija sobrescribe el método sin alterar al padre.</label>
           </div>
         </div>
 
@@ -168,7 +168,7 @@
           <div class="quiz-question-title">7. Guardar <code>self.bateria = Bateria()</code> dentro de <code>CocheElectrico</code> es un ejemplo de:</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m8q7" value="a" /> Sobrescritura múltiple.</label>
-            <label class="quiz-option"><input type="radio" name="m8q7" value="b" /> Composición (instancias como atributos).</label>
+            <label class="quiz-option"><input type="radio" name="m8q7" value="b" /> Composición.</label>
             <label class="quiz-option"><input type="radio" name="m8q7" value="c" /> Importación circular.</label>
           </div>
         </div>
@@ -187,7 +187,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m8q9" value="a" /> Requiere instalar cada módulo con <code>pip</code> antes de importarlo.</label>
             <label class="quiz-option"><input type="radio" name="m8q9" value="b" /> Solo contiene funciones matemáticas.</label>
-            <label class="quiz-option"><input type="radio" name="m8q9" value="c" /> Viene incluida con Python y ofrece módulos como <code>random</code>, <code>collections</code> o <code>datetime</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m8q9" value="c" /> Viene incluida con Python (como <code>random</code> o <code>datetime</code>).</label>
           </div>
         </div>
 

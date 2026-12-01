@@ -114,7 +114,7 @@
           <div class="quiz-question-title">1. ¿Qué ventaja tiene abrir un archivo con <code>with open(...) as f:</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m9q1" value="a" /> Traduce el archivo a JSON automáticamente.</label>
-            <label class="quiz-option"><input type="radio" name="m9q1" value="b" /> Cierra el archivo automáticamente al salir del bloque, incluso si ocurre un error.</label>
+            <label class="quiz-option"><input type="radio" name="m9q1" value="b" /> Cierra el archivo al salir del bloque.</label>
             <label class="quiz-option"><input type="radio" name="m9q1" value="c" /> Evita que exista <code>FileNotFoundError</code>.</label>
           </div>
         </div>
@@ -122,8 +122,8 @@
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. ¿Por qué suele usarse <code>rstrip()</code> después de <code>f.read()</code> o al imprimir líneas de un archivo?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m9q2" value="a" /> Para eliminar saltos de línea o espacios finales extra.</label>
-            <label class="quiz-option"><input type="radio" name="m9q2" value="b" /> Para convertir el texto en una lista.</label>
+            <label class="quiz-option"><input type="radio" name="m9q2" value="a" /> Quita saltos de línea y espacios extra.</label>
+            <label class="quiz-option"><input type="radio" name="m9q2" value="b" /> Para dividir automáticamente el texto en una lista de palabras.</label>
             <label class="quiz-option"><input type="radio" name="m9q2" value="c" /> Para cerrar el archivo.</label>
           </div>
         </div>
@@ -140,8 +140,8 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Qué ocurre si abres un archivo existente con el modo <code>'w'</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m9q4" value="a" /> Añade el nuevo texto al final.</label>
-            <label class="quiz-option"><input type="radio" name="m9q4" value="b" /> Borra todo su contenido anterior sin avisar.</label>
+            <label class="quiz-option"><input type="radio" name="m9q4" value="a" /> Conserva las líneas existentes y agrega el nuevo texto al final.</label>
+            <label class="quiz-option"><input type="radio" name="m9q4" value="b" /> Sobrescribe el contenido previo.</label>
             <label class="quiz-option"><input type="radio" name="m9q4" value="c" /> Lanza <code>FileExistsError</code>.</label>
           </div>
         </div>
@@ -160,7 +160,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m9q6" value="a" /> Siempre, ocurra o no una excepción.</label>
             <label class="quiz-option"><input type="radio" name="m9q6" value="b" /> Solo cuando ocurre una excepción en <code>try</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m9q6" value="c" /> Únicamente si el bloque <code>try</code> se ejecutó sin lanzar excepciones.</label>
+            <label class="quiz-option"><input type="radio" name="m9q6" value="c" /> Solo si <code>try</code> no lanzó excepciones.</label>
           </div>
         </div>
 
@@ -176,7 +176,7 @@
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. ¿Para qué se usa <code>pass</code> dentro de un bloque <code>except</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m9q8" value="a" /> Para fallar en silencio sin mostrar mensaje ni detener el programa.</label>
+            <label class="quiz-option"><input type="radio" name="m9q8" value="a" /> Para continuar en silencio sin detenerse.</label>
             <label class="quiz-option"><input type="radio" name="m9q8" value="b" /> Para volver a ejecutar el bloque <code>try</code>.</label>
             <label class="quiz-option"><input type="radio" name="m9q8" value="c" /> Para cerrar todos los archivos abiertos.</label>
           </div>

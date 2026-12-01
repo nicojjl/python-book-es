@@ -136,7 +136,7 @@ print(describir(Estado.PENDIENTE))</textarea>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. ¿Por qué conviene usar <code>Estado.OK</code> (con punto) en lugar de una variable suelta <code>OK</code> dentro de un <code>case</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: las mayúsculas son completamente válidas en Python; el detalle es la regla de captura de match."><input type="radio" name="m11l4q1" value="a" /> Porque las variables en mayúsculas están prohibidas en Python.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Un nombre con punto como Estado.OK se compara por valor; un nombre sin punto captura cualquier entrada."><input type="radio" name="m11l4q1" value="b" /> Porque un nombre sin punto captura cualquier valor en lugar de compararlo.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Un nombre con punto como Estado.OK se compara por valor; un nombre sin punto captura cualquier entrada."><input type="radio" name="m11l4q1" value="b" /> Porque sin punto captura cualquier valor.</label>
           <label class="quiz-option" data-feedback="Incorrecto: match funciona con literales, secuencias, diccionarios y clases, no solo con Enum."><input type="radio" name="m11l4q1" value="c" /> Porque <code>match</code> solo acepta clases <code>Enum</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -144,7 +144,7 @@ print(describir(Estado.PENDIENTE))</textarea>
           <p class="quiz-prompt">2. (Repaso M10) Al diseñar pruebas unitarias para una función con <code>match / case</code>, ¿qué caso borde debes incluir siempre además de los comandos válidos?</p>
           <label class="quiz-option" data-feedback="Incorrecto: repetir el mismo comando válido no ejercita las demás ramas ni el comodín."><input type="radio" name="m11l4q2" value="a" /> Solo repetir el primer comando válido tres veces.</label>
           <label class="quiz-option" data-feedback="Incorrecto: match / case requiere pruebas como cualquier otra estructura de control."><input type="radio" name="m11l4q2" value="b" /> Ninguno: el bloque <code>match</code> se verifica solo.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M10: probar un comando desconocido verifica la rama comodín case _: y evita regresiones."><input type="radio" name="m11l4q2" value="c" /> Un comando desconocido o mal formado para ejercitar la rama <code>case _:</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M10: probar un comando desconocido verifica la rama comodín case _: y evita regresiones."><input type="radio" name="m11l4q2" value="c" /> Un comando inválido para probar <code>case _:</code>.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
         <div class="quiz-question" data-answer="a">
