@@ -657,6 +657,9 @@ for __root__, __dirs__, __fnames__ in __os_mod__.walk("."):
 `;
 
     try {
+      if (/\bsqlite3\b/.test(code)) {
+        await py.loadPackage("sqlite3");
+      }
       await py.runPythonAsync(wrapper, { globals });
       const needPrompt = globals.get("__need_prompt__");
       const vfsProxy = globals.get("__vfs_snapshot__");

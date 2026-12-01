@@ -151,6 +151,11 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mod-18",
     moduleTitle: ch.moduleTitle || "Módulo 18. Concurrencia y Rendimiento"
+  })),
+  ...(window.MOD_DB_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mdb",
+    moduleTitle: ch.moduleTitle || "Ruta: Bases de datos"
   }))
 ];
 

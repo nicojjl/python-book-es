@@ -831,3 +831,37 @@ test("M18 (ej-e18-1..8, ej-m18-*) y Mini Banco v6 (ej-m18-mb-1..3) rechazan tram
 });
 
 console.log(`\n✅ Total actualizado M18 + Mini Banco v6: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("MDB anti-trampa específico: sin sqlite3, orden en Python con sorted(), sin commit/with rechazados", () => {
+  // 1. sorted() en Python cuando se exige ORDER BY en SQL (ej-mdb-2-1, ej-mdb-2-2, ej-mdb-4-2)
+  const ex21 = exercises["ej-mdb-2-1"];
+  assert.equal(runAst('def top_disponibles(con, p, l):\n    return sorted(con.execute("SELECT * FROM productos").fetchall())', ex21.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex21.solution, ex21.astChecks).every((x) => x.ok), true);
+
+  // 2. Transacción sin with con: en ej-mdb-5-1 y ej-mdb-mb-3
+  const ex51 = exercises["ej-mdb-5-1"];
+  assert.equal(runAst('import sqlite3\ndef registrar_venta_atomica(con, p, c):\n    if c <= 0: raise ValueError()\n    try: return True\n    except sqlite3.IntegrityError: return False', ex51.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex51.solution, ex51.astChecks).every((x) => x.ok), true);
+
+  const mb3 = exercises["ej-mdb-mb-3"];
+  assert.equal(runAst('import sqlite3\nclass BancoSQLite:\n    def transferir(self, o, d, m):\n        if m <= 0: raise ValueError()', mb3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb3.solution, mb3.astChecks).every((x) => x.ok), true);
+});
+
+test("MDB (ej-mdb-1..5) y Mini Banco v7 (ej-mdb-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const mdbIds = [
+    "ej-mdb-1-1", "ej-mdb-1-2",
+    "ej-mdb-2-1", "ej-mdb-2-2", "ej-mdb-2-3",
+    "ej-mdb-3-1", "ej-mdb-3-2", "ej-mdb-3-3",
+    "ej-mdb-4-1", "ej-mdb-4-2",
+    "ej-mdb-5-1", "ej-mdb-5-2", "ej-mdb-5-3",
+    "ej-mdb-mb-1", "ej-mdb-mb-2", "ej-mdb-mb-3"
+  ];
+  for (const id of mdbIds) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado MDB + Mini Banco v7: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

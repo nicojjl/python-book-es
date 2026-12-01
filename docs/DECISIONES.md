@@ -207,3 +207,18 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   7. `m18-resumen` *(preservado)*: Resumen del Módulo 18 (tabla tarea → herramienta + 8 widgets preservados).
   8. `m18-proyecto-minibanco-v6` *(nuevo)*: Proyecto: Mini Banco v6 — Lotes concurrentes y cierre del libro.
   - *Efecto sobre `localStorage`:* todos los IDs previos (`m18-leccion-1..5`, `m18-resumen`, `ej-e18-1..8`) se preservan intactos; los 2 capítulos nuevos (`m18-l5`, `m18-proyecto-minibanco-v6`) y los 8 ejercicios nuevos (`ej-m18-*`) aparecen como pendientes. Total final del libro al cierre de Fase 4: **129 capítulos** y **289 ejercicios**.
+## D29. Lote 5A — Ruta opcional de Bases de Datos (`mdb`, `sqlite3`) y Mini Banco v7 (2026-11-30)
+
+- **Viabilidad técnica de `sqlite3` en Pyodide 0.26.4 y Python 3:**
+  - En Python 3 del validador (`sqlite3.sqlite_version = 3.40.1`), `sqlite3` viene en la biblioteca estándar y soporta `:memory:`, CRUD, parámetros `?`, `row_factory = sqlite3.Row`, transacciones `with con:` (`commit`/`rollback`), `PRAGMA foreign_keys = ON`, `UNIQUE`, `CHECK`, `FOREIGN KEY`, `executemany`, índices y `EXPLAIN QUERY PLAN`.
+  - En Pyodide 0.26.4 (navegador), `sqlite3` está empaquetado aparte de la stdlib base: se actualiza `js/pyodide.worker.js` para ejecutar `await py.loadPackage("sqlite3")` bajo demanda solo cuando el código menciona `sqlite3`, sin añadir dependencias externas ni afectar el arranque de M0–M18.
+  - **Persistencia en el navegador:** las bases `:memory:` son efímeras por ejecución y el VFS vive en `localStorage`; por honestidad técnica, todas las lecciones usan `:memory:` y explican que la persistencia en disco real requiere ejecutar en Python local o exportar explícitamente.
+- **Estructura de `mdb` ("Ruta: Bases de datos", `track-rutas` opcional posterior a M18):**
+  1. `mdb-leccion-1`: Tablas, filas y el modelo relacional.
+  2. `mdb-leccion-2`: `SELECT`, filtros, orden y agregaciones.
+  3. `mdb-leccion-3`: `INSERT`, `UPDATE`, `DELETE`, parámetros e inyección SQL.
+  4. `mdb-leccion-4`: Claves, restricciones y `JOIN`.
+  5. `mdb-leccion-5`: Transacciones, índices y proyecto integrador.
+  6. `mdb-resumen`: Resumen de la Ruta de Bases de Datos.
+  7. `mdb-proyecto-minibanco-v7`: Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable.
+  - *Efecto sobre índice y `localStorage`:* M0–M18 conservan exactamente sus módulos, orden, IDs y progreso guardado. `mdb` se muestra en una carpeta separada al final del índice («Rutas de Especialización (Opcional)»), sumando 7 capítulos y 16 ejercicios (`ej-mdb-*`) sin tocar M0–M18.

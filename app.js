@@ -212,18 +212,21 @@
 
     const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
     const isProMod = (modId) => ["mod-15", "mod-16", "mod-17", "mod-18"].includes(modId);
-    const activeTrack = isProMod(activeChapter?.moduleId)
-      ? "track-profesional"
-      : isIntermediateMod(activeChapter?.moduleId)
-        ? "track-intermedio"
-        : "track-basico";
+    const isSpecialtyRoute = (modId) => ["mdb"].includes(modId);
+    const activeTrack = isSpecialtyRoute(activeChapter?.moduleId)
+      ? "track-rutas"
+      : isProMod(activeChapter?.moduleId)
+        ? "track-profesional"
+        : isIntermediateMod(activeChapter?.moduleId)
+          ? "track-intermedio"
+          : "track-basico";
     expandedNodes.add(activeTrack);
 
     const tracks = [
       {
         id: "track-basico",
         title: "📁 Python - Básico",
-        mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id))
+        mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id))
       },
       {
         id: "track-intermedio",
@@ -234,6 +237,11 @@
         id: "track-profesional",
         title: "📁 Python - Profesional y Experto",
         mods: modules.filter((m) => isProMod(m.id))
+      },
+      {
+        id: "track-rutas",
+        title: "📁 Rutas de Especialización (Opcional)",
+        mods: modules.filter((m) => isSpecialtyRoute(m.id))
       }
     ].filter((t) => t.mods.length > 0);
 
@@ -274,8 +282,10 @@
               })
               .join("");
 
-            const extraTag = mod.id === "mod-18"
-              ? `<span class="nav-extra-badge">Extra / Experto</span>`
+            const extraTag = isSpecialtyRoute(mod.id)
+              ? `<span class="nav-extra-badge">Ruta opcional</span>`
+              : mod.id === "mod-18"
+                ? `<span class="nav-extra-badge">Extra / Experto</span>`
               : isProMod(mod.id)
                 ? `<span class="nav-extra-badge">Extra / Profesional</span>`
                 : isIntermediateMod(mod.id)

@@ -15353,4 +15353,893 @@ print(asyncio.run(procesar_lotes_minibanco_v6(b, lotes, 3)), b.obtener('CL-01')[
     ],
     astChecks: [{"requireClasses": ["IndiceCuentas"], "message": "Mantiene IndiceCuentas de M16."}, {"requireImports": ["asyncio", "re", "unicodedata"], "message": "Importa asyncio, re y unicodedata."}, {"requireCalls": ["Lock", "Semaphore", "gather", "fullmatch", "normalize"], "message": "Integra Lock, Semaphore, gather, fullmatch y normalize."}],
   },
+  "ej-mdb-1-1": {
+    id: "ej-mdb-1-1",
+    level: 1,
+    title: "Ejercicio MDB.1.1 (Nivel 1): Crear tabla inventario e insertar filas",
+    description: "Define <code>crear_inventario(productos)</code> usando <code>sqlite3.connect(':memory:')</code> que cree la tabla <code>productos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, precio INTEGER NOT NULL, stock INTEGER NOT NULL)</code>, inserte cada tupla <code>(id, nombre, precio, stock)</code> de <code>productos</code> con <code>executemany</code> y <code>commit()</code>, y devuelva la conexión abierta.",
+    filename: "ej_mdb_1_1.py",
+    starterCode: `import sqlite3
+
+
+def crear_inventario(productos):
+    # Crea la tabla productos, inserta con executemany y devuelve la conexion
+    pass
+`,
+    solution: `import sqlite3
+
+
+def crear_inventario(productos):
+    con = sqlite3.connect(":memory:")
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS productos (
+            id INTEGER PRIMARY KEY,
+            nombre TEXT NOT NULL,
+            precio INTEGER NOT NULL,
+            stock INTEGER NOT NULL
+        )
+    """)
+    if productos:
+        con.executemany(
+            "INSERT INTO productos (id, nombre, precio, stock) VALUES (?, ?, ?, ?)",
+            productos,
+        )
+    con.commit()
+    return con
+`,
+    hints: [{"level": 1, "text": "Abre `con = sqlite3.connect(':memory:')` y crea la tabla con `CREATE TABLE IF NOT EXISTS productos (...)`."}, {"level": 2, "text": "Usa `con.executemany('INSERT INTO productos (id, nombre, precio, stock) VALUES (?, ?, ?, ?)', productos)`."}, {"level": 3, "text": "Llama a `con.commit()` y devuelve `con` (no la cierres antes de devolverla)."}],
+    tests: [
+      { label: "Caso típico: verifica el estado real de la tabla en SQLite", inputs: [], appendCode: `c = crear_inventario([(1, 'Cafe', 6500, 10), (2, 'Miel', 4800, 5)])
+print(c.execute('SELECT id, nombre, precio, stock FROM productos ORDER BY id').fetchall())
+c.close()`, expectedOutput: "[(1, 'Cafe', 6500, 10), (2, 'Miel', 4800, 5)]" },
+      { label: "Caso borde: lista vacía y error por clave primaria duplicada", inputs: [], appendCode: `c = crear_inventario([])
+print(c.execute('SELECT COUNT(*) FROM productos').fetchone()[0])
+c.close()
+try:
+    crear_inventario([(1, 'A', 100, 1), (1, 'B', 200, 2)])
+except Exception as e:
+    print(type(e).__name__)`, expectedOutput: "0\nIntegrityError" },
+      { label: "Caso oculto: 3 productos en distinto orden", inputs: [], hidden: true, appendCode: `c = crear_inventario([(3, 'Te', 3000, 2), (1, 'Pan', 1000, 8)])
+print([r[0] for r in c.execute('SELECT id FROM productos ORDER BY id')])
+c.close()`, expectedOutput: "[1, 3]" },
+    ],
+    astChecks: [{"requireDefs": ["crear_inventario"], "message": "Define crear_inventario(productos)."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireCalls": ["connect", "execute", "executemany", "commit"], "message": "Usa connect, execute, executemany y commit."}],
+  },
+  "ej-mdb-1-2": {
+    id: "ej-mdb-1-2",
+    level: 2,
+    title: "Ejercicio MDB.1.2 (Nivel 2): Consultar filas como diccionarios con row_factory",
+    description: "Define <code>listar_socios_dict(con)</code> que configure <code>con.row_factory = sqlite3.Row</code> y devuelva una lista de diccionarios (<code>dict(fila)</code>) con las columnas <code>codigo</code>, <code>nombre</code> y <code>comuna</code> de la tabla <code>socios</code> ordenada por <code>codigo ASC</code>.",
+    filename: "ej_mdb_1_2.py",
+    starterCode: `import sqlite3
+
+
+def listar_socios_dict(con):
+    # Configura sqlite3.Row y devuelve [dict(fila), ...] ordenada por codigo
+    pass
+`,
+    solution: `import sqlite3
+
+
+def listar_socios_dict(con):
+    con.row_factory = sqlite3.Row
+    filas = con.execute("SELECT codigo, nombre, comuna FROM socios ORDER BY codigo ASC").fetchall()
+    return [dict(f) for f in filas]
+`,
+    hints: [{"level": 1, "text": "Asigna `con.row_factory = sqlite3.Row` antes de ejecutar la consulta."}, {"level": 2, "text": "Selecciona explícitamente `codigo, nombre, comuna` con `ORDER BY codigo ASC`."}, {"level": 3, "text": "Convierte cada fila con `[dict(f) for f in filas]`."}],
+    tests: [
+      { label: "Caso típico: 2 socios devueltos como dicts ordenados", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT, comuna TEXT)')
+con.executemany('INSERT INTO socios VALUES (?, ?, ?)', [('S-02', 'Diego', 'Temuco'), ('S-01', 'Camila', 'Valparaíso')])
+print(listar_socios_dict(con))
+con.close()`, expectedOutput: "[{'codigo': 'S-01', 'nombre': 'Camila', 'comuna': 'Valparaíso'}, {'codigo': 'S-02', 'nombre': 'Diego', 'comuna': 'Temuco'}]" },
+      { label: "Caso borde: tabla vacía", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT, comuna TEXT)')
+print(listar_socios_dict(con))
+con.close()`, expectedOutput: "[]" },
+      { label: "Caso oculto: verifica que sea dict real con .get()", inputs: [], hidden: true, appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT, comuna TEXT)')
+con.execute("INSERT INTO socios VALUES ('S-05', 'Ana', 'Lima')")
+res = listar_socios_dict(con)
+print(type(res[0]).__name__, res[0].get('comuna'))
+con.close()`, expectedOutput: "dict Lima" },
+    ],
+    astChecks: [{"requireDefs": ["listar_socios_dict"], "message": "Define listar_socios_dict(con)."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireCalls": ["execute", "fetchall", "dict"], "message": "Usa execute, fetchall y dict."}],
+  },
+  "ej-mdb-2-1": {
+    id: "ej-mdb-2-1",
+    level: 1,
+    title: "Ejercicio MDB.2.1 (Nivel 1): Filtrar y ordenar inventario en SQL (sin WHERE en Python)",
+    description: "Define <code>top_disponibles(con, precio_max, limite)</code> usando una consulta SQL explícita (sin <code>SELECT *</code> ni bucles <code>for</code> en Python para filtrar u ordenar) sobre <code>productos (id, nombre, precio, stock)</code>. Devuelve una lista de tuplas <code>(nombre, precio)</code> para los productos con <code>stock &gt; 0 AND precio &lt;= ?</code> ordenados por <code>precio ASC, nombre ASC</code> con <code>LIMIT ?</code>.",
+    filename: "ej_mdb_2_1.py",
+    starterCode: `def top_disponibles(con, precio_max, limite):
+    # Filtra con WHERE y ordena con ORDER BY ... LIMIT en SQL (sin SELECT * ni sorted en Python)
+    pass
+`,
+    solution: `def top_disponibles(con, precio_max, limite):
+    sql = """
+        SELECT nombre, precio
+        FROM productos
+        WHERE stock > 0 AND precio <= ?
+        ORDER BY precio ASC, nombre ASC
+        LIMIT ?
+    """
+    return con.execute(sql, (precio_max, limite)).fetchall()
+`,
+    hints: [{"level": 1, "text": "Proyecta exactamente `SELECT nombre, precio FROM productos` (no uses `SELECT *`)."}, {"level": 2, "text": "Filtra en SQL con `WHERE stock > 0 AND precio <= ?` y ordena con `ORDER BY precio ASC, nombre ASC LIMIT ?`."}, {"level": 3, "text": "Pasa `(precio_max, limite)` como parámetros `?` y retorna `.fetchall()` directamente."}],
+    tests: [
+      { label: "Caso típico: excluye agotados y respeta desempate alfabético", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, precio INTEGER, stock INTEGER)')
+con.executemany('INSERT INTO productos VALUES (?, ?, ?, ?)', [(1,'Cafe',6500,5),(2,'Te',4500,0),(3,'Miel',4500,3),(4,'Cacao',4500,2)])
+print(top_disponibles(con, 5000, 2))
+con.close()`, expectedOutput: "[('Cacao', 4500), ('Miel', 4500)]" },
+      { label: "Caso borde: tabla vacía y límite 0", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, precio INTEGER, stock INTEGER)')
+print(top_disponibles(con, 5000, 3))
+con.execute("INSERT INTO productos VALUES (1,'Pan',1000,5)")
+print(top_disponibles(con, 5000, 0))
+con.close()`, expectedOutput: "[]\n[]" },
+      { label: "Caso oculto: ninguno bajo precio_max", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, precio INTEGER, stock INTEGER)')
+con.execute("INSERT INTO productos VALUES (1,'Cafe',8000,5)")
+print(top_disponibles(con, 2000, 5))
+con.close()`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireDefs": ["top_disponibles"], "message": "Define top_disponibles(con, precio_max, limite)."}, {"forbidCalls": ["sorted", "sort"], "message": "Ordena en SQL con ORDER BY, no en Python con sorted()."}, {"requireCalls": ["execute", "fetchall"], "message": "Ejecuta la consulta SQL con execute y fetchall."}],
+  },
+  "ej-mdb-2-2": {
+    id: "ej-mdb-2-2",
+    level: 2,
+    title: "Ejercicio MDB.2.2 (Nivel 2): Resumen por categoría con GROUP BY y HAVING",
+    description: "Define <code>resumen_categorias(con, minimo_total)</code> sobre <code>ventas (id, categoria, monto)</code> usando SQL con <code>GROUP BY categoria</code> y <code>HAVING SUM(monto) &gt;= ?</code>. Devuelve tuplas <code>(categoria, cantidad, total)</code> ordenadas por <code>total DESC, categoria ASC</code>.",
+    filename: "ej_mdb_2_2.py",
+    starterCode: `def resumen_categorias(con, minimo_total):
+    # Usa GROUP BY, HAVING y ORDER BY en SQL
+    pass
+`,
+    solution: `def resumen_categorias(con, minimo_total):
+    sql = """
+        SELECT categoria, COUNT(*) AS cantidad, SUM(monto) AS total
+        FROM ventas
+        GROUP BY categoria
+        HAVING SUM(monto) >= ?
+        ORDER BY total DESC, categoria ASC
+    """
+    return con.execute(sql, (minimo_total,)).fetchall()
+`,
+    hints: [{"level": 1, "text": "Selecciona `categoria, COUNT(*) AS cantidad, SUM(monto) AS total`."}, {"level": 2, "text": "Agrupa con `GROUP BY categoria` y filtra los grupos con `HAVING SUM(monto) >= ?`."}, {"level": 3, "text": "Ordena con `ORDER BY total DESC, categoria ASC`."}],
+    tests: [
+      { label: "Caso típico: agrupa y filtra con HAVING", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY, categoria TEXT, monto INTEGER)')
+con.executemany('INSERT INTO ventas VALUES (?, ?, ?)', [(1,'Cafe',4000),(2,'Cafe',6000),(3,'Miel',3000),(4,'Pan',10000)])
+print(resumen_categorias(con, 5000))
+con.close()`, expectedOutput: "[('Cafe', 2, 10000), ('Pan', 1, 10000)]" },
+      { label: "Caso borde: tabla vacía y umbral muy alto", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY, categoria TEXT, monto INTEGER)')
+print(resumen_categorias(con, 1))
+con.execute("INSERT INTO ventas VALUES (1,'A',500)")
+print(resumen_categorias(con, 9999))
+con.close()`, expectedOutput: "[]\n[]" },
+      { label: "Caso oculto: frontera exacta de HAVING", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY, categoria TEXT, monto INTEGER)')
+con.execute("INSERT INTO ventas VALUES (1,'Te',5000)")
+print(resumen_categorias(con, 5000))
+con.close()`, expectedOutput: "[('Te', 1, 5000)]" },
+    ],
+    astChecks: [{"requireDefs": ["resumen_categorias"], "message": "Define resumen_categorias."}, {"forbidCalls": ["sorted", "sort"], "message": "Ordena con ORDER BY en SQL."}, {"requireCalls": ["execute", "fetchall"], "message": "Usa execute y fetchall."}],
+  },
+  "ej-mdb-2-3": {
+    id: "ej-mdb-2-3",
+    level: 2,
+    title: "Ejercicio MDB.2.3 (Nivel 2): Total seguro con COALESCE ante conjuntos vacíos",
+    description: "Define <code>total_por_socio(con, socio_codigo)</code> sobre <code>aportes (id, socio_codigo, monto)</code> que devuelva siempre un <code>int</code> (<code>0</code> si el socio no existe o no tiene aportes) usando <code>COALESCE(SUM(monto), 0)</code>.",
+    filename: "ej_mdb_2_3.py",
+    starterCode: `def total_por_socio(con, socio_codigo):
+    # Devuelve int usando COALESCE(SUM(monto), 0) y parametro ?
+    pass
+`,
+    solution: `def total_por_socio(con, socio_codigo):
+    sql = "SELECT COALESCE(SUM(monto), 0) FROM aportes WHERE socio_codigo = ?"
+    return int(con.execute(sql, (socio_codigo,)).fetchone()[0])
+`,
+    hints: [{"level": 1, "text": "Usa `SELECT COALESCE(SUM(monto), 0) FROM aportes WHERE socio_codigo = ?`."}, {"level": 2, "text": "Recuerda pasar `(socio_codigo,)` con coma final como tupla de 1 elemento."}, {"level": 3, "text": "Extrae `.fetchone()[0]`."}],
+    tests: [
+      { label: "Caso típico: suma existente y socio ausente devuelve 0 (no None)", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE aportes (id INTEGER PRIMARY KEY, socio_codigo TEXT, monto INTEGER)')
+con.executemany('INSERT INTO aportes VALUES (?, ?, ?)', [(1,'S1',2500),(2,'S1',1500)])
+print(total_por_socio(con, 'S1'), total_por_socio(con, 'NO-EXISTE'))
+con.close()`, expectedOutput: "4000 0" },
+      { label: "Caso borde: tabla vacía", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE aportes (id INTEGER PRIMARY KEY, socio_codigo TEXT, monto INTEGER)')
+print(type(total_por_socio(con, 'S1')).__name__, total_por_socio(con, 'S1'))
+con.close()`, expectedOutput: "int 0" },
+      { label: "Caso oculto: intento de inyección en socio_codigo", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE aportes (id INTEGER PRIMARY KEY, socio_codigo TEXT, monto INTEGER)')
+con.execute("INSERT INTO aportes VALUES (1,'S1',9000)")
+print(total_por_socio(con, "S1' OR '1'='1"))
+con.close()`, expectedOutput: "0" },
+    ],
+    astChecks: [{"requireDefs": ["total_por_socio"], "message": "Define total_por_socio."}, {"requireCalls": ["execute", "fetchone"], "message": "Usa execute y fetchone."}, {"forbidConstReturn": true, "message": "Consulta la base dinámicamente."}],
+  },
+  "ej-mdb-3-1": {
+    id: "ej-mdb-3-1",
+    level: 1,
+    title: "Ejercicio MDB.3.1 (Nivel 1): Búsqueda segura resistente a inyección SQL",
+    description: "Define <code>buscar_socio_seguro(con, codigo)</code> sobre <code>socios (codigo, nombre, saldo)</code> usando parámetros <code>?</code> (nunca f-strings). Devuelve <code>(codigo, nombre, saldo)</code> si existe o <code>None</code> si no existe, resistiendo cadenas maliciosas como <code>\"' OR '1'='1\"</code>.",
+    filename: "ej_mdb_3_1.py",
+    starterCode: `def buscar_socio_seguro(con, codigo):
+    # Consulta parametrizada con ? resistente a inyeccion SQL
+    pass
+`,
+    solution: `def buscar_socio_seguro(con, codigo):
+    sql = "SELECT codigo, nombre, saldo FROM socios WHERE codigo = ?"
+    return con.execute(sql, (codigo,)).fetchone()
+`,
+    hints: [{"level": 1, "text": "Usa exactamente `con.execute('SELECT codigo, nombre, saldo FROM socios WHERE codigo = ?', (codigo,)).fetchone()`."}, {"level": 2, "text": "No olvides la coma final en `(codigo,)`."}, {"level": 3, "text": "Jamás interpoles `codigo` dentro de un f-string."}],
+    tests: [
+      { label: "Caso típico: socio existente y ataque OR 1=1 bloqueado", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT, saldo INTEGER)')
+con.execute("INSERT INTO socios VALUES ('S-01', 'Ana', 5000)")
+print(buscar_socio_seguro(con, 'S-01'))
+print(buscar_socio_seguro(con, "X' OR '1'='1"))
+con.close()`, expectedOutput: "('S-01', 'Ana', 5000)\nNone" },
+      { label: "Caso borde: cadena vacía y tabla vacía", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT, saldo INTEGER)')
+print(buscar_socio_seguro(con, ''))
+con.close()`, expectedOutput: "None" },
+      { label: "Caso oculto: comillas simples legítimas como valor", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT, saldo INTEGER)')
+con.execute("INSERT INTO socios VALUES (?, 'O_Higgins', 100)", ("O'H",))
+print(buscar_socio_seguro(con, "O'H"))
+con.close()`, expectedOutput: "(\"O'H\", 'O_Higgins', 100)" },
+    ],
+    astChecks: [{"requireDefs": ["buscar_socio_seguro"], "message": "Define buscar_socio_seguro."}, {"requireCalls": ["execute", "fetchone"], "message": "Usa execute y fetchone."}],
+  },
+  "ej-mdb-3-2": {
+    id: "ej-mdb-3-2",
+    level: 2,
+    title: "Ejercicio MDB.3.2 (Nivel 2): Actualizar precio y eliminar ítem verificando estado",
+    description: "Define <code>actualizar_precio(con, prod_id, nuevo_precio)</code> (valida <code>nuevo_precio &gt; 0</code> o lanza <code>ValueError</code>; ejecuta <code>UPDATE</code> parametrizado con <code>WHERE id = ?</code>, hace <code>commit()</code> y devuelve <code>cur.rowcount == 1</code>) y <code>eliminar_producto(con, prod_id)</code> (ejecuta <code>DELETE ... WHERE id = ?</code>, hace <code>commit()</code> y devuelve <code>cur.rowcount == 1</code>).",
+    filename: "ej_mdb_3_2.py",
+    starterCode: `def actualizar_precio(con, prod_id, nuevo_precio):
+    # Valida nuevo_precio > 0, ejecuta UPDATE con WHERE id = ?, commit() y devuelve bool
+    pass
+
+
+def eliminar_producto(con, prod_id):
+    # Ejecuta DELETE con WHERE id = ?, commit() y devuelve bool
+    pass
+`,
+    solution: `def actualizar_precio(con, prod_id, nuevo_precio):
+    if nuevo_precio <= 0:
+        raise ValueError("El precio debe ser positivo")
+    cur = con.execute("UPDATE productos SET precio = ? WHERE id = ?", (nuevo_precio, prod_id))
+    con.commit()
+    return cur.rowcount == 1
+
+
+def eliminar_producto(con, prod_id):
+    cur = con.execute("DELETE FROM productos WHERE id = ?", (prod_id,))
+    con.commit()
+    return cur.rowcount == 1
+`,
+    hints: [{"level": 1, "text": "En `actualizar_precio`, valida `if nuevo_precio <= 0: raise ValueError(...)` antes de tocar la base."}, {"level": 2, "text": "Usa `cur = con.execute(...)`, llama `con.commit()` y retorna `cur.rowcount == 1`."}, {"level": 3, "text": "En `eliminar_producto`, pasa `(prod_id,)` con coma final."}],
+    tests: [
+      { label: "Caso típico: verifica estado de la tabla tras UPDATE y DELETE", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, precio INTEGER)')
+con.executemany('INSERT INTO productos VALUES (?, ?, ?)', [(1,'Cafe',5000),(2,'Te',3000)])
+print(actualizar_precio(con, 1, 5500), eliminar_producto(con, 2))
+print(con.execute('SELECT id, precio FROM productos ORDER BY id').fetchall())
+con.close()`, expectedOutput: "True True\n[(1, 5500)]" },
+      { label: "Casos borde: ID inexistente y precio <= 0", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, precio INTEGER)')
+print(actualizar_precio(con, 99, 1000), eliminar_producto(con, 99))
+try:
+    actualizar_precio(con, 1, 0)
+except ValueError:
+    print('VAL_ERR')
+con.close()`, expectedOutput: "False False\nVAL_ERR" },
+      { label: "Caso oculto: otros productos no se ven afectados", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, precio INTEGER)')
+con.executemany('INSERT INTO productos VALUES (?, ?, ?)', [(1,'A',100),(2,'B',200)])
+actualizar_precio(con, 1, 150)
+print(con.execute('SELECT precio FROM productos WHERE id = 2').fetchone()[0])
+con.close()`, expectedOutput: "200" },
+    ],
+    astChecks: [{"requireDefs": ["actualizar_precio", "eliminar_producto"], "message": "Define ambas funciones."}, {"requireCalls": ["execute", "commit"], "message": "Usa execute y commit."}, {"requireRaise": true, "message": "Lanza ValueError si nuevo_precio <= 0."}],
+  },
+  "ej-mdb-3-3": {
+    id: "ej-mdb-3-3",
+    level: 2,
+    title: "Ejercicio MDB.3.3 (Nivel 2): Carga masiva segura omitiendo duplicados",
+    description: "Define <code>cargar_socios_lote(con, lista_socios)</code> que inserte tuplas <code>(codigo, nombre)</code> en <code>socios (codigo TEXT PRIMARY KEY, nombre TEXT NOT NULL)</code> usando parámetros <code>?</code>, capturando <code>sqlite3.IntegrityError</code> por código duplicado para continuar con el resto y devolviendo <code>(insertados, duplicados)</code> tras <code>commit()</code>.",
+    filename: "ej_mdb_3_3.py",
+    starterCode: `import sqlite3
+
+
+def cargar_socios_lote(con, lista_socios):
+    # Inserta con ? capturando sqlite3.IntegrityError por duplicados y hace commit()
+    pass
+`,
+    solution: `import sqlite3
+
+
+def cargar_socios_lote(con, lista_socios):
+    insertados = 0
+    duplicados = 0
+    for codigo, nombre in lista_socios:
+        try:
+            con.execute("INSERT INTO socios (codigo, nombre) VALUES (?, ?)", (codigo, nombre))
+            insertados += 1
+        except sqlite3.IntegrityError:
+            duplicados += 1
+    con.commit()
+    return (insertados, duplicados)
+`,
+    hints: [{"level": 1, "text": "Recorre `for codigo, nombre in lista_socios:` ejecutando el `INSERT` con `(codigo, nombre)`."}, {"level": 2, "text": "Captura `except sqlite3.IntegrityError:` incrementando `duplicados += 1`."}, {"level": 3, "text": "Confirma con `con.commit()` al final y devuelve `(insertados, duplicados)`."}],
+    tests: [
+      { label: "Caso típico: lote con duplicado intermedio y verificación de BD", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT NOT NULL)')
+print(cargar_socios_lote(con, [('S1','Ana'),('S1','Otro'),('S2','Luis')]))
+print(con.execute('SELECT codigo, nombre FROM socios ORDER BY codigo').fetchall())
+con.close()`, expectedOutput: "(2, 1)\n[('S1', 'Ana'), ('S2', 'Luis')]" },
+      { label: "Caso borde: lote vacío", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT NOT NULL)')
+print(cargar_socios_lote(con, []))
+con.close()`, expectedOutput: "(0, 0)" },
+      { label: "Caso oculto: duplicado contra registro previo en BD", inputs: [], hidden: true, appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (codigo TEXT PRIMARY KEY, nombre TEXT NOT NULL)')
+con.execute("INSERT INTO socios VALUES ('S1','Previa')")
+print(cargar_socios_lote(con, [('S1','Dup'),('S3','Nueva')]))
+con.close()`, expectedOutput: "(1, 1)" },
+    ],
+    astChecks: [{"requireDefs": ["cargar_socios_lote"], "message": "Define cargar_socios_lote."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireTryExcept": true, "message": "Captura sqlite3.IntegrityError."}, {"requireCalls": ["execute", "commit"], "message": "Usa execute y commit."}],
+  },
+  "ej-mdb-4-1": {
+    id: "ej-mdb-4-1",
+    level: 1,
+    title: "Ejercicio MDB.4.1 (Nivel 1): Esquema relacional con PRAGMA foreign_keys=ON y CHECK",
+    description: "Define <code>crear_esquema_cooperativa()</code> que abra <code>sqlite3.connect(':memory:')</code>, active <code>PRAGMA foreign_keys = ON</code> y cree las tablas <code>socios (id INTEGER PRIMARY KEY, rut TEXT UNIQUE NOT NULL, nombre TEXT NOT NULL)</code> y <code>aportes (id INTEGER PRIMARY KEY, socio_id INTEGER NOT NULL REFERENCES socios(id), monto INTEGER NOT NULL CHECK (monto &gt; 0))</code>, devolviendo la conexión.",
+    filename: "ej_mdb_4_1.py",
+    starterCode: `import sqlite3
+
+
+def crear_esquema_cooperativa():
+    # Activa PRAGMA foreign_keys = ON y crea socios + aportes con UNIQUE y CHECK
+    pass
+`,
+    solution: `import sqlite3
+
+
+def crear_esquema_cooperativa():
+    con = sqlite3.connect(":memory:")
+    con.execute("PRAGMA foreign_keys = ON")
+    con.execute("""
+        CREATE TABLE socios (
+            id INTEGER PRIMARY KEY,
+            rut TEXT UNIQUE NOT NULL,
+            nombre TEXT NOT NULL
+        )
+    """)
+    con.execute("""
+        CREATE TABLE aportes (
+            id INTEGER PRIMARY KEY,
+            socio_id INTEGER NOT NULL REFERENCES socios(id),
+            monto INTEGER NOT NULL CHECK (monto > 0)
+        )
+    """)
+    con.commit()
+    return con
+`,
+    hints: [{"level": 1, "text": "Ejecuta `con.execute('PRAGMA foreign_keys = ON')` apenas abras la conexión."}, {"level": 2, "text": "Incluye `UNIQUE NOT NULL` en `rut` y `REFERENCES socios(id)` + `CHECK (monto > 0)` en `aportes`."}, {"level": 3, "text": "Confirma con `con.commit()` y retorna `con`."}],
+    tests: [
+      { label: "Caso típico: inserción válida y rechazo de FK + CHECK + UNIQUE", inputs: [], appendCode: `con = crear_esquema_cooperativa()
+con.execute("INSERT INTO socios VALUES (1, '11-1', 'Ana')")
+con.execute('INSERT INTO aportes VALUES (1, 1, 5000)')
+errs = []
+for sql in ("INSERT INTO aportes VALUES (2, 99, 1000)", "INSERT INTO aportes VALUES (3, 1, 0)", "INSERT INTO socios VALUES (2, '11-1', 'Dup')"):
+    try:
+        con.execute(sql)
+    except Exception as e:
+        errs.append(type(e).__name__)
+print(errs)
+con.close()`, expectedOutput: "['IntegrityError', 'IntegrityError', 'IntegrityError']" },
+      { label: "Caso borde: PRAGMA foreign_keys activo (1)", inputs: [], appendCode: `con = crear_esquema_cooperativa()
+print(con.execute('PRAGMA foreign_keys').fetchone()[0])
+con.close()`, expectedOutput: "1" },
+      { label: "Caso oculto: nombre NOT NULL rechazado si es None", inputs: [], hidden: true, appendCode: `con = crear_esquema_cooperativa()
+try:
+    con.execute('INSERT INTO socios VALUES (1, ?, ?)', ('22-2', None))
+except Exception as e:
+    print(type(e).__name__)
+con.close()`, expectedOutput: "IntegrityError" },
+    ],
+    astChecks: [{"requireDefs": ["crear_esquema_cooperativa"], "message": "Define crear_esquema_cooperativa."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireCalls": ["connect", "execute", "commit"], "message": "Usa connect, execute y commit."}],
+  },
+  "ej-mdb-4-2": {
+    id: "ej-mdb-4-2",
+    level: 2,
+    title: "Ejercicio MDB.4.2 (Nivel 2): Reporte de socios sin aportes incluidos (LEFT JOIN)",
+    description: "Define <code>reporte_aportes_socios(con)</code> sobre <code>socios (id, nombre)</code> y <code>aportes (id, socio_id, monto)</code> usando <code>LEFT JOIN</code>, <code>COUNT(a.id)</code> y <code>COALESCE(SUM(a.monto), 0)</code> para devolver tuplas <code>(nombre, cantidad_aportes, total_monto)</code> ordenadas por <code>total_monto DESC, nombre ASC</code>.",
+    filename: "ej_mdb_4_2.py",
+    starterCode: `def reporte_aportes_socios(con):
+    # Usa LEFT JOIN, COUNT(a.id) y COALESCE(SUM(a.monto), 0) en SQL
+    pass
+`,
+    solution: `def reporte_aportes_socios(con):
+    sql = """
+        SELECT s.nombre, COUNT(a.id) AS cant, COALESCE(SUM(a.monto), 0) AS total
+        FROM socios s
+        LEFT JOIN aportes a ON a.socio_id = s.id
+        GROUP BY s.id, s.nombre
+        ORDER BY total DESC, s.nombre ASC
+    """
+    return con.execute(sql).fetchall()
+`,
+    hints: [{"level": 1, "text": "Usa `LEFT JOIN aportes a ON a.socio_id = s.id` para no perder a los socios con 0 aportes."}, {"level": 2, "text": "Usa `COUNT(a.id)` (nunca `COUNT(*)`) y `COALESCE(SUM(a.monto), 0)`."}, {"level": 3, "text": "Agrupa por `s.id, s.nombre` y ordena por `total DESC, s.nombre ASC`."}],
+    tests: [
+      { label: "Caso típico: socio con aportes y socio con 0 aportes", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (id INTEGER PRIMARY KEY, nombre TEXT)')
+con.execute('CREATE TABLE aportes (id INTEGER PRIMARY KEY, socio_id INTEGER, monto INTEGER)')
+con.executemany('INSERT INTO socios VALUES (?, ?)', [(1,'Ana'),(2,'Luis'),(3,'Beatriz')])
+con.executemany('INSERT INTO aportes VALUES (?, ?, ?)', [(1,1,4000),(2,1,2000)])
+print(reporte_aportes_socios(con))
+con.close()`, expectedOutput: "[('Ana', 2, 6000), ('Beatriz', 0, 0), ('Luis', 0, 0)]" },
+      { label: "Caso borde: sin socios", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (id INTEGER PRIMARY KEY, nombre TEXT)')
+con.execute('CREATE TABLE aportes (id INTEGER PRIMARY KEY, socio_id INTEGER, monto INTEGER)')
+print(reporte_aportes_socios(con))
+con.close()`, expectedOutput: "[]" },
+      { label: "Caso oculto: desempate alfabético con montos iguales", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE socios (id INTEGER PRIMARY KEY, nombre TEXT)')
+con.execute('CREATE TABLE aportes (id INTEGER PRIMARY KEY, socio_id INTEGER, monto INTEGER)')
+con.executemany('INSERT INTO socios VALUES (?, ?)', [(1,'Zoe'),(2,'Alba')])
+con.executemany('INSERT INTO aportes VALUES (?, ?, ?)', [(1,1,5000),(2,2,5000)])
+print(reporte_aportes_socios(con))
+con.close()`, expectedOutput: "[('Alba', 1, 5000), ('Zoe', 1, 5000)]" },
+    ],
+    astChecks: [{"requireDefs": ["reporte_aportes_socios"], "message": "Define reporte_aportes_socios(con)."}, {"forbidCalls": ["sorted", "sort"], "message": "Ordena con ORDER BY en SQL."}, {"requireCalls": ["execute", "fetchall"], "message": "Usa execute y fetchall."}],
+  },
+  "ej-mdb-5-1": {
+    id: "ej-mdb-5-1",
+    level: 2,
+    title: "Ejercicio MDB.5.1 (Nivel 2): Venta atómica con rollback ante stock insuficiente",
+    description: "Define <code>registrar_venta_atomica(con, prod_id, cantidad)</code> usando <code>with con:</code> sobre <code>productos (id, stock CHECK (stock &gt;= 0))</code> y <code>ventas (id, prod_id, cantidad)</code>. Valida <code>cantidad &gt; 0</code>, descuenta el stock y registra la venta; si falla por stock insuficiente o producto inexistente, la transacción debe revertirse dejando stock y ventas intactos y devolviendo <code>False</code> (o <code>True</code> si se completó).",
+    filename: "ej_mdb_5_1.py",
+    starterCode: `import sqlite3
+
+
+def registrar_venta_atomica(con, prod_id, cantidad):
+    # Usa with con: para descontar stock e insertar venta atomica (True/False)
+    pass
+`,
+    solution: `import sqlite3
+
+
+def registrar_venta_atomica(con, prod_id, cantidad):
+    if cantidad <= 0:
+        raise ValueError("Cantidad debe ser positiva")
+    try:
+        with con:
+            cur = con.execute("UPDATE productos SET stock = stock - ? WHERE id = ?", (cantidad, prod_id))
+            if cur.rowcount == 0:
+                return False
+            con.execute("INSERT INTO ventas (prod_id, cantidad) VALUES (?, ?)", (prod_id, cantidad))
+        return True
+    except sqlite3.IntegrityError:
+        return False
+`,
+    hints: [{"level": 1, "text": "Usa `with con:` para agrupar `UPDATE productos` e `INSERT INTO ventas` en una única transacción."}, {"level": 2, "text": "Si `cur.rowcount == 0` (producto no existe), retorna `False`."}, {"level": 3, "text": "Captura `sqlite3.IntegrityError` (por `CHECK (stock >= 0)`) devolviendo `False` tras el rollback automático de `with con:`."}],
+    tests: [
+      { label: "Caso típico: venta válida y venta rechazada dejan estado consistente", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, stock INTEGER CHECK (stock >= 0))')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY AUTOINCREMENT, prod_id INTEGER, cantidad INTEGER)')
+con.execute('INSERT INTO productos VALUES (1, 5)')
+con.commit()
+print(registrar_venta_atomica(con, 1, 2), registrar_venta_atomica(con, 1, 10))
+print(con.execute('SELECT stock FROM productos WHERE id=1').fetchone()[0], con.execute('SELECT COUNT(*) FROM ventas').fetchone()[0])
+con.close()`, expectedOutput: "True False\n3 1" },
+      { label: "Casos borde: producto inexistente y cantidad <= 0", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, stock INTEGER CHECK (stock >= 0))')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY AUTOINCREMENT, prod_id INTEGER, cantidad INTEGER)')
+print(registrar_venta_atomica(con, 99, 1))
+try:
+    registrar_venta_atomica(con, 1, 0)
+except ValueError:
+    print('VAL_ERR')
+con.close()`, expectedOutput: "False\nVAL_ERR" },
+      { label: "Caso oculto: agotar stock exacto a 0", inputs: [], hidden: true, appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, stock INTEGER CHECK (stock >= 0))')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY AUTOINCREMENT, prod_id INTEGER, cantidad INTEGER)')
+con.execute('INSERT INTO productos VALUES (1, 4)')
+con.commit()
+print(registrar_venta_atomica(con, 1, 4), con.execute('SELECT stock FROM productos WHERE id=1').fetchone()[0])
+con.close()`, expectedOutput: "True 0" },
+    ],
+    astChecks: [{"requireDefs": ["registrar_venta_atomica"], "message": "Define registrar_venta_atomica."}, {"requireWith": true, "message": "Usa with con: para manejar la transacción atómica."}, {"requireTryExcept": true, "message": "Captura sqlite3.IntegrityError."}, {"requireRaise": true, "message": "Lanza ValueError si cantidad <= 0."}],
+  },
+  "ej-mdb-5-2": {
+    id: "ej-mdb-5-2",
+    level: 2,
+    title: "Ejercicio MDB.5.2 (Nivel 2): Crear índice y verificar EXPLAIN QUERY PLAN",
+    description: "Define <code>indexar_y_verificar(con)</code> sobre la tabla <code>movimientos (id, cuenta, monto)</code> que cree el índice <code>idx_mov_cuenta</code> sobre <code>movimientos(cuenta)</code> y devuelva la descripción textual (última columna de <code>EXPLAIN QUERY PLAN SELECT id, monto FROM movimientos WHERE cuenta = 'CL-01'</code>) confirmando que contiene <code>'USING INDEX'</code>.",
+    filename: "ej_mdb_5_2.py",
+    starterCode: `def indexar_y_verificar(con):
+    # Crea CREATE INDEX IF NOT EXISTS idx_mov_cuenta ON movimientos(cuenta) y consulta EXPLAIN QUERY PLAN
+    pass
+`,
+    solution: `def indexar_y_verificar(con):
+    con.execute("CREATE INDEX IF NOT EXISTS idx_mov_cuenta ON movimientos(cuenta)")
+    con.commit()
+    fila = con.execute(
+        "EXPLAIN QUERY PLAN SELECT id, monto FROM movimientos WHERE cuenta = 'CL-01'"
+    ).fetchone()
+    return str(fila[-1])
+`,
+    hints: [{"level": 1, "text": "Crea el índice con `CREATE INDEX IF NOT EXISTS idx_mov_cuenta ON movimientos(cuenta)`."}, {"level": 2, "text": "Ejecuta `EXPLAIN QUERY PLAN SELECT id, monto FROM movimientos WHERE cuenta = 'CL-01'`."}, {"level": 3, "text": "Devuelve `str(fila[-1])`."}],
+    tests: [
+      { label: "Caso típico: el plan usa USING INDEX idx_mov_cuenta", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE movimientos (id INTEGER PRIMARY KEY, cuenta TEXT, monto INTEGER)')
+plan = indexar_y_verificar(con)
+print('USING INDEX' in plan and 'idx_mov_cuenta' in plan)
+con.close()`, expectedOutput: "True" },
+      { label: "Caso borde: idempotencia al llamar dos veces", inputs: [], appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE movimientos (id INTEGER PRIMARY KEY, cuenta TEXT, monto INTEGER)')
+p1 = indexar_y_verificar(con)
+p2 = indexar_y_verificar(con)
+print(p1 == p2 and 'USING INDEX' in p2)
+con.close()`, expectedOutput: "True" },
+      { label: "Caso oculto: con filas reales mantiene SEARCH USING INDEX", inputs: [], hidden: true, appendCode: `import sqlite3
+con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE movimientos (id INTEGER PRIMARY KEY, cuenta TEXT, monto INTEGER)')
+con.executemany('INSERT INTO movimientos (cuenta, monto) VALUES (?, ?)', [(f'CL-{i}', i) for i in range(50)])
+print('SEARCH' in indexar_y_verificar(con))
+con.close()`, expectedOutput: "True" },
+    ],
+    astChecks: [{"requireDefs": ["indexar_y_verificar"], "message": "Define indexar_y_verificar(con)."}, {"requireCalls": ["execute", "fetchone", "commit"], "message": "Usa execute, commit y fetchone."}],
+  },
+  "ej-mdb-5-3": {
+    id: "ej-mdb-5-3",
+    level: 3,
+    title: "Ejercicio MDB.5.3 (Nivel 3): Reporte de feria cruzando 3 tablas con SQL",
+    description: "Define <code>top_productos_feria(con, limite)</code> sobre <code>categorias (id, nombre)</code>, <code>productos (id, cat_id, nombre)</code> y <code>ventas (id, prod_id, cantidad, total)</code>. Devuelve una lista de diccionarios (<code>{'producto': ..., 'categoria': ..., 'unidades': ..., 'recaudado': ...}</code>) ordenados por <code>recaudado DESC, producto ASC</code> con <code>LIMIT ?</code>, incluyendo solo productos con al menos 1 unidad vendida.",
+    filename: "ej_mdb_5_3.py",
+    starterCode: `import sqlite3
+
+
+def top_productos_feria(con, limite):
+    # Une ventas, productos y categorias en SQL y devuelve lista de diccionarios
+    pass
+`,
+    solution: `import sqlite3
+
+
+def top_productos_feria(con, limite):
+    con.row_factory = sqlite3.Row
+    sql = """
+        SELECT
+            p.nombre AS producto,
+            c.nombre AS categoria,
+            SUM(v.cantidad) AS unidades,
+            SUM(v.total) AS recaudado
+        FROM ventas v
+        INNER JOIN productos p ON p.id = v.prod_id
+        INNER JOIN categorias c ON c.id = p.cat_id
+        GROUP BY p.id, p.nombre, c.nombre
+        ORDER BY recaudado DESC, producto ASC
+        LIMIT ?
+    """
+    return [dict(r) for r in con.execute(sql, (limite,)).fetchall()]
+`,
+    hints: [{"level": 1, "text": "Configura `con.row_factory = sqlite3.Row` y haz dos `INNER JOIN` desde `ventas` hacia `productos` y `categorias`."}, {"level": 2, "text": "Agrupa por `p.id, p.nombre, c.nombre` calculando `SUM(v.cantidad) AS unidades` y `SUM(v.total) AS recaudado`."}, {"level": 3, "text": "Ordena con `ORDER BY recaudado DESC, producto ASC LIMIT ?` y convierte con `[dict(r) for r in ...]`."}],
+    tests: [
+      { label: "Caso típico: ranking con 3 tablas", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT)')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, cat_id INTEGER, nombre TEXT)')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY, prod_id INTEGER, cantidad INTEGER, total INTEGER)')
+con.executemany('INSERT INTO categorias VALUES (?, ?)', [(1,'Bebida'),(2,'Despensa')])
+con.executemany('INSERT INTO productos VALUES (?, ?, ?)', [(1,1,'Cafe'),(2,2,'Miel'),(3,1,'Te')])
+con.executemany('INSERT INTO ventas VALUES (?, ?, ?, ?)', [(1,1,2,10000),(2,2,3,12000),(3,1,1,5000)])
+print(top_productos_feria(con, 2))
+con.close()`, expectedOutput: "[{'producto': 'Cafe', 'categoria': 'Bebida', 'unidades': 3, 'recaudado': 15000}, {'producto': 'Miel', 'categoria': 'Despensa', 'unidades': 3, 'recaudado': 12000}]" },
+      { label: "Caso borde: sin ventas", inputs: [], appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT)')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, cat_id INTEGER, nombre TEXT)')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY, prod_id INTEGER, cantidad INTEGER, total INTEGER)')
+print(top_productos_feria(con, 5))
+con.close()`, expectedOutput: "[]" },
+      { label: "Caso oculto: desempate alfabético", inputs: [], hidden: true, appendCode: `con = sqlite3.connect(':memory:')
+con.execute('CREATE TABLE categorias (id INTEGER PRIMARY KEY, nombre TEXT)')
+con.execute('CREATE TABLE productos (id INTEGER PRIMARY KEY, cat_id INTEGER, nombre TEXT)')
+con.execute('CREATE TABLE ventas (id INTEGER PRIMARY KEY, prod_id INTEGER, cantidad INTEGER, total INTEGER)')
+con.execute("INSERT INTO categorias VALUES (1,'A')")
+con.executemany('INSERT INTO productos VALUES (?, 1, ?)', [(1,'Zanahoria'),(2,'Arroz')])
+con.executemany('INSERT INTO ventas VALUES (?, ?, 1, 5000)', [(1,1),(2,2)])
+print([r['producto'] for r in top_productos_feria(con, 2)])
+con.close()`, expectedOutput: "['Arroz', 'Zanahoria']" },
+    ],
+    astChecks: [{"requireDefs": ["top_productos_feria"], "message": "Define top_productos_feria(con, limite)."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"forbidCalls": ["sorted", "sort"], "message": "Ordena en SQL con ORDER BY."}],
+  },
+  "ej-mdb-mb-1": {
+    id: "ej-mdb-mb-1",
+    level: 1,
+    title: "Mini Banco v7 · Etapa 1: Esquema SQLite con restricciones e índice",
+    description: "Define <code>inicializar_bd_banco(ruta=':memory:')</code> que cree una conexión con <code>PRAGMA foreign_keys = ON</code>, <code>row_factory = sqlite3.Row</code> y las tablas <code>cuentas (id TEXT PRIMARY KEY, titular TEXT NOT NULL, saldo INTEGER NOT NULL CHECK (saldo &gt;= 0))</code> y <code>transacciones (id INTEGER PRIMARY KEY AUTOINCREMENT, origen_id TEXT NOT NULL REFERENCES cuentas(id), destino_id TEXT NOT NULL REFERENCES cuentas(id), monto INTEGER NOT NULL CHECK (monto &gt; 0), glosa TEXT NOT NULL)</code>, además del índice <code>idx_tx_origen</code> sobre <code>transacciones(origen_id)</code>.",
+    filename: "ej_mdb_mb_1.py",
+    starterCode: `import sqlite3
+
+
+def inicializar_bd_banco(ruta=":memory:"):
+    # Configura foreign_keys, row_factory, tablas cuentas/transacciones e indice
+    pass
+`,
+    solution: `import sqlite3
+
+
+def inicializar_bd_banco(ruta=":memory:"):
+    con = sqlite3.connect(ruta)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON")
+    with con:
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS cuentas (
+                id TEXT PRIMARY KEY,
+                titular TEXT NOT NULL,
+                saldo INTEGER NOT NULL CHECK (saldo >= 0)
+            )
+        """)
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS transacciones (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                origen_id TEXT NOT NULL REFERENCES cuentas(id),
+                destino_id TEXT NOT NULL REFERENCES cuentas(id),
+                monto INTEGER NOT NULL CHECK (monto > 0),
+                glosa TEXT NOT NULL
+            )
+        """)
+        con.execute("CREATE INDEX IF NOT EXISTS idx_tx_origen ON transacciones(origen_id)")
+    return con
+`,
+    hints: [{"level": 1, "text": "Activa `con.row_factory = sqlite3.Row` y `con.execute('PRAGMA foreign_keys = ON')`."}, {"level": 2, "text": "Crea `cuentas` (`CHECK (saldo >= 0)`) y `transacciones` (`REFERENCES cuentas(id)` y `CHECK (monto > 0)`)."}, {"level": 3, "text": "Crea `CREATE INDEX IF NOT EXISTS idx_tx_origen ON transacciones(origen_id)` dentro de `with con:`."}],
+    tests: [
+      { label: "Caso típico: foreign_keys=1, tablas e índice creados", inputs: [], appendCode: `con = inicializar_bd_banco()
+print(con.execute('PRAGMA foreign_keys').fetchone()[0])
+plan = str(con.execute("EXPLAIN QUERY PLAN SELECT * FROM transacciones WHERE origen_id='A'").fetchone()[-1])
+print('USING INDEX' in plan)
+con.close()`, expectedOutput: "1\nTrue" },
+      { label: "Caso borde: rechaza saldo < 0, monto <= 0 y FK inválida", inputs: [], appendCode: `con = inicializar_bd_banco()
+con.execute("INSERT INTO cuentas VALUES ('A','Ana',100)")
+errs = []
+for sql in ("INSERT INTO cuentas VALUES ('B','Luis',-1)", "INSERT INTO transacciones (origen_id,destino_id,monto,glosa) VALUES ('A','NO',10,'x')", "INSERT INTO transacciones (origen_id,destino_id,monto,glosa) VALUES ('A','A',0,'x')"):
+    try:
+        con.execute(sql)
+    except sqlite3.IntegrityError:
+        errs.append('INT')
+print(errs)
+con.close()`, expectedOutput: "['INT', 'INT', 'INT']" },
+      { label: "Caso oculto: idempotente si se ejecuta sobre la misma BD", inputs: [], hidden: true, appendCode: `con = inicializar_bd_banco()
+con.execute("INSERT INTO cuentas VALUES ('C1','Eva',500)")
+print(dict(con.execute("SELECT id, saldo FROM cuentas WHERE id='C1'").fetchone()))
+con.close()`, expectedOutput: "{'id': 'C1', 'saldo': 500}" },
+    ],
+    astChecks: [{"requireDefs": ["inicializar_bd_banco"], "message": "Define inicializar_bd_banco."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireWith": true, "message": "Usa with con: para confirmar el DDL."}],
+  },
+  "ej-mdb-mb-2": {
+    id: "ej-mdb-mb-2",
+    level: 2,
+    title: "Mini Banco v7 · Etapa 2: RepositorioSQLite compatible con contrato Memoria/JSON",
+    description: "Implementa <code>RepositorioSQLite(ruta=':memory:')</code> manteniendo los nombres públicos de M16–M18: <code>registrar(cuenta_id, titular, saldo)</code> (lanza <code>ValueError</code> si <code>saldo &lt; 0</code> o si la cuenta ya existe), <code>obtener(cuenta_id)</code> (devuelve un <code>dict</code> o lanza <code>KeyError</code> si no existe) y <code>listar_ordenadas()</code> (devuelve <code>[dict, ...]</code> ordenada por <code>id ASC</code>).",
+    filename: "ej_mdb_mb_2.py",
+    starterCode: `import sqlite3
+
+
+class RepositorioSQLite:
+    def __init__(self, ruta=":memory:"):
+        pass
+
+    def registrar(self, cuenta_id, titular, saldo):
+        pass
+
+    def obtener(self, cuenta_id):
+        pass
+
+    def listar_ordenadas(self):
+        pass
+`,
+    solution: `import sqlite3
+
+
+class RepositorioSQLite:
+    def __init__(self, ruta=":memory:"):
+        self.con = sqlite3.connect(ruta)
+        self.con.row_factory = sqlite3.Row
+        self.con.execute("PRAGMA foreign_keys = ON")
+        with self.con:
+            self.con.execute("""
+                CREATE TABLE IF NOT EXISTS cuentas (
+                    id TEXT PRIMARY KEY,
+                    titular TEXT NOT NULL,
+                    saldo INTEGER NOT NULL CHECK (saldo >= 0)
+                )
+            """)
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0:
+            raise ValueError("Saldo negativo")
+        try:
+            with self.con:
+                self.con.execute(
+                    "INSERT INTO cuentas (id, titular, saldo) VALUES (?, ?, ?)",
+                    (cuenta_id, titular, saldo),
+                )
+        except sqlite3.IntegrityError as err:
+            raise ValueError("Cuenta duplicada o invalida") from err
+
+    def obtener(self, cuenta_id):
+        fila = self.con.execute(
+            "SELECT id, titular, saldo FROM cuentas WHERE id = ?",
+            (cuenta_id,),
+        ).fetchone()
+        if fila is None:
+            raise KeyError(cuenta_id)
+        return dict(fila)
+
+    def listar_ordenadas(self):
+        filas = self.con.execute("SELECT id, titular, saldo FROM cuentas ORDER BY id ASC").fetchall()
+        return [dict(f) for f in filas]
+`,
+    hints: [{"level": 1, "text": "En `registrar`, captura `sqlite3.IntegrityError` por clave primaria duplicada y relánzalo como `ValueError` para respetar el contrato de `IndiceCuentas` de M16."}, {"level": 2, "text": "En `obtener`, devuelve `dict(fila)` o lanza `KeyError(cuenta_id)` si `fila is None`."}, {"level": 3, "text": "Usa marcadores `?` en todas las sentencias."}],
+    tests: [
+      { label: "Caso típico: interfaz idéntica a IndiceCuentas de M16", inputs: [], appendCode: `r = RepositorioSQLite()
+r.registrar('CL-02', 'Diego', 3000)
+r.registrar('CL-01', 'Camila', 5000)
+print(r.obtener('CL-01')['saldo'], [c['id'] for c in r.listar_ordenadas()])
+r.con.close()`, expectedOutput: "5000 ['CL-01', 'CL-02']" },
+      { label: "Casos borde: duplicado (ValueError), saldo negativo y KeyError", inputs: [], appendCode: `r = RepositorioSQLite()
+r.registrar('CL-01', 'Ana', 0)
+errs = []
+for fn in (lambda: r.registrar('CL-01', 'Ana', 10), lambda: r.registrar('CL-02', 'B', -1)):
+    try:
+        fn()
+    except ValueError:
+        errs.append('VAL')
+try:
+    r.obtener('NO')
+except KeyError:
+    errs.append('KEY')
+print(errs)
+r.con.close()`, expectedOutput: "['VAL', 'VAL', 'KEY']" },
+      { label: "Caso oculto: lista vacía en repositorio nuevo", inputs: [], hidden: true, appendCode: `r = RepositorioSQLite()
+print(r.listar_ordenadas())
+r.con.close()`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireClasses": ["RepositorioSQLite"], "message": "Define la clase RepositorioSQLite."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireTryExcept": true, "message": "Captura sqlite3.IntegrityError en registrar."}, {"requireRaise": true, "message": "Lanza ValueError y KeyError según contrato."}],
+  },
+  "ej-mdb-mb-3": {
+    id: "ej-mdb-mb-3",
+    level: 3,
+    title: "Mini Banco v7 · Etapa 3: Transferencia atómica SQLite ante fallo intermedio",
+    description: "Implementa <code>BancoSQLite(ruta=':memory:')</code> (con <code>registrar(cuenta_id, titular, saldo)</code>, <code>obtener(cuenta_id)</code> y <code>transferir(origen_id, destino_id, monto, glosa='Transferencia')</code>) usando transacciones <code>with self.con:</code>. Valida <code>monto &gt; 0</code> y <code>origen_id != destino_id</code>; dentro de la transacción descuenta en origen, acredita en destino e inserta en <code>transacciones</code>. Si falla a la mitad (por saldo insuficiente o cuenta destino inexistente), <strong>ambos saldos y la tabla transacciones deben quedar intactos</strong> y debe propagar <code>ValueError</code> o <code>KeyError</code> (o <code>sqlite3.IntegrityError</code>).",
+    filename: "ej_mdb_mb_3.py",
+    starterCode: `import sqlite3
+
+
+class BancoSQLite:
+    def __init__(self, ruta=":memory:"):
+        pass
+
+    def registrar(self, cuenta_id, titular, saldo):
+        pass
+
+    def obtener(self, cuenta_id):
+        pass
+
+    def transferir(self, origen_id, destino_id, monto, glosa="Transferencia"):
+        pass
+`,
+    solution: `import sqlite3
+
+
+class BancoSQLite:
+    def __init__(self, ruta=":memory:"):
+        self.con = sqlite3.connect(ruta)
+        self.con.row_factory = sqlite3.Row
+        self.con.execute("PRAGMA foreign_keys = ON")
+        with self.con:
+            self.con.execute("""
+                CREATE TABLE IF NOT EXISTS cuentas (
+                    id TEXT PRIMARY KEY,
+                    titular TEXT NOT NULL,
+                    saldo INTEGER NOT NULL CHECK (saldo >= 0)
+                )
+            """)
+            self.con.execute("""
+                CREATE TABLE IF NOT EXISTS transacciones (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    origen_id TEXT NOT NULL REFERENCES cuentas(id),
+                    destino_id TEXT NOT NULL REFERENCES cuentas(id),
+                    monto INTEGER NOT NULL CHECK (monto > 0),
+                    glosa TEXT NOT NULL
+                )
+            """)
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0:
+            raise ValueError("Saldo negativo")
+        try:
+            with self.con:
+                self.con.execute("INSERT INTO cuentas (id, titular, saldo) VALUES (?, ?, ?)", (cuenta_id, titular, saldo))
+        except sqlite3.IntegrityError as err:
+            raise ValueError("Cuenta duplicada") from err
+
+    def obtener(self, cuenta_id):
+        fila = self.con.execute("SELECT id, titular, saldo FROM cuentas WHERE id = ?", (cuenta_id,)).fetchone()
+        if fila is None:
+            raise KeyError(cuenta_id)
+        return dict(fila)
+
+    def transferir(self, origen_id, destino_id, monto, glosa="Transferencia"):
+        if monto <= 0 or origen_id == destino_id:
+            raise ValueError("Parametros de transferencia invalidos")
+        with self.con:
+            self.obtener(origen_id)
+            self.obtener(destino_id)
+            self.con.execute("UPDATE cuentas SET saldo = saldo - ? WHERE id = ?", (monto, origen_id))
+            self.con.execute("UPDATE cuentas SET saldo = saldo + ? WHERE id = ?", (monto, destino_id))
+            self.con.execute(
+                "INSERT INTO transacciones (origen_id, destino_id, monto, glosa) VALUES (?, ?, ?, ?)",
+                (origen_id, destino_id, monto, glosa),
+            )
+`,
+    hints: [{"level": 1, "text": "Envuelve el descuento en origen, el abono en destino y el `INSERT INTO transacciones` dentro de un único `with self.con:`."}, {"level": 2, "text": "No hagas `commit()` intermedios dentro de `transferir`."}, {"level": 3, "text": "Si falla cualquier `UPDATE` (por ejemplo `CHECK (saldo >= 0)`) o `obtener()` (lanza `KeyError`), `with self.con:` hace `rollback()` automático."}],
+    tests: [
+      { label: "Caso típico: transferencia válida + fallo por sobregiro deja saldos intactos", inputs: [], appendCode: `b = BancoSQLite()
+b.registrar('A','Ana',10000)
+b.registrar('B','Luis',2000)
+b.transferir('A','B',3500,'Pago')
+try:
+    b.transferir('A','B',9000,'Falla')
+except sqlite3.IntegrityError:
+    print('ROLLBACK_OK')
+print(b.obtener('A')['saldo'], b.obtener('B')['saldo'], b.con.execute('SELECT COUNT(*) FROM transacciones').fetchone()[0])
+b.con.close()`, expectedOutput: "ROLLBACK_OK\n6500 5500 1" },
+      { label: "Caso borde: cuenta destino inexistente revierte descuento", inputs: [], appendCode: `b = BancoSQLite()
+b.registrar('A','Ana',5000)
+try:
+    b.transferir('A','NO-EXISTE',1000)
+except KeyError:
+    print('KEY_ROLLBACK')
+print(b.obtener('A')['saldo'], b.con.execute('SELECT COUNT(*) FROM transacciones').fetchone()[0])
+b.con.close()`, expectedOutput: "KEY_ROLLBACK\n5000 0" },
+      { label: "Caso oculto: transferencia a sí mismo y monto 0 rechazados", inputs: [], hidden: true, appendCode: `b = BancoSQLite()
+b.registrar('A','Ana',500)
+for fn in (lambda: b.transferir('A','A',100), lambda: b.transferir('A','A',0)):
+    try:
+        fn()
+    except ValueError:
+        print('VAL_ERR')
+b.con.close()`, expectedOutput: "VAL_ERR\nVAL_ERR" },
+    ],
+    astChecks: [{"requireClasses": ["BancoSQLite"], "message": "Define la clase BancoSQLite."}, {"requireImports": ["sqlite3"], "message": "Importa sqlite3."}, {"requireWith": true, "message": "Usa with self.con: para garantizar atomicidad."}, {"requireRaise": true, "message": "Lanza ValueError y KeyError según reglas."}],
+  },
 };
