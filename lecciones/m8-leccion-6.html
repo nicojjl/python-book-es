@@ -56,17 +56,14 @@
       </section>
 
       <p class="lesson-hook">
-        Cuando un proyecto reúne cinco módulos y veinte clases, las convenciones visuales dejan de ser un capricho
-        estético: son la brújula que te permite distinguir al instante qué es una clase, qué es una instancia, qué viene
+        Cuando un proyecto reúne cinco módulos y veinte clases, las convenciones visuales dejan de ser un capricho estético. Son la brújula que te permite distinguir al instante qué es una clase, qué es una instancia, qué viene
         de la biblioteca estándar y dónde empieza cada método. En esta lección cerrarás el Módulo 8 dominando las reglas
         PEP 8 específicas para clases.
       </p>
 
       <h2>1. <code>PascalCase</code> para clases y <code>snake_case</code> para todo lo demás</h2>
       <p>
-        La regla de nomenclatura más importante de PEP 8 en POO separa visualmente el molde de sus instancias: los
-        nombres de <strong>clases</strong> se escriben en <code>PascalCase</code> (sin guiones bajos:
-        <code>CuentaAhorro</code>, <code>BusElectrico</code>), mientras que las <strong>instancias</strong>, los
+        La regla de nomenclatura más importante de PEP 8 en POO separa visualmente el molde de sus instancias. Los nombres de <strong>clases</strong> van en <code>PascalCase</code> (sin guiones bajos: <code>CuentaAhorro</code>, <code>BusElectrico</code>). En cambio, las <strong>instancias</strong>, los
         <strong>atributos</strong>, los <strong>métodos</strong> y los <strong>módulos</strong> se escriben siempre en
         <code>snake_case</code> (<code>mi_cuenta</code>, <code>calcular_saldo()</code>, <code>flota_buses.py</code>).
       </p>
@@ -114,8 +111,7 @@ print(mi_libro.describir())</textarea>
         una clase y comienza la siguiente.
       </p>
       <p>
-        En cuanto a las importaciones al inicio del archivo, PEP 8 establece un orden fijo separado por una línea en
-        blanco: primero los módulos de la <strong>biblioteca estándar</strong> (como <code>datetime</code> o
+        En cuanto a las importaciones al inicio del archivo, PEP 8 establece un orden fijo separado por una línea en blanco. Primero van los módulos de la <strong>biblioteca estándar</strong> (como <code>datetime</code> o
         <code>random</code>), luego bibliotecas de terceros (si las hubiera) y al final tus <strong>módulos
         propios</strong>.
       </p>
@@ -123,7 +119,7 @@ print(mi_libro.describir())</textarea>
       <p>
         Separar visualmente las importaciones estándar de tus archivos locales también ayuda a quien revisa tu código a
         identificar al instante qué piezas vienen incluidas con Python y qué archivos deberá abrir dentro del proyecto
-        para entender una clase personalizada, ahorrando tiempo valioso en revisiones de código y mantenimiento futuro.
+        para entender una clase personalizada. Esto ahorra tiempo valioso en revisiones de código y mantenimiento futuro.
       </p>
 
       <div class="code-playground" data-filename="orden_imports_clases.py">
@@ -195,9 +191,7 @@ print(cli.ficha())</textarea>
         de trabajo— puedes reutilizar la misma clase <code>Direccion</code> sin duplicar campos ni métodos de formato.
       </p>
       <p>
-        Antes de cerrar cualquier archivo con clases nuevas, haz una pasada rápida de calidad con cuatro preguntas
-        concretas: todas las clases están en <code>PascalCase</code> con <span lang="en">docstring</span>; todos los métodos, atributos e
-        instancias están en <code>snake_case</code>; dejaste una línea en blanco entre métodos y dos entre clases; y las
+        Antes de cerrar cualquier archivo con clases nuevas, haz una pasada rápida de calidad con cuatro preguntas concretas. Revisa que todas las clases estén en <code>PascalCase</code> con <span lang="en">docstring</span> y los métodos, atributos e instancias en <code>snake_case</code>. Verifica también que dejaste una línea en blanco entre métodos y dos entre clases; y las
         importaciones estándar aparecen separadas arriba de tus módulos locales. Convertir esa lista breve en rutina
         hará que tu código Python se sienta profesional desde el primer vistazo.
       </p>

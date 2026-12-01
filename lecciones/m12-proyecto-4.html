@@ -112,8 +112,7 @@ print("Nuevo saldo:", c.depositar(5000), c.moneda)</textarea>
       <h2>2. Coordinación en <code>MiniBanco</code> y ranking con <code>lambda</code></h2>
       <p>
         La clase <code>MiniBanco</code> agrupa cuentas en un diccionario <code>self.cuentas</code> (composición), coordina
-        transferencias atómicas (solo deposita en el destino si el retiro en origen tiene éxito) y genera un ranking
-        ordenado de mayor a menor saldo usando <code>sorted(..., key=lambda c: c.saldo, reverse=True)</code> sin alterar
+        transferencias atómicas (solo deposita en el destino si el retiro en origen tiene éxito). También genera un ranking ordenado de mayor a menor saldo usando <code>sorted(..., key=lambda c: c.saldo, reverse=True)</code> sin alterar
         el diccionario original.
       </p>
 
@@ -146,8 +145,7 @@ print("Ranking:", banco.ranking_por_saldo())</textarea>
       <h2>3. Auditoría perezosa con <code>yield</code> y lotes anidados recursivos</h2>
       <p>
         Para cerrar la base del banco, un generador <code>filtrar_movimientos(movs, minimo)</code> entrega con
-        <code>yield</code> solo los movimientos cuyo valor absoluto supera o iguala un umbral de auditoría, mientras que
-        una función recursiva <code>sumar_lotes(datos)</code> totaliza transferencias agrupadas en listas anidadas de
+        <code>yield</code> solo los movimientos cuyo valor absoluto supera o iguala un umbral de auditoría. Por su parte, una función recursiva <code>sumar_lotes(datos)</code> totaliza transferencias agrupadas en listas anidadas de
         cualquier profundidad.
       </p>
 
@@ -172,23 +170,19 @@ print("Total lotes:", sumar_lotes([1000, [2000, [500, 500]], 1000]))</textarea>
 
       <p>
         Este proyecto integrador marca el cierre completo de los fundamentos de Python y sirve como puente directo hacia
-        el siguiente bloque del libro. Fíjate en cómo cada decisión de diseño fue pensada para crecer sin reescribir lo
-        que ya funciona: el decorador de validación protege las operaciones monetarias en un único lugar; la clase de
-        cuenta concentra el estado individual de cada cliente con su moneda y su lista de movimientos; el banco coordina
+        el siguiente bloque del libro. Fíjate en cómo cada decisión de diseño fue pensada para crecer sin reescribir lo que ya funciona. El decorador de validación protege las operaciones monetarias en un único lugar, y la clase de cuenta concentra el estado y movimientos de cada cliente. El banco coordina
         múltiples cuentas mediante composición y consultas ordenadas; y las herramientas de auditoría trabajan de forma
         perezosa y recursiva sobre historiales complejos.
       </p>
       <p>
         Al estructurar el desarrollo en tres etapas verificables por separado, puedes validar primero que el decorador y
-        la cuenta individual bloqueen montos inválidos y conserven sus metadatos; luego comprobar que las transferencias
-        entre cuentas mantengan intacto el balance total del banco incluso ante intentos sin fondos; y finalmente añadir
+        la cuenta individual bloqueen montos inválidos y conserven sus metadatos. Luego compruebas que las transferencias mantengan intacto el balance total incluso ante intentos sin fondos. Finalmente añades
         la capa de análisis con generadores y suma recursiva de lotes anidados.
       </p>
       <p>
         Cuando pases al Módulo 13 de programación orientada a objetos avanzada, retomarás esta misma arquitectura de Mini
-        Banco para proteger los saldos internos con propiedades, modelar montos con objetos de dinero que se suman y
-        comparan mediante métodos mágicos, y extender distintos tipos de cuentas con contratos estrictos. Completar estas
-        tres etapas con todas las pruebas en verde te garantiza una base sólida para dar ese salto sin fricciones. Tómate unos minutos al concluir cada etapa para ejecutar tus propias pruebas borde: intenta depositar cero pesos, retirar más dinero del disponible, transferir entre cuentas distintas, filtrar una lista vacía con tu generador y sumar lotes profundamente anidados. Verificar tanto los caminos exitosos como los rechazos controlados consolida todo lo aprendido desde el primer módulo y deja tu Mini Banco listo para crecer con garantías reales. Recuerda también que la separación entre validación en decoradores, estado en instancias, consultas funcionales con ordenamiento y procesamiento perezoso con generadores refleja la arquitectura real de servicios profesionales en Python. Una vez que superes las tres etapas del proyecto y revises la rúbrica de cinco ítems, estarás preparado para incorporar propiedades, operadores sobrecargados y contratos abstractos en el siguiente módulo sin tener que descartar ni una sola pieza de tu diseño actual.
+        Banco para proteger los saldos internos con propiedades y modelar montos con métodos mágicos. Además, podrás extender distintos tipos de cuentas con contratos estrictos. Completar estas
+        tres etapas con todas las pruebas en verde te garantiza una base sólida para dar ese salto sin fricciones. Tómate unos minutos al concluir cada etapa para ejecutar tus propias pruebas borde. Intenta depositar cero pesos, retirar más dinero del disponible, transferir entre cuentas distintas, filtrar una lista vacía con tu generador y sumar lotes profundamente anidados. Verificar tanto los caminos exitosos como los rechazos controlados consolida todo lo aprendido desde el primer módulo y deja tu Mini Banco listo para crecer con garantías reales. Recuerda también que la separación entre validación en decoradores, estado en instancias, consultas funcionales con ordenamiento y procesamiento perezoso con generadores refleja la arquitectura real de servicios profesionales en Python. Una vez que superes las tres etapas del proyecto y revises la rúbrica de cinco ítems, estarás listo para avanzar. En el siguiente módulo incorporarás propiedades, operadores sobrecargados y contratos abstractos sin descartar ninguna pieza actual. Cada prueba en verde de hoy respaldará directamente tus nuevas clases, invariantes y operaciones del Mini Banco.
       </p>
 
       <div class="callout">

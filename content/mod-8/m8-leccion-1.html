@@ -107,7 +107,7 @@ print(c1.resumen())</textarea>
       <p>
         Fíjate en cómo la clase <code>CuentaKiosco</code> mejora radicalmente la organización frente a un diccionario
         suelto. Si usaras un diccionario común, cualquiera podría escribir por error una clave mal escrita como
-        <code>cuenta["saldoo"] = 500</code> sin enterarse hasta mucho después, y cada vez que quisieras cargar saldo o
+        <code>cuenta["saldoo"] = 500</code> sin enterarse hasta mucho después. Además, cada vez que quisieras cargar saldo o
         imprimir un comprobante tendrías que buscar la función suelta correspondiente y pasarle el diccionario a mano.
         Con una clase, tanto el estado interno como las operaciones válidas viven juntos bajo un contrato claro y
         predecible.
@@ -137,9 +137,7 @@ print(c1.resumen())</textarea>
       </p>
 
       <p>
-        Leer con atención estos dos mensajes de error te dará velocidad al programar objetos reales: siempre que veas
-        que un método recibió un argumento de más respecto a su firma, revisa si olvidaste declarar <code>self</code>; y
-        siempre que aparezca un error de atributo faltante, vuelve al constructor y verifica que hayas escrito el prefijo
+        Leer con atención estos dos mensajes de error te dará velocidad al programar objetos reales. Si un método recibió un argumento de más respecto a su firma, revisa si olvidaste declarar <code>self</code>. Y si aparece un error de atributo faltante, vuelve al constructor y verifica que hayas escrito el prefijo
         <code>self.</code> delante del nombre correcto.
       </p>
 

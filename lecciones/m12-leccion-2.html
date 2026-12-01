@@ -64,8 +64,7 @@
 
       <h2>1. La regla LEGB: en qué orden busca Python un nombre</h2>
       <p>
-        Cada vez que usas un nombre de variable, Python lo busca en cuatro capas ordenadas de adentro hacia afuera:
-        <strong>L</strong>ocal (dentro de la función actual), <strong>E</strong>nclosing (en funciones externas que la
+        Cada vez que usas un nombre de variable, Python lo busca en cuatro capas ordenadas de adentro hacia afuera. Empieza en <strong>L</strong>ocal (dentro de la función actual), <strong>E</strong>nclosing (en funciones externas que la
         contienen), <strong>G</strong>lobal (al nivel del módulo) y <strong>B</strong>uilt-in (nombres integrados como
         <code>len</code> o <code>print</code>). Apenas encuentra una coincidencia, detiene la búsqueda.
       </p>
@@ -93,8 +92,7 @@ print("Desde módulo:", x)</textarea>
       <p>
         Un <strong><span lang="en">closure</span></strong> nace cuando una función interna usa variables definidas en su función externa y esa
         función interna es devuelta al exterior. Aunque la función externa ya terminó, Python mantiene vivas las celdas
-        de memoria que necesita la función interna. Si la función interna solo <em>lee</em> la variable externa, no hace
-        falta declarar nada especial; pero si necesita <em>reasignarla</em> (como un contador <code>n += 1</code>), debe
+        de memoria que necesita la función interna. Si la función interna solo <em>lee</em> la variable externa, no hace falta declarar nada especial. Pero si necesita <em>reasignarla</em> (como un contador <code>n += 1</code>), debe
         declarar <code>nonlocal n</code> para avisar a Python que no está creando una variable local nueva.
       </p>
 
@@ -124,8 +122,7 @@ print("c2:", c2(), c2())</textarea>
 
       <h2>3. La trampa de <em>late binding</em> en bucles y <code>UnboundLocalError</code></h2>
       <p>
-        Cuando creas varias funciones dentro de un bucle <code>for i in range(3):</code>, las funciones no copian el
-        valor actual de <code>i</code> al definirse: capturan la variable <code>i</code> misma y la leen recién cuando se
+        Cuando creas varias funciones dentro de un bucle <code>for i in range(3):</code>, las funciones no copian el valor actual de <code>i</code> al definirse. Capturan la variable <code>i</code> misma y la leen recién cuando se
         ejecutan (<em>late binding</em>), por lo que todas ven el último valor (<code>2</code>). Para fijar el valor de
         cada vuelta, pásalo como argumento por defecto (<code>lambda x, k=i: x + k</code>).
       </p>
@@ -149,8 +146,7 @@ externa()</textarea>
       <p>
         La regla de resolución de nombres en cuatro niveles explica casi todos los misterios de alcance que aparecen al
         crecer un programa en Python. Cuando una función pequeña vive dentro de otra función, puede leer sin esfuerzo
-        toda la configuración recibida por su función envolvente —como una tasa de descuento, un prefijo de boleta o un
-        límite máximo— sin contaminar el espacio global del archivo ni obligar a crear una clase completa cuando solo
+        toda la configuración recibida por su función envolvente —como una tasa de descuento, un prefijo de boleta o un límite máximo— con total claridad. Así no contamina el espacio global del archivo ni obligar a crear una clase completa cuando solo
         necesitas un comportamiento sencillo con estado privado.
       </p>
       <p>
@@ -162,9 +158,7 @@ externa()</textarea>
         nombres comunes como contador o total.
       </p>
       <p>
-        Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia:
-        recordar que las funciones creadas dentro de un bucle comparten la misma referencia de la variable de iteración
-        y fijar su valor mediante un parámetro por defecto te evitará bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un <span lang="en">closure</span> limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
+        Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia. Recuerda que las funciones creadas en un bucle comparten la misma referencia de la variable de iteración. Fijar su valor mediante un parámetro por defecto evita bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un <span lang="en">closure</span> limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
       </p>
 
       <div class="callout">

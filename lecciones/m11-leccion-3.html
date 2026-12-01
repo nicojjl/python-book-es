@@ -54,7 +54,7 @@
 
       <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
 
-      <p>Una red de estaciones meteorológicas en Lima registra lecturas cada hora: necesitas saber al instante si alguna estación superó los 30 °C, comprobar que todas marcaron humedad válida, separar el encabezado y el pie de cada paquete de datos sin rebanar índices a mano y combinar ajustes generales con parámetros locales de cada estación. Python trae funciones y operadores pensados justo para estas tareas frecuentes, eliminando variables temporales y evitando recorrer más elementos de los necesarios.</p>
+      <p>Una red de estaciones meteorológicas en Lima registra lecturas cada hora. Necesitas saber al instante si alguna superó los 30 °C y comprobar que todas marcaron humedad válida. También quieres separar el encabezado y el pie de cada paquete de datos sin rebanar índices a mano y combinar ajustes generales con parámetros locales de cada estación. Python trae funciones y operadores pensados justo para estas tareas frecuentes, eliminando variables temporales y evitando recorrer más elementos de los necesarios.</p>
 
       <h2>1. Evaluar colecciones con <code>any()</code>, <code>all()</code> y expresiones generadoras</h2>
       <p>En la forma larga, averiguar si existe al menos un valor que supera un umbral obliga a mantener una bandera booleana y salir manualmente con <code>break</code>:</p>
@@ -65,7 +65,7 @@ for temp in lecturas:
     if temp &gt;= 30:
         hay_alerta = True
         break</code></pre>
-      <p>Con <code>any(t &gt;= 30 for t in lecturas)</code> escribes la intención directamente y obtienes <strong>cortocircuito</strong>: la expresión generadora entre paréntesis calcula los valores uno por uno sin construir una lista intermedia en memoria, y <code>any()</code> devuelve <code>True</code> apenas encuentra la primera coincidencia. Su complemento <code>all(...)</code> exige que todos los elementos sean verdaderos y se detiene en el primer <code>False</code>. Junto con <code>sum()</code>, <code>min()</code> y <code>max()</code>, resuelven la mayoría de los resúmenes numéricos en una línea limpia.</p>
+      <p>Con <code>any(t &gt;= 30 for t in lecturas)</code> escribes la intención directamente y obtienes <strong>cortocircuito</strong>. La expresión generadora entre paréntesis calcula los valores uno por uno sin construir una lista intermedia en memoria, y <code>any()</code> devuelve <code>True</code> apenas encuentra la primera coincidencia. Su complemento <code>all(...)</code> exige que todos los elementos sean verdaderos y se detiene en el primer <code>False</code>. Junto con <code>sum()</code>, <code>min()</code> y <code>max()</code>, resuelven la mayoría de los resúmenes numéricos en una línea limpia.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
@@ -142,7 +142,7 @@ print(a, b)</textarea>
       </div>
 
       <h2>3. Operador morsa (<code>:=</code>) y cuándo preferir comprensiones a <code>map</code>/<code>filter</code></h2>
-      <p>El operador morsa <code>:=</code> (introducido en Python 3.8) asigna un valor a una variable <strong>dentro de una expresión</strong>. Su uso más provechoso evita calcular dos veces una misma transformación dentro de un <code>if</code> o de una comprensión: en lugar de llamar a <code>raw.strip()</code> tanto en el filtro como en el resultado, escribes <code>len(limpia := raw.strip()) &gt;= 5</code> y reutilizas <code>limpia</code> enseguida. Úsalo solo cuando elimina repetición real y la línea sigue leyéndose sin esfuerzo.</p>
+      <p>El operador morsa <code>:=</code> (introducido en Python 3.8) asigna un valor a una variable <strong>dentro de una expresión</strong>. Su uso más provechoso evita calcular dos veces una misma transformación dentro de un <code>if</code> o de una comprensión. En lugar de llamar a <code>raw.strip()</code> tanto en el filtro como en el resultado, escribes <code>len(limpia := raw.strip()) &gt;= 5</code> y reutilizas <code>limpia</code> enseguida. Úsalo solo cuando elimina repetición real y la línea sigue leyéndose sin esfuerzo.</p>
       <p>Respecto a <code>map(func, seq)</code> y <code>filter(func, seq)</code>, resultan muy limpios cuando pasas directamente una función ya existente como <code>str.strip</code> o <code>int</code>; si además necesitas filtrar o combinar operaciones, una comprensión suele ser más legible. Recuerda también el límite del operador morsa: úsalo cuando evita repetir una llamada o simplifica un bucle de lectura, pero nunca encadenes varios <code>:=</code> en la misma línea. En el desempaquetado con estrella, la convención <code>*_</code> comunica a cualquier lector que esos valores intermedios o sobrantes se ignoran de forma intencional y no por descuido.</p>
 
       <details class="predict-box">

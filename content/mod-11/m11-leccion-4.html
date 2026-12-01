@@ -83,13 +83,13 @@ print(procesar_evento({"tipo": "aviso", "texto": "Andén 4 habilitado"}))</texta
         <p>Prueba pasar a <code>procesar_evento</code> un pago con <code>"monto": 0</code> y observa qué rama lo captura. Luego añade una rama nueva <code>case {"tipo": "reembolso", "monto": m} if m &gt; 0:</code> antes de <code>case _:</code> para comprobar que el orden de los patrones define la prioridad de evaluación.</p>
       </div>
 
-      <p>También puedes restringir el tipo esperado directamente en el patrón usando clases incorporadas como <code>int(n)</code> o <code>str(texto)</code>: por ejemplo, <code>case {"tipo": "pago", "monto": int(monto)} if monto &gt; 0:</code> rechaza automáticamente cadenas como <code>"12500"</code> sin tener que escribir llamadas separadas a <code>isinstance()</code>. Esta combinación de molde, verificación de tipo y guarda es lo que convierte a <code>match / case</code> en una herramienta tan clara para validar mensajes externos.</p>
+      <p>También puedes restringir el tipo esperado directamente en el patrón usando clases incorporadas como <code>int(n)</code> o <code>str(texto)</code>. Por ejemplo, <code>case {"tipo": "pago", "monto": int(monto)} if monto &gt; 0:</code> rechaza automáticamente cadenas como <code>"12500"</code> sin tener que escribir llamadas separadas a <code>isinstance()</code>. Esta combinación de molde, verificación de tipo y guarda es lo que convierte a <code>match / case</code> en una herramienta tan clara para validar mensajes externos.</p>
 
       <h3>Simulador interactivo de <code>match / case</code></h3>
       <div id="m11-match-demo" class="viz-card"></div>
 
       <h2>3. Constantes con punto y la trampa de la captura de nombres</h2>
-      <p>Esta es la sutileza que más sorprende a quien viene de <code>switch</code> en otros lenguajes: en <code>match / case</code>, un identificador simple sin punto —como <code>case OK:</code>— <strong>NO</strong> compara contra la variable <code>OK</code>, sino que actúa como patrón de captura que coincide con cualquier valor y sobrescribe <code>OK</code>. Para comparar por valor contra una constante debes usar un <strong>nombre con punto</strong>, como un atributo de una enumeración <code>Enum</code> (por ejemplo <code>Estado.OK</code>).</p>
+      <p>Esta es la sutileza que más sorprende a quien viene de <code>switch</code> en otros lenguajes. En <code>match / case</code>, un identificador simple sin punto —como <code>case OK:</code>— <strong>NO</strong> compara contra la variable <code>OK</code>, sino que actúa como patrón de captura que coincide con cualquier valor y sobrescribe <code>OK</code>. Para comparar por valor contra una constante debes usar un <strong>nombre con punto</strong>, como un atributo de una enumeración <code>Enum</code> (por ejemplo <code>Estado.OK</code>).</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>

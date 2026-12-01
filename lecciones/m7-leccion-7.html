@@ -64,10 +64,7 @@
 
       <h2>1. Nombres en <code>snake_case</code>, docstrings y espaciado PEP 8</h2>
       <p>
-        La guía oficial <strong>PEP 8</strong> establece cuatro reglas de oro para escribir funciones en Python: los
-        nombres usan minúsculas y guiones bajos (<code>calcular_descuento</code>, nunca <code>CalcularDescuento</code>);
-        los valores por defecto y argumentos con nombre se escriben <strong>sin espacios alrededor del signo
-        <code>=</code></strong> (<code>tasa=0.19</code>); cada función pública lleva un <span lang="en">docstring</span> conciso en imperativo;
+        La guía oficial <strong>PEP 8</strong> establece cuatro reglas de oro para escribir funciones en Python. Los nombres usan minúsculas y guiones bajos (<code>calcular_descuento</code>, nunca <code>CalcularDescuento</code>), y los argumentos con nombre van <strong>sin espacios alrededor del signo <code>=</code></strong> (<code>tasa=0.19</code>). Además, cada función pública lleva un <span lang="en">docstring</span> conciso en imperativo;
         y las funciones al nivel superior del archivo se separan con <strong>dos líneas en blanco</strong> para que el ojo
         distinga rápido dónde empieza cada pieza.
       </p>
@@ -127,7 +124,7 @@ print(formatear_boleta("lucía", total))</textarea>
       </p>
 
       <p>
-        Observa también la coma final después del último parámetro en el ejemplo de abajo: es un detalle muy apreciado
+        Observa también la coma final después del último parámetro en el ejemplo de abajo. Es un detalle muy apreciado
         en proyectos colaborativos porque permite agregar un parámetro nuevo en una línea adicional sin modificar la
         línea anterior en el historial de cambios de tu repositorio.
       </p>
@@ -161,8 +158,7 @@ print(registrar_encomienda("Ana", "Diego", "Temuco", fragil=True))</textarea>
         obliga a tocar un bloque frágil de cincuenta líneas.
       </p>
       <p>
-        Al dividir ese flujo en funciones cortas —una para calcular el descuento y otra para armar el texto del resumen—
-        puedes reutilizar el cálculo en una planilla, en una web o en un script de consola sin tocar una sola coma de la
+        Al dividir ese flujo en funciones cortas —una para calcular el descuento y otra para armar el texto del resumen— ganas flexibilidad. Así puedes reutilizar el cálculo en una planilla, en una web o en un script de consola sin tocar una sola coma de la
         lógica matemática.
       </p>
 
@@ -191,9 +187,7 @@ print(resumir_compra(8000, porcentaje=15))</textarea>
         vez.
       </p>
       <p>
-        Antes de dar por terminada una función nueva, haz una revisión rápida de diez segundos: comprueba si su nombre
-        describe exactamente lo que devuelve, si sus parámetros tienen nombres claros sin abreviaturas crípticas, si
-        incluye una frase breve de documentación y si podrías explicarle a otra persona qué hace sin usar la palabra
+        Antes de dar por terminada una función nueva, haz una revisión rápida de diez segundos. Comprueba si su nombre describe lo que devuelve y si sus parámetros son claros sin abreviaturas crípticas. Revisa también si incluye una frase breve de documentación y si podrías explicarle a otra persona qué hace sin usar la palabra
         <em>y</em> tres veces seguidas.
       </p>
 

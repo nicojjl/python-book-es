@@ -110,8 +110,7 @@ print(v2.describir())</textarea>
 
       <p>
         Cuando tu proyecto crezca a cinco o diez archivos distintos, también te conviene mantener un archivo de entrada
-        único (como <code>app.py</code> o <code>main.py</code>) encargado únicamente de coordinar las instancias, dejando
-        toda la lógica de negocio repartida en módulos pequeños con nombres claros en minúsculas. Esa disciplina hace que encontrar una clase o reutilizarla en otro programa tome apenas unos segundos.
+        único (como <code>app.py</code> o <code>main.py</code>) encargado únicamente de coordinar las instancias. Así dejas toda la lógica de negocio repartida en módulos pequeños con nombres claros en minúsculas. Esa disciplina hace que encontrar una clase o reutilizarla en otro programa tome apenas unos segundos.
       </p>
 
       <div class="callout">
@@ -136,14 +135,12 @@ print(v2.describir())</textarea>
 
       <p>
         Organizar tus clases en archivos separados también mejora radicalmente cómo pruebas y mantienes el proyecto a lo
-        largo del tiempo. Imagina una aplicación de transporte escolar con un módulo para vehículos, otro para rutas y un
-        tercero para tarifas: si necesitas ajustar el cálculo de autonomía de los buses eléctricos, abres directamente el
+        largo del tiempo. Imagina una aplicación de transporte escolar con un módulo para vehículos, otro para rutas y un tercero para tarifas. Si necesitas ajustar el cálculo de autonomía de los buses eléctricos, abres directamente el
         módulo correspondiente sin tocar las rutas ni las boletas. Además, cualquier compañero puede importar la clase
         <code>Vehiculo</code> en un script de reportes distinto sin copiar ni una sola línea de código.
       </p>
       <p>
-        Un hábito clave al dividir módulos es dibujar mentalmente las flechas de dependencia antes de crear nuevos
-        archivos: el archivo principal importa los módulos especializados, y los módulos especializados importan las
+        Un hábito clave al dividir módulos es dibujar mentalmente las flechas de dependencia antes de crear nuevos archivos. El archivo principal importa los módulos especializados, y los módulos especializados importan las
         clases base, pero las clases base nunca deberían importar hacia arriba. Así eliminas de raíz el riesgo de
         importaciones circulares y haces que cada módulo pueda probarse de forma aislada. Cuando aparezca un error al
         importar, revisa primero el nombre exacto del archivo, su extensión y las mayúsculas de la clase buscada.

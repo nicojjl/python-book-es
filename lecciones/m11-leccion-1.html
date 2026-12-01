@@ -84,7 +84,7 @@ print("Lista intacta:", corredores)</textarea>
       </div>
 
       <h2>2. Recorrer colecciones en paralelo con <code>zip()</code></h2>
-      <p>Cuando dos o más listas almacenan columnas relacionadas por posición —por ejemplo, ciudades sudamericanas y sus temperaturas máximas del día—, la forma larga vuelve a depender de índices manuales y se rompe con <code>IndexError</code> si la segunda lista es más corta:</p>
+      <p>Cuando dos o más listas almacenan columnas relacionadas por posición —por ejemplo, ciudades sudamericanas y sus temperaturas máximas del día— el enfoque clásico se complica. La forma larga vuelve a depender de índices manuales y se rompe con <code>IndexError</code> si la segunda lista es más corta:</p>
       <pre><code># Forma larga (frágil si cambian las longitudes)
 ciudades = ["Quito", "Bogotá", "Lima"]
 temperaturas = [19, 18, 24]

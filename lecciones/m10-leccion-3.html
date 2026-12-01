@@ -99,9 +99,7 @@ print(f"Pruebas: {res.testsRun} | OK: {res.wasSuccessful()}")</textarea>
 
       <h2>2. Desarrollo guiado por pruebas (TDD): Rojo → Verde → Refactor</h2>
       <p>
-        En <strong>TDD</strong> (<em>Test-Driven Development</em>) inviertes el orden habitual en tres pasos cortos:
-        primero escribes una prueba que falla (<strong>Rojo</strong>) definiendo el contrato deseado; segundo escribes el
-        código mínimo necesario para que pase (<strong>Verde</strong>); tercero mejoras la claridad y eliminas
+        En <strong>TDD</strong> (<em>Test-Driven Development</em>) inviertes el orden habitual en tres pasos cortos. Primero escribes una prueba que falla (<strong>Rojo</strong>) para definir el contrato y luego el código mínimo para que pase (<strong>Verde</strong>). Tercero, mejoras la claridad y eliminas
         duplicación sabiendo que la suite te protege (<strong>Refactor</strong>).
       </p>
       <p>
@@ -184,7 +182,7 @@ assert es_mayor_edad(18) is True, "El borde 18 fue detectado por la prueba"</tex
         tanto como los defectos que es capaz de atrapar. Si introduces un error sutil en la función bajo prueba —como
         invertir un signo, olvidar limpiar espacios o equivocar un límite— una suite sólida debe ponerse en rojo de
         inmediato. En los ejercicios prácticos de abajo pondrás a prueba tus propios casos contra implementaciones
-        defectuosas ocultas para comprobar que tus aserciones realmente protegen el código. Practicar tanto completar pruebas existentes como escribir suites nuevas y cazar fallos reales te dará criterio completo para mantener software confiable en cualquier equipo y afrontar con tranquilidad refactorizaciones grandes en proyectos reales sin miedo a romper funcionalidades que ya funcionaban bien.
+        defectuosas ocultas para comprobar que tus aserciones realmente protegen el código. Practicar tanto completar pruebas existentes como escribir suites nuevas y cazar fallos reales te dará criterio completo para mantener software confiable en cualquier equipo. Además, te prepara para afrontar con tranquilidad refactorizaciones grandes en proyectos reales sin miedo a romper funcionalidades que ya funcionaban bien.
       </p>
 
       <div class="callout">

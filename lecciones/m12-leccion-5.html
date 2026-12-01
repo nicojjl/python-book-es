@@ -63,8 +63,7 @@
 
       <h2>1. Caso base y paso recursivo</h2>
       <p>
-        Toda función recursiva correcta necesita exactamente dos piezas: un <strong>caso base</strong> que responde de
-        inmediato sin volver a llamarse (por ejemplo <code>factorial(0) == 1</code>), y un <strong>paso recursivo</strong>
+        Toda función recursiva correcta necesita exactamente dos piezas. Primero, un <strong>caso base</strong> que responde de inmediato sin volver a llamarse (por ejemplo <code>factorial(0) == 1</code>), y un <strong>paso recursivo</strong>
         que reduce el problema acercándolo al caso base (<code>n * factorial(n - 1)</code>). Cada llamada apila un marco
         nuevo en la pila de llamadas (<em>call stack</em>) hasta tocar el caso base y luego regresa resolviendo los
         resultados pendientes hacia arriba.
@@ -142,8 +141,7 @@ contar_sin_fin(1)</textarea>
       </div>
 
       <p>
-        Pensar de manera recursiva consiste en hacerse dos preguntas ordenadas antes de escribir una sola línea de código:
-        cuál es el caso más pequeño posible cuya respuesta conozco de inmediato sin subdividir nada, y cómo puedo reducir
+        Pensar de manera recursiva consiste en hacerse dos preguntas ordenadas antes de escribir una sola línea de código. Primero, cuál es el caso más pequeño cuya respuesta conoces sin subdividir nada. Segundo, cómo reducir
         cualquier caso más grande a uno o más subproblemas de la misma forma que estén estrictamente más cerca de ese
         caso trivial. Cuando ambas respuestas son claras, el código recursivo suele resultar sorprendentemente breve y
         refleja directamente la definición matemática o estructural del problema.
@@ -152,14 +150,12 @@ contar_sin_fin(1)</textarea>
         En la práctica profesional, el criterio clave es saber elegir entre iteración y recursividad. Para recorrer una
         lista plana, sumar precios o contar turnos, un bucle tradicional es más rápido, usa memoria constante y jamás
         corre riesgo de desbordar la pila de llamadas. En cambio, cuando trabajas con datos jerárquicos de profundidad
-        desconocida —como carpetas dentro de carpetas, categorías con subcategorías, expresiones aritméticas o lotes de
-        transferencias anidadas— la recursividad elimina la necesidad de administrar pilas manuales y deja el código
+        desconocida —como carpetas dentro de carpetas, categorías con subcategorías, expresiones aritméticas o lotes de transferencias anidadas— el enfoque cambia. La recursividad elimina la necesidad de administrar pilas manuales y deja el código
         mucho más legible.
       </p>
       <p>
         Finalmente, cuando un problema recursivo repite exactamente los mismos subproblemas una y otra vez, combinar la
-        recursividad con memoización mediante caché automática te ofrece lo mejor de ambos mundos: la claridad de la
-        definición recursiva junto con la velocidad de recordar resultados ya calculados. Antes de elegir recursividad en un problema nuevo, dibuja dos o tres niveles del árbol de llamadas en papel: si ves una estructura naturalmente jerárquica o una recurrencia con subproblemas repetidos que puedes memorizar, la solución recursiva será elegante y segura. En cambio, si el dibujo muestra una sola línea recta sin ramificaciones de miles de pasos, un bucle iterativo directo evitará el costo de apilar marcos y el riesgo de alcanzar el límite máximo de recursión.
+        recursividad con memoización mediante caché automática te ofrece lo mejor de ambos mundos. Obtienes la claridad de la definición recursiva junto con la velocidad de recordar resultados ya calculados. Antes de elegir recursividad en un problema nuevo, dibuja dos o tres niveles del árbol de llamadas en papel. Si ves una estructura naturalmente jerárquica o una recurrencia con subproblemas repetidos que puedes memorizar, la solución recursiva será elegante y segura. En cambio, si el dibujo muestra una sola línea recta sin ramificaciones de miles de pasos, un bucle iterativo directo evitará el costo de apilar marcos y el riesgo de alcanzar el límite máximo de recursión.
       </p>
 
       <div class="callout">

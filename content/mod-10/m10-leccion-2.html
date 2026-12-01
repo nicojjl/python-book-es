@@ -159,8 +159,7 @@ assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
       <p>
         Cuando pruebas clases reales con estado interno —como una tarjeta de transporte, un carrito de compras o un
         registro de asistencia— el aislamiento entre pruebas deja de ser un detalle menor y se convierte en la regla
-        número uno. Si dos pruebas comparten la misma instancia, una prueba que pasa sola puede fallar al ejecutarse
-        junto con el resto, o peor aún, una prueba rota puede pasar por pura casualidad porque la prueba anterior dejó
+        número uno. Si dos pruebas comparten la misma instancia, una prueba que pasa sola puede fallar al ejecutarse junto con el resto. Peor aún, una prueba rota puede pasar por pura casualidad porque la prueba anterior dejó
         un saldo favorable en memoria.
       </p>
       <p>
@@ -174,7 +173,7 @@ assert total == 0.3, f"Igualdad estricta falló: obtuve {total!r}"</textarea>
         También conviene probar tanto el valor devuelto por los métodos como el cambio real en los atributos de la
         instancia. En el ejemplo de <code>Cuenta</code>, verificar que <code>retirar(2000)</code> devuelve
         <code>False</code> no basta por sí solo: comprobar además que <code>self.cuenta.saldo</code> sigue siendo
-        <code>1000</code> confirma que el intento rechazado no descontó dinero por error. Además, elegir siempre la aserción más específica del catálogo ahorra tiempo valioso cuando una prueba falla en un proyecto grande: en vez de ver un mensaje genérico que solo dice falso no es verdadero, Python te muestra exactamente qué clave faltaba, qué valor difiere o qué excepción se lanzó. Esa precisión convierte a tu suite en documentación viva de cómo debe comportarse cada clase del sistema ante entradas normales y casos extremos, evitando que cambios futuros introduzcan regresiones silenciosas en métodos críticos del negocio y facilitando el mantenimiento a medida que el proyecto crece semana tras semana.
+        <code>1000</code> confirma que el intento rechazado no descontó dinero por error. Además, elegir siempre la aserción más específica del catálogo ahorra tiempo valioso cuando una prueba falla en un proyecto grande. En vez de ver un mensaje genérico que solo dice falso no es verdadero, Python te muestra exactamente qué clave faltaba, qué valor difiere o qué excepción se lanzó. Esa precisión convierte a tu suite en documentación viva de cómo debe comportarse cada clase del sistema ante entradas normales y casos extremos. Así evitas que cambios futuros introduzcan regresiones silenciosas en métodos críticos del negocio y facilitando el mantenimiento a medida que el proyecto crece semana tras semana.
       </p>
 
       <div class="callout">

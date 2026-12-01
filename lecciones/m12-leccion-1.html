@@ -157,22 +157,17 @@ valor()</textarea>
       <p>
         Comprender que una función es un objeto más te abre la puerta a escribir programas mucho más modulares y
         extensibles. En una aplicación de punto de venta o un sistema de reportes, en lugar de modificar una función
-        gigante llena de condicionales cada vez que aparece una nueva tarifa, una nueva comisión o un nuevo criterio de
-        ordenamiento, simplemente pasas una función nueva como argumento o la registras en tu tabla de despacho. El
+        gigante llena de condicionales cada vez que aparece una nueva tarifa, una nueva comisión o un nuevo criterio de ordenamiento. En cambio, simplemente pasas una función nueva como argumento o la registras en tu tabla de despacho. El
         código que recorre los datos permanece completamente intacto y libre de regresiones.
       </p>
       <p>
-        Al decidir entre una función anónima y una función tradicional, guíate por una regla sencilla de legibilidad:
-        cuando una expresión corta cabe cómodamente dentro de una llamada a ordenar o filtrar y su intención salta a la
+        Al decidir entre una función anónima y una función tradicional, guíate por una regla sencilla de legibilidad. Cuando una expresión corta cabe cómodamente dentro de una llamada a ordenar o filtrar y su intención salta a la
         vista en medio segundo, la forma anónima ahorra ruido visual. Apenas necesites un nombre descriptivo, varias
         ramas condicionales o documentación reutilizable en varios sitios del módulo, crea una función con nombre claro y
         <span lang="en">docstring</span>. Así combinas la concisión del estilo funcional con la claridad que exige el mantenimiento en equipo.
       </p>
       <p>
-        También vale la pena observar que muchas funciones de la biblioteca estándar esperan recibir funciones como
-        argumento: ordenar diccionarios por un campo concreto, buscar el elemento máximo según una métrica calculada o
-        aplicar una transformación uniforme sobre una secuencia son tareas cotidianas que se resuelven en una línea
-        cuando dominas las funciones como objetos de primera clase y mantienes tus módulos flexibles ante nuevas reglas de negocio sin duplicar bucles.
+        También vale la pena observar que muchas funciones de la biblioteca estándar esperan recibir funciones como argumento. Ordenar diccionarios por un campo, buscar el máximo según una métrica o transformar una secuencia son tareas cotidianas. Todas se resuelven en una línea cuando dominas las funciones como objetos de primera clase y mantienes tus módulos flexibles ante nuevas reglas de negocio sin duplicar bucles.
       </p>
 
       <div class="callout">

@@ -76,8 +76,7 @@ print(f"Pruebas: {res.testsRun} | Fallos: {len(res.failures)} | OK: {res.wasSucc
       <p>
         Una prueba que siempre dice "todo bien" —como un método vacío con <code>pass</code> o un
         <code>self.assertTrue(True)</code>— no sirve de nada: te da una falsa sensación de seguridad. Para confiar en
-        una batería de pruebas debes diseñar al menos tres familias de casos: un <strong>caso típico</strong> (el uso
-        habitual), un <strong>caso borde</strong> (cero, cadena vacía, el límite exacto de una condición) y un
+        una batería de pruebas debes diseñar al menos tres familias de casos. Incluye un <strong>caso típico</strong> (el uso habitual), un <strong>caso borde</strong> (cero, cadena vacía, el límite exacto de una condición) y un
         <strong>caso de error</strong> (verificar con <code>self.assertRaises(ValueError)</code> que una entrada
         inválida dispare la excepción esperada).
       </p>
@@ -134,8 +133,7 @@ assert resultado == 9000, f"Esperaba 9000, obtuve {resultado}"</textarea>
 
       <p>
         Acostumbrarte a leer la salida de una prueba fallida con calma es una de las habilidades más rentables de todo
-        este curso. Cuando una prueba falla, Python te entrega tres pistas concretas en un solo bloque: el nombre del
-        método de prueba que falló, la línea exacta donde ocurrió la discrepancia y la comparación entre el valor real
+        este curso. Cuando una prueba falla, Python te entrega tres pistas concretas en un solo bloque. Muestra el nombre del método de prueba que falló, la línea exacta donde ocurrió la discrepancia y la comparación entre el valor real
         obtenido y el valor que esperabas. Con esa información puedes ir directo a la función defectuosa en lugar de
         llenar tu programa de impresiones temporales buscando a ciegas.
       </p>

@@ -197,7 +197,7 @@ print(t)</textarea>
       <p>
         También conviene distinguir bien cuándo un dato merece ser atributo de clase y cuándo pertenece a la instancia.
         Pregúntate siempre si ese valor puede variar de un objeto a otro o si podría modificarse en plena ejecución. Una
-        moneda oficial o una tasa fija compartida encaja bien como atributo de clase; en cambio, un saldo, un odómetro,
+        moneda oficial o una tasa fija compartida encaja bien como atributo de clase. En cambio, un saldo, un odómetro,
         un carrito de compras o una lista de etiquetas siempre deben crearse en <code>__init__</code> sobre
         <code>self</code> para garantizar aislamiento completo entre objetos.
       </p>

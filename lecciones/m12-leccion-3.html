@@ -166,20 +166,18 @@ print(emitir_ticket("CAJA"))</textarea>
         que ocurre cada paso. Primero, cuando Python lee el archivo y encuentra la anotación con arroba encima de una
         función, invoca al decorador una sola vez pasándole la función original y guarda la función envolvente devuelta
         bajo el mismo nombre. Segundo, mucho después, cada vez que tu programa llama a esa función, en realidad está
-        invocando a la envolvente, que recibe los argumentos genéricos, ejecuta la lógica previa, llama a la función
-        original, captura su valor de retorno, ejecuta la lógica posterior y devuelve exactamente ese resultado al
+        invocando a la envolvente, que recibe los argumentos genéricos, ejecuta la lógica previa, y llama a la función original. Luego captura su valor de retorno, ejecuta la lógica posterior y devuelve exactamente ese resultado al
         llamador.
       </p>
       <p>
-        Asegurarte de copiar los metadatos de la función original hacia la envolvente es igualmente importante en
-        proyectos reales: permite que las herramientas de ayuda, los mensajes de prueba y los registros de errores
+        Asegurarte de copiar los metadatos de la función original hacia la envolvente es igualmente importante en proyectos reales. Permite que las herramientas de ayuda, los mensajes de prueba y los registros de errores
         muestren el nombre verdadero de tu función en lugar de un nombre genérico repetido por todo el programa. Cuando
         además necesitas parametrizar el comportamiento —como elegir cuántas veces repetir o qué umbral exigir— basta
         añadir una capa externa que reciba la configuración y entregue el decorador configurado.
       </p>
       <p>
         Conocer este patrón también te permitirá entender de inmediato decoradores integrados que verás en el siguiente
-        módulo de programación orientada a objetos avanzada, como propiedades calculadas, métodos de clase y clases de datos. Practica escribir primero la versión manual sin arroba para verificar que entiendes cómo entra la función original y cómo sale la función envuelta; luego aplica la sintaxis con arroba y confirma que los metadatos, el nombre real y el valor de retorno permanecen intactos en cada llamada de prueba. Esa base sólida te ahorrará los errores más comunes cuando leas frameworks web o bibliotecas científicas en proyectos futuros. Además, recuerda que puedes apilar dos o más decoradores sobre la misma función: Python los aplica de abajo hacia arriba, de modo que el decorador más cercano a la definición envuelve primero a la función original y el superior envuelve el resultado. Probar cada decorador por separado con pruebas unitarias garantiza que esa composición funcione sin sorpresas.
+        módulo de programación orientada a objetos avanzada, como propiedades calculadas, métodos de clase y clases de datos. Practica escribir primero la versión manual sin arroba para verificar que entiendes cómo entra la función original y cómo sale la función envuelta. Luego aplica la sintaxis con arroba y confirma que los metadatos, el nombre real y el valor de retorno permanecen intactos en cada llamada de prueba. Esa base sólida te ahorrará los errores más comunes cuando leas frameworks web o bibliotecas científicas en proyectos futuros. Además, recuerda que puedes apilar dos o más decoradores sobre la misma función. Python los aplica de abajo hacia arriba, de modo que el decorador más cercano a la definición envuelve primero a la función original y el superior envuelve el resultado. Probar cada decorador por separado con pruebas unitarias garantiza que esa composición funcione sin sorpresas.
       </p>
 
       <div class="callout">

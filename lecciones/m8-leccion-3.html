@@ -111,7 +111,7 @@ print("¿Es Vehiculo?:", isinstance(ev, Vehiculo))</textarea>
       <h2>2. Composición: instancias como atributos ("tiene un")</h2>
       <p>
         Cuando una clase empieza a acumular demasiados detalles de un subcomponente —por ejemplo, voltaje, ciclos de
-        carga, temperatura y autonomía de una batería— conviene extraer ese componente a su propia clase
+        carga, temperatura y autonomía de una batería— haz una pausa. Conviene extraer ese componente a su propia clase
         <code>Bateria</code> y guardar una instancia dentro de <code>BusElectrico</code> (<code>self.bateria = Bateria(kwh)</code>).
       </p>
       <p>
@@ -141,17 +141,14 @@ print(f"{bus.marca} -> autonomía: {bus.bateria.autonomia_km()} km")</textarea>
 
       <p>
         Comprender cómo Python resuelve un método en una jerarquía de herencia te ahorrará confusiones cuando depures
-        clases grandes. Cada vez que invocas <code>ev.describir()</code>, el intérprete sigue un orden de búsqueda claro:
-        primero revisa si el método está definido en la clase exacta del objeto (<code>BusElectrico</code>); si no lo
-        encuentra allí, sube hacia su clase padre (<code>Vehiculo</code>) y así sucesivamente hasta llegar a la clase
+        clases grandes. Cada vez que invocas <code>ev.describir()</code>, el intérprete sigue un orden de búsqueda claro. Primero revisa si el método está definido en la clase exacta del objeto (<code>BusElectrico</code>). Si no lo encuentra allí, sube hacia su clase padre (<code>Vehiculo</code>) y así sucesivamente hasta llegar a la clase
         raíz <code>object</code>. Por eso, sobrescribir un método en la hija reemplaza el comportamiento únicamente para
         las instancias hijas, dejando intactas a las instancias creadas directamente desde la clase padre.
       </p>
       <p>
         Por otra parte, la composición se vuelve indispensable apenas notas que una clase empieza a crecer demasiado o a
         mezclar responsabilidades distintas. Si un vehículo tiene motor, batería y registro de mantenciones, modelar cada
-        subsistema como una clase pequeña e independiente permite probar la batería por separado, reutilizarla en una
-        bicicleta eléctrica o un camión y mantener cada archivo corto y fácil de leer. En la práctica profesional, muchos
+        subsistema como una clase pequeña e independiente permite probar la batería por separado. También puedes reutilizarla en una bicicleta eléctrica o un camión y mantener cada archivo corto y fácil de leer. En la práctica profesional, muchos
         equipos prefieren la composición por defecto y reservan la herencia para especializaciones genuinas donde la
         relación "es un" se cumple sin excepciones.
       </p>

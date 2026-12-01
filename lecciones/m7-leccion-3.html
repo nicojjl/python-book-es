@@ -142,13 +142,11 @@ print("Total a pagar:", boleta["total"])</textarea>
         Otro beneficio decisivo de usar valores de retorno aparece cuando encadenas varias funciones pequeñas para
         construir un flujo completo. Por ejemplo, una primera función limpia el nombre del cliente, una segunda calcula
         el descuento según el monto y una tercera arma el diccionario final de la boleta. Como cada pieza recibe datos
-        por parámetro y devuelve un resultado limpio en lugar de imprimirlo directo, puedes combinarlas en cualquier
-        orden, reutilizarlas en otros archivos y probar cada una de manera aislada con casos típicos, casos borde y
+        por parámetro y devuelve un resultado limpio en lugar de imprimirlo directo. Así puedes combinarlas en cualquier orden, reutilizarlas en otros archivos y probar cada una de manera aislada con casos típicos, casos borde y
         entradas vacías.
       </p>
       <p>
-        Cuando depures una función que devuelve un resultado inesperado, revisa siempre todas sus ramas condicionales:
-        si un bloque <code>if</code> devuelve un número pero olvidaste el <code>return</code> en el bloque
+        Cuando depures una función que devuelve un resultado inesperado, revisa siempre todas sus ramas condicionales. Si un bloque <code>if</code> devuelve un número pero olvidaste el <code>return</code> en el bloque
         <code>else</code>, Python entregará <code>None</code> únicamente cuando caiga en esa rama secundaria, provocando
         un error difícil de detectar si no probaste ambos caminos.
       </p>
@@ -169,8 +167,7 @@ print("Total a pagar:", boleta["total"])</textarea>
         y la función se mantiene pura, dedicada únicamente al cálculo o formato.
       </p>
       <p>
-        Separar la lógica de cálculo de la entrada por teclado hace que tu código sea mucho más fácil de probar: puedes
-        verificar <code>formatear_ubicacion</code> con diez combinaciones de ciudades y países en un segundo sin tener
+        Separar la lógica de cálculo de la entrada por teclado hace que tu código sea mucho más fácil de probar. Puedes verificar <code>formatear_ubicacion</code> con diez combinaciones de ciudades y países en un segundo sin tener
         que teclearlas a mano cada vez.
       </p>
 

@@ -125,10 +125,7 @@ print("Top 2 ventas:", conteo.most_common(2))</textarea>
       <p>
         Nadie memoriza todos los módulos de Python. La habilidad profesional real consiste en saber leer la documentación
         oficial (<code>docs.python.org/es/3/library/</code>) e inspeccionar objetos directamente desde Python. Cuando
-        abras la página de un módulo o revises el <code>__doc__</code> de una función, busca siempre cuatro datos: qué
-        argumentos acepta, si algún extremo es inclusivo o exclusivo (como <code>randint(1, 6)</code> que incluye el
-        <code>6</code> frente a <code>range(1, 6)</code> que se detiene en <code>5</code>), qué tipo devuelve y qué
-        excepciones puede lanzar en casos borde.
+        abras la página de un módulo o revises el <code>__doc__</code> de una función, busca siempre cuatro datos: qué argumentos acepta, qué tipo devuelve y qué excepciones puede lanzar. Revisa también si algún extremo es inclusivo o exclusivo (como <code>randint(1, 6)</code> frente a <code>range(1, 6)</code>).
       </p>
 
       <table>
@@ -146,9 +143,7 @@ print("Top 2 ventas:", conteo.most_common(2))</textarea>
       <p>
         Aprovechar la biblioteca estándar dentro de tus propias clases te ahorra cientos de líneas de código repetitivo y
         reduce la probabilidad de cometer errores en casos borde como años bisiestos, ordenamientos de frecuencias o
-        selecciones aleatorias. Por ejemplo, una clase <code>Dado</code> puede encapsular el número de caras y delegar el
-        lanzamiento a <code>random.randint(1, self.caras)</code>; una clase <code>Rifa</code> puede almacenar los
-        participantes y sortear al ganador con <code>random.choice()</code>; y un registro de ventas puede usar
+        selecciones aleatorias. Por ejemplo, una clase <code>Dado</code> puede encapsular el número de caras y delegar el lanzamiento a <code>random.randint(1, self.caras)</code>. Una clase <code>Rifa</code> puede almacenar los participantes y sortear al ganador con <code>random.choice()</code>. Asimismo, un registro de ventas puede usar
         <code>Counter</code> para entregar en una sola línea los productos más vendidos de la jornada.
       </p>
       <p>

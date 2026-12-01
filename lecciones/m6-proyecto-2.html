@@ -125,9 +125,7 @@ print("Ítems:", len(carrito), "| Subtotal:", subtotal)</textarea>
       <p>
         Detente un momento a observar cómo encajan en este proyecto todas las herramientas que reuniste a lo largo de
         los seis primeros módulos. No aparece ninguna instrucción nueva ni atajos avanzados: cada línea reutiliza un
-        concepto que ya dominas. El catálogo en diccionario funciona como tabla de consulta rápida en memoria; las
-        variables acumuladoras llevan la cuenta del subtotal y del descuento; la lista o el diccionario de carrito
-        conservan el historial de la sesión; los condicionales deciden si un artículo existe y si corresponde aplicar
+        concepto que ya dominas. El catálogo en diccionario funciona como tabla de consulta rápida en memoria, y las variables acumuladoras llevan la cuenta del subtotal y el descuento. El carrito conserva el historial de la sesión. Mientras tanto, los condicionales deciden si un artículo existe y si corresponde aplicar
         rebaja; y el bucle repetitivo coordina todo el diálogo con la persona en la caja hasta que decide cerrar.
       </p>
       <p>
@@ -157,8 +155,7 @@ print("Ítems:", len(carrito), "| Subtotal:", subtotal)</textarea>
       <h2>3. Boleta final con cantidades acumuladas y descuento por tramo</h2>
       <p>
         Para cerrar el proyecto, combinamos un diccionario acumulador <code>carrito</code> (que suma unidades cuando un
-        cliente repite un producto usando <code>carrito.get(producto, 0) + cantidad</code>) con una regla de descuento: si
-        el subtotal alcanza o supera <code>$5000</code>, aplicamos un 10 % exacto mediante división entera
+        cliente repite un producto usando <code>carrito.get(producto, 0) + cantidad</code>) con una regla de descuento. Si el subtotal alcanza o supera <code>$5000</code>, aplicamos un 10 % exacto mediante división entera
         (<code>subtotal * 10 // 100</code>). Al final, recorremos <code>carrito.items()</code> con un <code>for</code>
         para imprimir el resumen ordenado.
       </p>
