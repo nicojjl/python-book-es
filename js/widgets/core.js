@@ -393,8 +393,35 @@
   }
 
 
+  function shuffleQuizOptions(items, rng = Math.random) {
+    const arr = Array.from(items || []);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function shuffleQuestionOptionsInDom(qEl) {
+    if (!qEl || qEl.dataset.shuffled === "1") return;
+    const opts = Array.from(qEl.querySelectorAll(":scope > .quiz-option"));
+    if (opts.length < 2) return;
+    const fb = qEl.querySelector(":scope > .quiz-feedback");
+    const shuffled = shuffleQuizOptions(opts);
+    shuffled.forEach((opt) => {
+      if (fb) qEl.insertBefore(opt, fb);
+      else qEl.appendChild(opt);
+    });
+    qEl.dataset.shuffled = "1";
+  }
+
   function initQuiz() {
     document.querySelectorAll(".quiz-container").forEach((quizEl) => {
+      quizEl.querySelectorAll(".quiz-question").forEach((qEl) => {
+        shuffleQuestionOptionsInDom(qEl);
+      });
       const submitBtn = quizEl.querySelector(".quiz-submit-btn");
       const resultEl = quizEl.querySelector(".quiz-result");
       if (!submitBtn || !resultEl) return;
@@ -535,6 +562,7 @@
 
 
   PyBook.clearWidgetTimers = clearWidgetTimers;
+  PyBook.shuffleQuizOptions = shuffleQuizOptions;
   PyBook.initQuiz = initQuiz;
   PyBook.widgets.registerTimeout = registerTimeout;
   PyBook.widgets.registerInterval = registerInterval;

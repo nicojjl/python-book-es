@@ -230,7 +230,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--fg);
-  font-family: "Computer Modern Serif", "STIX Two Text", "Latin Modern Roman", Georgia, "Times New Roman", serif;
+  font-family: "STIX Two Text", Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
@@ -1159,7 +1159,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
 }
 
 .code-btn {
-  font-family: "Computer Modern Serif", Georgia, serif;
+  font-family: "STIX Two Text", Georgia, serif;
   font-size: 0.82rem;
   font-weight: 600;
   padding: 4px 11px;
