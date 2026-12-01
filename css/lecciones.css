@@ -1174,3 +1174,70 @@
   color: var(--fg-muted);
   border: 1px solid var(--border);
 }
+
+
+/* ==========================================================================
+   Micro-animaciones cortas y precisas para botones, quizzes y paneles
+   ========================================================================== */
+.code-btn,
+.code-tab-btn,
+.nav-btn,
+.complete-btn,
+.pomo-btn {
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s ease;
+}
+
+.code-btn:hover:not(:disabled),
+.code-tab-btn:hover:not(:disabled),
+.nav-btn:hover:not(:disabled),
+.complete-btn:hover:not(:disabled),
+.pomo-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.code-btn:active:not(:disabled),
+.code-tab-btn:active:not(:disabled),
+.nav-btn:active:not(:disabled),
+.complete-btn:active:not(:disabled),
+.pomo-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow: none;
+}
+
+.code-btn.run-btn:hover:not(:disabled),
+.code-btn.check-btn:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.quiz-option {
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiz-option:hover {
+  transform: translateX(3px);
+}
+
+.quiz-option:active {
+  transform: translateX(1px) scale(0.995);
+}
+
+.debug-panel:not(.hidden),
+.judge-report:not(.hidden),
+.code-output:not(.hidden),
+.hints-list:not(.hidden),
+.unittest-panel:not(.hidden) {
+  animation: pyPanelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+details[open] > *:not(summary) {
+  animation: pySidebarReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}

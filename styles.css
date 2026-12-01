@@ -814,6 +814,171 @@ body.sidebar-collapsed .sidebar {
   }
 }
 
+
+/* ==========================================================================
+   Profundidad de la barra lateral y micro-animaciones fluidas (UI Motion)
+   ========================================================================== */
+@keyframes pySidebarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pyPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sidebar {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 26%,
+    rgba(0, 0, 0, 0.09) 100%
+  );
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.16), inset -1px 0 0 rgba(255, 255, 255, 0.04);
+  transition:
+    margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    box-shadow 0.28s ease;
+  will-change: transform, margin-left;
+}
+
+body.sidebar-collapsed .sidebar {
+  opacity: 0.2;
+  box-shadow: none;
+}
+
+.sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+}
+
+.sidebar-progress-fill {
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-overlay {
+  backdrop-filter: blur(2px);
+  transition: opacity 0.24s ease;
+}
+
+.nav-item,
+.nav-row,
+.nav-sub-link {
+  position: relative;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s ease;
+}
+
+.nav-item:hover,
+.nav-row:hover,
+.nav-sub-link:hover {
+  transform: translateX(3px);
+}
+
+.nav-item:active,
+.nav-row:active,
+.nav-sub-link:active {
+  transform: translateX(1px) scale(0.99);
+}
+
+.nav-item.active,
+.nav-row.active {
+  box-shadow: inset 3px 0 0 var(--sidebar-active-fg);
+}
+
+.nav-toggle-caret {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-group.is-expanded > .nav-children {
+  animation: pySidebarReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-footer {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.12), transparent);
+}
+
+.reset-link {
+  transition: color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+}
+
+.reset-link:hover {
+  transform: translateX(2px);
+}
+
+.reset-link:active {
+  transform: scale(0.97);
+}
+
+/* Botones de la barra superior y micro-animación de las 3 líneas */
+.icon-btn {
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.icon-btn:active {
+  transform: translateY(0) scale(0.92);
+  box-shadow: none;
+}
+
+#sidebar-toggle svg line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+#sidebar-toggle:hover svg line:nth-child(1) {
+  transform: translateX(1.5px);
+}
+
+#sidebar-toggle:hover svg line:nth-child(2) {
+  transform: translateX(-1.5px);
+}
+
+#sidebar-toggle:hover svg line:nth-child(3) {
+  transform: translateX(1.5px);
+}
+
+body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
+  transform: scaleX(0.78);
+}
+
+body:not(.sidebar-collapsed) #sidebar-toggle:hover svg line:nth-child(2) {
+  transform: scaleX(1) translateX(-1.5px);
+}
+
+/* Menús desplegables con entrada limpia */
+.theme-menu:not(.hidden),
+.search-results:not(.hidden) {
+  animation: pyPanelIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top left;
+}
+
 /* ==========================================================================
    Área del Artículo (Estilo LaTeX Académico)
    ========================================================================== */
@@ -1989,6 +2154,73 @@ body.sidebar-collapsed .sidebar {
   background: var(--code-header-bg);
   color: var(--fg-muted);
   border: 1px solid var(--border);
+}
+
+
+/* ==========================================================================
+   Micro-animaciones cortas y precisas para botones, quizzes y paneles
+   ========================================================================== */
+.code-btn,
+.code-tab-btn,
+.nav-btn,
+.complete-btn,
+.pomo-btn {
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s ease;
+}
+
+.code-btn:hover:not(:disabled),
+.code-tab-btn:hover:not(:disabled),
+.nav-btn:hover:not(:disabled),
+.complete-btn:hover:not(:disabled),
+.pomo-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.code-btn:active:not(:disabled),
+.code-tab-btn:active:not(:disabled),
+.nav-btn:active:not(:disabled),
+.complete-btn:active:not(:disabled),
+.pomo-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow: none;
+}
+
+.code-btn.run-btn:hover:not(:disabled),
+.code-btn.check-btn:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.quiz-option {
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiz-option:hover {
+  transform: translateX(3px);
+}
+
+.quiz-option:active {
+  transform: translateX(1px) scale(0.995);
+}
+
+.debug-panel:not(.hidden),
+.judge-report:not(.hidden),
+.code-output:not(.hidden),
+.hints-list:not(.hidden),
+.unittest-panel:not(.hidden) {
+  animation: pyPanelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+details[open] > *:not(summary) {
+  animation: pySidebarReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
