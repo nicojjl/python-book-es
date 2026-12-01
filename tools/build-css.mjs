@@ -34,7 +34,16 @@ const HEADER = `/* =============================================================
 
 `;
 
-const parts = PARTIALS.map((rel) => fs.readFileSync(path.join(ROOT, rel), "utf8").trimEnd());
+const parts = PARTIALS.map((rel) => {
+  const txt = fs.readFileSync(path.join(ROOT, rel), "utf8").trimEnd();
+  const opens = (txt.match(/\{/g) || []).length;
+  const closes = (txt.match(/\}/g) || []).length;
+  if (opens !== closes) {
+    console.error(`❌ Llaves desbalanceadas en ${rel}: {=${opens}, }=${closes}`);
+    process.exit(1);
+  }
+  return txt;
+});
 const out = HEADER + parts.join("\n\n") + "\n";
 const targetPath = path.join(ROOT, "styles.css");
 

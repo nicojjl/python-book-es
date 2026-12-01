@@ -540,3 +540,24 @@ body.sidebar-collapsed .sidebar {
   }
 
   body.sidebar-open-mobile .sidebar {
+    transform: translateX(0);
+  }
+
+  .content-area {
+    padding: 24px 18px 48px;
+  }
+
+  .chapter-article p {
+    text-align: left;
+    hyphens: none;
+  }
+
+  .chapter-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager-link.next {
+    grid-column: 1;
+    text-align: left;
+  }
+}
