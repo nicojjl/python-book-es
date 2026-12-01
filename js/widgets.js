@@ -3533,11 +3533,7 @@
             PyBook.renderUnittestPanel(panelEl, txt);
           }
           if (step === 2 && /\bOK\b/.test(txt) && !/\bFAILED\b/.test(txt)) {
-            try {
-              localStorage.setItem("pybook_m10_tdd_v1", "1");
-            } catch {
-              // Ignorar
-            }
+            PyBook.storage.set("pybook_m10_tdd_v1", "1");
           }
         });
       };
@@ -3549,12 +3545,8 @@
     if (badgesEl) {
       const completed = getCompletedSet();
       const solved = getSolvedSet();
-      let tddDone = false;
-      try {
-        tddDone = localStorage.getItem("pybook_m10_tdd_v1") === "1";
-      } catch {
-        tddDone = false;
-      }
+      const tddRaw = PyBook.storage.get("pybook_m10_tdd_v1", "");
+      const tddDone = tddRaw === "1" || tddRaw === 1 || tddRaw === true;
       const allExDone = solved.has("ej-11-1") && solved.has("ej-11-2") && solved.has("ej-11-3");
       const unlocked = {
         "m10-b1": completed.has("m10-leccion-1") || (solved.has("ej-11-1") && solved.has("ej-11-2")),

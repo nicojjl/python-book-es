@@ -7,7 +7,7 @@
   --fg: #262422;
   --fg-muted: #5f5b56;
   --sidebar-bg: #362c28;
-  --sidebar-fg: #ddd6d0;
+  --sidebar-fg: #ffffff;
   --sidebar-muted: #a99f98;
   --sidebar-hover: rgba(255, 255, 255, 0.06);
   --sidebar-active-bg: rgba(224, 138, 86, 0.14);
@@ -210,7 +210,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--fg);
-  font-family: "Computer Modern Serif", "STIX Two Text", "Latin Modern Roman", Georgia, serif;
+  font-family: "Computer Modern Serif", "STIX Two Text", "Latin Modern Roman", Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
@@ -243,7 +243,7 @@ a:hover {
   width: 292px;
   flex-shrink: 0;
   background-color: var(--sidebar-bg);
-  color: inherit;
+  color: var(--sidebar-fg);
   border-right: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
@@ -280,7 +280,7 @@ body.sidebar-collapsed .sidebar {
 .progress-summary {
   font-size: 0.78rem;
   color: var(--sidebar-muted);
-  font-family: "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .sidebar-progress-track {
@@ -3441,4 +3441,93 @@ body.sidebar-collapsed .sidebar {
   font-weight: 700;
   border-radius: 3px;
   padding: 0 2px;
+}
+
+.storage-warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-size: 0.9rem;
+}
+.backup-action-link {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 0.32rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.backup-action-link:hover {
+  opacity: 0.92;
+}
+.backup-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.backup-toast-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.backup-export-btn {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 0.3rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.backup-dismiss-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.runtime-retry-btn {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--sidebar-active-fg);
+  background: transparent;
+  color: var(--sidebar-active-fg);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.runtime-retry-btn:hover {
+  background: var(--sidebar-active-bg);
 }

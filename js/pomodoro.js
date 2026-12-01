@@ -82,8 +82,8 @@
       alarmSound: "campana",
       volume: 75
     };
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}");
+    {
+      const saved = PyBook.storage.get(STORAGE_CFG, {}) || {};
       if (saved.focusMin >= 1 && saved.focusMin <= 120) cfg.focusMin = saved.focusMin;
       if (saved.breakMin >= 1 && saved.breakMin <= 60) cfg.breakMin = saved.breakMin;
       if (saved.longBreakMin >= 1 && saved.longBreakMin <= 60) cfg.longBreakMin = saved.longBreakMin;
@@ -96,8 +96,6 @@
       if (typeof saved.volume === "number" && saved.volume >= 0 && saved.volume <= 100) {
         cfg.volume = saved.volume;
       }
-    } catch {
-      // Ignorar si el almacenamiento está restringido
     }
 
     const TOPIC_PALETTE = [
@@ -107,25 +105,19 @@
     const DEFAULT_TOPICS = [{ id: "python", name: "Python", color: "#e84855", builtin: true }];
 
     let topics = [...DEFAULT_TOPICS];
-    try {
-      const savedTopics = JSON.parse(localStorage.getItem(STORAGE_TOPICS) || "null");
+    {
+      const savedTopics = PyBook.storage.get(STORAGE_TOPICS, null);
       if (Array.isArray(savedTopics) && savedTopics.length > 0) {
         const hasPy = savedTopics.some((t) => t && t.id === "python");
         topics = hasPy ? savedTopics : [...DEFAULT_TOPICS, ...savedTopics];
       }
-    } catch {
-      topics = [...DEFAULT_TOPICS];
     }
 
     let selectedTopicId = topics[0].id;
     let newTopicColor = TOPIC_PALETTE[1];
 
     const saveTopics = () => {
-      try {
-        localStorage.setItem(STORAGE_TOPICS, JSON.stringify(topics));
-      } catch {
-        // Ignorar
-      }
+      PyBook.storage.set(STORAGE_TOPICS, topics);
     };
 
     const getTopicById = (id) => topics.find((t) => t.id === id) || topics[0];
@@ -159,39 +151,29 @@
     };
 
     let studyLog = {};
-    try {
-      const rawStudy = JSON.parse(localStorage.getItem(STORAGE_STUDY) || "{}");
-      if (rawStudy && typeof rawStudy === "object") {
+    {
+      const rawStudy = PyBook.storage.get(STORAGE_STUDY, {});
+      if (rawStudy && typeof rawStudy === "object" && !Array.isArray(rawStudy)) {
         Object.keys(rawStudy).forEach((k) => {
           studyLog[k] = normalizeDayEntry(rawStudy[k]);
         });
       }
-      const legacy = JSON.parse(localStorage.getItem(STORAGE_HIST) || "{}");
-      if (legacy && typeof legacy === "object") {
+      const legacy = PyBook.storage.get(STORAGE_HIST, {});
+      if (legacy && typeof legacy === "object" && !Array.isArray(legacy)) {
         Object.keys(legacy).forEach((k) => {
           if (!studyLog[k] && legacy[k] && legacy[k].count > 0) {
             studyLog[k] = { studied: true, items: [] };
           }
         });
       }
-    } catch {
-      studyLog = {};
     }
 
     const saveCfg = () => {
-      try {
-        localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg));
-      } catch {
-        // Ignorar
-      }
+      PyBook.storage.set(STORAGE_CFG, cfg);
     };
 
     const saveStudyLog = () => {
-      try {
-        localStorage.setItem(STORAGE_STUDY, JSON.stringify(studyLog));
-      } catch {
-        // Ignorar
-      }
+      PyBook.storage.set(STORAGE_STUDY, studyLog);
     };
 
     const dateKey = (d) => {
@@ -1105,12 +1087,8 @@
           return;
         }
         studyLog = {};
-        try {
-          localStorage.removeItem(STORAGE_STUDY);
-          localStorage.removeItem(STORAGE_HIST);
-        } catch {
-          // Ignorar
-        }
+        PyBook.storage.remove(STORAGE_STUDY);
+        PyBook.storage.remove(STORAGE_HIST);
         disarmClearCal();
         renderCalendar();
         showToast("Calendario reiniciado.", false);

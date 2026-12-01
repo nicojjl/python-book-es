@@ -20,37 +20,28 @@
   };
 
   function getVfsFiles() {
-    try {
-      const raw = localStorage.getItem(STORAGE_VFS);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          return { ...DEFAULT_VFS_FILES, ...parsed };
-        }
+    if (PyBook.storage) {
+      const parsed = PyBook.storage.get(STORAGE_VFS, null);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        return { ...DEFAULT_VFS_FILES, ...parsed };
       }
-    } catch {
-      // Ignorar si localStorage está bloqueado
     }
     return { ...DEFAULT_VFS_FILES };
   }
 
   function saveVfsSnapshot(snapshot) {
     if (!snapshot || typeof snapshot !== "object") return;
-    try {
+    if (PyBook.storage) {
       const current = getVfsFiles();
       const merged = { ...current, ...snapshot };
-      localStorage.setItem(STORAGE_VFS, JSON.stringify(merged));
-    } catch {
-      // Ignorar si localStorage está lleno o bloqueado
+      PyBook.storage.set(STORAGE_VFS, merged);
     }
     window.dispatchEvent(new CustomEvent("pybook:vfs-updated"));
   }
 
   function resetVfsFiles() {
-    try {
-      localStorage.removeItem(STORAGE_VFS);
-    } catch {
-      // Ignorar
+    if (PyBook.storage) {
+      PyBook.storage.remove(STORAGE_VFS);
     }
     window.dispatchEvent(new CustomEvent("pybook:vfs-updated"));
   }
@@ -103,10 +94,33 @@
   let initPromise = null;
   const pending = new Map();
 
-  function setStatus(text) {
+  const OFFLINE_MSG = "Sin conexión: puedes leer el libro, pero ejecutar código requiere haber cargado Python al menos una vez";
+  const CONN_ERR_MSG = "No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo.";
+
+  function getConnectionErrorMessage() {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return OFFLINE_MSG;
+    }
+    return CONN_ERR_MSG;
+  }
+
+  function setStatus(text, showRetry = false) {
     if (typeof document === "undefined") return;
     const statusEl = document.getElementById("runtime-status");
-    if (statusEl) statusEl.textContent = text;
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    if (showRetry && typeof document.createElement === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "runtime-retry-btn";
+      btn.textContent = "Reintentar";
+      btn.addEventListener("click", () => {
+        resetWorker("Reiniciando entorno Python...");
+        ensurePyodide().catch(() => {});
+      });
+      statusEl.appendChild(document.createTextNode(" "));
+      statusEl.appendChild(btn);
+    }
   }
 
   function clearPendingTimers(p) {
@@ -170,13 +184,15 @@
       if (!p) return;
       clearPendingTimers(p);
       pending.delete(msg.id);
+      if (!msg.ok && p.action === "init") {
+        setStatus("Error al cargar Python", true);
+      }
       p.resolve(msg);
     };
     worker.onerror = (err) => {
-      setStatus("Error al cargar Python");
-      resetWorker(
-        (err && err.message) || "No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo."
-      );
+      const msg = getConnectionErrorMessage();
+      setStatus("Error al cargar Python", true);
+      resetWorker(msg);
     };
     return worker;
   }
@@ -186,8 +202,8 @@
     const id = ++reqSeq;
     return new Promise((resolve) => {
       const loadTimer = setTimeout(() => {
-        resetWorker("No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo.");
-        setStatus("Error al cargar Python");
+        resetWorker(getConnectionErrorMessage());
+        setStatus("Error al cargar Python", true);
       }, LOAD_TIMEOUT_MS);
 
       pending.set(id, {
@@ -204,7 +220,10 @@
   async function ensurePyodide() {
     if (!initPromise) {
       initPromise = callWorker({ action: "init" }, 0).then((res) => {
-        if (!res || !res.ok) initPromise = null;
+        if (!res || !res.ok) {
+          initPromise = null;
+          setStatus("Error al cargar Python", true);
+        }
         return res;
       });
     }

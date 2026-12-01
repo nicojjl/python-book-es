@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=58430ecf" />
+  <link rel="manifest" href="manifest.webmanifest?v=a912f64f" />
+  <link rel="stylesheet" href="styles.css?v=7e04e64d" />
 </head>
 <body>
   <div class="app-shell">
@@ -42,6 +43,8 @@
       <div class="sidebar-footer">
         <span id="runtime-status" class="runtime-status">Python 3 Interactivo</span>
         <span id="exercises-counter" class="runtime-status">Ejercicios: 0/0</span>
+        <span id="offline-status" class="runtime-status hidden"></span>
+        <button id="offline-download-btn" class="reset-link hidden" type="button">Descargar para uso sin conexión</button>
         <button id="reset-progress-btn" class="reset-link" type="button">Reiniciar progreso</button>
       </div>
     </aside>
@@ -353,15 +356,17 @@
   </div>
   <script defer src="data/manifest.js?v=88e5868c"></script>
   <script defer src="js/loader.js?v=2d69dab4"></script>
+  <script defer src="js/storage.js?v=8311978f"></script>
   <script defer src="js/highlighter.js?v=28f30255"></script>
   <script defer src="js/eval.js?v=8c0b393c"></script>
-  <script defer src="js/pyodide.js?v=cb411d99"></script>
+  <script defer src="js/backup.js?v=b73dcb20"></script>
+  <script defer src="js/pyodide.js?v=ba359727"></script>
   <script defer src="js/hints-logic.js?v=6bbbc890"></script>
-  <script defer src="js/judge.js?v=8b162f5d"></script>
+  <script defer src="js/judge.js?v=9932a81c"></script>
   <script defer src="js/algo-sorter-logic.js?v=862e4127"></script>
-  <script defer src="js/widgets.js?v=71babf7c"></script>
+  <script defer src="js/widgets.js?v=51e725a5"></script>
   <script defer src="js/widgets_pro.js?v=a4405412"></script>
-  <script defer src="js/pomodoro.js?v=18024245"></script>
-  <script defer src="app.js?v=f0ffc21f"></script>
+  <script defer src="js/pomodoro.js?v=a7be90ba"></script>
+  <script defer src="app.js?v=da69260c"></script>
 </body>
 </html>

@@ -1,15 +1,26 @@
 /* Web Worker para ejecutar Pyodide de forma aislada y cancelable */
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+let pyodideImportError = null;
+try {
+  importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+} catch (err) {
+  pyodideImportError = err;
+}
 
 let pyodideInstance = null;
 let pyodideReadyPromise = null;
 
 async function getPyodide() {
+  if (pyodideImportError || typeof self.loadPyodide !== "function") {
+    throw new Error("No se pudo descargar Python desde el servidor. Revisa tu conexión e inténtalo de nuevo.");
+  }
   if (pyodideInstance) return pyodideInstance;
   if (!pyodideReadyPromise) {
     pyodideReadyPromise = self.loadPyodide().then((py) => {
       pyodideInstance = py;
       return py;
+    }).catch((err) => {
+      pyodideReadyPromise = null;
+      throw err;
     });
   }
   return pyodideReadyPromise;

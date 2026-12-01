@@ -55,6 +55,7 @@
   const expandedNodes = new Set();
   let pendingSectionId = null;
   let activeRenderToken = 0;
+  let backupCtrl = null;
 
   const els = {
     nav: document.getElementById("chapter-nav"),
@@ -78,7 +79,9 @@
     progressSummary: document.getElementById("progress-summary"),
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
-    exercisesCounter: document.getElementById("exercises-counter")
+    exercisesCounter: document.getElementById("exercises-counter"),
+    offlineStatus: document.getElementById("offline-status"),
+    offlineDownloadBtn: document.getElementById("offline-download-btn")
   };
 
   let currentChapterId = chapters[0]?.id || "portada";
@@ -88,20 +91,11 @@
      ======================================================================== */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(STORAGE_THEME, theme);
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
+    PyBook.storage.set(STORAGE_THEME, theme);
   }
 
   function initTheme() {
-    let saved = "paper";
-    try {
-      saved = localStorage.getItem(STORAGE_THEME) || "paper";
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
+    const saved = PyBook.storage.get(STORAGE_THEME, "paper") || "paper";
     applyTheme(saved);
 
     els.themeToggle.addEventListener("click", (e) => {
@@ -125,20 +119,12 @@
      Progreso Global y Sidebar SVG
      ======================================================================== */
   function getCompletedSet() {
-    try {
-      const raw = localStorage.getItem(STORAGE_PROGRESS);
-      return new Set(raw ? JSON.parse(raw) : []);
-    } catch {
-      return new Set();
-    }
+    const arr = PyBook.storage.get(STORAGE_PROGRESS, []);
+    return new Set(Array.isArray(arr) ? arr : []);
   }
 
   function saveCompletedSet(set) {
-    try {
-      localStorage.setItem(STORAGE_PROGRESS, JSON.stringify([...set]));
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
+    PyBook.storage.set(STORAGE_PROGRESS, [...set]);
   }
 
   function buildStatusIcon(ratio) {
@@ -194,6 +180,9 @@
       const solvedSet = getSolvedSet();
       const solvedCount = allExIds.filter((id) => solvedSet.has(id)).length;
       els.exercisesCounter.textContent = `Ejercicios: ${solvedCount}/${totalEx}`;
+      if (backupCtrl) {
+        backupCtrl.checkAndShowPrompt(solvedCount, count);
+      }
     }
   }
 
@@ -422,11 +411,7 @@
     els.sidebarOverlay.addEventListener("click", closeMobileSidebar);
 
     els.resetProgressBtn.addEventListener("click", () => {
-      try {
-        localStorage.removeItem(STORAGE_PROGRESS);
-      } catch {
-        // Ignorar si el almacenamiento está restringido
-      }
+      PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
       clearAllJudgeStorage();
       renderChapter(currentChapterId);
     });
@@ -981,12 +966,111 @@
   /* ========================================================================
      Inicialización
      ======================================================================== */
+
+  function showSwUpdateBanner(reg) {
+    if (document.getElementById("sw-update-toast")) return;
+    const toast = document.createElement("div");
+    toast.id = "sw-update-toast";
+    toast.className = "backup-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML = `
+      <span class="backup-toast-msg">Hay una versión nueva del libro</span>
+      <div class="backup-toast-actions">
+        <button type="button" class="backup-export-btn">Actualizar</button>
+      </div>
+    `;
+    toast.querySelector(".backup-export-btn").addEventListener("click", () => {
+      if (reg.waiting) {
+        reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      }
+      toast.remove();
+    });
+    document.body.appendChild(toast);
+  }
+
+  function initServiceWorker() {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      const msg = event.data || {};
+      if (msg.type === "OFFLINE_PROGRESS" && els.offlineStatus) {
+        els.offlineStatus.classList.remove("hidden");
+        if (msg.finished) {
+          els.offlineStatus.textContent = "Disponible sin conexión";
+          if (els.offlineDownloadBtn) els.offlineDownloadBtn.classList.add("hidden");
+        } else {
+          els.offlineStatus.textContent = `Descargando para uso sin conexión... (${msg.done}/${msg.total})`;
+        }
+      }
+    });
+
+    navigator.serviceWorker
+      .register("sw.js")
+      .then((reg) => {
+        if (reg.waiting) {
+          showSwUpdateBanner(reg);
+        }
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              showSwUpdateBanner(reg);
+            }
+          });
+        });
+
+        if (els.offlineStatus && reg.active) {
+          els.offlineStatus.textContent = "Disponible sin conexión";
+          els.offlineStatus.classList.remove("hidden");
+        }
+        if (els.offlineDownloadBtn) {
+          els.offlineDownloadBtn.classList.remove("hidden");
+          els.offlineDownloadBtn.addEventListener("click", () => {
+            const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+            if (
+              saveData &&
+              !window.confirm(
+                "Tienes activo el ahorro de datos. ¿Descargar igual las lecciones (~5.5 MB) para uso sin conexión?"
+              )
+            ) {
+              return;
+            }
+            const target = reg.active || navigator.serviceWorker.controller;
+            if (target) {
+              if (els.offlineStatus) {
+                els.offlineStatus.textContent = "Descargando para uso sin conexión...";
+                els.offlineStatus.classList.remove("hidden");
+              }
+              target.postMessage({ type: "CACHE_OFFLINE_BUNDLE" });
+            }
+          });
+        }
+      })
+      .catch(() => {
+        // Ignorar si el navegador bloquea Service Workers
+      });
+  }
+
   function init() {
     initTheme();
+    if (PyBook.backup && typeof PyBook.backup.createUiController === "function") {
+      backupCtrl = PyBook.backup.createUiController();
+      if (backupCtrl) backupCtrl.renderUnavailableBanner();
+    }
     if (typeof PyBook.initPomodoro === "function") PyBook.initPomodoro();
     renderSidebar();
     initSidebarControls();
     initSearch();
+    initServiceWorker();
 
     els.markCompleteBtn.addEventListener("click", () => {
       const completed = getCompletedSet();

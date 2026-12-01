@@ -14,121 +14,79 @@
   function getHintsUsedMap() {
     const hl = getHintsLogic();
     if (!hl) return {};
-    try {
-      const raw = localStorage.getItem(hl.STORAGE_HINTS_USED);
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
+    const val = PyBook.storage.get(hl.STORAGE_HINTS_USED, {});
+    return val && typeof val === "object" && !Array.isArray(val) ? val : {};
   }
 
   function saveHintsUsedMap(map) {
     const hl = getHintsLogic();
     if (!hl) return;
-    try {
-      localStorage.setItem(hl.STORAGE_HINTS_USED, JSON.stringify(map));
-    } catch {
-      // Ignorar
-    }
+    PyBook.storage.set(hl.STORAGE_HINTS_USED, map);
   }
 
   function getFailedAttemptsMap() {
     const hl = getHintsLogic();
     if (!hl) return {};
-    try {
-      const raw = localStorage.getItem(hl.STORAGE_FAILED_ATTEMPTS);
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
+    const val = PyBook.storage.get(hl.STORAGE_FAILED_ATTEMPTS, {});
+    return val && typeof val === "object" && !Array.isArray(val) ? val : {};
   }
 
   function saveFailedAttemptsMap(map) {
     const hl = getHintsLogic();
     if (!hl) return;
-    try {
-      localStorage.setItem(hl.STORAGE_FAILED_ATTEMPTS, JSON.stringify(map));
-    } catch {
-      // Ignorar
-    }
+    PyBook.storage.set(hl.STORAGE_FAILED_ATTEMPTS, map);
   }
 
   function getUsedSolutionSet() {
-    try {
-      const raw = localStorage.getItem(STORAGE_USED_SOLUTION);
-      return new Set(raw ? JSON.parse(raw) : []);
-    } catch {
-      return new Set();
-    }
+    const arr = PyBook.storage.get(STORAGE_USED_SOLUTION, []);
+    return new Set(Array.isArray(arr) ? arr : []);
   }
 
   function markSolutionUsed(exId) {
     const used = getUsedSolutionSet();
     used.add(exId);
-    try {
-      localStorage.setItem(STORAGE_USED_SOLUTION, JSON.stringify([...used]));
-    } catch {
-      // Ignorar
-    }
+    PyBook.storage.set(STORAGE_USED_SOLUTION, [...used]);
   }
 
   function getSolvedSet() {
-    try {
-      const raw = localStorage.getItem(STORAGE_SOLVED);
-      return new Set(raw ? JSON.parse(raw) : []);
-    } catch {
-      return new Set();
-    }
+    const arr = PyBook.storage.get(STORAGE_SOLVED, []);
+    return new Set(Array.isArray(arr) ? arr : []);
   }
 
   function markExerciseSolved(exId) {
     const solved = getSolvedSet();
     solved.add(exId);
-    try {
-      localStorage.setItem(STORAGE_SOLVED, JSON.stringify([...solved]));
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
+    PyBook.storage.set(STORAGE_SOLVED, [...solved]);
     if (typeof PyBook.updateProgressUI === "function") {
       PyBook.updateProgressUI();
     }
   }
 
   function getDraftsMap() {
-    try {
-      const raw = localStorage.getItem(STORAGE_DRAFTS);
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
+    const val = PyBook.storage.get(STORAGE_DRAFTS, {});
+    return val && typeof val === "object" && !Array.isArray(val) ? val : {};
   }
 
   function saveExerciseDraft(exId, code) {
-    try {
-      const drafts = getDraftsMap();
-      drafts[exId] = code;
-      localStorage.setItem(STORAGE_DRAFTS, JSON.stringify(drafts));
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
+    const drafts = getDraftsMap();
+    drafts[exId] = code;
+    PyBook.storage.set(STORAGE_DRAFTS, drafts);
   }
 
   function clearExerciseDraft(exId) {
-    try {
-      const drafts = getDraftsMap();
-      delete drafts[exId];
-      localStorage.setItem(STORAGE_DRAFTS, JSON.stringify(drafts));
-    } catch {
-      // Ignorar si el almacenamiento está restringido
-    }
+    const drafts = getDraftsMap();
+    delete drafts[exId];
+    PyBook.storage.set(STORAGE_DRAFTS, drafts);
   }
 
   function clearAllJudgeStorage() {
-    try {
-      localStorage.removeItem(STORAGE_SOLVED);
-      localStorage.removeItem(STORAGE_DRAFTS);
-    } catch {
-      // Ignorar si el almacenamiento está restringido
+    PyBook.storage.remove(STORAGE_SOLVED);
+    PyBook.storage.remove(STORAGE_DRAFTS);
+    PyBook.storage.remove(STORAGE_USED_SOLUTION);
+    const hl = getHintsLogic();
+    if (hl) {
+      PyBook.storage.remove(hl.STORAGE_HINTS_USED);
+      PyBook.storage.remove(hl.STORAGE_FAILED_ATTEMPTS);
     }
   }
 
