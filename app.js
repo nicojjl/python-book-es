@@ -25,6 +25,7 @@
       }))
     : []);
   const STORAGE_THEME = "pybook_theme";
+  const STORAGE_FOV = "pybook_reading_fov_v1";
   const STORAGE_PROGRESS = "pybook_progress";
   const expandedNodes = new Set();
   let pendingSectionId = null;
@@ -56,6 +57,11 @@
     sidebarOverlay: document.getElementById("sidebar-overlay"),
     themeToggle: document.getElementById("theme-toggle"),
     themeMenu: document.getElementById("theme-menu"),
+    fovToggle: document.getElementById("fov-toggle"),
+    fovMenu: document.getElementById("fov-menu"),
+    fovSlider: document.getElementById("fov-slider"),
+    fovValue: document.getElementById("fov-value"),
+    fovPill: document.getElementById("fov-pill"),
     searchToggle: document.getElementById("search-toggle"),
     searchBar: document.getElementById("search-bar"),
     searchInput: document.getElementById("search-input"),
@@ -1209,8 +1215,92 @@
       });
   }
 
+  /* ========================================================================
+     Ancho de página / FOV de lectura (estilo Word: 0.5x – 1.8x y Max)
+     ======================================================================== */
+  function applyReadingFov(val) {
+    const isFull = val === "full";
+    const num = isFull ? 1.8 : Math.min(1.8, Math.max(0.5, Number(val) || 1.0));
+    const rounded = Math.round(num * 100) / 100;
+    const label = isFull ? "Max" : `${rounded.toFixed(Math.round(rounded * 10) === rounded * 10 ? 1 : 2)}×`;
+
+    if (isFull) {
+      document.documentElement.setAttribute("data-fov-mode", "full");
+      document.documentElement.style.removeProperty("--reading-fov");
+    } else {
+      document.documentElement.removeAttribute("data-fov-mode");
+      document.documentElement.style.setProperty("--reading-fov", String(rounded));
+    }
+
+    if (els.fovSlider) els.fovSlider.value = String(rounded);
+    if (els.fovValue) els.fovValue.textContent = label;
+    if (els.fovPill) els.fovPill.textContent = label;
+
+    document.querySelectorAll(".fov-preset-btn").forEach((btn) => {
+      const target = btn.dataset.fov;
+      const active = isFull ? target === "full" : Math.abs(Number(target) - rounded) < 0.01;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    PyBook.storage.set(STORAGE_FOV, isFull ? "full" : rounded);
+  }
+
+  function closeFovMenu({ returnFocus = false } = {}) {
+    if (!els.fovMenu || !els.fovToggle) return;
+    els.fovMenu.classList.add("hidden");
+    els.fovToggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) els.fovToggle.focus();
+  }
+
+  function initReadingFov() {
+    if (!els.fovToggle || !els.fovMenu) return;
+    const saved = PyBook.storage.get(STORAGE_FOV, 1.0);
+    applyReadingFov(saved === null || saved === undefined ? 1.0 : saved);
+
+    els.fovToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const opening = els.fovMenu.classList.contains("hidden");
+      if (opening && els.themeMenu && !els.themeMenu.classList.contains("hidden")) {
+        closeThemeMenu();
+      }
+      els.fovMenu.classList.toggle("hidden", !opening);
+      els.fovToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (opening && els.fovSlider) els.fovSlider.focus();
+    });
+
+    els.fovMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    els.fovMenu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeFovMenu({ returnFocus: true });
+      }
+    });
+
+    if (els.fovSlider) {
+      els.fovSlider.addEventListener("input", () => {
+        applyReadingFov(els.fovSlider.value);
+      });
+    }
+
+    document.querySelectorAll(".fov-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyReadingFov(btn.dataset.fov);
+      });
+    });
+
+    document.addEventListener("click", () => {
+      if (!els.fovMenu.classList.contains("hidden")) closeFovMenu();
+    });
+  }
+
   function init() {
     initTheme();
+    initReadingFov();
     if (PyBook.backup && typeof PyBook.backup.createUiController === "function") {
       backupCtrl = PyBook.backup.createUiController();
       if (backupCtrl) backupCtrl.renderUnavailableBanner();

@@ -7,6 +7,7 @@
 
   const KEYS = {
     THEME: { key: "pybook_theme", group: "theme", exportable: false },
+    READING_FOV: { key: "pybook_reading_fov_v1", group: "theme", exportable: false },
     PROGRESS: { key: "pybook_progress", group: "progress", exportable: true },
     SOLVED_EXERCISES: { key: "pybook_solved_exercises", group: "progress", exportable: true },
     EXERCISE_DRAFTS: { key: "pybook_exercise_drafts", group: "drafts", exportable: false },

@@ -774,3 +774,128 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
   animation: pySweepLeftToRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
   transform-origin: left top;
 }
+
+
+/* ==========================================================================
+   Selector de Ancho de Página (FOV) en la barra superior
+   ========================================================================== */
+.fov-picker {
+  position: relative;
+}
+
+.fov-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  padding: 0 8px;
+}
+
+.fov-pill {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  line-height: 1;
+}
+
+.fov-toggle-btn[aria-expanded="true"] .fov-pill,
+.fov-toggle-btn:hover .fov-pill {
+  color: var(--accent);
+}
+
+.fov-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 268px;
+  background: var(--code-card-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+  z-index: 40;
+  animation: pySlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fov-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.fov-menu-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.fov-value-badge {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.fov-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fov-bound {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  user-select: none;
+}
+
+.fov-slider {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.fov-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.fov-preset-btn {
+  padding: 5px 6px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.fov-preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fov-preset-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fov-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}

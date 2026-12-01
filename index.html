@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="manifest" href="manifest.webmanifest?v=a912f64f" />
-  <link rel="stylesheet" href="styles.css?v=a165af95" />
+  <link rel="stylesheet" href="styles.css?v=9bb9bb90" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -112,6 +112,38 @@
         <div class="topbar-title" id="topbar-title">Libro de Python</div>
 
         <div class="topbar-right">
+          <div class="fov-picker">
+            <button id="fov-toggle" class="icon-btn fov-toggle-btn" type="button" aria-label="Ancho de página (FOV)" title="Ancho de página (FOV)" aria-expanded="false" aria-controls="fov-menu">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span id="fov-pill" class="fov-pill">1.0×</span>
+            </button>
+            <div id="fov-menu" class="fov-menu hidden" role="dialog" aria-label="Ajustar ancho de lectura (FOV)">
+              <div class="fov-menu-header">
+                <span class="fov-menu-title">Ancho de página (FOV)</span>
+                <span id="fov-value" class="fov-value-badge">1.0×</span>
+              </div>
+              <div class="fov-slider-row">
+                <span class="fov-bound">0.5×</span>
+                <input type="range" id="fov-slider" class="fov-slider" min="0.5" max="1.8" step="0.05" value="1.0" aria-label="Factor de ancho de lectura" />
+                <span class="fov-bound">1.8×</span>
+              </div>
+              <div class="fov-presets" role="group" aria-label="Preajustes de ancho">
+                <button type="button" class="fov-preset-btn" data-fov="0.5">0.5×</button>
+                <button type="button" class="fov-preset-btn" data-fov="0.75">0.75×</button>
+                <button type="button" class="fov-preset-btn" data-fov="1">1.0×</button>
+                <button type="button" class="fov-preset-btn" data-fov="1.25">1.25×</button>
+                <button type="button" class="fov-preset-btn" data-fov="1.5">1.5×</button>
+                <button type="button" class="fov-preset-btn" data-fov="full">Max</button>
+              </div>
+              <p class="fov-hint">Extiende o contrae párrafos, diagramas, código y tablas.</p>
+            </div>
+          </div>
+
           <div class="pomodoro-picker">
             <button id="pomodoro-toggle" class="icon-btn pomodoro-toggle-btn" type="button" aria-label="Temporizador Pomodoro" title="Temporizador Pomodoro" aria-expanded="false" aria-controls="pomodoro-menu">
               <span id="pomodoro-status-dot" class="pomodoro-status-dot hidden" aria-hidden="true"></span>
@@ -175,7 +207,7 @@
 
   <script defer src="data/manifest.js?v=2e2b6677"></script>
   <script defer src="js/loader.js?v=908e553b"></script>
-  <script defer src="js/storage.js?v=8311978f"></script>
+  <script defer src="js/storage.js?v=e376cff6"></script>
   <script defer src="js/highlighter.js?v=0e0af63f"></script>
   <script defer src="js/eval.js?v=8c0b393c"></script>
   <script defer src="js/backup.js?v=b9fd9455"></script>
@@ -184,6 +216,6 @@
   <script defer src="js/judge.js?v=6de7463c"></script>
   <script defer src="js/algo-sorter-logic.js?v=862e4127"></script>
   <script defer src="js/widgets/core.js?v=8c2687a8"></script>
-  <script defer src="app.js?v=3c9f5e00"></script>
+  <script defer src="app.js?v=707e461b"></script>
 </body>
 </html>

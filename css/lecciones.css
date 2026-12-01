@@ -3,9 +3,14 @@
    ========================================================================== */
 .content-area {
   width: 100%;
-  max-width: 790px;
+  max-width: calc(790px * var(--reading-fov, 1));
   margin: 0 auto;
   padding: 36px 28px 68px;
+  transition: max-width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-fov-mode="full"] .content-area {
+  max-width: 100%;
 }
 
 .chapter-article h1 {
