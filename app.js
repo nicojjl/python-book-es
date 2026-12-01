@@ -261,7 +261,7 @@
       }
     ].filter((t) => t.mods.length > 0);
 
-    const pythonLogoSvg = `<img src="assets/python-logo.png" class="nav-course-logo" alt="" />`;
+    const pythonLogoSvg = `<img src="assets/python-logo.png?v=5e2" class="nav-course-logo" alt="" />`;
 
     const tracksHtml = tracks
       .map((track) => {

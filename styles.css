@@ -801,7 +801,10 @@ body.sidebar-collapsed .sidebar {
 .code-btn.run-btn {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 
 .code-btn.run-btn:hover {
@@ -1974,7 +1977,10 @@ body.sidebar-collapsed .sidebar {
 
 .pomo-start-btn:hover {
   background: var(--pomo-accent);
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 
 .pomo-start-btn:active {
@@ -2204,7 +2210,10 @@ body.sidebar-collapsed .sidebar {
 .pomo-day-toggle-btn[aria-pressed="true"] {
   background: var(--pomo-accent);
   border-color: var(--pomo-accent);
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 
 .pomo-topics-bar {
@@ -2366,7 +2375,10 @@ body.sidebar-collapsed .sidebar {
 
 .pomo-note-save-btn:hover {
   background: var(--pomo-accent);
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 
 .pomo-day-entries {
@@ -2587,7 +2599,10 @@ body.sidebar-collapsed .sidebar {
 .pomo-alarm-test-btn:hover,
 .pomo-alarm-test-btn.is-ringing {
   background: var(--pomo-accent);
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 
 .pomo-volume-block {
@@ -2837,7 +2852,10 @@ body.sidebar-collapsed .sidebar {
 .complete-btn.completed {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 
 .chapter-pager {
@@ -3357,7 +3375,10 @@ body.sidebar-collapsed .sidebar {
   gap: 8px;
   font-size: 1rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #ffffff !important;
+}
+.nav-course-btn span {
+  color: #ffffff !important;
 }
 .nav-course-logo {
   width: 22px;
