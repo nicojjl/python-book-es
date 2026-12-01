@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Pruebas unitarias Paso 1 de calidad:
- *  - Verifica barajado de opciones de quizzes (Fisher-Yates) en js/widgets/core.js
- *  - Verifica ausencia de Computer Modern Web Font (licencia sin verificar)
- *  - Verifica formato unificado de H1 ("Módulo N · Lección K:") en M17 y M18
+ * Pruebas unitarias de calidad editorial y técnica (Pasos 1–9):
+ *  - Barajado uniforme de quizzes (Fisher-Yates) en js/widgets/core.js
+ *  - Ausencia de Computer Modern Web Font (licencia sin verificar)
+ *  - Formato unificado de H1 ("Módulo N · Lección K:") en M17 y M18
+ *  - Originalidad: ausencia de nombres de archivo heredados en content/, js/ y data/exercises.js
+ *  - Legibilidad: 0 oraciones > 40 palabras en M1–M12 y <= 90 en todo el libro
+ *  - Transparencia en M18-L1 (sin tiempos fijos sin verificar)
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -11,7 +14,7 @@ import path from "node:path";
 import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-console.log("=== TESTS PASO 1 (BARAJADO QUIZZES, LICENCIA FUENTES Y TÍTULOS M17–M18) ===");
+console.log("=== TESTS CALIDAD EDITORIAL Y TÉCNICA (PASOS 1–9) ===");
 
 // 1. Probar shuffleQuizOptions en sandbox
 const coreSrc = fs.readFileSync(path.join(ROOT, "js/widgets/core.js"), "utf8");
@@ -54,5 +57,61 @@ for (const [modNum, dir] of [[17, "content/mod-17"], [18, "content/mod-18"]]) {
   }
 }
 console.log(`  ✅ ${checked} lecciones de M17–M18 con formato H1 unificado ('Módulo N · Lección K:')`);
+
+// 4. Originalidad VFS y ejercicios (0 nombres heredados)
+const legacyRx = /(pi_digits\.txt|learning_python\.txt|hello_world\.py|cats\.txt|dogs\.txt|Hello Python world!)/i;
+const walkFiles = (dir, exts) => {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walkFiles(full, exts));
+    else if (exts.some((ext) => e.name.endsWith(ext))) out.push(full);
+  }
+  return out;
+};
+const scanTargets = [
+  ...walkFiles(path.join(ROOT, "content"), [".html"]),
+  ...walkFiles(path.join(ROOT, "js"), [".js"]),
+  path.join(ROOT, "data/exercises.js"),
+];
+for (const fp of scanTargets) {
+  const txt = fs.readFileSync(fp, "utf8");
+  const hit = txt.match(legacyRx);
+  assert.ok(!hit, `Referencia heredada '${hit && hit[0]}' encontrada en ${path.relative(ROOT, fp)}`);
+}
+console.log("  ✅ Originalidad verificada (0 referencias heredadas en content/, js/ y data/exercises.js)");
+
+// 5. Legibilidad anti-regresión (oraciones > 40 palabras)
+const countGt40 = (html) => {
+  const noQuiz = html.replace(/<section class="quiz-container"[\s\S]*?<\/section>/g, "");
+  let cnt = 0;
+  for (const pm of noQuiz.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+    const clean = pm[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    for (const s of clean.split(/(?<=[.!?])\s+/)) {
+      if (s && s.split(/\s+/).length > 40) cnt++;
+    }
+  }
+  return cnt;
+};
+let m1m12Gt40 = 0;
+let totalGt40 = 0;
+for (const d of fs.readdirSync(path.join(ROOT, "content"), { withFileTypes: true })) {
+  if (!d.isDirectory()) continue;
+  const isM1M12 = /^mod-([1-9]|1[0-2])$/.test(d.name);
+  for (const f of fs.readdirSync(path.join(ROOT, "content", d.name))) {
+    if (!f.endsWith(".html")) continue;
+    const c = countGt40(fs.readFileSync(path.join(ROOT, "content", d.name, f), "utf8"));
+    totalGt40 += c;
+    if (isM1M12) m1m12Gt40 += c;
+  }
+}
+assert.equal(m1m12Gt40, 0, `Se esperaban 0 oraciones > 40 palabras en M1–M12, encontradas: ${m1m12Gt40}`);
+assert.ok(totalGt40 <= 90, `Oraciones > 40 palabras en todo el libro (${totalGt40}) supera el tope de 90`);
+console.log(`  ✅ Legibilidad protegida (0 oraciones > 40 palabras en M1–M12; ${totalGt40} en todo el libro)`);
+
+// 6. Transparencia en M18-L1
+const m18l1 = fs.readFileSync(path.join(ROOT, "content/mod-18/m18-leccion-1.html"), "utf8");
+assert.ok(!m18l1.includes("~0,62 s") && !m18l1.includes("~0,33 s"), "M18-L1 no debe contener tiempos fijos sin medir");
+console.log("  ✅ Transparencia en M18-L1 verificada (sin tiempos fijos sin medir)");
 
 console.log("\n✅ test:paso1 OK.");

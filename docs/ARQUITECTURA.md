@@ -37,3 +37,20 @@ Sitio web estático (sin servidor ni paso de *build* obligatorio en producción)
 - **Nueva lección:** crea `content/<mod>/<id>.html` siguiendo `docs/PLANTILLA_LECCION.md`, registra su metadata (`id`, `title`, `moduleId`) en el `data/*.js` del módulo, ejecuta `npm run build && npm test` y, si el cambio de baseline es intencionado, actualiza con `node tools/test-baseline.mjs --update`.
 - **Nuevo ejercicio:** añádelo al bloque de ejercicios del módulo (con `id` único `ej-*`, `tests`, `solution` y `astChecks`), monta `<div class="exercise-mount" data-exercise-id="ej-..."></div>` en el HTML de la lección y ejecuta `npm run build && npm test`.
 - **Nuevo widget:** crea `js/widgets/<clave>.js`, regístralo con `PyBook.widgets.register("<clave>", mountFn)`, usa el prefijo de ID correspondiente en el HTML de la lección y ejecuta `npm run build && npm test` (`test:manifest` verificará que esté enlazado y sin código muerto).
+
+---
+
+## 4. Convención histórica de IDs en M13–M18
+
+Durante la expansión del bloque avanzado se intercalaron lecciones nuevas entre capítulos ya publicados. Para no romper URLs compartidas, páginas estáticas de `lecciones/*.html` ni el progreso guardado en `localStorage`, los IDs originales se mantienen estables aunque su sufijo numérico no coincida con el número de lección visible en el título:
+
+| Módulo | IDs con sufijo corto (`-lN`) | Nota para mantenedores |
+| --- | --- | --- |
+| `mod-13` | `m13-l2` (Lección 2), `m13-l5` (Lección 5) | `m13-leccion-2` corresponde a la Lección 3; `m13-leccion-4` a la Lección 6. |
+| `mod-14` | `m14-l2` (Lección 2), `m14-l6` (Lección 6) | `m14-leccion-2..4` corresponden a las Lecciones 3–5. |
+| `mod-15` | `m15-l2` (Lección 2) | `m15-leccion-2..5` corresponden a las Lecciones 3–6. |
+| `mod-16` | `m16-l3` (Lección 3), `m16-l7` (Lección 7) | `m16-leccion-3..6` corresponden a las Lecciones 4–6 y 8. |
+| `mod-17` | `m17-l2` (Lección 2), `m17-l4` (Lección 4) | `m17-leccion-2..3` corresponden a las Lecciones 3 y 5. |
+| `mod-18` | `m18-l5` (Lección 5) | `m18-leccion-5` corresponde a la Lección 6. |
+
+**Regla:** no renombrar estos IDs sin incluir una capa de migración automática para `pybook_completed_v1` y redirecciones en `lecciones/*.html`.
