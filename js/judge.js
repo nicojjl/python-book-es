@@ -226,7 +226,7 @@
             }${escapeHtml(ex.title)}</div>
             <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
           </div>
-          <p>${ex.description}</p>
+          <p>${ex.description || ex.prompt || ""}</p>
           <div class="code-playground">
             <div class="code-header">
               ${

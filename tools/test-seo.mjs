@@ -48,6 +48,8 @@ for (const ch of chapters) {
   const ld = JSON.parse(ldMatch[1]);
   assert.equal(ld["@type"], "LearningResource");
   assert.equal(ld.inLanguage, "es");
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  assert.equal(h1Count, 1, `lecciones/${ch.id}.html debe tener exactamente un <h1> (encontrados: ${h1Count})`);
 }
 console.log(`  ✅ ${chapters.length} páginas en lecciones/ verificadas (canonicals únicos y JSON-LD parseable)`);
 

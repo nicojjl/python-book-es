@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a02bc762a3";
+const CACHE_VERSION = "5374b60046";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -10,14 +10,14 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=375a431d",
+  "data/manifest.js?v=8fe32d94",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=fdd3383d",
   "js/eval.js?v=8c0b393c",
   "js/highlighter.js?v=82c082df",
   "js/hints-logic.js?v=6bbbc890",
-  "js/judge.js?v=4e00e4cc",
+  "js/judge.js?v=08c0e6ef",
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=ba359727",
   "js/storage.js?v=8311978f",
@@ -28,10 +28,10 @@ const PRECACHE_SHELL = [
 
 const OFFLINE_DATA_ASSETS = [
   "css/pomodoro.css?v=bf646e05",
-  "data/exercises/mauto.js?v=ca9eebd1",
-  "data/exercises/mdatos.js?v=5ba027d8",
+  "data/exercises/mauto.js?v=eb178d24",
+  "data/exercises/mdatos.js?v=ff2d6075",
   "data/exercises/mdb.js?v=df77fdd8",
-  "data/exercises/mexam.js?v=beae2124",
+  "data/exercises/mexam.js?v=ad4f876f",
   "data/exercises/mod-0.js?v=f12d6aef",
   "data/exercises/mod-1.js?v=1413e33c",
   "data/exercises/mod-10.js?v=29028011",
@@ -40,9 +40,9 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-13.js?v=46685c84",
   "data/exercises/mod-14.js?v=2bf02832",
   "data/exercises/mod-15.js?v=ea4fc5f5",
-  "data/exercises/mod-16.js?v=5a85d081",
-  "data/exercises/mod-17.js?v=44f6a4d4",
-  "data/exercises/mod-18.js?v=f26976ea",
+  "data/exercises/mod-16.js?v=77f99e2c",
+  "data/exercises/mod-17.js?v=8dd5ddfb",
+  "data/exercises/mod-18.js?v=e838cbbf",
   "data/exercises/mod-2.js?v=d01f947e",
   "data/exercises/mod-3.js?v=1dcf9307",
   "data/exercises/mod-4.js?v=2ed81c9f",
@@ -51,8 +51,8 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-7.js?v=a45a9289",
   "data/exercises/mod-8.js?v=3afeb099",
   "data/exercises/mod-9.js?v=108ccc95",
-  "data/exercises/mportafolio.js?v=d3cdb4a9",
-  "data/exercises/mweb.js?v=f57152ac",
+  "data/exercises/mportafolio.js?v=5cbe69dd",
+  "data/exercises/mweb.js?v=98f48625",
   "data/intro.js?v=e4f09022",
   "data/mod0.js?v=a112cc7a",
   "data/mod10_part1.js?v=e15a8135",

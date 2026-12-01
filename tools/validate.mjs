@@ -897,6 +897,11 @@ const astTasks = [];
 const starterTasks = [];
 
 for (const [exId, ex] of Object.entries(exercises)) {
+  if (typeof ex.description !== "string" || !ex.description.trim()) {
+    errors.push(`Ejercicio ${ex.id || exId}: falta el campo 'description' no vacío (no usar solo 'prompt').`);
+  } else if (ex.description.includes("`")) {
+    errors.push(`Ejercicio ${ex.id || exId}: 'description' contiene backticks Markdown crudos; usa <code>...</code>.`);
+  }
   const isMulti = Boolean(ex.solutionFiles && typeof ex.solutionFiles === "object");
   const fileNames = isMulti ? Object.keys(ex.solutionFiles) : [ex.filename || "ejercicio.py"];
   const mainFile = ex.mainFile || (isMulti ? fileNames[fileNames.length - 1] : fileNames[0]);

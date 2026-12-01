@@ -12488,8 +12488,7 @@ def test_monto_invalido():
     id: "ej-e16-1",
     level: 1,
     title: "Ejercicio E16.1 (Nivel 1): Contar comparaciones O(n) vs O(n²)",
-    description: "Implementa dos funciones deterministas sobre listas de códigos de boleta: `contar_busqueda_lineal(datos, objetivo)` devuelve `(encontrado, comparaciones)` contando cuántas comparaciones `elemento == objetivo` ejecuta hasta encontrarlo o terminar; y `contar_pares_duplicados(datos)` cuenta cuántos pares `(i, j)` con `i < j` tienen el mismo valor, devolviendo `(duplicados, comparaciones)`.",
-    filename: "ej_e16_1.py",
+    description: "Implementa dos funciones deterministas sobre listas de códigos de boleta: <code>contar_busqueda_lineal(datos, objetivo)</code> devuelve <code>(encontrado, comparaciones)</code> contando cuántas comparaciones <code>elemento == objetivo</code> ejecuta hasta encontrarlo o terminar; y <code>contar_pares_duplicados(datos)</code> cuenta cuántos pares <code>(i, j)</code> con <code>i &lt; j</code> tienen el mismo valor, devolviendo <code>(duplicados, comparaciones)</code>.",    filename: "ej_e16_1.py",
     starterCode: `def contar_busqueda_lineal(datos, objetivo):
     # Recorre datos y cuenta cada comparacion elemento == objetivo
     pass
@@ -12536,8 +12535,7 @@ print(contar_busqueda_lineal(list(range(50)), 49))`, expectedOutput: "0 190\n(Tr
     id: "ej-e16-2",
     level: 2,
     title: "Ejercicio E16.2 (Nivel 2): Clasificar razón de crecimiento Big-O",
-    description: "Implementa `clasificar_crecimiento(ops_n, ops_2n)` que recibe el conteo de operaciones para tamaño `n` y para tamaño `2n` (`ops_n > 0`). Devuelve `'O(1)'` si `razon <= 1.25`, `'O(log n)'` si `ops_2n - ops_n <= 2` y `razon <= 1.6`, `'O(n)'` si `razon <= 2.3`, `'O(n log n)'` si `razon <= 3.0`, `'O(n^2)'` si `razon <= 5.0`, y `'O(2^n)'` en caso contrario. Si `ops_n <= 0` o `ops_2n < 0`, lanza `ValueError`.",
-    filename: "ej_e16_2.py",
+    description: "Implementa <code>clasificar_crecimiento(ops_n, ops_2n)</code> que recibe el conteo de operaciones para tamaño <code>n</code> y para tamaño <code>2n</code> (<code>ops_n &gt; 0</code>). Devuelve <code>'O(1)'</code> si <code>razon &lt;= 1.25</code>, <code>'O(log n)'</code> si <code>ops_2n - ops_n &lt;= 2</code> y <code>razon &lt;= 1.6</code>, <code>'O(n)'</code> si <code>razon &lt;= 2.3</code>, <code>'O(n log n)'</code> si <code>razon &lt;= 3.0</code>, <code>'O(n^2)'</code> si <code>razon &lt;= 5.0</code>, y <code>'O(2^n)'</code> en caso contrario. Si <code>ops_n &lt;= 0</code> o <code>ops_2n &lt; 0</code>, lanza <code>ValueError</code>.",    filename: "ej_e16_2.py",
     starterCode: `def clasificar_crecimiento(ops_n, ops_2n):
     # Valida ops_n > 0 y ops_2n >= 0, calcula razon = ops_2n / ops_n y clasifica
     pass
@@ -12584,8 +12582,7 @@ except ValueError:
     id: "ej-e16-3",
     level: 1,
     title: "Ejercicio E16.3 (Nivel 1): Paréntesis balanceados con pila",
-    description: "Implementa `esta_balanceado(expresion)` usando una pila (lista con `append` y `pop`) que verifique si los delimitadores `()`, `[]` y `{}` están correctamente balanceados y anidados, ignorando cualquier otro carácter (letras, números, operadores).",
-    filename: "ej_e16_3.py",
+    description: "Implementa <code>esta_balanceado(expresion)</code> usando una pila (lista con <code>append</code> y <code>pop</code>) que verifique si los delimitadores <code>()</code>, <code>[]</code> y <code>{}</code> están correctamente balanceados y anidados, ignorando cualquier otro carácter (letras, números, operadores).",    filename: "ej_e16_3.py",
     starterCode: `def esta_balanceado(expresion):
     # Usa una pila para validar (), [] y {} ignorando otros caracteres
     pass
@@ -12620,8 +12617,7 @@ print(esta_balanceado('(()))'))`, expectedOutput: "True\nTrue\nFalse" },
     id: "ej-e16-4",
     level: 2,
     title: "Ejercicio E16.4 (Nivel 2): Cola FIFO manual en O(1) sin deque",
-    description: "Implementa una clase `NodoCola` (`valor`, `siguiente=None`) y una clase `ColaAtencion` desde cero (sin importar `collections` ni usar `deque` ni `pop(0)`). Debe ofrecer `encolar(valor)` en O(1), `desencolar()` en O(1) (lanzando `IndexError` si está vacía), `frente()` (lanzando `IndexError` si está vacía), `esta_vacia()` y `__len__()`.",
-    filename: "ej_e16_4.py",
+    description: "Implementa una clase <code>NodoCola</code> (<code>valor</code>, <code>siguiente=None</code>) y una clase <code>ColaAtencion</code> desde cero (sin importar <code>collections</code> ni usar <code>deque</code> ni <code>pop(0)</code>). Debe ofrecer <code>encolar(valor)</code> en O(1), <code>desencolar()</code> en O(1) (lanzando <code>IndexError</code> si está vacía), <code>frente()</code> (lanzando <code>IndexError</code> si está vacía), <code>esta_vacia()</code> y <code>__len__()</code>.",    filename: "ej_e16_4.py",
     starterCode: `class NodoCola:
     def __init__(self, valor, siguiente=None):
         self.valor = valor
@@ -12720,8 +12716,7 @@ print(salida[0], salida[-1], c.esta_vacia(), len(c))`, expectedOutput: "0 1999 T
     id: "ej-e16-5",
     level: 2,
     title: "Ejercicio E16.5 (Nivel 2): Lista enlazada simple completa",
-    description: "Implementa `Nodo` (`valor`, `siguiente=None`) y `ListaEnlazada` con `agregar_inicio(valor)`, `agregar_final(valor)`, `buscar(valor)` (devuelve `True`/`False`), `eliminar(valor)` (elimina la primera aparición y devuelve `True` si la borró o `False` si no existía) y `a_lista()` (devuelve una lista Python con los valores en orden).",
-    filename: "ej_e16_5.py",
+    description: "Implementa <code>Nodo</code> (<code>valor</code>, <code>siguiente=None</code>) y <code>ListaEnlazada</code> con <code>agregar_inicio(valor)</code>, <code>agregar_final(valor)</code>, <code>buscar(valor)</code> (devuelve <code>True</code>/<code>False</code>), <code>eliminar(valor)</code> (elimina la primera aparición y devuelve <code>True</code> si la borró o <code>False</code> si no existía) y <code>a_lista()</code> (devuelve una lista Python con los valores en orden).",    filename: "ej_e16_5.py",
     starterCode: `class Nodo:
     def __init__(self, valor, siguiente=None):
         self.valor = valor
@@ -12827,8 +12822,7 @@ print(le.eliminar(4), le.a_lista())`, expectedOutput: "True [5, 4, 6]\nTrue [5, 
     id: "ej-e16-6",
     level: 1,
     title: "Ejercicio E16.6 (Nivel 1): Frecuencia de palabras con tabla hash",
-    description: "Implementa `top_palabras(texto, k)` usando una tabla hash (`dict`) para contar palabras (convertidas a minúsculas y separadas por espacios, limpiando signos `.,;:!?`) y devolver una lista de las `k` tuplas `(palabra, frecuencia)` más frecuentes, desempatando alfabéticamente por palabra. Si `k <= 0` o el texto está vacío, devuelve `[]`.",
-    filename: "ej_e16_6.py",
+    description: "Implementa <code>top_palabras(texto, k)</code> usando una tabla hash (<code>dict</code>) para contar palabras (convertidas a minúsculas y separadas por espacios, limpiando signos <code>.,;:!?</code>) y devolver una lista de las <code>k</code> tuplas <code>(palabra, frecuencia)</code> más frecuentes, desempatando alfabéticamente por palabra. Si <code>k &lt;= 0</code> o el texto está vacío, devuelve <code>[]</code>.",    filename: "ej_e16_6.py",
     starterCode: `def top_palabras(texto, k):
     # Cuenta frecuencias en un diccionario y devuelve las k mas frecuentes
     pass
@@ -12858,8 +12852,7 @@ print(top_palabras('cafe te cafe', 10))`, expectedOutput: "[]\n[]\n[('cafe', 2),
     id: "ej-m16-3-2",
     level: 2,
     title: "Ejercicio M16.3.2 (Nivel 2): Tabla hash propia con encadenamiento y Top-K con heap",
-    description: "Implementa `TablaHashSimple(capacidad=8)` con `poner(clave, valor)` (actualiza si la clave existe o agrega al cubeta `hash(clave) % capacidad`), `obtener(clave)` (lanza `KeyError` si no existe) y `cantidad()`. Además implementa `k_mayores_heap(numeros, k)` usando `heapq` para devolver los `k` números mayores en orden descendente (devuelve `[]` si `k <= 0`).",
-    filename: "ej_m16_3_2.py",
+    description: "Implementa <code>TablaHashSimple(capacidad=8)</code> con <code>poner(clave, valor)</code> (actualiza si la clave existe o agrega al cubeta <code>hash(clave) % capacidad</code>), <code>obtener(clave)</code> (lanza <code>KeyError</code> si no existe) y <code>cantidad()</code>. Además implementa <code>k_mayores_heap(numeros, k)</code> usando <code>heapq</code> para devolver los <code>k</code> números mayores en orden descendente (devuelve <code>[]</code> si <code>k &lt;= 0</code>).",    filename: "ej_m16_3_2.py",
     starterCode: `import heapq
 
 
@@ -12953,8 +12946,7 @@ print(k_mayores_heap(list(range(500)), 4))`, expectedOutput: "140 15\n[499, 498,
     id: "ej-e16-7",
     level: 1,
     title: "Ejercicio E16.7 (Nivel 1): Búsqueda binaria O(log n) sin bisect",
-    description: "Implementa `busqueda_binaria(lista, objetivo)` de forma iterativa sin usar el módulo `bisect`. Debe devolver el índice donde aparece `objetivo` en la lista ordenada `lista`, o `-1` si no existe. El juez verifica mediante una lista instrumentada que el número de accesos sea O(log n).",
-    filename: "ej_e16_7.py",
+    description: "Implementa <code>busqueda_binaria(lista, objetivo)</code> de forma iterativa sin usar el módulo <code>bisect</code>. Debe devolver el índice donde aparece <code>objetivo</code> en la lista ordenada <code>lista</code>, o <code>-1</code> si no existe. El juez verifica mediante una lista instrumentada que el número de accesos sea O(log n).",    filename: "ej_e16_7.py",
     starterCode: `def busqueda_binaria(lista, objetivo):
     # Implementa busqueda binaria iterativa sin usar bisect
     pass
@@ -13003,8 +12995,7 @@ print(idx2, lc2.accesos <= 35)`, expectedOutput: "9999 True\n-1 True" },
     id: "ej-e16-8",
     level: 2,
     title: "Ejercicio E16.8 (Nivel 2): Ordenamiento por inserción manual",
-    description: "Implementa `ordenar_insercion(lista)` devolviendo una **nueva** lista ordenada ascendentemente mediante Insertion Sort, sin modificar la lista original y sin usar `sorted()` ni `.sort()`.",
-    filename: "ej_e16_8.py",
+    description: "Implementa <code>ordenar_insercion(lista)</code> devolviendo una **nueva** lista ordenada ascendentemente mediante Insertion Sort, sin modificar la lista original y sin usar <code>sorted()</code> ni <code>.sort()</code>.",    filename: "ej_e16_8.py",
     starterCode: `def ordenar_insercion(lista):
     # Devuelve una nueva lista ordenada usando Insertion Sort (sin sorted ni .sort)
     pass
@@ -13036,8 +13027,7 @@ print(ordenar_insercion([3, -1, 3, 0, -1]))`, expectedOutput: "[]\n[7]\n[-1, -1,
     id: "ej-e16-9",
     level: 2,
     title: "Ejercicio E16.9 (Nivel 2): Merge Sort recursivo O(n log n)",
-    description: "Implementa `merge_sort(lista)` devolviendo una nueva lista ordenada ascendentemente mediante dividir y conquistar (Merge Sort), sin usar `sorted()` ni `.sort()`.",
-    filename: "ej_e16_9.py",
+    description: "Implementa <code>merge_sort(lista)</code> devolviendo una nueva lista ordenada ascendentemente mediante dividir y conquistar (Merge Sort), sin usar <code>sorted()</code> ni <code>.sort()</code>.",    filename: "ej_e16_9.py",
     starterCode: `def merge_sort(lista):
     # Divide en dos mitades, ordena recursivamente y mezcla en O(n log n)
     pass
@@ -13077,8 +13067,7 @@ print(res[0], res[99], res[-1], len(res))`, expectedOutput: "1 100 200 200" },
     id: "ej-e16-10",
     level: 2,
     title: "Ejercicio E16.10 (Nivel 2): Ordenamiento multicriterio estable (Timsort)",
-    description: "Implementa `ordenar_movimientos(movimientos)` que recibe una lista de diccionarios con llaves `'fecha'` (ISO `'YYYY-MM-DD'`), `'monto'` (entero) y `'id'` (texto). Devuelve una nueva lista ordenada por `'fecha'` descendente (más reciente primero), luego `'monto'` descendente, y finalmente `'id'` ascendente, sin mutar la lista original.",
-    filename: "ej_e16_10.py",
+    description: "Implementa <code>ordenar_movimientos(movimientos)</code> que recibe una lista de diccionarios con llaves <code>'fecha'</code> (ISO <code>'YYYY-MM-DD'</code>), <code>'monto'</code> (entero) y <code>'id'</code> (texto). Devuelve una nueva lista ordenada por <code>'fecha'</code> descendente (más reciente primero), luego <code>'monto'</code> descendente, y finalmente <code>'id'</code> ascendente, sin mutar la lista original.",    filename: "ej_e16_10.py",
     starterCode: `def ordenar_movimientos(movimientos):
     # Ordena por fecha desc, monto desc e id asc sin mutar la lista original
     pass
@@ -13113,8 +13102,7 @@ print([m["id"] for m in ordenar_movimientos(movs)])`, expectedOutput: "['A', 'M'
     id: "ej-e16-11",
     level: 1,
     title: "Ejercicio E16.11 (Nivel 1): Insertar, buscar y recorrer in-order un BST",
-    description: "Implementa `NodoBST` (`valor`, `izq=None`, `der=None`) y `ArbolBST` con `insertar(valor)` (ignora duplicados), `buscar(valor)` (`True`/`False`) e `inorden()` que devuelve una lista con los valores en orden ascendente.",
-    filename: "ej_e16_11.py",
+    description: "Implementa <code>NodoBST</code> (<code>valor</code>, <code>izq=None</code>, <code>der=None</code>) y <code>ArbolBST</code> con <code>insertar(valor)</code> (ignora duplicados), <code>buscar(valor)</code> (<code>True</code>/<code>False</code>) e <code>inorden()</code> que devuelve una lista con los valores en orden ascendente.",    filename: "ej_e16_11.py",
     starterCode: `class NodoBST:
     def __init__(self, valor, izq=None, der=None):
         self.valor = valor
@@ -13205,8 +13193,7 @@ print(a.inorden(), a.buscar(5), a.buscar(0))`, expectedOutput: "[1, 2, 3, 4, 5] 
     id: "ej-e16-12",
     level: 2,
     title: "Ejercicio E16.12 (Nivel 2): Altura de un árbol binario",
-    description: "Implementa `NodoArbol(valor, izq=None, der=None)` y la función recursiva `altura_arbol(nodo)` que devuelve la altura del árbol medida en número de niveles: `0` si `nodo is None`, `1` para una hoja, y `1 + max(altura_arbol(nodo.izq), altura_arbol(nodo.der))` en general.",
-    filename: "ej_e16_12.py",
+    description: "Implementa <code>NodoArbol(valor, izq=None, der=None)</code> y la función recursiva <code>altura_arbol(nodo)</code> que devuelve la altura del árbol medida en número de niveles: <code>0</code> si <code>nodo is None</code>, <code>1</code> para una hoja, y <code>1 + max(altura_arbol(nodo.izq), altura_arbol(nodo.der))</code> en general.",    filename: "ej_e16_12.py",
     starterCode: `class NodoArbol:
     def __init__(self, valor, izq=None, der=None):
         self.valor = valor
@@ -13246,8 +13233,7 @@ print(altura_arbol(n))`, expectedOutput: "6" },
     id: "ej-e16-13",
     level: 2,
     title: "Ejercicio E16.13 (Nivel 2): Recorrido por niveles (BFS) en árbol",
-    description: "Implementa `NodoNivel(valor, izq=None, der=None)` y `recorrido_por_niveles(raiz)` que devuelve una lista de listas, donde cada sublista contiene los valores de un nivel de izquierda a derecha. Si `raiz is None`, devuelve `[]`.",
-    filename: "ej_e16_13.py",
+    description: "Implementa <code>NodoNivel(valor, izq=None, der=None)</code> y <code>recorrido_por_niveles(raiz)</code> que devuelve una lista de listas, donde cada sublista contiene los valores de un nivel de izquierda a derecha. Si <code>raiz is None</code>, devuelve <code>[]</code>.",    filename: "ej_e16_13.py",
     starterCode: `from collections import deque
 
 
@@ -13305,8 +13291,7 @@ print(recorrido_por_niveles(r))`, expectedOutput: "[[1], [2], [3]]" },
     id: "ej-e16-14",
     level: 1,
     title: "Ejercicio E16.14 (Nivel 1): Construir lista de adyacencia",
-    description: "Implementa `construir_grafo(aristas, dirigido=False)` que recibe una lista de tuplas `(u, v)` y devuelve un diccionario de adyacencia donde cada vértice mapea a la lista ordenada y sin duplicados de sus vecinos. Si `dirigido=False`, cada arista agrega conexión en ambos sentidos.",
-    filename: "ej_e16_14.py",
+    description: "Implementa <code>construir_grafo(aristas, dirigido=False)</code> que recibe una lista de tuplas <code>(u, v)</code> y devuelve un diccionario de adyacencia donde cada vértice mapea a la lista ordenada y sin duplicados de sus vecinos. Si <code>dirigido=False</code>, cada arista agrega conexión en ambos sentidos.",    filename: "ej_e16_14.py",
     starterCode: `def construir_grafo(aristas, dirigido=False):
     # Construye un diccionario {nodo: [vecinos ordenados sin duplicados]}
     pass
@@ -13334,8 +13319,7 @@ print(g['C1'], g['C2'], g['C3'])`, expectedOutput: "['C2'] ['C3'] ['C1']" },
     id: "ej-e16-15",
     level: 2,
     title: "Ejercicio E16.15 (Nivel 2): Camino más corto en saltos con BFS",
-    description: "Implementa `camino_mas_corto(grafo, inicio, destino)` usando BFS sobre un diccionario de adyacencia `grafo`. Devuelve la lista de nodos del camino más corto desde `inicio` hasta `destino` (inclusive), o `None` si no existe camino o falta alguno de los nodos en el grafo.",
-    filename: "ej_e16_15.py",
+    description: "Implementa <code>camino_mas_corto(grafo, inicio, destino)</code> usando BFS sobre un diccionario de adyacencia <code>grafo</code>. Devuelve la lista de nodos del camino más corto desde <code>inicio</code> hasta <code>destino</code> (inclusive), o <code>None</code> si no existe camino o falta alguno de los nodos en el grafo.",    filename: "ej_e16_15.py",
     starterCode: `from collections import deque
 
 
@@ -13381,8 +13365,7 @@ print(camino_mas_corto(g, '4', '1'))`, expectedOutput: "['1', '2', '3', '4']\nNo
     id: "ej-e16-16",
     level: 3,
     title: "Ejercicio E16.16 (Nivel 3): Contar islas en cuadrícula con DFS",
-    description: "Implementa `contar_islas(mapa)` que recibe una matriz (lista de listas) de `'1'` (tierra) y `'0'` (agua) y devuelve la cantidad de islas conexas en 4 direcciones (arriba, abajo, izquierda, derecha), sin mutar la matriz original.",
-    filename: "ej_e16_16.py",
+    description: "Implementa <code>contar_islas(mapa)</code> que recibe una matriz (lista de listas) de <code>'1'</code> (tierra) y <code>'0'</code> (agua) y devuelve la cantidad de islas conexas en 4 direcciones (arriba, abajo, izquierda, derecha), sin mutar la matriz original.",    filename: "ej_e16_16.py",
     starterCode: `def contar_islas(mapa):
     # Cuenta componentes conexas de '1' en 4 direcciones sin mutar mapa
     pass
@@ -13429,8 +13412,7 @@ print(contar_islas(m))`, expectedOutput: "5" },
     id: "ej-e16-20",
     level: 2,
     title: "Ejercicio E16.20 (Nivel 2): Escalera de n peldaños con DP manual",
-    description: "Implementa `formas_escalera(n)` que calcula de cuántas formas distintas se puede subir una escalera de `n` peldaños dando pasos de `1` o `2` peldaños, usando Programación Dinámica manual (tabulación iterativa o diccionario `memo`), sin usar `functools.lru_cache` ni `cache`. Para `n = 0` devuelve `1`; si `n < 0` lanza `ValueError`.",
-    filename: "ej_e16_20.py",
+    description: "Implementa <code>formas_escalera(n)</code> que calcula de cuántas formas distintas se puede subir una escalera de <code>n</code> peldaños dando pasos de <code>1</code> o <code>2</code> peldaños, usando Programación Dinámica manual (tabulación iterativa o diccionario <code>memo</code>), sin usar <code>functools.lru_cache</code> ni <code>cache</code>. Para <code>n = 0</code> devuelve <code>1</code>; si <code>n &lt; 0</code> lanza <code>ValueError</code>.",    filename: "ej_e16_20.py",
     starterCode: `def formas_escalera(n):
     # Calcula las formas de subir n peldanos (pasos 1 o 2) con DP manual
     pass
@@ -13464,8 +13446,7 @@ except ValueError:
     id: "ej-m16-7-2",
     level: 3,
     title: "Ejercicio M16.7.2 (Nivel 3): Cambio mínimo de monedas (DP tabulación)",
-    description: "Implementa `cambio_minimo(monedas, monto)` usando Programación Dinámica (tabulación bottom-up, sin `functools`). Devuelve el número mínimo de monedas necesarias para formar exactamente `monto`, o `-1` si es imposible. Para `monto == 0` devuelve `0`.",
-    filename: "ej_m16_7_2.py",
+    description: "Implementa <code>cambio_minimo(monedas, monto)</code> usando Programación Dinámica (tabulación bottom-up, sin <code>functools</code>). Devuelve el número mínimo de monedas necesarias para formar exactamente <code>monto</code>, o <code>-1</code> si es imposible. Para <code>monto == 0</code> devuelve <code>0</code>.",    filename: "ej_m16_7_2.py",
     starterCode: `def cambio_minimo(monedas, monto):
     # Calcula el minimo numero de monedas para formar monto o -1 si no es posible
     pass
@@ -13502,8 +13483,7 @@ print(cambio_minimo([7, 11], 29))`, expectedOutput: "6\n3" },
     id: "ej-e16-17",
     level: 1,
     title: "Ejercicio E16.17 (Nivel 1): Suma de dos números en O(n) (Two Sum)",
-    description: "Implementa `dos_suman(numeros, objetivo)` en tiempo O(n) usando un diccionario para guardar complementos vistos. Devuelve una tupla `(i, j)` con `i < j` tal que `numeros[i] + numeros[j] == objetivo`, o `None` si no existe tal par.",
-    filename: "ej_e16_17.py",
+    description: "Implementa <code>dos_suman(numeros, objetivo)</code> en tiempo O(n) usando un diccionario para guardar complementos vistos. Devuelve una tupla <code>(i, j)</code> con <code>i &lt; j</code> tal que <code>numeros[i] + numeros[j] == objetivo</code>, o <code>None</code> si no existe tal par.",    filename: "ej_e16_17.py",
     starterCode: `def dos_suman(numeros, objetivo):
     # Usa un diccionario {valor: indice} para resolver en O(n)
     pass
@@ -13535,8 +13515,7 @@ print(dos_suman(arr, 39997))`, expectedOutput: "(19998, 19999)" },
     id: "ej-e16-18",
     level: 2,
     title: "Ejercicio E16.18 (Nivel 2): Detección de anagramas en O(n)",
-    description: "Implementa `son_anagramas(a, b)` en tiempo O(n) usando un diccionario de frecuencias (sin usar `sorted()`), ignorando espacios y diferencias entre mayúsculas y minúsculas.",
-    filename: "ej_e16_18.py",
+    description: "Implementa <code>son_anagramas(a, b)</code> en tiempo O(n) usando un diccionario de frecuencias (sin usar <code>sorted()</code>), ignorando espacios y diferencias entre mayúsculas y minúsculas.",    filename: "ej_e16_18.py",
     starterCode: `def son_anagramas(a, b):
     # Compara frecuencias de caracteres en O(n) ignorando espacios y mayusculas
     pass
@@ -13574,8 +13553,7 @@ print(son_anagramas(s1, s2), son_anagramas(s1, s2[:-1] + 'x'))`, expectedOutput:
     id: "ej-e16-19",
     level: 3,
     title: "Ejercicio E16.19 (Nivel 3): Máximo subarreglo contiguo (Kadane O(n))",
-    description: "Implementa `maximo_subarreglo(numeros)` usando el algoritmo de Kadane en O(n) tiempo y O(1) memoria auxiliar. Devuelve la suma máxima de un subarreglo contiguo no vacío. Si `numeros` está vacía, lanza `ValueError`.",
-    filename: "ej_e16_19.py",
+    description: "Implementa <code>maximo_subarreglo(numeros)</code> usando el algoritmo de Kadane en O(n) tiempo y O(1) memoria auxiliar. Devuelve la suma máxima de un subarreglo contiguo no vacío. Si <code>numeros</code> está vacía, lanza <code>ValueError</code>.",    filename: "ej_e16_19.py",
     starterCode: `def maximo_subarreglo(numeros):
     # Algoritmo de Kadane en O(n); lanza ValueError si la lista esta vacia
     pass
@@ -13609,8 +13587,7 @@ print(maximo_subarreglo(datos))`, expectedOutput: "50000" },
     id: "ej-m16-mb-1",
     level: 1,
     title: "Mini Banco v4 · Etapa 1: Índice hash de cuentas y búsqueda binaria de cartola",
-    description: "Implementa `IndiceCuentas` (respaldado por un `dict` O(1)) con `registrar(cuenta_id, titular, saldo)` (lanza `ValueError` si `saldo < 0` o `cuenta_id` ya existe) y `obtener(cuenta_id)` (lanza `KeyError` si no existe). Además implementa `buscar_movimiento_binario(cartola, marca_tiempo)` sin usar `bisect`: recibe una secuencia ordenada ascendentemente de tuplas `(marca_tiempo, monto, glosa)` y devuelve el índice de la coincidencia o `-1`.",
-    filename: "ej_m16_mb_1.py",
+    description: "Implementa <code>IndiceCuentas</code> (respaldado por un <code>dict</code> O(1)) con <code>registrar(cuenta_id, titular, saldo)</code> (lanza <code>ValueError</code> si <code>saldo &lt; 0</code> o <code>cuenta_id</code> ya existe) y <code>obtener(cuenta_id)</code> (lanza <code>KeyError</code> si no existe). Además implementa <code>buscar_movimiento_binario(cartola, marca_tiempo)</code> sin usar <code>bisect</code>: recibe una secuencia ordenada ascendentemente de tuplas <code>(marca_tiempo, monto, glosa)</code> y devuelve el índice de la coincidencia o <code>-1</code>.",    filename: "ej_m16_mb_1.py",
     starterCode: `class IndiceCuentas:
     def __init__(self):
         self._cuentas = {}
@@ -13697,8 +13674,7 @@ print(pos, lc.accesos <= 35)`, expectedOutput: "9998 True" },
     id: "ej-m16-mb-2",
     level: 2,
     title: "Mini Banco v4 · Etapa 2: Cola FIFO manual de transferencias y Top-K con heap",
-    description: "Implementa `ColaTransferencias` usando nodos enlazados (sin `collections`/`deque`) con `encolar(transferencia)`, `procesar_siguiente()` (lanza `IndexError` si está vacía) y `__len__()`. Además implementa `top_k_transferencias(transferencias, k)` usando `heapq` que recibe tuplas `(monto, tx_id)` y devuelve las `k` tuplas de mayor monto ordenadas de mayor a menor (desempatando por `tx_id` ascendente).",
-    filename: "ej_m16_mb_2.py",
+    description: "Implementa <code>ColaTransferencias</code> usando nodos enlazados (sin <code>collections</code>/<code>deque</code>) con <code>encolar(transferencia)</code>, <code>procesar_siguiente()</code> (lanza <code>IndexError</code> si está vacía) y <code>__len__()</code>. Además implementa <code>top_k_transferencias(transferencias, k)</code> usando <code>heapq</code> que recibe tuplas <code>(monto, tx_id)</code> y devuelve las <code>k</code> tuplas de mayor monto ordenadas de mayor a menor (desempatando por <code>tx_id</code> ascendente).",    filename: "ej_m16_mb_2.py",
     starterCode: `import heapq
 
 
@@ -13806,8 +13782,7 @@ print(top_k_transferencias([(i, f'T{i:04d}') for i in range(500)], 2))`, expecte
     id: "ej-m16-mb-3",
     level: 3,
     title: "Mini Banco v4 · Etapa 3: Grafo de transferencias (BFS y detección de ciclos DFS)",
-    description: "Implementa dos funciones antifraude sobre una lista de transferencias dirigidas `(origen, destino)`: `saltos_minimos(transferencias, origen, destino)` devuelve el número mínimo de saltos con BFS (`0` si `origen == destino` y existe, o `-1` si no hay ruta); y `tiene_ciclo_triangulacion(transferencias)` devuelve `True` si el grafo dirigido contiene al menos un ciclo (detectado con DFS de 3 estados: 0=no visitado, 1=en ruta actual, 2=cerrado) o `False` en caso contrario.",
-    filename: "ej_m16_mb_3.py",
+    description: "Implementa dos funciones antifraude sobre una lista de transferencias dirigidas <code>(origen, destino)</code>: <code>saltos_minimos(transferencias, origen, destino)</code> devuelve el número mínimo de saltos con BFS (<code>0</code> si <code>origen == destino</code> y existe, o <code>-1</code> si no hay ruta); y <code>tiene_ciclo_triangulacion(transferencias)</code> devuelve <code>True</code> si el grafo dirigido contiene al menos un ciclo (detectado con DFS de 3 estados: 0=no visitado, 1=en ruta actual, 2=cerrado) o <code>False</code> en caso contrario.",    filename: "ej_m16_mb_3.py",
     starterCode: `from collections import deque
 
 
@@ -14177,8 +14152,7 @@ print(ubicar_montos('Codigo $50x y saldo $00'))`, expectedOutput: "[]\n[]" },
     id: "ej-e17-5",
     level: 1,
     title: "Ejercicio E17.5 (Nivel 1): Convertir fechas dd/mm/aaaa a ISO con grupos",
-    description: "Define <code>fechas_a_iso(texto)</code> usando <code>re.sub</code> con grupos de captura para transformar todas las fechas con formato <code>dd/mm/aaaa</code> (día `01–31`, mes `01–12`, año de 4 dígitos) a formato ISO <code>aaaa-mm-dd</code>, sin alterar fechas mal formadas como <code>99/99/2026</code> ni años de 2 dígitos.",
-    filename: "ej_e17_5.py",
+    description: "Define <code>fechas_a_iso(texto)</code> usando <code>re.sub</code> con grupos de captura para transformar todas las fechas con formato <code>dd/mm/aaaa</code> (día <code>01–31</code>, mes <code>01–12</code>, año de 4 dígitos) a formato ISO <code>aaaa-mm-dd</code>, sin alterar fechas mal formadas como <code>99/99/2026</code> ni años de 2 dígitos.",    filename: "ej_e17_5.py",
     starterCode: `import re
 
 
@@ -14271,8 +14245,7 @@ print(parsear_log(''))`, expectedOutput: "None\nNone" },
     id: "ej-m17-4-4",
     level: 3,
     title: "Ejercicio M17.4.4 (Nivel 3): Ajustar precios en texto con re.sub y función",
-    description: "Define <code>aplicar_reajuste(texto, porcentaje)</code> usando <code>re.sub</code> con una <strong>función</strong> de reemplazo: busca cada monto positivo <code>$N</code> en <code>texto</code> y lo reemplaza por <code>$nuevo</code> redondeado al entero más cercano (`round(n * (1 + porcentaje / 100))`), dejando intacto el resto del texto.",
-    filename: "ej_m17_4_4.py",
+    description: "Define <code>aplicar_reajuste(texto, porcentaje)</code> usando <code>re.sub</code> con una <strong>función</strong> de reemplazo: busca cada monto positivo <code>$N</code> en <code>texto</code> y lo reemplaza por <code>$nuevo</code> redondeado al entero más cercano (<code>round(n * (1 + porcentaje / 100))</code>), dejando intacto el resto del texto.",    filename: "ej_m17_4_4.py",
     starterCode: `import re
 
 
@@ -14305,8 +14278,7 @@ print(repr(aplicar_reajuste('', 10)))`, expectedOutput: "Libro $8990\n''" },
     id: "ej-e17-8",
     level: 2,
     title: "Ejercicio E17.8 (Nivel 2): Analizador de texto completo y determinista",
-    description: "Define <code>analizar_texto(texto, top_n=3)</code> que normalice <code>texto</code> a <code>NFC</code>, extraiga palabras de letras (incluyendo tildes y ñ) en minúsculas con <code>casefold()</code> y devuelva un diccionario con: <code>'total_palabras'</code>, <code>'vocabulario'</code> (cantidad de únicas), <code>'longitud_media'</code> (redondeada a 2 decimales, `0.0` si está vacío) y <code>'top'</code> (lista de las <code>top_n</code> tuplas <code>(palabra, freq)</code> ordenadas por <code>(-freq, palabra)</code>).",
-    filename: "ej_e17_8.py",
+    description: "Define <code>analizar_texto(texto, top_n=3)</code> que normalice <code>texto</code> a <code>NFC</code>, extraiga palabras de letras (incluyendo tildes y ñ) en minúsculas con <code>casefold()</code> y devuelva un diccionario con: <code>'total_palabras'</code>, <code>'vocabulario'</code> (cantidad de únicas), <code>'longitud_media'</code> (redondeada a 2 decimales, <code>0.0</code> si está vacío) y <code>'top'</code> (lista de las <code>top_n</code> tuplas <code>(palabra, freq)</code> ordenadas por <code>(-freq, palabra)</code>).",    filename: "ej_e17_8.py",
     starterCode: `import re
 import unicodedata
 
@@ -15085,8 +15057,7 @@ print(asyncio.run(ejecutar_con_timeout(nada(), 1.0, 'ERR')))`, expectedOutput: "
     id: "ej-e18-7",
     level: 2,
     title: "Ejercicio E18.7 (Nivel 2): Detectar el cuello de botella en un reporte de perfilado",
-    description: "Define <code>detectar_cuello_botella(perfiles)</code> que reciba una lista de tuplas <code>(nombre_funcion, llamadas, costo_total)</code> y devuelva un diccionario con <code>'funcion'</code> (la de mayor <code>costo_total</code>, desempatando alfabéticamente), <code>'porcentaje'</code> (porcentaje del costo total del sistema redondeado a 1 decimal) y <code>'costo_unitario'</code> (<code>costo_total / llamadas</code> redondeado a 2 decimales, `0.0` si `llamadas == 0`). Si <code>perfiles</code> está vacía o el costo total global es 0 devuelve <code>None</code>.",
-    filename: "ej_e18_7.py",
+    description: "Define <code>detectar_cuello_botella(perfiles)</code> que reciba una lista de tuplas <code>(nombre_funcion, llamadas, costo_total)</code> y devuelva un diccionario con <code>'funcion'</code> (la de mayor <code>costo_total</code>, desempatando alfabéticamente), <code>'porcentaje'</code> (porcentaje del costo total del sistema redondeado a 1 decimal) y <code>'costo_unitario'</code> (<code>costo_total / llamadas</code> redondeado a 2 decimales, <code>0.0</code> si <code>llamadas == 0</code>). Si <code>perfiles</code> está vacía o el costo total global es 0 devuelve <code>None</code>.",    filename: "ej_e18_7.py",
     starterCode: `def detectar_cuello_botella(perfiles):
     # Encuentra la funcion con mayor costo_total y calcula porcentaje y costo unitario
     pass
@@ -16249,7 +16220,7 @@ b.con.close()`, expectedOutput: "VAL_ERR\nVAL_ERR" },
     title: "1.1 Punto de entrada main(argv=None)",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>main(argv=None)</code> que use <code>sys.argv[1:]</code> cuando <code>argv is None</code>. Si recibe al menos un argumento, imprime <code>OK: &lt;primer_arg&gt;</code> y retorna <code>0</code>; si está vacío, imprime un mensaje en <code>sys.stderr</code> y retorna <code>1</code>.",
+    description: "Implementa <code>main(argv=None)</code> que use <code>sys.argv[1:]</code> cuando <code>argv is None</code>. Si recibe al menos un argumento, imprime <code>OK: &lt;primer_arg&gt;</code> y retorna <code>0</code>; si está vacío, imprime un mensaje en <code>sys.stderr</code> y retorna <code>1</code>.",
     starterCode: `import sys
 
 def main(argv=None):
@@ -16287,7 +16258,7 @@ print("RET", code, bool(err.getvalue().strip()))`, expectedOutput: "RET 1 True" 
     title: "1.2 Configuración con os.environ y código de salida",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>leer_modo(env)</code> que lea <code>env.get('MODO', 'seguro')</code>. Si el valor está en <code>('seguro', 'produccion')</code> lo retorna; si no, escribe un aviso en <code>sys.stderr</code> y llama a <code>sys.exit(2)</code>.",
+    description: "Implementa <code>leer_modo(env)</code> que lea <code>env.get('MODO', 'seguro')</code>. Si el valor está en <code>('seguro', 'produccion')</code> lo retorna; si no, escribe un aviso en <code>sys.stderr</code> y llama a <code>sys.exit(2)</code>.",
     starterCode: `import sys
 
 def leer_modo(env):
@@ -16325,7 +16296,7 @@ with contextlib.redirect_stderr(err):
     title: "2.1 Parser básico con argparse y prog",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>construir_parser()</code> que devuelva un <code>argparse.ArgumentParser(prog='feria.py')</code> con el posicional <code>archivo</code>, <code>--limite</code> (<code>type=int, default=10</code>), <code>--formato</code> (<code>choices=['csv', 'json'], default='csv'</code>) y la bandera <code>--dry-run</code> (<code>action='store_true'</code>).",
+    description: "Implementa <code>construir_parser()</code> que devuelva un <code>argparse.ArgumentParser(prog='feria.py')</code> con el posicional <code>archivo</code>, <code>--limite</code> (<code>type=int, default=10</code>), <code>--formato</code> (<code>choices=['csv', 'json'], default='csv'</code>) y la bandera <code>--dry-run</code> (<code>action='store_true'</code>).",
     starterCode: `import argparse
 
 def construir_parser():
@@ -16367,7 +16338,7 @@ with contextlib.redirect_stderr(err):
     title: "2.2 CLI de inventario con captura de SystemExit",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>ejecutar_cli(argv=None)</code> usando <code>argparse.ArgumentParser(prog='inventario.py')</code> con <code>--producto</code> (requerido), <code>--cantidad</code> (<code>type=int</code>, requerido) y <code>--urgente</code> (<code>action='store_true'</code>). Si el parseo falla, retorna <code>err.code</code> (<code>2</code>); si tiene éxito, imprime <code>&lt;producto&gt;:&lt;cantidad&gt;:&lt;urgente&gt;</code> y retorna <code>0</code>.",
+    description: "Implementa <code>ejecutar_cli(argv=None)</code> usando <code>argparse.ArgumentParser(prog='inventario.py')</code> con <code>--producto</code> (requerido), <code>--cantidad</code> (<code>type=int</code>, requerido) y <code>--urgente</code> (<code>action='store_true'</code>). Si el parseo falla, retorna <code>err.code</code> (<code>2</code>); si tiene éxito, imprime <code>&lt;producto&gt;:&lt;cantidad&gt;:&lt;urgente&gt;</code> y retorna <code>0</code>.",
     starterCode: `import argparse
 
 def ejecutar_cli(argv=None):
@@ -16407,7 +16378,7 @@ with contextlib.redirect_stderr(err):
     title: "2.3 Subcomandos con add_subparsers",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>parsear_banco(argv=None)</code> con <code>ArgumentParser(prog='cooperativa.py')</code> y <code>add_subparsers(dest='cmd', required=True)</code> para los subcomandos <code>depositar</code> (<code>--cuenta</code> y <code>--monto</code> int requeridos) y <code>saldo</code> (<code>--cuenta</code> requerido), retornando una tupla con los valores parseados o el código de salida si falla.",
+    description: "Implementa <code>parsear_banco(argv=None)</code> con <code>ArgumentParser(prog='cooperativa.py')</code> y <code>add_subparsers(dest='cmd', required=True)</code> para los subcomandos <code>depositar</code> (<code>--cuenta</code> y <code>--monto</code> int requeridos) y <code>saldo</code> (<code>--cuenta</code> requerido), retornando una tupla con los valores parseados o el código de salida si falla.",
     starterCode: `import argparse
 
 def parsear_banco(argv=None):
@@ -16451,7 +16422,7 @@ with contextlib.redirect_stderr(err):
     title: "3.1 Recorrido determinista con pathlib y sorted",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>listar_por_extension(carpeta, ext)</code> usando <code>pathlib.Path</code> para buscar recursivamente archivos cuya extensión coincida con <code>ext</code> (ej. <code>'.jpg'</code> o <code>'jpg'</code>, sin importar mayúsculas) y devolver una lista ordenada con sus rutas relativas en formato POSIX.",
+    description: "Implementa <code>listar_por_extension(carpeta, ext)</code> usando <code>pathlib.Path</code> para buscar recursivamente archivos cuya extensión coincida con <code>ext</code> (ej. <code>'.jpg'</code> o <code>'jpg'</code>, sin importar mayúsculas) y devolver una lista ordenada con sus rutas relativas en formato POSIX.",
     starterCode: `from pathlib import Path
 
 def listar_por_extension(carpeta, ext):
@@ -16503,7 +16474,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "3.2 Organizar por extensión con --dry-run",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>organizar_archivos(carpeta, dry_run=False)</code> que recorra en orden los archivos de primer nivel de <code>carpeta</code>, planifique mover cada uno a <code>&lt;ext&gt;/&lt;nombre&gt;</code> (<code>'sin_ext'</code> si no tiene extensión) y devuelva la lista de tuplas <code>(nombre, destino_relativo)</code>. Si <code>dry_run=True</code>, NO debe crear carpetas ni mover archivos.",
+    description: "Implementa <code>organizar_archivos(carpeta, dry_run=False)</code> que recorra en orden los archivos de primer nivel de <code>carpeta</code>, planifique mover cada uno a <code>&lt;ext&gt;/&lt;nombre&gt;</code> (<code>'sin_ext'</code> si no tiene extensión) y devuelva la lista de tuplas <code>(nombre, destino_relativo)</code>. Si <code>dry_run=True</code>, NO debe crear carpetas ni mover archivos.",
     starterCode: `from pathlib import Path
 import shutil
 
@@ -16561,7 +16532,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "3.3 Copia segura sin sobrescribir",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>copiar_seguro(origen, destino)</code> usando <code>pathlib.Path</code> y <code>shutil.copy2</code>. Si <code>origen</code> no existe, lanza <code>FileNotFoundError</code>; si <code>destino</code> ya existe, lanza <code>FileExistsError</code>; en caso contrario crea las carpetas padre de <code>destino</code> y copia el archivo.",
+    description: "Implementa <code>copiar_seguro(origen, destino)</code> usando <code>pathlib.Path</code> y <code>shutil.copy2</code>. Si <code>origen</code> no existe, lanza <code>FileNotFoundError</code>; si <code>destino</code> ya existe, lanza <code>FileExistsError</code>; en caso contrario crea las carpetas padre de <code>destino</code> y copia el archivo.",
     starterCode: `from pathlib import Path
 import shutil
 
@@ -16624,7 +16595,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "4.1 Separar stdout JSON de stderr",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>filtrar_flujo(flujo_in, flujo_out, flujo_err)</code> que lea líneas <code>item:valor</code> desde <code>flujo_in</code>. Las válidas (con <code>:</code> y entero válido) se acumulan como diccionarios <code>{'item': ..., 'valor': ...}</code> y se escriben en <code>flujo_out</code> como JSON. Las inválidas se reportan en <code>flujo_err</code>. Retorna <code>0</code> si no hubo errores de línea y <code>1</code> si hubo al menos uno.",
+    description: "Implementa <code>filtrar_flujo(flujo_in, flujo_out, flujo_err)</code> que lea líneas <code>item:valor</code> desde <code>flujo_in</code>. Las válidas (con <code>:</code> y entero válido) se acumulan como diccionarios <code>{'item': ..., 'valor': ...}</code> y se escriben en <code>flujo_out</code> como JSON. Las inválidas se reportan en <code>flujo_err</code>. Retorna <code>0</code> si no hubo errores de línea y <code>1</code> si hubo al menos uno.",
     starterCode: `import json
 
 def filtrar_flujo(flujo_in, flujo_out, flujo_err):
@@ -16682,7 +16653,7 @@ print(filtrar_flujo(inp, out, err), json.loads(out.getvalue()), bool(err.getvalu
     title: "4.2 Exportar CSV y registrar con logging a archivo",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>exportar_y_registrar(registros, csv_path, log_path)</code> que guarde <code>registros</code> (lista de dicts con claves <code>id</code>, <code>nombre</code>, <code>monto</code>) en <code>csv_path</code> usando <code>csv.DictWriter</code> con <code>newline=''</code> y UTF-8, y registre un mensaje <code>INFO</code> con la cantidad exportada en <code>log_path</code> mediante <code>logging.FileHandler</code> (cerrando y removiendo el handler al terminar).",
+    description: "Implementa <code>exportar_y_registrar(registros, csv_path, log_path)</code> que guarde <code>registros</code> (lista de dicts con claves <code>id</code>, <code>nombre</code>, <code>monto</code>) en <code>csv_path</code> usando <code>csv.DictWriter</code> con <code>newline=''</code> y UTF-8, y registre un mensaje <code>INFO</code> con la cantidad exportada en <code>log_path</code> mediante <code>logging.FileHandler</code> (cerrando y removiendo el handler al terminar).",
     starterCode: `import csv
 import logging
 from pathlib import Path
@@ -16750,7 +16721,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "5.1 Validación temprana e idempotencia",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>validar_y_ejecutar(carpeta, dry_run=False, err_stream=None)</code>. Si <code>carpeta</code> no existe o no es un directorio, escribe el error en <code>err_stream</code> (o <code>sys.stderr</code>) y retorna <code>(1, [])</code>. Si existe, organiza los archivos del primer nivel en subcarpetas por extensión de forma <strong>idempotente</strong> (sin re-procesar subcarpetas ni sobrescribir si ya existe en destino) y retorna <code>(0, movidos)</code>.",
+    description: "Implementa <code>validar_y_ejecutar(carpeta, dry_run=False, err_stream=None)</code>. Si <code>carpeta</code> no existe o no es un directorio, escribe el error en <code>err_stream</code> (o <code>sys.stderr</code>) y retorna <code>(1, [])</code>. Si existe, organiza los archivos del primer nivel en subcarpetas por extensión de forma <strong>idempotente</strong> (sin re-procesar subcarpetas ni sobrescribir si ya existe en destino) y retorna <code>(0, movidos)</code>.",
     starterCode: `from pathlib import Path
 import shutil
 import sys
@@ -16817,7 +16788,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "5.2 Organizador CLI completo",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>main(argv=None)</code> con <code>argparse.ArgumentParser(prog='organizar.py')</code> que acepte <code>carpeta</code> (posicional) y <code>--dry-run</code>. Captura <code>SystemExit</code> retornando <code>err.code</code>, retorna <code>1</code> si la carpeta no existe (con mensaje en <code>sys.stderr</code>), organiza por extensión de forma idempotente y retorna <code>0</code>.",
+    description: "Implementa <code>main(argv=None)</code> con <code>argparse.ArgumentParser(prog='organizar.py')</code> que acepte <code>carpeta</code> (posicional) y <code>--dry-run</code>. Captura <code>SystemExit</code> retornando <code>err.code</code>, retorna <code>1</code> si la carpeta no existe (con mensaje en <code>sys.stderr</code>), organiza por extensión de forma idempotente y retorna <code>0</code>.",
     starterCode: `import argparse
 from pathlib import Path
 import shutil
@@ -16890,7 +16861,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "5.3 CLI de resumen CSV a JSON con --dry-run",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>reporte_cli(argv=None, err_stream=None)</code> con <code>prog='reporte.py'</code> y opciones <code>--entrada</code> (requerida), <code>--salida</code> (requerida) y <code>--dry-run</code>. Si <code>--entrada</code> no existe, escribe en <code>err_stream</code> (o <code>sys.stderr</code>) y retorna <code>1</code>. Lee el CSV de entrada, calcula <code>{'filas': n}</code> y, salvo que <code>--dry-run</code> esté activo, escribe el JSON en <code>--salida</code>. Retorna <code>0</code>.",
+    description: "Implementa <code>reporte_cli(argv=None, err_stream=None)</code> con <code>prog='reporte.py'</code> y opciones <code>--entrada</code> (requerida), <code>--salida</code> (requerida) y <code>--dry-run</code>. Si <code>--entrada</code> no existe, escribe en <code>err_stream</code> (o <code>sys.stderr</code>) y retorna <code>1</code>. Lee el CSV de entrada, calcula <code>{'filas': n}</code> y, salvo que <code>--dry-run</code> esté activo, escribe el JSON en <code>--salida</code>. Retorna <code>0</code>.",
     starterCode: `import argparse
 import csv
 import json
@@ -16965,7 +16936,7 @@ with contextlib.redirect_stderr(err):
     title: "Mini Banco v8 — Etapa 1: Parser CLI con 4 subcomandos",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>crear_parser_minibanco()</code> que devuelva un <code>argparse.ArgumentParser(prog='minibanco')</code> con <code>add_subparsers(dest='cmd', required=True)</code> y los cuatro subcomandos: <code>depositar</code> (<code>--cuenta</code>, <code>--monto</code> int), <code>retirar</code> (<code>--cuenta</code>, <code>--monto</code> int), <code>saldo</code> (<code>--cuenta</code>) y <code>exportar</code> (<code>--salida</code>).",
+    description: "Implementa <code>crear_parser_minibanco()</code> que devuelva un <code>argparse.ArgumentParser(prog='minibanco')</code> con <code>add_subparsers(dest='cmd', required=True)</code> y los cuatro subcomandos: <code>depositar</code> (<code>--cuenta</code>, <code>--monto</code> int), <code>retirar</code> (<code>--cuenta</code>, <code>--monto</code> int), <code>saldo</code> (<code>--cuenta</code>) y <code>exportar</code> (<code>--salida</code>).",
     starterCode: `import argparse
 
 def crear_parser_minibanco():
@@ -17020,7 +16991,7 @@ with contextlib.redirect_stderr(err):
     title: "Mini Banco v8 — Etapa 2: Operaciones y errores de dominio",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>main(argv=None, repo=None, err_stream=None)</code> para los subcomandos <code>depositar</code>, <code>retirar</code> y <code>saldo</code> sobre cualquier <code>repo</code> con métodos <code>depositar</code>, <code>retirar</code> y <code>obtener</code>. Retorna <code>0</code> en éxito (imprimiendo <code>OK saldo=&lt;n&gt;</code> en depositar/retirar o <code>&lt;n&gt;</code> en saldo), <code>1</code> ante <code>KeyError</code>, <code>ValueError</code> o <code>sqlite3.IntegrityError</code> (escribiendo en <code>err_stream</code>/<code>stderr</code>), y <code>err.code</code> ante <code>SystemExit</code>.",
+    description: "Implementa <code>main(argv=None, repo=None, err_stream=None)</code> para los subcomandos <code>depositar</code>, <code>retirar</code> y <code>saldo</code> sobre cualquier <code>repo</code> con métodos <code>depositar</code>, <code>retirar</code> y <code>obtener</code>. Retorna <code>0</code> en éxito (imprimiendo <code>OK saldo=&lt;n&gt;</code> en depositar/retirar o <code>&lt;n&gt;</code> en saldo), <code>1</code> ante <code>KeyError</code>, <code>ValueError</code> o <code>sqlite3.IntegrityError</code> (escribiendo en <code>err_stream</code>/<code>stderr</code>), y <code>err.code</code> ante <code>SystemExit</code>.",
     starterCode: `import argparse
 import sqlite3
 import sys
@@ -17099,7 +17070,7 @@ with contextlib.redirect_stderr(err):
     title: "Mini Banco v8 — Etapa 3: CLI completa (JSON/Memoria + SQLite)",
     difficulty: "reto",
     level: 3,
-    prompt: "Completa <code>main(argv=None, repo=None, err_stream=None)</code> agregando el subcomando <code>exportar --salida &lt;ruta&gt;</code>, que exporte las cuentas obtenidas con <code>repo.listar_ordenadas()</code> (o ordenadas por <code>id</code>) a un CSV con cabeceras <code>id,titular,saldo</code>, <code>newline=''</code> y UTF-8 de forma idempotente, devolviendo <code>0</code>.",
+    description: "Completa <code>main(argv=None, repo=None, err_stream=None)</code> agregando el subcomando <code>exportar --salida &lt;ruta&gt;</code>, que exporte las cuentas obtenidas con <code>repo.listar_ordenadas()</code> (o ordenadas por <code>id</code>) a un CSV con cabeceras <code>id,titular,saldo</code>, <code>newline=''</code> y UTF-8 de forma idempotente, devolviendo <code>0</code>.",
     starterCode: `import argparse
 import csv
 from pathlib import Path
@@ -17221,7 +17192,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "1.1 Construir URLs seguras con urlencode",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>construir_url_busqueda(base, termino, categoria)</code> usando <code>urllib.parse.urlencode</code> para devolver <code>&lt;base&gt;?&lt;consulta&gt;</code> con los parámetros <code>q</code> y <code>cat</code> correctamente codificados (incluyendo espacios, tildes y <code>&amp;</code>).",
+    description: "Implementa <code>construir_url_busqueda(base, termino, categoria)</code> usando <code>urllib.parse.urlencode</code> para devolver <code>&lt;base&gt;?&lt;consulta&gt;</code> con los parámetros <code>q</code> y <code>cat</code> correctamente codificados (incluyendo espacios, tildes y <code>&amp;</code>).",
     starterCode: `from urllib.parse import urlencode
 
 def construir_url_busqueda(base, termino, categoria):
@@ -17254,7 +17225,7 @@ print(parse_qs(urlparse(u).query))`, expectedOutput: "{'q': ['ñandú'], 'cat': 
     title: "1.2 Inspeccionar petición y clasificar estado HTTP",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>resumir_respuesta(estado, cabeceras)</code> usando <code>http.HTTPStatus</code> para devolver una tupla <code>(frase, es_exito, tipo_contenido)</code> donde <code>frase</code> es la frase oficial de <code>HTTPStatus(estado).phrase</code>, <code>es_exito</code> es <code>True</code> si <code>200 &lt;= estado &lt; 300</code>, y <code>tipo_contenido</code> es el valor de <code>Content-Type</code> (sin distinguir mayúsculas) o <code>'desconocido'</code>.",
+    description: "Implementa <code>resumir_respuesta(estado, cabeceras)</code> usando <code>http.HTTPStatus</code> para devolver una tupla <code>(frase, es_exito, tipo_contenido)</code> donde <code>frase</code> es la frase oficial de <code>HTTPStatus(estado).phrase</code>, <code>es_exito</code> es <code>True</code> si <code>200 &lt;= estado &lt; 300</code>, y <code>tipo_contenido</code> es el valor de <code>Content-Type</code> (sin distinguir mayúsculas) o <code>'desconocido'</code>.",
     starterCode: `from http import HTTPStatus
 
 def resumir_respuesta(estado, cabeceras):
@@ -17284,7 +17255,7 @@ def resumir_respuesta(estado, cabeceras):
     title: "2.1 Construir respuesta JSON determinista",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>respuesta_json(estado, datos)</code> que devuelva un diccionario con <code>'estado'</code>, <code>'cabeceras'</code> (incluyendo <code>'Content-Type': 'application/json; charset=utf-8'</code>) y <code>'cuerpo'</code> serializado con <code>json.dumps(..., ensure_ascii=False, sort_keys=True)</code>.",
+    description: "Implementa <code>respuesta_json(estado, datos)</code> que devuelva un diccionario con <code>'estado'</code>, <code>'cabeceras'</code> (incluyendo <code>'Content-Type': 'application/json; charset=utf-8'</code>) y <code>'cuerpo'</code> serializado con <code>json.dumps(..., ensure_ascii=False, sort_keys=True)</code>.",
     starterCode: `import json
 
 def respuesta_json(estado, datos):
@@ -17317,7 +17288,7 @@ print(r["estado"], r["cabeceras"]["Content-Type"], r["cuerpo"])`, expectedOutput
     title: "2.2 Validar reserva de consultorio (400 vs 409 vs 422)",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>procesar_reserva(cuerpo_raw, ocupadas)</code> que parsee <code>cuerpo_raw</code> como JSON (<code>400</code> si falla), verifique que sea dict con <code>'paciente'</code> (str no vacío) y <code>'hora'</code> (str no vacío) (<code>422</code> si falla), y compruebe si <code>hora</code> está en <code>ocupadas</code> (<code>409</code> si ya existe). Si todo es válido, agrega la hora a <code>ocupadas</code> y retorna <code>(201, {'estado': 'confirmada', 'hora': hora})</code>.",
+    description: "Implementa <code>procesar_reserva(cuerpo_raw, ocupadas)</code> que parsee <code>cuerpo_raw</code> como JSON (<code>400</code> si falla), verifique que sea dict con <code>'paciente'</code> (str no vacío) y <code>'hora'</code> (str no vacío) (<code>422</code> si falla), y compruebe si <code>hora</code> está en <code>ocupadas</code> (<code>409</code> si ya existe). Si todo es válido, agrega la hora a <code>ocupadas</code> y retorna <code>(201, {'estado': 'confirmada', 'hora': hora})</code>.",
     starterCode: `import json
 
 def procesar_reserva(cuerpo_raw, ocupadas):
@@ -17361,7 +17332,7 @@ print(procesar_reserva('[]', oc)[0], procesar_reserva('{"paciente":"","hora":"11
     title: "2.3 Validar ítem de feria agrícola",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>validar_producto_feria(cuerpo_raw)</code> que devuelva <code>400</code> ante JSON inválido, <code>422</code> si falta <code>'nombre'</code> (str no vacío) o <code>'precio'</code> (entero positivo, rechazando booleanos), y <code>200</code> con <code>{'nombre': nombre.strip(), 'precio': precio}</code> si es válido.",
+    description: "Implementa <code>validar_producto_feria(cuerpo_raw)</code> que devuelva <code>400</code> ante JSON inválido, <code>422</code> si falta <code>'nombre'</code> (str no vacío) o <code>'precio'</code> (entero positivo, rechazando booleanos), y <code>200</code> con <code>{'nombre': nombre.strip(), 'precio': precio}</code> si es válido.",
     starterCode: `import json
 
 def validar_producto_feria(cuerpo_raw):
@@ -17401,7 +17372,7 @@ def validar_producto_feria(cuerpo_raw):
     title: "3.1 Cliente de tarifas con transporte inyectable",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>obtener_tarifa(ruta_id, transporte)</code> que llame a <code>transporte('GET', f'/tarifas/{ruta_id}')</code>. Si el estado es <code>200</code>, parsea el JSON y devuelve <code>{'ok': True, 'valor': datos['valor']}</code>; si el estado no es <code>200</code>, devuelve <code>{'ok': False, 'error': f'http_{estado}'}</code>; si el JSON está roto o falta <code>'valor'</code>, devuelve <code>{'ok': False, 'error': 'invalido'}</code>; ante <code>TimeoutError</code> devuelve <code>{'ok': False, 'error': 'timeout'}</code>.",
+    description: "Implementa <code>obtener_tarifa(ruta_id, transporte)</code> que llame a <code>transporte('GET', f'/tarifas/{ruta_id}')</code>. Si el estado es <code>200</code>, parsea el JSON y devuelve <code>{'ok': True, 'valor': datos['valor']}</code>; si el estado no es <code>200</code>, devuelve <code>{'ok': False, 'error': f'http_{estado}'}</code>; si el JSON está roto o falta <code>'valor'</code>, devuelve <code>{'ok': False, 'error': 'invalido'}</code>; ante <code>TimeoutError</code> devuelve <code>{'ok': False, 'error': 'timeout'}</code>.",
     starterCode: `import json
 
 def obtener_tarifa(ruta_id, transporte):
@@ -17442,7 +17413,7 @@ print(obtener_tarifa("T1", t_to), obtener_tarifa("T1", lambda m, u: {"estado": 5
     title: "3.2 Reintentos solo ante fallos transitorios",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>consultar_con_reintentos(url, transporte, max_intentos=3)</code> que llame a <code>transporte('GET', url)</code>. Reintenta únicamente ante <code>TimeoutError</code> o códigos <code>5xx</code> (<code>estado >= 500</code>). Ante <code>200</code> retorna <code>(True, intento, json.loads(cuerpo))</code>; ante <code>4xx</code> se detiene inmediatamente y retorna <code>(False, intento, estado)</code>; si agota intentos retorna <code>(False, max_intentos, 'agotado')</code>.",
+    description: "Implementa <code>consultar_con_reintentos(url, transporte, max_intentos=3)</code> que llame a <code>transporte('GET', url)</code>. Reintenta únicamente ante <code>TimeoutError</code> o códigos <code>5xx</code> (<code>estado >= 500</code>). Ante <code>200</code> retorna <code>(True, intento, json.loads(cuerpo))</code>; ante <code>4xx</code> se detiene inmediatamente y retorna <code>(False, intento, estado)</code>; si agota intentos retorna <code>(False, max_intentos, 'agotado')</code>.",
     starterCode: `import json
 
 def consultar_con_reintentos(url, transporte, max_intentos=3):
@@ -17489,7 +17460,7 @@ print(consultar_con_reintentos("/u", tr, max_intentos=3))`, expectedOutput: "(Fa
     title: "3.3 Paginar catálogo de feria sin red",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>recopilar_catalogo(transporte)</code> que solicite <code>GET /productos?pagina=1</code>, <code>pagina=2</code>, etc. (armando la URL con <code>urlencode</code>) hasta que la lista <code>'items'</code> venga vacía o cualquier respuesta tenga estado distinto de <code>200</code> (en cuyo caso retorna <code>None</code>), devolviendo la lista total de nombres.",
+    description: "Implementa <code>recopilar_catalogo(transporte)</code> que solicite <code>GET /productos?pagina=1</code>, <code>pagina=2</code>, etc. (armando la URL con <code>urlencode</code>) hasta que la lista <code>'items'</code> venga vacía o cualquier respuesta tenga estado distinto de <code>200</code> (en cuyo caso retorna <code>None</code>), devolviendo la lista total de nombres.",
     starterCode: `import json
 from urllib.parse import urlencode
 
@@ -17534,7 +17505,7 @@ print(recopilar_catalogo(tr))`, expectedOutput: "None" },
     title: "4.1 Enrutador con parámetros dinámicos",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>enrutar(metodo, ruta)</code> analizando los segmentos de <code>ruta</code> (usando <code>strip('/').split('/')</code>) para reconocer: <code>GET /productos</code> → <code>('listar', None)</code>, <code>GET /productos/{id}</code> → <code>('detalle', id)</code>, <code>POST /productos/{id}/stock</code> → <code>('sumar_stock', id)</code> y cualquier otra combinación → <code>(None, None)</code>.",
+    description: "Implementa <code>enrutar(metodo, ruta)</code> analizando los segmentos de <code>ruta</code> (usando <code>strip('/').split('/')</code>) para reconocer: <code>GET /productos</code> → <code>('listar', None)</code>, <code>GET /productos/{id}</code> → <code>('detalle', id)</code>, <code>POST /productos/{id}/stock</code> → <code>('sumar_stock', id)</code> y cualquier otra combinación → <code>(None, None)</code>.",
     starterCode: `def enrutar(metodo, ruta):
     pass
 `,
@@ -17568,7 +17539,7 @@ print(enrutar("POST", "/productos/P-42/stock"))`, expectedOutput: "('listar', No
     title: "4.2 Servidor puro con validación antes de mutar",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>manejar_stock(solicitud, inventario)</code> donde <code>inventario</code> es un dict <code>{id: cantidad}</code>. Soporta <code>GET /items/{id}</code> (<code>200</code> o <code>404</code>) y <code>POST /items/{id}/retiros</code> con cuerpo JSON <code>{'cantidad': int &gt; 0}</code> (<code>400</code> si JSON roto, <code>422</code> si cantidad inválida/bool, <code>404</code> si no existe el id, <code>409</code> si cantidad &gt; stock sin mutar, <code>200</code> si descuenta).",
+    description: "Implementa <code>manejar_stock(solicitud, inventario)</code> donde <code>inventario</code> es un dict <code>{id: cantidad}</code>. Soporta <code>GET /items/{id}</code> (<code>200</code> o <code>404</code>) y <code>POST /items/{id}/retiros</code> con cuerpo JSON <code>{'cantidad': int &gt; 0}</code> (<code>400</code> si JSON roto, <code>422</code> si cantidad inválida/bool, <code>404</code> si no existe el id, <code>409</code> si cantidad &gt; stock sin mutar, <code>200</code> si descuenta).",
     starterCode: `import json
 
 def manejar_stock(solicitud, inventario):
@@ -17624,7 +17595,7 @@ print(manejar_stock({"metodo": "POST", "ruta": "/items/A/retiros", "cuerpo": "{"
     title: "4.3 Aplicación WSGI como función pura",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>app_wsgi(environ, start_response)</code> compatible con WSGI: ante <code>GET /ping</code> llama a <code>start_response('200 OK', [('Content-Type', 'application/json; charset=utf-8')])</code> y devuelve <code>[b'{\"pong\": true}']</code> (serializado con <code>json.dumps(..., sort_keys=True).encode('utf-8')</code>); ante otra ruta responde <code>404 Not Found</code> con <code>{\"error\": \"no_encontrado\"}</code>.",
+    description: "Implementa <code>app_wsgi(environ, start_response)</code> compatible con WSGI: ante <code>GET /ping</code> llama a <code>start_response('200 OK', [('Content-Type', 'application/json; charset=utf-8')])</code> y devuelve <code>[b'{\"pong\": true}']</code> (serializado con <code>json.dumps(..., sort_keys=True).encode('utf-8')</code>); ante otra ruta responde <code>404 Not Found</code> con <code>{\"error\": \"no_encontrado\"}</code>.",
     starterCode: `import json
 
 def app_wsgi(environ, start_response):
@@ -17672,7 +17643,7 @@ print(cap["st"], isinstance(res[0], bytes))`, expectedOutput: "404 Not Found Tru
     title: "5.1 Guardia de token Bearer y límite de tamaño",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>validar_seguridad(solicitud, token_esperado, max_bytes=1024)</code>. Primero verifica que la cabecera <code>Authorization</code> (sin importar mayúsculas de la clave) coincida con <code>f'Bearer {token_esperado}'</code> usando <code>hmac.compare_digest</code> (<code>401</code> si falla). Luego verifica que <code>cuerpo</code> codificado en UTF-8 no supere <code>max_bytes</code> (<code>413</code> si excede). Si pasa ambos filtros, retorna <code>200</code>.",
+    description: "Implementa <code>validar_seguridad(solicitud, token_esperado, max_bytes=1024)</code>. Primero verifica que la cabecera <code>Authorization</code> (sin importar mayúsculas de la clave) coincida con <code>f'Bearer {token_esperado}'</code> usando <code>hmac.compare_digest</code> (<code>401</code> si falla). Luego verifica que <code>cuerpo</code> codificado en UTF-8 no supere <code>max_bytes</code> (<code>413</code> si excede). Si pasa ambos filtros, retorna <code>200</code>.",
     starterCode: `import hmac
 
 def validar_seguridad(solicitud, token_esperado, max_bytes=1024):
@@ -17707,7 +17678,7 @@ def validar_seguridad(solicitud, token_esperado, max_bytes=1024):
     title: "5.2 Parseo seguro contra eval e inyección de rutas",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>procesar_entrada_segura(identificador, cuerpo_raw)</code> que valide que <code>identificador</code> cumpla el patrón alfanumérico seguro <code>^[A-Za-z0-9_-]{2,20}$</code> (retornando <code>(400, 'id_invalido')</code> si falla) y parsee <code>cuerpo_raw</code> exclusivamente con <code>json.loads</code> (retornando <code>(400, 'json_invalido')</code> si falla o si no es dict; nunca uses <code>eval</code> ni <code>exec</code>). Si todo es válido retorna <code>(200, datos)</code>.",
+    description: "Implementa <code>procesar_entrada_segura(identificador, cuerpo_raw)</code> que valide que <code>identificador</code> cumpla el patrón alfanumérico seguro <code>^[A-Za-z0-9_-]{2,20}$</code> (retornando <code>(400, 'id_invalido')</code> si falla) y parsee <code>cuerpo_raw</code> exclusivamente con <code>json.loads</code> (retornando <code>(400, 'json_invalido')</code> si falla o si no es dict; nunca uses <code>eval</code> ni <code>exec</code>). Si todo es válido retorna <code>(200, datos)</code>.",
     starterCode: `import json
 import re
 
@@ -17747,7 +17718,7 @@ def procesar_entrada_segura(identificador, cuerpo_raw):
     title: "Mini Banco v9 — Etapa 1: GET /cuentas/{id} y POST /cuentas/{id}/depositos",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>manejar_basico(solicitud, repo, token_esperado='tok-demo-seguro')</code> con autenticación Bearer (<code>401</code>), <code>GET /cuentas/{id}</code> (<code>200</code> o <code>404</code>) y <code>POST /cuentas/{id}/depositos</code> (<code>400</code> JSON roto, <code>422</code> si <code>monto</code> no es entero positivo o es bool, <code>404</code> si la cuenta no existe, <code>201</code> con la cuenta actualizada). Serializa cuerpos con <code>sort_keys=True</code>.",
+    description: "Implementa <code>manejar_basico(solicitud, repo, token_esperado='tok-demo-seguro')</code> con autenticación Bearer (<code>401</code>), <code>GET /cuentas/{id}</code> (<code>200</code> o <code>404</code>) y <code>POST /cuentas/{id}/depositos</code> (<code>400</code> JSON roto, <code>422</code> si <code>monto</code> no es entero positivo o es bool, <code>404</code> si la cuenta no existe, <code>201</code> con la cuenta actualizada). Serializa cuerpos con <code>sort_keys=True</code>.",
     starterCode: `import hmac
 import json
 
@@ -17818,7 +17789,7 @@ print(manejar_basico({"metodo": "POST", "ruta": "/cuentas/A/depositos", "cabecer
     title: "Mini Banco v9 — Etapa 2: POST /transferencias con 409 y 422",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>manejar_transferencia(cuerpo_raw, repo)</code> para <code>POST /transferencias</code>: devuelve <code>400</code> si el JSON es inválido; <code>422</code> si faltan <code>origen</code>/<code>destino</code>, son iguales, o <code>monto</code> no es entero positivo (rechazando bool); <code>404</code> si alguna cuenta no existe (<code>KeyError</code>); <code>409</code> si hay saldo insuficiente (<code>ValueError</code> o <code>sqlite3.IntegrityError</code>) sin alterar saldos; y <code>201</code> con el resultado si tiene éxito.",
+    description: "Implementa <code>manejar_transferencia(cuerpo_raw, repo)</code> para <code>POST /transferencias</code>: devuelve <code>400</code> si el JSON es inválido; <code>422</code> si faltan <code>origen</code>/<code>destino</code>, son iguales, o <code>monto</code> no es entero positivo (rechazando bool); <code>404</code> si alguna cuenta no existe (<code>KeyError</code>); <code>409</code> si hay saldo insuficiente (<code>ValueError</code> o <code>sqlite3.IntegrityError</code>) sin alterar saldos; y <code>201</code> con el resultado si tiene éxito.",
     starterCode: `import json
 import sqlite3
 
@@ -17879,7 +17850,7 @@ print(manejar_transferencia('{"origen":"A","destino":"Z","monto":100}', R())["es
     title: "Mini Banco v9 — Etapa 3: API completa intercambiable (JSON y SQLite)",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa la función completa <code>manejar(solicitud, repo, token_esperado='tok-demo-seguro')</code> integrando autenticación <code>401</code>, <code>GET /cuentas/{id}</code>, <code>POST /cuentas/{id}/depositos</code> y <code>POST /transferencias</code> con códigos <code>200/201/400/401/404/409/422</code> y respuestas idénticas tanto con repositorio JSON/Memoria como con SQLite.",
+    description: "Implementa la función completa <code>manejar(solicitud, repo, token_esperado='tok-demo-seguro')</code> integrando autenticación <code>401</code>, <code>GET /cuentas/{id}</code>, <code>POST /cuentas/{id}/depositos</code> y <code>POST /transferencias</code> con códigos <code>200/201/400/401/404/409/422</code> y respuestas idénticas tanto con repositorio JSON/Memoria como con SQLite.",
     starterCode: `import hmac
 import json
 import sqlite3
@@ -18010,7 +17981,7 @@ print(manejar({"metodo": "GET", "ruta": "/otra", "cabeceras": {"Authorization": 
     title: "1.1 Sumar montos CSV con comas y Decimal",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>sumar_ventas_csv(texto_csv)</code> que lea un CSV con columnas <code>producto,monto</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>, sume los montos válidos con <code>Decimal</code> (ignorando filas con <code>monto</code> vacío) y devuelva el total como <code>Decimal</code>.",
+    description: "Implementa <code>sumar_ventas_csv(texto_csv)</code> que lea un CSV con columnas <code>producto,monto</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>, sume los montos válidos con <code>Decimal</code> (ignorando filas con <code>monto</code> vacío) y devuelva el total como <code>Decimal</code>.",
     starterCode: `import csv
 from decimal import Decimal
 import io
@@ -18049,7 +18020,7 @@ print(sumar_ventas_csv(c))`, expectedOutput: "0.3" },
     title: "1.2 Parsear fechas y precios desde CSV",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>cargar_registros(texto_csv)</code> que lea un CSV con columnas <code>fecha,item,precio</code> usando <code>csv.DictReader</code>, convierta <code>fecha</code> con <code>datetime.date.fromisoformat</code> y <code>precio</code> a <code>Decimal</code> (si falta precio déjalo en <code>None</code>), devolviendo la lista de tuplas <code>(mes_YYYY_MM, item, precio)</code>.",
+    description: "Implementa <code>cargar_registros(texto_csv)</code> que lea un CSV con columnas <code>fecha,item,precio</code> usando <code>csv.DictReader</code>, convierta <code>fecha</code> con <code>datetime.date.fromisoformat</code> y <code>precio</code> a <code>Decimal</code> (si falta precio déjalo en <code>None</code>), devolviendo la lista de tuplas <code>(mes_YYYY_MM, item, precio)</code>.",
     starterCode: `import csv
 import datetime
 from decimal import Decimal
@@ -18089,7 +18060,7 @@ print(cargar_registros(c))`, expectedOutput: "[('2026-09', 'Harina, 1kg', Decima
     title: "2.1 Limpiar y contar descartes en CSV",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>limpiar_consumos(texto_csv)</code> que lea filas <code>id,valor</code> con <code>csv.DictReader</code>, descarte filas con <code>valor</code> no numérico (capturando <code>InvalidOperation</code>) o &lt;= <code>0</code>, y devuelva <code>(valores_decimal, descartados)</code>.",
+    description: "Implementa <code>limpiar_consumos(texto_csv)</code> que lea filas <code>id,valor</code> con <code>csv.DictReader</code>, descarte filas con <code>valor</code> no numérico (capturando <code>InvalidOperation</code>) o &lt;= <code>0</code>, y devuelva <code>(valores_decimal, descartados)</code>.",
     starterCode: `import csv
 from decimal import Decimal, InvalidOperation
 import io
@@ -18132,7 +18103,7 @@ print(limpiar_consumos(c))`, expectedOutput: "([Decimal('12.5'), Decimal('8.0')]
     title: "2.2 Deduplicar preservando orden y normalizando texto",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>deduplicar_categorias(lista_pares)</code> donde cada par es <code>(id_reg, categoria)</code>. Normaliza <code>categoria</code> eliminando tildes con <code>unicodedata.normalize('NFD', ...)</code>, quitando marcas <code>'Mn'</code>, colapsando espacios y aplicando <code>.casefold()</code>. Elimina duplicados por <code>(id_reg, cat_normalizada)</code> preservando el orden original y devuelve <code>(limpios, descartados)</code>.",
+    description: "Implementa <code>deduplicar_categorias(lista_pares)</code> donde cada par es <code>(id_reg, categoria)</code>. Normaliza <code>categoria</code> eliminando tildes con <code>unicodedata.normalize('NFD', ...)</code>, quitando marcas <code>'Mn'</code>, colapsando espacios y aplicando <code>.casefold()</code>. Elimina duplicados por <code>(id_reg, cat_normalizada)</code> preservando el orden original y devuelve <code>(limpios, descartados)</code>.",
     starterCode: `import unicodedata
 
 def deduplicar_categorias(lista_pares):
@@ -18175,7 +18146,7 @@ print(deduplicar_categorias(d))`, expectedOutput: "([('R1', 'panaderia'), ('R2',
     title: "2.3 Imputar faltantes con mediana explícita",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>imputar_con_mediana(valores)</code> que reciba una lista de números o <code>None</code>. Calcula la mediana de los valores no nulos con <code>statistics.median</code> (si no hay ningún valor no nulo, devuelve <code>([], 0)</code>), reemplaza cada <code>None</code> con esa mediana y devuelve <code>(lista_completa, cantidad_imputada)</code>.",
+    description: "Implementa <code>imputar_con_mediana(valores)</code> que reciba una lista de números o <code>None</code>. Calcula la mediana de los valores no nulos con <code>statistics.median</code> (si no hay ningún valor no nulo, devuelve <code>([], 0)</code>), reemplaza cada <code>None</code> con esa mediana y devuelve <code>(lista_completa, cantidad_imputada)</code>.",
     starterCode: `import statistics
 
 def imputar_con_mediana(valores):
@@ -18215,7 +18186,7 @@ def imputar_con_mediana(valores):
     title: "3.1 Resumen seguro con media, mediana y stdev",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>resumir_serie(valores)</code> usando <code>statistics</code>. Si <code>valores</code> está vacío, retorna <code>None</code>. Si tiene 1 elemento, retorna <code>{'n': 1, 'media': round(x, 2), 'mediana': round(x, 2), 'stdev': 0.0}</code>. Con 2 o más elementos, usa <code>mean</code>, <code>median</code> y <code>stdev</code> redondeados a 2 decimales.",
+    description: "Implementa <code>resumir_serie(valores)</code> usando <code>statistics</code>. Si <code>valores</code> está vacío, retorna <code>None</code>. Si tiene 1 elemento, retorna <code>{'n': 1, 'media': round(x, 2), 'mediana': round(x, 2), 'stdev': 0.0}</code>. Con 2 o más elementos, usa <code>mean</code>, <code>median</code> y <code>stdev</code> redondeados a 2 decimales.",
     starterCode: `import statistics
 
 def resumir_serie(valores):
@@ -18253,7 +18224,7 @@ def resumir_serie(valores):
     title: "3.2 Detectar valores atípicos por mediana",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>detectar_atipicos(valores, factor=2)</code> usando <code>statistics.median</code>. Si <code>valores</code> está vacío devuelve <code>[]</code>. Devuelve los valores estrictamente mayores a <code>factor * mediana</code>, ordenados de menor a mayor.",
+    description: "Implementa <code>detectar_atipicos(valores, factor=2)</code> usando <code>statistics.median</code>. Si <code>valores</code> está vacío devuelve <code>[]</code>. Devuelve los valores estrictamente mayores a <code>factor * mediana</code>, ordenados de menor a mayor.",
     starterCode: `import statistics
 
 def detectar_atipicos(valores, factor=2):
@@ -18285,7 +18256,7 @@ def detectar_atipicos(valores, factor=2):
     title: "3.3 Moda determinista con empates",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>modas_ordenadas(elementos)</code> que devuelva la lista ordenada alfabéticamente de todas las modas (usando <code>statistics.multimode</code> o <code>Counter</code>, evitando que un empate dependa del orden de aparición), o <code>[]</code> si la entrada está vacía.",
+    description: "Implementa <code>modas_ordenadas(elementos)</code> que devuelva la lista ordenada alfabéticamente de todas las modas (usando <code>statistics.multimode</code> o <code>Counter</code>, evitando que un empate dependa del orden de aparición), o <code>[]</code> si la entrada está vacía.",
     starterCode: `import statistics
 
 def modas_ordenadas(elementos):
@@ -18315,7 +18286,7 @@ def modas_ordenadas(elementos):
     title: "4.1 Agrupar con itertools.groupby ordenando primero",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>sumar_por_categoria(filas)</code> donde cada fila es <code>(categoria, monto_decimal)</code>. Ordena primero por <code>operator.itemgetter(0)</code>, agrupa con <code>itertools.groupby</code> y devuelve una lista de tuplas <code>(categoria, subtotal_decimal)</code> ordenada por categoría.",
+    description: "Implementa <code>sumar_por_categoria(filas)</code> donde cada fila es <code>(categoria, monto_decimal)</code>. Ordena primero por <code>operator.itemgetter(0)</code>, agrupa con <code>itertools.groupby</code> y devuelve una lista de tuplas <code>(categoria, subtotal_decimal)</code> ordenada por categoría.",
     starterCode: `from decimal import Decimal
 import itertools
 import operator
@@ -18355,7 +18326,7 @@ print(sumar_por_categoria([("Agua", Decimal("1.5")), ("Agua", Decimal("2.5"))]))
     title: "4.2 Top N determinista con Counter",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>top_productos(ventas, n)</code> usando <code>collections.Counter</code> para devolver los <code>n</code> productos más vendidos ordenados por frecuencia descendente y, ante empate, alfabéticamente ascendente (<code>sorted(..., key=lambda p: (-p[1], p[0]))</code>).",
+    description: "Implementa <code>top_productos(ventas, n)</code> usando <code>collections.Counter</code> para devolver los <code>n</code> productos más vendidos ordenados por frecuencia descendente y, ante empate, alfabéticamente ascendente (<code>sorted(..., key=lambda p: (-p[1], p[0]))</code>).",
     starterCode: `from collections import Counter
 
 def top_productos(ventas, n):
@@ -18385,7 +18356,7 @@ def top_productos(ventas, n):
     title: "4.3 Tabla cruzada mes × categoría",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>tabla_cruzada(movs)</code> donde cada elemento es <code>(mes, categoria, monto_decimal)</code>. Devuelve un diccionario ordenado por mes donde cada mes mapea a un diccionario ordenado por categoría con la suma <code>Decimal</code> (<code>{mes: {cat: Decimal(...)}}</code>).",
+    description: "Implementa <code>tabla_cruzada(movs)</code> donde cada elemento es <code>(mes, categoria, monto_decimal)</code>. Devuelve un diccionario ordenado por mes donde cada mes mapea a un diccionario ordenado por categoría con la suma <code>Decimal</code> (<code>{mes: {cat: Decimal(...)}}</code>).",
     starterCode: `from collections import defaultdict
 from decimal import Decimal
 
@@ -18421,7 +18392,7 @@ print(tabla_cruzada([("2026-01", "A", Decimal("0.1")), ("2026-01", "A", Decimal(
     title: "5.1 Gráfico de barras en texto alineado",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>dibujar_barras(pares, ancho=10)</code> donde <code>pares</code> es una lista de <code>(etiqueta, valor_int)</code>. Ordena por etiqueta con <code>sorted()</code>, alinea etiquetas a la izquierda con <code>ljust</code> al ancho máximo, dibuja <code>round((v / max_v) * ancho)</code> símbolos <code>'#'</code> (<code>0</code> si <code>max_v == 0</code>) alineados a la izquierda a <code>ancho</code> y el valor al final (<code>f'{lbl.ljust(w)} | {bar.ljust(ancho)} | {v}'</code>).",
+    description: "Implementa <code>dibujar_barras(pares, ancho=10)</code> donde <code>pares</code> es una lista de <code>(etiqueta, valor_int)</code>. Ordena por etiqueta con <code>sorted()</code>, alinea etiquetas a la izquierda con <code>ljust</code> al ancho máximo, dibuja <code>round((v / max_v) * ancho)</code> símbolos <code>'#'</code> (<code>0</code> si <code>max_v == 0</code>) alineados a la izquierda a <code>ancho</code> y el valor al final (<code>f'{lbl.ljust(w)} | {bar.ljust(ancho)} | {v}'</code>).",
     starterCode: `def dibujar_barras(pares, ancho=10):
     pass
 `,
@@ -18453,7 +18424,7 @@ print(tabla_cruzada([("2026-01", "A", Decimal("0.1")), ("2026-01", "A", Decimal(
     title: "5.2 Generador de SVG accesible y determinista",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>generar_svg(pares, titulo)</code> que devuelva una cadena SVG válida con <code>&lt;svg ...&gt;</code>, <code>&lt;title&gt;</code> escapado con <code>html.escape</code>, <code>&lt;desc&gt;</code> y un <code>&lt;rect ... width='...' /&gt;</code> más <code>&lt;text&gt;</code> escapado por cada par ordenado por etiqueta (con ancho máximo <code>100</code> y protegido contra <code>max_v == 0</code>).",
+    description: "Implementa <code>generar_svg(pares, titulo)</code> que devuelva una cadena SVG válida con <code>&lt;svg ...&gt;</code>, <code>&lt;title&gt;</code> escapado con <code>html.escape</code>, <code>&lt;desc&gt;</code> y un <code>&lt;rect ... width='...' /&gt;</code> más <code>&lt;text&gt;</code> escapado por cada par ordenado por etiqueta (con ancho máximo <code>100</code> y protegido contra <code>max_v == 0</code>).",
     starterCode: `import html
 
 def generar_svg(pares, titulo):
@@ -18494,7 +18465,7 @@ print(generar_svg(d, "Demo") == generar_svg(d, "Demo"))`, expectedOutput: "True"
     title: "Mini Banco v10 — Etapa 1: Ingesta CSV con Decimal y conteo de descartes",
     difficulty: "guiado",
     level: 1,
-    prompt: "Implementa <code>ingestar_movimientos(texto_csv)</code> que lea un CSV con columnas <code>id_tx,fecha,categoria,monto</code> usando <code>csv.DictReader</code>. Descarta duplicados por <code>id_tx</code> y filas cuyo <code>monto</code> no sea <code>Decimal</code> válido &gt; 0. Devuelve <code>(validos, desc_formato, desc_duplicados)</code> donde cada elemento válido es un dict con <code>id_tx</code>, <code>mes</code> (<code>YYYY-MM</code>), <code>categoria</code> y <code>monto</code> (<code>Decimal</code>).",
+    description: "Implementa <code>ingestar_movimientos(texto_csv)</code> que lea un CSV con columnas <code>id_tx,fecha,categoria,monto</code> usando <code>csv.DictReader</code>. Descarta duplicados por <code>id_tx</code> y filas cuyo <code>monto</code> no sea <code>Decimal</code> válido &gt; 0. Devuelve <code>(validos, desc_formato, desc_duplicados)</code> donde cada elemento válido es un dict con <code>id_tx</code>, <code>mes</code> (<code>YYYY-MM</code>), <code>categoria</code> y <code>monto</code> (<code>Decimal</code>).",
     starterCode: `import csv
 from decimal import Decimal, InvalidOperation
 import io
@@ -18546,7 +18517,7 @@ print(sum((x["monto"] for x in v)))`, expectedOutput: "0.3" },
     title: "Mini Banco v10 — Etapa 2: Totales por categoría, mes y atípicos",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>analizar_movimientos(movs)</code> sobre la lista limpia de dicts de la Etapa 1. Devuelve un dict con <code>por_categoria</code> (ordenado), <code>por_mes</code> (ordenado), <code>media</code> (<code>Decimal</code> redondeada a 2 dec o <code>Decimal('0.00')</code> si vacío), <code>mediana</code> (<code>Decimal</code>) y <code>atipicos</code> (lista ordenada de <code>id_tx</code> con <code>monto &gt; 2 * mediana</code>).",
+    description: "Implementa <code>analizar_movimientos(movs)</code> sobre la lista limpia de dicts de la Etapa 1. Devuelve un dict con <code>por_categoria</code> (ordenado), <code>por_mes</code> (ordenado), <code>media</code> (<code>Decimal</code> redondeada a 2 dec o <code>Decimal('0.00')</code> si vacío), <code>mediana</code> (<code>Decimal</code>) y <code>atipicos</code> (lista ordenada de <code>id_tx</code> con <code>monto &gt; 2 * mediana</code>).",
     starterCode: `from collections import defaultdict
 from decimal import Decimal
 import statistics
@@ -18605,7 +18576,7 @@ print(r["mediana"], r["atipicos"])`, expectedOutput: "500 []" },
     title: "Mini Banco v10 — Etapa 3: Reporte integral, histograma y exportación CSV",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>generar_reporte_minibanco(texto_csv, csv_salida_path)</code> que integre ingesta (descartando inválidas y duplicadas y reportando cuántas se descartaron), resumen estadístico, histograma de texto por categoría (ancho <code>10</code>) y exportación del resumen por categoría (<code>categoria,total</code>) a <code>csv_salida_path</code> con <code>csv.DictWriter</code> (<code>newline=''</code>, UTF-8), devolviendo el diccionario resumen completo.",
+    description: "Implementa <code>generar_reporte_minibanco(texto_csv, csv_salida_path)</code> que integre ingesta (descartando inválidas y duplicadas y reportando cuántas se descartaron), resumen estadístico, histograma de texto por categoría (ancho <code>10</code>) y exportación del resumen por categoría (<code>categoria,total</code>) a <code>csv_salida_path</code> con <code>csv.DictWriter</code> (<code>newline=''</code>, UTF-8), devolviendo el diccionario resumen completo.",
     starterCode: `from collections import defaultdict
 import csv
 from decimal import Decimal, InvalidOperation
@@ -18710,7 +18681,7 @@ with tempfile.TemporaryDirectory() as tmp:
     title: "Portafolio Etapa 1: Ingesta CSV de feria con conteo de descartes",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>cargar_catalogo_feria(texto_csv)</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>. Columnas: <code>id,nombre,categoria,precio,stock</code>. Descarta duplicados por <code>id</code> y filas donde <code>precio</code> no sea <code>Decimal &gt; 0</code> o <code>stock</code> no sea entero &gt;= 0. Retorna <code>(catalogo_dict, descartados_formato, descartados_duplicados)</code>.",
+    description: "Implementa <code>cargar_catalogo_feria(texto_csv)</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>. Columnas: <code>id,nombre,categoria,precio,stock</code>. Descarta duplicados por <code>id</code> y filas donde <code>precio</code> no sea <code>Decimal &gt; 0</code> o <code>stock</code> no sea entero &gt;= 0. Retorna <code>(catalogo_dict, descartados_formato, descartados_duplicados)</code>.",
     starterCode: `import csv
 from decimal import Decimal, InvalidOperation
 import io
@@ -18761,7 +18732,7 @@ print(cargar_catalogo_feria(c))`, expectedOutput: "({}, 1, 0)" },
     title: "Portafolio Etapa 2: Reporte estadístico con Decimal e histograma",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>resumen_ventas_feria(ventas)</code> donde cada venta es un dict <code>{'categoria': str, 'total': Decimal}</code>. Devuelve un dict con <code>por_categoria</code> (ordenado), <code>media</code> (<code>Decimal</code> a 2 dec o <code>0.00</code> si vacío), <code>mediana</code> (<code>Decimal</code>) y <code>histograma</code> (barras de texto ancho 10 ordenadas por categoría).",
+    description: "Implementa <code>resumen_ventas_feria(ventas)</code> donde cada venta es un dict <code>{'categoria': str, 'total': Decimal}</code>. Devuelve un dict con <code>por_categoria</code> (ordenado), <code>media</code> (<code>Decimal</code> a 2 dec o <code>0.00</code> si vacío), <code>mediana</code> (<code>Decimal</code>) y <code>histograma</code> (barras de texto ancho 10 ordenadas por categoría).",
     starterCode: `from collections import defaultdict
 from decimal import Decimal
 import statistics
@@ -18813,7 +18784,7 @@ print(r["por_categoria"]["A"])`, expectedOutput: "0.3" },
     title: "Portafolio Etapa 3 (Arnés Oficial): API completa del Gestor de Feria",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>manejar_feria(solicitud, estado)</code> sobre <code>estado = {'productos': {id: {'id','nombre','categoria','precio':Decimal,'stock':int}}, 'ventas': []}</code>. Soporta: <code>GET /productos/{id}</code> (<code>200</code>/<code>404</code>), <code>POST /ventas</code> con cuerpo JSON <code>{'id': str, 'cantidad': int &gt; 0}</code> (<code>400</code> JSON roto, <code>422</code> esquema/cantidad bool/negativa, <code>404</code> producto inexistente, <code>409</code> stock insuficiente sin mutar, <code>201</code> descontando stock y registrando venta <code>{'categoria', 'total'}</code>) y <code>GET /reporte</code> (<code>200</code> con totales por categoría como str, media y mediana). Serializa respuestas con <code>sort_keys=True</code>.",
+    description: "Implementa <code>manejar_feria(solicitud, estado)</code> sobre <code>estado = {'productos': {id: {'id','nombre','categoria','precio':Decimal,'stock':int}}, 'ventas': []}</code>. Soporta: <code>GET /productos/{id}</code> (<code>200</code>/<code>404</code>), <code>POST /ventas</code> con cuerpo JSON <code>{'id': str, 'cantidad': int &gt; 0}</code> (<code>400</code> JSON roto, <code>422</code> esquema/cantidad bool/negativa, <code>404</code> producto inexistente, <code>409</code> stock insuficiente sin mutar, <code>201</code> descontando stock y registrando venta <code>{'categoria', 'total'}</code>) y <code>GET /reporte</code> (<code>200</code> con totales por categoría como str, media y mediana). Serializa respuestas con <code>sort_keys=True</code>.",
     starterCode: `from collections import defaultdict
 from decimal import Decimal
 import json
@@ -18919,7 +18890,7 @@ print(correr() == correr(), correr())`, expectedOutput: 'True {"media": "0.15", 
     title: "Examen Fundamentos 1: Liquidación de pasajes",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>liquidar_pasajes(tramos, tarifa_base)</code> donde <code>tramos</code> es una lista de enteros (km por viaje). Cada viaje cuesta <code>tarifa_base + km * 10</code>, pero si <code>km &gt; 20</code> se aplica un 10 % de descuento entero (<code>* 9 // 10</code>) sobre ese viaje. Devuelve el total acumulado.",
+    description: "Implementa <code>liquidar_pasajes(tramos, tarifa_base)</code> donde <code>tramos</code> es una lista de enteros (km por viaje). Cada viaje cuesta <code>tarifa_base + km * 10</code>, pero si <code>km &gt; 20</code> se aplica un 10 % de descuento entero (<code>* 9 // 10</code>) sobre ese viaje. Devuelve el total acumulado.",
     starterCode: `def liquidar_pasajes(tramos, tarifa_base):
     pass
 `,
@@ -18949,7 +18920,7 @@ print(correr() == correr(), correr())`, expectedOutput: 'True {"media": "0.15", 
     title: "Examen Fundamentos 2: Inventario agrupado por rubro",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>agrupar_stock(lotes)</code> que reciba una lista de tuplas <code>(rubro, unidades)</code> (ignorando unidades &lt;= 0) y devuelva un diccionario <code>{rubro: total_unidades}</code>.",
+    description: "Implementa <code>agrupar_stock(lotes)</code> que reciba una lista de tuplas <code>(rubro, unidades)</code> (ignorando unidades &lt;= 0) y devuelva un diccionario <code>{rubro: total_unidades}</code>.",
     starterCode: `def agrupar_stock(lotes):
     pass
 `,
@@ -18977,7 +18948,7 @@ print(correr() == correr(), correr())`, expectedOutput: 'True {"media": "0.15", 
     title: "Examen Programador 1: CajaRegistradora con serialización JSON",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa la clase <code>CajaRegistradora</code> con <code>__init__(self, nombre)</code>, <code>cobrar(self, monto)</code> (lanza <code>ValueError</code> si <code>monto &lt;= 0</code>) y <code>exportar_json(self)</code> que devuelva una cadena JSON con <code>nombre</code> y <code>total</code> usando <code>json.dumps(..., sort_keys=True)</code>.",
+    description: "Implementa la clase <code>CajaRegistradora</code> con <code>__init__(self, nombre)</code>, <code>cobrar(self, monto)</code> (lanza <code>ValueError</code> si <code>monto &lt;= 0</code>) y <code>exportar_json(self)</code> que devuelva una cadena JSON con <code>nombre</code> y <code>total</code> usando <code>json.dumps(..., sort_keys=True)</code>.",
     starterCode: `import json
 
 class CajaRegistradora:
@@ -19019,7 +18990,7 @@ except ValueError:
     title: "Examen Programador 2: Generador filtrado y comprensión",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa el generador <code>pares_positivos(nums)</code> usando <code>yield</code> que emita únicamente los enteros pares estrictamente mayores que cero, y <code>cuadrados_unicos(nums)</code> que devuelva una lista ordenada con los cuadrados únicos de esos pares.",
+    description: "Implementa el generador <code>pares_positivos(nums)</code> usando <code>yield</code> que emita únicamente los enteros pares estrictamente mayores que cero, y <code>cuadrados_unicos(nums)</code> que devuelva una lista ordenada con los cuadrados únicos de esos pares.",
     starterCode: `def pares_positivos(nums):
     pass
 
@@ -19053,7 +19024,7 @@ print(inspect.isgeneratorfunction(pares_positivos))`, expectedOutput: "True" },
     title: "Examen Profesional 1: Dataclass ordenada y validación",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Define un <code>@dataclass(order=True, frozen=True)</code> llamado <code>Tarea</code> con campos <code>prioridad: int</code> y <code>nombre: str</code>, y una función <code>ordenar_tareas(lista)</code> que las devuelva ordenadas de menor a mayor prioridad.",
+    description: "Define un <code>@dataclass(order=True, frozen=True)</code> llamado <code>Tarea</code> con campos <code>prioridad: int</code> y <code>nombre: str</code>, y una función <code>ordenar_tareas(lista)</code> que las devuelva ordenadas de menor a mayor prioridad.",
     starterCode: `from dataclasses import dataclass
 
 def ordenar_tareas(lista):
@@ -19091,7 +19062,7 @@ except Exception as e:
     title: "Examen Profesional 2: Parseo de pyproject.toml con tomllib",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>leer_version_proyecto(toml_txt)</code> usando <code>tomllib.loads</code> que devuelva una tupla <code>(nombre, version)</code> desde la sección <code>[project]</code>, o <code>None</code> si falta la sección o alguna clave.",
+    description: "Implementa <code>leer_version_proyecto(toml_txt)</code> usando <code>tomllib.loads</code> que devuelva una tupla <code>(nombre, version)</code> desde la sección <code>[project]</code>, o <code>None</code> si falta la sección o alguna clave.",
     starterCode: `import tomllib
 
 def leer_version_proyecto(toml_txt):
@@ -19124,7 +19095,7 @@ def leer_version_proyecto(toml_txt):
     title: "Examen Algorítmico 1: Búsqueda binaria manual",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>buscar_binaria(ordenados, objetivo)</code> sin usar <code>bisect</code> ni búsqueda lineal, devolviendo el índice donde aparece <code>objetivo</code> o <code>-1</code> si no está.",
+    description: "Implementa <code>buscar_binaria(ordenados, objetivo)</code> sin usar <code>bisect</code> ni búsqueda lineal, devolviendo el índice donde aparece <code>objetivo</code> o <code>-1</code> si no está.",
     starterCode: `def buscar_binaria(ordenados, objetivo):
     pass
 `,
@@ -19159,7 +19130,7 @@ print(buscar_binaria(a, 14000), buscar_binaria(a, 14001))`, expectedOutput: "700
     title: "Examen Algorítmico 2: Distancia mínima BFS en grafo",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa <code>distancia_bfs(grafo, inicio, fin)</code> usando <code>collections.deque</code> para devolver el número mínimo de aristas entre <code>inicio</code> y <code>fin</code>, o <code>-1</code> si no son alcanzables.",
+    description: "Implementa <code>distancia_bfs(grafo, inicio, fin)</code> usando <code>collections.deque</code> para devolver el número mínimo de aristas entre <code>inicio</code> y <code>fin</code>, o <code>-1</code> si no son alcanzables.",
     starterCode: `from collections import deque
 
 def distancia_bfs(grafo, inicio, fin):
@@ -19201,7 +19172,7 @@ print(distancia_bfs(g, "A", "A"), distancia_bfs(g, "A", "Z"))`, expectedOutput: 
     title: "Examen Experto 1: Extractor Unicode con regex nombrada",
     difficulty: "aplicado",
     level: 2,
-    prompt: "Implementa <code>extraer_folios(linea)</code> normalizando a <code>NFC</code> y usando <code>re.finditer</code> con grupos con nombre <code>(?P&lt;codigo&gt;[A-Z]{2}-\\d{3})</code> para devolver la lista de códigos encontrados.",
+    description: "Implementa <code>extraer_folios(linea)</code> normalizando a <code>NFC</code> y usando <code>re.finditer</code> con grupos con nombre <code>(?P&lt;codigo&gt;[A-Z]{2}-\\d{3})</code> para devolver la lista de códigos encontrados.",
     starterCode: `import re
 import unicodedata
 
@@ -19234,7 +19205,7 @@ def extraer_folios(linea):
     title: "Examen Experto 2: Lote asyncio seguro con Lock",
     difficulty: "reto",
     level: 3,
-    prompt: "Implementa la corrutina <code>sumar_seguro(deltas)</code> que ejecute tareas concurrentes con <code>asyncio.gather</code> protegiendo la actualización del acumulador compartido con <code>asyncio.Lock()</code> (sin <code>time.sleep</code>) y devuelva el total entero.",
+    description: "Implementa la corrutina <code>sumar_seguro(deltas)</code> que ejecute tareas concurrentes con <code>asyncio.gather</code> protegiendo la actualización del acumulador compartido con <code>asyncio.Lock()</code> (sin <code>time.sleep</code>) y devuelva el total entero.",
     starterCode: `import asyncio
 
 async def sumar_seguro(deltas):
