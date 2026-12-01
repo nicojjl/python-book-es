@@ -514,8 +514,6 @@
           if (errorAlertEl && outputEl.classList.contains("has-error")) {
             errorAlertEl.textContent = outputEl.textContent || "";
           }
-        } catch (err) {
-          if (errorAlertEl) errorAlertEl.textContent = err.message || String(err);
         } finally {
           runBtn.disabled = false;
           runBtn.removeAttribute("aria-busy");

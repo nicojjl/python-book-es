@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const indexHtml = fs.readFileSync("index.html", "utf8");
 const stylesCss = fs.readFileSync("styles.css", "utf8");
@@ -83,5 +84,12 @@ const prmCount = (stylesCss.match(/@media\s*\(\s*prefers-reduced-motion:\s*reduc
 assert.equal(prmCount, 1, `styles.css debe tener exactamente 1 bloque prefers-reduced-motion (actual: ${prmCount})`);
 assert.match(stylesCss, /@media\s*\(\s*forced-colors:\s*active\s*\)/, "styles.css debe incluir @media (forced-colors: active)");
 console.log("  ✅ styles.css (:focus-visible global, prefers-reduced-motion único, forced-colors)");
+
+// 5. Sintaxis JS de todos los scripts del cliente
+const clientScripts = ["app.js", "sw.js", ...fs.readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => path.join("js", f))];
+for (const sf of clientScripts) {
+  new vm.Script(fs.readFileSync(sf, "utf8"), { filename: sf });
+}
+console.log(`  ✅ ${clientScripts.length} scripts del cliente sin errores de sintaxis`);
 
 console.log("\n✅ test:a11y OK.");

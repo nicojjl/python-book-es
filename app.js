@@ -1145,7 +1145,7 @@
   }
 
   function initServiceWorker() {
-    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator) || !navigator.serviceWorker) return;
 
     let refreshing = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
