@@ -258,3 +258,20 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   6. `mweb-resumen`: Resumen de la Ruta Web y APIs (tabla situación → código de estado).
   7. `mweb-proyecto-minibanco-v9`: Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite.
   - *Efecto sobre índice y `localStorage`:* M0–M18, `mdb` y `mauto` conservan exactamente sus módulos, orden, IDs y progreso guardado. `mweb` se agrega al final de `track-rutas` sumando 7 capítulos y 16 ejercicios (`ej-mweb-*`).
+
+## D32. Lote 5D — Ruta opcional de Datos con biblioteca estándar (`mdatos`) y Mini Banco v10 (2026-11-30)
+
+- **Tabla de viabilidad técnica en Pyodide 0.26.4 vs CPython 3.12 (cero dependencias externas):**
+  - *Ejecutable real (biblioteca estándar en ambos):* `csv` (`reader`, `DictReader`, `DictWriter`, `io.StringIO` con campos con comas, comillas y vacíos), `statistics` (`mean`, `median`, `mode`, `stdev`, `quantiles`, `correlation`, `StatisticsError`), `collections` (`Counter`, `defaultdict`), `itertools` (`groupby`, `accumulate`, `islice`), `decimal.Decimal` (aritmética exacta para dinero), `fractions.Fraction`, `math`, `random.Random(42)` (Mersenne Twister MT19937 idéntico entre CPython 3.12 y Pyodide 0.26.4: `[82, 15, 4, 95, 36]`), `datetime.date` con fechas fijas, `operator.itemgetter` y `sorted(..., key=...)`.
+  - *Solo lectura / referencia conceptual (no cargado en el navegador):* comparaciones breves con `pandas` y `matplotlib` rotuladas explícitamente «No se ejecuta aquí; requiere instalar pandas/matplotlib en tu computador».
+- **Formato de carga y política de datos sintéticos:**
+  - Los conjuntos de datos (ventas de una feria, asistencia a un taller, consumo de agua de un edificio, temperaturas mensuales) se incluyen como cadenas CSV embebidas en `io.StringIO(...)` y se rotulan explícitamente como **«datos de ejemplo inventados»** sin datos personales reales.
+- **Estructura de `mdatos` ("Ruta: Datos", `track-rutas` opcional):**
+  1. `mdatos-leccion-1`: Datos tabulares y lectura CSV real (`csv.DictReader`, comas, comillas, vacíos).
+  2. `mdatos-leccion-2`: Limpiar datos (faltantes, tipos mal formados, duplicados, normalización de texto M17).
+  3. `mdatos-leccion-3`: Resumir datos (`statistics`, media vs mediana, dispersión, atípicos, correlación ≠ causalidad).
+  4. `mdatos-leccion-4`: Agrupar y transformar (`Counter`, `defaultdict`, `groupby` con orden previo, tablas cruzadas).
+  5. `mdatos-leccion-5`: Visualizar sin librerías (histogramas/barras en texto con `ljust`/`rjust` y SVG determinista accesible).
+  6. `mdatos-resumen`: Resumen de la Ruta de Datos (tabla pregunta sobre los datos → herramienta estándar).
+  7. `mdatos-proyecto-minibanco-v10`: Proyecto: Mini Banco v10 — Reporte estadístico y exportación CSV con `Decimal`.
+  - *Efecto sobre índice y `localStorage`:* M0–M18, `mdb`, `mauto` y `mweb` conservan exactamente sus módulos, orden, IDs y progreso guardado. `mdatos` se agrega al final de `track-rutas` sumando 7 capítulos y 16 ejercicios (`ej-mdatos-*`).

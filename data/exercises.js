@@ -18004,4 +18004,704 @@ print(manejar({"metodo": "GET", "ruta": "/otra", "cabeceras": {"Authorization": 
     astChecks: [{"requireFunctions": ["manejar"], "message": "Define manejar."}, {"requireImports": ["hmac", "json", "sqlite3"], "message": "Importa hmac, json y sqlite3."}, {"forbidCalls": ["eval", "exec"], "message": "No uses eval ni exec."}],
   },
 
+  "ej-mdatos-1-1": {
+    id: "ej-mdatos-1-1",
+    chapterId: "mdatos-leccion-1",
+    title: "1.1 Sumar montos CSV con comas y Decimal",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>sumar_ventas_csv(texto_csv)</code> que lea un CSV con columnas <code>producto,monto</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>, sume los montos válidos con <code>Decimal</code> (ignorando filas con <code>monto</code> vacío) y devuelva el total como <code>Decimal</code>.",
+    starterCode: `import csv
+from decimal import Decimal
+import io
+
+def sumar_ventas_csv(texto_csv):
+    pass
+`,
+    solution: `import csv
+from decimal import Decimal
+import io
+
+def sumar_ventas_csv(texto_csv):
+    total = Decimal("0")
+    for fila in csv.DictReader(io.StringIO(texto_csv)):
+        raw = fila["monto"].strip()
+        if raw:
+            total += Decimal(raw)
+    return total`,
+    hints: [
+      "Usa csv.DictReader(io.StringIO(texto_csv)) para respetar comillas.",
+      "Comprueba if fila['monto'].strip(): antes de convertir a Decimal.",
+      "Inicializa total = Decimal('0')."
+    ],
+    tests: [
+      { label: "CSV con comillas, comas y fila vacía", inputs: [], appendCode: `c = 'producto,monto\\n"Aceite, oliva",3200.10\\nPan,800.20\\nSal,\\n'
+print(sumar_ventas_csv(c))`, expectedOutput: "4000.30" },
+      { label: "Caso borde: archivo solo con cabecera", inputs: [], appendCode: `print(sumar_ventas_csv("producto,monto\\n"))`, expectedOutput: "0" },
+      { label: "Caso oculto: suma exacta 0.1 + 0.2", inputs: [], hidden: true, appendCode: `c = 'producto,monto\\n"A, 1",0.1\\n"B, 2",0.2\\n'
+print(sumar_ventas_csv(c))`, expectedOutput: "0.3" },
+    ],
+    astChecks: [{"requireFunctions": ["sumar_ventas_csv"], "message": "Define sumar_ventas_csv."}, {"requireImports": ["csv", "decimal", "io"], "message": "Importa csv, decimal e io."}, {"forbidCalls": ["split"], "message": "Usa csv.DictReader en vez de split()."}],
+  },
+  "ej-mdatos-1-2": {
+    id: "ej-mdatos-1-2",
+    chapterId: "mdatos-leccion-1",
+    title: "1.2 Parsear fechas y precios desde CSV",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>cargar_registros(texto_csv)</code> que lea un CSV con columnas <code>fecha,item,precio</code> usando <code>csv.DictReader</code>, convierta <code>fecha</code> con <code>datetime.date.fromisoformat</code> y <code>precio</code> a <code>Decimal</code> (si falta precio déjalo en <code>None</code>), devolviendo la lista de tuplas <code>(mes_YYYY_MM, item, precio)</code>.",
+    starterCode: `import csv
+import datetime
+from decimal import Decimal
+import io
+
+def cargar_registros(texto_csv):
+    pass
+`,
+    solution: `import csv
+import datetime
+from decimal import Decimal
+import io
+
+def cargar_registros(texto_csv):
+    res = []
+    for f in csv.DictReader(io.StringIO(texto_csv)):
+        mes = datetime.date.fromisoformat(f["fecha"].strip()).strftime("%Y-%m")
+        p = Decimal(f["precio"].strip()) if f["precio"].strip() else None
+        res.append((mes, f["item"].strip(), p))
+    return res`,
+    hints: [
+      "Usa datetime.date.fromisoformat(...).strftime('%Y-%m').",
+      "Usa Decimal(...) solo cuando f['precio'].strip() no esté vacío.",
+      "Devuelve una lista de tuplas (mes, item, precio)."
+    ],
+    tests: [
+      { label: "Registros con comas y faltantes", inputs: [], appendCode: `c = 'fecha,item,precio\\n2026-09-14,"Harina, 1kg",1450.50\\n2026-10-01,Sal,\\n'
+print(cargar_registros(c))`, expectedOutput: "[('2026-09', 'Harina, 1kg', Decimal('1450.50')), ('2026-10', 'Sal', None)]" },
+      { label: "Caso borde: una sola fila", inputs: [], appendCode: `print(cargar_registros("fecha,item,precio\\n2026-01-05,Te,900\\n"))`, expectedOutput: "[('2026-01', 'Te', Decimal('900'))]" },
+      { label: "Caso oculto: CSV vacío", inputs: [], hidden: true, appendCode: `print(cargar_registros("fecha,item,precio\\n"))`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireFunctions": ["cargar_registros"], "message": "Define cargar_registros."}, {"requireImports": ["csv", "datetime", "decimal"], "message": "Importa csv, datetime y decimal."}],
+  },
+  "ej-mdatos-2-1": {
+    id: "ej-mdatos-2-1",
+    chapterId: "mdatos-leccion-2",
+    title: "2.1 Limpiar y contar descartes en CSV",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>limpiar_consumos(texto_csv)</code> que lea filas <code>id,valor</code> con <code>csv.DictReader</code>, descarte filas con <code>valor</code> no numérico (capturando <code>InvalidOperation</code>) o &lt;= <code>0</code>, y devuelva <code>(valores_decimal, descartados)</code>.",
+    starterCode: `import csv
+from decimal import Decimal, InvalidOperation
+import io
+
+def limpiar_consumos(texto_csv):
+    pass
+`,
+    solution: `import csv
+from decimal import Decimal, InvalidOperation
+import io
+
+def limpiar_consumos(texto_csv):
+    validos, desc = [], 0
+    for f in csv.DictReader(io.StringIO(texto_csv)):
+        try:
+            v = Decimal(f["valor"].strip())
+            if v <= 0:
+                desc += 1
+            else:
+                validos.append(v)
+        except InvalidOperation:
+            desc += 1
+    return validos, desc`,
+    hints: [
+      "Captura InvalidOperation al convertir f['valor'].strip() con Decimal.",
+      "Incrementa desc también cuando v <= 0.",
+      "Devuelve la tupla (validos, desc)."
+    ],
+    tests: [
+      { label: "Filtra N/A, vacío y negativos contando descartes", inputs: [], appendCode: `c = "id,valor\\n1,12.5\\n2,N/A\\n3,-4\\n4,\\n5,8.0\\n"
+print(limpiar_consumos(c))`, expectedOutput: "([Decimal('12.5'), Decimal('8.0')], 3)" },
+      { label: "Caso borde: todas inválidas", inputs: [], appendCode: `print(limpiar_consumos("id,valor\\n1,x\\n2,0\\n"))`, expectedOutput: "([], 2)" },
+      { label: "Caso oculto: archivo vacío", inputs: [], hidden: true, appendCode: `print(limpiar_consumos("id,valor\\n"))`, expectedOutput: "([], 0)" },
+    ],
+    astChecks: [{"requireFunctions": ["limpiar_consumos"], "message": "Define limpiar_consumos."}, {"requireImports": ["csv", "decimal"], "message": "Importa csv y decimal."}, {"requireTryExcept": true, "message": "Captura InvalidOperation con try/except."}],
+  },
+  "ej-mdatos-2-2": {
+    id: "ej-mdatos-2-2",
+    chapterId: "mdatos-leccion-2",
+    title: "2.2 Deduplicar preservando orden y normalizando texto",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>deduplicar_categorias(lista_pares)</code> donde cada par es <code>(id_reg, categoria)</code>. Normaliza <code>categoria</code> eliminando tildes con <code>unicodedata.normalize('NFD', ...)</code>, quitando marcas <code>'Mn'</code>, colapsando espacios y aplicando <code>.casefold()</code>. Elimina duplicados por <code>(id_reg, cat_normalizada)</code> preservando el orden original y devuelve <code>(limpios, descartados)</code>.",
+    starterCode: `import unicodedata
+
+def deduplicar_categorias(lista_pares):
+    pass
+`,
+    solution: `import unicodedata
+
+def _norm(txt):
+    t = " ".join(txt.strip().split())
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn").casefold()
+
+def deduplicar_categorias(lista_pares):
+    vistos = set()
+    limpios, desc = [], 0
+    for rid, cat in lista_pares:
+        nc = _norm(cat)
+        clave = (rid.strip(), nc)
+        if clave in vistos:
+            desc += 1
+        else:
+            vistos.add(clave)
+            limpios.append((rid.strip(), nc))
+    return limpios, desc`,
+    hints: [
+      "Usa unicodedata.normalize('NFD', ...) y filtra unicodedata.category(c) != 'Mn'.",
+      "Usa un set vistos solo para detectar repetidos, agregando a una lista.",
+      "Devuelve (limpios, desc)."
+    ],
+    tests: [
+      { label: "Unifica tildes, espacios y detecta duplicado", inputs: [], appendCode: `d = [("R1", " Panadería "), ("R2", "Lácteos"), ("R1", "panaderia")]
+print(deduplicar_categorias(d))`, expectedOutput: "([('R1', 'panaderia'), ('R2', 'lacteos')], 1)" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(deduplicar_categorias([]))`, expectedOutput: "([], 0)" },
+      { label: "Caso oculto: todos iguales con distinto caso", inputs: [], hidden: true, appendCode: `print(deduplicar_categorias([("X", "Café"), ("X", "CAFE"), ("X", "café  ")]))`, expectedOutput: "([('X', 'cafe')], 2)" },
+    ],
+    astChecks: [{"requireFunctions": ["deduplicar_categorias"], "message": "Define deduplicar_categorias."}, {"requireImports": ["unicodedata"], "message": "Usa unicodedata para normalizar tildes."}, {"requireCalls": ["normalize"], "message": "Usa unicodedata.normalize."}],
+  },
+  "ej-mdatos-2-3": {
+    id: "ej-mdatos-2-3",
+    chapterId: "mdatos-leccion-2",
+    title: "2.3 Imputar faltantes con mediana explícita",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>imputar_con_mediana(valores)</code> que reciba una lista de números o <code>None</code>. Calcula la mediana de los valores no nulos con <code>statistics.median</code> (si no hay ningún valor no nulo, devuelve <code>([], 0)</code>), reemplaza cada <code>None</code> con esa mediana y devuelve <code>(lista_completa, cantidad_imputada)</code>.",
+    starterCode: `import statistics
+
+def imputar_con_mediana(valores):
+    pass
+`,
+    solution: `import statistics
+
+def imputar_con_mediana(valores):
+    validos = [v for v in valores if v is not None]
+    if not validos:
+        return [], 0
+    med = statistics.median(validos)
+    salida = []
+    imp = 0
+    for v in valores:
+        if v is None:
+            salida.append(med)
+            imp += 1
+        else:
+            salida.append(v)
+    return salida, imp`,
+    hints: [
+      "Filtra primero validos = [v for v in valores if v is not None].",
+      "Si validos está vacío, retorna ([], 0) antes de llamar a statistics.median.",
+      "Reemplaza cada None con med y cuenta cuántos reemplazaste."
+    ],
+    tests: [
+      { label: "Imputa None con mediana real", inputs: [], appendCode: `print(imputar_con_mediana([10, None, 20, 100]))`, expectedOutput: "([10, 20, 20, 100], 1)" },
+      { label: "Caso borde: todos None retorna ([], 0)", inputs: [], appendCode: `print(imputar_con_mediana([None, None]))`, expectedOutput: "([], 0)" },
+      { label: "Caso oculto: sin faltantes", inputs: [], hidden: true, appendCode: `print(imputar_con_mediana([5, 5, 5]))`, expectedOutput: "([5, 5, 5], 0)" },
+    ],
+    astChecks: [{"requireFunctions": ["imputar_con_mediana"], "message": "Define imputar_con_mediana."}, {"requireImports": ["statistics"], "message": "Importa statistics."}, {"requireCalls": ["median"], "message": "Calcula la mediana con statistics.median()."}],
+  },
+  "ej-mdatos-3-1": {
+    id: "ej-mdatos-3-1",
+    chapterId: "mdatos-leccion-3",
+    title: "3.1 Resumen seguro con media, mediana y stdev",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>resumir_serie(valores)</code> usando <code>statistics</code>. Si <code>valores</code> está vacío, retorna <code>None</code>. Si tiene 1 elemento, retorna <code>{'n': 1, 'media': round(x, 2), 'mediana': round(x, 2), 'stdev': 0.0}</code>. Con 2 o más elementos, usa <code>mean</code>, <code>median</code> y <code>stdev</code> redondeados a 2 decimales.",
+    starterCode: `import statistics
+
+def resumir_serie(valores):
+    pass
+`,
+    solution: `import statistics
+
+def resumir_serie(valores):
+    if not valores:
+        return None
+    if len(valores) == 1:
+        v = round(float(valores[0]), 2)
+        return {"n": 1, "media": v, "mediana": v, "stdev": 0.0}
+    return {
+        "n": len(valores),
+        "media": round(statistics.mean(valores), 2),
+        "mediana": round(statistics.median(valores), 2),
+        "stdev": round(statistics.stdev(valores), 2),
+    }`,
+    hints: [
+      "Protege primero if not valores: return None.",
+      "Para len(valores) == 1, stdev debe ser 0.0 sin llamar a statistics.stdev.",
+      "Redondea cada métrica con round(..., 2)."
+    ],
+    tests: [
+      { label: "Serie con valor atípico", inputs: [], appendCode: `print(resumir_serie([10, 12, 14, 16, 200]))`, expectedOutput: "{'n': 5, 'media': 50.4, 'mediana': 14, 'stdev': 83.66}" },
+      { label: "Caso borde: una sola observación y lista vacía", inputs: [], appendCode: `print(resumir_serie([42]), resumir_serie([]))`, expectedOutput: "{'n': 1, 'media': 42.0, 'mediana': 42.0, 'stdev': 0.0} None" },
+      { label: "Caso oculto: todos los valores iguales (stdev 0)", inputs: [], hidden: true, appendCode: `print(resumir_serie([7, 7, 7, 7]))`, expectedOutput: "{'n': 4, 'media': 7, 'mediana': 7.0, 'stdev': 0.0}" },
+    ],
+    astChecks: [{"requireFunctions": ["resumir_serie"], "message": "Define resumir_serie."}, {"requireImports": ["statistics"], "message": "Importa statistics."}, {"requireCalls": ["mean", "median", "stdev"], "message": "Usa statistics.mean, median y stdev."}],
+  },
+  "ej-mdatos-3-2": {
+    id: "ej-mdatos-3-2",
+    chapterId: "mdatos-leccion-3",
+    title: "3.2 Detectar valores atípicos por mediana",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>detectar_atipicos(valores, factor=2)</code> usando <code>statistics.median</code>. Si <code>valores</code> está vacío devuelve <code>[]</code>. Devuelve los valores estrictamente mayores a <code>factor * mediana</code>, ordenados de menor a mayor.",
+    starterCode: `import statistics
+
+def detectar_atipicos(valores, factor=2):
+    pass
+`,
+    solution: `import statistics
+
+def detectar_atipicos(valores, factor=2):
+    if not valores:
+        return []
+    med = statistics.median(valores)
+    umbral = factor * med
+    return sorted(v for v in valores if v > umbral)`,
+    hints: [
+      "Si not valores, devuelve [].",
+      "Calcula med = statistics.median(valores).",
+      "Devuelve sorted(v for v in valores if v > factor * med)."
+    ],
+    tests: [
+      { label: "Detecta atípicos ordenados", inputs: [], appendCode: `print(detectar_atipicos([500, 10, 12, 11, 200, 9]))`, expectedOutput: "[200, 500]" },
+      { label: "Caso borde: todos iguales y vacía", inputs: [], appendCode: `print(detectar_atipicos([10, 10, 10]), detectar_atipicos([]))`, expectedOutput: "[] []" },
+      { label: "Caso oculto: umbral exacto no cuenta como atípico", inputs: [], hidden: true, appendCode: `print(detectar_atipicos([10, 10, 20], factor=2))`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireFunctions": ["detectar_atipicos"], "message": "Define detectar_atipicos."}, {"requireImports": ["statistics"], "message": "Importa statistics."}, {"requireCalls": ["median", "sorted"], "message": "Usa statistics.median y sorted()."}],
+  },
+  "ej-mdatos-3-3": {
+    id: "ej-mdatos-3-3",
+    chapterId: "mdatos-leccion-3",
+    title: "3.3 Moda determinista con empates",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>modas_ordenadas(elementos)</code> que devuelva la lista ordenada alfabéticamente de todas las modas (usando <code>statistics.multimode</code> o <code>Counter</code>, evitando que un empate dependa del orden de aparición), o <code>[]</code> si la entrada está vacía.",
+    starterCode: `import statistics
+
+def modas_ordenadas(elementos):
+    pass
+`,
+    solution: `import statistics
+
+def modas_ordenadas(elementos):
+    if not elementos:
+        return []
+    return sorted(statistics.multimode(elementos))`,
+    hints: [
+      "statistics.multimode(elementos) devuelve todas las modas empatadas.",
+      "Envuelve el resultado en sorted(...) para que sea determinista.",
+      "Si elementos está vacío devuelve []."
+    ],
+    tests: [
+      { label: "Empate en la moda ordenado", inputs: [], appendCode: `print(modas_ordenadas(["b", "a", "b", "a", "c"]))`, expectedOutput: "['a', 'b']" },
+      { label: "Caso borde: moda única y vacía", inputs: [], appendCode: `print(modas_ordenadas(["x", "y", "x"]), modas_ordenadas([]))`, expectedOutput: "['x'] []" },
+      { label: "Caso oculto: todos distintos", inputs: [], hidden: true, appendCode: `print(modas_ordenadas(["z", "m", "a"]))`, expectedOutput: "['a', 'm', 'z']" },
+    ],
+    astChecks: [{"requireFunctions": ["modas_ordenadas"], "message": "Define modas_ordenadas."}, {"requireImports": ["statistics"], "message": "Importa statistics."}, {"requireCalls": ["sorted"], "message": "Ordena con sorted()."}],
+  },
+  "ej-mdatos-4-1": {
+    id: "ej-mdatos-4-1",
+    chapterId: "mdatos-leccion-4",
+    title: "4.1 Agrupar con itertools.groupby ordenando primero",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>sumar_por_categoria(filas)</code> donde cada fila es <code>(categoria, monto_decimal)</code>. Ordena primero por <code>operator.itemgetter(0)</code>, agrupa con <code>itertools.groupby</code> y devuelve una lista de tuplas <code>(categoria, subtotal_decimal)</code> ordenada por categoría.",
+    starterCode: `from decimal import Decimal
+import itertools
+import operator
+
+def sumar_por_categoria(filas):
+    pass
+`,
+    solution: `from decimal import Decimal
+import itertools
+import operator
+
+def sumar_por_categoria(filas):
+    clave = operator.itemgetter(0)
+    res = []
+    for cat, grupo in itertools.groupby(sorted(filas, key=clave), key=clave):
+        sub = sum((m for _, m in grupo), Decimal("0"))
+        res.append((cat, sub))
+    return res`,
+    hints: [
+      "Ordena con sorted(filas, key=operator.itemgetter(0)) antes de llamar a groupby.",
+      "Usa sum((m for _, m in grupo), Decimal('0')).",
+      "Devuelve la lista de (cat, sub)."
+    ],
+    tests: [
+      { label: "Agrupa categorías intercaladas correctamente", inputs: [], appendCode: `from decimal import Decimal
+f = [("Pan", Decimal("100")), ("Miel", Decimal("500")), ("Pan", Decimal("250"))]
+print(sumar_por_categoria(f))`, expectedOutput: "[('Miel', Decimal('500')), ('Pan', Decimal('350'))]" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(sumar_por_categoria([]))`, expectedOutput: "[]" },
+      { label: "Caso oculto: una sola categoría repetida", inputs: [], hidden: true, appendCode: `from decimal import Decimal
+print(sumar_por_categoria([("Agua", Decimal("1.5")), ("Agua", Decimal("2.5"))]))`, expectedOutput: "[('Agua', Decimal('4.0'))]" },
+    ],
+    astChecks: [{"requireFunctions": ["sumar_por_categoria"], "message": "Define sumar_por_categoria."}, {"requireImports": ["itertools", "operator"], "message": "Importa itertools y operator."}, {"requireCalls": ["groupby", "sorted"], "message": "Ordena con sorted() antes de llamar a itertools.groupby()."}],
+  },
+  "ej-mdatos-4-2": {
+    id: "ej-mdatos-4-2",
+    chapterId: "mdatos-leccion-4",
+    title: "4.2 Top N determinista con Counter",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>top_productos(ventas, n)</code> usando <code>collections.Counter</code> para devolver los <code>n</code> productos más vendidos ordenados por frecuencia descendente y, ante empate, alfabéticamente ascendente (<code>sorted(..., key=lambda p: (-p[1], p[0]))</code>).",
+    starterCode: `from collections import Counter
+
+def top_productos(ventas, n):
+    pass
+`,
+    solution: `from collections import Counter
+
+def top_productos(ventas, n):
+    c = Counter(ventas)
+    ordenados = sorted(c.items(), key=lambda p: (-p[1], p[0]))
+    return ordenados[:n]`,
+    hints: [
+      "Cuenta frecuencias con Counter(ventas).",
+      "Ordena c.items() con key=lambda p: (-p[1], p[0]).",
+      "Devuelve los primeros n con [:n]."
+    ],
+    tests: [
+      { label: "Ranking con desempate alfabético", inputs: [], appendCode: `print(top_productos(["te", "cafe", "te", "cafe", "miel"], 2))`, expectedOutput: "[('cafe', 2), ('te', 2)]" },
+      { label: "Caso borde: n mayor que elementos o lista vacía", inputs: [], appendCode: `print(top_productos(["pan"], 5), top_productos([], 3))`, expectedOutput: "[('pan', 1)] []" },
+      { label: "Caso oculto: n=0 devuelve vacío", inputs: [], hidden: true, appendCode: `print(top_productos(["a", "b"], 0))`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireFunctions": ["top_productos"], "message": "Define top_productos."}, {"requireImports": ["collections"], "message": "Importa collections.Counter."}, {"requireCalls": ["Counter", "sorted"], "message": "Usa Counter y sorted()."}],
+  },
+  "ej-mdatos-4-3": {
+    id: "ej-mdatos-4-3",
+    chapterId: "mdatos-leccion-4",
+    title: "4.3 Tabla cruzada mes × categoría",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>tabla_cruzada(movs)</code> donde cada elemento es <code>(mes, categoria, monto_decimal)</code>. Devuelve un diccionario ordenado por mes donde cada mes mapea a un diccionario ordenado por categoría con la suma <code>Decimal</code> (<code>{mes: {cat: Decimal(...)}}</code>).",
+    starterCode: `from collections import defaultdict
+from decimal import Decimal
+
+def tabla_cruzada(movs):
+    pass
+`,
+    solution: `from collections import defaultdict
+from decimal import Decimal
+
+def tabla_cruzada(movs):
+    acc = defaultdict(lambda: defaultdict(lambda: Decimal("0")))
+    for mes, cat, monto in movs:
+        acc[mes][cat] += monto
+    return {m: {c: acc[m][c] for c in sorted(acc[m])} for m in sorted(acc)}`,
+    hints: [
+      "Usa defaultdict(lambda: defaultdict(lambda: Decimal('0'))).",
+      "Acumula acc[mes][cat] += monto.",
+      "Reconstruye el diccionario final usando sorted(acc) y sorted(acc[m])."
+    ],
+    tests: [
+      { label: "Tabla cruzada de dos meses y dos categorías", inputs: [], appendCode: `from decimal import Decimal
+m = [("2026-11", "Luz", Decimal("10")), ("2026-10", "Agua", Decimal("5")), ("2026-11", "Luz", Decimal("15"))]
+print(tabla_cruzada(m))`, expectedOutput: "{'2026-10': {'Agua': Decimal('5')}, '2026-11': {'Luz': Decimal('25')}}" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(tabla_cruzada([]))`, expectedOutput: "{}" },
+      { label: "Caso oculto: suma exacta 0.1 + 0.2", inputs: [], hidden: true, appendCode: `from decimal import Decimal
+print(tabla_cruzada([("2026-01", "A", Decimal("0.1")), ("2026-01", "A", Decimal("0.2"))]))`, expectedOutput: "{'2026-01': {'A': Decimal('0.3')}}" },
+    ],
+    astChecks: [{"requireFunctions": ["tabla_cruzada"], "message": "Define tabla_cruzada."}, {"requireImports": ["collections", "decimal"], "message": "Importa collections y decimal."}, {"requireCalls": ["sorted"], "message": "Ordena meses y categorías con sorted()."}],
+  },
+  "ej-mdatos-5-1": {
+    id: "ej-mdatos-5-1",
+    chapterId: "mdatos-leccion-5",
+    title: "5.1 Gráfico de barras en texto alineado",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>dibujar_barras(pares, ancho=10)</code> donde <code>pares</code> es una lista de <code>(etiqueta, valor_int)</code>. Ordena por etiqueta con <code>sorted()</code>, alinea etiquetas a la izquierda con <code>ljust</code> al ancho máximo, dibuja <code>round((v / max_v) * ancho)</code> símbolos <code>'#'</code> (<code>0</code> si <code>max_v == 0</code>) alineados a la izquierda a <code>ancho</code> y el valor al final (<code>f'{lbl.ljust(w)} | {bar.ljust(ancho)} | {v}'</code>).",
+    starterCode: `def dibujar_barras(pares, ancho=10):
+    pass
+`,
+    solution: `def dibujar_barras(pares, ancho=10):
+    if not pares:
+        return ""
+    max_v = max(v for _, v in pares)
+    w = max(len(k) for k, _ in pares)
+    lineas = []
+    for k, v in sorted(pares):
+        n = round((v / max_v) * ancho) if max_v > 0 else 0
+        lineas.append(f"{k.ljust(w)} | {('#' * n).ljust(ancho)} | {v}")
+    return "\\n".join(lineas)`,
+    hints: [
+      "Si not pares retorna ''.",
+      "Protege la división con if max_v > 0 else 0.",
+      "Usa k.ljust(w) y ('#' * n).ljust(ancho)."
+    ],
+    tests: [
+      { label: "Barras alineadas ordenadas", inputs: [], appendCode: `print(dibujar_barras([("Sol", 10), ("Luz", 5)], 10))`, expectedOutput: "Luz | #####      | 5\nSol | ########## | 10" },
+      { label: "Caso borde: todos cero y lista vacía", inputs: [], appendCode: `print(repr(dibujar_barras([("A", 0)], 4)), repr(dibujar_barras([], 4)))`, expectedOutput: "'A |      | 0' ''" },
+      { label: "Caso oculto: etiquetas de distinto largo", inputs: [], hidden: true, appendCode: `print(dibujar_barras([("Agua", 4), ("Gas", 2)], 4))`, expectedOutput: "Agua | #### | 4\nGas  | ##   | 2" },
+    ],
+    astChecks: [{"requireFunctions": ["dibujar_barras"], "message": "Define dibujar_barras."}, {"requireCalls": ["ljust", "sorted"], "message": "Usa ljust() y sorted()."}],
+  },
+  "ej-mdatos-5-2": {
+    id: "ej-mdatos-5-2",
+    chapterId: "mdatos-leccion-5",
+    title: "5.2 Generador de SVG accesible y determinista",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>generar_svg(pares, titulo)</code> que devuelva una cadena SVG válida con <code>&lt;svg ...&gt;</code>, <code>&lt;title&gt;</code> escapado con <code>html.escape</code>, <code>&lt;desc&gt;</code> y un <code>&lt;rect ... width='...' /&gt;</code> más <code>&lt;text&gt;</code> escapado por cada par ordenado por etiqueta (con ancho máximo <code>100</code> y protegido contra <code>max_v == 0</code>).",
+    starterCode: `import html
+
+def generar_svg(pares, titulo):
+    pass
+`,
+    solution: `import html
+
+def generar_svg(pares, titulo):
+    max_v = max((v for _, v in pares), default=0)
+    lineas = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" role="img">',
+        f'  <title>{html.escape(titulo)}</title>',
+        f'  <desc>{len(pares)} barras</desc>',
+    ]
+    for i, (k, v) in enumerate(sorted(pares)):
+        w = round((v / max_v) * 100) if max_v > 0 else 0
+        lineas.append(f'  <rect x="0" y="{i*20}" width="{w}" height="15" /><text>{html.escape(k)}: {v}</text>')
+    lineas.append("</svg>")
+    return "\\n".join(lineas)`,
+    hints: [
+      "Usa html.escape() tanto en titulo como en cada etiqueta k.",
+      "Incluye <title> y <desc> dentro de <svg>.",
+      "Protege (v / max_v) con if max_v > 0 else 0."
+    ],
+    tests: [
+      { label: "Escapa & y < en título y etiquetas", inputs: [], appendCode: `s = generar_svg([("A & B", 10), ("C", 5)], "T <1>")
+print("<title>T &lt;1&gt;</title>" in s, "A &amp; B: 10" in s, 'width="100"' in s, 'width="50"' in s)`, expectedOutput: "True True True True" },
+      { label: "Caso borde: todos en cero y lista vacía", inputs: [], appendCode: `s1 = generar_svg([("X", 0)], "Cero"); s2 = generar_svg([], "Vacio")
+print('width="0"' in s1, "<svg" in s2 and "</svg>" in s2)`, expectedOutput: "True True" },
+      { label: "Caso oculto: determinismo entre dos llamadas", inputs: [], hidden: true, appendCode: `d = [("B", 2), ("A", 4)]
+print(generar_svg(d, "Demo") == generar_svg(d, "Demo"))`, expectedOutput: "True" },
+    ],
+    astChecks: [{"requireFunctions": ["generar_svg"], "message": "Define generar_svg."}, {"requireImports": ["html"], "message": "Importa html."}, {"requireCalls": ["escape", "sorted"], "message": "Usa html.escape() y sorted()."}],
+  },
+  "ej-mdatos-mb-1": {
+    id: "ej-mdatos-mb-1",
+    chapterId: "mdatos-proyecto-minibanco-v10",
+    title: "Mini Banco v10 — Etapa 1: Ingesta CSV con Decimal y conteo de descartes",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>ingestar_movimientos(texto_csv)</code> que lea un CSV con columnas <code>id_tx,fecha,categoria,monto</code> usando <code>csv.DictReader</code>. Descarta duplicados por <code>id_tx</code> y filas cuyo <code>monto</code> no sea <code>Decimal</code> válido &gt; 0. Devuelve <code>(validos, desc_formato, desc_duplicados)</code> donde cada elemento válido es un dict con <code>id_tx</code>, <code>mes</code> (<code>YYYY-MM</code>), <code>categoria</code> y <code>monto</code> (<code>Decimal</code>).",
+    starterCode: `import csv
+from decimal import Decimal, InvalidOperation
+import io
+
+def ingestar_movimientos(texto_csv):
+    pass
+`,
+    solution: `import csv
+from decimal import Decimal, InvalidOperation
+import io
+
+def ingestar_movimientos(texto_csv):
+    vistos = set()
+    validos, desc_fmt, desc_dup = [], 0, 0
+    for f in csv.DictReader(io.StringIO(texto_csv)):
+        tid = f["id_tx"].strip()
+        if tid in vistos:
+            desc_dup += 1
+            continue
+        try:
+            m = Decimal(f["monto"].strip())
+            if m <= 0:
+                raise InvalidOperation()
+        except InvalidOperation:
+            desc_fmt += 1
+            continue
+        vistos.add(tid)
+        validos.append({"id_tx": tid, "mes": f["fecha"].strip()[:7], "categoria": f["categoria"].strip(), "monto": m})
+    return validos, desc_fmt, desc_dup`,
+    hints: [
+      "Comprueba tid in vistos antes o después de validar monto de manera consistente.",
+      "Usa Decimal(f['monto'].strip()) dentro de try/except InvalidOperation.",
+      "Extrae mes con f['fecha'].strip()[:7]."
+    ],
+    tests: [
+      { label: "Descarta duplicado y formato inválido", inputs: [], appendCode: `c = "id_tx,fecha,categoria,monto\\nT1,2026-10-01,Comida,1200.50\\nT1,2026-10-01,Comida,1200.50\\nT2,2026-10-02,Luz,\\nT3,2026-10-03,Luz,-10\\n"
+v, df, dd = ingestar_movimientos(c)
+print(len(v), v[0]["mes"], v[0]["monto"], df, dd)`, expectedOutput: "1 2026-10 1200.50 2 1" },
+      { label: "Caso borde: CSV vacío", inputs: [], appendCode: `print(ingestar_movimientos("id_tx,fecha,categoria,monto\\n"))`, expectedOutput: "([], 0, 0)" },
+      { label: "Caso oculto: suma Decimal exacta", inputs: [], hidden: true, appendCode: `c = "id_tx,fecha,categoria,monto\\nA,2026-01-01,X,0.1\\nB,2026-01-02,X,0.2\\n"
+v, _, _ = ingestar_movimientos(c)
+print(sum((x["monto"] for x in v)))`, expectedOutput: "0.3" },
+    ],
+    astChecks: [{"requireFunctions": ["ingestar_movimientos"], "message": "Define ingestar_movimientos."}, {"requireImports": ["csv", "decimal"], "message": "Importa csv y decimal."}, {"forbidCalls": ["split"], "message": "Usa csv.DictReader en lugar de split()."}],
+  },
+  "ej-mdatos-mb-2": {
+    id: "ej-mdatos-mb-2",
+    chapterId: "mdatos-proyecto-minibanco-v10",
+    title: "Mini Banco v10 — Etapa 2: Totales por categoría, mes y atípicos",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>analizar_movimientos(movs)</code> sobre la lista limpia de dicts de la Etapa 1. Devuelve un dict con <code>por_categoria</code> (ordenado), <code>por_mes</code> (ordenado), <code>media</code> (<code>Decimal</code> redondeada a 2 dec o <code>Decimal('0.00')</code> si vacío), <code>mediana</code> (<code>Decimal</code>) y <code>atipicos</code> (lista ordenada de <code>id_tx</code> con <code>monto &gt; 2 * mediana</code>).",
+    starterCode: `from collections import defaultdict
+from decimal import Decimal
+import statistics
+
+def analizar_movimientos(movs):
+    pass
+`,
+    solution: `from collections import defaultdict
+from decimal import Decimal
+import statistics
+
+def analizar_movimientos(movs):
+    if not movs:
+        return {"por_categoria": {}, "por_mes": {}, "media": Decimal("0.00"), "mediana": Decimal("0.00"), "atipicos": []}
+    por_cat = defaultdict(lambda: Decimal("0"))
+    por_mes = defaultdict(lambda: Decimal("0"))
+    for tx in movs:
+        por_cat[tx["categoria"]] += tx["monto"]
+        por_mes[tx["mes"]] += tx["monto"]
+    montos = [tx["monto"] for tx in movs]
+    med = statistics.median(montos)
+    media = statistics.mean(montos).quantize(Decimal("0.01"))
+    atip = sorted(tx["id_tx"] for tx in movs if tx["monto"] > 2 * med)
+    return {
+        "por_categoria": {k: por_cat[k] for k in sorted(por_cat)},
+        "por_mes": {k: por_mes[k] for k in sorted(por_mes)},
+        "media": media,
+        "mediana": med,
+        "atipicos": atip,
+    }`,
+    hints: [
+      "Protege if not movs: antes de llamar a statistics.",
+      "Usa defaultdict(lambda: Decimal('0')) para por_cat y por_mes.",
+      "Ordena atipicos con sorted(...)."
+    ],
+    tests: [
+      { label: "Agrupa por categoría/mes y detecta atípico", inputs: [], appendCode: `from decimal import Decimal
+m = [
+    {"id_tx": "T1", "mes": "2026-10", "categoria": "Comida", "monto": Decimal("1000")},
+    {"id_tx": "T2", "mes": "2026-10", "categoria": "Comida", "monto": Decimal("1200")},
+    {"id_tx": "T3", "mes": "2026-11", "categoria": "Viaje", "monto": Decimal("9000")},
+]
+r = analizar_movimientos(m)
+print(r["por_categoria"], r["por_mes"], r["media"], r["mediana"], r["atipicos"])`, expectedOutput: "{'Comida': Decimal('2200'), 'Viaje': Decimal('9000')} {'2026-10': Decimal('2200'), '2026-11': Decimal('9000')} 3733.33 1200 ['T3']" },
+      { label: "Caso borde: lista vacía", inputs: [], appendCode: `print(analizar_movimientos([]))`, expectedOutput: "{'por_categoria': {}, 'por_mes': {}, 'media': Decimal('0.00'), 'mediana': Decimal('0.00'), 'atipicos': []}" },
+      { label: "Caso oculto: todos iguales sin atípicos", inputs: [], hidden: true, appendCode: `from decimal import Decimal
+m = [{"id_tx": "A", "mes": "2026-01", "categoria": "X", "monto": Decimal("500")}, {"id_tx": "B", "mes": "2026-01", "categoria": "X", "monto": Decimal("500")}]
+r = analizar_movimientos(m)
+print(r["mediana"], r["atipicos"])`, expectedOutput: "500 []" },
+    ],
+    astChecks: [{"requireFunctions": ["analizar_movimientos"], "message": "Define analizar_movimientos."}, {"requireImports": ["collections", "decimal", "statistics"], "message": "Importa collections, decimal y statistics."}, {"requireCalls": ["median", "sorted"], "message": "Usa statistics.median y sorted()."}],
+  },
+  "ej-mdatos-mb-3": {
+    id: "ej-mdatos-mb-3",
+    chapterId: "mdatos-proyecto-minibanco-v10",
+    title: "Mini Banco v10 — Etapa 3: Reporte integral, histograma y exportación CSV",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>generar_reporte_minibanco(texto_csv, csv_salida_path)</code> que integre ingesta (descartando inválidas y duplicadas y reportando cuántas se descartaron), resumen estadístico, histograma de texto por categoría (ancho <code>10</code>) y exportación del resumen por categoría (<code>categoria,total</code>) a <code>csv_salida_path</code> con <code>csv.DictWriter</code> (<code>newline=''</code>, UTF-8), devolviendo el diccionario resumen completo.",
+    starterCode: `from collections import defaultdict
+import csv
+from decimal import Decimal, InvalidOperation
+import io
+from pathlib import Path
+import statistics
+
+def generar_reporte_minibanco(texto_csv, csv_salida_path):
+    pass
+`,
+    solution: `from collections import defaultdict
+import csv
+from decimal import Decimal, InvalidOperation
+import io
+from pathlib import Path
+import statistics
+
+def generar_reporte_minibanco(texto_csv, csv_salida_path):
+    vistos = set()
+    validas, desc_fmt, desc_dup = [], 0, 0
+    for f in csv.DictReader(io.StringIO(texto_csv)):
+        tid = f["id_tx"].strip()
+        if tid in vistos:
+            desc_dup += 1
+            continue
+        try:
+            m = Decimal(f["monto"].strip())
+            if m <= 0:
+                raise InvalidOperation()
+        except InvalidOperation:
+            desc_fmt += 1
+            continue
+        vistos.add(tid)
+        validas.append({"id_tx": tid, "mes": f["fecha"].strip()[:7], "cat": f["categoria"].strip(), "monto": m})
+
+    por_cat = defaultdict(lambda: Decimal("0"))
+    for tx in validas:
+        por_cat[tx["cat"]] += tx["monto"]
+
+    montos = [tx["monto"] for tx in validas]
+    med = statistics.median(montos) if montos else Decimal("0.00")
+    media = statistics.mean(montos).quantize(Decimal("0.01")) if montos else Decimal("0.00")
+
+    max_v = max(por_cat.values(), default=Decimal("0"))
+    w = max((len(k) for k in por_cat), default=1)
+    barras = []
+    for k in sorted(por_cat):
+        n = round(float(por_cat[k] / max_v) * 10) if max_v > 0 else 0
+        barras.append(f"{k.ljust(w)} | {('#' * n).ljust(10)} | {por_cat[k]:.2f}")
+
+    out = Path(csv_salida_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="") as fp:
+        writer = csv.DictWriter(fp, fieldnames=["categoria", "total"], lineterminator="\\n")
+        writer.writeheader()
+        for k in sorted(por_cat):
+            writer.writerow({"categoria": k, "total": f"{por_cat[k]:.2f}"})
+
+    return {
+        "validas": len(validas),
+        "descartadas_formato": desc_fmt,
+        "descartadas_duplicadas": desc_dup,
+        "media": media,
+        "mediana": med,
+        "histograma": "\\n".join(barras),
+    }`,
+    hints: [
+      "Reutiliza la ingesta con conteo de descartes por formato y duplicados.",
+      "Protege statistics.median/mean y max_v cuando no haya filas válidas.",
+      "Exporta las categorías ordenadas con csv.DictWriter(..., newline='')."
+    ],
+    tests: [
+      { label: "Reporte integral con inválidas, duplicadas, histograma y CSV", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+c = "id_tx,fecha,categoria,monto\\nT1,2026-10-01,Comida,1000.00\\nT1,2026-10-01,Comida,1000.00\\nT2,2026-10-02,Luz,500.00\\nT3,2026-10-03,Luz,mal\\n"
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp) / "rep.csv"
+    rep = generar_reporte_minibanco(c, out)
+    print(rep["validas"], rep["descartadas_formato"], rep["descartadas_duplicadas"], rep["media"], rep["mediana"])
+    print(rep["histograma"])
+    print(out.read_text(encoding="utf-8").strip())`, expectedOutput: "2 1 1 750.00 750.00\nComida | ########## | 1000.00\nLuz    | #####      | 500.00\ncategoria,total\nComida,1000.00\nLuz,500.00" },
+      { label: "Caso borde: todas inválidas exporta solo cabecera", inputs: [], appendCode: `from pathlib import Path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp) / "vacio.csv"
+    rep = generar_reporte_minibanco("id_tx,fecha,categoria,monto\\nT1,2026-01-01,X,\\n", out)
+    print(rep["validas"], rep["descartadas_formato"], out.read_text(encoding="utf-8").strip())`, expectedOutput: "0 1 categoria,total" },
+      { label: "Caso oculto: continuidad desde datos exportados en v9", inputs: [], hidden: true, appendCode: `from pathlib import Path
+import tempfile
+c = "id_tx,fecha,categoria,monto\\nV9-1,2026-11-01,Deposito,0.10\\nV9-2,2026-11-02,Deposito,0.20\\n"
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp) / "v9.csv"
+    rep = generar_reporte_minibanco(c, out)
+    print("Deposito,0.30" in out.read_text(encoding="utf-8"), rep["validas"])`, expectedOutput: "True 2" },
+    ],
+    astChecks: [{"requireFunctions": ["generar_reporte_minibanco"], "message": "Define generar_reporte_minibanco."}, {"requireImports": ["csv", "decimal", "statistics"], "message": "Importa csv, decimal y statistics."}, {"requireCalls": ["DictReader", "DictWriter", "sorted"], "message": "Usa DictReader, DictWriter y sorted()."}],
+  },
+
 };

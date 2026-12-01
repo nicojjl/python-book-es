@@ -940,3 +940,43 @@ test("MWEB (ej-mweb-1..5) y Mini Banco v9 (ej-mweb-mb-1..3) rechazan trampas y a
 });
 
 console.log(`\n✅ Total actualizado MWEB + Mini Banco v9: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("MDATOS anti-trampa específico: split en vez de csv, float en vez de Decimal, groupby sin sorted, media sin statistics rechazados", () => {
+  // 1. split() en vez de csv (ej-mdatos-1-1)
+  const ex11 = exercises["ej-mdatos-1-1"];
+  assert.equal(runAst('import csv, decimal, io\ndef sumar_ventas_csv(t):\n    return sum(float(l.split(",")[1]) for l in t.splitlines())', ex11.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
+
+  // 2. Sin statistics en resumir_serie (ej-mdatos-3-1)
+  const ex31 = exercises["ej-mdatos-3-1"];
+  assert.equal(runAst('def resumir_serie(v):\n    return {"media": sum(v)/len(v)}', ex31.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex31.solution, ex31.astChecks).every((x) => x.ok), true);
+
+  // 3. groupby sin sorted() (ej-mdatos-4-1)
+  const ex41 = exercises["ej-mdatos-4-1"];
+  assert.equal(runAst('import itertools, operator\ndef sumar_por_categoria(f):\n    return [(k, list(g)) for k, g in itertools.groupby(f, key=operator.itemgetter(0))]', ex41.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex41.solution, ex41.astChecks).every((x) => x.ok), true);
+
+  // 4. Sin DictReader/DictWriter/sorted en Mini Banco v10 (ej-mdatos-mb-3)
+  const mb3 = exercises["ej-mdatos-mb-3"];
+  assert.equal(runAst('import csv, decimal, statistics\ndef generar_reporte_minibanco(t, o):\n    return {"validas": 0}', mb3.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(mb3.solution, mb3.astChecks).every((x) => x.ok), true);
+});
+
+test("MDATOS (ej-mdatos-1..5) y Mini Banco v10 (ej-mdatos-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const mdatosIds = [
+    "ej-mdatos-1-1", "ej-mdatos-1-2",
+    "ej-mdatos-2-1", "ej-mdatos-2-2", "ej-mdatos-2-3",
+    "ej-mdatos-3-1", "ej-mdatos-3-2", "ej-mdatos-3-3",
+    "ej-mdatos-4-1", "ej-mdatos-4-2", "ej-mdatos-4-3",
+    "ej-mdatos-5-1", "ej-mdatos-5-2",
+    "ej-mdatos-mb-1", "ej-mdatos-mb-2", "ej-mdatos-mb-3"
+  ];
+  for (const id of mdatosIds) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado MDATOS + Mini Banco v10: ${passed}/${passed} pruebas unitarias de AST pasaron.`);

@@ -130,3 +130,11 @@ Mini Banco v9 expone el núcleo y los repositorios intercambiables de **v7/v8** 
   - `POST /transferencias` → `201` si transfiere atómicamente entre cuentas válidas; `409` si hay saldo insuficiente (sin modificar ningún saldo); `400` si el JSON es inválido; `422` si la entrada viola reglas de esquema (por ejemplo monto no entero o negativo, o cuenta origen igual a destino); `404` si alguna cuenta no existe.
 - **Autenticación conceptual:** valida cabecera `Authorization: Bearer <token>` contra un token de prueba fijo explícito (`401` si falta o no coincide), explicando que en producción los secretos jamás viven en el código fuente.
 - **Intercambiabilidad verificada:** exactamente la misma batería de solicitudes HTTP simuladas devuelve idénticos códigos, cabeceras, cuerpos JSON y estados finales tanto sobre `RepositorioMemoria` (JSON) como sobre `RepositorioSQLite`.
+
+## 2J. Evolución a Mini Banco v10 (Ruta de Datos — Reporte estadístico con `Decimal`)
+
+Mini Banco v10 parte directamente de las transacciones y cuentas de **v7/v8/v9** sin reescribir ni alterar sus nombres públicos, agregando un módulo de análisis estadístico y exportación usando exclusivamente la biblioteca estándar:
+
+- **Montos exactos con `decimal.Decimal`:** convierte montos de texto o enteros a `Decimal` para sumar totales por categoría y por mes (`YYYY-MM`) sin errores binarios de punto flotante (`0.1 + 0.2`).
+- **Ingesta tolerante y auditable:** al leer un CSV de movimientos con posibles filas mal formadas (monto vacío o no numérico) o duplicadas (mismo `id_tx`), descarta las inválidas/duplicadas y reporta el conteo exacto de descartes y su motivo sin abortar el análisis.
+- **Resumen estadístico e histograma:** calcula media, mediana (`statistics.mean`, `statistics.median`), detecta transacciones atípicas (por ejemplo `monto > 2 * mediana`), dibuja un histograma de texto alineado por categoría y exporta el resumen agregado a CSV con `csv.DictWriter(..., newline="")`.
