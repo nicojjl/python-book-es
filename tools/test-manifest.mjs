@@ -43,10 +43,10 @@ for (const m of committed.modules) {
   }
 }
 
-// (d) Total ejercicios == 366
+// (d) Total ejercicios == 376
 const sumEx = committed.modules.reduce((acc, m) => acc + m.exerciseCount, 0);
-assert.equal(sumEx, 366, `Suma de ejercicios esperada 366, obtenida ${sumEx}`);
-assert.equal(committed.totalExercises, 366);
+assert.equal(sumEx, 376, `Suma de ejercicios esperada 376, obtenida ${sumEx}`);
+assert.equal(committed.totalExercises, 376);
 
 
 // (e) Widgets referenciados existen y no hay widgets muertos

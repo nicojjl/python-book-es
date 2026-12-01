@@ -42,14 +42,14 @@ for (const ch of chapters) {
   assert.ok(canMatch, `lecciones/${ch.id}.html debe tener canonical absoluto`);
   assert.ok(!canonicals.has(canMatch[1]), `Canonical duplicado: ${canMatch[1]}`);
   canonicals.add(canMatch[1]);
-  const h1Count = (html.match(/<h1\b/gi) || []).length;
-  assert.equal(h1Count, 1, `lecciones/${ch.id}.html debe tener exactamente 1 <h1> (tiene ${h1Count})`);
 
   const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, `lecciones/${ch.id}.html debe tener JSON-LD`);
   const ld = JSON.parse(ldMatch[1]);
   assert.equal(ld["@type"], "LearningResource");
   assert.equal(ld.inLanguage, "es");
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  assert.equal(h1Count, 1, `lecciones/${ch.id}.html debe tener exactamente un <h1> (encontrados: ${h1Count})`);
 }
 console.log(`  ✅ ${chapters.length} páginas en lecciones/ verificadas (canonicals únicos y JSON-LD parseable)`);
 

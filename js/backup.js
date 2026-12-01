@@ -228,10 +228,149 @@
     };
   }
 
+  
+  const PSET_IDS_ALL = [
+    "ej-pset-m9",
+    "ej-pset-m12",
+    "ej-pset-m13",
+    "ej-pset-m14",
+    "ej-pset-m16",
+    "ej-pset-portafolio",
+    "ej-pset-mdb",
+    "ej-pset-mauto",
+    "ej-pset-mweb",
+    "ej-pset-mdatos",
+  ];
+
+  function escSvg(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function computeCertCode(name, solvedCount, psetCount, completedCount) {
+    const seed = `${name}|${solvedCount}|${psetCount}|${completedCount}|pybook-es`;
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    const hex = h.toString(16).toUpperCase().padStart(8, "0");
+    return `PYBOOK-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
+  }
+
+  function buildCertificateSvg({
+    studentName = "Estudiante de Python 3",
+    completedCount = 0,
+    totalChapters = 165,
+    solvedCount = 0,
+    totalExercises = 376,
+    psetSolvedCount = 0,
+    totalPsets = 10,
+    dateStr = new Date().toISOString().slice(0, 10),
+  }) {
+    const safeName = escSvg((studentName || "Estudiante de Python 3").trim().slice(0, 60));
+    const code = computeCertCode(safeName, solvedCount, psetSolvedCount, completedCount);
+    const pctEx = totalExercises ? Math.round((solvedCount / totalExercises) * 100) : 0;
+    const levelLabel =
+      psetSolvedCount >= 10 && pctEx >= 80
+        ? "Dominio Integral · Nivel Honor (10/10 Problem Sets)"
+        : psetSolvedCount >= 6
+          ? "Dominio Avanzado en Python 3"
+          : "Constancia de Progreso Verificado en Python 3";
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" width="1120" height="790">
+  <rect width="1120" height="790" fill="#F8FAFC"/>
+  <rect x="28" y="28" width="1064" height="734" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <rect x="42" y="42" width="1036" height="706" fill="none" stroke="#B8561C" stroke-width="1.5"/>
+  <text x="560" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#963F0E" letter-spacing="3">EL LENGUAJE DE PROGRAMACIÓN PYTHON 3 · PYTHON-BOOK-ES</text>
+  <text x="560" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#0F172A">Certificado de Dominio</text>
+  <line x1="360" y1="212" x2="760" y2="212" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="560" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#475569">Se otorga el presente reconocimiento a</text>
+  <text x="560" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="bold" fill="#0F172A">${safeName}</text>
+  <text x="560" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#065F46">${escSvg(levelLabel)}</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="120" y="430" width="260" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="250" y="486" text-anchor="middle" font-size="34" font-weight="bold" fill="#0F172A">${completedCount}/${totalChapters}</text>
+    <text x="250" y="520" text-anchor="middle" font-size="15" fill="#475569">Capítulos completados</text>
+
+    <rect x="430" y="430" width="260" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="560" y="486" text-anchor="middle" font-size="34" font-weight="bold" fill="#0F172A">${solvedCount}/${totalExercises}</text>
+    <text x="560" y="520" text-anchor="middle" font-size="15" fill="#475569">Ejercicios autocorregidos (${pctEx}%)</text>
+
+    <rect x="740" y="430" width="260" height="120" rx="8" fill="#F8FAFC" stroke="#B8561C"/>
+    <text x="870" y="486" text-anchor="middle" font-size="34" font-weight="bold" fill="#963F0E">${psetSolvedCount}/${totalPsets}</text>
+    <text x="870" y="520" text-anchor="middle" font-size="15" fill="#475569">Problem Sets estilo CS50P</text>
+  </g>
+
+  <line x1="120" y1="628" x2="1000" y2="628" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="120" y="668" font-family="monospace" font-size="14" fill="#475569">Fecha: ${escSvg(dateStr)}</text>
+  <text x="560" y="668" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#0F172A">Código verificable: ${code}</text>
+  <text x="1000" y="668" text-anchor="end" font-family="monospace" font-size="14" fill="#475569">nicojjl.github.io/python-book-es</text>
+</svg>`;
+  }
+
+  function wireCertificateButton() {
+    if (typeof document === "undefined" || !PyBook || !PyBook.storage) return;
+    const btn = document.getElementById("certificate-btn");
+    if (!btn || btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", () => {
+      const storage = PyBook.storage;
+      const completed = storage.get(storage.KEYS.PROGRESS.key, []);
+      const solved = storage.get(storage.KEYS.SOLVED_EXERCISES.key, []);
+      const solvedSet = new Set(Array.isArray(solved) ? solved : []);
+      const psetSolved = PSET_IDS_ALL.filter((id) => solvedSet.has(id)).length;
+      const manifest = (typeof window !== "undefined" && window.BOOK_MANIFEST) || {};
+      const totalCh = manifest.totalChapters || 165;
+      const totalEx = manifest.totalExercises || 376;
+      const studentName = window.prompt(
+        `Tu progreso actual: ${solvedSet.size}/${totalEx} ejercicios y ${psetSolved}/${PSET_IDS_ALL.length} Problem Sets.\n\nEscribe tu nombre completo para generar tu certificado SVG descargable:`,
+        "Estudiante de Python 3"
+      );
+      if (studentName === null) return;
+      const svg = buildCertificateSvg({
+        studentName,
+        completedCount: Array.isArray(completed) ? completed.length : 0,
+        totalChapters: totalCh,
+        solvedCount: solvedSet.size,
+        totalExercises: totalEx,
+        psetSolvedCount: psetSolved,
+        totalPsets: PSET_IDS_ALL.length,
+      });
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "certificado-python-book-es.svg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", wireCertificateButton);
+    } else {
+      wireCertificateButton();
+    }
+  }
+
   return {
     THRESHOLDS,
     THIRTY_DAYS_MS,
     evaluateBackupPrompt,
+    buildCertificateSvg,
+    computeCertCode,
+    PSET_IDS_ALL,
+    wireCertificateButton,
     createUiController,
   };
 });

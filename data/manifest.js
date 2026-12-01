@@ -1,6 +1,6 @@
 window.BOOK_MANIFEST = {
   "totalChapters": 165,
-  "totalExercises": 366,
+  "totalExercises": 376,
   "exerciseIds": [
     "ej-m0-1-1",
     "ej-m0-1-2",
@@ -367,7 +367,17 @@ window.BOOK_MANIFEST = {
     "ej-mexam-algoritmico-1",
     "ej-mexam-algoritmico-2",
     "ej-mexam-experto-1",
-    "ej-mexam-experto-2"
+    "ej-mexam-experto-2",
+    "ej-pset-m9",
+    "ej-pset-m12",
+    "ej-pset-m13",
+    "ej-pset-m14",
+    "ej-pset-m16",
+    "ej-pset-portafolio",
+    "ej-pset-mdb",
+    "ej-pset-mauto",
+    "ej-pset-mweb",
+    "ej-pset-mdatos"
   ],
   "extraExerciseFile": null,
   "extraExerciseCount": 0,
@@ -641,7 +651,7 @@ window.BOOK_MANIFEST = {
         "MOD9_PART2"
       ],
       "exerciseFile": "data/exercises/mod-9.js",
-      "exerciseCount": 16,
+      "exerciseCount": 17,
       "chapterIds": [
         "m9-leccion-1",
         "m9-leccion-2",
@@ -706,7 +716,7 @@ window.BOOK_MANIFEST = {
         "MOD12_DATA"
       ],
       "exerciseFile": "data/exercises/mod-12.js",
-      "exerciseCount": 14,
+      "exerciseCount": 15,
       "chapterIds": [
         "m12-leccion-1",
         "m12-leccion-2",
@@ -729,7 +739,7 @@ window.BOOK_MANIFEST = {
         "MOD13_DATA"
       ],
       "exerciseFile": "data/exercises/mod-13.js",
-      "exerciseCount": 15,
+      "exerciseCount": 16,
       "chapterIds": [
         "m13-leccion-1",
         "m13-l2",
@@ -753,7 +763,7 @@ window.BOOK_MANIFEST = {
         "MOD14_DATA"
       ],
       "exerciseFile": "data/exercises/mod-14.js",
-      "exerciseCount": 15,
+      "exerciseCount": 16,
       "chapterIds": [
         "m14-leccion-1",
         "m14-l2",
@@ -801,7 +811,7 @@ window.BOOK_MANIFEST = {
         "MOD16_DATA"
       ],
       "exerciseFile": "data/exercises/mod-16.js",
-      "exerciseCount": 25,
+      "exerciseCount": 26,
       "chapterIds": [
         "m16-leccion-1",
         "m16-leccion-2",
@@ -874,7 +884,7 @@ window.BOOK_MANIFEST = {
         "MOD_DB_DATA"
       ],
       "exerciseFile": "data/exercises/mdb.js",
-      "exerciseCount": 16,
+      "exerciseCount": 17,
       "chapterIds": [
         "mdb-leccion-1",
         "mdb-leccion-2",
@@ -897,7 +907,7 @@ window.BOOK_MANIFEST = {
         "MOD_AUTO_DATA"
       ],
       "exerciseFile": "data/exercises/mauto.js",
-      "exerciseCount": 16,
+      "exerciseCount": 17,
       "chapterIds": [
         "mauto-leccion-1",
         "mauto-leccion-2",
@@ -920,7 +930,7 @@ window.BOOK_MANIFEST = {
         "MOD_WEB_DATA"
       ],
       "exerciseFile": "data/exercises/mweb.js",
-      "exerciseCount": 16,
+      "exerciseCount": 17,
       "chapterIds": [
         "mweb-leccion-1",
         "mweb-leccion-2",
@@ -943,7 +953,7 @@ window.BOOK_MANIFEST = {
         "MOD_DATOS_DATA"
       ],
       "exerciseFile": "data/exercises/mdatos.js",
-      "exerciseCount": 16,
+      "exerciseCount": 17,
       "chapterIds": [
         "mdatos-leccion-1",
         "mdatos-leccion-2",
@@ -966,7 +976,7 @@ window.BOOK_MANIFEST = {
         "MOD_PORTAFOLIO_DATA"
       ],
       "exerciseFile": "data/exercises/mportafolio.js",
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "chapterIds": [
         "mportafolio-guia"
       ]
@@ -3436,7 +3446,7 @@ window.BOOK_MANIFEST = {
         "data/mod9_part1.js",
         "data/mod9_part2.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -3454,6 +3464,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m9-proyecto-3-4",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m9-proyecto-3-5",
+          "text": "Desafío Problem Set 1 (Estilo CS50P · 10 casos)"
         }
       ]
     },
@@ -4056,7 +4070,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod12.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -4082,6 +4096,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m12-proyecto-4-6",
           "text": "Rúbrica de autoevaluación (5 ítems)"
+        },
+        {
+          "id": "sec-m12-proyecto-4-7",
+          "text": "Desafío Problem Set 2 (Estilo CS50P · 10 casos)"
         }
       ]
     },
@@ -4350,7 +4368,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod13.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -4368,6 +4386,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m13-proyecto-minibanco-4",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m13-proyecto-minibanco-5",
+          "text": "Desafío Problem Set 3 (Estilo CS50P · 10 casos)"
         }
       ]
     },
@@ -4634,7 +4656,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod14.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -4652,6 +4674,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m14-proyecto-minibanco-v2-4",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m14-proyecto-minibanco-v2-5",
+          "text": "Desafío Problem Set 4 (Estilo CS50P · 10 casos)"
         }
       ]
     },
@@ -5290,7 +5316,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod16.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -5312,6 +5338,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m16-proyecto-minibanco-v4-5",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m16-proyecto-minibanco-v4-6",
+          "text": "Desafío Problem Set 5 (Estilo CS50P · 10 casos + Benchmark Big-O)"
         }
       ]
     },
@@ -6068,7 +6098,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod_db.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -6090,6 +6120,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mdb-proyecto-minibanco-v7-5",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-mdb-proyecto-minibanco-v7-6",
+          "text": "Desafío Problem Set 7 (Ruta Bases de Datos · 10 casos)"
         }
       ]
     },
@@ -6305,7 +6339,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod_auto.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -6327,6 +6361,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mauto-proyecto-minibanco-v8-5",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-mauto-proyecto-minibanco-v8-6",
+          "text": "Desafío Problem Set 8 (Ruta Automatización · 10 casos)"
         }
       ]
     },
@@ -6542,7 +6580,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod_web.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -6564,6 +6602,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mweb-proyecto-minibanco-v9-5",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-mweb-proyecto-minibanco-v9-6",
+          "text": "Desafío Problem Set 9 (Ruta Web y APIs · 10 casos)"
         }
       ]
     },
@@ -6779,7 +6821,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod_datos.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -6801,6 +6843,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mdatos-proyecto-minibanco-v10-5",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-mdatos-proyecto-minibanco-v10-6",
+          "text": "Desafío Problem Set 10 (Ruta Datos · 10 casos)"
         }
       ]
     },
@@ -6814,7 +6860,7 @@ window.BOOK_MANIFEST = {
       "files": [
         "data/mod_portafolio.js"
       ],
-      "exerciseCount": 3,
+      "exerciseCount": 4,
       "widgets": [],
       "headings": [
         {
@@ -6836,6 +6882,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mportafolio-guia-5",
           "text": "Práctica integradora del portafolio (Opción A oficial)"
+        },
+        {
+          "id": "sec-mportafolio-guia-6",
+          "text": "Desafío Problem Set 6 (Testing anti-mutantes estilo CS50P)"
         }
       ]
     },
@@ -7051,19 +7101,19 @@ window.BOOK_MANIFEST = {
   ],
   "assetHashes": {
     "css/pomodoro.css": "bf646e05",
-    "data/exercises/mauto.js": "eb178d24",
-    "data/exercises/mdatos.js": "ff2d6075",
-    "data/exercises/mdb.js": "df77fdd8",
+    "data/exercises/mauto.js": "9dd92397",
+    "data/exercises/mdatos.js": "e5b040e0",
+    "data/exercises/mdb.js": "69d3d61e",
     "data/exercises/mexam.js": "ad4f876f",
     "data/exercises/mod-0.js": "f12d6aef",
     "data/exercises/mod-1.js": "1413e33c",
     "data/exercises/mod-10.js": "29028011",
     "data/exercises/mod-11.js": "e6e48b49",
-    "data/exercises/mod-12.js": "d5249a9b",
-    "data/exercises/mod-13.js": "46685c84",
-    "data/exercises/mod-14.js": "2bf02832",
+    "data/exercises/mod-12.js": "87ff9a40",
+    "data/exercises/mod-13.js": "714d1804",
+    "data/exercises/mod-14.js": "ff9599b8",
     "data/exercises/mod-15.js": "ea4fc5f5",
-    "data/exercises/mod-16.js": "77f99e2c",
+    "data/exercises/mod-16.js": "46910296",
     "data/exercises/mod-17.js": "8dd5ddfb",
     "data/exercises/mod-18.js": "e838cbbf",
     "data/exercises/mod-2.js": "d01f947e",
@@ -7073,19 +7123,19 @@ window.BOOK_MANIFEST = {
     "data/exercises/mod-6.js": "cac4784b",
     "data/exercises/mod-7.js": "a45a9289",
     "data/exercises/mod-8.js": "3afeb099",
-    "data/exercises/mod-9.js": "108ccc95",
-    "data/exercises/mportafolio.js": "5cbe69dd",
-    "data/exercises/mweb.js": "98f48625",
+    "data/exercises/mod-9.js": "d2f0f717",
+    "data/exercises/mportafolio.js": "d9c81a2e",
+    "data/exercises/mweb.js": "a14a3aaf",
     "data/intro.js": "e4f09022",
     "data/mod0.js": "a112cc7a",
     "data/mod10_part1.js": "e15a8135",
     "data/mod10_part2.js": "c5af868b",
     "data/mod11.js": "ebeebbc5",
-    "data/mod12.js": "863b2be2",
-    "data/mod13.js": "6c291a82",
-    "data/mod14.js": "0ec06128",
+    "data/mod12.js": "6c8ed733",
+    "data/mod13.js": "e771a210",
+    "data/mod14.js": "a3e2a1bf",
     "data/mod15.js": "63647546",
-    "data/mod16.js": "d9a50bfa",
+    "data/mod16.js": "81fa6aea",
     "data/mod17.js": "26a02110",
     "data/mod18.js": "ab71357a",
     "data/mod1_part1.js": "84948a52",
@@ -7105,14 +7155,14 @@ window.BOOK_MANIFEST = {
     "data/mod8_part1.js": "155954f7",
     "data/mod8_part2.js": "7999c447",
     "data/mod9_part1.js": "d7233943",
-    "data/mod9_part2.js": "a099b13e",
-    "data/mod_auto.js": "f70dbceb",
-    "data/mod_datos.js": "22103c24",
-    "data/mod_db.js": "73a758b0",
+    "data/mod9_part2.js": "7b906ab2",
+    "data/mod_auto.js": "b3f07238",
+    "data/mod_datos.js": "155bc619",
+    "data/mod_db.js": "aec0eda4",
     "data/mod_evaluacion.js": "3690741b",
-    "data/mod_portafolio.js": "c5a1ceb1",
-    "data/mod_web.js": "0b646d88",
-    "data/search-index.json": "6813c44c",
+    "data/mod_portafolio.js": "ebf5005f",
+    "data/mod_web.js": "1d309504",
+    "data/search-index.json": "3cf09c8f",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "f34fa9bb",
     "js/widgets/mod0.js": "5c5d2e74",

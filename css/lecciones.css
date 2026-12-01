@@ -955,3 +955,222 @@
   padding-top: 0.6rem;
   border-top: 1px solid var(--border);
 }
+
+/* ============================================================================
+   Fase 2: Números de línea (.code-gutter), Depurador paso a paso y Estilo PEP 8
+   ============================================================================ */
+.code-editor-wrap.has-gutter {
+  display: flex;
+  align-items: stretch;
+}
+
+.code-gutter {
+  flex: 0 0 auto;
+  min-width: 3ch;
+  margin: 0;
+  padding: 14px 10px 14px 12px;
+  background: var(--code-header-bg);
+  color: var(--fg-muted);
+  border-right: 1px solid var(--border);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.code-editor-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.debug-panel {
+  border-top: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  padding: 10px 12px;
+  font-size: 0.86rem;
+}
+
+.debug-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.debug-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.debug-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .debug-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.debug-code-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 0;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.debug-code-line {
+  display: flex;
+  gap: 10px;
+  padding: 1px 10px;
+  white-space: pre;
+}
+
+.debug-code-line.is-active {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding-left: 7px;
+  font-weight: 600;
+}
+
+.debug-ln {
+  min-width: 2.5ch;
+  text-align: right;
+  color: var(--fg-muted);
+  user-select: none;
+}
+
+.debug-subhead {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  margin-bottom: 6px;
+}
+
+.debug-vars-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+.debug-vars-table th,
+.debug-vars-table td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.debug-var-changed td {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.debug-stdout {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--output-bg);
+  color: var(--output-fg);
+  border-radius: 6px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.debug-empty {
+  color: var(--fg-muted);
+  font-style: italic;
+  padding: 4px 0;
+}
+
+.style-score-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--code-header-bg);
+  color: var(--fg);
+}
+
+.style-score-pill.is-great {
+  border-color: var(--sidebar-done);
+}
+
+.style-score-pill.is-warn {
+  border-color: var(--accent);
+}
+
+/* ============================================================================
+   Fase 3: Problem Sets (.pset-badge), Guía de diseño 3 pasos y Casos ocultos
+   ============================================================================ */
+.pset-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-link);
+  border: 1px solid var(--accent);
+  vertical-align: middle;
+}
+
+.design-guide-box {
+  margin: 10px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--callout-bg);
+  font-size: 0.9rem;
+}
+
+.design-guide-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.design-guide-list {
+  margin: 8px 0 2px;
+  padding-left: 20px;
+  color: var(--fg);
+}
+
+.design-guide-list li {
+  margin-bottom: 4px;
+}
+
+.judge-hidden-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--code-header-bg);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+}

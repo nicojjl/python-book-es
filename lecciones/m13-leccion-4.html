@@ -32,7 +32,7 @@
   <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
     <p><a href="../index.html#m13-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
     <p><strong>Módulo 13. POO Avanzada</strong></p>
-    <h1>Lección 6. Clases de datos (@dataclass) y __slots__</h1>
+    
     <noscript>
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
@@ -52,7 +52,7 @@
         </div>
       </section>
 
-      <h2>Módulo 13 · Lección 6: Clases de datos (<code>@dataclass</code>) y <code>__slots__</code></h2>
+      <h1>Módulo 13 · Lección 6: Clases de datos (<code>@dataclass</code>) y <code>__slots__</code></h1>
 
       <p>Piensa en cuántas líneas repetitivas escribiste en la Lección 1 solo para declarar una clase que guarda tres campos: <code>__init__</code> asignando cada parámetro, <code>__repr__</code> formateando cada atributo y <code>__eq__</code> comparándolos uno por uno. Si una feria de artesanías o un banco maneja diez modelos de datos distintos (<code>Producto</code>, <code>Transaccion</code>, <code>Cliente</code>), ese código repetitivo se convierte en una fuente constante de errores. El decorador <code>@dataclass</code> genera esos métodos automáticamente a partir de anotaciones de tipo, y <code>__slots__</code> te permite controlar la huella de memoria cuando creas cientos de miles de instancias.</p>
 

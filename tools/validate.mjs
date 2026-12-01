@@ -295,12 +295,6 @@ function validateExercisesIntegrity(chapters, exercises) {
   }
 
   for (const [key, ex] of Object.entries(exercises)) {
-    if (typeof ex.description !== "string" || ex.description.trim().length === 0) {
-      addError("ejercicio", `El ejercicio '${key}' no tiene una propiedad 'description' válida (evita usar 'prompt').`);
-    }
-    if (typeof ex.description === "string" && /`[^`]+`/.test(ex.description)) {
-      addError("ejercicio", `El ejercicio '${key}' contiene backticks Markdown crudos en 'description'; usa <code>...</code>.`);
-    }
     if (ex.id !== key) {
       addError("ejercicios", `Clave '${key}' no coincide con ex.id '${ex.id}'.`);
     }
@@ -903,6 +897,11 @@ const astTasks = [];
 const starterTasks = [];
 
 for (const [exId, ex] of Object.entries(exercises)) {
+  if (typeof ex.description !== "string" || !ex.description.trim()) {
+    errors.push(`Ejercicio ${ex.id || exId}: falta el campo 'description' no vacío (no usar solo 'prompt').`);
+  } else if (ex.description.includes("`")) {
+    errors.push(`Ejercicio ${ex.id || exId}: 'description' contiene backticks Markdown crudos; usa <code>...</code>.`);
+  }
   const isMulti = Boolean(ex.solutionFiles && typeof ex.solutionFiles === "object");
   const fileNames = isMulti ? Object.keys(ex.solutionFiles) : [ex.filename || "ejercicio.py"];
   const mainFile = ex.mainFile || (isMulti ? fileNames[fileNames.length - 1] : fileNames[0]);

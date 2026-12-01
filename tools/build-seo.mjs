@@ -110,11 +110,11 @@ for (const ch of chapters) {
   <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
     <p><a href="../index.html#${ch.id}">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
     <p><strong>${escapeHtml(modTitle)}</strong></p>
-    <h1>${escapeHtml(ch.title)}</h1>
+    ${/<h1\b/i.test(ch.html) ? "" : `<h1>${escapeHtml(ch.title)}</h1>`}
     <noscript>
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
-    ${ch.html.replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>")}
+    ${ch.html}
   </main>
 </body>
 </html>
