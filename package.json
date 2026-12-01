@@ -13,7 +13,7 @@
     "test:eval": "node tools/test-eval.mjs",
     "test:worker": "node tools/test-worker-timeout.mjs",
     "check:links": "node tools/check-links-and-chain.mjs",
-    "test": "npm run validate && npm run test:hints && npm run test:algo && npm run test:ast && npm run test:storage && npm run test:backup && npm run test:eval && npm run test:worker && npm run audit && npm run test:manifest && npm run test:search && npm run test:stamp && npm run test:sw && npm run check:links && npm run test:a11y && npm run test:contrast && npm run test:stats && npm run test:seo && npm run test:baseline && npm run test:pomodoro && npm run test:css && npm run test:content && npm run test:text && npm run test:widgets-load && npm run test:fase2 && npm run test:fase3 && npm run test:fase4",
+    "test": "npm run validate && npm run test:hints && npm run test:algo && npm run test:ast && npm run test:storage && npm run test:backup && npm run test:eval && npm run test:worker && npm run audit && npm run test:manifest && npm run test:search && npm run test:stamp && npm run test:sw && npm run check:links && npm run test:a11y && npm run test:contrast && npm run test:stats && npm run test:seo && npm run test:baseline && npm run test:pomodoro && npm run test:css && npm run test:content && npm run test:text && npm run test:widgets-load && npm run test:fase2 && npm run test:fase3 && npm run test:fase4 && npm run test:judge-dom",
     "build:manifest": "node tools/build-manifest.mjs",
     "test:manifest": "node tools/test-manifest.mjs",
     "build:search": "node tools/build-search-index.mjs",
@@ -40,7 +40,8 @@
     "test:widgets-load": "node tools/test-widgets-load.mjs",
     "test:fase2": "node tools/test-fase2.mjs",
     "test:fase3": "node tools/test-fase3.mjs",
-    "test:fase4": "node tools/test-fase4.mjs"
+    "test:fase4": "node tools/test-fase4.mjs",
+    "test:judge-dom": "node tools/test-judge-dom.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

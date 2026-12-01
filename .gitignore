@@ -13,3 +13,8 @@ Thumbs.db
 *.log
 tmp/
 .cache/
+
+# Paquetes temporales (evitar binarios en Git)
+*.zip
+*.tar.gz
+*.tgz
