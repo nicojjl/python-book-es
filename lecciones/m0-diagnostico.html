@@ -48,10 +48,10 @@
         <div class="quiz-question" data-answer="b" data-lesson="m0-leccion-1" data-lesson-title="M0-L1: ¿Qué es programar?">
           <p class="quiz-prompt">1. ¿Qué significa que el computador sea un ejecutor literal?</p>
           <label class="quiz-option" data-feedback="Incorrecto: el computador no infiere pasos faltantes.">
-            <input type="radio" name="diag-m0-1" value="a" /> Que adivina tu intención si olvidas un paso.
+            <input type="radio" name="diag-m0-1" value="a" /> Que completa automáticamente los pasos que olvidaste escribir.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Sigue las instrucciones exactas y en el orden indicado.">
-            <input type="radio" name="diag-m0-1" value="b" /> Que ejecuta únicamente lo escrito, en el orden exacto dado.
+            <input type="radio" name="diag-m0-1" value="b" /> Que sigue cada instrucción literal y en orden.
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: necesita un lenguaje preciso, no español ambiguo.">
             <input type="radio" name="diag-m0-1" value="c" /> Que interpreta cualquier texto coloquial sin reglas.
@@ -82,7 +82,7 @@
             <input type="radio" name="diag-m0-3" value="b" /> Ejecutarse infinitamente sin condición de parada.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Debe ser finito, ordenado y sin ambigüedad.">
-            <input type="radio" name="diag-m0-3" value="c" /> Tener pasos ordenados, precisos y un final definido.
+            <input type="radio" name="diag-m0-3" value="c" /> Pasos ordenados, precisos y finitos.
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -121,10 +121,10 @@
             <input type="radio" name="diag-m0-6" value="a" /> Dividiste un número por cero.
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: espacios sobrantes producen IndentationError.">
-            <input type="radio" name="diag-m0-6" value="b" /> Pusiste espacios extra al inicio de la línea.
+            <input type="radio" name="diag-m0-6" value="b" /> Agregaste espacios de sangría extra al inicio de la instrucción actual.
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Python distingue mayúsculas y minúsculas (debe ser print).">
-            <input type="radio" name="diag-m0-6" value="c" /> Usaste un nombre no definido (mayúscula incorrecta en <code>Print</code>).
+            <input type="radio" name="diag-m0-6" value="c" /> Llamaste un nombre inexistente (<code>Print</code> con mayúscula).
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -146,10 +146,10 @@
         <div class="quiz-question" data-answer="a" data-lesson="m0-leccion-5" data-lesson-title="M0-L5: Leer un error">
           <p class="quiz-prompt">8. ¿Cuál es el primer paso recomendado al depurar un error inesperado?</p>
           <label class="quiz-option" data-feedback="¡Correcto! Leer primero la última línea del traceback y el número de línea te ahorra adivinar.">
-            <input type="radio" name="diag-m0-8" value="a" /> Leer la última línea del mensaje de error y ubicar la línea señalada.
+            <input type="radio" name="diag-m0-8" value="a" /> Leer la última línea del error y ubicar su línea.
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: cambiar muchas líneas a la vez dificulta saber qué causó el fallo.">
-            <input type="radio" name="diag-m0-8" value="b" /> Modificar cinco líneas a la vez hasta que funcione.
+            <input type="radio" name="diag-m0-8" value="b" /> Cambiar varias líneas distintas a la vez hasta que el error desaparezca.
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: primero conviene aislar el problema antes de pedir ayuda.">
             <input type="radio" name="diag-m0-8" value="c" /> Escribir "no funciona" sin copiar el error.

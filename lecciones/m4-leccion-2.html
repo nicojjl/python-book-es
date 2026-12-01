@@ -199,8 +199,8 @@ if not nombre:
           <div class="quiz-question-title">1. (Esta lección) Si <code>resp = "no"</code>, ¿qué evalúa <code>resp == "si" or "s"</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" data-feedback="Incorrecto: 's' no se compara contra resp; se evalúa por sí solo como string no vacío."><input type="radio" name="qm4l2_1" value="a" /> <code>False</code></label>
-            <label class="quiz-option" data-feedback="Incorrecto: es sintácticamente válido, por eso es una trampa lógica tan peligrosa."><input type="radio" name="qm4l2_1" value="b" /> Lanza <code>SyntaxError</code>.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! (resp == 'si') es False, pero 's' es truthy, así que la expresión completa siempre entra al if."><input type="radio" name="qm4l2_1" value="c" /> Un valor <em>truthy</em> (<code>"s"</code>), por lo que el <code>if</code> siempre entra.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: es sintácticamente válido, por eso es una trampa lógica tan peligrosa."><input type="radio" name="qm4l2_1" value="b" /> Lanza <code>SyntaxError</code> al evaluar un texto suelto.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! (resp == 'si') es False, pero 's' es truthy, así que la expresión completa siempre entra al if."><input type="radio" name="qm4l2_1" value="c" /> <code>"s"</code> (valor <em>truthy</em>).</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
@@ -208,9 +208,9 @@ if not nombre:
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. (Repaso M3) ¿Por qué conviene guardar una lista fija de códigos permitidos como tupla <code>("si", "yes")</code> en <code>if resp in ("si", "yes"):</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! Es inmutable, compacta y deja claro que las opciones permitidas son fijas."><input type="radio" name="qm4l2_2" value="a" /> Porque las opciones son fijas y la tupla impide mutarlas por accidente.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Es inmutable, compacta y deja claro que las opciones permitidas son fijas."><input type="radio" name="qm4l2_2" value="a" /> Porque es fija y evita mutaciones.</label>
             <label class="quiz-option" data-feedback="Incorrecto: in funciona igual sobre listas, tuplas y strings."><input type="radio" name="qm4l2_2" value="b" /> Porque <code>in</code> no funciona con listas.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no ordenan sus elementos automáticamente."><input type="radio" name="qm4l2_2" value="c" /> Porque la tupla ordena las palabras automáticamente.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no ordenan sus elementos automáticamente."><input type="radio" name="qm4l2_2" value="c" /> Porque la tupla ordena alfabéticamente todas las opciones al crearse.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

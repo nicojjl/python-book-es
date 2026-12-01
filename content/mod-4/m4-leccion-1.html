@@ -150,8 +150,8 @@ if tarifa = "escolar":
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Qué ocurre si escribes <code>if monto = 1000:</code> en Python 3.12?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: Python prohíbe asignaciones simples dentro de if para evitar bugs silenciosos."><input type="radio" name="qm4l1_1" value="a" /> Cambia <code>monto</code> a <code>1000</code> y entra al bloque.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! Python lanza SyntaxError y te sugiere usar == en lugar de =."><input type="radio" name="qm4l1_1" value="b" /> Lanza <code>SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: Python prohíbe asignaciones simples dentro de if para evitar bugs silenciosos."><input type="radio" name="qm4l1_1" value="a" /> Asigna <code>1000</code> a <code>monto</code> y entra al bloque <code>if</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Python lanza SyntaxError y te sugiere usar == en lugar de =."><input type="radio" name="qm4l1_1" value="b" /> Lanza <code>SyntaxError</code>.</label>
             <label class="quiz-option" data-feedback="Incorrecto: no es un TypeError de ejecución, sino un error de sintaxis antes de correr."><input type="radio" name="qm4l1_1" value="c" /> Lanza <code>TypeError</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
@@ -160,9 +160,9 @@ if tarifa = "escolar":
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">2. (Repaso M3) Si tienes un <code>if</code> dentro de un <code>for</code>, ¿cuántos espacios de sangría recomienda PEP 8 para el cuerpo del <code>if</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="¡Correcto! 4 espacios por el for más 4 espacios por el if = 8 espacios."><input type="radio" name="qm4l1_2" value="a" /> 8 espacios (4 por el <code>for</code> + 4 por el <code>if</code>).</label>
-            <label class="quiz-option" data-feedback="Incorrecto: con 4 espacios la línea quedaría al nivel del for, fuera del if."><input type="radio" name="qm4l1_2" value="b" /> 4 espacios.</label>
-            <label class="quiz-option" data-feedback="Incorrecto: 2 espacios por nivel no cumple PEP 8."><input type="radio" name="qm4l1_2" value="c" /> 2 espacios.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! 4 espacios por el for más 4 espacios por el if = 8 espacios."><input type="radio" name="qm4l1_2" value="a" /> 8 espacios.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: con 4 espacios la línea quedaría al nivel del for, fuera del if."><input type="radio" name="qm4l1_2" value="b" /> 4 espacios (solo un nivel).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: 2 espacios por nivel no cumple PEP 8."><input type="radio" name="qm4l1_2" value="c" /> 2 espacios por bloque.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>

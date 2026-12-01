@@ -92,8 +92,8 @@
           <div class="quiz-question-title">1. ¿Qué diferencia hay entre <code>=</code> y <code>==</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m4q1" value="a" /> Son idénticos.</label>
-            <label class="quiz-option"><input type="radio" name="m4q1" value="b" /> <code>=</code> asigna un valor; <code>==</code> compara igualdad.</label>
-            <label class="quiz-option"><input type="radio" name="m4q1" value="c" /> <code>==</code> solo funciona con números.</label>
+            <label class="quiz-option"><input type="radio" name="m4q1" value="b" /> <code>=</code> asigna; <code>==</code> compara.</label>
+            <label class="quiz-option"><input type="radio" name="m4q1" value="c" /> <code>==</code> solo compara números y falla con textos.</label>
           </div>
         </div>
 
@@ -127,18 +127,18 @@
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">5. En una cadena <code>if-elif-else</code>, ¿cuántos bloques se ejecutan como máximo?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m4q5" value="a" /> Solo uno (el primero cuya condición sea <code>True</code>).</label>
+            <label class="quiz-option"><input type="radio" name="m4q5" value="a" /> Solo el primer bloque verdadero.</label>
             <label class="quiz-option"><input type="radio" name="m4q5" value="b" /> Todos los que sean <code>True</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m4q5" value="c" /> Siempre se ejecuta también el <code>else</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m4q5" value="c" /> El primer bloque verdadero y además el <code>else</code> al final.</label>
           </div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">6. ¿Cuándo debes usar varios <code>if</code> seguidos en lugar de <code>if-elif-else</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m4q6" value="a" /> Cuando solo debe ejecutarse una opción.</label>
+            <label class="quiz-option"><input type="radio" name="m4q6" value="a" /> Cuando las ramas son excluyentes y solo debe correr una opción.</label>
             <label class="quiz-option"><input type="radio" name="m4q6" value="b" /> Cuando quieres ahorrar dos puntos.</label>
-            <label class="quiz-option"><input type="radio" name="m4q6" value="c" /> Cuando necesitas evaluar todas las condiciones independientemente.</label>
+            <label class="quiz-option"><input type="radio" name="m4q6" value="c" /> Cuando varias condiciones pueden cumplirse a la vez.</label>
           </div>
         </div>
 
@@ -146,16 +146,16 @@
           <div class="quiz-question-title">7. ¿Cómo evalúa Python <code>if []:</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m4q7" value="a" /> Como <code>True</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m4q7" value="b" /> Como <code>False</code> (lista vacía).</label>
-            <label class="quiz-option"><input type="radio" name="m4q7" value="c" /> Lanza <code>ValueError</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m4q7" value="b" /> Como <code>False</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m4q7" value="c" /> Lanza <code>ValueError</code> por estar vacía.</label>
           </div>
         </div>
 
         <div class="quiz-question" data-answer="a">
           <div class="quiz-question-title">8. ¿Es obligatorio incluir siempre un bloque <code>else</code> al final de un <code>if-elif</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m4q8" value="a" /> No, se puede omitir o terminar con un <code>elif</code> específico.</label>
-            <label class="quiz-option"><input type="radio" name="m4q8" value="b" /> Sí, siempre da error de sintaxis sin <code>else</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m4q8" value="a" /> No, es opcional.</label>
+            <label class="quiz-option"><input type="radio" name="m4q8" value="b" /> Sí, Python lanza <code>SyntaxError</code> si falta el <code>else</code>.</label>
             <label class="quiz-option"><input type="radio" name="m4q8" value="c" /> Solo si usas números.</label>
           </div>
         </div>
