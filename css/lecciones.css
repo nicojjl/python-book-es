@@ -1235,9 +1235,9 @@
 .code-output:not(.hidden),
 .hints-list:not(.hidden),
 .unittest-panel:not(.hidden) {
-  animation: pyPanelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pySweepLeftToRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 details[open] > *:not(summary) {
-  animation: pySidebarReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

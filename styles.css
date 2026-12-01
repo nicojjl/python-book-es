@@ -814,50 +814,52 @@ body.sidebar-collapsed .sidebar {
   }
 }
 
-
 /* ==========================================================================
-   Profundidad de la barra lateral y micro-animaciones fluidas (UI Motion)
+   Profundidad de la barra lateral y animaciones fluidas de izquierda a derecha
    ========================================================================== */
-@keyframes pySidebarReveal {
-  from {
+@keyframes pySweepLeftToRight {
+  0% {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateX(-22px);
+    clip-path: inset(0 100% 0 0);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
   }
 }
 
-@keyframes pyPanelIn {
-  from {
+@keyframes pySlideFromLeft {
+  0% {
     opacity: 0;
-    transform: translateY(-5px) scale(0.992);
+    transform: translateX(-18px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(0);
   }
 }
 
 .sidebar {
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.055) 0%,
     rgba(255, 255, 255, 0) 26%,
-    rgba(0, 0, 0, 0.09) 100%
+    rgba(0, 0, 0, 0.1) 100%
   );
-  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.16), inset -1px 0 0 rgba(255, 255, 255, 0.04);
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18), inset -1px 0 0 rgba(255, 255, 255, 0.04);
   transition:
-    margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s ease,
-    box-shadow 0.28s ease;
+    margin-left 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.26s ease,
+    box-shadow 0.3s ease;
   will-change: transform, margin-left;
 }
 
 body.sidebar-collapsed .sidebar {
-  opacity: 0.2;
+  opacity: 0;
+  transform: translateX(-24px);
   box-shadow: none;
 }
 
@@ -866,13 +868,36 @@ body.sidebar-collapsed .sidebar {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
 }
 
+/* Scrollbar delgado y discreto en el sidebar (elimina barra blanca gruesa) */
+.chapter-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.chapter-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chapter-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chapter-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+.chapter-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
 .sidebar-progress-fill {
-  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar-overlay {
   backdrop-filter: blur(2px);
-  transition: opacity 0.24s ease;
+  transition: opacity 0.26s ease;
 }
 
 .nav-item,
@@ -882,20 +907,20 @@ body.sidebar-collapsed .sidebar {
   transition:
     background-color 0.16s ease,
     color 0.16s ease,
-    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.16s ease;
 }
 
 .nav-item:hover,
 .nav-row:hover,
 .nav-sub-link:hover {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .nav-item:active,
 .nav-row:active,
 .nav-sub-link:active {
-  transform: translateX(1px) scale(0.99);
+  transform: translateX(2px) scale(0.99);
 }
 
 .nav-item.active,
@@ -904,23 +929,24 @@ body.sidebar-collapsed .sidebar {
 }
 
 .nav-toggle-caret {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease, background-color 0.15s ease;
 }
 
+/* Hijos del acordeón del índice salen suavemente de izquierda a derecha */
 .nav-group.is-expanded > .nav-children {
-  animation: pySidebarReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pySlideFromLeft 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .sidebar-footer {
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.12), transparent);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.14), transparent);
 }
 
 .reset-link {
-  transition: color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  transition: color 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease;
 }
 
 .reset-link:hover {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
 .reset-link:active {
@@ -932,7 +958,7 @@ body.sidebar-collapsed .sidebar {
   transition:
     background-color 0.16s ease,
     color 0.16s ease,
-    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.16s ease;
 }
 
@@ -948,35 +974,57 @@ body.sidebar-collapsed .sidebar {
 
 #sidebar-toggle svg line {
   transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
 }
 
 #sidebar-toggle:hover svg line:nth-child(1) {
-  transform: translateX(1.5px);
+  transform: translateX(2px);
 }
 
 #sidebar-toggle:hover svg line:nth-child(2) {
-  transform: translateX(-1.5px);
+  transform: scaleX(0.82) translateX(2px);
 }
 
 #sidebar-toggle:hover svg line:nth-child(3) {
-  transform: translateX(1.5px);
+  transform: translateX(2px);
 }
 
 body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
-  transform: scaleX(0.78);
+  transform: scaleX(0.76);
 }
 
-body:not(.sidebar-collapsed) #sidebar-toggle:hover svg line:nth-child(2) {
-  transform: scaleX(1) translateX(-1.5px);
+/* Menú de temas (#theme-menu), buscador (#search-bar) y Pomodoro salen de izquierda a derecha */
+.theme-menu:not(.hidden) {
+  animation: pySweepLeftToRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left top;
 }
 
-/* Menús desplegables con entrada limpia */
-.theme-menu:not(.hidden),
+.theme-menu:not(.hidden) .theme-option {
+  animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.theme-menu:not(.hidden) .theme-option:nth-child(1) { animation-delay: 20ms; }
+.theme-menu:not(.hidden) .theme-option:nth-child(2) { animation-delay: 45ms; }
+.theme-menu:not(.hidden) .theme-option:nth-child(3) { animation-delay: 70ms; }
+.theme-menu:not(.hidden) .theme-option:nth-child(4) { animation-delay: 95ms; }
+
+.search-bar:not(.hidden) {
+  animation: pySweepLeftToRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left center;
+}
+
+.search-bar:not(.hidden) .search-inner {
+  animation: pySlideFromLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .search-results:not(.hidden) {
-  animation: pyPanelIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-origin: top left;
+  animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pomodoro-menu:not(.hidden) {
+  animation: pySweepLeftToRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left top;
 }
 
 /* ==========================================================================
@@ -2216,11 +2264,11 @@ body:not(.sidebar-collapsed) #sidebar-toggle:hover svg line:nth-child(2) {
 .code-output:not(.hidden),
 .hints-list:not(.hidden),
 .unittest-panel:not(.hidden) {
-  animation: pyPanelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pySweepLeftToRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 details[open] > *:not(summary) {
-  animation: pySidebarReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ==========================================================================
