@@ -3346,3 +3346,22 @@ body.sidebar-collapsed .sidebar {
     animation: none !important;
   }
 }
+
+.nav-course-root {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 8px;
+}
+.nav-course-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--fg);
+}
+.nav-course-logo {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--accent);
+}

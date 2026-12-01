@@ -231,22 +231,22 @@
     const tracks = [
       {
         id: "track-basico",
-        title: "📁 Python - Básico (M0–M10)",
+        title: "📁 Python - Básico",
         mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id))
       },
       {
         id: "track-intermedio",
-        title: "📁 Python - Intermedio (M11–M14)",
+        title: "📁 Python - Intermedio",
         mods: modules.filter((m) => isIntermediateMod(m.id))
       },
       {
         id: "track-profesional",
-        title: "📁 Python - Profesional y Experto (M15–M18)",
+        title: "📁 Python - Profesional y Experto",
         mods: modules.filter((m) => isProMod(m.id))
       },
       {
         id: "track-rutas",
-        title: "📁 Rutas de Especialización (Opcional)",
+        title: "📁 Rutas de Especialización",
         mods: modules.filter((m) => isSpecialtyRoute(m.id))
       },
       {
@@ -261,7 +261,13 @@
       }
     ].filter((t) => t.mods.length > 0);
 
-    els.nav.innerHTML = tracks
+    const pythonLogoSvg = `<svg class="nav-course-logo" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="currentColor" />
+      <path fill="var(--bg)" d="M49.6 18c-13.5 0-12.7 5.9-12.7 5.9v6.1h12.9v2.1H31.8s-8.8-1-8.8 12.8c0 13.8 7.7 13.3 7.7 13.3h4.6v-6.4s-.2-7.7 7.6-7.7h13c0 0 7.3.1 7.3-7.1V25.2S64.5 18 49.6 18zm-7.2 4.2a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z" />
+      <path fill="var(--bg)" d="M50.4 82c13.5 0 12.7-5.9 12.7-5.9V70H50.2v-2.1h18s8.8 1 8.8-12.8c0-13.8-7.7-13.3-7.7-13.3h-4.6v6.4s.2 7.7-7.6 7.7h-13s-7.3-.1-7.3 7.1v11.8S35.5 82 50.4 82zm7.2-4.2a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8z" />
+    </svg>`;
+
+    const tracksHtml = tracks
       .map((track) => {
         const trackExpanded = expandedNodes.has(track.id);
         const modsHtml = track.mods
@@ -336,6 +342,19 @@
         `;
       })
       .join("");
+
+    const courseExpanded = expandedNodes.has("course-python");
+    els.nav.innerHTML = `
+      <div class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
+        <div class="nav-row is-module nav-track-row nav-course-root">
+          <button type="button" class="nav-toggle-caret" aria-label="Expandir o colapsar curso Python">▸</button>
+          <button type="button" class="nav-module-btn nav-course-btn">${pythonLogoSvg}<span>Python</span></button>
+        </div>
+        <div class="nav-children">
+          ${tracksHtml}
+        </div>
+      </div>
+    `;
   }
 
   function closeMobileSidebar() {
