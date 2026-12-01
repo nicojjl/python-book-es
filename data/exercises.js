@@ -19242,4 +19242,661 @@ print(asyncio.run(sumar_seguro([2] * 50)))`, expectedOutput: "100" },
     astChecks: [{"requireFunctions": ["sumar_seguro"], "message": "Define sumar_seguro."}, {"requireImports": ["asyncio"], "message": "Importa asyncio."}, {"requireCalls": ["Lock", "gather"], "message": "Usa asyncio.Lock y asyncio.gather."}],
   },
 
+  // === FASE 3: PROBLEM SETS INTEGRADORES (ESTILO HARVARD CS50P) ===
+  "ej-pset-m9": {
+    "id": "ej-pset-m9",
+    "level": 3,
+    "pset": true,
+    "title": "Problem Set 1 (Cierre Básico): Tarifador de estacionamiento con tramos y validación",
+    "description": "Implementa <code>calcular_tarifa_estacionamiento(minutos, tarifa_por_hora=1200, es_nocturno=False, tiene_convenio=False)</code>. Reglas: (1) Si <code>minutos</code> no es entero (o es <code>bool</code>) o es negativo, lanza <code>ValueError</code>; si <code>tarifa_por_hora &lt;= 0</code>, lanza <code>ValueError</code>. (2) Hasta 15 minutos inclusive es gratis (<code>0</code>). (3) Pasados 15 minutos, se cobran bloques completos de 30 minutos redondeando hacia arriba (<code>math.ceil(minutos / 30)</code>) a razón de <code>tarifa_por_hora // 2</code> por bloque, con tope diario de <code>tarifa_por_hora * 8</code>. (4) Si <code>es_nocturno</code> es <code>True</code>, aplica 25% de descuento (<code>round(monto * 0.75)</code>). (5) Si <code>tiene_convenio</code> es <code>True</code>, descuenta $1000 adicionales sin bajar de <code>0</code>.",
+    "designSteps": [
+      "Valida las precondiciones al inicio (guard clauses): rechaza bool, tipos no enteros, minutos < 0 y tarifa_por_hora <= 0 lanzando ValueError.",
+      "Separa el cálculo en pasos puros: tramo gratuito (<= 15 min), bloques de 30 min con math.ceil, tope diario y luego descuentos en orden (nocturno primero, convenio al final).",
+      "Comprueba bordes críticos antes de entregar: 0 min, 15 min, 16 min, 30 min, 31 min, jornadas de 24 h (tope) y convenio mayor al subtotal."
+    ],
+    "filename": "pset_estacionamiento.py",
+    "starterCode": "import math\n\ndef calcular_tarifa_estacionamiento(minutos, tarifa_por_hora=1200, es_nocturno=False, tiene_convenio=False):\n    \"\"\"Calcula el cobro de estacionamiento aplicando tramos, tope diario y descuentos.\"\"\"\n    pass\n",
+    "solution": "import math\n\ndef calcular_tarifa_estacionamiento(minutos, tarifa_por_hora=1200, es_nocturno=False, tiene_convenio=False):\n    \"\"\"Calcula el cobro de estacionamiento aplicando tramos, tope diario y descuentos.\"\"\"\n    if isinstance(minutos, bool) or not isinstance(minutos, int) or minutos < 0:\n        raise ValueError(\"minutos debe ser un entero >= 0\")\n    if isinstance(tarifa_por_hora, bool) or not isinstance(tarifa_por_hora, int) or tarifa_por_hora <= 0:\n        raise ValueError(\"tarifa_por_hora debe ser un entero > 0\")\n    if minutos <= 15:\n        return 0\n    bloques = math.ceil(minutos / 30)\n    subtotal = min(bloques * (tarifa_por_hora // 2), tarifa_por_hora * 8)\n    if es_nocturno:\n        subtotal = round(subtotal * 0.75)\n    if tiene_convenio:\n        subtotal = max(0, subtotal - 1000)\n    return subtotal\n",
+    "hints": [
+      "En Python isinstance(True, int) es True: comprueba isinstance(minutos, bool) explícitamente antes de isinstance(minutos, int).",
+      "Calcula bloques = math.ceil(minutos / 30) y aplica min(bloques * (tarifa_por_hora // 2), tarifa_por_hora * 8) antes de los descuentos.",
+      "Aplica primero es_nocturno con round(subtotal * 0.75) y al final max(0, subtotal - 1000) si tiene_convenio es True."
+    ],
+    "tests": [
+      {
+        "label": "Tramo gratuito exacto (0 y 15 min)",
+        "inputs": [],
+        "appendCode": "print(calcular_tarifa_estacionamiento(0), calcular_tarifa_estacionamiento(15))",
+        "expectedOutput": "0 0"
+      },
+      {
+        "label": "Primer bloque pagado (16 y 30 min)",
+        "inputs": [],
+        "appendCode": "print(calcular_tarifa_estacionamiento(16), calcular_tarifa_estacionamiento(30))",
+        "expectedOutput": "600 600"
+      },
+      {
+        "label": "Segundo bloque (31 y 60 min)",
+        "inputs": [],
+        "appendCode": "print(calcular_tarifa_estacionamiento(31), calcular_tarifa_estacionamiento(60))",
+        "expectedOutput": "1200 1200"
+      },
+      {
+        "label": "Descuento nocturno (2 horas)",
+        "inputs": [],
+        "appendCode": "print(calcular_tarifa_estacionamiento(120, es_nocturno=True))",
+        "expectedOutput": "1800"
+      },
+      {
+        "label": "Convenio que no baja de cero",
+        "inputs": [],
+        "appendCode": "print(calcular_tarifa_estacionamiento(20, tiene_convenio=True))",
+        "expectedOutput": "0"
+      },
+      {
+        "label": "Tope diario en estadía de 14 horas",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(calcular_tarifa_estacionamiento(840))",
+        "expectedOutput": "9600"
+      },
+      {
+        "label": "Tope diario + nocturno + convenio combinados",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(calcular_tarifa_estacionamiento(900, 1600, es_nocturno=True, tiene_convenio=True))",
+        "expectedOutput": "8600"
+      },
+      {
+        "label": "Rechaza minutos negativos con ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "try:\n    calcular_tarifa_estacionamiento(-5)\nexcept ValueError:\n    print('OK_NEG')",
+        "expectedOutput": "OK_NEG"
+      },
+      {
+        "label": "Rechaza bool en minutos con ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "try:\n    calcular_tarifa_estacionamiento(True)\nexcept ValueError:\n    print('OK_BOOL')",
+        "expectedOutput": "OK_BOOL"
+      },
+      {
+        "label": "Rechaza tarifa_por_hora <= 0 con ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "try:\n    calcular_tarifa_estacionamiento(45, tarifa_por_hora=0)\nexcept ValueError:\n    print('OK_TARIFA')",
+        "expectedOutput": "OK_TARIFA"
+      }
+    ],
+    "astChecks": [
+      {
+        "requireDefs": [
+          "calcular_tarifa_estacionamiento"
+        ],
+        "message": "Define calcular_tarifa_estacionamiento."
+      },
+      {
+        "requireImports": [
+          "math"
+        ],
+        "message": "Importa math para redondear bloques con math.ceil."
+      },
+      {
+        "requireRaise": true,
+        "message": "Lanza ValueError ante entradas inválidas."
+      },
+      {
+        "forbidConstReturn": true,
+        "message": "Calcula la tarifa dinámicamente sin retornar constantes fijas."
+      }
+    ]
+  },
+  "ej-pset-m12": {
+    "id": "ej-pset-m12",
+    "level": 3,
+    "pset": true,
+    "title": "Problem Set 2 (Intermedio): Pipeline funcional con caché y generador perezoso",
+    "description": "Implementa dos piezas reutilizables: (1) el decorador <code>memoizar(fn)</code> (usando <code>functools.wraps</code> y un diccionario de caché propio con atributo <code>wrapper.cache_hits</code> que cuente cuántos aciertos de caché hubo), y (2) el generador <code>procesar_lote(elementos, transformador, predicado=None)</code> que produzca con <code>yield</code> cada resultado de <code>transformador(x)</code> para los elementos que cumplan <code>predicado(x)</code> (o todos si <code>predicado is None</code>), omitiendo duplicados en el resultado manteniendo el orden de primera aparición.",
+    "designSteps": [
+      "En memoizar(fn), crea un diccionario cache = {} y un atributo wrapper.cache_hits = 0 usando @functools.wraps(fn) para preservar __name__ y __doc__.",
+      "En procesar_lote, usa un conjunto vistos = set() para deduplicar resultados en O(1) sin perder el orden y emite cada valor válido con yield.",
+      "Verifica que el generador sea realmente perezoso (devuelve un objeto generador) y que memoizar cuente exactamente los aciertos repetidos."
+    ],
+    "filename": "pset_pipeline.py",
+    "starterCode": "import functools\n\ndef memoizar(fn):\n    \"\"\"Decorador de caché con contador cache_hits.\"\"\"\n    pass\n\ndef procesar_lote(elementos, transformador, predicado=None):\n    \"\"\"Generador que filtra, transforma y deduplica manteniendo orden.\"\"\"\n    pass\n",
+    "solution": "import functools\n\ndef memoizar(fn):\n    \"\"\"Decorador de caché con contador cache_hits.\"\"\"\n    cache = {}\n\n    @functools.wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            wrapper.cache_hits += 1\n            return cache[args]\n        resultado = fn(*args)\n        cache[args] = resultado\n        return resultado\n\n    wrapper.cache_hits = 0\n    return wrapper\n\ndef procesar_lote(elementos, transformador, predicado=None):\n    \"\"\"Generador que filtra, transforma y deduplica manteniendo orden.\"\"\"\n    vistos = set()\n    for item in elementos:\n        if predicado is not None and not predicado(item):\n            continue\n        valor = transformador(item)\n        if valor not in vistos:\n            vistos.add(valor)\n            yield valor\n",
+    "hints": [
+      "Usa args (tupla de argumentos posicionales) como clave en cache = {} y actualiza wrapper.cache_hits += 1 cuando args in cache.",
+      "Aplica @functools.wraps(fn) sobre wrapper para conservar fn.__name__ y fn.__doc__.",
+      "En procesar_lote, filtra primero con predicado, luego transforma con transformador(item) y usa vistos = set() antes de yield valor."
+    ],
+    "tests": [
+      {
+        "label": "memoizar preserva __name__ y cuenta cache_hits",
+        "inputs": [],
+        "appendCode": "llamadas = 0\n@memoizar\ndef doble(x):\n    global llamadas\n    llamadas += 1\n    return x * 2\nprint(doble.__name__, doble(4), doble(4), doble(5), llamadas, doble.cache_hits)",
+        "expectedOutput": "doble 8 8 10 2 1"
+      },
+      {
+        "label": "memoizar soporta múltiples argumentos",
+        "inputs": [],
+        "appendCode": "@memoizar\ndef sumar(a, b): return a + b\nprint(sumar(2, 3), sumar(2, 3), sumar(3, 2), sumar.cache_hits)",
+        "expectedOutput": "5 5 5 1"
+      },
+      {
+        "label": "procesar_lote devuelve un generador perezoso",
+        "inputs": [],
+        "appendCode": "import types\ng = procesar_lote([1, 2, 3], lambda x: x * 10)\nprint(isinstance(g, types.GeneratorType), next(g), list(g))",
+        "expectedOutput": "True 10 [20, 30]"
+      },
+      {
+        "label": "procesar_lote filtra y deduplica manteniendo orden",
+        "inputs": [],
+        "appendCode": "res = list(procesar_lote([' ana ', 'LUIS', 'Ana', ' ', 'luis'], lambda s: s.strip().lower(), lambda s: bool(s.strip())))\nprint(res)",
+        "expectedOutput": "['ana', 'luis']"
+      },
+      {
+        "label": "Integración pipeline + función memoizada",
+        "inputs": [],
+        "appendCode": "@memoizar\ndef norm(x): return x // 10\nres = list(procesar_lote([12, 19, 25, 12, 25, 31], norm))\nprint(res, norm.cache_hits)",
+        "expectedOutput": "[1, 2, 3] 2"
+      },
+      {
+        "label": "Iterable vacío retorna secuencia vacía",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(list(procesar_lote([], lambda x: x)))",
+        "expectedOutput": "[]"
+      },
+      {
+        "label": "Todos descartados por predicado",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(list(procesar_lote([1, 3, 5], lambda x: x * 2, lambda x: x % 2 == 0)))",
+        "expectedOutput": "[]"
+      },
+      {
+        "label": "memoizar guarda correctamente valores falsy (0, None, '')",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "n = 0\n@memoizar\ndef vacio(k):\n    global n\n    n += 1\n    return 0 if k == 0 else None\nprint(vacio(0), vacio(0), vacio(1), vacio(1), n, vacio.cache_hits)",
+        "expectedOutput": "0 0 None None 2 2"
+      },
+      {
+        "label": "Dos funciones decoradas no comparten caché",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "@memoizar\ndef f1(x): return x + 1\n@memoizar\ndef f2(x): return x + 10\nprint(f1(1), f2(1), f1.cache_hits, f2.cache_hits)",
+        "expectedOutput": "2 11 0 0"
+      },
+      {
+        "label": "Evaluación perezosa no consume todo un generador infinito",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "def inf():\n    i = 1\n    while True:\n        yield i\n        i += 1\ng = procesar_lote(inf(), lambda x: x * x, lambda x: x % 2 == 0)\nprint([next(g), next(g), next(g)])",
+        "expectedOutput": "[4, 16, 36]"
+      }
+    ],
+    "astChecks": [
+      {
+        "requireDefs": [
+          "memoizar",
+          "procesar_lote"
+        ],
+        "message": "Define memoizar y procesar_lote."
+      },
+      {
+        "requireImports": [
+          "functools"
+        ],
+        "message": "Importa functools para usar @functools.wraps."
+      },
+      {
+        "requireYield": true,
+        "message": "Usa yield en procesar_lote para evaluación perezosa."
+      },
+      {
+        "requireCalls": ["wraps"],
+        "message": "Aplica @functools.wraps(fn) en el wrapper."
+      }
+    ]
+  },
+  "ej-pset-m13": {
+    "id": "ej-pset-m13",
+    "level": 3,
+    "pset": true,
+    "title": "Problem Set 3 (POO Avanzada): Clase inmutable Dinero con dunder methods",
+    "description": "Implementa la clase <code>Dinero(monto, moneda='CLP')</code> inmutable (usa <code>@property</code> de solo lectura para <code>monto</code> y <code>moneda</code>): (1) Valida que <code>monto</code> sea entero no booleano (puede ser negativo para saldos) y que <code>moneda</code> sea un código de 3 letras (normalizado a mayúsculas); si no, lanza <code>ValueError</code>. (2) Implementa <code>__repr__</code> (<code>\"Dinero(1500, 'CLP')\"</code>), <code>__eq__</code>, <code>__hash__</code> (para poder usarlo en sets/dicts), <code>__lt__</code>, <code>__add__</code> y <code>__sub__</code>. (3) Sumar, restar o comparar con otra moneda lanza <code>ValueError</code>; operar con un tipo distinto a <code>Dinero</code> devuelve <code>NotImplemented</code>.",
+    "designSteps": [
+      "Valida monto y moneda en __init__ y guárdalos en atributos privados (_monto, _moneda) expuestos mediante @property de solo lectura.",
+      "En __add__, __sub__ y __lt__, devuelve NotImplemented si isinstance(otro, Dinero) es False, y lanza ValueError si self.moneda != otro.moneda.",
+      "Implementa __eq__ y __hash__ de forma coherente: dos instancias con mismo monto y moneda deben ser iguales y producir el mismo hash."
+    ],
+    "filename": "pset_dinero.py",
+    "starterCode": "class Dinero:\n    \"\"\"Objeto de valor inmutable que representa un monto en una divisa.\"\"\"\n    pass\n",
+    "solution": "class Dinero:\n    \"\"\"Objeto de valor inmutable que representa un monto en una divisa.\"\"\"\n\n    def __init__(self, monto, moneda=\"CLP\"):\n        if isinstance(monto, bool) or not isinstance(monto, int):\n            raise ValueError(\"monto debe ser un entero\")\n        if not isinstance(moneda, str) or len(moneda.strip()) != 3 or not moneda.strip().isalpha():\n            raise ValueError(\"moneda debe tener 3 letras\")\n        self._monto = monto\n        self._moneda = moneda.strip().upper()\n\n    @property\n    def monto(self):\n        return self._monto\n\n    @property\n    def moneda(self):\n        return self._moneda\n\n    def __repr__(self):\n        return f\"Dinero({self._monto}, '{self._moneda}')\"\n\n    def __eq__(self, otro):\n        if not isinstance(otro, Dinero):\n            return NotImplemented\n        return self._monto == otro._monto and self._moneda == otro._moneda\n\n    def __hash__(self):\n        return hash((self._monto, self._moneda))\n\n    def __lt__(self, otro):\n        if not isinstance(otro, Dinero):\n            return NotImplemented\n        if self._moneda != otro._moneda:\n            raise ValueError(\"No se pueden comparar monedas distintas\")\n        return self._monto < otro._monto\n\n    def __add__(self, otro):\n        if not isinstance(otro, Dinero):\n            return NotImplemented\n        if self._moneda != otro._moneda:\n            raise ValueError(\"No se pueden sumar monedas distintas\")\n        return Dinero(self._monto + otro._monto, self._moneda)\n\n    def __sub__(self, otro):\n        if not isinstance(otro, Dinero):\n            return NotImplemented\n        if self._moneda != otro._moneda:\n            raise ValueError(\"No se pueden restar monedas distintas\")\n        return Dinero(self._monto - otro._monto, self._moneda)\n",
+    "hints": [
+      "Usa @property sin setter para monto y moneda; intentar d.monto = 10 lanzará AttributeError automáticamente.",
+      "Normaliza moneda con moneda.strip().upper() y valida len == 3 y .isalpha().",
+      "En __eq__, __lt__, __add__ y __sub__, verifica if not isinstance(otro, Dinero): return NotImplemented antes de comparar monedas."
+    ],
+    "tests": [
+      {
+        "label": "Creación, normalización de moneda y __repr__",
+        "inputs": [],
+        "appendCode": "d = Dinero(1500, ' clp ')\nprint(d.monto, d.moneda, repr(d))",
+        "expectedOutput": "1500 CLP Dinero(1500, 'CLP')"
+      },
+      {
+        "label": "Suma y resta de misma moneda devuelve nuevo Dinero",
+        "inputs": [],
+        "appendCode": "a, b = Dinero(3000, 'CLP'), Dinero(1200, 'CLP')\nprint(a + b, a - b, a.monto)",
+        "expectedOutput": "Dinero(4200, 'CLP') Dinero(1800, 'CLP') 3000"
+      },
+      {
+        "label": "Igualdad y uso en set (__eq__ y __hash__)",
+        "inputs": [],
+        "appendCode": "s = {Dinero(500, 'USD'), Dinero(500, 'usd'), Dinero(500, 'CLP')}\nprint(len(s), Dinero(500, 'USD') == Dinero(500, 'usd'))",
+        "expectedOutput": "2 True"
+      },
+      {
+        "label": "Ordenamiento con __lt__",
+        "inputs": [],
+        "appendCode": "print(sorted([Dinero(300), Dinero(100), Dinero(200)]))",
+        "expectedOutput": "[Dinero(100, 'CLP'), Dinero(200, 'CLP'), Dinero(300, 'CLP')]"
+      },
+      {
+        "label": "Inmutabilidad: asignar a monto lanza AttributeError",
+        "inputs": [],
+        "appendCode": "d = Dinero(100)\ntry:\n    d.monto = 200\nexcept AttributeError:\n    print('INMUTABLE')",
+        "expectedOutput": "INMUTABLE"
+      },
+      {
+        "label": "Sumar monedas distintas lanza ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "try:\n    _ = Dinero(100, 'CLP') + Dinero(10, 'USD')\nexcept ValueError:\n    print('DIFF_ADD')",
+        "expectedOutput": "DIFF_ADD"
+      },
+      {
+        "label": "Comparar monedas distintas con < lanza ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "try:\n    _ = Dinero(100, 'CLP') < Dinero(10, 'USD')\nexcept ValueError:\n    print('DIFF_LT')",
+        "expectedOutput": "DIFF_LT"
+      },
+      {
+        "label": "Operar con tipo ajeno retorna NotImplemented / TypeError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(Dinero(100) == 100)\ntry:\n    _ = Dinero(100) + 50\nexcept TypeError:\n    print('TYPE_ERR')",
+        "expectedOutput": "False\nTYPE_ERR"
+      },
+      {
+        "label": "Rechaza moneda inválida o monto bool",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "errs = 0\nfor args in [(True, 'CLP'), (100, 'US'), (100, '123'), (10.5, 'CLP')]:\n    try:\n        Dinero(*args)\n    except ValueError:\n        errs += 1\nprint(errs)",
+        "expectedOutput": "4"
+      },
+      {
+        "label": "Permite saldos negativos en restas",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(Dinero(100, 'EUR') - Dinero(250, 'EUR'))",
+        "expectedOutput": "Dinero(-150, 'EUR')"
+      }
+    ],
+    "astChecks": [
+      {
+        "requireClasses": [
+          "Dinero"
+        ],
+        "message": "Define la clase Dinero."
+      },
+      {
+        "requireDefs": [
+          "__init__",
+          "__repr__",
+          "__eq__",
+          "__hash__",
+          "__lt__",
+          "__add__",
+          "__sub__"
+        ],
+        "message": "Implementa todos los métodos dunder solicitados."
+      },
+      {
+        "requireDecorators": [
+          "property"
+        ],
+        "message": "Usa @property para proteger monto y moneda."
+      },
+      {
+        "requireRaise": true,
+        "message": "Valida y lanza ValueError cuando corresponda."
+      }
+    ]
+  },
+  "ej-pset-m14": {
+    "id": "ej-pset-m14",
+    "level": 3,
+    "pset": true,
+    "title": "Problem Set 4 (Errores y Datos): Conciliador bancario resiliente con Decimal",
+    "description": "Implementa <code>conciliar_cartola(texto_csv)</code> que lea un CSV con columnas <code>id,tipo,monto,fecha</code> usando <code>csv.DictReader</code> e <code>io.StringIO</code>. Reglas: (1) <code>tipo</code> válido es <code>'abono'</code> o <code>'cargo'</code> (sin distinguir mayúsculas ni espacios). (2) <code>monto</code> debe convertirse a <code>Decimal</code> y ser estrictamente mayor a 0. (3) <code>fecha</code> debe cumplir formato ISO <code>YYYY-MM-DD</code> validado con <code>datetime.date.fromisoformat</code>. (4) No abortes ante filas corruptas: registra cada fila inválida en <code>descartes</code> como <code>{'fila': n_linea, 'motivo': ...}</code> (donde la primera fila de datos es línea 2). (5) Devuelve <code>{'abonos': Decimal, 'cargos': Decimal, 'saldo_neto': Decimal, 'validas': int, 'descartes': list}</code> con precisión exacta de <code>Decimal</code>.",
+    "designSteps": [
+      "Usa enumerate(csv.DictReader(io.StringIO(texto_csv)), start=2) para conocer el número real de línea en el archivo CSV.",
+      "Valida cada campo en orden (tipo, monto con Decimal/InvalidOperation, fecha con date.fromisoformat) y ante cualquier fallo agrega un dict a descartes y continúa.",
+      "Acumula abonos y cargos comenzando desde Decimal('0') y calcula saldo_neto = abonos - cargos."
+    ],
+    "filename": "pset_conciliador.py",
+    "starterCode": "import csv\nimport io\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\n\ndef conciliar_cartola(texto_csv):\n    \"\"\"Concilia movimientos CSV validando tipo, monto Decimal y fecha ISO.\"\"\"\n    pass\n",
+    "solution": "import csv\nimport io\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\n\ndef conciliar_cartola(texto_csv):\n    \"\"\"Concilia movimientos CSV validando tipo, monto Decimal y fecha ISO.\"\"\"\n    abonos = Decimal(\"0\")\n    cargos = Decimal(\"0\")\n    validas = 0\n    descartes = []\n    lector = csv.DictReader(io.StringIO(texto_csv))\n    for num_linea, fila in enumerate(lector, start=2):\n        tipo = (fila.get(\"tipo\") or \"\").strip().lower()\n        if tipo not in (\"abono\", \"cargo\"):\n            descartes.append({\"fila\": num_linea, \"motivo\": \"tipo_invalido\"})\n            continue\n        monto_raw = (fila.get(\"monto\") or \"\").strip()\n        try:\n            monto = Decimal(monto_raw)\n        except InvalidOperation:\n            descartes.append({\"fila\": num_linea, \"motivo\": \"monto_invalido\"})\n            continue\n        if not monto.is_finite() or monto <= 0:\n            descartes.append({\"fila\": num_linea, \"motivo\": \"monto_no_positivo\"})\n            continue\n        fecha_raw = (fila.get(\"fecha\") or \"\").strip()\n        try:\n            date.fromisoformat(fecha_raw)\n        except ValueError:\n            descartes.append({\"fila\": num_linea, \"motivo\": \"fecha_invalida\"})\n            continue\n        if tipo == \"abono\":\n            abonos += monto\n        else:\n            cargos += monto\n        validas += 1\n    return {\n        \"abonos\": abonos,\n        \"cargos\": cargos,\n        \"saldo_neto\": abonos - cargos,\n        \"validas\": validas,\n        \"descartes\": descartes,\n    }\n",
+    "hints": [
+      "Captura InvalidOperation al llamar Decimal(monto_raw) y comprueba monto.is_finite() and monto > 0.",
+      "Valida fecha con date.fromisoformat(fecha_raw) dentro de try/except ValueError.",
+      "Usa enumerate(lector, start=2) para que la primera fila después de la cabecera sea la línea 2."
+    ],
+    "tests": [
+      {
+        "label": "Cartola limpia con decimales exactos (0.10 + 0.20)",
+        "inputs": [],
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,abono,0.10,2026-05-01\\n2,abono,0.20,2026-05-02\\n3,cargo,0.05,2026-05-03\\n')\nprint(str(r['abonos']), str(r['cargos']), str(r['saldo_neto']), r['validas'], len(r['descartes']))",
+        "expectedOutput": "0.30 0.05 0.25 3 0"
+      },
+      {
+        "label": "Normaliza espacios y mayúsculas en tipo",
+        "inputs": [],
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1, ABONO ,100.50,2026-06-10\\n2,Cargo,40.50,2026-06-11\\n')\nprint(str(r['saldo_neto']), r['validas'])",
+        "expectedOutput": "60.00 2"
+      },
+      {
+        "label": "Descarta tipo inválido y sigue procesando",
+        "inputs": [],
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,prestamo,500,2026-06-01\\n2,abono,500,2026-06-02\\n')\nprint(r['validas'], [d['fila'] for d in r['descartes']])",
+        "expectedOutput": "1 [2]"
+      },
+      {
+        "label": "Descarta monto no numérico y monto cero/negativo",
+        "inputs": [],
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,abono,abc,2026-06-01\\n2,cargo,0,2026-06-02\\n3,cargo,-10,2026-06-03\\n4,abono,25,2026-06-04\\n')\nprint(str(r['saldo_neto']), r['validas'], [d['fila'] for d in r['descartes']])",
+        "expectedOutput": "25 1 [2, 3, 4]"
+      },
+      {
+        "label": "Descarta fecha imposible (2026-02-30)",
+        "inputs": [],
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,abono,100,2026-02-30\\n2,abono,50,2026-02-28\\n')\nprint(str(r['abonos']), [d['fila'] for d in r['descartes']])",
+        "expectedOutput": "50 [2]"
+      },
+      {
+        "label": "CSV solo con cabecera devuelve ceros Decimal",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "from decimal import Decimal\nr = conciliar_cartola('id,tipo,monto,fecha\\n')\nprint(isinstance(r['saldo_neto'], Decimal), r['saldo_neto'] == 0, r['validas'], len(r['descartes']))",
+        "expectedOutput": "True True 0 0"
+      },
+      {
+        "label": "Rechaza NaN e Infinity en Decimal",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,abono,NaN,2026-05-01\\n2,abono,Infinity,2026-05-02\\n3,abono,10,2026-05-03\\n')\nprint(str(r['abonos']), len(r['descartes']))",
+        "expectedOutput": "10 2"
+      },
+      {
+        "label": "Saldo neto negativo cuando cargos superan abonos",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,abono,100.00,2026-05-01\\n2,cargo,250.75,2026-05-02\\n')\nprint(str(r['saldo_neto']))",
+        "expectedOutput": "-150.75"
+      },
+      {
+        "label": "Filas incompletas sin columnas finales no rompen el conciliador",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "r = conciliar_cartola('id,tipo,monto,fecha\\n1,abono\\n2,abono,80,2026-05-05\\n')\nprint(str(r['abonos']), r['validas'], len(r['descartes']))",
+        "expectedOutput": "80 1 1"
+      },
+      {
+        "label": "Lote mixto grande mantiene precisión exacta",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "filas = ['id,tipo,monto,fecha'] + [f'{i},abono,0.01,2026-05-01' for i in range(100)]\nr = conciliar_cartola('\\n'.join(filas))\nprint(str(r['abonos']), r['validas'])",
+        "expectedOutput": "1.00 100"
+      }
+    ],
+    "astChecks": [
+      {
+        "requireDefs": [
+          "conciliar_cartola"
+        ],
+        "message": "Define conciliar_cartola(texto_csv)."
+      },
+      {
+        "requireImports": [
+          "csv",
+          "decimal",
+          "datetime"
+        ],
+        "message": "Usa csv, decimal y datetime."
+      },
+      {
+        "requireTryExcept": true,
+        "message": "Maneja errores por fila con try/except sin abortar el lote."
+      }
+    ]
+  },
+  "ej-pset-m16": {
+    "id": "ej-pset-m16",
+    "level": 3,
+    "pset": true,
+    "title": "Problem Set 5 (Algoritmos y Big-O): Detector de pares sospechosos en O(n log n)",
+    "description": "Implementa <code>detectar_pares_sospechosos(montos, objetivo)</code> que reciba una lista de enteros <code>montos</code> y un entero <code>objetivo</code>, y devuelva una lista ordenada de pares únicos <code>(a, b)</code> con <code>a &lt;= b</code> tal que <code>a + b == objetivo</code> (usando dos elementos distintos de la lista). Restricción de rendimiento: tu algoritmo debe ejecutarse en <strong>O(n)</strong> (tabla hash / frecuencias) u <strong>O(n log n)</strong> (ordenamiento + dos punteros), ya que uno de los casos ocultos evalúa <strong>25.000 transacciones</strong> con límite de tiempo estricto.",
+    "designSteps": [
+      "Descarta un doble bucle for anidado: con n = 25.000 haría más de 300 millones de comparaciones y expiraría por tiempo.",
+      "Elige una estrategia rápida: o bien ordenas con sorted(montos) y avanzas dos punteros izq/der, o mantienes un conjunto vistos = set() buscando complemento = objetivo - m.",
+      "Cuida el borde a == b (cuando objetivo es par y a = objetivo // 2): solo es válido si ese monto aparece al menos 2 veces en la lista."
+    ],
+    "filename": "pset_fraude_bigo.py",
+    "starterCode": "def detectar_pares_sospechosos(montos, objetivo):\n    \"\"\"Encuentra pares únicos (a, b) con a <= b que suman objetivo en O(n) u O(n log n).\"\"\"\n    pass\n",
+    "solution": "def detectar_pares_sospechosos(montos, objetivo):\n    \"\"\"Encuentra pares únicos (a, b) con a <= b que suman objetivo en O(n) u O(n log n).\"\"\"\n    vistos = set()\n    pares = set()\n    for m in montos:\n        comp = objetivo - m\n        if comp in vistos:\n            pares.add((min(m, comp), max(m, comp)))\n        vistos.add(m)\n    return sorted(pares)\n",
+    "hints": [
+      "Recorre montos una sola vez manteniendo vistos = set(); si (objetivo - m) ya está en vistos, encontraste un par válido con dos elementos distintos.",
+      "Normaliza cada par como (min(m, comp), max(m, comp)) y guárdalo en un conjunto pares = set() para evitar duplicados.",
+      "Al final devuelve sorted(pares) para garantizar orden determinista."
+    ],
+    "tests": [
+      {
+        "label": "Caso básico con dos pares",
+        "inputs": [],
+        "appendCode": "print(detectar_pares_sospechosos([400, 100, 300, 200], 500))",
+        "expectedOutput": "[(100, 400), (200, 300)]"
+      },
+      {
+        "label": "Duplicados repetidos producen pares únicos",
+        "inputs": [],
+        "appendCode": "print(detectar_pares_sospechosos([2, 2, 3, 3, 3], 5))",
+        "expectedOutput": "[(2, 3)]"
+      },
+      {
+        "label": "Mitad exacta presente una sola vez NO cuenta",
+        "inputs": [],
+        "appendCode": "print(detectar_pares_sospechosos([500, 100, 200], 1000))",
+        "expectedOutput": "[]"
+      },
+      {
+        "label": "Mitad exacta presente dos veces SÍ cuenta",
+        "inputs": [],
+        "appendCode": "print(detectar_pares_sospechosos([500, 100, 500], 1000))",
+        "expectedOutput": "[(500, 500)]"
+      },
+      {
+        "label": "Soporta montos negativos y cero",
+        "inputs": [],
+        "appendCode": "print(detectar_pares_sospechosos([-10, 0, 10, 5, -5, 0], 0))",
+        "expectedOutput": "[(-10, 10), (-5, 5), (0, 0)]"
+      },
+      {
+        "label": "Lista vacía y de un solo elemento",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(detectar_pares_sospechosos([], 10), detectar_pares_sospechosos([10], 10))",
+        "expectedOutput": "[] []"
+      },
+      {
+        "label": "Sin coincidencias",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(detectar_pares_sospechosos([1, 2, 3, 4], 99))",
+        "expectedOutput": "[]"
+      },
+      {
+        "label": "No muta la lista de entrada",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "datos = [9, 1, 8, 2]\nres = detectar_pares_sospechosos(datos, 10)\nprint(res, datos)",
+        "expectedOutput": "[(1, 9), (2, 8)] [9, 1, 8, 2]"
+      },
+      {
+        "label": "Múltiples pares negativos",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "print(detectar_pares_sospechosos([-8, -2, -5, -5, 0], -10))",
+        "expectedOutput": "[(-8, -2), (-5, -5)]"
+      },
+      {
+        "label": "Benchmark Big-O: 25.000 transacciones en < 0.5 s",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "import time\ndatos = list(range(1, 25001))\nt0 = time.perf_counter()\nres = detectar_pares_sospechosos(datos, 25001)\ndt = time.perf_counter() - t0\nprint(len(res), res[0], res[-1], dt < 0.5)",
+        "expectedOutput": "12500 (1, 25000) (12500, 12501) True"
+      }
+    ],
+    "astChecks": [
+      {
+        "requireDefs": [
+          "detectar_pares_sospechosos"
+        ],
+        "message": "Define detectar_pares_sospechosos(montos, objetivo)."
+      },
+      {
+        "requireLoops": [
+          "for"
+        ],
+        "message": "Recorre las transacciones con un bucle eficiente."
+      },
+      {
+        "forbidConstReturn": true,
+        "message": "Calcula los pares dinámicamente."
+      }
+    ]
+  },
+  "ej-pset-portafolio": {
+    "id": "ej-pset-portafolio",
+    "level": 3,
+    "pset": true,
+    "title": "Problem Set 6 (Portafolio · Testing estilo CS50P): Suite unittest anti-mutantes",
+    "description": "Al estilo de <em>Testing my Twttr</em> de CS50P, ahora el evaluador eres tú. Escribe una clase <code>TestLiquidarDescuento(unittest.TestCase)</code> con al menos <strong>5 métodos <code>test_*</code></strong> para probar cualquier implementación de <code>liquidar_descuento(subtotal, porcentaje, tope=None)</code> (que aplica <code>porcentaje</code> entre 0 y 100 sobre <code>subtotal &gt;= 0</code>, recorta el descuento si supera <code>tope</code> cuando <code>tope is not None</code>, lanza <code>ValueError</code> ante subtotal negativo, porcentaje fuera de 0..100 o tope negativo, y devuelve el total final redondeado con <code>round</code>). Tu suite se ejecutará contra la implementación correcta y contra <strong>8 mutantes con bugs sutiles</strong>: debe aprobar la buena y hacer fallar a todos los mutantes.",
+    "designSteps": [
+      "Diseña un método test_* dedicado por cada comportamiento del contrato: caso típico, borde 0% y 100%, aplicación de tope (incluyendo tope=0), y errores con self.assertRaises(ValueError).",
+      "Usa la función liquidar_descuento definida en el módulo para que el arnés pueda sustituirla por cada mutante al correr tus pruebas.",
+      "Piensa qué bugs comete un programador distraído: confundir tope=0 con None, permitir porcentaje=101, aceptar subtotal negativo o devolver el descuento en lugar del total final."
+    ],
+    "filename": "pset_test_liquidar.py",
+    "starterCode": "import unittest\n\ndef liquidar_descuento(subtotal, porcentaje, tope=None):\n    if subtotal < 0 or not (0 <= porcentaje <= 100):\n        raise ValueError(\"parametros invalidos\")\n    if tope is not None and tope < 0:\n        raise ValueError(\"tope invalido\")\n    desc = round(subtotal * (porcentaje / 100))\n    if tope is not None:\n        desc = min(desc, tope)\n    return subtotal - desc\n\nclass TestLiquidarDescuento(unittest.TestCase):\n    def test_caso_tipico(self):\n        # Escribe al menos 5 métodos test_* que cubran bordes, tope=0 y ValueError\n        pass\n",
+    "solution": "import unittest\n\ndef liquidar_descuento(subtotal, porcentaje, tope=None):\n    if subtotal < 0 or not (0 <= porcentaje <= 100):\n        raise ValueError(\"parametros invalidos\")\n    if tope is not None and tope < 0:\n        raise ValueError(\"tope invalido\")\n    desc = round(subtotal * (porcentaje / 100))\n    if tope is not None:\n        desc = min(desc, tope)\n    return subtotal - desc\n\nclass TestLiquidarDescuento(unittest.TestCase):\n    def test_caso_tipico(self):\n        self.assertEqual(liquidar_descuento(10000, 20), 8000)\n\n    def test_bordes_porcentaje(self):\n        self.assertEqual(liquidar_descuento(5000, 0), 5000)\n        self.assertEqual(liquidar_descuento(5000, 100), 0)\n\n    def test_tope_normal_y_cero(self):\n        self.assertEqual(liquidar_descuento(20000, 50, tope=3000), 17000)\n        self.assertEqual(liquidar_descuento(10000, 20, tope=0), 10000)\n\n    def test_error_subtotal_negativo(self):\n        with self.assertRaises(ValueError):\n            liquidar_descuento(-1, 10)\n\n    def test_error_porcentaje_y_tope_invalidos(self):\n        with self.assertRaises(ValueError):\n            liquidar_descuento(1000, 101)\n        with self.assertRaises(ValueError):\n            liquidar_descuento(1000, -5)\n        with self.assertRaises(ValueError):\n            liquidar_descuento(1000, 10, tope=-100)\n",
+    "hints": [
+      "Usa self.assertEqual(...) para verificar un caso típico, 0%, 100%, un tope positivo y el borde crítico tope=0.",
+      "Usa with self.assertRaises(ValueError): para probar subtotal negativo, porcentaje > 100 y tope negativo.",
+      "Asegúrate de definir al menos 5 métodos que empiecen por test_ dentro de TestLiquidarDescuento."
+    ],
+    "tests": [
+      {
+        "label": "La clase hereda de unittest.TestCase y tiene >= 5 métodos test_*",
+        "inputs": [],
+        "appendCode": "metodos = [m for m in dir(TestLiquidarDescuento) if m.startswith('test_')]\nprint(issubclass(TestLiquidarDescuento, unittest.TestCase), len(metodos) >= 5)",
+        "expectedOutput": "True True"
+      },
+      {
+        "label": "La suite aprueba la implementación oficial correcta",
+        "inputs": [],
+        "appendCode": "import io\nsuite = unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento)\nres = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(res.wasSuccessful(), res.testsRun >= 5)",
+        "expectedOutput": "True True"
+      },
+      {
+        "label": "Atrapa Mutante 1: devuelve el descuento en vez del total final",
+        "inputs": [],
+        "appendCode": "import io\ndef _m1(s, p, tope=None):\n    if s < 0 or not (0 <= p <= 100) or (tope is not None and tope < 0): raise ValueError()\n    d = round(s * (p / 100))\n    return min(d, tope) if tope is not None else d\nliquidar_descuento = _m1\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 2: ignora el parámetro tope",
+        "inputs": [],
+        "appendCode": "import io\ndef _m2(s, p, tope=None):\n    if s < 0 or not (0 <= p <= 100) or (tope is not None and tope < 0): raise ValueError()\n    return s - round(s * (p / 100))\nliquidar_descuento = _m2\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 3: falla en el borde tope=0 (usa if tope: en vez de is not None)",
+        "inputs": [],
+        "appendCode": "import io\ndef _m3(s, p, tope=None):\n    if s < 0 or not (0 <= p <= 100) or (tope is not None and tope < 0): raise ValueError()\n    d = round(s * (p / 100))\n    if tope: d = min(d, tope)\n    return s - d\nliquidar_descuento = _m3\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 4: acepta subtotal negativo sin lanzar ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "import io\ndef _m4(s, p, tope=None):\n    if not (0 <= p <= 100) or (tope is not None and tope < 0): raise ValueError()\n    d = round(s * (p / 100))\n    if tope is not None: d = min(d, tope)\n    return s - d\nliquidar_descuento = _m4\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 5: acepta porcentaje > 100 sin lanzar ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "import io\ndef _m5(s, p, tope=None):\n    if s < 0 or p < 0 or (tope is not None and tope < 0): raise ValueError()\n    d = round(s * (p / 100))\n    if tope is not None: d = min(d, tope)\n    return s - d\nliquidar_descuento = _m5\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 6: acepta tope negativo sin lanzar ValueError",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "import io\ndef _m6(s, p, tope=None):\n    if s < 0 or not (0 <= p <= 100): raise ValueError()\n    d = round(s * (p / 100))\n    if tope is not None: d = min(d, tope)\n    return s - d\nliquidar_descuento = _m6\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 7: no respeta porcentaje=100 (cobra 1 peso)",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "import io\ndef _m7(s, p, tope=None):\n    if s < 0 or not (0 <= p <= 100) or (tope is not None and tope < 0): raise ValueError()\n    if p == 100: return 1\n    d = round(s * (p / 100))\n    if tope is not None: d = min(d, tope)\n    return s - d\nliquidar_descuento = _m7\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      },
+      {
+        "label": "Atrapa Mutante 8: cobra descuento cuando porcentaje=0",
+        "inputs": [],
+        "hidden": true,
+        "appendCode": "import io\ndef _m8(s, p, tope=None):\n    if s < 0 or not (0 <= p <= 100) or (tope is not None and tope < 0): raise ValueError()\n    if p == 0: return s - 10\n    d = round(s * (p / 100))\n    if tope is not None: d = min(d, tope)\n    return s - d\nliquidar_descuento = _m8\nres = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestLoader().loadTestsFromTestCase(TestLiquidarDescuento))\nprint('CAUGHT', not res.wasSuccessful())",
+        "expectedOutput": "CAUGHT True"
+      }
+    ],
+    "astChecks": [
+      {
+        "requireClasses": [
+          "TestLiquidarDescuento"
+        ],
+        "message": "Define la clase TestLiquidarDescuento(unittest.TestCase)."
+      },
+      {
+        "requireImports": [
+          "unittest"
+        ],
+        "message": "Importa unittest."
+      },
+      {
+        "requireCalls": [
+          "assertEqual",
+          "assertRaises"
+        ],
+        "message": "Usa assertEqual y assertRaises en tus pruebas."
+      }
+    ]
+  }
 };

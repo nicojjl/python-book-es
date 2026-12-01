@@ -73,12 +73,12 @@ Este documento fija las reglas operativas para diseñar, escribir y revisar lecc
 | 8 | ≥ 2 trampas comunes (`.callout.callout-trap`) con mensaje de error real | Automática (`validate.mjs`) |
 | 9 | Widget presente solo si aclara un modelo mental, nunca decorativo | Revisión editorial |
 | 10 | Mini-quiz "Comprueba lo aprendido" con exactamente 3 preguntas y feedback por opción | Automática (`validate.mjs`) |
-| 11 | 2–366 ejercicios originales en niveles ★/★★/★★★, con ≥ 3 pistas, ≥ 3 tests (≥ 1 borde, ≥ 1 oculto) y `astChecks` | Automática (`validate.mjs`) |
+| 11 | 2–372 ejercicios originales en niveles ★/★★/★★★, con ≥ 3 pistas, ≥ 3 tests (≥ 1 borde, ≥ 1 oculto) y `astChecks` | Automática (`validate.mjs`) |
 | 12 | Rango de prosa pura: 900–1.300 palabras (sin código ni etiquetas HTML) | Automática (`validate.mjs`) |
 | 13 | Cero `$...$` literales, cero IDs HTML duplicados y todos los `id` de widgets válidos | Automática (`validate.mjs`) |
 | 14 | Resumen de cierre en 5 líneas + bloque "Qué sigue" con enlace a la siguiente lección | Revisión editorial |
 ## Cierre de Fase 4 (2026-11-30)
 
-- **Cifras finales verificadas:** 26 módulos (M0–M18), 165 capítulos, 366 ejercicios autocorregibles, 445 playgrounds, 6 versiones evolutivas de Mini Banco (M13–M18) y Proyecto Final del Libro (`docs/PROYECTO_FINAL.md`).
+- **Cifras finales verificadas:** 26 módulos (M0–M18), 165 capítulos, 372 ejercicios autocorregibles, 445 playgrounds, 6 versiones evolutivas de Mini Banco (M13–M18) y Proyecto Final del Libro (`docs/PROYECTO_FINAL.md`).
 - **Cobertura v2:** 100 % en lecciones y proyectos de M0–M18; `0` ejercicios legacy en M1–M18 (`npm run audit`).
 - **Prueba con personas (`docs/PILOTO.md`):** guion documentado; sesiones presenciales/remotas pendientes de ejecución (riesgo abierto registrado en `docs/ESTADO_FASE4.md`).

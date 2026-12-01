@@ -205,6 +205,10 @@
       const isSolved = solvedSet.has(ex.id);
       const hl = getHintsLogic();
       const levelBadge = hl && ex.level ? hl.getLevelBadge(ex.level) : null;
+      const allTests = Array.isArray(ex.tests) ? ex.tests : [];
+      const hiddenCount = allTests.filter((t) => t && t.hidden).length;
+      const isPset = Boolean(ex.pset) || allTests.length >= 8;
+      const designSteps = Array.isArray(ex.designSteps) ? ex.designSteps : [];
       const hints = Array.isArray(ex.hints) ? ex.hints : [];
       const hasHints = hints.length > 0;
       const isMulti = Boolean(ex.starterFiles && typeof ex.starterFiles === "object");
@@ -223,10 +227,24 @@
               levelBadge
                 ? `<span class="exercise-level-badge level-${Number(ex.level)}" title="Nivel ${escapeHtml(levelBadge.label)}" aria-label="Nivel ${escapeHtml(levelBadge.label)}">${levelBadge.stars} ${escapeHtml(levelBadge.label)}</span> `
                 : ""
+            }${
+              isPset
+                ? `<span class="pset-badge" title="Desafío integrador estilo Problem Set con batería extendida de casos borde">🎓 Problem Set · ${allTests.length} casos${hiddenCount ? ` (${hiddenCount} ocultos)` : ""}</span> `
+                : ""
             }${escapeHtml(ex.title)}</div>
             <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
           </div>
           <p>${ex.description || ex.prompt || ""}</p>
+          ${
+            designSteps.length
+              ? `<details class="design-guide-box">
+                  <summary>🧭 Cómo pensar este problema en ${designSteps.length} pasos (antes de programar)</summary>
+                  <ol class="design-guide-list">${designSteps
+                    .map((s) => `<li>${escapeHtml(s)}</li>`)
+                    .join("")}</ol>
+                </details>`
+              : ""
+          }
           <div class="code-playground">
             <div class="code-header">
               ${
@@ -574,6 +592,7 @@
                   : t.expectedOutput ?? "(Salida esperada)";
             testResults.push({
               label: t.hidden ? `${t.label} [Oculto]` : t.label,
+                hidden: Boolean(test.hidden),
               passed,
               inputs: t.hidden ? [] : t.inputs || [],
               expected: expectedText,
@@ -658,7 +677,7 @@
                   .map(
                     (r) => `
                   <li class="judge-item">
-                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}</div>
+                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}${r.hidden ? ' <span class="judge-hidden-tag">Caso oculto</span>' : ""}</div>
                     ${
                       r.passed
                         ? ""

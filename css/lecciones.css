@@ -1120,3 +1120,57 @@
 .style-score-pill.is-warn {
   border-color: var(--accent);
 }
+
+/* ============================================================================
+   Fase 3: Problem Sets (.pset-badge), Guía de diseño 3 pasos y Casos ocultos
+   ============================================================================ */
+.pset-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-link);
+  border: 1px solid var(--accent);
+  vertical-align: middle;
+}
+
+.design-guide-box {
+  margin: 10px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--callout-bg);
+  font-size: 0.9rem;
+}
+
+.design-guide-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.design-guide-list {
+  margin: 8px 0 2px;
+  padding-left: 20px;
+  color: var(--fg);
+}
+
+.design-guide-list li {
+  margin-bottom: 4px;
+}
+
+.judge-hidden-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--code-header-bg);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+}

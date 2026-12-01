@@ -1,10 +1,10 @@
 {
   "counts": {
     "chapters": 165,
-    "exercises": 366,
+    "exercises": 372,
     "playgrounds": 445,
-    "solutions": 350,
-    "astChecks": 1445
+    "solutions": 356,
+    "astChecks": 1466
   },
   "chapters": {
     "portada": {
@@ -776,11 +776,12 @@
       ]
     },
     "m9-proyecto-3": {
-      "htmlSha256": "355df023ffcea9e1812d724a95eaa9cf4e30a0ca7e02f171fc5ecada6d8c27cc",
+      "htmlSha256": "ac2560730584820dd02fe8a071c223b61c5b5df7363bb9cc1deee1976004b85f",
       "widgets": [
         "exercise:ej-m9-p3-1",
         "exercise:ej-m9-p3-2",
-        "exercise:ej-m9-p3-3"
+        "exercise:ej-m9-p3-3",
+        "exercise:ej-pset-m9"
       ]
     },
     "m10-leccion-1": {
@@ -933,11 +934,12 @@
       ]
     },
     "m12-proyecto-4": {
-      "htmlSha256": "fc871d5b1e3720bfdb35e488617a8ed541e04afbbc125366d666dc7f8229a35d",
+      "htmlSha256": "661a84806408530ffa714d7a4efdea6af6347c929b6f75e15ffa888ec8e07d0d",
       "widgets": [
         "exercise:ej-m12-p4-1",
         "exercise:ej-m12-p4-2",
-        "exercise:ej-m12-p4-3"
+        "exercise:ej-m12-p4-3",
+        "exercise:ej-pset-m12"
       ]
     },
     "m13-leccion-1": {
@@ -998,11 +1000,12 @@
       ]
     },
     "m13-proyecto-minibanco": {
-      "htmlSha256": "aabd7d221a9d856dba00403b15ce59c72ca56332de35fc0ae22c50e3c8d93834",
+      "htmlSha256": "4e583e68f6a55aca2d8399f2abe5347d182b781f42eba0f5e9f9b368aeaafbb8",
       "widgets": [
         "exercise:ej-m13-mb-1",
         "exercise:ej-m13-mb-2",
-        "exercise:ej-m13-mb-3"
+        "exercise:ej-m13-mb-3",
+        "exercise:ej-pset-m13"
       ]
     },
     "m14-leccion-1": {
@@ -1061,11 +1064,12 @@
       ]
     },
     "m14-proyecto-minibanco-v2": {
-      "htmlSha256": "25f8023319d672791b24114927ec707594127ecf9e735b4ec4b3a0fbcd6ad810",
+      "htmlSha256": "f02e47e7acc6fff7cdae88b10cdd6d8da430a24f41f086e9a61382acd14a6b25",
       "widgets": [
         "exercise:ej-m14-mb-1",
         "exercise:ej-m14-mb-2",
-        "exercise:ej-m14-mb-3"
+        "exercise:ej-m14-mb-3",
+        "exercise:ej-pset-m14"
       ]
     },
     "m15-leccion-1": {
@@ -1223,11 +1227,12 @@
       ]
     },
     "m16-proyecto-minibanco-v4": {
-      "htmlSha256": "df497ad6b9ad53ec2a41a8eaf94d76774c95c4ff1a961daeeff5e3a826704ea0",
+      "htmlSha256": "0ebe49f0dfac227cb941924911d15344fa4aebfc46d10b801f796a11c814522f",
       "widgets": [
         "exercise:ej-m16-mb-1",
         "exercise:ej-m16-mb-2",
-        "exercise:ej-m16-mb-3"
+        "exercise:ej-m16-mb-3",
+        "exercise:ej-pset-m16"
       ]
     },
     "m17-leccion-1": {
@@ -1559,11 +1564,12 @@
       ]
     },
     "mportafolio-guia": {
-      "htmlSha256": "63d52359bad3134eae574f8a9e6847b67ba53381aff4213c939980521eec779a",
+      "htmlSha256": "1d7e6b2f73ada17d673d06dee84785ee65a165c7473ee67d86dec27e4c613367",
       "widgets": [
         "exercise:ej-mportafolio-1",
         "exercise:ej-mportafolio-2",
-        "exercise:ej-mportafolio-3"
+        "exercise:ej-mportafolio-3",
+        "exercise:ej-pset-portafolio"
       ]
     },
     "mdiag-inicial": {
@@ -1976,7 +1982,13 @@
     "ej-mexam-algoritmico-1": "a6f0313faf65d5008e9d041f8387596ffdec4db083c67c9fa2ff0a94a0eb1433",
     "ej-mexam-algoritmico-2": "59a80679d2f08649228684a2c474609c97480cc76644cf378ea8a79ca2f317fe",
     "ej-mexam-experto-1": "ac1fbf036a1c16261b08d2ae2295d5e39e408deb22c7cf20531c8835c2e29c68",
-    "ej-mexam-experto-2": "948e8fc370f1d6f58c80b0056f540e2908bbd65e1eeb1f352af345d212d2d5e8"
+    "ej-mexam-experto-2": "948e8fc370f1d6f58c80b0056f540e2908bbd65e1eeb1f352af345d212d2d5e8",
+    "ej-pset-m9": "41cec55854c3fa08c0c859ccd660b412e39d1806bd244ab9989805c59254d7b0",
+    "ej-pset-m12": "6d0da866d63436a92474333af6d000f6a1be74f0a79625ff3ebd5c3530d21996",
+    "ej-pset-m13": "dfa794303048d2ec8e1b967c3975d8c51654340c83e36c6e05ff49412990a85f",
+    "ej-pset-m14": "14ed8556171e521b62c3cf528c26c96b1f53ff126f6481fa4e522b859f1e1d8c",
+    "ej-pset-m16": "c0e57fff8a5dfb266a2cb568d663ed5492c69fda55c07dd79ff46545fcfab0d4",
+    "ej-pset-portafolio": "4f6be57f5219c81905a48a7fd72730da89f0474e0ea94bdb2dc754a7938ab7e0"
   },
   "css": {
     "variables": [
@@ -2146,6 +2158,10 @@
       ".debug-vars-table th",
       ".demo-code-line",
       ".demo-controls",
+      ".design-guide-box",
+      ".design-guide-box summary",
+      ".design-guide-list",
+      ".design-guide-list li",
       ".div-card",
       ".div-card strong",
       ".div-cards",
@@ -2186,6 +2202,7 @@
       ".icon-btn",
       ".icon-btn:hover",
       ".interactive-widget",
+      ".judge-hidden-tag",
       ".judge-inputs-bar",
       ".judge-inputs-bar label",
       ".judge-inputs-field",
@@ -2422,6 +2439,7 @@
       ".predict-reveal",
       ".progress-bar-fill",
       ".progress-summary",
+      ".pset-badge",
       ".quiz-container",
       ".quiz-diagnostic-rec",
       ".quiz-diagnostic-rec a",
