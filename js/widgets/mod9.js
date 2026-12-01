@@ -20,7 +20,7 @@
     const treeBox = document.getElementById("m9-path-tree");
     if (treeBox) {
       const files = [
-        { label: "pi_digits.txt", rel: "pi_digits.txt", abs: "/home/pyodide/pi_digits.txt" },
+        { label: "constantes_pi.txt", rel: "constantes_pi.txt", abs: "/home/pyodide/constantes_pi.txt" },
         { label: "text_files/saludo.txt", rel: "text_files/saludo.txt", abs: "/home/pyodide/text_files/saludo.txt" },
         { label: "datos/numeros.json", rel: "datos/numeros.json", abs: "/home/pyodide/datos/numeros.json" }
       ];

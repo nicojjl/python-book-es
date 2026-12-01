@@ -24,9 +24,9 @@
     const nodes = diagram.querySelectorAll(".flow-node");
     const arrows = diagram.querySelectorAll(".flow-arrow");
     const msgs = [
-      "Paso 1: El intérprete abre y lee el código fuente de hello_world.py.",
+      "Paso 1: El intérprete abre y lee el código fuente de saludo.py.",
       "Paso 2: Traduce las instrucciones a bytecode y las ejecuta línea por línea.",
-      "Paso 3: La PVM envía la salida 'Hello Python world!' a la pantalla."
+      "Paso 3: La PVM envía la salida '¡Hola, mundo desde Python!' a la pantalla."
     ];
 
     const clearHighlights = () => {

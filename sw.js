@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "b9490b4107";
+const CACHE_VERSION = "f0a01b8ab7";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -10,7 +10,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=f9f2655f",
+  "data/manifest.js?v=49209c88",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=b9fd9455",
@@ -19,7 +19,7 @@ const PRECACHE_SHELL = [
   "js/hints-logic.js?v=6bbbc890",
   "js/judge.js?v=6de7463c",
   "js/loader.js?v=908e553b",
-  "js/pyodide.js?v=05b61603",
+  "js/pyodide.js?v=d23693f8",
   "js/storage.js?v=8311978f",
   "js/widgets/core.js?v=8c2687a8",
   "manifest.webmanifest?v=a912f64f",
@@ -50,11 +50,11 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-6.js?v=cac4784b",
   "data/exercises/mod-7.js?v=a45a9289",
   "data/exercises/mod-8.js?v=3afeb099",
-  "data/exercises/mod-9.js?v=d2f0f717",
+  "data/exercises/mod-9.js?v=0ee23783",
   "data/exercises/mportafolio.js?v=d9c81a2e",
   "data/exercises/mweb.js?v=a14a3aaf",
   "data/intro.js?v=e4f09022",
-  "data/mod0.js?v=0cd9c88a",
+  "data/mod0.js?v=30699a80",
   "data/mod10_part1.js?v=e15a8135",
   "data/mod10_part2.js?v=0e27b1c5",
   "data/mod11.js?v=d835cb38",
@@ -65,8 +65,8 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod16.js?v=b3badde0",
   "data/mod17.js?v=95fd17a1",
   "data/mod18.js?v=f85454c3",
-  "data/mod1_part1.js?v=84948a52",
-  "data/mod1_part2.js?v=3442a270",
+  "data/mod1_part1.js?v=740e26e3",
+  "data/mod1_part2.js?v=1a877ead",
   "data/mod2_part1.js?v=d040b55b",
   "data/mod2_part2.js?v=f31d5957",
   "data/mod3_part1.js?v=1d7325b6",
@@ -81,19 +81,19 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod7_part2.js?v=0e06be31",
   "data/mod8_part1.js?v=155954f7",
   "data/mod8_part2.js?v=73be4d12",
-  "data/mod9_part1.js?v=a1fe104a",
-  "data/mod9_part2.js?v=47eaf90f",
+  "data/mod9_part1.js?v=21f5274e",
+  "data/mod9_part2.js?v=f64d27d6",
   "data/mod_auto.js?v=590aa136",
   "data/mod_datos.js?v=983175f9",
   "data/mod_db.js?v=c8acc653",
   "data/mod_evaluacion.js?v=870244c1",
   "data/mod_portafolio.js?v=5dce4b40",
   "data/mod_web.js?v=c0b51bce",
-  "data/search-index.json?v=ff0fe26e",
+  "data/search-index.json?v=43fcafc6",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",
-  "js/widgets/mod1.js?v=4b192942",
+  "js/widgets/mod1.js?v=e307c739",
   "js/widgets/mod10.js?v=cec4838b",
   "js/widgets/mod11.js?v=8a46d591",
   "js/widgets/mod12.js?v=3b1fe060",
@@ -110,7 +110,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod6.js?v=dd8e64f1",
   "js/widgets/mod7.js?v=f845036c",
   "js/widgets/mod8.js?v=199a028c",
-  "js/widgets/mod9.js?v=6625d1a7"
+  "js/widgets/mod9.js?v=dedbd862"
 ];
 
 async function safeCachePut(cache, req, res) {

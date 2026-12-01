@@ -5956,9 +5956,9 @@ class Cliente:
     ],
     tests: [
       {
-        label: "Caso típico: lee cats.txt desde el VFS",
+        label: "Caso típico: lee gatos.txt desde el VFS",
         inputs: [],
-        appendCode: `print(contar_lineas_utiles("cats.txt"))`,
+        appendCode: `print(contar_lineas_utiles("gatos.txt"))`,
         expectedOutput: "(3, 'Michi | Pelusa | Bigotes')"
       },
       {
@@ -6009,15 +6009,15 @@ class Cliente:
     ],
     tests: [
       {
-        label: "Caso típico: sustituye Python por Julia en learning_python.txt",
+        label: "Caso típico: sustituye Python por Julia en bitacora_python.txt",
         inputs: [],
-        appendCode: `lineas = reemplazar_en_archivo("learning_python.txt", "Python", "Julia")\nprint(len(lineas), lineas[0])`,
+        appendCode: `lineas = reemplazar_en_archivo("bitacora_python.txt", "Python", "Julia")\nprint(len(lineas), lineas[0])`,
         expectedOutput: "3 En Julia puedes guardar datos en listas y diccionarios."
       },
       {
         label: "Caso borde: término ausente deja líneas intactas",
         inputs: [],
-        appendCode: `print(reemplazar_en_archivo("cats.txt", "Perro", "Gato"))`,
+        appendCode: `print(reemplazar_en_archivo("gatos.txt", "Perro", "Gato"))`,
         expectedOutput: "['Michi', 'Pelusa', 'Bigotes']"
       },
       {
@@ -6182,10 +6182,10 @@ class Cliente:
         expectedOutput: "CREADO"
       },
       {
-        label: "Caso oculto: archivo preexistente del VFS (cats.txt)",
+        label: "Caso oculto: archivo preexistente del VFS (gatos.txt)",
         inputs: [],
         hidden: true,
-        appendCode: `print(crear_respaldo_seguro("cats.txt", ["nuevo"]))`,
+        appendCode: `print(crear_respaldo_seguro("gatos.txt", ["nuevo"]))`,
         expectedOutput: "YA_EXISTE"
       }
     ],
@@ -6344,7 +6344,7 @@ class Cliente:
       {
         label: "Caso típico: mezcla archivos existentes y uno faltante",
         inputs: [],
-        appendCode: `print(leer_inventario(["cats.txt", "peces.txt", "dogs.txt"]))`,
+        appendCode: `print(leer_inventario(["gatos.txt", "peces.txt", "perros.txt"]))`,
         expectedOutput: "['Michi,Pelusa,Bigotes', 'FALTA:peces.txt', 'Willie,Lucy,Rex']"
       },
       {
@@ -6406,7 +6406,7 @@ class Cliente:
       {
         label: "Caso típico: omite peces.txt en silencio",
         inputs: [],
-        appendCode: `print(leer_silencioso(["cats.txt", "peces.txt", "dogs.txt"]))`,
+        appendCode: `print(leer_silencioso(["gatos.txt", "peces.txt", "perros.txt"]))`,
         expectedOutput: "['Michi', 'Pelusa', 'Bigotes', 'Willie', 'Lucy', 'Rex']"
       },
       {
@@ -6474,10 +6474,10 @@ class Cliente:
         expectedOutput: "-1"
       },
       {
-        label: "Caso oculto: busca 'python' en learning_python.txt",
+        label: "Caso oculto: busca 'python' en bitacora_python.txt",
         inputs: [],
         hidden: true,
-        appendCode: `print(contar_termino("learning_python.txt", "Python"))`,
+        appendCode: `print(contar_termino("bitacora_python.txt", "Python"))`,
         expectedOutput: "3"
       }
     ],

@@ -41,7 +41,7 @@ Libro web interactivo en español para aprender **Python 3** desde cero hasta ni
 
 - **Ejecución de Python 3 en el navegador (Pyodide v0.26.4):** Web Worker aislado con cancelación de bucles infinitos y soporte para `input()` interactivo en línea.
 - **Juez local con análisis AST (`js/judge.js` + `js/pyodide.worker.js`):** evalúa casos de prueba visibles y ocultos (incluyendo `unittest` y proyectos multi-archivo) y verifica reglas estructurales sobre el árbol sintáctico (`ast` y `tokenize`) para evitar soluciones hardcodeadas.
-- **Sistema de archivos virtual (VFS):** precarga archivos de práctica (`alicia.txt`, `pi_digits.txt`, `cats.txt`, `dogs.txt`, `learning_python.txt`, `numeros.json`, `text_files/saludo.txt`) con persistencia en `localStorage` y botón de reinicio.
+- **Sistema de archivos virtual (VFS):** precarga archivos de práctica (`alicia.txt`, `constantes_pi.txt`, `gatos.txt`, `perros.txt`, `bitacora_python.txt`, `numeros.json`, `text_files/saludo.txt`) con persistencia en `localStorage` y botón de reinicio.
 - **Widgets interactivos bajo demanda (`js/widgets/core.js` y `js/widgets/mod0..18.js`):** visualizadores de memoria y flujo, laboratorios de listas/diccionarios/slices, depurador paso a paso, simulador de Git, gráficos de complejidad Big-O, árboles BST, recorridos BFS/DFS, simulador de concurrencia y cuestionarios integrados.
 - **4 temas visuales:** *Papel* (`paper`), *Claro* (`light`), *Oscuro* (`coal`) y *Noche* (`ayu`).
 - **Temporizador Pomodoro integrado:** reloj en el topbar con anillo SVG, presets, duraciones configurables y alerta sonora mediante Web Audio API.

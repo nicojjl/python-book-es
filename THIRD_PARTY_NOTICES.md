@@ -18,8 +18,8 @@ Este documento detalla las dependencias externas y los materiales de práctica i
 
 Los archivos precargados en `DEFAULT_VFS_FILES` (`js/pyodide.js`) son fragmentos breves creados con fines didácticos en español:
 
-- `pi_digits.txt`: primeros 30 dígitos decimales de $\pi$ (`3.1415926535...`), dato matemático de dominio público.
-- `learning_python.txt`, `cats.txt`, `dogs.txt`, `text_files/saludo.txt`, `numeros.json`: ejemplos sintéticos propios del libro.
+- `constantes_pi.txt`: primeros 30 dígitos decimales de $\pi$ (`3.1415926535...`), dato matemático de dominio público.
+- `bitacora_python.txt`, `gatos.txt`, `perros.txt`, `text_files/saludo.txt`, `numeros.json`: ejemplos sintéticos propios del libro.
 - `alicia.txt`: fragmento inicial de 2 oraciones en español inspirado en *Alice's Adventures in Wonderland* (Lewis Carroll, 1865 — obra en **dominio público**; no incluye texto ni encabezados de Project Gutenberg).
 
 ---

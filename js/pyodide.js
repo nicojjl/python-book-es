@@ -8,11 +8,11 @@
   const LOAD_TIMEOUT_MS = 30000;
   const STORAGE_VFS = "pybook_vfs_v1";
   const DEFAULT_VFS_FILES = {
-    "pi_digits.txt": "3.1415926535\n  8979323846\n  2643383279\n",
-    "learning_python.txt":
+    "constantes_pi.txt": "3.1415926535\n  8979323846\n  2643383279\n",
+    "bitacora_python.txt":
       "En Python puedes guardar datos en listas y diccionarios.\nEn Python puedes automatizar tareas repetitivas con bucles.\nEn Python puedes organizar tu código en funciones y clases.\n",
-    "cats.txt": "Michi\nPelusa\nBigotes\n",
-    "dogs.txt": "Willie\nLucy\nRex\n",
+    "gatos.txt": "Michi\nPelusa\nBigotes\n",
+    "perros.txt": "Willie\nLucy\nRex\n",
     "alicia.txt":
       "Alicia empezaba ya a cansarse de estar sentada con su hermana a la orilla del río sin tener nada que hacer.\nDe vez en cuando echaba una ojeada al libro que su hermana estaba leyendo, pero no tenía dibujos ni diálogos.\n",
     "text_files/saludo.txt": "Hola desde una subcarpeta virtual.\n",

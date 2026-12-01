@@ -11,8 +11,8 @@
 
 | ID | Módulo | v2 | Palabras | h2 | Callouts | Trampas | Playgrounds | Widgets | Ejercicios | Gancho | Objetivos | Predice | Quiz c/ feedback |
 | :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :---: | :---: |
-| `m1-leccion-1` | mod-1 | Sí | 1213 | 7 | 8 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m1-leccion-2` | mod-1 | Sí | 955 | 6 | 6 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m1-leccion-1` | mod-1 | Sí | 1202 | 7 | 8 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m1-leccion-2` | mod-1 | Sí | 954 | 6 | 6 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m1-leccion-3` | mod-1 | Sí | 914 | 6 | 6 | 2 | 4 | 1 | 5 | Sí | Sí | Sí | Sí |
 | `m1-leccion-4` | mod-1 | Sí | 928 | 6 | 6 | 2 | 4 | 2 | 3 | Sí | Sí | Sí | Sí |
 | `m1-leccion-5` | mod-1 | Sí | 919 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |

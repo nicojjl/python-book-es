@@ -23,18 +23,18 @@
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente leemos <code>learning_python.txt</code> dos veces: primero completo con <code>.read()</code> y luego línea por línea en un bucle <code>for</code>. ¿Por qué llamamos a <code>.strip()</code> al imprimir cada línea?</p>
+        <p>En el playground siguiente leemos <code>bitacora_python.txt</code> dos veces: primero completo con <code>.read()</code> y luego línea por línea en un bucle <code>for</code>. ¿Por qué llamamos a <code>.strip()</code> al imprimir cada línea?</p>
       </details>
 
       <div class="code-playground" data-vfs="true" data-filename="leer_completo.py">
-        <textarea class="code-editor" spellcheck="false">with open("learning_python.txt", encoding="utf-8") as f:
+        <textarea class="code-editor" spellcheck="false">with open("bitacora_python.txt", encoding="utf-8") as f:
     contenido = f.read()
 
 print("--- Lectura completa ---")
 print(contenido.rstrip())
 
 print("--- Línea por línea ---")
-with open("learning_python.txt", encoding="utf-8") as f:
+with open("bitacora_python.txt", encoding="utf-8") as f:
     for numero, linea in enumerate(f, start=1):
         print(f"Línea {numero}: {linea.strip()}")</textarea>
       </div>
@@ -57,15 +57,15 @@ with open("learning_python.txt", encoding="utf-8") as f:
       </div>
 
       <h2>2. Lectura completa (<code>.read()</code>) frente a iteración línea por línea</h2>
-      <p>Cargar un archivo pequeño con <code>.read()</code> o <code>.readlines()</code> es cómodo cuando necesitas buscar una subcadena en todo el texto (por ejemplo, buscar tu fecha de cumpleaños dentro de los dígitos de <code>pi_digits.txt</code>). Sin embargo, si el archivo pesa varios gigabytes —como un registro de accesos de un servidor—, <code>.read()</code> puede agotar la RAM. Iterar directamente con <code>for linea in f:</code> lee una sola línea a la vez en memoria constante <strong>O(1)</strong> y funciona tanto para archivos pequeños como enormes.</p>
+      <p>Cargar un archivo pequeño con <code>.read()</code> o <code>.readlines()</code> es cómodo cuando necesitas buscar una subcadena en todo el texto (por ejemplo, buscar tu fecha de cumpleaños dentro de los dígitos de <code>constantes_pi.txt</code>). Sin embargo, si el archivo pesa varios gigabytes —como un registro de accesos de un servidor—, <code>.read()</code> puede agotar la RAM. Iterar directamente con <code>for linea in f:</code> lee una sola línea a la vez en memoria constante <strong>O(1)</strong> y funciona tanto para archivos pequeños como enormes.</p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
-        <p>El archivo <code>pi_digits.txt</code> guarda los primeros 30 decimales de pi repartidos en tres líneas con espacios a la izquierda. Al unir cada línea con <code>linea.strip()</code> y buscar <code>"1509"</code>, ¿lo encontrará dentro de esos primeros 30 dígitos?</p>
+        <p>El archivo <code>constantes_pi.txt</code> guarda los primeros 30 decimales de pi repartidos en tres líneas con espacios a la izquierda. Al unir cada línea con <code>linea.strip()</code> y buscar <code>"1509"</code>, ¿lo encontrará dentro de esos primeros 30 dígitos?</p>
       </details>
 
       <div class="code-playground" data-vfs="true" data-filename="pi_cumple.py" data-inputs="1509">
-        <textarea class="code-editor" spellcheck="false">with open("pi_digits.txt", encoding="utf-8") as f:
+        <textarea class="code-editor" spellcheck="false">with open("constantes_pi.txt", encoding="utf-8") as f:
     cadena_pi = ""
     for linea in f:
         cadena_pi += linea.strip()

@@ -92,11 +92,11 @@ print(numero * 2)</textarea>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
-        <p>El bucle recorre <code>["cats.txt", "peces.txt", "dogs.txt"]</code>. En el VFS existen <code>cats.txt</code> y <code>dogs.txt</code>, pero no <code>peces.txt</code>. ¿Se imprimirá el contenido de <code>dogs.txt</code> después de encontrar el archivo faltante?</p>
+        <p>El bucle recorre <code>["gatos.txt", "peces.txt", "perros.txt"]</code>. En el VFS existen <code>gatos.txt</code> y <code>perros.txt</code>, pero no <code>peces.txt</code>. ¿Se imprimirá el contenido de <code>perros.txt</code> después de encontrar el archivo faltante?</p>
       </details>
 
       <div class="code-playground" data-vfs="true" data-filename="multiples_archivos.py">
-        <textarea class="code-editor" spellcheck="false">archivos = ["cats.txt", "peces.txt", "dogs.txt"]
+        <textarea class="code-editor" spellcheck="false">archivos = ["gatos.txt", "peces.txt", "perros.txt"]
 
 for nombre in archivos:
     try:
@@ -111,7 +111,7 @@ for nombre in archivos:
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: poner el <code>try</code> por fuera del bucle <code>for</code></div>
-        <p>Si colocas <code>try:</code> antes del <code>for</code>, apenas falle <code>peces.txt</code> el bucle entero se abortará y nunca llegarás a leer <code>dogs.txt</code>. Cuando cada iteración es independiente, el <code>try / except</code> siempre va <strong>dentro</strong> del bucle. Así una incidencia aislada en un archivo opcional se registra o se omite sin perder el trabajo del resto del lote. Esta misma técnica se aplica al consultar registros de bases de datos, leer múltiples reportes mensuales o procesar envíos de varias sucursales en paralelo sin interrumpir todo el proceso nocturno. Documentar con un comentario breve por qué se ignora un error concreto ayuda a que tu equipo entienda que el silencio fue intencional y no un descuido.</p>
+        <p>Si colocas <code>try:</code> antes del <code>for</code>, apenas falle <code>peces.txt</code> el bucle entero se abortará y nunca llegarás a leer <code>perros.txt</code>. Cuando cada iteración es independiente, el <code>try / except</code> siempre va <strong>dentro</strong> del bucle. Así una incidencia aislada en un archivo opcional se registra o se omite sin perder el trabajo del resto del lote. Esta misma técnica se aplica al consultar registros de bases de datos, leer múltiples reportes mensuales o procesar envíos de varias sucursales en paralelo sin interrumpir todo el proceso nocturno. Documentar con un comentario breve por qué se ignora un error concreto ayuda a que tu equipo entienda que el silencio fue intencional y no un descuido.</p>
       </div>
 
       <section class="quiz-container" aria-label="Comprueba lo aprendido">

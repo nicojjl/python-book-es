@@ -50,11 +50,11 @@
       ]
     },
     "m0-diagnostico": {
-      "htmlSha256": "e6bd231da6bcfb9da4fd8c7ba740f5d59515754de9cb9c7457233b2fcd509690",
+      "htmlSha256": "24fc9ccfabd373e92bb33fc05e223c9a43dfeeaf3156c2e8ce5f4392a6efb259",
       "widgets": []
     },
     "m1-leccion-1": {
-      "htmlSha256": "bf6f17864cefbc5237cee2cde3fff5e50d5c55dc48b5a3104f09a1ad452875c9",
+      "htmlSha256": "a67c55f6a426126efe76c714122fc68059754f70485d25dcf8a564bb56316aed",
       "widgets": [
         "exercise:ej-m1-1-1",
         "exercise:ej-m1-1-2",
@@ -65,7 +65,7 @@
       ]
     },
     "m1-leccion-2": {
-      "htmlSha256": "85308b3d44f999dd06525be96d7ce9e278199c26350e327bb62ab339de75f99e",
+      "htmlSha256": "a97c1c28f80e8c68c709e42bc3872a037fc7b753adc930c71f18629d618805b5",
       "widgets": [
         "exercise:ej-2-1",
         "exercise:ej-2-2",
@@ -128,7 +128,7 @@
       ]
     },
     "m1-resumen": {
-      "htmlSha256": "0c2cd47a60e9b486f6d75fe9e9f225c4c4a58073ea6e3d3ae163ce5a52b5d779",
+      "htmlSha256": "04e160da7b706b005a55193b04a3186b2480d2d8b5b4f516be472758f85501bc",
       "widgets": []
     },
     "m2-leccion-1": {
@@ -719,7 +719,7 @@
       ]
     },
     "m9-leccion-1": {
-      "htmlSha256": "6e59f1b7f6ae7740477b26b4e181ddc9d109c4414f3ae4c43ac0467e3de5dcaa",
+      "htmlSha256": "5ceff999fb2fb3bb043fc9732f9812608cfe96cf6947758222dc1e1b308d8f11",
       "widgets": [
         "exercise:ej-10-1",
         "exercise:ej-10-2",
@@ -742,7 +742,7 @@
       ]
     },
     "m9-leccion-3": {
-      "htmlSha256": "5e1ddf55ba4588e7ea96b0a90ba0a8904d7c3d579a710e19be5705e017d4b019",
+      "htmlSha256": "600f687b875e2c4b916f27c20855ef9c3f9de633d7f3b62ec8019221a4705cb3",
       "widgets": [
         "exercise:ej-10-10",
         "exercise:ej-10-6",
@@ -1758,16 +1758,16 @@
     "ej-9-15": "09b20e222e66e96c073deadf0c3f7546b0ce2906ca9409224b822463c18ba760",
     "ej-m8-6-1": "f73845a8a71dbdf3e60803638fb9a353e81156dcbd71a45e9afe83587df27cdb",
     "ej-m8-6-2": "460b618a83c55b213ae848ac630c21dd6d38db95731dc2a4ecaf92ce0b701606",
-    "ej-10-1": "79e8899947735e787a319f8266b6b36a6ffb970c58656e99709e0b7e88f140e2",
-    "ej-10-2": "e0fde07c79b45c6f3c85dcd3add10814ebe2867b12242c9538020249b6635470",
+    "ej-10-1": "7c58279e55da87b2ff7f496fa3dddd6414509c7bd4b6cc9da33104d57e7351dc",
+    "ej-10-2": "578fbe17e17585350ab1ec204cbd4bbeb5b11870a7dacaa8572ef58119356539",
     "ej-10-3": "f4c11be1a7b798841bb2127797cff33ea783a2412b4dc918acefe61f0133e026",
     "ej-10-4": "db97d285cab262e6ac9b14b34390f90570db9a16568c3b893376f275deea94b8",
-    "ej-10-5": "c56704a3076c571330601913b2f99bdd7584dc8d6b9ed831941e19bd6b88fcda",
+    "ej-10-5": "173f76d3516f8a9cf0965b54650a753478a5a2bc4280855b87b098187264086f",
     "ej-10-6": "fe666e02b1e40d4114bfa0f66a4cf3890f184bb6ab50fa99a5026b50e9b8d05b",
     "ej-10-7": "71ba805db88b701bb0c830acb740b94aa5d2ebf23bafb7fa67fa69d39e8352b8",
-    "ej-10-8": "219b675b926cd46f03fac6c5e2af089bf88d2318b8130809280ac32c3ea4d40d",
-    "ej-10-9": "5960a1aec11a75e82e4c12a4280200701b7e39c13d35aa2376f4838118b65038",
-    "ej-10-10": "420490b1ef63d13f594568a96ecf07833cd631efac636ed6224a7e06c8633e48",
+    "ej-10-8": "9a16e3b4279f83e59ffcf867b3aea448b1d4d66a8cf6e08bd5a5f2f946a51d48",
+    "ej-10-9": "d16ea33055ff71f36166618b486786fe5d84038e249d602711fabd43d90aa4b1",
+    "ej-10-10": "ad7703c7a7d2d6a2cb8f8e0d98c354422be92c974b48a5ea332023f3e592185c",
     "ej-10-11": "c77d6ade19e5971f1537411ff7da54c2e30ac5743864fb996046818527ce40fe",
     "ej-10-12": "c3ae3e9f57df53952520481c6a5ab85e8a95fba637517ad64ddb6cbccd72eaa2",
     "ej-10-13": "0b211b3eba8fffd1ec781117d3136b164be374948e21fc862c02febc8978fe55",
