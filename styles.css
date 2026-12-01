@@ -3366,7 +3366,7 @@ body.sidebar-collapsed .sidebar {
 }
 
 .nav-course-root {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--sidebar-border);
   padding: 6px 8px;
 }
 .nav-course-btn {
@@ -3375,10 +3375,10 @@ body.sidebar-collapsed .sidebar {
   gap: 8px;
   font-size: 1rem;
   font-weight: 800;
-  color: #ffffff !important;
+  color: var(--sidebar-fg);
 }
 .nav-course-btn span {
-  color: #ffffff !important;
+  color: var(--sidebar-fg);
 }
 .nav-course-logo {
   width: 22px;
