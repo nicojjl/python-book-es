@@ -23,7 +23,7 @@
 
       <h2>1. Cuatro pilares de PEP 8: sangría, nombres, espacios y largo de línea</h2>
       <p>
-        PEP 8 resume acuerdos sencillos que cualquier desarrollador de Python reconoce de inmediato: usa siempre <strong>4 espacios</strong> por nivel de indentación, nombra variables en <code>snake_case</code> descriptivo, mantén las líneas por debajo de <strong>79 caracteres</strong> (o 88 en equipos que usan <code>black</code>) y deja un espacio a cada lado de operadores como <code>=</code>, <code>+</code> o <code>/</code>, y un espacio después de cada coma.
+        PEP 8 resume acuerdos sencillos que cualquier desarrollador de Python reconoce de inmediato. Usa siempre <strong>4 espacios</strong> por nivel de indentación, nombra variables en <code>snake_case</code> y mantén las líneas bajo <strong>79 caracteres</strong> (u 88 con <code>black</code>). Además, deja un espacio a cada lado de operadores como <code>=</code>, <code>+</code> o <code>/</code>, y un espacio después de cada coma.
       </p>
 
       <div class="code-playground" data-filename="estilo_desordenado.py">
@@ -34,7 +34,7 @@ for X in L:
       </div>
 
       <p>
-        Aunque <code>estilo_desordenado.py</code> corre sin errores y produce el resultado esperado, acumula cuatro malos hábitos que encarecen el mantenimiento: usa nombres crípticos de una sola letra en mayúscula (<code>L</code>, <code>X</code>, <code>m</code>) en lugar de sustantivos claros en <code>snake_case</code>, pega los signos <code>=</code> y las comas sin aire visual, indenta con 2 espacios en vez del estándar de 4 y omite líneas en blanco entre bloques lógicos. Cuando un archivo crece de cuatro líneas a cuatrocientas, esa falta de orden convierte cualquier corrección pequeña en una búsqueda agotadora. Observa en la versión refactorizada cómo envolver cadenas largas entre paréntesis permite dividir una frase en dos líneas limpias sin superar los 79 caracteres ni agregar barras invertidas frágiles.
+        Aunque <code>estilo_desordenado.py</code> corre sin errores y produce el resultado esperado, acumula cuatro malos hábitos que encarecen el mantenimiento. Usa nombres crípticos de una letra (<code>L</code>, <code>X</code>, <code>m</code>) en vez de sustantivos en <code>snake_case</code> y pega los signos <code>=</code> y las comas sin aire visual. También indenta con 2 espacios en vez del estándar de 4 y omite líneas en blanco entre bloques lógicos. Cuando un archivo crece de cuatro líneas a cuatrocientas, esa falta de orden convierte cualquier corrección pequeña en una búsqueda agotadora. Observa en la versión refactorizada cómo envolver cadenas largas entre paréntesis permite dividir una frase en dos líneas limpias sin superar los 79 caracteres ni agregar barras invertidas frágiles.
       </p>
 
       <details class="predict-box">
@@ -59,7 +59,7 @@ for destino in destinos:
 
       <h2>2. Espacios permitidos, prohibidos y formato en proyectos reales</h2>
       <p>
-        PEP 8 pide exactamente un espacio a cada lado de operadores binarios y asignaciones (<code>total = 0</code>, <code>promedio = total / cantidad</code>), pero <strong>prohíbe</strong> espacios pegados por dentro de paréntesis, corchetes o antes de una coma: escribe siempre <code>print(notas[0], total)</code>, nunca <code>print( notas[ 0 ] , total )</code>. Además, al pasar argumentos con nombre dentro de una llamada a función —como <code>sorted(precios, reverse=True)</code> o <code>print(a, b, sep=", ")</code>—, no se ponen espacios alrededor del signo <code>=</code> para distinguir visualmente un parámetro de una asignación de variable.
+        PEP 8 pide exactamente un espacio a cada lado de operadores binarios y asignaciones (<code>total = 0</code>, <code>promedio = total / cantidad</code>), pero <strong>prohíbe</strong> espacios pegados por dentro de paréntesis, corchetes o antes de una coma. Escribe siempre <code>print(notas[0], total)</code>, nunca <code>print( notas[ 0 ] , total )</code>. Además, al pasar argumentos con nombre dentro de una llamada a función —como <code>sorted(precios, reverse=True)</code> o <code>print(a, b, sep=", ")</code>—, no se ponen espacios alrededor del signo <code>=</code> para distinguir visualmente un parámetro de una asignación de variable.
       </p>
       <p>
         En equipos profesionales, herramientas automáticas como <strong><code>ruff</code></strong> y <strong><code>black</code></strong> revisan y formatean el código al guardar para que las revisiones se centren en la lógica y nunca en discusiones de espacios. <code>black</code> impone un formato uniforme (con líneas de hasta 88 caracteres) y <code>ruff</code> combina linting ultrarrápido y formateo para detectar variables sin usar, sangrías inconsistentes o malos hábitos en milisegundos.</p>

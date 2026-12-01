@@ -76,12 +76,12 @@ print(paradero)</textarea>
         El error hermano ocurre cuando olvidas los dos puntos al final del encabezado (<code>for paradero in paraderos</code>): en ese caso el analizador sintáctico detiene el programa antes siquiera de leer la línea siguiente con <code>SyntaxError: expected ':'</code>. Y el caso inverso —poner 4 espacios en una línea suelta después de una asignación simple como <code>titulo = "Valparaíso"</code>— dispara <code>IndentationError: unexpected indent</code> porque no había ningún encabezado abierto esperando un sub-bloque.
       </p>
       <p>
-        Una buena costumbre al depurar estos tres mensajes es leer siempre la línea indicada por el <span lang="en">traceback</span> y la línea inmediatamente anterior: casi siempre el problema está en un carácter <code>:</code> olvidado arriba o en una sangría sobrante o faltante justo debajo. Configurar tu editor para mostrar guías verticales de indentación ayuda a detectar al instante qué instrucciones pertenecen a cada bloque.
+        Una buena costumbre al depurar estos tres mensajes es leer siempre la línea indicada por el <span lang="en">traceback</span> y la línea inmediatamente anterior. Casi siempre el problema está en un carácter <code>:</code> olvidado arriba o en una sangría sobrante o faltante justo debajo. Configurar tu editor para mostrar guías verticales de indentación ayuda a detectar al instante qué instrucciones pertenecen a cada bloque.
       </p>
 
       <h2>2. El error lógico silencioso: indentar de menos</h2>
       <p>
-        Los errores de sintaxis son fáciles de notar porque detienen el programa con un mensaje rojo y señalan el número de línea. Mucho más traicionero es el <strong>error lógico</strong>: el código pasa todas las revisiones sintácticas, corre hasta el final sin quejarse y entrega un resultado equivocado en silencio. Si olvidas indentar la segunda línea que debía ejecutarse por cada elemento, Python cierra el bucle justo después de la línea anterior y ejecuta esa línea suelta una sola vez usando el último valor que quedó guardado en la variable de iteración. Como esa variable sigue viva después del bucle, ni siquiera aparece un <code>NameError</code> que te advierta del olvido.
+        Los errores de sintaxis son fáciles de notar porque detienen el programa con un mensaje rojo y señalan el número de línea. Mucho más traicionero es el <strong>error lógico</strong>: el código pasa todas las revisiones sintácticas, corre hasta el final sin quejarse y entrega un resultado equivocado en silencio. Si olvidas indentar la segunda línea que debía ejecutarse por cada elemento, Python cierra el bucle justo después de la línea anterior. Esa línea suelta se ejecuta una sola vez usando el último valor que quedó guardado en la variable de iteración. Como esa variable sigue viva después del bucle, ni siquiera aparece un <code>NameError</code> que te advierta del olvido.
       </p>
 
       <details class="predict-box">

@@ -46,7 +46,7 @@ if 15 <= temperatura <= 24:
       <p>
         Si una variable booleana ya guarda <code>True</code> o <code>False</code> (por ejemplo <code>sesion_activa</code>), escribir <code>if sesion_activa == True:</code> es redundante porque equivale a preguntar "¿es verdad que es verdad?". La forma limpia y oficial es simplemente <code>if sesion_activa:</code>, y para el caso opuesto <code>if not sesion_activa:</code>.</p>
       <p>
-        Con <code>None</code> ocurre algo aún más importante: en Python existe un único objeto <code>None</code> en toda la memoria, y PEP 8 exige comprobarlo siempre por identidad usando <code>if cupon is None:</code> o <code>if descuento is not None:</code> en lugar de <code>== None</code>. Además, distingue con precisión entre ausencia de dato (<code>None</code>) y un valor numérico cero (<code>0</code>): escribir <code>if descuento:</code> confundiría un descuento válido de cero pesos con un dato faltante porque ambos son <em>falsy</em>, mientras que <code>if descuento is not None:</code> maneja ambos casos sin ambigüedad.
+        Con <code>None</code> ocurre algo aún más importante: en Python existe un único objeto <code>None</code> en toda la memoria. Por eso PEP 8 exige comprobarlo siempre por identidad usando <code>if cupon is None:</code> o <code>if descuento is not None:</code> en lugar de <code>== None</code>. Además, distingue con precisión entre ausencia de dato (<code>None</code>) y un valor numérico cero (<code>0</code>). Escribir <code>if descuento:</code> confundiría un descuento válido de cero pesos con un dato faltante porque ambos son <em>falsy</em>, mientras que <code>if descuento is not None:</code> maneja ambos casos sin ambigüedad.
       </p>
 
       <details class="predict-box">
@@ -124,7 +124,7 @@ elif edad < 18:
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 1: usar <code>is</code> para comparar números o textos</div>
         <p>
-          <code>is</code> comprueba identidad de objeto en memoria, no igualdad de valor (lo veremos a fondo en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>). Reserva <code>is</code> solo para <code>None</code> y usa siempre <code>==</code> para números, strings y listas; aunque CPython a veces reutiliza enteros pequeños en memoria, depender de ese detalle provoca bugs difíciles de rastrear cuando cambias el tamaño de los números o construyes cadenas dinámicamente durante la ejecución de un programa real.
+          <code>is</code> comprueba identidad de objeto en memoria, no igualdad de valor (lo veremos a fondo en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>). Reserva <code>is</code> solo para <code>None</code> y usa siempre <code>==</code> para números, strings y listas. Aunque CPython a veces reutiliza enteros pequeños en memoria, depender de ese detalle provoca bugs difíciles de rastrear cuando cambias el tamaño de los números o construyes cadenas dinámicamente durante la ejecución de un programa real.
         </p>
       </div>
 

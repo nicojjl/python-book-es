@@ -26,7 +26,7 @@
         Igual que <code>range(inicio, fin)</code>, un <em>slice</em> <code>lista[inicio:fin]</code> incluye el índice <code>inicio</code> y se detiene justo antes de <code>fin</code>. Si omites <code>inicio</code> (<code>lista[:3]</code>), Python arranca en <code>0</code>; si omites <code>fin</code> (<code>lista[2:]</code>), llega hasta el final. Un tercer valor opcional (<code>[inicio:fin:paso]</code>) controla el salto: con paso <code>-1</code> (<code>lista[::-1]</code>) obtienes una nueva lista invertida.
       </p>
       <p>
-        Además, recuerda una propiedad valiosa que adelantamos en el Módulo 2: mientras <code>lista[99]</code> lanza <code>IndexError: list index out of range</code>, un slice fuera de rango como <code>lista[2:99]</code> o <code>lista[99:120]</code> nunca falla; simplemente se ajusta al tamaño disponible y devuelve <code>[]</code> si no hay elementos.
+        Además, recuerda una propiedad valiosa que adelantamos en el Módulo 2: mientras <code>lista[99]</code> lanza <code>IndexError: list index out of range</code>, un slice fuera de rango como <code>lista[2:99]</code> o <code>lista[99:120]</code> nunca falla. Simplemente se ajusta al tamaño disponible y devuelve <code>[]</code> si no hay elementos.
       </p>
 
       <div class="code-playground" data-filename="slices_podio.py">
@@ -41,7 +41,7 @@ print("Invertida ([::-1]):", corredores[::-1])</textarea>
       <p>
         Cada slice crea una <strong>lista nueva</strong> en memoria con las referencias seleccionadas, de modo que la lista <code>corredores</code> original mantiene sus cinco nombres en el mismo orden de partida. En la línea 3, <code>corredores[:3]</code> toma los índices <code>0</code>, <code>1</code> y <code>2</code>; en la línea 4, <code>corredores[2:]</code> arranca en el tercer puesto (índice <code>2</code>) y llega hasta el final sin importar cuántos corredores se agreguen después.</p>
       <p>
-        Las líneas 5 y 6 muestran cómo los índices negativos y el paso se combinan en expresiones muy expresivas: <code>corredores[-2:]</code> extrae siempre los dos últimos elementos aunque el tamaño de la lista cambie, y <code>corredores[::-1]</code> recorre la lista de atrás hacia adelante devolviendo una copia invertida sin mutar el original (a diferencia de <code>corredores.reverse()</code>, que sí alteraba la lista original y devolvía <code>None</code>).
+        Las líneas 5 y 6 muestran cómo los índices negativos y el paso se combinan en expresiones muy expresivas. <code>corredores[-2:]</code> extrae siempre los dos últimos elementos aunque cambie el tamaño de la lista. Por su parte, <code>corredores[::-1]</code> recorre la lista de atrás hacia adelante devolviendo una copia invertida sin mutar el original (a diferencia de <code>corredores.reverse()</code>, que sí alteraba la lista original y devolvía <code>None</code>).
       </p>
       <p>
         Recuerda además que la fórmula del largo de un segmento con paso 1 es muy sencilla: <code>lista[inicio:fin]</code> siempre entrega a lo sumo <code>fin - inicio</code> elementos. Por ejemplo, <code>corredores[1:4]</code> devuelve exactamente <code>4 - 1 = 3</code> elementos (índices <code>1</code>, <code>2</code> y <code>3</code>). Practica moviendo los deslizadores del visualizador de abajo para ver qué casillas se iluminan en cada combinación.
@@ -59,7 +59,7 @@ print("Invertida ([::-1]):", corredores[::-1])</textarea>
 
       <h2>2. Recorrer un segmento dentro de un bucle <code>for</code></h2>
       <p>
-        Puedes colocar un slice directamente en la cabecera de un bucle <code>for</code> para procesar solo una ventana de la lista (por ejemplo, los tres primeros puestos de un torneo, las últimas cinco ventas del día o la primera mitad de una semana laboral) sin crear variables intermedias innecesarias. Al evaluar <code>for corredor in corredores[:3]:</code>, Python construye primero la sublista de tres elementos y luego el bucle itera únicamente sobre ese recorte, evitando recorrer el resto de la colección. Este patrón mantiene tu código compacto y expresivo, y además funciona sin lanzar errores incluso si la lista tiene menos de tres elementos.
+        Puedes colocar un slice directamente en la cabecera de un bucle <code>for</code> para procesar solo una ventana de la lista sin crear variables intermedias. Sirve, por ejemplo, para tomar los tres primeros puestos de un torneo, las últimas cinco ventas del día o la primera mitad de la semana. Al evaluar <code>for corredor in corredores[:3]:</code>, Python construye primero la sublista de tres elementos y luego el bucle itera únicamente sobre ese recorte, evitando recorrer el resto de la colección. Este patrón mantiene tu código compacto y expresivo, y además funciona sin lanzar errores incluso si la lista tiene menos de tres elementos.
       </p>
 
       <details class="predict-box">

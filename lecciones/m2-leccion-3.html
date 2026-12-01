@@ -161,7 +161,7 @@ print("Total de paradas:", len(paradas))</textarea>
       </div>
 
       <p>
-        Finalmente, recuerda que ordenar exige comparar elementos entre sí con el operador <code>&lt;</code>. En una lista homogénea de precios o nombres, Python sabe siempre cuál va primero; pero si mezclas números y textos en la misma lista, no inventa una regla arbitraria y detiene el programa con <code>TypeError: '&lt;' not supported between instances of 'str' and 'int'</code>. Comprobar que todos tus elementos comparten el mismo tipo antes de llamar a <code>sorted()</code> o <code>sort()</code> evita este fallo de raíz:
+        Finalmente, recuerda que ordenar exige comparar elementos entre sí con el operador <code>&lt;</code>. En una lista homogénea de precios o nombres, Python sabe siempre cuál va primero. Sin embargo, si mezclas números y textos en la misma lista, no inventa una regla arbitraria y detiene el programa con <code>TypeError: '&lt;' not supported between instances of 'str' and 'int'</code>. Comprobar que todos tus elementos comparten el mismo tipo antes de llamar a <code>sorted()</code> o <code>sort()</code> evita este fallo de raíz:
       </p>
 
       <div class="code-playground" data-filename="orden_mixto.py" data-expected-error="TypeError">

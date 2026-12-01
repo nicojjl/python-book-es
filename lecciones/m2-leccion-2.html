@@ -56,7 +56,7 @@
       </section>
 
       <p class="lesson-hook">
-        Cuando armas una lista de compras para la feria, casi nunca queda igual del principio al fin: cambias las manzanas por peras, agregas cilantro al final, anotas pan al principio para no olvidarlo y tachas lo que ya metiste a la bolsa. A diferencia de los strings, las listas de Python son <strong>mutables</strong>: su contenido y su largo cambian en el mismo lugar de memoria.
+        Cuando armas una lista de compras para la feria, casi nunca queda igual del principio al fin. Cambias las manzanas por peras, agregas cilantro al final, anotas pan al principio para no olvidarlo y tachas lo que ya metiste a la bolsa. A diferencia de los strings, las listas de Python son <strong>mutables</strong>: su contenido y su largo cambian en el mismo lugar de memoria.
       </p>
 
       <h2>1. Reemplazar, agregar al final (<code>append</code>) e insertar (<code>insert</code>)</h2>
@@ -133,7 +133,7 @@ print("Pendientes:", pedidos)</textarea>
       </div>
 
       <p>
-        Nota que en la línea 1 había dos <code>"empanada"</code>. Después de <code>del pedidos[1]</code> (que borró <code>"humita"</code>) y <code>pedidos.pop()</code> (que sacó y devolvió <code>"pastel de choclo"</code>), <code>pedidos.remove("empanada")</code> eliminó solo la primera aparición y dejó la segunda intacta. Elegir bien entre las tres operaciones hace tu código más legible: usa <code>del</code> cuando solo importa borrar por posición, <code>pop()</code> cuando necesitas mostrar o procesar el elemento que acabas de retirar, y <code>remove()</code> cuando conoces el valor pero no su índice exacto dentro de la lista.
+        Nota que en la línea 1 había dos <code>"empanada"</code>. Después de <code>del pedidos[1]</code> (que borró <code>"humita"</code>) y <code>pedidos.pop()</code> (que sacó y devolvió <code>"pastel de choclo"</code>), <code>pedidos.remove("empanada")</code> eliminó solo la primera aparición y dejó la segunda intacta. Elegir bien entre las tres operaciones hace tu código más legible. Usa <code>del</code> cuando solo importa borrar por posición, <code>pop()</code> cuando necesitas mostrar o procesar el elemento que acabas de retirar, y <code>remove()</code> cuando conoces el valor pero no su índice exacto dentro de la lista.
       </p>
       <p>
         En la demo interactiva siguiente puedes probar cada botón paso a paso y ver en tiempo real cómo se desplazan las casillas y qué valor devuelve <code>pop()</code> en el encabezado superior.

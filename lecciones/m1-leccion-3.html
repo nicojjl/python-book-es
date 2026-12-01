@@ -88,7 +88,7 @@ print("Sin prefijo:", url.removeprefix("https://"))</textarea>
 
       <h2>2. Rebanado (<em><span lang="en">slicing</span></em>), <code>split()</code> y <code>join()</code></h2>
       <p>
-        Cada carácter de una cadena ocupa una posición llamada <strong>índice</strong> (<em>index</em>), empezando en <code>0</code> desde la izquierda y en <code>-1</code> desde la derecha. Con la sintaxis de <strong>rebanado</strong> (<em><span lang="en">slicing</span></em>) <code>texto[inicio:fin:paso]</code> extraes cualquier tramo (el índice <code>fin</code> no se incluye). Además, <code>.split()</code> parte una frase en trozos y <code>"-".join(...)</code> vuelve a unirlos con el separador que elijas. Para no equivocarte con los índices negativos, imagina la cadena como una fila de casillas numeradas desde <code>0</code> hacia la derecha y desde <code>-1</code> hacia la izquierda: así <code>texto[0]</code> siempre es el primer carácter y <code>texto[-1]</code> siempre es el último, sin importar cuán larga sea la palabra.
+        Cada carácter de una cadena ocupa una posición llamada <strong>índice</strong> (<em>index</em>), empezando en <code>0</code> desde la izquierda y en <code>-1</code> desde la derecha. Con la sintaxis de <strong>rebanado</strong> (<em><span lang="en">slicing</span></em>) <code>texto[inicio:fin:paso]</code> extraes cualquier tramo (el índice <code>fin</code> no se incluye). Además, <code>.split()</code> parte una frase en trozos y <code>"-".join(...)</code> vuelve a unirlos con el separador que elijas. Para no equivocarte con los índices negativos, imagina la cadena como una fila de casillas numeradas desde <code>0</code> hacia la derecha y desde <code>-1</code> hacia la izquierda. Así, <code>texto[0]</code> siempre es el primer carácter y <code>texto[-1]</code> siempre es el último, sin importar cuán larga sea la palabra.
       </p>
       <p>
         Cuando omites el inicio (<code>texto[:4]</code>), Python comienza automáticamente desde el índice <code>0</code>; cuando omites el final (<code>texto[2:]</code>), continúa hasta el último carácter inclusive. El tercer valor, llamado <strong>paso</strong> (<em>step</em>), indica de cuánto en cuánto avanzar: un paso <code>2</code> salta de dos en dos y un paso negativo <code>-1</code> recorre la cadena en sentido inverso. Dominar <code>split()</code> y <code>join()</code> te permitirá separar correos por <code>@</code>, dividir nombres completos en palabras o reconstruir rutas y etiquetas con un solo renglón de código.
@@ -150,7 +150,7 @@ print(f"Usuario: {usuario} | Dominio: {dominio}")</textarea>
 
       <p>
         Por último, las <strong>secuencias de escape</strong> como <code>
-</code> (salto de línea) y <code>	</code> (tabulación) controlan el diseño del texto. Cuando escribes rutas de Windows con barras invertidas, usa una <strong>cadena cruda</strong> (<em>raw string</em>) con prefijo <code>r"..."</code> para que Python trate cada barra como texto literal sin activar saltos ni tabulaciones accidentales en medio de la ruta de un archivo o carpeta:
+</code> (salto de línea) y <code>	</code> (tabulación) controlan el diseño del texto. Cuando escribes rutas de Windows con barras invertidas, usa una <strong>cadena cruda</strong> (<em>raw string</em>) con prefijo <code>r"..."</code> para que Python trate cada barra como texto literal. Así evitas saltos o tabulaciones accidentales dentro de la ruta:
       </p>
 
       <details class="predict-box">

@@ -56,7 +56,7 @@
       </section>
 
       <p class="lesson-hook">
-        Hasta ahora todos tus programas avanzaban en línea recta: cada elemento de una lista recibía exactamente el mismo trato. Pero en la vida real las reglas cambian según los datos: en una boletería de micro un estudiante paga tarifa rebajada y un adulto paga tarifa normal; en un cartel de siglas, <code>"tne"</code> debe imprimirse en mayúsculas (<code>"TNE"</code>) mientras los demás textos usan formato título. Para tomar decisiones en tiempo de ejecución, Python usa la sentencia <code>if</code>.
+        Hasta ahora todos tus programas avanzaban en línea recta: cada elemento de una lista recibía exactamente el mismo trato. Pero en la vida real las reglas cambian según los datos: en una boletería de micro un estudiante paga tarifa rebajada y un adulto paga tarifa normal. En un cartel de siglas, <code>"tne"</code> debe imprimirse en mayúsculas (<code>"TNE"</code>) mientras los demás textos usan formato título. Para tomar decisiones en tiempo de ejecución, Python usa la sentencia <code>if</code>.
       </p>
 
       <h2>1. Anatomía de <code>if</code> / <code>else</code></h2>
@@ -158,7 +158,7 @@ print(f"Total puestos sin stock: {agotados}")</textarea>
       </div>
 
       <p>
-        En <code>alerta_feria.py</code>, observa con cuidado el nivel de sangría de cada línea: la línea 7 (<code>print("Alerta: puesto sin stock.")</code>) tiene 8 espacios porque depende tanto del <code>for</code> como del <code>if</code>; la línea 8 (<code>print(f"Revisado puesto...")</code>) vuelve a 4 espacios, por lo que corre en todas las vueltas sin importar si el stock era cero; y la línea 10 está al margen izquierdo (0 espacios) para mostrar el conteo total una única vez al finalizar.</p>
+        En <code>alerta_feria.py</code>, observa con cuidado el nivel de sangría de cada línea. La línea 7 (<code>print("Alerta: puesto sin stock.")</code>) tiene 8 espacios porque depende del <code>for</code> y del <code>if</code>. La línea 8 (<code>print(f"Revisado puesto...")</code>) vuelve a 4 espacios y corre en todas las vueltas sin importar si el stock era cero. Por último, la línea 10 está al margen izquierdo (0 espacios) para mostrar el conteo total una única vez al finalizar.</p>
       <p>
         Un descuido muy frecuente al empezar consiste en escribir un solo signo <code>=</code> (asignación) dentro del <code>if</code> en lugar de <code>==</code> (igualdad). En Python, un solo signo igual guarda un valor en una variable, mientras que dos signos iguales comparan dos expresiones y producen <code>True</code> o <code>False</code>. Para protegerte de bugs silenciosos donde una condición sobreescribe una variable por accidente, Python 3.12 detiene el archivo antes de correr con el mensaje exacto <code>SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</code>:
       </p>

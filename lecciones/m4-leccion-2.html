@@ -56,7 +56,7 @@
       </section>
 
       <p class="lesson-hook">
-        En un sistema real rara vez basta una sola igualdad: para otorgar un descuento en la feria necesitas comprobar si el monto supera $10.000 <strong>y</strong> el cliente lleva bolsa reutilizable; para validar una entrada, revisar si el código está <strong>en</strong> la lista de invitados <strong>y no</strong> está bloqueado. Dominar las pruebas condicionales te permite expresar cualquier regla de negocio con precisión matemática.
+        En un sistema real rara vez basta una sola igualdad: para otorgar un descuento en la feria necesitas comprobar si el monto supera $10.000 <strong>y</strong> el cliente lleva bolsa reutilizable. Para validar una entrada, revisar si el código está <strong>en</strong> la lista de invitados <strong>y no</strong> está bloqueado. Dominar las pruebas condicionales te permite expresar cualquier regla de negocio con precisión matemática.
       </p>
 
       <h2>1. Operadores de comparación y el error de mezclar texto con número</h2>
@@ -80,7 +80,7 @@ print(edad_texto > 10)</textarea>
       </div>
 
       <p>
-        Siempre que recibas un número guardado como texto, conviértelo primero con <code>int()</code> o <code>float()</code> (M1-L4) antes de compararlo con <code>&lt;</code> o <code>&gt;</code>. Fíjate también en una diferencia sutil: <code>"18" == 18</code> no lanza error, simplemente devuelve <code>False</code> porque un string nunca es igual a un entero; en cambio, <code>"18" &gt; 10</code> sí lanza <code>TypeError</code> porque no existe un orden natural entre letras y números.</p>
+        Siempre que recibas un número guardado como texto, conviértelo primero con <code>int()</code> o <code>float()</code> (M1-L4) antes de compararlo con <code>&lt;</code> o <code>&gt;</code>. Fíjate también en una diferencia sutil: <code>"18" == 18</code> no lanza error, simplemente devuelve <code>False</code> porque un string nunca es igual a un entero. En cambio, <code>"18" &gt; 10</code> sí lanza <code>TypeError</code> porque no existe un orden natural entre letras y números.</p>
       <p>
         Prueba distintas combinaciones de valores y operadores en el laboratorio interactivo siguiente para comprobar al instante qué expresiones devuelven <code>True</code> y cuáles devuelven <code>False</code>. Fíjate especialmente en los casos límite donde ambos lados valen exactamente lo mismo: <code>18 &gt; 18</code> da <code>False</code>, pero <code>18 &gt;= 18</code> da <code>True</code>.
       </p>
@@ -106,7 +106,7 @@ print(edad_texto > 10)</textarea>
 
       <h2>2. Operadores lógicos (<code>and</code>, <code>or</code>, <code>not</code>) y cortocircuito</h2>
       <p>
-        <code>and</code> devuelve <code>True</code> solo si ambas condiciones son verdaderas; <code>or</code> devuelve <code>True</code> si al menos una lo es; y <code>not</code> invierte el valor booleano. Python evalúa de izquierda a derecha en <strong>cortocircuito</strong> (<em>short-circuiting</em>): en una expresión <code>A and B</code>, si <code>A</code> resulta <code>False</code> el resultado ya está decidido y Python ni siquiera ejecuta <code>B</code>; de forma análoga, en <code>A or B</code>, si <code>A</code> ya es <code>True</code>, omite <code>B</code>.</p>
+        <code>and</code> devuelve <code>True</code> solo si ambas condiciones son verdaderas; <code>or</code> devuelve <code>True</code> si al menos una lo es; y <code>not</code> invierte el valor booleano. Python evalúa de izquierda a derecha en <strong>cortocircuito</strong> (<em>short-circuiting</em>): en una expresión <code>A and B</code>, si <code>A</code> resulta <code>False</code> el resultado ya está decidido y Python ni siquiera ejecuta <code>B</code>. De forma análoga, en <code>A or B</code>, si <code>A</code> ya es <code>True</code>, omite <code>B</code>.</p>
       <p>
         Este cortocircuito no es solo una optimización de velocidad: sirve como escudo de seguridad. Poner primero <code>cuotas != 0</code> delante de <code>monto / cuotas &gt; 500</code> garantiza que jamás intentarás dividir por cero. Si invirtieras el orden de ambos lados, el programa fallaría al instante con <code>ZeroDivisionError</code>. En cuanto a prioridad, Python evalúa siempre primero <code>not</code>, luego <code>and</code> y por último <code>or</code> (<code>not &gt; and &gt; or</code>). Cuando mezcles <code>and</code> y <code>or</code> en una misma regla de negocio —como <code>(es_socio or tiene_cupon) and monto &gt;= 5000</code>—, usa paréntesis explícitos para que cualquier lector entienda la intención sin dudar.
       </p>
@@ -157,7 +157,7 @@ else:
       <p>
         Para comprobar si un dato aparece dentro de una lista, una tupla o un string, utiliza el operador de pertenencia <code>in</code> y su negación legible <code>not in</code>. Por ejemplo, <code>"palta" in compras</code> recorre la colección buscando coincidencia exacta y devuelve un booleano limpio sin que tengas que escribir bucles manuales.</p>
       <p>
-        Además, en Python toda expresión puede actuar directamente como condición gracias a los valores de verdad implícitos: los valores vacíos o nulos (<code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>()</code>, <code>None</code> y <code>False</code>) son <strong>falsy</strong> (se comportan como falso), mientras que cualquier número distinto de cero o colección con al menos un elemento es <strong>truthy</strong> (se comporta como verdadero). Por eso <code>if not nombre:</code> detecta cadenas vacías con mucha más claridad que <code>if len(nombre) == 0:</code>.
+        Además, en Python toda expresión puede actuar directamente como condición gracias a los valores de verdad implícitos. Los valores vacíos o nulos (<code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>()</code>, <code>None</code> y <code>False</code>) son <strong>falsy</strong> (falso). En cambio, cualquier número distinto de cero o colección con al menos un elemento es <strong>truthy</strong> (se comporta como verdadero). Por eso <code>if not nombre:</code> detecta cadenas vacías con mucha más claridad que <code>if len(nombre) == 0:</code>.
       </p>
 
       <div class="code-playground" data-filename="pertenencia_y_truthy.py">
@@ -189,7 +189,7 @@ if not nombre:
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 2: confundir <code>"0"</code> (<em>truthy</em>) con <code>0</code> (<em>falsy</em>)</div>
         <p>
-          El entero <code>0</code> es <em>falsy</em>, pero el string <code>"0"</code> tiene un carácter dentro y evalúa a <code>True</code>. Convierte a entero con <code>int()</code> antes de validar numéricamente para no dejar pasar ceros disfrazados de texto. Ten en cuenta además que <code>in</code> busca coincidencia exacta: en listas muy grandes de miles de elementos recorre uno por uno en tiempo lineal <code>O(n)</code>, lo que funciona perfecto para catálogos pequeños y luego optimizaremos con conjuntos (<code>set</code>) en módulos avanzados.
+          El entero <code>0</code> es <em>falsy</em>, pero el string <code>"0"</code> tiene un carácter dentro y evalúa a <code>True</code>. Convierte a entero con <code>int()</code> antes de validar numéricamente para no dejar pasar ceros disfrazados de texto. Ten en cuenta además que <code>in</code> busca coincidencia exacta. En listas muy grandes de miles de elementos recorre uno por uno en tiempo lineal <code>O(n)</code>, lo que funciona perfecto para catálogos pequeños y luego optimizaremos con conjuntos (<code>set</code>) en módulos avanzados.
         </p>
       </div>
 

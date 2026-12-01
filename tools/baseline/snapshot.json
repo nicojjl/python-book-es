@@ -65,7 +65,7 @@
       ]
     },
     "m1-leccion-2": {
-      "htmlSha256": "a97c1c28f80e8c68c709e42bc3872a037fc7b753adc930c71f18629d618805b5",
+      "htmlSha256": "31a4f6ea1a08e177827cf7b7dac5ddd1e8d76fb717b536a9867ab57dfdc76634",
       "widgets": [
         "exercise:ej-2-1",
         "exercise:ej-2-2",
@@ -77,7 +77,7 @@
       ]
     },
     "m1-leccion-3": {
-      "htmlSha256": "a8099f0c7995ca27b464423488d7663ff127158647f78b5c46b5a2c7b1edb073",
+      "htmlSha256": "7b5d8c3b313d06754cefc09d93dd52b7c5c322d28fae747ee2041792f1fd2564",
       "widgets": [
         "exercise:ej-2-3",
         "exercise:ej-2-4",
@@ -97,7 +97,7 @@
       ]
     },
     "m1-leccion-4": {
-      "htmlSha256": "5f2daab14ef2e4fb616e5c61bf21b0ad8770c3a5ba04a99e28db9962126f4be4",
+      "htmlSha256": "5df44a75dd20294e7b89492eb0c01c47b169bc2ba4608fffd8322d30a8af7c90",
       "widgets": [
         "exercise:ej-2-8",
         "exercise:ej-2-9",
@@ -113,7 +113,7 @@
       ]
     },
     "m1-leccion-5": {
-      "htmlSha256": "61b4a96f48b7e1ba858353139e769214282ff34632fd14c70bf28d7d0fa4b646",
+      "htmlSha256": "bc6943e288fc920a2953716676c325e4d477abf313994587ed426465e1a74b87",
       "widgets": [
         "exercise:ej-2-10",
         "exercise:ej-m1-5-2",
@@ -128,7 +128,7 @@
       ]
     },
     "m1-resumen": {
-      "htmlSha256": "04e160da7b706b005a55193b04a3186b2480d2d8b5b4f516be472758f85501bc",
+      "htmlSha256": "525dd12f251ddc9e0c27d88b19ebadedecf947b451eb01c38351ca33b86a9825",
       "widgets": []
     },
     "m2-leccion-1": {
@@ -143,7 +143,7 @@
       ]
     },
     "m2-leccion-2": {
-      "htmlSha256": "c6877d356aae58eb378c1beabb7173ab5b9945a55d5b20f20ed4330c58aa228f",
+      "htmlSha256": "df6d6e0949a4d43fb615a8bf055fd5fd745fd076fad821ae3f713e61c212d6bb",
       "widgets": [
         "exercise:ej-3-4",
         "exercise:ej-3-5",
@@ -156,7 +156,7 @@
       ]
     },
     "m2-leccion-3": {
-      "htmlSha256": "0ad7e32535e8807003b8c0a45a545ae51da8340a635a0f0337d3f206317f4a17",
+      "htmlSha256": "2182e13762739a41a8aa45cdeb74a98bd33a8c451bdb59f2f061bf2d2acad1bd",
       "widgets": [
         "exercise:ej-3-10",
         "exercise:ej-3-8",
@@ -178,7 +178,7 @@
       ]
     },
     "m2-leccion-4": {
-      "htmlSha256": "d8ed3c8d8ec96022bdf5718cb5440bcbc5e03c043acdde39f729a71ac04016ef",
+      "htmlSha256": "1415bdb85946160390328a0cbc4a41d3e870c72fb880066e1c41f82833dc44e5",
       "widgets": [
         "exercise:ej-3-11",
         "exercise:ej-m2-4-2",
@@ -190,7 +190,7 @@
       ]
     },
     "m2-resumen": {
-      "htmlSha256": "cf5733199aed57025113b32138b3794f1f0742a0386208eb99a4988c2ab1082b",
+      "htmlSha256": "737b8d74e62f8c6a5aa18c319d9ff8ff9bc66b4b4929346bd5f8c45c42d9e97c",
       "widgets": [
         "m2-badges",
         "m2-cheat-table",
@@ -216,7 +216,7 @@
       ]
     },
     "m3-leccion-2": {
-      "htmlSha256": "9e47d9ad89f22812ebf5602284d94a2e8af2bc8fbaddd4f3d8ec12f9648e5967",
+      "htmlSha256": "4e3909ff157dc0a4413bba9dd3edb6dc974b3604b85267ee3e8489a4552e3cc4",
       "widgets": [
         "exercise:ej-4-1",
         "exercise:ej-4-2",
@@ -228,7 +228,7 @@
       ]
     },
     "m3-leccion-3": {
-      "htmlSha256": "90fdbe6cd5ada02800c550a5b7ca0528e939a0bab9dcd2722d1ac4268dcc23cb",
+      "htmlSha256": "10a3dacb02b7ecc83b3664bf2dd68f1aae6dad005165130db0ea20e306abf64a",
       "widgets": [
         "exercise:ej-4-3",
         "exercise:ej-4-4",
@@ -258,7 +258,7 @@
       ]
     },
     "m3-leccion-4": {
-      "htmlSha256": "24026102cf46b482bc82509df6c01a471ed6348ab47c93c53958b43481a3673f",
+      "htmlSha256": "3ee9116cbabf1ad8ade20928cae8003de461284b5d08f16a71546421a3f6c6fd",
       "widgets": [
         "exercise:ej-4-10",
         "exercise:ej-4-11",
@@ -293,7 +293,7 @@
       ]
     },
     "m3-leccion-6": {
-      "htmlSha256": "731567f816f693cfa31216bafdc9c6398cc929f8f42b6fa741993345c1a2dfea",
+      "htmlSha256": "0f67285ef8e2d217c6a433270c87f8cc4a081d30bec16de7284624883bdd092c",
       "widgets": [
         "exercise:ej-4-14",
         "exercise:ej-4-15",
@@ -302,7 +302,7 @@
       ]
     },
     "m3-resumen": {
-      "htmlSha256": "c95767787dde8ae6c6fb128422f07b54faa788acf61a538b98844b4dc3e33496",
+      "htmlSha256": "356553c64d80003635feeca22c87441c94e822c89aba8325ecbd6dc9d4a9df82",
       "widgets": [
         "m3-badges",
         "m3-download-cheat",
@@ -310,7 +310,7 @@
       ]
     },
     "m3-proyecto-1": {
-      "htmlSha256": "0286cf65cba6081581e8ba089d334a26117e3e5203a6c4e97c24bf943a5162ac",
+      "htmlSha256": "d58af304c04f0eba419d80118ed44b233d2b815c9af6352d014eb6b98b882c88",
       "widgets": [
         "exercise:ej-m3-p1-1",
         "exercise:ej-m3-p1-2",
@@ -318,7 +318,7 @@
       ]
     },
     "m4-leccion-1": {
-      "htmlSha256": "1d64868c6866f730ea0ead1798ad0287c6066dec37d244a5e75fafdc57d596b0",
+      "htmlSha256": "ea2e83156d1017d885ee07e81c1a0b3bbcfcdc09d0f30c0fcc55ea619ce37650",
       "widgets": [
         "exercise:ej-m4-1-1",
         "exercise:ej-m4-1-2",
@@ -329,7 +329,7 @@
       ]
     },
     "m4-leccion-2": {
-      "htmlSha256": "0d58391d20a97aaf3334b0c1d7aef576d7568640058ee3f27197673bef57c6f6",
+      "htmlSha256": "51f8be7fe80caa3b7b888018f4d2d50d435579cb67a89f1dc5e9bbc2902adbdd",
       "widgets": [
         "exercise:ej-5-1",
         "exercise:ej-5-2",
@@ -350,7 +350,7 @@
       ]
     },
     "m4-leccion-3": {
-      "htmlSha256": "7e9ff376a553f8cd9aeabf5748a795fbb0bb0991b2c1202969630be994c4bfbc",
+      "htmlSha256": "611c46d39fcd12cb74fc104ba6d18b0126262efd7d458907a619e6b891adf9d6",
       "widgets": [
         "exercise:ej-5-3",
         "exercise:ej-5-4",
@@ -374,7 +374,7 @@
       ]
     },
     "m4-leccion-4": {
-      "htmlSha256": "08edac2e93b8f928cd6738193e6048ef67f5cd90923c119a208c3c99517b2834",
+      "htmlSha256": "c98e856033838d863380f3ddba150e2bbee5c9f96cbafc77b98538581f785968",
       "widgets": [
         "exercise:ej-5-10",
         "exercise:ej-5-11",
@@ -386,7 +386,7 @@
       ]
     },
     "m4-leccion-5": {
-      "htmlSha256": "c0c2fe37d68e2fe9471fac21c225d9461be2297f3f9037236677a84b20032618",
+      "htmlSha256": "f5bdf43541159e3018430f3cf50d57c0a160fb0dcfc241cbcb5acd0c7c77cfb4",
       "widgets": [
         "exercise:ej-5-12",
         "exercise:ej-5-13",
@@ -395,7 +395,7 @@
       ]
     },
     "m4-resumen": {
-      "htmlSha256": "814778f6806de2e5e94b9aa492a9b3be849b5f0d9e34a5bd1d639d78fed6cf4c",
+      "htmlSha256": "b25c506be5c013e46eb932b576bf8ca40ffbf5e9699b0c541ecaa506f4805871",
       "widgets": [
         "m4-badges",
         "m4-download-cheat",
@@ -403,7 +403,7 @@
       ]
     },
     "m5-leccion-1": {
-      "htmlSha256": "285231f537a174faa25377a1668fca31203b742bc0244380e511d65b58b91f3c",
+      "htmlSha256": "4f0d8d1f52a2f1a770d1a97f515c415e5b076ff74be71776c51949f91635cdcf",
       "widgets": [
         "exercise:ej-m5-1-1",
         "exercise:ej-m5-1-2",
@@ -431,7 +431,7 @@
       ]
     },
     "m5-leccion-3": {
-      "htmlSha256": "cc48b2c996043614b008b603c1e1b4b4669fb8d7ed979102080ecc1505b2bc15",
+      "htmlSha256": "717453de844391bfd25cc34712055864e981fa7892196287ed7da79330a4b0c6",
       "widgets": [
         "exercise:ej-6-4",
         "exercise:ej-6-5",
@@ -442,7 +442,7 @@
       ]
     },
     "m5-leccion-4": {
-      "htmlSha256": "228003e95ecf145809fb9bf78efb35454f73038f551b7e0dc892ccf7a563e681",
+      "htmlSha256": "c0f39b0eaa1c9bf667a47fee8471524fd5095e6920f26a8c1806be0c2422a959",
       "widgets": [
         "exercise:ej-6-10",
         "exercise:ej-6-11",
@@ -461,7 +461,7 @@
       ]
     },
     "m5-resumen": {
-      "htmlSha256": "6d8f7db85410bdc2a8650a53430feb555c77be9350935e7619e79458903e659a",
+      "htmlSha256": "75fdff9ec8c32487e47155b1f4f20abebd0e10db3054b837834f2f8a20be3041",
       "widgets": [
         "m5-badges",
         "m5-download-cheat",
@@ -1296,7 +1296,7 @@
       ]
     },
     "m18-leccion-1": {
-      "htmlSha256": "17c693c9960f4d03e9a1e25441b2084ceeb60010d8b0aa37b5123bebb143f9a8",
+      "htmlSha256": "db7413ea34c3021fec3046a2d7374be678d6e4ef23f2d33424e69d5baec74254",
       "widgets": [
         "exercise:ej-m18-1-1",
         "exercise:ej-m18-1-2",

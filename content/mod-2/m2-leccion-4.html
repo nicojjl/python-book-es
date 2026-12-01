@@ -30,7 +30,7 @@
         <li><strong>Lista vacía (<code>[]</code>):</strong> cuando <code>len(lista)</code> es <code>0</code>, no existe ninguna casilla válida, ni siquiera <code>lista[0]</code> ni <code>lista[-1]</code>.</li>
       </ul>
       <p>
-        Para depurarlo con el método del Módulo 0 y Módulo 1, mira la última línea del <span lang="en">traceback</span> (<code>IndexError</code>), ubica la expresión señalada con <code>^^^</code> y agrega un <code>print(lista, len(lista))</code> justo encima para ver qué tamaño tenía realmente la lista en ese instante.
+        Para depurarlo con el método del Módulo 0 y Módulo 1, mira la última línea del <span lang="en">traceback</span> (<code>IndexError</code>), y ubica la expresión señalada con <code>^^^</code>. Luego agrega un <code>print(lista, len(lista))</code> justo encima para ver qué tamaño tenía realmente la lista en ese instante.
       </p>
 
       <div class="code-playground" data-filename="provocar_index_error.py" data-expected-error="IndexError">
@@ -85,7 +85,7 @@ print("Índice -1 en vacía:", -len(vacia) <= -1 < len(vacia))</textarea>
 
       <h2>3. Lectura segura con subrangos (<em>slicing</em>) y vista previa de defensa</h2>
       <p>
-        Aunque pedir una sola casilla fuera de rango con <code>lista[10]</code> detiene el programa, pedir un subrango con dos puntos (<em>slicing</em>, que explorarás a fondo en el Módulo 3) como <code>lista[10:15]</code> nunca lanza <code>IndexError</code>: Python recorta automáticamente ambos extremos a los elementos disponibles y devuelve una lista vacía <code>[]</code> si no hay ninguno. Esta diferencia es clave cuando diseñas vistas parciales de un listado (por ejemplo, mostrar los primeros cinco resultados de una búsqueda aunque solo hayan llegado dos).
+        Aunque pedir una sola casilla fuera de rango con <code>lista[10]</code> detiene el programa, pedir un subrango con dos puntos (<em>slicing</em>, que explorarás a fondo en el Módulo 3) como <code>lista[10:15]</code> nunca lanza <code>IndexError</code>. Python recorta automáticamente ambos extremos a los elementos disponibles y devuelve una lista vacía <code>[]</code> si no hay ninguno. Esta diferencia es clave cuando diseñas vistas parciales de un listado (por ejemplo, mostrar los primeros cinco resultados de una búsqueda aunque solo hayan llegado dos).
       </p>
 
       <div class="code-playground" data-filename="slicing_seguro.py">

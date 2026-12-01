@@ -61,7 +61,7 @@
 
       <h2>1. Modelos de anidamiento y lectura segura encadenada</h2>
       <p>
-        Elige la combinación según cómo vas a consultar los datos: usa una <strong>lista de diccionarios</strong> cuando tengas muchos registros similares en orden (como pedidos del día), un <strong>diccionario de listas</strong> cuando cada clave agrupa varios elementos (como productos por pasillo), y un <strong>diccionario de diccionarios</strong> cuando cada entidad tiene un identificador único y múltiples atributos.
+        Elige la combinación según cómo vas a consultar los datos. Usa una <strong>lista de diccionarios</strong> para muchos registros similares en orden (como pedidos del día). Elige un <strong>diccionario de listas</strong> cuando cada clave agrupa varios elementos (como productos por pasillo), y un <strong>diccionario de diccionarios</strong> cuando cada entidad tiene un identificador único y múltiples atributos.
       </p>
 
       <div class="code-playground" data-filename="pedidos_anidados.py">
@@ -85,7 +85,7 @@ print("Camila:", comuna_camila, "| Ausente:", comuna_ausente)</textarea>
       <p>
         Observa la línea 14: <code>pasajeros.get("x", {})</code> devuelve un diccionario vacío <code>{}</code> en vez de <code>None</code> cuando falta la clave exterior, permitiendo encadenar el segundo <code>.get("comuna", "N/A")</code> sin lanzar <code>AttributeError: 'NoneType' object has no attribute 'get'</code> ni <code>KeyError</code>. Si hubieras omitido el respaldo <code>{}</code>, la segunda llamada habría intentado ejecutar <code>None.get(...)</code> y habría detenido el programa.</p>
       <p>
-        Al diseñar estructuras anidadas, procura que todos los diccionarios internos de una misma colección compartan exactamente las mismas claves (por ejemplo <code>"comuna"</code> y <code>"pase"</code>) y evita superar tres niveles de profundidad; si necesitas más niveles, más adelante aprenderás a encapsularlos con funciones y clases limpias.
+        Al diseñar estructuras anidadas, procura que todos los diccionarios internos de una misma colección compartan exactamente las mismas claves (por ejemplo <code>"comuna"</code> y <code>"pase"</code>) y evita superar tres niveles de profundidad. Si necesitas más niveles, más adelante aprenderás a encapsularlos con funciones y clases limpias.
       </p>
 
       <div class="interactive-widget" id="m5-nest-tree">

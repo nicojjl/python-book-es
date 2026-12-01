@@ -39,9 +39,9 @@ print("Pedido revisado por completo.")</textarea>
       </div>
 
       <p>
-        Observa cómo trabajan juntos los dos niveles de indentación en <code>pedido_almacen.py</code>: el bucle <code>for producto in productos:</code> entrega cada cadena en orden; dentro del bucle (4 espacios), el <code>if producto == "cilantro":</code> decide qué mensaje mostrar (8 espacios); y finalmente la línea 9 sin sangría se ejecuta una sola vez al cerrar el bucle, confirmando que toda la bolsa fue revisada aunque faltara el cilantro.</p>
+        Observa cómo trabajan juntos los dos niveles de indentación en <code>pedido_almacen.py</code>: el bucle <code>for producto in productos:</code> entrega cada cadena en orden. Dentro del bucle (4 espacios), el <code>if producto == "cilantro":</code> decide qué mensaje mostrar (8 espacios). Finalmente, la línea 9 sin sangría se ejecuta una sola vez al cerrar el bucle, confirmando que toda la bolsa fue revisada aunque faltara el cilantro.</p>
       <p>
-        Este patrón de interceptar excepciones dentro de un recorrido aparece en casi cualquier aplicación real: saltar usuarios inactivos en una lista de envíos, resaltar productos con stock bajo en un inventario o aplicar un trato especial al administrador de un sistema sin duplicar bucles.
+        Este patrón de interceptar excepciones dentro de un recorrido aparece en casi cualquier aplicación real. Sirve para saltar usuarios inactivos en una lista de envíos, resaltar productos con stock bajo en un inventario o aplicar un trato especial al administrador de un sistema sin duplicar bucles.
       </p>
 
       <h2>2. Verificar listas vacías con <code>if lista:</code></h2>
@@ -73,7 +73,7 @@ else:
       <p>
         Para validar una lista de pedidos contra un catálogo fijo (guardado en una tupla inmutable <code>disponibles</code>), basta preguntar <code>if pedido in disponibles:</code> dentro del bucle. Así no tienes que escribir un <code>elif</code> por cada artículo del local: si mañana agregas diez productos nuevos a <code>disponibles</code>, la lógica del bucle sigue funcionando sin cambiar una sola línea de código.</p>
       <p>
-        Nota también cómo combinamos dos capas de protección en <code>cruzar_catalogo.py</code>: primero <code>if not pedidos:</code> atrapa el caso borde de una solicitud vacía antes de entrar al bucle; y dentro del <code>else:</code>, cada elemento solicitado se contrasta contra la tupla de productos disponibles. Si el cliente escribe textos con mayúsculas mixtas o espacios sobrantes, conviene normalizar con <code>pedido.strip().lower()</code> en una variable temporal <code>limpio</code> antes de evaluar <code>limpio in disponibles</code>.
+        Nota también cómo combinamos dos capas de protección en <code>cruzar_catalogo.py</code>: primero <code>if not pedidos:</code> atrapa el caso borde de una solicitud vacía antes de entrar al bucle. Dentro del <code>else:</code>, cada elemento solicitado se contrasta contra la tupla de productos disponibles. Si el cliente escribe textos con mayúsculas mixtas o espacios sobrantes, conviene normalizar con <code>pedido.strip().lower()</code> en una variable temporal <code>limpio</code> antes de evaluar <code>limpio in disponibles</code>.
       </p>
 
       <div class="code-playground" data-filename="cruzar_catalogo.py">
@@ -124,7 +124,7 @@ if pedidos[0] == "palta":
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común 1: olvidar normalizar al buscar con <code>in</code></div>
         <p>
-          <code>"Palta" in ("palta", "queso")</code> devuelve <code>False</code> porque la <code>P</code> mayúscula no coincide con <code>p</code>. Usa <code>item.strip().lower() in catalogo</code> cuando el catálogo esté en minúsculas para que los espacios y mayúsculas del usuario no rechacen un producto que sí existe en tu tienda ni obliguen al cliente a adivinar cómo escribiste cada nombre en el catálogo interno.
+          <code>"Palta" in ("palta", "queso")</code> devuelve <code>False</code> porque la <code>P</code> mayúscula no coincide con <code>p</code>. Usa <code>item.strip().lower() in catalogo</code> cuando el catálogo esté en minúsculas para que los espacios y mayúsculas del usuario no rechacen un producto que sí existe en tu tienda. Así evitas obligar al cliente a adivinar cómo escribiste cada nombre en el catálogo interno.
         </p>
       </div>
 

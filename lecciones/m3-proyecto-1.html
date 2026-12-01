@@ -61,7 +61,7 @@
 
       <h2>1. Etapa 1 (Guiada): modelar y listar los gastos con tuplas y <code>for</code></h2>
       <p>
-        Cada gasto de tu libreta tiene dos piezas fijas que no deberían alterarse por accidente: su descripción y su monto en pesos. Por eso representamos cada movimiento como una <strong>tupla inmutable</strong> <code>(concepto, monto)</code> (M3-L5) y agrupamos toda la semana dentro de una <strong>lista</strong> (M2-L1). Al recorrer la lista con <code>for concepto, monto in gastos:</code> (M3-L1), desempaquetamos ambos datos de forma limpia en variables con nombre y vamos sumando en un acumulador externo <code>total</code> junto con un contador <code>numero</code> para enumerar cada línea de la libreta. Este diseño evita índices mágicos como <code>gasto[0]</code> o <code>gasto[1]</code> y facilita detectar de inmediato cualquier fallo de indentación antes de avanzar a la segunda etapa.
+        Cada gasto de tu libreta tiene dos piezas fijas que no deberían alterarse por accidente: su descripción y su monto en pesos. Por eso representamos cada movimiento como una <strong>tupla inmutable</strong> <code>(concepto, monto)</code> (M3-L5) y agrupamos toda la semana dentro de una <strong>lista</strong> (M2-L1). Al recorrer la lista con <code>for concepto, monto in gastos:</code> (M3-L1), desempaquetamos ambos datos de forma limpia en variables con nombre. En cada vuelta sumamos en el acumulador <code>total</code> junto con un contador <code>numero</code> para enumerar cada línea de la libreta. Este diseño evita índices mágicos como <code>gasto[0]</code> o <code>gasto[1]</code> y facilita detectar de inmediato cualquier fallo de indentación antes de avanzar a la segunda etapa.
       </p>
 
       <details class="predict-box">
@@ -91,7 +91,7 @@ print(f"Total acumulado: ${total}")</textarea>
 
       <h2>2. Etapa 2 (Aplicada): estadísticas y top 3 sin destruir el orden original</h2>
       <p>
-        En la segunda etapa ampliarás la libreta para extraer métricas útiles: el total gastado, el gasto menor, el gasto mayor, el promedio diario y los <strong>tres montos más altos</strong> de la semana. Para lograrlo usando únicamente herramientas de M0–M3, construimos una lista auxiliar <code>montos = []</code> mediante <code>for</code> y <code>.append()</code> (M2-L2), aplicamos <code>sum()</code>, <code>min()</code>, <code>max()</code> y <code>len()</code> (M3-L3), y encadenamos <code>sorted(montos, reverse=True)[:3]</code> (M2-L3 + M3-L4) para obtener el podio de gastos sin alterar el orden cronológico original de los días. Fíjate en que separar la extracción de datos en <code>montos</code> te permite reutilizar todas las funciones estadísticas integradas de Python sin repetir bucles.
+        En la segunda etapa ampliarás la libreta para extraer métricas útiles: el total gastado, el gasto menor, el gasto mayor, el promedio diario y los <strong>tres montos más altos</strong> de la semana. Para lograrlo usando únicamente herramientas de M0–M3, construimos una lista auxiliar <code>montos = []</code> mediante <code>for</code> y <code>.append()</code> (M2-L2), aplicamos <code>sum()</code>, <code>min()</code>, <code>max()</code> y <code>len()</code> (M3-L3). Luego encadenamos <code>sorted(montos, reverse=True)[:3]</code> (M2-L3 + M3-L4) para obtener el podio de gastos sin alterar el orden cronológico original de los días. Fíjate en que separar la extracción de datos en <code>montos</code> te permite reutilizar todas las funciones estadísticas integradas de Python sin repetir bucles.
       </p>
 
       <div class="code-playground" data-filename="resumen_gastos.py">
@@ -112,9 +112,9 @@ print("Top 2:", top_dos, "| Máximo:", max(montos))</textarea>
 
       <h2>3. Etapa 3 (Reto): copia segura, mitades de semana y presupuesto fijo</h2>
       <p>
-        En el cierre semanal necesitas conservar la lista base intacta creando una copia independiente con <code>[:]</code> (M3-L4), agregar un gasto olvidado del domingo con <code>append()</code> (M2-L2), dividir los montos en primera mitad (<code>[:3]</code>) y segunda mitad (<code>[3:]</code>) para comparar cuánto gastaste al inicio frente al cierre, y contrastar el total contra una tupla inmutable de metas <code>presupuesto = (15000, 10000)</code> (M3-L5).</p>
+        En el cierre semanal necesitas conservar la lista base intacta creando una copia independiente con <code>[:]</code> (M3-L4), y agregar el gasto del domingo con <code>append()</code> (M2-L2). Después divides los montos en primera mitad (<code>[:3]</code>) y segunda mitad (<code>[3:]</code>) para comparar cuánto gastaste al inicio frente al cierre, y contrastar el total contra una tupla inmutable de metas <code>presupuesto = (15000, 10000)</code> (M3-L5).</p>
       <p>
-        Fíjate en cómo cada pieza de este cierre resuelve un problema concreto sin recurrir todavía a condicionales ni diccionarios: la copia con <code>[:]</code> te garantiza que el registro original de cinco días nunca se pierde; los dos slices dividen la semana de forma limpia sin contar índices a mano; y la resta <code>meta_semanal - total_semana</code> te entrega de inmediato el saldo positivo o negativo respecto a tu objetivo semanal. En el Módulo 4 usarás ese mismo saldo para imprimir alertas automáticas con <code>if</code> y <code>else</code>.
+        Fíjate en cómo cada pieza de este cierre resuelve un problema concreto sin recurrir todavía a condicionales ni diccionarios. La copia con <code>[:]</code> protege el registro original de cinco días, mientras los dos slices dividen la semana sin contar índices a mano. Finalmente, la resta <code>meta_semanal - total_semana</code> te entrega de inmediato el saldo positivo o negativo respecto a tu objetivo semanal. En el Módulo 4 usarás ese mismo saldo para imprimir alertas automáticas con <code>if</code> y <code>else</code>.
       </p>
 
       <div class="code-playground" data-filename="cierre_semanal.py">
@@ -194,7 +194,7 @@ print("Mitad 1:", primera_mitad, "| Mitad 2:", segunda_mitad)</textarea>
         <li>☐ Mantuve 4 espacios por nivel y líneas limpias según PEP 8.</li>
       </ul>
       <p>
-        <strong>Qué sigue:</strong> ahora que dominas secuencias, bucles y tuplas, da el paso al <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> para que tus programas tomen decisiones automáticas (por ejemplo, avisarte si tus gastos superan el presupuesto semanal, clasificar montos altos o bajos y mostrar mensajes distintos según el saldo final de tu libreta).
+        <strong>Qué sigue:</strong> ahora que dominas secuencias, bucles y tuplas, da el paso al <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> para que tus programas tomen decisiones automáticas. Por ejemplo, podrás avisar si tus gastos superan el presupuesto semanal, clasificar montos altos o bajos y mostrar mensajes distintos según el saldo final de tu libreta semanal.
       </p>
     
   </main>

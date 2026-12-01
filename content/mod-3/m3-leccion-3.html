@@ -73,7 +73,7 @@ for n in range(10, 0, -2):
       <p>
         Al combinar una lista vacía <code>[]</code>, un bucle <code>for</code> sobre <code>range()</code> y <code>.append()</code> puedes generar cualquier serie numérica (múltiplos, cuadrados, cubos o tablas de precios con recargo). Este patrón en tres pasos —crear lista vacía, recorrer valores y acumular con <code>append()</code>— aparecerá constantemente a lo largo de todo el libro porque separa con claridad el origen de los datos y su transformación.</p>
       <p>
-        Una vez que tienes una lista de números, Python incluye tres funciones integradas optimizadas para resumirla sin escribir acumuladores a mano: <code>min(datos)</code> devuelve el menor valor, <code>max(datos)</code> devuelve el mayor y <code>sum(datos)</code> suma todos los elementos en una sola pasada lineal <code>O(n)</code>. Si además combinas <code>sum(datos) / len(datos)</code>, obtienes el promedio aritmético exacto en una sola expresión limpia y fácil de verificar.
+        Una vez que tienes una lista de números, Python incluye tres funciones integradas optimizadas para resumirla sin escribir acumuladores a mano. <code>min(datos)</code> devuelve el menor valor, <code>max(datos)</code> devuelve el mayor y <code>sum(datos)</code> suma todos los elementos en una sola pasada lineal <code>O(n)</code>. Si además combinas <code>sum(datos) / len(datos)</code>, obtienes el promedio aritmético exacto en una sola expresión limpia y fácil de verificar.
       </p>
 
       <details class="predict-box">
@@ -131,7 +131,7 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
 
       <h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
       <p>
-        <code>range()</code> exige exclusivamente enteros y prohíbe un paso igual a cero. Si pasas <code>0</code> como tercer argumento, Python 3.12 detiene la ejecución con <code>ValueError: range() arg 3 must not be zero</code> porque la secuencia jamás se acercaría al límite superior. Si en cambio pasas un número decimal como <code>range(0, 1, 0.5)</code>, lanza <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Cuando en un proyecto necesites avanzar en incrementos decimales (por ejemplo de medio grado en medio grado o de diez en diez centavos), la técnica estándar consiste en generar enteros con <code>range()</code> y dividir dentro del bucle (por ejemplo <code>n / 2</code> o <code>n / 10</code>).
+        <code>range()</code> exige exclusivamente enteros y prohíbe un paso igual a cero. Si pasas <code>0</code> como tercer argumento, Python 3.12 detiene la ejecución con <code>ValueError: range() arg 3 must not be zero</code> porque la secuencia jamás se acercaría al límite superior. Si en cambio pasas un número decimal como <code>range(0, 1, 0.5)</code>, lanza <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Cuando necesites avanzar en incrementos decimales (como medio grado o diez centavos), genera enteros con <code>range()</code> y divide dentro del bucle. Por ejemplo, usa <code>n / 2</code> o <code>n / 10</code>. Así conservas un bucle exacto, predecible y libre de errores de redondeo acumulados al iterar.
       </p>
 
       <div class="code-playground" data-filename="error_range_cero.py" data-expected-error="ValueError">

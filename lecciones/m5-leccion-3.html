@@ -56,7 +56,7 @@
       </section>
 
       <p class="lesson-hook">
-        Imagina que registraste los resultados de un campeonato escolar en un diccionario <code>{equipo: puntos}</code>. Ahora necesitas listar a todos los equipos con su puntaje, mostrar la tabla ordenada alfabéticamente o por puntaje, sacar la lista de comunas participantes sin repetidos y eliminar los equipos de prueba sin que Python detenga el programa a mitad del recorrido.
+        Imagina que registraste los resultados de un campeonato escolar en un diccionario <code>{equipo: puntos}</code>. Ahora necesitas listar a todos los equipos con su puntaje, mostrar la tabla ordenada alfabéticamente o por puntaje. Además, debes sacar la lista de comunas participantes sin repetidos y eliminar los equipos de prueba sin que Python detenga el programa a mitad del recorrido.
       </p>
 
       <h2>1. Vistas dinámicas y desempaquetado con <code>.items()</code></h2>
@@ -90,7 +90,7 @@ for persona, comuna in comunas.items():
       <p>
         Para imprimir las claves en orden alfabético basta envolver el diccionario en <code>sorted(puntajes)</code> (que crea una lista temporal ordenada sin modificar el diccionario original). ¿Y si quieres ordenar por <strong>puntaje de mayor a menor</strong> sin usar sintaxis de módulos avanzados? Aprovecha las tuplas que ya dominas desde el Módulo 3: construye una lista auxiliar de pares <code>(puntos, equipo)</code> colocando el número en la posición <code>0</code> y aplícale <code>sorted(ranking, reverse=True)</code>, porque Python compara tuplas elemento a elemento desde la izquierda.</p>
       <p>
-        Del mismo modo, cuando quieras conocer qué valores distintos aparecen en un diccionario (por ejemplo, qué comunas o categorías distintas se registraron en una encuesta), envuelve <code>d.values()</code> en <code>set(...)</code> para descartar duplicados y luego pásalo por <code>sorted(...)</code> para obtener una lista ordenada y siempre reproducible entre ejecuciones.
+        Del mismo modo, cuando quieras conocer qué valores distintos aparecen en un diccionario (por ejemplo, qué comunas o categorías distintas se registraron en una encuesta), envuelve <code>d.values()</code> en <code>set(...)</code> para descartar duplicados. Luego pásalo por <code>sorted(...)</code> para obtener una lista ordenada y siempre reproducible entre ejecuciones.
       </p>
 
       <details class="predict-box">
@@ -220,7 +220,7 @@ for clave in cuentas:
         <li>Itera sobre <code>list(d.keys())</code> si vas a borrar claves dentro del bucle para evitar <code>RuntimeError: dictionary changed size during iteration</code>. Otra alternativa muy limpia cuando quieres filtrar entradas consiste en construir un diccionario nuevo vacío e ir copiando allí únicamente los pares que cumplen tu condición, dejando el diccionario original intacto durante todo el recorrido.</li>
       </ul>
       <p>
-        <strong>Qué sigue:</strong> en la <a href="#m5-leccion-4">Lección 4 (Anidamiento, referencias y copias)</a> combinarás listas y diccionarios anidados y dominarás el modelo mental de referencias, <code>is</code> frente a <code>==</code> y copia superficial frente a profunda, un modelo mental clave que te acompañará durante todo el resto del libro y en tus proyectos personales.
+        <strong>Qué sigue:</strong> en la <a href="#m5-leccion-4">Lección 4 (Anidamiento, referencias y copias)</a> combinarás listas y diccionarios anidados y dominarás el modelo mental de referencias, <code>is</code> frente a <code>==</code> y copia superficial frente a profunda. Ese modelo mental te acompañará durante todo el resto del libro y en tus proyectos personales.
       </p>
 
       <div class="exercise-judge" data-exercise-id="ej-6-4"></div>
