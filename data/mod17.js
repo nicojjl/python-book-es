@@ -92,9 +92,9 @@ print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", 
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué diferencia esencial existe entre <code>str</code> y <code>bytes</code> en Python 3?</p>
-  <label class="quiz-option" data-feedback="¡Exacto! <code>str</code> es texto abstracto y <code>bytes</code> es su representación binaria codificada."><input type="radio" name="m17l1q1" value="a" /> <code>str</code> almacena puntos de código Unicode y <code>bytes</code> almacena enteros de 0 a 255.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>bytes</code> guarda cualquier secuencia de octetos; UTF-8 representa tildes con 2 bytes."><input type="radio" name="m17l1q1" value="b" /> <code>bytes</code> solo acepta letras inglesas y nunca puede guardar tildes.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: en Python 3, <code>'a' == b'a'</code> siempre es <code>False</code>."><input type="radio" name="m17l1q1" value="c" /> Son equivalentes y Python los convierte automáticamente al usar <code>==</code>.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! str es texto abstracto y bytes es su representación binaria codificada."><input type="radio" name="m17l1q1" value="a" /> <code>str</code> almacena puntos de código Unicode y <code>bytes</code> almacena enteros de 0 a 255.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: bytes guarda cualquier secuencia de octetos; UTF-8 representa tildes con 2 bytes."><input type="radio" name="m17l1q1" value="b" /> <code>bytes</code> solo acepta letras inglesas y nunca puede guardar tildes.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: en Python 3, 'a' == b'a' siempre es False."><input type="radio" name="m17l1q1" value="c" /> Son equivalentes y Python los convierte automáticamente al usar <code>==</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
@@ -106,9 +106,9 @@ print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", 
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. Tienes dos cadenas: <code>a = 'ma\\u00f1ana'</code> y <code>b = 'man\\u0303ana'</code>. ¿Cómo las comparas correctamente en español?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>.lower()</code> no unifica formas compuestas (NFC) y descompuestas (NFD)."><input type="radio" name="m17l1q3" value="a" /> Usando <code>a.lower() == b.lower()</code> directamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: .lower() no unifica formas compuestas (NFC) y descompuestas (NFD)."><input type="radio" name="m17l1q3" value="a" /> Usando <code>a.lower() == b.lower()</code> directamente.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Unifica la forma Unicode y aplica plegado de mayúsculas completo."><input type="radio" name="m17l1q3" value="b" /> Aplicando <code>unicodedata.normalize('NFC', s).casefold()</code> a ambas antes de comparar.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: en NFD la <code>ñ</code> ocupa 2 puntos de código y las longitudes no coinciden."><input type="radio" name="m17l1q3" value="c" /> Comparando <code>len(a) == len(b)</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: en NFD la ñ ocupa 2 puntos de código y las longitudes no coinciden."><input type="radio" name="m17l1q3" value="c" /> Comparando <code>len(a) == len(b)</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>
@@ -220,9 +220,9 @@ for linea in diff:
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">1. ¿Qué produce <code>f'{4500:>8,d}'</code> en Python 3.12?</p>
-  <label class="quiz-option" data-feedback="¡Exacto! <code>></code> alinea a la derecha, <code>8</code> fija el ancho y <code>,d</code> agrega separador de miles entero."><input type="radio" name="m17l2q1" value="a" /> <code>'   4,500'</code> (alineado a la derecha en 8 caracteres con separador de miles).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code><</code> es izquierda; <code>></code> alinea a la derecha."><input type="radio" name="m17l2q1" value="b" /> <code>'4,500   '</code> (alineado a la izquierda).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>d</code> formatea enteros, no flotantes."><input type="radio" name="m17l2q1" value="c" /> <code>'4500.00'</code> con dos decimales.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! &gt; alinea a la derecha, 8 fija el ancho y ,d agrega separador de miles entero."><input type="radio" name="m17l2q1" value="a" /> <code>'   4,500'</code> (alineado a la derecha en 8 caracteres con separador de miles).</label>
+  <label class="quiz-option" data-feedback="Incorrecto:  es izquierda; &gt; alinea a la derecha."><input type="radio" name="m17l2q1" value="b" /> <code>'4,500   '</code> (alineado a la izquierda).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: d formatea enteros, no flotantes."><input type="radio" name="m17l2q1" value="c" /> <code>'4500.00'</code> con dos decimales.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
@@ -234,9 +234,9 @@ for linea in diff:
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Qué hace <code>textwrap.shorten('Pago de arriendo mensual', width=16, placeholder='...')</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>shorten()</code> nunca corta palabras por la mitad."><input type="radio" name="m17l2q3" value="a" /> Corta a la mitad la palabra <code>'arriendo'</code>.</label>
-  <label class="quiz-option" data-feedback="¡Exacto! Encaja las palabras completas que caben junto al <code>placeholder</code>."><input type="radio" name="m17l2q3" value="b" /> Devuelve <code>'Pago de...'</code> respetando límites de palabra dentro de 16 caracteres.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>shorten()</code> normaliza espacios y solo falla si <code>placeholder</code> excede <code>width</code>."><input type="radio" name="m17l2q3" value="c" /> Lanza <code>ValueError</code> porque el texto tiene espacios.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: shorten() nunca corta palabras por la mitad."><input type="radio" name="m17l2q3" value="a" /> Corta a la mitad la palabra <code>'arriendo'</code>.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Encaja las palabras completas que caben junto al placeholder."><input type="radio" name="m17l2q3" value="b" /> Devuelve <code>'Pago de...'</code> respetando límites de palabra dentro de 16 caracteres.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: shorten() normaliza espacios y solo falla si placeholder excede width."><input type="radio" name="m17l2q3" value="c" /> Lanza <code>ValueError</code> porque el texto tiene espacios.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>
@@ -346,22 +346,22 @@ except re.error as err:
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">1. ¿Qué función de <code>re</code> debes usar para validar que una patente chilena completa cumpla exactamente el patrón sin caracteres sobrantes?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>match()</code> solo exige coincidencia al inicio y permite basura al final."><input type="radio" name="m17l3q1" value="a" /> <code>re.match()</code>, porque valida toda la cadena.</label>
-  <label class="quiz-option" data-feedback="¡Exacto! <code>fullmatch()</code> evita falsos positivos por caracteres extra."><input type="radio" name="m17l3q1" value="b" /> <code>re.fullmatch()</code>, porque exige que coincida desde el primer hasta el último carácter.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>search()</code> aceptaría cualquier cadena que contenga una subcadena válida."><input type="radio" name="m17l3q1" value="c" /> <code>re.search()</code>, porque busca en toda la cadena.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: match() solo exige coincidencia al inicio y permite basura al final."><input type="radio" name="m17l3q1" value="a" /> <code>re.match()</code>, porque valida toda la cadena.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! fullmatch() evita falsos positivos por caracteres extra."><input type="radio" name="m17l3q1" value="b" /> <code>re.fullmatch()</code>, porque exige que coincida desde el primer hasta el último carácter.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: search() aceptaría cualquier cadena que contenga una subcadena válida."><input type="radio" name="m17l3q1" value="c" /> <code>re.search()</code>, porque busca en toda la cadena.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M16: al recorrer un archivo de 100.000 líneas con <code>re.finditer()</code> en vez de acumular todas las coincidencias con <code>re.findall()</code>, ¿qué recurso ahorras principalmente?</p>
-  <label class="quiz-option" data-feedback="¡Correcto! <code>finditer()</code> entrega un <code>Match</code> por vez sin materializar una lista gigante."><input type="radio" name="m17l3q2" value="a" /> Memoria auxiliar (complejidad espacial O(1) frente a O(k) coincidencias en RAM).</label>
+  <label class="quiz-option" data-feedback="¡Correcto! finditer() entrega un Match por vez sin materializar una lista gigante."><input type="radio" name="m17l3q2" value="a" /> Memoria auxiliar (complejidad espacial O(1) frente a O(k) coincidencias en RAM).</label>
   <label class="quiz-option" data-feedback="Incorrecto: leer un texto completo sigue siendo O(n)."><input type="radio" name="m17l3q2" value="b" /> Tiempo asintótico de lectura de disco a O(log n).</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>findall()</code> devuelve una lista completa; <code>finditer()</code> devuelve un iterador."><input type="radio" name="m17l3q2" value="c" /> Ninguno, ambas crean exactamente la misma lista.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: findall() devuelve una lista completa; finditer() devuelve un iterador."><input type="radio" name="m17l3q2" value="c" /> Ninguno, ambas crean exactamente la misma lista.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Por qué <code>re.findall('\\bpan\\b', 'pan tostado')</code> devuelve <code>[]</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>\\b</code> sí coincide al inicio de la cadena si se pasa como raw string."><input type="radio" name="m17l3q3" value="a" /> Porque <code>pan</code> está al inicio de la cadena.</label>
-  <label class="quiz-option" data-feedback="¡Exacto! Siempre escribe patrones regex con <code>r"..."</code>."><input type="radio" name="m17l3q3" value="b" /> Porque sin el prefijo <code>r</code>, Python convierte <code>\\b</code> en el carácter de retroceso ASCII.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \\b sí coincide al inicio de la cadena si se pasa como raw string."><input type="radio" name="m17l3q3" value="a" /> Porque <code>pan</code> está al inicio de la cadena.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Siempre escribe patrones regex con r'...'."><input type="radio" name="m17l3q3" value="b" /> Porque sin el prefijo <code>r</code>, Python convierte <code>\\b</code> en el carácter de retroceso ASCII.</label>
   <label class="quiz-option" data-feedback="Incorrecto: ambas cadenas están en minúsculas."><input type="radio" name="m17l3q3" value="c" /> Porque <code>findall</code> exige <code>re.IGNORECASE</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -477,8 +477,8 @@ print("Configuracion:", [m.groupdict() for m in patron_legible.finditer(cfg)])</
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">1. ¿Qué devuelve <code>re.findall(r'&lt;.*&gt;', '&lt;p&gt;uno&lt;/p&gt;')</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>.*</code> es voraz y absorbe desde el primer <code>&lt;</code> hasta el último <code>&gt;</code>."><input type="radio" name="m17l4q1" value="a" /> <code>['&lt;p&gt;', '&lt;/p&gt;']</code>.</label>
-  <label class="quiz-option" data-feedback="¡Exacto! Para detenerte en cada etiqueta usa <code>&lt;.*?&gt;</code> o <code>&lt;[^&gt;]+&gt;</code>."><input type="radio" name="m17l4q1" value="b" /> <code>['&lt;p&gt;uno&lt;/p&gt;']</code> porque <code>.*</code> es voraz.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: .* es voraz y absorbe desde el primer &lt; hasta el último &gt;."><input type="radio" name="m17l4q1" value="a" /> <code>['&lt;p&gt;', '&lt;/p&gt;']</code>.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Para detenerte en cada etiqueta usa &lt;.*?&gt; o &lt;[^&gt;]+&gt;."><input type="radio" name="m17l4q1" value="b" /> <code>['&lt;p&gt;uno&lt;/p&gt;']</code> porque <code>.*</code> es voraz.</label>
   <label class="quiz-option" data-feedback="Incorrecto: no hay saltos de línea en la cadena."><input type="radio" name="m17l4q1" value="c" /> <code>[]</code> porque falta <code>re.MULTILINE</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -491,8 +491,8 @@ print("Configuracion:", [m.groupdict() for m in patron_legible.finditer(cfg)])</
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. Si un patrón contiene un grupo opcional con nombre <code>(?P&lt;prefijo&gt;\\+\\d{2})?</code> y no aparece en la entrada, ¿qué devuelve <code>m.group('prefijo')</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: en Python, un grupo que no participó en la coincidencia devuelve <code>None</code>."><input type="radio" name="m17l4q3" value="a" /> La cadena vacía <code>''</code>.</label>
-  <label class="quiz-option" data-feedback="¡Exacto! Debes comprobar <code>if m.group('prefijo') is not None</code> antes de llamar métodos de <code>str</code>."><input type="radio" name="m17l4q3" value="b" /> <code>None</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: en Python, un grupo que no participó en la coincidencia devuelve None."><input type="radio" name="m17l4q3" value="a" /> La cadena vacía <code>''</code>.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Debes comprobar if m.group('prefijo') is not None antes de llamar métodos de str."><input type="radio" name="m17l4q3" value="b" /> <code>None</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: el grupo sí existe en el patrón, solo que no capturó nada."><input type="radio" name="m17l4q3" value="c" /> Lanza <code>KeyError</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
@@ -635,15 +635,15 @@ for caso in ["", "12345 !!!", "Cafe\\\\u0301 y café"]:
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">2. Repaso M16: ¿cuál es la complejidad temporal de contar las frecuencias de <em>n</em> palabras usando un diccionario <code>conteo</code>?</p>
   <label class="quiz-option" data-feedback="Incorrecto: el diccionario busca en O(1) promedio."><input type="radio" name="m17l5q2" value="a" /> O(n²) por buscar cada palabra desde el inicio.</label>
-  <label class="quiz-option" data-feedback="¡Correcto! Solo al ordenar los <em>u</em> vocablos únicos al final se paga O(u log u)."><input type="radio" name="m17l5q2" value="b" /> O(n) promedio, porque cada inserción o actualización en el diccionario es O(1).</label>
+  <label class="quiz-option" data-feedback="¡Correcto! Solo al ordenar los u vocablos únicos al final se paga O(u log u)."><input type="radio" name="m17l5q2" value="b" /> O(n) promedio, porque cada inserción o actualización en el diccionario es O(1).</label>
   <label class="quiz-option" data-feedback="Incorrecto: es un solo recorrido lineal sobre los tokens."><input type="radio" name="m17l5q2" value="c" /> O(2ⁿ) exponencial.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Por qué reemplazamos <code>alicia.txt</code> por un texto original embebido en M17?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>re</code> funciona sobre cualquier <code>str</code> leído de un archivo o variable."><input type="radio" name="m17l5q3" value="a" /> Porque <code>re</code> no puede procesar archivos de texto.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: re funciona sobre cualquier str leído de un archivo o variable."><input type="radio" name="m17l5q3" value="a" /> Porque <code>re</code> no puede procesar archivos de texto.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Además asegura autoría original y trazabilidad completa."><input type="radio" name="m17l5q3" value="b" /> Para que cada ejemplo sea 100 % portable en Pyodide, el validador y Python local sin fallar con <code>FileNotFoundError</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>open()</code> sigue vigente en Python 3.12."><input type="radio" name="m17l5q3" value="c" /> Porque Python 3.12 eliminó la función <code>open()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: open() sigue vigente en Python 3.12."><input type="radio" name="m17l5q3" value="c" /> Porque Python 3.12 eliminó la función <code>open()</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>
@@ -703,10 +703,10 @@ for caso in ["", "12345 !!!", "Cafe\\\\u0301 y café"]:
       <div id="mod17-quiz" class="quiz-container">
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">1. ¿Qué formatea <code>f"{1234.5:,.2f}"</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q1" value="a" /> <code>1,234.50</code></label><label class="quiz-option"><input type="radio" name="m17q1" value="b" /> <code>1234.5</code></label><label class="quiz-option"><input type="radio" name="m17q1" value="c" /> <code>001234</code></label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">2. ¿Qué método convierte <code>str</code> a <code>bytes</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q2" value="a" /> <code>decode()</code></label><label class="quiz-option"><input type="radio" name="m17q2" value="b" /> <code>encode()</code></label><label class="quiz-option"><input type="radio" name="m17q2" value="c" /> <code>normalize()</code></label></div></div>
-        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Qué representa <code>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\d+</code> en regex?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q3" value="a" /> Un espacio.</label><label class="quiz-option"><input type="radio" name="m17q3" value="b" /> Una letra.</label><label class="quiz-option"><input type="radio" name="m17q3" value="c" /> Uno o más dígitos.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Qué representa <code>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\d+</code> en regex?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q3" value="a" /> Un espacio.</label><label class="quiz-option"><input type="radio" name="m17q3" value="b" /> Una letra.</label><label class="quiz-option"><input type="radio" name="m17q3" value="c" /> Uno o más dígitos.</label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">4. ¿Para qué sirve el <code>?</code> en <code>.*?</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q4" value="a" /> Hace el cuantificador perezoso (coincide con lo mínimo posible).</label><label class="quiz-option"><input type="radio" name="m17q4" value="b" /> Lo hace obligatorio.</label><label class="quiz-option"><input type="radio" name="m17q4" value="c" /> Ignora mayúsculas.</label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">5. ¿Qué función de <code>re</code> exige que TODA la cadena coincida con el patrón?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q5" value="a" /> <code>re.search()</code></label><label class="quiz-option"><input type="radio" name="m17q5" value="b" /> <code>re.fullmatch()</code></label><label class="quiz-option"><input type="radio" name="m17q5" value="c" /> <code>re.findall()</code></label></div></div>
-        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Qué define <code>(?P&lt;id&gt;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\d+)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q6" value="a" /> Un lookahead.</label><label class="quiz-option"><input type="radio" name="m17q6" value="b" /> Un grupo no capturante.</label><label class="quiz-option"><input type="radio" name="m17q6" value="c" /> Un grupo capturante con nombre <code>id</code>.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Qué define <code>(?P&lt;id&gt;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\d+)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q6" value="a" /> Un lookahead.</label><label class="quiz-option"><input type="radio" name="m17q6" value="b" /> Un grupo no capturante.</label><label class="quiz-option"><input type="radio" name="m17q6" value="c" /> Un grupo capturante con nombre <code>id</code>.</label></div></div>
         <div class="quiz-question" data-answer="a"><div class="quiz-question-title">7. ¿Para qué NO debes usar regex?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q7" value="a" /> Para parsear HTML arbitrario o anidado.</label><label class="quiz-option"><input type="radio" name="m17q7" value="b" /> Para validar correos.</label><label class="quiz-option"><input type="radio" name="m17q7" value="c" /> Para extraer fechas de logs.</label></div></div>
         <div class="quiz-question" data-answer="b"><div class="quiz-question-title">8. ¿Qué bandera permite escribir comentarios y espacios dentro de una regex larga?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q8" value="a" /> <code>re.IGNORECASE</code></label><label class="quiz-option"><input type="radio" name="m17q8" value="b" /> <code>re.VERBOSE</code></label><label class="quiz-option"><input type="radio" name="m17q8" value="c" /> <code>re.MULTILINE</code></label></div></div>
         <div class="quiz-question" data-answer="c"><div class="quiz-question-title">9. ¿Qué es <code>(?=...)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q9" value="a" /> Grupo con nombre.</label><label class="quiz-option"><input type="radio" name="m17q9" value="b" /> Referencia hacia atrás.</label><label class="quiz-option"><input type="radio" name="m17q9" value="c" /> Lookahead positivo (sin consumir caracteres).</label></div></div>
@@ -717,10 +717,10 @@ for caso in ["", "12345 !!!", "Cafe\\\\u0301 y café"]:
   },
   {
     id: "m17-proyecto-minibanco-v5",
-    title: "Proyecto: Mini Banco v5 (Extractos de texto y reportes)",
+    title: "Proyecto: Mini Banco v5 — Ingesta de texto y reportes",
     isSub: false,
     v: 2,
-    html: `<h1>Proyecto: Mini Banco v5 (Extractos de texto y reportes)</h1>
+    html: `<h1>Proyecto: Mini Banco v5 — Ingesta de texto y reportes</h1>
 <section class="lesson-meta" aria-label="Metadatos de la lección">
   <div class="lesson-meta-row">
     <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -874,15 +874,15 @@ print(render_cartola("CL-99", 0, []))</textarea>
 <div class="quiz-question" data-answer="a">
   <p class="quiz-prompt">2. Repaso M16: ¿qué excepción lanza <code>IndiceCuentas.obtener()</code> cuando un extracto menciona una cuenta inexistente?</p>
   <label class="quiz-option" data-feedback="¡Correcto! Y Mini Banco v5 debe capturarla para registrar el error de negocio sin abortar el lote."><input type="radio" name="m17mbq2" value="a" /> <code>KeyError</code>.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>IndiceCuentas</code> usa un diccionario hash, no índices numéricos."><input type="radio" name="m17mbq2" value="b" /> <code>IndexError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: IndiceCuentas usa un diccionario hash, no índices numéricos."><input type="radio" name="m17mbq2" value="b" /> <code>IndexError</code>.</label>
   <label class="quiz-option" data-feedback="Incorrecto: no hay división en la búsqueda por clave."><input type="radio" name="m17mbq2" value="c" /> <code>ZeroDivisionError</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-question" data-answer="b">
   <p class="quiz-prompt">3. ¿Por qué el patrón de monto usa <code>[1-9]\\d*</code> en lugar de <code>\\d+</code>?</p>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>\\d+</code> acepta cualquier secuencia de dígitos, incluido <code>0</code>."><input type="radio" name="m17mbq3" value="a" /> Porque <code>\\d+</code> no acepta números mayores que 9.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \\d+ acepta cualquier secuencia de dígitos, incluido 0."><input type="radio" name="m17mbq3" value="a" /> Porque <code>\\d+</code> no acepta números mayores que 9.</label>
   <label class="quiz-option" data-feedback="¡Exacto! Refuerza directamente la invariante de montos positivos."><input type="radio" name="m17mbq3" value="b" /> Para rechazar montos iguales a 0 o con ceros iniciales desde la validación regex.</label>
-  <label class="quiz-option" data-feedback="Incorrecto: <code>\\d+</code> es completamente válido."><input type="radio" name="m17mbq3" value="c" /> Porque Python 3.12 eliminó <code>\\d+</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \\d+ es completamente válido."><input type="radio" name="m17mbq3" value="c" /> Porque Python 3.12 eliminó <code>\\d+</code>.</label>
   <div class="quiz-feedback"></div>
 </div>
 </section>
