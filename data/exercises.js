@@ -17215,4 +17215,793 @@ with tempfile.TemporaryDirectory() as tmp:
     astChecks: [{"requireFunctions": ["main"], "message": "Define main."}, {"requireImports": ["argparse", "csv", "pathlib", "sqlite3"], "message": "Importa argparse, csv, pathlib y sqlite3."}, {"requireCalls": ["sorted"], "message": "Ordena por id con sorted()."}],
   },
 
+  "ej-mweb-1-1": {
+    id: "ej-mweb-1-1",
+    chapterId: "mweb-leccion-1",
+    title: "1.1 Construir URLs seguras con urlencode",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>construir_url_busqueda(base, termino, categoria)</code> usando <code>urllib.parse.urlencode</code> para devolver <code>&lt;base&gt;?&lt;consulta&gt;</code> con los parámetros <code>q</code> y <code>cat</code> correctamente codificados (incluyendo espacios, tildes y <code>&amp;</code>).",
+    starterCode: `from urllib.parse import urlencode
+
+def construir_url_busqueda(base, termino, categoria):
+    pass
+`,
+    solution: `from urllib.parse import urlencode
+
+def construir_url_busqueda(base, termino, categoria):
+    q = urlencode({"q": termino, "cat": categoria})
+    return f"{base.rstrip('/')}?{q}"`,
+    hints: [
+      "Importa urlencode desde urllib.parse.",
+      "Pasa un diccionario {'q': termino, 'cat': categoria} a urlencode.",
+      "Une la base con '?' y el resultado de urlencode."
+    ],
+    tests: [
+      { label: "Codifica espacios, tildes y &", inputs: [], appendCode: `from urllib.parse import parse_qs, urlparse
+u = construir_url_busqueda("https://feria.cl/buscar", "café & té", "bebidas")
+print(parse_qs(urlparse(u).query))`, expectedOutput: "{'q': ['café & té'], 'cat': ['bebidas']}" },
+      { label: "Caso borde: base con barra final", inputs: [], appendCode: `print(construir_url_busqueda("https://feria.cl/api/", "miel pura", "dulces"))`, expectedOutput: "https://feria.cl/api?q=miel+pura&cat=dulces" },
+      { label: "Caso oculto: caracteres especiales en categoría", inputs: [], hidden: true, appendCode: `from urllib.parse import parse_qs, urlparse
+u = construir_url_busqueda("https://x.cl/s", "ñandú", "a=1&b=2")
+print(parse_qs(urlparse(u).query))`, expectedOutput: "{'q': ['ñandú'], 'cat': ['a=1&b=2']}" },
+    ],
+    astChecks: [{"requireFunctions": ["construir_url_busqueda"], "message": "Define construir_url_busqueda."}, {"requireImports": ["urllib"], "message": "Importa urllib.parse."}, {"requireCalls": ["urlencode"], "message": "Usa urlencode() en vez de concatenar parámetros a mano."}],
+  },
+  "ej-mweb-1-2": {
+    id: "ej-mweb-1-2",
+    chapterId: "mweb-leccion-1",
+    title: "1.2 Inspeccionar petición y clasificar estado HTTP",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>resumir_respuesta(estado, cabeceras)</code> usando <code>http.HTTPStatus</code> para devolver una tupla <code>(frase, es_exito, tipo_contenido)</code> donde <code>frase</code> es la frase oficial de <code>HTTPStatus(estado).phrase</code>, <code>es_exito</code> es <code>True</code> si <code>200 &lt;= estado &lt; 300</code>, y <code>tipo_contenido</code> es el valor de <code>Content-Type</code> (sin distinguir mayúsculas) o <code>'desconocido'</code>.",
+    starterCode: `from http import HTTPStatus
+
+def resumir_respuesta(estado, cabeceras):
+    pass
+`,
+    solution: `from http import HTTPStatus
+
+def resumir_respuesta(estado, cabeceras):
+    st = HTTPStatus(estado)
+    cabs = {k.lower(): v for k, v in cabeceras.items()}
+    return (st.phrase, 200 <= st.value < 300, cabs.get("content-type", "desconocido"))`,
+    hints: [
+      "Convierte estado en HTTPStatus(estado) para acceder a .phrase y .value.",
+      "Normaliza las claves de cabeceras con k.lower().",
+      "Devuelve la tupla (st.phrase, 200 <= st.value < 300, tipo)."
+    ],
+    tests: [
+      { label: "201 Created con Content-Type en minúsculas", inputs: [], appendCode: `print(resumir_respuesta(201, {"content-type": "application/json"}))`, expectedOutput: "('Created', True, 'application/json')" },
+      { label: "Caso borde: 404 sin cabecera Content-Type", inputs: [], appendCode: `print(resumir_respuesta(404, {}))`, expectedOutput: "('Not Found', False, 'desconocido')" },
+      { label: "Caso oculto: 409 con cabecera mixta", inputs: [], hidden: true, appendCode: `print(resumir_respuesta(409, {"Content-Type": "text/plain"}))`, expectedOutput: "('Conflict', False, 'text/plain')" },
+    ],
+    astChecks: [{"requireFunctions": ["resumir_respuesta"], "message": "Define resumir_respuesta."}, {"requireImports": ["http"], "message": "Usa http.HTTPStatus."}, {"requireCalls": ["HTTPStatus"], "message": "Consulta HTTPStatus(estado)."}],
+  },
+  "ej-mweb-2-1": {
+    id: "ej-mweb-2-1",
+    chapterId: "mweb-leccion-2",
+    title: "2.1 Construir respuesta JSON determinista",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>respuesta_json(estado, datos)</code> que devuelva un diccionario con <code>'estado'</code>, <code>'cabeceras'</code> (incluyendo <code>'Content-Type': 'application/json; charset=utf-8'</code>) y <code>'cuerpo'</code> serializado con <code>json.dumps(..., ensure_ascii=False, sort_keys=True)</code>.",
+    starterCode: `import json
+
+def respuesta_json(estado, datos):
+    pass
+`,
+    solution: `import json
+
+def respuesta_json(estado, datos):
+    return {
+        "estado": estado,
+        "cabeceras": {"Content-Type": "application/json; charset=utf-8"},
+        "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True),
+    }`,
+    hints: [
+      "Importa json y usa json.dumps.",
+      "Pasa ensure_ascii=False y sort_keys=True a json.dumps.",
+      "Incluye 'Content-Type': 'application/json; charset=utf-8' en 'cabeceras'."
+    ],
+    tests: [
+      { label: "Serialización ordenada con tildes", inputs: [], appendCode: `r = respuesta_json(200, {"z": 1, "nombre": "Ñuñoa"})
+print(r["estado"], r["cabeceras"]["Content-Type"], r["cuerpo"])`, expectedOutput: '200 application/json; charset=utf-8 {"nombre": "Ñuñoa", "z": 1}' },
+      { label: "Caso borde: diccionario vacío", inputs: [], appendCode: `print(respuesta_json(204, {})["cuerpo"])`, expectedOutput: "{}" },
+      { label: "Caso oculto: lista anidada", inputs: [], hidden: true, appendCode: `print(respuesta_json(201, {"b": [2, 1], "a": True})["cuerpo"])`, expectedOutput: '{"a": true, "b": [2, 1]}' },
+    ],
+    astChecks: [{"requireFunctions": ["respuesta_json"], "message": "Define respuesta_json."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireCalls": ["dumps"], "message": "Usa json.dumps en lugar de armar JSON con cadenas."}],
+  },
+  "ej-mweb-2-2": {
+    id: "ej-mweb-2-2",
+    chapterId: "mweb-leccion-2",
+    title: "2.2 Validar reserva de consultorio (400 vs 409 vs 422)",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>procesar_reserva(cuerpo_raw, ocupadas)</code> que parsee <code>cuerpo_raw</code> como JSON (<code>400</code> si falla), verifique que sea dict con <code>'paciente'</code> (str no vacío) y <code>'hora'</code> (str no vacío) (<code>422</code> si falla), y compruebe si <code>hora</code> está en <code>ocupadas</code> (<code>409</code> si ya existe). Si todo es válido, agrega la hora a <code>ocupadas</code> y retorna <code>(201, {'estado': 'confirmada', 'hora': hora})</code>.",
+    starterCode: `import json
+
+def procesar_reserva(cuerpo_raw, ocupadas):
+    pass
+`,
+    solution: `import json
+
+def procesar_reserva(cuerpo_raw, ocupadas):
+    try:
+        datos = json.loads(cuerpo_raw)
+    except json.decoder.JSONDecodeError:
+        return 400, {"error": "JSON invalido"}
+    if not isinstance(datos, dict):
+        return 422, {"error": "Se esperaba objeto JSON"}
+    pac = datos.get("paciente")
+    hora = datos.get("hora")
+    if not isinstance(pac, str) or not pac.strip() or not isinstance(hora, str) or not hora.strip():
+        return 422, {"error": "Campos invalidos"}
+    if hora in ocupadas:
+        return 409, {"error": "Hora ocupada"}
+    ocupadas.add(hora)
+    return 201, {"estado": "confirmada", "hora": hora}`,
+    hints: [
+      "Captura json.decoder.JSONDecodeError para retornar 400.",
+      "Valida isinstance(datos, dict) y cadenas no vacías antes de consultar ocupadas.",
+      "Si hora in ocupadas retorna 409 sin modificar ocupadas."
+    ],
+    tests: [
+      { label: "JSON roto -> 400 y reserva válida -> 201", inputs: [], appendCode: `oc = {"09:00"}
+print(procesar_reserva("{mal", oc)[0], procesar_reserva('{"paciente":"Sol","hora":"10:00"}', oc), sorted(oc))`, expectedOutput: "400 (201, {'estado': 'confirmada', 'hora': '10:00'}) ['09:00', '10:00']" },
+      { label: "Caso borde: horario ya ocupado -> 409 sin mutar", inputs: [], appendCode: `oc = {"09:00"}
+print(procesar_reserva('{"paciente":"Leo","hora":"09:00"}', oc)[0], sorted(oc))`, expectedOutput: "409 ['09:00']" },
+      { label: "Caso oculto: campo vacío o lista JSON -> 422", inputs: [], hidden: true, appendCode: `oc = set()
+print(procesar_reserva('[]', oc)[0], procesar_reserva('{"paciente":"","hora":"11:00"}', oc)[0], len(oc))`, expectedOutput: "422 422 0" },
+    ],
+    astChecks: [{"requireFunctions": ["procesar_reserva"], "message": "Define procesar_reserva."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireTryExcept": true, "message": "Captura JSONDecodeError con try/except."}],
+  },
+  "ej-mweb-2-3": {
+    id: "ej-mweb-2-3",
+    chapterId: "mweb-leccion-2",
+    title: "2.3 Validar ítem de feria agrícola",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>validar_producto_feria(cuerpo_raw)</code> que devuelva <code>400</code> ante JSON inválido, <code>422</code> si falta <code>'nombre'</code> (str no vacío) o <code>'precio'</code> (entero positivo, rechazando booleanos), y <code>200</code> con <code>{'nombre': nombre.strip(), 'precio': precio}</code> si es válido.",
+    starterCode: `import json
+
+def validar_producto_feria(cuerpo_raw):
+    pass
+`,
+    solution: `import json
+
+def validar_producto_feria(cuerpo_raw):
+    try:
+        d = json.loads(cuerpo_raw)
+    except json.decoder.JSONDecodeError:
+        return 400, {"error": "JSON roto"}
+    if not isinstance(d, dict):
+        return 422, {"error": "Objeto requerido"}
+    nombre = d.get("nombre")
+    precio = d.get("precio")
+    if not isinstance(nombre, str) or not nombre.strip():
+        return 422, {"error": "Nombre invalido"}
+    if not isinstance(precio, int) or isinstance(precio, bool) or precio <= 0:
+        return 422, {"error": "Precio invalido"}
+    return 200, {"nombre": nombre.strip(), "precio": precio}`,
+    hints: [
+      "Recuerda que isinstance(True, int) es True: exige not isinstance(precio, bool).",
+      "Exige precio > 0 y nombre como str no vacío tras .strip().",
+      "Captura JSONDecodeError para retornar 400."
+    ],
+    tests: [
+      { label: "Producto válido con espacios alrededor", inputs: [], appendCode: `print(validar_producto_feria('{"nombre": " Miel ", "precio": 4500}'))`, expectedOutput: "(200, {'nombre': 'Miel', 'precio': 4500})" },
+      { label: "Caso borde: booleano true como precio rechazado con 422", inputs: [], appendCode: `print(validar_producto_feria('{"nombre": "Pan", "precio": true}')[0], validar_producto_feria('{"nombre": "Pan", "precio": 0}')[0])`, expectedOutput: "422 422" },
+      { label: "Caso oculto: JSON mal formado retorna 400", inputs: [], hidden: true, appendCode: `print(validar_producto_feria("{")[0])`, expectedOutput: "400" },
+    ],
+    astChecks: [{"requireFunctions": ["validar_producto_feria"], "message": "Define validar_producto_feria."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireTryExcept": true, "message": "Captura JSONDecodeError."}],
+  },
+  "ej-mweb-3-1": {
+    id: "ej-mweb-3-1",
+    chapterId: "mweb-leccion-3",
+    title: "3.1 Cliente de tarifas con transporte inyectable",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>obtener_tarifa(ruta_id, transporte)</code> que llame a <code>transporte('GET', f'/tarifas/{ruta_id}')</code>. Si el estado es <code>200</code>, parsea el JSON y devuelve <code>{'ok': True, 'valor': datos['valor']}</code>; si el estado no es <code>200</code>, devuelve <code>{'ok': False, 'error': f'http_{estado}'}</code>; si el JSON está roto o falta <code>'valor'</code>, devuelve <code>{'ok': False, 'error': 'invalido'}</code>; ante <code>TimeoutError</code> devuelve <code>{'ok': False, 'error': 'timeout'}</code>.",
+    starterCode: `import json
+
+def obtener_tarifa(ruta_id, transporte):
+    pass
+`,
+    solution: `import json
+
+def obtener_tarifa(ruta_id, transporte):
+    try:
+        resp = transporte("GET", f"/tarifas/{ruta_id}")
+    except TimeoutError:
+        return {"ok": False, "error": "timeout"}
+    if resp["estado"] != 200:
+        return {"ok": False, "error": f"http_{resp['estado']}"}
+    try:
+        datos = json.loads(resp["cuerpo"])
+        return {"ok": True, "valor": datos["valor"]}
+    except (json.decoder.JSONDecodeError, KeyError):
+        return {"ok": False, "error": "invalido"}`,
+    hints: [
+      "Envuelve la llamada a transporte(...) en try/except TimeoutError.",
+      "Verifica resp['estado'] != 200 antes de llamar a json.loads.",
+      "Captura (json.decoder.JSONDecodeError, KeyError) al extraer datos['valor']."
+    ],
+    tests: [
+      { label: "Éxito 200 y error 404 con transporte inyectable", inputs: [], appendCode: `print(obtener_tarifa("T1", lambda m, u: {"estado": 200, "cuerpo": '{"valor": 1200}'}))
+print(obtener_tarifa("T9", lambda m, u: {"estado": 404, "cuerpo": "{}"}))`, expectedOutput: "{'ok': True, 'valor': 1200}\n{'ok': False, 'error': 'http_404'}" },
+      { label: "Caso borde: JSON roto o campo ausente", inputs: [], appendCode: `print(obtener_tarifa("T1", lambda m, u: {"estado": 200, "cuerpo": "{malo"}))
+print(obtener_tarifa("T1", lambda m, u: {"estado": 200, "cuerpo": "{}"}))`, expectedOutput: "{'ok': False, 'error': 'invalido'}\n{'ok': False, 'error': 'invalido'}" },
+      { label: "Caso oculto: TimeoutError simulado y 500", inputs: [], hidden: true, appendCode: `def t_to(m, u): raise TimeoutError()
+print(obtener_tarifa("T1", t_to), obtener_tarifa("T1", lambda m, u: {"estado": 500, "cuerpo": ""}))`, expectedOutput: "{'ok': False, 'error': 'timeout'} {'ok': False, 'error': 'http_500'}" },
+    ],
+    astChecks: [{"requireFunctions": ["obtener_tarifa"], "message": "Define obtener_tarifa."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireTryExcept": true, "message": "Maneja TimeoutError, JSONDecodeError y KeyError."}],
+  },
+  "ej-mweb-3-2": {
+    id: "ej-mweb-3-2",
+    chapterId: "mweb-leccion-3",
+    title: "3.2 Reintentos solo ante fallos transitorios",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>consultar_con_reintentos(url, transporte, max_intentos=3)</code> que llame a <code>transporte('GET', url)</code>. Reintenta únicamente ante <code>TimeoutError</code> o códigos <code>5xx</code> (<code>estado >= 500</code>). Ante <code>200</code> retorna <code>(True, intento, json.loads(cuerpo))</code>; ante <code>4xx</code> se detiene inmediatamente y retorna <code>(False, intento, estado)</code>; si agota intentos retorna <code>(False, max_intentos, 'agotado')</code>.",
+    starterCode: `import json
+
+def consultar_con_reintentos(url, transporte, max_intentos=3):
+    pass
+`,
+    solution: `import json
+
+def consultar_con_reintentos(url, transporte, max_intentos=3):
+    for i in range(1, max_intentos + 1):
+        try:
+            r = transporte("GET", url)
+        except TimeoutError:
+            if i == max_intentos:
+                return (False, i, "agotado")
+            continue
+        if r["estado"] == 200:
+            return (True, i, json.loads(r["cuerpo"]))
+        if 400 <= r["estado"] < 500:
+            return (False, i, r["estado"])
+        if i == max_intentos:
+            return (False, i, "agotado")`,
+    hints: [
+      "Usa for i in range(1, max_intentos + 1): para contar los intentos.",
+      "Si 400 <= r['estado'] < 500 retorna de inmediato sin reintentar.",
+      "Si r['estado'] >= 500 o TimeoutError, continúa hasta i == max_intentos."
+    ],
+    tests: [
+      { label: "503 seguido de 200 recupera en intento 2", inputs: [], appendCode: `it = iter([{"estado": 503, "cuerpo": ""}, {"estado": 200, "cuerpo": '{"ok": 1}'}])
+print(consultar_con_reintentos("/u", lambda m, u: next(it)))`, expectedOutput: "(True, 2, {'ok': 1})" },
+      { label: "Caso borde: 404 se detiene en intento 1", inputs: [], appendCode: `llamadas = 0
+def tr(m, u):
+    global llamadas
+    llamadas += 1
+    return {"estado": 404, "cuerpo": ""}
+print(consultar_con_reintentos("/u", tr), llamadas)`, expectedOutput: "(False, 1, 404) 1" },
+      { label: "Caso oculto: 3 timeouts seguidos agotan intentos", inputs: [], hidden: true, appendCode: `def tr(m, u): raise TimeoutError()
+print(consultar_con_reintentos("/u", tr, max_intentos=3))`, expectedOutput: "(False, 3, 'agotado')" },
+    ],
+    astChecks: [{"requireFunctions": ["consultar_con_reintentos"], "message": "Define consultar_con_reintentos."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireTryExcept": true, "message": "Maneja TimeoutError con try/except."}],
+  },
+  "ej-mweb-3-3": {
+    id: "ej-mweb-3-3",
+    chapterId: "mweb-leccion-3",
+    title: "3.3 Paginar catálogo de feria sin red",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>recopilar_catalogo(transporte)</code> que solicite <code>GET /productos?pagina=1</code>, <code>pagina=2</code>, etc. (armando la URL con <code>urlencode</code>) hasta que la lista <code>'items'</code> venga vacía o cualquier respuesta tenga estado distinto de <code>200</code> (en cuyo caso retorna <code>None</code>), devolviendo la lista total de nombres.",
+    starterCode: `import json
+from urllib.parse import urlencode
+
+def recopilar_catalogo(transporte):
+    pass
+`,
+    solution: `import json
+from urllib.parse import urlencode
+
+def recopilar_catalogo(transporte):
+    pagina = 1
+    nombres = []
+    while True:
+        url = "/productos?" + urlencode({"pagina": pagina})
+        resp = transporte("GET", url)
+        if resp["estado"] != 200:
+            return None
+        datos = json.loads(resp["cuerpo"])
+        items = datos.get("items", [])
+        if not items:
+            return nombres
+        nombres.extend(items)
+        pagina += 1`,
+    hints: [
+      "Usa urlencode({'pagina': pagina}) en cada iteración.",
+      "Si resp['estado'] != 200 retorna None.",
+      "Detén el bucle cuando items esté vacío."
+    ],
+    tests: [
+      { label: "Recorre 2 páginas y detiene en página 3 vacía", inputs: [], appendCode: `pags = {"/productos?pagina=1": ["Papa", "Ajo"], "/productos?pagina=2": ["Miel"], "/productos?pagina=3": []}
+print(recopilar_catalogo(lambda m, u: {"estado": 200, "cuerpo": f'{{"items": {str(pags[u]).replace(chr(39), chr(34))}}}'}))`, expectedOutput: "['Papa', 'Ajo', 'Miel']" },
+      { label: "Caso borde: fallo 500 en página 2 retorna None", inputs: [], appendCode: `def tr(m, u):
+    return {"estado": 200, "cuerpo": '{"items": ["A"]}'} if "pagina=1" in u else {"estado": 500, "cuerpo": ""}
+print(recopilar_catalogo(tr))`, expectedOutput: "None" },
+      { label: "Caso oculto: página 1 vacía retorna []", inputs: [], hidden: true, appendCode: `print(recopilar_catalogo(lambda m, u: {"estado": 200, "cuerpo": '{"items": []}'}))`, expectedOutput: "[]" },
+    ],
+    astChecks: [{"requireFunctions": ["recopilar_catalogo"], "message": "Define recopilar_catalogo."}, {"requireImports": ["json", "urllib"], "message": "Importa json y urllib.parse."}, {"requireCalls": ["urlencode"], "message": "Construye la consulta con urlencode()."}],
+  },
+  "ej-mweb-4-1": {
+    id: "ej-mweb-4-1",
+    chapterId: "mweb-leccion-4",
+    title: "4.1 Enrutador con parámetros dinámicos",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>enrutar(metodo, ruta)</code> analizando los segmentos de <code>ruta</code> (usando <code>strip('/').split('/')</code>) para reconocer: <code>GET /productos</code> → <code>('listar', None)</code>, <code>GET /productos/{id}</code> → <code>('detalle', id)</code>, <code>POST /productos/{id}/stock</code> → <code>('sumar_stock', id)</code> y cualquier otra combinación → <code>(None, None)</code>.",
+    starterCode: `def enrutar(metodo, ruta):
+    pass
+`,
+    solution: `def enrutar(metodo, ruta):
+    m = metodo.upper()
+    partes = [p for p in ruta.strip("/").split("/") if p]
+    if m == "GET" and partes == ["productos"]:
+        return ("listar", None)
+    if m == "GET" and len(partes) == 2 and partes[0] == "productos":
+        return ("detalle", partes[1])
+    if m == "POST" and len(partes) == 3 and partes[0] == "productos" and partes[2] == "stock":
+        return ("sumar_stock", partes[1])
+    return (None, None)`,
+    hints: [
+      "Divide la ruta con ruta.strip('/').split('/') filtrando segmentos vacíos.",
+      "Comprueba len(partes) == 2 y len(partes) == 3 para extraer partes[1].",
+      "Devuelve (None, None) si no coincide ninguna regla."
+    ],
+    tests: [
+      { label: "Rutas GET y POST con parámetros", inputs: [], appendCode: `print(enrutar("GET", "/productos"))
+print(enrutar("GET", "/productos/P-42"))
+print(enrutar("POST", "/productos/P-42/stock"))`, expectedOutput: "('listar', None)\n('detalle', 'P-42')\n('sumar_stock', 'P-42')" },
+      { label: "Caso borde: método incorrecto o ruta desconocida", inputs: [], appendCode: `print(enrutar("DELETE", "/productos/P-42"), enrutar("GET", "/clientes"))`, expectedOutput: "(None, None) (None, None)" },
+      { label: "Caso oculto: barras extra al inicio o final", inputs: [], hidden: true, appendCode: `print(enrutar("get", "//productos/X-9/"))`, expectedOutput: "('detalle', 'X-9')" },
+    ],
+    astChecks: [{"requireFunctions": ["enrutar"], "message": "Define enrutar(metodo, ruta)."}, {"requireCalls": ["split"], "message": "Analiza los segmentos de ruta dinámicamente con split()."}],
+  },
+  "ej-mweb-4-2": {
+    id: "ej-mweb-4-2",
+    chapterId: "mweb-leccion-4",
+    title: "4.2 Servidor puro con validación antes de mutar",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>manejar_stock(solicitud, inventario)</code> donde <code>inventario</code> es un dict <code>{id: cantidad}</code>. Soporta <code>GET /items/{id}</code> (<code>200</code> o <code>404</code>) y <code>POST /items/{id}/retiros</code> con cuerpo JSON <code>{'cantidad': int &gt; 0}</code> (<code>400</code> si JSON roto, <code>422</code> si cantidad inválida/bool, <code>404</code> si no existe el id, <code>409</code> si cantidad &gt; stock sin mutar, <code>200</code> si descuenta).",
+    starterCode: `import json
+
+def manejar_stock(solicitud, inventario):
+    pass
+`,
+    solution: `import json
+
+def manejar_stock(solicitud, inventario):
+    m = solicitud.get("metodo", "GET").upper()
+    partes = [p for p in solicitud.get("ruta", "").strip("/").split("/") if p]
+    if m == "GET" and len(partes) == 2 and partes[0] == "items":
+        iid = partes[1]
+        if iid not in inventario:
+            return {"estado": 404, "cuerpo": json.dumps({"error": "No existe"}, sort_keys=True)}
+        return {"estado": 200, "cuerpo": json.dumps({"id": iid, "stock": inventario[iid]}, sort_keys=True)}
+    if m == "POST" and len(partes) == 3 and partes[0] == "items" and partes[2] == "retiros":
+        iid = partes[1]
+        try:
+            datos = json.loads(solicitud.get("cuerpo", ""))
+        except json.decoder.JSONDecodeError:
+            return {"estado": 400, "cuerpo": json.dumps({"error": "JSON roto"}, sort_keys=True)}
+        cant = datos.get("cantidad") if isinstance(datos, dict) else None
+        if not isinstance(cant, int) or isinstance(cant, bool) or cant <= 0:
+            return {"estado": 422, "cuerpo": json.dumps({"error": "Cantidad invalida"}, sort_keys=True)}
+        if iid not in inventario:
+            return {"estado": 404, "cuerpo": json.dumps({"error": "No existe"}, sort_keys=True)}
+        if inventario[iid] < cant:
+            return {"estado": 409, "cuerpo": json.dumps({"error": "Stock insuficiente"}, sort_keys=True)}
+        inventario[iid] -= cant
+        return {"estado": 200, "cuerpo": json.dumps({"id": iid, "stock": inventario[iid]}, sort_keys=True)}
+    return {"estado": 404, "cuerpo": json.dumps({"error": "Ruta invalida"}, sort_keys=True)}`,
+    hints: [
+      "Valida JSON (400) y cantidad entera positiva no booleana (422) antes de descontar.",
+      "Si inventario[iid] < cant devuelve 409 sin tocar inventario[iid].",
+      "Usa json.dumps(..., sort_keys=True)."
+    ],
+    tests: [
+      { label: "GET 200 y POST 200 actualizan inventario", inputs: [], appendCode: `inv = {"A": 10}
+print(manejar_stock({"metodo": "POST", "ruta": "/items/A/retiros", "cuerpo": '{"cantidad": 3}'}, inv))
+print(manejar_stock({"metodo": "GET", "ruta": "/items/A"}, inv)["cuerpo"])`, expectedOutput: '{\'estado\': 200, \'cuerpo\': \'{"id": "A", "stock": 7}\'}\n{"id": "A", "stock": 7}' },
+      { label: "Caso borde: 409 y 422 no modifican inventario", inputs: [], appendCode: `inv = {"A": 5}
+r1 = manejar_stock({"metodo": "POST", "ruta": "/items/A/retiros", "cuerpo": '{"cantidad": 9}'}, inv)
+r2 = manejar_stock({"metodo": "POST", "ruta": "/items/A/retiros", "cuerpo": '{"cantidad": true}'}, inv)
+print(r1["estado"], r2["estado"], inv["A"])`, expectedOutput: "409 422 5" },
+      { label: "Caso oculto: 400 JSON roto y 404 ítem ausente", inputs: [], hidden: true, appendCode: `inv = {"A": 5}
+print(manejar_stock({"metodo": "POST", "ruta": "/items/A/retiros", "cuerpo": "{"}, inv)["estado"], manejar_stock({"metodo": "GET", "ruta": "/items/Z"}, inv)["estado"])`, expectedOutput: "400 404" },
+    ],
+    astChecks: [{"requireFunctions": ["manejar_stock"], "message": "Define manejar_stock."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireTryExcept": true, "message": "Captura JSONDecodeError."}],
+  },
+  "ej-mweb-4-3": {
+    id: "ej-mweb-4-3",
+    chapterId: "mweb-leccion-4",
+    title: "4.3 Aplicación WSGI como función pura",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa <code>app_wsgi(environ, start_response)</code> compatible con WSGI: ante <code>GET /ping</code> llama a <code>start_response('200 OK', [('Content-Type', 'application/json; charset=utf-8')])</code> y devuelve <code>[b'{\"pong\": true}']</code> (serializado con <code>json.dumps(..., sort_keys=True).encode('utf-8')</code>); ante otra ruta responde <code>404 Not Found</code> con <code>{\"error\": \"no_encontrado\"}</code>.",
+    starterCode: `import json
+
+def app_wsgi(environ, start_response):
+    pass
+`,
+    solution: `import json
+
+def app_wsgi(environ, start_response):
+    metodo = environ.get("REQUEST_METHOD", "GET").upper()
+    ruta = environ.get("PATH_INFO", "/")
+    hdrs = [("Content-Type", "application/json; charset=utf-8")]
+    if metodo == "GET" and ruta == "/ping":
+        start_response("200 OK", hdrs)
+        return [json.dumps({"pong": True}, sort_keys=True).encode("utf-8")]
+    start_response("404 Not Found", hdrs)
+    return [json.dumps({"error": "no_encontrado"}, sort_keys=True).encode("utf-8")]`,
+    hints: [
+      "Lee REQUEST_METHOD y PATH_INFO desde environ.",
+      "Llama a start_response(estado_str, [('Content-Type', 'application/json; charset=utf-8')]).",
+      "Devuelve una lista con el cuerpo codificado en bytes (.encode('utf-8'))."
+    ],
+    tests: [
+      { label: "GET /ping con wsgiref.util", inputs: [], appendCode: `import wsgiref.util
+env = {}; wsgiref.util.setup_testing_defaults(env)
+env["REQUEST_METHOD"], env["PATH_INFO"] = "GET", "/ping"
+cap = {}
+def sr(st, h): cap["st"], cap["h"] = st, dict(h)
+body = b"".join(app_wsgi(env, sr))
+print(cap["st"], cap["h"]["Content-Type"], body.decode("utf-8"))`, expectedOutput: '200 OK application/json; charset=utf-8 {"pong": true}' },
+      { label: "Caso borde: ruta inexistente responde 404 Not Found", inputs: [], appendCode: `import wsgiref.util
+env = {}; wsgiref.util.setup_testing_defaults(env)
+env["REQUEST_METHOD"], env["PATH_INFO"] = "GET", "/otro"
+cap = {}
+body = b"".join(app_wsgi(env, lambda st, h: cap.update(st=st)))
+print(cap["st"], body.decode("utf-8"))`, expectedOutput: '404 Not Found {"error": "no_encontrado"}' },
+      { label: "Caso oculto: POST /ping responde 404 y retorna bytes", inputs: [], hidden: true, appendCode: `cap = {}
+res = app_wsgi({"REQUEST_METHOD": "POST", "PATH_INFO": "/ping"}, lambda st, h: cap.update(st=st))
+print(cap["st"], isinstance(res[0], bytes))`, expectedOutput: "404 Not Found True" },
+    ],
+    astChecks: [{"requireFunctions": ["app_wsgi"], "message": "Define app_wsgi(environ, start_response)."}, {"requireImports": ["json"], "message": "Importa json."}, {"requireCalls": ["encode"], "message": "Codifica la respuesta WSGI a bytes con .encode('utf-8')."}],
+  },
+  "ej-mweb-5-1": {
+    id: "ej-mweb-5-1",
+    chapterId: "mweb-leccion-5",
+    title: "5.1 Guardia de token Bearer y límite de tamaño",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>validar_seguridad(solicitud, token_esperado, max_bytes=1024)</code>. Primero verifica que la cabecera <code>Authorization</code> (sin importar mayúsculas de la clave) coincida con <code>f'Bearer {token_esperado}'</code> usando <code>hmac.compare_digest</code> (<code>401</code> si falla). Luego verifica que <code>cuerpo</code> codificado en UTF-8 no supere <code>max_bytes</code> (<code>413</code> si excede). Si pasa ambos filtros, retorna <code>200</code>.",
+    starterCode: `import hmac
+
+def validar_seguridad(solicitud, token_esperado, max_bytes=1024):
+    pass
+`,
+    solution: `import hmac
+
+def validar_seguridad(solicitud, token_esperado, max_bytes=1024):
+    cabs = {k.lower(): v for k, v in solicitud.get("cabeceras", {}).items()}
+    auth = cabs.get("authorization", "")
+    if not hmac.compare_digest(auth, f"Bearer {token_esperado}"):
+        return 401
+    cuerpo = solicitud.get("cuerpo", "")
+    if len(cuerpo.encode("utf-8")) > max_bytes:
+        return 413
+    return 200`,
+    hints: [
+      "Normaliza las claves de cabeceras a minúsculas antes de buscar 'authorization'.",
+      "Usa hmac.compare_digest(auth, f'Bearer {token_esperado}').",
+      "Mide len(cuerpo.encode('utf-8')) > max_bytes para devolver 413."
+    ],
+    tests: [
+      { label: "Token válido y tamaño permitido -> 200", inputs: [], appendCode: `print(validar_seguridad({"cabeceras": {"authorization": "Bearer tok-demo"}, "cuerpo": "{}"}, "tok-demo", 100))`, expectedOutput: "200" },
+      { label: "Caso borde: cuerpo excede límite -> 413", inputs: [], appendCode: `print(validar_seguridad({"cabeceras": {"Authorization": "Bearer tok-demo"}, "cuerpo": "x" * 20}, "tok-demo", 10))`, expectedOutput: "413" },
+      { label: "Caso oculto: token ausente o erróneo -> 401", inputs: [], hidden: true, appendCode: `print(validar_seguridad({"cabeceras": {}, "cuerpo": "x" * 50}, "tok-demo", 10), validar_seguridad({"cabeceras": {"Authorization": "Bearer malo"}, "cuerpo": "{}"}, "tok-demo"))`, expectedOutput: "401 401" },
+    ],
+    astChecks: [{"requireFunctions": ["validar_seguridad"], "message": "Define validar_seguridad."}, {"requireImports": ["hmac"], "message": "Usa hmac.compare_digest."}, {"requireCalls": ["compare_digest"], "message": "Compara el token con hmac.compare_digest()."}],
+  },
+  "ej-mweb-5-2": {
+    id: "ej-mweb-5-2",
+    chapterId: "mweb-leccion-5",
+    title: "5.2 Parseo seguro contra eval e inyección de rutas",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>procesar_entrada_segura(identificador, cuerpo_raw)</code> que valide que <code>identificador</code> cumpla el patrón alfanumérico seguro <code>^[A-Za-z0-9_-]{2,20}$</code> (retornando <code>(400, 'id_invalido')</code> si falla) y parsee <code>cuerpo_raw</code> exclusivamente con <code>json.loads</code> (retornando <code>(400, 'json_invalido')</code> si falla o si no es dict; nunca uses <code>eval</code> ni <code>exec</code>). Si todo es válido retorna <code>(200, datos)</code>.",
+    starterCode: `import json
+import re
+
+def procesar_entrada_segura(identificador, cuerpo_raw):
+    pass
+`,
+    solution: `import json
+import re
+
+PATRON = re.compile(r"^[A-Za-z0-9_-]{2,20}$")
+
+def procesar_entrada_segura(identificador, cuerpo_raw):
+    if not isinstance(identificador, str) or not PATRON.match(identificador):
+        return (400, "id_invalido")
+    try:
+        datos = json.loads(cuerpo_raw)
+    except json.decoder.JSONDecodeError:
+        return (400, "json_invalido")
+    if not isinstance(datos, dict):
+        return (400, "json_invalido")
+    return (200, datos)`,
+    hints: [
+      "Valida primero el identificador con re.compile(r'^[A-Za-z0-9_-]{2,20}$').",
+      "Usa json.loads() dentro de try/except JSONDecodeError.",
+      "Verifica isinstance(datos, dict) antes de retornar 200."
+    ],
+    tests: [
+      { label: "Identificador y JSON válidos", inputs: [], appendCode: `print(procesar_entrada_segura("CL-01", '{"monto": 100}'))`, expectedOutput: "(200, {'monto': 100})" },
+      { label: "Caso borde: intento de path traversal o SQL en id", inputs: [], appendCode: `print(procesar_entrada_segura("../etc/passwd", "{}"), procesar_entrada_segura("A; DROP", "{}"))`, expectedOutput: "(400, 'id_invalido') (400, 'id_invalido')" },
+      { label: "Caso oculto: código Python en cuerpo rechazado sin eval", inputs: [], hidden: true, appendCode: `print(procesar_entrada_segura("CL-01", "__import__('os').listdir('.')"), procesar_entrada_segura("CL-01", "[1,2]"))`, expectedOutput: "(400, 'json_invalido') (400, 'json_invalido')" },
+    ],
+    astChecks: [{"requireFunctions": ["procesar_entrada_segura"], "message": "Define procesar_entrada_segura."}, {"requireImports": ["json", "re"], "message": "Importa json y re."}, {"forbidCalls": ["eval", "exec"], "message": "Nunca uses eval() ni exec() sobre entradas externas."}],
+  },
+  "ej-mweb-mb-1": {
+    id: "ej-mweb-mb-1",
+    chapterId: "mweb-proyecto-minibanco-v9",
+    title: "Mini Banco v9 — Etapa 1: GET /cuentas/{id} y POST /cuentas/{id}/depositos",
+    difficulty: "guiado",
+    level: 1,
+    prompt: "Implementa <code>manejar_basico(solicitud, repo, token_esperado='tok-demo-seguro')</code> con autenticación Bearer (<code>401</code>), <code>GET /cuentas/{id}</code> (<code>200</code> o <code>404</code>) y <code>POST /cuentas/{id}/depositos</code> (<code>400</code> JSON roto, <code>422</code> si <code>monto</code> no es entero positivo o es bool, <code>404</code> si la cuenta no existe, <code>201</code> con la cuenta actualizada). Serializa cuerpos con <code>sort_keys=True</code>.",
+    starterCode: `import hmac
+import json
+
+def manejar_basico(solicitud, repo, token_esperado="tok-demo-seguro"):
+    pass
+`,
+    solution: `import hmac
+import json
+
+def _resp(estado, datos):
+    return {"estado": estado, "cabeceras": {"Content-Type": "application/json; charset=utf-8"}, "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True)}
+
+def manejar_basico(solicitud, repo, token_esperado="tok-demo-seguro"):
+    cabs = {k.lower(): v for k, v in solicitud.get("cabeceras", {}).items()}
+    if not hmac.compare_digest(cabs.get("authorization", ""), f"Bearer {token_esperado}"):
+        return _resp(401, {"error": "No autorizado"})
+    m = solicitud.get("metodo", "GET").upper()
+    p = [s for s in solicitud.get("ruta", "").strip("/").split("/") if s]
+    if m == "GET" and len(p) == 2 and p[0] == "cuentas":
+        try:
+            return _resp(200, repo.obtener(p[1]))
+        except KeyError:
+            return _resp(404, {"error": "No existe"})
+    if m == "POST" and len(p) == 3 and p[0] == "cuentas" and p[2] == "depositos":
+        try:
+            d = json.loads(solicitud.get("cuerpo", ""))
+        except json.decoder.JSONDecodeError:
+            return _resp(400, {"error": "JSON invalido"})
+        monto = d.get("monto") if isinstance(d, dict) else None
+        if not isinstance(monto, int) or isinstance(monto, bool) or monto <= 0:
+            return _resp(422, {"error": "Monto invalido"})
+        try:
+            repo.depositar(p[1], monto)
+            return _resp(201, repo.obtener(p[1]))
+        except KeyError:
+            return _resp(404, {"error": "No existe"})
+    return _resp(404, {"error": "Ruta no encontrada"})`,
+    hints: [
+      "Valida primero el token Bearer con hmac.compare_digest devolviendo 401.",
+      "Separa JSONDecodeError (400), validación de monto entero > 0 no bool (422) y KeyError (404).",
+      "Usa sort_keys=True y Content-Type: application/json; charset=utf-8."
+    ],
+    tests: [
+      { label: "GET 200 y POST deposito 201", inputs: [], appendCode: `class R:
+    def __init__(self): self.c = {"A": {"id": "A", "titular": "Ana", "saldo": 1000}}
+    def obtener(self, i):
+        if i not in self.c: raise KeyError(i)
+        return dict(self.c[i])
+    def depositar(self, i, m):
+        self.obtener(i); self.c[i]["saldo"] += m
+r = R(); h = {"Authorization": "Bearer tok-demo-seguro"}
+r1 = manejar_basico({"metodo": "POST", "ruta": "/cuentas/A/depositos", "cabeceras": h, "cuerpo": '{"monto": 500}'}, r)
+r2 = manejar_basico({"metodo": "GET", "ruta": "/cuentas/A", "cabeceras": h}, r)
+print(r1["estado"], r2["estado"], r2["cuerpo"])`, expectedOutput: '201 200 {"id": "A", "saldo": 1500, "titular": "Ana"}' },
+      { label: "Caso borde: 401 sin token y 422 con monto bool", inputs: [], appendCode: `class R: pass
+h = {"Authorization": "Bearer tok-demo-seguro"}
+print(manejar_basico({"metodo": "GET", "ruta": "/cuentas/A", "cabeceras": {}}, R())["estado"], manejar_basico({"metodo": "POST", "ruta": "/cuentas/A/depositos", "cabeceras": h, "cuerpo": '{"monto": true}'}, R())["estado"])`, expectedOutput: "401 422" },
+      { label: "Caso oculto: 400 JSON roto y 404 cuenta ausente", inputs: [], hidden: true, appendCode: `class R:
+    def obtener(self, i): raise KeyError(i)
+h = {"Authorization": "Bearer tok-demo-seguro"}
+print(manejar_basico({"metodo": "POST", "ruta": "/cuentas/A/depositos", "cabeceras": h, "cuerpo": "{"}, R())["estado"], manejar_basico({"metodo": "GET", "ruta": "/cuentas/NO", "cabeceras": h}, R())["estado"])`, expectedOutput: "400 404" },
+    ],
+    astChecks: [{"requireFunctions": ["manejar_basico"], "message": "Define manejar_basico."}, {"requireImports": ["hmac", "json"], "message": "Importa hmac y json."}, {"forbidCalls": ["eval", "exec"], "message": "No uses eval ni exec."}],
+  },
+  "ej-mweb-mb-2": {
+    id: "ej-mweb-mb-2",
+    chapterId: "mweb-proyecto-minibanco-v9",
+    title: "Mini Banco v9 — Etapa 2: POST /transferencias con 409 y 422",
+    difficulty: "aplicado",
+    level: 2,
+    prompt: "Implementa <code>manejar_transferencia(cuerpo_raw, repo)</code> para <code>POST /transferencias</code>: devuelve <code>400</code> si el JSON es inválido; <code>422</code> si faltan <code>origen</code>/<code>destino</code>, son iguales, o <code>monto</code> no es entero positivo (rechazando bool); <code>404</code> si alguna cuenta no existe (<code>KeyError</code>); <code>409</code> si hay saldo insuficiente (<code>ValueError</code> o <code>sqlite3.IntegrityError</code>) sin alterar saldos; y <code>201</code> con el resultado si tiene éxito.",
+    starterCode: `import json
+import sqlite3
+
+def manejar_transferencia(cuerpo_raw, repo):
+    pass
+`,
+    solution: `import json
+import sqlite3
+
+def _r(estado, datos):
+    return {"estado": estado, "cabeceras": {"Content-Type": "application/json; charset=utf-8"}, "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True)}
+
+def manejar_transferencia(cuerpo_raw, repo):
+    try:
+        d = json.loads(cuerpo_raw)
+    except json.decoder.JSONDecodeError:
+        return _r(400, {"error": "JSON invalido"})
+    if not isinstance(d, dict):
+        return _r(422, {"error": "Objeto requerido"})
+    o, dst, m = d.get("origen"), d.get("destino"), d.get("monto")
+    if not isinstance(o, str) or not o or not isinstance(dst, str) or not dst or o == dst:
+        return _r(422, {"error": "Cuentas invalidas"})
+    if not isinstance(m, int) or isinstance(m, bool) or m <= 0:
+        return _r(422, {"error": "Monto invalido"})
+    try:
+        repo.transferir(o, dst, m)
+        return _r(201, {"origen": o, "destino": dst, "monto": m})
+    except KeyError:
+        return _r(404, {"error": "Cuenta no encontrada"})
+    except (ValueError, sqlite3.IntegrityError):
+        return _r(409, {"error": "Saldo insuficiente"})`,
+    hints: [
+      "Valida o != dst y que monto sea int positivo no bool antes de llamar a repo.transferir.",
+      "Captura KeyError -> 404 y (ValueError, sqlite3.IntegrityError) -> 409.",
+      "Devuelve 201 con JSON ordenado por claves."
+    ],
+    tests: [
+      { label: "Transferencia válida 201 y saldo insuficiente 409 sin mutar", inputs: [], appendCode: `class R:
+    def __init__(self): self.c = {"A": 5000, "B": 1000}
+    def transferir(self, o, d, m):
+        if o not in self.c or d not in self.c: raise KeyError()
+        if self.c[o] < m: raise ValueError("saldo")
+        self.c[o] -= m; self.c[d] += m
+r = R()
+print(manejar_transferencia('{"origen":"A","destino":"B","monto":2000}', r)["estado"], r.c)
+print(manejar_transferencia('{"origen":"A","destino":"B","monto":9000}', r)["estado"], r.c)`, expectedOutput: "201 {'A': 3000, 'B': 3000}\n409 {'A': 3000, 'B': 3000}" },
+      { label: "Caso borde: entrada mal formada -> 422 y JSON roto -> 400", inputs: [], appendCode: `class R: pass
+print(manejar_transferencia('{"origen":"A","destino":"A","monto":100}', R())["estado"], manejar_transferencia('{"origen":"A","destino":"B","monto":-5}', R())["estado"], manejar_transferencia('{', R())["estado"])`, expectedOutput: "422 422 400" },
+      { label: "Caso oculto: cuenta inexistente -> 404", inputs: [], hidden: true, appendCode: `class R:
+    def transferir(self, o, d, m): raise KeyError()
+print(manejar_transferencia('{"origen":"A","destino":"Z","monto":100}', R())["estado"])`, expectedOutput: "404" },
+    ],
+    astChecks: [{"requireFunctions": ["manejar_transferencia"], "message": "Define manejar_transferencia."}, {"requireImports": ["json", "sqlite3"], "message": "Importa json y sqlite3."}, {"requireTryExcept": true, "message": "Captura errores de JSON y de repositorio."}],
+  },
+  "ej-mweb-mb-3": {
+    id: "ej-mweb-mb-3",
+    chapterId: "mweb-proyecto-minibanco-v9",
+    title: "Mini Banco v9 — Etapa 3: API completa intercambiable (JSON y SQLite)",
+    difficulty: "reto",
+    level: 3,
+    prompt: "Implementa la función completa <code>manejar(solicitud, repo, token_esperado='tok-demo-seguro')</code> integrando autenticación <code>401</code>, <code>GET /cuentas/{id}</code>, <code>POST /cuentas/{id}/depositos</code> y <code>POST /transferencias</code> con códigos <code>200/201/400/401/404/409/422</code> y respuestas idénticas tanto con repositorio JSON/Memoria como con SQLite.",
+    starterCode: `import hmac
+import json
+import sqlite3
+
+def manejar(solicitud, repo, token_esperado="tok-demo-seguro"):
+    pass
+`,
+    solution: `import hmac
+import json
+import sqlite3
+
+def _resp(estado, datos):
+    return {
+        "estado": estado,
+        "cabeceras": {"Content-Type": "application/json; charset=utf-8"},
+        "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True),
+    }
+
+def manejar(solicitud, repo, token_esperado="tok-demo-seguro"):
+    cabs = {k.lower(): v for k, v in solicitud.get("cabeceras", {}).items()}
+    if not hmac.compare_digest(cabs.get("authorization", ""), f"Bearer {token_esperado}"):
+        return _resp(401, {"error": "No autorizado"})
+    m = solicitud.get("metodo", "GET").upper()
+    p = [s for s in solicitud.get("ruta", "").strip("/").split("/") if s]
+
+    if m == "GET" and len(p) == 2 and p[0] == "cuentas":
+        try:
+            return _resp(200, repo.obtener(p[1]))
+        except KeyError:
+            return _resp(404, {"error": "No existe"})
+
+    if m == "POST" and len(p) == 3 and p[0] == "cuentas" and p[2] == "depositos":
+        try:
+            d = json.loads(solicitud.get("cuerpo", ""))
+        except json.decoder.JSONDecodeError:
+            return _resp(400, {"error": "JSON invalido"})
+        monto = d.get("monto") if isinstance(d, dict) else None
+        if not isinstance(monto, int) or isinstance(monto, bool) or monto <= 0:
+            return _resp(422, {"error": "Monto invalido"})
+        try:
+            repo.depositar(p[1], monto)
+            return _resp(201, repo.obtener(p[1]))
+        except KeyError:
+            return _resp(404, {"error": "No existe"})
+
+    if m == "POST" and p == ["transferencias"]:
+        try:
+            d = json.loads(solicitud.get("cuerpo", ""))
+        except json.decoder.JSONDecodeError:
+            return _resp(400, {"error": "JSON invalido"})
+        if not isinstance(d, dict):
+            return _resp(422, {"error": "Objeto requerido"})
+        o, dst, monto = d.get("origen"), d.get("destino"), d.get("monto")
+        if not isinstance(o, str) or not o or not isinstance(dst, str) or not dst or o == dst:
+            return _resp(422, {"error": "Cuentas invalidas"})
+        if not isinstance(monto, int) or isinstance(monto, bool) or monto <= 0:
+            return _resp(422, {"error": "Monto invalido"})
+        try:
+            repo.transferir(o, dst, monto)
+            return _resp(201, {"origen": o, "destino": dst, "monto": monto})
+        except KeyError:
+            return _resp(404, {"error": "No existe"})
+        except (ValueError, sqlite3.IntegrityError):
+            return _resp(409, {"error": "Saldo insuficiente"})
+
+    return _resp(404, {"error": "Ruta no encontrada"})`,
+    hints: [
+      "Integra las 3 rutas sobre el mismo despachador de segmentos.",
+      "Asegura el mismo formato de respuesta JSON con sort_keys=True y Content-Type.",
+      "Captura KeyError (404) y (ValueError, sqlite3.IntegrityError) (409)."
+    ],
+    tests: [
+      { label: "Misma secuencia produce idénticas respuestas en JSON/Memoria y SQLite", inputs: [], appendCode: `import sqlite3
+class RepoMem:
+    def __init__(self): self.c = {"A": {"id": "A", "titular": "Ana", "saldo": 5000}, "B": {"id": "B", "titular": "Beto", "saldo": 1000}}
+    def obtener(self, i):
+        if i not in self.c: raise KeyError(i)
+        return dict(self.c[i])
+    def depositar(self, i, m): self.obtener(i); self.c[i]["saldo"] += m
+    def transferir(self, o, d, m):
+        if o not in self.c or d not in self.c: raise KeyError()
+        if self.c[o]["saldo"] < m: raise ValueError("saldo")
+        self.c[o]["saldo"] -= m; self.c[d]["saldo"] += m
+
+class RepoSQL:
+    def __init__(self):
+        self.con = sqlite3.connect(":memory:"); self.con.row_factory = sqlite3.Row
+        self.con.execute("CREATE TABLE c(id TEXT PRIMARY KEY, titular TEXT, saldo INTEGER CHECK(saldo>=0))")
+        self.con.executemany("INSERT INTO c VALUES (?,?,?)", [("A","Ana",5000),("B","Beto",1000)])
+    def obtener(self, i):
+        r = self.con.execute("SELECT * FROM c WHERE id=?", (i,)).fetchone()
+        if not r: raise KeyError(i)
+        return dict(r)
+    def depositar(self, i, m):
+        self.obtener(i)
+        with self.con: self.con.execute("UPDATE c SET saldo=saldo+? WHERE id=?", (m, i))
+    def transferir(self, o, d, m):
+        self.obtener(o); self.obtener(d)
+        with self.con:
+            self.con.execute("UPDATE c SET saldo=saldo-? WHERE id=?", (m, o))
+            self.con.execute("UPDATE c SET saldo=saldo+? WHERE id=?", (m, d))
+
+h = {"Authorization": "Bearer tok-demo-seguro"}
+reqs = [
+    {"metodo": "POST", "ruta": "/cuentas/A/depositos", "cabeceras": h, "cuerpo": '{"monto": 1000}'},
+    {"metodo": "POST", "ruta": "/transferencias", "cabeceras": h, "cuerpo": '{"origen":"A","destino":"B","monto":99999}'},
+    {"metodo": "POST", "ruta": "/transferencias", "cabeceras": h, "cuerpo": '{"origen":"A","destino":"B","monto":2000}'},
+    {"metodo": "GET", "ruta": "/cuentas/A", "cabeceras": h},
+    {"metodo": "GET", "ruta": "/cuentas/B", "cabeceras": h},
+]
+rm, rs = RepoMem(), RepoSQL()
+res_m = [manejar(q, rm) for q in reqs]
+res_s = [manejar(q, rs) for q in reqs]
+rs.con.close()
+print(res_m == res_s, [r["estado"] for r in res_m])`, expectedOutput: "True [201, 409, 201, 200, 200]" },
+      { label: "Caso borde: 422 entrada mal formada y 401 token inválido", inputs: [], appendCode: `class R: pass
+h = {"Authorization": "Bearer tok-demo-seguro"}
+print(manejar({"metodo": "POST", "ruta": "/transferencias", "cabeceras": h, "cuerpo": '{"origen":"A","destino":"B","monto":"x"}'}, R())["estado"], manejar({"metodo": "GET", "ruta": "/cuentas/A", "cabeceras": {"Authorization": "Bearer mal"}}, R())["estado"])`, expectedOutput: "422 401" },
+      { label: "Caso oculto: ruta desconocida retorna 404", inputs: [], hidden: true, appendCode: `class R: pass
+print(manejar({"metodo": "GET", "ruta": "/otra", "cabeceras": {"Authorization": "Bearer tok-demo-seguro"}}, R())["estado"])`, expectedOutput: "404" },
+    ],
+    astChecks: [{"requireFunctions": ["manejar"], "message": "Define manejar."}, {"requireImports": ["hmac", "json", "sqlite3"], "message": "Importa hmac, json y sqlite3."}, {"forbidCalls": ["eval", "exec"], "message": "No uses eval ni exec."}],
+  },
+
 };

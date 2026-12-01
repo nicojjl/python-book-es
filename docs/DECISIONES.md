@@ -237,3 +237,24 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   6. `mauto-resumen`: Resumen de la Ruta de Automatización (tabla tarea → herramienta).
   7. `mauto-proyecto-minibanco-v8`: Proyecto: Mini Banco v8 — CLI con `argparse` sobre JSON y SQLite.
   - *Efecto sobre índice y `localStorage`:* M0–M18 y `mdb` permanecen intactos; `mauto` se agrega en `track-rutas` sumando 7 capítulos y 16 ejercicios (`ej-mauto-*`). Totales finales del libro: **21 módulos**, **143 capítulos** y **321 ejercicios**.
+
+## D31. Lote 5C — Ruta opcional Web y APIs (`mweb`, HTTP/JSON sin red) y Mini Banco v9 (2026-11-30)
+
+- **Auditoría de red en el repositorio:**
+  - En `js/` y `data/` no existe ninguna llamada ejecutable a `fetch()`, `urllib.request.urlopen()`, `http.client` ni `requests` (el único recurso externo de red es `importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js")` en `js/pyodide.worker.js:2` para cargar el runtime de Pyodide; `requests` solo aparece como texto de ejemplo en M15 sobre `requirements.txt` y el simulador visual de terminal).
+- **Tabla de viabilidad técnica en Pyodide 0.26.4 vs Python 3.12 local:**
+  - *Ejecutable real sin red (biblioteca estándar):* `json` (`loads`, `dumps(..., sort_keys=True)`, `JSONDecodeError`), `urllib.parse` (`urlparse`, `urlencode`, `parse_qs`, `quote`, `unquote`), `http.HTTPStatus`, `email.message.Message` (cabeceras HTTP), `wsgiref.util.setup_testing_defaults` / `request_uri`, y aplicaciones web modeladas como función pura `manejar(solicitud)` o WSGI `app(environ, start_response)` invocada con diccionarios.
+  - *Restringido / bloqueado en worker del navegador:* `urllib.request.urlopen` y `http.client.HTTPConnection` están sujetos a CORS, políticas del navegador o ausencia de sockets TCP reales (sin red local devuelven `URLError: [Errno 111] Connection refused`). `requests` no pertenece a la biblioteca estándar ni se carga desde CDN.
+  - *Solo lectura / referencia Python 3.12 local (no ejecutable en navegador):* `http.server.HTTPServer` y `socketserver.TCPServer` se pueden importar, pero escuchar puertos TCP (`bind`/`serve_forever`) no funciona dentro del sandbox del navegador; en los capítulos se documentan únicamente en bloques rotulados «Ejecútalo en tu computador» con versión, sistema y fecha anotados, y cualquier respuesta de API externa simulada se rotula explícitamente «Respuesta simulada».
+- **Estrategia pedagógica:**
+  - Clientes HTTP se prueban sin red mediante una **función de transporte inyectable** `transporte(metodo, url, cabeceras, cuerpo)` que devuelve respuestas predefinidas (200, 404, 500, JSON inválido, timeout simulado).
+  - Servidores y APIs se prueban invocando directamente `manejar(solicitud)` (o WSGI) con diccionarios deterministas y verificando código de estado, cabeceras, cuerpo JSON y estado final del repositorio.
+- **Estructura de `mweb` ("Ruta: Web y APIs", `track-rutas` opcional):**
+  1. `mweb-leccion-1`: Cómo conversa la web (cliente, servidor, URL, método, cabeceras, estado y cuerpo).
+  2. `mweb-leccion-2`: JSON y diseño de una API (recursos, rutas, verbos y códigos coherentes).
+  3. `mweb-leccion-3`: Consumir una API sin red con transporte inyectable (`urllib.parse`, errores, reintentos y timeouts).
+  4. `mweb-leccion-4`: Construir una API y WSGI como función pura (enrutador con parámetros, validación, 400/404/422).
+  5. `mweb-leccion-5`: Seguridad básica en APIs (tokens conceptuales, secretos fuera del código, inyección y límites de tamaño).
+  6. `mweb-resumen`: Resumen de la Ruta Web y APIs (tabla situación → código de estado).
+  7. `mweb-proyecto-minibanco-v9`: Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite.
+  - *Efecto sobre índice y `localStorage`:* M0–M18, `mdb` y `mauto` conservan exactamente sus módulos, orden, IDs y progreso guardado. `mweb` se agrega al final de `track-rutas` sumando 7 capítulos y 16 ejercicios (`ej-mweb-*`).

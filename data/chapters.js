@@ -161,6 +161,11 @@ window.BOOK_CHAPTERS = [
     ...ch,
     moduleId: ch.moduleId || "mauto",
     moduleTitle: ch.moduleTitle || "Ruta: Automatización"
+  })),
+  ...(window.MOD_WEB_DATA || []).map((ch) => ({
+    ...ch,
+    moduleId: ch.moduleId || "mweb",
+    moduleTitle: ch.moduleTitle || "Ruta: Web y APIs"
   }))
 ];
 

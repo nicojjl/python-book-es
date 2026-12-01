@@ -118,3 +118,15 @@ Mini Banco v8 añade una interfaz de línea de comandos (`CLI`) sobre el contrat
   - `saldo --cuenta ID`: imprime el saldo actual y devuelve `0` (o `1` si la cuenta no existe).
   - `exportar --salida RUTA`: exporta las cuentas ordenadas por `id` en formato CSV o JSON hacia el archivo indicado en el VFS/disco.
 - **Intercambiabilidad verificada:** ejecutar exactamente la misma secuencia de subcomandos CLI produce idéntica salida y códigos de retorno tanto con `RepositorioMemoria` como con `RepositorioSQLite` de v7.
+
+## 2I. Evolución a Mini Banco v9 (Ruta Web y APIs — API HTTP conceptual)
+
+Mini Banco v9 expone el núcleo y los repositorios intercambiables de **v7/v8** (Memoria/JSON y `RepositorioSQLite`) como una API HTTP pura sin servidor real ni dependencias externas, manteniendo intactos los nombres públicos anteriores:
+
+- **Contrato `manejar(solicitud, repo, token_esperado="tok-demo-seguro")`:** recibe un diccionario `{"metodo": ..., "ruta": ..., "cabeceras": {...}, "cuerpo": ...}` y devuelve `{"estado": int, "cabeceras": {"Content-Type": "application/json; charset=utf-8"}, "cuerpo": str}` con JSON serializado mediante `sort_keys=True`.
+- **Rutas y códigos de estado:**
+  - `GET /cuentas/{id}` → `200` con la ficha JSON de la cuenta, o `404` si no existe.
+  - `POST /cuentas/{id}/depositos` → `201` con el nuevo saldo si el JSON trae `monto > 0` entero; `400` si el JSON está mal formado; `422` si faltan campos o `monto <= 0`; `404` si la cuenta no existe.
+  - `POST /transferencias` → `201` si transfiere atómicamente entre cuentas válidas; `409` si hay saldo insuficiente (sin modificar ningún saldo); `400` si el JSON es inválido; `422` si la entrada viola reglas de esquema (por ejemplo monto no entero o negativo, o cuenta origen igual a destino); `404` si alguna cuenta no existe.
+- **Autenticación conceptual:** valida cabecera `Authorization: Bearer <token>` contra un token de prueba fijo explícito (`401` si falta o no coincide), explicando que en producción los secretos jamás viven en el código fuente.
+- **Intercambiabilidad verificada:** exactamente la misma batería de solicitudes HTTP simuladas devuelve idénticos códigos, cabeceras, cuerpos JSON y estados finales tanto sobre `RepositorioMemoria` (JSON) como sobre `RepositorioSQLite`.

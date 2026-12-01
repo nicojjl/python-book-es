@@ -900,3 +900,43 @@ test("MAUTO (ej-mauto-1..5) y Mini Banco v8 (ej-mauto-mb-1..3) rechazan trampas 
 });
 
 console.log(`\n✅ Total actualizado MAUTO + Mini Banco v8: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
+
+test("MWEB anti-trampa específico: URL/JSON concatenado, eval/exec, ruta fija sin split() rechazados", () => {
+  // 1. Concatenar URL sin urlencode (ej-mweb-1-1)
+  const ex11 = exercises["ej-mweb-1-1"];
+  assert.equal(runAst('def construir_url_busqueda(b, t, c):\n    return b + "?q=" + t + "&cat=" + c', ex11.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
+
+  // 2. JSON armado a mano sin json.dumps (ej-mweb-2-1)
+  const ex21 = exercises["ej-mweb-2-1"];
+  assert.equal(runAst('def respuesta_json(e, d):\n    return {"estado": e, "cuerpo": "{}"}', ex21.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex21.solution, ex21.astChecks).every((x) => x.ok), true);
+
+  // 3. Enrutamiento fijo sin split() (ej-mweb-4-1)
+  const ex41 = exercises["ej-mweb-4-1"];
+  assert.equal(runAst('def enrutar(m, r):\n    return ("listar", None) if r == "/productos" else (None, None)', ex41.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex41.solution, ex41.astChecks).every((x) => x.ok), true);
+
+  // 4. Uso de eval/exec prohibido (ej-mweb-5-2 y ej-mweb-mb-3)
+  const ex52 = exercises["ej-mweb-5-2"];
+  assert.equal(runAst('import json, re\ndef procesar_entrada_segura(i, c):\n    return (200, eval(c))', ex52.astChecks).every((x) => x.ok), false);
+  assert.equal(runAst(ex52.solution, ex52.astChecks).every((x) => x.ok), true);
+});
+
+test("MWEB (ej-mweb-1..5) y Mini Banco v9 (ej-mweb-mb-1..3) rechazan trampas y aprueban soluciones", () => {
+  const mwebIds = [
+    "ej-mweb-1-1", "ej-mweb-1-2",
+    "ej-mweb-2-1", "ej-mweb-2-2", "ej-mweb-2-3",
+    "ej-mweb-3-1", "ej-mweb-3-2", "ej-mweb-3-3",
+    "ej-mweb-4-1", "ej-mweb-4-2", "ej-mweb-4-3",
+    "ej-mweb-5-1", "ej-mweb-5-2",
+    "ej-mweb-mb-1", "ej-mweb-mb-2", "ej-mweb-mb-3"
+  ];
+  for (const id of mwebIds) {
+    const ex = exercises[id];
+    assert.equal(runAst('print("trampa")', ex.astChecks).every((x) => x.ok), false, `${id} debe rechazar trampa`);
+    assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true, `${id} debe aprobar solución oficial`);
+  }
+});
+
+console.log(`\n✅ Total actualizado MWEB + Mini Banco v9: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
