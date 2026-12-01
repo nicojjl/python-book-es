@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. JSON y el diseño de una API: recursos, rutas y códigos — Libro de Python</title>
+  <meta name="description" content="Lección 2. JSON y el diseño de una API: recursos, rutas y códigos ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Cómo conversa la web (WEB-L1) y JSON (M14)..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. JSON y el diseño de una API: recursos, rutas y códigos — Libro de Python" />
+  <meta property="og:description" content="Lección 2. JSON y el diseño de una API: recursos, rutas y códigos ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Cómo conversa la web (WEB-L1) y JSON (M14)..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. JSON y el diseño de una API: recursos, rutas y códigos — Libro de Python" />
+  <meta name="twitter:description" content="Lección 2. JSON y el diseño de una API: recursos, rutas y códigos ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Cómo conversa la web (WEB-L1) y JSON (M14)..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. JSON y el diseño de una API: recursos, rutas y códigos","description":"Lección 2. JSON y el diseño de una API: recursos, rutas y códigos ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Cómo conversa la web (WEB-L1) y JSON (M14)...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mweb-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mweb-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Web y APIs</strong></p>
+    <h1>Lección 2. JSON y el diseño de una API: recursos, rutas y códigos</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 2. JSON y el diseño de una API: recursos, rutas y códigos</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mweb-leccion-1">Cómo conversa la web (WEB-L1)</a> y <a href="#m14-leccion-4">JSON (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Modelar recursos y colecciones con rutas en plural (<code>/productos</code>, <code>/productos/{id}</code>) y verbos HTTP apropiados.</li>
+      <li>Serializar y validar JSON de forma determinista con <code>sort_keys=True</code> y <code>ensure_ascii=False</code>.</li>
+      <li>Distinguir claramente entre <code>400 Bad Request</code>, <code>404 Not Found</code>, <code>409 Conflict</code> y <code>422 Unprocessable Entity</code>.</li>
+    </ul>
+  </div>
+</section>
+<p>Cuando dos programas distintos —por ejemplo, una aplicación móvil de reservas de un consultorio en Concepción y un servidor en Python— necesitan entenderse sin ambigüedad, acuerdan un contrato llamado <strong>API</strong>. El formato universal de mensajes para ese contrato es <strong>JSON</strong>, y su diseño gira en torno a <em>recursos</em> (sustantivos en la URL) y <em>acciones</em> (verbos HTTP). Un contrato bien diseñado hace obvio qué ruta llamar y cómo interpretar cada respuesta.</p>
+<h2>1. Recursos, rutas y verbos HTTP</h2>
+<p>Un buen diseño de API evita meter verbos en la URL como <code>/crearProducto</code> o <code>/borrarReserva</code>. En su lugar, la ruta nombra el recurso en plural (<code>/reservas</code> para la colección y <code>/reservas/R-12</code> para un elemento puntual) y el verbo HTTP indica la operación: <code>GET</code> lee sin efectos secundarios, <code>POST</code> crea un recurso nuevo devolviendo <code>201 Created</code>, <code>PUT</code> o <code>PATCH</code> actualiza y <code>DELETE</code> elimina.</p>
+<p>Al serializar respuestas JSON en Python, usar <code>json.dumps(datos, ensure_ascii=False, sort_keys=True)</code> conserva tildes y eñes legibles y garantiza que el orden de las claves sea siempre idéntico entre ejecuciones, facilitando tanto la depuración como las pruebas automatizadas. Además, devolver un diccionario uniforme como <code>{"error": "..."}</code> en fallos permite que cualquier cliente sepa exactamente dónde buscar el motivo del rechazo.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si envías <code>POST /reservas</code> con JSON sintácticamente válido (<code>{"paciente": "Ana", "hora": ""}</code>), pero el campo <code>hora</code> viene vacío, ¿corresponde responder <code>400</code>, <code>404</code> o <code>422</code>?</p>
+</details>
+<div class="code-playground" data-filename="diseno_api_recursos_json.py">
+  <textarea class="code-editor" spellcheck="false">import json
+from http import HTTPStatus
+
+def responder_json(estado, datos):
+    return {
+        "estado": estado,
+        "cabeceras": {"Content-Type": "application/json; charset=utf-8"},
+        "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True),
+    }
+
+producto = {"id": "P-01", "nombre": "Miel de ulmo", "precio": 4800, "stock": 12}
+print("GET 200 ->", responder_json(HTTPStatus.OK.value, producto))
+print("POST 201 ->", responder_json(HTTPStatus.CREATED.value, {"creado": "P-01"}))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Regla de oro para serializar en pruebas:</strong> pasa siempre <code>sort_keys=True</code> a <code>json.dumps</code> para obtener salidas 100 % deterministas al comparar cadenas JSON.
+</div>
+<h2>2. Códigos de estado coherentes: 400 vs 404 vs 409 vs 422</h2>
+<p>Elegir bien el código de error ahorra horas de depuración a quien consume tu API. Usa <strong><code>400 Bad Request</code></strong> cuando el mensaje ni siquiera puede leerse (por ejemplo, JSON roto con llaves sin cerrar). Usa <strong><code>404 Not Found</code></strong> cuando el formato es válido pero el recurso solicitado (como <code>/cuentas/CL-99</code>) no existe. Usa <strong><code>422 Unprocessable Entity</code></strong> cuando el JSON se pudo leer, pero sus datos violan las reglas de esquema o validación (falta un campo obligatorio, un precio es negativo o un monto no es entero). Y reserva <strong><code>409 Conflict</code></strong> para conflictos de estado del negocio, como intentar retirar más saldo del disponible o reservar un horario ya ocupado.</p>
+<p>Fíjate en la secuencia lógica de validación: primero se intenta decodificar el texto JSON (<code>400</code> si falla); segundo se comprueba que sea un objeto con los campos y tipos correctos (<code>422</code> si falla); y tercero se consulta el estado actual del repositorio para detectar recursos ausentes (<code>404</code>) o conflictos de negocio (<code>409</code>). Seguir este orden evita falsos positivos y mantiene el código limpio.</p>
+<div class="code-playground" data-filename="codigos_error_api.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+def validar_reserva(cuerpo_raw, ocupadas):
+    try:
+        datos = json.loads(cuerpo_raw)
+    except json.decoder.JSONDecodeError:
+        return 400, {"error": "JSON mal formado"}
+    if not isinstance(datos, dict) or not datos.get("paciente") or not datos.get("hora"):
+        return 422, {"error": "Faltan campos obligatorios: paciente y hora"}
+    if datos["hora"] in ocupadas:
+        return 409, {"error": f"Horario {datos['hora']} ya ocupado"}
+    return 201, {"estado": "confirmada", "hora": datos["hora"]}
+
+ocupadas = {"10:00"}
+for raw in ('{roto', '{"paciente": "Sol"}', '{"paciente": "Sol", "hora": "10:00"}', '{"paciente": "Sol", "hora": "11:00"}'):
+    print(raw, "->", validar_reserva(raw, ocupadas))</textarea>
+</div>
+<h2>3. Trampas reales con JSON y códigos HTTP</h2>
+<p>Al trabajar con respuestas JSON provenientes de terceros o de clientes externos, nunca asumas que la cadena siempre será válida ni que todas las claves estarán presentes. Proteger el parseo con manejo de excepciones evita caídas inesperadas y respuestas confusas.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Dejar sin capturar <code>json.decoder.JSONDecodeError</code>:</strong> en Python 3.12, pasar <code>"{malo"</code> a <code>json.loads()</code> lanza <code>JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</code> y tumba el manejador con un error <code>500</code> en vez de devolver <code>400 Bad Request</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Confundir <code>404</code> con <code>400</code> o devolver siempre <code>200</code> con <code>{"ok": false}</code>:</strong> si una cuenta no existe y respondes <code>200 OK</code> con un mensaje de error adentro, cualquier cliente que solo revise el código de estado creerá que la operación fue exitosa.
+</div>
+<div class="code-playground" data-filename="trampa_jsondecode_y_keyerror.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+for texto in ('{malo', '{"nombre": "Café"}'):
+    try:
+        obj = json.loads(texto)
+        print("Precio:", obj["precio"])
+    except json.decoder.JSONDecodeError as err:
+        print("Error real JSONDecodeError:", type(err).__name__, "->", err)
+    except KeyError as err:
+        print("Error real KeyError por campo ausente:", type(err).__name__, "->", err)</textarea>
+</div>
+<p>Observa también el segundo caso del ejemplo anterior: cuando el texto sí es JSON válido (<code>{"nombre": "Café"}</code>), pero falta la clave <code>"precio"</code>, acceder directo con <code>obj["precio"]</code> dispara <code>KeyError</code>. Por eso una API bien diseñada comprueba explícitamente cada campo obligatorio antes de operar y devuelve <code>422 Unprocessable Entity</code> con un mensaje claro indicando qué campo faltó o qué regla de tipo fue incumplida, evitando que el servidor caiga con un error interno <code>500</code>.</p>
+<p>Además, documentar desde el principio qué estructura JSON espera cada ruta (por ejemplo <code>{"paciente": str, "hora": str}</code>) permite que tanto quien programa el cliente móvil como quien mantiene el servidor trabajen en paralelo con la certeza de que ambos hablan exactamente el mismo contrato de datos, reduciendo errores de integración y facilitando el mantenimiento a largo plazo y evitando ambigüedades cuando nuevos desarrolladores se integran al equipo del proyecto y deben entender rápidamente cómo responde cada <span lang="en">endpoint</span> ante entradas válidas o inválidas.</p>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> puedes validar cualquier archivo JSON desde la terminal con <code>python3 -m json.tool datos.json</code>; si el JSON es inválido imprime el mismo mensaje de <code>JSONDecodeError</code> con línea y columna.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 2.</strong> Ya tenemos el mapa exacto de códigos de <strong>Mini Banco v9</strong>: <code>200</code> al consultar cuenta existente, <code>201</code> al crear depósito o transferencia, <code>400</code> ante JSON inválido, <code>404</code> si la cuenta no existe, <code>409</code> ante saldo insuficiente y <code>422</code> ante montos negativos o campos faltantes.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué código HTTP describe mejor un JSON sintácticamente válido pero con <code>monto: -500</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! El JSON se pudo leer, pero incumple la regla de validación de datos."><input type="radio" name="mwebl2q1" value="a" /> <code>422 Unprocessable Entity</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: 404 significa que la ruta o recurso no existe."><input type="radio" name="mwebl2q1" value="b" /> <code>404 Not Found</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: 201 indica creación exitosa."><input type="radio" name="mwebl2q1" value="c" /> <code>201 Created</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ¿qué excepción lanza <code>json.loads</code> cuando recibe un texto que no es JSON válido?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Capturarla te permite devolver 400 Bad Request de forma controlada."><input type="radio" name="mwebl2q2" value="a" /> <code>json.decoder.JSONDecodeError</code> (subclase de <code>ValueError</code>).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre al acceder a una clave faltante en un diccionario."><input type="radio" name="mwebl2q2" value="b" /> <code>KeyError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con JSON."><input type="radio" name="mwebl2q2" value="c" /> <code>ZeroDivisionError</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Por qué conviene usar <code>sort_keys=True</code> en <code>json.dumps</code> dentro de una API didáctica y pruebas?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Evita falsos fallos al comparar respuestas JSON."><input type="radio" name="mwebl2q3" value="a" /> Garantiza que la cadena JSON resultante tenga siempre el mismo orden determinista de claves.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo ordena las claves alfabéticamente."><input type="radio" name="mwebl2q3" value="b" /> Cifra el contenido con contraseña.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: conserva exactamente la estructura JSON."><input type="radio" name="mwebl2q3" value="c" /> Convierte listas en tuplas.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Diseña URLs con sustantivos en plural y verbos HTTP estándar. (2) Usa <code>json.dumps(..., ensure_ascii=False, sort_keys=True)</code> para salidas limpias y deterministas. (3) Responde <code>400</code> por JSON roto, <code>404</code> por recurso inexistente, <code>422</code> por datos inválidos y <code>409</code> por conflicto de estado. (4) Nunca devuelvas <code>200</code> ocultando un error dentro del JSON. (5) Captura siempre <code>JSONDecodeError</code> y <code>KeyError</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 3 construirás clientes HTTP robustos probados sin red mediante transporte inyectable.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mweb-2-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-2-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-2-3"></div>
+
+  </main>
+</body>
+</html>

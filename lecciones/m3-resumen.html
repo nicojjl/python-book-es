@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 3 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 3 — Bucles, Rangos y Tuplas En este módulo diste un salto fundamental: dejaste de repetir instrucciones una por una y aprendiste a..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 3 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 3 — Bucles, Rangos y Tuplas En este módulo diste un salto fundamental: dejaste de repetir instrucciones una por una y aprendiste a..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 3 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 3 — Bucles, Rangos y Tuplas En este módulo diste un salto fundamental: dejaste de repetir instrucciones una por una y aprendiste a..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 3","description":"Resumen del Módulo 3 — Bucles, Rangos y Tuplas En este módulo diste un salto fundamental: dejaste de repetir instrucciones una por una y aprendiste a...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m3-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m3-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 3. Bucles, Rangos y Tuplas</strong></p>
+    <h1>Resumen del Módulo 3</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 3 — Bucles, Rangos y Tuplas</h1>
+      <p>
+        En este módulo diste un salto fundamental: dejaste de repetir instrucciones una por una y aprendiste a automatizar recorridos completos con bucles <code>for</code>. Dominaste cómo distinguir errores sintácticos de indentación (<code>IndentationError</code>, <code>SyntaxError: expected ':'</code>, <code>TabError</code>) de los errores lógicos silenciosos que ocurren al dejar una línea dentro o fuera del bloque equivocado.
+      </p>
+      <p>
+        También aprendiste a generar secuencias numéricas eficientes con <code>range(inicio, fin, paso)</code>, calcular métricas al instante con <code>min()</code>, <code>max()</code> y <code>sum()</code>, recortar subconjuntos y copias independientes con <em><span lang="en">slicing</span></em> (<code>[:3]</code>, <code>[-2:]</code>, <code>[:]</code>), proteger datos fijos mediante tuplas inmutables (<code>(a, b)</code> y <code>(5,)</code>) y presentar todo tu código siguiendo el estándar profesional <strong>PEP 8</strong>.
+      </p>
+      <p>
+        Antes de pasar a las decisiones con <code>if</code> en el Módulo 4, cierra esta primera etapa resolviendo el <a href="#m3-proyecto-1">Proyecto Integrador 1: Mini-libreta semanal de gastos</a>, donde combinarás variables, <span lang="en">f-strings</span>, listas, bucles <code>for</code>, <code>range()</code>, slices y tuplas en un caso real sin conceptos nuevos.
+      </p>
+
+      <h2>Insignias del Módulo 3</h2>
+      <div class="badge-grid" id="m3-badges">
+        <div class="mod-badge" data-badge="rey-bucle">
+          <div class="mod-badge-title">👑 Rey del bucle</div>
+          <div class="mod-badge-desc">Completa las Lecciones 1 y 2 del Módulo 3.</div>
+        </div>
+        <div class="mod-badge" data-badge="maestro-range">
+          <div class="mod-badge-title">🔢 Maestro de range</div>
+          <div class="mod-badge-desc">Completa la Lección 3 del Módulo 3.</div>
+        </div>
+        <div class="mod-badge" data-badge="cortador">
+          <div class="mod-badge-title">✂️ Cortador de listas</div>
+          <div class="mod-badge-desc">Completa la Lección 4 del Módulo 3.</div>
+        </div>
+        <div class="mod-badge" data-badge="inmutable">
+          <div class="mod-badge-title">🔒 Inmutable</div>
+          <div class="mod-badge-desc">Resuelve el Ejercicio 4-13 (Tuplas).</div>
+        </div>
+        <div class="mod-badge" data-badge="codigo-limpio">
+          <div class="mod-badge-title">✨ Código limpio</div>
+          <div class="mod-badge-desc">Resuelve los Ejercicios 4-14 y 4-15 (PEP 8).</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 3</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m3-print-cheat">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m3-download-cheat">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bucle <code>for</code></td><td><code>for x in lista:</code></td><td>Recorrer cada elemento uno por uno.</td></tr>
+          <tr><td><code>range()</code></td><td><code>range(1, 6)</code> / <code>range(2, 11, 2)</code></td><td>Secuencias numéricas (límite superior excluido).</td></tr>
+          <tr><td>Estadísticas</td><td><code>min(l)</code>, <code>max(l)</code>, <code>sum(l)</code></td><td>Mínimo, máximo y suma de una lista numérica.</td></tr>
+          <tr><td>Slices</td><td><code>lista[1:4]</code>, <code>lista[:3]</code>, <code>lista[-3:]</code></td><td>Extraer segmentos de una lista sin <code>IndexError</code>.</td></tr>
+          <tr><td>Copia independiente</td><td><code>copia = original[:]</code></td><td>Crear una lista nueva (no alias compartido).</td></tr>
+          <tr><td>Tuplas</td><td><code>dims = (200, 50)</code>, <code>(3,)</code></td><td>Colecciones ordenadas e inmutables con paréntesis.</td></tr>
+          <tr><td>Desempaquetado</td><td><code>prod, precio = item</code></td><td>Asignar cada posición de una tupla a su variable.</td></tr>
+          <tr><td>PEP 8</td><td>4 espacios, &le; 79 chars, <code>snake_case</code></td><td>Mantener el código legible y uniforme.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final.</p>
+
+      <div class="quiz-container" id="mod3-quiz">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Qué convención de nombres se recomienda en <code>for ... in ...:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q1" value="a" /> Todo en mayúsculas.</label>
+            <label class="quiz-option"><input type="radio" name="m3q1" value="b" /> Singular para el elemento y plural para la lista (<code>for bus in buses:</code>).</label>
+            <label class="quiz-option"><input type="radio" name="m3q1" value="c" /> Usar siempre <code>x</code> e <code>y</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. ¿Cuándo ocurre un error lógico de indentación después de un bucle <code>for</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q2" value="a" /> Cuando dejas indentada una línea que debía ejecutarse una sola vez al final.</label>
+            <label class="quiz-option"><input type="radio" name="m3q2" value="b" /> Cuando olvidas los dos puntos <code>:</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m3q2" value="c" /> Cuando no indentas la primera línea del bucle.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. ¿Qué números genera <code>list(range(1, 5))</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q3" value="a" /> <code>[1, 2, 3, 4, 5]</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q3" value="b" /> <code>[0, 1, 2, 3, 4]</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q3" value="c" /> <code>[1, 2, 3, 4]</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Qué hace el tercer argumento de <code>range(2, 11, 2)</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q4" value="a" /> Repite la lista 2 veces.</label>
+            <label class="quiz-option"><input type="radio" name="m3q4" value="b" /> Indica el incremento o paso entre cada número.</label>
+            <label class="quiz-option"><input type="radio" name="m3q4" value="c" /> Limita la lista a 2 elementos.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">5. ¿Qué función integrada devuelve la suma de todos los números de una lista?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q5" value="a" /> <code>sum(lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q5" value="b" /> <code>len(lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q5" value="c" /> <code>max(lista)</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">6. ¿Qué devuelve <code>items[-3:]</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q6" value="a" /> Los primeros 3 elementos.</label>
+            <label class="quiz-option"><input type="radio" name="m3q6" value="b" /> Solo el tercer elemento desde el final.</label>
+            <label class="quiz-option"><input type="radio" name="m3q6" value="c" /> Los últimos 3 elementos de la lista.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Cómo copias correctamente una lista para que sea independiente?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q7" value="a" /> <code>copia = original</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q7" value="b" /> <code>copia = original[:]</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q7" value="c" /> <code>copia = original[0]</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">8. ¿Cómo se define una tupla de un solo elemento?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q8" value="a" /> <code>(3,)</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q8" value="b" /> <code>(3)</code></label>
+            <label class="quiz-option"><input type="radio" name="m3q8" value="c" /> <code>[3,]</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">9. ¿Qué ocurre si intentas cambiar <code>tupla[0] = 99</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q9" value="a" /> Se actualiza sin problemas.</label>
+            <label class="quiz-option"><input type="radio" name="m3q9" value="b" /> Crea una copia nueva automáticamente.</label>
+            <label class="quiz-option"><input type="radio" name="m3q9" value="c" /> Lanza <code>TypeError</code> porque las tuplas son inmutables.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. Según PEP 8, ¿cuántos espacios se usan por nivel de indentación y cuál es el límite clásico de caracteres por línea?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m3q10" value="a" /> 2 espacios y 120 caracteres.</label>
+            <label class="quiz-option"><input type="radio" name="m3q10" value="b" /> 4 espacios y 79 caracteres.</label>
+            <label class="quiz-option"><input type="radio" name="m3q10" value="c" /> 8 espacios y 60 caracteres.</label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+    
+  </main>
+</body>
+</html>

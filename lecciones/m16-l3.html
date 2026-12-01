@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Tablas hash, conjuntos y heaps — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Tablas hash, conjuntos y heaps — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Tablas hash, conjuntos y heaps — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Tablas hash, conjuntos y heaps","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-l3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-l3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Lección 3. Tablas hash, conjuntos y heaps</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-leccion-2">Estructuras lineales (M16-L2)</a> y <a href="#m13-leccion-1">__eq__ y __hash__ (M13-L1)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Construir una tabla hash desde cero con manejo de colisiones por encadenamiento y explicar por qué <code>dict</code> es <code>O(1)</code> promedio.</li>
+            <li>Contar frecuencias eficientemente con <code>collections.Counter</code> en tiempo <code>O(n)</code>.</li>
+            <li>Gestionar tareas priorizadas en <code>O(log n)</code> mediante un montículo binario (<code>heapq</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps</h1>
+
+      <p>¿Cómo logra un diccionario de Python encontrar la cuenta de «Camila» entre un millón de clientes en prácticamente el mismo tiempo que entre diez? El secreto no es la magia, sino una estructura llamada <strong>tabla hash</strong>: transforma la clave en un número entero mediante una función hash y usa el resto de la división (<code>indice = hash_clave % capacidad</code>) para saltar directamente a una cubeta (<em>bucket</em>) de un arreglo interno. En esta lección construirás una tabla hash real con manejo de colisiones y aprenderás además a usar <strong>heaps</strong> (colas de prioridad) con <code>heapq</code>.</p>
+
+      <h2>1. Tabla hash desde cero con encadenamiento (colisiones)</h2>
+      <p><strong>Problema:</strong> almacenar pares clave-valor con búsqueda promedio <code>O(1)</code> aunque dos claves distintas caigan en la misma cubeta (una <strong>colisión</strong>). <strong>Idea:</strong> cada posición del arreglo interno guarda una pequeña lista de pares <code>[clave, valor]</code> (<em>encadenamiento</em>). Para calcular la cubeta de forma determinista usamos una función hash sencilla basada en la suma de códigos de caracteres módulo la capacidad. Mientras el <strong>factor de carga</strong> (<code>n / capacidad</code>) se mantenga bajo (idealmente menor a <code>0.75</code>), cada cubeta tiene en promedio menos de un elemento y la búsqueda cuesta <code>O(1)</code>; si todas las claves colisionaran en una sola cubeta, el peor caso se degradaría a <code>O(n)</code>.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Clave</th><th scope="col">Suma ASCII mod 5</th><th scope="col">Cubeta</th><th scope="col">Estado de la cubeta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>"Ana"</code></td><td>2</td><td>2</td><td><code>[["Ana", 10000]]</code></td></tr>
+          <tr><td><code>"Sol"</code></td><td>2 (colisión)</td><td>2</td><td><code>[["Ana", 10000], ["Sol", 5000]]</code></td></tr>
+          <tr><td><code>"Eva"</code></td><td>0</td><td>0</td><td><code>[["Eva", 8000]]</code></td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Insertamos cuatro cuentas en una <code>TablaHash(capacidad=4)</code> y actualizamos el saldo de <code>"Ana"</code>. ¿Qué valor devolverá <code>obtener("Ana")</code> y cuántas colisiones ocurrirán al insertar?</p>
+      </details>
+
+      <div class="code-playground" data-filename="tabla_hash_encadenamiento.py">
+        <textarea class="code-editor" spellcheck="false">class TablaHash:
+    # Invariante: cada clave aparece como máximo una vez dentro de su cubeta correspondiente
+    def __init__(self, capacidad=8):
+        self._capacidad = capacidad
+        self._cubetas = [[] for _ in range(capacidad)]
+        self._tam = 0
+
+    def _indice(self, clave):
+        return sum(ord(c) for c in str(clave)) % self._capacidad
+
+    def guardar(self, clave, valor):
+        cubeta = self._cubetas[self._indice(clave)]
+        for par in cubeta:
+            if par[0] == clave:
+                par[1] = valor
+                return
+        cubeta.append([clave, valor])
+        self._tam += 1
+
+    def obtener(self, clave):
+        for k, v in self._cubetas[self._indice(clave)]:
+            if k == clave:
+                return v
+        raise KeyError(clave)
+
+    def __len__(self):
+        return self._tam
+
+tabla = TablaHash(capacidad=4)
+for nombre, saldo in [("Ana", 10000), ("Luis", 5000), ("Eva", 8000), ("Sol", 3000)]:
+    tabla.guardar(nombre, saldo)
+tabla.guardar("Ana", 12500)
+print("Saldo Ana:", tabla.obtener("Ana"), "| Total claves:", len(tabla))</textarea>
+      </div>
+
+      <h2>2. Frecuencias en <code>O(n)</code> con <code>Counter</code> y colas de prioridad con <code>heapq</code></h2>
+      <p>Contar cuántas veces aparece cada palabra usando <code>lista.count(p)</code> dentro de un bucle cuesta <code>O(n²)</code>; con una tabla hash —o directamente con <code>collections.Counter</code>— recorres los datos una sola vez en <code>O(n)</code>. Por otro lado, cuando necesitas extraer siempre el elemento de <strong>menor prioridad</strong> (por ejemplo, la urgencia médica más grave o la transferencia de mayor prioridad) sin reordenar toda la lista cada vez (<code>O(n log n)</code>), usas un <strong>montículo binario (<em>min-heap</em>)</strong> mediante el módulo estándar <code>heapq</code>: <code>heappush</code> y <code>heappop</code> cuestan solo <code>O(log n)</code> y consultar el mínimo <code>heap[0]</code> cuesta <code>O(1)</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Encolamos tres urgencias con prioridades <code>(3, "Consulta")</code>, <code>(1, "Emergencia")</code> y <code>(2, "Control")</code> en un <code>heapq</code>. ¿En qué orden exacto saldrán al hacer <code>heappop</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="counter_y_heapq.py">
+        <textarea class="code-editor" spellcheck="false">from collections import Counter
+import heapq
+
+palabras = ["mate", "cafe", "mate", "te", "cafe", "mate"]
+conteo = Counter(palabras)
+print("Top 2:", conteo.most_common(2))
+
+urgencias = []
+for item in [(3, "Consulta"), (1, "Emergencia"), (2, "Control")]:
+    heapq.heappush(urgencias, item)
+
+orden = [heapq.heappop(urgencias)[1] for _ in range(len(urgencias))]
+print("Orden de atención (min-heap):", orden)</textarea>
+      </div>
+
+      <p>El secreto del rendimiento casi instantáneo de una tabla hash reside en la interacción entre dos decisiones de diseño: una función hash que distribuya las claves de forma uniforme entre las cubetas y un <strong>factor de carga</strong> acotado (cantidad de claves dividida por el número de cubetas). Cuando el factor de carga supera un umbral razonable —habitualmente alrededor de 0,7—, las cadenas de colisiones empiezan a crecer y el acceso se degrada desde O(1) promedio hacia O(n). La solución estándar consiste en <em>redimensionar y rehashear</em>: crear un arreglo del doble de capacidad y reubicar cada par clave-valor. Aunque esa operación puntual cuesta O(n), ocurre con tanta poca frecuencia que el costo promedio por inserción sigue siendo O(1) amortizado.</p>
+<p>Los montículos binarios (<em>heaps</em>) cubren el otro gran problema diario de ingeniería: extraer repetidamente el elemento más urgente sin reordenar toda la colección cada vez. A diferencia de un arreglo ordenado —donde insertar cuesta O(n)— o de una lista sin orden —donde buscar el mínimo cuesta O(n)—, un min-heap mantiene solo la invariante local de que cada padre es menor o igual que sus hijos. Esa relajación basta para garantizar que el mínimo siempre esté en el índice cero en O(1), mientras que insertar o extraer el mínimo cuesta apenas O(log n) comparaciones subiendo o bajando por la altura del árbol implícito.</p>
+<p>En Python, el módulo estándar <code>heapq</code> implementa un min-heap sobre listas normales; si necesitas priorizar valores máximos (como el monto más alto en una alerta antifraude), el patrón idiomático consiste en insertar tuplas con la prioridad negada, cuidando siempre de incluir un desempate determinista para evitar comparar diccionarios u objetos no ordenables.</p>
+<h2>3. Trampas comunes con tablas hash y heaps</h2>
+      <p>Recuerda dos errores clásicos: intentar usar una lista mutable como clave de diccionario lanza <code>TypeError: unhashable type: 'list'</code>, y acceder a una clave inexistente con corchetes lanza <code>KeyError</code>. En <code>heapq</code>, si quieres un <em>max-heap</em> (sacar el mayor primero), la convención idiomática de Python consiste en insertar el valor numérico con signo negativo (<code>-prioridad</code>) y negar al extraer.</p>
+
+      <div class="code-playground" data-filename="error_key_hash.py" data-expected-error="KeyError">
+        <textarea class="code-editor" spellcheck="false">cuentas = {"Ana": 10000}
+print(cuentas["Fantasma"])</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>lista.count(x)</code> dentro de un bucle <code>for</code></div>
+        <p>Escribir <code>{x: lista.count(x) for x in lista}</code> recorre toda la lista en cada iteración (<code>O(n²)</code>). Usa <code>collections.Counter(lista)</code> o un diccionario acumulador para resolverlo en un solo recorrido <code>O(n)</code>.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: creer que un <code>heapq</code> está totalmente ordenado</div>
+        <p>Un min-heap solo garantiza que el elemento más pequeño está en la posición <code>0</code> (<code>heap[0]</code>), <strong>no</strong> que toda la lista esté ordenada de principio a fin. Para obtener los elementos ordenados debes extraerlos sucesivamente con <code>heapq.heappop()</code>.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 3</div>
+        <p>Construimos <code>IndiceHashCuentas</code> (tabla hash con encadenamiento) para localizar cuentas por titular en <code>O(1)</code> promedio y usamos un heap para priorizar transferencias urgentes por monto o vencimiento.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En una tabla hash con encadenamiento, ¿qué ocurre en el peor caso si todas las claves producen el mismo índice de cubeta?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: si todas colisionan en una sola cubeta, hay que recorrer la lista de esa cubeta."><input type="radio" name="m16l3q1" value="a" /> Sigue siendo <code>O(1)</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Todas las claves quedan en una misma cubeta y la búsqueda se degrada a un recorrido lineal O(n)."><input type="radio" name="m16l3q1" value="b" /> La búsqueda se degrada a <code>O(n)</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el encadenamiento maneja colisiones sin lanzar MemoryError."><input type="radio" name="m16l3q1" value="c" /> Lanza <code>MemoryError</code> inmediatamente.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M15) Si anotas un método que recibe una tabla de frecuencias <code>Counter[str]</code> y devuelve los <code>k</code> términos más comunes, ¿qué tipo de retorno usas?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: most_common(k) devuelve una lista de tuplas (elemento, frecuencia), no un único str."><input type="radio" name="m16l3q2" value="a" /> <code>-&gt; str</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: devuelve tuplas (str, int), no solo enteros."><input type="radio" name="m16l3q2" value="b" /> <code>-&gt; list[int]</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: list[tuple[str, int]] describe con exactitud el retorno de most_common()."><input type="radio" name="m16l3q2" value="c" /> <code>-&gt; list[tuple[str, int]]</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Cuál es el costo de insertar y extraer el mínimo en un montículo binario con <code>heapq.heappush</code> y <code>heapq.heappop</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Ambas operaciones reequilibran la altura del árbol binario completo en O(log n)."><input type="radio" name="m16l3q3" value="a" /> <code>O(log n)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: no recorre todos los elementos al insertar ni extraer."><input type="radio" name="m16l3q3" value="b" /> <code>O(n)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: O(1) solo aplica a consultar el mínimo heap[0] sin extraerlo."><input type="radio" name="m16l3q3" value="c" /> <code>O(1)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Una tabla hash mapea claves a cubetas mediante una función hash y ofrece búsqueda <code>O(1)</code> promedio.</li>
+          <li>Las colisiones se resuelven por encadenamiento (lista en cada cubeta) o direccionamiento abierto.</li>
+          <li><code>collections.Counter</code> cuenta frecuencias en <code>O(n)</code> evitando los bucles ocultos de <code>.count()</code>.</li>
+          <li><code>heapq</code> implementa un min-heap con <code>heappush</code>/<code>heappop</code> en <code>O(log n)</code> y mínimo en <code>O(1)</code>.</li>
+          <li>Para un max-heap en <code>heapq</code>, almacena prioridades negativas y niega el signo al extraer.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-leccion-3">Lección 4</a> escribirás desde cero búsqueda binaria <code>O(log n)</code>, ordenamiento por inserción y Merge Sort <code>O(n log n)</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-6"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m16-3-2"></div>
+
+  </main>
+</body>
+</html>

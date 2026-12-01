@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Usar sentencias if con listas — Libro de Python</title>
+  <meta name="description" content="Módulo 4 · Lección 4: Usar sentencias if con listas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L3 (if-elif-else) y M3-L1 (Bucle for) Al terminar..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Usar sentencias if con listas — Libro de Python" />
+  <meta property="og:description" content="Módulo 4 · Lección 4: Usar sentencias if con listas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L3 (if-elif-else) y M3-L1 (Bucle for) Al terminar..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Usar sentencias if con listas — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 4 · Lección 4: Usar sentencias if con listas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L3 (if-elif-else) y M3-L1 (Bucle for) Al terminar..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Usar sentencias if con listas","description":"Módulo 4 · Lección 4: Usar sentencias if con listas ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L3 (if-elif-else) y M3-L1 (Bucle for) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m4-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m4-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 4. Sentencias if</strong></p>
+    <h1>Lección 4. Usar sentencias if con listas</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 4 · Lección 4: Usar sentencias <code>if</code> con listas</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m4-leccion-3">M4-L3 (if-elif-else)</a> y <a href="#m3-leccion-1">M3-L1 (Bucle for)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Combinar <code>for</code> e <code>if</code> para detectar casos especiales mientras recorres una colección.</li>
+            <li>Comprobar si una lista está vacía de forma pythónica con <code>if lista:</code> antes de procesarla.</li>
+            <li>Cruzar una lista de pedidos contra un catálogo disponible usando <code>in</code> y normalización con <code>.lower()</code>.</li>
+            <li>Proteger accesos por índice aprovechando el cortocircuito (<code>if lista and lista[0] == ...:</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En una feria o un almacén las decisiones rara vez se toman sobre un dato suelto: se toman sobre pedidos enteros. Hay que detectar cuando el carrito llega vacío antes de cobrar, avisar si un producto específico se agotó sin cancelar el resto de la compra y validar la lista del cliente contra el catálogo real del local. Al unir <code>for</code>, <code>if</code> e <code>in</code> resuelves estos escenarios con muy pocas líneas.
+      </p>
+
+      <h2>1. Interceptar casos especiales dentro de un bucle <code>for</code></h2>
+      <p>
+        Cuando recorres una lista de compras, la mayoría de los productos sigue el flujo normal, pero uno o dos pueden requerir un aviso distinto (por ejemplo, un producto agotado o un ítem con descuento). Colocar un <code>if-else</code> dentro del <code>for</code> evalúa cada elemento por separado sin detener el recorrido de los demás.
+      </p>
+
+      <div class="code-playground" data-filename="pedido_almacen.py">
+        <textarea class="code-editor" spellcheck="false">productos = ["palta", "tomate", "cilantro"]
+
+for producto in productos:
+    if producto == "cilantro":
+        print("Lo siento, hoy no llegó cilantro fresco.")
+    else:
+        print(f"Agregando {producto} a tu bolsa.")
+
+print("Pedido revisado por completo.")</textarea>
+      </div>
+
+      <p>
+        Observa cómo trabajan juntos los dos niveles de indentación en <code>pedido_almacen.py</code>: el bucle <code>for producto in productos:</code> entrega cada cadena en orden; dentro del bucle (4 espacios), el <code>if producto == "cilantro":</code> decide qué mensaje mostrar (8 espacios); y finalmente la línea 9 sin sangría se ejecuta una sola vez al cerrar el bucle, confirmando que toda la bolsa fue revisada aunque faltara el cilantro.</p>
+      <p>
+        Este patrón de interceptar excepciones dentro de un recorrido aparece en casi cualquier aplicación real: saltar usuarios inactivos en una lista de envíos, resaltar productos con stock bajo en un inventario o aplicar un trato especial al administrador de un sistema sin duplicar bucles.
+      </p>
+
+      <h2>2. Verificar listas vacías con <code>if lista:</code></h2>
+      <p>
+        Si un cliente envía un carrito vacío (<code>[]</code>) y entras directo al <code>for</code>, el bucle da cero vueltas y el programa podría confirmar un pedido inexistente. Antes de iterar, comprueba si hay elementos escribiendo <code>if carrito:</code> (más limpio y pythónico que <code>if len(carrito) &gt; 0:</code>), porque una lista vacía es <em>falsy</em> y cualquier lista con al menos un elemento es <em>truthy</em>.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m4-4-a">En <code>carrito_vacio.py</code>, <code>carrito</code> parte vacío (<code>[]</code>). ¿Entrará al bucle <code>for</code> o saltará directo al <code>else</code>?</label>
+          <textarea id="pred-m4-4-a" class="predict-input" rows="2" placeholder="Anota qué mensaje aparecerá en pantalla..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>[]</code> es <em>falsy</em>, así que salta directo al <code>else:</code> e imprime el aviso de carrito vacío sin ejecutar el <code>for</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="carrito_vacio.py">
+        <textarea class="code-editor" spellcheck="false">carrito = []
+
+if carrito:
+    for item in carrito:
+        print(f"Procesando {item}...")
+    print("Compra confirmada.")
+else:
+    print("Tu carrito está vacío. Agrega al menos un producto.")</textarea>
+      </div>
+
+      <h2>3. Cruzar dos listas con <code>in</code> y proteger índices por cortocircuito</h2>
+      <p>
+        Para validar una lista de pedidos contra un catálogo fijo (guardado en una tupla inmutable <code>disponibles</code>), basta preguntar <code>if pedido in disponibles:</code> dentro del bucle. Así no tienes que escribir un <code>elif</code> por cada artículo del local: si mañana agregas diez productos nuevos a <code>disponibles</code>, la lógica del bucle sigue funcionando sin cambiar una sola línea de código.</p>
+      <p>
+        Nota también cómo combinamos dos capas de protección en <code>cruzar_catalogo.py</code>: primero <code>if not pedidos:</code> atrapa el caso borde de una solicitud vacía antes de entrar al bucle; y dentro del <code>else:</code>, cada elemento solicitado se contrasta contra la tupla de productos disponibles. Si el cliente escribe textos con mayúsculas mixtas o espacios sobrantes, conviene normalizar con <code>pedido.strip().lower()</code> en una variable temporal <code>limpio</code> antes de evaluar <code>limpio in disponibles</code>.
+      </p>
+
+      <div class="code-playground" data-filename="cruzar_catalogo.py">
+        <textarea class="code-editor" spellcheck="false">disponibles = ("palta", "tomate", "pan", "queso")
+pedidos = ["palta", "mango", "queso"]
+
+if not pedidos:
+    print("No hay productos solicitados.")
+else:
+    for pedido in pedidos:
+        if pedido in disponibles:
+            print(f"Disponible: {pedido}")
+        else:
+            print(f"Sin stock de: {pedido}")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Vacía <code>pedidos = []</code> en <code>cruzar_catalogo.py</code> y ejecuta de nuevo. Luego prueba con <code>pedidos = ["Palta", "pan"]</code> y corrige la línea del <code>if</code> usando <code>pedido.lower() in disponibles</code> para que reconozca <code>"Palta"</code>.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m4-pizza-demo">
+        <div class="widget-title">Demo interactiva "Pizzería": disponibles vs. solicitados</div>
+        <p style="font-size: 0.88rem; margin-bottom: 8px;">
+          Disponibles: <code>["champiñones", "aceitunas", "pepperoni", "queso extra"]</code>
+        </p>
+        <div class="demo-controls" id="m4-pizza-checks">
+          <label class="quiz-option"><input type="checkbox" value="champiñones" checked /> champiñones</label>
+          <label class="quiz-option"><input type="checkbox" value="papas fritas" checked /> papas fritas</label>
+          <label class="quiz-option"><input type="checkbox" value="queso extra" checked /> queso extra</label>
+          <label class="quiz-option"><input type="checkbox" value="piña" /> piña</label>
+        </div>
+        <div class="demo-code-line" id="m4-pizza-out" style="white-space: pre-wrap;"></div>
+      </div>
+
+      <p>
+        Si además necesitas consultar un índice específico como <code>pedidos[0]</code> o <code>pedidos[-1]</code> dentro de un <code>if</code>, protégelo siempre primero aprovechando el cortocircuito visto en la Lección 2: escribe <code>if pedidos and pedidos[0] == "palta":</code>. Como <code>pedidos</code> va a la izquierda, si la lista está vacía (<code>[]</code>) la condición se detiene de inmediato devolviendo <code>False</code> y jamás intenta leer la posición <code>0</code>. Sin esa guarda previa sobre una lista vacía, Python 3.12 detiene el programa con <code>IndexError: list index out of range</code>:
+      </p>
+
+      <div class="code-playground" data-filename="error_indice_vacia.py" data-expected-error="IndexError">
+        <textarea class="code-editor" spellcheck="false">pedidos = []
+if pedidos[0] == "palta":
+    print("Parte con palta")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: olvidar normalizar al buscar con <code>in</code></div>
+        <p>
+          <code>"Palta" in ("palta", "queso")</code> devuelve <code>False</code> porque la <code>P</code> mayúscula no coincide con <code>p</code>. Usa <code>item.strip().lower() in catalogo</code> cuando el catálogo esté en minúsculas para que los espacios y mayúsculas del usuario no rechacen un producto que sí existe en tu tienda ni obliguen al cliente a adivinar cómo escribiste cada nombre en el catálogo interno.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: invertir el orden del cortocircuito</div>
+        <p>
+          Escribir <code>if pedidos[0] == "palta" and pedidos:</code> falla con <code>IndexError: list index out of range</code> sobre <code>[]</code> porque evalúa <code>pedidos[0]</code> primero. Pon siempre la guarda <code>pedidos</code> a la izquierda para aprovechar el cortocircuito de <code>and</code>. Este hábito defensivo evita la mayoría de las caídas en producción cuando llegan listas vacías desde formularios o archivos externos.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m4-l4">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. (Esta lección) ¿Cuál es la forma más segura y pythónica de revisar si el primer elemento de <code>cola</code> es <code>"urgente"</code> aunque <code>cola</code> pueda venir vacía?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Si cola está vacía, el cortocircuito detiene el and antes de leer cola[0]."><input type="radio" name="qm4l4_1" value="a" /> <code>if cola and cola[0] == "urgente":</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: al evaluar cola[0] primero, lanzará IndexError si cola está vacía."><input type="radio" name="qm4l4_1" value="b" /> <code>if cola[0] == "urgente" and cola:</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: si cola está vacía, cola[0] lanza IndexError: list index out of range."><input type="radio" name="qm4l4_1" value="c" /> <code>if cola[0] == "urgente":</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M3) ¿Por qué conviene guardar <code>disponibles</code> como tupla en <code>disponibles = ("palta", "tomate")</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el operador in funciona tanto en listas como en tuplas."><input type="radio" name="qm4l4_2" value="a" /> Porque el operador <code>in</code> solo existe en tuplas.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no convierten strings a minúsculas automáticamente."><input type="radio" name="qm4l4_2" value="b" /> Porque ignora automáticamente mayúsculas y minúsculas.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Protege el catálogo fijo contra modificaciones accidentales mientras recorres los pedidos."><input type="radio" name="qm4l4_2" value="c" /> Porque el catálogo es fijo y la tupla evita mutarlo por accidente.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) Si <code>pendientes = []</code>, ¿cómo evalúa Python <code>if not pendientes:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: [] es falsy, por lo que not [] se convierte en True."><input type="radio" name="qm4l4_3" value="a" /> Como <code>False</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Una lista vacía es falsy y not la invierte a True, entrando al bloque."><input type="radio" name="qm4l4_3" value="b" /> Como <code>True</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: no lanza ningún error; es el patrón estándar para detectar listas vacías."><input type="radio" name="qm4l4_3" value="c" /> Lanza <code>ValueError</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Combina <code>for</code> e <code>if</code> para filtrar o destacar elementos especiales durante un recorrido.</li>
+        <li>Usa <code>if lista:</code> o <code>if not lista:</code> para detectar listas vacías de forma limpia.</li>
+        <li>Cruza pedidos contra un catálogo con <code>if item in disponibles:</code> en lugar de múltiples <code>elif</code>.</li>
+        <li>Normaliza con <code>.strip().lower()</code> antes de comprobar pertenencia de textos escritos por usuarios.</li>
+        <li>Protege índices con cortocircuito: <code>if lista and lista[0] == ...:</code> evita <code>IndexError</code> cuando la lista llega vacía. Ten presente también que si una variable puede recibir tanto <code>[]</code> como <code>None</code> (ambos son <em>falsy</em>), conviene verificar primero <code>if pedidos is None:</code> antes de evaluar el contenido de la lista. Combinar estas guardas con bucles <code>for</code> convierte datos reales incompletos en mensajes claros para el usuario final en lugar de caídas inesperadas.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m4-leccion-5">Lección 5 (Dar estilo a tus sentencias <code>if</code>)</a> aprenderás comparaciones encadenadas, <code>is None</code> y cómo escribir condicionales limpios bajo PEP 8.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-5-8"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-9"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-10"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-11"></div>
+    
+  </main>
+</body>
+</html>

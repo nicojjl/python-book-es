@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Mini Banco v4 — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Proyecto Mini Banco v4 — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proyecto Mini Banco v4 — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v4","description":"⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-proyecto-minibanco-v4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-proyecto-minibanco-v4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Proyecto Mini Banco v4</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos del proyecto">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m15-proyecto-minibanco-v3">Mini Banco v3 (M15)</a> y <a href="#m16-resumen">Módulo 16 completo</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al completar Mini Banco v4 podrás:</strong>
+          <ul>
+            <li>Indexar cuentas de <code>MiniBanco</code> con una tabla hash propia con encadenamiento (<code>IndiceHashCuentas</code>) en <code>O(1)</code> promedio.</li>
+            <li>Ordenar historiales de transacciones por monto o fecha con Merge Sort estable escrito a mano (<code>O(n log n)</code>).</li>
+            <li>Buscar montos exactos en historiales ordenados mediante búsqueda binaria <code>O(log n)</code> verificada por contador de comparaciones.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Proyecto Mini Banco v4</h1>
+
+      <p>Partiendo de la base tipada y probada de <a href="#m15-proyecto-minibanco-v3">Mini Banco v3 (M15)</a>, en <strong>Mini Banco v4</strong> (<code>docs/MINIBANCO.md</code>) preparamos al banco para atender miles de cuentas y transacciones sin degradar su rendimiento. Conservando intactos todos los nombres públicos anteriores (<code>CuentaBancaria</code>, <code>Transaccion</code>, <code>MiniBanco</code>), construirás un índice hash con encadenamiento, un ordenamiento Merge Sort estable propio y una búsqueda binaria verificada determinísticamente por contador de operaciones.</p>
+
+      <h2>1. Etapa 1 (Guiada): Índice hash con encadenamiento (<code>IndiceHashCuentas</code>)</h2>
+      <p>En esta primera etapa implementas <code>IndiceHashCuentas(capacidad=16)</code> con manejo de colisiones por encadenamiento (<code>guardar(titular, cuenta)</code>, <code>obtener(titular)</code> y <code>__len__</code>) para localizar cualquier <code>CuentaBancaria</code> en <code>O(1)</code> promedio sin usar un diccionario global oculto.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground demostrativo guardamos 3 cuentas en 4 cubetas y consultamos una existente y una inexistente. ¿Qué excepción lanza la inexistente?</p>
+      </details>
+
+      <div class="code-playground" data-filename="mb4_etapa1_demo.py">
+        <textarea class="code-editor" spellcheck="false">cubetas = [[] for _ in range(4)]
+def idx(clave):
+    return sum(ord(c) for c in clave) % 4
+
+for nombre, saldo in [("Camila", 12000), ("Mateo", 8000), ("Sofía", 15000)]:
+    cubetas[idx(nombre)].append((nombre, saldo))
+print("Distribución por cubetas:", [len(c) for c in cubetas])</textarea>
+      </div>
+
+      <div class="exercise-mount" data-exercise-id="ej-m16-mb-1"></div>
+
+      <h2>2. Etapa 2 (Aplicada): Merge Sort estable sobre transacciones (<code>O(n log n)</code>)</h2>
+      <p>Cuando un auditor pide el historial completo ordenado por <code>"monto"</code> o por <code>"fecha"</code>, debes ordenar de forma estable y garantizada en <code>O(n log n)</code>. En esta etapa implementas <code>merge_sort_transacciones(transacciones, clave="monto")</code> desde cero —sin llamar a <code>sorted()</code> ni <code>.sort()</code>— preservando el orden relativo de las transacciones con igual monto.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Si dos transacciones tienen el mismo monto <code>5000</code> (primero <code>"T1"</code> y luego <code>"T2"</code>), ¿cuál debe quedar primero tras un Merge Sort estable?</p>
+      </details>
+
+      <div class="code-playground" data-filename="mb4_etapa2_demo.py">
+        <textarea class="code-editor" spellcheck="false">txs = [{"id": "T1", "monto": 5000}, {"id": "T3", "monto": 2000}, {"id": "T2", "monto": 5000}]
+# Con mezcla usando <=, T1 permanece siempre antes que T2
+print("Entrada:", [t["id"] for t in txs])</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: romper la estabilidad o usar <code>sorted()</code> en el ejercicio</div>
+        <p>El analizador AST verifica que implementes la recursión y mezcla de Merge Sort sin delegar en <code>sorted()</code> ni <code>.sort()</code>, y las pruebas comprueban que en caso de empate se conserve el orden original.</p>
+      </div>
+
+      <div class="exercise-mount" data-exercise-id="ej-m16-mb-2"></div>
+
+      <h2>3. Etapa 3 (Reto): Búsqueda binaria <code>O(log n)</code> sobre historial ordenado</h2>
+      <p>En la etapa final combinas <code>merge_sort_transacciones</code> con <code>buscar_monto_binaria(transacciones_ordenadas, monto_objetivo)</code>: devuelves <code>(indice, comparaciones)</code> (o <code>(-1, comparaciones)</code> si no existe) y el juez verifica determinísticamente sobre 2048 transacciones que <code>comparaciones &lt;= 13</code> (imposible para un escaneo lineal <code>O(n)</code>).</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Sobre 2048 transacciones ordenadas, ¿cuál es el máximo teórico de pasos de búsqueda binaria (<code>log₂(2048) + 1</code>)?</p>
+      </details>
+
+      <div class="code-playground" data-filename="mb4_etapa3_demo.py">
+        <textarea class="code-editor" spellcheck="false">import math
+for n in (16, 256, 2048):
+    print(f"n={n:4d} -> max pasos binaria = {int(math.log2(n)) + 1}")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar búsqueda lineal disfrazada</div>
+        <p>El juez prueba <code>buscar_monto_binaria</code> con una lista grande y verifica tanto el índice devuelto como que el contador de comparaciones sea logarítmico (<code>&lt;= 13</code> para <code>n = 2048</code>) y que no se importe <code>bisect</code>.</p>
+      </div>
+
+      <div class="exercise-mount" data-exercise-id="ej-m16-mb-3"></div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Arquitectura de Mini Banco v4: qué hereda de v3 y qué optimiza</h2>
+<p>En el Módulo 15 dejaste el Mini Banco v3 con estructura modular limpia, validación de contratos, manejo de errores de negocio y una batería de pruebas deterministas. Sin embargo, al simular miles de clientes y decenas de miles de movimientos diarios, las operaciones lineales sobre listas empiezan a mostrar fatiga: buscar una cuenta recorriendo toda la cartera cuesta O(n), filtrar transferencias por rango de fechas recorriendo toda la cartola cuesta O(n) en cada consulta y detectar redes de transferencias sospechosas con bucles anidados se vuelve impracticable.</p>
+<p>Mini Banco v4 conserva intactas todas las invariantes de negocio de v1–v3 (saldos no negativos, montos estrictamente positivos, bitácora inmutable de movimientos y trazabilidad por identificador) y añade una capa algorítmica modular que acelera las cuatro operaciones más sensibles del sistema sin introducir dependencias externas:</p>
+<ul>
+<li><strong>Índice hash de cuentas y búsqueda binaria de cartola (Etapa 1):</strong> reemplaza el escaneo lineal de cuentas por un índice O(1) y localiza movimientos en cartolas ordenadas por fecha o marca de tiempo mediante búsqueda binaria O(log n) con conteo explícito de comparaciones.</li>
+<li><strong>Cola de transferencias y ranking de montos con heap (Etapa 2):</strong> procesa transferencias pendientes en orden FIFO estricto sin desplazamientos O(n) y mantiene el top-k de operaciones de mayor monto en tiempo O(n log k) para el panel de monitoreo.</li>
+<li><strong>Grafo de transferencias con BFS y detección de ciclos con DFS (Etapa 3):</strong> construye un grafo dirigido de flujos entre cuentas para calcular el grado mínimo de separación entre dos titulares y alertar sobre posibles triangulaciones o ciclos cerrados de lavado de dinero.</li>
+</ul>
+<p>Al completar las tres etapas contarás con métricas deterministas de operaciones ejecutadas —independientes de la velocidad del computador— que demuestran con evidencia numérica cómo cada estructura de datos del módulo resuelve un cuello de botella real del negocio bancario. Además, cada etapa incluye pruebas de borde con colecciones vacías, montos repetidos, cuentas inexistentes y grafos desconectados para confirmar que el rediseño algorítmico no rompe ninguna garantía previa del sistema ni depende de librerías externas fuera de la biblioteca estándar de Python 3.12.</p>
+<h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Sobre un historial ordenado de 2048 transacciones, ¿cuántas comparaciones hace como máximo la búsqueda binaria?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: 2048 es el peor caso de una búsqueda lineal O(n)."><input type="radio" name="m16mbq1" value="a" /> 2048</label>
+          <label class="quiz-option" data-feedback="¡Correcto! log₂(2048) = 11, así que como máximo 12 comparaciones."><input type="radio" name="m16mbq1" value="b" /> Alrededor de 12 (<code>O(log n)</code>).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 1024 es la mitad de la lista (todavía O(n))."><input type="radio" name="m16mbq1" value="c" /> 1024</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M15) Al añadir <code>merge_sort_transacciones</code> a Mini Banco v4, ¿qué conservas de Mini Banco v3?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Mismo paquete minibanco, mismos nombres públicos, anotaciones de tipos y suite de pruebas sin reescribir nada."><input type="radio" name="m16mbq2" value="a" /> La API pública, las anotaciones de tipos y las pruebas unitarias existentes.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Mini Banco nunca se reescribe desde cero entre módulos."><input type="radio" name="m16mbq2" value="b" /> Nada, se borran las clases de M13–M15.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: las excepciones de M14 siguen vigentes."><input type="radio" name="m16mbq2" value="c" /> Solo los comentarios.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Por qué <code>merge_sort_transacciones</code> debe ser estable?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: la estabilidad no reduce el uso de memoria."><input type="radio" name="m16mbq3" value="a" /> Para usar memoria <code>O(1)</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Merge Sort siempre es O(n log n)."><input type="radio" name="m16mbq3" value="b" /> Para convertirlo en <code>O(1)</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Así las transacciones con el mismo monto mantienen su orden cronológico original."><input type="radio" name="m16mbq3" value="c" /> Para conservar el orden relativo original entre transacciones con el mismo monto.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Checklist de autoevaluación (5 ítems)</h3>
+        <ul>
+          <li><code>IndiceHashCuentas</code> resuelve colisiones por encadenamiento y busca en <code>O(1)</code> promedio.</li>
+          <li><code>merge_sort_transacciones</code> ordena en <code>O(n log n)</code> estable sin usar <code>sorted()</code> ni <code>.sort()</code>.</li>
+          <li><code>buscar_monto_binaria</code> encuentra montos en <code>O(log n)</code> verificando el contador de comparaciones.</li>
+          <li>Se probaron todos los bordes: lista vacía, un elemento, duplicados y monto ausente.</li>
+          <li>Se conservó compatibilidad completa con la API pública de Mini Banco v3 (M15).</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en el <a href="#m17-leccion-1">Módulo 17: Regex y Procesamiento de Texto</a> extraerás y validarás cartolas bancarias y comprobantes usando expresiones regulares.</p>
+      </div>
+
+  </main>
+</body>
+</html>

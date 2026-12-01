@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Sentencias if — Libro de Python</title>
+  <meta name="description" content="Módulo 4 · Lección 3: Sentencias if ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L2 (Pruebas condicionales) Al terminar esta lección podrás:..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Sentencias if — Libro de Python" />
+  <meta property="og:description" content="Módulo 4 · Lección 3: Sentencias if ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L2 (Pruebas condicionales) Al terminar esta lección podrás:..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Sentencias if — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 4 · Lección 3: Sentencias if ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L2 (Pruebas condicionales) Al terminar esta lección podrás:..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Sentencias if","description":"Módulo 4 · Lección 3: Sentencias if ⏱ Tiempo estimado: 25–30 min 📌 Prerrequisitos: M4-L2 (Pruebas condicionales) Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m4-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m4-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 4. Sentencias if</strong></p>
+    <h1>Lección 3. Sentencias if</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 4 · Lección 3: Sentencias <code>if</code></h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m4-leccion-2">M4-L2 (Pruebas condicionales)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Construir cadenas exclusivas <code>if-elif-else</code> ordenando correctamente los umbrales.</li>
+            <li>Detectar y corregir ramas muertas causadas por condiciones mal ordenadas.</li>
+            <li>Distinguir cuándo usar <code>if-elif-else</code> (una sola opción) frente a varios <code>if</code> independientes (opciones acumulativas).</li>
+            <li>Usar una expresión ternaria corta para asignaciones binarias simples.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina programar la tarifa de un ascensor patrimonial o un pasaje de micro en Valparaíso con cuatro tramos según la edad: gratis para menores de 6 años, tarifa escolar hasta 17, adulto hasta 64 y adulto mayor desde 65. Si ordenas mal un <code>elif</code> o usas varios <code>if</code> cuando correspondía una cadena exclusiva, podrías cobrar dos tarifas a la misma persona o dejar un tramo inalcanzable.
+      </p>
+
+      <h2>1. De <code>if-else</code> a la cadena exclusiva <code>if-elif-else</code></h2>
+      <p>
+        Cuando existen exactamente dos caminos mutuamente excluyentes (por ejemplo, habilitado para votar o aún menor de edad), basta <code>if-else</code>. Cuando debes elegir <strong>una sola opción</strong> entre tres o más tramos, encadena <code>if</code>, uno o más <code>elif</code> y, si conviene, un <code>else</code> final. Python revisa las condiciones de arriba hacia abajo, <strong>ejecuta únicamente la primera que resulta <code>True</code></strong> y salta todo lo demás.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m4-3-a">En <code>tarifa_micro.py</code>, cambia mentalmente <code>edad = 65</code>. ¿En qué rama exacta entra y qué tarifa se imprime?</label>
+          <textarea id="pred-m4-3-a" class="predict-input" rows="2" placeholder="Indica la rama y el valor de tarifa..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>65 &lt; 6</code>, <code>65 &lt; 18</code> y <code>65 &lt; 65</code> son todas <code>False</code>, así que entra al <code>else:</code> y cobra <code>350</code> (adulto mayor).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="tarifa_micro.py">
+        <textarea class="code-editor" spellcheck="false">edad = 65
+
+if edad < 6:
+    tarifa = 0
+elif edad < 18:
+    tarifa = 250
+elif edad < 65:
+    tarifa = 700
+else:
+    tarifa = 350
+
+print(f"Tarifa del pasaje: ${tarifa}")</textarea>
+      </div>
+
+      <p>
+        Fíjate en la línea 5: no hace falta escribir <code>elif edad &gt;= 6 and edad &lt; 18:</code> porque si Python llegó hasta ahí es porque <code>edad &lt; 6</code> ya resultó <code>False</code>. Cada peldaño hereda automáticamente la negación de todos los peldaños superiores, manteniendo las condiciones breves y sin solapamientos.</p>
+      <p>
+        Al diseñar cualquier cadena <code>if-elif-else</code>, haz siempre la prueba de los <strong>valores borde</strong>: verifica qué pasa justo en los umbrales exactos (<code>6</code>, <code>18</code> y <code>65</code> en <code>tarifa_micro.py</code>). Cambiar un <code>&lt;</code> por un <code>&lt;=</code> desplaza el límite en una unidad entera y provoca que una persona de 18 años pague tarifa escolar por error. Mueve el deslizador interactivo de abajo justo sobre los valores 5, 6, 17, 18, 64 y 65 para ver cómo cambia la rama activa.
+      </p>
+
+      <div class="interactive-widget" id="m4-branch-demo">
+        <div class="widget-title">Diagrama interactivo: cadena <code>if-elif-else</code> por edad</div>
+        <div class="slice-sliders">
+          <label>edad: <strong id="m4-age-val">12</strong> <input type="range" id="m4-age-slider" min="1" max="80" value="12" /></label>
+        </div>
+        <div id="m4-branch-lines"></div>
+        <div class="demo-code-line" id="m4-branch-result" style="margin-top: 8px;"></div>
+      </div>
+
+      <h2>2. Ramas muertas por mal orden y múltiples <code>if</code> independientes</h2>
+      <p>
+        En una cadena <code>if-elif</code>, colocar primero una condición demasiado amplia secuestra los casos específicos que vienen debajo. Si escribes <code>if edad &gt;= 18:</code> antes de <code>elif edad &gt;= 65:</code>, cuando llega un pasajero de 70 años la primera prueba ya da <code>True</code> y la segunda rama jamás se ejecuta en toda la vida del programa (se convierte en una <strong>rama muerta</strong> o <em>dead code</em>). Para evitarlo, ordena siempre tus umbrales en una sola dirección: estrictamente crecientes (<code>&lt; 6</code>, <code>&lt; 18</code>, <code>&lt; 65</code>) o estrictamente decrecientes (<code>&gt;= 65</code>, <code>&gt;= 18</code>, <code>&gt;= 6</code>).
+      </p>
+      <p>
+        Por el contrario, cuando <strong>pueden cumplirse varias reglas al mismo tiempo</strong> (por ejemplo, acumular agregados en un completo o aplicar varios avisos del clima), debes usar sentencias <code>if</code> independientes sin <code>elif</code>. Y para asignaciones binarias muy cortas, existe la expresión ternaria <code>a if cond else b</code>:
+      </p>
+
+      <div class="code-playground" data-filename="multi_if_completo.py">
+        <textarea class="code-editor" spellcheck="false">agregados = ["palta", "tomate"]
+
+if "palta" in agregados:
+    print("Agregando palta.")
+if "chucrut" in agregados:
+    print("Agregando chucrut.")
+if "tomate" in agregados:
+    print("Agregando tomate.")
+
+temp = 24
+clima = "cálido" if temp &gt;= 22 else "fresco"
+print("Clima de hoy:", clima)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia el segundo y tercer <code>if</code> de <code>multi_if_completo.py</code> por <code>elif</code> y ejecuta de nuevo. Observa cómo deja de agregarse el tomate porque la cadena <code>if-elif</code> se detiene apenas encuentra <code>"palta"</code>. Pregúntate siempre si los casos son excluyentes (una sola tarifa, una sola categoría de temperatura) o acumulativos (varios beneficios o ingredientes a la vez) antes de decidir entre <code>elif</code> y varios <code>if</code>.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m4-branch-router">
+        <div class="widget-title">Ruteador animado: <code>if-elif-else</code> vs. múltiples <code>if</code></div>
+        <div class="slice-sliders">
+          <label>edad: <strong id="m4-br-age-val">20</strong> <input type="range" id="m4-br-age" min="0" max="80" value="20" /></label>
+        </div>
+        <div class="div-cards" id="m4-br-panels"></div>
+      </div>
+
+      <div class="interactive-widget" id="m4-predict-game">
+        <div class="widget-title">Juego: ¿Qué se imprime? (<span id="m4-pred-count">1/3</span>)</div>
+        <div class="demo-code-line" id="m4-pred-code" style="white-space: pre-wrap;"></div>
+        <div class="demo-controls" id="m4-pred-opts" style="margin-top: 10px;"></div>
+        <div id="m4-pred-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <h2>3. Error de sintaxis al dejar un <code>else:</code> sin bloque</h2>
+      <p>
+        Todo <code>if</code>, <code>elif</code> y <code>else</code> abre un bloque subordinado que exige al menos una instrucción indentada con 4 espacios debajo. Si escribes <code>else:</code> y olvidas la sangría de la línea siguiente —o dejas el bloque vacío sin nada dentro—, Python 3.12 detiene el programa antes de empezar con el mensaje real <code>IndentationError: expected an indented block after 'else' statement</code>. Recuerda que si no necesitas hacer nada en el caso contrario, la solución más limpia es omitir el <code>else:</code> por completo:
+      </p>
+
+      <div class="code-playground" data-filename="error_else_vacio.py" data-expected-error="IndentationError">
+        <textarea class="code-editor" spellcheck="false">edad = 10
+if edad &gt;= 18:
+    print("Adulto")
+else:
+print("Menor")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: rama muerta en <code>elif</code></div>
+        <p>
+          Si pones <code>if nota &gt;= 4.0:</code> antes de <code>elif nota &gt;= 6.0:</code>, un <code>6.5</code> entrará siempre en la primera rama. Ordena los umbrales de mayor a menor (<code>&gt;= 6.0</code> antes que <code>&gt;= 4.0</code>) o de menor a mayor (<code>&lt; 4.0</code> antes que <code>&lt; 6.0</code>).
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: anidar expresiones ternarias</div>
+        <p>
+          Usa <code>a if cond else b</code> solo para dos opciones cortas y directas, como elegir una etiqueta de estado o un texto breve. Si hay tres o más casos, o si alguna rama requiere más de una instrucción, escribe siempre una cadena <code>if-elif-else</code> clara y con 4 espacios de sangría para que cualquier persona pueda leerla sin descifrar paréntesis anidados.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m4-l3">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. (Esta lección) Si escribes <code>if edad &gt;= 18: ... elif edad &gt;= 65: ...</code> con <code>edad = 70</code>, ¿qué rama se ejecuta?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! 70 &gt;= 18 es True primero, así que la rama elif edad &gt;= 65 queda como código muerto."><input type="radio" name="qm4l3_1" value="a" /> La primera (<code>edad &gt;= 18</code>); la segunda nunca se alcanza.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: if-elif ejecuta la primera coincidencia, no la más específica."><input type="radio" name="qm4l3_1" value="b" /> La segunda (<code>edad &gt;= 65</code>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: en una cadena if-elif solo corre una rama como máximo."><input type="radio" name="qm4l3_1" value="c" /> Ambas ramas.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M3) ¿Qué función integrada del Módulo 3 devuelve el valor máximo de una lista de temperaturas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: sum() devuelve la suma total, no el máximo."><input type="radio" name="qm4l3_2" value="a" /> <code>sum(temps)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: len() devuelve la cantidad de elementos."><input type="radio" name="qm4l3_2" value="b" /> <code>len(temps)</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! max(temps) devuelve el mayor elemento de la colección."><input type="radio" name="qm4l3_2" value="c" /> <code>max(temps)</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) Un pedido puede llevar simultáneamente descuento por socio y despacho gratis. ¿Qué estructura debes usar?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: if-elif impediría aplicar el segundo beneficio si ya se cumplió el primero."><input type="radio" name="qm4l3_3" value="a" /> Una cadena <code>if-elif-else</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Como ambas condiciones pueden cumplirse a la vez, corresponden dos if independientes."><input type="radio" name="qm4l3_3" value="b" /> Dos sentencias <code>if</code> independientes.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: una expresión ternaria elige solo uno de dos valores."><input type="radio" name="qm4l3_3" value="c" /> Una expresión ternaria.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Usa <code>if-elif-else</code> cuando solo una rama entre varias deba ejecutarse.</li>
+        <li>Ordena los umbrales de forma consistente para no dejar ramas muertas.</li>
+        <li>Usa varios <code>if</code> separados cuando puedan cumplirse varias condiciones a la vez.</li>
+        <li>El <code>else</code> final es opcional; omitirlo o cerrarlo con <code>elif</code> evita aceptar datos fuera de rango.</li>
+        <li>Reserva el ternario <code>a if cond else b</code> para asignaciones cortas de dos caminos y nunca anides dos ternarios en la misma línea porque se vuelven ilegibles. Antes de cerrar cualquier bloque condicional, haz una tabla mental con al menos cuatro casos de prueba: una entrada normal por cada rama, el valor exacto del umbral límite y un caso inesperado fuera del rango habitual para confirmar que ninguna rama queda muerta ni devuelve una tarifa equivocada.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m4-leccion-4">Lección 4 (Usar sentencias <code>if</code> con listas)</a> combinarás condicionales con bucles <code>for</code>, validación de listas vacías y cruce de catálogos.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-5-3"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-4"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-5"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-6"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-7"></div>
+    
+  </main>
+</body>
+</html>

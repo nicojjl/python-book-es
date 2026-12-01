@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Tu entorno: navegador y, opcionalmente, tu computador — Libro de Python</title>
+  <meta name="description" content="Módulo 0 · Lección 4: Tu entorno: navegador y, opcionalmente, tu computador ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L3: Cómo se aprende a..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Tu entorno: navegador y, opcionalmente, tu computador — Libro de Python" />
+  <meta property="og:description" content="Módulo 0 · Lección 4: Tu entorno: navegador y, opcionalmente, tu computador ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L3: Cómo se aprende a..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Tu entorno: navegador y, opcionalmente, tu computador — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 0 · Lección 4: Tu entorno: navegador y, opcionalmente, tu computador ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L3: Cómo se aprende a..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Tu entorno: navegador y, opcionalmente, tu computador","description":"Módulo 0 · Lección 4: Tu entorno: navegador y, opcionalmente, tu computador ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L3: Cómo se aprende a...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m0-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m0-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 0. Antes de empezar a programar</strong></p>
+    <h1>Lección 4. Tu entorno: navegador y, opcionalmente, tu computador</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 0 · Lección 4: Tu entorno: navegador y, opcionalmente, tu computador</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m0-leccion-3">M0-L3: Cómo se aprende a programar</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Usar los botones del playground y del juez interactivo (Ejecutar, Comprobar, Restablecer y Pedir pista).</li>
+            <li>Inspeccionar desde Python qué versión exacta del intérprete está corriendo en tu entorno.</li>
+            <li>Distinguir entre la terminal del sistema operativo y el intérprete interactivo de Python (REPL).</li>
+            <li>Instalar Python 3.12 en local de forma opcional cuando decidas crear proyectos fuera del navegador.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Uno de los mayores frenos al empezar a programar suele ser pelear dos horas con instaladores antes de escribir una sola línea de código. Por eso este libro trae un taller completo dentro de tu propio navegador: abres la página, escribes Python y ves resultados al instante. En esta lección aprenderás a sacarle todo el provecho a los playgrounds del libro y, como opción voluntaria, tendrás una guía breve para instalar Python 3.12 en tu computador cuando quieras dar el salto a proyectos locales.
+      </p>
+
+      <h2>1. Cómo funcionan los playgrounds y el juez del libro</h2>
+      <p>
+        En cada lección encontrarás dos tipos de cajas de código. La primera es el <strong>campo de pruebas</strong> (<em>playground</em>): sirve para experimentar libremente con los botones <strong>▶ Ejecutar</strong> (corre tu código), <strong>Copiar</strong> (copia el texto al portapapeles) y <strong>Restablecer</strong> (vuelve al código original si lo rompiste jugando).
+      </p>
+      <p>
+        La segunda caja es un <strong>ejercicio con juez automático</strong>. Además de <strong>▶ Ejecutar</strong> (para probar libremente), incluye <strong>✓ Comprobar</strong>, que corre pruebas automáticas sobre tu salida y revisa la estructura de tu código para asegurarse de que aplicaste el concepto pedido. Tus borradores y ejercicios resueltos se guardan en el almacenamiento local de tu navegador (<code>localStorage</code>) sin crear cuentas ni enviar datos a servidores externos.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m0-4-a">Al ejecutar <code>hola_entorno.py</code>, ¿se modificará algún archivo de tu disco duro o todo ocurre de forma segura dentro del navegador?</label>
+          <textarea id="pred-m0-4-a" class="predict-input" rows="2" placeholder="Anota tu predicción..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> todo corre aislado en tu navegador (Pyodide), sin tocar tus archivos reales del computador.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="hola_entorno.py">
+        <textarea class="code-editor" spellcheck="false">print("Entorno listo en el navegador")
+print("Puedes editar, romper y restablecer sin riesgo")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Edita el texto de <code>hola_entorno.py</code>, ejecútalo y luego pulsa <strong>Restablecer</strong> para comprobar cómo recuperas la versión inicial en un clic.
+        </p>
+      </div>
+
+      <h2>2. Consultar tu versión de Python desde el propio código</h2>
+      <p>
+        A veces necesitarás saber con qué versión exacta de Python estás trabajando, porque versiones antiguas no incluyen funciones modernas. Python trae un módulo integrado llamado <code>sys</code> que permite consultar ese dato en dos líneas.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m0-4-b">Observa <code>verificar_python.py</code>. ¿Mostrará la versión principal de Python (por ejemplo, 3.12) junto con el nombre de la plataforma donde corre?</label>
+          <textarea id="pred-m0-4-b" class="predict-input" rows="2" placeholder="Escribe qué esperas ver..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> imprime la versión de Python y la plataforma (en el navegador verás <code>emscripten</code>, el motor WebAssembly de Pyodide).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="verificar_python.py">
+        <textarea class="code-editor" spellcheck="false">import sys
+
+print("Versión:", sys.version.split()[0])
+print("Plataforma:", sys.platform)</textarea>
+      </div>
+
+      <p>
+        En los módulos más avanzados también verás un <strong>sistema de archivos virtual</strong> (<em>VFS</em>) dentro del navegador con archivos de práctica como <code>alicia.txt</code> o <code>numeros.json</code>, que puedes reiniciar cuando quieras.
+      </p>
+
+      <div class="code-playground" data-filename="saludo_terminal.py">
+        <textarea class="code-editor" spellcheck="false">print("Modo navegador: listo para practicar")
+print("Atajo útil: pulsa / o S fuera del editor para buscar en el libro")</textarea>
+      </div>
+
+      <h2>3. Opcional: instalar Python 3.12 en tu computador</h2>
+      <p>
+        No necesitas hacer este paso ahora: puedes completar los 18 módulos enteramente desde el navegador. Cuando quieras crear tus propios programas en disco, abre el bloque desplegable siguiente según tu sistema operativo.
+      </p>
+
+      <details class="under-the-hood">
+        <summary>💻 Guía opcional de instalación local (Windows, macOS y Linux)</summary>
+        <p><strong>1. Instalar Python 3.12:</strong></p>
+        <ul>
+          <li><strong>Windows:</strong> descarga el instalador oficial desde <code>python.org/downloads</code>. En la primera pantalla, marca obligatoriamente la casilla <strong>"Add python.exe to PATH"</strong> antes de pulsar <em>Install Now</em>.</li>
+          <li><strong>macOS:</strong> descarga el instalador <code>.pkg</code> desde <code>python.org/downloads</code> o instala con Homebrew ejecutando <code>brew install python@3.12</code>.</li>
+          <li><strong>Linux (Ubuntu/Debian):</strong> abre la terminal y ejecuta <code>sudo apt update &amp;&amp; sudo apt install python3 python3-venv</code>.</li>
+        </ul>
+        <p><strong>2. Abrir la terminal y verificar:</strong> escribe <code>python --version</code> (Windows) o <code>python3 --version</code> (macOS/Linux). Deberías ver <code>Python 3.12.x</code>.</p>
+        <p><strong>3. Elegir un editor de código:</strong> instala <strong>Visual Studio Code</strong> (gratuito) junto con la extensión oficial de Python. Crea un archivo <code>hola.py</code> y ejecútalo desde la terminal con <code>python3 hola.py</code>.</p>
+      </details>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: confundir "Ejecutar" con "Comprobar"</div>
+        <p>
+          En un ejercicio con juez, pulsar <strong>▶ Ejecutar</strong> solo corre tu programa para que veas la salida, pero <strong>no</strong> marca el ejercicio como resuelto. Para que el juez evalúe todos los casos de prueba y actualice tu progreso, debes pulsar <strong>✓ Comprobar</strong>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: confundir la terminal del sistema con el REPL (<code>&gt;&gt;&gt;</code>)</div>
+        <p>
+          En tu computador, si ves <code>$</code> o <code>C:\&gt;</code> estás en la terminal del sistema y ahí lanzas scripts con <code>python3 hola.py</code>. Si ves <code>&gt;&gt;&gt;</code> ya estás dentro del intérprete interactivo de Python: escribir <code>python3 hola.py</code> allí arrojará un <code>SyntaxError</code>.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) ¿Para qué sirve el botón "Restablecer" en un playground o ejercicio?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Restablecer solo afecta al editor actual, no borra todo el progreso del libro.">
+            <input type="radio" name="q-m0-4-1" value="a" /> Borra todo tu progreso de los 18 módulos.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Devuelve el editor actual a su código inicial sin riesgo.">
+            <input type="radio" name="q-m0-4-1" value="b" /> Restaura el código original de ese editor para empezar de nuevo.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: para evaluar el ejercicio se usa el botón Comprobar.">
+            <input type="radio" name="q-m0-4-1" value="c" /> Envía el ejercicio al juez para calificarlo.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso de M0-L3) Si te atascas en un ejercicio y quieres seguir el método de este libro, ¿qué conviene hacer primero?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: mirar la solución al instante impide consolidar el aprendizaje.">
+            <input type="radio" name="q-m0-4-2" value="a" /> Copiar la solución oficial de inmediato sin probar nada.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: cerrar el libro no te ayuda a diagnosticar el fallo.">
+            <input type="radio" name="q-m0-4-2" value="b" /> Reinstalar el navegador.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Probar, leer el error y usar Pedir pista te ayuda a aprender de forma activa.">
+            <input type="radio" name="q-m0-4-2" value="c" /> Leer el error, intentar una corrección y usar el botón Pedir pista si sigues bloqueado.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. (Aplicación) Estás en tu computador, ves el símbolo <code>&gt;&gt;&gt;</code> en la ventana y escribes <code>python3 hola.py</code>, obteniendo <code>SyntaxError</code>. ¿Por qué ocurrió?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! El símbolo &gt;&gt;&gt; indica que ya estás dentro del REPL de Python, no en la terminal del sistema.">
+            <input type="radio" name="q-m0-4-3" value="a" /> Porque ya estás dentro del REPL de Python y ese comando pertenece a la terminal del sistema.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: la extensión .py es completamente correcta para un script.">
+            <input type="radio" name="q-m0-4-3" value="b" /> Porque los archivos de Python no deben terminar en <code>.py</code>.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python 3.12 sí ejecuta archivos con python3 hola.py desde la terminal.">
+            <input type="radio" name="q-m0-4-3" value="c" /> Porque Python 3.12 eliminó el modo archivo.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Familiarízate con el flujo completo del juez (<strong>Ejecutar → Comprobar</strong>) resolviendo estos tres ejercicios cortos sobre tu entorno de trabajo.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-4-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-4-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-4-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>El libro corre Python 3 en tu navegador (Pyodide) sin instalar nada ni tocar tus archivos reales.</li>
+          <li>Usa <strong>▶ Ejecutar</strong> para probar libremente y <strong>✓ Comprobar</strong> para que el juez evalúe tu ejercicio.</li>
+          <li>Tus borradores y avances se guardan localmente en tu navegador (<code>localStorage</code>).</li>
+          <li>Con <code>import sys</code> puedes inspeccionar la versión exacta de Python en cualquier entorno.</li>
+          <li>La instalación local de Python 3.12 es 100 % opcional y queda disponible cuando quieras crear proyectos propios.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m0-leccion-5">Lección 5: Leer un error</a> perderás el miedo a los mensajes rojos aprendiendo a diagnosticar los 5 errores más comunes de Python.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

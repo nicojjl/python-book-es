@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 7 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 7 En este módulo aprendiste a estructurar programas reales en bloques reutilizables mediante funciones ( def ). Ahora distingues con..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 7 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 7 En este módulo aprendiste a estructurar programas reales en bloques reutilizables mediante funciones ( def ). Ahora distingues con..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 7 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 7 En este módulo aprendiste a estructurar programas reales en bloques reutilizables mediante funciones ( def ). Ahora distingues con..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 7","description":"Resumen del Módulo 7 En este módulo aprendiste a estructurar programas reales en bloques reutilizables mediante funciones ( def ). Ahora distingues con...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m7-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m7-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 7. Funciones</strong></p>
+    <h1>Resumen del Módulo 7</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 7</h1>
+      <p>
+        En este módulo aprendiste a estructurar programas reales en bloques reutilizables mediante funciones
+        (<code>def</code>). Ahora distingues con claridad entre parámetros y argumentos, sabes devolver datos útiles
+        con <code>return</code> en lugar de quedarte atrapado en <code>print()</code>, comprendes cómo funciona el alcance
+        local frente al global y sabes proteger listas originales enviando copias con <code>lista[:]</code> o diseñando
+        funciones puras.
+      </p>
+      <p>
+        También dominaste la flexibilidad de <code>*args</code> y <code>**kwargs</code> respetando el orden estricto de
+        firma, organizaste funciones en módulos <code>.py</code> propios protegidos con
+        <code>if __name__ == "__main__":</code>, y aplicaste las convenciones de estilo PEP 8 y el principio de
+        responsabilidad única para mantener tu código limpio, legible y fácil de probar.
+      </p>
+
+      <h2>Insignias del Módulo 7</h2>
+      <div class="badge-grid" id="m7-badges">
+        <div class="mod-badge" data-badge="creador">
+          <div class="mod-badge-title">🛠️ Creador de funciones</div>
+          <div class="mod-badge-desc">Completa las Lecciones 1 y 2 del Módulo 7.</div>
+        </div>
+        <div class="mod-badge" data-badge="devolvedor">
+          <div class="mod-badge-title">🎁 Devolvedor</div>
+          <div class="mod-badge-desc">Completa la Lección 3 del Módulo 7.</div>
+        </div>
+        <div class="mod-badge" data-badge="guardian2">
+          <div class="mod-badge-title">🛡️ Guardián de listas 2</div>
+          <div class="mod-badge-desc">Resuelve el Ejercicio 8-11 (copia en función).</div>
+        </div>
+        <div class="mod-badge" data-badge="infinitos">
+          <div class="mod-badge-title">♾️ Argumentos infinitos</div>
+          <div class="mod-badge-desc">Completa la Lección 5 (<code>*args</code> y <code>**kwargs</code>).</div>
+        </div>
+        <div class="mod-badge" data-badge="modularizador">
+          <div class="mod-badge-title">📦 Modularizador</div>
+          <div class="mod-badge-desc">Completa la Lección 6 (módulos e imports).</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 7</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m7-print-cheat">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m7-download-cheat">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Definir función</td><td><code>def f(a, b=1):</code></td><td>Declara receta con parámetro obligatorio y opcional.</td></tr>
+          <tr><td>Devolver valor</td><td><code>return resultado</code></td><td>Entrega el resultado al llamador (sin <code>return</code> devuelve <code>None</code>).</td></tr>
+          <tr><td>Default seguro</td><td><code>def f(x, lista=None):</code></td><td>Evita compartir una lista mutable entre llamadas distintas.</td></tr>
+          <tr><td>Proteger lista</td><td><code>procesar(mi_lista[:])</code></td><td>Envía una copia superficial para mantener intacto el original.</td></tr>
+          <tr><td><code>*args</code> / <code>**kwargs</code></td><td><code>def f(*args, **kwargs):</code></td><td>Recoge posicionales en tupla y pares clave-valor en diccionario.</td></tr>
+          <tr><td>Importar módulo</td><td><code>from mod import fn as alias</code></td><td>Reutiliza funciones de otro archivo <code>.py</code> sin colisiones.</td></tr>
+          <tr><td>Guardia principal</td><td><code>if __name__ == "__main__":</code></td><td>Ejecuta pruebas solo al correr el archivo directamente.</td></tr>
+          <tr><td>PEP 8 funciones</td><td><code>snake_case</code>, 2 líneas</td><td>Nombres claros, sin espacios en <code>k=v</code> y docstrings.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores típicos para recordar</h2>
+      <ul>
+        <li>Usar <code>print()</code> en lugar de <code>return</code> y recibir <code>None</code> (<code>TypeError</code> con <code>NoneType</code> al operar después).</li>
+        <li>Declarar <code>lista=[]</code> como valor por defecto y contaminar llamadas futuras en lugar de usar <code>None</code>.</li>
+        <li>Intentar leer una variable local fuera de la función (<code>NameError</code>) o mutar una global con <code>+=</code> adentro (<code>UnboundLocalError</code>).</li>
+        <li>Usar <code>from modulo import *</code> o nombrar archivos propios igual que módulos estándar (<code>math.py</code>).</li>
+      </ul>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final antes de pasar al Módulo 8.</p>
+
+      <div class="quiz-container" id="mod7-quiz">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Qué palabra clave define una función en Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q1" value="a" /> <code>function</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q1" value="b" /> <code>def</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q1" value="c" /> <code>fn</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. ¿Cuál es la diferencia entre parámetro y argumento?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q2" value="a" /> El parámetro es la variable en <code>def</code>; el argumento es el valor pasado al llamar.</label>
+            <label class="quiz-option"><input type="radio" name="m7q2" value="b" /> Son exactamente lo mismo.</label>
+            <label class="quiz-option"><input type="radio" name="m7q2" value="c" /> El parámetro solo existe en módulos.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. ¿Dónde deben colocarse los parámetros con valor por defecto en <code>def</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q3" value="a" /> Siempre al principio.</label>
+            <label class="quiz-option"><input type="radio" name="m7q3" value="b" /> En cualquier posición.</label>
+            <label class="quiz-option"><input type="radio" name="m7q3" value="c" /> Después de todos los parámetros sin valor por defecto.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Qué devuelve una función si no tiene sentencia <code>return</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q4" value="a" /> <code>0</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q4" value="b" /> <code>None</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q4" value="c" /> <code>False</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">5. ¿Cómo pasas una lista a una función evitando que modifique la original?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q5" value="a" /> <code>mi_funcion(lista[:])</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q5" value="b" /> <code>mi_funcion(lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q5" value="c" /> <code>mi_funcion(*lista)</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">6. ¿En qué tipo de dato agrupa Python los argumentos recibidos por <code>*args</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q6" value="a" /> Una lista.</label>
+            <label class="quiz-option"><input type="radio" name="m7q6" value="b" /> Un diccionario.</label>
+            <label class="quiz-option"><input type="radio" name="m7q6" value="c" /> Una tupla.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿En qué tipo de dato agrupa Python los pares recibidos por <code>**kwargs</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q7" value="a" /> Una tupla.</label>
+            <label class="quiz-option"><input type="radio" name="m7q7" value="b" /> Un diccionario.</label>
+            <label class="quiz-option"><input type="radio" name="m7q7" value="c" /> Un conjunto.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">8. Tras <code>from pizza import hacer_pizza as hp</code>, ¿cómo llamas a la función?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q8" value="a" /> <code>hp()</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q8" value="b" /> <code>pizza.hp()</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q8" value="c" /> <code>hacer_pizza()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">9. ¿Por qué no se recomienda <code>from modulo import *</code> en proyectos reales?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q9" value="a" /> Porque no funciona en Python 3.</label>
+            <label class="quiz-option"><input type="radio" name="m7q9" value="b" /> Porque borra el módulo original.</label>
+            <label class="quiz-option"><input type="radio" name="m7q9" value="c" /> Porque puede provocar conflictos de nombres y hace el código menos legible.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. Según PEP 8, ¿cómo se escribe un parámetro con valor por defecto?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m7q10" value="a" /> <code>def fn(color = "rojo"):</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q10" value="b" /> <code>def fn(color="rojo"):</code></label>
+            <label class="quiz-option"><input type="radio" name="m7q10" value="c" /> <code>def Fn(Color="rojo"):</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <p class="lesson-next">
+        <strong>Siguiente paso:</strong> Ya dominas funciones y módulos. En el
+        <a href="#m8-leccion-1">Módulo 8 · Lección 1: Crear y usar una clase</a> aprenderás a agrupar datos y funciones
+        relacionadas dentro de objetos propios.
+      </p>
+
+  </main>
+</body>
+</html>

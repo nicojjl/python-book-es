@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen de la Ruta: Bases de datos — Libro de Python</title>
+  <meta name="description" content="Resumen de la Ruta: Bases de Datos (sqlite3) En esta ruta opcional aprendiste a modelar datos relacionales con sqlite3 de la biblioteca estándar de..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdb-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen de la Ruta: Bases de datos — Libro de Python" />
+  <meta property="og:description" content="Resumen de la Ruta: Bases de Datos (sqlite3) En esta ruta opcional aprendiste a modelar datos relacionales con sqlite3 de la biblioteca estándar de..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdb-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen de la Ruta: Bases de datos — Libro de Python" />
+  <meta name="twitter:description" content="Resumen de la Ruta: Bases de Datos (sqlite3) En esta ruta opcional aprendiste a modelar datos relacionales con sqlite3 de la biblioteca estándar de..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen de la Ruta: Bases de datos","description":"Resumen de la Ruta: Bases de Datos (sqlite3) En esta ruta opcional aprendiste a modelar datos relacionales con sqlite3 de la biblioteca estándar de...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mdb-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mdb-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Bases de datos</strong></p>
+    <h1>Resumen de la Ruta: Bases de datos</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Resumen de la Ruta: Bases de Datos (sqlite3)</h1>
+<p>En esta ruta opcional aprendiste a modelar datos relacionales con <code>sqlite3</code> de la biblioteca estándar de Python: desde crear tablas con restricciones hasta proteger consultas contra inyección SQL, cruzar tablas con <code>JOIN</code>, acelerar búsquedas con índices y garantizar atomicidad mediante transacciones.</p>
+<p>Consulta esta guía rápida siempre que necesites verificar la sintaxis exacta de conexión, restricciones, consultas parametrizadas o transacciones en <code>sqlite3</code>.</p>
+<h2>Tabla rápida de comandos y patrones en sqlite3</h2>
+<table class="summary-table">
+  <thead><tr><th scope="col">Necesidad</th><th scope="col">Construcción SQL / Python</th><th scope="col">Regla clave</th></tr></thead>
+  <tbody>
+    <tr><td>Conexión efímera o en disco</td><td><code>sqlite3.connect(":memory:")</code> / <code>"datos.db"</code></td><td>En Pyodide <code>:memory:</code> es efímero</td></tr>
+    <tr><td>Leer columnas por nombre</td><td><code>con.row_factory = sqlite3.Row</code></td><td>Convierte con <code>dict(fila)</code></td></tr>
+    <tr><td>Activar claves foráneas</td><td><code>PRAGMA foreign_keys = ON</code></td><td>Ejecutar en cada nueva conexión</td></tr>
+    <tr><td>Evitar inyección SQL</td><td><code>con.execute(sql, (val,))</code></td><td>Nunca usar <span lang="en">f-strings</span>; coma en tupla de 1</td></tr>
+    <tr><td>Orden determinista y nulos</td><td><code>ORDER BY col, id</code> / <code>COALESCE(SUM(x), 0)</code></td><td><code>SUM</code> vacío devuelve <code>None</code> sin <code>COALESCE</code></td></tr>
+    <tr><td>Transacción «todo o nada»</td><td><code>with con:</code></td><td><code>commit</code> al salir bien; <code>rollback</code> al fallar</td></tr>
+    <tr><td>Verificar uso de índice</td><td><code>EXPLAIN QUERY PLAN SELECT ...</code></td><td>Busca <code>SEARCH ... USING INDEX</code></td></tr>
+  </tbody>
+</table>
+<h2>Errores frecuentes y cómo diagnosticarlos rápido</h2>
+<p>Cuando algo falle al trabajar con <code>sqlite3</code>, el nombre de la excepción te da de inmediato la pista exacta: <code>OperationalError</code> suele indicar una tabla o columna mal escrita o faltante (<code>no such table</code>) o un uso inválido de agregados en <code>WHERE</code>; <code>IntegrityError</code> revela que intentaste violar una regla del esquema (<code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code> o <code>FOREIGN KEY</code>); y <code>ProgrammingError</code> aparece cuando la cantidad de marcadores <code>?</code> no coincide con el largo de la tupla de parámetros (muy típico al olvidar la coma en una tupla de un elemento como <code>(codigo,)</code>).</p>
+<p>Recuerda también las tres salvaguardas de producción que vimos en esta ruta: activa <code>PRAGMA foreign_keys = ON</code> en cada conexión, protege siempre <code>SUM()</code> con <code>COALESCE(SUM(...), 0)</code> y usa <code>ORDER BY</code> con desempate único para garantizar resultados reproducibles.</p>
+<p>Además, nunca olvides que <code>:memory:</code> en Pyodide es ideal para aprender y probar consultas deterministas al instante, pero cualquier proyecto real que deba recordar usuarios, inventarios o movimientos entre ejecuciones necesita abrir una ruta de archivo local en Python 3.12 y proteger todas sus escrituras con <code>with con:</code>. Mantener esa frontera clara entre pruebas efímeras en navegador y almacenamiento persistente en disco evitará sorpresas al desplegar tus proyectos.</p>
+<h2>Criterios de diseño antes de pasar a Mini Banco v7</h2>
+<p>Antes de escribir el código final de Mini Banco v7, recuerda mantener siempre la lógica de negocio separada de la persistencia: si tu repositorio SQLite expone exactamente los mismos métodos públicos que el repositorio en memoria o JSON (<code>registrar_cuenta</code>, <code>obtener_cuenta</code>, <code>transferir</code>), cualquier módulo que los consuma podrá cambiar de almacenamiento sin modificar sus pruebas ni su interfaz.</p>
+<p>Asegúrate también de delegar en el motor relacional las invariantes estructurales (<code>CHECK (saldo &gt;= 0)</code>, <code>CHECK (monto &gt; 0)</code>, <code>FOREIGN KEY</code>), filtrar y ordenar en SQL con desempate determinista y cerrar tus conexiones cuando trabajes en scripts locales de Python 3.12.</p>
+
+  </main>
+</body>
+</html>

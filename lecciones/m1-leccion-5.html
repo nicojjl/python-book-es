@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Comentarios — Libro de Python</title>
+  <meta name="description" content="Módulo 1 · Lección 5: Comentarios ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M1-L4: Números Al terminar esta lección podrás: Escribir comentarios de..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-5.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Comentarios — Libro de Python" />
+  <meta property="og:description" content="Módulo 1 · Lección 5: Comentarios ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M1-L4: Números Al terminar esta lección podrás: Escribir comentarios de..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-5.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Comentarios — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 1 · Lección 5: Comentarios ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M1-L4: Números Al terminar esta lección podrás: Escribir comentarios de..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Comentarios","description":"Módulo 1 · Lección 5: Comentarios ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M1-L4: Números Al terminar esta lección podrás: Escribir comentarios de...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m1-leccion-5";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m1-leccion-5">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 1. Fundamentos de Python</strong></p>
+    <h1>Lección 5. Comentarios</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 1 · Lección 5: Comentarios</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 15–20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-4">M1-L4: Números</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Escribir comentarios de una línea con <code>#</code> que el intérprete ignora por completo.</li>
+            <li>Distinguir entre un comentario redundante (repite el <em>qué</em>) y un comentario valioso (explica el <em>porqué</em>).</li>
+            <li>Usar comentarios temporalmente para aislar líneas durante la depuración y escribir cadenas de documentación de módulo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina abrir dentro de tres meses un programa que escribiste hoy y encontrarte con la línea <code>precio = base * 1.19 + 450</code> sin ninguna explicación. ¿De dónde salió ese <code>450</code>? ¿Es envío, comisión o un error? Los <strong>comentarios</strong> (<em>comments</em>) son notas escritas en español para tu yo del futuro y tus compañeros de equipo; Python las ignora al ejecutar, pero para los humanos marcan la diferencia entre un código mantenible y un rompecabezas imposible.
+      </p>
+
+      <h2>1. Cómo ignora Python los comentarios (<code>#</code>)</h2>
+      <p>
+        Todo lo que aparece a la derecha del símbolo numeral (<code>#</code>) en una línea —siempre que no esté dentro de comillas— es ignorado por el intérprete. Puedes colocar un comentario ocupando su propia línea encima de una instrucción o al final de una línea de código (comentario en línea, separado por al menos dos espacios según PEP 8). En términos técnicos, el analizador léxico descarta los comentarios antes de generar el código interno que ejecutará la máquina virtual, por lo que agregar notas claras jamás hace más lento tu programa.
+      </p>
+      <p>
+        Escribir buenos comentarios también es una herramienta de pensamiento: cuando intentas explicar en una frase breve por qué existe una fórmula o un valor constante, detectas de inmediato si la lógica está enredada o si bastaría con elegir un mejor nombre de variable. De hecho, antes de escribir un comentario aclaratorio, pregúntate siempre si renombrar una variable (por ejemplo, pasar de <code>t</code> a <code>tiempo_espera_segundos</code>) elimina la necesidad de comentar.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-5-a">En <code>comment.py</code> hay un <code>#</code> al inicio de la línea 1 y otro <code>#</code> dentro de las comillas de la línea 3. ¿Cuál de los dos imprimirá Python?</label>
+          <textarea id="pred-m1-5-a" class="predict-input" rows="2" placeholder="Anota qué líneas aparecerán en pantalla..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> la línea 1 se ignora por completo, pero el <code>#</code> dentro de comillas (<code>"Boleta #42"</code>) es texto normal y sí se imprime.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="comment.py">
+        <textarea class="code-editor" spellcheck="false"># Este comentario explica el propósito general del script
+print("Hola a todos en Python")
+print("Boleta #42 emitida")  # El # dentro de comillas sí se imprime</textarea>
+      </div>
+
+      <h2>2. Explicar el "porqué" en lugar de repetir el "qué"</h2>
+      <p>
+        Un error frecuente de principiantes es comentar lo obvio: escribir <code># suma 1 a edad</code> justo encima de <code>edad = edad + 1</code> no aporta información nueva y se vuelve obsoleto apenas cambias el código. Un buen comentario explica <strong>por qué</strong> existe una regla de negocio, una fórmula científica o una restricción externa.
+      </p>
+      <p>
+        Compara el estilo limpio en el siguiente ejemplo y explora el comparador interactivo de abajo:
+      </p>
+
+      <div class="code-playground" data-filename="buenos_comentarios.py">
+        <textarea class="code-editor" spellcheck="false"># IVA vigente en Chile (19%) según normativa tributaria
+TASA_IVA = 0.19
+neto = 10_000
+total = neto + neto * TASA_IVA
+print(f"Total con IVA: ${total:.0f}")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>buenos_comentarios.py</code>, comenta temporalmente la línea de <code>print(...)</code> anteponiéndole <code># </code> y ejecuta. Verás que no sale nada: esta técnica sirve para desactivar líneas al depurar sin borrarlas.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m1-comments-toggle"></div>
+
+      <h2>3. Cadenas de documentación y comentarios de bloque</h2>
+      <p>
+        Python no tiene un símbolo especial para comentarios multilínea; cuando necesitas explicar una idea en dos o tres renglones, la convención PEP 8 es iniciar cada renglón con <code>#</code>. Por otro lado, si colocas un texto entre comillas triples (<code>"""..."""</code>) al principio de un archivo, Python lo almacena como <strong>cadena de documentación</strong> (<em><span lang="en">docstring</span></em>) en la variable especial <code>__doc__</code>. Esta diferencia es muy importante en proyectos reales: los comentarios con <code>#</code> están pensados para quien mantiene el archivo por dentro (decisiones técnicas, casos borde, advertencias), mientras que las cadenas de documentación describen qué hace un archivo o herramienta para quien solo quiere utilizarla sin leer toda su implementación.
+      </p>
+      <p>
+        Otra buena práctica diaria consiste en usar comentarios breves para marcar encabezados de bloques lógicos cuando un script todavía no usa funciones (por ejemplo, <code># 1. Datos de entrada</code>, <code># 2. Cálculo de totales</code>, <code># 3. Salida formateada</code>). Esta organización visual facilita que cualquier lector ubique en segundos dónde ajustar un parámetro o buscar un fallo. Recuerda también mantener los comentarios en el mismo idioma que tu equipo y escribirlos con oraciones completas y claras: un buen comentario ahorra preguntas repetidas durante las revisiones de código y convierte cualquier archivo pequeño en una pieza fácil de mantener.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-5-b">¿Imprimirá algo una cadena entre comillas triples <code>"""..."""</code> por sí sola si no la pasamos a <code>print()</code>?</label>
+          <textarea id="pred-m1-5-b" class="predict-input" rows="2" placeholder="Anota si produce salida o no..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> no imprime nada por sí sola, pero a diferencia de un <code>#</code>, Python sí la guarda en memoria como <code>__doc__</code> del archivo.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="docstrings_help.py">
+        <textarea class="code-editor" spellcheck="false">"""Calculadora rápida de pasajes diarios en Valparaíso."""
+
+pasajes_dia = 2
+valor_pasaje = 650
+# Multiplica ida y vuelta para estimar el gasto diario
+gasto_diario = pasajes_dia * valor_pasaje
+print("Documentación:", __doc__)
+print(f"Gasto diario: ${gasto_diario}")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: comentarios desactualizados que mienten</div>
+        <p>
+          Si el comentario dice <code># aplica 10% de descuento</code> pero alguien cambió el código a <code>0.20</code> sin actualizar el comentario, el lector quedará confundido. Un comentario que contradice al código es peor que no tener comentarios.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: dejar código comentado "por si acaso"</div>
+        <p>
+          Llenar un archivo con bloques viejos comentados hace difícil saber qué se ejecuta realmente. Cuando una prueba terminó, borra el código muerto (y en proyectos reales confía en Git para conservar el historial). Además, si cierras mal una cadena triple <code>"""</code>, obtendrás:
+        </p>
+        <pre><code>SyntaxError: unterminated triple-quoted string literal</code></pre>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) ¿Cuál de estos comentarios aporta verdadero valor al lector?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: repite literalmente lo que ya dice la sintaxis de Python.">
+            <input type="radio" name="q-m1-5-1" value="a" /> <code># asigna 500 a costo</code> encima de <code>costo = 500</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Explica el porqué de la regla de negocio que el código solo no revela.">
+            <input type="radio" name="q-m1-5-1" value="b" /> <code># Tarifa rebajada escolar vigente en horario punta</code> encima de <code>TARIFA = 250</code>.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: traducir print() al español en cada línea solo agrega ruido visual.">
+            <input type="radio" name="q-m1-5-1" value="c" /> <code># imprime el total</code> encima de <code>print(total)</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de M1-L4) En la línea <code>cuota = 12000 // 4  # sin decimales</code>, ¿qué tipo de dato queda guardado en <code>cuota</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! // realiza división entera (int) y el comentario se ignora.">
+            <input type="radio" name="q-m1-5-2" value="a" /> <code>int</code> (<code>3000</code>).
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: // devuelve int cuando ambos operandos son enteros; / es el que devuelve float.">
+            <input type="radio" name="q-m1-5-2" value="b" /> <code>float</code> (<code>3000.0</code>).
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el comentario no convierte la línea en texto.">
+            <input type="radio" name="q-m1-5-2" value="c" /> <code>str</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) ¿Qué imprime <code>print("Ticket #10") # imprimir ticket</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: el primer # está dentro de comillas, así que forma parte del texto.">
+            <input type="radio" name="q-m1-5-3" value="a" /> <code>Ticket </code> (se corta en el primer <code>#</code>).
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el segundo # está fuera de comillas y Python lo ignora.">
+            <input type="radio" name="q-m1-5-3" value="b" /> <code>Ticket #10 # imprimir ticket</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Solo se ignora lo que sigue al # fuera de comillas.">
+            <input type="radio" name="q-m1-5-3" value="c" /> <code>Ticket #10</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Practica la escritura de comentarios claros y significativos con estos dos ejercicios.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-5-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>El símbolo <code>#</code> inicia un comentario que Python ignora hasta el final de la línea.</li>
+          <li>Un <code>#</code> dentro de comillas es un carácter normal de texto, no un comentario.</li>
+          <li>Comenta siempre el <em>porqué</em> (reglas de negocio, decisiones) y no repitas el <em>qué</em> obvio.</li>
+          <li>Comentar una línea temporalmente ayuda a aislar fallos durante la depuración.</li>
+          <li>Las cadenas triples (<code>"""..."""</code>) al inicio de un archivo sirven como documentación (<code>__doc__</code>).</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-6">Lección 6: El Zen de Python</a> cerrarás el Módulo 1 con los principios de claridad y simplicidad que guían a toda la comunidad Python.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

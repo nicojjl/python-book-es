@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 6. Dar estilo a tu código (PEP 8) — Libro de Python</title>
+  <meta name="description" content="Módulo 3 · Lección 6: Dar estilo a tu código (PEP 8) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L2 (Indentación) y M1-L6 (Zen de Python) Al..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-6.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 6. Dar estilo a tu código (PEP 8) — Libro de Python" />
+  <meta property="og:description" content="Módulo 3 · Lección 6: Dar estilo a tu código (PEP 8) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L2 (Indentación) y M1-L6 (Zen de Python) Al..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-6.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 6. Dar estilo a tu código (PEP 8) — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 3 · Lección 6: Dar estilo a tu código (PEP 8) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L2 (Indentación) y M1-L6 (Zen de Python) Al..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Dar estilo a tu código (PEP 8)","description":"Módulo 3 · Lección 6: Dar estilo a tu código (PEP 8) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L2 (Indentación) y M1-L6 (Zen de Python) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m3-leccion-6";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m3-leccion-6">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 3. Bucles, Rangos y Tuplas</strong></p>
+    <h1>Lección 6. Dar estilo a tu código (PEP 8)</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 3 · Lección 6: Dar estilo a tu código (PEP 8)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-2">M3-L2 (Indentación)</a> y <a href="#m1-leccion-6">M1-L6 (Zen de Python)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Aplicar las reglas esenciales de PEP 8: 4 espacios por nivel, nombres en <code>snake_case</code> y líneas cortas (≤ 79 caracteres).</li>
+            <li>Espaciar correctamente operadores binarios, comas y llamadas a función para facilitar la lectura.</li>
+            <li>Refactorizar un script desordenado a código limpio sin alterar su salida.</li>
+            <li>Reconocer el rol de herramientas modernas como <code>ruff</code> y <code>black</code> en proyectos reales.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Un programa se lee diez veces más de lo que se escribe: en un mes volverás a abrir tu propio archivo para corregir un bug, o un compañero tendrá que revisarlo. Si cada persona inventara su propia sangría y abreviaturas crípticas, leer código ajeno sería agotador. Por eso existe <strong>PEP 8</strong>, la guía oficial de estilo de Python.
+      </p>
+
+      <h2>1. Cuatro pilares de PEP 8: sangría, nombres, espacios y largo de línea</h2>
+      <p>
+        PEP 8 resume acuerdos sencillos que cualquier desarrollador de Python reconoce de inmediato: usa siempre <strong>4 espacios</strong> por nivel de indentación, nombra variables en <code>snake_case</code> descriptivo, mantén las líneas por debajo de <strong>79 caracteres</strong> (o 88 en equipos que usan <code>black</code>) y deja un espacio a cada lado de operadores como <code>=</code>, <code>+</code> o <code>/</code>, y un espacio después de cada coma.
+      </p>
+
+      <div class="code-playground" data-filename="estilo_desordenado.py">
+        <textarea class="code-editor" spellcheck="false">L=["valpo","vina","quilpue"]
+for X in L:
+  m=f"Servicio hacia {X.title()} confirmado para el turno de hoy."
+  print(m)</textarea>
+      </div>
+
+      <p>
+        Aunque <code>estilo_desordenado.py</code> corre sin errores y produce el resultado esperado, acumula cuatro malos hábitos que encarecen el mantenimiento: usa nombres crípticos de una sola letra en mayúscula (<code>L</code>, <code>X</code>, <code>m</code>) en lugar de sustantivos claros en <code>snake_case</code>, pega los signos <code>=</code> y las comas sin aire visual, indenta con 2 espacios en vez del estándar de 4 y omite líneas en blanco entre bloques lógicos. Cuando un archivo crece de cuatro líneas a cuatrocientas, esa falta de orden convierte cualquier corrección pequeña en una búsqueda agotadora. Observa en la versión refactorizada cómo envolver cadenas largas entre paréntesis permite dividir una frase en dos líneas limpias sin superar los 79 caracteres ni agregar barras invertidas frágiles.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-6-a">Compara <code>estilo_desordenado.py</code> con <code>estilo_pep8.py</code> de abajo. ¿Cambiará en algo la salida impresa al refactorizar siguiendo PEP 8?</label>
+          <textarea id="pred-m3-6-a" class="predict-input" rows="2" placeholder="Anota si la salida cambia o permanece idéntica..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> la salida es idéntica carácter por carácter, pero ahora el código se entiende en un segundo y respeta la regla de 4 espacios y líneas cortas.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="estilo_pep8.py">
+        <textarea class="code-editor" spellcheck="false">destinos = ["valpo", "vina", "quilpue"]
+
+for destino in destinos:
+    mensaje = (
+        f"Servicio hacia {destino.title()} confirmado "
+        "para el turno de hoy."
+    )
+    print(mensaje)</textarea>
+      </div>
+
+      <h2>2. Espacios permitidos, prohibidos y formato en proyectos reales</h2>
+      <p>
+        PEP 8 pide exactamente un espacio a cada lado de operadores binarios y asignaciones (<code>total = 0</code>, <code>promedio = total / cantidad</code>), pero <strong>prohíbe</strong> espacios pegados por dentro de paréntesis, corchetes o antes de una coma: escribe siempre <code>print(notas[0], total)</code>, nunca <code>print( notas[ 0 ] , total )</code>. Además, al pasar argumentos con nombre dentro de una llamada a función —como <code>sorted(precios, reverse=True)</code> o <code>print(a, b, sep=", ")</code>—, no se ponen espacios alrededor del signo <code>=</code> para distinguir visualmente un parámetro de una asignación de variable.
+      </p>
+      <p>
+        En equipos profesionales, herramientas automáticas como <strong><code>ruff</code></strong> y <strong><code>black</code></strong> revisan y formatean el código al guardar para que las revisiones se centren en la lógica y nunca en discusiones de espacios. <code>black</code> impone un formato uniforme (con líneas de hasta 88 caracteres) y <code>ruff</code> combina linting ultrarrápido y formateo para detectar variables sin usar, sangrías inconsistentes o malos hábitos en milisegundos.</p>
+      <p>
+        Adoptar PEP 8 desde tus primeros scripts trae un beneficio inmediato: cuando buscas ayuda, lees documentación oficial o comparas cambios en Git, el código tiene siempre la misma silueta visual. Separar con una línea en blanco la definición de datos, el bloque de procesamiento y la salida final permite escanear un archivo entero en pocos segundos y localizar bugs mucho más rápido. Recuerda también la regla de oro del propio PEP 8: cuando mantienes un archivo antiguo de un equipo, la coherencia interna con ese proyecto vale más que aplicar reglas parciales en dos líneas sueltas.
+      </p>
+
+      <div class="code-playground" data-filename="reporte_limpio.py">
+        <textarea class="code-editor" spellcheck="false">notas_curso = [5.8, 6.4, 5.2, 6.7, 6.1]
+
+total_notas = sum(notas_curso)
+promedio = total_notas / len(notas_curso)
+
+print(f"Cantidad de notas: {len(notas_curso)}")
+print(f"Promedio final: {promedio:.1f}")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega una nota más a <code>notas_curso</code> en <code>reporte_limpio.py</code> e imprime también <code>max(notas_curso)</code> y <code>min(notas_curso)</code> manteniendo 4 espacios, nombres en <code>snake_case</code> y una línea en blanco antes de la salida. Cuando termines, prueba el mini juego interactivo de abajo para entrenar el ojo y detectar violaciones de PEP 8 en menos de tres segundos.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: mezclar tabs y espacios al editar código ajeno</div>
+        <p>
+          Si copias código con tabulaciones y escribes líneas nuevas con espacios, Python 3 detiene la ejecución con <code>TabError: inconsistent use of tabs and spaces in indentation</code>. Convierte siempre la sangría a 4 espacios.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: poner espacios en argumentos con nombre</div>
+        <p>
+          Escribe <code>sorted(precios, reverse=True)</code> sin espacios alrededor de <code>=</code> dentro de la llamada, y reserva <code>x = 10</code> con espacios para asignaciones de variables.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m3-pep8-game">
+        <div class="widget-title">Mini juego: ¿Cuál versión sigue PEP 8?</div>
+        <div class="div-cards">
+          <div class="div-card">
+            <strong>Versión A</strong>
+            <pre style="margin:6px 0 0; font-size:0.78rem;"><code>Nombres=["ana","luis"]
+for N in Nombres:
+  print(N)</code></pre>
+          </div>
+          <div class="div-card">
+            <strong>Versión B</strong>
+            <pre style="margin:6px 0 0; font-size:0.78rem;"><code>nombres = ["ana", "luis"]
+
+for nombre in nombres:
+    print(nombre)</code></pre>
+          </div>
+        </div>
+        <div class="demo-controls" style="margin-top: 10px;">
+          <button type="button" class="code-btn" data-pep="a">Elegir Versión A</button>
+          <button type="button" class="code-btn btn-viz-add" data-pep="b">Elegir Versión B</button>
+        </div>
+        <div id="m3-pep8-feedback" style="font-size: 0.9rem;"></div>
+      </div>
+
+      <h2>3. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l6">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. (Esta lección) ¿Cuál de estas líneas respeta PEP 8?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: sobran espacios dentro de paréntesis y antes de la coma."><input type="radio" name="qm3l6_1" value="a" /> <code>print( total , promedio )</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Sin espacios pegados por dentro de paréntesis y con un espacio después de la coma."><input type="radio" name="qm3l6_1" value="b" /> <code>print(total, promedio)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: falta el espacio después de la coma."><input type="radio" name="qm3l6_1" value="c" /> <code>print(total,promedio)</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2) ¿Qué forma de llamar a <code>sorted()</code> en orden descendente sigue PEP 8?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Los argumentos con nombre dentro de una llamada van sin espacios alrededor del =."><input type="radio" name="qm3l6_2" value="a" /> <code>sorted(precios, reverse=True)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 evita espacios alrededor de = en parámetros con nombre."><input type="radio" name="qm3l6_2" value="b" /> <code>sorted(precios, reverse = True)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: falta espacio tras la coma y sobran espacios dentro de paréntesis."><input type="radio" name="qm3l6_2" value="c" /> <code>sorted( precios,reverse=True )</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. (Aplicación) ¿Cuántos espacios por nivel de indentación y qué límite clásico de ancho recomienda PEP 8?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: 2 espacios no es el estándar de Python."><input type="radio" name="qm3l6_3" value="a" /> 2 espacios y 120 caracteres.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: 8 espacios consume demasiado ancho horizontal."><input type="radio" name="qm3l6_3" value="b" /> 8 espacios y 60 caracteres.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! PEP 8 recomienda 4 espacios por nivel y un máximo clásico de 79 caracteres por línea."><input type="radio" name="qm3l6_3" value="c" /> 4 espacios y 79 caracteres.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>4. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>PEP 8 es la guía oficial de estilo para que cualquier persona lea tu Python sin fricción.</li>
+        <li>Usa 4 espacios por nivel de indentación y nunca mezcles tabs con espacios (evita <code>TabError</code>).</li>
+        <li>Nombra variables en <code>snake_case</code> descriptivo y limita las líneas a 79 caracteres.</li>
+        <li>Deja espacios alrededor de operadores (<code>x = a + b</code>), pero no dentro de paréntesis ni en <code>reverse=True</code>.</li>
+        <li>En equipos reales, <code>ruff</code> y <code>black</code> automatizan este formato al guardar para que cada revisión de código se enfoque en la lógica, la claridad y los casos borde en lugar de discutir espacios.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> repasa todo el módulo en el <a href="#m3-resumen">Resumen del Módulo 3</a> y luego pon en práctica M0–M3 juntos en el <a href="#m3-proyecto-1">Proyecto Integrador 1 (Mini-libreta semanal de gastos)</a>.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-4-14"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-15"></div>
+    
+  </main>
+</body>
+</html>

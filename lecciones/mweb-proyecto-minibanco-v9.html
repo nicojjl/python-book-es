@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite — Libro de Python</title>
+  <meta name="description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite — Libro de Python" />
+  <meta property="og:description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite — Libro de Python" />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite","description":"Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v8 (AUTO) , Mini Banco v7 (MDB)...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mweb-proyecto-minibanco-v9";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mweb-proyecto-minibanco-v9">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Web y APIs</strong></p>
+    <h1>Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Proyecto: Mini Banco v9 — API HTTP conceptual sobre JSON y SQLite</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mauto-proyecto-minibanco-v8">Mini Banco v8 (AUTO)</a>, <a href="#mdb-proyecto-minibanco-v7">Mini Banco v7 (MDB)</a> y <a href="#mweb-leccion-5">Seguridad en APIs (WEB-L5)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Exponer el núcleo de Mini Banco v7/v8 mediante una función pura <code>manejar(solicitud, repo, token_esperado=...)</code> sin red real.</li>
+      <li>Enrutar <code>GET /cuentas/{id}</code>, <code>POST /cuentas/{id}/depositos</code> y <code>POST /transferencias</code> devolviendo <code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>404</code>, <code>409</code> y <code>422</code>.</li>
+      <li>Verificar comportamiento idéntico tanto con repositorio en memoria/JSON como con <code>RepositorioSQLite</code> de v7.</li>
+    </ul>
+  </div>
+</section>
+<p>En <a href="#mdb-proyecto-minibanco-v7">Mini Banco v7</a> dotaste a tu banco de persistencia relacional con SQLite y en <a href="#mauto-proyecto-minibanco-v8">Mini Banco v8</a> lo operaste desde la terminal con <code>argparse</code>. En <strong>Mini Banco v9</strong> darás el último paso de arquitectura: exponer ese mismo repositorio intercambiable como una <strong>API HTTP JSON</strong> pura, probada en memoria sin servidores reales ni librerías externas.</p>
+<h2>1. Contrato de rutas, códigos HTTP y compatibilidad v7/v8 → v9</h2>
+<p>Nuestra función principal <code>manejar(solicitud, repo, token_esperado="tok-demo-seguro")</code> recibe un diccionario <code>{"metodo", "ruta", "cabeceras", "cuerpo"}</code> y nunca toca los nombres públicos ni las reglas de negocio de v7/v8. Primero valida la cabecera <code>Authorization: Bearer &lt;token&gt;</code> (<code>401</code> si falla); luego enruta por segmentos de ruta y valida JSON y esquema antes de invocar al repositorio:</p>
+<ul>
+  <li><strong>Etapa 1 (Guiada):</strong> construir el despachador de <code>GET /cuentas/{id}</code> y <code>POST /cuentas/{id}/depositos</code> con autenticación conceptual <code>401</code>, <code>404</code>, <code>400</code> y <code>422</code>.</li>
+  <li><strong>Etapa 2 (Aplicada):</strong> implementar <code>POST /transferencias</code> validando <code>origen</code>, <code>destino</code> y <code>monto</code>, devolviendo <code>201</code> en éxito, <code>409</code> ante saldo insuficiente sin alterar saldos, y <code>422</code> ante entrada mal formada.</li>
+  <li><strong>Etapa 3 (Reto):</strong> integrar la API completa de Mini Banco v9 y comprobar resultados idénticos con repositorio JSON/Memoria y con <code>RepositorioSQLite</code>.</li>
+</ul>
+<p>Esta arquitectura por capas demuestra el valor real del desacoplamiento: tanto la CLI de v8 como la API de v9 reutilizan exactamente los mismos métodos del repositorio sin duplicar consultas SQL ni reglas contables.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si envías <code>POST /transferencias</code> con <code>monto: 99999</code> cuando la cuenta origen solo tiene <code>5000</code>, ¿qué código HTTP devuelve la API y qué ocurre con ambos saldos?</p>
+</details>
+<h2>2. Demostración integrada sobre repositorio en memoria y SQLite</h2>
+<div class="code-playground" data-filename="minibanco_v9_api_demo.py">
+  <textarea class="code-editor" spellcheck="false">import hmac
+import json
+import sqlite3
+
+class RepoMem:
+    def __init__(self):
+        self.c = {}
+    def registrar(self, cid, titular, saldo):
+        self.c[cid] = {"id": cid, "titular": titular, "saldo": saldo}
+    def obtener(self, cid):
+        if cid not in self.c:
+            raise KeyError(cid)
+        return dict(self.c[cid])
+    def depositar(self, cid, monto):
+        if not isinstance(monto, int) or isinstance(monto, bool) or monto <= 0:
+            raise ValueError("Monto invalido")
+        if cid not in self.c:
+            raise KeyError(cid)
+        self.c[cid]["saldo"] += monto
+    def transferir(self, orig, dest, monto):
+        if orig == dest or not isinstance(monto, int) or isinstance(monto, bool) or monto <= 0:
+            raise ValueError("Transferencia invalida")
+        if orig not in self.c or dest not in self.c:
+            raise KeyError("Cuenta inexistente")
+        if self.c[orig]["saldo"] < monto:
+            raise RuntimeError("Saldo insuficiente")
+        self.c[orig]["saldo"] -= monto
+        self.c[dest]["saldo"] += monto
+
+def resp_json(estado, datos):
+    return {
+        "estado": estado,
+        "cabeceras": {"Content-Type": "application/json; charset=utf-8"},
+        "cuerpo": json.dumps(datos, ensure_ascii=False, sort_keys=True),
+    }
+
+def manejar(solicitud, repo, token_esperado="tok-demo-seguro"):
+    cabs = {k.lower(): v for k, v in solicitud.get("cabeceras", {}).items()}
+    if not hmac.compare_digest(cabs.get("authorization", ""), f"Bearer {token_esperado}"):
+        return resp_json(401, {"error": "No autorizado"})
+
+    metodo = solicitud.get("metodo", "GET").upper()
+    partes = [p for p in solicitud.get("ruta", "").strip("/").split("/") if p]
+
+    if metodo == "GET" and len(partes) == 2 and partes[0] == "cuentas":
+        try:
+            return resp_json(200, repo.obtener(partes[1]))
+        except KeyError:
+            return resp_json(404, {"error": "Cuenta no encontrada"})
+
+    if metodo == "POST" and len(partes) == 3 and partes[0] == "cuentas" and partes[2] == "depositos":
+        try:
+            datos = json.loads(solicitud.get("cuerpo", ""))
+        except json.decoder.JSONDecodeError:
+            return resp_json(400, {"error": "JSON mal formado"})
+        monto = datos.get("monto") if isinstance(datos, dict) else None
+        if not isinstance(monto, int) or isinstance(monto, bool) or monto <= 0:
+            return resp_json(422, {"error": "Monto debe ser entero positivo"})
+        try:
+            repo.depositar(partes[1], monto)
+            return resp_json(201, repo.obtener(partes[1]))
+        except KeyError:
+            return resp_json(404, {"error": "Cuenta no encontrada"})
+
+    return resp_json(404, {"error": "Ruta no encontrada"})
+
+repo = RepoMem()
+repo.registrar("CL-01", "Camila", 10000)
+hdrs = {"Authorization": "Bearer tok-demo-seguro"}
+print("GET 200 ->", manejar({"metodo": "GET", "ruta": "/cuentas/CL-01", "cabeceras": hdrs}, repo))
+print("POST 201 ->", manejar({"metodo": "POST", "ruta": "/cuentas/CL-01/depositos", "cabeceras": hdrs, "cuerpo": '{"monto": 2500}'}, repo))
+print("401 ->", manejar({"metodo": "GET", "ruta": "/cuentas/CL-01", "cabeceras": {}}, repo)["estado"])</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Aceptar booleanos como si fueran enteros en JSON (<code>isinstance(True, int)</code>):</strong> en Python, <code>True</code> y <code>False</code> heredan de <code>int</code>; si un cliente envía <code>{"monto": true}</code>, <code>isinstance(monto, int)</code> devuelve <code>True</code> a menos que compruebes también <code>not isinstance(monto, bool)</code>.
+</div>
+<h2>3. Atomicidad en transferencias y respuesta 409 vs 422</h2>
+<p>Cuando implementes <code>POST /transferencias</code>, separa estrictamente dos tipos de fallo: si el JSON viene mal formado devuelve <code>400</code>; si falta <code>origen</code>, <code>destino</code> o <code>monto</code>, si <code>origen == destino</code> o si <code>monto &lt;= 0</code>, devuelve <code>422</code>; si alguna de las cuentas no existe, devuelve <code>404</code>; y si todo el formato es válido pero el saldo de origen no alcanza, devuelve <code>409 Conflict</code> asegurando que ni origen ni destino cambien su saldo.</p>
+<div class="code-playground" data-filename="minibanco_v9_409_vs_422.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+def validar_transferencia_basica(raw):
+    try:
+        d = json.loads(raw)
+    except json.decoder.JSONDecodeError:
+        return 400
+    if not isinstance(d, dict):
+        return 422
+    m = d.get("monto")
+    if not d.get("origen") or not d.get("destino") or d["origen"] == d["destino"]:
+        return 422
+    if not isinstance(m, int) or isinstance(m, bool) or m <= 0:
+        return 422
+    return 200
+
+for caso in ('{mal', '{"origen": "A", "destino": "A", "monto": 100}', '{"origen": "A", "destino": "B", "monto": true}', '{"origen": "A", "destino": "B", "monto": 500}'):
+    print(caso, "->", validar_transferencia_basica(caso))</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Responder <code>409</code> o <code>422</code> después de descontar el saldo en origen:</strong> si primero restas en la cuenta origen y luego falla el crédito o la validación, el dinero desaparece. Ejecuta siempre la transferencia dentro de una transacción atómica (<code>with con:</code> en SQLite).
+</div>
+<div class="code-playground" data-filename="minibanco_v9_sqlite_paridad.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE c (id TEXT PRIMARY KEY, saldo INTEGER NOT NULL CHECK(saldo >= 0))")
+con.executemany("INSERT INTO c VALUES (?, ?)", [("A", 5000), ("B", 2000)])
+con.commit()
+try:
+    with con:
+        con.execute("UPDATE c SET saldo = saldo - 9000 WHERE id = 'A'")
+except sqlite3.IntegrityError:
+    print("Rollback SQLite OK -> A sigue con:", con.execute("SELECT saldo FROM c WHERE id='A'").fetchone()[0])
+con.close()</textarea>
+</div>
+<p>En el fragmento de arriba puedes ver cómo SQLite garantiza la atomicidad en una sola línea: cuando la actualización intenta dejar un saldo negativo y viola la restricción <code>CHECK(saldo &gt;= 0)</code>, la excepción <code>sqlite3.IntegrityError</code> activa el rollback automático del bloque <code>with con:</code>. Al capturar ese fallo en <code>manejar()</code>, nuestra API responde limpiamente <code>409 Conflict</code> con la certeza de que la base de datos quedó intacta.</p>
+<p>De igual modo, en las tres etapas siguientes irás construyendo la API paso a paso: primero el despachador de cuentas y depósitos con autenticación conceptual <code>401</code>; luego el endpoint de transferencias con validación estricta de tipos y manejo de conflictos <code>409</code> frente a errores de esquema <code>422</code>; y finalmente la verificación cruzada demostrando que tanto el repositorio en memoria/JSON como el repositorio SQLite producen exactamente las mismas respuestas JSON y códigos de estado HTTP. De este modo cierras el recorrido completo de Mini Banco desde variables y listas hasta persistencia SQL, CLI profesional y API web verificable sin dependencias externas. Cuando decidas llevar este sistema a un servidor real en tu computador, solo tendrás que conectar la función <code>manejar</code> a un servidor WSGI o traducir sus tres rutas a un framework como Flask o FastAPI, conservando intactas todas tus pruebas y reglas de negocio. Así compruebas en la práctica cómo una arquitectura limpia separa claramente la capa de transporte HTTP, la validación de contratos JSON y el motor de persistencia intercambiable entre memoria y SQLite, logrando un código fácil de mantener, auditar y evolucionar en equipo sin sacrificar claridad ni cobertura de pruebas automatizadas sobre ambos motores de almacenamiento disponibles en todo el libro con una sola interfaz limpia y verificable.</p>
+<h2>Etapas del proyecto Mini Banco v9</h2>
+<div class="exercise-mount" data-exercise-id="ej-mweb-mb-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-mb-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-mb-3"></div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué debemos comprobar <code>not isinstance(monto, bool)</code> al validar montos JSON en Python?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Evita que un booleano sea aceptado como monto válido."><input type="radio" name="mwebmbq1" value="a" /> Porque en Python <code>bool</code> es subclase de <code>int</code> y <code>true</code> pasaría como <code>1</code> si no se excluye.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: json.loads distingue 1 de true."><input type="radio" name="mwebmbq1" value="b" /> Porque <code>json.loads</code> convierte todos los enteros en booleanos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es una validación previa en Python."><input type="radio" name="mwebmbq1" value="c" /> Para que SQLite ignore la cláusula <code>CHECK</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso MDB: ¿qué garantiza que un fallo <code>409 Conflict</code> en <code>POST /transferencias</code> sobre SQLite deje ambos saldos intactos?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Preserva la atomicidad de v7 en la API v9."><input type="radio" name="mwebmbq2" value="a" /> Ejecutar débito y crédito dentro de una transacción <code>with con:</code> que hace rollback automático ante excepción.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el rollback depende del manejo transaccional."><input type="radio" name="mwebmbq2" value="b" /> Imprimir el error por <code>stdout</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las restricciones protegen la integridad."><input type="radio" name="mwebmbq2" value="c" /> Desactivar las claves primarias.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué cambiaría al llevar Mini Banco v9 a un servidor real con un framework como FastAPI o Flask en tu computador?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! La lógica de negocio y el repositorio permanecen desacoplados."><input type="radio" name="mwebmbq3" value="a" /> El framework recibiría las conexiones TCP reales, enrutaría automáticamente y validaría esquemas, manteniendo intacto el repositorio de v7/v8.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el repositorio SQLite se reutiliza tal cual."><input type="radio" name="mwebmbq3" value="b" /> Tendrías que reescribir todas las tablas SQLite.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: HTTP sigue usando los mismos códigos de estado."><input type="radio" name="mwebmbq3" value="c" /> Desaparecerían los códigos <code>404</code> y <code>409</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Checklist de autoevaluación (Mini Banco v9):</strong><br>
+  ☐ Valida <code>Authorization: Bearer ...</code> devolviendo <code>401</code> antes de procesar rutas.<br>
+  ☐ Despacha <code>GET /cuentas/{id}</code>, <code>POST /cuentas/{id}/depositos</code> y <code>POST /transferencias</code> con <code>200</code>/<code>201</code>.<br>
+  ☐ Distingue <code>400</code> (JSON roto), <code>404</code> (cuenta inexistente), <code>409</code> (saldo insuficiente sin mutar) y <code>422</code> (esquema o monto inválido).<br>
+  ☐ Funciona de manera idéntica sobre repositorio Memoria/JSON y <code>RepositorioSQLite</code>.<br>
+  <strong>Qué sigue:</strong> en tu computador (Python 3.12), puedes envolver esta misma función <code>manejar</code> dentro de un servidor WSGI local o migrar los endpoints a un framework real como Flask o FastAPI leyendo el token secreto desde variables de entorno y usando HTTPS en producción.
+</div>
+
+  </main>
+</body>
+</html>

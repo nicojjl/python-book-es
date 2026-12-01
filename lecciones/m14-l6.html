@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 6. Datos estructurados: json y datetime — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 6. Datos estructurados: json y datetime — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 6. Datos estructurados: json y datetime — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Datos estructurados: json y datetime","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m14-l6";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m14-l6">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 14. Errores, Recursos y Datos</strong></p>
+    <h1>Lección 6. Datos estructurados: json y datetime</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m9-leccion-4">JSON básico (M9-L4)</a> y <a href="#m13-leccion-4">Dataclasses (M13-L6)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Operar con fechas, horas e intervalos deterministas mediante <code>datetime</code>, <code>date</code> y <code>timedelta</code>.</li>
+            <li>Resolver <code>TypeError: Object of type datetime is not JSON serializable</code> escribiendo una función <code>default=</code> explícita en lugar de <code>default=str</code>.</li>
+            <li>Detectar y manejar <code>json.JSONDecodeError</code> y <code>KeyError</code> al cargar archivos JSON externos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 14 · Lección 6: Datos estructurados: <code>json</code> y <code>datetime</code></h1>
+
+      <p>Cada transferencia en Mini Banco lleva una marca de fecha y hora exacta para calcular vencimientos, intereses o reportes mensuales. En Python, el módulo estándar <code>datetime</code> modela fechas (<code>date</code>), instantes (<code>datetime</code>) y diferencias de tiempo (<code>timedelta</code>) con aritmética limpia. Sin embargo, apenas intentas guardar un diccionario que contiene un <code>datetime</code> en JSON, Python detiene el programa porque JSON no tiene un tipo nativo de fecha. En esta lección aprenderás a serializar y reconstruir fechas correctamente sin caer en atajos peligrosos.</p>
+
+      <h2>1. Fechas deterministas y aritmética con <code>datetime</code> y <code>timedelta</code></h2>
+      <p>Una regla fundamental al escribir ejemplos y pruebas automatizadas es la <strong>determinismo temporal</strong>: si tu función llama directamente a <code>datetime.now()</code> o <code>date.today()</code>, el resultado cambiará mañana y tus pruebas se volverán frágiles. En código bien diseñado pasas la fecha como parámetro explícito (por ejemplo <code>date(2026, 11, 30)</code>) o la parseas desde formato estándar ISO 8601 con <code>date.fromisoformat("2026-11-30")</code>. Restar dos fechas devuelve un objeto <code>timedelta</code> cuya propiedad <code>.days</code> indica los días exactos transcurridos.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Calculamos los días entre <code>date(2026, 10, 15)</code> y <code>date(2026, 11, 17)</code> y sumamos <code>timedelta(days=10)</code> a la fecha final. ¿Cuántos días hay de diferencia?</p>
+      </details>
+
+      <div class="code-playground" data-filename="datetime_determinista.py">
+        <textarea class="code-editor" spellcheck="false">from datetime import date, datetime, timedelta
+
+inicio = date.fromisoformat("2026-10-15")
+fin = date.fromisoformat("2026-11-17")
+diferencia = fin - inicio
+vencimiento = fin + timedelta(days=10)
+
+instante = datetime(2026, 11, 30, 14, 30, 0)
+print("Días transcurridos:", diferencia.days)
+print("Vencimiento ISO:", vencimiento.isoformat())
+print("Instante ISO:", instante.isoformat())</textarea>
+      </div>
+
+      <h2>2. Serialización JSON con <code>default=</code> propio (y por qué evitar <code>default=str</code>)</h2>
+      <p>Si pasas un objeto <code>datetime</code> directamente a <code>json.dumps()</code>, Python 3.12 lanza <code>TypeError: Object of type datetime is not JSON serializable</code>. Muchos tutoriales rápidos sugieren el atajo <code>json.dumps(datos, default=str)</code>, pero ese truco es peligroso en producción: convierte silenciosamente <em>cualquier</em> objeto desconocido (incluso un error de programación o un archivo abierto) en una cadena fea e irrecuperable en lugar de avisarte.</p>
+      <p>La solución profesional es escribir una función <code>default=</code> explícita que solo serialice los tipos que realmente autorizas (como <code>datetime</code>/<code>date</code> a ISO 8601 o <code>Decimal</code>/dataclasses) y lance <code>TypeError</code> para todo lo demás.</p>
+
+      <div class="code-playground" data-filename="error_datetime_json.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">import json
+from datetime import datetime
+
+evento = {"tipo": "deposito", "fecha": datetime(2026, 11, 30, 10, 0)}
+print(json.dumps(evento))</textarea>
+      </div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Usamos nuestra función explícita <code>serializar(obj)</code> con <code>json.dumps(..., default=serializar)</code> y luego reconstruimos el <code>datetime</code> con <code>datetime.fromisoformat(...)</code>. ¿Qué tipo recupera <code>reconstruido["fecha"]</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="json_default_propio.py">
+        <textarea class="code-editor" spellcheck="false">import json
+from datetime import date, datetime
+
+def serializar(obj):
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    raise TypeError(f"Tipo no serializable: {type(obj).__name__}")
+
+evento = {"tipo": "deposito", "monto": 15000, "fecha": datetime(2026, 11, 30, 10, 15)}
+texto_json = json.dumps(evento, default=serializar, ensure_ascii=False)
+print("JSON:", texto_json)
+
+cargado = json.loads(texto_json)
+cargado["fecha"] = datetime.fromisoformat(cargado["fecha"])
+print("Tipo recuperado:", type(cargado["fecha"]).__name__, "| Año:", cargado["fecha"].year)</textarea>
+      </div>
+
+      <h2>3. Errores reales al leer JSON: <code>JSONDecodeError</code> y <code>KeyError</code></h2>
+      <p>Incluso cuando un archivo JSON es sintácticamente válido (pasa <code>json.loads</code> sin lanzar <code>JSONDecodeError</code>), puede faltar una clave obligatoria y provocar <code>KeyError</code> al acceder a <code>datos["cuentas"]</code>. Validar ambos fallos explícitamente —y encadenar el error con <code>raise PersistenciaBancoError(...) from err</code>— blinda tu aplicación frente a archivos editados o incompletos.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>default=str</code> en <code>json.dumps()</code></div>
+        <p><code>default=str</code> oculta bugs porque serializa cualquier objeto arbitrario (incluso funciones o instancias erróneas) como texto. Escribe siempre un <code>default=</code> propio que controle exactamente los tipos permitidos y lance <code>TypeError</code> ante cualquier otro.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>KeyError</code> y <code>JSONDecodeError</code> al cargar JSON</div>
+        <p>Un archivo vacío o mal cerrado lanza <code>json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code>; un JSON válido al que le falta un campo esperado lanza <code>KeyError: 'cuentas'</code>. Captura ambos y tradúcelos a un error claro de persistencia.</p>
+      </div>
+
+      <p>Veamos por qué elegir el formato estándar <strong>ISO 8601</strong> (<code>"2026-11-30"</code> o <code>"2026-11-30T14:30:00"</code>) resuelve dos problemas de una sola vez: primero, evita la ambigüedad internacional entre <code>05/06/2026</code> (¿5 de junio o 6 de mayo?); segundo, las cadenas ISO 8601 ordenadas alfabéticamente coinciden exactamente con el orden cronológico real. En Python 3.11+, <code>datetime.fromisoformat()</code> acepta incluso sufijos de zona horaria UTC como <code>"Z"</code>, lo que facilita interoperar con APIs web modernas.</p>
+      <p>Cuando necesites persistir objetos compuestos —como una lista de dataclasses <code>Transaccion</code> junto con una fecha de cierre <code>datetime</code>—, tu función <code>default=</code> puede inspeccionar explícitamente cada tipo permitido: devolver <code>obj.isoformat()</code> para <code>(datetime, date)</code>, devolver <code>asdict(obj)</code> si <code>is_dataclass(obj)</code> y lanzar <code>TypeError</code> para cualquier otro objeto no previsto. De ese modo, si por error intentas guardar un socket o una función dentro del diccionario, el programa falla inmediatamente durante las pruebas en lugar de corromper silenciosamente tu archivo JSON en producción. Un segundo detalle muy común al trabajar con fechas en sistemas financieros latinoamericanos son las <strong>zonas horarias</strong>: un objeto <code>datetime(2026, 11, 30, 14, 0)</code> sin zona horaria se llama <em>naive</em> (ingenuo), mientras que uno con <code>timezone.utc</code> es <em>aware</em> (consciente de zona). En servidores que atienden usuarios de Santiago, Bogotá y Ciudad de México a la vez, la práctica estándar es almacenar siempre las marcas de tiempo en UTC (<code>timezone.utc</code>) en formato ISO 8601 y convertirlas a la hora local únicamente al mostrarlas en la interfaz.</p>
+      <p>Finalmente, cuando guardes cifras monetarias que admitan centavos en el futuro, recuerda que los números flotantes binarios (<code>0.1 + 0.2</code>) acumulan errores de redondeo: por eso en Mini Banco usamos enteros en pesos chilenos o el tipo exacto <code>decimal.Decimal</code>, que también puedes serializar limpiamente en tu función <code>default=</code> explícita como cadena exacta en vez de flotante aproximado. Al combinar fechas ISO 8601 deterministas, serializadores <code>default=</code> estrictos y manejo explícito de <code>JSONDecodeError</code> y <code>KeyError</code>, tus capas de persistencia se vuelven predecibles, auditables y fáciles de mantener en equipo, evitando conversiones silenciosas y errores difíciles de reproducir entre distintos husos horarios o computadoras.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 6</div>
+        <p>Mini Banco ya guarda y restaura su estado completo en JSON con un serializador <code>default=</code> propio para <code>datetime</code> y <code>Transaccion</code>, listo para integrarse en el proyecto Mini Banco v2.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Por qué conviene escribir una función <code>default=</code> propia en lugar de pasar <code>default=str</code> a <code>json.dumps()</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: default=str funciona en Python 3.12, pero es demasiado permisivo y enmascara bugs."><input type="radio" name="m14l6q1" value="a" /> Porque <code>default=str</code> fue eliminado en Python 3.12.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Un serializador propio convierte solo los tipos esperados (como datetime a ISO 8601) y lanza TypeError ante objetos inesperados."><input type="radio" name="m14l6q1" value="b" /> Porque controla exactamente qué tipos se serializan (como <code>datetime</code> a ISO 8601) y rechaza objetos inesperados con <code>TypeError</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: ambos producen JSON de texto; la diferencia es la validación estricta de tipos."><input type="radio" name="m14l6q1" value="c" /> Porque <code>default=str</code> genera archivos binarios.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M13) ¿Qué función utilitaria del módulo <code>dataclasses</code> convierte una instancia de <code>Transaccion</code> en un diccionario listo para JSON?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: replace() crea una copia modificada del dataclass, no un diccionario."><input type="radio" name="m14l6q2" value="a" /> <code>replace()</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: field() configura campos en la definición de la clase."><input type="radio" name="m14l6q2" value="b" /> <code>field()</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: dataclasses.asdict(obj) devuelve un diccionario recursivo listo para serializar."><input type="radio" name="m14l6q2" value="c" /> <code>asdict()</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué método reconstruye un objeto <code>date</code> a partir de la cadena <code>"2026-11-30"</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! date.fromisoformat('2026-11-30') devuelve date(2026, 11, 30) de forma directa y determinista."><input type="radio" name="m14l6q3" value="a" /> <code>date.fromisoformat("2026-11-30")</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: date.today() devuelve la fecha del reloj actual, no analiza la cadena dada."><input type="radio" name="m14l6q3" value="b" /> <code>date.today("2026-11-30")</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: timedelta representa una duración, no una fecha calendario."><input type="radio" name="m14l6q3" value="c" /> <code>timedelta("2026-11-30")</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Usa <code>date</code>, <code>datetime</code> y <code>timedelta</code> con fechas explícitas o ISO 8601 para mantener código determinista.</li>
+          <li>Pasar un <code>datetime</code> directo a <code>json.dumps()</code> lanza <code>TypeError: Object of type datetime is not JSON serializable</code>.</li>
+          <li>Escribe siempre una función <code>default=</code> propia en vez de recurrir a <code>default=str</code>.</li>
+          <li>Reconstruye fechas desde JSON con <code>datetime.fromisoformat()</code> o <code>date.fromisoformat()</code>.</li>
+          <li>Protege la carga de datos externos capturando <code>json.JSONDecodeError</code> y <code>KeyError</code>.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> consolida el módulo en el <a href="#m14-resumen">Resumen del Módulo 14</a> y evoluciona tu aplicación en <a href="#m14-proyecto-minibanco-v2">Mini Banco v2</a>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e14-7"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m14-6-2"></div>
+
+  </main>
+</body>
+</html>

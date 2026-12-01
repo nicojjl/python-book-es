@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Pasar argumentos — Libro de Python</title>
+  <meta name="description" content="Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Pasar argumentos — Libro de Python" />
+  <meta property="og:description" content="Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Pasar argumentos — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Pasar argumentos","description":"Módulo 7 · Lección 2: Pasar argumentos ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir una función Al terminar esta lección podrás: Pasar argumentos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m7-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m7-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 7. Funciones</strong></p>
+    <h1>Lección 2. Pasar argumentos</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 7 · Lección 2: Pasar argumentos</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">Definir una función</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Pasar argumentos posicionales respetando el orden de la firma y evitar intercambios silenciosos.</li>
+            <li>Usar argumentos con nombre (<em>keyword arguments</em>) para mejorar la claridad de la llamada.</li>
+            <li>Definir valores por defecto seguros en parámetros opcionales colocándolos al final de la firma.</li>
+            <li>Reconocer y corregir la trampa del valor por defecto mutable (<code>lista=[]</code> frente a <code>lista=None</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina una función que calcula pasajes de colectivo o emite etiquetas de envío con origen, destino y tipo de
+        tarifa. Si al llamarla inviertes dos textos por descuido, Python no se queja: simplemente imprime un boleto al
+        revés. En esta lección aprenderás a controlar con precisión cómo viajan los argumentos desde la llamada hacia los
+        parámetros y cómo ofrecer valores por defecto sin trampas ocultas.
+      </p>
+
+      <h2>1. Argumentos posicionales frente a argumentos con nombre</h2>
+      <p>
+        Cuando llamas a una función usando <strong>argumentos posicionales</strong>, Python empareja cada valor según su
+        posición exacta de izquierda a derecha: el primer argumento llena el primer parámetro, el segundo llena el segundo,
+        y así sucesivamente. Es compacto, pero si inviertes el orden obtendrás resultados absurdos sin ningún mensaje de
+        error porque ambos valores tienen el mismo tipo de dato.
+      </p>
+      <p>
+        Con <strong>argumentos con nombre</strong> (<em>keyword arguments</em>) escribes explícitamente
+        <code>parametro=valor</code> en la llamada. Así el orden deja de importar y cualquier persona que lea el código
+        entiende al instante qué representa cada dato. Si mezclas ambos estilos en una misma llamada, los posicionales
+        siempre deben aparecer antes que los argumentos con nombre.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-2-a">¿Qué pasará en la segunda llamada de <code>describir_ruta</code> donde los argumentos vienen en orden invertido pero con nombre?</label>
+          <textarea id="pred-m7-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Al indicar <code>destino=</code> y <code>origen=</code>, Python asigna cada texto a su parámetro exacto sin importar el orden en la llamada.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="mascotas_posicional.py">
+        <textarea class="code-editor" spellcheck="false">def describir_ruta(origen, destino):
+    """Muestra el recorrido de un bus interurbano."""
+    print(f"Bus desde {origen.title()} hacia {destino.title()}.")
+
+describir_ruta("valparaíso", "santiago")
+describir_ruta(destino="concepción", origen="talca")</textarea>
+      </div>
+
+      <h2>2. Valores por defecto para parámetros opcionales</h2>
+      <p>
+        Muchas veces un parámetro toma casi siempre el mismo valor —por ejemplo, una tarifa normal o un país por defecto—
+        y solo cambia en casos puntuales. Puedes asignar un <strong>valor por defecto</strong> directamente en la firma:
+        <code>def emitir_pasaje(destino, tarifa="general"):</code>. Si quien llama omite <code>tarifa</code>, Python usa
+        <code>"general"</code>; si la especifica, reemplaza el valor por defecto.
+      </p>
+      <p>
+        Regla de sintaxis importante: todo parámetro con valor por defecto debe ir <strong>después</strong> de los
+        parámetros obligatorios. Si colocas un parámetro opcional antes de uno obligatorio, Python detiene el programa con
+        <code>SyntaxError</code> antes siquiera de ejecutar la primera línea. Diseñar buenos valores por defecto permite
+        mantener llamadas breves para el caso habitual sin perder flexibilidad para los casos especiales.
+      </p>
+
+      <div class="code-playground" data-filename="default_calls.py">
+        <textarea class="code-editor" spellcheck="false">def emitir_pasaje(destino, tarifa="general"):
+    """Muestra el destino y la tarifa aplicada."""
+    print(f"Destino: {destino.title()} | Tarifa: {tarifa}")
+
+emitir_pasaje("viña del mar")
+emitir_pasaje("la serena", "estudiante")
+emitir_pasaje(tarifa="adulto mayor", destino="arica")</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m7-call-lab">
+        <div class="widget-title">Laboratorio de llamadas: <code>def describir_mascota(nombre, tipo="perro"):</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-copy" data-call="pos">Posicional</button>
+          <button type="button" class="code-btn btn-viz-add" data-call="kw">Keyword (orden invertido)</button>
+          <button type="button" class="code-btn btn-viz-mod" data-call="def">Con valor por defecto</button>
+          <button type="button" class="code-btn btn-viz-del" data-call="err">Sin argumentos (Error)</button>
+        </div>
+        <div class="demo-code-line" id="m7-cl-code"></div>
+        <div class="demo-code-line" id="m7-cl-out" style="margin-top: 8px;"></div>
+      </div>
+
+      <div class="interactive-widget" id="m7-call-game">
+        <div class="widget-title">Juego: ¿Funciona o falla con <code>TypeError</code>? (<span id="m7-cg-count">1/3</span>)</div>
+        <div class="demo-code-line" id="m7-cg-code" style="white-space: pre-wrap;"></div>
+        <div class="demo-controls" style="margin-top: 10px;">
+          <button type="button" class="code-btn btn-viz-add" data-cg="ok">✅ Funciona</button>
+          <button type="button" class="code-btn btn-viz-del" data-cg="err">❌ Da TypeError</button>
+          <button type="button" class="code-btn" id="m7-cg-next">Siguiente →</button>
+        </div>
+        <div id="m7-cg-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <h2>3. La trampa clásica: valores por defecto mutables (<code>lista=[]</code>)</h2>
+      <p>
+        En Python, los valores por defecto se evalúan <strong>una sola vez</strong> cuando se ejecuta el <code>def</code>,
+        no cada vez que llamas a la función. Si pones una lista vacía <code>lista=[]</code> o un diccionario
+        <code>datos={}</code> como valor por defecto y lo modificas con <code>.append()</code>, todas las llamadas
+        futuras compartirán exactamente la misma lista acumulada en memoria.
+      </p>
+      <p>
+        El patrón seguro y estándar en Python es usar <code>None</code> como valor por defecto y crear una lista nueva
+        dentro del cuerpo cuando el parámetro sea <code>None</code>. Así cada llamada que omita el argumento recibe una
+        lista limpia e independiente, evitando que los datos de un cliente se mezclen con los del siguiente.
+      </p>
+
+      <div class="code-playground" data-filename="default_mutable_trampa.py">
+        <textarea class="code-editor" spellcheck="false">def agregar_pedido_seguro(item, carrito=None):
+    if carrito is None:
+        carrito = []
+    carrito.append(item)
+    return carrito
+
+print("Cliente 1:", agregar_pedido_seguro("empanada"))
+print("Cliente 2:", agregar_pedido_seguro("jugo"))</textarea>
+      </div>
+
+      <p>
+        Cuando diseñas una función que recibirá tres o más datos, vale la pena detenerse unos segundos a pensar en cómo
+        la leerá otra persona seis meses después. Si ves una llamada como <code>emitir_pasaje("arica", "adulto mayor")</code>
+        sin nombres de parámetro, tienes que recordar la firma de memoria para confirmar qué significa el segundo valor.
+        Al escribir argumentos con nombre para los parámetros opcionales, el código se vuelve autodocumentado y resistente
+        a reordenamientos futuros. También es una buena costumbre comprobar las llamadas borde —como pasar solo el
+        argumento obligatorio o pasar todos explícitamente— antes de dar la función por terminada.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia <code>carrito=None</code> por <code>carrito=[]</code> y borra el <code>if carrito is None:</code> para ver
+          con tus propios ojos cómo el carrito del Cliente 2 hereda la empanada del Cliente 1. Luego vuelve a dejar la
+          versión segura con <code>None</code>.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m7-mutable-default-lab">
+        <div class="widget-title">Trampa del default mutable: <code>lista=[]</code> vs. <code>lista=None</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-del" id="m7-mdl-bad">Modo Trampa: lista=[]</button>
+          <button type="button" class="code-btn btn-viz-add" id="m7-mdl-good">Modo Seguro: lista=None</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m7-mdl-call-a">Llamar agregar('a')</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m7-mdl-call-b">Llamar agregar('b')</button>
+          <button type="button" class="code-btn" id="m7-mdl-reset">↺ Reiniciar</button>
+        </div>
+        <div class="demo-code-line" id="m7-mdl-code"></div>
+        <div class="demo-code-line" id="m7-mdl-out" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="code-playground" data-filename="error_argumento_faltante.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">def saludar(nombre):
+    print(f"Hola, {nombre}")
+
+saludar()</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar un argumento obligatorio o escribir mal su nombre</div>
+        <p>
+          Si omites un parámetro sin valor por defecto, Python 3.12 detiene la ejecución con:
+        </p>
+        <pre><code>TypeError: saludar() missing 1 required positional argument: 'nombre'</code></pre>
+        <p>
+          Y si pasas un argumento con un nombre que no existe en la firma (por ejemplo <code>f(b=1)</code> cuando el
+          parámetro se llama <code>a</code>), obtendrás:
+        </p>
+        <pre><code>TypeError: f() got an unexpected keyword argument 'b'</code></pre>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>[]</code> o <code>{}</code> como valor por defecto</div>
+        <p>
+          Escribir <code>def registrar(x, historial=[]):</code> no crea una lista nueva por llamada: reutiliza siempre la
+          misma instancia creada al definir la función. Usa siempre <code>historial=None</code> seguido de
+          <code>if historial is None: historial = []</code>.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. Dada <code>def calcular_envio(ciudad, peso=1):</code>, ¿cuál llamada produce <code>TypeError</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: peso tiene valor por defecto 1, así que pasar solo ciudad es válido.">
+            <input type="radio" name="q-m7-2-1" value="a" /> <code>calcular_envio("lima")</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: con argumentos con nombre el orden puede invertirse libremente.">
+            <input type="radio" name="q-m7-2-1" value="b" /> <code>calcular_envio(peso=3, ciudad="quito")</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! ciudad es obligatorio y no tiene valor por defecto; omitirlo lanza TypeError.">
+            <input type="radio" name="q-m7-2-1" value="c" /> <code>calcular_envio(peso=2)</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M6) Dentro de un bucle <code>while</code>, ¿qué sentencia omite solo la iteración actual y regresa a evaluar la condición?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: break abandona el bucle por completo.">
+            <input type="radio" name="q-m7-2-2" value="a" /> <code>break</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! continue salta el resto de la vuelta actual y vuelve arriba.">
+            <input type="radio" name="q-m7-2-2" value="b" /> <code>continue</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: return sale de la función entera, no solo de una iteración.">
+            <input type="radio" name="q-m7-2-2" value="c" /> <code>return</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Cuál es la forma segura de definir un parámetro opcional que acumula elementos en una lista?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Usar None y crear [] dentro del cuerpo asegura una lista fresca en cada llamada.">
+            <input type="radio" name="q-m7-2-3" value="a" /> <code>def agregar(x, lista=None):</code> y crear <code>[]</code> si es <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: lista=[] se crea una sola vez y comparte datos entre llamadas distintas.">
+            <input type="radio" name="q-m7-2-3" value="b" /> <code>def agregar(x, lista=[]):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el valor por defecto debe ir después de los parámetros obligatorios y no ser mutable.">
+            <input type="radio" name="q-m7-2-3" value="c" /> <code>def agregar(lista=[], x=0):</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-3"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-4"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-5"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Los argumentos posicionales dependen del orden exacto; los argumentos con nombre (<code>clave=valor</code>) no.</li>
+          <li>Los parámetros con valor por defecto van siempre después de los obligatorios.</li>
+          <li>Omitir un argumento obligatorio o equivocar el nombre de un keyword argument lanza <code>TypeError</code>.</li>
+          <li>Los valores por defecto se evalúan una sola vez al definir la función, no en cada llamada.</li>
+          <li>Nunca uses <code>[]</code> ni <code>{}</code> como valor por defecto; usa <code>None</code> e inicializa adentro.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-3">Lección 3: Valores de retorno</a> descubrirás por qué
+          <code>return</code> convierte a tus funciones en bloques componibles y por qué olvidar <code>return</code> devuelve <code>None</code>.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

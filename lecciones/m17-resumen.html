@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 17 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 17 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 17 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 17","description":"Resumen del Módulo 17 En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre str...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m17-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m17-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 17. Regex y Procesamiento de Texto</strong></p>
+    <h1>Resumen del Módulo 17</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Resumen del Módulo 17</h1>
+<p>En este módulo dominaste las tres capas del procesamiento profesional de texto en Python 3.12: la frontera estricta entre <code>str</code> (puntos de código Unicode) y <code>bytes</code> (octeto en disco o red), el formateo tabular y comparación con <code>f-strings</code>, <code>textwrap</code> y <code>difflib</code>, y la búsqueda, validación y transformación estructurada mediante expresiones regulares (<code>re</code>).</p>
+
+<h2>Tabla maestra de construcciones regex</h2>
+<table class="summary-table">
+  <thead>
+    <tr><th scope="col">Construcción</th><th scope="col">Significado</th><th scope="col">Ejemplo mínimo</th><th scope="col">Qué coincide</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>\d</code> / <code>\w</code> / <code>\s</code></td><td>Dígito / alfanumérico / espacio</td><td><code>r"\d{4}"</code></td><td><code>"2026"</code></td></tr>
+    <tr><td><code>[abc]</code> / <code>[^0-9]</code></td><td>Clase de caracteres / negada</td><td><code>r"[^&gt;]+"</code></td><td>Texto hasta <code>&gt;</code></td></tr>
+    <tr><td><code>+</code> / <code>*</code> / <code>?</code> / <code>{m,n}</code></td><td>1+, 0+, opcional, rango</td><td><code>r"\d{2,4}"</code></td><td><code>"42"</code>, <code>"2026"</code></td></tr>
+    <tr><td><code>*?</code> / <code>+?</code></td><td>Cuantificadores perezosos</td><td><code>r"&lt;.*?&gt;"</code></td><td><code>"&lt;b&gt;"</code> (sin comerse el resto)</td></tr>
+    <tr><td><code>^</code> / <code>$</code> / <code>\b</code></td><td>Inicio, fin, borde de palabra</td><td><code>r"\bsol\b"</code></td><td><code>"sol"</code>, no <code>"girasol"</code></td></tr>
+    <tr><td><code>(?P&lt;id&gt;...)</code></td><td>Grupo con nombre</td><td><code>r"(?P&lt;mes&gt;\d{2})"</code></td><td><code>m.groupdict()["mes"]</code></td></tr>
+    <tr><td><code>(?=...)</code></td><td>Lookahead positivo (sin consumir)</td><td><code>r"(?=.*\d)"</code></td><td>Exige al menos un dígito</td></tr>
+    <tr><td><code>re.fullmatch</code></td><td>Valida la cadena completa</td><td><code>re.fullmatch(p, s)</code></td><td>Sin basura antes ni después</td></tr>
+    <tr><td><code>re.finditer</code></td><td>Iterador de objetos <code>Match</code></td><td><code>m.group(), m.span()</code></td><td>Coincidencia + posiciones</td></tr>
+    <tr><td><code>re.sub(p, fn, s)</code></td><td>Sustitución dinámica con función</td><td><code>re.sub(p, mask, s)</code></td><td>Transforma cada hallazgo</td></tr>
+  </tbody>
+</table>
+
+<h2>Criterios rápidos para elegir la herramienta de texto</h2>
+<p>Antes de escribir una expresión regular compleja, pregúntate si basta un método de cadena (<code>.startswith()</code>, <code>.strip()</code>, <code>.casefold()</code>) o una normalización con <code>unicodedata.normalize("NFC", s)</code>: las operaciones nativas son más legibles y más rápidas. Reserva <code>re</code> para patrones variables (fechas, correos, logs, extractos), compila patrones reutilizados con <code>re.compile(..., re.VERBOSE)</code>, usa siempre <code>r"..."</code> y prueba tanto casos positivos como negativos para evitar patrones demasiado permisivos como <code>.*</code>.</p>
+<p>Recuerda también las tres salvaguardas de producción que practicaste en este módulo: especifica <code>encoding="utf-8"</code> explícitamente en toda lectura o escritura, valida que los grupos opcionales no sean <code>None</code> antes de operar sobre ellos y nunca anides cuantificadores ambiguos como <code>(a+)+</code> para evitar bloqueos por backtracking catastrófico.</p>
+
+<h2>Insignias, hoja de trucos y quiz final</h2>
+<div id="m17-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m17-b1"><div class="mod-badge-title">📐 Formateador</div><div class="mod-badge-desc">Lección 1 o E17.1–E17.2.</div></div>
+        <div class="mod-badge" data-badge-id="m17-b2"><div class="mod-badge-title">🔎 Cazador de patrones</div><div class="mod-badge-desc">Lección 2 o E17.3–E17.5.</div></div>
+        <div class="mod-badge" data-badge-id="m17-b3"><div class="mod-badge-title">📊 Analista de texto</div><div class="mod-badge-desc">Lección 3 o E17.8.</div></div>
+      </div>
+      <h2>Hoja de trucos</h2>
+      <div class="demo-controls">
+        <button type="button" id="m17-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m17-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+      <h2>Quiz final del Módulo 17 (10 preguntas)</h2>
+      <div id="mod17-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">1. ¿Qué formatea <code>f"{1234.5:,.2f}"</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q1" value="a" /> <code>1,234.50</code></label><label class="quiz-option"><input type="radio" name="m17q1" value="b" /> <code>1234.5</code></label><label class="quiz-option"><input type="radio" name="m17q1" value="c" /> <code>001234</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">2. ¿Qué método convierte <code>str</code> a <code>bytes</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q2" value="a" /> <code>decode()</code></label><label class="quiz-option"><input type="radio" name="m17q2" value="b" /> <code>encode()</code></label><label class="quiz-option"><input type="radio" name="m17q2" value="c" /> <code>normalize()</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Qué representa <code>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\d+</code> en regex?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q3" value="a" /> Un espacio.</label><label class="quiz-option"><input type="radio" name="m17q3" value="b" /> Una letra.</label><label class="quiz-option"><input type="radio" name="m17q3" value="c" /> Uno o más dígitos.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">4. ¿Para qué sirve el <code>?</code> en <code>.*?</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q4" value="a" /> Hace el cuantificador perezoso (coincide con lo mínimo posible).</label><label class="quiz-option"><input type="radio" name="m17q4" value="b" /> Lo hace obligatorio.</label><label class="quiz-option"><input type="radio" name="m17q4" value="c" /> Ignora mayúsculas.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">5. ¿Qué función de <code>re</code> exige que TODA la cadena coincida con el patrón?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q5" value="a" /> <code>re.search()</code></label><label class="quiz-option"><input type="radio" name="m17q5" value="b" /> <code>re.fullmatch()</code></label><label class="quiz-option"><input type="radio" name="m17q5" value="c" /> <code>re.findall()</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Qué define <code>(?P&lt;id&gt;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\d+)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q6" value="a" /> Un lookahead.</label><label class="quiz-option"><input type="radio" name="m17q6" value="b" /> Un grupo no capturante.</label><label class="quiz-option"><input type="radio" name="m17q6" value="c" /> Un grupo capturante con nombre <code>id</code>.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">7. ¿Para qué NO debes usar regex?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q7" value="a" /> Para parsear HTML arbitrario o anidado.</label><label class="quiz-option"><input type="radio" name="m17q7" value="b" /> Para validar correos.</label><label class="quiz-option"><input type="radio" name="m17q7" value="c" /> Para extraer fechas de logs.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">8. ¿Qué bandera permite escribir comentarios y espacios dentro de una regex larga?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q8" value="a" /> <code>re.IGNORECASE</code></label><label class="quiz-option"><input type="radio" name="m17q8" value="b" /> <code>re.VERBOSE</code></label><label class="quiz-option"><input type="radio" name="m17q8" value="c" /> <code>re.MULTILINE</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">9. ¿Qué es <code>(?=...)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q9" value="a" /> Grupo con nombre.</label><label class="quiz-option"><input type="radio" name="m17q9" value="b" /> Referencia hacia atrás.</label><label class="quiz-option"><input type="radio" name="m17q9" value="c" /> Lookahead positivo (sin consumir caracteres).</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">10. ¿Qué función de <code>re</code> reemplaza coincidencias por otra cadena o función?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m17q10" value="a" /> <code>re.sub()</code></label><label class="quiz-option"><input type="radio" name="m17q10" value="b" /> <code>re.split()</code></label><label class="quiz-option"><input type="radio" name="m17q10" value="c" /> <code>re.compile()</code></label></div></div>
+        <div class="quiz-footer"><button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button><span class="quiz-result"></span></div>
+      </div>
+
+  </main>
+</body>
+</html>

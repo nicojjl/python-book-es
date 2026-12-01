@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Introducción a los bucles while — Libro de Python</title>
+  <meta name="description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Introducción a los bucles while — Libro de Python" />
+  <meta property="og:description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Introducción a los bucles while — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Introducción a los bucles while","description":"Módulo 6 · Lección 2: Introducción a los bucles while ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Función input() y Bucles for Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m6-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m6-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 6. input() y Bucles while</strong></p>
+    <h1>Lección 2. Introducción a los bucles while</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 6 · Lección 2: Introducción a los bucles while</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m6-leccion-1">Función <code>input()</code></a> y <a href="#m3-leccion-1">Bucles <code>for</code></a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Decidir cuándo usar <code>while</code> en lugar de <code>for</code> y predecir cuántas vueltas dará un bucle.</li>
+            <li>Controlar lecturas interactivas con un valor centinela y con una bandera booleana.</li>
+            <li>Distinguir el efecto inmediato de <code>break</code> frente a <code>continue</code>.</li>
+            <li>Detectar y prevenir bucles infinitos verificando siempre la condición de progreso.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cuando recorres una lista de diez platos, el bucle <code>for</code> sabe desde el principio cuántas vueltas dará.
+        Pero en la barra de una picada o en un cajero automático nunca sabes cuántos pedidos o intentos hará la persona
+        frente a la pantalla. Para repetir acciones <strong>mientras</strong> una condición siga vigente, Python te da el
+        bucle <code>while</code>.
+      </p>
+
+      <h2>1. Condición de parada y contador en <code>while</code></h2>
+      <p>
+        El modelo mental de <code>while</code> es una pregunta de entrada: antes de cada vuelta, Python evalúa la
+        condición booleana. Si da <code>True</code>, ejecuta el bloque indentado y regresa arriba a preguntar de nuevo;
+        apenas da <code>False</code>, sale del bucle. Si la condición es falsa desde el inicio, el cuerpo se ejecuta
+        <strong>cero veces</strong>.
+      </p>
+      <p>
+        Para que un <code>while</code> con contador termine, necesita tres piezas claras: un valor inicial antes del
+        bucle, una condición de límite y una actualización (la <strong>condición de progreso</strong>) que acerque la
+        variable al límite en cada vuelta.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m6-2-a">¿Cuántas líneas imprimirá el siguiente contador y con qué valor queda <code>turno</code> al salir del bucle?</label>
+          <textarea id="pred-m6-2-a" class="predict-input" rows="2" placeholder="Anota el número de vueltas y el valor final..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime 5 líneas (turnos 1 al 5). El bucle se detiene cuando <code>turno</code> llega a <code>6</code> y <code>6 &lt;= 5</code> resulta <code>False</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="contador_turnos.py">
+        <textarea class="code-editor" spellcheck="false">turno = 1
+while turno <= 5:
+    print(f"Atendiendo turno #{turno}")
+    turno += 1
+
+print("Fin de la ronda. Valor final de turno:", turno)</textarea>
+      </div>
+
+      <div class="flow-diagram" id="m6-flow-while" aria-label="Flujo de ejecución del bucle while">
+        <div class="flow-node" data-w-step="0">
+          <div class="flow-node-title">1. Condición</div>
+          <div class="flow-node-sub"><code>turno &lt;= 5</code></div>
+        </div>
+        <div class="flow-arrow" data-w-arrow="0" aria-hidden="true">→</div>
+        <div class="flow-node" data-w-step="1">
+          <div class="flow-node-title">2. ¿True?</div>
+          <div class="flow-node-sub">Ejecuta el bloque y vuelve a evaluar</div>
+        </div>
+        <div class="flow-arrow" data-w-arrow="1" aria-hidden="true">→</div>
+        <div class="flow-node" data-w-step="2">
+          <div class="flow-node-title">3. ¿False?</div>
+          <div class="flow-node-sub">Sale del bucle</div>
+        </div>
+        <div class="flow-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m6-w-sim-btn">▶ Simular ciclo while</button>
+          <span id="m6-w-status" class="flow-status">Pulsa para animar el ciclo.</span>
+        </div>
+      </div>
+
+      <h2>2. Valor centinela para detener lecturas con <code>input()</code></h2>
+      <p>
+        Cuando no conoces la cantidad de entradas, acuerdas una palabra especial de cierre llamada
+        <strong>valor centinela</strong> (por ejemplo <code>"fin"</code> o <code>"salir"</code>). Inicializas la variable
+        antes del <code>while</code> con una cadena vacía, pides el dato en cada vuelta y verificas dentro que no sea el
+        centinela antes de procesarlo.
+      </p>
+
+      <div class="code-playground" data-filename="menu_centinela.py" data-inputs="empanada|jugo|fin">
+        <textarea class="code-editor" spellcheck="false">pedido = ""
+while pedido != "fin":
+    pedido = input("Agrega un plato (o 'fin' para cerrar): ").strip().lower()
+    if pedido != "fin" and pedido != "":
+        print(f"Agregado a la comanda: {pedido}")
+
+print("Comanda enviada a cocina.")</textarea>
+      </div>
+
+      <p>
+        Fíjate en la diferencia de responsabilidad entre los dos patrones que acabas de practicar. En el contador de
+        turnos sabías que querías atender cinco números consecutivos, así que el progreso dependía de sumar una unidad
+        en cada vuelta. En el menú de la picada, en cambio, el ritmo de salida depende completamente de la persona que
+        está frente al teclado: puede pedir un solo plato, diez platos distintos o cerrar de inmediato sin pedir nada.
+      </p>
+      <p>
+        Esa flexibilidad es exactamente la razón por la que existe el patrón centinela. Al comprobar la palabra de cierre
+        después de leer y antes de imprimir la confirmación, evitas que la palabra de despedida aparezca como si fuera un
+        plato más de la comanda. Además, filtrar cadenas vacías protege tu programa si el usuario presiona la tecla de
+        confirmación por accidente sin escribir ningún texto. Antes de escribir cualquier bucle repetitivo, acostúmbrate
+        a hacerte dos preguntas breves: cuál es el estado inicial antes de entrar a la primera vuelta y qué instrucción
+        concreta dentro del bloque acercará ese estado hacia la salida.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia el centinela de <code>"fin"</code> a <code>"salir"</code> y prueba escribir <code>"  FIN  "</code> con
+          espacios y mayúsculas para confirmar cómo <code>.strip().lower()</code> protege la comparación.
+        </p>
+      </div>
+
+      <h2>3. Bandera booleana (<code>activo = True</code>) para varias salidas</h2>
+      <p>
+        A veces un programa puede detenerse por más de un motivo: el usuario escribe <code>"salir"</code>, acierta la
+        clave o agota el máximo de intentos. En lugar de amontonar tres condiciones en la línea del <code>while</code>,
+        usa una <strong>bandera booleana</strong> (<code>activo = True</code>) y cámbiala a <code>False</code> en la
+        rama que decida terminar.
+      </p>
+
+      <div class="code-playground" data-filename="clave_bandera.py" data-inputs="0000|1234|salir">
+        <textarea class="code-editor" spellcheck="false">activo = True
+intentos = 0
+
+while activo:
+    entrada = input("Clave o 'salir': ").strip().lower()
+    intentos += 1
+    if entrada == "salir":
+        activo = False
+        print("Operación cancelada por el usuario.")
+    elif entrada == "4321":
+        activo = False
+        print(f"Acceso concedido en el intento #{intentos}.")
+    elif intentos >= 3:
+        activo = False
+        print("Cuenta bloqueada tras 3 intentos.")
+    else:
+        print(f"Clave incorrecta (intento {intentos}/3).")</textarea>
+      </div>
+
+      <h2>4. <code>break</code>, <code>continue</code> y cómo evitar bucles infinitos</h2>
+      <p>
+        Python ofrece dos saltos directos dentro de cualquier bucle: <code>break</code> corta el bucle entero de
+        inmediato, mientras que <code>continue</code> salta el resto de la vuelta actual y regresa directo a evaluar la
+        condición del <code>while</code>.
+      </p>
+
+      <div class="code-playground" data-filename="control_flujo_while.py">
+        <textarea class="code-editor" spellcheck="false">n = 0
+while n < 6:
+    n += 1
+    if n == 3:
+        continue   # Omite imprimir el 3 y pasa a la siguiente vuelta
+    if n == 5:
+        break      # Termina el bucle completo al llegar a 5
+    print("Procesado:", n)</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m6-break-continue-lab">
+        <div class="widget-title">Simulador visual: <code>break</code> vs. <code>continue</code> sobre <code>n = 1..6</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-del" id="m6-bc-break">Modo: if n == 3: break</button>
+          <button type="button" class="code-btn btn-viz-mod" id="m6-bc-cont">Modo: if n == 3: continue</button>
+        </div>
+        <div class="demo-code-line" id="m6-bc-code"></div>
+        <div class="list-visualizer" id="m6-bc-cells"></div>
+        <div id="m6-bc-msg" style="font-size:0.88rem;margin-top:6px;"></div>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: bucle infinito por olvidar el avance o poner <code>continue</code> antes</div>
+        <p>
+          Si colocas <code>n += 1</code> <em>después</em> de un <code>continue</code>, cuando <code>n</code> llega a
+          <code>3</code> el incremento nunca se ejecuta y el bucle gira para siempre:
+        </p>
+        <pre><code>n = 0
+while n &lt; 6:
+    if n == 3:
+        continue   # Salta n += 1 para siempre -&gt; bucle infinito
+    n += 1</code></pre>
+        <p>
+          En una terminal local detienes un bucle infinito con <code>Ctrl+C</code>. En este libro interactivo, Pyodide
+          corre dentro de un Web Worker con límite de tiempo: si un bucle no termina, se cancela automáticamente y te
+          muestra un aviso sin congelar la pestaña.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>!=</code> con saltos que nunca pisan el límite</div>
+        <p>
+          Si empiezas en <code>x = 1</code>, avanzas con <code>x += 2</code> (1, 3, 5, 7, 9, 11…) y escribes
+          <code>while x != 10:</code>, el número <code>10</code> jamás aparece y el bucle es infinito. Usa siempre
+          desigualdades seguras como <code>while x &lt; 10:</code> y verifica que todo <code>while True:</code> tenga un
+          <code>break</code> alcanzable.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m6-while-sim">
+        <div class="widget-title">Demo interactiva: Simulador de <code>while</code></div>
+        <div class="demo-controls">
+          <label class="quiz-option"><input type="checkbox" id="m6-sim-inc" checked /> Incluir <code>x += 1</code></label>
+          <button type="button" class="code-btn btn-viz-copy" id="m6-sim-step">Paso a paso</button>
+          <button type="button" class="code-btn btn-viz-add" id="m6-sim-all">Ejecutar todo</button>
+          <button type="button" class="code-btn" id="m6-sim-reset">↺ Reiniciar</button>
+        </div>
+        <div class="demo-code-line" id="m6-sim-out">x = 1 | while x &lt;= 5</div>
+      </div>
+
+      <div class="interactive-widget" id="m6-loops-game">
+        <div class="widget-title">Juego: ¿Cuántas vueltas da este <code>while</code>? (<span id="m6-lg-count">1/3</span>)</div>
+        <div class="demo-code-line" id="m6-lg-code" style="white-space: pre-wrap;"></div>
+        <div class="demo-controls" id="m6-lg-opts" style="margin-top: 10px;"></div>
+        <div id="m6-lg-fb" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. Si <code>x = 10</code> antes de entrar a <code>while x &lt; 5:</code>, ¿cuántas veces se ejecuta el cuerpo?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: while evalúa la condición ANTES de la primera vuelta; si es falsa, no entra.">
+            <input type="radio" name="q-m6-2-1" value="a" /> 1 vez
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: un bucle infinito solo ocurre si la condición permanece True; aquí ya parte en False.">
+            <input type="radio" name="q-m6-2-1" value="b" /> Infinitas veces
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Como 10 &lt; 5 es False desde el inicio, el cuerpo nunca se ejecuta.">
+            <input type="radio" name="q-m6-2-1" value="c" /> 0 veces
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M5) ¿Qué método devuelve un valor por defecto si una clave no existe en un diccionario sin lanzar <code>KeyError</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! diccionario.get(clave, defecto) evita KeyError cuando la clave falta.">
+            <input type="radio" name="q-m6-2-2" value="a" /> <code>.get()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .pop() sin segundo argumento lanza KeyError y además elimina la clave.">
+            <input type="radio" name="q-m6-2-2" value="b" /> <code>.pop()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .keys() devuelve la vista de todas las claves, no un valor por defecto.">
+            <input type="radio" name="q-m6-2-2" value="c" /> <code>.keys()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. Dentro de un <code>while</code>, quieres ignorar una entrada vacía y volver a pedir datos sin cerrar el programa. ¿Qué sentencia corresponde?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: break abandona el bucle por completo y dejaría de pedir entradas.">
+            <input type="radio" name="q-m6-2-3" value="a" /> <code>break</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! continue omite el resto de la iteración actual y regresa al encabezado del while.">
+            <input type="radio" name="q-m6-2-3" value="b" /> <code>continue</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: pass no salta el código restante de la vuelta; solo no hace nada.">
+            <input type="radio" name="q-m6-2-3" value="c" /> <code>pass</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-4"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-5"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-7"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Usa <code>while</code> cuando no sabes de antemano cuántas repeticiones necesitará el programa.</li>
+          <li>Todo <code>while</code> necesita una condición de progreso alcanzable en todas las ramas para no volverse infinito.</li>
+          <li>El patrón centinela detiene el bucle al leer una palabra acordada; las banderas booleanas ordenan múltiples salidas.</li>
+          <li><code>break</code> sale del bucle de inmediato; <code>continue</code> salta solo la iteración actual.</li>
+          <li>Prefiere desigualdades seguras (<code>&lt;</code>, <code>&lt;=</code>) y asegura un <code>break</code> alcanzable en cualquier <code>while True:</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m6-leccion-3">Lección 3: Bucles <code>while</code> con listas y diccionarios</a>
+          verás cómo vaciar colas de pedidos, limpiar duplicados y registrar encuestas en diccionarios sin romper la iteración.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

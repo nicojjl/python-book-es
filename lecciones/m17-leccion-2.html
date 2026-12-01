@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Expresiones regulares I: patrones y búsqueda — Libro de Python</title>
+  <meta name="description" content="Lección 3. Expresiones regulares I: patrones y búsqueda ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Formato avanzado (M17-L2) Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Expresiones regulares I: patrones y búsqueda — Libro de Python" />
+  <meta property="og:description" content="Lección 3. Expresiones regulares I: patrones y búsqueda ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Formato avanzado (M17-L2) Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Expresiones regulares I: patrones y búsqueda — Libro de Python" />
+  <meta name="twitter:description" content="Lección 3. Expresiones regulares I: patrones y búsqueda ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Formato avanzado (M17-L2) Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Expresiones regulares I: patrones y búsqueda","description":"Lección 3. Expresiones regulares I: patrones y búsqueda ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Formato avanzado (M17-L2) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m17-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m17-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 17. Regex y Procesamiento de Texto</strong></p>
+    <h1>Lección 3. Expresiones regulares I: patrones y búsqueda</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 3. Expresiones regulares I: patrones y búsqueda</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m17-l2">Formato avanzado (M17-L2)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Construir patrones regex con clases de caracteres, cuantificadores y anclas usando raw strings <code>r"..."</code>.</li>
+      <li>Elegir correctamente entre <code>search</code>, <code>match</code>, <code>fullmatch</code>, <code>findall</code> y <code>finditer</code>.</li>
+      <li>Probar patrones frente a cadenas válidas e inválidas evitando falsos positivos y <code>re.error</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<p>Cuando necesitas extraer todos los correos de una planilla de inscritos, validar si un número de teléfono chileno o una patente vehicular cumple el formato oficial, o localizar fechas dentro de un texto libre, encadenar decenas de <code>.split()</code> e <code>if</code> se vuelve frágil e ilegible. Las <strong>expresiones regulares (regex)</strong> son un lenguaje compacto para describir patrones de texto. En Python se usan mediante el módulo estándar <code>re</code> y conviene aprenderlas paso a paso con un modelo mental claro.</p>
+
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>Al deslizar <code>r"[A-Z]2-\d3"</code> sobre <code>"CL-042, CL-908 y C-12"</code>, ¿cuántas coincidencias encontrará <code>re.findall</code>?</p></details>
+<h2>1. Modelo mental: una plantilla que se desliza sobre el texto</h2>
+<p>Piensa en una expresión regular como una <strong>plantilla transparente con casillas</strong> que el motor <code>re</code> desliza de izquierda a derecha sobre la cadena, intentando hacer coincidir cada casilla con el carácter debajo. Cada construcción básica responde a una pregunta concreta:</p>
+<ul>
+  <li><strong>Clases de caracteres:</strong> <code>\d</code> coincide con un dígito (<code>0–9</code>), <code>\w</code> con letras/dígitos/guion bajo, <code>\s</code> con espacios, y <code>[A-Z]</code> con cualquier mayúscula ASCII. Negar con <code>[^0-9]</code> coincide con todo lo que NO sea dígito.</li>
+  <li><strong>Cuantificadores:</strong> <code>+</code> exige 1 o más repeticiones; <code>*</code> acepta 0 o más; <code>?</code> hace el elemento opcional (0 o 1); <code>{n}</code> y <code>{m,n}</code> fijan cantidades exactas o rangos.</li>
+  <li><strong>Anclas:</strong> <code>^</code> ancla al inicio, <code>$</code> al final y <code>\b</code> a un borde de palabra (útil para que <code>\bsol\b</code> coincida con <code>"sol"</code> pero no con <code>"girasol"</code>).</li>
+</ul>
+<p><strong>Traza mínima:</strong> al deslizar <code>r"\b[A-Z]{2}-\d{3}\b"</code> sobre <code>"Pedido AB-402 y X-9"</code>, el motor descarta <code>"Pedido "</code>, alinea <code>AB</code> con <code>[A-Z]{2}</code>, el guion <code>-</code> literal y <code>402</code> con <code>\d{3}</code>, logrando una coincidencia exacta en los índices <code>7..13</code>; luego descarta <code>X-9</code> porque solo tiene 1 letra y 1 dígito.</p>
+<div class="code-playground" data-filename="regex_basicos.py">
+  <textarea class="code-editor" spellcheck="false">import re
+
+texto = "Boletas emitidas: CL-042, CL-908 y código inválido C-12."
+patron = r"\b[A-Z]{2}-\d{3}\b"
+print("Coincidencias con findall:", re.findall(patron, texto))
+
+for m in re.finditer(patron, texto):
+    print(f"Hallado {m.group()!r} en posiciones {m.span()}")</textarea>
+</div>
+
+<div id="m17-regex-tester" class="viz-card"></div>
+
+<p>Cuando diseñes tu primera expresión regular para un caso real —por ejemplo, validar códigos de boleta, números de pedido o correos de asistentes a una feria tecnológica—, evita escribir un patrón enorme de una sola vez. Construye el patrón por piezas pequeñas y pruébalo siempre contra <strong>dos listas separadas</strong>: una lista de ejemplos válidos que <em>deben</em> coincidir y una lista de ejemplos mal formados que <em>no deben</em> coincidir (cadenas vacías, caracteres sobrantes al inicio o al final, dígitos de más o de menos, espacios perdidos). Un patrón demasiado permisivo como <code>r".+@.+"</code> pasa todas las pruebas positivas, pero deja pasar textos rotos como <code>"@@@ sin dominio"</code>.</p>
+<p>Otra distinción clave para escribir patrones mantenibles es entender cuándo usar el carácter comodín punto (<code>.</code>) y cuándo usar una clase explícita. El punto coincide con prácticamente cualquier carácter salvo el salto de línea, lo que suele ser demasiado amplio cuando en realidad solo quieres aceptar dígitos (<code>\d</code>), letras específicas (<code>[A-Z]</code>) o caracteres permitidos en un identificador (<code>[A-Za-z0-9_-]</code>). Cuanto más precisa sea tu clase de caracteres, menos falsos positivos aparecerán en producción y más rápido trabajará el motor de expresiones regulares.</p>
+<p>Si vas a reutilizar el mismo patrón dentro de un bucle sobre miles de registros, compílalo una sola vez fuera del bucle con <code>patron = re.compile(r"...")</code>. Además de evitar búsquedas repetidas en la caché interna del módulo <code>re</code>, un objeto compilado lleva un nombre descriptivo en tu código (como <code>PATRON_CORREO</code> o <code>PATRON_PATENTE</code>) que documenta su propósito para cualquier persona que lea el archivo meses después.</p>
+<h2>2. <code>search</code> vs <code>match</code> vs <code>fullmatch</code> y <code>findall</code> vs <code>finditer</code></h2>
+<p>Elegir la función equivocada de <code>re</code> es la causa más común de falsos positivos y falsos negativos:</p>
+<ul>
+  <li><code>re.search(patron, texto)</code> busca la <strong>primera coincidencia en cualquier posición</strong> del texto.</li>
+  <li><code>re.match(patron, texto)</code> solo intenta coincidir desde el <strong>índice 0</strong> (ignora lo que venga después).</li>
+  <li><code>re.fullmatch(patron, texto)</code> exige que la <strong>cadena completa</strong> cumpla el patrón de principio a fin: es la función ideal para <strong>validar formularios</strong> (patentes, RUT, teléfonos).</li>
+  <li><code>re.findall()</code> devuelve una lista de cadenas en memoria; <code>re.finditer()</code> devuelve un iterador perezoso de objetos <code>Match</code> con <code>.group()</code>, <code>.start()</code>, <code>.end()</code> y <code>.span()</code>, ideal para textos grandes o cuando necesitas las posiciones exactas.</li>
+</ul>
+<div class="code-playground" data-filename="regex_funciones.py">
+  <textarea class="code-editor" spellcheck="false">import re
+
+codigo = "ID: 2026-CL"
+print("search('\d{4}'):", re.search(r"\d{4}", codigo).group())
+print("match('\d{4}'): ", re.match(r"\d{4}", codigo))
+print("fullmatch valid:", bool(re.fullmatch(r"\d{4}-[A-Z]{2}", "2026-CL")))
+print("fullmatch extra:", bool(re.fullmatch(r"\d{4}-[A-Z]{2}", "2026-CL!!!")))</textarea>
+</div>
+
+<h2>3. Trampas clásicas con salida real en Python 3.12</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Olvidar el prefijo <code>r"..."</code> (raw string):</strong> sin <code>r</code>, Python interpreta <code>"\b"</code> como el carácter de retroceso ASCII (backspace <code>\x08</code>) antes de que <code>re</code> lo vea. Así, <code>re.findall("\bsol\b", "el sol sale")</code> devuelve <code>[]</code> (lista vacía), mientras que <code>re.findall(r"\bsol\b", "el sol sale")</code> devuelve <code>['sol']</code>. Escribe <strong>siempre</strong> tus patrones como raw strings <code>r"..."</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Confundir <code>match</code> con validación completa y cometer <code>re.error</code>:</strong> usar <code>re.match(r"\d4", "2026abc")</code> devuelve un <code>Match</code> válido aunque sobren letras al final (usa <code>fullmatch</code>). Además, un paréntesis o corchete sin cerrar (por ejemplo <code>re.compile(r"[0-9")</code>) lanza la excepción real <code>re.error: unterminated character set at position 0</code>.
+</div>
+<div class="code-playground" data-filename="regex_trampas_basicas.py">
+  <textarea class="code-editor" spellcheck="false">import re
+
+print("Sin r (trampa \\\\b):", re.findall("\\bsol\b", "el sol sale"))
+print("Con r (correcto):  ", re.findall(r"\bsol\b", "el sol sale"))
+
+try:
+    re.compile(r"[0-9")
+except re.error as err:
+    print("Error real de sintaxis regex:", type(err).__name__, "->", err)</textarea>
+</div>
+
+<div id="m17-pattern-hunter" class="viz-card"></div>
+
+<div class="callout callout-info">
+  <strong>Mini banco: paso 3.</strong> En el extracto de texto de Mini Banco v5, validar primero que cada línea cumpla la estructura completa con <code>re.fullmatch(...)</code> evita aceptar líneas truncadas o con basura al final como <code>"2026-05-10 | ABONO | CL-01 | 5000 | Sueldo ???"</code> sin pasar por nuestras reglas.
+</div>
+
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">1. ¿Qué función de <code>re</code> debes usar para validar que una patente chilena completa cumpla exactamente el patrón sin caracteres sobrantes?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: match() solo exige coincidencia al inicio y permite basura al final."><input type="radio" name="m17l3q1" value="a" /> <code>re.match()</code>, porque valida toda la cadena.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! fullmatch() evita falsos positivos por caracteres extra."><input type="radio" name="m17l3q1" value="b" /> <code>re.fullmatch()</code>, porque exige que coincida desde el primer hasta el último carácter.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: search() aceptaría cualquier cadena que contenga una subcadena válida."><input type="radio" name="m17l3q1" value="c" /> <code>re.search()</code>, porque busca en toda la cadena.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M16: al recorrer un archivo de 100.000 líneas con <code>re.finditer()</code> en vez de acumular todas las coincidencias con <code>re.findall()</code>, ¿qué recurso ahorras principalmente?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! finditer() entrega un Match por vez sin materializar una lista gigante."><input type="radio" name="m17l3q2" value="a" /> Memoria auxiliar (complejidad espacial O(1) frente a O(k) coincidencias en RAM).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: leer un texto completo sigue siendo O(n)."><input type="radio" name="m17l3q2" value="b" /> Tiempo asintótico de lectura de disco a O(log n).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: findall() devuelve una lista completa; finditer() devuelve un iterador."><input type="radio" name="m17l3q2" value="c" /> Ninguno, ambas crean exactamente la misma lista.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">3. ¿Por qué <code>re.findall('\bpan\b', 'pan tostado')</code> devuelve <code>[]</code>?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: \b sí coincide al inicio de la cadena si se pasa como raw string."><input type="radio" name="m17l3q3" value="a" /> Porque <code>pan</code> está al inicio de la cadena.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Siempre escribe patrones regex con r'...'."><input type="radio" name="m17l3q3" value="b" /> Porque sin el prefijo <code>r</code>, Python convierte <code>\b</code> en el carácter de retroceso ASCII.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: ambas cadenas están en minúsculas."><input type="radio" name="m17l3q3" value="c" /> Porque <code>findall</code> exige <code>re.IGNORECASE</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Una regex es una plantilla que se desliza de izquierda a derecha sobre el texto. (2) Usa clases (<code>\d</code>, <code>\w</code>, <code>[...]</code>), cuantificadores (<code>+</code>, <code>*</code>, <code>?</code>, <code>{m,n}</code>) y anclas (<code>^</code>, <code>$</code>, <code>\b</code>). (3) Prefiere <code>fullmatch()</code> para validar cadenas completas y <code>finditer()</code> cuando necesites posiciones o eficiencia en memoria. (4) Usa siempre raw strings <code>r"..."</code> para que Python no consuma las barras invertidas. (5) Los patrones mal formados lanzan <code>re.error</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 4 dominarás grupos con nombre, sustituciones dinámicas con funciones, cuantificadores perezosos y riesgos de backtracking.
+</div>
+
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e17-3"></div>
+<div class="exercise-mount" data-exercise-id="ej-e17-4"></div>
+<div class="exercise-mount" data-exercise-id="ej-m17-3-3"></div>
+
+  </main>
+</body>
+</html>

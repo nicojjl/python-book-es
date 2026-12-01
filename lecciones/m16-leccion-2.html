@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Estructuras de datos lineales — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al terminar esta lección podrás: Implementar desde cero una..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Estructuras de datos lineales — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al terminar esta lección podrás: Implementar desde cero una..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Estructuras de datos lineales — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al terminar esta lección podrás: Implementar desde cero una..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Estructuras de datos lineales","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Protocolo contenedor (M13-L2) Al terminar esta lección podrás: Implementar desde cero una...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Lección 2. Estructuras de datos lineales</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-leccion-1">Big-O (M16-L1)</a> y <a href="#m13-l2">Protocolo contenedor (M13-L2)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Implementar desde cero una pila (LIFO) y una cola (FIFO) con operaciones <code>O(1)</code> reales sin usar <code>pop(0)</code>.</li>
+            <li>Construir una lista enlazada simple completa (<code>Nodo</code>, insertar, buscar, borrar y recorrer).</li>
+            <li>Elegir entre arreglo dinámico (<code>list</code>), pila, cola y lista enlazada según el patrón de acceso.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 2: Estructuras de datos lineales</h1>
+
+      <p>Piensa en dos escenas cotidianas en un consultorio de salud en Concepción: por un lado, los pacientes esperan su turno en una fila ordenada donde el primero en llegar es el primero en pasar (<strong>cola FIFO</strong>); por otro, el botón «Deshacer» del sistema de fichas médicas revierte siempre la última acción registrada (<strong>pila LIFO</strong>). Las listas de Python son arreglos dinámicos excelentes para indexar en <code>O(1)</code>, pero lentos al insertar o borrar al principio (<code>O(n)</code>). Construir pilas, colas y <strong>listas enlazadas</strong> desde cero te enseña exactamente cómo funcionan estas piezas por dentro.</p>
+
+      <h2>1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero</h2>
+      <p><strong>Problema:</strong> atender turnos en orden de llegada sin pagar <code>O(n)</code> en cada extracción del frente. <strong>Idea:</strong> una pila apila y extrae por el extremo superior con <code>append</code> y <code>pop</code> (<code>O(1)</code>). Para una cola propia en <code>O(1)</code> sin usar <code>collections.deque</code>, mantenemos nodos enlazados con dos punteros —<code>frente</code> y <code>final</code>—: encolar añade al <code>final</code> y desencolar avanza <code>frente = frente.siguiente</code> en tiempo constante exacto.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Operación en Cola</th><th scope="col"><code>frente</code></th><th scope="col"><code>final</code></th><th scope="col">Contenido</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>encolar("Ana")</code></td><td>Ana</td><td>Ana</td><td>Ana</td></tr>
+          <tr><td><code>encolar("Luis")</code></td><td>Ana</td><td>Luis</td><td>Ana → Luis</td></tr>
+          <tr><td><code>desencolar()</code> → <code>"Ana"</code></td><td>Luis</td><td>Luis</td><td>Luis</td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Insertamos <code>"Ana"</code>, <code>"Luis"</code> y <code>"Sofía"</code> en nuestra <code>ColaEnlazada</code> y llamamos dos veces a <code>desencolar()</code>. ¿Quién queda esperando al frente?</p>
+      </details>
+
+      <div class="code-playground" data-filename="pila_y_cola_propias.py">
+        <textarea class="code-editor" spellcheck="false">class NodoCola:
+    def __init__(self, valor):
+        self.valor = valor
+        self.siguiente = None
+
+class ColaEnlazada:
+    # Invariante: frente apunta al primer elemento y final al último (ambos None si vacía)
+    def __init__(self):
+        self._frente = None
+        self._final = None
+        self._tam = 0
+
+    def encolar(self, valor):
+        nuevo = NodoCola(valor)
+        if self._final is None:
+            self._frente = self._final = nuevo
+        else:
+            self._final.siguiente = nuevo
+            self._final = nuevo
+        self._tam += 1
+
+    def desencolar(self):
+        if self._frente is None:
+            raise IndexError("Cola vacía")
+        valor = self._frente.valor
+        self._frente = self._frente.siguiente
+        if self._frente is None:
+            self._final = None
+        self._tam -= 1
+        return valor
+
+    def __len__(self):
+        return self._tam
+
+cola = ColaEnlazada()
+for p in ("Ana", "Luis", "Sofía"):
+    cola.encolar(p)
+print("Atendidos:", cola.desencolar(), cola.desencolar())
+print("Quedan en espera:", len(cola))</textarea>
+      </div>
+
+      <h3>Visualizador interactivo de pila, cola y lista enlazada</h3>
+      <div id="m16-linear-viz" class="viz-card"></div>
+
+      <p>Elegir entre una lista contigua (<code>list</code> de Python) y una estructura enlazada depende del patrón dominante de acceso. Las listas de Python almacenan punteros contiguos en memoria: leer <code>datos[i]</code> toma tiempo constante O(1) porque la dirección se calcula con una sola suma, y <code>append()</code> al final es O(1) amortizado gracias al sobredimensionamiento geométrico interno. En cambio, insertar o borrar en la posición cero (<code>pop(0)</code>) obliga a desplazar todos los elementos restantes una casilla hacia la izquierda, lo que cuesta O(n) por operación y convierte un ciclo de <em>n</em> retiros en O(n²).</p>
+<p>Una lista enlazada invierte exactamente esos compromisos: mantener una referencia directa a la cabeza y a la cola permite encolar y desencolar en O(1) real sin mover un solo elemento en memoria, a cambio de perder el acceso directo por índice y consumir un poco más de RAM por cada nodo. Por su parte, las pilas (LIFO) resuelven de forma natural el historial de acciones reversibles, el recorrido de paréntesis anidados y la simulación explícita de recursión cuando quieres evitar desbordar la pila de llamadas del intérprete.</p>
+<p>Antes de escribir el código de una estructura lineal, dibuja siempre qué ocurre en tres estados límite: estructura vacía (<code>cabeza is None</code>), estructura con un único nodo (donde cabeza y cola apuntan al mismo objeto) y vaciado del último elemento (donde debes limpiar ambas referencias para no dejar un puntero colgante). La inmensa mayoría de los errores en entrevistas y en producción aparecen justo en esas transiciones.</p>
+<h2>2. Lista enlazada simple completa (insertar, buscar, borrar y recorrer)</h2>
+      <p><strong>Problema:</strong> insertar y eliminar elementos en los extremos o en medio sin mover bloques contiguos de memoria. <strong>Idea:</strong> cada <code>Nodo</code> guarda su <code>valor</code> y una referencia <code>siguiente</code> al próximo nodo. Insertar al inicio cuesta <code>O(1)</code> (solo apuntas <code>nuevo.siguiente = self.cabeza</code>), mientras que buscar o borrar por valor recorre la cadena en <code>O(n)</code>. Al borrar un nodo intermedio, reconectas <code>anterior.siguiente = actual.siguiente</code> para no perder el resto de la lista.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Construimos una <code>ListaEnlazada</code> con <code>10 → 20 → 30</code>, borramos <code>20</code> e insertamos <code>5</code> al inicio. ¿Qué lista devolverá <code>a_lista()</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="lista_enlazada_completa.py">
+        <textarea class="code-editor" spellcheck="false">class Nodo:
+    def __init__(self, valor, siguiente=None):
+        self.valor = valor
+        self.siguiente = siguiente
+
+class ListaEnlazada:
+    # Invariante: cabeza es None si está vacía o apunta al primer Nodo de una cadena acíclica
+    def __init__(self):
+        self.cabeza = None
+
+    def insertar_inicio(self, valor):
+        self.cabeza = Nodo(valor, self.cabeza)
+
+    def insertar_final(self, valor):
+        if self.cabeza is None:
+            self.cabeza = Nodo(valor)
+            return
+        actual = self.cabeza
+        while actual.siguiente is not None:
+            actual = actual.siguiente
+        actual.siguiente = Nodo(valor)
+
+    def buscar(self, objetivo):
+        actual = self.cabeza
+        while actual is not None:
+            if actual.valor == objetivo:
+                return True
+            actual = actual.siguiente
+        return False
+
+    def borrar(self, objetivo):
+        anterior, actual = None, self.cabeza
+        while actual is not None:
+            if actual.valor == objetivo:
+                if anterior is None:
+                    self.cabeza = actual.siguiente
+                else:
+                    anterior.siguiente = actual.siguiente
+                return True
+            anterior, actual = actual, actual.siguiente
+        return False
+
+    def a_lista(self):
+        out, actual = [], self.cabeza
+        while actual is not None:
+            out.append(actual.valor)
+            actual = actual.siguiente
+        return out
+
+le = ListaEnlazada()
+for v in (10, 20, 30):
+    le.insertar_final(v)
+le.borrar(20)
+le.insertar_inicio(5)
+print("Contenido:", le.a_lista(), "| ¿Está 30?:", le.buscar(30), "| ¿Está 20?:", le.buscar(20))</textarea>
+      </div>
+
+      <h2>3. Cuándo usar cada estructura lineal y trampas clásicas</h2>
+      <p>En Python real, <code>list</code> es la opción por defecto cuando necesitas acceso por índice <code>O(1)</code> o pilas rápidas; <code>collections.deque</code> implementa una cola doblemente enlazada en C optimizada para <code>O(1)</code> en ambos extremos; y una lista enlazada propia es fundamental para entender referencias, cachés LRU y el encadenamiento de tablas hash que verás en la Lección 3.</p>
+
+      <div class="code-playground" data-filename="error_pila_vacia.py" data-expected-error="IndexError">
+        <textarea class="code-editor" spellcheck="false">pila = []
+pila.pop()</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: hacer <code>pop()</code> en una pila o cola vacía</div>
+        <p>Intentar extraer un elemento de una estructura vacía lanza <code>IndexError: pop from empty list</code>. Comprueba siempre <code>if not pila:</code> antes de extraer (por ejemplo, al validar un paréntesis de cierre <code>")"</code> que aparece sin haber abierto ninguno).</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: perder la referencia de <code>cabeza</code> al borrar el primer nodo</div>
+        <p>Al eliminar el primer elemento de una lista enlazada, <code>anterior</code> es <code>None</code>; si intentas <code>anterior.siguiente = ...</code> lanzará <code>AttributeError: 'NoneType' object has no attribute 'siguiente'</code>. Trata siempre el caso <code>anterior is None</code> actualizando <code>self.cabeza</code>.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 2</div>
+        <p>En Mini Banco, una cola FIFO procesa solicitudes de transferencia en estricto orden de llegada (<code>O(1)</code> por operación) y una pila LIFO permite modelar un historial de deshacer operaciones administrativas.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿Cuál es el costo temporal de insertar un elemento al inicio de una <code>ListaEnlazada</code> comparado con <code>list.insert(0, x)</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! En la lista enlazada solo actualizas cabeza en O(1), mientras que list.insert(0, x) desplaza n elementos en O(n)."><input type="radio" name="m16l2q1" value="a" /> <code>O(1)</code> en lista enlazada frente a <code>O(n)</code> en <code>list</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: en list.insert(0, x) se deben mover todos los elementos a la derecha."><input type="radio" name="m16l2q1" value="b" /> Ambos son <code>O(1)</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: insertar al inicio de una lista enlazada no recorre ningún nodo."><input type="radio" name="m16l2q1" value="c" /> <code>O(n)</code> en lista enlazada frente a <code>O(1)</code> en <code>list</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M15) Al anotar el atributo <code>siguiente</code> de <code>Nodo</code> que apunta a otro <code>Nodo</code> o a <code>None</code>, ¿cómo lo escribes con sintaxis moderna?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: int | None indica un entero, no una referencia a otro Nodo."><input type="radio" name="m16l2q2" value="a" /> <code>siguiente: int | None</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: se usa referencia adelantada entre comillas ('Nodo' | None) o from __future__ import annotations."><input type="radio" name="m16l2q2" value="b" /> <code>siguiente: "Nodo | None"</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: Any desactiva la verificación de tipos."><input type="radio" name="m16l2q2" value="c" /> <code>siguiente: Any</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué estructura elegirías para comprobar si los paréntesis <code>([{}])</code> de una expresión están balanceados?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: una cola FIFO sacaría primero el paréntesis más antiguo, no el último abierto."><input type="radio" name="m16l2q3" value="a" /> Una cola FIFO.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un conjunto no conserva el orden de anidamiento."><input type="radio" name="m16l2q3" value="b" /> Un conjunto <code>set</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Una pila LIFO cierra siempre primero el último paréntesis que se abrió."><input type="radio" name="m16l2q3" value="c" /> Una pila LIFO.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Las pilas siguen el orden LIFO (último en entrar, primero en salir) con <code>append</code>/<code>pop</code> en <code>O(1)</code>.</li>
+          <li>Las colas siguen el orden FIFO; usa nodos con <code>frente</code>/<code>final</code> o <code>deque</code> para lograr <code>O(1)</code> real.</li>
+          <li>Una lista enlazada inserta al inicio en <code>O(1)</code> y busca o borra por valor en <code>O(n)</code>.</li>
+          <li>Verifica siempre el caso de estructura vacía (<code>IndexError</code>) y el caso de borrar la <code>cabeza</code>.</li>
+          <li>Prefiere <code>list</code> para acceso por índice y <code>deque</code> para colas productivas en Python.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-l3">Lección 3</a> implementarás tu propia tabla hash con encadenamiento y usarás <code>heapq</code> para colas de prioridad.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-3"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-4"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-5"></div>
+
+  </main>
+</body>
+</html>

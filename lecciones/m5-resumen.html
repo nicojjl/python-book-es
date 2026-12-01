@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 5 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 5 — Diccionarios y Anidamiento En este módulo incorporaste una de las estructuras más versátiles de Python: el diccionario ( dict )...." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m5-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 5 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 5 — Diccionarios y Anidamiento En este módulo incorporaste una de las estructuras más versátiles de Python: el diccionario ( dict )...." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m5-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 5 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 5 — Diccionarios y Anidamiento En este módulo incorporaste una de las estructuras más versátiles de Python: el diccionario ( dict )...." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 5","description":"Resumen del Módulo 5 — Diccionarios y Anidamiento En este módulo incorporaste una de las estructuras más versátiles de Python: el diccionario ( dict )....","url":"https://nicojjl.github.io/python-book-es/lecciones/m5-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m5-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m5-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 5. Diccionarios y Anidamiento</strong></p>
+    <h1>Resumen del Módulo 5</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 5 — Diccionarios y Anidamiento</h1>
+      <p>
+        En este módulo incorporaste una de las estructuras más versátiles de Python: el <strong>diccionario</strong> (<code>dict</code>). Aprendiste a asociar claves inmutables (<em>hashables</em>) con valores de cualquier tipo para consultar datos en tiempo promedio constante <code>O(1)</code>, a evitar <code>KeyError</code> mediante <code>.get(clave, default)</code> y <code>.pop(clave, default)</code>, y a fusionar configuraciones sin mutar los originales con el operador <code>|</code>.
+      </p>
+      <p>
+        También dominaste el recorrido de vistas dinámicas (<code>.items()</code>, <code>.keys()</code>, <code>.values()</code>), el ordenamiento de reportes por clave o por valor mediante tuplas <code>(valor, clave)</code>, la deduplicación determinista con <code>sorted(set(d.values()))</code> y la prevención de <code>RuntimeError: dictionary changed size during iteration</code> congelando las claves con <code>list(d.keys())</code>.
+      </p>
+      <p>
+        Finalmente, en la Lección 4 consolidaste el modelo mental de <strong>referencias y copias</strong> para todo el libro: cómo distinguir igualdad de valor (<code>==</code>) frente a identidad de objeto (<code>is</code>), por qué un alias (<code>b = a</code>) o una copia superficial (<code>.copy()</code>) comparte estructuras internas, y cuándo recurrir a <code>copy.deepcopy()</code>. En el <a href="#m6-leccion-1">Módulo 6 (<code>input()</code> y bucles <code>while</code>)</a> tus programas comenzarán a dialogar directamente con el usuario y a repetirse mientras una condición se mantenga activa.
+      </p>
+
+      <h2>Insignias del Módulo 5</h2>
+      <div class="badge-grid" id="m5-badges">
+        <div class="mod-badge" data-badge="bibliotecario">
+          <div class="mod-badge-title">📚 Bibliotecario</div>
+          <div class="mod-badge-desc">Completa las Lecciones 1 y 2 del Módulo 5.</div>
+        </div>
+        <div class="mod-badge" data-badge="explorador">
+          <div class="mod-badge-title">🔑 Explorador de claves</div>
+          <div class="mod-badge-desc">Completa la Lección 3 del Módulo 5.</div>
+        </div>
+        <div class="mod-badge" data-badge="arquitecto">
+          <div class="mod-badge-title">🏛️ Arquitecto de datos</div>
+          <div class="mod-badge-desc">Completa la Lección 4 del Módulo 5.</div>
+        </div>
+        <div class="mod-badge" data-badge="munecas">
+          <div class="mod-badge-title">🪆 Constructor de muñecas rusas</div>
+          <div class="mod-badge-desc">Resuelve los ejercicios 6-7 al 6-11.</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 5</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m5-print-cheat">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m5-download-cheat">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Operación</th><th scope="col">Sintaxis</th><th scope="col">Resultado / Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Crear / Vacío</td><td><code>d = {"a": 1}</code> / <code>d = {}</code></td><td>Define pares clave → valor.</td></tr>
+          <tr><td>Acceder seguro</td><td><code>d.get("x", 0)</code></td><td>Evita <code>KeyError</code> si falta la clave.</td></tr>
+          <tr><td>Agregar / Modificar</td><td><code>d["k"] = val</code></td><td>Crea la clave o actualiza su valor.</td></tr>
+          <tr><td>Eliminar</td><td><code>del d["k"]</code> / <code>d.pop("k", None)</code></td><td>Elimina el par (o lo extrae de forma segura).</td></tr>
+          <tr><td>Recorrer pares</td><td><code>for k, v in d.items():</code></td><td>Entrega clave y valor en cada vuelta.</td></tr>
+          <tr><td>Claves / Orden</td><td><code>sorted(d)</code> / <code>sorted(set(d.values()))</code></td><td>Claves ordenadas o valores únicos deterministas.</td></tr>
+          <tr><td>Identidad vs. valor</td><td><code>a is b</code> / <code>a == b</code></td><td>Mismo objeto en memoria vs. mismo contenido.</td></tr>
+          <tr><td>Copias</td><td><code>d.copy()</code> / <code>copy.deepcopy(d)</code></td><td>Copia superficial (1 nivel) vs. copia profunda.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final.</p>
+
+      <div class="quiz-container" id="mod5-quiz">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Qué símbolos delimitan un diccionario en Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q1" value="a" /> Corchetes <code>[]</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m5q1" value="b" /> Llaves <code>{}</code> con pares <code>clave: valor</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m5q1" value="c" /> Paréntesis <code>()</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. ¿Qué error ocurre si intentas leer <code>d["clave_inexistente"]</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q2" value="a" /> <code>IndexError</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q2" value="b" /> <code>ValueError</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q2" value="c" /> <code>KeyError</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">3. ¿Para qué sirve <code>d.get("puntos", 0)</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q3" value="a" /> Devuelve el valor de <code>"puntos"</code> o <code>0</code> si la clave no existe.</label>
+            <label class="quiz-option"><input type="radio" name="m5q3" value="b" /> Elimina la clave <code>"puntos"</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m5q3" value="c" /> Ordena el diccionario.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Cómo eliminas permanentemente una clave de un diccionario?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q4" value="a" /> <code>d.remove("clave")</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q4" value="b" /> <code>del d["clave"]</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q4" value="c" /> <code>d["clave"] = del</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">5. ¿Qué método recorre tanto las claves como los valores al mismo tiempo?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q5" value="a" /> <code>d.keys()</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q5" value="b" /> <code>d.values()</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q5" value="c" /> <code>d.items()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">6. Si haces <code>for x in diccionario:</code>, ¿qué recibe <code>x</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q6" value="a" /> Cada clave del diccionario (equivale a <code>.keys()</code>).</label>
+            <label class="quiz-option"><input type="radio" name="m5q6" value="b" /> Cada valor del diccionario.</label>
+            <label class="quiz-option"><input type="radio" name="m5q6" value="c" /> Un número de índice.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Cómo recorres las claves en orden alfabético?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q7" value="a" /> <code>for k in d.sort():</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q7" value="b" /> <code>for k in sorted(d.keys()):</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q7" value="c" /> <code>for k in d.reverse():</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">8. ¿Qué función elimina valores duplicados al recorrer <code>d.values()</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q8" value="a" /> <code>list()</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q8" value="b" /> <code>tuple()</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q8" value="c" /> <code>set()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">9. ¿Qué estructura representa mejor "una persona con varios lugares favoritos"?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q9" value="a" /> Una lista dentro de un diccionario (<code>{"ana": ["valdivia", "chiloé"]}</code>).</label>
+            <label class="quiz-option"><input type="radio" name="m5q9" value="b" /> Una tupla vacía.</label>
+            <label class="quiz-option"><input type="radio" name="m5q9" value="c" /> Un entero.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. ¿Qué herramienta clona de forma independiente un diccionario con listas anidadas adentro?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m5q10" value="a" /> <code>copia = original</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q10" value="b" /> <code>copy.deepcopy(original)</code></label>
+            <label class="quiz-option"><input type="radio" name="m5q10" value="c" /> <code>original.copy()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+    
+  </main>
+</body>
+</html>

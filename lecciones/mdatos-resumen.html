@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen de la Ruta: Datos — Libro de Python</title>
+  <meta name="description" content="Resumen de la Ruta: Datos con la biblioteca estándar En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar—..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdatos-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen de la Ruta: Datos — Libro de Python" />
+  <meta property="og:description" content="Resumen de la Ruta: Datos con la biblioteca estándar En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar—..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdatos-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen de la Ruta: Datos — Libro de Python" />
+  <meta name="twitter:description" content="Resumen de la Ruta: Datos con la biblioteca estándar En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar—..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen de la Ruta: Datos","description":"Resumen de la Ruta: Datos con la biblioteca estándar En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar—...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdatos-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mdatos-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mdatos-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Datos</strong></p>
+    <h1>Resumen de la Ruta: Datos</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Resumen de la Ruta: Datos con la biblioteca estándar</h1>
+<p>En esta ruta opcional aprendiste a pensar con datos —leer, limpiar, resumir, agrupar y visualizar— usando únicamente la biblioteca estándar de Python 3.12, sentando bases sólidas para trabajar luego con herramientas como <code>pandas</code>.</p>
+<h2>Tabla maestra: pregunta sobre los datos → herramienta estándar</h2>
+<table class="summary-table">
+  <thead><tr><th scope="col">Pregunta o tarea sobre los datos</th><th scope="col">Herramienta estándar</th><th scope="col">Cuidado clave</th></tr></thead>
+  <tbody>
+    <tr><td>Leer CSV con comas y comillas</td><td><code>csv.DictReader</code> + <code>io.StringIO</code></td><td>Nunca uses <code>split(",")</code>; valida celdas vacías antes de convertir.</td></tr>
+    <tr><td>Sumar y restar dinero exacto</td><td><code>decimal.Decimal("...")</code></td><td>Construye desde <code>str</code>, nunca desde <code>float</code> binario.</td></tr>
+    <tr><td>Normalizar categorías en español</td><td><code>unicodedata.normalize("NFD", ...)</code> + <code>.casefold()</code></td><td>Limpia espacios y tildes antes de agrupar o deduplicar.</td></tr>
+    <tr><td>Valor típico resistente a extremos</td><td><code>statistics.median</code> y <code>quantiles</code></td><td>Acompaña siempre la media si hay valores atípicos; revisa listas vacías.</td></tr>
+    <tr><td>Contar frecuencias y top N</td><td><code>collections.Counter</code></td><td>Desempata ordenando con <code>sorted(..., key=lambda p: (-p[1], p[0]))</code>.</td></tr>
+    <tr><td>Acumular totales por clave o mes</td><td><code>collections.defaultdict</code></td><td>Itera sobre claves ordenadas con <code>sorted()</code>.</td></tr>
+    <tr><td>Agrupar secuencias por clave</td><td><code>itertools.groupby</code></td><td>Ordena siempre por la misma clave antes de agrupar.</td></tr>
+    <tr><td>Visualizar barras o histogramas</td><td>Texto alineado (<code>ljust</code>/<code>rjust</code>) o cadena SVG</td><td>Protege contra <code>max_val == 0</code>, usa <code>html.escape</code> y da alternativa textual.</td></tr>
+    <tr><td>Muestras reproducibles</td><td><code>random.Random(42)</code></td><td>Fija siempre la semilla para obtener resultados idénticos.</td></tr>
+  </tbody>
+</table>
+<h2>Buenas prácticas de análisis y honestidad estadística</h2>
+<p>Todo conjunto de datos reales trae ruido: filas vacías, formatos erróneos, duplicados y etiquetas inconsistentes. Reporta siempre cuántas observaciones se descartaron y por qué motivo, evita el silencio de <code>except: pass</code> y recuerda que una correlación alta entre dos series nunca basta por sí sola para demostrar causalidad.</p>
+<p>Además, recuerda que todos los datasets de esta ruta son datos de ejemplo inventados para practicar sin exponer información personal real, y que mantener semillas fijas y salidas ordenadas con <code>sorted()</code> garantiza reproducibilidad total.</p>
+<p>Cuando más adelante migres a un entorno local con <code>pandas</code> o <code>matplotlib</code>, notarás que las operaciones tienen exactamente la misma lógica conceptual: leer con tipos explícitos, limpiar faltantes y duplicados dejando constancia de los descartes, resumir con media y mediana, agrupar por claves limpias y visualizar con escalas honestas y accesibles.</p>
+<p>Por último, verifica siempre que tus funciones de resumen protejan las divisiones por cero y las listas vacías, que tus gráficos incluyan una alternativa en texto con las cifras exactas y que cada conjunto sintético usado en pruebas quede identificado como dato de ejemplo inventado y completamente reproducible en cualquier sistema operativo con Python 3.12 o superior instalado.</p>
+<h2>Lista de verificación antes de pasar a Mini Banco v10</h2>
+<ul>
+  <li>Usas <code>csv.DictReader</code> / <code>DictWriter</code> y jamás <code>split(",")</code> sobre CSV.</li>
+  <li>Usas <code>Decimal</code> para dinero y compruebas listas vacías antes de llamar a <code>statistics</code>.</li>
+  <li>Tus gráficos incluyen los valores numéricos como alternativa accesible.</li>
+</ul>
+
+  </main>
+</body>
+</html>

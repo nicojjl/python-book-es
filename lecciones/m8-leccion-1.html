@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Crear y usar una clase — Libro de Python</title>
+  <meta name="description" content="Módulo 8 · Lección 1: Crear y usar una clase ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir funciones y Diccionarios Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Crear y usar una clase — Libro de Python" />
+  <meta property="og:description" content="Módulo 8 · Lección 1: Crear y usar una clase ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir funciones y Diccionarios Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Crear y usar una clase — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 8 · Lección 1: Crear y usar una clase ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir funciones y Diccionarios Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Crear y usar una clase","description":"Módulo 8 · Lección 1: Crear y usar una clase ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Definir funciones y Diccionarios Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m8-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m8-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 8. Clases</strong></p>
+    <h1>Lección 1. Crear y usar una clase</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 8 · Lección 1: Crear y usar una clase</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">Definir funciones</a> y <a href="#m5-leccion-1">Diccionarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar el modelo mental de <strong>clase</strong> (molde o plano) frente a <strong>instancia</strong> (objeto concreto).</li>
+            <li>Definir una clase en <code>PascalCase</code> con constructor <code>__init__(self, ...)</code> y atributos propios.</li>
+            <li>Escribir métodos que reciban <code>self</code> y llamarlos con notación de punto sobre cada instancia.</li>
+            <li>Diagnosticar errores reales de Python 3.12 al olvidar <code>self</code> o acceder a un atributo inexistente.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En el Módulo 5 guardaste datos de clientes o mascotas en diccionarios sueltos, y en el Módulo 7 escribiste
+        funciones aparte para operarlos. Pero cuando un sistema maneja decenas de cuentas bancarias, pedidos o locales,
+        mantener los datos en una esquina y las funciones en otra se vuelve frágil. La <strong>Programación Orientada a
+        Objetos (POO)</strong> une datos y comportamientos dentro de una sola unidad: la <strong>clase</strong>.
+      </p>
+
+      <h2>1. El molde y las piezas: clase frente a instancia</h2>
+      <p>
+        Piensa en una <strong>clase</strong> como el plano arquitectónico de una casa o el molde de una empanada:
+        describe qué datos tendrá cada objeto (sus <strong>atributos</strong>) y qué acciones sabrá realizar (sus
+        <strong>métodos</strong>). Cuando llamas a la clase como si fuera una función —por ejemplo
+        <code>Mascota("Toby", 4)</code>— Python fabrica un objeto independiente en memoria llamado
+        <strong>instancia</strong>.
+      </p>
+      <p>
+        Por convención PEP 8, los nombres de clases siempre se escriben en <code>PascalCase</code> (cada palabra con
+        inicial mayúscula, sin guiones bajos: <code>CuentaBip</code>, <code>LocalComida</code>). Esto permite
+        distinguir a simple vista una clase de una función o variable normal en <code>snake_case</code>.
+      </p>
+
+      <div id="m8-mold-diagram" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-1-a">Si creas dos instancias distintas de <code>Mascota</code> (<code>m1</code> y <code>m2</code>), ¿el nombre de <code>m2</code> sobrescribe al de <code>m1</code>?</label>
+          <textarea id="pred-m8-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No se sobrescriben. Cada instancia posee su propio diccionario interno de atributos ligado a su propio <code>self</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="clase_mascota.py">
+        <textarea class="code-editor" spellcheck="false">class Mascota:
+    """Modela una mascota registrada en una veterinaria."""
+
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+
+    def presentarse(self):
+        return f"{self.nombre} tiene {self.edad} años."
+
+
+m1 = Mascota("Toby", 4)
+m2 = Mascota("Luna", 2)
+print(m1.presentarse())
+print(m2.presentarse())</textarea>
+      </div>
+
+      <div id="m8-factory-viz" class="viz-card"></div>
+
+      <h2>2. ¿Qué es exactamente <code>__init__</code> y por qué existe <code>self</code>?</h2>
+      <p>
+        El método especial <code>__init__</code> (con doble guion bajo a cada lado) se ejecuta automáticamente en el
+        instante en que creas una instancia. Su misión es inicializar los atributos de ese objeto recién nacido. El primer
+        parámetro se llama <code>self</code> por convención universal y representa <strong>la instancia concreta que está
+        ejecutando el método en ese momento</strong>.
+      </p>
+      <p>
+        Cuando escribes <code>m1.presentarse()</code>, Python traduce internamente esa llamada a
+        <code>Mascota.presentarse(m1)</code>: pasa <code>m1</code> de forma automática como primer argumento hacia
+        <code>self</code>. Por eso al definir un método siempre declaras <code>self</code> primero, pero al llamarlo
+        sobre la instancia nunca lo pasas a mano.
+      </p>
+
+      <div class="code-playground" data-filename="cuenta_kiosco.py">
+        <textarea class="code-editor" spellcheck="false">class CuentaKiosco:
+    """Lleva el saldo de un cliente frecuente."""
+
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def cargar(self, monto):
+        self.saldo += monto
+        return self.saldo
+
+    def resumen(self):
+        return f"{self.titular}: ${self.saldo}"
+
+
+c1 = CuentaKiosco("Camila", 2000)
+c1.cargar(1500)
+print(c1.resumen())</textarea>
+      </div>
+
+      <p>
+        Fíjate en cómo la clase <code>CuentaKiosco</code> mejora radicalmente la organización frente a un diccionario
+        suelto. Si usaras un diccionario común, cualquiera podría escribir por error una clave mal escrita como
+        <code>cuenta["saldoo"] = 500</code> sin enterarse hasta mucho después, y cada vez que quisieras cargar saldo o
+        imprimir un comprobante tendrías que buscar la función suelta correspondiente y pasarle el diccionario a mano.
+        Con una clase, tanto el estado interno como las operaciones válidas viven juntos bajo un contrato claro y
+        predecible.
+      </p>
+      <p>
+        Además, puedes crear cien instancias distintas de <code>CuentaKiosco</code> en una lista o diccionario y cada
+        una conservará su propio titular y saldo en memoria sin mezclar datos. Cuando llamas a <code>c1.cargar(1500)</code>,
+        Python busca el método <code>cargar</code> en la clase <code>CuentaKiosco</code>, enlaza <code>self</code> con
+        <code>c1</code> y actualiza únicamente <code>c1.saldo</code>. Ese mecanismo uniforme es la base sobre la que se
+        construyen bibliotecas enteras de Python, desde manejo de archivos hasta interfaces gráficas y ciencia de datos.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Crea una segunda instancia <code>c2 = CuentaKiosco("Mateo")</code> sin pasar el saldo inicial y comprueba que
+          arranca en <code>0</code> mientras <code>c1</code> conserva sus <code>3500</code> sin interferirse.
+        </p>
+      </div>
+
+      <h2>3. Errores reales al definir y usar clases</h2>
+      <p>
+        Los dos tropiezos más frecuentes al comenzar con POO son olvidar escribir <code>self</code> en la firma de un
+        método y consultar un atributo con un nombre distinto al que guardaste en <code>__init__</code>. Ejecuta el
+        siguiente bloque para ver el mensaje exacto de <code>TypeError</code> que entrega Python 3.12 cuando falta
+        <code>self</code>.
+      </p>
+
+      <p>
+        Leer con atención estos dos mensajes de error te dará velocidad al programar objetos reales: siempre que veas
+        que un método recibió un argumento de más respecto a su firma, revisa si olvidaste declarar <code>self</code>; y
+        siempre que aparezca un error de atributo faltante, vuelve al constructor y verifica que hayas escrito el prefijo
+        <code>self.</code> delante del nombre correcto.
+      </p>
+
+      <div class="code-playground" data-filename="error_falta_self.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">class Perro:
+    def ladrar():
+        print("¡Guau!")
+
+p = Perro()
+p.ladrar()</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>self</code> en la firma de un método</div>
+        <p>
+          Al llamar a <code>p.ladrar()</code> sin <code>self</code> en la definición, Python envía <code>p</code>
+          automáticamente y lanza en Python 3.12:
+        </p>
+        <pre><code>TypeError: Perro.ladrar() takes 0 positional arguments but 1 was given</code></pre>
+        <p>
+          Ese argumento "extra" que menciona el error es precisamente la instancia <code>p</code>. Agrega siempre
+          <code>self</code> como primer parámetro de cada método de instancia.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: leer un atributo inexistente u olvidar un argumento de <code>__init__</code></div>
+        <p>
+          Si olvidas escribir <code>self.edad = edad</code> y luego lees <code>p.edad</code>, Python 3.12 detiene la
+          ejecución con:
+        </p>
+        <pre><code>AttributeError: 'Perro' object has no attribute 'edad'</code></pre>
+        <p>
+          Y si instancias <code>Perro()</code> omitiendo un argumento obligatorio de <code>__init__</code>, verás:
+        </p>
+        <pre><code>TypeError: Perro.__init__() missing 1 required positional argument: 'nombre'</code></pre>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En una clase Python, ¿qué representa el parámetro <code>self</code> dentro de <code>__init__</code> y los métodos?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: self no es una palabra reservada fija del lenguaje ni un número; apunta al objeto actual.">
+            <input type="radio" name="q-m8-1-1" value="a" /> El nombre del archivo <code>.py</code> actual
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! self referencia a la instancia concreta sobre la cual se invocó el método.">
+            <input type="radio" name="q-m8-1-1" value="b" /> La instancia concreta que está ejecutando el método
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no es una copia de todas las instancias creadas.">
+            <input type="radio" name="q-m8-1-1" value="c" /> Una lista global con todos los objetos de la clase
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué devuelve un método o función en Python si termina sin ejecutar un <code>return</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Toda función o método sin return devuelve implícitamente None.">
+            <input type="radio" name="q-m8-1-2" value="a" /> <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no devuelve self automáticamente salvo que tú escribas return self.">
+            <input type="radio" name="q-m8-1-2" value="b" /> <code>self</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no lanza error; simplemente entrega None.">
+            <input type="radio" name="q-m8-1-2" value="c" /> Lanza <code>AttributeError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Escribes <code>def saludar():</code> dentro de <code>class Cliente:</code> y llamas a <code>c.saludar()</code>. ¿Qué error aparece?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: SyntaxError ocurre al escribir mal la gramática, no al omitir self.">
+            <input type="radio" name="q-m8-1-3" value="a" /> <code>SyntaxError</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el método sí existe como atributo, así que no es AttributeError.">
+            <input type="radio" name="q-m8-1-3" value="b" /> <code>AttributeError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Python pasa la instancia c automáticamente y lanza TypeError porque el método declara 0 parámetros.">
+            <input type="radio" name="q-m8-1-3" value="c" /> <code>TypeError</code> por recibir 1 argumento posicional inesperado
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Una clase (<code>PascalCase</code>) es el plano; cada instancia creada al llamarla es un objeto independiente.</li>
+          <li><code>__init__(self, ...)</code> inicializa los atributos propios de cada nueva instancia.</li>
+          <li><code>self</code> siempre va primero en la definición de métodos, pero Python lo pasa automáticamente al llamar.</li>
+          <li>Omitir <code>self</code> dispara <code>TypeError</code>; leer un atributo no guardado dispara <code>AttributeError</code>.</li>
+          <li>Unir datos y métodos en una clase evita pasar diccionarios sueltos de una función a otra.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-2">Lección 2: Trabajar con clases e instancias</a>
+          aprenderás a dar valores iniciales por defecto, validar cambios de estado con métodos y distinguir atributos de
+          instancia frente a atributos de clase.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

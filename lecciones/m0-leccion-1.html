@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. ¿Qué es programar? — Libro de Python</title>
+  <meta name="description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. ¿Qué es programar? — Libro de Python" />
+  <meta property="og:description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. ¿Qué es programar? — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. ¿Qué es programar?","description":"Módulo 0 · Lección 1: ¿Qué es programar? ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (cero experiencia previa) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m0-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m0-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 0. Antes de empezar a programar</strong></p>
+    <h1>Lección 1. ¿Qué es programar?</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 0 · Lección 1: ¿Qué es programar?</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#portada">Bienvenida y Hoja de Ruta</a> (cero experiencia previa)</span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar qué es programar usando una analogía cotidiana sin jerga técnica.</li>
+            <li>Describir por qué un computador ejecuta instrucciones de forma estrictamente literal.</li>
+            <li>Escribir y ejecutar tus primeras instrucciones ordenadas con <code>print()</code> en el navegador.</li>
+            <li>Identificar cuatro áreas reales donde hoy se utiliza Python.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que un amigo viene por primera vez a Valparaíso y te pide indicaciones por mensaje para llegar desde la Plaza Sotomayor hasta tu casa en micro. Si le escribes "súbete a una micro y bájate cerca de la esquina", seguro terminará perdido en otro cerro. Para que llegue bien, necesitas darle pasos concretos y en orden: qué número de micro tomar, dónde bajar y hacia qué calle caminar. Programar es exactamente eso, solo que tu destinatario es un computador: un ayudante rapidísimo que sigue tus instrucciones al pie de la letra, sin adivinar nada.
+      </p>
+
+      <h2>1. El computador como ejecutor literal</h2>
+      <p>
+        En el día a día, los humanos llenamos vacíos con sentido común. Si una receta dice "agrega una pizca de sal y hierve el agua para el té", tú sabes que primero llenas el hervidor con agua potable y que no metes la mano en el agua hirviendo. Un computador, en cambio, no tiene sentido común ni contexto: es un <strong>ejecutor literal</strong>. Solo hace exactamente lo que le indicas, ni un paso más ni un paso menos.
+      </p>
+      <p>
+        Por eso <strong>programar</strong> consiste en escribir una secuencia precisa de instrucciones llamadas <strong>programa</strong> (<em>program</em>) en un idioma diseñado para evitar malentendidos: un <strong>lenguaje de programación</strong> (<em>programming language</em>). A diferencia del español, donde una frase puede tener doble sentido, en Python cada instrucción tiene un significado único y exacto.
+      </p>
+      <p>
+        Esta literalidad no es un defecto; es su mayor fortaleza. Una vez que describes una tarea sin ambigüedades, el computador puede repetirla diez veces o diez millones de veces en una fracción de segundo, sin cansarse ni distraerse.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m0-1-a">Observa el bloque <code>receta_te.py</code> de abajo. ¿El computador ordenará los pasos automáticamente o los mostrará exactamente en el orden en que fueron escritos?</label>
+          <textarea id="pred-m0-1-a" class="predict-input" rows="2" placeholder="Anota tu predicción antes de pulsar Ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python imprime las líneas exactamente de arriba hacia abajo, respetando el orden literal que escribiste.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="receta_te.py">
+        <textarea class="code-editor" spellcheck="false">print("1. Llenar el hervidor con agua")
+print("2. Encender el hervidor")
+print("3. Verter el agua en la taza con té")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia el orden de las líneas 1 y 3 en <code>receta_te.py</code> y vuelve a pulsar <strong>▶ Ejecutar</strong>. Comprobarás que Python no corrige el sentido lógico de la receta: obedece el orden exacto de tu texto.
+        </p>
+      </div>
+
+      <h2>2. Instrucciones, orden y programas</h2>
+      <p>
+        Todo programa está compuesto por pequeñas piezas llamadas <strong>instrucciones</strong> (<em>statements</em>). En el ejemplo anterior usaste la función <code>print()</code>, que le ordena a Python mostrar un mensaje en la pantalla de salida. Cada línea se ejecuta una detrás de otra: nunca empieza la segunda hasta que termina la primera.
+      </p>
+      <p>
+        Además, cuando entregas indicaciones claras —como el recorrido de una micro—, cada línea aporta un dato específico. Prueba este segundo ejemplo que resume un viaje cotidiano en transporte público:
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m0-1-b">¿Cuántas líneas aparecerán en la salida de <code>ruta_micro.py</code> y qué saldrá en la última línea?</label>
+          <textarea id="pred-m0-1-b" class="predict-input" rows="2" placeholder="Escribe cuántas líneas esperas ver..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> aparecen 3 líneas exactas y la última muestra el destino final en el cerro.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="ruta_micro.py">
+        <textarea class="code-editor" spellcheck="false">print("Subir en: Plaza Sotomayor")
+print("Micro: Línea 612")
+print("Bajar en: Avenida Alemania")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Reemplaza el origen y el destino por un trayecto real de tu ciudad y agrega una cuarta instrucción <code>print()</code> con el tiempo estimado de viaje.
+        </p>
+      </div>
+
+      <h2>3. Qué se puede construir hoy con Python</h2>
+      <p>
+        Aprender a imprimir texto es el primer peldaño, pero Python es uno de los lenguajes más utilizados en el mundo real por su claridad. Hoy se emplea en cuatro grandes áreas: <strong>automatización de tareas</strong> (renombrar cientos de archivos, generar reportes y boletas), <strong>análisis de datos e inteligencia artificial</strong> (limpiar tablas, entrenar modelos y graficar resultados), <strong>desarrollo web</strong> (servidores y aplicaciones completas) y <strong>ciencia e ingeniería</strong> (simulaciones físicas, estadísticas y control de instrumentos).
+      </p>
+
+      <div class="code-playground" data-filename="resumen_python.py">
+        <textarea class="code-editor" spellcheck="false">print("Áreas donde brilla Python:")
+print("- Automatización de tareas repetitivas")
+print("- Análisis de datos y ciencia")
+print("- Aplicaciones web y herramientas")</textarea>
+      </div>
+
+      <p>
+        Lo mejor de todo es que no necesitas memorizar miles de reglas desde hoy. Cada módulo de este libro suma una herramienta nueva sobre la anterior, siempre con ejemplos que puedes probar y romper sin miedo en tu navegador.
+      </p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: escribir texto fuera de comillas</div>
+        <p>
+          Si escribes <code>print(Hola mundo)</code> sin comillas, Python cree que <code>Hola</code> y <code>mundo</code> son comandos del lenguaje y detiene la ejecución:
+        </p>
+        <pre><code>SyntaxError: invalid syntax. Perhaps you forgot a comma?</code></pre>
+        <p>
+          <strong>Cómo evitarlo:</strong> todo mensaje de texto literal debe ir encerrado entre comillas dobles <code>"..."</code> o simples <code>'...'</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: esperar que el computador "adivine" el orden</div>
+        <p>
+          Un programa sin errores de sintaxis igual puede estar mal diseñado si sus pasos están desordenados (por ejemplo, servir la taza antes de hervir el agua). Python no arroja ningún error porque la escritura es válida, pero el resultado carece de sentido. A esto se le llama <strong>error de lógica</strong> (<em>logic error</em>).
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) ¿Por qué decimos que el computador es un ejecutor literal?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: el computador no corrige tus intenciones ni rellena pasos faltantes.">
+            <input type="radio" name="q-m0-1-1" value="a" /> Porque corrige automáticamente los pasos que olvidaste escribir.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Sigue cada instrucción exacta en el orden dado, sin asumir sentido común.">
+            <input type="radio" name="q-m0-1-1" value="b" /> Porque ejecuta tus instrucciones al pie de la letra, sin adivinar nada.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los lenguajes de programación existen precisamente para dar órdenes sin ambigüedad.">
+            <input type="radio" name="q-m0-1-1" value="c" /> Porque solo entiende mensajes escritos en español coloquial.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de la portada) ¿Cómo se ejecutan los ejercicios de este libro?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Pyodide corre Python 3 directamente en tu navegador.">
+            <input type="radio" name="q-m0-1-2" value="a" /> Directamente en el navegador, sin instalar programas previos.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no necesitas compilar archivos externos ni instalar nada para empezar.">
+            <input type="radio" name="q-m0-1-2" value="b" /> Solo en papel y luego se suben a un servidor remoto.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: cualquier navegador moderno ejecuta el libro en Windows, macOS o Linux.">
+            <input type="radio" name="q-m0-1-2" value="c" /> Únicamente en computadores con Linux instalado.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) Un programa imprime primero "Gracias por su compra" y después "Bienvenido al almacén", sin mostrar errores. ¿Qué tipo de fallo ocurrió?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: si fuera SyntaxError, Python no habría imprimido ninguna línea.">
+            <input type="radio" name="q-m0-1-3" value="a" /> Un <code>SyntaxError</code> por falta de comillas.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python sí ejecutó bien las llamadas a print().">
+            <input type="radio" name="q-m0-1-3" value="b" /> Un fallo del navegador o de Pyodide.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El código es válido en sintaxis, pero las instrucciones están en el orden equivocado.">
+            <input type="radio" name="q-m0-1-3" value="c" /> Un error de lógica: el orden de las instrucciones está invertido.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Pon en práctica la ejecución literal con estos tres ejercicios progresivos. Si necesitas orientación, utiliza <strong>Pedir pista</strong> antes de desbloquear la solución.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-1-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-1-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-1-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Programar es escribir instrucciones claras y ordenadas para que un computador resuelva una tarea.</li>
+          <li>El computador es un ejecutor literal: obedece exactamente lo escrito, sin sentido común propio.</li>
+          <li>Cada llamada a <code>print()</code> muestra una línea de texto y avanza en orden de arriba hacia abajo.</li>
+          <li>Un código sin errores de sintaxis puede tener un error de lógica si sus pasos están desordenados.</li>
+          <li>Python se usa hoy en automatización, datos, web, ciencia e ingeniería por su legibilidad.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m0-leccion-2">Lección 2: Pensar como programador</a> aprenderás a descomponer problemas y diseñar algoritmos antes de tocar el teclado.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

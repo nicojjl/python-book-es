@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Evitar errores de índice (IndexError) — Libro de Python</title>
+  <meta name="description" content="Módulo 2 · Lección 4: Evitar errores de índice (IndexError) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Índices) , M2-L3 (len) y M1-L5..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Evitar errores de índice (IndexError) — Libro de Python" />
+  <meta property="og:description" content="Módulo 2 · Lección 4: Evitar errores de índice (IndexError) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Índices) , M2-L3 (len) y M1-L5..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Evitar errores de índice (IndexError) — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 2 · Lección 4: Evitar errores de índice (IndexError) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Índices) , M2-L3 (len) y M1-L5..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Evitar errores de índice (IndexError)","description":"Módulo 2 · Lección 4: Evitar errores de índice (IndexError) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Índices) , M2-L3 (len) y M1-L5...","url":"https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m2-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m2-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 2. Listas</strong></p>
+    <h1>Lección 4. Evitar errores de índice (IndexError)</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 2 · Lección 4: Evitar errores de índice (IndexError)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-1">M2-L1 (Índices)</a>, <a href="#m2-leccion-3">M2-L3 (len)</a> y <a href="#m1-leccion-5">M1-L5 (Depuración)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Leer un <span lang="en">traceback</span> de <code>IndexError: list index out of range</code> e identificar la línea y el índice culpable.</li>
+            <li>Calcular los límites exactos de índices positivos (<code>0..n-1</code>) y negativos (<code>-n..-1</code>) de cualquier lista.</li>
+            <li>Comprobar si un índice cae dentro de rango mediante una expresión booleana con <code>len()</code>.</li>
+            <li>Entender por qué un subrango con <em><span lang="en">slicing</span></em> (<code>lista[a:b]</code>) nunca lanza <code>IndexError</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que un tablero de horarios de micro muestra el último recorrido del día con <code>salidas[-1]</code> y funciona sin problemas de lunes a sábado. Un domingo feriado no hay salidas registradas, la lista llega vacía (<code>[]</code>) y toda la pantalla se cae con un <code>IndexError</code>. Entender los bordes de una lista te ahorrará el fallo más común al trabajar con colecciones.
+      </p>
+
+      <h2>1. Anatomía del <code>IndexError</code>: desfase por uno y listas vacías</h2>
+      <p>
+        Una lista de longitud <code>n</code> tiene exactamente <code>n</code> índices positivos válidos (de <code>0</code> a <code>n - 1</code>) y <code>n</code> índices negativos válidos (de <code>-n</code> a <code>-1</code>). El mensaje real de Python 3.12 —<code>IndexError: list index out of range</code>— aparece casi siempre por uno de estos dos descuidos:
+      </p>
+      <ul>
+        <li><strong>Desfase por uno (<em>off-by-one</em>):</strong> pedir <code>lista[len(lista)]</code> pensando que el largo coincide con la última casilla. Si <code>len(recorridos)</code> es <code>3</code>, el último índice positivo es <code>2</code>.</li>
+        <li><strong>Lista vacía (<code>[]</code>):</strong> cuando <code>len(lista)</code> es <code>0</code>, no existe ninguna casilla válida, ni siquiera <code>lista[0]</code> ni <code>lista[-1]</code>.</li>
+      </ul>
+      <p>
+        Para depurarlo con el método del Módulo 0 y Módulo 1, mira la última línea del <span lang="en">traceback</span> (<code>IndexError</code>), ubica la expresión señalada con <code>^^^</code> y agrega un <code>print(lista, len(lista))</code> justo encima para ver qué tamaño tenía realmente la lista en ese instante.
+      </p>
+
+      <div class="code-playground" data-filename="provocar_index_error.py" data-expected-error="IndexError">
+        <textarea class="code-editor" spellcheck="false">recorridos = ["501", "506", "516"]
+print("Largo:", len(recorridos), "| Último válido:", len(recorridos) - 1)
+print(recorridos[3])</textarea>
+      </div>
+
+      <p>
+        Al ejecutar <code>provocar_index_error.py</code>, la línea 2 confirma que el largo es <code>3</code> y el último índice positivo es <code>2</code>. Por eso la línea 3 detiene el programa con <code>IndexError: list index out of range</code>. El mismo mensaje aparece si pides un índice negativo demasiado pequeño, como <code>recorridos[-4]</code>, porque con tres elementos los negativos válidos llegan solo hasta <code>-3</code>.
+      </p>
+      <p>
+        Usa el laboratorio deslizable de abajo para mover el índice desde <code>-5</code> hasta <code>5</code> y observar exactamente en qué casillas el acceso es seguro y en cuáles se enciende la alerta de fuera de rango.
+      </p>
+
+      <div class="interactive-widget" id="m2-bounds-lab"></div>
+
+      <h2>2. Comprobar límites con <code>len()</code> sin adivinar</h2>
+      <p>
+        Antes de confiar en un índice calculado, puedes verificar si es válido usando una comparación encadenada con <code>len(lista)</code>. La expresión <code>-len(lista) &lt;= indice &lt; len(lista)</code> devuelve <code>True</code> tanto para índices positivos como negativos que existen, y <code>False</code> para cualquier valor fuera de rango (o para cualquier índice cuando la lista está vacía).
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m2-4-a">En <code>verificar_limites.py</code>, <code>turnos</code> tiene 3 elementos. ¿Qué devolverán las expresiones para los índices <code>-3</code>, <code>3</code> y para <code>vacia</code> con índice <code>-1</code>?</label>
+          <textarea id="pred-m2-4-a" class="predict-input" rows="2" placeholder="Anota True o False para cada caso..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>-3</code> es válido (<code>True</code>, apunta al primero), <code>3</code> queda fuera (<code>False</code>, porque el límite superior es estricto <code>&lt; 3</code>) y en la lista vacía <code>-0 &lt;= -1 &lt; 0</code> da <code>False</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="verificar_limites.py">
+        <textarea class="code-editor" spellcheck="false">turnos = ["mañana", "tarde", "noche"]
+n = len(turnos)
+print("Índice -3 válido:", -n <= -3 < n)
+print("Índice  3 válido:", -n <= 3 < n)
+
+vacia = []
+print("Índice -1 en vacía:", -len(vacia) <= -1 < len(vacia))</textarea>
+      </div>
+
+      <p>
+        Esta comprobación te da una brújula mental rápida: recuerda que el extremo izquierdo incluye <code>-n</code> (<code>&lt;=</code>) mientras el extremo derecho excluye <code>n</code> (<code>&lt;</code>). En el caso límite de una lista vacía (<code>n = 0</code>), la condición se convierte en <code>0 &lt;= indice &lt; 0</code>, que es imposible para cualquier número entero y devuelve siempre <code>False</code>.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>verificar_limites.py</code>, añade una línea que pruebe los índices <code>0</code>, <code>2</code> y <code>-4</code> sobre <code>turnos</code>. Antes de pulsar <strong>▶ Ejecutar</strong>, predice cuáles darán <code>True</code> y cuáles <code>False</code>; luego agrega un cuarto turno a la lista y observa cómo cambia el resultado para el índice <code>3</code>.
+        </p>
+      </div>
+
+      <h2>3. Lectura segura con subrangos (<em>slicing</em>) y vista previa de defensa</h2>
+      <p>
+        Aunque pedir una sola casilla fuera de rango con <code>lista[10]</code> detiene el programa, pedir un subrango con dos puntos (<em>slicing</em>, que explorarás a fondo en el Módulo 3) como <code>lista[10:15]</code> nunca lanza <code>IndexError</code>: Python recorta automáticamente ambos extremos a los elementos disponibles y devuelve una lista vacía <code>[]</code> si no hay ninguno. Esta diferencia es clave cuando diseñas vistas parciales de un listado (por ejemplo, mostrar los primeros cinco resultados de una búsqueda aunque solo hayan llegado dos).
+      </p>
+
+      <div class="code-playground" data-filename="slicing_seguro.py">
+        <textarea class="code-editor" spellcheck="false">colores = ["rojo", "verde"]
+print("Primeros dos [0:2]:", colores[0:2])
+print("Subrango fuera [10:15]:", colores[10:15])
+print("Subrango en vacía [0:1]:", [][0:1])</textarea>
+      </div>
+
+      <details class="under-the-hood">
+        <summary>🔎 Adelanto opcional: cómo protegerás accesos en módulos siguientes</summary>
+        <p>
+          En el <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> aprenderás a tomar decisiones según si una lista tiene elementos (<code>if pedidos:</code>), y en el <a href="#m9-leccion-3">Módulo 9 · Lección 3 (Excepciones)</a> verás cómo capturar un <code>IndexError</code> con <code>try / except</code>. No necesitas memorizar esa sintaxis todavía; aquí la dejamos solo como referencia visual:
+        </p>
+        <pre><code># Vista previa (Módulo 4): comprobar antes de indexar
+if pedidos:
+    print(pedidos[-1])
+
+# Vista previa (Módulo 9): capturar un fallo excepcional
+try:
+    print(colores[5])
+except IndexError:
+    print("Índice fuera de rango.")</code></pre>
+      </details>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: usar <code>lista[len(lista)]</code> para el último elemento</div>
+        <p>
+          Si <code>len(lista)</code> es <code>4</code>, los índices llegan solo hasta <code>3</code>. Usa <code>lista[len(lista) - 1]</code> o simplemente <code>lista[-1]</code> cuando sepas que la lista no está vacía.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: olvidar que <code>pop()</code> o <code>del</code> achican la lista</div>
+        <p>
+          Si una lista tenía 4 elementos y eliminas uno con <code>pop()</code>, el índice <code>3</code> deja de existir de inmediato. Vuelve a pensar en el nuevo tamaño antes de indexar.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 3: asumir que <code>lista[-1]</code> nunca falla</div>
+        <p>
+          El índice <code>-1</code> evita errores por cambio de tamaño mientras haya al menos un elemento, pero sobre una lista vacía <code>[]</code> también produce <code>IndexError: list index out of range</code>.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m2-index-game">
+        <div class="widget-title">Juego: ¿Funciona o da <code>IndexError</code>?</div>
+        <div class="demo-code-line" id="m2-game-prompt"></div>
+        <div class="demo-controls" style="margin-top: 10px;">
+          <button type="button" class="code-btn" data-guess="ok">✅ Funciona</button>
+          <button type="button" class="code-btn" data-guess="err">❌ Da IndexError</button>
+          <button type="button" class="code-btn" id="m2-game-next">Siguiente reto →</button>
+        </div>
+        <div id="m2-game-feedback" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m2-l4">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. Tienes <code>dias = ["lunes", "martes", "miércoles", "jueves"]</code>. ¿Cuál es el rango exacto de índices válidos?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: los índices positivos nunca llegan hasta len(dias) (4); terminan en 3."><input type="radio" name="qm2l4_1" value="a" /> De <code>-4</code> a <code>4</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Con 4 elementos, los positivos van de 0 a 3 y los negativos de -4 a -1."><input type="radio" name="qm2l4_1" value="b" /> Positivos <code>0..3</code> y negativos <code>-4..-1</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: el índice 0 existe siempre que la lista tenga al menos un elemento."><input type="radio" name="qm2l4_1" value="c" /> Positivos <code>1..4</code> y negativos <code>-4..-1</code>.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M1) Cuando aparece un traceback en rojo con <code>IndexError: list index out of range</code>, ¿qué parte conviene leer primero?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! La última línea indica el tipo y causa del error, y justo arriba aparece el número de línea exacto."><input type="radio" name="qm2l4_2" value="a" /> La última línea (tipo y mensaje) y luego el número de línea señalado arriba.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: borrar la lista entera no te ayuda a entender qué índice quedó fuera de rango."><input type="radio" name="qm2l4_2" value="b" /> Reemplazar toda la lista por un string vacío.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: la primera línea suele ser solo el encabezado 'Traceback (most recent call last):'."><input type="radio" name="qm2l4_2" value="c" /> Solo la primera línea del mensaje.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. Si ejecutas <code>notas = [6.0, 5.5]</code> y luego <code>print(notas[5:8])</code>, ¿qué imprime Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: la indexación directa notas[5] lanza IndexError, pero un subrango con slicing no."><input type="radio" name="qm2l4_3" value="a" /> Lanza <code>IndexError</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: el slicing de una lista siempre devuelve otra lista, nunca None."><input type="radio" name="qm2l4_3" value="b" /> <code>None</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! El slicing recorta los extremos a los límites existentes y devuelve una lista vacía []."><input type="radio" name="qm2l4_3" value="c" /> <code>[]</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Una lista de largo <code>n</code> admite índices positivos <code>0..n-1</code> y negativos <code>-n..-1</code>.</li>
+        <li>Pedir <code>lista[len(lista)]</code> o indexar <code>[]</code> dispara <code>IndexError: list index out of range</code>.</li>
+        <li>Imprimir <code>print(lista, len(lista))</code> antes de la línea que falla expone al instante el tamaño real.</li>
+        <li>La expresión <code>-len(lista) &lt;= i &lt; len(lista)</code> comprueba si cualquier índice <code>i</code> es válido.</li>
+        <li>A diferencia de <code>lista[i]</code>, un subrango <code>lista[a:b]</code> fuera de límites devuelve <code>[]</code> sin fallar.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> repasa todas las operaciones en el <a href="#m2-resumen">Resumen del Módulo 2</a> y pon a prueba lo aprendido con el mini-quiz de 10 preguntas antes de pasar a bucles en el Módulo 3.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-3-11"></div>
+      <div class="exercise-judge" data-exercise-id="ej-m2-4-2"></div>
+    
+  </main>
+</body>
+</html>

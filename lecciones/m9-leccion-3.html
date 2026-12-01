@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Excepciones — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Excepciones — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Excepciones — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Excepciones","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m9-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m9-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 9. Archivos y Excepciones</strong></p>
+    <h1>Lección 3. Excepciones</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m9-leccion-2">Escribir archivos (M9-L2)</a> y <a href="#m4-leccion-1">Condicionales (M4-L1)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Controlar errores en ejecución separando las cuatro cláusulas <code>try</code>, <code>except</code>, <code>else</code> y <code>finally</code>.</li>
+            <li>Capturar excepciones concretas (<code>ValueError</code>, <code>ZeroDivisionError</code>, <code>FileNotFoundError</code>) evitando el <code>except:</code> desnudo.</li>
+            <li>Decidir cuándo informar un archivo faltante y cuándo omitirlo silenciosamente con <code>pass</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 9 · Lección 3: Excepciones</h1>
+
+      <p>Imagina una caja rápida en un café de Montevideo donde el personal divide la cuenta entre los comensales: tarde o temprano alguien escribirá <code>0</code> personas o tecleará <code>"dos"</code> en lugar de <code>2</code>. Sin manejo de excepciones, el programa se detiene de golpe mostrando un <em><span lang="en">traceback</span></em> técnico incomprensible y pierde el trabajo de la sesión. Python representa estos imprevistos como objetos llamados <strong>excepciones</strong> que puedes interceptar y resolver limpiamente sin que el programa colapse.</p>
+
+      <h2>1. Flujo completo de <code>try / except / else / finally</code></h2>
+      <p>Un bloque defensivo bien escrito mantiene el bloque <code>try</code> lo más pequeño posible: solo las líneas que realmente pueden fallar. Si ocurre el error previsto, Python salta al bloque <code>except TipoDeError:</code>. Si <strong>no</strong> ocurrió ningún error en <code>try</code>, se ejecuta el bloque <code>else:</code> (ideal para continuar usando las variables que sí se calcularon bien). Por último, <code>finally:</code> se ejecuta <em>siempre</em>, haya habido error o no, para tareas de limpieza.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ejecutaremos la calculadora de división con las entradas simuladas <code>10</code> y <code>2</code>, luego <code>10</code> y <code>0</code>, y por último <code>q</code> para salir. ¿Qué mensaje imprimirá en el segundo intento y por qué el programa no se detiene?</p>
+      </details>
+
+      <div class="code-playground" data-filename="division_segura.py" data-inputs="10|2|10|0|q">
+        <textarea class="code-editor" spellcheck="false">print("Escribe 'q' para salir.")
+while True:
+    primero = input("Numerador: ")
+    if primero == "q":
+        break
+    segundo = input("Denominador: ")
+    if segundo == "q":
+        break
+    try:
+        resultado = int(primero) / int(segundo)
+    except ZeroDivisionError:
+        print("No se puede dividir entre cero.")
+    except ValueError:
+        print("Ingresa solo números enteros.")
+    else:
+        print(f"Resultado: {resultado}")</textarea>
+      </div>
+
+      <p>¿Por qué separar <code>try</code> y <code>else</code> en vez de meter todo dentro de <code>try</code>? Porque cuanto más corto es el bloque <code>try</code>, más seguro estás de qué línea exacta provocó la excepción que capturas. Si pusieras veinte líneas dentro de <code>try</code> con un <code>except ValueError:</code>, podrías atrapar por accidente un error de una función completamente distinta que ocurrió diez líneas después. La disciplina profesional consiste en poner en <code>try</code> únicamente la operación riesgosa (como convertir texto con <code>int()</code> o abrir un archivo), atender el fallo en <code>except</code>, continuar el flujo exitoso en <code>else</code> y liberar recursos compartidos en <code>finally</code>.</p>
+      <p>Además, puedes inspeccionar el mensaje exacto del error usando la cláusula <code>as</code>, por ejemplo <code>except ValueError as err:</code>, lo cual resulta muy útil para registrar detalles claros en un archivo de bitácora sin exponer un <span lang="en">traceback</span> crudo al usuario final.</p>
+
+      <h3>Diagrama interactivo del flujo <code>try / except / else / finally</code></h3>
+      <div id="m9-try-flow" class="viz-card"></div>
+
+      <h2>2. Excepciones específicas frente al peligro de <code>except:</code> desnudo</h2>
+      <p>Escribir un <code>except:</code> sin indicar el tipo de excepción parece cómodo, pero es una de las peores prácticas en Python: atrapa silenciosamente errores de escritura como <code>NameError</code>, fallos de tipo o incluso la interrupción manual del usuario, haciendo casi imposible depurar el programa. Nombra siempre la excepción exacta (o una tupla como <code>except (ValueError, ZeroDivisionError):</code>).</p>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Excepción</th><th scope="col">Cuándo ocurre</th><th scope="col">Ejemplo mínimo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ZeroDivisionError</code></td><td>Dividir o módulo entre cero.</td><td><code>5 / 0</code></td></tr>
+          <tr><td><code>FileNotFoundError</code></td><td>Abrir un archivo que no existe en lectura.</td><td><code>open("no_esta.txt")</code></td></tr>
+          <tr><td><code>ValueError</code></td><td>Tipo correcto pero valor inválido.</td><td><code>int("hola")</code></td></tr>
+          <tr><td><code>TypeError</code></td><td>Operación entre tipos incompatibles.</td><td><code>"edad: " + 20</code></td></tr>
+          <tr><td><code>KeyError</code></td><td>Acceder a una clave inexistente en un <code>dict</code>.</td><td><code>{"a": 1}["b"]</code></td></tr>
+          <tr><td><code>IndexError</code></td><td>Índice fuera de rango en una lista o tupla.</td><td><code>[1, 2][5]</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Juego interactivo: elige la excepción correcta</h3>
+      <div id="m9-catch-game" class="viz-card"></div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: convertir texto no numérico con <code>int()</code> sin <code>try</code></div>
+        <p>Si el usuario escribe <code>"doce"</code> donde tu código espera un número, Python 3.12 lanza <code>ValueError: invalid literal for int() with base 10: 'doce'</code>. Y si divide por cero, lanza <code>ZeroDivisionError: division by zero</code>. Envuelve la conversión y la operación aritmética en <code>try</code> capturando cada error por su nombre.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_no_capturado.py" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false">texto = "doce"
+numero = int(texto)
+print(numero * 2)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Envuelve <code>numero = int(texto)</code> en un bloque <code>try / except ValueError:</code> en el playground anterior (quitando el error esperado en tu mente) o cambia <code>"doce"</code> por <code>"12"</code> para comprobar que el programa fluye sin interrupción.</p>
+      </div>
+
+      <h2>3. Múltiples archivos faltantes y cuándo fallar en silencio con <code>pass</code></h2>
+      <p>Al procesar un lote de archivos —por ejemplo, inventarios de varias sucursales—, que falte un archivo opcional no debería impedir leer los demás. Colocar el <code>try / except FileNotFoundError</code> <strong>dentro</strong> del bucle <code>for</code> permite saltar el archivo ausente y continuar con el resto. Cuando el usuario final no necesita ver una advertencia por cada archivo ausente, puedes escribir simplemente <code>pass</code> dentro del <code>except</code> para fallar en silencio de forma deliberada.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>El bucle recorre <code>["cats.txt", "peces.txt", "dogs.txt"]</code>. En el VFS existen <code>cats.txt</code> y <code>dogs.txt</code>, pero no <code>peces.txt</code>. ¿Se imprimirá el contenido de <code>dogs.txt</code> después de encontrar el archivo faltante?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="multiples_archivos.py">
+        <textarea class="code-editor" spellcheck="false">archivos = ["cats.txt", "peces.txt", "dogs.txt"]
+
+for nombre in archivos:
+    try:
+        with open(nombre, encoding="utf-8") as f:
+            texto = f.read().rstrip()
+    except FileNotFoundError:
+        pass
+    else:
+        print(f"=== {nombre} ===")
+        print(texto)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: poner el <code>try</code> por fuera del bucle <code>for</code></div>
+        <p>Si colocas <code>try:</code> antes del <code>for</code>, apenas falle <code>peces.txt</code> el bucle entero se abortará y nunca llegarás a leer <code>dogs.txt</code>. Cuando cada iteración es independiente, el <code>try / except</code> siempre va <strong>dentro</strong> del bucle. Así una incidencia aislada en un archivo opcional se registra o se omite sin perder el trabajo del resto del lote. Esta misma técnica se aplica al consultar registros de bases de datos, leer múltiples reportes mensuales o procesar envíos de varias sucursales en paralelo sin interrumpir todo el proceso nocturno. Documentar con un comentario breve por qué se ignora un error concreto ayuda a que tu equipo entienda que el silencio fue intencional y no un descuido.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Cuándo se ejecuta el bloque <code>else:</code> en una estructura <code>try / except / else</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: quien se ejecuta siempre, ocurra error o no, es finally:."><input type="radio" name="m9l3q1" value="a" /> Siempre, ocurra o no una excepción.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El bloque else: solo corre cuando el bloque try termina sin lanzar ninguna excepción."><input type="radio" name="m9l3q1" value="b" /> Únicamente si el bloque <code>try</code> finalizó sin lanzar excepciones.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: cuando ocurre una excepción salta al bloque except:, no al else:."><input type="radio" name="m9l3q1" value="c" /> Solo cuando se captura un error en <code>except</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M8) En Python, <code>FileNotFoundError</code> hereda de <code>OSError</code>, que a su vez hereda de <code>Exception</code>. ¿Qué concepto de POO describe esa relación?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: la jerarquía de excepciones de Python es un ejemplo real de herencia de clases."><input type="radio" name="m9l3q2" value="a" /> Herencia de clases (subclase y superclase).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un bucle for es una estructura de control, no una relación entre clases."><input type="radio" name="m9l3q2" value="b" /> Iteración con bucle <code>for</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los módulos organizan archivos, mientras que esta relación es entre clases."><input type="radio" name="m9l3q2" value="c" /> Importación relativa.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Por qué debes evitar escribir <code>except:</code> sin especificar el tipo de error?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python permite la sintaxis, pero oculta fallos graves durante el desarrollo."><input type="radio" name="m9l3q3" value="a" /> Porque produce un <code>SyntaxError</code> en Python 3.12.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no vuelve más lento el bucle; el problema es que enmascara errores inesperados."><input type="radio" name="m9l3q3" value="b" /> Porque hace que el archivo se borre automáticamente.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Un except: desnudo oculta errores de programación como NameError o TypeError que deberían detectarse de inmediato."><input type="radio" name="m9l3q3" value="c" /> Porque oculta errores imprevistos (como errores tipográficos) y dificulta depurar.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Mantén el bloque <code>try</code> breve y coloca el código que depende de su éxito en <code>else</code>.</li>
+          <li><code>finally</code> se ejecuta siempre, haya habido excepción o no.</li>
+          <li>Captura siempre excepciones concretas (<code>ValueError</code>, <code>ZeroDivisionError</code>, <code>FileNotFoundError</code>), nunca <code>except:</code> desnudo.</li>
+          <li>Para procesar lotes de archivos independientes, coloca el <code>try / except</code> dentro del bucle <code>for</code>.</li>
+          <li>Usa <code>pass</code> en <code>except</code> únicamente cuando omitir el error en silencio sea un requisito explícito.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m9-leccion-4">Lección 4</a> guardarás estructuras completas de Python (listas y diccionarios) en archivos JSON.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-10-6"></div>
+      <div class="exercise-mount" data-exercise-id="ej-10-7"></div>
+      <div class="exercise-mount" data-exercise-id="ej-10-8"></div>
+      <div class="exercise-mount" data-exercise-id="ej-10-9"></div>
+      <div class="exercise-mount" data-exercise-id="ej-10-10"></div>
+
+  </main>
+</body>
+</html>

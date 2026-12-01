@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Registro profesional con logging — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de contexto (M14-L3) Al terminar esta lección podrás: Elegir..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Registro profesional con logging — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de contexto (M14-L3) Al terminar esta lección podrás: Elegir..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Registro profesional con logging — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de contexto (M14-L3) Al terminar esta lección podrás: Elegir..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Registro profesional con logging","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Excepciones propias (M14-L2) y Administradores de contexto (M14-L3) Al terminar esta lección podrás: Elegir...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m14-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m14-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 14. Errores, Recursos y Datos</strong></p>
+    <h1>Lección 4. Registro profesional con logging</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m14-l2">Excepciones propias (M14-L2)</a> y <a href="#m14-leccion-2">Administradores de contexto (M14-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Elegir el nivel adecuado de severidad (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) en lugar de usar <code>print()</code>.</li>
+            <li>Configurar loggers nombrados con <code>logging.getLogger(nombre)</code> y formatos deterministas sin marcas de tiempo variables en pruebas.</li>
+            <li>Usar formateo perezoso (<code>%s</code>) y <code>logger.exception()</code> para registrar incidentes sin filtrar datos sensibles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 14 · Lección 4: Registro profesional con <code>logging</code></h1>
+
+      <p>Cuando un script crece de treinta líneas a un servicio real —como el motor de transferencias de una cooperativa—, llenar el código de llamadas a <code>print("pasó por aquí")</code> se vuelve insostenible: no puedes apagar los mensajes de depuración sin borrarlos, no distingues un aviso menor de un fallo grave y no puedes redirigir la salida a un archivo rotativo. El módulo estándar <strong><code>logging</code></strong> resuelve todo esto con un modelo mental sencillo: tu código emite eventos con un <em>nivel de severidad</em>, y la configuración decide en un solo lugar qué niveles mostrar y hacia dónde enviarlos.</p>
+
+      <h2>1. Los cinco niveles de severidad y el umbral por defecto (<code>WARNING</code>)</h2>
+      <p>En orden creciente de gravedad, Python define cinco niveles: <code>DEBUG</code> (10, diagnóstico detallado), <code>INFO</code> (20, hitos normales como un depósito exitoso), <code>WARNING</code> (30, situación inusual pero recuperable como un intento rechazado), <code>ERROR</code> (40, fallo en una operación) y <code>CRITICAL</code> (50, fallo grave que impide continuar). Por defecto, el umbral inicial es <code>WARNING</code>: si llamas a <code>logging.info(...)</code> sin configurar el nivel a <code>logging.INFO</code>, el mensaje se descarta silenciosamente.</p>
+      <p>Nota importante para pruebas y este entorno interactivo: tanto en el navegador (Pyodide) como en el validador, <code>stdout</code> y <code>stderr</code> se capturan juntos. Para evitar marcas de tiempo cambiantes (<code>asctime</code>) y asegurar salidas 100 % deterministas y reproducibles, configuramos el formato explícito sin hora (por ejemplo <code>"%(levelname)s:%(name)s:%(message)s"</code>) y pasamos <code>force=True</code> al reconfigurar en sesiones interactivas.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Configuramos el nivel en <code>logging.INFO</code> y emitimos mensajes <code>debug</code>, <code>info</code>, <code>warning</code> y <code>error</code>. ¿Cuál de los cuatro NO aparecerá en la salida?</p>
+      </details>
+
+      <div class="code-playground" data-filename="logging_niveles.py">
+        <textarea class="code-editor" spellcheck="false">import logging
+import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s:%(name)s:%(message)s",
+    stream=sys.stdout,
+    force=True,
+)
+logger = logging.getLogger("minibanco")
+
+logger.debug("Detalle interno oculto")
+logger.info("Depósito aprobado de %s CLP", 15000)
+logger.warning("Intento de retiro rechazado para %s", "Camila")
+logger.error("Archivo de respaldo dañado")</textarea>
+      </div>
+
+      <h2>2. Loggers por módulo y formateo perezoso (<code>%s</code>)</h2>
+      <p>En aplicaciones con varios módulos, evita llamar directamente a <code>logging.info()</code> sobre el logger raíz; crea un logger con nombre mediante <code>logger = logging.getLogger(__name__)</code> (o un nombre de dominio como <code>"minibanco"</code>). Así cada registro identifica inmediatamente qué componente lo emitió y puedes silenciar o detallar módulos por separado.</p>
+      <p>Observa también cómo pasamos variables: <code>logger.debug("Saldo=%s", saldo)</code> en vez de un <span lang="en">f-string</span> <code>f"Saldo={saldo}"</code>. A esto se le llama <strong>formateo perezoso</strong>: si el nivel está en <code>INFO</code>, Python ni siquiera pierde tiempo formateando la cadena de un mensaje <code>DEBUG</code> descartado.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente usamos un <code>io.StringIO</code> dentro de un <code>StreamHandler</code> para capturar los logs en memoria y verificarlos en una prueba. ¿Qué nivel aparecerá al llamar a <code>logger.error(...)</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="logging_handler_memoria.py">
+        <textarea class="code-editor" spellcheck="false">import io
+import logging
+
+buffer = io.StringIO()
+logger = logging.getLogger("cooperativa.caja")
+logger.handlers.clear()
+logger.propagate = False
+logger.setLevel(logging.INFO)
+
+handler = logging.StreamHandler(buffer)
+handler.setFormatter(logging.Formatter("%(levelname)s|%(message)s"))
+logger.addHandler(handler)
+
+logger.info("Turno abierto en %s", "Valparaíso")
+logger.warning("Diferencia de caja: %d", 500)
+print(buffer.getvalue().strip())</textarea>
+      </div>
+
+      <h2>3. Registrar excepciones con <code>logger.exception()</code> y seguridad</h2>
+      <p>Dentro de un bloque <code>except</code>, llamar a <code>logger.exception("Fallo al transferir")</code> emite un registro de nivel <code>ERROR</code> y adjunta automáticamente la traza completa sin tener que copiarla a mano. Y una regla de oro en producción: <strong>nunca registres contraseñas, PINs, tokens ni datos bancarios privados</strong> en los logs, porque los archivos de bitácora suelen compartirse entre sistemas de monitoreo y soporte.</p>
+
+      <div class="code-playground" data-filename="logging_exception.py">
+        <textarea class="code-editor" spellcheck="false">import logging
+import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s:%(message)s",
+    stream=sys.stdout,
+    force=True,
+)
+logger = logging.getLogger("demo_exc")
+
+try:
+    total = 10000 / 0
+except ZeroDivisionError:
+    logger.error("No se pudo dividir el lote (denominador cero)")
+print("Servicio sigue activo.")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: llamar a <code>basicConfig()</code> dos veces sin <code>force=True</code></div>
+        <p>Si el logger raíz ya tiene algún handler configurado, una segunda llamada a <code>logging.basicConfig(level=logging.DEBUG)</code> se ignora en silencio a menos que pases <code>force=True</code> (Python 3.8+). Ese detalle explica por qué muchos estudiantes no ven aparecer sus mensajes <code>INFO</code> al reconfigurar.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>%(asctime)s</code> en salidas comparadas exactamente</div>
+        <p>Incluir la hora actual del reloj en pruebas automatizadas vuelve no determinista la salida. En producción sí conviene añadir <code>%(asctime)s</code>; en pruebas unitarias y validadores, omite <code>asctime</code> o verifica únicamente nivel y mensaje.</p>
+      </div>
+
+      <p>Otro concepto útil cuando una aplicación crece a varios paquetes es la <strong>jerarquía de nombres con puntos</strong>. Si creas un logger <code>logging.getLogger("minibanco.cuentas")</code> y otro <code>logging.getLogger("minibanco.persistencia")</code>, ambos heredan automáticamente la configuración del logger padre <code>"minibanco"</code> gracias a la propagación. Así puedes encender el nivel <code>DEBUG</code> únicamente para <code>minibanco.persistencia</code> cuando investigas un archivo dañado, manteniendo el resto del sistema en <code>INFO</code> sin inundar la consola.</p>
+      <p>Finalmente, recuerda la diferencia entre emitir un mensaje para el usuario final (que sigue usando <code>print()</code> en aplicaciones de consola) y registrar eventos de diagnóstico u operación para ingeniería y auditoría (que siempre deben pasar por <code>logging</code>). En entornos productivos es habitual combinar varios <em>handlers</em> en el mismo logger: un <code>StreamHandler</code> que muestra desde <code>INFO</code> en adelante por consola y un <code>FileHandler</code> (o <code>RotatingFileHandler</code>) que guarda desde <code>WARNING</code> o <code>ERROR</code> en disco con rotación por tamaño para no llenar el servidor. Al diseñar tus funciones recibiendo un logger o consultando <code>logging.getLogger(nombre)</code>, separas por completo qué eventos se registran de cómo y dónde se almacenan, lo que vuelve tu código trivial de probar con un simple <code>io.StringIO</code>. Con este hábito, tus servicios quedan listos para monitoreo real desde el primer día.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 4</div>
+        <p><code>CuentaBancaria</code> y <code>MiniBanco</code> ahora registran cada depósito, retiro y transferencia válida con <code>logger.info(...)</code> y cada rechazo de saldo o monto con <code>logger.warning(...)</code> usando <code>logging.getLogger("minibanco")</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. Sin llamar a <code>basicConfig</code>, ¿cuál es el nivel mínimo que muestra el módulo <code>logging</code> por defecto?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: DEBUG se descarta por defecto."><input type="radio" name="m14l4q1" value="a" /> <code>DEBUG</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: INFO también queda oculto hasta que configures level=logging.INFO."><input type="radio" name="m14l4q1" value="b" /> <code>INFO</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! El umbral predeterminado de logging es WARNING (30)."><input type="radio" name="m14l4q1" value="c" /> <code>WARNING</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M13) Si quisieras inyectar un logger común en varias clases de negocio sin duplicar código, ¿qué patrón del Módulo 13 encajaría bien?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: un mixin pequeño (como AuditoriaMixin) o composición con un colaborador compartido."><input type="radio" name="m14l4q2" value="a" /> Un <em>mixin</em> ligero o composición con un logger nombrado.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: __add__ sirve para operadores aritméticos, no para logging."><input type="radio" name="m14l4q2" value="b" /> Sobrecargar <code>__add__</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: frozen=True hace inmutables los campos, no agrega logging."><input type="radio" name="m14l4q2" value="c" /> Marcar la clase con <code>frozen=True</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. ¿Por qué se prefiere <code>logger.debug("Monto=%s", monto)</code> frente a un <span lang="en">f-string</span> en logs de alta frecuencia?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: ambos producen el mismo texto cuando DEBUG está activo; la ventaja es cuando está desactivado."><input type="radio" name="m14l4q3" value="a" /> Porque los <span lang="en">f-strings</span> están prohibidos en <code>logging</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Con formateo perezoso, Python evita interpolar la cadena si el nivel DEBUG está desactivado."><input type="radio" name="m14l4q3" value="b" /> Porque evita formatear la cadena si el nivel <code>DEBUG</code> está desactivado.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no cambia el nivel del mensaje."><input type="radio" name="m14l4q3" value="c" /> Porque convierte automáticamente el nivel a <code>INFO</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>logging</code> reemplaza a <code>print()</code> con 5 niveles: <code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code> y <code>CRITICAL</code>.</li>
+          <li>El umbral inicial es <code>WARNING</code>; usa <code>force=True</code> si reconfiguras con <code>basicConfig()</code>.</li>
+          <li>Crea loggers por módulo o dominio con <code>logging.getLogger(nombre)</code> y usa formateo perezoso (<code>%s</code>).</li>
+          <li>Omite <code>%(asctime)s</code> en salidas deterministas verificadas por pruebas automáticas.</li>
+          <li>Nunca escribas contraseñas, tokens ni claves privadas en los logs.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m14-leccion-4">Lección 5</a> trabajarás con rutas portables y tablas en disco mediante <code>pathlib</code> y <code>csv</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e14-5"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m14-4-2"></div>
+
+  </main>
+</body>
+</html>

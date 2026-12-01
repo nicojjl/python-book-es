@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Proyecto: Analizador de texto original — Libro de Python</title>
+  <meta name="description" content="Lección 5. Proyecto: Analizador de texto original ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Regex II (M17-L4) Al terminar esta lección podrás:..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Proyecto: Analizador de texto original — Libro de Python" />
+  <meta property="og:description" content="Lección 5. Proyecto: Analizador de texto original ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Regex II (M17-L4) Al terminar esta lección podrás:..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Proyecto: Analizador de texto original — Libro de Python" />
+  <meta name="twitter:description" content="Lección 5. Proyecto: Analizador de texto original ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Regex II (M17-L4) Al terminar esta lección podrás:..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Proyecto: Analizador de texto original","description":"Lección 5. Proyecto: Analizador de texto original ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Regex II (M17-L4) Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m17-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m17-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 17. Regex y Procesamiento de Texto</strong></p>
+    <h1>Lección 5. Proyecto: Analizador de texto original</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 5. Proyecto: Analizador de texto original</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m17-l4">Regex II (M17-L4)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Construir un analizador de texto portable en Python sin depender de archivos externos ausentes.</li>
+      <li>Integrar normalización <code>NFC</code>, tokenización regex y rankings deterministas por frecuencia.</li>
+      <li>Proteger métricas y reportes frente a entradas vacías, puntuación y caracteres NFD.</li>
+    </ul>
+  </div>
+</section>
+
+<p>En lugar de depender de archivos externos que fallan fuera del navegador, en esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con <span lang="en">f-strings</span>.</p>
+
+<h2>1. Enunciado, objetivos y criterios de aceptación</h2>
+<p>El texto de práctica está incrustado como constante en Python para que cada bloque se ejecute de forma idéntica en el navegador (Pyodide), en el validador automático y en cualquier instalación local de Python 3.12, sin depender de <code>alicia.txt</code> ni de archivos ausentes.</p>
+<ul>
+  <li><strong>Objetivo 1 (Limpieza Unicode):</strong> normalizar el texto a <code>NFC</code> antes de tokenizar para que palabras con tildes o eñes (como <code>Valparaíso</code> o <code>reseña</code>) nunca se cuenten dos veces.</li>
+  <li><strong>Objetivo 2 (Tokenización y métricas):</strong> separar oraciones, contar palabras reales mediante <code>re.findall(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+", texto)</code>, calcular longitud media y detectar menciones estructuradas (fechas, horarios y precios).</li>
+  <li><strong>Objetivo 3 (Reporte determinista):</strong> ordenar las palabras más frecuentes por <code>(-conteo, palabra)</code> para desempatar alfabéticamente y presentar el resumen alineado con <span lang="en">f-strings</span>.</li>
+  <li><strong>Criterios de aceptación:</strong> (a) funciona con texto vacío sin lanzar <code>ZeroDivisionError</code>; (b) ignora signos de puntuación y diferencias de mayúsculas; (c) dos ejecuciones consecutivas producen exactamente la misma salida carácter por carácter.</li>
+</ul>
+
+<p>Un error muy común al abordar proyectos de análisis de texto es mezclar todas las tareas dentro de una única función gigante: limpiar tildes, contar palabras, extraer fechas y formatear el reporte en un solo bloque de ochenta líneas. Esa mezcla dificulta escribir pruebas unitarias y vuelve riesgoso cualquier cambio pequeño. En este proyecto aplicarás la misma arquitectura en tubería (<em>pipeline</em>) que usan los sistemas reales de procesamiento de lenguaje: primero una etapa pura de normalización Unicode (<code>NFC</code> + <code>casefold()</code>), segundo una etapa de tokenización y extracción estructurada con expresiones regulares compiladas, tercero una etapa de agregación determinista sobre diccionarios y cuarto una capa separada de presentación tabular.</p>
+<p>Separar cálculo y presentación tiene además una ventaja inmediata para las pruebas automáticas: tus funciones de análisis devuelven estructuras de datos limpias (diccionarios, listas de tuplas ordenadas, promedios redondeados) que puedes verificar con aserciones exactas independientemente del ancho de pantalla o del formato visual del reporte. Y al probar con entradas adversas —cadena vacía, texto compuesto solo de signos de puntuación, palabras repetidas con distintas mayúsculas o tildes codificadas en NFD— confirmas que ninguna etapa asume datos «perfectos».</p>
+<p>Presta especial atención al determinismo en el ranking de frecuencias: cuando dos palabras aparecen exactamente la misma cantidad de veces (por ejemplo, tres ocurrencias cada una), ordenar solo por <code>-conteo</code> puede dejar el desempate atado al orden de primera aparición. Usar la clave <code>(-conteo, palabra)</code> garantiza que el resultado sea 100 % reproducible en cualquier corrida.</p>
+<h2>2. Paso 1: Normalización, tokenización y frecuencias deterministas</h2>
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿qué ocurre si divides por <code>len(palabras)</code> en un texto que solo contiene signos de puntuación como <code>"!!! ..."</code>?</p></details>
+<div class="code-playground" data-filename="proyecto_texto_tokens.py">
+  <textarea class="code-editor" spellcheck="false">import re
+import unicodedata
+
+CRONICA = """
+La Feria del Libro de Valparaíso abrió el 14/11/2026 en Plaza Sotomayor.
+Más de 320 lectores visitaron el puesto de poesía chilena y narrativa andina.
+El taller de Python y datos comenzó a las 10:30 con entrada gratuita ($0).
+A las 16:45, una reseña colectiva destacó tres novelas de Valparaíso y Lima.
+""".strip()
+
+texto_nfc = unicodedata.normalize("NFC", CRONICA)
+palabras = [p.casefold() for p in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", texto_nfc)]
+conteo = {}
+for p in palabras:
+    conteo[p] = conteo.get(p, 0) + 1
+
+top5 = sorted(conteo.items(), key=lambda par: (-par[1], par[0]))[:5]
+print("Total palabras:", len(palabras), "| Vocabulario unico:", len(conteo))
+for palabra, freq in top5:
+    print(f"  {palabra:<14} {freq:>3d}")</textarea>
+</div>
+
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Dividir por cero en textos sin palabras:</strong> calcular <code>sum(len(p) for p in palabras) / len(palabras)</code> sobre <code>""</code> o <code>"--- 123 ---"</code> lanza en Python 3.12 <code>ZeroDivisionError: division by zero</code>. Protege siempre el denominador con <code>if not palabras: return 0.0</code>.
+</div>
+
+<p>Comprueba también cómo el diccionario de frecuencias crece únicamente con el número de palabras distintas del texto (el vocabulario), no con el largo total del archivo: incluso un ensayo de veinte mil palabras en español suele tener apenas unos pocos miles de vocablos únicos.</p>
+<h2>3. Paso 2: Extracción de entidades y reporte alineado</h2>
+<p>Además de frecuencias léxicas, un analizador útil extrae datos estructurados del mismo documento: fechas (<code>dd/mm/aaaa</code>), horas (<code>hh:mm</code>) y montos (<code>$...</code>), y presenta un tablero compacto con <code>textwrap</code> y <span lang="en">f-strings</span>.</p>
+<div class="code-playground" data-filename="proyecto_texto_reporte.py">
+  <textarea class="code-editor" spellcheck="false">import re
+import textwrap
+
+CRONICA = """
+La Feria del Libro de Valparaíso abrió el 14/11/2026 en Plaza Sotomayor.
+El taller de Python comenzó a las 10:30 ($0) y la charla de redes a las 16:45 ($3500).
+""".strip()
+
+fechas = re.findall(r"\b\d{2}/\d{2}/\d{4}\b", CRONICA)
+horas = re.findall(r"\b\d{2}:\d{2}\b", CRONICA)
+montos = [int(m) for m in re.findall(r"\$(\d+)", CRONICA)]
+
+print(f"{'Métrica':<20} {'Valor':>16}")
+print("-" * 38)
+print(f"{'Fechas detectadas':<20} {', '.join(fechas):>16}")
+print(f"{'Horarios':<20} {', '.join(horas):>16}")
+print(f"{'Suma montos':<20} {sum(montos):>16,d}")
+print("-" * 38)
+print(textwrap.shorten(CRONICA, width=52, placeholder="..."))</textarea>
+</div>
+
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Tokenizar solo con <code>.split()</code>:</strong> en Python 3.12, <code>"Valparaíso.".split()</code> deja el punto pegado (<code>'Valparaíso.'</code>), haciendo que <code>"Valparaíso"</code> y <code>"Valparaíso."</code> se cuenten como palabras distintas. Usar una regex explícita de letras con tildes o limpiar signos evita ese sesgo.
+</div>
+
+<h2>4. Paso 3: Prueba rápida de casos borde</h2>
+<p>Antes de pasar a los ejercicios del proyecto, verifica siempre tu analizador con tres entradas extremas: cadena vacía, texto solo con símbolos y texto con tildes en forma NFD.</p>
+<div class="code-playground" data-filename="proyecto_texto_bordes.py">
+  <textarea class="code-editor" spellcheck="false">import re
+import unicodedata
+
+def resumen_palabras(texto):
+    nfc = unicodedata.normalize("NFC", texto)
+    tokens = [p.casefold() for p in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", nfc)]
+    promedio = round(sum(len(p) for p in tokens) / len(tokens), 2) if tokens else 0.0
+    return {"total": len(tokens), "unicas": len(set(tokens)), "promedio": promedio}
+
+for caso in ["", "12345 !!!", "Cafe\\u0301 y café"]:
+    print(repr(caso), "->", resumen_palabras(caso))</textarea>
+</div>
+
+<div class="callout callout-info">
+  <strong>Mini banco: paso 5.</strong> El mismo patrón de tres etapas —normalizar a <code>NFC</code>, extraer campos con regex y generar un reporte tabular protegido contra colecciones vacías— es exactamente la base del proyecto de cierre <strong>Mini Banco v5</strong> que viene justo después del resumen.
+</div>
+
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué conviene desempatar las frecuencias con <code>key=lambda par: (-par[1], par[0])</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Ordena primero por frecuencia descendente y, en empate, alfabéticamente."><input type="radio" name="m17l5q1" value="a" /> Para que el orden sea 100 % determinista cuando dos palabras tienen la misma frecuencia.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: Python sí ordena tuplas, pero sin invertir el signo ordenaría de menor a mayor."><input type="radio" name="m17l5q1" value="b" /> Porque Python prohíbe ordenar tuplas sin <code>lambda</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: la clave solo define el orden, no filtra palabras."><input type="radio" name="m17l5q1" value="c" /> Para eliminar automáticamente las palabras con tilde.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">2. Repaso M16: ¿cuál es la complejidad temporal de contar las frecuencias de <em>n</em> palabras usando un diccionario <code>conteo</code>?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: el diccionario busca en O(1) promedio."><input type="radio" name="m17l5q2" value="a" /> O(n²) por buscar cada palabra desde el inicio.</label>
+  <label class="quiz-option" data-feedback="¡Correcto! Solo al ordenar los u vocablos únicos al final se paga O(u log u)."><input type="radio" name="m17l5q2" value="b" /> O(n) promedio, porque cada inserción o actualización en el diccionario es O(1).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es un solo recorrido lineal sobre los tokens."><input type="radio" name="m17l5q2" value="c" /> O(2ⁿ) exponencial.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">3. ¿Por qué reemplazamos <code>alicia.txt</code> por un texto original embebido en M17?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: re funciona sobre cualquier str leído de un archivo o variable."><input type="radio" name="m17l5q3" value="a" /> Porque <code>re</code> no puede procesar archivos de texto.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Además asegura autoría original y trazabilidad completa."><input type="radio" name="m17l5q3" value="b" /> Para que cada ejemplo sea 100 % portable en Pyodide, el validador y Python local sin fallar con <code>FileNotFoundError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: open() sigue vigente en Python 3.12."><input type="radio" name="m17l5q3" value="c" /> Porque Python 3.12 eliminó la función <code>open()</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Todo analizador de texto fiable empieza normalizando a <code>NFC</code> y aplicando <code>.casefold()</code>. (2) Tokenizar con regex evita que la puntuación duplique palabras. (3) Protege siempre divisiones y promedios frente a entradas vacías o sin palabras. (4) Desempata rankings con tuplas deterministas <code>(-freq, palabra)</code>. (5) Embebe datos de práctica propios cuando quieras portabilidad total entre navegador y Python local.<br>
+  <strong>Qué sigue:</strong> repasa la tabla maestra de expresiones regulares en el <strong>Resumen del Módulo 17</strong> y luego completa el cierre en <strong>Mini Banco v5</strong>.
+</div>
+
+<h2>Práctica del proyecto</h2>
+<div class="exercise-mount" data-exercise-id="ej-e17-8"></div>
+<div class="exercise-mount" data-exercise-id="ej-m17-5-2"></div>
+
+  </main>
+</body>
+</html>

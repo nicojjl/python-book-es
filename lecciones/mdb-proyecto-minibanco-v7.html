@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable — Libro de Python</title>
+  <meta name="description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable — Libro de Python" />
+  <meta property="og:description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable — Libro de Python" />
+  <meta name="twitter:description" content="Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable","description":"Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable ⏱ Tiempo estimado: 50 min 📌 Prerrequisito: Mini Banco v6 (M18) y...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mdb-proyecto-minibanco-v7";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mdb-proyecto-minibanco-v7">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Bases de datos</strong></p>
+    <h1>Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Proyecto: Mini Banco v7 — Persistencia SQLite y repositorio intercambiable</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-proyecto-minibanco-v6">Mini Banco v6 (M18)</a> y <a href="#mdb-leccion-5">Transacciones SQLite (MDB-L5)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Diseñar un esquema relacional completo (<code>cuentas</code> y <code>transacciones</code>) con integridad referencial y reglas <code>CHECK</code>.</li>
+      <li>Implementar <code>RepositorioSQLite</code> con exactamente los mismos métodos públicos que la versión en memoria/JSON para mantenerlos intercambiables.</li>
+      <li>Ejecutar transferencias atómicas «todo o nada» que dejen ambos saldos intactos si fallan a la mitad.</li>
+    </ul>
+  </div>
+</section>
+<p>En Mini Banco v1–v6 guardaste las cuentas y movimientos en memoria o en JSON. Eso cumplió su objetivo hasta el Módulo 18, pero al escalar o ante un fallo a mitad de una transferencia entre dos cuentas, mantener archivos JSON sincronizados sin corrupción se vuelve frágil. En esta versión <strong>v7</strong> reemplazarás la capa de almacenamiento por <strong>SQLite</strong> conservando intactos los nombres públicos y las invariantes de negocio para que ambos repositorios (JSON y SQLite) sigan siendo intercambiables.</p>
+<p>Este proyecto integrador de cierre demuestra cómo una arquitectura limpia permite evolucionar desde listas y JSON hacia persistencia relacional en SQLite manteniendo intactos los nombres públicos, las validaciones y todas las invariantes de negocio.</p>
+<p>Al respetar la misma firma de métodos públicos y devolver diccionarios estándar desde <code>RepositorioSQLite</code>, cualquier módulo de negocio o suite de pruebas puede alternar entre almacenamiento en memoria/JSON y base de datos SQLite sin cambiar una sola línea en la capa superior ni en las pruebas unitarias existentes.</p>
+<h2>1. Contrato común intercambiable (JSON / SQLite)</h2>
+<p>Partiendo de la interfaz de <code>IndiceCuentas</code> (M16–M18), definimos un contrato común con tres operaciones claras: <code>registrar_cuenta(cuenta_id, titular, saldo_inicial)</code>, <code>obtener_cuenta(cuenta_id)</code> y <code>transferir(origen_id, destino_id, monto, glosa)</code>. Así, tanto una prueba rápida en memoria como <code>RepositorioSQLite(":memory:")</code> o <code>RepositorioSQLite("minibanco.db")</code> responden igual ante los mismos casos.</p>
+<ul>
+  <li><strong>Etapa 1 (Guiada):</strong> crear el esquema SQLite (<code>cuentas</code> y <code>transacciones</code> con <code>PRAGMA foreign_keys = ON</code>) y las operaciones básicas de registro y consulta por diccionario.</li>
+  <li><strong>Etapa 2 (Aplicada):</strong> implementar la interfaz común intercambiable entre un repositorio en memoria/JSON y <code>RepositorioSQLite</code> comprobando que ambos pasan exactamente la misma función cliente.</li>
+  <li><strong>Etapa 3 (Reto):</strong> ejecutar transferencias atómicas con <code>with con:</code> y demostrar que, cuando una transferencia falla a la mitad (por saldo insuficiente o cuenta destino inexistente), ambos saldos quedan exactamente intactos.</li>
+</ul>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si <code>CL-01</code> tiene $10.000 y <code>CL-02</code> tiene $2.000, e intentas transferir $15.000 de <code>CL-01</code> a <code>CL-02</code> dentro de <code>with con:</code>, ¿cuánto queda en cada cuenta y cuántas filas quedan en <code>transacciones</code>?</p>
+</details>
+<p>Separar la lógica de negocio de la tecnología de almacenamiento mediante un contrato común (lo que en ingeniería se conoce como el <strong>patrón Repositorio</strong>) es una de las decisiones arquitectónicas más rentables que puedes aplicar. Gracias a esta separación, puedes ejecutar tus pruebas unitarias rápidas en memoria o en JSON durante el desarrollo diario, y conectar exactamente las mismas reglas de negocio a <code>RepositorioSQLite</code> en producción sin duplicar validaciones ni reescribir los casos de uso.</p>
+<p>Además, al respaldar ese repositorio con las restricciones nativas de SQLite (<code>PRIMARY KEY</code>, <code>CHECK (saldo &gt;= 0)</code>, <code>CHECK (monto &gt; 0)</code> y <code>FOREIGN KEY</code>), obtienes una doble barrera de seguridad: tanto tu código Python como el motor de base de datos impiden que una transferencia deje dinero negativo o movimientos apuntando a cuentas inexistentes.</p>
+<h2>2. Demostración integrada de transferencia atómica</h2>
+<div class="code-playground" data-filename="minibanco_v7_demo.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+class RepositorioSQLite:
+    def __init__(self, ruta=":memory:"):
+        self.con = sqlite3.connect(ruta)
+        self.con.row_factory = sqlite3.Row
+        self.con.execute("PRAGMA foreign_keys = ON")
+        with self.con:
+            self.con.execute("""
+                CREATE TABLE IF NOT EXISTS cuentas (
+                    id TEXT PRIMARY KEY,
+                    titular TEXT NOT NULL,
+                    saldo INTEGER NOT NULL CHECK (saldo >= 0)
+                )
+            """)
+            self.con.execute("""
+                CREATE TABLE IF NOT EXISTS transacciones (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    origen_id TEXT NOT NULL REFERENCES cuentas(id),
+                    destino_id TEXT NOT NULL REFERENCES cuentas(id),
+                    monto INTEGER NOT NULL CHECK (monto > 0),
+                    glosa TEXT NOT NULL
+                )
+            """)
+
+    def registrar_cuenta(self, cuenta_id, titular, saldo):
+        with self.con:
+            self.con.execute(
+                "INSERT INTO cuentas (id, titular, saldo) VALUES (?, ?, ?)",
+                (cuenta_id, titular, saldo),
+            )
+
+    def obtener_cuenta(self, cuenta_id):
+        fila = self.con.execute(
+            "SELECT id, titular, saldo FROM cuentas WHERE id = ?",
+            (cuenta_id,),
+        ).fetchone()
+        if fila is None:
+            raise KeyError(cuenta_id)
+        return dict(fila)
+
+    def transferir(self, origen_id, destino_id, monto, glosa="Transferencia"):
+        if monto <= 0 or origen_id == destino_id:
+            raise ValueError("Transferencia invalida")
+        with self.con:
+            self.obtener_cuenta(origen_id)
+            self.obtener_cuenta(destino_id)
+            self.con.execute("UPDATE cuentas SET saldo = saldo - ? WHERE id = ?", (monto, origen_id))
+            self.con.execute("UPDATE cuentas SET saldo = saldo + ? WHERE id = ?", (monto, destino_id))
+            self.con.execute(
+                "INSERT INTO transacciones (origen_id, destino_id, monto, glosa) VALUES (?, ?, ?, ?)",
+                (origen_id, destino_id, monto, glosa),
+            )
+
+repo = RepositorioSQLite(":memory:")
+repo.registrar_cuenta("CL-01", "Camila", 10000)
+repo.registrar_cuenta("CL-02", "Diego", 2000)
+repo.transferir("CL-01", "CL-02", 4000, "Cuota")
+try:
+    repo.transferir("CL-01", "CL-02", 99999, "Sobregiro")
+except sqlite3.IntegrityError:
+    print("Sobregiro revertido por transaccion SQLite.")
+
+print("CL-01:", repo.obtener_cuenta("CL-01")["saldo"], "| CL-02:", repo.obtener_cuenta("CL-02")["saldo"])
+repo.con.close()</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Acreditar en destino antes de validar origen o sin <code>PRAGMA foreign_keys = ON</code>:</strong> si sumas primero a <code>destino_id</code> (que podría no existir) sin claves foráneas activas ni orden transaccional, puedes terminar acreditando dinero fantasma o fallando sin revertir.
+</div>
+<h2>3. Intercambiabilidad entre repositorio en memoria y SQLite</h2>
+<p>Observa cómo una función de negocio <code>ejecutar_lote(repo)</code> no necesita saber si <code>repo</code> guarda datos en diccionarios o en SQLite: basta que ambos implementen el mismo contrato.</p>
+<div class="code-playground" data-filename="minibanco_v7_intercambiable.py">
+  <textarea class="code-editor" spellcheck="false">class RepositorioMemoria:
+    def __init__(self):
+        self.cuentas = {}
+    def registrar_cuenta(self, cuenta_id, titular, saldo):
+        if saldo < 0 or cuenta_id in self.cuentas:
+            raise ValueError("Invalida")
+        self.cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+    def obtener_cuenta(self, cuenta_id):
+        if cuenta_id not in self.cuentas:
+            raise KeyError(cuenta_id)
+        return dict(self.cuentas[cuenta_id])
+    def transferir(self, origen_id, destino_id, monto, glosa="Transferencia"):
+        if monto <= 0 or origen_id == destino_id:
+            raise ValueError("Invalida")
+        o, d = self.obtener_cuenta(origen_id), self.obtener_cuenta(destino_id)
+        if o["saldo"] < monto:
+            raise ValueError("Saldo insuficiente")
+        self.cuentas[origen_id]["saldo"] -= monto
+        self.cuentas[destino_id]["saldo"] += monto
+
+def ejecutar_flujo(repo):
+    repo.registrar_cuenta("A", "Ana", 5000)
+    repo.registrar_cuenta("B", "Luis", 1000)
+    repo.transferir("A", "B", 1500)
+    return repo.obtener_cuenta("A")["saldo"], repo.obtener_cuenta("B")["saldo"]
+
+print("Memoria:", ejecutar_flujo(RepositorioMemoria()))</textarea>
+</div>
+<div class="code-playground" data-filename="minibanco_v7_rollback_test.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE c (id TEXT PRIMARY KEY, saldo INTEGER CHECK (saldo >= 0))")
+con.executemany("INSERT INTO c VALUES (?, ?)", [("A", 5000), ("B", 1000)])
+con.commit()
+try:
+    with con:
+        con.execute("UPDATE c SET saldo = saldo - 2000 WHERE id='A'")
+        con.execute("UPDATE c SET saldo = saldo - 9000 WHERE id='B'")
+except sqlite3.IntegrityError:
+    pass
+print("Tras fallo intermedio:", con.execute("SELECT id, saldo FROM c ORDER BY id").fetchall())
+con.close()</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Devolver objetos <code>sqlite3.Row</code> crudos en vez de <code>dict(fila)</code>:</strong> si un consumidor intenta hacer <code>.get("saldo")</code> sobre un <code>sqlite3.Row</code> en Python 3.12, falla con <code>AttributeError: 'sqlite3.Row' object has no attribute 'get'</code>. Convertir siempre a <code>dict(fila)</code> mantiene compatibilidad total con el repositorio en memoria/JSON.
+</div>
+<p>Al probar tus implementaciones en el navegador (Pyodide 0.26.4), recuerda que <code>":memory:"</code> crea una base limpia en cada ejecución, lo cual resulta ideal para verificar pruebas reproducibles con estado inicial conocido; cuando lleves este mismo código a Python 3.12 local con un archivo <code>minibanco.db</code>, todas las cuentas y transferencias quedarán guardadas de forma persistente en disco entre sesiones.</p>
+<p>Verifica también que todas las operaciones de escritura en tu repositorio utilicen parámetros <code>?</code>, devuelvan diccionarios limpios y mantengan la ecuación contable invariante después de cada lote de transferencias exitosas o fallidas. Al cerrar las tres etapas de Mini Banco v7 contarás con un almacenamiento relacional atómico e intercambiable con el repositorio previo en memoria/JSON.</p>
+<h2>Etapas del proyecto Mini Banco v7</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdb-mb-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-mb-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-mb-3"></div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué <code>RepositorioSQLite.obtener_cuenta()</code> convierte el resultado con <code>dict(fila)</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Garantiza que ambos repositorios sean intercambiables sin cambiar el código cliente."><input type="radio" name="mdbmbq1" value="a" /> Para devolver exactamente el mismo tipo <code>dict</code> que la versión en memoria/JSON y soportar <code>.get()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sí soporta texto UTF-8."><input type="radio" name="mdbmbq1" value="b" /> Porque SQLite no soporta cadenas de texto.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: dict(fila) solo copia los datos en memoria."><input type="radio" name="mdbmbq1" value="c" /> Para borrar la fila de la base.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M18: ¿qué propiedad comparte una transacción SQLite (<code>with con:</code>) con una sección crítica protegida con <code>Lock</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! En SQLite además se revierte automáticamente si ocurre un error a la mitad."><input type="radio" name="mdbmbq2" value="a" /> Ambas protegen invariantes compuestas para que ningún observador vea un estado intermedio inconsistente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: son mecanismos de integridad y sincronización, no de paralelismo."><input type="radio" name="mdbmbq2" value="b" /> Ambas ejecutan funciones en paralelo en varios núcleos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: with con: es propio de sqlite3 síncrono."><input type="radio" name="mdbmbq2" value="c" /> Ambas solo funcionan con <code>asyncio</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. Si una transferencia descuenta de origen y falla al intentar acreditar en una cuenta destino inexistente (con <code>PRAGMA foreign_keys = ON</code>), ¿qué debe ocurrir?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Nunca puede quedar dinero descontado sin destino."><input type="radio" name="mdbmbq3" value="a" /> La transacción hace <code>rollback()</code> y el saldo de origen vuelve exactamente a su valor previo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso destruiría dinero del sistema."><input type="radio" name="mdbmbq3" value="b" /> El descuento de origen se mantiene guardado.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las claves foráneas rechazan cuentas inexistentes."><input type="radio" name="mdbmbq3" value="c" /> Se crea automáticamente la cuenta destino.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Checklist de autoevaluación (Mini Banco v7):</strong><br>
+  ☐ Esquema con <code>PRIMARY KEY</code>, <code>CHECK (saldo &gt;= 0)</code>, <code>CHECK (monto &gt; 0)</code> y <code>FOREIGN KEY</code> con <code>PRAGMA foreign_keys = ON</code>.<br>
+  ☐ Todas las consultas usan marcadores <code>?</code> y <code>dict(fila)</code> con <code>row_factory = sqlite3.Row</code>.<br>
+  ☐ Interfaz común intercambiable entre repositorio en memoria/JSON y <code>RepositorioSQLite</code>.<br>
+  ☐ Transferencia atómica verificada frente a fallo a la mitad (saldos intactos).<br>
+  <strong>Qué sigue:</strong> con SQLite integrado a tu Mini Banco v7 ya tienes la base relacional lista para conectar futuros proyectos web/API o análisis de datos sin dependencias externas.
+</div>
+
+  </main>
+</body>
+</html>

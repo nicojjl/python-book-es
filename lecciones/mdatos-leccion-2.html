@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Limpiar datos: faltantes, duplicados y normalización — Libro de Python</title>
+  <meta name="description" content="Lección 2. Limpiar datos: faltantes, duplicados y normalización ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Datos tabulares (DAT-L1) y Texto y Unicode..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Limpiar datos: faltantes, duplicados y normalización — Libro de Python" />
+  <meta property="og:description" content="Lección 2. Limpiar datos: faltantes, duplicados y normalización ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Datos tabulares (DAT-L1) y Texto y Unicode..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Limpiar datos: faltantes, duplicados y normalización — Libro de Python" />
+  <meta name="twitter:description" content="Lección 2. Limpiar datos: faltantes, duplicados y normalización ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Datos tabulares (DAT-L1) y Texto y Unicode..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Limpiar datos: faltantes, duplicados y normalización","description":"Lección 2. Limpiar datos: faltantes, duplicados y normalización ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Datos tabulares (DAT-L1) y Texto y Unicode...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mdatos-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mdatos-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Datos</strong></p>
+    <h1>Lección 2. Limpiar datos: faltantes, duplicados y normalización</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 2. Limpiar datos: faltantes, duplicados y normalización</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdatos-leccion-1">Datos tabulares (DAT-L1)</a> y <a href="#m17-leccion-1">Texto y Unicode (M17)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Detectar y decidir qué hacer ante valores faltantes o mal formados (descartar con reporte o imputar con criterio explícito).</li>
+      <li>Eliminar registros duplicados de forma determinista conservando un conteo auditable de filas descartadas.</li>
+      <li>Normalizar etiquetas de texto en español (espacios, mayúsculas y tildes) reutilizando herramientas de M17.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que recibes el registro de asistencia a un taller comunitario en La Serena o el consumo de agua de un edificio: algunos nombres de categorías vienen escritos como <code>"Panadería"</code>, <code>"panaderia"</code> y <code>" PANADERIA "</code>; dos filas idénticas aparecen repetidas; y un registro trae <code>"N/A"</code> en el campo numérico. Antes de resumir o graficar, necesitas <strong>limpiar</strong> esos ingredientes sin ocultar ni inventar datos en silencio.</p>
+<h2>1. Modelo mental: revisar los ingredientes antes de cocinar</h2>
+<p>Limpiar datos es como revisar los ingredientes antes de cocinar: separas lo que viene dañado, quitas envoltorios repetidos y unificas medidas. En términos técnicos, toda rutina de limpieza honesta devuelve dos cosas: los <strong>registros limpios</strong> y un <strong>resumen de calidad</strong> (cuántas filas entraron, cuántas se descartaron por formato inválido y cuántas por duplicadas). Nunca uses <code>except Exception: pass</code> para borrar errores sin dejar rastro.</p>
+<p>Para normalizar categorías de texto en español reutilizamos <code>unicodedata.normalize("NFD", ...)</code> y <code>.casefold()</code> vistos en <a href="#m17-leccion-1">Módulo 17</a>: así <code>" Panadería "</code> y <code>"panaderia"</code> se unifican bajo la misma clave limpia <code>"panaderia"</code>.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si una tabla tiene 5 filas, de las cuales 1 tiene monto vacío y 1 está duplicada, ¿por qué conviene devolver tanto las 3 filas limpias como el conteo de descartes?</p>
+</details>
+<div class="code-playground" data-filename="limpiar_y_normalizar_tabla.py">
+  <textarea class="code-editor" spellcheck="false">import csv
+import io
+from decimal import Decimal, InvalidOperation
+import unicodedata
+
+def normalizar_cat(texto):
+    sin_espacios = " ".join(texto.strip().split())
+    nfd = unicodedata.normalize("NFD", sin_espacios)
+    return "".join(c for c in nfd if unicodedata.category(c) != "Mn").casefold()
+
+# Datos de ejemplo inventados: consumo de agua (litros)
+csv_agua = """id_reg,depto,zona,litros
+1,101," Cocina ",120.5
+2,101,cocina,120.5
+3,102,Baño,N/A
+4,103,Jardín,85.0
+"""
+
+vistas = set()
+limpios, desc_formato, desc_dup = [], 0, 0
+for fila in csv.DictReader(io.StringIO(csv_agua)):
+    try:
+        litros = Decimal(fila["litros"].strip())
+    except InvalidOperation:
+        desc_formato += 1
+        continue
+    clave = (fila["depto"].strip(), normalizar_cat(fila["zona"]), litros)
+    if clave in vistas:
+        desc_dup += 1
+        continue
+    vistas.add(clave)
+    limpios.append({"id": fila["id_reg"], "depto": fila["depto"].strip(), "zona": clave[1], "litros": litros})
+
+print("Limpios:", len(limpios), "| Desc formato:", desc_formato, "| Desc dup:", desc_dup)
+print("Primera fila:", limpios[0])</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Decisión explícita ante faltantes:</strong> descartar filas inválidas funciona bien cuando son errores puntuales de captura; si en cambio necesitas conservar la fila, reemplaza explícitamente el faltante con la mediana o una etiqueta <code>"desconocido"</code> y documéntalo en el reporte.
+</div>
+<h2>2. Determinismo al deduplicar y ordenar</h2>
+<p>Un error sutil al limpiar datos con conjuntos (<code>set</code>) es iterar directamente sobre el conjunto para construir el resultado final: en Python, el orden de un <code>set</code> cambia entre ejecuciones. Usa el <code>set</code> únicamente para comprobar pertenencia (<code>if clave in vistas</code>) mientras agregas las filas válidas a una lista en su orden original (o usa <code>sorted()</code> explícito al terminar).</p>
+<div class="code-playground" data-filename="deduplicacion_determinista.py">
+  <textarea class="code-editor" spellcheck="false"># Datos de ejemplo inventados: asistentes a taller
+registros = [("T-01", "Camila"), ("T-02", "Diego"), ("T-01", "Camila"), ("T-03", "Sol")]
+vistos = set()
+unicos = []
+for tid, nombre in registros:
+    if tid not in vistos:
+        vistos.add(tid)
+        unicos.append((tid, nombre))
+print("Orden preservado y determinista:", unicos)</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>No se ejecuta aquí (solo lectura — equivalente conceptual en <code>pandas</code>):</strong> en <code>pandas</code>, la deduplicación y conversión segura suelen verse así:<br>
+  <code>df["litros"] = pd.to_numeric(df["litros"], errors="coerce"); df = df.dropna().drop_duplicates()</code>
+</div>
+<h2>3. Trampas reales al limpiar datos</h2>
+<p>Silenciar errores de conversión o mezclar tildes y mayúsculas en etiquetas de agrupación distorsiona silenciosamente todos los totales posteriores.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Usar <code>except Exception: pass</code> sin contar descartes:</strong> si ignoras filas corruptas sin registrarlas, tu informe dirá que el consumo total bajó cuando en realidad la mitad del archivo venía mal escrito.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — No normalizar categorías antes de agrupar:</strong> <code>"Panadería"</code> y <code>"panaderia"</code> terminarán como dos filas separadas en tu resumen, partiendo el total real del rubro.
+</div>
+<div class="code-playground" data-filename="trampa_invalid_operation_y_silencio.py">
+  <textarea class="code-editor" spellcheck="false">from decimal import Decimal, InvalidOperation
+
+for valor in ("1500", "N/A", ""):
+    try:
+        print(valor, "->", Decimal(valor))
+    except InvalidOperation as err:
+        print(f"Error real InvalidOperation para {valor!r}:", type(err).__name__)</textarea>
+</div>
+<p>En el ejemplo anterior observamos por qué capturar <code>decimal.InvalidOperation</code> y contar explícitamente <code>desc_formato</code> y <code>desc_dup</code> resulta mucho más responsable que silenciar errores: si un sensor de consumo de agua falla durante medio día y envía <code>"N/A"</code> en cincuenta filas seguidas, el reporte numérico te avisará de inmediato que hubo cincuenta descartes por formato en lugar de presentar un total aparentemente normal.</p>
+<p>Del mismo modo, elegir entre descartar una fila incompleta o imputar un valor de reemplazo (como la mediana del grupo) depende del contexto del problema. Lo importante es que la regla de limpieza quede documentada en el código y que nunca se mezclen valores inventados con mediciones reales sin advertirlo en el resumen final. Cuando trabajes en equipo, definir por escrito qué significa cada estado de descarte (formato inválido, rango imposible, registro duplicado) permite que otra persona audite tu flujo de limpieza en minutos y reproduzca exactamente las mismas cifras limpias sobre el mismo archivo CSV de entrada. Recuerda que limpiar no significa maquillar los números: cada descarte o reemplazo debe quedar documentado en tu reporte final para que cualquier lector comprenda exactamente qué porcentaje de los registros originales sobrevivió a la etapa de depuración. Además, separar claramente la lógica de normalización de texto en una función pequeña y pura facilita probarla por separado con tildes, eñes y espacios irregulares antes de integrarla al flujo completo de limpieza de manera ordenada, transparente y reutilizable en futuros análisis y reportes de calidad de datos.</p>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 2.</strong> En <strong>Mini Banco v10</strong> aplicaremos exactamente esta limpieza auditable: al ingestar un CSV con transacciones inválidas o duplicadas por <code>id_tx</code>, descartaremos las erróneas informando cuántas cayeron y por qué motivo.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué conviene que una función de limpieza devuelva también el conteo de filas descartadas y su motivo?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Nunca se deben descartar datos en silencio."><input type="radio" name="mdatosl2q1" value="a" /> Para mantener la transparencia del análisis y detectar si una fuente de datos viene muy corrupta.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es para auditar la calidad de los datos."><input type="radio" name="mdatosl2q1" value="b" /> Para aumentar el tamaño del archivo CSV.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es una buena práctica de ingeniería de datos."><input type="radio" name="mdatosl2q1" value="c" /> Porque Python prohíbe retornar listas simples.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: ¿qué combinación de M17 permite tratar <code>'Panadería'</code> y <code>'panaderia'</code> como la misma categoría?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Elimina tildes y diferencias de mayúsculas de forma limpia."><input type="radio" name="mdatosl2q2" value="a" /> <code>unicodedata.normalize('NFD', ...)</code> quitando marcas <code>'Mn'</code> más <code>.casefold()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo comprueba si hay dígitos."><input type="radio" name="mdatosl2q2" value="b" /> <code>str.isdigit()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con limpieza de texto."><input type="radio" name="mdatosl2q2" value="c" /> <code>random.seed(42)</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. Si usas un <code>set</code> para detectar duplicados, ¿cómo evitas perder el determinismo del orden?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Iterar directo sobre un set produce orden variable."><input type="radio" name="mdatosl2q3" value="a" /> Usa el <code>set</code> solo para consultar membresía y guarda los elementos válidos en una <code>list</code> (o ordena con <code>sorted()</code>).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: perderías los datos."><input type="radio" name="mdatosl2q3" value="b" /> Convierte el <code>set</code> en diccionario vacío.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: ocultaría errores."><input type="radio" name="mdatosl2q3" value="c" /> Usa <code>except: pass</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Limpiar datos exige tratar faltantes, tipos inválidos, duplicados y texto sucio antes de calcular. (2) Registra siempre cuántas filas descartas y por qué; nunca uses <code>except: pass</code>. (3) Normaliza categorías en español con NFD + <code>casefold()</code>. (4) Usa conjuntos solo para detectar duplicados manteniendo una lista ordenada. (5) Documenta si imputas o descartas faltantes.<br>
+  <strong>Qué sigue:</strong> en la Lección 3 resumirás conjuntos numéricos con <code>statistics</code> y descubrirás cuándo la media engaña y por qué correlación no implica causalidad.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-2-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-2-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-2-3"></div>
+
+  </main>
+</body>
+</html>

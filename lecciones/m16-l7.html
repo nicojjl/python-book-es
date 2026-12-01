@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 7. Recursión, programación dinámica y patrones — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Reducir algoritmos exponenciales O(2^n)..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-l7.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 7. Recursión, programación dinámica y patrones — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Reducir algoritmos exponenciales O(2^n)..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-l7.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 7. Recursión, programación dinámica y patrones — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Reducir algoritmos exponenciales O(2^n)..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 7. Recursión, programación dinámica y patrones","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Reducir algoritmos exponenciales O(2^n)...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-l7.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-l7";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-l7">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Lección 7. Recursión, programación dinámica y patrones</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-leccion-1">Big-O (M16-L1)</a> y <a href="#m12-leccion-5">Recursión (M12-L5)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Reducir algoritmos exponenciales <code>O(2^n)</code> a lineales <code>O(n)</code> mediante memoización manual y tabulación (Programación Dinámica).</li>
+            <li>Visualizar y llenar tablas de Programación Dinámica paso a paso (escalones y subarreglo máximo).</li>
+            <li>Aplicar los patrones de <strong>Dos Punteros</strong> y <strong>Ventana Deslizante</strong> para eliminar bucles anidados <code>O(n²)</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 7: Recursión, programación dinámica y patrones</h1>
+
+      <p>Muchos problemas que a primera vista parecen exigir fuerza bruta <code>O(2^n)</code> o <code>O(n²)</code> —como calcular formas de subir una escalera, hallar la mejor racha de ventas en una semana o detectar pares que suman un monto exacto— esconden una estructura repetitiva. En esta lección aprenderás las tres herramientas más poderosas para bajar esa complejidad a <code>O(n)</code>: <strong>Programación Dinámica (DP)</strong>, <strong>Dos Punteros</strong> y <strong>Ventana Deslizante</strong>.</p>
+
+      <p>Dominar la transición desde una recurrencia recursiva hacia una solución con memoización o tabulación marca la diferencia entre soluciones que colapsan con treinta elementos y algoritmos capaces de procesar decenas de miles de estados en milisegundos. A lo largo de esta lección compararás siempre el conteo exacto de llamadas antes y después de memorizar.</p>
+<h2>1. Programación Dinámica: memoización manual frente a fuerza bruta</h2>
+      <p><strong>Problema:</strong> calcular Fibonacci o formas de subir <code>n</code> peldaños dando saltos de 1 o 2. <strong>Idea:</strong> la recursión ingenua recalcula los mismos subproblemas miles de veces en tiempo exponencial <code>O(2^n)</code>. Con <strong>memoización manual</strong> guardas cada resultado en un diccionario <code>memo</code> (<code>O(n)</code> llamadas totales). Con <strong>tabulación</strong> (de abajo hacia arriba) llenas una tabla <code>dp</code> iterativamente sin riesgo de <code>RecursionError</code>.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Peldaño <code>i</code></th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>dp[i] = dp[i-1] + dp[i-2]</code></td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Comparamos el número exacto de llamadas para <code>n = 20</code> entre Fibonacci ingenuo y Fibonacci con diccionario <code>memo</code>. ¿Cuántas llamadas ahorra la memoización?</p>
+      </details>
+
+      <div class="code-playground" data-filename="dp_fib_conteo.py">
+        <textarea class="code-editor" spellcheck="false">llamadas_ingenuo = 0
+def fib_ingenuo(n):
+    global llamadas_ingenuo
+    llamadas_ingenuo += 1
+    if n <= 1:
+        return n
+    return fib_ingenuo(n - 1) + fib_ingenuo(n - 2)
+
+llamadas_memo = 0
+def fib_memo(n, memo=None):
+    global llamadas_memo
+    llamadas_memo += 1
+    if memo is None:
+        memo = {}
+    if n in memo:
+        return memo[n]
+    if n <= 1:
+        return n
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    return memo[n]
+
+r1 = fib_ingenuo(20)
+r2 = fib_memo(20)
+print(f"Ingenuo(20)={r1} en {llamadas_ingenuo} llamadas")
+print(f"Memo(20)   ={r2} en {llamadas_memo} llamadas")</textarea>
+      </div>
+
+      <h2>2. Patrón Dos Punteros y Ventana Deslizante (<code>O(n)</code>)</h2>
+      <p><strong>Dos Punteros (<em>Two Pointers</em>):</strong> sobre una secuencia ordenada, colocas un puntero al inicio (<code>izq = 0</code>) y otro al final (<code>der = len(xs) - 1</code>). Si la suma actual es menor que el objetivo avanzas <code>izq += 1</code>; si es mayor retrocedes <code>der -= 1</code>. Cada paso descarta toda una fila de combinaciones en <code>O(n)</code> total y espacio <code>O(1)</code>.</p>
+      <p><strong>Ventana Deslizante (<em>Sliding Window</em>):</strong> para calcular la suma máxima de <code>k</code> días consecutivos de ventas, en vez de volver a sumar <code>k</code> elementos en cada posición (<code>O(n * k)</code>), mantienes la suma actual de la ventana y en cada paso sumas el elemento que entra y restas el que sale en <code>O(1)</code> por paso (<code>O(n)</code> total).</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Con ventas diarias <code>[4, 2, 7, 1, 9, 3]</code> y ventana <code>k = 3</code>, ¿cuál es la suma máxima de 3 días consecutivos?</p>
+      </details>
+
+      <div class="code-playground" data-filename="ventana_y_punteros.py">
+        <textarea class="code-editor" spellcheck="false">def max_ventana(ventas, k):
+    # Invariante: suma_actual siempre equivale a sum(ventas[i - k + 1 : i + 1])
+    if k <= 0 or k > len(ventas):
+        return 0
+    suma_actual = sum(ventas[:k])
+    mejor = suma_actual
+    for i in range(k, len(ventas)):
+        suma_actual += ventas[i] - ventas[i - k]
+        if suma_actual > mejor:
+            mejor = suma_actual
+    return mejor
+
+def par_ordenado(nums, objetivo):
+    izq, der = 0, len(nums) - 1
+    while izq < der:
+        s = nums[izq] + nums[der]
+        if s == objetivo:
+            return (izq, der)
+        elif s < objetivo:
+            izq += 1
+        else:
+            der -= 1
+    return None
+
+print("Mejor racha 3 días:", max_ventana([4, 2, 7, 1, 9, 3], 3))
+print("Par que suma 14:", par_ordenado([2, 4, 6, 8, 11], 14))</textarea>
+      </div>
+
+      <p>Para reconocer cuándo un problema admite <strong>programación dinámica</strong> (DP), busca dos propiedades estructurales: <strong>subestructura óptima</strong> (la solución óptima del problema completo se construye combinando soluciones óptimas de subproblemas más pequeños) y <strong>subproblemas superpuestos</strong> (una recursión ingenua recalcula una y otra vez exactamente los mismos estados). Cuando solo existe la primera propiedad, como en Merge Sort, basta dividir y conquistar; cuando aparecen ambas, guardar resultados intermedios transforma un árbol exponencial O(2ⁿ) en un cálculo polinomial O(n) o O(n·W).</p>
+<p>Existen dos caminos equivalentes para implementar DP y conviene dominar ambos. El enfoque <strong>top-down con memoización</strong> conserva la claridad natural de la recurrencia recursiva y almacena cada estado ya resuelto en un diccionario explícito <code>memo</code>, evitando repetir ramas. El enfoque <strong>bottom-up con tabulación</strong> llena una tabla iterativamente desde los casos base hasta el objetivo, elimina por completo el riesgo de <code>RecursionError</code> en entradas grandes y muchas veces permite reducir el consumo de memoria a dos o tres variables locales.</p>
+<p>Por último, los patrones de <strong>dos punteros</strong> y <strong>ventana deslizante</strong> atacan un patrón distinto: recorrer secuencias contiguas sin anidar dos bucles sobre los mismos índices. Cada puntero avanza a lo sumo <em>n</em> veces en toda la ejecución, convirtiendo búsquedas cuadráticas de subarreglos o pares en recorridos limpios de tiempo lineal O(n).</p>
+<h2>3. Tabulación DP iterativa y algoritmo de Kadane</h2>
+      <p>La tabulación iterativa construye la tabla <code>dp</code> desde el caso base hacia arriba con un simple bucle <code>for</code>, evitando la sobrecarga de llamadas recursivas. Un ejemplo famoso es el <strong>algoritmo de Kadane</strong> para la ganancia máxima de un subarreglo contiguo: en cada posición decides en <code>O(1)</code> si te conviene extender la racha anterior (<code>actual + x</code>) o empezar una racha nueva desde <code>x</code>.</p>
+
+      <div class="code-playground" data-filename="dp_tabulacion_kadane.py">
+        <textarea class="code-editor" spellcheck="false">def escalones_dp(n):
+    if n <= 1:
+        return 1
+    dp = [0] * (n + 1)
+    dp[0], dp[1] = 1, 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+
+print("Escalones n=10:", escalones_dp(10))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar un diccionario mutable <code>memo={}</code> como argumento por defecto</div>
+        <p>Como aprendiste en M7, escribir <code>def f(n, memo={}):</code> comparte el mismo diccionario entre llamadas independientes. Usa siempre <code>memo=None</code> e inicializa <code>if memo is None: memo = {}</code>.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar Dos Punteros sobre una lista desordenada</div>
+        <p>La lógica de avanzar <code>izq</code> cuando la suma es chica y retroceder <code>der</code> cuando es grande solo es válida si la secuencia está ordenada. Si no está ordenada y necesitas conservar los índices originales, usa el patrón de complemento en tabla hash (<code>dict</code>).</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 7</div>
+        <p>Con Ventana Deslizante calculamos en <code>O(n)</code> el periodo de <code>k</code> días con mayor volumen de retiros para alertas de fraude sin recalcular sumas repetidas.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué condición necesita un problema para beneficiarse de Programación Dinámica?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los números pueden ser positivos, negativos o incluso cadenas."><input type="radio" name="m16l7q1" value="a" /> Que todos los datos sean cadenas de texto.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Subproblemas que se repiten (superposición) y solución óptima construible a partir de subproblemas óptimos."><input type="radio" name="m16l7q1" value="b" /> Subproblemas superpuestos y subestructura óptima.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: muchos problemas de DP se resuelven sobre secuencias no ordenadas."><input type="radio" name="m16l7q1" value="c" /> Que la entrada sea un árbol binario completo.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M15) Si quieres verificar que tu función memoizada hace menos de 50 llamadas para <code>n = 20</code>, ¿qué herramienta del Módulo 15 puedes usar?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: un contador de llamadas o sys.settrace permite verificar determinísticamente la complejidad sin medir segundos."><input type="radio" name="m16l7q2" value="a" /> Un contador de llamadas o <code>sys.settrace</code> dentro de una prueba con <code>assert</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: git init inicializa repositorios, no cuenta llamadas."><input type="radio" name="m16l7q2" value="b" /> Ejecutar <code>git init</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: tomllib lee archivos de configuración."><input type="radio" name="m16l7q2" value="c" /> Leer <code>pyproject.toml</code> con <code>tomllib</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Cuál es el costo temporal de Ventana Deslizante para hallar la suma máxima de <code>k</code> elementos consecutivos en una lista de tamaño <code>n</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: O(n * k) es el costo de recalcular sum(ventas[i:i+k]) desde cero en cada paso."><input type="radio" name="m16l7q3" value="a" /> <code>O(n * k)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: O(2^n) corresponde a recursión exponencial sin memoización."><input type="radio" name="m16l7q3" value="b" /> <code>O(2^n)</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Cada elemento entra y sale de la ventana una sola vez: O(n) total."><input type="radio" name="m16l7q3" value="c" /> <code>O(n)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>La memoización manual con diccionario reduce recursiones <code>O(2^n)</code> a <code>O(n)</code>.</li>
+          <li>La tabulación DP iterativa llena una tabla de abajo hacia arriba sin riesgo de <code>RecursionError</code>.</li>
+          <li>Dos Punteros resuelve búsquedas de pares en secuencias ordenadas en <code>O(n)</code> y espacio <code>O(1)</code>.</li>
+          <li>Ventana Deslizante evita recalcular sumas de subarreglos consecutivos bajando de <code>O(n * k)</code> a <code>O(n)</code>.</li>
+          <li>Inicializa siempre <code>memo=None</code> en funciones recursivas para evitar estados compartidos.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-leccion-6">Lección 8</a> pondrás a prueba todos estos patrones en el banco de entrevistas graduado.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-20"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m16-7-2"></div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Cómo se aprende a programar — Libro de Python</title>
+  <meta name="description" content="Módulo 0 · Lección 3: Cómo se aprende a programar ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M0-L2: Pensar como programador Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Cómo se aprende a programar — Libro de Python" />
+  <meta property="og:description" content="Módulo 0 · Lección 3: Cómo se aprende a programar ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M0-L2: Pensar como programador Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Cómo se aprende a programar — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 0 · Lección 3: Cómo se aprende a programar ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M0-L2: Pensar como programador Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Cómo se aprende a programar","description":"Módulo 0 · Lección 3: Cómo se aprende a programar ⏱ Tiempo estimado: 15–20 min 📌 Prerrequisitos: M0-L2: Pensar como programador Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m0-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m0-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 0. Antes de empezar a programar</strong></p>
+    <h1>Lección 3. Cómo se aprende a programar</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 0 · Lección 3: Cómo se aprende a programar</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 15–20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m0-leccion-2">M0-L2: Pensar como programador</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Aplicar las cinco fases del método PRIMM al estudiar cualquier ejemplo de código.</li>
+            <li>Distinguir entre lectura pasiva (ilusión de competencia) y práctica activa con recuperación.</li>
+            <li>Formular una pregunta técnica útil indicando qué esperabas, qué ocurrió y qué probaste.</li>
+            <li>Ubicar respuestas confiables en la documentación oficial de Python.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Nadie aprende a tocar guitarra leyendo partituras durante tres horas sin tocar una sola cuerda. Con la programación ocurre exactamente lo mismo: ver videos o leer explicaciones sin escribir ni modificar código crea una sensación engañosa de que "todo está claro", pero al abrir un editor vacío no sabes por dónde empezar. Esta lección te entrega el método de estudio que usaremos en todo el libro para que tu tiempo rinda el doble y los errores trabajen a tu favor.
+      </p>
+
+      <h2>1. Práctica activa frente a lectura pasiva y el método PRIMM</h2>
+      <p>
+        Cuando solo lees un ejemplo y asientes con la cabeza, estás haciendo <strong>lectura pasiva</strong>. Tu cerebro reconoce palabras familiares, pero todavía no sabe construir una solución por su cuenta. La investigación en enseñanza de programación muestra que se aprende mucho más rápido usando el ciclo <strong>PRIMM</strong> (<em>Predict, Run, Investigate, Modify, Make</em>):
+      </p>
+      <ol>
+        <li><strong>Predecir (<em>Predict</em>):</strong> antes de pulsar Ejecutar, detente diez segundos y anota qué crees que mostrará el código.</li>
+        <li><strong>Ejecutar (<em>Run</em>):</strong> corre el programa y compara la salida real con tu predicción. Si fallaste, ¡genial! Acabas de descubrir exactamente qué idea necesitabas ajustar.</li>
+        <li><strong>Investigar (<em>Investigate</em>):</strong> lee cada línea preguntándote qué papel cumple cada símbolo o palabra.</li>
+        <li><strong>Modificar (<em>Modify</em>):</strong> cambia un número, un texto o el orden de dos líneas para ver cómo reacciona el programa.</li>
+        <li><strong>Crear (<em>Make</em>):</strong> escribe una solución propia desde cero o casi desde cero en los ejercicios graduados (★, ★★, ★★★).</li>
+      </ol>
+      <p>
+        Por eso cada lección de este libro incluye bloques <strong>Predice</strong>, desafíos cortos de <strong>Investiga y modifica</strong> y mini-cuestionarios que mezclan preguntas de la lección actual con ideas anteriores (<strong>repaso intercalado</strong>). Recordar activamente fortalece la memoria mucho más que releer un párrafo tres veces.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice: ¿cuál hábito de estudio funciona mejor?</summary>
+        <div class="predict-body">
+          <label for="pred-m0-3-a">Sofía estudia 25 minutos al día prediciendo ejemplos, rompiéndolos y resolviendo 2 ejercicios. Tomás lee 3 horas seguidas el domingo sin ejecutar ningún playground. ¿Quién resolverá mejor un problema nuevo el lunes?</label>
+          <textarea id="pred-m0-3-a" class="predict-input" rows="2" placeholder="Anota quién avanzará más y por qué..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sofía avanzará mucho más. Sesiones cortas y frecuentes (como un ciclo Pomodoro de 25 min) con práctica activa superan ampliamente a las maratones de lectura pasiva.</p>
+        </div>
+      </details>
+
+      <h2>2. Equivocarse es parte del proceso, no una señal de incapacidad</h2>
+      <p>
+        Al principio, ver un mensaje en rojo puede hacerte pensar "no sirvo para esto". Conviene derribar ese mito hoy mismo: <strong>incluso los ingenieros con diez años de experiencia ven errores todos los días</strong>. La diferencia no está en no equivocarse nunca, sino en tratar cada error como una pista diagnóstica y no como una mala nota.
+      </p>
+      <p>
+        Cuando te atasques en un ejercicio, evita saltar de inmediato a la solución oficial. El esfuerzo breve de buscar el fallo (probar una idea, pedir la pista 1, revisar qué cambió) es precisamente el momento en que el cerebro consolida lo aprendido. Por eso este libro entrega <strong>pistas progresivas</strong> y desbloquea la solución solo después de intentarlo o revisar todas las pistas.
+      </p>
+
+      <h2>3. Cómo pedir ayuda bien y consultar la documentación oficial</h2>
+      <p>
+        Aprender a pedir ayuda con precisión es una habilidad profesional clave. Un mensaje como "ayuda, mi código no funciona" obliga a la otra persona a adivinar todo. Una buena pregunta siempre incluye cuatro elementos concretos:
+      </p>
+      <ul>
+        <li><strong>Qué intentabas lograr:</strong> el objetivo en una frase corta.</li>
+        <li><strong>El código mínimo</strong> donde ocurre el problema.</li>
+        <li><strong>Qué esperabas ver frente a qué pasó realmente</strong> (copiando el mensaje de error completo).</li>
+        <li><strong>Qué probaste ya</strong> para intentar resolverlo.</li>
+      </ul>
+      <p>
+        A menudo, mientras redactas esos cuatro puntos, tú mismo descubres el error antes de enviar la pregunta (técnica conocida como <em>depuración del patito de goma</em> o <em>rubber duck <span lang="en">debugging</span></em>). Además, cuando quieras confirmar cómo funciona una función estándar como <code>print()</code> o sus parámetros <code>sep</code> y <code>end</code>, acostúmbrate a consultar la <strong>documentación oficial de Python</strong> (<code>docs.python.org/es/3/</code>), que cuenta con tutorial y referencia en español.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice: mejora esta pregunta de ayuda</summary>
+        <div class="predict-body">
+          <label for="pred-m0-3-b">Un compañero escribe en el foro: "Hola, el ejercicio 2 me da error, ¿qué hago?". ¿Qué información concreta le pedirías para poder ayudarlo de verdad?</label>
+          <textarea id="pred-m0-3-b" class="predict-input" rows="2" placeholder="Anota al menos 2 datos que faltan en su mensaje..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> necesita pegar su código, copiar el mensaje de error exacto (incluyendo la línea) y explicar qué salida esperaba obtener.</p>
+        </div>
+      </details>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: copiar y pegar soluciones sin entenderlas</div>
+        <p>
+          Cargar la solución oficial, ver el visto verde y pasar rápido a la siguiente lección destruye tu progreso real: dos lecciones después no podrás avanzar porque las ideas se acumulan. Si usas la solución oficial, léela línea por línea, ciérrala y vuelve a escribirla con tus propias manos.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: estudiar sin descansos cuando estás frustrado</div>
+        <p>
+          Quedarte mirando la misma línea de código durante cuarenta minutos con fatiga mental rara vez funciona. Si llevas más de diez minutos bloqueado, usa el temporizador Pomodoro de la barra superior, tómate 5 minutos de pausa lejos de la pantalla y vuelve con ojos frescos.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) En el método PRIMM, ¿qué debes hacer justo antes de pulsar "Ejecutar" en un ejemplo nuevo?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: memorizar sin experimentar es aprendizaje pasivo.">
+            <input type="radio" name="q-m0-3-1" value="a" /> Memorizar el código palabra por palabra.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Predecir activa tu modelo mental y hace mucho más útil comprobar la salida real.">
+            <input type="radio" name="q-m0-3-1" value="b" /> Predecir qué salida esperas ver para contrastarla después.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar todo antes de entender qué hace el ejemplo salta las fases iniciales de PRIMM.">
+            <input type="radio" name="q-m0-3-1" value="c" /> Borrar el código y escribir otro programa distinto.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de M0-L2) ¿Qué debes hacer primero cuando un ejercicio parece demasiado grande o confuso?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Descomponer el problema en subtareas pequeñas te permite avanzar paso a paso.">
+            <input type="radio" name="q-m0-3-2" value="a" /> Descomponerlo en pasos pequeños en papel o pseudocódigo antes de programar.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: escribir al azar suele multiplicar los errores y la frustración.">
+            <input type="radio" name="q-m0-3-2" value="b" /> Empezar a escribir código al azar hasta que deje de dar errores.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: saltarte los ejercicios rompe el encadenamiento de habilidades.">
+            <input type="radio" name="q-m0-3-2" value="c" /> Saltarlo por completo y pasar al siguiente módulo.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estas preguntas técnicas está mejor formulada para recibir ayuda rápida?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: no muestra el código ni el mensaje de error.">
+            <input type="radio" name="q-m0-3-3" value="a" /> "No me funciona Python, ayuda urgente por favor."
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: una foto borrosa sin contexto dificulta reproducir el error.">
+            <input type="radio" name="q-m0-3-3" value="b" /> "Me sale algo rojo en el ejercicio 3, ¿me pasan la respuesta?"
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Incluye código, expectativa, error real y qué ya intentó.">
+            <input type="radio" name="q-m0-3-3" value="c" /> "Quiero imprimir dos líneas con print(), pero recibo SyntaxError en la línea 2; aquí está mi código y ya revisé los paréntesis."
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Programar se aprende haciendo: la práctica activa vence siempre a la lectura pasiva.</li>
+          <li>Usa el ciclo <strong>PRIMM</strong>: Predecir, Ejecutar, Investigar, Modificar y Crear.</li>
+          <li>Los errores son pistas normales del proceso, no una señal de que no sirves para programar.</li>
+          <li>Una buena pregunta técnica incluye objetivo, código mínimo, error real y qué probaste.</li>
+          <li>Apóyate en sesiones cortas (Pomodoro), pistas progresivas y la documentación oficial en español.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m0-leccion-4">Lección 4: Tu entorno</a> conocerás a fondo los playgrounds del libro y, si quieres, cómo instalar Python 3.12 en tu propio computador.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

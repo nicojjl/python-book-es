@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Dar estilo a tus sentencias if — Libro de Python</title>
+  <meta name="description" content="Módulo 4 · Lección 5: Dar estilo a tus sentencias if ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M4-L4 (if con listas) y M3-L6 (PEP 8) Al terminar..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-5.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Dar estilo a tus sentencias if — Libro de Python" />
+  <meta property="og:description" content="Módulo 4 · Lección 5: Dar estilo a tus sentencias if ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M4-L4 (if con listas) y M3-L6 (PEP 8) Al terminar..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-5.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Dar estilo a tus sentencias if — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 4 · Lección 5: Dar estilo a tus sentencias if ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M4-L4 (if con listas) y M3-L6 (PEP 8) Al terminar..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Dar estilo a tus sentencias if","description":"Módulo 4 · Lección 5: Dar estilo a tus sentencias if ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M4-L4 (if con listas) y M3-L6 (PEP 8) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m4-leccion-5";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m4-leccion-5">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 4. Sentencias if</strong></p>
+    <h1>Lección 5. Dar estilo a tus sentencias if</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 4 · Lección 5: Dar estilo a tus sentencias <code>if</code></h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m4-leccion-4">M4-L4 (if con listas)</a> y <a href="#m3-leccion-6">M3-L6 (PEP 8)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Aplicar el espaciado oficial de PEP 8 alrededor de los operadores de comparación.</li>
+            <li>Reemplazar rangos verbosos con <code>and</code> por comparaciones encadenadas (<code>18 &lt;= edad &lt;= 65</code>).</li>
+            <li>Eliminar redundancias como <code>== True</code>, <code>== False</code> y usar <code>is None</code> / <code>is not None</code>.</li>
+            <li>Aplanar condicionales profundamente anidados para mejorar la legibilidad.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cuando un programa acumula reglas de negocio, los bloques <code>if</code> pueden volverse difíciles de seguir: operadores pegados sin aire, comparaciones redundantes contra <code>True</code> y cuatro niveles de sangría uno dentro de otro. Aplicar PEP 8 y los modismos de Python hace que tus condiciones se lean casi como frases en español.
+      </p>
+
+      <h2>1. Espaciado PEP 8 y comparaciones encadenadas</h2>
+      <p>
+        PEP 8 pide exactamente un espacio a cada lado de cada operador de comparación: escribe <code>if edad &lt; 18:</code>, nunca <code>if edad&lt;18:</code>. Además, cuando quieras verificar si un número está dentro de un intervalo, Python permite <strong>encadenar comparaciones</strong> igual que en matemáticas: <code>4.0 &lt;= nota &lt;= 7.0</code> en lugar de <code>nota &gt;= 4.0 and nota &lt;= 7.0</code>.
+      </p>
+
+      <div class="code-playground" data-filename="rangos_encadenados.py">
+        <textarea class="code-editor" spellcheck="false">nota = 5.8
+if 4.0 <= nota <= 7.0:
+    print(f"Aprobado con nota {nota}")
+
+temperatura = 19
+if 15 <= temperatura <= 24:
+    print("Clima templado en Valparaíso.")</textarea>
+      </div>
+
+      <p>
+        Leer <code>4.0 &lt;= nota &lt;= 7.0</code> de izquierda a derecha muestra de inmediato ambos límites sin repetir la variable ni arriesgarse a invertir un signo por error. Internamente, Python traduce esa expresión encadenada a <code>(4.0 &lt;= nota) and (nota &lt;= 7.0)</code>, con la ventaja extra de que si en medio hubiera un cálculo o una llamada a función, la evaluaría una sola vez.</p>
+      <p>
+        Esta misma regla funciona con cualquier combinación de comparaciones en cadena (como <code>0 &lt; monto &lt;= 50000</code> o <code>12 &lt;= temp &lt; 22</code>) y también con igualdades múltiples (<code>a == b == c</code>). Mantener un espacio uniforme alrededor de cada operador hace que el ojo identifique de inmediato dónde empieza y termina cada límite numérico.
+      </p>
+
+      <h2>2. Evitar <code>== True</code>, <code>== False</code> y usar <code>is None</code></h2>
+      <p>
+        Si una variable booleana ya guarda <code>True</code> o <code>False</code> (por ejemplo <code>sesion_activa</code>), escribir <code>if sesion_activa == True:</code> es redundante porque equivale a preguntar "¿es verdad que es verdad?". La forma limpia y oficial es simplemente <code>if sesion_activa:</code>, y para el caso opuesto <code>if not sesion_activa:</code>.</p>
+      <p>
+        Con <code>None</code> ocurre algo aún más importante: en Python existe un único objeto <code>None</code> en toda la memoria, y PEP 8 exige comprobarlo siempre por identidad usando <code>if cupon is None:</code> o <code>if descuento is not None:</code> en lugar de <code>== None</code>. Además, distingue con precisión entre ausencia de dato (<code>None</code>) y un valor numérico cero (<code>0</code>): escribir <code>if descuento:</code> confundiría un descuento válido de cero pesos con un dato faltante porque ambos son <em>falsy</em>, mientras que <code>if descuento is not None:</code> maneja ambos casos sin ambigüedad.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m4-5-a">En <code>estilo_booleanos.py</code>, <code>descuento = 0</code> (cero pesos) y <code>cupon = None</code>. ¿Por qué <code>if descuento is not None:</code> entra a su rama aunque <code>0</code> sea <em>falsy</em>?</label>
+          <textarea id="pred-m4-5-a" class="predict-input" rows="2" placeholder="Explica la diferencia entre 0 y None..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>0</code> es un número válido (distinto de <code>None</code>), por eso <code>descuento is not None</code> es <code>True</code>; si hubiéramos escrito <code>if descuento:</code> habría tratado el cero como si faltara el dato.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="estilo_booleanos.py">
+        <textarea class="code-editor" spellcheck="false">sesion_activa = True
+descuento = 0
+cupon = None
+
+if sesion_activa:
+    print("Sesión habilitada.")
+if descuento is not None:
+    print(f"Descuento configurado: ${descuento}")
+if cupon is None:
+    print("Sin cupón aplicado.")</textarea>
+      </div>
+
+      <h2>3. Aplanar anidamiento excesivo con <code>and</code> y paréntesis</h2>
+      <p>
+        Apilar tres o cuatro <code>if</code> uno dentro de otro (el conocido patrón en forma de flecha) desplaza la lógica útil hacia la derecha y obliga al lector a mantener varias condiciones simultáneas en la cabeza. Cuando todos los requisitos deben cumplirse a la vez para ejecutar una sola acción, unirlos con <code>and</code> reduce la indentación de 12 o 16 espacios a solo 4 espacios. Si la condición resultante supera los 79 caracteres recomendados por PEP 8, envuélvela entre paréntesis para alinear cada requisito en su propia línea de forma limpia y fácil de revisar en Git:
+      </p>
+
+      <div class="code-playground" data-filename="condicion_plana.py">
+        <textarea class="code-editor" spellcheck="false">tiene_stock = True
+pago_confirmado = True
+monto = 8500
+
+if (
+    tiene_stock
+    and pago_confirmado
+    and 1000 <= monto <= 50000
+):
+    print("Pedido autorizado para despacho.")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia <code>monto = 500</code> en <code>condicion_plana.py</code> y agrega un bloque <code>else:</code> limpio que imprima <code>"Monto fuera del rango permitido."</code> manteniendo 4 espacios de sangría y operadores bien espaciados. Luego cambia <code>pago_confirmado = False</code> y comprueba cómo la condición plana con <code>and</code> rechaza de inmediato el despacho sin necesidad de tres niveles de anidamiento.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m4-pep8-if-game">
+        <div class="widget-title">Mini juego: ¿Cuál sentencia <code>if</code> sigue PEP 8?</div>
+        <div class="div-cards">
+          <div class="div-card">
+            <strong>Opción A</strong>
+            <pre style="margin:6px 0 0; font-size:0.78rem;"><code>if edad&lt;4:
+  precio=0
+elif edad&lt;18:
+  precio=25</code></pre>
+          </div>
+          <div class="div-card">
+            <strong>Opción B</strong>
+            <pre style="margin:6px 0 0; font-size:0.78rem;"><code>if edad < 4:
+    precio = 0
+elif edad < 18:
+    precio = 25</code></pre>
+          </div>
+        </div>
+        <div class="demo-controls" style="margin-top: 10px;">
+          <button type="button" class="code-btn" data-pep4="a">Elegir Opción A</button>
+          <button type="button" class="code-btn btn-viz-add" data-pep4="b">Elegir Opción B</button>
+        </div>
+        <div id="m4-pep8-if-fb" style="font-size: 0.9rem;"></div>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: usar <code>is</code> para comparar números o textos</div>
+        <p>
+          <code>is</code> comprueba identidad de objeto en memoria, no igualdad de valor (lo veremos a fondo en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>). Reserva <code>is</code> solo para <code>None</code> y usa siempre <code>==</code> para números, strings y listas; aunque CPython a veces reutiliza enteros pequeños en memoria, depender de ese detalle provoca bugs difíciles de rastrear cuando cambias el tamaño de los números o construyes cadenas dinámicamente durante la ejecución de un programa real.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: escribir <code>if not x is None:</code> en vez de <code>if x is not None:</code></div>
+        <p>
+          PEP 8 recomienda explícitamente <code>is not None</code> porque se lee casi como inglés natural y evita confusiones con la precedencia de <code>not</code>. Recuerda también que cuando necesites comprobar si un dato numérico es cero (<code>0</code>) frente a ausente (<code>None</code>), escribir <code>if valor is not None:</code> es la única forma segura de no descartar el cero válido. Adoptar estas convenciones desde hoy hará que tus condicionales sean consistentes en cualquier equipo de Python.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m4-l5">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. (Esta lección) ¿Cuál de estas líneas sigue correctamente PEP 8?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: comparar con == None viola PEP 8; debe usarse is None."><input type="radio" name="qm4l5_1" value="a" /> <code>if cupon == None:</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! PEP 8 exige is None / is not None para comprobar identidad contra None."><input type="radio" name="qm4l5_1" value="b" /> <code>if cupon is None:</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: not cupon is None es menos legible que cupon is not None según PEP 8."><input type="radio" name="qm4l5_1" value="c" /> <code>if not cupon is None:</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M3) ¿Cuál de estas reglas también forma parte de PEP 8?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 exige 4 espacios, no 2."><input type="radio" name="qm4l5_2" value="a" /> Usar 2 espacios por nivel de indentación.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 recomienda snake_case en minúsculas para variables."><input type="radio" name="qm4l5_2" value="b" /> Nombrar todas las variables con letras sueltas en mayúscula.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! 4 espacios por nivel, snake_case y máximo 79 caracteres por línea."><input type="radio" name="qm4l5_2" value="c" /> Usar 4 espacios por nivel y mantener líneas de hasta 79 caracteres.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">3. (Aplicación) ¿Cómo se escribe de forma más pythónica <code>if edad &gt;= 18 and edad &lt;= 65:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! La comparación encadenada es más limpia, evita repetir edad y sigue la notación matemática."><input type="radio" name="qm4l5_3" value="a" /> <code>if 18 &lt;= edad &lt;= 65:</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: sin espacios alrededor de los operadores viola PEP 8."><input type="radio" name="qm4l5_3" value="b" /> <code>if 18&lt;=edad&lt;=65:</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: == True es redundante y ensucia la lectura."><input type="radio" name="qm4l5_3" value="c" /> <code>if (edad &gt;= 18) == True:</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Deja un espacio a cada lado de <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code>.</li>
+        <li>Usa comparaciones encadenadas (<code>4.0 &lt;= nota &lt;= 7.0</code>) para intervalos numéricos.</li>
+        <li>Escribe <code>if activo:</code> en lugar de <code>if activo == True:</code>.</li>
+        <li>Usa siempre <code>is None</code> y <code>is not None</code>; reserva <code>==</code> para valores.</li>
+        <li>Aplana condicionales anidados combinándolos con <code>and</code> y paréntesis multilínea para mantener tu lógica cerca del margen izquierdo. Recuerda además que elegir nombres de variables booleanas que suenen a pregunta —como <code>es_socio</code>, <code>tiene_stock</code> o <code>pago_confirmado</code>— hace que expresiones como <code>if es_socio and tiene_stock:</code> se lean casi como una oración natural en español sin necesitar comentarios explicativos redundantes. Dedicar unos segundos a pulir tus condiciones con PEP 8 desde ahora hará que tus proyectos de los módulos siguientes sean mucho más fáciles de depurar y compartir.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> repasa todas las reglas de decisión en el <a href="#m4-resumen">Resumen del Módulo 4</a> antes de pasar a diccionarios en el Módulo 5 y aplicar todas estas reglas de estilo en tus próximos ejercicios.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-5-12"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-13"></div>
+    
+  </main>
+</body>
+</html>

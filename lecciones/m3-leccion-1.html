@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Recorrer una lista con un bucle for — Libro de Python</title>
+  <meta name="description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Recorrer una lista con un bucle for — Libro de Python" />
+  <meta property="og:description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Recorrer una lista con un bucle for — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Recorrer una lista con un bucle for","description":"Módulo 3 · Lección 1: Recorrer una lista con un bucle for ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M2-L2 (Modificar listas) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m3-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m3-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 3. Bucles, Rangos y Tuplas</strong></p>
+    <h1>Lección 1. Recorrer una lista con un bucle for</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 3 · Lección 1: Recorrer una lista con un bucle <code>for</code></h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-1">M2-L1 (Listas)</a> y <a href="#m2-leccion-2">M2-L2 (Modificar listas)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Recorrer cualquier lista elemento por elemento usando <code>for elemento in coleccion:</code>.</li>
+            <li>Aplicar la convención singular/plural y ejecutar varias instrucciones indentadas dentro del mismo bucle.</li>
+            <li>Distinguir qué instrucciones se repiten en cada vuelta y cuáles corren una sola vez al terminar el bucle.</li>
+            <li>Reconocer el error <code>TypeError: 'int' object is not iterable</code> al intentar recorrer un dato que no es colección.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que administras el tablero de salidas de un terminal de buses en Valparaíso con ochenta recorridos diarios. Si imprimieras cada línea con índices manuales (<code>buses[0]</code>, <code>buses[1]</code>, ..., <code>buses[79]</code>), bastaría con que se agregara o suspendiera un bus para romper todo el programa. Con un bucle <code>for</code> escribes la lógica una sola vez y Python la repite por cada elemento.
+      </p>
+
+      <h2>1. El bucle <code>for</code> y la convención singular/plural</h2>
+      <p>
+        El bucle <code>for</code> de Python recorre directamente los elementos de una lista sin obligarte a llevar un contador manual de posiciones. Su estructura básica es <code>for elemento in coleccion:</code>. Como buena práctica, nombramos la lista en plural y la variable temporal en singular: <code>for bus in buses:</code>, <code>for fruta in frutas:</code> o <code>for nota in notas:</code>.
+      </p>
+      <p>
+        Por dentro, Python usa el <strong>protocolo iterador</strong>: pide los elementos uno a uno en orden, los asigna a la variable temporal y se detiene automáticamente al llegar al final de la lista. Un detalle importante es que la variable de iteración no desaparece al cerrar el bucle: conserva el último valor procesado.
+      </p>
+
+      <div class="code-playground" data-filename="recorrer_buses.py">
+        <textarea class="code-editor" spellcheck="false">recorridos = ["Valparaíso - Viña", "Quilpué - Limache", "Concón - Reñaca"]
+for recorrido in recorridos:
+    print("Servicio activo:", recorrido)
+
+print("Último valor en recorrido:", recorrido)</textarea>
+      </div>
+
+      <p>
+        En la línea 1 creamos una lista de tres cadenas en memoria. Al llegar al encabezado <code>for recorrido in recorridos:</code> de la línea 2, Python llama internamente a <code>iter(recorridos)</code> para construir un iterador con un puntero interno colocado justo antes de la primera casilla. En cada vuelta solicita el siguiente elemento mediante <code>next()</code>, enlaza la variable <code>recorrido</code> a ese objeto y ejecuta todo el bloque indentado de arriba hacia abajo.</p>
+      <p>
+        Cuando se agotan los elementos, el iterador emite internamente la señal <code>StopIteration</code>, que el bucle captura en silencio para salir con limpieza. Fíjate en la línea 5, ya fuera del bucle: <code>recorrido</code> no se destruye y todavía guarda <code>"Concón - Reñaca"</code>. Si la lista estuviera vacía (<code>[]</code>), el cuerpo del bucle no se ejecutaría ni una sola vez y Python saltaría directo a las líneas siguientes. Esta mecánica funciona igual sobre una lista de tres recorridos que sobre diez mil, sin que debas ajustar índices a mano ni arriesgarte a un desfase por uno.
+      </p>
+      <p>
+        Además, elegir nombres legibles en singular y plural vuelve el bucle casi una frase en español: leer <code>for recorrido in recorridos:</code> o <code>for producto in productos:</code> te indica de inmediato qué representa cada elemento sin necesidad de comentarios extra.
+      </p>
+
+      <div class="interactive-widget" id="m3-for-stepper">
+        <div class="widget-title">Animación paso a paso: puntero recorriendo la lista</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m3-for-play">▶ Animar bucle</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m3-for-next">⏭ Siguiente vuelta</button>
+          <button type="button" class="code-btn" id="m3-for-reset">↺ Reiniciar</button>
+        </div>
+        <div class="list-visualizer" id="m3-for-cells"></div>
+        <div class="demo-code-line" id="m3-for-status">Pulsa "▶ Animar bucle" o "⏭ Siguiente vuelta" para ver cada iteración.</div>
+      </div>
+
+      <h2>2. Múltiples instrucciones dentro y fuera del bucle</h2>
+      <p>
+        Todas las líneas consecutivas que compartan la misma sangría de 4 espacios forman el cuerpo del bucle y se ejecutan completas para un elemento antes de pasar al siguiente. En cuanto una línea vuelve al margen izquierdo, el bucle se cierra y esa instrucción corre una sola vez al final.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-1-a">En <code>boleta_feria.py</code> hay tres productos y un acumulador <code>total = 0</code>. ¿Cuántas veces se imprimirá la línea final <code>Total de productos:</code>?</label>
+          <textarea id="pred-m3-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de pulsar Ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> se imprime una sola vez al terminar el bucle porque ese <code>print()</code> está al margen izquierdo, fuera del bloque indentado.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="boleta_feria.py">
+        <textarea class="code-editor" spellcheck="false">productos = ["palta", "tomate", "cilantro"]
+total = 0
+
+for producto in productos:
+    total += 1
+    print(f"[{total}] {producto.title()} listo para pesar")
+
+print(f"Total de productos: {total}")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega dos productos más a la lista <code>productos</code> en <code>boleta_feria.py</code> y vuelve a ejecutar. Comprueba que no necesitas cambiar ni una sola línea dentro del <code>for</code> para que el contador y los mensajes se actualicen solos.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m3-indent-demo">
+        <div class="widget-title">Demo interactiva: mueve la última línea dentro o fuera del bucle</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-copy" id="m3-indent-toggle">Mover línea dentro del bucle</button>
+        </div>
+        <div class="demo-code-line" id="m3-indent-code"></div>
+        <div class="demo-code-line" id="m3-indent-out" style="margin-top: 8px; white-space: pre-wrap;"></div>
+      </div>
+
+      <h2>3. Qué ocurre si intentas recorrer algo no iterable</h2>
+      <p>
+        Un bucle <code>for</code> solo funciona sobre colecciones iterables (listas, tuplas, strings, rangos). Si por descuido intentas iterar sobre un número entero como <code>5</code>, Python detiene el programa con el mensaje exacto <code>TypeError: 'int' object is not iterable</code>:
+      </p>
+
+      <div class="code-playground" data-filename="error_no_iterable.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">cantidad = 5
+for numero in cantidad:
+    print(numero)</textarea>
+      </div>
+
+      <p>
+        Cuando veas <code>'int' object is not iterable</code>, recuerda que un número suelto no es una lista de pasos; en la Lección 3 usarás <code>range(cantidad)</code> para recorrer secuencias numéricas. Este mismo error aparece también si intentas iterar sobre <code>None</code> —por ejemplo, cuando por descuido reasignaste una lista con <code>lista = lista.sort()</code> o <code>lista = lista.append(x)</code>— porque <code>NoneType</code> tampoco es iterable. Revisar el tipo de tu colección con <code>type()</code> suele aclarar el problema en segundos.
+      </p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: modificar el tamaño de la lista mientras la recorres</div>
+        <p>
+          Llamar a <code>lista.remove(x)</code> o <code>lista.pop()</code> dentro de un <code>for x in lista:</code> corre los índices mientras el iterador avanza, provocando que Python se salte elementos en silencio. Si quieres filtrar, construye una lista nueva.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: iterar por accidente sobre un string</div>
+        <p>
+          Como un string también es iterable, escribir <code>for ciudad in "Valdivia":</code> no da error: recorre letra por letra (<code>'V'</code>, <code>'a'</code>, <code>'l'</code>...). Asegúrate de encerrar el elemento en corchetes (<code>["Valdivia"]</code>) si querías una lista de un elemento.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l1">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. (Esta lección) ¿Qué ocurre con la variable <code>fruta</code> después de terminar <code>for fruta in ["palta", "uva"]:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: en Python el bucle for no borra su variable de iteración al terminar."><input type="radio" name="qm3l1_1" value="a" /> Se elimina de la memoria y usarla lanza <code>NameError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! La variable sigue existiendo con el último valor recorrido ('uva')."><input type="radio" name="qm3l1_1" value="b" /> Conserva el último valor recorrido (<code>"uva"</code>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: guarda un solo elemento ('uva'), no la lista completa."><input type="radio" name="qm3l1_1" value="c" /> Pasa a guardar la lista completa <code>["palta", "uva"]</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2) Si dentro de un bucle haces <code>lista.append(valor)</code> sobre otra lista nueva, ¿qué devuelve <code>append()</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! append() muta la lista en sitio y siempre devuelve None."><input type="radio" name="qm3l1_2" value="a" /> <code>None</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: append() no devuelve la lista; reasignar su retorno sobrescribiría tu variable con None."><input type="radio" name="qm3l1_2" value="b" /> La lista actualizada.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: para obtener el largo de la lista debes llamar a len(lista)."><input type="radio" name="qm3l1_2" value="c" /> El nuevo largo de la lista.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. (Aplicación) Un programa ejecuta <code>for x in 10: print(x)</code>. ¿Qué error exacto muestra Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis del for es válida, el fallo ocurre al intentar iterar un entero."><input type="radio" name="qm3l1_3" value="a" /> <code>SyntaxError</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: IndexError solo ocurre al indexar fuera de rango con corchetes."><input type="radio" name="qm3l1_3" value="b" /> <code>IndexError: list index out of range</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Un entero no implementa el protocolo iterador, así que Python lanza TypeError: 'int' object is not iterable."><input type="radio" name="qm3l1_3" value="c" /> <code>TypeError: 'int' object is not iterable</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>for elemento in lista:</code> recorre toda la colección en orden sin escribir índices a mano.</li>
+        <li>Usa nombres en plural para la lista y en singular para la variable de iteración.</li>
+        <li>Todas las líneas indentadas con 4 espacios se repiten por cada elemento; la primera línea sin sangría cierra el bucle.</li>
+        <li>La variable del bucle sobrevive al finalizar con el último elemento visitado.</li>
+        <li>Intentar iterar sobre un entero produce <code>TypeError: 'int' object is not iterable</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-2">Lección 2 (Evitar errores de indentación)</a> aprenderás a distinguir los errores sintácticos de los errores lógicos silenciosos causados por la sangría.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-m3-1-1"></div>
+      <div class="exercise-judge" data-exercise-id="ej-m3-1-2"></div>
+    
+  </main>
+</body>
+</html>

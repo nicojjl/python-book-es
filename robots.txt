@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nicojjl.github.io/python-book-es/sitemap.xml

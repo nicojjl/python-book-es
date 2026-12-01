@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Entornos virtuales y paquetes — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Entornos virtuales y paquetes — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Entornos virtuales y paquetes — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Entornos virtuales y paquetes","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m15-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m15-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 15. Herramientas del Desarrollador</strong></p>
+    <h1>Lección 1. Entornos virtuales y paquetes</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-6">Módulos e import (M7-L6)</a> y <a href="#m14-proyecto-minibanco-v2">Mini Banco v2 (M14)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar por qué cada proyecto necesita un entorno virtual aislado (<code>venv</code>) antes de instalar librerías con <code>pip</code>.</li>
+            <li>Interpretar y validar archivos de dependencias con restricciones de versión (<code>==</code>, <code>&gt;=</code>, <code>~=</code>).</li>
+            <li>Diagnosticar <code>ModuleNotFoundError</code> y conflictos de versiones en tu computador local.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 15 · Lección 1: Entornos virtuales y paquetes</h1>
+
+      <p>Imagina que trabajas en dos proyectos en tu computador en Santiago: un sistema de facturación antiguo que necesita la librería <code>requests==2.28.0</code> y una aplicación nueva de análisis que exige <code>requests&gt;=2.32.0</code>. Si instalas todo en el Python global del sistema operativo, actualizar un proyecto rompe inmediatamente el otro. Un <strong>entorno virtual</strong> funciona como una <em>caja de herramientas aislada por proyecto</em>: guarda su propia copia del intérprete y de las librerías dentro de una carpeta local (<code>.venv/</code>) sin contaminar ningún otro trabajo.</p>
+
+      <h2>1. Ciclo de vida de un entorno virtual con <code>venv</code> y <code>pip</code></h2>
+      <p><strong>Aviso de entorno:</strong> en el navegador (Pyodide 0.26.4) no se ejecutan subprocesos reales de <code>venv</code> ni descargas de red con <code>pip</code>. Para ejecutar estos comandos de verdad, corre los siguientes pasos en la terminal de tu computador (salida real verificada en Python 3.12):</p>
+      <pre><code># 1. Crear el entorno aislado en la carpeta .venv (ejecútalo en tu computador)
+python3 -m venv .venv
+
+# 2. Activar el entorno
+# Linux / macOS:
+source .venv/bin/activate
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+
+# 3. Instalar paquetes y congelar versiones exactas
+pip install requests==2.32.3
+pip freeze &gt; requirements.txt</code></pre>
+      <p>¿Cómo sabe Python desde qué carpeta importar los módulos cuando activas <code>.venv</code>? Modifica la lista <code>sys.path</code> para anteponer la carpeta <code>site-packages</code> del entorno virtual delante de la instalación global. Podemos comprobar esa mecánica real en Python 3.12 directamente aquí:</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente inspeccionamos cómo <code>sys.path</code> decide dónde buscar módulos y qué ocurre cuando intentamos importar un paquete que no está instalado en el entorno activo.</p>
+      </details>
+
+      <div class="code-playground" data-filename="inspeccion_entorno.py">
+        <textarea class="code-editor" spellcheck="false">import sys
+
+print("Versión activa:", f"{sys.version_info.major}.{sys.version_info.minor}")
+print("¿Tiene sys.path entradas?:", len(sys.path) > 0)
+print("Módulo estándar 'json' ya disponible:", "json" in sys.stdlib_module_names)</textarea>
+      </div>
+
+      <h3>Simulación interactiva de terminal (<code>venv</code> y <code>pip</code>)</h3>
+      <p><em>Nota — Simulación:</em> el panel siguiente simula los comandos de terminal para practicar la secuencia sin salir del navegador; no ejecuta <code>pip</code> real en la red.</p>
+      <div id="m15-venv-term" class="viz-card"></div>
+
+      <h2>2. Especificadores de versiones y análisis de <code>requirements.txt</code></h2>
+      <p>Instalar librerías sin fijar versiones (escribir solo <code>requests</code>) es una receta para el clásico «en mi máquina sí funciona»: seis meses después, una nueva versión mayor puede cambiar una función y romper tu proyecto. Por eso se usan especificadores explícitos: <code>==2.32.3</code> fija la versión exacta (reproducibilidad total en despliegues), <code>&gt;=2.31,&lt;3.0</code> acepta parches compatibles y <code>~=2.32.0</code> (<em>compatible release</em>) permite actualizaciones menores dentro de <code>2.32.x</code> sin saltar a <code>2.33</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Escribimos un analizador real en Python puro para leer un archivo <code>requirements.txt</code> ignorando comentarios (<code>#</code>) y líneas vacías. ¿Cuántas dependencias activas detectará?</p>
+      </details>
+
+      <div class="code-playground" data-filename="requisitos_parser.py">
+        <textarea class="code-editor" spellcheck="false">contenido = '''# Dependencias de la cooperativa
+requests==2.32.3
+pydantic>=2.7.0,<3.0
+
+# Solo desarrollo
+pytest~=8.3.0
+'''
+
+def parsear_requisitos(texto):
+    deps = []
+    for linea in texto.splitlines():
+        limpia = linea.strip()
+        if not limpia or limpia.startswith("#"):
+            continue
+        deps.append(limpia)
+    return deps
+
+print("Dependencias:", parsear_requisitos(contenido))</textarea>
+      </div>
+
+      <h2>3. Errores reales: <code>ModuleNotFoundError</code> y conflictos de versiones</h2>
+      <p>El error más frecuente de cualquier principiante al usar entornos virtuales es instalar un paquete dentro de <code>.venv</code> y luego ejecutar <code>python3 app.py</code> sin haber activado el entorno (o desde un editor apuntando al Python global). Python busca en el entorno equivocado y detiene la ejecución de inmediato con <code>ModuleNotFoundError</code>.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar activar el entorno virtual (<code>ModuleNotFoundError</code>)</div>
+        <p>Cuando ejecutas un script con el intérprete global en lugar del de <code>.venv</code>, Python 3.12 lanza <code>ModuleNotFoundError: No module named 'paquete_inexistente'</code>. Comprueba siempre que tu terminal muestre el prefijo <code>(.venv)</code> o ejecuta explícitamente <code>.venv/bin/python</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_modulo_faltante.py" data-expected-error="ModuleNotFoundError">
+        <textarea class="code-editor" spellcheck="false">import paquete_inexistente_demo</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: conflicto de versiones y subir <code>.venv/</code> a Git</div>
+        <p>Si el paquete A exige <code>libreria&lt;2.0</code> y el paquete B exige <code>libreria&gt;=2.0</code>, <code>pip</code> reporta <code>ResolutionImpossible</code> (conflicto de dependencias). Además, <strong>nunca subas la carpeta <code>.venv/</code> a tu repositorio</strong>: pesa decenas de megabytes y depende de tu sistema operativo; versiona solo tus archivos de declaración (<code>pyproject.toml</code> o <code>requirements.txt</code>).</p>
+      </div>
+
+      <p>Piensa también en qué sucede cuando incorporas a una nueva persona al equipo o despliegas tu proyecto en un servidor remoto de integración continua. Con un entorno aislado y un archivo de dependencias versionado, reproducir exactamente el mismo ambiente toma dos comandos (<code>python3 -m venv .venv</code> e instalar desde el manifiesto), sin depender de qué versiones tenía instaladas la máquina anfitriona. En contraste, trabajar en el entorno global del sistema suele acumular decenas de paquetes huérfanos de proyectos pasados que terminan generando conflictos inexplicables semanas después. Como regla práctica: si el prompt de tu terminal no muestra el nombre del entorno activo, detente y actívalo antes de instalar nada. Para desactivar el entorno cuando termines de trabajar en ese proyecto, basta escribir <code>deactivate</code> en la misma terminal; si en algún momento el entorno queda corrupto, puedes borrar la carpeta <code>.venv/</code> completa y recrearla desde cero en segundos sin tocar una sola línea de tu código fuente. Ese aislamiento desechable es lo que permite experimentar con nuevas versiones de librerías con total tranquilidad. Adoptar <code>venv</code> como reflejo automático en cada repositorio nuevo evita conflictos costosos en producción.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 1</div>
+        <p>Antes de empaquetar Mini Banco v3, definimos su política de entorno: Python <code>&gt;=3.12</code>, entorno local <code>.venv/</code> excluido de Git y cero dependencias externas obligatorias en ejecución (solo <code>pytest</code> y <code>mypy</code> como herramientas de desarrollo).</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Por qué conviene crear un entorno virtual (<code>venv</code>) distinto para cada proyecto Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: venv no acelera la CPU; su propósito es el aislamiento de dependencias."><input type="radio" name="m15l1q1" value="a" /> Porque hace que el código se ejecute diez veces más rápido.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Aísla las versiones de paquetes de cada proyecto evitando conflictos globales."><input type="radio" name="m15l1q1" value="b" /> Para aislar las librerías y versiones de cada proyecto sin romper los demás.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: nunca debes subir .venv a Git; se versiona pyproject.toml o requirements.txt."><input type="radio" name="m15l1q1" value="c" /> Para subir toda la carpeta <code>.venv/</code> directamente a GitHub.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M14) Si un script intenta abrir <code>requirements.txt</code> y el archivo no existe, ¿qué excepción concreta lanza Python 3.12?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: abrir una ruta inexistente lanza FileNotFoundError."><input type="radio" name="m15l1q2" value="a" /> <code>FileNotFoundError</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: ZeroDivisionError ocurre al dividir por cero."><input type="radio" name="m15l1q2" value="b" /> <code>ZeroDivisionError</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre con claves ausentes en diccionarios."><input type="radio" name="m15l1q2" value="c" /> <code>KeyError</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Instalaste <code>requests</code> en <code>.venv</code>, pero al correr tu script obtienes <code>ModuleNotFoundError</code>. ¿Cuál es la causa más probable?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: requests funciona en Python 3.12 sin problema."><input type="radio" name="m15l1q3" value="a" /> Que <code>requests</code> no existe para Python 3.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los comentarios no impiden importar librerías."><input type="radio" name="m15l1q3" value="b" /> Que dejaste un comentario al inicio del archivo.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Estás ejecutando el Python global en vez del intérprete de .venv activado."><input type="radio" name="m15l1q3" value="c" /> Que ejecutaste el script sin activar el entorno virtual <code>.venv</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Un entorno virtual (<code>python3 -m venv .venv</code>) aísla las dependencias de cada proyecto.</li>
+          <li>Usa especificadores explícitos (<code>==</code>, <code>&gt;=</code>, <code>~=</code>) para evitar roturas silenciosas.</li>
+          <li><code>ModuleNotFoundError</code> suele indicar que olvidaste activar <code>.venv</code> antes de ejecutar.</li>
+          <li>Nunca subas la carpeta <code>.venv/</code> a Git; versiona solo el manifiesto de dependencias.</li>
+          <li>En el navegador <code>venv</code> y <code>pip</code> se simulan; ejecútalos en tu terminal local para proyectos reales.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m15-l2">Lección 2</a> organizarás un proyecto profesional como paquete y aprenderás a leer y validar <code>pyproject.toml</code> con <code>tomllib</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e15-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e15-2"></div>
+
+  </main>
+</body>
+</html>

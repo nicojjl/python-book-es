@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 15 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 15: Herramientas del Desarrollador Mapa del módulo En este módulo incorporaste el conjunto de herramientas que separa un script suelto..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 15 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 15: Herramientas del Desarrollador Mapa del módulo En este módulo incorporaste el conjunto de herramientas que separa un script suelto..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 15 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 15: Herramientas del Desarrollador Mapa del módulo En este módulo incorporaste el conjunto de herramientas que separa un script suelto..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 15","description":"Resumen del Módulo 15: Herramientas del Desarrollador Mapa del módulo En este módulo incorporaste el conjunto de herramientas que separa un script suelto...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m15-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m15-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 15. Herramientas del Desarrollador</strong></p>
+    <h1>Resumen del Módulo 15</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 15: Herramientas del Desarrollador</h1>
+
+      <h2>Mapa del módulo</h2>
+      <p>En este módulo incorporaste el conjunto de herramientas que separa un script suelto de un proyecto profesional mantenible en equipo. Además, distinguiste con claridad qué puedes ejecutar directamente en Python estándar dentro del navegador (<code>tomllib</code>, <code>sys.settrace</code>, <code>typing.get_type_hints</code>, mini-ejecutor de pruebas y <code>fnmatch</code>) y qué herramientas de terminal (<code>venv</code>, <code>pip</code>, <code>pdb</code>, <code>mypy</code>, <code>pytest</code> y <code>git</code>) practicas aquí de forma simulada antes de usarlas en tu computador:</p>
+      <ul>
+        <li><strong><a href="#m15-leccion-1">Lección 1 — Entornos virtuales y paquetes</a>:</strong> aislamiento con <code>venv</code>, fijación de versiones (<code>==</code>, <code>&gt;=</code>, <code>~=</code>) y diagnóstico de <code>ModuleNotFoundError</code>.</li>
+        <li><strong><a href="#m15-l2">Lección 2 — Estructura de proyecto y <code>pyproject.toml</code></a>:</strong> paquetes con <code>__init__.py</code>, tabla comparativa frente a <code>requirements.txt</code> y parseo real con <code>tomllib</code>.</li>
+        <li><strong><a href="#m15-leccion-2">Lección 3 — Depuración con método</a>:</strong> <code>f"{x=}"</code>, <code>sys.settrace</code>, sesión real de <code>pdb</code> y uso correcto de <code>assert</code>.</li>
+        <li><strong><a href="#m15-leccion-3">Lección 4 — Anotaciones de tipos</a>:</strong> sintaxis 3.10+ (<code>list[int]</code>, <code>int | None</code>), por qué no se aplican en <span lang="en">runtime</span> y verificación con <code>get_type_hints()</code>.</li>
+        <li><strong><a href="#m15-leccion-4">Lección 5 — Pruebas estilo <code>pytest</code></a>:</strong> funciones <code>test_*</code>, <code>assert</code> limpios, verificación de excepciones, parametrización, <em>fixtures</em> y pruebas contra mutantes.</li>
+        <li><strong><a href="#m15-leccion-5">Lección 6 — Control de versiones con Git</a>:</strong> tres áreas, ramas, <code>.gitignore</code> y detección de marcadores de conflicto.</li>
+      </ul>
+
+      <h2>Errores frecuentes para recordar</h2>
+      <ul>
+        <li><code>ModuleNotFoundError</code> por ejecutar el Python global en vez del entorno virtual <code>.venv</code> activado.</li>
+        <li><code>tomllib.TOMLDecodeError</code> al escribir claves duplicadas o cadenas sin cerrar en <code>pyproject.toml</code>.</li>
+        <li>Confiar en <em><span lang="en">type hints</span></em> para validar datos en <span lang="en">runtime</span> o usar <code>assert</code> para reglas de negocio desactivables con <code>-O</code>.</li>
+        <li>Escribir pruebas <code>test_*</code> sin aserciones efectivas que dejan pasar mutantes defectuosos, o dejar marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> de Git sin resolver.</li>
+      </ul>
+
+      <h2>Siguiente paso</h2>
+      <p>Integra empaquetado, tipado y pruebas contra mutantes en <a href="#m15-proyecto-minibanco-v3">Mini Banco v3</a> antes de optimizar algoritmos y estructuras de datos en el <a href="#m16-leccion-1">Módulo 16</a>.</p>
+
+      <h2>Insignias del Módulo 15</h2>
+      <div id="m15-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m15-b1"><div class="mod-badge-title">🌱 Ambientalista</div><div class="mod-badge-desc">Lección 1 o E15.1–E15.2.</div></div>
+        <div class="mod-badge" data-badge-id="m15-b2"><div class="mod-badge-title">🐛 Depurador</div><div class="mod-badge-desc">Lección 2 o E15.3–E15.4.</div></div>
+        <div class="mod-badge" data-badge-id="m15-b3"><div class="mod-badge-title">🏷️ Tipado</div><div class="mod-badge-desc">Lección 3 o E15.5–E15.6.</div></div>
+        <div class="mod-badge" data-badge-id="m15-b4"><div class="mod-badge-title">🧪 Probador pro</div><div class="mod-badge-desc">Lección 4 o E15.7–E15.9.</div></div>
+        <div class="mod-badge" data-badge-id="m15-b5"><div class="mod-badge-title">🌿 Versionador</div><div class="mod-badge-desc">Lección 5 o E15.10–E15.12.</div></div>
+      </div>
+
+      <h2>Hoja de trucos</h2>
+      <div class="demo-controls">
+        <button type="button" id="m15-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m15-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Quiz final del Módulo 15 (10 preguntas)</h2>
+      <div id="mod15-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Para qué sirve <code>python -m venv .venv</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q1" value="a" /> Borrar paquetes.</label><label class="quiz-option"><input type="radio" name="m15q1" value="b" /> Crear un entorno virtual aislado por proyecto.</label><label class="quiz-option"><input type="radio" name="m15q1" value="c" /> Iniciar Git.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">2. ¿Qué comando exporta las versiones exactas instaladas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q2" value="a" /> <code>pip freeze</code></label><label class="quiz-option"><input type="radio" name="m15q2" value="b" /> <code>pip show</code></label><label class="quiz-option"><input type="radio" name="m15q2" value="c" /> <code>pip init</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿En qué dirección se lee un <span lang="en">traceback</span> de Python?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q3" value="a" /> Solo la primera línea.</label><label class="quiz-option"><input type="radio" name="m15q3" value="b" /> Alfabéticamente.</label><label class="quiz-option"><input type="radio" name="m15q3" value="c" /> De abajo hacia arriba.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">4. En <code>pdb</code>, ¿qué comando entra dentro de una llamada a función?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q4" value="a" /> <code>n</code></label><label class="quiz-option"><input type="radio" name="m15q4" value="b" /> <code>s</code></label><label class="quiz-option"><input type="radio" name="m15q4" value="c" /> <code>c</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">5. ¿Python exige los <span lang="en">type hints</span> en tiempo de ejecución?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q5" value="a" /> No, los verifican herramientas estáticas como mypy o tu IDE.</label><label class="quiz-option"><input type="radio" name="m15q5" value="b" /> Sí, lanza TypeError automáticamente.</label><label class="quiz-option"><input type="radio" name="m15q5" value="c" /> Solo en listas.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Cómo se anota un parámetro entero que también puede ser <code>None</code> en Python 3.10+?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q6" value="a" /> <code>int &amp; None</code></label><label class="quiz-option"><input type="radio" name="m15q6" value="b" /> <code>Maybe[int]</code></label><label class="quiz-option"><input type="radio" name="m15q6" value="c" /> <code>int | None</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">7. En <code>pytest</code>, ¿qué reemplaza al método <code>setUp()</code> de <code>unittest</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q7" value="a" /> <code>@pytest.init</code></label><label class="quiz-option"><input type="radio" name="m15q7" value="b" /> <code>@pytest.fixture</code></label><label class="quiz-option"><input type="radio" name="m15q7" value="c" /> <code>TestCase</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">8. ¿Qué decorador de <code>pytest</code> ejecuta un test con múltiples entradas distintas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q8" value="a" /> <code>@pytest.mark.parametrize</code></label><label class="quiz-option"><input type="radio" name="m15q8" value="b" /> <code>@pytest.loop</code></label><label class="quiz-option"><input type="radio" name="m15q8" value="c" /> <code>@pytest.repeat</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">9. ¿Qué comando pasa archivos al área de preparación (staging) en Git?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q9" value="a" /> <code>git commit</code></label><label class="quiz-option"><input type="radio" name="m15q9" value="b" /> <code>git push</code></label><label class="quiz-option"><input type="radio" name="m15q9" value="c" /> <code>git add</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">10. ¿Qué carpeta NO debes subir nunca a GitHub?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m15q10" value="a" /> <code>src/</code></label><label class="quiz-option"><input type="radio" name="m15q10" value="b" /> <code>.venv/</code></label><label class="quiz-option"><input type="radio" name="m15q10" value="c" /> <code>tests/</code></label></div></div>
+        <div class="quiz-footer"><button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button><span class="quiz-result"></span></div>
+      </div>
+
+  </main>
+</body>
+</html>

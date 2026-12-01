@@ -3,7 +3,7 @@
 **Fecha:** 2026-11-30 · **Rama de cierre:** `fase-5-5e`
 
 ## 1. Qué se construyó
-- **Núcleo del libro (M0–M18):** 19 módulos progresivos en español con plantilla v2 (gancho ≤ 120 palabras, PRIMM, Predice, ≥ 2 trampas con error real, mini-quiz de 3 preguntas con retroalimentación por opción, resumen y práctica autocorregible), más proyectos integradores (P1–P4 y Mini Banco v1–v6).
+- **Núcleo del libro (M0–M18):** 26 módulos progresivos en español con plantilla v2 (gancho ≤ 120 palabras, PRIMM, Predice, ≥ 2 trampas con error real, mini-quiz de 3 preguntas con retroalimentación por opción, resumen y práctica autocorregible), más proyectos integradores (P1–P4 y Mini Banco v1–v6).
 - **Rutas opcionales de especialización (posteriores a M18):** Bases de datos (`mdb` con `sqlite3`, Mini Banco v7), Automatización (`mauto` con `argparse`, `pathlib`, Mini Banco v8), Web y APIs (`mweb` sin red con transporte inyectable y WSGI, Mini Banco v9) y Datos con biblioteca estándar (`mdatos` con `csv`, `statistics`, `Decimal`, Mini Banco v10).
 - **Portafolio y Evaluación:** `mportafolio` (3 opciones en `docs/PORTAFOLIO.md`, arnés automático parcial de 6 pruebas para Opción A y rúbrica 8×4), `mdiag` (diagnóstico orientativo de 16 preguntas), `mexam` (5 exámenes acumulativos + `docs/COMPETENCIAS.md`), repaso espaciado Leitner de 3 cajas y respaldo completo en JSON local (`js/eval.js`).
 
@@ -18,6 +18,6 @@
 ## 4. Riesgos y deuda conocida
 1. **Riesgo principal:** falta de validación empírica con aprendices reales (`docs/PILOTO.md`).
 2. **Accesibilidad real:** validar widgets interactivos (Leitner, gráficos SVG/texto, simuladores) con NVDA/VoiceOver.
-3. **Modo sin conexión:** Pyodide 0.26.4 se carga desde CDN (`js/pyodide.worker.js`); falta empaquetado *offline*/Service Worker si se requiere uso sin internet.
+3. **Modo sin conexión:** implementado mediante `sw.js` y `manifest.webmanifest` (el núcleo del libro y datos se cachean localmente; la descarga inicial de Pyodide 0.26.4 desde jsDelivr requiere conexión la primera vez).
 4. **Progreso en `localStorage`:** mitigado mediante exportar/importar JSON (`pybook_progress_export_v1`), sin sincronización en la nube.
 5. **Deuda editorial/técnica:** decidir licencia definitiva del contenido educativo (propuesta `CC BY-NC-SA 4.0` en `README.md`), revisar originalidad de ejercicios heredados de M1–M12 anteriores a la Fase 3, eventual migración de fuentes a Markdown y decisión sobre rutas futuras con `numpy`/`pandas`.

@@ -285,3 +285,23 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
   - Repaso espaciado Leitner de 3 cajas (`pybook_leitner_v1`) y respaldo completo en JSON (`pybook_progress_export_v1`) validando esquema antes de sobrescribir `localStorage`.
 - **Cierre y sincronización:**
   - `tools/sync-stats.mjs` genera cifras exactas en `index.html`, `README.md` y `docs/PEDAGOGIA.md`; `tools/check-links-and-chain.mjs` verifica enlaces internos y la cadena Mini Banco M13 → v10; `docs/ESTADO_FINAL.md` resume alcance, verificaciones y deuda conocida.
+
+---
+
+## Auditoría de `innerHTML` y Política de Seguridad del Contenido (CSP)
+
+### Auditoría de `innerHTML` (187 apariciones)
+Se revisaron todas las asignaciones a `innerHTML` en `app.js` y `js/*.js`:
+- **(a) Contenido propio del repositorio (estático y seguro):** plantillas HTML de capítulos (`data/mod*.js`), encabezados de playgrounds, estructura del reporte del juez y mensajes fijos de `js/backup.js` y `app.js`.
+- **(b) Datos provenientes del usuario o de `localStorage`:**
+  - `js/pyodide.js` (`renderVfsPanel`): los nombres de archivo del VFS y su contenido pasan siempre por `escapeHtml()`.
+  - `js/pomodoro.js`: limpia contenedores con `innerHTML = ""` y construye chips/entradas mediante nodos DOM (`document.createElement` + `textContent`).
+  - `js/judge.js` y `js/widgets*.js`: todas las salidas de Python, entradas del usuario y nombres de archivos pasan por `escapeHtml()` / `esc()`.
+- **(c) Conclusión:** no se detectaron interpolaciones sin escapar de datos de usuario o `localStorage`.
+
+### Evaluación de `<meta http-equiv="Content-Security-Policy">`
+En un sitio estático alojado en GitHub Pages:
+1. Pyodide (`v0.26.4`) requiere `'wasm-unsafe-eval'` y `https://cdn.jsdelivr.net` en `script-src` / `connect-src` / `worker-src`.
+2. Las páginas estáticas `lecciones/*.html` usan un `<script>` inline de redirección a `../index.html#<id>`, y numerosos widgets usan atributos `style="..."` inline.
+3. Un `<meta http-equiv="Content-Security-Policy">` no soporta `frame-ancestors` ni `report-uri`, y exigiría `'unsafe-inline'` en `style-src` y `script-src`, reduciendo su utilidad real sin añadir protección efectiva frente a XSS.
+**Decisión:** no activar `<meta http-equiv="Content-Security-Policy">` para no romper la redirección estática ni los estilos de widgets; la protección contra inyección se mantiene mediante `escapeHtml()` y nodos DOM.

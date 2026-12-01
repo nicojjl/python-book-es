@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Pasar una lista a una función — Libro de Python</title>
+  <meta name="description" content="Módulo 7 · Lección 4: Pasar una lista a una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Valores de retorno y Referencias y copias Al terminar..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Pasar una lista a una función — Libro de Python" />
+  <meta property="og:description" content="Módulo 7 · Lección 4: Pasar una lista a una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Valores de retorno y Referencias y copias Al terminar..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Pasar una lista a una función — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 7 · Lección 4: Pasar una lista a una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Valores de retorno y Referencias y copias Al terminar..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Pasar una lista a una función","description":"Módulo 7 · Lección 4: Pasar una lista a una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Valores de retorno y Referencias y copias Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m7-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m7-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 7. Funciones</strong></p>
+    <h1>Lección 4. Pasar una lista a una función</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 7 · Lección 4: Pasar una lista a una función</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-3">Valores de retorno</a> y <a href="#m5-leccion-4">Referencias y copias</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Pasar listas a funciones para procesar colecciones de pedidos, puntajes o nombres sin repetir código.</li>
+            <li>Explicar por qué mutar una lista dentro de una función afecta directamente a la lista original del llamador.</li>
+            <li>Proteger la lista original enviando una copia con <code>lista[:]</code> o <code>lista.copy()</code>.</li>
+            <li>Distinguir entre una función mutadora (efecto secundario) y una función pura que devuelve una lista nueva.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En el Módulo 5 aprendiste que dos variables pueden apuntar exactamente a la misma lista en memoria. Al pasar una
+        lista como argumento a una función ocurre lo mismo: el parámetro recibe una referencia al objeto original, no una
+        fotocopia. Si la función vacía esa lista con <code>.pop()</code>, la lista original de tu programa también queda
+        vacía. En esta lección aprenderás cuándo aprovechar ese comportamiento y cuándo proteger tus datos.
+      </p>
+
+      <h2>1. Modificar una lista compartida dentro de una función</h2>
+      <p>
+        Cuando pasas una lista a una función que usa <code>while lista:</code> y <code>.pop()</code> para mover tareas de
+        una cola de pendientes a una lista de completados, la modificación es permanente y visible desde afuera apenas
+        termina la llamada. Esto resulta eficiente porque evita duplicar datos grandes cuando realmente quieres consumir la
+        cola original y actualizar su estado en el programa principal.
+      </p>
+      <p>
+        Fíjate en la diferencia respecto a los números o cadenas inmutables: si recibes un entero y lo reasignas adentro,
+        la variable original afuera no cambia; pero si recibes una lista mutable y llamas a métodos como <code>.pop()</code>,
+        <code>.append()</code> o <code>.remove()</code>, estás editando el mismo objeto compartido en memoria.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-4-a">Después de llamar a <code>despachar_pedidos(cola, listos)</code>, ¿cuántos elementos quedarán dentro de <code>cola</code>?</label>
+          <textarea id="pred-m7-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Quedarán <code>0</code> elementos (<code>[]</code>) porque el parámetro apunta a la misma lista <code>cola</code> y <code>.pop()</code> la vació por completo.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="printing_models.py">
+        <textarea class="code-editor" spellcheck="false">def despachar_pedidos(pendientes, despachados):
+    """Mueve cada pedido pendiente a la lista de despachados."""
+    while pendientes:
+        actual = pendientes.pop()
+        print(f"Despachando: {actual}")
+        despachados.append(actual)
+
+cola = ["marraqueta", "empanada", "kuchen"]
+listos = []
+despachar_pedidos(cola, listos)
+print("Cola original tras llamar:", cola)
+print("Despachados:", listos)</textarea>
+      </div>
+
+      <h2>2. Proteger el original enviando una copia (<code>lista[:]</code>)</h2>
+      <p>
+        ¿Y si necesitas conservar intacto el historial de pedidos originales para imprimir un reporte de cierre o para
+        volver a procesarlo con otra regla? Basta con pasar una copia superficial usando <em><span lang="en">slicing</span></em>
+        (<code>cola[:]</code>) o <code>cola.copy()</code> en la llamada. La función vacía su copia temporal mientras la
+        lista original permanece intacta en memoria, lista para el resto del programa.
+      </p>
+      <p>
+        Recuerda que esta protección mediante copia superficial funciona a la perfección para listas de textos o números.
+        Si alguna vez trabajas con listas que contienen diccionarios o listas anidadas, ya sabes desde el Módulo 5 que
+        debes recurrir a una copia profunda para evitar referencias compartidas internas.
+      </p>
+
+      <div class="code-playground" data-filename="proteger_lista.py">
+        <textarea class="code-editor" spellcheck="false">def despachar_pedidos(pendientes, despachados):
+    while pendientes:
+        despachados.append(pendientes.pop())
+
+cola = ["marraqueta", "empanada", "kuchen"]
+listos = []
+despachar_pedidos(cola[:], listos)
+print("Cola original intacta:", cola)
+print("Despachados:", listos)</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m7-fn-copy-viz">
+        <div class="widget-title">Visualizador: pasar <code>lista</code> vs. <code>lista[:]</code> a una función</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-mod" data-fncopy="orig">Llamar f(original)</button>
+          <button type="button" class="code-btn btn-viz-copy" data-fncopy="copy">Llamar f(original[:])</button>
+        </div>
+        <div class="demo-code-line" id="m7-fnc-code"></div>
+        <div class="sort-row-label">Lista <code>original</code> tras llamar la función:</div>
+        <div class="list-visualizer" id="m7-fnc-orig"></div>
+        <div class="sort-row-label">Lista dentro de la función:</div>
+        <div class="list-visualizer" id="m7-fnc-inner"></div>
+      </div>
+
+      <h2>3. Funciones puras frente a funciones mutadoras</h2>
+      <p>
+        Una <strong>función pura</strong> nunca altera los argumentos que recibe: crea una lista nueva en su interior,
+        transforma los datos y la devuelve con <code>return</code>. Una <strong>función mutadora</strong> modifica la
+        lista recibida <em>in-place</em> y suele devolver <code>None</code> (igual que <code>lista.sort()</code>). En
+        proyectos reales, preferir funciones puras hace el código más predecible y fácil de probar porque cada llamada
+        depende solo de sus entradas y no deja efectos colaterales escondidos.
+      </p>
+      <p>
+        Una buena regla práctica al nombrar tus funciones es reflejar su intención: si modifica la lista recibida, usa un
+        verbo de acción claro (<code>vaciar_cola</code>, <code>ordenar_en_sitio</code>); si devuelve una lista nueva sin
+        tocar el original, nómbrala según el resultado (<code>aplicar_iva</code>, <code>filtrar_aprobados</code>).
+      </p>
+
+      <div class="code-playground" data-filename="pure_vs_mutating.py">
+        <textarea class="code-editor" spellcheck="false">def aplicar_iva_puro(precios):
+    """Devuelve una lista nueva con 19% de IVA sin tocar la original."""
+    con_iva = []
+    for p in precios:
+        con_iva.append(round(p * 1.19))
+    return con_iva
+
+base = [1000, 2000, 3000]
+finales = aplicar_iva_puro(base)
+print("Base intacta:", base)
+print("Con IVA:", finales)</textarea>
+      </div>
+
+      <p>
+        Elegir entre modificar una lista existente o devolver una copia nueva depende siempre del contrato que quieras
+        ofrecer a quien llame tu función. Si estás escribiendo un despachador de turnos cuya única misión es vaciar una
+        cola compartida, mutar la lista en su sitio ahorra memoria y deja claro el nuevo estado. En cambio, si estás
+        calculando precios con impuesto, filtrando notas aprobadas o normalizando nombres para un reporte, devolver una
+        lista nueva sin tocar la original evita sorpresas desagradables en el resto del programa.
+      </p>
+      <p>
+        Cuando te encuentres con una función escrita por otra persona y tengas dudas sobre si alterará tu lista, una
+        estrategia defensiva rápida consiste en pasar una copia en la llamada o revisar su <span lang="en">docstring</span> antes de invocarla.
+        Acostumbrarte a documentar explícitamente si una función muta sus argumentos te evitará bugs sutiles en proyectos
+        colaborativos.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia el porcentaje en <code>aplicar_iva_puro</code> por un segundo parámetro con valor por defecto
+          <code>tasa=0.19</code> y prueba llamarla con dos tasas distintas sobre la misma lista <code>base</code>,
+          verificando que <code>base</code> nunca cambia.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: creer que pasar una lista hace una copia automática</div>
+        <p>
+          En Python pasar <code>f(mi_lista)</code> entrega una referencia al mismo objeto en memoria. Si dentro de
+          <code>f</code> haces <code>.append()</code>, <code>.pop()</code> o <code>.sort()</code>, la variable
+          <code>mi_lista</code> afuera queda modificada. Usa <code>mi_lista[:]</code> o devuelve una lista nueva si
+          quieres preservar el original.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: hacer <code>return lista.sort()</code> o <code>return lista.append(x)</code></div>
+        <p>
+          Tanto <code>.sort()</code> como <code>.append()</code> modifican la lista en su sitio y devuelven
+          <code>None</code>. Si escribes <code>return precios.sort()</code>, tu función devolverá <code>None</code> en
+          lugar de la lista ordenada. Si quieres devolver una lista nueva ordenada sin mutar la original, usa
+          <code>return sorted(precios)</code>.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Si llamas a <code>vaciar(cola[:])</code> donde <code>vaciar</code> usa <code>.pop()</code>, ¿cómo queda <code>cola</code> al terminar?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: cola[:] envió una copia independiente, así que .pop() no toca el original.">
+            <input type="radio" name="q-m7-4-1" value="a" /> Vacía (<code>[]</code>)
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El slicing [:] crea una copia superficial y protege la lista original.">
+            <input type="radio" name="q-m7-4-1" value="b" /> Intacta con todos sus elementos originales
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el slicing [:] es sintaxis válida sobre cualquier lista.">
+            <input type="radio" name="q-m7-4-1" value="c" /> Lanza <code>TypeError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M6) ¿Cuál es la forma segura de vaciar una lista de elementos pendientes uno por uno en un bucle?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar con .pop() mientras recorres directamente con for salta elementos.">
+            <input type="radio" name="q-m7-4-2" value="a" /> <code>for x in pendientes: pendientes.pop()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: leer pendientes[0] sin sacar elementos produce un bucle infinito.">
+            <input type="radio" name="q-m7-4-2" value="b" /> <code>while pendientes: print(pendientes[0])</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! while pendientes: con .pop() reduce la lista hasta vaciarla sin desfasar índices.">
+            <input type="radio" name="q-m7-4-2" value="c" /> <code>while pendientes: actual = pendientes.pop()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué devuelve una función que ejecuta <code>return datos.append(99)</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! .append() muta la lista in-place y siempre devuelve None.">
+            <input type="radio" name="q-m7-4-3" value="a" /> <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .append() no devuelve la lista modificada.">
+            <input type="radio" name="q-m7-4-3" value="b" /> La lista con <code>99</code> al final
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .append() no devuelve el elemento agregado.">
+            <input type="radio" name="q-m7-4-3" value="c" /> El entero <code>99</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-9"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-11"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Al pasar una lista a una función, el parámetro apunta al mismo objeto en memoria que el original.</li>
+          <li>Mutar la lista con <code>.pop()</code> o <code>.append()</code> dentro de <code>def</code> modifica la lista del llamador.</li>
+          <li>Pasa <code>lista[:]</code> o <code>lista.copy()</code> cuando necesites conservar el original intacto.</li>
+          <li>Las funciones puras crean y devuelven una lista nueva con <code>return</code> sin efectos secundarios.</li>
+          <li>Nunca escribas <code>return lista.sort()</code> ni <code>return lista.append(x)</code> porque ambos devuelven <code>None</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-5">Lección 5: Número arbitrario de argumentos (<code>*args</code> / <code>**kwargs</code>)</a>
+          aprenderás a crear funciones flexibles capaces de aceptar cualquier cantidad de datos.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

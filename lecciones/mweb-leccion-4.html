@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Construir una API: enrutador mínimo y WSGI como función pura — Libro de Python</title>
+  <meta name="description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura — Libro de Python" />
+  <meta property="og:description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura — Libro de Python" />
+  <meta name="twitter:description" content="Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Construir una API: enrutador mínimo y WSGI como función pura","description":"Lección 4. Construir una API: enrutador mínimo y WSGI como función pura ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Consumir una API (WEB-L3) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mweb-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mweb-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Web y APIs</strong></p>
+    <h1>Lección 4. Construir una API: enrutador mínimo y WSGI como función pura</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 4. Construir una API: enrutador mínimo y WSGI como función pura</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mweb-leccion-3">Consumir una API (WEB-L3)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Implementar un enrutador limpio que extraiga parámetros de ruta como <code>/cuentas/{id}</code> sin depender de cadenas fijas.</li>
+      <li>Validar entradas y cuerpos JSON devolviendo <code>400</code>, <code>404</code> y <code>422</code> sin modificar el estado ante errores.</li>
+      <li>Comprender la interfaz estándar <strong>WSGI</strong> (<code>app(environ, start_response)</code>) probándola con <code>wsgiref.util</code> en memoria.</li>
+    </ul>
+  </div>
+</section>
+<p>Del lado del servidor, una aplicación web no es magia: es una función que recibe una solicitud, decide qué manejador corresponde según el método y la ruta, valida los datos de entrada, consulta o actualiza un repositorio y construye una respuesta JSON. En Python existe además un estándar oficial llamado <strong>WSGI</strong> (<em>Web Server Gateway Interface</em>) que permite probar aplicaciones web reales llamándolas con un simple diccionario <code>environ</code>.</p>
+<h2>1. Enrutador con parámetros de ruta y validación</h2>
+<p>Si escribes <code>if ruta == "/cuentas/CL-01":</code>, tu API solo servirá para una única cuenta escrita a mano. En lugar de eso, divide la ruta por barras (<code>segmentos = ruta.strip("/").split("/")</code>) o usa patrones con <code>re</code> para extraer el parámetro dinámico <code>id</code> en <code>/cuentas/{id}</code> y <code>/cuentas/{id}/depositos</code>. Luego, valida el cuerpo JSON antes de tocar el repositorio: si falta un campo o el monto es inválido, responde <code>422</code> dejando el repositorio intacto.</p>
+<p>Trabajar con segmentos limpios también te permite distinguir fácilmente entre una ruta que no existe (<code>404</code>) y una ruta válida cuyo método HTTP no corresponde o cuyo cuerpo trae datos erróneos. Mantener esa separación clara desde el primer borrador evita enredos cuando tu API crece de dos rutas a veinte.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si llega <code>POST /feria/P-01/stock</code> con cuerpo <code>{"cantidad": -5}</code>, ¿debe cambiar el stock guardado antes o después de validar que <code>cantidad &gt; 0</code>?</p>
+</details>
+<div class="code-playground" data-filename="enrutador_minimo_puro.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+def manejar_feria(solicitud, catalogo):
+    metodo = solicitud.get("metodo", "GET").upper()
+    partes = [p for p in solicitud.get("ruta", "").strip("/").split("/") if p]
+
+    if metodo == "GET" and len(partes) == 2 and partes[0] == "productos":
+        pid = partes[1]
+        if pid not in catalogo:
+            return {"estado": 404, "cuerpo": json.dumps({"error": "No existe"}, sort_keys=True)}
+        return {"estado": 200, "cuerpo": json.dumps(catalogo[pid], ensure_ascii=False, sort_keys=True)}
+
+    return {"estado": 404, "cuerpo": json.dumps({"error": "Ruta no encontrada"}, sort_keys=True)}
+
+cat = {"P-01": {"id": "P-01", "nombre": "Palta Hass", "precio": 3500}}
+print(manejar_feria({"metodo": "GET", "ruta": "/productos/P-01"}, cat))
+print(manejar_feria({"metodo": "GET", "ruta": "/productos/P-99"}, cat))</textarea>
+</div>
+<h2>2. La interfaz WSGI como función pura</h2>
+<p>El estándar <strong>WSGI</strong> de Python define cualquier aplicación web como una función <code>aplicacion(environ, start_response)</code>: <code>environ</code> es un diccionario con <code>REQUEST_METHOD</code> y <code>PATH_INFO</code> (que puedes inicializar fácilmente con <code>wsgiref.util.setup_testing_defaults(environ)</code>), y <code>start_response(estado_str, lista_cabeceras)</code> registra el código y las cabeceras mientras la función retorna una lista de bytes UTF-8.</p>
+<div class="code-playground" data-filename="wsgi_funcion_pura.py">
+  <textarea class="code-editor" spellcheck="false">import json
+import wsgiref.util
+
+def app_wsgi(environ, start_response):
+    metodo = environ.get("REQUEST_METHOD", "GET")
+    ruta = environ.get("PATH_INFO", "/")
+    if metodo == "GET" and ruta == "/salud":
+        cuerpo = json.dumps({"estado": "ok"}, sort_keys=True).encode("utf-8")
+        start_response("200 OK", [("Content-Type", "application/json; charset=utf-8")])
+        return [cuerpo]
+    cuerpo = json.dumps({"error": "No encontrado"}, sort_keys=True).encode("utf-8")
+    start_response("404 Not Found", [("Content-Type", "application/json; charset=utf-8")])
+    return [cuerpo]
+
+env = {}
+wsgiref.util.setup_testing_defaults(env)
+env["REQUEST_METHOD"] = "GET"
+env["PATH_INFO"] = "/salud"
+captura = {}
+def start_resp(st, headers):
+    captura["estado"], captura["headers"] = st, headers
+
+salida = b"".join(app_wsgi(env, start_resp)).decode("utf-8")
+print("WSGI estado:", captura["estado"], "| cuerpo:", salida)</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Solo lectura — Cómo se ve esto en frameworks reales (Flask / FastAPI):</strong> no se ejecuta aquí; para probarlo instala <code>flask</code> o <code>fastapi</code> en tu computador local. En la práctica, los frameworks automatizan el enrutamiento y la validación que acabas de construir a mano:<br>
+  <code># Flask: @app.get("/cuentas/&lt;cid&gt;") def ver_cuenta(cid): ...</code><br>
+  <code># FastAPI: @app.get("/cuentas/{cid}") def ver_cuenta(cid: str): ...</code>
+</div>
+<h2>3. Trampas reales al construir APIs</h2>
+<p>Dos fallos frecuentes al programar servidores desde cero son modificar datos antes de completar todas las comprobaciones y olvidar la codificación binaria que exige WSGI al responder.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Mutar el repositorio antes de validar todo el cuerpo:</strong> si descuentas stock o saldo y luego descubres que faltaba otro campo o que el destino no existía, dejas los datos corruptos a mitad de camino. Valida primero todas las entradas y usa transacciones atómicas como viste en <a href="#mdb-proyecto-minibanco-v7">Mini Banco v7</a>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Retornar <code>str</code> en WSGI en lugar de <code>bytes</code>:</strong> el estándar WSGI exige que el cuerpo devuelto sea un iterable de <code>bytes</code> (usando <code>.encode("utf-8")</code>), no un <code>str</code> plano.
+</div>
+<div class="code-playground" data-filename="trampa_mutacion_antes_validar.py">
+  <textarea class="code-editor" spellcheck="false"># Comparación: validar primero vs mutar antes
+saldo = 5000
+def retirar_seguro(s, monto):
+    if not isinstance(monto, int) or monto <= 0:
+        return 422, s
+    if monto > s:
+        return 409, s
+    return 201, s - monto
+
+print("Entrada -100 ->", retirar_seguro(saldo, -100))
+print("Sobregiro 9000 ->", retirar_seguro(saldo, 9000))</textarea>
+</div>
+<p>Observa cómo la función <code>retirar_seguro</code> del ejemplo anterior aplica el principio de validación temprana: rechaza montos negativos o no enteros con <code>422</code> y saldos insuficientes con <code>409</code>, devolviendo en ambos casos el saldo original sin alterarlo. Esta disciplina de no mutar el estado hasta haber superado todas las comprobaciones es la base de la confiabilidad en cualquier <span lang="en">backend</span>.</p>
+<p>Por otra parte, comprender WSGI te quita el misterio de encima: cuando más adelante instales Flask o Django en tu computador, verás que por debajo siguen recibiendo un diccionario de entorno similar y devolviendo un estado, cabeceras y cuerpo en bytes UTF-8. Haber construido un enrutador puro y una app WSGI mínima te da criterio técnico para entender qué ocurre realmente detrás de cada decorador y cómo depurar cabeceras, rutas o códigos HTTP en cualquier proyecto web futuro. Recuerda además documentar qué códigos devuelve cada ruta y mantener tus funciones pequeñas y fáciles de leer para que cualquier miembro del equipo pueda extenderlas con nuevas rutas o reglas de validación sin romper las existentes ni introducir efectos secundarios inesperados en el repositorio compartido ni romper los contratos acordados con los clientes de tu API en producción.</p>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> con <code>wsgiref.simple_server.make_server("127.0.0.1", 8000, app_wsgi).serve_forever()</code> puedes servir la misma función WSGI anterior en el puerto 8000 de tu máquina sin instalar nada externo.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 4.</strong> El núcleo de <strong>Mini Banco v9</strong> usará exactamente este enrutador de segmentos para despachar <code>GET /cuentas/{id}</code>, <code>POST /cuentas/{id}/depositos</code> y <code>POST /transferencias</code>.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué un enrutador debe extraer parámetros de ruta (como <code>/cuentas/{id}</code>) en lugar de comparar cadenas fijas?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Escala a miles de cuentas sin duplicar condicionales."><input type="radio" name="mwebl4q1" value="a" /> Porque permite atender cualquier identificador de recurso con una única regla limpia.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es por diseño general del enrutamiento."><input type="radio" name="mwebl4q1" value="b" /> Porque Python prohíbe usar <code>==</code> con strings.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo afecta cómo se identifican rutas y parámetros."><input type="radio" name="mwebl4q1" value="c" /> Para acelerar <code>json.dumps</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso MDB: ¿qué debes garantizar antes de modificar el estado del repositorio en un <code>POST</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita estados inconsistentes ante peticiones erróneas."><input type="radio" name="mwebl4q2" value="a" /> Validar que el JSON sea válido y cumpla todas las reglas de negocio; si falla, el repositorio no debe cambiar nada.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: corrompería los datos si la validación falla."><input type="radio" name="mwebl4q2" value="b" /> Guardar primero y validar después.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los errores de validación deben devolver 400, 409 o 422."><input type="radio" name="mwebl4q2" value="c" /> Devolver siempre <code>200 OK</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. En el estándar WSGI de Python, ¿qué tipo de dato debe entregar la función aplicación al servidor?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! WSGI trabaja con bytes codificados."><input type="radio" name="mwebl4q3" value="a" /> Un iterable de objetos <code>bytes</code> (por ejemplo <code>[texto.encode('utf-8')]</code>).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: debe serializarse y codificarse en bytes."><input type="radio" name="mwebl4q3" value="b" /> Un diccionario de Python sin serializar.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el estado y cabeceras se pasan a start_response."><input type="radio" name="mwebl4q3" value="c" /> Un entero con el código HTTP únicamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Extrae parámetros de ruta por segmentos o expresiones regulares en vez de cadenas fijas. (2) Valida JSON y reglas de negocio antes de mutar el repositorio. (3) Responde <code>400</code>, <code>404</code>, <code>409</code> o <code>422</code> con precisión. (4) WSGI (<code>wsgiref.util</code>) permite probar aplicaciones web puras con diccionarios en memoria. (5) Frameworks como Flask o FastAPI automatizan estas mismas piezas.<br>
+  <strong>Qué sigue:</strong> en la Lección 5 aplicarás reglas esenciales de seguridad para APIs: tokens, secretos, límites y prevención de inyecciones.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mweb-4-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-4-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-4-3"></div>
+
+  </main>
+</body>
+</html>

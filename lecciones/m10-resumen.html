@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 10 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 10 En este módulo aprendiste a construir una red de seguridad automática para tu código con unittest . Ahora entiendes la diferencia..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m10-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 10 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 10 En este módulo aprendiste a construir una red de seguridad automática para tu código con unittest . Ahora entiendes la diferencia..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m10-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 10 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 10 En este módulo aprendiste a construir una red de seguridad automática para tu código con unittest . Ahora entiendes la diferencia..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 10","description":"Resumen del Módulo 10 En este módulo aprendiste a construir una red de seguridad automática para tu código con unittest . Ahora entiendes la diferencia...","url":"https://nicojjl.github.io/python-book-es/lecciones/m10-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m10-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m10-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 10. Probar tu código</strong></p>
+    <h1>Resumen del Módulo 10</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 10</h1>
+      <p>
+        En este módulo aprendiste a construir una red de seguridad automática para tu código con <code>unittest</code>.
+        Ahora entiendes la diferencia entre probar a mano y contar con evidencia reproducible, sabes distinguir
+        <code>FAIL</code> de <code>ERROR</code> en Python 3.12, dominas las aserciones expresivas
+        (<code>assertEqual</code>, <code>assertAlmostEqual</code>, <code>assertIn</code>, <code>assertRaises</code>) y
+        usas <code>setUp(self)</code> para aislar instancias en clases con estado.
+      </p>
+      <p>
+        También aplicaste el patrón AAA, el ciclo TDD (Rojo → Verde → Refactor) y la verificación frente a mutantes para
+        comprobar que tus pruebas realmente detectan bugs en casos típicos, casos borde y casos de error.
+      </p>
+
+      <h2>Insignias del Módulo 10</h2>
+      <div id="m10-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m10-b1">
+          <div class="mod-badge-title">🧪 Primer test</div>
+          <div class="mod-badge-desc">Completa los ejercicios 11-1 y 11-2 o la Lección 1.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m10-b2">
+          <div class="mod-badge-title">🏛️ Probador de clases</div>
+          <div class="mod-badge-desc">Completa el ejercicio 11-3 o la Lección 2.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m10-b3">
+          <div class="mod-badge-title">🟢 Semáforo verde</div>
+          <div class="mod-badge-desc">Completa 11-1, 11-2 y 11-3 con todas las pruebas en verde.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m10-b4">
+          <div class="mod-badge-title">🔁 Amante del TDD</div>
+          <div class="mod-badge-desc">Completa los 3 pasos del mini ejemplo de TDD en la Lección 3.</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 10</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m10-cheatsheet-print">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m10-cheatsheet-download">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Caso de prueba</td><td><code>class TestX(unittest.TestCase):</code></td><td>Agrupa métodos <code>test_*</code> verificables.</td></tr>
+          <tr><td>Igualdad exacta</td><td><code>self.assertEqual(a, b)</code></td><td>Verifica retorno exacto en enteros, textos y colecciones.</td></tr>
+          <tr><td>Flotantes</td><td><code>self.assertAlmostEqual(a, b)</code></td><td>Evita falsos fallos por decimales binarios.</td></tr>
+          <tr><td>Pertenencia</td><td><code>self.assertIn(x, lista)</code></td><td>Comprueba que un elemento o subcadena esté presente.</td></tr>
+          <tr><td>Excepciones</td><td><code>with self.assertRaises(ValueError):</code></td><td>Valida que entradas erróneas disparen la excepción esperada.</td></tr>
+          <tr><td>Aislamiento</td><td><code>def setUp(self):</code></td><td>Crea instancias frescas antes de cada método <code>test_*</code>.</td></tr>
+          <tr><td>Ciclo TDD</td><td>Rojo → Verde → Refactor</td><td>Ver fallar la prueba antes de escribir el código mínimo.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores típicos para recordar</h2>
+      <ul>
+        <li>Olvidar el prefijo <code>test_</code> en el nombre del método (<code>unittest</code> lo ignora en silencio).</li>
+        <li>Escribir <code>setup()</code> en minúsculas en vez de <code>setUp()</code>, dejando atributos sin inicializar.</li>
+        <li>Dejar pruebas vacías con <code>pass</code> o aserciones triviales como <code>self.assertTrue(True)</code> que nunca detectan mutantes.</li>
+        <li>Comparar flotantes con <code>assertEqual(0.1 + 0.2, 0.3)</code> en lugar de <code>assertAlmostEqual</code>.</li>
+      </ul>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final antes de pasar al Módulo 11.</p>
+
+      <div id="mod10-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Con qué prefijo deben empezar los métodos dentro de <code>unittest.TestCase</code> para ejecutarse automáticamente?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q1" value="a" /> <code>check_</code></label>
+            <label class="quiz-option"><input type="radio" name="m10q1" value="b" /> <code>test_</code></label>
+            <label class="quiz-option"><input type="radio" name="m10q1" value="c" /> <code>run_</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. ¿Qué significa un punto (<code>.</code>) en la salida de <code>unittest</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q2" value="a" /> Que una prueba unitaria pasó correctamente.</label>
+            <label class="quiz-option"><input type="radio" name="m10q2" value="b" /> Que la prueba fue omitida.</label>
+            <label class="quiz-option"><input type="radio" name="m10q2" value="c" /> Que ocurrió un error de sintaxis.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. ¿Cuál es la diferencia entre <code>F</code> y <code>E</code> en <code>unittest</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q3" value="a" /> Son sinónimos.</label>
+            <label class="quiz-option"><input type="radio" name="m10q3" value="b" /> <code>F</code> es error de sintaxis y <code>E</code> es éxito.</label>
+            <label class="quiz-option"><input type="radio" name="m10q3" value="c" /> <code>F</code> indica que falló una aserción (<code>assert*</code>); <code>E</code> indica que el código lanzó una excepción no capturada.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. Si una prueba que representa un requisito correcto falla al cambiar tu función, ¿qué debes hacer?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q4" value="a" /> Borrar la prueba.</label>
+            <label class="quiz-option"><input type="radio" name="m10q4" value="b" /> Corregir el código de la función para que cumpla el requisito.</label>
+            <label class="quiz-option"><input type="radio" name="m10q4" value="c" /> Cambiar el valor esperado en la prueba para que coincida con el bug.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">5. ¿Qué método usas para comprobar que un elemento está dentro de una lista?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q5" value="a" /> <code>self.assertIn(elemento, lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m10q5" value="b" /> <code>self.assertEqual(elemento, lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m10q5" value="c" /> <code>self.assertFalse(elemento)</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">6. ¿Cuándo se ejecuta el método <code>setUp(self)</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q6" value="a" /> Solo una vez al final de todas las pruebas.</label>
+            <label class="quiz-option"><input type="radio" name="m10q6" value="b" /> Únicamente si una prueba falla.</label>
+            <label class="quiz-option"><input type="radio" name="m10q6" value="c" /> Antes de cada método <code>test_*</code>, creando objetos limpios e independientes.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Por qué añadimos <code>argv=[""], exit=False</code> en <code>unittest.main(...)</code> en Pyodide?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q7" value="a" /> Para desactivar las aserciones.</label>
+            <label class="quiz-option"><input type="radio" name="m10q7" value="b" /> Para que <code>unittest</code> no intente leer argumentos CLI ni cerrar el intérprete con <code>SystemExit</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m10q7" value="c" /> Para ejecutar solo la primera prueba.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">8. ¿Qué son los "casos límite" al diseñar pruebas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q8" value="a" /> Entradas extremas o especiales como cadenas vacías, cero o números negativos.</label>
+            <label class="quiz-option"><input type="radio" name="m10q8" value="b" /> Pruebas que siempre deben fallar.</label>
+            <label class="quiz-option"><input type="radio" name="m10q8" value="c" /> Comentarios al final del archivo.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">9. ¿Cuál es el ciclo clásico de TDD?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q9" value="a" /> Escribir todo el programa y probarlo al mes siguiente.</label>
+            <label class="quiz-option"><input type="radio" name="m10q9" value="b" /> Borrar pruebas → Escribir código → Imprimir.</label>
+            <label class="quiz-option"><input type="radio" name="m10q9" value="c" /> Prueba que falla (Rojo) → Código mínimo que pasa (Verde) → Refactorizar.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. ¿Qué método de <code>unittest</code> permite verificar que una función lanza una excepción concreta?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m10q10" value="a" /> <code>self.assertError()</code></label>
+            <label class="quiz-option"><input type="radio" name="m10q10" value="b" /> <code>self.assertRaises()</code></label>
+            <label class="quiz-option"><input type="radio" name="m10q10" value="c" /> <code>self.assertExcept()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <p class="lesson-next">
+        <strong>Siguiente paso:</strong> En el <a href="#m11-leccion-1">Módulo 11 · Lección 1</a> aprenderás a escribir
+        código más limpio, conciso y expresivo al estilo pythónico.
+      </p>
+
+  </main>
+</body>
+</html>

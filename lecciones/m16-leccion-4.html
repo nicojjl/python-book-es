@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Árboles y BST completo — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Árboles y BST completo — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Árboles y BST completo — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Árboles y BST completo","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Lección 5. Árboles y BST completo</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-leccion-3">Búsqueda y ordenamiento (M16-L4)</a> y <a href="#m12-leccion-5">Recursión (M12-L5)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Implementar un árbol binario de búsqueda (BST) completo desde cero: inserción, búsqueda y cálculo de altura.</li>
+            <li>Recorrer un árbol en profundidad (In-Order, Pre-Order, Post-Order) y por niveles (BFS con cola).</li>
+            <li>Analizar cuándo un BST mantiene operaciones en <code>O(log n)</code> y cuándo se degenera a <code>O(n)</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 5: Árboles y BST completo</h1>
+
+      <p>Una lista ordenada permite búsqueda binaria en <code>O(log n)</code>, pero insertar un elemento nuevo en el medio cuesta <code>O(n)</code> porque hay que desplazar el resto. Un <strong>Árbol Binario de Búsqueda (BST)</strong> combina lo mejor de ambos mundos: organiza los datos en una jerarquía de nodos donde todo valor en el subárbol izquierdo es estrictamente menor que el nodo actual y todo valor en el subárbol derecho es mayor. Si el árbol se mantiene equilibrado, tanto buscar como insertar cuestan <code>O(log n)</code>.</p>
+
+      <h2>1. Inserción y búsqueda en un BST desde cero</h2>
+      <p><strong>Problema:</strong> mantener una colección ordenada dinámica con inserción y búsqueda rápidas. <strong>Idea:</strong> cada <code>NodoBST</code> guarda <code>valor</code>, <code>izq</code> y <code>der</code>. Para insertar un valor nuevo partiendo desde <code>raiz</code>, bajas a la izquierda si es menor o a la derecha si es mayor hasta encontrar un hueco <code>None</code>. Para buscar haces el mismo descenso descartando la mitad del árbol en cada nivel.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Inserción</th><th scope="col">Camino recorrido</th><th scope="col">Posición final</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>50</code></td><td>Árbol vacío</td><td>Raíz = <code>50</code></td></tr>
+          <tr><td><code>30</code></td><td><code>30 &lt; 50</code> → izq</td><td>Hijo izquierdo de <code>50</code></td></tr>
+          <tr><td><code>70</code></td><td><code>70 &gt; 50</code> → der</td><td>Hijo derecho de <code>50</code></td></tr>
+          <tr><td><code>40</code></td><td><code>40 &lt; 50</code> → izq, <code>40 &gt; 30</code> → der</td><td>Hijo derecho de <code>30</code></td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Insertamos <code>[50, 30, 70, 20, 40, 60, 80]</code> en nuestro <code>BST</code>. ¿Qué secuencia devuelve el recorrido <code>in_order()</code> y cuál es la altura del árbol?</p>
+      </details>
+
+      <div class="code-playground" data-filename="bst_completo.py">
+        <textarea class="code-editor" spellcheck="false">class NodoBST:
+    def __init__(self, valor):
+        self.valor = valor
+        self.izq = None
+        self.der = None
+
+class BST:
+    # Invariante BST: todo valor en nodo.izq < nodo.valor < todo valor en nodo.der
+    def __init__(self):
+        self.raiz = None
+
+    def insertar(self, valor):
+        if self.raiz is None:
+            self.raiz = NodoBST(valor)
+            return
+        actual = self.raiz
+        while True:
+            if valor < actual.valor:
+                if actual.izq is None:
+                    actual.izq = NodoBST(valor)
+                    return
+                actual = actual.izq
+            elif valor > actual.valor:
+                if actual.der is None:
+                    actual.der = NodoBST(valor)
+                    return
+                actual = actual.der
+            else:
+                return  # duplicado ignorado
+
+    def buscar(self, objetivo):
+        actual = self.raiz
+        while actual is not None:
+            if objetivo == actual.valor:
+                return True
+            actual = actual.izq if objetivo < actual.valor else actual.der
+        return False
+
+    def in_order(self, nodo=None, inicio=True):
+        if inicio:
+            nodo = self.raiz
+        if nodo is None:
+            return []
+        return self.in_order(nodo.izq, False) + [nodo.valor] + self.in_order(nodo.der, False)
+
+arbol = BST()
+for v in [50, 30, 70, 20, 40, 60, 80]:
+    arbol.insertar(v)
+print("In-Order (ordenado):", arbol.in_order())
+print("¿Está 40?:", arbol.buscar(40), "| ¿Está 99?:", arbol.buscar(99))</textarea>
+      </div>
+
+      <h3>Visualizador interactivo de BST</h3>
+      <div id="m16-bst-viz" class="viz-card"></div>
+
+      <p>Un árbol binario de búsqueda (BST) mantiene una invariante elegante en cada nodo: todas las claves del subárbol izquierdo son estrictamente menores que la clave del nodo actual, y todas las del subárbol derecho son mayores. Gracias a esa regla, el recorrido <strong>in-order</strong> (izquierda, raíz, derecha) visita las claves exactamente en orden ascendente, mientras que <strong>pre-order</strong> resulta ideal para serializar la estructura y <strong>post-order</strong> permite calcular métricas agregadas desde las hojas hacia arriba, como la altura del árbol o el peso total de una jerarquía.</p>
+<p>Sin embargo, el rendimiento de un BST depende por completo de su altura <em>h</em>. Si los datos llegan bien distribuidos, el árbol permanece aproximadamente balanceado con altura cercana a log₂(n) y las búsquedas e inserciones toman O(log n). Pero si insertas claves ya ordenadas —por ejemplo, números de boleta correlativos o marcas de tiempo crecientes—, cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <em>n</em>, degradando todas las operaciones a O(n). Por eso las bases de datos y sistemas de índices en producción emplean variantes autobalanceadas (como árboles AVL, Rojo-Negro o B-Trees) que rotan nodos para mantener la altura logarítmica.</p>
+<p>Otro error frecuente al validar un BST consiste en comprobar únicamente que cada hijo izquierdo sea menor que su padre directo y cada hijo derecho sea mayor. Esa verificación local falla cuando un nieto viola el límite de un ancestro superior; la validación correcta propaga siempre un rango permitido <code>(minimo, maximo)</code> al descender recursivamente por cada rama.</p>
+<h2>2. Los tres recorridos en profundidad y recorrido por niveles</h2>
+      <p>Existen cuatro formas clásicas de visitar todos los nodos en tiempo <code>O(n)</code>:</p>
+      <ul>
+        <li><strong>In-Order (Izq → Raíz → Der):</strong> en un BST devuelve los elementos en estricto <strong>orden ascendente</strong>.</li>
+        <li><strong>Pre-Order (Raíz → Izq → Der):</strong> útil para copiar o serializar la estructura exacta del árbol.</li>
+        <li><strong>Post-Order (Izq → Der → Raíz):</strong> procesa hijos antes que padres (ideal para calcular tamaños de carpetas o evaluar expresiones).</li>
+        <li><strong>Por niveles (BFS):</strong> usa una cola FIFO para visitar nivel por nivel desde la raíz hacia las hojas.</li>
+      </ul>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Sobre un árbol con raíz <code>50</code> e hijos <code>30</code> y <code>70</code>, ¿qué elemento sale primero en Pre-Order y cuál sale último en Post-Order?</p>
+      </details>
+
+      <div class="code-playground" data-filename="recorridos_bst.py">
+        <textarea class="code-editor" spellcheck="false">from collections import deque
+
+class Nodo:
+    def __init__(self, v, izq=None, der=None):
+        self.v, self.izq, self.der = v, izq, der
+
+def pre_order(n):
+    return [] if n is None else [n.v] + pre_order(n.izq) + pre_order(n.der)
+
+def post_order(n):
+    return [] if n is None else post_order(n.izq) + post_order(n.der) + [n.v]
+
+def por_niveles(raiz):
+    if raiz is None:
+        return []
+    res, cola = [], deque([raiz])
+    while cola:
+        actual = cola.popleft()
+        res.append(actual.v)
+        if actual.izq:
+            cola.append(actual.izq)
+        if actual.der:
+            cola.append(actual.der)
+    return res
+
+raiz = Nodo(50, Nodo(30, Nodo(20), Nodo(40)), Nodo(70, Nodo(60), Nodo(80)))
+print("Pre-Order :", pre_order(raiz))
+print("Post-Order:", post_order(raiz))
+print("Niveles   :", por_niveles(raiz))</textarea>
+      </div>
+
+      <h2>3. Árbol degenerado y la trampa de la recursión sin caso base</h2>
+      <p>Si insertas claves ya ordenadas (<code>1, 2, 3, 4, 5...</code>) en un BST simple sin autobalanceo, cada nodo nuevo cae siempre a la derecha y el árbol degenera en una lista enlazada de altura <code>n</code>, haciendo que la búsqueda baje a <code>O(n)</code>. En bases de datos reales se usan árboles autobalanceados (AVL, Rojo-Negro o B-Trees) que mantienen altura <code>O(log n)</code>. Y al escribir recorridos recursivos, olvidar el caso base <code>if nodo is None: return ...</code> provoca un <code>RecursionError</code> inmediato.</p>
+
+      <div class="code-playground" data-filename="error_recursion_sin_base.py" data-expected-error="RecursionError">
+        <textarea class="code-editor" spellcheck="false">def contar_sin_base(n):
+    return 1 + contar_sin_base(n - 1)
+
+contar_sin_base(5)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: recursión sin caso base (<code>RecursionError</code>)</div>
+        <p>Olvidar detener la recursión cuando <code>nodo is None</code> agota la pila de llamadas (~1000 marcos en Python 3.12) y lanza <code>RecursionError: maximum recursion depth exceeded</code>.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: confundir altura de árbol vacío (0) con árbol de un nodo (1)</div>
+        <p>Define siempre la convención de altura antes de programar: si un árbol vacío tiene altura <code>0</code> y una hoja tiene altura <code>1</code>, la fórmula es <code>1 + max(altura(n.izq), altura(n.der))</code>.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 5</div>
+        <p>Un BST indexado por monto de transacción permite consultar rangos (por ejemplo, todos los movimientos entre 5 000 y 20 000 CLP en orden ascendente) recorriendo únicamente la rama relevante con In-Order.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué recorrido sobre un BST devuelve siempre todos sus valores en orden ascendente?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Pre-Order visita primero la raíz antes que los valores menores de la izquierda."><input type="radio" name="m16l5q1" value="a" /> Pre-Order</label>
+          <label class="quiz-option" data-feedback="¡Correcto! In-Order visita izquierda (menores), luego raíz y luego derecha (mayores)."><input type="radio" name="m16l5q1" value="b" /> In-Order</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Post-Order deja la raíz al final."><input type="radio" name="m16l5q1" value="c" /> Post-Order</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M15) Si un recorrido recursivo de árbol falla con <code>RecursionError</code>, ¿qué deberías comprobar primero al depurarlo?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: pyproject.toml no controla casos base de funciones."><input type="radio" name="m16l5q2" value="a" /> El archivo <code>pyproject.toml</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: .gitignore no afecta la ejecución de Python."><input type="radio" name="m16l5q2" value="b" /> El archivo <code>.gitignore</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: verifica el caso base (nodo is None) y que cada llamada recursiva avance hacia un subárbol más pequeño."><input type="radio" name="m16l5q2" value="c" /> Que exista el caso base <code>if nodo is None:</code> y que la recursión descienda a los hijos.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué estructura auxiliar utiliza el recorrido por niveles (BFS) de un árbol?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Una cola FIFO garantiza visitar todos los nodos de un nivel antes de bajar al siguiente."><input type="radio" name="m16l5q3" value="a" /> Una cola FIFO.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: una pila LIFO realiza recorrido en profundidad (DFS), no por niveles."><input type="radio" name="m16l5q3" value="b" /> Una pila LIFO.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un conjunto no conserva el orden de niveles."><input type="radio" name="m16l5q3" value="c" /> Un conjunto desordenado.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Un BST mantiene la invariante <code>izq &lt; nodo &lt; der</code> para buscar e insertar en <code>O(log n)</code> promedio.</li>
+          <li>In-Order devuelve un BST ordenado; Pre-Order y Post-Order sirven para clonar y evaluar subárboles.</li>
+          <li>El recorrido por niveles usa una cola FIFO en tiempo <code>O(n)</code>.</li>
+          <li>Insertar datos ya ordenados degenera un BST simple a altura <code>O(n)</code>.</li>
+          <li>Toda función recursiva sobre árboles exige caso base <code>if nodo is None:</code> para evitar <code>RecursionError</code>.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-leccion-5">Lección 6</a> generalizarás los árboles a grafos con ciclos usando BFS y DFS.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-11"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-12"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-13"></div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Archivos y rutas: pathlib y csv — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Archivos y pathlib (M9-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Manipular rutas, carpetas y..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Archivos y rutas: pathlib y csv — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Archivos y pathlib (M9-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Manipular rutas, carpetas y..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Archivos y rutas: pathlib y csv — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Archivos y pathlib (M9-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Manipular rutas, carpetas y..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Archivos y rutas: pathlib y csv","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Archivos y pathlib (M9-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Manipular rutas, carpetas y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m14-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m14-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 14. Errores, Recursos y Datos</strong></p>
+    <h1>Lección 5. Archivos y rutas: pathlib y csv</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m9-leccion-1">Archivos y pathlib (M9-L1)</a> y <a href="#m14-leccion-2">Contextos (M14-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Manipular rutas, carpetas y extensiones de forma multiplataforma con <code>pathlib.Path</code>.</li>
+            <li>Leer y escribir tablas estructuradas con <code>csv.DictReader</code> y <code>csv.DictWriter</code> usando <code>newline=""</code>.</li>
+            <li>Manejar archivos ausentes (<code>FileNotFoundError</code>) y columnas numéricas convertidas desde cadenas CSV.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 14 · Lección 5: Archivos y rutas: <code>pathlib</code> y <code>csv</code></h1>
+
+      <p>Una feria agrícola en Talca exporta sus ventas diarias en archivos <code>.csv</code> para abrirlos en planillas de cálculo. Quien intenta leer un CSV haciendo <code>linea.split(",")</code> pronto tropieza con nombres que contienen comas entre comillas (<code>"Queso, artesanal"</code>) o con rutas concatenadas a mano con barras invertidas que fallan al cambiar de sistema operativo. En esta lección combinarás <code>pathlib.Path</code> para trabajar con carpetas y rutas portables junto con el módulo estándar <code>csv</code> para leer y generar tablas limpias en el sistema de archivos virtual (VFS).</p>
+
+      <h2>1. Rutas orientadas a objetos con <code>pathlib.Path</code></h2>
+      <p>En lugar de concatenar cadenas con <code>os.path.join</code>, <code>Path</code> trata cada ruta como un objeto con propiedades expresivas: <code>ruta.name</code> (nombre con extensión), <code>ruta.stem</code> (nombre sin extensión), <code>ruta.suffix</code> (extensión como <code>".csv"</code>), <code>ruta.parent</code> (carpeta contenedora) y <code>ruta.mkdir(parents=True, exist_ok=True)</code> para crear carpetas anidadas sin error si ya existen. También puedes buscar archivos por patrón con <code>carpeta.glob("*.csv")</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Creamos una subcarpeta <code>reportes/2026</code> en el VFS, escribimos dos archivos y consultamos <code>ruta.stem</code>, <code>ruta.suffix</code> y los nombres encontrados con <code>sorted(p.name for p in base.glob("*.txt"))</code>. ¿Cuántos archivos aparecerán?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="pathlib_avanzado.py">
+        <textarea class="code-editor" spellcheck="false">from pathlib import Path
+
+base = Path("reportes") / "2026"
+base.mkdir(parents=True, exist_ok=True)
+(base / "enero.txt").write_text("Ventas enero: 450000\n", encoding="utf-8")
+(base / "febrero.txt").write_text("Ventas febrero: 520000\n", encoding="utf-8")
+
+ruta = base / "enero.txt"
+print("name:", ruta.name, "| stem:", ruta.stem, "| suffix:", ruta.suffix)
+print("Archivos .txt:", sorted(p.name for p in base.glob("*.txt")))</textarea>
+      </div>
+
+      <h2>2. Lectura y escritura segura con <code>csv.DictWriter</code> y <code>csv.DictReader</code></h2>
+      <p>El módulo estándar <code>csv</code> maneja automáticamente comillas, comas internas y saltos de línea. Trabajar con <code>DictWriter</code> y <code>DictReader</code> te permite referirte a cada columna por su nombre de encabezado (<code>fila["producto"]</code>, <code>fila["monto"]</code>) en vez de recordar si el precio era la columna <code>[2]</code> o <code>[3]</code>. Dos reglas obligatorias al trabajar con <code>csv</code>: abre siempre el archivo con <code>newline=""</code> y <code>encoding="utf-8"</code>, y recuerda que <code>DictReader</code> entrega <strong>todos los valores como cadenas (<code>str</code>)</strong>, por lo que debes convertir los campos numéricos explícitamente con <code>int()</code> o <code>float()</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Escribimos dos ventas (una con coma dentro del nombre: <code>"Miel, ulmo"</code>) en <code>ventas.csv</code> y luego sumamos sus montos convirtiendo <code>int(fila["monto"])</code>. ¿Cuál será el total?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="csv_dict_demo.py">
+        <textarea class="code-editor" spellcheck="false">import csv
+
+ventas = [
+    {"producto": "Miel, ulmo", "monto": 6500},
+    {"producto": "Queso de cabra", "monto": 4800},
+]
+
+with open("ventas.csv", "w", encoding="utf-8", newline="") as f:
+    escritor = csv.DictWriter(f, fieldnames=["producto", "monto"])
+    escritor.writeheader()
+    escritor.writerows(ventas)
+
+total = 0
+with open("ventas.csv", encoding="utf-8", newline="") as f:
+    for fila in csv.DictReader(f):
+        total += int(fila["monto"])
+        print(fila["producto"], "->", fila["monto"])
+print("Total recaudado:", total)</textarea>
+      </div>
+
+      <h2>3. Errores reales al trabajar con rutas y CSV</h2>
+      <p>Al leer archivos del sistema siempre debes prever que una ruta no exista: Python 3.12 lanza <code>FileNotFoundError</code>. En lugar de asumir que el archivo siempre está presente, combina <code>Path</code> con <code>try / except FileNotFoundError</code> (o devuelve una colección vacía según la especificación de tu módulo).</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: abrir un CSV inexistente (<code>FileNotFoundError</code>)</div>
+        <p>Intentar leer una ruta que aún no se ha generado detiene el programa con <code>FileNotFoundError: [Errno 2] No such file or directory: 'faltante.csv'</code>. Captura <code>FileNotFoundError</code> explícitamente o valida con <code>ruta.exists()</code> antes de procesar.</p>
+      </div>
+
+      <div class="code-playground" data-vfs="true" data-filename="error_csv_faltante.py" data-expected-error="FileNotFoundError">
+        <textarea class="code-editor" spellcheck="false">import csv
+
+with open("faltante.csv", encoding="utf-8", newline="") as f:
+    print(list(csv.DictReader(f)))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: sumar valores de <code>csv.DictReader</code> sin convertir a <code>int</code>/<code>float</code></div>
+        <p>Como el formato CSV es puro texto, <code>fila["monto"] + fila["monto"]</code> concatena cadenas (<code>"65006500"</code>) en lugar de sumar números. Convierte siempre los campos numéricos al leerlos y olvida el <code>linea.split(",")</code> manual que se rompe en cuanto un texto contiene comas.</p>
+      </div>
+
+      <p>En proyectos de datos latinoamericanos —como planillas de ventas de ferias, registros de asistencia escolar o exportaciones bancarias—, a menudo encontrarás archivos CSV generados por Excel en español que utilizan punto y coma (<code>;</code>) como delimitador en lugar de coma. El módulo estándar <code>csv</code> resuelve ese caso con un solo argumento: <code>csv.DictReader(f, delimiter=";")</code>. Asimismo, al escribir archivos con <code>DictWriter</code>, pasar <code>extrasaction="ignore"</code> te permite ignorar claves adicionales de tus diccionarios que no formen parte de <code>fieldnames</code> sin lanzar <code>ValueError</code>.</p>
+      <p>Combinar <code>pathlib.Path</code> para resolver rutas relativas limpias (<code>carpeta / "ventas.csv"</code>), <code>mkdir(parents=True, exist_ok=True)</code> para asegurar que el directorio destino exista y <code>csv.DictWriter</code> con <code>newline=""</code> y <code>encoding="utf-8"</code> elimina casi por completo los errores clásicos de portabilidad entre sistemas operativos. Además, comprobar <code>ruta.is_file()</code> antes de procesar lotes de archivos obtenidos con <code>glob()</code> evita intentar abrir subcarpetas por accidente. Veamos también por qué <code>pathlib</code> supera a las cadenas de texto tradicionales cuando el proyecto crece: con <code>ruta.with_suffix(".json")</code> puedes derivar el nombre de un archivo hermano sin trocear cadenas con <code>.split(".")</code> (que falla apenas un nombre contiene dos puntos como <code>reporte.v2.csv</code>); con <code>ruta.resolve()</code> obtienes la ruta absoluta canónica cuando necesitas depurar desde qué carpeta se ejecutó un script; y con <code>ruta.read_text(encoding="utf-8")</code> o <code>ruta.write_text(..., encoding="utf-8")</code> resuelves lecturas y escrituras breves en una sola línea segura que abre y cierra el archivo automáticamente.</p>
+      <p>Respecto a los archivos tabulares, cuando trabajes con conjuntos de datos muy grandes (decenas o cientos de miles de filas de transacciones), recuerda que <code>csv.DictReader</code> es un iterador perezoso: igual que al recorrer un archivo de texto línea por línea, procesa una sola fila en memoria cada vez en lugar de cargar toda la tabla en RAM. Evita llamar a <code>list(csv.DictReader(f))</code> si solo necesitas calcular una suma, un promedio o filtrar filas hacia otro archivo de salida. Otra buena práctica al generar archivos CSV de exportación en sistemas bancarios o de ferias es incluir siempre el encabezado con <code>writeheader()</code> y verificar que las columnas coincidan exactamente con <code>fieldnames</code>: así cualquier persona del equipo puede abrir el archivo en LibreOffice Calc, Google Sheets o pandas sin corregir nombres de columnas manualmente. Además, guardar las rutas de trabajo como objetos <code>Path</code> desde el constructor de tus clases te permite validar su extensión y existencia antes de iniciar un proceso largo.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 5</div>
+        <p>Añadimos la exportación de la cartola de <code>Transaccion</code> a formato CSV usando <code>pathlib.Path</code> y <code>csv.DictWriter</code> con <code>newline=""</code> para abrirla en cualquier hoja de cálculo.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Por qué conviene pasar <code>newline=""</code> al abrir un archivo para <code>csv.DictWriter</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: no elimina los encabezados; controla cómo se traducen los saltos de línea."><input type="radio" name="m14l5q1" value="a" /> Para omitir los encabezados de columna.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Permite que el módulo csv gestione los saltos de línea sin insertar filas en blanco dobles en Windows."><input type="radio" name="m14l5q1" value="b" /> Para evitar líneas en blanco duplicadas al delegar los saltos de línea al módulo <code>csv</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: csv siempre lee cadenas; newline='' no cambia los tipos de datos."><input type="radio" name="m14l5q1" value="c" /> Para convertir automáticamente los números a <code>int</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M13) Al escribir <code>Path("datos") / "ventas.csv"</code>, ¿qué método especial de Python implementa el operador <code>/</code> en <code>Path</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: Path sobrecarga __truediv__ para unir segmentos de ruta con el operador /."><input type="radio" name="m14l5q2" value="a" /> Sobrecarga de operadores (<code>__truediv__</code>).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: __len__ responde a len(), no al operador /."><input type="radio" name="m14l5q2" value="b" /> <code>__len__</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: __slots__ gestiona atributos en memoria."><input type="radio" name="m14l5q2" value="c" /> <code>__slots__</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Dado <code>p = Path("carpeta/ventas_2026.csv")</code>, ¿qué devuelve <code>p.stem</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: '.csv' lo devuelve p.suffix."><input type="radio" name="m14l5q3" value="a" /> <code>".csv"</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: 'ventas_2026.csv' lo devuelve p.name."><input type="radio" name="m14l5q3" value="b" /> <code>"ventas_2026.csv"</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! p.stem devuelve el nombre del archivo sin su extensión final."><input type="radio" name="m14l5q3" value="c" /> <code>"ventas_2026"</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>pathlib.Path</code> manipula rutas, nombres (<code>.stem</code>, <code>.suffix</code>) y carpetas (<code>.mkdir</code>, <code>.glob</code>) de forma portable.</li>
+          <li>Usa <code>csv.DictWriter</code> y <code>csv.DictReader</code> en lugar de <code>linea.split(",")</code> manual.</li>
+          <li>Abre todo archivo CSV con <code>encoding="utf-8"</code> y <code>newline=""</code>.</li>
+          <li>Convierte siempre los valores numéricos leídos desde CSV porque todos llegan como <code>str</code>.</li>
+          <li>Protege la lectura con <code>FileNotFoundError</code> cuando el archivo pueda no existir todavía.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m14-l6">Lección 6</a> combinarás <code>json</code> con serializadores <code>default=</code> propios y fechas deterministas con <code>datetime</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e14-6"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m14-5-2"></div>
+
+  </main>
+</body>
+</html>

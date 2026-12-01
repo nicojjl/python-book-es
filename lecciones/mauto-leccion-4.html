@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging — Libro de Python</title>
+  <meta name="description" content="Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Automatizar archivos..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging — Libro de Python" />
+  <meta property="og:description" content="Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Automatizar archivos..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging — Libro de Python" />
+  <meta name="twitter:description" content="Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Automatizar archivos..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging","description":"Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Automatizar archivos...","url":"https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mauto-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mauto-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Automatización</strong></p>
+    <h1>Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 4. Entrada y salida de un script: stdin, stdout/stderr, CSV/JSON y logging</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mauto-leccion-3">Automatizar archivos (AUTO-L3)</a> y <a href="#m14-leccion-4">CSV/JSON y logging (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Separar la salida de datos útiles (<code>stdout</code>) de los avisos y errores (<code>stderr</code>) para permitir tuberías limpias.</li>
+      <li>Producir salidas estructuradas en texto legible, CSV o JSON según lo que pida quien consume el script.</li>
+      <li>Registrar eventos persistentes hacia un archivo de bitácora con <code>logging.FileHandler</code> sin contaminar <code>stdout</code>.</li>
+    </ul>
+  </div>
+</section>
+<p>Cuando automatizas flujos de trabajo conectando la salida de un script con la entrada de otro (por ejemplo, exportar ventas en JSON y pasárselas a otro programa), imprimir mensajes decorativos como <code>"Cargando..."</code> en la salida estándar rompe al programa receptor con un error de formato. Por eso los sistemas UNIX y Windows separan dos canales distintos: <strong><code>stdout</code></strong> para el resultado limpio del programa y <strong><code>stderr</code></strong> para diagnósticos y errores.</p>
+<h2>1. <code>stdin</code>, <code>stdout</code> y <code>stderr</code>: canales separados</h2>
+<p>En Python, <code>print(dato)</code> escribe por defecto en <code>sys.stdout</code>, mientras que <code>print(error, file=sys.stderr)</code> envía el diagnóstico al canal de errores. Si tu script recibe líneas desde <code>sys.stdin</code> (o desde un objeto <code>io.StringIO</code> en pruebas), puede procesar flujos línea por línea sin cargar archivos gigantes en memoria y emitir JSON válido en <code>stdout</code> manteniendo los avisos de líneas inválidas en <code>stderr</code>.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si un script lee líneas desde un flujo <code>entrada</code> e imprime un JSON válido en <code>stdout</code> mientras manda una advertencia a <code>stderr</code>, ¿puede <code>json.loads()</code> parsear el contenido capturado de <code>stdout</code> sin romperse?</p>
+</details>
+<div class="code-playground" data-filename="stdout_vs_stderr_json.py">
+  <textarea class="code-editor" spellcheck="false">import io
+import json
+import sys
+
+def procesar_flujo(flujo_in, flujo_out, flujo_err):
+    validos = []
+    for num, linea in enumerate(flujo_in, 1):
+        limpia = linea.strip()
+        if not limpia:
+            continue
+        if ":" not in limpia:
+            print(f"Linea {num} ignorada: falta ':'", file=flujo_err)
+            continue
+        clave, val = limpia.split(":", 1)
+        validos.append({"item": clave.strip(), "valor": int(val)})
+    flujo_out.write(json.dumps(validos, ensure_ascii=False))
+
+entrada = io.StringIO("cafe: 6500\nlinea_mala\nmiel: 4800\n")
+out, err = io.StringIO(), io.StringIO()
+procesar_flujo(entrada, out, err)
+print("stdout JSON parseable:", json.loads(out.getvalue()))
+print("stderr diagnostico:   ", err.getvalue().strip())</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Inyectar flujos en funciones de E/S:</strong> pasar <code>flujo_in=sys.stdin, flujo_out=sys.stdout</code> como parámetros con valor por defecto vuelve tu script igual de fácil de ejecutar en consola y de probar en memoria con <code>io.StringIO</code>.
+</div>
+<p>Este diseño por tuberías es el corazón de la filosofía UNIX: cada script hace una sola tarea bien y se comunica mediante texto o JSON por <code>stdout</code>. Si estás procesando un archivo de inventario de una librería en Montevideo con cinco mil filas y tres de ellas tienen un precio mal escrito, tu script no debe abortar todo el lote ni mezclar la advertencia dentro del JSON final. En su lugar, envía las tres advertencias con número de línea a <code>sys.stderr</code>, conserva intacto el arreglo JSON en <code>sys.stdout</code> y, si la política del negocio exige marcar fallo parcial, devuelve un código de salida distinto de cero al finalizar.</p>
+<h2>2. Exportar en CSV o JSON con <code>newline=""</code> y UTF-8</h2>
+<p>Cuando un script automatizado genera reportes para Excel, sistemas contables u otros scripts, los formatos estándar son <strong>CSV</strong> (<code>csv.DictWriter</code>) y <strong>JSON</strong> (<code>json.dump(..., ensure_ascii=False, indent=2)</code>). Recuerda abrir siempre los archivos CSV en escritura con <code>newline=""</code> y <code>encoding="utf-8"</code> para no generar líneas en blanco extra en Windows ni corromper tildes y eñes.</p>
+<p>Elegir entre CSV y JSON depende de quién consumirá el archivo. El formato <strong>CSV</strong> resulta ideal para datos tabulares planos que alguien abrirá en una planilla de cálculo o importará en una base de datos relacional; <code>csv.DictWriter</code> te protege automáticamente de comas o comillas internas en los nombres. En cambio, <strong>JSON</strong> brilla cuando los registros tienen estructuras anidadas (por ejemplo, una boleta con lista de ítems) o cuando otro programa Python o JavaScript leerá los tipos numéricos y booleanos sin tener que volver a convertir cadenas a enteros.</p>
+<div class="code-playground" data-filename="exportar_csv_json.py">
+  <textarea class="code-editor" spellcheck="false">import csv
+import json
+from pathlib import Path
+import tempfile
+
+registros = [
+    {"cuenta": "CL-01", "titular": "Camila", "saldo": 15000},
+    {"cuenta": "CL-02", "titular": "Diego", "saldo": 8500},
+]
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp)
+    csv_path = p / "cuentas.csv"
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["cuenta", "titular", "saldo"])
+        writer.writeheader()
+        writer.writerows(registros)
+
+    json_path = p / "cuentas.json"
+    json_path.write_text(json.dumps(registros, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print("CSV:\n" + csv_path.read_text(encoding="utf-8").strip())
+    print("JSON chars:", len(json_path.read_text(encoding="utf-8")))</textarea>
+</div>
+<p>Por último, cuando tu script corre de madrugada sin nadie mirando la pantalla, necesitas una bitácora persistente con marcas de nivel (<code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>) para reconstruir qué pasó ante cualquier incidente. Usar <code>logging.FileHandler</code> hacia un archivo dedicado deja <code>stdout</code> libre para datos y guarda un historial ordenado en disco.</p>
+<h2>3. Bitácoras con <code>logging</code> a archivo y trampas reales</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Mezclar logs informativos con salida JSON en <code>stdout</code>:</strong> si configuras <code>logging</code> hacia la consola por defecto o pones <code>print("Iniciando...")</code> antes de imprimir JSON, quien lea <code>stdout</code> recibirá texto inválido y fallará con <code>json.JSONDecodeError: Expecting value: line 1 column 1</code>. Envía los logs a un archivo (<code>logging.FileHandler</code>) o a <code>stderr</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Olvidar cerrar el <code>FileHandler</code> al cambiar de archivo de log:</strong> si creas un <code>logging.FileHandler</code> dentro de una función o prueba y no lo cierras ni lo remueves del logger al terminar, el descriptor queda abierto y las siguientes ejecuciones escriben duplicado.
+</div>
+<div class="code-playground" data-filename="logging_a_archivo.py">
+  <textarea class="code-editor" spellcheck="false">import logging
+from pathlib import Path
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    log_path = Path(tmp) / "proceso.log"
+    logger = logging.getLogger("feria_auto_demo")
+    logger.setLevel(logging.INFO)
+    logger.handlers.clear()
+    handler = logging.FileHandler(log_path, encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(levelname)s | %(message)s"))
+    logger.addHandler(handler)
+
+    logger.info("Inicio de lote: 2 cuentas")
+    logger.warning("Cuenta CL-99 omitida por formato")
+    handler.close()
+    logger.removeHandler(handler)
+
+    print("Contenido del log:\n" + log_path.read_text(encoding="utf-8").strip())</textarea>
+</div>
+<p>Recuerda además que en scripts de consola no debes mezclar texto decorativo con datos estructurados: si tu usuario pide <code>--formato json</code>, todo lo que salga por <code>stdout</code> debe ser JSON válido de principio a fin, mientras los conteos de progreso o avisos van por <code>stderr</code> o al archivo de bitácora.</p>
+<div class="callout callout-info">
+  <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> puedes encadenar scripts en terminal con tuberías reales como <code>cat ventas.txt | python3 procesar.py &gt; salida.json 2&gt; errores.log</code>: <code>&gt;</code> captura solo <code>stdout</code> en <code>salida.json</code> y <code>2&gt;</code> redirige <code>stderr</code> a <code>errores.log</code>.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 4.</strong> El subcomando <code>exportar --salida ... --formato csv|json</code> de Mini Banco v8 aprovechará exactamente <code>csv.DictWriter</code> (con <code>newline=""</code>) y <code>json.dumps</code> para generar reportes portables sin mezclar avisos de error en la salida de datos.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué un script que produce JSON debe enviar sus mensajes de diagnóstico a <code>sys.stderr</code> y no a <code>sys.stdout</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Mantiene los canales de datos y diagnóstico completamente separados."><input type="radio" name="mautol4q1" value="a" /> Para no corromper la salida JSON en <code>stdout</code> que consumirá otro programa.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: stdout acepta UTF-8 normalmente."><input type="radio" name="mautol4q1" value="b" /> Porque <code>stdout</code> no acepta texto UTF-8.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: stderr va a la consola salvo redirección explícita."><input type="radio" name="mautol4q1" value="c" /> Porque <code>stderr</code> guarda archivos automáticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ¿por qué al abrir un CSV en modo escritura debes pasar <code>newline=''</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Es un requisito estándar de la biblioteca csv de Python."><input type="radio" name="mautol4q2" value="a" /> Para evitar que <code>csv.writer</code> introduzca filas en blanco dobles en Windows.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las comas separan las columnas."><input type="radio" name="mautol4q2" value="b" /> Para eliminar todas las comas del archivo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso pertenece a SQLite."><input type="radio" name="mautol4q2" value="c" /> Para habilitar claves foráneas.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué evita cerrar y remover el <code>FileHandler</code> tras escribir un log en una función reutilizable?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Mantiene limpio el estado del logger."><input type="radio" name="mautol4q3" value="a" /> Evita fugas de descriptores y mensajes duplicados en llamadas posteriores.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo gestiona recursos del logger."><input type="radio" name="mautol4q3" value="b" /> Acelera las expresiones regulares.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sigue siendo texto UTF-8."><input type="radio" name="mautol4q3" value="c" /> Convierte el archivo log a binario.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Separa <code>stdout</code> (datos útiles) de <code>stderr</code> (avisos y errores). (2) Inyecta flujos como parámetros para probar fácilmente con <code>io.StringIO</code>. (3) Exporta en CSV con <code>newline=""</code> y UTF-8 o en JSON con <code>ensure_ascii=False</code>. (4) Usa <code>logging.FileHandler</code> para bitácoras en archivo sin ensuciar <code>stdout</code>. (5) Cierra y remueve los handlers de logging al finalizar.<br>
+  <strong>Qué sigue:</strong> en la Lección 5 integrarás argumentos, archivos, idempotencia y códigos de salida en un proyecto organizador robusto.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mauto-4-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-4-2"></div>
+
+  </main>
+</body>
+</html>

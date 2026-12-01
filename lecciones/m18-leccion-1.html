@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Concurrencia, paralelismo y el GIL — Libro de Python</title>
+  <meta name="description" content="Lección 1. Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección podrás: Distinguir..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Concurrencia, paralelismo y el GIL — Libro de Python" />
+  <meta property="og:description" content="Lección 1. Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección podrás: Distinguir..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Concurrencia, paralelismo y el GIL — Libro de Python" />
+  <meta name="twitter:description" content="Lección 1. Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección podrás: Distinguir..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Concurrencia, paralelismo y el GIL","description":"Lección 1. Concurrencia, paralelismo y el GIL ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Mini Banco v5 (M17) Al terminar esta lección podrás: Distinguir...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m18-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m18-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 18. Concurrencia y Rendimiento</strong></p>
+    <h1>Lección 1. Concurrencia, paralelismo y el GIL</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 1. Concurrencia, paralelismo y el GIL</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m17-proyecto-minibanco-v5">Mini Banco v5 (M17)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Distinguir con precisión concurrencia, paralelismo, tareas ligadas a CPU y tareas ligadas a E/S.</li>
+      <li>Explicar el papel del GIL en CPython y cuándo bloquea o libera la ejecución.</li>
+      <li>Elegir entre <code>asyncio</code>, <code>threading</code> y <code>multiprocessing</code> según el cuello de botella.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina un servicio de monitoreo en Santiago que debe consultar el estado de veinte sucursales por red mientras calcula indicadores financieros en lote. Si consulta una sucursal tras otra esperando cada respuesta, el programa pasa el noventa por ciento del tiempo sin hacer nada esperando a la red. Pero si intentas acelerar un cálculo matemático intensivo agregando diez hilos en CPython, descubrirás con sorpresa que no corre más rápido. Entender por qué ocurre eso requiere separar tres conceptos que suelen confundirse: <strong>concurrencia</strong>, <strong>paralelismo</strong> y el <strong>GIL</strong>.</p>
+<h2>1. Modelo mental: la cocina, los cocineros y una sola llave</h2>
+<p>Piensa en tu programa como una cocina profesional. <strong>Concurrencia</strong> es un solo cocinero atendiendo varias ollas a la vez: mientras el arroz hierve (espera de entrada/salida o <em>I/O-bound</em>), pica las verduras y revisa la salsa; no hace dos acciones en el mismo microsegundo, pero avanza varias tareas sin quedarse inmóvil mirando una olla. <strong>Paralelismo</strong>, en cambio, son varios cocineros trabajando al mismo tiempo en mesones distintos (varios núcleos de CPU), ideal para trabajo pesado de cálculo (<em>CPU-bound</em>) como comprimir imágenes o procesar millones de filas.</p>
+<p>¿Qué es entonces el <strong>GIL</strong> (<em>Global Interpreter Lock</em>) de CPython? Imagina que la cocina tiene una sola llave maestra para tocar el inventario de ingredientes (la memoria interna y el conteo de referencias de objetos Python). Aunque contrates cuatro cocineros (hilos de <code>threading</code>), solo uno puede sostener la llave a la vez cuando ejecuta <span lang="en">bytecode</span> Python. En tareas de red o disco, el cocinero suelta la llave mientras espera la respuesta y otro avanza; en cálculo puro de CPU en Python, todos hacen fila por la misma llave y el paralelismo real exige procesos separados (<code>multiprocessing</code>), cada uno con su propia cocina y su propia llave.</p>
+<div id="m18-timeline-anim" class="viz-card"></div>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si tienes 4 tareas de espera de red de 100 pasos cada una, ¿cuántos pasos totales toma ejecutarlas en serie frente a ejecutarlas de forma concurrente intercalada?</p>
+</details>
+<div class="code-playground" data-filename="modelo_concurrencia_pasos.py">
+  <textarea class="code-editor" spellcheck="false"># Simulacion determinista en el navegador (sin reloj real):
+# compara pasos totales en serie vs concurrencia cooperativa (I/O-bound).
+tareas = [("Valparaiso", 3), ("Lima", 2), ("Bogota", 4)]
+
+pasos_serie = sum(espera + 1 for _, espera in tareas)
+# En concurrencia, las esperas de red se solapan y domina la espera maxima
+pasos_concurrente = max(espera for _, espera in tareas) + len(tareas)
+
+print("Pasos en serie:      ", pasos_serie)
+print("Pasos concurrentes:  ", pasos_concurrente)
+print("Pasos ahorrados:     ", pasos_serie - pasos_concurrente)</textarea>
+</div>
+<h2>2. El GIL con evidencia determinista (sin tiempos de reloj)</h2>
+<p>Medir el GIL con <code>time.perf_counter()</code> dentro del navegador es engañoso porque Pyodide 0.26.4 corre en un único hilo WebAssembly y las marcas de tiempo fluctúan según el equipo. En su lugar, podemos modelar de forma <strong>100 % determinista</strong> cómo el GIL serializa los pasos de <span lang="en">bytecode</span> entre dos hilos ligados a CPU frente a dos procesos independientes con dos núcleos:</p>
+<div class="code-playground" data-filename="gil_modelo_determinista.py">
+  <textarea class="code-editor" spellcheck="false"># Simulacion determinista del GIL (reproducible en navegador y Python local):
+# cada unidad de trabajo CPU exige 1 turno exclusivo bajo el GIL.
+def simular_cpu_con_gil(cargas):
+    turnos_gil = 0
+    for nombre, unidades in cargas:
+        turnos_gil += unidades
+    return turnos_gil
+
+def simular_cpu_multiproceso(cargas, nucleos):
+    # Reparto por carga: el tiempo logico equivale al nucleo mas cargado
+    cubetas = [0] * nucleos
+    for _, unidades in sorted(cargas, key=lambda x: -x[1]):
+        idx = cubetas.index(min(cubetas))
+        cubetas[idx] += unidades
+    return max(cubetas), cubetas
+
+lote = [("Calculo-A", 40), ("Calculo-B", 40), ("Calculo-C", 20), ("Calculo-D", 20)]
+print("Turnos CPU bajo GIL (1 llave):     ", simular_cpu_con_gil(lote))
+print("Turnos CPU en 2 procesos (2 llaves):", simular_cpu_multiproceso(lote, 2))</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (CPython 3.12 — salida de referencia):</strong> en un equipo real con CPython 3.12 (Linux x86_64, 4 núcleos), ejecutar <code>sum(i*i for i in range(5_000_000))</code> dos veces en serie toma ~0,62 s; con 2 hilos <code>threading.Thread</code> toma ~0,64 s (el GIL impide acelerar cálculo puro en Python); y con 2 procesos <code>ProcessPoolExecutor(max_workers=2)</code> baja a ~0,33 s. En el navegador (Pyodide 0.26.4) no existen hilos ni procesos paralelos del SO, por lo que aquí estudiamos los modelos deterministas y ejecutamos <code>asyncio</code> real.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Creer que «más hilos siempre acelera»:</strong> en tareas <em>CPU-bound</em> en Python puro, lanzar 8 hilos no solo no acelera por el GIL, sino que añade costo de cambio de contexto y suele empeorar el rendimiento frente a 1 solo hilo.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Usar <code>multiprocessing</code> para tareas diminutas:</strong> crear procesos del sistema operativo y serializar argumentos con <code>pickle</code> tiene un costo fijo alto. Para listas de pocos cientos de elementos, un proceso único secuencial es más rápido y simple.
+</div>
+<h2>3. Cómo elegir herramienta: clasificador rápido</h2>
+<p>Antes de escribir código concurrente, clasifica tu tarea con dos preguntas: ¿espera red/disco (<em>I/O-bound</em>) o calcula intensamente (<em>CPU-bound</em>)? Si es I/O-bound con cientos de conexiones simultáneas y librerías compatibles, usa <code>asyncio</code>; si es I/O-bound con librerías síncronas bloqueantes, usa <code>threading</code> / <code>ThreadPoolExecutor</code>; si es CPU-bound en Python puro, usa <code>multiprocessing</code> / <code>ProcessPoolExecutor</code> (o delega el cálculo a extensiones en C/Rust que liberan el GIL).</p>
+<div class="code-playground" data-filename="clasificador_tareas.py">
+  <textarea class="code-editor" spellcheck="false">def recomendar_herramienta(tipo, tareas_simultaneas):
+    if tipo == "cpu":
+        return "multiprocessing" if tareas_simultaneas >= 2 else "secuencial"
+    if tipo == "io":
+        return "asyncio" if tareas_simultaneas >= 20 else "threading"
+    return "secuencial"
+
+for caso in [("cpu", 4), ("io", 50), ("io", 5), ("cpu", 1)]:
+    print(caso, "->", recomendar_herramienta(*caso))</textarea>
+</div>
+<div id="m18-tool-game" class="viz-card"></div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 1.</strong> Partiendo del importador de extractos del Módulo 17, en Mini Banco v6 recibiremos extractos de múltiples sucursales a la vez: la lectura de sucursales es <em>I/O-bound</em> (ideal para <code>asyncio</code>), mientras que actualizar el saldo compartido en <code>IndiceCuentas</code> exige sincronización explícita para no perder movimientos.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué 4 hilos de <code>threading</code> no aceleran un cálculo matemático puro en Python en CPython?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Para paralelismo CPU real en Python puro se usan procesos separados."><input type="radio" name="m18l1q1" value="a" /> Porque el GIL permite que solo un hilo ejecute <span lang="en">bytecode</span> Python a la vez dentro del mismo proceso.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: CPython sí crea múltiples hilos del SO, útiles para tareas ligadas a E/S."><input type="radio" name="m18l1q1" value="b" /> Porque Python prohíbe crear más de un hilo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los hilos comparten el mismo espacio de memoria."><input type="radio" name="m18l1q1" value="c" /> Porque los hilos no pueden leer variables globales.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: si un extracto bancario llega con 10.000 líneas de texto para validar con regex, ¿qué optimización simple de M17 debes aplicar antes de pensar en concurrencia?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evitas recompilar y mejoras la claridad antes de introducir complejidad concurrente."><input type="radio" name="m18l1q2" value="a" /> Compilar el patrón una sola vez fuera del bucle con <code>re.compile()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: .* acepta cualquier cadena y rompe la validación."><input type="radio" name="m18l1q2" value="b" /> Cambiar <code>re.fullmatch</code> por <code>.*</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: omitir la normalización introduce bugs silenciosos con NFC/NFD."><input type="radio" name="m18l1q2" value="c" /> Eliminar <code>unicodedata.normalize</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">3. Tu servicio debe consultar 80 APIs HTTP de sucursales sin bloquear el hilo principal. ¿Qué herramienta encaja mejor?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: 80 procesos consumen mucha RAM para tareas que solo esperan red."><input type="radio" name="m18l1q3" value="a" /> <code>multiprocessing</code> con 80 procesos.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! asyncio sobresale en concurrencia masiva ligada a E/S."><input type="radio" name="m18l1q3" value="b" /> <code>asyncio</code>, porque maneja decenas o cientos de esperas de E/S en un solo bucle de eventos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sumaría las 80 latencias una detrás de otra."><input type="radio" name="m18l1q3" value="c" /> Un bucle <code>for</code> secuencial con <code>time.sleep</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Concurrencia es gestionar varias tareas intercaladas; paralelismo es ejecutar varias a la vez en distintos núcleos. (2) Distingue siempre entre cuello de botella CPU-bound e I/O-bound. (3) El GIL serializa <span lang="en">bytecode</span> Python entre hilos del mismo proceso, pero se libera en esperas de E/S. (4) En Pyodide 0.26.4 los modelos de hilos/procesos se simulan de forma determinista y <code>asyncio</code> se ejecuta de verdad. (5) Elige siempre la herramienta más simple que resuelva el cuello de botella.<br>
+  <strong>Qué sigue:</strong> en la Lección 2 estudiarás condiciones de carrera y cómo proteger estado compartido con <code>Lock</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-m18-1-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-m18-1-2"></div>
+
+  </main>
+</body>
+</html>

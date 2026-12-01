@@ -5,7 +5,7 @@ Libro web interactivo en español para aprender **Python 3** desde cero hasta ni
 - **Sitio publicado en GitHub Pages:** https://nicojjl.github.io/python-book-es/
 - **Repositorio:** https://github.com/nicojjl/python-book-es
 
-## Plan de estudios (26 módulos)
+## Plan de estudios (26 módulos: 19 del núcleo + 4 rutas + cierre)
 
 ### Python — Básico
 - **Introducción:** Bienvenida y Hoja de Ruta
@@ -33,6 +33,10 @@ Libro web interactivo en español para aprender **Python 3** desde cero hasta ni
 - **Módulo 17:** Regex y Procesamiento de Texto
 - **Módulo 18:** Concurrencia y Rendimiento
 
+### Rutas de especialización, proyecto final y evaluación
+- **Rutas opcionales (4):** Bases de datos (`mdb`), Automatización (`mauto`), Web y APIs (`mweb`) y Datos (`mdatos`).
+- **Cierre y evaluación (3):** Proyecto final (`mportafolio`), Evaluación diagnóstica (`mdiag`) y Exámenes acumulativos (`mexam`).
+
 ## Funcionalidades actuales
 
 - **Ejecución de Python 3 en el navegador (Pyodide v0.26.4):** Web Worker aislado con cancelación de bucles infinitos y soporte para `input()` interactivo en línea.
@@ -41,7 +45,9 @@ Libro web interactivo en español para aprender **Python 3** desde cero hasta ni
 - **Widgets interactivos (`js/widgets.js` y `js/widgets_pro.js`):** visualizadores de memoria y flujo, laboratorios de listas/diccionarios/slices, depurador paso a paso, simulador de Git, gráficos de complejidad Big-O, árboles BST, recorridos BFS/DFS, simulador de concurrencia y cuestionarios integrados.
 - **4 temas visuales:** *Papel* (`paper`), *Claro* (`light`), *Oscuro* (`coal`) y *Noche* (`ayu`).
 - **Temporizador Pomodoro integrado:** reloj en el topbar con anillo SVG, presets, duraciones configurables y alerta sonora mediante Web Audio API.
-- **Progreso y borradores locales:** autoguardado en `localStorage` de lecciones completadas, ejercicios resueltos y borradores de código.
+- **Progreso, Leitner y respaldo local:** autoguardado unificado en `localStorage` (`js/storage.js`), repaso espaciado Leitner de 3 cajas (`js/eval.js`) y exportación/importación JSON con avisos proactivos (`js/backup.js`).
+- **Modo sin conexión (PWA / Service Worker):** caché de interfaz y datos mediante `sw.js` y `manifest.webmanifest`, con botón de descarga manual y aviso de nueva versión.
+- **Accesibilidad WCAG 2.2 AA:** landmarks semánticos, salida de editores con `Escape` + `Tab` / `Ctrl+M`, anuncios `aria-live`, contraste verificado en los 4 temas y soporte `prefers-reduced-motion` / `forced-colors` (`docs/ACCESIBILIDAD.md`).
 
 ## Cómo ejecutar en local
 
@@ -96,12 +102,10 @@ npm test
 
 ## Cómo contribuir
 
-1. Crea una rama descriptiva desde `main` (por ejemplo, `fix/typo-m3`).
-2. Realiza cambios mínimos y atómicos usando prefijos convencionales (`fix:`, `feat:`, `docs:`, `chore:`, `ci:`, `style:`).
-3. Ejecuta `npm run validate` y asegúrate de que termine con código `0` antes de abrir un Pull Request.
-4. No renombres ni renumeres los `id` existentes de ejercicios (`ej-*`), ya que el progreso guardado en `localStorage` depende de ellos.
+Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md) para ver el flujo de ramas, `npm run build`, `npm test` y la aceptación de licencias.
 
-## Licencia (PROPUESTA)
+## Licencias y avisos de terceros
 
 - **Código fuente** (HTML, CSS, JavaScript y scripts en `tools/`): licencia **MIT** (ver [`LICENSE`](LICENSE)).
-- **Contenido educativo** (textos de lecciones, enunciados y ejercicios): licenciado por separado; **propuesta pendiente de confirmación del autor: CC BY-NC-SA 4.0**.
+- **Contenido educativo** (textos de lecciones, enunciados, pistas y cuestionarios): licencia **CC BY 4.0** (ver [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)).
+- **Dependencias externas y recursos de práctica:** ver [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

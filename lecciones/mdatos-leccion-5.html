@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Visualizar sin librerías: texto alineado y SVG accesible — Libro de Python</title>
+  <meta name="description" content="Lección 5. Visualizar sin librerías: texto alineado y SVG accesible ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Agrupar y transformar (DAT-L4) Al..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-5.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Visualizar sin librerías: texto alineado y SVG accesible — Libro de Python" />
+  <meta property="og:description" content="Lección 5. Visualizar sin librerías: texto alineado y SVG accesible ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Agrupar y transformar (DAT-L4) Al..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-5.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Visualizar sin librerías: texto alineado y SVG accesible — Libro de Python" />
+  <meta name="twitter:description" content="Lección 5. Visualizar sin librerías: texto alineado y SVG accesible ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Agrupar y transformar (DAT-L4) Al..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Visualizar sin librerías: texto alineado y SVG accesible","description":"Lección 5. Visualizar sin librerías: texto alineado y SVG accesible ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Agrupar y transformar (DAT-L4) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mdatos-leccion-5";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mdatos-leccion-5">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Datos</strong></p>
+    <h1>Lección 5. Visualizar sin librerías: texto alineado y SVG accesible</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 5. Visualizar sin librerías: texto alineado y SVG accesible</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdatos-leccion-4">Agrupar y transformar (DAT-L4)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Dibujar gráficos de barras e histogramas en texto plano alineados con <code>ljust</code>, <code>rjust</code> y escalado explícito.</li>
+      <li>Generar gráficos <strong>SVG</strong> deterministas como cadena de texto sin usar <code>matplotlib</code> ni dependencias externas.</li>
+      <li>Garantizar accesibilidad e integridad visual incluyendo título, descripción y tabla alternativa de datos.</li>
+    </ul>
+  </div>
+</section>
+<p>Un resumen numérico dice mucho, pero un gráfico deja ver al instante qué categoría domina el presupuesto o en qué rango se concentran las temperaturas de un mes. Aunque en el navegador no cargamos <code>matplotlib</code> ni librerías externas, Python puro puede generar dos visualizaciones profesionales y 100 % deterministas: <strong>barras e histogramas en texto</strong> para la terminal y <strong>gráficos vectoriales SVG</strong> listos para cualquier página web.</p>
+<h2>1. Gráficos de barras e histogramas en texto alineado</h2>
+<p>Para que un gráfico de texto sea legible, todas las etiquetas deben ocupar el mismo ancho con <code>etiqueta.ljust(ancho)</code> y cada barra debe escalarse proporcionalmente al valor máximo: si el máximo es <code>4800</code> y el ancho máximo de barra es <code>20</code> caracteres, una categoría con <code>2400</code> recibe <code>round(2400 / 4800 * 20) = 10</code> bloques (<code>"#" * 10</code>). Si todos los valores son cero, protege el cálculo contra división por cero devolviendo barras vacías.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si la categoría máxima vale <code>4000</code> y fijas un ancho máximo de <code>20</code> símbolos <code>#</code>, ¿cuántos <code>#</code> dibuja una categoría con valor <code>1000</code>?</p>
+</details>
+<div class="code-playground" data-filename="histograma_texto_alineado.py">
+  <textarea class="code-editor" spellcheck="false"># Datos de ejemplo inventados: ventas por categoria
+totales = [("Dulces", 4800), ("Lacteos", 3100), ("Panaderia", 3700)]
+
+def barras_texto(pares, ancho_barra=20):
+    if not pares:
+        return ""
+    max_val = max(v for _, v in pares)
+    ancho_lbl = max(len(k) for k, _ in pares)
+    lineas = []
+    for k, v in sorted(pares):
+        n = round((v / max_val) * ancho_barra) if max_val > 0 else 0
+        lineas.append(f"{k.ljust(ancho_lbl)} | {('#' * n).ljust(ancho_barra)} | {str(v).rjust(5)}")
+    return "\n".join(lineas)
+
+print(barras_texto(totales))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Alternativa textual obligatoria:</strong> todo gráfico visual debe ir acompañado de los números exactos o una tabla legible para personas que usan lectores de pantalla o trabajan solo en consola.
+</div>
+<h2>2. Generador de SVG determinista y accesible</h2>
+<p>Un gráfico <strong>SVG</strong> no es más que texto XML con etiquetas <code>&lt;svg&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, <code>&lt;rect&gt;</code> y <code>&lt;text&gt;</code>. Al construirlo con <span lang="en">f-strings</span> y coordenadas redondeadas de forma fija, obtienes exactamente la misma cadena SVG en cada ejecución. Incluir <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> y <code>role="img"</code> asegura accesibilidad, mientras <code>html.escape()</code> protege las etiquetas contra caracteres especiales como <code>&amp;</code> o <code>&lt;</code>.</p>
+<div class="code-playground" data-filename="generador_svg_accesible.py">
+  <textarea class="code-editor" spellcheck="false">import html
+
+# Datos de ejemplo inventados: temperaturas promedio (C)
+datos = [("Ene", 24), ("Feb", 23), ("Mar", 20)]
+
+def barras_svg(pares, titulo="Grafico de barras"):
+    max_v = max((v for _, v in pares), default=0)
+    alto_tot = 30 + len(pares) * 28
+    partes = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="{alto_tot}" role="img">',
+        f'  <title>{html.escape(titulo)}</title>',
+        f'  <desc>Barras horizontales para {len(pares)} categorias</desc>',
+    ]
+    for idx, (lbl, val) in enumerate(pares):
+        y = 20 + idx * 28
+        w = round((val / max_v) * 180) if max_v > 0 else 0
+        partes.append(f'  <text x="8" y="{y + 14}" font-size="12">{html.escape(lbl)}</text>')
+        partes.append(f'  <rect x="70" y="{y}" width="{w}" height="18" fill="#2563eb" />')
+        partes.append(f'  <text x="{76 + w}" y="{y + 14}" font-size="12">{val}</text>')
+    partes.append("</svg>")
+    return "\n".join(partes)
+
+svg = barras_svg(datos, "Temperaturas inventadas")
+print(svg)</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>No se ejecuta aquí (solo lectura — equivalente conceptual en <code>matplotlib</code>):</strong> en un computador con <code>matplotlib</code> instalado, un gráfico de barras equivalente sería:<br>
+  <code>import matplotlib.pyplot as plt; plt.barh(["Ene", "Feb", "Mar"], [24, 23, 20]); plt.savefig("temp.png")</code>
+</div>
+<h2>3. Trampas reales al generar gráficos y escalas</h2>
+<p>Escalar por un máximo igual a cero o olvidar escapar caracteres XML dentro de un SVG rompe silenciosamente la visualización generada.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Dividir por <code>max_val</code> cuando todos los datos valen <code>0</code>:</strong> si una categoría aún no tiene ventas y el máximo es <code>0</code>, <code>val / max_val</code> falla con <code>ZeroDivisionError: division by zero</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Insertar etiquetas con <code>&amp;</code> o <code>&lt;</code> sin <code>html.escape()</code> en SVG:</strong> una etiqueta como <code>"Pan &amp; Cafe"</code> sin escapar produce XML mal formado que el navegador rechaza al renderizar el SVG.
+</div>
+<div class="code-playground" data-filename="trampa_max_cero_y_escape_svg.py">
+  <textarea class="code-editor" spellcheck="false">import html
+
+try:
+    _ = 0 / 0
+except ZeroDivisionError as err:
+    print("Error real ZeroDivisionError:", type(err).__name__, "->", err)
+
+print("Etiqueta segura en SVG:", html.escape("Café & Té <2026>"))</textarea>
+</div>
+<p>Fíjate en dos detalles clave de nuestras funciones de visualización: primero, tanto en las barras de texto como en el generador de SVG ordenamos las categorías y protegemos el divisor comprobando <code>max_val &gt; 0</code> para no caer jamás en <code>ZeroDivisionError</code>; segundo, escapamos cada etiqueta con <code>html.escape()</code> y añadimos <code>&lt;title&gt;</code> y <code>&lt;desc&gt;</code> para que el gráfico sea seguro y accesible.</p>
+<p>Además, recuerda que un buen gráfico nunca reemplaza a los números exactos: mostrar las cifras alineadas al costado derecho de cada barra de texto o incluir una pequeña tabla alternativa junto al SVG permite que cualquier persona verifique los totales con exactitud sin tener que estimar longitudes a ojo. Así logras visualizaciones claras, ligeras, reproducibles y compatibles tanto con terminales de texto como con cualquier navegador moderno sin instalar dependencias externas ni exponer datos fuera de tu entorno local. Además, en tu computador local puedes guardar directamente la cadena generada en un archivo <code>reporte.svg</code> con <code>Path("reporte.svg").write_text(svg, encoding="utf-8")</code> y abrirlo en cualquier navegador o insertarlo en un documento HTML. Mantener separados los datos limpios de la función que construye el SVG te permite reutilizar el mismo generador para ventas, temperaturas o consumos mensuales sin duplicar lógica. Finalmente, comprueba siempre que tus barras de texto mantengan las columnas alineadas usando <code>ljust</code> para las etiquetas y <code>rjust</code> para las cifras numéricas, y que tus gráficos SVG usen un ancho proporcional fijo y colores contrastados para que cualquier persona pueda leer la información con comodidad y rapidez. Recuerda además acompañar siempre cada visualización con sus datos numéricos exactos para garantizar accesibilidad completa en cualquier lector de pantalla o consola, manteniendo el compromiso de claridad y accesibilidad en cada entrega y facilitando la lectura rápida de los resultados clave tanto para personas usuarias como para lectores de pantalla y terminales simples.</p>
+<p>De este modo cada barra de texto o gráfico SVG mantiene escalas exactas, etiquetas seguras y lectura accesible en cualquier pantalla o terminal.</p>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 5.</strong> Con barras de texto escaladas de forma segura y protegidas contra máximo cero, ya tienes todo listo para generar el histograma por categoría del reporte final de <strong>Mini Banco v10</strong>.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué debes comprobar antes de dividir <code>valor / max_val * ancho</code> al escalar una barra?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Protege el gráfico cuando todos los valores son cero."><input type="radio" name="mdatosl5q1" value="a" /> Que <code>max_val &gt; 0</code>; si es <code>0</code>, la barra mide <code>0</code> y evitas <code>ZeroDivisionError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: trabajamos con números reales o decimales."><input type="radio" name="mdatosl5q1" value="b" /> Que <code>valor</code> sea un número complejo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: una lista vacía también debe manejarse antes."><input type="radio" name="mdatosl5q1" value="c" /> Que la lista esté vacía sin comprobarla.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso WEB-L1: ¿por qué usar <code>html.escape(etiqueta)</code> al construir una cadena SVG?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Mantiene válido el documento SVG y evita inyecciones."><input type="radio" name="mdatosl5q2" value="a" /> Porque caracteres como <code>&amp;</code> o <code>&lt;</code> en los datos romperían la sintaxis XML del SVG.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo escapa caracteres especiales XML/HTML."><input type="radio" name="mdatosl5q2" value="b" /> Para convertir el SVG en archivo PNG.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el orden se controla con sorted()."><input type="radio" name="mdatosl5q2" value="c" /> Para ordenar las barras alfabéticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Por qué incluimos etiquetas <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> y los valores numéricos junto al gráfico?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Todo gráfico debe tener alternativa textual accesible."><input type="radio" name="mdatosl5q3" value="a" /> Para garantizar accesibilidad (lectores de pantalla) y lectura exacta sin depender solo del dibujo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no se instala ninguna librería externa."><input type="radio" name="mdatosl5q3" value="b" /> Para instalar <code>matplotlib</code> automáticamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: todos los gráficos deben ser deterministas."><input type="radio" name="mdatosl5q3" value="c" /> Para activar aleatoriedad sin semilla.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Usa <code>ljust</code>, <code>rjust</code> y escalado proporcional para histogramas y barras en texto. (2) Protege siempre el escalado contra <code>max_val == 0</code>. (3) Genera gráficos SVG deterministas como cadenas XML con <code>html.escape()</code>. (4) Incluye siempre título, descripción y alternativa numérica accesible. (5) Todo funciona 100 % con la biblioteca estándar sin <code>matplotlib</code>.<br>
+  <strong>Qué sigue:</strong> consulta la tabla de referencia en el <strong>Resumen de la Ruta de Datos</strong> y completa el reporte estadístico de <strong>Mini Banco v10</strong>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-5-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-5-2"></div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Herencia múltiple, MRO y mixins — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia y super() (M8-L3) y Propiedades y métodos (M13-L3) Al terminar esta lección podrás: Predecir el..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Herencia múltiple, MRO y mixins — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia y super() (M8-L3) y Propiedades y métodos (M13-L3) Al terminar esta lección podrás: Predecir el..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Herencia múltiple, MRO y mixins — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia y super() (M8-L3) y Propiedades y métodos (M13-L3) Al terminar esta lección podrás: Predecir el..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Herencia múltiple, MRO y mixins","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Herencia y super() (M8-L3) y Propiedades y métodos (M13-L3) Al terminar esta lección podrás: Predecir el...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m13-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m13-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 13. POO Avanzada</strong></p>
+    <h1>Lección 4. Herencia múltiple, MRO y mixins</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-3">Herencia y super() (M8-L3)</a> y <a href="#m13-leccion-2">Propiedades y métodos (M13-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Predecir el orden de resolución de métodos (MRO) en jerarquías con herencia múltiple usando <code>Clase.__mro__</code>.</li>
+            <li>Diseñar <em>mixins</em> pequeños y reutilizables sin estado conflictivo.</li>
+            <li>Elegir entre composición y herencia múltiple para mantener jerarquías claras.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 13 · Lección 4: Herencia múltiple, MRO y mixins</h1>
+
+      <p>Imagina que tu cooperativa bancaria tiene cuentas, clientes y préstamos, y quieres que los tres lleven un registro de auditoría y se puedan exportar a diccionario sin copiar y pegar el mismo código en tres clases distintas. Antes de duplicar métodos a mano, Python permite combinar capacidades pequeñas mediante <strong>herencia múltiple</strong> y <strong>mixins</strong>. Eso sí: cuando una clase hereda de varias madres a la vez, necesitas entender exactamente en qué orden busca Python cada método.</p>
+
+      <h2>1. Polimorfismo por <em><span lang="en">Duck Typing</span></em> y herencia múltiple</h2>
+      <p>En Python, si un objeto camina como pato y grazna como pato, se trata como pato: cualquier función que recorre una lista y llama a <code>item.describir()</code> funciona con todas las clases que implementen ese método, aunque no compartan herencia. Cuando sí compartes código mediante herencia múltiple —<code>class Hija(BaseA, BaseB):</code>—, el peligro clásico es el <strong>problema del diamante</strong>: dos ramas heredan de una misma clase raíz y ambas sobrescriben un método. Python resuelve la ambigüedad de forma determinista con el algoritmo <strong>C3 Linearization</strong>, que calcula el <strong>MRO</strong> (<em>Method Resolution Order</em>), inspeccionable en <code>Clase.__mro__</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Tenemos <code>class CuentaAuditada(AuditoriaMixin, CuentaSimple):</code>. Antes de ejecutar el código, predice el orden exacto de clases que aparecerá en <code>[c.__name__ for c in CuentaAuditada.__mro__]</code> y qué método <code>depositar</code> se ejecutará primero.</p>
+      </details>
+
+      <div class="code-playground" data-filename="mixin_mro.py">
+        <textarea class="code-editor" spellcheck="false">class AuditoriaMixin:
+    def registrar_evento(self, mensaje):
+        if not hasattr(self, "auditoria"):
+            self.auditoria = []
+        self.auditoria.append(mensaje)
+
+class CuentaSimple:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def depositar(self, monto):
+        self.saldo += monto
+
+class CuentaAuditada(AuditoriaMixin, CuentaSimple):
+    def depositar(self, monto):
+        super().depositar(monto)
+        self.registrar_evento(f"Depósito de {monto} para {self.titular}")
+
+print("MRO:", [c.__name__ for c in CuentaAuditada.__mro__])
+c = CuentaAuditada("Lucía", 10000)
+c.depositar(5000)
+print("Saldo:", c.saldo)
+print("Auditoría:", c.auditoria)</textarea>
+      </div>
+
+      <h3>Visualizador y juego interactivo de MRO</h3>
+      <div id="m13-mro-viz" class="viz-card"></div>
+      <div id="m13-mro-game" class="viz-card"></div>
+
+      <h2>2. Reglas de diseño de <em>Mixins</em> y cooperatividad con <code>super()</code></h2>
+      <p>Un <strong>mixin</strong> es una clase pequeña que aporta una sola capacidad transversal (auditoría, serialización a texto, marcas de tiempo) y <strong>no está pensada para instanciarse sola</strong>. Tres reglas mantienen tus mixins limpios: (1) colócalos siempre a la <strong>izquierda</strong> de la clase principal (<code>class CuentaAuditada(AuditoriaMixin, CuentaSimple):</code>); (2) evita definir un <code>__init__</code> rígido que choque con el constructor de la clase principal, o usa <code>super().__init__(*args, **kwargs)</code>; (3) recuerda que <code>super()</code> no significa «mi padre directo», sino «la siguiente clase en el MRO de <code>type(self)</code>».</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En un diamante clásico <code>D(B, C)</code> donde tanto <code>B</code> como <code>C</code> heredan de <code>A</code> y usan <code>super()</code>, ¿cuántas veces se ejecuta <code>A.saludar</code>: una o dos?</p>
+      </details>
+
+      <div class="code-playground" data-filename="diamante_super.py">
+        <textarea class="code-editor" spellcheck="false">class A:
+    def saludar(self):
+        return ["A"]
+
+class B(A):
+    def saludar(self):
+        return ["B"] + super().saludar()
+
+class C(A):
+    def saludar(self):
+        return ["C"] + super().saludar()
+
+class D(B, C):
+    def saludar(self):
+        return ["D"] + super().saludar()
+
+print("MRO de D:", [cls.__name__ for cls in D.__mro__])
+print("Cadena:", D().saludar())</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: jerarquía inconsistente (MRO imposible)</div>
+        <p>Si una clase hereda de <code>(A, B)</code> y otra de <code>(B, A)</code> y luego intentas combinar ambas, el algoritmo C3 no puede respetar ambos órdenes a la vez y Python 3.12 detiene la definición de la clase con <code>TypeError: Cannot create a consistent method resolution order (MRO) for bases X, Y</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_mro.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">class X:
+    pass
+
+class Y:
+    pass
+
+class A(X, Y):
+    pass
+
+class B(Y, X):
+    pass
+
+class Conflicto(A, B):
+    pass</textarea>
+      </div>
+
+      <h2>3. Composición frente a herencia múltiple</h2>
+      <p>Una regla de oro en ingeniería de software es <strong>preferir composición sobre herencia</strong> cuando la relación es «tiene un» en lugar de «es un». Por ejemplo, un <code>MiniBanco</code> <em>tiene</em> cuentas (composición con un diccionario interno), no <em>es</em> una cuenta. Reserva la herencia múltiple únicamente para mixins pequeños e independientes; si tu jerarquía supera dos o tres niveles, casi siempre ganarás claridad componiendo objetos colaboradores.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: poner el mixin a la derecha cuando sobrescribe un método</div>
+        <p>Si escribes <code>class CuentaAuditada(CuentaSimple, AuditoriaMixin):</code> y ambos definen un mismo método, Python encontrará primero el de <code>CuentaSimple</code> y el mixin quedará oculto. Coloca los mixins siempre a la izquierda.</p>
+      </div>
+
+      <p>Para verificar que realmente entiendes el algoritmo C3 antes de confiar en una jerarquía compleja, aplica siempre dos reglas mentales rápidas: primero, toda clase hija aparece siempre <strong>antes</strong> que cualquiera de sus madres; segundo, el orden relativo de las bases declaradas entre paréntesis (<code>(B, C)</code>) se respeta de izquierda a derecha siempre que no contradiga otra rama. Cuando tengas dudas en un proyecto real, imprime <code>Clase.__mro__</code> o <code>Clase.mro()</code> en la consola interactiva antes de escribir un solo método sobrescrito.</p>
+      <p>Fíjate también en cómo colaboran los mixins con <code>super()</code> en un entorno cooperativo. Si dos mixins definen el mismo gancho —por ejemplo <code>AuditoriaMixin</code> y <code>NotificacionMixin</code>— y ambos llaman a <code>super().depositar(monto)</code>, la llamada atraviesa limpiamente toda la cadena del MRO sin saltarse ninguno ni ejecutar la clase base dos veces. En cambio, si uno de los mixins llamara directamente a <code>CuentaSimple.depositar(self, monto)</code> por nombre fijo, rompería la cadena cooperativa y dejaría fuera al otro mixin. Por eso usar <code>super()</code> de forma consistente es imprescindible en herencia múltiple. En la práctica, si alguna vez te cuesta explicar en una sola frase el MRO de una clase nueva, tómalo como una señal clara de alerta: divide esa jerarquía y reemplaza una de las ramas de herencia por un atributo colaborador mediante composición.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 4</div>
+        <p>Incorporamos <code>AuditoriaMixin</code> a la izquierda de <code>CuentaBancaria</code> para registrar automáticamente depósitos y retiros en <code>self.auditoria</code> sin duplicar esa lógica en cada subtipo de cuenta.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En un diamante <code>class D(B, C):</code> donde <code>B(A)</code> y <code>C(A)</code>, ¿cuál es el MRO que calcula Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: A no se visita antes que C porque C también hereda de A."><input type="radio" name="m13l4q1" value="a" /> <code>D → B → A → C → object</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! C3 visita D, luego B, luego C y deja la base común A al final antes de object."><input type="radio" name="m13l4q1" value="b" /> <code>D → B → C → A → object</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: el orden de bases (B, C) prioriza B antes que C."><input type="radio" name="m13l4q1" value="c" /> <code>D → C → B → A → object</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M12) ¿Qué alternativa funcional viste en el Módulo 12 para inyectar auditoría en un método sin usar herencia ni mixins?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: un decorador con @wraps(fn) puede registrar llamadas alrededor de cualquier función o método."><input type="radio" name="m13l4q2" value="a" /> Un decorador con <code>@functools.wraps</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un conjunto set almacena elementos únicos, no envuelve llamadas a métodos."><input type="radio" name="m13l4q2" value="b" /> Un conjunto <code>set</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: reversed() solo recorre secuencias al revés."><input type="radio" name="m13l4q2" value="c" /> La función <code>reversed()</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Dónde conviene colocar un mixin en la declaración de herencia de una clase?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: colocarlo a la derecha permite que la clase base oculte sus métodos."><input type="radio" name="m13l4q3" value="a" /> Siempre a la derecha de la clase base.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los mixins no se declaran dentro de __init__."><input type="radio" name="m13l4q3" value="b" /> Dentro del cuerpo de <code>__init__</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! A la izquierda de la clase principal para que aparezca antes en el MRO."><input type="radio" name="m13l4q3" value="c" /> A la izquierda de la clase principal.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>El polimorfismo en Python se apoya en <em><span lang="en">duck typing</span></em>: importa qué métodos responde el objeto.</li>
+          <li>El algoritmo C3 calcula un MRO determinista que puedes inspeccionar con <code>Clase.__mro__</code>.</li>
+          <li><code>super()</code> delega en la siguiente clase del MRO, evitando ejecutar dos veces la base común en un diamante.</li>
+          <li>Los mixins aportan una sola capacidad transversal, van a la izquierda y no se instancian solos.</li>
+          <li>Prefiere composición sobre herencia cuando modeles relaciones «tiene un».</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m13-l5">Lección 5</a> definirás contratos explícitos y verificables con <code>abc.ABC</code> y <code>typing.Protocol</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e13-5"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m13-4-2"></div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Pools de trabajadores y multiprocessing — Libro de Python</title>
+  <meta name="description" content="Lección 3. Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección podrás:..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Pools de trabajadores y multiprocessing — Libro de Python" />
+  <meta property="og:description" content="Lección 3. Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección podrás:..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Pools de trabajadores y multiprocessing — Libro de Python" />
+  <meta name="twitter:description" content="Lección 3. Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección podrás:..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Pools de trabajadores y multiprocessing","description":"Lección 3. Pools de trabajadores y multiprocessing ⏱ Tiempo estimado: 35 min 📌 Prerrequisito: Hilos y Lock (M18-L2) Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m18-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m18-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 18. Concurrencia y Rendimiento</strong></p>
+    <h1>Lección 3. Pools de trabajadores y multiprocessing</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 3. Pools de trabajadores y multiprocessing</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-leccion-2">Hilos y Lock (M18-L2)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Comprender la interfaz unificada de <code>concurrent.futures</code> (<code>Executor</code>, <code>submit</code> y <code>map</code>).</li>
+      <li>Particionar cargas <em>CPU-bound</em> en lotes para procesos independientes sin estado compartido mutable.</li>
+      <li>Reconocer las restricciones de serialización (<code>pickle</code>) y el guarda <code>if __name__ == '__main__':</code>.</li>
+    </ul>
+  </div>
+</section>
+<p>Cuando una empresa de telemetría en Antofagasta debe validar firmas hash o calcular promedios sobre millones de lecturas de sensores, usar hilos en Python choca contra el GIL. La solución estándar de Python es <code>multiprocessing</code> y la interfaz de alto nivel <code>concurrent.futures.ProcessPoolExecutor</code>: lanzar varios procesos independientes del sistema operativo, cada uno con su propio intérprete y su propia memoria, repartirles trozos de datos y recoger los resultados.</p>
+<h2>1. Modelo <em>map-reduce</em> por lotes y <code>concurrent.futures</code></h2>
+<p>Crear un proceso nuevo para cada elemento de una lista desperdicia más tiempo en iniciar el proceso que en calcular. El patrón correcto es <strong>particionar en lotes (<em>chunks</em>)</strong> según el número de trabajadores (<code>workers</code>), procesar cada lote de forma pura (sin depender de variables globales mutables) y combinar los resultados parciales en orden determinista. Como Pyodide 0.26.4 en el navegador no puede hacer <code>fork</code> ni lanzar procesos del SO, ejecutamos aquí el <strong>modelo determinista de pool por lotes</strong> usando la biblioteca estándar (rotulado como simulación cooperativa) y mostramos la sintaxis real de <code>ProcessPoolExecutor</code> para tu computador.</p>
+<div id="m18-mp-sim" class="viz-card"></div>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si repartes 10 elementos en 3 lotes contiguos equilibrados, ¿de qué tamaño queda cada lote y el resultado combinado cambia respecto a procesarlos en serie?</p>
+</details>
+<div class="code-playground" data-filename="pool_lotes_determinista.py">
+  <textarea class="code-editor" spellcheck="false"># Simulacion determinista de un ProcessPoolExecutor por lotes (Pyodide + CPython)
+def dividir_en_lotes(datos, trabajadores):
+    if trabajadores < 1:
+        raise ValueError("trabajadores debe ser >= 1")
+    tam = max(1, (len(datos) + trabajadores - 1) // trabajadores)
+    return [datos[i:i + tam] for i in range(0, len(datos), tam)]
+
+def procesar_lote(lote):
+    return sum(x * x for x in lote)
+
+datos = list(range(1, 11))
+lotes = dividir_en_lotes(datos, 3)
+parciales = [procesar_lote(l) for l in lotes]
+print("Lotes repartidos:", lotes)
+print("Sumas parciales: ", parciales)
+print("Total combinado: ", sum(parciales))</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Olvidar <code>if __name__ == "__main__":</code> en Windows o macOS:</strong> en CPython local, al usar el método de inicio <code>spawn</code>, cada proceso hijo vuelve a importar el módulo principal. Si lanzas <code>ProcessPoolExecutor</code> fuera de <code>if __name__ == "__main__":</code>, Python lanza <code>RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase</code>.
+</div>
+<p>Comprender el costo real de comunicación entre procesos es esencial para no empeorar el rendimiento al paralelizar. Cada vez que envías una lista de cien mil números a un proceso hijo mediante <code>ProcessPoolExecutor</code>, Python debe serializar esa estructura a bytes con <code>pickle</code>, copiarla a través de un canal del sistema operativo (tubería o memoria compartida) y reconstruirla en el otro extremo. Si la operación que realiza cada trabajador es trivial (por ejemplo, sumar 1 a cada número), el tiempo gastado en serializar supera con creces el ahorro del cálculo paralelo.</p>
+<p>Por eso la regla práctica para usar <code>multiprocessing</code> con éxito es maximizar la proporción entre <strong>cómputo local</strong> y <strong>datos transferidos</strong>: envía lotes suficientemente grandes (chunks) para que cada núcleo trabaje durante decenas o cientos de milisegundos seguidos y devuelve únicamente resúmenes compactos (como totales parciales, conteos o métricas agregadas) en lugar de devolver copias gigantes de la entrada original. Este diseño coincide además con el principio de funciones puras: al no depender de estado global mutable, el mismo código funciona tanto en un solo proceso como repartido en ocho núcleos sin introducir condiciones de carrera.</p>
+<h2>2. Memoria aislada y requisito de serialización (<code>pickle</code>)</h2>
+<p>A diferencia de los hilos, los procesos <strong>no comparten variables en memoria</strong>: si un proceso hijo modifica una lista global, el proceso padre nunca ve ese cambio. Toda entrada y salida que viaja entre padre e hijo debe ser serializable con <code>pickle</code>: funciones definidas en el nivel superior con <code>def</code>, enteros, cadenas, listas, diccionarios o <code>dataclass</code>. Las funciones <code>lambda</code> o cierres locales fallan al serializarse.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Pasar una <code>lambda</code> a <code>ProcessPoolExecutor.map()</code>:</strong> en Python 3.12, intentar serializar una <code>lambda</code> con <code>pickle.dumps(lambda x: x * 2)</code> lanza el error real: <code>AttributeError: Can't pickle local object ...</code>. Define siempre funciones trabajadoras con <code>def</code> en el nivel superior del módulo.
+</div>
+<div class="code-playground" data-filename="pickle_verificacion.py">
+  <textarea class="code-editor" spellcheck="false">import pickle
+
+def cuadrado(n):
+    return n * n
+
+# Verificacion real con pickle de la biblioteca estandar:
+crudo = pickle.dumps(cuadrado)
+print("Funcion top-level serializable:", pickle.loads(crudo)(7))
+
+try:
+    pickle.dumps(lambda x: x * x)
+except Exception as err:
+    print("Error real con lambda:", type(err).__name__, "->", str(err).splitlines()[0])</textarea>
+</div>
+<p>Otra ventaja clave del administrador de contexto <code>with ProcessPoolExecutor() as pool:</code> es el cierre ordenado automático: al salir del bloque, Python espera a que concluyan todas las tareas enviadas y libera los procesos hijos del sistema operativo sin dejar procesos huérfanos consumiendo memoria. Cuando el trabajo se divide en lotes homogéneos y las funciones trabajadoras son puras, el código queda limpio, fácil de probar en un solo proceso y listo para escalar a múltiples núcleos en tu computador.</p>
+<h2>3. Cuándo usar <code>ThreadPoolExecutor</code> vs <code>ProcessPoolExecutor</code></h2>
+<p>Ambos ejecutores comparten exactamente la misma API (<code>with Executor(max_workers=...) as pool: list(pool.map(fn, datos))</code>), lo que te permite cambiar de estrategia en una sola línea una vez medido el perfil real de tu tarea. Usa el siguiente verificador determinista para comprobar que el orden de salida de <code>map()</code> siempre respeta el orden de entrada, independientemente del orden interno de cálculo.</p>
+<div class="code-playground" data-filename="orden_map_pool.py">
+  <textarea class="code-editor" spellcheck="false"># En concurrent.futures, pool.map() garantiza devolver resultados en el orden de entrada
+def clasificar_lote(item):
+    codigo, carga = item
+    return (codigo, "pesada" if carga >= 50 else "ligera")
+
+entradas = [("SUC-1", 80), ("SUC-2", 15), ("SUC-3", 60)]
+resultados = list(map(clasificar_lote, entradas))
+print("Orden preservado:", resultados)</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (CPython 3.12):</strong> guarda <code>def cuadrado(n): return n * n</code> y dentro de <code>if __name__ == "__main__":</code> ejecuta <code>with ProcessPoolExecutor(max_workers=2) as pool: print(list(pool.map(cuadrado, [2, 3, 4])))</code>; la salida real en CPython 3.12 es <code>[4, 9, 16]</code>.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 3.</strong> En Mini Banco v6, cuando varios extractos se procesan en lotes independientes antes de consolidarse, diseñar funciones puras y serializables (sin estado global oculto) permite escalar el cálculo tanto en un pool de procesos local como en pruebas unitarias deterministas.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué <code>ProcessPoolExecutor</code> logra paralelismo real en tareas <em>CPU-bound</em> de Python?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Al aislar procesos se elimina la contención por un único GIL."><input type="radio" name="m18l3q1" value="a" /> Porque cada proceso tiene su propio intérprete de Python y su propio GIL en núcleos separados.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: cada proceso conserva su propia gestión de memoria."><input type="radio" name="m18l3q1" value="b" /> Porque desactiva el recolector de basura.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los procesos tienen memoria aislada y comunican datos serializados."><input type="radio" name="m18l3q1" value="c" /> Porque comparte todas las variables globales automáticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: si un proceso trabajador devuelve una cadena formateada con <code>f'{monto:&gt;10,d}'</code>, ¿qué ocurre si le pasas una cadena en vez de un entero?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Debes convertir a int antes de aplicar formato entero."><input type="radio" name="m18l3q2" value="a" /> Python 3.12 lanza <code>ValueError: Unknown format code 'd' for object of type 'str'</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los f-strings no hacen conversión implícita de str a int."><input type="radio" name="m18l3q2" value="b" /> Lo convierte automáticamente a entero.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: falla con ValueError."><input type="radio" name="m18l3q2" value="c" /> Imprime <code>0</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué ocurre si pasas una función <code>lambda</code> a <code>ProcessPoolExecutor.map()</code> en CPython?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Define siempre la función trabajadora con def en el nivel superior."><input type="radio" name="m18l3q3" value="a" /> Falla porque las <code>lambda</code> no son serializables con <code>pickle</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: falla al intentar serializar la tarea."><input type="radio" name="m18l3q3" value="b" /> Corre el doble de rápido.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: lambda no tiene relación con corrutinas."><input type="radio" name="m18l3q3" value="c" /> Se convierte en corrutina automáticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) <code>multiprocessing</code> y <code>ProcessPoolExecutor</code> logran paralelismo CPU real creando procesos separados. (2) Particiona los datos en lotes para amortizar el costo de creación y serialización. (3) Protege siempre el punto de entrada con <code>if __name__ == "__main__":</code> en CPython local. (4) Pasa únicamente funciones top-level y datos serializables con <code>pickle</code>. (5) <code>pool.map()</code> preserva siempre el orden de entrada en los resultados.<br>
+  <strong>Qué sigue:</strong> en la Lección 4 entrarás a <code>asyncio</code> real ejecutándose directamente en el navegador.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e18-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-m18-3-2"></div>
+
+  </main>
+</body>
+</html>

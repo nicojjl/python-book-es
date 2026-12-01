@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 2 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 2 — Listas En este módulo pasaste de guardar datos sueltos en variables individuales a trabajar con colecciones ordenadas y mutables..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m2-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 2 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 2 — Listas En este módulo pasaste de guardar datos sueltos en variables individuales a trabajar con colecciones ordenadas y mutables..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m2-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 2 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 2 — Listas En este módulo pasaste de guardar datos sueltos en variables individuales a trabajar con colecciones ordenadas y mutables..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 2","description":"Resumen del Módulo 2 — Listas En este módulo pasaste de guardar datos sueltos en variables individuales a trabajar con colecciones ordenadas y mutables...","url":"https://nicojjl.github.io/python-book-es/lecciones/m2-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m2-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m2-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 2. Listas</strong></p>
+    <h1>Resumen del Módulo 2</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 2 — Listas</h1>
+      <p>
+        En este módulo pasaste de guardar datos sueltos en variables individuales a trabajar con colecciones ordenadas y mutables mediante <strong>listas</strong> (<code>list</code>). Aprendiste a leer posiciones con índices positivos (desde <code>0</code>) y negativos (desde <code>-1</code>), a modificar elementos en vivo con <code>append()</code>, <code>insert()</code>, <code>del</code>, <code>pop()</code> y <code>remove()</code>, a organizar colecciones con <code>sort()</code>, <code>sorted()</code> y <code>reverse()</code>, y a diagnosticar el <code>IndexError: list index out of range</code> antes de que rompa un programa.
+      </p>
+      <p>
+        Antes de avanzar al siguiente módulo, conviene fijar tres reglas de oro que evitarán la mayoría de los bugs al usar listas en proyectos reales. Primero, recuerda qué operaciones mutan la lista en su sitio y devuelven <code>None</code> (<code>append</code>, <code>insert</code>, <code>remove</code>, <code>sort</code>, <code>reverse</code>) frente a las que devuelven un valor útil (<code>pop</code>, <code>sorted</code>, <code>len</code>). Segundo, prefiere operar al final de la lista con <code>append()</code> y <code>pop()</code> porque cuestan tiempo constante <code>O(1)</code>, y reserva <code>insert(0, x)</code> o <code>pop(0)</code> para listas pequeñas. Tercero, cuando más adelante necesites copiar listas o entender qué pasa al escribir <code>otra = lista</code> (referencias, <code>is</code> frente a <code>==</code>, copia superficial y profunda), lo estudiarás en profundidad en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>.
+      </p>
+      <p>
+        Hasta aquí modificaste y leíste elementos uno por uno indicando su índice a mano. En el <a href="#m3-leccion-1">Módulo 3 (Bucles, Rangos y Tuplas)</a> darás el siguiente gran salto: recorrer listas de cualquier tamaño automáticamente con bucles <code>for</code>, generar secuencias con <code>range()</code> y dominar el <em><span lang="en">slicing</span></em>.
+      </p>
+
+      <h2>Insignias del Módulo 2</h2>
+      <div class="badge-grid" id="m2-badges">
+        <div class="mod-badge" data-badge="dueno">
+          <div class="mod-badge-title">🏅 Dueño de la lista</div>
+          <div class="mod-badge-desc">Completa las Lecciones 1 y 2 del Módulo 2.</div>
+        </div>
+        <div class="mod-badge" data-badge="organizador">
+          <div class="mod-badge-title">🧭 Organizador</div>
+          <div class="mod-badge-desc">Completa la Lección 3 del Módulo 2.</div>
+        </div>
+        <div class="mod-badge" data-badge="cazador">
+          <div class="mod-badge-title">🛡️ Cazador de IndexError</div>
+          <div class="mod-badge-desc">Resuelve el Ejercicio 3-11 en la Lección 4.</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) de Listas</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m2-print-cheat">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m2-download-cheat">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table id="m2-cheat-table">
+        <thead>
+          <tr>
+            <th scope="col">Operación</th>
+            <th scope="col">Sintaxis</th>
+            <th scope="col">Efecto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Acceder</td><td><code>lista[0]</code> / <code>lista[-1]</code></td><td>Obtiene el primero / último elemento.</td></tr>
+          <tr><td>Modificar</td><td><code>lista[i] = val</code></td><td>Reemplaza el valor en el índice <code>i</code>.</td></tr>
+          <tr><td>Agregar al final</td><td><code>lista.append(val)</code></td><td>Añade <code>val</code> al final de la lista (devuelve <code>None</code>).</td></tr>
+          <tr><td>Insertar</td><td><code>lista.insert(i, val)</code></td><td>Inserta <code>val</code> en la posición <code>i</code> (devuelve <code>None</code>).</td></tr>
+          <tr><td>Borrar por índice</td><td><code>del lista[i]</code></td><td>Elimina el elemento sin devolverlo.</td></tr>
+          <tr><td>Extraer</td><td><code>lista.pop([i])</code></td><td>Elimina y devuelve el último (o índice <code>i</code>).</td></tr>
+          <tr><td>Borrar por valor</td><td><code>lista.remove(val)</code></td><td>Elimina la primera aparición de <code>val</code> (lanza <code>ValueError</code> si no está).</td></tr>
+          <tr><td>Ordenar permanente</td><td><code>lista.sort([reverse=True])</code></td><td>Ordena la lista original en el sitio (devuelve <code>None</code>).</td></tr>
+          <tr><td>Ordenar temporal</td><td><code>sorted(lista)</code></td><td>Devuelve una lista nueva ordenada sin tocar la original.</td></tr>
+          <tr><td>Invertir orden</td><td><code>lista.reverse()</code></td><td>Invierte el orden actual permanentemente (devuelve <code>None</code>).</td></tr>
+          <tr><td>Longitud</td><td><code>len(lista)</code></td><td>Devuelve el número total de elementos en <code>O(1)</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final.</p>
+
+      <div class="quiz-container" id="mod2-quiz">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Con qué índice se accede al primer elemento de una lista?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q1" value="a" /> <code>1</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q1" value="b" /> <code>0</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q1" value="c" /> <code>-1</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. ¿Qué devuelve <code>colores[-1]</code> en una lista no vacía?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q2" value="a" /> El primer elemento.</label>
+            <label class="quiz-option"><input type="radio" name="m2q2" value="b" /> Un error de sintaxis.</label>
+            <label class="quiz-option"><input type="radio" name="m2q2" value="c" /> El último elemento.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">3. ¿Qué método añade un elemento al final de una lista?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q3" value="a" /> <code>append()</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q3" value="b" /> <code>add()</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q3" value="c" /> <code>push()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Qué diferencia hay entre <code>del lista[0]</code> y <code>lista.pop(0)</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q4" value="a" /> <code>del</code> borra toda la lista y <code>pop</code> no.</label>
+            <label class="quiz-option"><input type="radio" name="m2q4" value="b" /> <code>pop(0)</code> devuelve el elemento eliminado para poder usarlo; <code>del</code> no.</label>
+            <label class="quiz-option"><input type="radio" name="m2q4" value="c" /> No hay ninguna diferencia.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">5. Si un valor aparece dos veces y llamas a <code>lista.remove(val)</code>, ¿qué ocurre?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q5" value="a" /> Elimina todas las apariciones.</label>
+            <label class="quiz-option"><input type="radio" name="m2q5" value="b" /> Elimina la última aparición.</label>
+            <label class="quiz-option"><input type="radio" name="m2q5" value="c" /> Elimina únicamente la primera coincidencia.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">6. ¿Qué herramienta ordena una lista de forma temporal sin modificar la original?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q6" value="a" /> <code>sorted(lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q6" value="b" /> <code>lista.sort()</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q6" value="c" /> <code>lista.reverse()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Qué hace <code>lista.reverse()</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q7" value="a" /> Ordena alfabéticamente de la Z a la A.</label>
+            <label class="quiz-option"><input type="radio" name="m2q7" value="b" /> Invierte el orden actual de los elementos de forma permanente.</label>
+            <label class="quiz-option"><input type="radio" name="m2q7" value="c" /> Devuelve una copia invertida sin tocar la original.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">8. ¿Cómo obtienes la cantidad de elementos de una lista?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q8" value="a" /> <code>lista.size()</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q8" value="b" /> <code>count(lista)</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q8" value="c" /> <code>len(lista)</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">9. ¿Cuándo se produce un <code>IndexError: list index out of range</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q9" value="a" /> Al intentar acceder a un índice que no existe (o a <code>[-1]</code> en una lista vacía).</label>
+            <label class="quiz-option"><input type="radio" name="m2q9" value="b" /> Al mezclar mayúsculas y minúsculas en un string.</label>
+            <label class="quiz-option"><input type="radio" name="m2q9" value="c" /> Al usar <code>append()</code> en una lista vacía.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. Si <code>items = ["a", "b", "c"]</code>, ¿qué índice tiene <code>"c"</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m2q10" value="a" /> <code>3</code></label>
+            <label class="quiz-option"><input type="radio" name="m2q10" value="b" /> <code>2</code> (y también <code>-1</code>)</label>
+            <label class="quiz-option"><input type="radio" name="m2q10" value="c" /> <code>1</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+    
+  </main>
+</body>
+</html>

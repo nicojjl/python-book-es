@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 9 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 9: Archivos y Excepciones Mapa del módulo En este módulo tus programas dieron un salto fundamental: dejaron de vivir únicamente en..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 9 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 9: Archivos y Excepciones Mapa del módulo En este módulo tus programas dieron un salto fundamental: dejaron de vivir únicamente en..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 9 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 9: Archivos y Excepciones Mapa del módulo En este módulo tus programas dieron un salto fundamental: dejaron de vivir únicamente en..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 9","description":"Resumen del Módulo 9: Archivos y Excepciones Mapa del módulo En este módulo tus programas dieron un salto fundamental: dejaron de vivir únicamente en...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m9-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m9-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 9. Archivos y Excepciones</strong></p>
+    <h1>Resumen del Módulo 9</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 9: Archivos y Excepciones</h1>
+
+      <h2>Mapa del módulo</h2>
+      <p>En este módulo tus programas dieron un salto fundamental: dejaron de vivir únicamente en memoria volátil y aprendieron a leer, escribir, proteger y estructurar datos persistentes en disco. Además, incorporaste el manejo defensivo de excepciones para que tus aplicaciones respondan con claridad ante archivos faltantes, datos corruptos o entradas inválidas en lugar de detenerse con un error técnico:</p>
+      <ul>
+        <li><strong><a href="#m9-leccion-1">Lección 1 — Leer desde un archivo</a>:</strong> usaste <code>with open(..., encoding="utf-8") as f:</code> para garantizar el cierre automático, comparaste <code>.read()</code> frente a la iteración en memoria constante <code>for linea in f:</code> y construiste rutas portables con <code>pathlib.Path</code>.</li>
+        <li><strong><a href="#m9-leccion-2">Lección 2 — Escribir en un archivo</a>:</strong> dominaste los modos <code>"w"</code> (sobrescribir), <code>"a"</code> (añadir) y <code>"x"</code> (creación exclusiva segura), cuidando siempre la conversión a <code>str</code> y los saltos de línea <code>
+</code>.</li>
+        <li><strong><a href="#m9-leccion-3">Lección 3 — Excepciones</a>:</strong> organizaste el flujo de errores con <code>try / except / else / finally</code>, evitaste el <code>except:</code> desnudo y procesaste lotes de archivos colocando el bloque defensivo dentro del bucle.</li>
+        <li><strong><a href="#m9-leccion-4">Lección 4 — Almacenar datos (JSON)</a>:</strong> persististe listas y diccionarios con <code>json.dump()</code> y <code>json.load()</code>, toleraste archivos dañados con <code>json.JSONDecodeError</code> y refactorizaste la persistencia en funciones reutilizables.</li>
+      </ul>
+
+      <h2>Guía rápida de referencia</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Tema</th><th scope="col">Sintaxis</th><th scope="col">Nota clave</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Leer todo</td><td><code>with open("a.txt") as f: txt = f.read()</code></td><td><code>with</code> cierra el archivo; usa <code>rstrip()</code>.</td></tr>
+          <tr><td>Líneas / Lista</td><td><code>for linea in f:</code> / <code>f.readlines()</code></td><td>Limpia <code>\\n</code> con <code>rstrip()</code>.</td></tr>
+          <tr><td>Rutas</td><td><code>"carpeta/archivo.txt"</code></td><td>Usa siempre <code>/</code> (relativa o absoluta).</td></tr>
+          <tr><td>Modos</td><td><code>'r'</code>, <code>'w'</code>, <code>'a'</code>, <code>'r+'</code></td><td><code>'w'</code> sobrescribe; <code>'a'</code> añade al final.</td></tr>
+          <tr><td>Excepciones</td><td><code>try: ... except Error: ... else: ...</code></td><td><code>else</code> corre solo si no hubo error.</td></tr>
+          <tr><td>Fallar en silencio</td><td><code>except FileNotFoundError: pass</code></td><td>Úsalo solo cuando el usuario no necesite aviso.</td></tr>
+          <tr><td>Contar palabras</td><td><code>len(texto.split())</code></td><td><code>split()</code> divide por espacios en blanco.</td></tr>
+          <tr><td>JSON</td><td><code>json.dump(data, f)</code> / <code>json.load(f)</code></td><td>Guarda y recupera listas o diccionarios.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores frecuentes de Python 3.12 para recordar</h2>
+      <ul>
+        <li><code>FileNotFoundError</code>: el archivo no existe en la ruta relativa o absoluta indicada.</li>
+        <li><code>FileExistsError</code>: intentaste crear con modo <code>"x"</code> un archivo que ya existe.</li>
+        <li><code>ValueError: I/O operation on closed file.</code>: intentaste leer o escribir fuera del bloque <code>with</code>.</li>
+        <li><code>TypeError: write() argument must be str</code>: pasaste un número a <code>f.write()</code> sin convertirlo a texto.</li>
+        <li><code>json.decoder.JSONDecodeError</code>: el archivo JSON está vacío o tiene sintaxis inválida.</li>
+      </ul>
+
+      <h2>Siguiente paso</h2>
+      <p>Pon a prueba todo lo aprendido en M0–M9 construyendo el <a href="#m9-proyecto-3">Proyecto Integrador 3: Bitácora de Gastos</a> y luego avanza al <a href="#m10-leccion-1">Módulo 10: Probar tu código</a> para verificar tus programas con pruebas unitarias automatizadas.</p>
+
+      <h2>Insignias del Módulo 9</h2>
+      <div id="m9-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m9-b1">
+          <div class="mod-badge-title">📖 Lector</div>
+          <div class="mod-badge-desc">Completa los ejercicios 10-1 y 10-2 o la Lección 1.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m9-b2">
+          <div class="mod-badge-title">✍️ Escritor</div>
+          <div class="mod-badge-desc">Completa los ejercicios 10-3 a 10-5 o la Lección 2.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m9-b3">
+          <div class="mod-badge-title">🥅 Atrapa-errores</div>
+          <div class="mod-badge-desc">Completa los ejercicios 10-6 a 10-10 o la Lección 3.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m9-b4">
+          <div class="mod-badge-title">💾 Guardián de datos</div>
+          <div class="mod-badge-desc">Completa los ejercicios 10-11 a 10-13 o la Lección 4.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m9-b5">
+          <div class="mod-badge-title">🛡️ Programa a prueba de balas</div>
+          <div class="mod-badge-desc">Completa los ejercicios 10-6 a 10-10 sin cargar la respuesta estándar.</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet)</h2>
+      <div class="demo-controls">
+        <button type="button" id="m9-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m9-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Quiz final del Módulo 9 (10 preguntas)</h2>
+      <div id="mod9-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Qué ventaja tiene abrir un archivo con <code>with open(...) as f:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q1" value="a" /> Traduce el archivo a JSON automáticamente.</label>
+            <label class="quiz-option"><input type="radio" name="m9q1" value="b" /> Cierra el archivo automáticamente al salir del bloque, incluso si ocurre un error.</label>
+            <label class="quiz-option"><input type="radio" name="m9q1" value="c" /> Evita que exista <code>FileNotFoundError</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. ¿Por qué suele usarse <code>rstrip()</code> después de <code>f.read()</code> o al imprimir líneas de un archivo?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q2" value="a" /> Para eliminar saltos de línea o espacios finales extra.</label>
+            <label class="quiz-option"><input type="radio" name="m9q2" value="b" /> Para convertir el texto en una lista.</label>
+            <label class="quiz-option"><input type="radio" name="m9q2" value="c" /> Para cerrar el archivo.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. ¿Qué barra separadora se recomienda escribir en rutas de Python para compatibilidad entre sistemas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q3" value="a" /> <code>\\</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q3" value="b" /> <code>|</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q3" value="c" /> <code>/</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Qué ocurre si abres un archivo existente con el modo <code>'w'</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q4" value="a" /> Añade el nuevo texto al final.</label>
+            <label class="quiz-option"><input type="radio" name="m9q4" value="b" /> Borra todo su contenido anterior sin avisar.</label>
+            <label class="quiz-option"><input type="radio" name="m9q4" value="c" /> Lanza <code>FileExistsError</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">5. ¿Qué carácter debes incluir manualmente en <code>f.write(...)</code> para bajar de línea?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q5" value="a" /> <code>\\n</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q5" value="b" /> <code>\\t</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q5" value="c" /> Ninguno, <code>write()</code> siempre agrega un salto.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">6. ¿Cuándo se ejecuta el bloque <code>else</code> en una estructura <code>try / except / else</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q6" value="a" /> Siempre, ocurra o no una excepción.</label>
+            <label class="quiz-option"><input type="radio" name="m9q6" value="b" /> Solo cuando ocurre una excepción en <code>try</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m9q6" value="c" /> Únicamente si el bloque <code>try</code> se ejecutó sin lanzar excepciones.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Qué excepción lanza <code>int("hola")</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q7" value="a" /> <code>ZeroDivisionError</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q7" value="b" /> <code>ValueError</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q7" value="c" /> <code>FileNotFoundError</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">8. ¿Para qué se usa <code>pass</code> dentro de un bloque <code>except</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q8" value="a" /> Para fallar en silencio sin mostrar mensaje ni detener el programa.</label>
+            <label class="quiz-option"><input type="radio" name="m9q8" value="b" /> Para volver a ejecutar el bloque <code>try</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m9q8" value="c" /> Para cerrar todos los archivos abiertos.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">9. ¿Qué función del módulo <code>json</code> lee datos desde un archivo abierto y los devuelve como objeto Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q9" value="a" /> <code>json.dump()</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q9" value="b" /> <code>json.write()</code></label>
+            <label class="quiz-option"><input type="radio" name="m9q9" value="c" /> <code>json.load()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. ¿Cuál es el objetivo principal de la refactorización vista en la Lección 4?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m9q10" value="a" /> Meter todo el código en una sola función larga.</label>
+            <label class="quiz-option"><input type="radio" name="m9q10" value="b" /> Dividir el código en funciones pequeñas con una única responsabilidad.</label>
+            <label class="quiz-option"><input type="radio" name="m9q10" value="c" /> Eliminar los bloques <code>try-except</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+  </main>
+</body>
+</html>

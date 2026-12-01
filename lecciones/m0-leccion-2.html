@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Pensar como programador (pensamiento computacional) — Libro de Python</title>
+  <meta name="description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Pensar como programador (pensamiento computacional) — Libro de Python" />
+  <meta property="og:description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Pensar como programador (pensamiento computacional) — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Pensar como programador (pensamiento computacional)","description":"Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional) ⏱ Tiempo estimado: 20 min 📌 Prerrequisitos: M0-L1: ¿Qué es programar? Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m0-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m0-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 0. Antes de empezar a programar</strong></p>
+    <h1>Lección 2. Pensar como programador (pensamiento computacional)</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 0 · Lección 2: Pensar como programador (pensamiento computacional)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m0-leccion-1">M0-L1: ¿Qué es programar?</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Descomponer un problema cotidiano grande en subtareas pequeñas y manejables.</li>
+            <li>Identificar patrones repetitivos y aplicar abstracción para quedarte solo con lo esencial.</li>
+            <li>Escribir y verificar un algoritmo en pseudocódigo sin pasos ambiguos ni imposibles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Antes de escribir una sola línea de Python, los programadores resuelven el problema en su cabeza o en papel. Piensa en organizar un almuerzo familiar para doce personas: si intentas resolver todo al mismo tiempo, te abrumas. En cambio, si separas el reto en menú, compras, cocina y mesa, todo se vuelve manejable. Esa forma estructurada de abordar problemas se llama <strong>pensamiento computacional</strong> (<em>computational thinking</em>) y funciona exactamente igual para cocinar, planificar un viaje o programar software.
+      </p>
+
+      <h2>1. Descomponer: dividir un problema grande en piezas pequeñas</h2>
+      <p>
+        La <strong>descomposición</strong> (<em>decomposition</em>) consiste en partir un problema complejo en subtareas independientes hasta que cada pieza sea fácil de resolver. Supón que quieres crear una aplicación sencilla para repartir gastos de un asado entre amigos. En lugar de pensar en "hacer la app completa", lo divides en cuatro partes claras:
+      </p>
+      <ul>
+        <li>Registrar cuánto gastó cada persona en el almacén o la carnicería.</li>
+        <li>Sumar el gasto total del grupo.</li>
+        <li>Dividir ese total por la cantidad de asistentes para obtener la cuota justa.</li>
+        <li>Mostrar cuánto debe transferir o recibir cada participante.</li>
+      </ul>
+      <p>
+        Cada subtarea es corta, verificable por separado y fácil de corregir si algo falla. Cuando un ejercicio te parezca intimidante más adelante, no empieces tecleando al azar: divídelo primero en tres o cuatro subtareas como estas.
+      </p>
+
+      <h2>2. Reconocer patrones y abstraer lo esencial</h2>
+      <p>
+        Una vez que divides un problema, aparecen repeticiones: el <strong>reconocimiento de patrones</strong> (<em>pattern recognition</em>) busca qué pasos se repiten con pequeños cambios. En el ejemplo de los gastos, el cálculo de diferencia para cada amigo sigue exactamente la misma regla: restar la cuota justa a lo que pagó esa persona. Si encuentras el patrón una vez, luego podrás pedirle al computador que lo repita automáticamente para diez o cien amigos.
+      </p>
+      <p>
+        La <strong>abstracción</strong> (<em>abstraction</em>) es el arte de ignorar los detalles irrelevantes y conservar solo los datos que importan para resolver el problema. Para calcular cuánto paga cada persona en la micro o en el almuerzo, no importa de qué color es la chaqueta de tus amigos ni si llovió ayer; solo importan el nombre y el monto pagado. Un buen mapa del metro de Santiago o del Merval en Valparaíso es un ejemplo brillante de abstracción: omite calles pequeñas y curvas reales para mostrarte con claridad qué estación sigue después de cuál.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de revisar</summary>
+        <div class="predict-body">
+          <label for="pred-m0-2-a">Quieres diseñar un sistema que avise si un estudiante aprobó un ramo (nota ≥ 4.0). ¿Qué datos son esenciales y cuáles deberías descartar por abstracción (por ejemplo: color favorito, nota final, nombre, marca de mochila)?</label>
+          <textarea id="pred-m0-2-a" class="predict-input" rows="2" placeholder="Anota qué datos conservarías y cuáles descartarías..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> solo necesitas el <em>nombre</em> y la <em>nota final</em>. El color favorito o la marca de mochila son ruido que complica el diseño sin aportar a la decisión.</p>
+        </div>
+      </details>
+
+      <h2>3. Algoritmos en pseudocódigo: pasos finitos y sin ambigüedad</h2>
+      <p>
+        Un <strong>algoritmo</strong> (<em>algorithm</em>) es una secuencia finita, ordenada y precisa de pasos que lleva desde unos datos de entrada hasta un resultado esperado. Para escribir algoritmos sin preocuparte todavía por comillas ni paréntesis de Python, se utiliza <strong>pseudocódigo</strong> (<em>pseudocode</em>): pasos escritos en español claro y estructurado.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header"><span>algoritmo_pasaje.txt</span><span>Pseudocódigo</span></div>
+        <pre><code>1. Leer el saldo actual de la tarjeta de transporte.
+2. Si el saldo es mayor o igual al valor del pasaje:
+     Descontar el pasaje y mostrar "Pase autorizado".
+3. Si no:
+     Mostrar "Saldo insuficiente: recarga tu tarjeta".</code></pre>
+      </div>
+
+      <p>
+        Fíjate en tres cualidades indispensables de cualquier buen algoritmo: tiene un <strong>inicio y un fin claros</strong> (es finito), cada paso depende solo de lo que ya ocurrió antes (es ordenado) y cualquier persona o máquina interpretaría cada paso de la misma manera (no es ambiguo).
+      </p>
+
+      <div class="interactive-widget" id="m0-algo-sorter" aria-label="Ejercicio interactivo: ordenar pasos de un algoritmo">
+        <div class="widget-title">🧩 Actividad sin código: ordena el algoritmo para preparar un té</div>
+        <p>Usa los botones <strong>↑</strong> y <strong>↓</strong> (también puedes navegar con <code>Tab</code> y pulsar <code>Enter</code>) para dejar los 5 pasos en un orden lógico sin pasos imposibles:</p>
+        <ol class="algo-list" id="m0-algo-list"></ol>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m0-algo-check">✓ Comprobar orden</button>
+          <button type="button" class="code-btn" id="m0-algo-reset">↺ Mezclar pasos</button>
+        </div>
+        <div id="m0-algo-status" class="flow-status" role="status" aria-live="polite">Ordena los pasos y pulsa Comprobar orden.</div>
+      </div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice: encuentra el paso faltante</summary>
+        <div class="predict-body">
+          <label for="pred-m0-2-b">Lee este pseudocódigo para enviar un correo: "1. Escribir el mensaje. 2. Pulsar Enviar." ¿Qué paso esencial falta antes de pulsar Enviar?</label>
+          <textarea id="pred-m0-2-b" class="predict-input" rows="2" placeholder="¿Qué dato imprescindible falta en el algoritmo?"></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> falta indicar la <em>dirección del destinatario</em> (y opcionalmente el asunto). Sin destinatario, el sistema no sabe a quién entregar el correo.</p>
+        </div>
+      </details>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: pasos ambiguos ("hazlo bien" o "calcula lo que falta")</div>
+        <p>
+          Escribir "calcular el promedio adecuadamente" parece claro para un humano, pero no define cómo hacerlo. En pseudocódigo siempre debes precisar la regla exacta: "sumar las tres notas y dividir el resultado por 3".
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: olvidar casos borde (como dividir por cero o listas vacías)</div>
+        <p>
+          Un algoritmo que calcula el promedio de notas falla si el estudiante todavía tiene 0 evaluaciones registradas. Pensar de antemano "¿qué pasa si no hay datos?" te ahorra errores reales cuando traduzcas tu idea a Python.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. (Esta lección) ¿Qué pilar del pensamiento computacional aplicas al ignorar el color de una tarjeta de bus y quedarte solo con su saldo?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! La abstracción descarta detalles irrelevantes para concentrarse en lo esencial.">
+            <input type="radio" name="q-m0-2-1" value="a" /> Abstracción.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: la descomposición divide un problema en partes, no filtra detalles irrelevantes.">
+            <input type="radio" name="q-m0-2-1" value="b" /> Descomposición.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el reconocimiento de patrones busca repeticiones, no simplifica atributos innecesarios.">
+            <input type="radio" name="q-m0-2-1" value="c" /> Reconocimiento de patrones.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso de M0-L1) Si un algoritmo tiene todos los pasos válidos pero el paso 4 va antes del paso 1, ¿qué ocurre al ejecutarlo en un computador?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: el computador no reordena pasos por sentido común.">
+            <input type="radio" name="q-m0-2-2" value="a" /> El computador detecta tu intención y los reordena solo.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no siempre hay error de sintaxis; el programa puede correr y producir un resultado ilógico.">
+            <input type="radio" name="q-m0-2-2" value="b" /> Siempre se corrige al guardar el archivo con extensión <code>.py</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Como ejecutor literal, seguirá el orden equivocado y producirá un error de lógica o fallo en ejecución.">
+            <input type="radio" name="q-m0-2-2" value="c" /> Ejecuta los pasos en ese orden equivocado, generando un error de lógica.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estas descripciones corresponde mejor a un algoritmo bien definido?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: 'revisar rápido' y 'dar un precio justo' son instrucciones ambiguas.">
+            <input type="radio" name="q-m0-2-3" value="a" /> "Revisar rápido el carrito y cobrar un precio justo."
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Es finito, ordenado y cada operación tiene un significado exacto.">
+            <input type="radio" name="q-m0-2-3" value="b" /> "1. Sumar los precios de todos los productos. 2. Multiplicar por 0.19 para obtener el IVA. 3. Mostrar la suma final."
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: repetir para siempre sin condición de término viola la finitud de un algoritmo.">
+            <input type="radio" name="q-m0-2-3" value="c" /> "Repetir infinitamente el cobro hasta que se apague el computador."
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>El pensamiento computacional resuelve problemas antes de escribir código.</li>
+          <li><strong>Descomponer</strong> divide un reto grande en subtareas pequeñas y verificables.</li>
+          <li><strong>Reconocer patrones</strong> detecta repeticiones y <strong>abstraer</strong> elimina datos irrelevantes.</li>
+          <li>Un <strong>algoritmo</strong> es una secuencia finita, ordenada y sin ambigüedades escrita en pseudocódigo.</li>
+          <li>Detectar pasos faltantes y casos borde en papel evita errores difíciles al programar.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m0-leccion-3">Lección 3: Cómo se aprende a programar</a> descubrirás el método PRIMM y cómo pedir ayuda de forma efectiva cuando te atasques.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

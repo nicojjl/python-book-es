@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Recorrer con elegancia — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Recorrer con elegancia — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Recorrer con elegancia — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Recorrer con elegancia","description":"⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m11-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m11-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 11. Python Pythónico</strong></p>
+    <h1>Lección 1. Recorrer con elegancia</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m5-leccion-1">Listas (M5-L1)</a>, <a href="#m6-leccion-1">Bucles for (M6-L1)</a> y <a href="#m7-leccion-1">Funciones (M7-L1)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Recorrer secuencias con índices claros usando <code>enumerate(..., start=1)</code> sin contadores manuales.</li>
+            <li>Combinar varias colecciones en paralelo con <code>zip()</code> y detectar desajustes con <code>strict=True</code>.</li>
+            <li>Ordenar e invertir secuencias sin mutar la colección original mediante <code>sorted()</code> y <code>reversed()</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 11 · Lección 1: Recorrer con elegancia</h1>
+
+      <p>Imagina que cronometras la llegada de los atletas en la Maratón de Buenos Aires y guardas dos listas separadas: los nombres de quienes cruzan la meta y sus tiempos en minutos. Si aprendiste a programar en otro lenguaje, tu primer impulso será declarar un contador <code>i = 0</code>, recorrer <code>range(len(corredores))</code> y consultar <code>corredores[i]</code> y <code>tiempos[i]</code> en cada vuelta. Ese código funciona, pero llena la pantalla de mecánica innecesaria y facilita errores de índice fuera de rango. En Python existe una forma más directa y expresiva de escribir la misma intención: el estilo <strong>pythónico</strong>.</p>
+
+      <h2>1. Índices sin contadores manuales con <code>enumerate()</code></h2>
+      <p>Antes de adoptar el atajo, conviene ver la versión larga para apreciar qué problema resuelve. Cuando necesitas mostrar la posición de cada elemento junto a su valor, el patrón clásico construye un rango de enteros y accede a la lista mediante corchetes:</p>
+      <pre><code># Forma larga (clásica con range + len)
+corredores = ["Camila", "Mateo", "Valentina"]
+for i in range(len(corredores)):
+    print(f"{i + 1}. {corredores[i]}")</code></pre>
+      <p>Con <code>enumerate(iterable, start=1)</code>, Python produce directamente pares <code>(posicion, elemento)</code> en cada vuelta del bucle. Desaparece la variable contador, no llamas a <code>len()</code> y lees la intención de inmediato. El parámetro opcional <code>start</code> fija el número inicial: por defecto vale <code>0</code>, pero para listados dirigidos a personas pasar <code>start=1</code> elimina los <code>i + 1</code> repartidos por el cuerpo. Ten presente que <code>start</code> solo ajusta el número que entrega el iterador; los índices internos de la lista original no cambian.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente pasamos <code>start=1</code> a <code>enumerate(corredores, start=1)</code>. ¿Qué puesto aparecerá junto a <code>"Valentina"</code>? ¿Se habrá modificado la lista <code>corredores</code> al terminar el bucle?</p>
+      </details>
+
+      <div class="code-playground" data-filename="enumerate_demo.py">
+        <textarea class="code-editor" spellcheck="false">corredores = ["Camila", "Mateo", "Valentina"]
+
+for puesto, nombre in enumerate(corredores, start=1):
+    print(f"Puesto {puesto}: {nombre}")
+
+print("Lista intacta:", corredores)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Cambia <code>start=1</code> por <code>start=101</code> para simular dorsales oficiales de carrera y comprueba que la lista <code>corredores</code> permanece idéntica. Luego prueba recorrer <code>for par in enumerate(corredores, start=1):</code> sin desempaquetar para inspeccionar las tuplas que entrega <code>enumerate()</code> en cada iteración.</p>
+      </div>
+
+      <h2>2. Recorrer colecciones en paralelo con <code>zip()</code></h2>
+      <p>Cuando dos o más listas almacenan columnas relacionadas por posición —por ejemplo, ciudades sudamericanas y sus temperaturas máximas del día—, la forma larga vuelve a depender de índices manuales y se rompe con <code>IndexError</code> si la segunda lista es más corta:</p>
+      <pre><code># Forma larga (frágil si cambian las longitudes)
+ciudades = ["Quito", "Bogotá", "Lima"]
+temperaturas = [19, 18, 24]
+for i in range(len(ciudades)):
+    print(ciudades[i], temperaturas[i])</code></pre>
+      <p>La función incorporada <code>zip(a, b)</code> empareja los elementos correspondientes de ambos iterables como el cierre de una chaqueta, y funciona igual con tres o más colecciones. Por defecto, si una lista es más corta, <code>zip()</code> se detiene en silencio al agotar la más corta. Desde Python 3.10 puedes pasar <code>strict=True</code> para exigir que todas tengan exactamente el mismo largo y descubrir datos faltantes al instante en lugar de perder registros sin aviso.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>La lista <code>ciudades</code> tiene cuatro elementos y <code>temperaturas</code> solo tres. ¿Cuántas líneas imprimirá el bucle con <code>zip(ciudades, temperaturas)</code> sin <code>strict=True</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="zip_demo.py">
+        <textarea class="code-editor" spellcheck="false">ciudades = ["Quito", "Bogotá", "Lima", "La Paz"]
+temperaturas = [19, 18, 24]
+
+for ciudad, temp in zip(ciudades, temperaturas):
+    print(f"{ciudad}: {temp} °C")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: truncamiento silencioso en <code>zip()</code></div>
+        <p>Si una columna pierde un registro por error, <code>zip()</code> sin <code>strict=True</code> descarta los elementos sobrantes en silencio. Cuando esperes colecciones emparejadas uno a uno, usa <code>zip(a, b, strict=True)</code>: en Python 3.12 el intérprete avisa de inmediato con <code>ValueError: zip() argument 2 is shorter than argument 1</code>. Recuerda además que tanto <code>zip()</code> como <code>enumerate()</code> devuelven iteradores de un solo uso: una vez recorridos se agotan.</p>
+      </div>
+
+      <div class="code-playground" data-filename="zip_strict_error.py" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false">ciudades = ["Quito", "Bogotá", "Lima", "La Paz"]
+temperaturas = [19, 18, 24]
+
+for ciudad, temp in zip(ciudades, temperaturas, strict=True):
+    print(ciudad, temp)</textarea>
+      </div>
+
+      <h2>3. Ordenar sin mutar con <code>sorted()</code> y <code>reversed()</code></h2>
+      <p>El método <code>lista.sort()</code> reordena la lista en el mismo espacio de memoria y devuelve <code>None</code>. Cuando necesitas conservar el orden original —por ejemplo, una bitácora de despachos ordenada por hora de llegada— conviene usar <code>sorted(iterable, key=..., reverse=...)</code>, que acepta cualquier iterable y devuelve siempre una <strong>lista nueva</strong>. El parámetro <code>key</code> recibe una función que extrae la clave de comparación de cada elemento.</p>
+      <p>De manera parecida, <code>reversed(secuencia)</code> permite recorrer una lista o tupla del final hacia el principio sin crear una copia completa con <code>lista[::-1]</code>, lo que ahorra memoria en colecciones grandes. Además, el algoritmo de ordenamiento de Python (<em>Timsort</em>) es <strong>estable</strong>: si dos envíos tienen exactamente el mismo peso, conservan su orden relativo original. Conviene recordar también que <code>reversed()</code> requiere una secuencia con tamaño y orden definidos, por lo que funciona con listas, tuplas y cadenas, pero no con conjuntos (<code>set</code>). Si necesitas recorrer un resultado de <code>zip()</code> o <code>enumerate()</code> más de una vez, conviértelo primero con <code>list(...)</code> antes de iterar.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ordenamos <code>envios</code> por <code>"peso_kg"</code> con <code>reverse=True</code>. ¿Qué ciudad saldrá en el puesto 1 y cuál seguirá siendo el primer elemento de <code>envios</code> al final del programa?</p>
+      </details>
+
+      <div class="code-playground" data-filename="sorted_reversed.py">
+        <textarea class="code-editor" spellcheck="false">envios = [
+    {"destino": "Valparaíso", "peso_kg": 4.2},
+    {"destino": "Mendoza", "peso_kg": 1.8},
+    {"destino": "Córdoba", "peso_kg": 7.5},
+]
+
+def obtener_peso(envio):
+    return envio["peso_kg"]
+
+por_peso = sorted(envios, key=obtener_peso, reverse=True)
+for pos, e in enumerate(por_peso, start=1):
+    print(f"{pos}. {e['destino']} ({e['peso_kg']} kg)")
+
+print("Original intacto:", envios[0]["destino"])
+inverso = []
+for e in reversed(envios):
+    inverso.append(e["destino"])
+print("En orden inverso:", inverso)</textarea>
+      </div>
+
+      <details class="under-the-hood">
+        <summary>¿Y las funciones anónimas <code>lambda</code> dentro de <code>key=</code>?</summary>
+        <p>En código profesional verás con frecuencia expresiones cortas con <code>lambda</code> pasadas a <code>key=</code>. Aquí usamos funciones nombradas con <code>def</code> para que la regla de ordenamiento sea explícita y fácil de probar; aprenderás <code>lambda</code> a fondo en <a href="#m12-leccion-1">Programación funcional (M12-L1)</a>.</p>
+      </details>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: asignar el retorno de <code>lista.sort()</code></div>
+        <p>Escribir <code>ordenadas = notas.sort()</code> guarda <code>None</code> en <code>ordenadas</code> porque <code>.sort()</code> muta la lista original y no devuelve nada. Cuando quieras una nueva lista ordenada sin alterar la original, utiliza siempre <code>sorted(notas)</code>.</p>
+      </div>
+
+      <h3>Comparador interactivo: antes y después</h3>
+      <p>Compara en el panel cómo se reduce el ruido visual al reemplazar contadores manuales por herramientas idiomáticas:</p>
+      <div id="m11-before-after" class="viz-card"></div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué ventaja directa aporta <code>enumerate(lista, start=1)</code> frente a <code>range(len(lista))</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: enumerate() nunca ordena la secuencia; para eso está sorted()."><input type="radio" name="m11l1q1" value="a" /> Ordena la lista automáticamente.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! enumerate() entrega pares (posicion, valor) y start=1 evita sumar 1 a mano en cada iteración."><input type="radio" name="m11l1q1" value="b" /> Entrega directamente el número de posición y el valor sin indexar manualmente.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: enumerate() no elimina duplicados; para unicidad se usa set()."><input type="radio" name="m11l1q1" value="c" /> Elimina elementos repetidos mientras recorre.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M10) Al escribir una prueba en <code>unittest.TestCase</code> para verificar la lista devuelta por <code>sorted()</code>, ¿qué aserción conviene usar?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M10: assertEqual(actual, esperado) verifica igualdad exacta y muestra una diferencia clara cuando falla."><input type="radio" name="m11l1q2" value="a" /> <code>self.assertEqual(resultado, esperado)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: print() solo imprime texto y no hace fallar la prueba unitaria."><input type="radio" name="m11l1q2" value="b" /> <code>print(resultado == esperado)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: sorted() devuelve una lista nueva, no None (quien devuelve None es lista.sort())."><input type="radio" name="m11l1q2" value="c" /> <code>self.assertIsNone(resultado)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Tienes dos listas de precios y productos que deberían tener el mismo largo. ¿Cómo detectas inmediatamente si falta un dato?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: sin strict=True, zip() descarta en silencio los elementos sobrantes."><input type="radio" name="m11l1q3" value="a" /> Usando <code>zip(productos, precios)</code> sin argumentos extra.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: reversed() solo recorre una secuencia al revés; no compara dos longitudes."><input type="radio" name="m11l1q3" value="b" /> Usando <code>reversed(productos)</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! zip(..., strict=True) exige que todos los iterables midan lo mismo y lanza ValueError si difieren."><input type="radio" name="m11l1q3" value="c" /> Usando <code>zip(productos, precios, strict=True)</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>enumerate(seq, start=1)</code> reemplaza el patrón ruidoso <code>for i in range(len(seq))</code>.</li>
+          <li><code>zip(a, b)</code> recorre varias secuencias en paralelo; añade <code>strict=True</code> si deben medir lo mismo.</li>
+          <li><code>sorted(iterable, key=fn)</code> devuelve una nueva lista sin mutar la colección original.</li>
+          <li><code>reversed(seq)</code> recorre en sentido inverso sin copiar toda la lista en memoria.</li>
+          <li>Usar funciones nombradas en <code>key=</code> mantiene las reglas de orden fáciles de leer y probar.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m11-leccion-2">Lección 2</a> pasarás de bucles que construyen colecciones a comprensiones de listas, diccionarios y conjuntos (<code>set</code>).</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e11-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e11-2"></div>
+
+  </main>
+</body>
+</html>

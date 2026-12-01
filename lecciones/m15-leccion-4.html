@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. pytest, el estándar actual — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Pruebas con unittest (M10-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Escribir pruebas..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. pytest, el estándar actual — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Pruebas con unittest (M10-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Escribir pruebas..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. pytest, el estándar actual — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Pruebas con unittest (M10-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Escribir pruebas..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. pytest, el estándar actual","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Pruebas con unittest (M10-L1) y Contextos (M14-L3) Al terminar esta lección podrás: Escribir pruebas...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m15-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m15-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 15. Herramientas del Desarrollador</strong></p>
+    <h1>Lección 5. pytest, el estándar actual</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m10-leccion-1">Pruebas con unittest (M10-L1)</a> y <a href="#m14-leccion-2">Contextos (M14-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Escribir pruebas concisas estilo <code>pytest</code> usando funciones <code>test_*</code> y <code>assert</code> sin clases repetitivas.</li>
+            <li>Verificar excepciones esperadas, parametrizar múltiples casos de prueba y preparar datos limpios con <em>fixtures</em>.</li>
+            <li>Distinguir qué cubre un mini-ejecutor estándar en el navegador y qué añade el <code>pytest</code> real en tu computador.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 15 · Lección 5: pytest, el estándar actual</h1>
+
+      <p>En el Módulo 10 aprendiste a escribir pruebas unitarias con <code>unittest.TestCase</code>, creando una clase y memorizando <code>assertEqual</code>, <code>assertTrue</code> y <code>assertRaises</code>. Piensa en una prueba automatizada como un <strong>revisor incansable que verifica cada cambio antes de llegar a los usuarios</strong>. En la industria actual, la gran mayoría de los proyectos Python utilizan <strong><code>pytest</code></strong> porque elimina toda esa ceremonia: escribes funciones simples que empiezan por <code>test_</code> y usas el <code>assert</code> nativo de Python.</p>
+
+      <h2>1. Modelo mental real de <code>pytest</code> (con mini-ejecutor en biblioteca estándar)</h2>
+      <p><strong>Aviso de entorno:</strong> <code>pytest</code> es un paquete externo que no viene instalado en Pyodide 0.26.4. Para que puedas experimentar su <strong>modelo mental real</strong> (descubrimiento automático de funciones <code>test_*</code>, evaluación de <code>assert</code> simples y reporte detallado de <code>AssertionError</code> con valor esperado frente a obtenido), aquí usamos un mini-ejecutor de 15 líneas en Python estándar. La diferencia con el <code>pytest</code> real en tu computador (<code>pip install pytest</code> y luego <code>pytest -v</code>) es que <code>pytest</code> real además reescribe el AST de cada <code>assert</code> para mostrar diferencias ricas sin escribir mensajes manuales, descubre archivos <code>test_*.py</code> en carpetas y gestiona plugins y <em>fixtures</em> por inyección automática.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ejecutamos nuestro mini-ejecutor sobre tres funciones <code>test_*</code> (dos pasan y una falla a propósito para mostrar el reporte esperado vs obtenido). ¿Cuál será el resumen final de pruebas pasadas y falladas?</p>
+      </details>
+
+      <div class="code-playground" data-filename="mini_pytest_runner.py">
+        <textarea class="code-editor" spellcheck="false">def aplicar_descuento(precio: int, pct: int) -> int:
+    return round(precio * (100 - pct) / 100)
+
+def test_descuento_diez():
+    obtenido = aplicar_descuento(10000, 10)
+    assert obtenido == 9000, f"esperado=9000, obtenido={obtenido}"
+
+def test_descuento_cero():
+    obtenido = aplicar_descuento(5000, 0)
+    assert obtenido == 5000, f"esperado=5000, obtenido={obtenido}"
+
+def test_fallo_demostrativo():
+    obtenido = aplicar_descuento(10000, 20)
+    assert obtenido == 7500, f"esperado=7500, obtenido={obtenido}"
+
+def ejecutar_pruebas(espacio):
+    ok, fail = 0, 0
+    for nombre, fn in sorted(espacio.items()):
+        if nombre.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"PASS {nombre}")
+                ok += 1
+            except AssertionError as err:
+                print(f"FAIL {nombre} -> AssertionError: {err}")
+                fail += 1
+    print(f"Resumen: {ok} pasaron, {fail} fallaron")
+
+ejecutar_pruebas(globals())</textarea>
+      </div>
+
+      <h3>Simulación interactiva de salida de <code>pytest</code></h3>
+      <p><em>Nota — Simulación:</em> observa cómo se ve la salida coloreada y las opciones de <code>pytest</code> en una terminal local.</p>
+      <div id="m15-pytest-demo" class="viz-card"></div>
+
+      <h2>2. Verificar excepciones, parametrización y <em>fixtures</em></h2>
+      <p>En <code>pytest</code> real verificas excepciones con <code>with pytest.raises(MontoInvalidoError):</code> (equivalente directo al administrador de contexto que construiste en el Módulo 14). Para evitar copiar y pegar cinco pruebas casi iguales, usas <code>@pytest.mark.parametrize("entrada,esperado", [...])</code>, y para entregar datos frescos y aislados a cada prueba usas <em>fixtures</em> (funciones fábrica que crean un objeto limpio cada vez para que una prueba nunca contamine a la siguiente).</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Construimos un gestor <code>exigir_error(TipoError)</code> con <code>@contextmanager</code> (el mismo mecanismo interno de <code>pytest.raises</code>) y ejecutamos una tabla parametrizada de 3 casos. ¿Pasarán todos?</p>
+      </details>
+
+      <div class="code-playground" data-filename="raises_y_parametrize.py">
+        <textarea class="code-editor" spellcheck="false">from contextlib import contextmanager
+
+@contextmanager
+def exigir_error(tipo_esperado):
+    try:
+        yield
+    except tipo_esperado:
+        return
+    raise AssertionError(f"No se lanzó {tipo_esperado.__name__}")
+
+def dividir(a: int, b: int) -> float:
+    if b == 0:
+        raise ZeroDivisionError("División por cero")
+    return a / b
+
+casos = [(10, 2, 5.0), (9, 3, 3.0), (0, 5, 0.0)]
+for a, b, esp in casos:
+    assert dividir(a, b) == esp
+
+with exigir_error(ZeroDivisionError):
+    dividir(10, 0)
+print("Parametrización y verificación de excepciones: OK")</textarea>
+      </div>
+
+      <h2>3. Errores reales: <code>AssertionError</code> y pruebas que pasan por casualidad</h2>
+      <p>Un peligro silencioso al escribir pruebas es crear una prueba que pasa incluso cuando el código está roto (por ejemplo, olvidar el <code>assert</code>, escribir <code>assert True</code> o probar solo el caso trivial <code>0 + 0 == 0</code>). Una buena suite de pruebas debe <strong>fallar</strong> cuando introduces un defecto deliberado (un <em>mutante</em>) en la función probada.</p>
+
+      <div class="code-playground" data-filename="error_assertion_real.py" data-expected-error="AssertionError">
+        <textarea class="code-editor" spellcheck="false">esperado = 9000
+obtenido = 8500
+assert obtenido == esperado, f"esperado={esperado}, obtenido={obtenido}"</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: prueba que pasa por casualidad (sin <code>assert</code> o caso débil)</div>
+        <p>Si una función <code>test_retiro()</code> llama a <code>cuenta.retirar(500)</code> pero olvida escribir <code>assert cuenta.saldo == 500</code>, la prueba saldrá en verde aunque <code>retirar()</code> no haya restado nada. Comprueba siempre que tus pruebas fallen ante una implementación defectuosa.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: compartir un objeto mutable entre pruebas sin fixture fresca</div>
+        <p>Si dos funciones <code>test_*</code> modifican la misma instancia global de <code>MiniBanco</code>, el resultado dependerá del orden de ejecución. Usa siempre una función fábrica (o <code>@pytest.fixture</code> en local) que devuelva una instancia nueva por cada prueba.</p>
+      </div>
+
+      <p>Cuando traslades este flujo a tu computador real con <code>pytest</code> instalado dentro de <code>.venv</code>, notarás tres comodidades adicionales que complementan lo que acabas de practicar: primero, puedes filtrar pruebas por palabra clave con <code>pytest -k transferencia</code> para ejecutar solo el subconjunto en el que estás trabajando; segundo, la bandera <code>pytest -x</code> detiene la ejecución en el primer fallo para enfocarte de inmediato; y tercero, puedes definir <em>fixtures</em> reutilizables en un archivo especial <code>tests/conftest.py</code> que <code>pytest</code> inyecta automáticamente por nombre de parámetro en cualquier función <code>test_*</code> del repositorio. Sin embargo, el corazón metodológico es exactamente el mismo que practicaste aquí: pruebas pequeñas, independientes, deterministas y capaces de detectar mutantes. Al organizar un proyecto real con <code>pytest</code>, conviene reflejar en <code>tests/</code> la misma estructura del paquete principal (por ejemplo <code>tests/test_cuentas.py</code> y <code>tests/test_banco.py</code>) y elegir nombres de pruebas que describan el comportamiento esperado como una frase clara (<code>test_retiro_sin_fondos_lanza_error</code>). Cuando una prueba falla meses después, ese nombre te explica de inmediato qué contrato de negocio se rompió sin tener que leer treinta líneas de preparación. Recuerda ejecutar toda tu suite antes de cada commit y mantener cada prueba rápida y determinista para que correrlas sea un hábito natural y no un obstáculo. Esa confianza es la que te permite refactorizar sin miedo.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 5</div>
+        <p>Escribimos las funciones <code>test_*</code> para <code>CuentaBancaria</code> y <code>MiniBanco</code> con una fábrica de datos frescos y verificación de <code>SaldoInsuficienteError</code>, comprobando que fallen ante mutantes.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿Qué convención de nombres usa <code>pytest</code> por defecto para descubrir funciones de prueba?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Descubre funciones que comienzan con test_ dentro de archivos test_*.py o *_test.py."><input type="radio" name="m15l5q1" value="a" /> Funciones cuyo nombre empieza por <code>test_</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: check_ no es descubierto automáticamente por defecto."><input type="radio" name="m15l5q1" value="b" /> Funciones cuyo nombre empieza por <code>check_</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: en pytest no hace falta heredar de unittest.TestCase."><input type="radio" name="m15l5q1" value="c" /> Solo métodos dentro de subclases de <code>TestCase</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M14) ¿Qué mecanismo del Módulo 14 permite implementar <code>with exigir_error(ValueError):</code> igual que <code>pytest.raises</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: csv.DictReader lee tablas CSV."><input type="radio" name="m15l5q2" value="a" /> <code>csv.DictReader</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: un administrador de contexto (@contextmanager o __enter__/__exit__) envuelve el bloque with y verifica la excepción."><input type="radio" name="m15l5q2" value="b" /> Un administrador de contexto (<code>@contextmanager</code> o <code>__enter__</code>/<code>__exit__</code>).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: logging emite mensajes pero no captura excepciones de un bloque with."><input type="radio" name="m15l5q2" value="c" /> <code>logging.basicConfig</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Cómo sabes con certeza que tu suite de pruebas realmente protege contra regresiones y no pasa solo por casualidad?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: correr la misma prueba vacía diez veces no añade cobertura real."><input type="radio" name="m15l5q3" value="a" /> Ejecutándola diez veces seguidas.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: assert True siempre pasa sin probar el código."><input type="radio" name="m15l5q3" value="b" /> Añadiendo <code>assert True</code> al final de cada función.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Introducir un cambio erróneo (mutante) en la implementación debe hacer que al menos una prueba falle."><input type="radio" name="m15l5q3" value="c" /> Verificando que falla cuando introduces un defecto (mutante) en la implementación.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>pytest</code> simplifica las pruebas a funciones <code>test_*</code> con <code>assert</code> nativos.</li>
+          <li>Usa gestores de contexto (<code>pytest.raises</code>) para comprobar que se lancen las excepciones esperadas.</li>
+          <li>Parametrizar pruebas evita copiar y pegar casos similares y cubre bordes con claridad.</li>
+          <li>Las <em>fixtures</em> entregan datos limpios y aislados a cada prueba.</li>
+          <li>Una prueba útil debe pasar con la implementación correcta y fallar ante mutantes defectuosos.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m15-leccion-5">Lección 6</a> aprenderás el flujo profesional de control de versiones con Git, <code>.gitignore</code> y resolución de conflictos.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e15-7"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e15-8"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e15-9"></div>
+
+  </main>
+</body>
+</html>

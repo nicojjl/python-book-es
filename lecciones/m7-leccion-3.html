@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 3. Valores de retorno — Libro de Python</title>
+  <meta name="description" content="Módulo 7 · Lección 3: Valores de retorno ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Pasar argumentos y Diccionarios Al terminar esta lección podrás:..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-3.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 3. Valores de retorno — Libro de Python" />
+  <meta property="og:description" content="Módulo 7 · Lección 3: Valores de retorno ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Pasar argumentos y Diccionarios Al terminar esta lección podrás:..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-3.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 3. Valores de retorno — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 7 · Lección 3: Valores de retorno ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Pasar argumentos y Diccionarios Al terminar esta lección podrás:..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Valores de retorno","description":"Módulo 7 · Lección 3: Valores de retorno ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Pasar argumentos y Diccionarios Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m7-leccion-3";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m7-leccion-3">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 7. Funciones</strong></p>
+    <h1>Lección 3. Valores de retorno</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 7 · Lección 3: Valores de retorno</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-2">Pasar argumentos</a> y <a href="#m5-leccion-1">Diccionarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar la diferencia entre mostrar un dato con <code>print()</code> y entregarlo al llamador con <code>return</code>.</li>
+            <li>Diagnosticar por qué una función sin <code>return</code> entrega <code>None</code> y rompe operaciones posteriores.</li>
+            <li>Devolver estructuras ricas (diccionarios y tuplas) y desempaquetar múltiples valores devueltos.</li>
+            <li>Usar salidas tempranas (<em>early return</em>) para simplificar validaciones y conectar funciones con bucles <code>while</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Piensa en una calculadora de bolsillo: si calculas el descuento de una compra y el resultado solo se pinta en un
+        cartel en la pared, no puedes volver a usarlo para sumarle el envío ni guardarlo en una boleta. Hasta ahora tus
+        funciones imprimían directo en pantalla; en esta lección aprenderás a devolver valores con <code>return</code> para
+        que el resto del programa pueda almacenarlos, combinarlos y probarlos.
+      </p>
+
+      <h2>1. <code>print()</code> muestra; <code>return</code> entrega un valor</h2>
+      <p>
+        La distinción entre <code>print()</code> y <code>return</code> es una de las ideas más importantes de toda la
+        programación. <code>print()</code> envía texto a la pantalla para que una persona lo lea, pero no entrega nada al
+        código que llamó a la función: toda función que termina sin ejecutar un <code>return</code> devuelve
+        automáticamente <code>None</code>.
+      </p>
+      <p>
+        En cambio, <code>return valor</code> detiene inmediatamente la función y le devuelve ese objeto al punto exacto
+        donde fue llamada. Así puedes guardar el resultado en una variable, pasarlo como argumento a otra función o
+        compararlo dentro de un <code>if</code>. Gracias a <code>return</code>, tus funciones se convierten en piezas
+        reutilizables y verificables automáticamente con muchos casos de prueba distintos.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-3-a">En el siguiente bloque, ¿qué valor queda guardado en la variable <code>r1</code> frente a la variable <code>r2</code>?</label>
+          <textarea id="pred-m7-3-a" class="predict-input" rows="2" placeholder="Escribe qué contiene r1 y qué contiene r2..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>r1</code> recibe <code>None</code> porque <code>doble_impreso</code> solo imprimió y no devolvió nada; <code>r2</code> recibe el entero <code>20</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="return_vs_print.py">
+        <textarea class="code-editor" spellcheck="false">def doble_impreso(n):
+    print("Impreso dentro:", n * 2)
+
+def doble_devuelto(n):
+    return n * 2
+
+r1 = doble_impreso(10)
+r2 = doble_devuelto(10)
+print("Valor guardado en r1:", r1)
+print("Valor guardado en r2:", r2)
+print("Puedo seguir operando r2 + 5 =", r2 + 5)</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m7-blackbox">
+        <div class="widget-title">Demo "Caja negra": <code>print()</code> vs. <code>return</code></div>
+        <div class="demo-controls">
+          <input type="text" class="judge-inputs-field" id="m7-bb-in" value="ada" aria-label="Nombre" />
+          <button type="button" class="code-btn btn-viz-mod" id="m7-bb-print">Usando print()</button>
+          <button type="button" class="code-btn btn-viz-add" id="m7-bb-ret">Usando return</button>
+        </div>
+        <div class="demo-code-line" id="m7-bb-out"></div>
+      </div>
+
+      <h2>2. Devolver diccionarios y múltiples valores</h2>
+      <p>
+        <code>return</code> no se limita a números o textos: puede devolver listas, diccionarios o tuplas con varios datos
+        empaquetados a la vez. Cuando construyes un perfil de cliente o el resumen de una boleta, devolver un diccionario
+        permite acceder a cada campo por su clave (<code>boleta["total"]</code>) de manera clara y ordenada, y agregar
+        campos opcionales solo cuando el llamador entregue información adicional.
+      </p>
+      <p>
+        También puedes devolver dos o más valores separados por comas —por ejemplo <code>return minimo, maximo</code>— y
+        Python los empaqueta automáticamente en una tupla que el llamador puede desempaquetar en una sola línea. Este
+        patrón mantiene cada función enfocada en producir datos limpios, dejando al programa principal la decisión de
+        cómo mostrarlos o guardarlos.
+      </p>
+
+      <div class="code-playground" data-filename="persona_dict.py">
+        <textarea class="code-editor" spellcheck="false">def construir_boleta(cliente, subtotal, descuento=0):
+    """Devuelve un diccionario con el resumen de compra."""
+    total = subtotal - descuento
+    return {
+        "cliente": cliente.title(),
+        "subtotal": subtotal,
+        "total": total
+    }
+
+boleta = construir_boleta("sofía paredes", 8500, 850)
+print(boleta)
+print("Total a pagar:", boleta["total"])</textarea>
+      </div>
+
+      <p>
+        Otro beneficio decisivo de usar valores de retorno aparece cuando encadenas varias funciones pequeñas para
+        construir un flujo completo. Por ejemplo, una primera función limpia el nombre del cliente, una segunda calcula
+        el descuento según el monto y una tercera arma el diccionario final de la boleta. Como cada pieza recibe datos
+        por parámetro y devuelve un resultado limpio en lugar de imprimirlo directo, puedes combinarlas en cualquier
+        orden, reutilizarlas en otros archivos y probar cada una de manera aislada con casos típicos, casos borde y
+        entradas vacías.
+      </p>
+      <p>
+        Cuando depures una función que devuelve un resultado inesperado, revisa siempre todas sus ramas condicionales:
+        si un bloque <code>if</code> devuelve un número pero olvidaste el <code>return</code> en el bloque
+        <code>else</code>, Python entregará <code>None</code> únicamente cuando caiga en esa rama secundaria, provocando
+        un error difícil de detectar si no probaste ambos caminos.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Llama a <code>construir_boleta("mateo", 4000)</code> sin el tercer argumento y comprueba cómo el valor por
+          defecto <code>descuento=0</code> deja intacto el total en el diccionario devuelto.
+        </p>
+      </div>
+
+      <h2>3. Salida temprana (<em>early return</em>) y funciones dentro de <code>while</code></h2>
+      <p>
+        Como <code>return</code> termina la función al instante, puedes validar casos borde arriba del cuerpo y salir
+        temprano sin anidar múltiples <code>else</code>. Además, las funciones que devuelven valores encajan de maravilla
+        dentro de bucles interactivos <code>while</code>: el bucle se encarga de pedir datos al usuario con <code>input()</code>
+        y la función se mantiene pura, dedicada únicamente al cálculo o formato.
+      </p>
+      <p>
+        Separar la lógica de cálculo de la entrada por teclado hace que tu código sea mucho más fácil de probar: puedes
+        verificar <code>formatear_ubicacion</code> con diez combinaciones de ciudades y países en un segundo sin tener
+        que teclearlas a mano cada vez.
+      </p>
+
+      <div class="code-playground" data-filename="while_function.py" data-inputs="valparaíso|chile|no">
+        <textarea class="code-editor" spellcheck="false">def formatear_ubicacion(ciudad, pais):
+    """Devuelve 'Ciudad, País' con mayúsculas iniciales."""
+    if not ciudad or not pais:
+        return "Ubicación incompleta"
+    return f"{ciudad.strip().title()}, {pais.strip().title()}"
+
+while True:
+    c = input("Ciudad: ")
+    p = input("País: ")
+    print("Registrado:", formatear_ubicacion(c, p))
+    if input("¿Otra ubicación? (si/no): ").strip().lower() == "no":
+        break</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>return</code> y operar con <code>None</code></div>
+        <p>
+          Si olvidas escribir <code>return</code> en una función de cálculo y luego haces <code>resultado + 500</code>,
+          Python 3.12 detiene el programa con:
+        </p>
+        <pre><code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code></pre>
+        <p>
+          Cada vez que veas <code>NoneType</code> en un error aritmético, revisa la función que produjo esa variable: casi
+          siempre usó <code>print()</code> en lugar de <code>return</code> o le faltó un <code>return</code> en una rama <code>if</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: código inalcanzable después de <code>return</code></div>
+        <p>
+          Cualquier línea escrita dentro de la misma rama <em>después</em> de <code>return</code> nunca se ejecuta porque
+          la función ya salió y devolvió el control al llamador. Coloca siempre el <code>return</code> al final de la
+          rama correspondiente.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué devuelve una función en Python si llega al final de su cuerpo sin ejecutar ningún <code>return</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no inventa 0 como valor de retorno por defecto.">
+            <input type="radio" name="q-m7-3-1" value="a" /> <code>0</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Toda función sin return devuelve implícitamente None.">
+            <input type="radio" name="q-m7-3-1" value="b" /> <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: omitir return es completamente válido en Python y no lanza SyntaxError.">
+            <input type="radio" name="q-m7-3-1" value="c" /> Lanza <code>SyntaxError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M6) Al leer un comando de salida con <code>input()</code> dentro de un <code>while</code>, ¿qué encadenamiento evita fallos por mayúsculas o espacios?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! .strip().lower() elimina espacios en los bordes y normaliza a minúsculas.">
+            <input type="radio" name="q-m7-3-2" value="a" /> <code>.strip().lower()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .title() deja la primera letra en mayúscula y no quita espacios externos.">
+            <input type="radio" name="q-m7-3-2" value="b" /> <code>.title()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: int() fallaría con ValueError al recibir texto como 'no' o 'fin'.">
+            <input type="radio" name="q-m7-3-2" value="c" /> <code>int()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Quieres escribir una función <code>aplicar_iva(monto)</code> cuyo resultado se sumará después al costo de envío. ¿Qué debe hacer al final?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: print() solo muestra en pantalla y devuelve None, impidiendo sumar el envío.">
+            <input type="radio" name="q-m7-3-3" value="a" /> <code>print(monto * 1.19)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: break solo funciona dentro de bucles for o while.">
+            <input type="radio" name="q-m7-3-3" value="b" /> <code>break monto * 1.19</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! return entrega el número calculado para seguir operando con él.">
+            <input type="radio" name="q-m7-3-3" value="c" /> <code>return monto * 1.19</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-7"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-8"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>print()</code> muestra texto para humanos; <code>return</code> entrega un objeto real al código que llamó.</li>
+          <li>Una función que termina sin ejecutar <code>return</code> devuelve automáticamente <code>None</code>.</li>
+          <li>Puedes devolver números, textos, listas, diccionarios o varios valores empaquetados en una tupla.</li>
+          <li>El <em>early return</em> permite resolver casos borde arriba de la función y mantener el código plano.</li>
+          <li>Separa la lógica de cálculo (función con <code>return</code>) de la interacción por teclado (<code>input()</code>/<code>print()</code>).</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-4">Lección 4: Pasar una lista a una función</a> verás qué
+          ocurre cuando una función modifica una lista recibida como argumento y cómo proteger el original con una copia.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

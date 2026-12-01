@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Complejidad (Big-O) — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Complejidad (Big-O) — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Complejidad (Big-O) — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Complejidad (Big-O)","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Lección 1. Complejidad (Big-O)</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m6-leccion-1">Bucles (M6-L1)</a> y <a href="#m15-proyecto-minibanco-v3">Mini Banco v3 (M15)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Calcular la complejidad temporal Big-O contando operaciones elementales en función del tamaño <code>n</code>.</li>
+            <li>Distinguir con evidencia determinista el crecimiento de <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code> y <code>O(n²)</code>.</li>
+            <li>Identificar costos ocultos en operaciones cotidianas de Python como <code>x in lista</code> frente a <code>x in set</code> o <code>lista.pop(0)</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 1: Complejidad (Big-O)</h1>
+
+      <p>Tu cooperativa bancaria en Valparaíso probó su buscador de transacciones con 50 registros y respondió al instante. Meses después, el historial llega a 100 000 movimientos y la pantalla se congela durante varios segundos. ¿Por qué un código que parecía veloz colapsa al crecer los datos? Medir segundos con un reloj depende del computador, de la carga del navegador y del sistema operativo. La notación <strong>Big-O</strong> resuelve ese problema: mide <strong>cómo crece la cantidad de operaciones</strong> cuando el tamaño de entrada <code>n</code> se multiplica por 10 o por 1000, independientemente del hardware.</p>
+
+      <h2>1. Método para calcular Big-O contando operaciones</h2>
+      <p><strong>Problema:</strong> predecir si una función aguantará un millón de datos sin esperar a que falle en producción. <strong>Idea:</strong> en vez de medir milisegundos, cuenta cuántas veces se ejecuta la línea dominante (la comparación o suma más repetida) en función de <code>n</code>, luego aplica dos reglas de simplificación: (1) conserva solo el término que crece más rápido (<code>n² + 5n + 10</code> se simplifica a <code>O(n²)</code>); (2) descarta constantes multiplicativas (<code>3n</code> sigue siendo <code>O(n)</code>).</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Tamaño <code>n</code></th><th scope="col"><code>O(log n)</code> (dividir a la mitad)</th><th scope="col"><code>O(n)</code> (un bucle)</th><th scope="col"><code>O(n²)</code> (bucle anidado)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10</td><td>4 pasos</td><td>10 pasos</td><td>100 pasos</td></tr>
+          <tr><td>100</td><td>7 pasos</td><td>100 pasos</td><td>10 000 pasos</td></tr>
+          <tr><td>1 000</td><td>10 pasos</td><td>1 000 pasos</td><td>1 000 000 pasos</td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente contamos operaciones reales (sin reloj) para <code>n = 10, 100, 1000</code> en tres funciones: <code>pasos_log</code>, <code>pasos_lineal</code> y <code>pasos_cuadratico</code>. Cuando <code>n</code> pasa de 100 a 1000 (x10), ¿por cuánto se multiplican los pasos de la función cuadrática?</p>
+      </details>
+
+      <div class="code-playground" data-filename="bigo_conteo_operaciones.py">
+        <textarea class="code-editor" spellcheck="false">def pasos_log(n):
+    # Invariante: en cada iteración reducimos el espacio a la mitad
+    pasos = 0
+    k = n
+    while k > 0:
+        pasos += 1
+        k //= 2
+    return pasos
+
+def pasos_lineal(n):
+    pasos = 0
+    for _ in range(n):
+        pasos += 1
+    return pasos
+
+def pasos_cuadratico(n):
+    pasos = 0
+    for _ in range(n):
+        for _ in range(n):
+            pasos += 1
+    return pasos
+
+for n in (10, 100, 1000):
+    print(f"n={n:4d} | O(log n)={pasos_log(n):2d} | O(n)={pasos_lineal(n):4d} | O(n^2)={pasos_cuadratico(n):7d}")</textarea>
+      </div>
+
+      <h3>Gráfico y juego interactivo de crecimiento Big-O</h3>
+      <div id="m16-bigo-chart" class="viz-card"></div>
+      <div id="m16-bigo-game" class="viz-card"></div>
+
+      <p>Cuando evalúes dos implementaciones en una revisión de código, evita la tentación de medir solo el tiempo de reloj con <code>time.perf_counter()</code> sobre una lista de cien elementos. En muestras diminutas, las constantes ocultas del intérprete de Python, la caché del procesador y la carga del navegador dominan la medición y hacen que un algoritmo cuadrático parezca tan rápido como uno logarítmico. El análisis asintótico responde una pregunta mucho más valiosa para producción: si el volumen de datos crece diez veces durante un CyberDay en Santiago o un Buen Fin en Ciudad de México, ¿tus operaciones se multiplican por diez, por treinta o por cien? Esa razón de crecimiento es lo que realmente separa un servicio estable de un cuello de botella crítico.</p>
+<p>Además del tiempo de ejecución, conviene observar siempre la <strong>complejidad espacial</strong>, es decir, cuánta memoria auxiliar reserva tu algoritmo aparte de la entrada original. Un algoritmo que crea copias completas de una lista en cada iteración mediante rebanado (<code>lista[1:]</code>) no solo dispara las operaciones a O(n²), sino que también multiplica la presión sobre el recolector de basura. Acostumbrarte a declarar tanto el costo temporal como el espacial en los comentarios de diseño te permitirá justificar decisiones técnicas con claridad ante cualquier equipo.</p>
+<h2>2. Costos ocultos en estructuras cotidianas de Python</h2>
+      <p>Una línea corta en Python no siempre cuesta <code>O(1)</code>. Detrás de operaciones tan inocentes como <code>x in lista</code>, <code>lista.insert(0, x)</code> o <code>lista.pop(0)</code> hay bucles internos en C que recorren o desplazan todos los elementos en <code>O(n)</code>. Si metes cualquiera de esas operaciones dentro de un <code>for</code> de tamaño <code>n</code>, acabas construyendo un algoritmo <code>O(n²)</code> sin escribir un segundo <code>for</code> visible. En cambio, <code>x in conjunto</code> y <code>clave in diccionario</code> usan tablas hash con costo promedio <code>O(1)</code>, y <code>lista.append(x)</code> / <code>lista.pop()</code> al final cuestan <code>O(1)</code> amortizado.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Buscamos un elemento que NO existe en una lista de 500 elementos (escaneo lineal) frente a un diccionario (1 búsqueda directa). ¿Cuántas comparaciones hace cada enfoque?</p>
+      </details>
+
+      <div class="code-playground" data-filename="costos_ocultos_python.py">
+        <textarea class="code-editor" spellcheck="false">def buscar_lineal_contando(lista, objetivo):
+    comparaciones = 0
+    for elem in lista:
+        comparaciones += 1
+        if elem == objetivo:
+            return True, comparaciones
+    return False, comparaciones
+
+datos = list(range(500))
+conjunto = set(datos)
+encontrado, comps = buscar_lineal_contando(datos, -1)
+print(f"Lista O(n): encontrado={encontrado}, comparaciones={comps}")
+print(f"Set O(1) promedio: encontrado={-1 in conjunto}, acceso directo por hash")</textarea>
+      </div>
+
+      <h2>3. Complejidad espacial y trampa de mutar mientras iteras</h2>
+      <p>Además del tiempo, todo algoritmo tiene una <strong>complejidad espacial</strong>: cuánta memoria adicional reserva. Recorrer una lista acumulando una suma usa espacio <code>O(1)</code>; crear una copia filtrada con una comprensión usa espacio <code>O(n)</code>. También conviene vigilar errores de frontera en listas como <code>IndexError</code> y la trampa clásica de eliminar elementos de una lista mientras la recorres con <code>for</code>, lo que desplaza los índices y salta elementos silenciosamente.</p>
+
+      <div class="code-playground" data-filename="error_index_borde.py" data-expected-error="IndexError">
+        <textarea class="code-editor" spellcheck="false">datos = [10, 20, 30]
+# Error off-by-one: el último índice válido es len(datos) - 1 (2), no 3
+print(datos[len(datos)])</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: error de uno en los límites (<em>off-by-one</em>)</div>
+        <p>En Python las secuencias de tamaño <code>n</code> se indexan de <code>0</code> a <code>n - 1</code>. Acceder a <code>datos[len(datos)]</code> detiene el programa con <code>IndexError: list index out of range</code>. Comprueba siempre los extremos <code>0</code> y <code>n - 1</code> y el caso de lista vacía.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: medir rendimiento en pruebas con segundos exactos</div>
+        <p>Comparar <code>t2 - t1 &lt; 0.002</code> en pruebas automatizadas provoca fallos aleatorios según la carga de la máquina o el navegador. Para evaluar algoritmos de forma determinista y estable, cuenta operaciones elementales (comparaciones, pasos o llamadas).</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 1</div>
+        <p>Analizamos los cuellos de botella de Mini Banco v3: buscar cuentas en un <code>dict</code> ya es <code>O(1)</code> promedio, pero buscar un monto concreto recorriendo el historial completo de <code>movimientos</code> cuesta <code>O(n)</code>. A lo largo de M16 bajaremos esas consultas a <code>O(log n)</code> y <code>O(1)</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. Un algoritmo ejecuta exactamente <code>4n² + 20n + 15</code> operaciones elementales. ¿Cuál es su complejidad Big-O?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: el término cuadrático n² domina por completo sobre 20n cuando n crece."><input type="radio" name="m16l1q1" value="a" /> <code>O(n)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: en Big-O siempre se descartan las constantes multiplicativas como el 4."><input type="radio" name="m16l1q1" value="b" /> <code>O(4n²)</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Se conserva el término dominante n² y se omiten constantes y términos menores."><input type="radio" name="m16l1q1" value="c" /> <code>O(n²)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M15) Si quieres verificar en una prueba estilo <code>pytest</code> que tu búsqueda realiza como máximo 12 comparaciones, ¿qué ventaja tiene contar operaciones frente a medir segundos?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: contar operaciones produce pruebas 100 % deterministas y reproducibles en cualquier computador o CI."><input type="radio" name="m16l1q2" value="a" /> Es 100 % determinista y no falla por variaciones de velocidad de la CPU o del navegador.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los contadores no aceleran el algoritmo, solo hacen determinista la verificación."><input type="radio" name="m16l1q2" value="b" /> Hace que el código sea diez veces más rápido.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: las aserciones siguen siendo necesarias para comprobar el límite."><input type="radio" name="m16l1q2" value="c" /> Elimina la necesidad de escribir <code>assert</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. Dentro de un bucle de <code>n</code> vueltas llamas a <code>lista.pop(0)</code> en cada iteración. ¿Cuál es el costo total del bucle?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: pop(0) desplaza todos los elementos restantes en O(n), no en O(1)."><input type="radio" name="m16l1q3" value="a" /> <code>O(n)</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! n iteraciones multiplicadas por un desplazamiento O(n) dan O(n²) en total."><input type="radio" name="m16l1q3" value="b" /> <code>O(n²)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: O(log n) corresponde a dividir el problema a la mitad en cada paso."><input type="radio" name="m16l1q3" value="c" /> <code>O(log n)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Big-O describe cómo crece el número de operaciones con <code>n</code>, descartando constantes y términos menores.</li>
+          <li>Orden de crecimiento: <code>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²)</code>.</li>
+          <li>Contar operaciones es determinista y superior a medir segundos en pruebas automatizadas.</li>
+          <li><code>x in lista</code> y <code>lista.pop(0)</code> son <code>O(n)</code>; <code>x in set</code> y <code>lista.append()</code> son <code>O(1)</code> promedio.</li>
+          <li>Vigila siempre la complejidad espacial y los límites <code>0 .. n - 1</code> para evitar <code>IndexError</code>.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-leccion-2">Lección 2</a> implementarás desde cero pilas, colas y listas enlazadas con nodos.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-2"></div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Trabajar con una parte de una lista (slices) — Libro de Python</title>
+  <meta name="description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Trabajar con una parte de una lista (slices) — Libro de Python" />
+  <meta property="og:description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Trabajar con una parte de una lista (slices) — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Trabajar con una parte de una lista (slices)","description":"Módulo 3 · Lección 4: Trabajar con una parte de una lista ( slices ) ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L3 (range) y M2-L1 (Índices) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m3-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m3-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 3. Bucles, Rangos y Tuplas</strong></p>
+    <h1>Lección 4. Trabajar con una parte de una lista (slices)</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 3 · Lección 4: Trabajar con una parte de una lista (<em>slices</em>)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-3">M3-L3 (range)</a> y <a href="#m2-leccion-1">M2-L1 (Índices)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Extraer porciones de una lista usando <code>lista[inicio:fin]</code> y omitir extremos (<code>[:3]</code>, <code>[2:]</code>, <code>[-2:]</code>).</li>
+            <li>Usar el tercer parámetro de paso (<code>[::-1]</code>, <code>[::2]</code>) para saltar elementos o invertir sin mutar.</li>
+            <li>Recorrer únicamente un segmento de una lista dentro de un bucle <code>for</code>.</li>
+            <li>Crear una copia independiente básica con <code>lista[:]</code> sin alterar la lista original.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que tienes la tabla ordenada de un campeonato escolar con cincuenta participantes, pero en la portada solo quieres mostrar el podio con los tres primeros lugares. Extraer posiciones una por una es lento y frágil. Con la <strong>segmentación</strong> (<em><span lang="en">slicing</span></em>) recortas porciones exactas de cualquier lista en una sola expresión y sin modificar los datos originales.
+      </p>
+
+      <h2>1. El semi-intervalo <code>[inicio:fin)</code>, extremos omitidos y paso</h2>
+      <p>
+        Igual que <code>range(inicio, fin)</code>, un <em>slice</em> <code>lista[inicio:fin]</code> incluye el índice <code>inicio</code> y se detiene justo antes de <code>fin</code>. Si omites <code>inicio</code> (<code>lista[:3]</code>), Python arranca en <code>0</code>; si omites <code>fin</code> (<code>lista[2:]</code>), llega hasta el final. Un tercer valor opcional (<code>[inicio:fin:paso]</code>) controla el salto: con paso <code>-1</code> (<code>lista[::-1]</code>) obtienes una nueva lista invertida.
+      </p>
+      <p>
+        Además, recuerda una propiedad valiosa que adelantamos en el Módulo 2: mientras <code>lista[99]</code> lanza <code>IndexError: list index out of range</code>, un slice fuera de rango como <code>lista[2:99]</code> o <code>lista[99:120]</code> nunca falla; simplemente se ajusta al tamaño disponible y devuelve <code>[]</code> si no hay elementos.
+      </p>
+
+      <div class="code-playground" data-filename="slices_podio.py">
+        <textarea class="code-editor" spellcheck="false">corredores = ["Camila", "Matías", "Sofía", "Diego", "Valentina"]
+
+print("Podio ([:3]):", corredores[:3])
+print("Desde el 3.º ([2:]):", corredores[2:])
+print("Últimos 2 ([-2:]):", corredores[-2:])
+print("Invertida ([::-1]):", corredores[::-1])</textarea>
+      </div>
+
+      <p>
+        Cada slice crea una <strong>lista nueva</strong> en memoria con las referencias seleccionadas, de modo que la lista <code>corredores</code> original mantiene sus cinco nombres en el mismo orden de partida. En la línea 3, <code>corredores[:3]</code> toma los índices <code>0</code>, <code>1</code> y <code>2</code>; en la línea 4, <code>corredores[2:]</code> arranca en el tercer puesto (índice <code>2</code>) y llega hasta el final sin importar cuántos corredores se agreguen después.</p>
+      <p>
+        Las líneas 5 y 6 muestran cómo los índices negativos y el paso se combinan en expresiones muy expresivas: <code>corredores[-2:]</code> extrae siempre los dos últimos elementos aunque el tamaño de la lista cambie, y <code>corredores[::-1]</code> recorre la lista de atrás hacia adelante devolviendo una copia invertida sin mutar el original (a diferencia de <code>corredores.reverse()</code>, que sí alteraba la lista original y devolvía <code>None</code>).
+      </p>
+      <p>
+        Recuerda además que la fórmula del largo de un segmento con paso 1 es muy sencilla: <code>lista[inicio:fin]</code> siempre entrega a lo sumo <code>fin - inicio</code> elementos. Por ejemplo, <code>corredores[1:4]</code> devuelve exactamente <code>4 - 1 = 3</code> elementos (índices <code>1</code>, <code>2</code> y <code>3</code>). Practica moviendo los deslizadores del visualizador de abajo para ver qué casillas se iluminan en cada combinación.
+      </p>
+
+      <div class="interactive-widget" id="m3-slice-lab">
+        <div class="widget-title">Visualizador interactivo de <span lang="en">slicing</span> en listas</div>
+        <div class="slice-sliders">
+          <label>inicio: <strong id="m3-sl-s-val">1</strong> <input type="range" id="m3-sl-s" min="0" max="5" value="1" /></label>
+          <label>fin: <strong id="m3-sl-e-val">4</strong> <input type="range" id="m3-sl-e" min="0" max="5" value="4" /></label>
+        </div>
+        <div class="list-visualizer" id="m3-slice-cells"></div>
+        <div class="demo-code-line" id="m3-slice-code"></div>
+      </div>
+
+      <h2>2. Recorrer un segmento dentro de un bucle <code>for</code></h2>
+      <p>
+        Puedes colocar un slice directamente en la cabecera de un bucle <code>for</code> para procesar solo una ventana de la lista (por ejemplo, los tres primeros puestos de un torneo, las últimas cinco ventas del día o la primera mitad de una semana laboral) sin crear variables intermedias innecesarias. Al evaluar <code>for corredor in corredores[:3]:</code>, Python construye primero la sublista de tres elementos y luego el bucle itera únicamente sobre ese recorte, evitando recorrer el resto de la colección. Este patrón mantiene tu código compacto y expresivo, y además funciona sin lanzar errores incluso si la lista tiene menos de tres elementos.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-4-a">En <code>bucle_podio.py</code>, la lista tiene 5 corredores y el bucle recorre <code>corredores[:3]</code>. ¿Qué nombres se imprimirán y cuál quedará fuera?</label>
+          <textarea id="pred-m3-4-a" class="predict-input" rows="2" placeholder="Anota los nombres que aparecerán en pantalla..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> se imprimen Camila, Matías y Sofía (índices 0, 1 y 2); Diego y Valentina no entran al bucle.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="bucle_podio.py">
+        <textarea class="code-editor" spellcheck="false">corredores = ["camila", "matías", "sofía", "diego", "valentina"]
+print("Podio oficial:")
+for corredor in corredores[:3]:
+    print(f"- {corredor.title()}")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia <code>corredores[:3]</code> por <code>corredores[-2:]</code> en <code>bucle_podio.py</code> y ejecuta de nuevo. Comprueba que ahora el bucle recorre únicamente los dos últimos puestos de la lista. Después intenta también con <code>corredores[::2]</code> para tomar puestos alternos (primero, tercero y quinto) y observa cómo el tercer parámetro de paso funciona igual que en <code>range()</code>.
+        </p>
+      </div>
+
+      <h2>3. Copiar una lista con <code>[:]</code> sin compartir cambios</h2>
+      <p>
+        Cuando escribes <code>b = a</code> con listas, ambas etiquetas apuntan exactamente a la misma lista en memoria: no se crea ningún contenedor nuevo, así que cualquier <code>b.append(...)</code> o <code>b.pop()</code> también modifica a <code>a</code> sin previo aviso. En cambio, un slice completo <code>b = a[:]</code> reserva una lista nueva independiente y copia las referencias de los elementos actuales para que puedas experimentar o agregar productos en una lista dejando intacta la original. Usa la demo interactiva de abajo para alternar entre asignación directa y copia con <code>[:]</code> y ver en vivo cómo reaccionan ambas cajas al pulsar <code>append</code>.
+      </p>
+      <p>
+        Si quieres profundizar en cómo funcionan las referencias en memoria, el operador <code>is</code> frente a <code>==</code> y la diferencia entre copia superficial y copia profunda (<code>deepcopy</code>), tienes una lección completa dedicada a ello en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>.
+      </p>
+
+      <div class="code-playground" data-filename="copia_con_slice.py">
+        <textarea class="code-editor" spellcheck="false">lista_base = ["pan", "queso", "palta"]
+copia_feria = lista_base[:]
+
+lista_base.append("tomate")
+copia_feria.append("huevo")
+print("Base:", lista_base)
+print("Copia independiente:", copia_feria)</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m3-copy-demo">
+        <div class="widget-title">Demo interactiva: asignación directa (<code>=</code>) vs. copia real (<code>[:]</code>)</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-mod" data-copy-mode="alias">Probar nueva = original</button>
+          <button type="button" class="code-btn btn-viz-copy" data-copy-mode="slice">Probar nueva = original[:]</button>
+          <button type="button" class="code-btn btn-viz-add" id="m3-copy-append">nueva.append("helado")</button>
+        </div>
+        <div class="demo-code-line" id="m3-copy-code"></div>
+        <div class="sort-row-label">Lista <code>original</code>:</div>
+        <div class="list-visualizer" id="m3-copy-orig"></div>
+        <div class="sort-row-label">Lista <code>nueva</code>:</div>
+        <div class="list-visualizer" id="m3-copy-new"></div>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: invertir con límites al revés (<code>lista[1:4:-1]</code>)</div>
+        <p>
+          Con paso negativo (<code>-1</code>), <code>inicio</code> debe ser mayor que <code>fin</code> (por ejemplo <code>lista[4:1:-1]</code>). Escribir <code>lista[1:4:-1]</code> devuelve <code>[]</code> en silencio porque intenta avanzar de 1 a 4 retrocediendo.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: creer que <code>copia = original</code> duplica la lista</div>
+        <p>
+          Sin los corchetes <code>[:]</code> (o <code>.copy()</code>), ambas variables apuntan al mismo objeto y cualquier <code>append()</code> o <code>pop()</code> en una altera a la otra.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l4">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. (Esta lección) Dada <code>letras = ["a", "b", "c", "d", "e"]</code>, ¿qué devuelve <code>letras[1:4]</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el índice 4 no se incluye porque el slice es semi-abierto [1:4)."><input type="radio" name="qm3l4_1" value="a" /> <code>["b", "c", "d", "e"]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Toma los índices 1, 2 y 3 ('b', 'c', 'd') y se detiene antes del 4."><input type="radio" name="qm3l4_1" value="b" /> <code>["b", "c", "d"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: el índice 0 ('a') queda fuera porque el inicio es 1."><input type="radio" name="qm3l4_1" value="c" /> <code>["a", "b", "c"]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M2) ¿Qué ocurre si pides <code>letras[10]</code> frente a <code>letras[10:20]</code> en una lista de 5 elementos?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: un slice fuera de rango nunca lanza IndexError."><input type="radio" name="qm3l4_2" value="a" /> Ambos lanzan <code>IndexError: list index out of range</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: letras[10] sí lanza IndexError porque pide un único elemento inexistente."><input type="radio" name="qm3l4_2" value="b" /> Ambos devuelven <code>[]</code> sin error.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! El índice directo falla con IndexError, mientras el slice devuelve [] de forma segura."><input type="radio" name="qm3l4_2" value="c" /> <code>letras[10]</code> lanza <code>IndexError</code> y <code>letras[10:20]</code> devuelve <code>[]</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">3. (Aplicación) Si haces <code>a = [1, 2]; b = a[:]; b.append(3)</code>, ¿qué contiene <code>a</code> al final?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! a[:] creó una lista independiente, así que modificar b no cambia a."><input type="radio" name="qm3l4_3" value="a" /> <code>[1, 2]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: eso solo ocurriría si hubieras escrito b = a sin [:]."><input type="radio" name="qm3l4_3" value="b" /> <code>[1, 2, 3]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: a[:] devuelve una lista nueva con los mismos elementos, nunca vacía."><input type="radio" name="qm3l4_3" value="c" /> <code>[]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>lista[inicio:fin]</code> crea una nueva lista desde <code>inicio</code> hasta <code>fin - 1</code>.</li>
+        <li>Omitir extremos (<code>[:3]</code>, <code>[2:]</code>, <code>[-2:]</code>) facilita leer comienzos y finales.</li>
+        <li><code>lista[::-1]</code> devuelve una copia invertida sin alterar la lista original.</li>
+        <li>Un slice nunca lanza <code>IndexError</code>; recorta los extremos al tamaño real.</li>
+        <li><code>copia = original[:]</code> crea una copia independiente para modificarla sin afectar el original.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-5">Lección 5 (Tuplas)</a> conocerás colecciones ordenadas e inmutables ideales para coordenadas, tarifas fijas y registros que no deben cambiar.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-4-10"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-11"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-12"></div>
+    
+  </main>
+</body>
+</html>

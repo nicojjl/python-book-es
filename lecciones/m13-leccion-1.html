@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Representación y comparaciones — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini Banco (M12) Al terminar esta lección podrás: Definir..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Representación y comparaciones — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini Banco (M12) Al terminar esta lección podrás: Definir..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Representación y comparaciones — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini Banco (M12) Al terminar esta lección podrás: Definir..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Representación y comparaciones","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Clases y métodos (M8-L2) y Proyecto Integrador 4: Mini Banco (M12) Al terminar esta lección podrás: Definir...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m13-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m13-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 13. POO Avanzada</strong></p>
+    <h1>Lección 1. Representación y comparaciones</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-2">Clases y métodos (M8-L2)</a> y <a href="#m12-proyecto-4">Proyecto Integrador 4: Mini Banco (M12)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Definir representaciones útiles para usuarios y depuración con <code>__str__</code> y <code>__repr__</code>.</li>
+            <li>Implementar comparaciones de igualdad y orden con <code>__eq__</code>, <code>__lt__</code> y <code>@total_ordering</code>.</li>
+            <li>Entender la relación entre <code>__eq__</code> y <code>__hash__</code> al guardar objetos en conjuntos o diccionarios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 13 · Lección 1: Representación y comparaciones</h1>
+
+      <p>Cuando imprimes una instancia de una clase que escribiste en el Módulo 8, Python muestra algo como <code>&lt;Cuenta object at 0x...&gt;</code>: un mensaje útil para el intérprete, pero inútil para una persona que depura una transferencia en una cooperativa de ahorro en Santiago. Peor aún, si comparas dos objetos con los mismos datos mediante <code>==</code>, Python responde <code>False</code> porque por defecto compara direcciones de memoria, no valores. En esta primera lección del Módulo 13 aprenderás a enseñar a tus clases a presentarse y compararse como tipos nativos de Python.</p>
+
+      <h2>1. Representación legible: <code>__repr__</code> frente a <code>__str__</code></h2>
+      <p>Los <strong>métodos especiales</strong> (o <em><span lang="en">dunder</span></em>, por <em>double underscore</em>) son el protocolo interno que Python invoca cuando usas <code>print()</code>, <code>str()</code>, <code>repr()</code>, <code>==</code> o <code>&lt;</code>. Antes de definir ninguno, tendrías que llamar manualmente a métodos ad hoc como <code>dinero.mostrar()</code> en todo tu programa. Al implementar <code>__repr__(self)</code> defines una representación técnica inequívoca pensada para desarrolladores (idealmente válida como expresión Python, por ejemplo <code>Dinero(15000, 'CLP')</code>). Al implementar <code>__str__(self)</code> defines el formato amigable para personas (por ejemplo <code>$15.000 CLP</code>). Si solo escribes <code>__repr__</code>, Python lo reutiliza automáticamente cuando alguien llama a <code>str()</code> o <code>print()</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente definimos tanto <code>__repr__</code> como <code>__str__</code> en la clase <code>Dinero</code>. ¿Cuál de los dos aparece cuando imprimimos <code>pago</code> directamente y cuál aparece cuando imprimimos una lista <code>[pago]</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="repr_vs_str.py">
+        <textarea class="code-editor" spellcheck="false">class Dinero:
+    def __init__(self, monto, moneda="CLP"):
+        self.monto = monto
+        self.moneda = moneda
+
+    def __repr__(self):
+        return f"Dinero({self.monto}, {self.moneda!r})"
+
+    def __str__(self):
+        return f"${self.monto} {self.moneda}"
+
+pago = Dinero(15000, "CLP")
+print("Con print (usa __str__):", pago)
+print("Con repr():", repr(pago))
+print("Dentro de una lista (usa __repr__):", [pago])</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Comenta temporalmente el método <code>__str__</code> y vuelve a ejecutar el código: comprobarás que <code>print(pago)</code> recurre automáticamente a <code>__repr__</code> como respaldo limpio.</p>
+      </div>
+
+      <h2>2. Comparaciones de valor: <code>__eq__</code>, <code>__lt__</code> y <code>NotImplemented</code></h2>
+      <p>Sin <code>__eq__</code>, dos instancias creadas por separado —como <code>Dinero(5000, "CLP")</code> y <code>Dinero(5000, "CLP")</code>— no se consideran iguales porque ocupan lugares distintos en memoria. Al implementar <code>__eq__(self, otro)</code> decides qué significa igualdad de valor. Si <code>otro</code> no es una instancia compatible, el patrón profesional es <code>return NotImplemented</code> (nunca <code>raise NotImplementedError</code>): eso avisa a Python que consulte al otro operando y, si ninguno sabe compararse, devuelva <code>False</code> en <code>==</code> o lance <code>TypeError</code> limpio en <code>&lt;</code>.</p>
+      <p>Para ordenar objetos con <code>sorted()</code> basta definir <code>__eq__</code> y <code>__lt__</code> (menor que). Si quieres los seis operadores (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) sin repetir código, decora tu clase con <code>@functools.total_ordering</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Definimos <code>__eq__</code> y <code>__lt__</code> en <code>Dinero</code> exigiendo la misma moneda para comparar orden. ¿Qué devolverá <code>a == b</code> y en qué orden saldrá <code>sorted([c, a, d])</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="comparaciones_dinero.py">
+        <textarea class="code-editor" spellcheck="false">from functools import total_ordering
+
+@total_ordering
+class Dinero:
+    def __init__(self, monto, moneda="CLP"):
+        self.monto = monto
+        self.moneda = moneda
+
+    def __repr__(self):
+        return f"Dinero({self.monto}, {self.moneda!r})"
+
+    def __eq__(self, otro):
+        if not isinstance(otro, Dinero):
+            return NotImplemented
+        return self.monto == otro.monto and self.moneda == otro.moneda
+
+    def __lt__(self, otro):
+        if not isinstance(otro, Dinero):
+            return NotImplemented
+        if self.moneda != otro.moneda:
+            raise ValueError("No se pueden comparar monedas distintas")
+        return self.monto < otro.monto
+
+a = Dinero(5000, "CLP")
+b = Dinero(5000, "CLP")
+c = Dinero(12000, "CLP")
+d = Dinero(2500, "CLP")
+print("¿a == b?:", a == b)
+print("¿c >= a?:", c >= a)
+print("Ordenados:", sorted([c, a, d]))</textarea>
+      </div>
+
+      <p>Piensa en el modelo mental detrás de las comparaciones en Python: cuando escribes <code>a == b</code>, Python intenta primero <code>a.__eq__(b)</code>. Si ese método devuelve <code>NotImplemented</code>, Python da la vuelta a la operación e intenta <code>b.__eq__(a)</code>. Solo si ambos responden <code>NotImplemented</code>, Python recurre a comparar identidad (<code>a is b</code>). Con <code>a &lt; b</code> ocurre el mismo mecanismo reflejado: si <code>a.__lt__(b)</code> devuelve <code>NotImplemented</code>, Python intenta <code>b.__gt__(a)</code> antes de lanzar un <code>TypeError</code> limpio.</p>
+      <p>En la práctica profesional de equipos que mantienen sistemas financieros, escribir un buen <code>__repr__</code> ahorra horas de depuración: cuando una prueba unitaria de <code>unittest</code> falla con <code>AssertionError</code> o cuando inspeccionas una lista de cien transacciones en la consola, ver <code>Dinero(15000, 'CLP') != Dinero(1500, 'CLP')</code> te señala el error en dos segundos, mientras que el formato por defecto de dirección de memoria te obliga a abrir un depurador paso a paso. Y recuerda: si tu clase representa un valor que nunca debería cambiar después de crearse —como una fracción matemática simplificada o un monto con moneda—, conviene dejarla inmutable y definir <code>__hash__</code> devolviendo <code>hash((self.monto, self.moneda))</code> para poder usarla como clave de diccionario o dentro de un conjunto sin sorpresas. Con esta base sólida, tus objetos ya participan de forma natural en listas ordenadas, tablas de búsqueda, reportes legibles y pruebas unitarias expresivas, dejando atrás para siempre las salidas crípticas de direcciones de memoria. Recuerda también que en Python el operador <code>!=</code> se deriva automáticamente de <code>__eq__</code>, por lo que nunca necesitas escribir <code>__ne__</code> manualmente salvo en casos muy excepcionales. Adoptar <code>__repr__</code>, <code>__str__</code> y comparaciones por valor desde el inicio vuelve cualquier clase mucho más fácil de depurar, probar y reutilizar en el resto del libro.</p>
+
+      <h3>Visualizador interactivo de métodos especiales</h3>
+      <div id="m13-vector-demo" class="viz-card"></div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar que definir <code>__eq__</code> desactiva <code>__hash__</code></div>
+        <p>En Python existe un contrato estricto: si dos objetos son iguales (<code>a == b</code>), deben producir el mismo <code>hash()</code>. Por eso, en cuanto defines <code>__eq__</code> en una clase mutable, Python asigna automáticamente <code>__hash__ = None</code>. Si intentas meter una instancia en un <code>set</code> o usarla como clave de <code>dict</code>, Python 3.12 lanza <code>TypeError: unhashable type: 'Dinero'</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_unhashable.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">class Dinero:
+    def __init__(self, monto):
+        self.monto = monto
+
+    def __eq__(self, otro):
+        return isinstance(otro, Dinero) and self.monto == otro.monto
+
+conjunto = {Dinero(1000)}</textarea>
+      </div>
+
+      <h2>3. Comparación por defecto y cuándo sí implementar <code>__hash__</code></h2>
+      <p>Observa también qué ocurre cuando intentas comparar con <code>&lt;</code> dos instancias de una clase que no definió <code>__lt__</code>: Python 3.12 detiene el programa con <code>TypeError: '&lt;' not supported between instances of 'Punto' and 'Punto'</code>. Solo debes definir <code>__hash__</code> en objetos <strong>inmutables</strong> (cuyos atributos no cambien tras la creación); si un objeto cambiara después de entrar en un <code>set</code>, quedaría perdido en la tabla hash.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: comparar sin definir <code>__eq__</code> ni <code>__lt__</code></div>
+        <p>Sin <code>__eq__</code>, <code>Punto(1, 2) == Punto(1, 2)</code> devuelve <code>False</code> (compara identidad), y <code>Punto(1, 2) &lt; Punto(3, 4)</code> lanza <code>TypeError: '&lt;' not supported between instances of 'Punto' and 'Punto'</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_sin_lt.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">class Punto:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p1 = Punto(1, 2)
+p2 = Punto(1, 2)
+print("Sin __eq__, p1 == p2 es:", p1 == p2)
+print(p1 < p2)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 1</div>
+        <p>En <code>docs/MINIBANCO.md</code> fijamos la entidad <code>Dinero(monto, moneda="CLP")</code> heredada del puente de M12. Con <code>__repr__</code>, <code>__str__</code>, <code>__eq__</code> y <code>__lt__</code> ya puedes imprimir comprobantes limpios y ordenar montos con <code>sorted()</code> rechazando mezclas de monedas distintas.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿Qué debe devolver <code>__eq__(self, otro)</code> cuando <code>otro</code> es de un tipo incompatible?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Devolver NotImplemented permite a Python delegar la comparación al otro operando de forma limpia."><input type="radio" name="m13l1q1" value="a" /> <code>return NotImplemented</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: lanzar NotImplementedError rompe las comparaciones normales como obj == 'texto'."><input type="radio" name="m13l1q1" value="b" /> <code>raise NotImplementedError</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: devolver True haría que tu objeto fuera igual a cualquier tipo incompatible."><input type="radio" name="m13l1q1" value="c" /> <code>return True</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M12) Cuando aplicas <code>@total_ordering</code> encima de una clase, ¿qué mecanismo de Python estás usando?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: un generador usa yield para producir valores uno a uno."><input type="radio" name="m13l1q2" value="a" /> Un generador con <code>yield</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: un decorador (aquí decorador de clase) recibe la clase y la devuelve enriquecida con los métodos faltantes."><input type="radio" name="m13l1q2" value="b" /> Un decorador que añade automáticamente los métodos de comparación faltantes.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un comentario no altera el comportamiento de la clase."><input type="radio" name="m13l1q2" value="c" /> Un comentario de documentación.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Defines <code>__eq__</code> en tu clase <code>Boleta</code> y luego intentas ejecutar <code>{boleta1, boleta2}</code>. ¿Qué ocurre?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python desactiva __hash__ automáticamente al definir __eq__ sin __hash__."><input type="radio" name="m13l1q3" value="a" /> Se crea el conjunto sin problemas.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no se convierte en lista automáticamente."><input type="radio" name="m13l1q3" value="b" /> Python lo convierte en una lista.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Lanza TypeError: unhashable type: 'Boleta' porque definir __eq__ pone __hash__ = None."><input type="radio" name="m13l1q3" value="c" /> Lanza <code>TypeError: unhashable type: 'Boleta'</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>__repr__</code> apunta a desarrolladores (depuración y listas); <code>__str__</code> apunta al usuario final.</li>
+          <li>Sin <code>__eq__</code>, <code>==</code> compara identidad en memoria y no los atributos del objeto.</li>
+          <li>Devuelve siempre <code>NotImplemented</code> cuando el otro operando no sea de un tipo compatible.</li>
+          <li><code>@functools.total_ordering</code> completa <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code> a partir de <code>__eq__</code> y <code>__lt__</code>.</li>
+          <li>Definir <code>__eq__</code> desactiva <code>__hash__</code>; solo implementa <code>__hash__</code> en objetos inmutables.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m13-l2">Lección 2</a> enseñarás a tus clases a comportarse como contenedores y soportar operadores aritméticos con <code>__len__</code>, <code>__getitem__</code>, <code>__iter__</code>, <code>__contains__</code> y <code>__add__</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e13-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m13-1-2"></div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 8. Técnicas de resolución y entrevistas — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 8. Técnicas de resolución y entrevistas — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 8. Técnicas de resolución y entrevistas — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 8. Técnicas de resolución y entrevistas","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m16-leccion-6";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m16-leccion-6">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 16. Algoritmos y Estructuras</strong></p>
+    <h1>Lección 8. Técnicas de resolución y entrevistas</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-l3">Tablas hash (M16-L3)</a> y <a href="#m16-l7">DP y patrones (M16-L7)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Reconocer qué patrón estudiado en M16 (tabla hash, dos punteros, ventana deslizante, BFS/DFS o DP) corresponde a cada enunciado.</li>
+            <li>Aplicar el protocolo de 4 pasos de entrevista técnica: aclarar bordes, fuerza bruta, optimizar con patrón y trazar a mano.</li>
+            <li>Resolver problemas clásicos graduados en complejidad óptima <code>O(n)</code> sin fuerza bruta <code>O(n²)</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 8: Técnicas de resolución y entrevistas</h1>
+
+      <p>En una entrevista técnica real nadie espera que hayas memorizado 500 soluciones de memoria: lo que evalúan es tu capacidad para <strong>reconocer la estructura del problema</strong>, comunicar tus decisiones con claridad y bajar una solución inicial <code>O(n²)</code> a una solución limpia <code>O(n)</code> o <code>O(n log n)</code> usando los patrones que ya construiste en las lecciones 1 a 7. Esta lección reúne el mapa completo de patrones del módulo y un banco graduado de práctica.</p>
+
+      <h2>1. Mapa de reconocimiento: problema → patrón → lección</h2>
+      <p>Antes de escribir una sola línea de código, identifica la pista clave del enunciado en esta tabla (todos los patrones fueron enseñados y practicados en las lecciones anteriores):</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Tipo de problema</th><th scope="col">Patrón recomendado</th><th scope="col">Complejidad</th><th scope="col">Lección de origen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Buscar par que sume un objetivo (lista sin ordenar)</td><td>Complemento en tabla hash (<code>dict</code>)</td><td><code>O(n)</code></td><td><a href="#m16-l3">Lección 3 (Tablas hash)</a></td></tr>
+          <tr><td>Comparar frecuencias / anagramas</td><td>Tabla de frecuencias (<code>Counter</code> / <code>dict</code>)</td><td><code>O(n)</code></td><td><a href="#m16-l3">Lección 3 (Tablas hash)</a></td></tr>
+          <tr><td>Paréntesis o etiquetas anidadas</td><td>Pila LIFO</td><td><code>O(n)</code></td><td><a href="#m16-leccion-2">Lección 2 (Lineales)</a></td></tr>
+          <tr><td>Buscar en secuencia ordenada</td><td>Búsqueda binaria</td><td><code>O(log n)</code></td><td><a href="#m16-leccion-3">Lección 4 (Búsqueda)</a></td></tr>
+          <tr><td>Camino más corto en red o cuadrícula</td><td>BFS con cola FIFO</td><td><code>O(V + E)</code></td><td><a href="#m16-leccion-5">Lección 6 (Grafos)</a></td></tr>
+          <tr><td>Subarreglo contiguo máximo (Kadane) / escalones</td><td>Programación Dinámica iterativa</td><td><code>O(n)</code></td><td><a href="#m16-l7">Lección 7 (DP y patrones)</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Protocolo de 4 pasos aplicado a «Suma de dos montos»</h2>
+      <p><strong>Paso 1 (Aclarar bordes):</strong> ¿puede la lista estar vacía?, ¿hay números negativos?, ¿puede usarse el mismo índice dos veces? <strong>Paso 2 (Fuerza bruta):</strong> dos bucles anidados revisan todos los pares en <code>O(n²)</code>. <strong>Paso 3 (Optimizar con patrón):</strong> mientras recorres la lista, guardas en un diccionario <code>vistos[valor] = indice</code> y preguntas en <code>O(1)</code> si <code>objetivo - valor</code> ya fue visto antes. <strong>Paso 4 (Trazar a mano y validar):</strong> compruebas el caso normal, duplicados (<code>[5, 5]</code> con objetivo <code>10</code>) y ausencia de solución.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Buscamos dos facturas que sumen <code>15000</code> en <code>[4000, 11000, 8000, 7000]</code> usando el diccionario <code>vistos</code>. ¿Qué par de índices devuelve y cuántas iteraciones realiza?</p>
+      </details>
+
+      <div class="code-playground" data-filename="patron_two_sum.py">
+        <textarea class="code-editor" spellcheck="false">def dos_facturas(montos, objetivo):
+    # Invariante: vistos contiene todos los montos anteriores con su índice
+    vistos = {}
+    pasos = 0
+    for i, monto in enumerate(montos):
+        pasos += 1
+        falta = objetivo - monto
+        if falta in vistos:
+            return [vistos[falta], i], pasos
+        vistos[monto] = i
+    return None, pasos
+
+print("Resultado y pasos:", dos_facturas([4000, 11000, 8000, 7000], 15000))
+print("Con duplicados [5, 5]:", dos_facturas([5, 5], 10))</textarea>
+      </div>
+
+      <p>En una entrevista técnica real —o en una sesión de diseño con tu equipo— casi nunca se premia a quien empieza a escribir código en el primer minuto. El proceso más confiable sigue cinco pasos cortos y visibles: primero, clarifica entradas, tipos, rangos y casos borde (¿la lista puede venir vacía?, ¿hay números negativos o duplicados?); segundo, formula una solución de fuerza bruta y di su complejidad en voz alta para establecer una línea base segura; tercero, identifica el cuello de botella exacto de esa fuerza bruta (por ejemplo, una búsqueda lineal repetida dentro de un bucle); cuarto, elige la estructura o patrón que elimina ese cuello de botella (hash, heap, dos punteros, BFS o DP); y quinto, recorre tu código línea por línea con un caso pequeño y un caso extremo antes de declararlo listo.</p>
+<p>Mantener una tabla mental de correspondencia entre pistas del enunciado y patrones algorítmicos reduce enormemente la ansiedad frente a problemas nuevos. Si el enunciado menciona arreglos ordenados o minimizar una respuesta monótona, piensa en búsqueda binaria; si pide los <em>k</em> elementos mayores o menores en un flujo continuo, piensa en un heap; si pregunta por el camino más corto en pasos sobre una grilla o red, piensa en BFS; y si habla de contar formas o maximizar un beneficio con decisiones secuenciales, plantea primero el estado y la transición de programación dinámica.</p>
+<h2>3. Comparación práctica: anagramas y racha máxima (Kadane)</h2>
+      <p>Otro ejemplo clásico es comprobar si dos palabras son anagramas: ordenar ambas cadenas funciona en <code>O(n log n)</code>, pero contar frecuencias con un diccionario o <code>Counter</code> lo resuelve en <code>O(n)</code>. Y para el subarreglo contiguo de suma máxima (por ejemplo, la mejor racha de balance diario en un negocio con días de ganancia y días de pérdida), Kadane recorre la serie una única vez en <code>O(n)</code> y espacio <code>O(1)</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En <code>balances = [-2, 1, -3, 4, -1, 2, 1, -5, 4]</code>, ¿cuál es la suma del mejor subarreglo contiguo calculada por Kadane?</p>
+      </details>
+
+      <div class="code-playground" data-filename="patron_kadane_anagrama.py">
+        <textarea class="code-editor" spellcheck="false">from collections import Counter
+
+def son_anagramas(a, b):
+    return Counter(a.lower()) == Counter(b.lower())
+
+def mejor_racha_kadane(nums):
+    if not nums:
+        return 0
+    actual = mejor = nums[0]
+    for x in nums[1:]:
+        actual = max(x, actual + x)
+        mejor = max(mejor, actual)
+    return mejor
+
+print("¿Roma y Amor?:", son_anagramas("Roma", "Amor"))
+print("Mejor racha Kadane:", mejor_racha_kadane([-2, 1, -3, 4, -1, 2, 1, -5, 4]))</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="kadane_todos_negativos.py">
+        <textarea class="code-editor" spellcheck="false">def mejor_racha_kadane(nums):
+    if not nums:
+        return 0
+    actual = mejor = nums[0]
+    for x in nums[1:]:
+        actual = max(x, actual + x)
+        mejor = max(mejor, actual)
+    return mejor
+
+# Caso borde crítico: todos negativos debe devolver -2, no 0
+print("Todos negativos:", mejor_racha_kadane([-8, -2, -5, -3]))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: inicializar <code>mejor = 0</code> en Kadane</div>
+        <p>Si todos los números son negativos (<code>[-8, -2, -5]</code>) e inicializas <code>mejor = 0</code>, devolverás <code>0</code> por error en lugar de <code>-2</code>. Inicializa siempre <code>actual = mejor = nums[0]</code> tras comprobar lista vacía.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: saltar directo a programar sin probar bordes a mano</div>
+        <p>Lista vacía, un solo elemento, todos negativos, duplicados y objetivo inexistente son los cinco bordes que deciden si una solución de entrevista es sólida. Enúncialos en voz alta antes de escribir código.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 8</div>
+        <p>Con todos los patrones integrados —tabla hash, Merge Sort, búsqueda binaria y análisis de rachas—, Mini Banco está listo para cerrar su versión v4 en el proyecto integrador.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. Tienes una lista desordenada de 50 000 precios y debes hallar dos índices cuya suma sea <code>objetivo</code> en <code>O(n)</code>. ¿Qué patrón aplicas?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Guardar cada valor visto en un dict permite buscar el complemento (objetivo - x) en O(1) promedio."><input type="radio" name="m16l8q1" value="a" /> Complemento en tabla hash (<code>dict</code>).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: dos bucles anidados cuestan O(n²)."><input type="radio" name="m16l8q1" value="b" /> Dos bucles <code>for</code> anidados.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: BFS recorre grafos, no busca complementos en listas."><input type="radio" name="m16l8q1" value="c" /> Recorrido BFS.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M15) Antes de entregar tu solución de entrevista, ¿qué buena práctica de pruebas del Módulo 15 te ayuda a cazar bugs en bordes?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: omitir casos vacíos es justo donde fallan muchas soluciones."><input type="radio" name="m16l8q2" value="a" /> Probar únicamente el ejemplo feliz del enunciado.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: eliminar las anotaciones no prueba la lógica."><input type="radio" name="m16l8q2" value="b" /> Borrar todos los <em><span lang="en">type hints</span></em>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: parametrizar casos típicos y bordes (vacío, un elemento, duplicados, negativos) detecta fallos al instante."><input type="radio" name="m16l8q2" value="c" /> Ejecutar casos parametrizados cubriendo vacío, un elemento, duplicados y negativos.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. ¿Por qué <code>mejor_racha_kadane([-5, -1, -3])</code> debe inicializarse con <code>nums[0]</code> en vez de <code>0</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: 0 es un entero perfectamente válido, el problema es de lógica matemática."><input type="radio" name="m16l8q3" value="a" /> Porque Python no permite asignar <code>0</code> a dos variables.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Si todos los elementos son negativos, inicializar en 0 ocultaría la respuesta real (-1)."><input type="radio" name="m16l8q3" value="b" /> Porque cuando todos los valores son negativos, la mejor suma no vacía es negativa (<code>-1</code>), no <code>0</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Kadane siempre corre en O(n) independientemente de la inicialización."><input type="radio" name="m16l8q3" value="c" /> Porque inicializar en <code>0</code> lo vuelve <code>O(n²)</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Identifica primero el patrón del problema usando la tabla de señales antes de programar.</li>
+          <li>Sigue el protocolo de 4 pasos: bordes → fuerza bruta → optimización con patrón → traza a mano.</li>
+          <li>Tabla hash resuelve Two Sum y anagramas en <code>O(n)</code>.</li>
+          <li>Kadane encuentra el subarreglo máximo en <code>O(n)</code> y espacio <code>O(1)</code> inicializando con <code>nums[0]</code>.</li>
+          <li>Verifica siempre los 5 bordes clásicos: vacío, 1 elemento, duplicados, negativos y sin solución.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> repasa la tabla completa de complejidades en el <a href="#m16-resumen">Resumen del Módulo 16</a> y construye <a href="#m16-proyecto-minibanco-v4">Mini Banco v4</a>.</p>
+      </div>
+
+      <h2>Práctica graduada (Banco de entrevistas)</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-17"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-18"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-19"></div>
+
+  </main>
+</body>
+</html>

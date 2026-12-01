@@ -1,0 +1,30 @@
+# Avisos de Terceros (`THIRD_PARTY_NOTICES`)
+
+Este documento detalla las dependencias externas y los materiales de práctica incluidos o referenciados en `python-book-es`.
+
+## 1. Dependencias de ejecución y tipografía (CDN)
+
+| Componente | Versión / Referencia | Origen | Licencia | Notas |
+| --- | --- | --- | --- | --- |
+| **Pyodide** | `v0.26.4` | `https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js` (`js/pyodide.worker.js`) | **MPL-2.0** (Mozilla Public License 2.0) | Incluye CPython 3.12 compilado a WebAssembly y su biblioteca estándar. |
+| **Computer Modern Web Font** | Commit `e9977be1283466992a2dede47a342655d8426fee` | `https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@e9977be.../fonts.css` (`index.html`) | **Sin verificar** (el repositorio de origen no declara un archivo `LICENSE` explícito) | No se vendoriza en el repositorio por ausencia de licencia explícita en origen. |
+| **JetBrains Mono** | Google Fonts CSS2 | `https://fonts.googleapis.com/css2?family=JetBrains+Mono...` (`index.html`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente monoespaciada para editores y bloques de código. |
+| **STIX Two Text** | Google Fonts CSS2 | `https://fonts.googleapis.com/css2?family=STIX+Two+Text...` (`index.html`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente tipográfica de respaldo para texto científico/matemático. |
+
+*(No se utilizan otras librerías de `unpkg`, `cdnjs` ni paquetes externos en `package.json`.)*
+
+---
+
+## 2. Archivos de práctica del Sistema de Archivos Virtual (VFS)
+
+Los archivos precargados en `DEFAULT_VFS_FILES` (`js/pyodide.js`) son fragmentos breves creados con fines didácticos en español:
+
+- `pi_digits.txt`: primeros 30 dígitos decimales de $\pi$ (`3.1415926535...`), dato matemático de dominio público.
+- `learning_python.txt`, `cats.txt`, `dogs.txt`, `text_files/saludo.txt`, `numeros.json`: ejemplos sintéticos propios del libro.
+- `alicia.txt`: fragmento inicial de 2 oraciones en español inspirado en *Alice's Adventures in Wonderland* (Lewis Carroll, 1865 — obra en **dominio público**; no incluye texto ni encabezados de Project Gutenberg).
+
+---
+
+## 3. Recursos gráficos propios
+
+- `assets/python-logo.png`, `assets/icon-192.png`, `assets/icon-512.png`, `assets/og-image.svg`, `assets/og-image.png`: recursos generados para el proyecto.

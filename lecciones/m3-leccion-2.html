@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Evitar errores de indentación — Libro de Python</title>
+  <meta name="description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Evitar errores de indentación — Libro de Python" />
+  <meta property="og:description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Evitar errores de indentación — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Evitar errores de indentación","description":"Módulo 3 · Lección 2: Evitar errores de indentación ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M3-L1 (Bucle for) y M1-L5 (Depuración) Al terminar...","url":"https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m3-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m3-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 3. Bucles, Rangos y Tuplas</strong></p>
+    <h1>Lección 2. Evitar errores de indentación</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 3 · Lección 2: Evitar errores de indentación</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-1">M3-L1 (Bucle for)</a> y <a href="#m1-leccion-5">M1-L5 (Depuración)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Reconocer y corregir <code>IndentationError</code> y <code>SyntaxError: expected ':'</code> al escribir bucles.</li>
+            <li>Detectar errores lógicos silenciosos por indentar de menos o de más dentro de un <code>for</code>.</li>
+            <li>Decidir qué instrucciones van dentro del bloque indentado y cuáles van al margen izquierdo.</li>
+            <li>Evitar el <code>TabError</code> manteniendo una sangría uniforme de 4 espacios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En Python no existen llaves <code>{ ... }</code> para marcar dónde empieza o termina un bucle: la <strong>indentación</strong> (los espacios al inicio de cada línea) es parte oficial de la gramática. Esa decisión hace el código muy limpio, pero mover una sola línea cuatro espacios a la izquierda o a la derecha puede cambiar por completo el monto de una boleta sin lanzar ningún error rojo.
+      </p>
+
+      <h2>1. Errores que Python atrapa antes de ejecutar</h2>
+      <p>
+        Todo encabezado <code>for</code> debe terminar con dos puntos (<code>:</code>) y la línea siguiente debe llevar sangría de 4 espacios. Si olvidas los dos puntos, Python 3.12 detiene el archivo con <code>SyntaxError: expected ':'</code>. Si olvidas indentar la línea del cuerpo, reporta <code>IndentationError: expected an indented block after 'for' statement</code>. Y si agregas espacios donde no hay ningún bloque abierto, lanza <code>IndentationError: unexpected indent</code>.
+      </p>
+
+      <div class="code-playground" data-filename="error_indentacion.py" data-expected-error="IndentationError">
+        <textarea class="code-editor" spellcheck="false">paraderos = ["Bellavista", "Francia", "Barón"]
+for paradero in paraderos:
+print(paradero)</textarea>
+      </div>
+
+      <p>
+        Al pulsar ejecutar verás el mensaje real de Python 3.12: <code>IndentationError: expected an indented block after 'for' statement on line 2</code>, señalando exactamente la línea 3. Basta agregar 4 espacios delante de <code>print(paradero)</code> para que el bloque quede correctamente subordinado al <code>for</code>.</p>
+      <p>
+        El error hermano ocurre cuando olvidas los dos puntos al final del encabezado (<code>for paradero in paraderos</code>): en ese caso el analizador sintáctico detiene el programa antes siquiera de leer la línea siguiente con <code>SyntaxError: expected ':'</code>. Y el caso inverso —poner 4 espacios en una línea suelta después de una asignación simple como <code>titulo = "Valparaíso"</code>— dispara <code>IndentationError: unexpected indent</code> porque no había ningún encabezado abierto esperando un sub-bloque.
+      </p>
+      <p>
+        Una buena costumbre al depurar estos tres mensajes es leer siempre la línea indicada por el <span lang="en">traceback</span> y la línea inmediatamente anterior: casi siempre el problema está en un carácter <code>:</code> olvidado arriba o en una sangría sobrante o faltante justo debajo. Configurar tu editor para mostrar guías verticales de indentación ayuda a detectar al instante qué instrucciones pertenecen a cada bloque.
+      </p>
+
+      <h2>2. El error lógico silencioso: indentar de menos</h2>
+      <p>
+        Los errores de sintaxis son fáciles de notar porque detienen el programa con un mensaje rojo y señalan el número de línea. Mucho más traicionero es el <strong>error lógico</strong>: el código pasa todas las revisiones sintácticas, corre hasta el final sin quejarse y entrega un resultado equivocado en silencio. Si olvidas indentar la segunda línea que debía ejecutarse por cada elemento, Python cierra el bucle justo después de la línea anterior y ejecuta esa línea suelta una sola vez usando el último valor que quedó guardado en la variable de iteración. Como esa variable sigue viva después del bucle, ni siquiera aparece un <code>NameError</code> que te advierta del olvido.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-2-a">En <code>error_logico_menos.py</code>, la línea 4 no tiene sangría. ¿Cuántas veces aparecerá el aviso <code>Próximo paradero confirmado:</code> y con qué nombre?</label>
+          <textarea id="pred-m3-2-a" class="predict-input" rows="2" placeholder="Anota qué salidas esperas ver..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> aparece una sola vez al final con <code>"Barón"</code> (el último elemento que quedó guardado en <code>paradero</code>), mientras Bellavista y Francia quedan sin confirmación.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="error_logico_menos.py">
+        <textarea class="code-editor" spellcheck="false">paraderos = ["Bellavista", "Francia", "Barón"]
+for paradero in paraderos:
+    print(f"Llegando a {paradero}...")
+print(f"Próximo paradero confirmado: {paradero}")</textarea>
+      </div>
+
+      <h2>3. El error lógico inverso: indentar de más un resumen final</h2>
+      <p>
+        El fallo opuesto sucede cuando dejas indentada una línea de cierre o total que debía correr una sola vez después de recorrer la lista. En <code>boleta_indent_extra.py</code>, el total final queda atrapado dentro del bucle y se imprime repetido con montos parciales en cada vuelta (<code>1200</code>, <code>2050</code> y <code>4000</code>). En un sistema real de ventas, ese descuido emitiría tres boletas distintas por una sola compra o enviaría correos duplicados a cada cliente. Antes de dar por listo un bucle, revisa visualmente el bloque de cierre y pregúntate qué líneas deben ejecutarse una sola vez al terminar toda la lista:
+      </p>
+
+      <div class="code-playground" data-filename="boleta_indent_extra.py">
+        <textarea class="code-editor" spellcheck="false">precios = [1200, 850, 1950]
+total = 0
+
+for precio in precios:
+    total += precio
+    print(f"Total a pagar: ${total}")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>boleta_indent_extra.py</code>, borra los 4 espacios delante de <code>print(f"Total a pagar: ...")</code> y vuelve a ejecutar. Verifica que ahora el monto <code>4000</code> aparece una única vez al cerrar la cuenta. Luego prueba el juego interactivo de abajo para clasificar cinco fragmentos reales entre error sintáctico, error lógico y código correcto antes de pasar a los ejercicios.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m3-indent-detective">
+        <div class="widget-title">Juego: Detective de indentación (<span id="m3-det-counter">1/5</span>)</div>
+        <div class="demo-code-line" id="m3-det-code" style="white-space: pre-wrap;"></div>
+        <div class="demo-controls" style="margin-top: 10px;">
+          <button type="button" class="code-btn btn-viz-del" data-det="syntax">Error de sintaxis / IndentationError</button>
+          <button type="button" class="code-btn btn-viz-mod" data-det="logic">Error lógico</button>
+          <button type="button" class="code-btn btn-viz-add" data-det="ok">Correcto</button>
+          <button type="button" class="code-btn" id="m3-det-next">Siguiente →</button>
+        </div>
+        <div id="m3-det-feedback" style="font-size: 0.9rem; margin-top: 6px;"></div>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: mezclar tabulaciones y espacios (<code>TabError</code>)</div>
+        <p>
+          Python 3 prohíbe combinar tabuladores reales (<code>\t</code>) con espacios en el mismo archivo y lanza <code>TabError: inconsistent use of tabs and spaces in indentation</code>. Usa siempre 4 espacios por nivel.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: confundir error de sintaxis con error lógico</div>
+        <p>
+          Un <code>IndentationError</code> o <code>SyntaxError: expected ':'</code> frena tu código antes de correr. Un error lógico de indentación corre sin quejarse, pero repite totales o deja elementos sin procesar. Pregúntate en cada línea: "¿esto ocurre por cada elemento o una sola vez al final?".
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l2">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. (Esta lección) Si sumas una lista de 4 precios con un <code>for</code> y dejas <code>print(total)</code> indentado con 4 espacios, ¿qué ocurre?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Como está dentro del bucle, imprime 4 líneas con los subtotales acumulados (error lógico)."><input type="radio" name="qm3l2_1" value="a" /> No falla, pero imprime 4 totales parciales en vez de uno solo al final.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis es válida, así que Python no lanza IndentationError."><input type="radio" name="qm3l2_1" value="b" /> Lanza <code>IndentationError: unexpected indent</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: Python ejecuta el print en cada iteración mientras esté indentado."><input type="radio" name="qm3l2_1" value="c" /> Imprime solo el total final porque <code>print()</code> espera al cierre.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M2) ¿Qué método ordena una lista de precios en su sitio devolviendo <code>None</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: sorted(precios) crea una lista nueva y deja intacta la original."><input type="radio" name="qm3l2_2" value="a" /> <code>sorted(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar de menor a mayor."><input type="radio" name="qm3l2_2" value="b" /> <code>precios.reverse()</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! precios.sort() ordena permanentemente en memoria y devuelve None."><input type="radio" name="qm3l2_2" value="c" /> <code>precios.sort()</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) Escribes <code>for nota in notas</code> sin dos puntos al final. ¿Qué mensaje exacto arroja Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el problema está en el encabezado mismo, antes de revisar la sangría."><input type="radio" name="qm3l2_3" value="a" /> <code>IndentationError: unexpected indent</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Python indica exactamente que esperaba ':' al final del encabezado for."><input type="radio" name="qm3l2_3" value="b" /> <code>SyntaxError: expected ':'</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: NameError ocurre cuando usas una variable no definida."><input type="radio" name="qm3l2_3" value="c" /> <code>NameError</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Cada encabezado <code>for ... in ...:</code> termina en dos puntos y abre un bloque de 4 espacios.</li>
+        <li>Olvidar <code>:</code> lanza <code>SyntaxError: expected ':'</code>; olvidar sangría lanza <code>IndentationError</code>.</li>
+        <li>Indentar de menos deja una instrucción fuera del bucle, ejecutándose solo con el último elemento.</li>
+        <li>Indentar de más mete un resumen final dentro del bucle y lo repite en cada vuelta.</li>
+        <li>Nunca mezcles tabuladores y espacios para evitar <code>TabError</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-3">Lección 3 (Crear listas numéricas)</a> usarás <code>range()</code> junto con <code>min()</code>, <code>max()</code> y <code>sum()</code> para procesar secuencias numéricas sin escribir listas a mano.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-4-1"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-2"></div>
+    
+  </main>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Un diccionario simple — Libro de Python</title>
+  <meta name="description" content="Módulo 5 · Lección 1: Un diccionario simple ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M3-L5 (Tuplas) Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Un diccionario simple — Libro de Python" />
+  <meta property="og:description" content="Módulo 5 · Lección 1: Un diccionario simple ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M3-L5 (Tuplas) Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Un diccionario simple — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 5 · Lección 1: Un diccionario simple ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M3-L5 (Tuplas) Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Un diccionario simple","description":"Módulo 5 · Lección 1: Un diccionario simple ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: M2-L1 (Listas) y M3-L5 (Tuplas) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m5-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m5-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 5. Diccionarios y Anidamiento</strong></p>
+    <h1>Lección 1. Un diccionario simple</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 5 · Lección 1: Un diccionario simple</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-1">M2-L1 (Listas)</a> y <a href="#m3-leccion-5">M3-L5 (Tuplas)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Crear un diccionario (<code>dict</code>) con pares <code>clave: valor</code> y leer datos por clave con corchetes.</li>
+            <li>Explicar por qué las búsquedas por clave en una tabla hash son en tiempo promedio <code>O(1)</code> frente a <code>O(n)</code> en listas.</li>
+            <li>Distinguir qué tipos inmutables pueden servir como clave (strings, números, tuplas) frente a tipos mutables.</li>
+            <li>Reconocer el mensaje real <code>TypeError: unhashable type: 'list'</code> al intentar usar una lista como clave.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que registras los datos de un puesto de feria en una lista: <code>puesto = ["Palta Hass", 3800, 24]</code>. Tendrías que recordar siempre que el índice <code>0</code> es el nombre, el <code>1</code> el precio y el <code>2</code> los kilos en stock. Si mañana alguien inserta el número de pasillo al principio, todos los índices se corren y el programa se rompe en silencio. Para guardar datos etiquetados por nombre y consultarlos al instante, Python ofrece el <strong>diccionario</strong> (<code>dict</code>).
+      </p>
+
+      <h2>1. Pares clave-valor frente a índices numéricos</h2>
+      <p>
+        Un diccionario asocia cada <strong>clave</strong> única con un <strong>valor</strong> dentro de llaves <code>{...}</code>, separando clave y valor con dos puntos <code>:</code> y cada par con comas. En lugar de adivinar qué había en la casilla <code>1</code>, pides directamente <code>producto["precio"]</code>. Además, un diccionario puede guardar valores de cualquier tipo: enteros, flotantes, cadenas, booleanos, listas o incluso otros diccionarios.
+      </p>
+
+      <div class="code-playground" data-filename="puesto_feria.py">
+        <textarea class="code-editor" spellcheck="false">producto = {"nombre": "Palta Hass", "precio": 3800, "kilos": 24}
+
+print("Producto:", producto["nombre"])
+print("Precio por kilo:", producto["precio"])
+print("Cantidad de campos:", len(producto))</textarea>
+      </div>
+
+      <p>
+        En la línea 1 creamos un diccionario con tres pares en memoria: la clave <code>"nombre"</code> apunta al string <code>"Palta Hass"</code>, la clave <code>"precio"</code> al entero <code>3800</code> y <code>"kilos"</code> a <code>24</code>. Al leer <code>producto["nombre"]</code> o <code>producto["precio"]</code>, el código se documenta solo y sigue funcionando aunque mañana agregues nuevos campos al principio o al final. La función <code>len(producto)</code> devuelve la cantidad de pares clave-valor almacenados (<code>3</code>).</p>
+      <p>
+        En la práctica profesional, el diccionario es la estructura base para representar cualquier ficha con atributos nombrados: perfiles de usuarios, artículos de un inventario, configuraciones de una aplicación o respuestas en formato JSON provenientes de servicios web. Siempre que tus datos respondan a la pregunta "¿qué propiedad corresponde a esta etiqueta?", un diccionario supera en claridad y mantenibilidad a una lista de posiciones numéricas.
+      </p>
+
+      <div class="interactive-widget" id="m5-dict-card">
+        <div class="widget-title">Visualizador animado: el diccionario como tarjeta clave → valor</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-copy" id="m5-card-anim">▶ Recorrer pares</button>
+        </div>
+        <div class="mem-grid" id="m5-card-grid"></div>
+        <div class="demo-code-line" id="m5-card-status">Haz clic en "▶ Recorrer pares" para resaltar cada clave y su valor.</div>
+      </div>
+
+      <h2>2. Por qué buscar en un diccionario es instantáneo (<code>O(1)</code>)</h2>
+      <p>
+        Si buscas un apellido dentro de una lista de cien mil contactos, Python debe revisar uno por uno hasta encontrarlo (tiempo lineal <code>O(n)</code>). Un diccionario, en cambio, se organiza por dentro como una <strong>tabla hash</strong>: transforma cada clave en una posición directa en memoria, de modo que leer <code>precios["palta"]</code> o comprobar <code>"palta" in precios</code> toma tiempo promedio constante <strong><code>O(1)</code></strong>, tenga el diccionario cinco entradas o cinco millones.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m5-1-a">En <code>claves_y_unicidad.py</code>, la clave <code>"palta"</code> aparece dos veces con precios distintos (<code>3500</code> y <code>3900</code>). ¿Lanzará error o qué precio quedará guardado?</label>
+          <textarea id="pred-m5-1-a" class="predict-input" rows="2" placeholder="Anota qué pasará con la clave repetida..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> no lanza error; Python lee de izquierda a derecha y la última aparición sobrescribe silenciosamente a la primera, dejando <code>3900</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="claves_y_unicidad.py">
+        <textarea class="code-editor" spellcheck="false">mapa_feria = {
+    (1, 2): "verduras",
+    (3, 4): "frutas",
+}
+print("Pasillo (3, 4):", mapa_feria[(3, 4)])
+print("¿Existe (1, 2)?:", (1, 2) in mapa_feria)
+
+duplicado = {"palta": 3500, "tomate": 1800, "palta": 3900}
+print("Clave repetida:", duplicado)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega una coordenada <code>(5, 1): "quesos"</code> a <code>mapa_feria</code> en <code>claves_y_unicidad.py</code> y comprueba con <code>(5, 1) in mapa_feria</code> que las tuplas de enteros funcionan como claves válidas porque son inmutables.
+        </p>
+      </div>
+
+      <h2>3. Qué tipos pueden ser claves y el error <code>unhashable type</code></h2>
+      <p>
+        Para que la tabla hash encuentre siempre cada clave en la misma casilla, la clave debe ser <strong>inmutable (<em><span lang="en">hashable</span></em>)</strong>: strings, enteros, flotantes, booleanos o tuplas compuestas solo de valores inmutables. Si intentas usar una lista mutable como clave, Python 3.12 detiene la ejecución con el mensaje real <code>TypeError: unhashable type: 'list'</code>:
+      </p>
+
+      <div class="code-playground" data-filename="error_clave_lista.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">ubicaciones = {[1, 2]: "verduras"}
+print(ubicaciones)</textarea>
+      </div>
+
+      <p>
+        Si una lista cambiara de contenido después de insertarse, su posición en la tabla hash cambiaría y el diccionario perdería el registro para siempre. Por la misma razón tampoco puedes usar otro diccionario ni un conjunto (<code>set</code>) como clave. Cuando necesites una clave compuesta por varios datos —como coordenadas de un tablero, pares <code>(año, mes)</code> o códigos de pasillo y puesto—, conviértela siempre en una tupla inmutable como <code>(1, 2)</code> cuyos elementos internos también sean inmutables.
+      </p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: repetir una clave sin darse cuenta</div>
+        <p>
+          En diccionarios largos, escribir dos veces la misma clave no produce <code>SyntaxError</code>: la segunda sobrescribe a la primera en silencio. Herramientas como <code>ruff</code> avisan de claves duplicadas antes de que lleguen a producción, evitando horas de depuración buscando por qué desapareció un precio o una configuración antigua.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: <code>{}</code> crea un diccionario vacío, nunca un conjunto</div>
+        <p>
+          Escribir <code>registro = {}</code> siempre crea un <code>dict</code> vacío. Además, evita mezclar enteros y booleanos como claves en el mismo diccionario porque <code>1 == True</code> y <code>1.0</code> comparten exactamente el mismo hash y colisionan en la misma entrada, sobrescribiendo el valor anterior sin previo aviso.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m5-l1">
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">1. (Esta lección) ¿Cuál de las siguientes claves provocará <code>TypeError: unhashable type: 'list'</code> en Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: los strings son inmutables y son el tipo de clave más común."><input type="radio" name="qm5l1_1" value="a" /> <code>"palta"</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: una tupla de enteros es inmutable y perfectamente válida como clave."><input type="radio" name="qm5l1_1" value="b" /> <code>(2, 5)</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Las listas son mutables, así que no pueden calcular un hash estable para servir de clave."><input type="radio" name="qm5l1_1" value="c" /> <code>[2, 5]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M4) Si tienes un diccionario <code>datos = {}</code> vacío, ¿cómo evalúa Python <code>if datos:</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Igual que [] o '', un diccionario vacío {} es falsy."><input type="radio" name="qm5l1_2" value="a" /> Como <code>False</code> (<em>falsy</em>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: toda colección vacía en Python es falsy."><input type="radio" name="qm5l1_2" value="b" /> Como <code>True</code> (<em>truthy</em>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: evaluar un diccionario vacío en un if es completamente válido y pythónico."><input type="radio" name="qm5l1_2" value="c" /> Lanza <code>KeyError</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) ¿Qué valor tiene <code>d["a"]</code> tras ejecutar <code>d = {"a": 10, "b": 20, "a": 99}</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: la segunda definición de 'a' reemplaza el valor inicial 10."><input type="radio" name="qm5l1_3" value="a" /> <code>10</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Las claves son únicas y prevalece el último valor asignado (99)."><input type="radio" name="qm5l1_3" value="b" /> <code>99</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: Python no guarda ambos valores en una lista automáticamente."><input type="radio" name="qm5l1_3" value="c" /> <code>[10, 99]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Un diccionario (<code>dict</code>) guarda pares <code>clave: valor</code> entre llaves <code>{}</code>.</li>
+        <li>Buscar con <code>d[clave]</code> o <code>clave in d</code> toma tiempo promedio constante <code>O(1)</code> gracias a su tabla hash.</li>
+        <li>Solo tipos inmutables (strings, números, tuplas de inmutables) pueden ser claves.</li>
+        <li>Usar una lista como clave produce <code>TypeError: unhashable type: 'list'</code>.</li>
+        <li>Las claves son únicas: repetir una clave en un literal sobrescribe el valor anterior sin lanzar ningún error ni advertencia en tiempo de ejecución. Por eso conviene mantener diccionarios largos bien ordenados en varias líneas (una clave por línea con coma final) y revisarlos con atención cuando registres inventarios, tarifas o fichas de usuarios. Con esta base ya estás listo para consultar, modificar y fusionar diccionarios de forma defensiva sin que un campo ausente detenga tus programas.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m5-leccion-2">Lección 2 (Trabajar con diccionarios)</a> aprenderás a evitar <code>KeyError</code> con <code>.get()</code>, modificar pares, borrar con <code>del</code> / <code>.pop()</code> y fusionar diccionarios con <code>|</code>.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-m5-1-1"></div>
+      <div class="exercise-judge" data-exercise-id="ej-m5-1-2"></div>
+    
+  </main>
+</body>
+</html>

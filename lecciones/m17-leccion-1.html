@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Texto, Unicode y bytes — Libro de Python</title>
+  <meta name="description" content="Lección 1. Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir puntos de..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Texto, Unicode y bytes — Libro de Python" />
+  <meta property="og:description" content="Lección 1. Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir puntos de..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Texto, Unicode y bytes — Libro de Python" />
+  <meta name="twitter:description" content="Lección 1. Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir puntos de..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Texto, Unicode y bytes","description":"Lección 1. Texto, Unicode y bytes ⏱ Tiempo estimado: 30 min 📌 Prerrequisito: Mini Banco v4 (M16) Al terminar esta lección podrás: Distinguir puntos de...","url":"https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m17-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m17-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 17. Regex y Procesamiento de Texto</strong></p>
+    <h1>Lección 1. Texto, Unicode y bytes</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 1. Texto, Unicode y bytes</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m16-proyecto-minibanco-v4">Mini Banco v4 (M16)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Distinguir puntos de código Unicode (<code>str</code>) frente a secuencias codificadas en disco (<code>bytes</code>).</li>
+      <li>Diagnosticar y capturar <code>UnicodeDecodeError</code> y <code>UnicodeEncodeError</code> con codificación explícita.</li>
+      <li>Normalizar tildes compuestas y descompuestas con <code>unicodedata.normalize</code> y <code>.casefold()</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<p>Imagina que descargas la nómina de socios de una cooperativa agrícola en Temuco o el padrón de una feria en Bogotá y, al abrir el archivo en Python, aparece <code>ConcepcÃ³n</code> en lugar de <code>Concepción</code> o salta un <code>UnicodeDecodeError</code> antes de leer la primera fila. Ese problema no es un fallo misterioso de Python: ocurre cuando se confunde el <strong>texto abstracto</strong> (<code>str</code>) con su <strong>representación en disco</strong> (<code>bytes</code>). En esta lección construirás el modelo mental exacto para codificar, decodificar y normalizar texto en español sin sorpresas.</p>
+
+<h2>1. Modelo mental: puntos de código (<code>str</code>) frente a <code>bytes</code></h2>
+<p>En Python 3, una cadena <code>str</code> es una secuencia inmutable de <strong>puntos de código Unicode</strong>: cada letra, tilde, signo de puntuación o emoji del mundo tiene un identificador numérico único (por ejemplo, <code>U+00F1</code> para <code>ñ</code> y <code>U+00E9</code> para <code>é</code>). En cambio, un objeto <code>bytes</code> es una secuencia de enteros entre 0 y 255 lista para guardarse en disco o viajar por la red. La frontera entre ambos mundos es explícita: <code>.encode("utf-8")</code> traduce texto a bytes, y <code>.decode("utf-8")</code> traduce bytes a texto.</p>
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿cuántos caracteres tiene <code>"Valparaíso"</code> y cuántos bytes ocupa en UTF-8 frente a Latin-1?</p></details>
+<div class="code-playground" data-filename="unicode_bytes_modelo.py">
+  <textarea class="code-editor" spellcheck="false">ciudad = "Valparaíso"
+utf8 = ciudad.encode("utf-8")
+latin1 = ciudad.encode("latin-1")
+
+print("Caracteres (str):", len(ciudad))
+print("Bytes en UTF-8:  ", len(utf8), list(utf8))
+print("Bytes en Latin-1:", len(latin1), list(latin1))
+print("Punto de codigo de i con tilde:", hex(ord("í")))
+print("Decodificado:", utf8.decode("utf-8"))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Regla de oro de fronteras:</strong> decodifica a <code>str</code> apenas los bytes entren a tu programa (al leer un archivo o respuesta HTTP), procesa siempre en <code>str</code> y codifica a <code>bytes</code> solo al salir.
+</div>
+
+<p>Comprender esta separación evita una de las fuentes más persistentes de errores silenciosos en sistemas latinoamericanos. Cuando recibes un archivo CSV de una municipalidad en Concepción, un padrón de estudiantes en Medellín o una planilla de ventas en Ciudad de México, el archivo en disco no contiene «letras»: contiene únicamente una secuencia de bytes. Si no conoces qué tabla de codificación se usó al grabarlo, interpretar esos bytes con la tabla equivocada puede producir dos resultados distintos: un <code>UnicodeDecodeError</code> inmediato (si la secuencia viola las reglas de UTF-8) o, peor aún, <em>mojibake</em> silencioso (cuando lees UTF-8 usando <code>latin-1</code>, que acepta cualquier byte entre 0 y 255 sin quejarse, pero convierte cada carácter multibyte en dos símbolos corruptos como <code>Ã±</code> o <code>Ã¡</code>).</p>
+<p>En entornos profesionales la disciplina es siempre la misma: declara <code>encoding="utf-8"</code> de forma explícita en toda llamada a <code>open()</code>, <code>Path.read_text()</code> o <code>Path.write_text()</code>, porque el valor por defecto del sistema operativo todavía varía entre Linux, macOS y algunas configuraciones de Windows. Si necesitas inspeccionar exactamente qué bytes llegaron por la red o desde un archivo legado, imprime los primeros octetos en hexadecimal con <code>crudo[:16].hex(" ")</code>: los caracteres UTF-8 con tilde en español comienzan típicamente con el byte <code>c3</code>, mientras que en <code>latin-1</code> aparecen como un único byte entre <code>c0</code> y <code>ff</code>.</p>
+<h2>2. Trampas reales: <code>UnicodeDecodeError</code> y <code>UnicodeEncodeError</code></h2>
+<p>Cuando un sistema antiguo de facturación en Windows guarda un archivo en <code>latin-1</code> o <code>cp1252</code> y tu script intenta leerlo como <code>utf-8</code>, los bytes de tildes y eñes no forman secuencias UTF-8 válidas y Python detiene la ejecución con <code>UnicodeDecodeError</code>. A la inversa, si intentas codificar un carácter que no existe en una codificación limitada (como el símbolo del euro o un emoji en <code>ascii</code>), obtienes <code>UnicodeEncodeError</code>.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Leer bytes Latin-1 como UTF-8:</strong> en Python 3.12, ejecutar <code>"ñoño".encode("latin-1").decode("utf-8")</code> falla con la salida real: <code>UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 0: invalid continuation byte</code>. Nunca «adivines» ignorando errores con <code>errors="ignore"</code> en datos financieros porque borrarías letras sin aviso; verifica la codificación de origen.
+</div>
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿qué ocurre al intentar codificar <code>"Café €"</code> en <code>ascii</code>? Ejecuta este bloque para ver el error real y su captura controlada.</p></details>
+<div class="code-playground" data-filename="errores_codificacion.py">
+  <textarea class="code-editor" spellcheck="false">crudo_latin = "niño".encode("latin-1")
+try:
+    print(crudo_latin.decode("utf-8"))
+except UnicodeDecodeError as err:
+    print("Error real de decodificacion:", type(err).__name__, "->", err.reason)
+
+try:
+    "Café €".encode("ascii")
+except UnicodeEncodeError as err:
+    print("Error real de codificacion:", type(err).__name__, "->", err.reason)
+
+print("Lectura correcta:", crudo_latin.decode("latin-1"))</textarea>
+</div>
+
+<h2>3. Normalización Unicode (<code>NFC</code> vs <code>NFD</code>) y <code>casefold()</code></h2>
+<p>Un mismo carácter visual como <code>é</code> o <code>ñ</code> puede representarse en Unicode de dos formas completamente distintas: <strong>compuesta (NFC)</strong>, usando un solo punto de código (<code>U+00E9</code>), o <strong>descompuesta (NFD)</strong>, usando la letra base <code>e</code> seguida de la marca combinante de tilde (<code>U+0065</code> + <code>U+0301</code>). Aunque en pantalla se ven idénticas, para Python sus longitudes y su igualdad directa con <code>==</code> difieren. Esto ocurre con frecuencia al recibir nombres de archivos creados en macOS (que históricamente usa NFD) y compararlos contra bases de datos en Linux o Windows (que usan NFC).</p>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Cadenas «idénticas» que dan <code>False</code>:</strong> en Python 3.12, <code>"caf\u00e9" == "cafe\u0301"</code> imprime <code>False</code>, mientras <code>len("caf\u00e9")</code> es <code>4</code> y <code>len("cafe\u0301")</code> es <code>5</code>. Además, para comparaciones sin distinción de mayúsculas en texto internacional, <code>.lower()</code> no siempre basta (por ejemplo, la letra alemana <code>"ß".lower()</code> sigue siendo <code>"ß"</code>, mientras <code>"ß".casefold()</code> produce <code>"ss"</code>).
+</div>
+<p>La biblioteca estándar incluye <code>unicodedata.normalize("NFC", texto)</code> para unificar representaciones antes de comparar, indexar en un diccionario o guardar en disco. Y si necesitas comparar nombres ignorando tildes, descomponer a <code>NFD</code> y filtrar las marcas de categoría <code>"Mn"</code> (<em>Nonspacing Mark</em>) seguido de <code>.casefold()</code> es el patrón limpio y determinista.</p>
+<div class="code-playground" data-filename="normalizacion_unicode.py">
+  <textarea class="code-editor" spellcheck="false">import unicodedata
+
+compuesta = "caf\\u00e9"
+descompuesta = "cafe\\u0301"
+print("Iguales sin normalizar:", compuesta == descompuesta)
+print("Longitudes:", len(compuesta), "vs", len(descompuesta))
+
+nfc_a = unicodedata.normalize("NFC", compuesta)
+nfc_b = unicodedata.normalize("NFC", descompuesta)
+print("Iguales tras NFC:", nfc_a == nfc_b, "len:", len(nfc_b))
+
+print("lower vs casefold en ß:", "straße".lower() == "STRASSE".lower(), "vs", "straße".casefold() == "STRASSE".casefold())</textarea>
+</div>
+
+<div class="callout callout-info">
+  <strong>Mini banco: paso 1.</strong> Partiendo del <code>IndiceCuentas</code> del Módulo 16, el extracto de texto que importaremos en Mini Banco v5 puede llegar con glosas mezclando NFC y NFD (por ejemplo, <code>"Depo\u0301sito"</code> vs <code>"Depósito"</code>). Normalizar cada glosa a <code>NFC</code> al ingerirla evita duplicados silenciosos en el índice y reportes desalineados.
+</div>
+
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué diferencia esencial existe entre <code>str</code> y <code>bytes</code> en Python 3?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! str es texto abstracto y bytes es su representación binaria codificada."><input type="radio" name="m17l1q1" value="a" /> <code>str</code> almacena puntos de código Unicode y <code>bytes</code> almacena enteros de 0 a 255.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: bytes guarda cualquier secuencia de octetos; UTF-8 representa tildes con 2 bytes."><input type="radio" name="m17l1q1" value="b" /> <code>bytes</code> solo acepta letras inglesas y nunca puede guardar tildes.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: en Python 3, 'a' == b'a' siempre es False."><input type="radio" name="m17l1q1" value="c" /> Son equivalentes y Python los convierte automáticamente al usar <code>==</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">2. Repaso M16: si normalizas las claves de cuentas a <code>NFC</code> antes de insertarlas en un diccionario (tabla hash), ¿cuál es el costo promedio de consultar una cuenta por clave?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: recorrer todas las cuentas sería búsqueda lineal, no tabla hash."><input type="radio" name="m17l1q2" value="a" /> O(n) porque recorre todas las cuentas.</label>
+  <label class="quiz-option" data-feedback="¡Correcto! La normalización garantiza que dos claves equivalentes generen exactamente el mismo hash en O(1) promedio."><input type="radio" name="m17l1q2" value="b" /> O(1) promedio gracias a la tabla hash del diccionario.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los diccionarios en Python no ordenan las claves al insertar."><input type="radio" name="m17l1q2" value="c" /> O(n log n) por el ordenamiento interno.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">3. Tienes dos cadenas: <code>a = 'ma\u00f1ana'</code> y <code>b = 'man\u0303ana'</code>. ¿Cómo las comparas correctamente en español?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: .lower() no unifica formas compuestas (NFC) y descompuestas (NFD)."><input type="radio" name="m17l1q3" value="a" /> Usando <code>a.lower() == b.lower()</code> directamente.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Unifica la forma Unicode y aplica plegado de mayúsculas completo."><input type="radio" name="m17l1q3" value="b" /> Aplicando <code>unicodedata.normalize('NFC', s).casefold()</code> a ambas antes de comparar.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: en NFD la ñ ocupa 2 puntos de código y las longitudes no coinciden."><input type="radio" name="m17l1q3" value="c" /> Comparando <code>len(a) == len(b)</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) <code>str</code> representa puntos de código Unicode; <code>bytes</code> representa octetos en disco o red. (2) Usa <code>.encode("utf-8")</code> al salir y <code>.decode("utf-8")</code> al entrar. (3) <code>UnicodeDecodeError</code> indica desajuste entre la codificación real del archivo y la asumida. (4) <code>unicodedata.normalize("NFC", s)</code> resuelve diferencias invisibles entre tildes compuestas y descompuestas. (5) Prefiere <code>.casefold()</code> sobre <code>.lower()</code> al comparar texto sin distinguir mayúsculas.<br>
+  <strong>Qué sigue:</strong> en la Lección 2 aprenderás a formatear reportes tabulares con <span lang="en">f-strings</span> avanzados, ajustar párrafos con <code>textwrap</code> y comparar diferencias con <code>difflib</code>.
+</div>
+
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e17-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-m17-1-2"></div>
+
+  </main>
+</body>
+</html>

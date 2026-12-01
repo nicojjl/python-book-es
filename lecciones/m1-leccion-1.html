@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Qué pasa cuando ejecutas hello_world.py — Libro de Python</title>
+  <meta name="description" content="Módulo 1 · Lección 1: Qué pasa cuando ejecutas hello_world.py ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (sin experiencia..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Qué pasa cuando ejecutas hello_world.py — Libro de Python" />
+  <meta property="og:description" content="Módulo 1 · Lección 1: Qué pasa cuando ejecutas hello_world.py ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (sin experiencia..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Qué pasa cuando ejecutas hello_world.py — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 1 · Lección 1: Qué pasa cuando ejecutas hello_world.py ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (sin experiencia..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Qué pasa cuando ejecutas hello_world.py","description":"Módulo 1 · Lección 1: Qué pasa cuando ejecutas hello_world.py ⏱ Tiempo estimado: 20–25 min 📌 Prerrequisitos: Bienvenida y Hoja de Ruta (sin experiencia...","url":"https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m1-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m1-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 1. Fundamentos de Python</strong></p>
+    <h1>Lección 1. Qué pasa cuando ejecutas hello_world.py</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 1 · Lección 1: Qué pasa cuando ejecutas hello_world.py</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#portada">Bienvenida y Hoja de Ruta</a> (sin experiencia previa)</span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar con tus propias palabras qué es un programa y qué hace el intérprete de Python.</li>
+            <li>Escribir y ejecutar instrucciones secuenciales con <code>print()</code> directamente en el navegador.</li>
+            <li>Predecir la salida de un script antes de ejecutarlo y verificar tu hipótesis.</li>
+            <li>Leer un error de sintaxis (<code>SyntaxError</code>) e identificar la línea exacta donde corregirlo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que escribes una receta de pan amasado en español para un robot que solo entiende ceros y unos. ¿Cómo logra seguir cada paso? Cuando guardas <code>hello_world.py</code> y pulsas ejecutar, entra en acción un traductor llamado <strong>intérprete</strong> (<em>interpreter</em>). Entender ese viaje te dará claridad cuando algo falle.
+      </p>
+
+      <h2>1. Qué es un programa y qué hace el intérprete</h2>
+      <p>
+        Un <strong>programa</strong> es simplemente una lista ordenada de instrucciones escritas en un archivo de texto plano llamado <strong>código fuente</strong> (<em>source code</em>). Por convención, los archivos de Python terminan en <code>.py</code> para que tanto tu editor como otras personas reconozcan de inmediato qué lenguaje contienen.
+      </p>
+      <p>
+        Tu computador no entiende Python de forma directa. Por eso existe el <strong>intérprete de Python</strong> (en su versión oficial, CPython): un programa intermedio que lee tu archivo de texto, revisa que la escritura respete las reglas del lenguaje y ejecuta cada orden en tu nombre. En este libro, ese intérprete corre dentro de tu propio navegador gracias a Pyodide, así que no necesitas instalar nada para practicar.
+      </p>
+      <p>
+        Observa las tres etapas que recorre tu archivo <code>.py</code> al pulsar <strong>Ejecutar</strong>:
+      </p>
+
+      <div class="flow-diagram" id="m1-flow-diagram" aria-label="Flujo de ejecución de un archivo Python">
+        <div class="flow-node" data-step="0">
+          <div class="flow-node-title">1. Archivo <code>hello_world.py</code></div>
+          <div class="flow-node-sub">Código fuente escrito por ti</div>
+        </div>
+        <div class="flow-arrow" data-arrow="0" aria-hidden="true">→</div>
+        <div class="flow-node" data-step="1">
+          <div class="flow-node-title">2. Revisión y traducción</div>
+          <div class="flow-node-sub">Verifica la sintaxis y prepara instrucciones internas</div>
+        </div>
+        <div class="flow-arrow" data-arrow="1" aria-hidden="true">→</div>
+        <div class="flow-node" data-step="2">
+          <div class="flow-node-title">3. Ejecución y salida</div>
+          <div class="flow-node-sub"><code>Hello Python world!</code></div>
+        </div>
+        <div class="flow-controls">
+          <button type="button" class="code-btn" id="m1-flow-sim-btn">▶ Simular ejecución</button>
+          <span id="m1-flow-status" class="flow-status">Pulsa simular para ver el paso a paso.</span>
+        </div>
+      </div>
+
+      <p>
+        Primero el intérprete revisa todo el archivo y recién después ejecuta. Por eso un error al final impide que aparezca incluso el primer saludo.
+      </p>
+
+      <h2>2. Tu primer programa y la ejecución paso a paso</h2>
+      <p>
+        Empecemos por la orden más útil cuando aprendes a programar: <code>print()</code>. Esta función envía un mensaje a la <strong>salida estándar</strong> (<em>stdout</em>), es decir, la caja oscura de resultados que ves debajo de cada editor. Todo texto literal que quieras mostrar debe ir rodeado por comillas dobles (<code>"..."</code>) o simples (<code>'...'</code>).
+      </p>
+
+      <div class="code-playground" data-filename="hello_world.py">
+        <textarea class="code-editor" spellcheck="false">print("Hello Python world!")</textarea>
+      </div>
+
+      <p>
+        Cada llamada a <code>print()</code> imprime el texto y agrega un salto de línea al final.
+      </p>
+      <p>
+        Cuando un programa tiene varias líneas, Python las ejecuta de forma <strong>secuencial</strong>: termina la línea 1 antes de pasar a la 2.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-1-a">Mira el bloque <code>saludo_doble.py</code> de abajo. ¿En qué orden aparecerán los tres mensajes y cuántas líneas verás en total?</label>
+          <textarea id="pred-m1-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> aparecerán exactamente 3 líneas, en el mismo orden de arriba hacia abajo (Paso 1, luego Paso 2 y finalmente Paso 3).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="saludo_doble.py">
+        <textarea class="code-editor" spellcheck="false">print("Paso 1: iniciando programa...")
+print("Paso 2: procesando datos...")
+print("Paso 3: programa finalizado.")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Intercambia el orden de las líneas 1 y 3 en <code>saludo_doble.py</code> y vuelve a pulsar <strong>▶ Ejecutar</strong>. Luego agrega una cuarta línea con tu nombre y comprueba que aparece al final.
+        </p>
+      </div>
+
+      <h2>3. De un saludo a un comprobante cotidiano</h2>
+      <p>
+        Aunque parezca sencillo, con varias llamadas a <code>print()</code> ya puedes construir salidas estructuradas como un comprobante de almacén, un cartel de horarios o una ficha de registro. Además, <code>print()</code> acepta varios elementos separados por coma y coloca un espacio automático entre ellos. También puedes personalizar ese separador con <code>sep=" | "</code> o cambiar el salto de línea final con <code>end=" — "</code> para unir dos llamadas en una misma línea. Además, si pasas una operación entre números con el operador <code>+</code> sin comillas —por ejemplo <code>850 + 650</code>—, Python calcula la suma primero e imprime el resultado.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-1-b">En el siguiente ejemplo, la línea 2 pasa dos datos a <code>print()</code> separados por una coma. ¿Saldrán pegados o con un espacio en medio?</label>
+          <textarea id="pred-m1-1-b" class="predict-input" rows="2" placeholder="Anota qué esperas ver en la segunda línea..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python inserta un espacio automático entre cada argumento separado por coma, imprimiendo <code>Total a pagar: 1500</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="ticket_almacen.py">
+        <textarea class="code-editor" spellcheck="false">print("=== Almacén Don Pepe ===")
+print("Total a pagar:", 1500)
+print("Gracias por su visita")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia el número <code>1500</code> por una suma sencilla como <code>850 + 650</code> (sin comillas) y ejecuta de nuevo. Verás que Python calcula el resultado antes de imprimirlo.
+        </p>
+      </div>
+
+      <p>
+        En tu computador puedes usar <strong>modo archivo</strong> (<em>script</em>, guardando un <code>.py</code> reutilizable) o <strong>modo interactivo</strong> / <strong>REPL</strong> (<em>Read-Eval-Print Loop</em>, para pruebas rápidas en consola que no se guardan).
+      </p>
+
+      <details class="under-the-hood">
+        <summary>🔧 Mira bajo el capó (opcional): <span lang="en">bytecode</span> y la PVM</summary>
+        <p>
+          Por dentro, CPython combina compilación e interpretación: primero traduce tu archivo <code>.py</code> a un formato compacto llamado <strong>código de bytes</strong> (<em><span lang="en">bytecode</span></em>) que a veces guarda en la carpeta <code>__pycache__</code> con extensión <code>.pyc</code> para arrancar más rápido. Después, una máquina virtual llamada <strong>PVM</strong> (<em>Python Virtual Machine</em>) ejecuta ese código de bytes instrucción por instrucción. Si tienes curiosidad, puedes inspeccionarlo con el módulo estándar <code>dis</code>:
+        </p>
+        <div class="code-playground" data-filename="inspeccionar_bytecode.py">
+          <textarea class="code-editor" spellcheck="false">import dis
+import sys
+
+print("Versión de Python:", sys.version.split()[0])
+dis.dis('print("Hola")')</textarea>
+        </div>
+      </details>
+
+      <h2>4. Leer tu primer error sin miedo</h2>
+      <p>
+        Equivocarse es normal al programar. Cuando rompes una regla de escritura, Python muestra una <strong>traza de error</strong> (<em><span lang="en">traceback</span></em>) con el archivo, la línea y un puntero <code>^</code> que señala el problema.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header"><span>error_sintaxis.py (<span lang="en">Traceback</span> real)</span><span>SyntaxError</span></div>
+        <pre><code>  File "error_sintaxis.py", line 2
+    print("Esta línea nunca cerrará"
+         ^
+SyntaxError: '(' was never closed</code></pre>
+      </div>
+
+      <p>
+        Aunque la línea 1 sea válida, <strong>no se imprime nada</strong> porque la sintaxis se revisa antes de ejecutar. Lee siempre primero la <strong>última línea</strong> (tipo de error) y luego el número de línea.
+      </p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: olvidar cerrar una comilla</div>
+        <p>
+          Si escribes <code>print("Hola Chile)</code> sin la comilla final, el intérprete no sabe dónde termina el texto y detiene todo antes de ejecutar:
+        </p>
+        <pre><code>SyntaxError: unterminated string literal (detected at line 1)</code></pre>
+        <p>
+          <strong>Cómo leerlo:</strong> <em>unterminated string literal</em> significa "texto sin cerrar". Revisa la línea señalada y asegúrate de abrir y cerrar con el mismo tipo de comilla (ambas dobles o ambas simples).
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: escribir <code>Print</code> con mayúscula inicial</div>
+        <p>
+          Python distingue entre mayúsculas y minúsculas. Si escribes <code>Print("Hola")</code> en lugar de <code>print("Hola")</code>, el programa sí pasa la revisión de sintaxis, pero falla al ejecutar esa línea:
+        </p>
+        <pre><code>NameError: name 'Print' is not defined. Did you mean: 'print'?</code></pre>
+        <p>
+          <strong>Cómo leerlo:</strong> <code>NameError</code> indica que Python no reconoce ese nombre. En Python 3.12 el propio mensaje suele sugerirte la corrección exacta al final (<code>Did you mean: 'print'?</code>).
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) Si tu archivo tiene un <code>print("Hola")</code> correcto en la línea 1 y un paréntesis sin cerrar en la línea 2, ¿qué hace Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python revisa la sintaxis de todo el archivo antes de ejecutar la primera línea.">
+            <input type="radio" name="q-m1-1-1" value="a" /> Imprime "Hola" y luego muestra el error de la línea 2.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! La revisión de sintaxis ocurre antes de ejecutar cualquier instrucción.">
+            <input type="radio" name="q-m1-1-1" value="b" /> No imprime nada y reporta un <code>SyntaxError</code> señalando la línea 2.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python nunca ignora errores de sintaxis ni cierra paréntesis por su cuenta.">
+            <input type="radio" name="q-m1-1-1" value="c" /> Cierra el paréntesis automáticamente y termina el programa.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de la introducción) ¿Qué necesitas instalar en tu computador para ejecutar los playgrounds y ejercicios de este libro?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Pyodide ejecuta Python 3 directamente dentro de tu navegador.">
+            <input type="radio" name="q-m1-1-2" value="a" /> Nada: el intérprete de Python corre directamente en el navegador.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: aunque puedes instalar Python en local para proyectos propios, este libro funciona sin instalar nada.">
+            <input type="radio" name="q-m1-1-2" value="b" /> Debes instalar Python y un servidor local antes de probar cualquier código.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el código se ejecuta localmente en tu navegador, sin enviar tus ejercicios a un servidor externo.">
+            <input type="radio" name="q-m1-1-2" value="c" /> Una cuenta en un servidor remoto para compilar cada ejercicio.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) Al ejecutar un script aparece <code>NameError: name 'prnit' is not defined</code>. ¿Cuál es la causa más probable?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: olvidar una comilla produce SyntaxError, no NameError.">
+            <input type="radio" name="q-m1-1-3" value="a" /> Faltó cerrar una comilla al final del texto.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: la extensión .py no cambia los nombres de las funciones integradas.">
+            <input type="radio" name="q-m1-1-3" value="b" /> El archivo no se guardó con extensión <code>.py</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Hay un error de tipeo en el nombre de la función (debe ser print).">
+            <input type="radio" name="q-m1-1-3" value="c" /> Escribiste mal el nombre de la función <code>print</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Resuelve estos tres ejercicios en orden creciente de autonomía: primero completarás una salida simple, luego repararás un comprobante con errores reales y finalmente superarás un reto combinando depuración con <code>sep</code> y <code>end</code>. Si te atascas, usa el botón <strong>Pedir pista</strong>.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-1-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-1-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-1-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Un programa en Python es un archivo de texto <code>.py</code> con instrucciones ordenadas.</li>
+          <li>El intérprete revisa la sintaxis completa del archivo antes de ejecutar la primera línea.</li>
+          <li><code>print()</code> muestra mensajes en pantalla y avanza de arriba hacia abajo, línea por línea.</li>
+          <li>Un <code>SyntaxError</code> señala problemas de escritura (comillas o paréntesis); un <code>NameError</code> señala nombres mal escritos.</li>
+          <li>Leer la última línea del error y ubicar el número de línea te permite corregir fallos con calma.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-2">Lección 2: Variables</a> aprenderás a guardar datos con nombre en memoria para reutilizarlos sin repetir texto.
+        </p>
+      </section>
+    
+  </main>
+</body>
+</html>

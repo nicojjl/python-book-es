@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 4. Importar clases — Libro de Python</title>
+  <meta name="description" content="Módulo 8 · Lección 4: Importar clases ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Herencia y Módulos Al terminar esta lección podrás: Guardar clases..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 4. Importar clases — Libro de Python" />
+  <meta property="og:description" content="Módulo 8 · Lección 4: Importar clases ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Herencia y Módulos Al terminar esta lección podrás: Guardar clases..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 4. Importar clases — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 8 · Lección 4: Importar clases ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Herencia y Módulos Al terminar esta lección podrás: Guardar clases..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Importar clases","description":"Módulo 8 · Lección 4: Importar clases ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Herencia y Módulos Al terminar esta lección podrás: Guardar clases...","url":"https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m8-leccion-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m8-leccion-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 8. Clases</strong></p>
+    <h1>Lección 4. Importar clases</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 8 · Lección 4: Importar clases</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-3">Herencia</a> y <a href="#m7-leccion-6">Módulos</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Guardar clases relacionadas en módulos <code>.py</code> propios e importarlas desde un archivo principal.</li>
+            <li>Importar una clase específica, múltiples clases o un módulo completo con alias claros.</li>
+            <li>Conectar un módulo que importa una clase padre desde otro módulo (dependencias entre archivos).</li>
+            <li>Evitar importaciones circulares y mantener cada archivo enfocado en un dominio claro.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        A medida que agregas métodos, subclases y componentes a tus clases, mantener todo en un solo archivo de cientos
+        de líneas hace que el programa principal pierda claridad. Igual que hiciste con las funciones en el Módulo 7, en
+        Python organizas tus clases en módulos <code>.py</code> separados para que tu archivo principal quede limpio,
+        legible y enfocado en coordinar el flujo del programa.
+      </p>
+
+      <h2>1. Importar una o varias clases desde un módulo propio</h2>
+      <p>
+        Cuando guardas tu clase <code>Vehiculo</code> y sus clases auxiliares en <code>flota.py</code>, puedes traer
+        únicamente las clases que necesitas en <code>main.py</code> usando <code>from flota import Vehiculo, Bateria</code>.
+        Esta sintaxis deja el código de <code>main.py</code> breve y expresivo, mientras toda la lógica detallada de
+        implementación permanece encapsulada en <code>flota.py</code>.
+      </p>
+      <p>
+        También puedes importar el módulo completo (<code>import flota</code>) y crear instancias escribiendo
+        <code>flota.Vehiculo(...)</code>. Esa segunda forma resulta muy valiosa en proyectos grandes donde conviven
+        varios módulos y quieres saber al primer vistazo de qué archivo proviene cada clase, evitando colisiones si dos
+        módulos distintos definen una clase con el mismo nombre.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-4-a">En el editor multipestaña de abajo, ¿desde qué archivo se ejecuta el programa principal y qué imprimirá?</label>
+          <textarea id="pred-m8-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se ejecuta <code>main.py</code>, que importa <code>Vehiculo</code> desde <code>coche.py</code>, actualiza su kilometraje a <code>150</code> e imprime el resumen.</p>
+        </div>
+      </details>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="coche.py" spellcheck="false">class Vehiculo:
+    """Modela un vehículo con control básico de kilometraje."""
+
+    def __init__(self, marca, modelo, anio):
+        self.marca = marca
+        self.modelo = modelo
+        self.anio = anio
+        self.odometro = 0
+
+    def describir(self):
+        return f"{self.anio} {self.marca} {self.modelo} ({self.odometro} km)"</textarea>
+        <textarea class="code-editor" data-file="main.py" data-main="true" spellcheck="false">from coche import Vehiculo
+
+auto = Vehiculo("Toyota", "Yaris", 2024)
+auto.odometro = 150
+print(auto.describir())</textarea>
+      </div>
+
+      <h2>2. Importar un módulo dentro de otro módulo</h2>
+      <p>
+        En aplicaciones reales, un módulo de subclases suele depender de otro módulo donde vive la clase base. Por
+        ejemplo, puedes guardar <code>Vehiculo</code> en <code>base_coche.py</code>, importar <code>Vehiculo</code>
+        dentro de <code>ev.py</code> para definir <code>BusElectrico(Vehiculo)</code> y finalmente importar ambas desde
+        <code>app.py</code>.
+      </p>
+      <p>
+        Esta separación por capas facilita enormemente el trabajo en equipo: una persona puede mejorar los métodos de
+        <code>base_coche.py</code> mientras otra agrega tipos de baterías en <code>ev.py</code>, siempre respetando la
+        interfaz pública de las clases. Además, si usas alias con <code>as</code> —por ejemplo
+        <code>from ev import BusElectrico as BE</code>— reduces la repetición de nombres largos en el código cliente sin
+        perder legibilidad.
+      </p>
+
+      <div class="code-playground">
+        <textarea class="code-editor" data-file="base_coche.py" spellcheck="false">class Vehiculo:
+    def __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+
+    def describir(self):
+        return f"{self.marca} {self.modelo}"</textarea>
+        <textarea class="code-editor" data-file="ev.py" spellcheck="false">from base_coche import Vehiculo
+
+
+class BusElectrico(Vehiculo):
+    def __init__(self, marca, modelo, kwh=200):
+        super().__init__(marca, modelo)
+        self.kwh = kwh
+
+    def describir(self):
+        return f"{super().describir()} [{self.kwh} kWh]"</textarea>
+        <textarea class="code-editor" data-file="app.py" data-main="true" spellcheck="false">from base_coche import Vehiculo
+from ev import BusElectrico as BE
+
+v1 = Vehiculo("Hyundai", "Accent")
+v2 = BE("BYD", "K9", 250)
+print(v1.describir())
+print(v2.describir())</textarea>
+      </div>
+
+      <p>
+        Cuando tu proyecto crezca a cinco o diez archivos distintos, también te conviene mantener un archivo de entrada
+        único (como <code>app.py</code> o <code>main.py</code>) encargado únicamente de coordinar las instancias, dejando
+        toda la lógica de negocio repartida en módulos pequeños con nombres claros en minúsculas. Esa disciplina hace que encontrar una clase o reutilizarla en otro programa tome apenas unos segundos.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia en <code>app.py</code> el alias <code>BE</code> por <code>import ev</code> y ajusta la instanciación a
+          <code>ev.BusElectrico("BYD", "K9", 250)</code> para comprobar ambas formas de importación en acción.
+        </p>
+      </div>
+
+      <h2>3. Comparativa rápida de estrategias de importación de clases</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Sintaxis</th><th scope="col">Uso recomendado</th><th scope="col">Riesgo principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>from mod import Clase</code></td><td>Cuando usas 1–3 clases concretas en el archivo.</td><td>Puede chocar si ya existe otra clase con el mismo nombre.</td></tr>
+          <tr><td><code>import mod</code></td><td>Proyectos medianos/grandes con varios dominios.</td><td>Llamadas ligeramente más largas (<code>mod.Clase()</code>).</td></tr>
+          <tr><td><code>from mod import Clase as C</code></td><td>Nombres muy largos o para resolver una colisión puntual.</td><td>Abusar de siglas crípticas dificulta la lectura.</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Organizar tus clases en archivos separados también mejora radicalmente cómo pruebas y mantienes el proyecto a lo
+        largo del tiempo. Imagina una aplicación de transporte escolar con un módulo para vehículos, otro para rutas y un
+        tercero para tarifas: si necesitas ajustar el cálculo de autonomía de los buses eléctricos, abres directamente el
+        módulo correspondiente sin tocar las rutas ni las boletas. Además, cualquier compañero puede importar la clase
+        <code>Vehiculo</code> en un script de reportes distinto sin copiar ni una sola línea de código.
+      </p>
+      <p>
+        Un hábito clave al dividir módulos es dibujar mentalmente las flechas de dependencia antes de crear nuevos
+        archivos: el archivo principal importa los módulos especializados, y los módulos especializados importan las
+        clases base, pero las clases base nunca deberían importar hacia arriba. Así eliminas de raíz el riesgo de
+        importaciones circulares y haces que cada módulo pueda probarse de forma aislada. Cuando aparezca un error al
+        importar, revisa primero el nombre exacto del archivo, su extensión y las mayúsculas de la clase buscada.
+      </p>
+
+      <div class="code-playground" data-filename="error_import_inexistente.py" data-expected-error="ModuleNotFoundError">
+        <textarea class="code-editor" spellcheck="false">import modulo_que_no_existe</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: escribir mal el nombre del módulo o de la clase</div>
+        <p>
+          Si el archivo no existe en la ruta de búsqueda, Python 3.12 detiene la ejecución con:
+        </p>
+        <pre><code>ModuleNotFoundError: No module named 'modulo_que_no_existe'</code></pre>
+        <p>
+          Y si el módulo existe pero la clase fue escrita con otra capitalización (por ejemplo <code>vehiculo</code> en
+          vez de <code>Vehiculo</code>), obtendrás un <code>ImportError</code>. Recuerda que Python distingue mayúsculas
+          y minúsculas tanto en nombres de archivo como en nombres de clases.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: importación circular entre dos módulos</div>
+        <p>
+          Si <code>a.py</code> hace <code>from b import ClaseB</code> y al mismo tiempo <code>b.py</code> hace
+          <code>from a import ClaseA</code> en el nivel superior, Python entra en un ciclo y lanza <code>ImportError</code>.
+          Diseña siempre una jerarquía en una sola dirección: los módulos base no deben importar a los módulos hijos.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Tienes <code>class Cafeteria:</code> en <code>locales.py</code> y escribes <code>import locales</code> en <code>main.py</code>. ¿Cómo creas una instancia?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: al usar import locales, Cafeteria vive bajo el prefijo locales.">
+            <input type="radio" name="q-m8-4-1" value="a" /> <code>Cafeteria("Sur")</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Debes calificar la clase con el nombre del módulo: locales.Cafeteria('Sur').">
+            <input type="radio" name="q-m8-4-1" value="b" /> <code>locales.Cafeteria("Sur")</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los módulos no se llaman como funciones.">
+            <input type="radio" name="q-m8-4-1" value="c" /> <code>locales("Sur")</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué bloque evita que los <code>print()</code> de prueba dentro de un módulo se ejecuten al importarlo?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! El bloque if __name__ == '__main__': solo corre cuando ejecutas ese archivo directamente.">
+            <input type="radio" name="q-m8-4-2" value="a" /> <code>if __name__ == "__main__":</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: pass no evita que corran las líneas siguientes.">
+            <input type="radio" name="q-m8-4-2" value="b" /> <code>pass</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: break solo funciona dentro de bucles.">
+            <input type="radio" name="q-m8-4-2" value="c" /> <code>break</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué error lanza Python si intentas importar un módulo cuyo archivo no existe?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: AttributeError ocurre al acceder a un atributo inexistente en un objeto ya creado.">
+            <input type="radio" name="q-m8-4-3" value="a" /> <code>AttributeError</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: TypeError ocurre por tipos incompatibles o cantidad errónea de argumentos.">
+            <input type="radio" name="q-m8-4-3" value="b" /> <code>TypeError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Python lanza ModuleNotFoundError indicando el nombre del módulo faltante.">
+            <input type="radio" name="q-m8-4-3" value="c" /> <code>ModuleNotFoundError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-11"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-12"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Agrupa clases relacionadas en módulos <code>.py</code> para mantener limpio tu archivo principal.</li>
+          <li>Usa <code>from modulo import Clase</code> o <code>import modulo</code> según el tamaño del proyecto.</li>
+          <li>Un módulo de subclases puede importar la clase padre desde otro módulo base en una sola dirección.</li>
+          <li>Evita <code>from modulo import *</code> y las importaciones circulares entre dos archivos.</li>
+          <li><code>ModuleNotFoundError</code> avisa cuando el nombre del archivo no coincide o no está en la ruta.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-5">Lección 5: La biblioteca estándar de Python</a>
+          aprenderás a aprovechar módulos listos como <code>random</code>, <code>datetime</code> y <code>collections</code>
+          junto con tus propias clases.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

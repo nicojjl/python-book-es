@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Comprensiones y conjuntos — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1) Al terminar esta lección podrás: Convertir bucles..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Comprensiones y conjuntos — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1) Al terminar esta lección podrás: Convertir bucles..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Comprensiones y conjuntos — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1) Al terminar esta lección podrás: Convertir bucles..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Comprensiones y conjuntos","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Listas (M5-L1) , Diccionarios (M5-L4) y Lección 1 (M11-L1) Al terminar esta lección podrás: Convertir bucles...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m11-leccion-2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m11-leccion-2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 11. Python Pythónico</strong></p>
+    <h1>Lección 2. Comprensiones y conjuntos</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m5-leccion-1">Listas (M5-L1)</a>, <a href="#m5-leccion-4">Diccionarios (M5-L4)</a> y <a href="#m11-leccion-1">Lección 1 (M11-L1)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Convertir bucles de acumulación simples en comprensiones de listas, diccionarios y conjuntos.</li>
+            <li>Evaluar cuándo una comprensión empeora la legibilidad y conviene volver al bucle <code>for</code> clásico.</li>
+            <li>Usar conjuntos (<code>set</code>) y sus operadores algebraicos (<code>|</code>, <code>&amp;</code>, <code>-</code>, <code>^</code>) evitando errores de hashabilidad e indexado.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 11 · Lección 2: Comprensiones y conjuntos</h1>
+
+      <p>En una cafetería de especialidad en Bogotá revisas los pedidos del turno de la mañana: quieres filtrar solo las bebidas con precio igual o superior a 10 000 pesos, aplicarles un diez por ciento de descuento y saber qué clientes compraron en ambas sucursales sin repetir nombres. Con bucles clásicos declaras listas vacías, encadenas llamadas a <code>.append()</code> y haces búsquedas lineales lentas. Las <strong>comprensiones</strong> describen la transformación como una fórmula declarativa, y los <strong>conjuntos</strong> (<code>set</code>) eliminan duplicados y responden consultas de pertenencia casi al instante.</p>
+
+      <h2>1. Comprensiones de listas: de bucle <code>for</code> a una expresión</h2>
+      <p>Mira primero la forma larga para filtrar y transformar una lista. Declaras una lista vacía, recorres los elementos, evalúas una condición y llamas a <code>append()</code> en cada coincidencia:</p>
+      <pre><code># Forma larga (bucle de acumulación)
+precios = [8500, 12000, 15500, 9000]
+con_descuento = []
+for p in precios:
+    if p &gt;= 10000:
+        con_descuento.append(int(p * 0.9))</code></pre>
+      <p>La comprensión de lista condensa exactamente esa receta en una sola expresión: <code>[expresion for elemento in iterable if condicion]</code>. Se lee de izquierda a derecha: primero qué valor quieres construir, después de qué iterable proviene cada elemento y por último el filtro opcional. Además de ser más concisa, suele ejecutarse más rápido porque Python optimiza la construcción interna de la lista sin buscar el método <code>.append</code> en cada vuelta.</p>
+      <p>Conviene distinguir dos posiciones del <code>if</code> dentro de una comprensión. Cuando el <code>if</code> va al <strong>final</strong>, decide qué elementos entran y cuáles se descartan. Cuando necesitas transformar <em>todos</em> los elementos eligiendo entre dos valores distintos, usas una expresión condicional al <strong>principio</strong>: <code>["caro" if p &gt;= 10000 else "normal" for p in precios]</code>. Mantener esa diferencia clara evita errores de sintaxis muy frecuentes al empezar.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente recorremos <code>range(1, 9)</code> filtrando los números pares y elevándolos al cuadrado. ¿Cuántos valores tendrá <code>cuadrados_pares</code> y cuál será el último?</p>
+      </details>
+
+      <div class="code-playground" data-filename="comprensiones.py">
+        <textarea class="code-editor" spellcheck="false">precios = [8500, 12000, 15500, 9000]
+con_descuento = [int(p * 0.9) for p in precios if p >= 10000]
+print("Con descuento:", con_descuento)
+
+cuadrados_pares = [n ** 2 for n in range(1, 9) if n % 2 == 0]
+print("Cuadrados pares:", cuadrados_pares)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Agrega una comprensión nueva llamada <code>economicos</code> que conserve los precios menores a <code>10000</code> sumándoles <code>500</code> pesos de empaque, e imprímela. Luego prueba quitar la cláusula <code>if</code> para observar que el filtro es completamente opcional.</p>
+      </div>
+
+      <h2>2. Comprensiones de diccionarios y límite de legibilidad</h2>
+      <p>La misma idea funciona con llaves y dos puntos para construir diccionarios: <code>{clave: valor for ...}</code>. Resulta ideal para convertir monedas, normalizar claves o invertir mapas uno a uno. Sin embargo, una comprensión <em>no</em> es un concurso para meter cinco responsabilidades en una línea. Regla práctica: si necesitas más de dos filtros, lógica con efectos secundarios como <code>print()</code> o bucles anidados difíciles de leer en voz alta, la solución más pythónica sigue siendo el bucle <code>for</code> tradicional.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Al invertir <code>monedas = {"CL": "peso", "PE": "sol", "UY": "peso"}</code> con <code>{v: k for k, v in monedas.items()}</code>, ¿cuántas claves quedarán en el diccionario invertido y qué país conservará <code>"peso"</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="legibilidad_comp.py">
+        <textarea class="code-editor" spellcheck="false">tarifas_usd = {"cafe": 3.5, "te": 2.0, "pastel": 4.5}
+tarifas_clp = {prod: round(usd * 950) for prod, usd in tarifas_usd.items()}
+print("Tarifas CLP:", tarifas_clp)
+
+monedas = {"CL": "peso", "PE": "sol", "UY": "peso"}
+invertido = {v: k for k, v in monedas.items()}
+print("Invertido (colisión de valor):", invertido)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: colisión de valores y efectos secundarios</div>
+        <p>Las claves de un diccionario son únicas: al invertir <code>monedas</code>, <code>"UY"</code> sobrescribe en silencio a <code>"CL"</code> porque ambas tenían el valor <code>"peso"</code>. Evita también escribir <code>[print(x) for x in lista]</code>: crea una lista inútil llena de <code>None</code> solo para ejecutar un efecto secundario.</p>
+      </div>
+
+      <p>También puedes combinar <code>zip()</code> con una comprensión de diccionario para emparejar encabezados y valores en una línea: <code>{clave: valor for clave, valor in zip(productos, precios, strict=True)}</code>. Si el resultado supera los 80 o 90 caracteres, pártelo en varias líneas indentadas o vuelve a un bucle clásico; el objetivo siempre es que otra persona del equipo comprenda el código en la primera lectura.</p>
+
+      <h3>Juego interactivo: elige la forma más pythónica</h3>
+      <div id="m11-loop-game" class="viz-card"></div>
+
+      <h2>3. Conjuntos (<code>set</code>), operaciones algebraicas y errores reales</h2>
+      <p>Un <code>set</code> almacena elementos únicos, sin índice numérico y con comprobación de pertenencia <code>x in conjunto</code> en tiempo promedio <strong>O(1)</strong> (en una lista, buscar recorre elemento por elemento en O(n)). Puedes crearlo con <code>set(lista)</code>, con literales <code>{"rojo", "azul"}</code> o con una <strong>comprensión de conjunto</strong> <code>{nombre[0] for nombre in nombres}</code>. Además soporta directamente los operadores de teoría de conjuntos: unión (<code>|</code>), intersección (<code>&amp;</code>), diferencia (<code>-</code>) y diferencia simétrica (<code>^</code>).</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Dados los clubes de lectura <code>club_norte</code> y <code>club_sur</code>, ¿qué nombres devuelve la diferencia simétrica <code>club_norte ^ club_sur</code> y por qué llamamos a <code>sorted(...)</code> antes de imprimir?</p>
+      </details>
+
+      <div class="code-playground" data-filename="conjuntos_ops.py">
+        <textarea class="code-editor" spellcheck="false">club_norte = {"Ana", "Diego", "Sofía"}
+club_sur = {"Sofía", "Mateo", "Diego"}
+
+print("Unión (|):", sorted(club_norte | club_sur))
+print("Intersección (&):", sorted(club_norte & club_sur))
+print("Solo norte (-):", sorted(club_norte - club_sur))
+print("Exclusivos (^):", sorted(club_norte ^ club_sur))
+
+iniciales = {nombre[0] for nombre in (club_norte | club_sur)}
+print("Iniciales únicas:", sorted(iniciales))</textarea>
+      </div>
+
+      <p>¿Por qué llamamos a <code>sorted(...)</code> antes de imprimir un conjunto en el ejemplo anterior? Porque un <code>set</code> almacena sus elementos en una tabla hash interna y el orden de recorrido puede cambiar entre ejecuciones de Python. En tu lógica de negocio aprovechas la búsqueda instantánea <code>cliente in vip</code>, y cuando necesitas mostrar resultados reproducibles en pantalla o en pruebas unitarias, ordenas la salida explícitamente con <code>sorted()</code>.</p>
+
+      <h3>Explorador interactivo de diagramas de Venn</h3>
+      <div id="m11-venn-viz" class="viz-card"></div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: <code>{}</code> es un <code>dict</code> y un <code>set</code> no admite listas ni índices</div>
+        <p>Un par de llaves vacías <code>{}</code> siempre crea un diccionario, nunca un conjunto; escribe <code>set()</code> para un conjunto vacío. Además, un <code>set</code> solo acepta elementos inmutables (hashables): intentar guardar una lista lanza <code>TypeError: unhashable type: 'list'</code>, e intentar indexar <code>s[0]</code> lanza <code>TypeError: 'set' object is not subscriptable</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="set_errores.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">coordenadas = {[10, 20], [30, 40]}
+print(coordenadas)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>En el playground anterior, cambia las listas <code>[10, 20]</code> y <code>[30, 40]</code> por tuplas <code>(10, 20)</code> y <code>(30, 40)</code> y vuelve a ejecutarlo: como las tuplas de enteros son inmutables y hashables, Python construye el conjunto sin lanzar <code>TypeError</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. ¿Cómo se crea un conjunto vacío en Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: {} vacío siempre crea un diccionario (dict), nunca un conjunto."><input type="radio" name="m11l2q1" value="a" /> <code>{}</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: [] crea una lista vacía, no un conjunto."><input type="radio" name="m11l2q1" value="b" /> <code>[]</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Para un conjunto vacío debes llamar siempre a set()."><input type="radio" name="m11l2q1" value="c" /> <code>set()</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M10) ¿Qué herramienta de <code>unittest</code> usarías para verificar que intentar meter una lista en un <code>set</code> lanza <code>TypeError</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: assertTrue no captura excepciones; la prueba abortaría con error."><input type="radio" name="m11l2q2" value="a" /> <code>self.assertTrue(...)</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M10: with self.assertRaises(TypeError): comprueba que se lance exactamente esa excepción."><input type="radio" name="m11l2q2" value="b" /> <code>with self.assertRaises(TypeError):</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: assertAlmostEqual sirve para comparar flotantes con tolerancia."><input type="radio" name="m11l2q2" value="c" /> <code>self.assertAlmostEqual(...)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Si quieres los clientes que compraron en la tienda A o en la tienda B, pero NO en ambas, ¿qué operador de conjuntos aplicas?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! El operador ^ (diferencia simétrica) devuelve los elementos exclusivos de uno solo de los conjuntos."><input type="radio" name="m11l2q3" value="a" /> <code>a ^ b</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: &amp; calcula la intersección (solo quienes compraron en ambas tiendas)."><input type="radio" name="m11l2q3" value="b" /> <code>a &amp; b</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: | calcula la unión completa, incluyendo a quienes compraron en ambas."><input type="radio" name="m11l2q3" value="c" /> <code>a | b</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Una comprensión de lista <code>[expr for x in seq if cond]</code> sustituye bucles sencillos de filtrado y transformación.</li>
+          <li>Las comprensiones de diccionario <code>{k: v for ...}</code> y de conjunto <code>{x for ...}</code> siguen la misma estructura.</li>
+          <li>Si una comprensión pierde claridad o tiene efectos secundarios, vuelve al bucle <code>for</code> clásico.</li>
+          <li>Los conjuntos (<code>set</code>) eliminan duplicados, ofrecen pertenencia en O(1) y soportan <code>|</code>, <code>&amp;</code>, <code>-</code> y <code>^</code>.</li>
+          <li>Solo los tipos inmutables y hashables pueden guardarse en un <code>set</code>; usa <code>set()</code> para crear uno vacío.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m11-leccion-3">Lección 3</a> combinarás funciones incorporadas como <code>any()</code> y <code>all()</code> con desempaquetado con estrella y el operador morsa <code>:=</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e11-3"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e11-4"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e11-5"></div>
+
+  </main>
+</body>
+</html>

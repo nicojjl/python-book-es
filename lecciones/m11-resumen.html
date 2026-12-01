@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen del Módulo 11 — Libro de Python</title>
+  <meta name="description" content="Resumen del Módulo 11: Python Pythónico Mapa del módulo Escribir código pythónico no consiste en acortar líneas a cualquier precio, sino en expresar la..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen del Módulo 11 — Libro de Python" />
+  <meta property="og:description" content="Resumen del Módulo 11: Python Pythónico Mapa del módulo Escribir código pythónico no consiste en acortar líneas a cualquier precio, sino en expresar la..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen del Módulo 11 — Libro de Python" />
+  <meta name="twitter:description" content="Resumen del Módulo 11: Python Pythónico Mapa del módulo Escribir código pythónico no consiste en acortar líneas a cualquier precio, sino en expresar la..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen del Módulo 11","description":"Resumen del Módulo 11: Python Pythónico Mapa del módulo Escribir código pythónico no consiste en acortar líneas a cualquier precio, sino en expresar la...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m11-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m11-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 11. Python Pythónico</strong></p>
+    <h1>Resumen del Módulo 11</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Resumen del Módulo 11: Python Pythónico</h1>
+
+      <h2>Mapa del módulo</h2>
+      <p>Escribir código <strong>pythónico</strong> no consiste en acortar líneas a cualquier precio, sino en expresar la intención del algoritmo con las herramientas que Python diseñó para ello. A lo largo de estas cuatro lecciones recorriste la transición desde bucles mecánicos basados en índices hasta construcciones declarativas más claras, seguras y fáciles de probar:</p>
+      <ul>
+        <li><strong><a href="#m11-leccion-1">Lección 1 — Recorrer con elegancia</a>:</strong> reemplazaste contadores manuales con <code>enumerate(..., start=1)</code>, emparejaste listas en paralelo con <code>zip(..., strict=True)</code> y ordenaste sin mutar los datos originales gracias a <code>sorted(..., key=...)</code> y <code>reversed()</code>.</li>
+        <li><strong><a href="#m11-leccion-2">Lección 2 — Comprensiones y conjuntos</a>:</strong> convertiste bucles de acumulación en comprensiones de listas, diccionarios y conjuntos, definiste cuándo conviene volver a un <code>for</code> clásico por legibilidad y resolviste problemas de unicidad y pertenencia rápida O(1) con <code>set</code> y sus operadores <code>|</code>, <code>&amp;</code>, <code>-</code> y <code>^</code>.</li>
+        <li><strong><a href="#m11-leccion-3">Lección 3 — Funciones incorporadas y desempaquetado</a>:</strong> aprovechaste el cortocircuito de <code>any()</code> y <code>all()</code> con expresiones generadoras, separaste secuencias con <code>*</code> sin rebanadas frágiles, fusionaste diccionarios con <code>d1 | d2</code> y usaste el operador morsa <code>:=</code> para evitar cálculos duplicados.</li>
+        <li><strong><a href="#m11-leccion-4">Lección 4 — Coincidencia estructural (<code>match / case</code>)</a>:</strong> sustituiste cadenas largas de <code>isinstance</code> y comprobaciones de longitud por patrones de secuencias, diccionarios, guardas <code>if</code> y constantes seguras con <code>Enum</code>.</li>
+      </ul>
+
+      <h2>Comparativa rápida: forma clásica frente a forma pythónica</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Objetivo</th><th scope="col">Forma clásica (más ruido)</th><th scope="col">Forma pythónica (más clara)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Índice + elemento</td><td><code>for i in range(len(xs)):</code></td><td><code>for pos, x in enumerate(xs, start=1):</code></td></tr>
+          <tr><td>Dos listas en paralelo</td><td><code>for i in range(len(a)): a[i], b[i]</code></td><td><code>for x, y in zip(a, b, strict=True):</code></td></tr>
+          <tr><td>Filtrar y transformar</td><td>Lista vacía + bucle + <code>.append()</code></td><td><code>[f(x) for x in xs if cond(x)]</code></td></tr>
+          <tr><td>Comprobar si existe alguno</td><td>Bandera <code>False</code> + <code>if</code> + <code>break</code></td><td><code>any(cond(x) for x in xs)</code></td></tr>
+          <tr><td>Extremos y resto</td><td><code>xs[0], xs[1:-1], xs[-1]</code></td><td><code>primero, *medio, ultimo = xs</code></td></tr>
+          <tr><td>Despachar comandos</td><td>Cadena de <code>isinstance</code> y <code>len</code></td><td><code>match cmd: case ("op", a, b):</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores frecuentes de Python 3.12 para recordar</h2>
+      <ul>
+        <li><code>zip()</code> sin <code>strict=True</code> descarta en silencio elementos sobrantes si una lista es más corta.</li>
+        <li><code>lista.sort()</code> modifica en el sitio y devuelve <code>None</code>; usa <code>sorted(lista)</code> para obtener una lista nueva.</li>
+        <li><code>{}</code> crea un diccionario vacío, nunca un conjunto; un <code>set</code> vacío siempre se escribe <code>set()</code> y no admite listas mutables (<code>TypeError: unhashable type: 'list'</code>) ni indexación (<code>TypeError: 'set' object is not subscriptable</code>).</li>
+        <li><code>all([])</code> devuelve <code>True</code> por vacuidad; valida que la secuencia no esté vacía cuando corresponda.</li>
+        <li>Desempaquetar sin <code>*</code> una secuencia con más elementos de los esperados lanza <code>ValueError: too many values to unpack</code>.</li>
+        <li>En <code>match / case</code>, un nombre sin punto captura cualquier valor; usa literales o atributos con punto como <code>Estado.OK</code> y deja <code>case _:</code> siempre al final.</li>
+      </ul>
+
+      <h2>Siguiente paso</h2>
+      <p>Con este repertorio idiomático ya listo, en el <a href="#m12-leccion-1">Módulo 12: Programación funcional</a> descubrirás cómo tratar funciones como valores, escribir <code>lambda</code> limpias, construir cierres, generadores con <code>yield</code> y decoradores.</p>
+
+      <h2>Insignias del Módulo 11</h2>
+      <div id="m11-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m11-b1">
+          <div class="mod-badge-title">🐍 Pythónico</div>
+          <div class="mod-badge-desc">Completa las Lecciones 1 y 2 o los ejercicios E11.1 a E11.4.</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m11-b2">
+          <div class="mod-badge-title">⭕ Teórico de conjuntos</div>
+          <div class="mod-badge-desc">Completa el ejercicio E11.5 (Amigos en común).</div>
+        </div>
+        <div class="mod-badge" data-badge-id="m11-b3">
+          <div class="mod-badge-title">🎯 Coincidencia perfecta</div>
+          <div class="mod-badge-desc">Completa la Lección 4 o el ejercicio E11.8 (<code>match/case</code>).</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos</h2>
+      <div class="demo-controls">
+        <button type="button" id="m11-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m11-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Quiz final del Módulo 11 (10 preguntas)</h2>
+      <div id="mod11-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Qué hace <code>enumerate(lista, start=1)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q1" value="a" /> Ordena la lista.</label><label class="quiz-option"><input type="radio" name="m11q1" value="b" /> Devuelve pares <code>(indice, valor)</code> empezando en 1.</label><label class="quiz-option"><input type="radio" name="m11q1" value="c" /> Elimina duplicados.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">2. ¿Qué ocurre con <code>zip(a, b)</code> si <code>a</code> tiene 5 elementos y <code>b</code> tiene 3?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q2" value="a" /> Se detiene al llegar a 3 pares.</label><label class="quiz-option"><input type="radio" name="m11q2" value="b" /> Lanza <code>IndexError</code>.</label><label class="quiz-option"><input type="radio" name="m11q2" value="c" /> Rellena con ceros.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Cuál es una comprensión de diccionario válida?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q3" value="a" /> <code>[k: v for k, v in items]</code></label><label class="quiz-option"><input type="radio" name="m11q3" value="b" /> <code>{k for k in items}</code></label><label class="quiz-option"><input type="radio" name="m11q3" value="c" /> <code>{k: v for k, v in items}</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">4. ¿Qué operador calcula la intersección de dos conjuntos <code>A</code> y <code>B</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q4" value="a" /> <code>|</code></label><label class="quiz-option"><input type="radio" name="m11q4" value="b" /> <code>&amp;</code></label><label class="quiz-option"><input type="radio" name="m11q4" value="c" /> <code>^</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">5. ¿Qué devuelve <code>all([True, False, True])</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q5" value="a" /> <code>False</code></label><label class="quiz-option"><input type="radio" name="m11q5" value="b" /> <code>True</code></label><label class="quiz-option"><input type="radio" name="m11q5" value="c" /> <code>None</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. Tras <code>a, *b, c = [1, 2, 3, 4]</code>, ¿qué vale <code>b</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q6" value="a" /> <code>2</code></label><label class="quiz-option"><input type="radio" name="m11q6" value="b" /> <code>(2, 3)</code></label><label class="quiz-option"><input type="radio" name="m11q6" value="c" /> <code>[2, 3]</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">7. ¿Cómo fusionas dos diccionarios <code>d1</code> y <code>d2</code> en Python 3.9+?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q7" value="a" /> <code>d1 + d2</code></label><label class="quiz-option"><input type="radio" name="m11q7" value="b" /> <code>d1 | d2</code></label><label class="quiz-option"><input type="radio" name="m11q7" value="c" /> <code>d1 &amp; d2</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">8. ¿Para qué sirve el operador <code>:=</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q8" value="a" /> Asignar un valor a una variable dentro de una expresión.</label><label class="quiz-option"><input type="radio" name="m11q8" value="b" /> Comparar identidad.</label><label class="quiz-option"><input type="radio" name="m11q8" value="c" /> Crear una tupla.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">9. En <code>match x:</code>, ¿qué patrón actúa como comodín por defecto?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q9" value="a" /> <code>case default:</code></label><label class="quiz-option"><input type="radio" name="m11q9" value="b" /> <code>case else:</code></label><label class="quiz-option"><input type="radio" name="m11q9" value="c" /> <code>case _:</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">10. ¿Qué ventaja clave tiene un <code>set</code> sobre una <code>list</code> para comprobar <code>x in coleccion</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m11q10" value="a" /> Mantiene índices numéricos.</label><label class="quiz-option"><input type="radio" name="m11q10" value="b" /> Búsqueda casi instantánea (O(1)) y sin duplicados.</label><label class="quiz-option"><input type="radio" name="m11q10" value="c" /> Permite elementos mutables dentro.</label></div></div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+  </main>
+</body>
+</html>

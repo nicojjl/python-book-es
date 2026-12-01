@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 5. Transacciones, índices y proyecto integrador — Libro de Python</title>
+  <meta name="description" content="Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 5. Transacciones, índices y proyecto integrador — Libro de Python" />
+  <meta property="og:description" content="Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 5. Transacciones, índices y proyecto integrador — Libro de Python" />
+  <meta name="twitter:description" content="Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Transacciones, índices y proyecto integrador","description":"Lección 5. Transacciones, índices y proyecto integrador ⏱ Tiempo estimado: 40 min 📌 Prerrequisito: Claves y JOIN (MDB-L4) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mdb-leccion-5";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mdb-leccion-5">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Bases de datos</strong></p>
+    <h1>Lección 5. Transacciones, índices y proyecto integrador</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 5. Transacciones, índices y proyecto integrador</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdb-leccion-4">Claves y JOIN (MDB-L4)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Ejecutar operaciones compuestas dentro de transacciones atómicas (<code>with con:</code> / <code>commit</code> / <code>rollback</code>) bajo la regla «todo o nada».</li>
+      <li>Crear índices con <code>CREATE INDEX</code> y verificar su uso real mediante <code>EXPLAIN QUERY PLAN</code>.</li>
+      <li>Construir un proyecto integrador relacional completo sobre inventario y ventas de una feria.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que transfieres $10.000 desde la cuenta A a la cuenta B: restas $10.000 en A, y justo antes de sumarlos en B se corta la energía o falla una restricción <code>CHECK</code>. Si ambos cambios no forman una sola unidad indivisible, desaparecieron $10.000 del sistema. Una <strong>transacción</strong> resuelve esto garantizando el principio <strong>«todo o nada»</strong> (atomicidad): o se aplican todas las sentencias juntas con <code>commit</code>, o se deshacen todas con <code>rollback</code>.</p>
+<p>Cerrar esta ruta conectando atomicidad transaccional e índices verificados con <code>EXPLAIN QUERY PLAN</code> te permite construir sistemas de inventario y pagos donde ni una caída inesperada ni el crecimiento de los datos comprometen la integridad.</p>
+<p>Mantener las transacciones cortas y enfocadas en las operaciones indivisibles reduce bloqueos en disco y garantiza consistencia contable permanente.</p>
+<h2>1. Transacciones atómicas: «todo o nada»</h2>
+<p>En Python <code>sqlite3</code>, el administrador de contexto <code>with con:</code> envuelve automáticamente tus operaciones en una transacción: si el bloque termina sin excepciones, ejecuta <code>con.commit()</code>; si ocurre cualquier excepción dentro del bloque <code>with</code>, ejecuta automáticamente <code>con.rollback()</code> y propaga el error, dejando la base exactamente igual que antes de empezar.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si dentro de <code>with con:</code> descuentas 3.000 de la cuenta A y luego intentas descontar 99.000 de la cuenta B (que solo tiene 5.000 y viola <code>CHECK (saldo &gt;= 0)</code>), ¿en cuánto queda el saldo de la cuenta A?</p>
+</details>
+<div class="code-playground" data-filename="transaccion_rollback_atomico.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE cuentas (id TEXT PRIMARY KEY, saldo INTEGER NOT NULL CHECK (saldo >= 0))")
+con.executemany("INSERT INTO cuentas VALUES (?, ?)", [("A", 10000), ("B", 5000)])
+con.commit()
+
+try:
+    with con:
+        con.execute("UPDATE cuentas SET saldo = saldo - 3000 WHERE id = 'A'")
+        con.execute("UPDATE cuentas SET saldo = saldo - 99000 WHERE id = 'B'")
+except sqlite3.IntegrityError as err:
+    print("Fallo capturado y revertido:", err)
+
+print("Saldos intactos tras rollback:", con.execute("SELECT id, saldo FROM cuentas ORDER BY id").fetchall())
+con.close()</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Hacer <code>commit()</code> intermedio dentro de una operación compuesta:</strong> si ejecutas <code>con.commit()</code> justo después de descontar de A y antes de acreditar en B, ya confirmaste el descuento y un fallo posterior no podrá revertirlo.
+</div>
+<p>En sistemas financieros y de inventario, una operación de negocio casi nunca consiste en una sola escritura aislada. Vender un producto implica descontar el stock y registrar la venta; transferir dinero implica restar en origen, sumar en destino y dejar un asiento en la bitácora; cerrar un pedido implica marcar la orden como pagada y reservar el despacho. Si cualquiera de esos pasos falla —por saldo insuficiente, clave foránea inválida o corte de luz— y los pasos previos ya quedaron grabados, la base de datos queda en un estado roto que cuesta horas reparar manualmente.</p>
+<p>Las transacciones SQLite resuelven este problema de raíz cumpliendo el principio de <strong>atomicidad</strong>: todas las sentencias dentro de una transacción se confirman juntas con <code>commit()</code> o se revierten juntas con <code>rollback()</code>. En Python, el patrón idiomático <code>with con:</code> inicia y cierra la transacción automáticamente sin riesgo de olvidar un <code>rollback()</code> dentro de un bloque <code>except</code>.</p>
+<h2>2. Índices y diagnóstico con <code>EXPLAIN QUERY PLAN</code></h2>
+<p>Por defecto, filtrar por una columna sin índice obliga a SQLite a hacer un <code>SCAN</code> completo fila por fila (O(n)). Al crear un índice con <code>CREATE INDEX idx_nombre ON tabla(columna)</code>, SQLite mantiene una estructura ordenada aparte y cambia el plan de ejecución a <code>SEARCH ... USING INDEX</code> (O(log n)). Puedes comprobarlo de forma 100 % determinista (sin medir segundos) usando <code>EXPLAIN QUERY PLAN</code>.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Crear índices en todas las columnas sin criterio:</strong> cada índice acelera las lecturas <code>SELECT ... WHERE</code> sobre esa columna, pero ocupa memoria adicional y obliga a actualizar el índice en cada <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>. Crea índices solo en columnas frecuentes de búsqueda o claves foráneas.
+</div>
+<div class="code-playground" data-filename="indices_explain_plan.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE movimientos (id INTEGER PRIMARY KEY, cuenta TEXT NOT NULL, monto INTEGER NOT NULL)")
+con.executemany("INSERT INTO movimientos (cuenta, monto) VALUES (?, ?)", [(f"CL-{i%5}", i * 100) for i in range(1, 51)])
+
+plan_sin = [tuple(r) for r in con.execute("EXPLAIN QUERY PLAN SELECT id, monto FROM movimientos WHERE cuenta = 'CL-2'")]
+con.execute("CREATE INDEX idx_mov_cuenta ON movimientos(cuenta)")
+plan_con = [tuple(r) for r in con.execute("EXPLAIN QUERY PLAN SELECT id, monto FROM movimientos WHERE cuenta = 'CL-2'")]
+
+print("Sin indice:", plan_sin)
+print("Con indice:", plan_con)
+con.close()</textarea>
+</div>
+<p>Aprender a leer la salida de <code>EXPLAIN QUERY PLAN</code> es una habilidad práctica de enorme valor porque te permite comprobar en un instante si tu consulta está recorriendo toda la tabla fila por fila (<code>SCAN</code>) o si está aprovechando un índice (<code>SEARCH ... USING INDEX</code>) sin necesidad de cronometrar tiempos ni llenar la base con millones de registros de prueba. Esta verificación determinista encaja directamente con la disciplina de pruebas y complejidad algorítmica que practicaste en los módulos anteriores.</p>
+<h2>3. Proyecto integrador de la ruta: registro de ventas con stock atómico</h2>
+<p>En este proyecto aplicas todo el ciclo relacional: esquema con restricciones <code>CHECK</code> y <code>FOREIGN KEY</code>, índice sobre el producto vendido, actualización atómica de stock y registro de la venta dentro de una sola transacción.</p>
+<div class="code-playground" data-filename="proyecto_feria_atomico.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+def crear_bd():
+    con = sqlite3.connect(":memory:")
+    con.execute("PRAGMA foreign_keys = ON")
+    con.execute("CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT UNIQUE NOT NULL, stock INTEGER NOT NULL CHECK (stock >= 0))")
+    con.execute("CREATE TABLE ventas (id INTEGER PRIMARY KEY AUTOINCREMENT, prod_id INTEGER NOT NULL REFERENCES productos(id), cant INTEGER NOT NULL CHECK (cant > 0))")
+    con.execute("CREATE INDEX idx_ventas_prod ON ventas(prod_id)")
+    con.execute("INSERT INTO productos VALUES (1, 'Miel ulmo', 5)")
+    con.commit()
+    return con
+
+def vender(con, prod_id, cant):
+    with con:
+        cur = con.execute("UPDATE productos SET stock = stock - ? WHERE id = ?", (cant, prod_id))
+        if cur.rowcount == 0:
+            raise KeyError("Producto inexistente")
+        con.execute("INSERT INTO ventas (prod_id, cant) VALUES (?, ?)", (prod_id, cant))
+
+bd = crear_bd()
+vender(bd, 1, 2)
+try:
+    vender(bd, 1, 10)  # excede stock -> revierte todo
+except sqlite3.IntegrityError:
+    print("Venta rechazada por falta de stock; stock intacto.")
+print("Stock:", bd.execute("SELECT stock FROM productos WHERE id = 1").fetchone()[0], "| Ventas:", bd.execute("SELECT COUNT(*) FROM ventas").fetchone()[0])
+bd.close()</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 5.</strong> Con estos tres pilares —esquema con restricciones, índices verificados mediante <code>EXPLAIN QUERY PLAN</code> y transacciones atómicas— tienes todo lo necesario para construir aplicaciones de datos confiables en Python usando únicamente la biblioteca estándar.  Acabas de implementar exactamente el corazón de Mini Banco v7: una transferencia atómica donde descontar en origen, acreditar en destino y guardar la transacción ocurren dentro de <code>with con:</code> o se revierten por completo.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué hace <code>with con:</code> en <code>sqlite3</code> cuando ocurre una excepción en la segunda sentencia del bloque?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Garantiza atomicidad «todo o nada»."><input type="radio" name="mdbl5q1" value="a" /> Ejecuta <code>rollback()</code> automáticamente deshaciendo también la primera sentencia.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso rompería la atomicidad de la transacción."><input type="radio" name="mdbl5q1" value="b" /> Guarda la primera sentencia y solo ignora la segunda.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo revierte la transacción pendiente."><input type="radio" name="mdbl5q1" value="c" /> Borra toda la base de datos.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M16: ¿qué diferencia en <code>EXPLAIN QUERY PLAN</code> confirma que SQLite dejó de hacer un escaneo lineal O(n)?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Demuestra de forma determinista el acceso indexado O(log n)."><input type="radio" name="mdbl5q2" value="a" /> El plan cambia de <code>SCAN tabla</code> a <code>SEARCH tabla USING INDEX ...</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: EXPLAIN QUERY PLAN muestra SCAN o SEARCH ... USING INDEX."><input type="radio" name="mdbl5q2" value="b" /> El plan imprime <code>O(1)</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: siempre describe los pasos del planificador."><input type="radio" name="mdbl5q2" value="c" /> Devuelve una lista vacía.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. Si ya llamaste <code>con.commit()</code> después de restar dinero en A y luego falla la suma en B, ¿puede <code>rollback()</code> deshacer la resta en A?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Nunca hagas commits intermedios dentro de una operación atómica."><input type="radio" name="mdbl5q3" value="a" /> No; una vez confirmado con <code>commit()</code>, el cambio ya quedó consolidado.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: rollback() solo revierte la transacción abierta actual."><input type="radio" name="mdbl5q3" value="b" /> Sí, siempre que la conexión siga abierta.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las claves foráneas no reemplazan los límites de una transacción."><input type="radio" name="mdbl5q3" value="c" /> Sí, si activas <code>PRAGMA foreign_keys = ON</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Usa transacciones (<code>with con:</code>) para agrupar operaciones indivisibles bajo la regla «todo o nada». (2) No hagas <code>commit()</code> intermedios dentro de una operación compuesta. (3) Crea índices con <code>CREATE INDEX</code> en columnas muy consultadas o claves foráneas. (4) Verifica planes de ejecución deterministamente con <code>EXPLAIN QUERY PLAN</code>. (5) Combina restricciones de esquema con transacciones para garantizar integridad total.<br>
+  <strong>Qué sigue:</strong> repasa la referencia rápida en el <strong>Resumen de la Ruta de Bases de Datos</strong> y completa el proyecto final en <strong>Mini Banco v7</strong>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdb-5-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-5-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-5-3"></div>
+
+  </main>
+</body>
+</html>

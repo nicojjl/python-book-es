@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 2. Estructura de proyecto y pyproject.toml — Libro de Python</title>
+  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 2. Estructura de proyecto y pyproject.toml — Libro de Python" />
+  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 2. Estructura de proyecto y pyproject.toml — Libro de Python" />
+  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Estructura de proyecto y pyproject.toml","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m15-l2";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m15-l2">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 15. Herramientas del Desarrollador</strong></p>
+    <h1>Lección 2. Estructura de proyecto y pyproject.toml</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m15-leccion-1">Entornos virtuales (M15-L1)</a> y <a href="#m14-leccion-4">pathlib (M14-L5)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Organizar un repositorio Python con paquete (<code>__init__.py</code>), carpeta <code>tests/</code> y metadatos centralizados.</li>
+            <li>Comparar <code>requirements.txt</code> frente al estándar moderno <code>pyproject.toml</code> (PEP 621).</li>
+            <li>Leer y validar archivos <code>pyproject.toml</code> en Python 3.12 usando el módulo estándar <code>tomllib</code> y capturar <code>TOMLDecodeError</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 15 · Lección 2: Estructura de proyecto y <code>pyproject.toml</code></h1>
+
+      <p>Al principio de tu aprendizaje todo cabía en un archivo <code>programa.py</code>. Pero cuando tu aplicación crece —como Mini Banco, que ya tiene excepciones propias, cuentas, persistencia JSON y pruebas— meter 600 líneas en un solo archivo dificulta encontrar errores y colaborar con otras personas. La solución es estructurar tu repositorio como un <strong>paquete Python</strong> con responsabilidades separadas y un único archivo de configuración estándar: <strong><code>pyproject.toml</code></strong>.</p>
+
+      <h2>1. Estructura profesional de un paquete Python</h2>
+      <p>En Python, una carpeta con un archivo <code>__init__.py</code> se convierte en un <strong>paquete importable</strong>. El archivo <code>__init__.py</code> define qué clases y funciones expones como API pública (por ejemplo <code>from minibanco import CuentaBancaria, MiniBanco</code>) sin obligar a los usuarios a memorizar en qué subarchivo interno vive cada clase. Separar el código fuente (<code>minibanco/</code> o <code>src/minibanco/</code>) de las pruebas (<code>tests/</code>) y la documentación (<code>README.md</code>) evita importaciones accidentales y hace que herramientas como <code>pytest</code> y <code>mypy</code> descubran todo automáticamente.</p>
+
+      <h3>Simulación interactiva: árbol de proyecto profesional</h3>
+      <p><em>Nota — Simulación:</em> explora la estructura recomendada de carpetas y qué responsabilidad cumple cada archivo.</p>
+      <div id="m15-proj-tree" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente creamos en el VFS un paquete real <code>minibanco_demo/</code> con <code>__init__.py</code> y <code>modelos.py</code>, y luego lo importamos con <code>from minibanco_demo import Dinero</code>. ¿Funcionará la importación directa desde el paquete?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="paquete_vfs_demo.py">
+        <textarea class="code-editor" spellcheck="false">from pathlib import Path
+import importlib
+
+pkg = Path("minibanco_demo")
+pkg.mkdir(exist_ok=True)
+nl = chr(10)
+(pkg / "modelos.py").write_text(nl.join(["class Dinero:", "    def __init__(self, m):", "        self.m = m", ""]), encoding="utf-8")
+(pkg / "__init__.py").write_text(nl.join(["from .modelos import Dinero", "__all__ = ['Dinero']", ""]), encoding="utf-8")
+
+importlib.invalidate_caches()
+from minibanco_demo import Dinero
+print("Importado desde paquete:", Dinero(5000).m)</textarea>
+      </div>
+
+      <h2>2. <code>requirements.txt</code> frente a <code>pyproject.toml</code></h2>
+      <p>Durante años la comunidad repartía la configuración en media docena de archivos (<code>setup.py</code>, <code>requirements.txt</code>, <code>pytest.ini</code>, <code>.flake8</code>). Hoy el estándar oficial (PEP 518 y PEP 621) unifica todo en <code>pyproject.toml</code>:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Aspecto</th><th scope="col"><code>requirements.txt</code></th><th scope="col"><code>pyproject.toml</code> (estándar actual)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Propósito principal</td><td>Lista plana de paquetes para <code>pip install -r</code></td><td>Metadatos del proyecto, dependencias y configuración de herramientas</td></tr>
+          <tr><td>Dependencias opcionales (<code>dev</code>/<code>test</code>)</td><td>Requiere varios archivos (<code>requirements-dev.txt</code>)</td><td>Sección <code>[project.optional-dependencies]</code> en el mismo archivo</td></tr>
+          <tr><td>Soporte en Python 3.12</td><td>Requiere parseo manual de texto</td><td>Lectura nativa con el módulo estándar <code>tomllib</code></td></tr>
+          <tr><td>Uso recomendado hoy</td><td>Congelar versiones exactas en un despliegue</td><td>Fuente de verdad de cualquier paquete o aplicación moderna</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. Leer y validar <code>pyproject.toml</code> con <code>tomllib</code> (Python 3.11+)</h2>
+      <p>Desde Python 3.11 la biblioteca estándar incluye <code>tomllib</code>, que convierte un texto TOML en diccionarios y listas nativos de Python mediante <code>tomllib.loads(texto)</code> (o <code>tomllib.load(f)</code> abriendo el archivo en modo binario <code>"rb"</code>). Eso te permite escribir scripts reales de verificación de proyectos sin instalar librerías externas.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Parseamos el <code>pyproject.toml</code> de Mini Banco con <code>tomllib.loads()</code>. ¿Qué nombre, versión y dependencias de desarrollo devolverá el diccionario resultante?</p>
+      </details>
+
+      <div class="code-playground" data-filename="leer_pyproject.py">
+        <textarea class="code-editor" spellcheck="false">import tomllib
+
+toml_texto = '''
+[project]
+name = "minibanco"
+version = "3.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "mypy>=1.10"]
+'''
+
+config = tomllib.loads(toml_texto)
+print("Paquete:", config["project"]["name"], config["project"]["version"])
+print("Python mínimo:", config["project"]["requires-python"])
+print("Herramientas dev:", config["project"]["optional-dependencies"]["dev"])</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: <code>pyproject.toml</code> mal formado (<code>tomllib.TOMLDecodeError</code>)</div>
+        <p>Olvidar cerrar unas comillas o repetir una clave en la misma tabla hace que Python 3.12 lance <code>tomllib.TOMLDecodeError: Unterminated string</code> (o <code>Cannot overwrite a value</code>). Además, si usas <code>tomllib.load(f)</code> recuerda abrir el archivo en modo binario <code>"rb"</code>, nunca en modo texto <code>"r"</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_toml_invalido.py" data-expected-error="TOMLDecodeError">
+        <textarea class="code-editor" spellcheck="false">import tomllib
+
+roto = '''
+[project]
+name = "minibanco
+version = "3.0.0"
+'''
+tomllib.loads(roto)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: nombrar un archivo propio igual que un módulo estándar</div>
+        <p>Si creas un archivo llamado <code>json.py</code> o <code>logging.py</code> dentro de tu proyecto, Python importará tu archivo en lugar del módulo de la biblioteca estándar y fallará con errores confusos de <code>AttributeError</code>. Usa nombres propios de dominio dentro de tu paquete (por ejemplo <code>minibanco/persistencia.py</code>).</p>
+      </div>
+
+      <p>Otra ventaja decisiva de usar una estructura de paquete con <code>pyproject.toml</code> es la instalación en modo editable (<code>pip install -e ".[dev]"</code> en tu computador local): tu paquete queda importable desde cualquier carpeta de pruebas sin manipular manualmente <code>sys.path</code> ni copiar archivos entre directorios. Además, mantener <code>__all__</code> en <code>__init__.py</code> documenta de forma explícita qué símbolos forman parte de la interfaz pública estable y cuáles son detalles internos que puedes refactorizar libremente sin romper el código de terceros. Al validar el manifiesto con <code>tomllib</code> en tus scripts de automatización, aseguras que los metadatos y las dependencias de desarrollo nunca queden corruptos antes de publicar una nueva versión. Observa también cómo la tabla <code>[tool.pytest.ini_options]</code> o <code>[tool.mypy]</code> dentro del mismo <code>pyproject.toml</code> reemplaza antiguos archivos sueltos de configuración: cualquier integrante que clone el repositorio obtiene de inmediato las mismas reglas de pruebas, rutas de búsqueda y severidad de tipado sin configurar nada manualmente. Además, separar el código del paquete en una carpeta propia evita que scripts temporales en la raíz se importen por accidente durante las pruebas automatizadas y mantiene el repositorio limpio y profesional desde el primer commit. Recuerda también que en proyectos que se publican en PyPI o se instalan internamente en una empresa, <code>pyproject.toml</code> declara la tabla <code>[build-system]</code> indicando qué motor construye el paquete (como <code>setuptools</code> o <code>hatchling</code>), lo que permite empaquetar, versionar e instalar tu librería con un único comando estándar en cualquier sistema operativo sin escribir scripts de instalación artesanales. Mantener una estructura clara con carpeta de paquete, carpeta de pruebas separada y un manifiesto <code>pyproject.toml</code> validado con <code>tomllib</code> te prepara para colaborar en cualquier repositorio moderno de Python desde el primer día, reduciendo errores de configuración en tu equipo.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 2</div>
+        <p>Definimos el manifiesto <code>pyproject.toml</code> oficial de <code>minibanco</code> versión <code>3.0.0</code> y organizamos el paquete en <code>minibanco/__init__.py</code>, <code>excepciones.py</code>, <code>cuentas.py</code> y <code>banco.py</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿En qué modo debes abrir un archivo al pasarlo a <code>tomllib.load(f)</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: modo texto 'r' lanza TypeError en tomllib.load porque espera bytes."><input type="radio" name="m15l2q1" value="a" /> Modo texto <code>"r"</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! tomllib.load() exige un archivo abierto en modo binario 'rb' (y gestiona UTF-8 internamente)."><input type="radio" name="m15l2q1" value="b" /> Modo binario <code>"rb"</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 'w' es escritura y borraría el archivo."><input type="radio" name="m15l2q1" value="c" /> Modo escritura <code>"w"</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M14) Si quisieras traducir un <code>tomllib.TOMLDecodeError</code> a una excepción propia <code>ConfigInvalidaError</code> sin perder la causa, ¿qué sintaxis usas?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: raise ConfigInvalidaError(...) from err preserva el TOMLDecodeError en __cause__."><input type="radio" name="m15l2q2" value="a" /> <code>raise ConfigInvalidaError("TOML roto") from err</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: except: pass ocultaría por completo el error de configuración."><input type="radio" name="m15l2q2" value="b" /> <code>except: pass</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: return None pierde la información de dónde falló el archivo TOML."><input type="radio" name="m15l2q2" value="c" /> <code>return None</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué ventaja central tiene <code>pyproject.toml</code> frente a mantener solo <code>requirements.txt</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: pyproject.toml no ejecuta código por sí solo; es un formato declarativo."><input type="radio" name="m15l2q3" value="a" /> Compila Python a código máquina automáticamente.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los entornos virtuales siguen siendo igual de necesarios."><input type="radio" name="m15l2q3" value="b" /> Elimina la necesidad de usar entornos virtuales.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Centraliza metadatos del paquete, dependencias principales, dependencias opcionales y configuración de herramientas en un estándar único."><input type="radio" name="m15l2q3" value="c" /> Unifica metadatos, dependencias principales/opcionales y configuración de herramientas en un solo estándar.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Una carpeta con <code>__init__.py</code> organiza tu código como paquete importable con una API pública clara.</li>
+          <li><code>pyproject.toml</code> (PEP 621) unifica metadatos, dependencias y configuración de herramientas.</li>
+          <li>Usa <code>tomllib.loads()</code> o <code>tomllib.load(open(..., "rb"))</code> de la biblioteca estándar de Python 3.12.</li>
+          <li>Un TOML mal formado lanza <code>tomllib.TOMLDecodeError</code>.</li>
+          <li>Nunca llames a tus archivos igual que módulos estándar (<code>json.py</code>, <code>csv.py</code>, <code>logging.py</code>).</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m15-leccion-2">Lección 3</a> aplicarás un método sistemático de depuración con <code>f"{x=}"</code>, <code>assert</code>, <code>sys.settrace</code> y <code>pdb</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-m15-2-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m15-2-2"></div>
+
+  </main>
+</body>
+</html>

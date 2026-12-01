@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 6. Medir rendimiento y Proyecto Final del Libro — Libro de Python</title>
+  <meta name="description" content="Lección 6. Medir rendimiento y Proyecto Final del Libro ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Asyncio II (M18-L5) Al terminar esta lección podrás:..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-5.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 6. Medir rendimiento y Proyecto Final del Libro — Libro de Python" />
+  <meta property="og:description" content="Lección 6. Medir rendimiento y Proyecto Final del Libro ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Asyncio II (M18-L5) Al terminar esta lección podrás:..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-5.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 6. Medir rendimiento y Proyecto Final del Libro — Libro de Python" />
+  <meta name="twitter:description" content="Lección 6. Medir rendimiento y Proyecto Final del Libro ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Asyncio II (M18-L5) Al terminar esta lección podrás:..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Medir rendimiento y Proyecto Final del Libro","description":"Lección 6. Medir rendimiento y Proyecto Final del Libro ⏱ Tiempo estimado: 45 min 📌 Prerrequisito: Asyncio II (M18-L5) Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m18-leccion-5";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m18-leccion-5">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 18. Concurrencia y Rendimiento</strong></p>
+    <h1>Lección 6. Medir rendimiento y Proyecto Final del Libro</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Lección 6. Medir rendimiento y Proyecto Final del Libro</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-l5">Asyncio II (M18-L5)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Diagnosticar cuellos de botella reales contando operaciones y entendiendo <code>cProfile</code> antes de optimizar.</li>
+      <li>Reemplazar patrones cuadráticos O(n²) por estructuras O(1)/O(n) con evidencia cuantitativa determinista.</li>
+      <li>Integrar los aprendizajes de M1–M18 en el Proyecto Final del Libro con criterios de aceptación claros.</li>
+    </ul>
+  </div>
+</section>
+<p>Donald Knuth advirtió hace décadas que «la optimización prematura es la raíz de todos los males». Antes de introducir concurrencia o reescribir un módulo entero, todo ingeniero profesional <strong>mide primero</strong> para descubrir dónde se va realmente el trabajo. Muy a menudo, cambiar una búsqueda lineal en lista por un conjunto (<code>set</code>) o evitar concatenar cadenas en un bucle aporta una aceleración de 50× sin añadir ni una sola línea de complejidad concurrente.</p>
+<h2>1. Medir antes de optimizar: conteo de operaciones y <code>cProfile</code></h2>
+<p>En Python local, el módulo estándar <code>cProfile</code> cuenta cuántas veces se llama cada función y cuánto tiempo acumulado consume; para experimentos deterministas independientes del hardware (como en el navegador y el validador), contar operaciones elementales revela el mismo cuello de botella con precisión exacta. Observa la diferencia al cruzar 400 cuentas contra una lista de bloqueo de 400 elementos:</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Al buscar 400 códigos dentro de una lista de 400 bloqueados sin <code>set</code>, ¿cuántas comparaciones ejecuta el enfoque ingenuo frente al conjunto hash?</p>
+</details>
+<div class="code-playground" data-filename="perfilado_cuello_botella.py">
+  <textarea class="code-editor" spellcheck="false"># Medicion determinista por conteo de comparaciones (sin depender del reloj)
+cuentas = [f"CL-{i:04d}" for i in range(400)]
+bloqueadas_lista = [f"CL-{i:04d}" for i in range(300, 700)]
+
+ops_lista = 0
+halladas_lista = 0
+for c in cuentas:
+    for b in bloqueadas_lista:
+        ops_lista += 1
+        if c == b:
+            halladas_lista += 1
+            break
+
+bloqueadas_set = set(bloqueadas_lista)
+ops_set = len(cuentas)  # 1 consulta O(1) por cuenta
+halladas_set = sum(1 for c in cuentas if c in bloqueadas_set)
+
+print("Coincidencias iguales:", halladas_lista == halladas_set, f"({halladas_set})")
+print("Operaciones con lista O(n*m):", ops_lista)
+print("Operaciones con set   O(n):  ", ops_set)
+print("Factor de reduccion:         ", round(ops_lista / ops_set, 1), "x")</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Optimizar a ciegas sin medir:</strong> acelerar en un 50 % una función que solo representa el 2 % del trabajo total apenas mejora el sistema en un 1 %. Perfilar primero te indica qué función concentra el 80 % del costo.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Concatenar cadenas con <code>+=</code> en bucles largos:</strong> como <code>str</code> es inmutable, acumular miles de líneas con <code>salida += linea</code> copia la cadena creciente una y otra vez; acumular en una lista y cerrar con <code>"\n".join(partes)</code> mantiene costo lineal O(n).
+</div>
+<h2>2. Perfilado real con <code>cProfile</code> de la biblioteca estándar</h2>
+<p><code>cProfile</code> viene incluido en Python 3.12 y también funciona en el navegador para inspeccionar el conteo exacto de llamadas (<code>ncalls</code>) de cada función:</p>
+<div class="code-playground" data-filename="cprofile_basico.py">
+  <textarea class="code-editor" spellcheck="false">import cProfile
+import io
+import pstats
+
+def suma_cuadrados(n):
+    return sum(i * i for i in range(n))
+
+perfil = cProfile.Profile()
+perfil.enable()
+total = suma_cuadrados(2000)
+perfil.disable()
+
+buf = io.StringIO()
+stats = pstats.Stats(perfil, stream=buf).sort_stats("calls")
+stats.print_stats(3)
+print("Total:", total, "| Llamadas registradas:", stats.total_calls)</textarea>
+</div>
+<p>Cuando interpretes la salida de <code>cProfile</code> en tu computador, fija tu atención en dos columnas clave: <strong><code>tottime</code></strong> (el tiempo propio dentro de esa función excluyendo subllamadas, ideal para detectar bucles internos costosos) y <strong><code>cumtime</code></strong> (el tiempo acumulado incluyendo todo lo que llamó debajo, ideal para descubrir qué ruta de alto nivel dispara el problema). Muchas veces la función más lenta no es un algoritmo complejo, sino una pequeña función auxiliar llamada doscientas mil veces desde un bucle externo que podía evitarse con un diccionario de caché o un conjunto <code>set</code>.</p>
+<p>Antes de dar por válida cualquier optimización, aplica siempre una disciplina de tres pasos: primero escribe o ejecuta una prueba de corrección que fije la salida exacta esperada; segundo mide el costo actual (en operaciones o llamadas); y tercero aplica el cambio más simple y vuelve a verificar que los resultados sigan siendo idénticos carácter por carácter. Optimizar rompiendo casos borde nunca es una mejora.</p>
+<h2>3. Proyecto Final del Libro: Monitor y Analizador Concurrente de Sucursales</h2>
+<p>Este proyecto (especificado en detalle en <code>docs/PROYECTO_FINAL.md</code>) integra todo tu recorrido desde el Módulo 1 hasta el Módulo 18: limpieza Unicode y regex con grupos con nombre (M17), estructuras O(1) y ordenamiento determinista (M16), manejo explícito de errores y contratos (M14–M15), y recolección concurrente con <code>asyncio.gather</code> y <code>Semaphore</code> (M18).</p>
+<ul>
+  <li><strong>Enunciado:</strong> recibe lotes de texto de múltiples sucursales, normaliza y valida cada línea con regex (descartando líneas corruptas sin abortar), recolecta las sucursales concurrentemente con <code>asyncio.gather</code> + <code>Semaphore</code> y genera un reporte consolidado y determinista.</li>
+  <li><strong>Criterios de aceptación:</strong> (1) 100 % portable en Pyodide y Python 3.12 local; (2) resiliente ante líneas corruptas y lotes vacíos; (3) sin condiciones de carrera; (4) salidas idénticas en dos ejecuciones consecutivas.</li>
+</ul>
+<table class="summary-table">
+  <thead><tr><th scope="col">#</th><th scope="col">Rúbrica de autoevaluación (5 ítems)</th><th scope="col">Módulos integrados</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Funciones pequeñas con contratos claros y sin estado global oculto</td><td>M7, M13, M15</td></tr>
+    <tr><td>2</td><td>Normalización <code>NFC</code>, regex con grupos con nombre y captura de errores</td><td>M14, M17</td></tr>
+    <tr><td>3</td><td>Uso de <code>dict</code>/<code>set</code> en O(1) en vez de búsquedas anidadas O(n²)</td><td>M16, M18</td></tr>
+    <tr><td>4</td><td><code>asyncio.gather</code> + <code>Semaphore</code>/<code>Lock</code> + <code>wait_for</code> sin corrutinas sin esperar</td><td>M18</td></tr>
+    <tr><td>5</td><td>Pruebas de casos típicos y bordes + reporte alineado con <span lang="en">f-strings</span></td><td>M10, M17</td></tr>
+  </tbody>
+</table>
+<div class="code-playground" data-filename="proyecto_final_mini_demo.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+import re
+import unicodedata
+
+PATRON = re.compile(r"^(?P<sucursal>[A-Z]{3})\|(?P<monto>[1-9]\d*)$")
+
+async def recolectar_sucursal(lineas, sem):
+    async with sem:
+        await asyncio.sleep(0)
+        totales = {}
+        rechazadas = 0
+        for ln in lineas:
+            limpia = unicodedata.normalize("NFC", ln).strip()
+            m = PATRON.fullmatch(limpia)
+            if not m:
+                rechazadas += 1
+                continue
+            s = m.group("sucursal")
+            totales[s] = totales.get(s, 0) + int(m.group("monto"))
+        return totales, rechazadas
+
+async def main():
+    sem = asyncio.Semaphore(2)
+    lotes = [["VAL|5000", "ROTA", "VAL|3000"], ["LIM|7000", "BOG|4500"]]
+    res = await asyncio.gather(*(recolectar_sucursal(l, sem) for l in lotes))
+    consolidado = {}
+    err_total = 0
+    for parc, err in res:
+        err_total += err
+        for k, v in parc.items():
+            consolidado[k] = consolidado.get(k, 0) + v
+    print("Consolidado:", sorted(consolidado.items()), "| Rechazadas:", err_total)
+
+asyncio.run(main())</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 6.</strong> Con el perfilado y el patrón de recolección concurrente dominados, estás listo para el gran cierre: <strong>Mini Banco v6</strong>, donde conectarás las versiones de M13 a M18 en una sola tubería verificada.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Cuál debe ser siempre el primer paso antes de reescribir código para hacerlo más rápido?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Optimizar sin medir suele complicar el código sin ganancia real."><input type="radio" name="m18l6q1" value="a" /> Medir con conteo de operaciones o <code>cProfile</code> para identificar el cuello de botella real.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: primero verifica si el problema es algorítmico (por ejemplo O(n²) vs O(n))."><input type="radio" name="m18l6q1" value="b" /> Agregar 16 procesos con <code>multiprocessing</code> de inmediato.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los comentarios no afectan el rendimiento en ejecución."><input type="radio" name="m18l6q1" value="c" /> Eliminar los comentarios y nombres descriptivos.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: ¿qué herramienta de M17 sirve para acortar glosas largas en el reporte del Proyecto Final sin cortar palabras por la mitad?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Respeta límites de palabra y mantiene alineadas las columnas."><input type="radio" name="m18l6q2" value="a" /> <code>textwrap.shorten(glosa, width=..., placeholder='...')</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: compila una expresión regular, no envuelve texto."><input type="radio" name="m18l6q2" value="b" /> <code>re.compile()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: genera diferencias entre versiones de texto."><input type="radio" name="m18l6q2" value="c" /> <code>difflib.unified_diff()</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. Si un algoritmo pasa de buscar en una lista (O(n)) dentro de un bucle de n elementos a buscar en un <code>set</code> (O(1)), ¿cómo cambia su complejidad?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Es una de las optimizaciones de mayor impacto y menor complejidad en Python."><input type="radio" name="m18l6q3" value="a" /> Baja de O(n²) a O(n) promedio.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el conjunto reduce drásticamente el número de comparaciones."><input type="radio" name="m18l6q3" value="b" /> Sube a O(2ⁿ).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: elimina el bucle interno de búsqueda lineal."><input type="radio" name="m18l6q3" value="c" /> Se mantiene exactamente igual.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Mide siempre antes de optimizar usando <code>cProfile</code> o conteo de operaciones. (2) Las mejoras algorítmicas (<code>set</code>/<code>dict</code>, <code>"".join</code>) suelen superar a la concurrencia sin añadir complejidad. (3) El Proyecto Final integra Unicode, regex, estructuras O(1), pruebas y <code>asyncio</code>. (4) Evalúa tu solución con la rúbrica de 5 ítems. (5) Mantén tus salidas 100 % deterministas.<br>
+  <strong>Qué sigue:</strong> repasa la tabla de selección de herramientas en el <strong>Resumen del Módulo 18</strong> y completa el cierre del libro en <strong>Mini Banco v6</strong>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e18-7"></div>
+<div class="exercise-mount" data-exercise-id="ej-e18-8"></div>
+
+  </main>
+</body>
+</html>

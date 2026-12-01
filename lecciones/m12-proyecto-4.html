@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Integrador 4: Mini Banco — Libro de Python</title>
+  <meta name="description" content="Módulo 12 · Proyecto Integrador 4: Mini Banco ⏱ Tiempo estimado: 40 min 📌 Prerrequisitos: Módulos 0 a 12 completos (0 conceptos nuevos) Al terminar este..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m12-proyecto-4.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Proyecto Integrador 4: Mini Banco — Libro de Python" />
+  <meta property="og:description" content="Módulo 12 · Proyecto Integrador 4: Mini Banco ⏱ Tiempo estimado: 40 min 📌 Prerrequisitos: Módulos 0 a 12 completos (0 conceptos nuevos) Al terminar este..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m12-proyecto-4.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proyecto Integrador 4: Mini Banco — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 12 · Proyecto Integrador 4: Mini Banco ⏱ Tiempo estimado: 40 min 📌 Prerrequisitos: Módulos 0 a 12 completos (0 conceptos nuevos) Al terminar este..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Integrador 4: Mini Banco","description":"Módulo 12 · Proyecto Integrador 4: Mini Banco ⏱ Tiempo estimado: 40 min 📌 Prerrequisitos: Módulos 0 a 12 completos (0 conceptos nuevos) Al terminar este...","url":"https://nicojjl.github.io/python-book-es/lecciones/m12-proyecto-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m12-proyecto-4";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m12-proyecto-4">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 12. Funciones Avanzadas</strong></p>
+    <h1>Proyecto Integrador 4: Mini Banco</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 12 · Proyecto Integrador 4: Mini Banco</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos del proyecto">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-resumen">Módulos 0 a 12 completos</a> (0 conceptos nuevos)</span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar este proyecto podrás:</strong>
+          <ul>
+            <li>Combinar decoradores (<code>@wraps</code>), clases, <code>lambda</code>, generadores (<code>yield</code>) y recursividad en una sola aplicación.</li>
+            <li>Construir las clases base <code>CuentaBancaria</code> y <code>MiniBanco</code> con <code>moneda="CLP"</code> compatibles con el Módulo 13.</li>
+            <li>Validar operaciones bancarias lanzando <code>ValueError</code> sin duplicar condicionales en cada método.</li>
+            <li>Filtrar movimientos perezosamente con <code>yield</code> y sumar lotes de transferencias anidadas de forma recursiva.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Este proyecto cierra el bloque base M0–M12 y construye los cimientos del <strong>Mini Banco</strong> que seguirás
+        expandiendo a partir del Módulo 13 con POO avanzada. No introduce ninguna sintaxis nueva: reúne clases,
+        excepciones, decoradores, <code>lambda</code>, generadores y recursividad en tres etapas progresivas y verificables.
+      </p>
+
+      <h2>1. Decorador de validación y clase <code>CuentaBancaria</code></h2>
+      <p>
+        En un banco, tanto depositar como retirar exigen que el monto sea estrictamente positivo. En lugar de repetir el
+        mismo <code>if monto &lt;= 0: raise ValueError(...)</code> en cada método, creamos el decorador
+        <code>@exigir_monto_positivo</code> usando <code>@wraps(fn)</code>. La clase
+        <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> adopta la misma convención <code>moneda="CLP"</code>
+        que <code>Dinero</code> en el Módulo 13 para facilitar su evolución futura.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-p4-a">Si decoras <code>depositar(self, monto)</code> con <code>@exigir_monto_positivo</code> y llamas a <code>cuenta.depositar(5000)</code>, ¿qué argumento recibe <code>wrapper</code> en primer lugar?</label>
+          <textarea id="pred-m12-p4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> En un método de instancia, el primer parámetro es siempre <code>self</code> y el segundo es <code>monto</code>: <code>def wrapper(self, monto):</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="mini_banco_etapa1.py">
+        <textarea class="code-editor" spellcheck="false">from functools import wraps
+
+def exigir_monto_positivo(fn):
+    @wraps(fn)
+    def wrapper(self, monto):
+        if monto <= 0:
+            raise ValueError("El monto debe ser positivo")
+        return fn(self, monto)
+    return wrapper
+
+
+class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+        self.movimientos = []
+
+    @exigir_monto_positivo
+    def depositar(self, monto):
+        self.saldo += monto
+        self.movimientos.append(monto)
+        return self.saldo
+
+
+c = CuentaBancaria("Camila", 10000)
+print("Nuevo saldo:", c.depositar(5000), c.moneda)</textarea>
+      </div>
+
+      <h2>2. Coordinación en <code>MiniBanco</code> y ranking con <code>lambda</code></h2>
+      <p>
+        La clase <code>MiniBanco</code> agrupa cuentas en un diccionario <code>self.cuentas</code> (composición), coordina
+        transferencias atómicas (solo deposita en el destino si el retiro en origen tiene éxito) y genera un ranking
+        ordenado de mayor a menor saldo usando <code>sorted(..., key=lambda c: c.saldo, reverse=True)</code> sin alterar
+        el diccionario original.
+      </p>
+
+      <div class="code-playground" data-filename="mini_banco_etapa2.py">
+        <textarea class="code-editor" spellcheck="false">class CuentaBancaria:
+    def __init__(self, titular, saldo=0, moneda="CLP"):
+        self.titular = titular
+        self.saldo = saldo
+        self.moneda = moneda
+
+
+class MiniBanco:
+    def __init__(self):
+        self.cuentas = {}
+
+    def abrir_cuenta(self, titular, saldo=0):
+        self.cuentas[titular] = CuentaBancaria(titular, saldo)
+
+    def ranking_por_saldo(self):
+        ordenadas = sorted(self.cuentas.values(), key=lambda c: c.saldo, reverse=True)
+        return [(c.titular, c.saldo) for c in ordenadas]
+
+
+banco = MiniBanco()
+banco.abrir_cuenta("Ana", 12000)
+banco.abrir_cuenta("Mateo", 25000)
+print("Ranking:", banco.ranking_por_saldo())</textarea>
+      </div>
+
+      <h2>3. Auditoría perezosa con <code>yield</code> y lotes anidados recursivos</h2>
+      <p>
+        Para cerrar la base del banco, un generador <code>filtrar_movimientos(movs, minimo)</code> entrega con
+        <code>yield</code> solo los movimientos cuyo valor absoluto supera o iguala un umbral de auditoría, mientras que
+        una función recursiva <code>sumar_lotes(datos)</code> totaliza transferencias agrupadas en listas anidadas de
+        cualquier profundidad.
+      </p>
+
+      <div class="code-playground" data-filename="mini_banco_etapa3.py">
+        <textarea class="code-editor" spellcheck="false">def filtrar_movimientos(movimientos, minimo):
+    for m in movimientos:
+        if abs(m) >= minimo:
+            yield m
+
+def sumar_lotes(datos):
+    total = 0
+    for elem in datos:
+        if isinstance(elem, list):
+            total += sumar_lotes(elem)
+        else:
+            total += elem
+    return total
+
+print("Grandes:", list(filtrar_movimientos([500, -3000, 1200, 5000], 2000)))
+print("Total lotes:", sumar_lotes([1000, [2000, [500, 500]], 1000]))</textarea>
+      </div>
+
+      <p>
+        Este proyecto integrador marca el cierre completo de los fundamentos de Python y sirve como puente directo hacia
+        el siguiente bloque del libro. Fíjate en cómo cada decisión de diseño fue pensada para crecer sin reescribir lo
+        que ya funciona: el decorador de validación protege las operaciones monetarias en un único lugar; la clase de
+        cuenta concentra el estado individual de cada cliente con su moneda y su lista de movimientos; el banco coordina
+        múltiples cuentas mediante composición y consultas ordenadas; y las herramientas de auditoría trabajan de forma
+        perezosa y recursiva sobre historiales complejos.
+      </p>
+      <p>
+        Al estructurar el desarrollo en tres etapas verificables por separado, puedes validar primero que el decorador y
+        la cuenta individual bloqueen montos inválidos y conserven sus metadatos; luego comprobar que las transferencias
+        entre cuentas mantengan intacto el balance total del banco incluso ante intentos sin fondos; y finalmente añadir
+        la capa de análisis con generadores y suma recursiva de lotes anidados.
+      </p>
+      <p>
+        Cuando pases al Módulo 13 de programación orientada a objetos avanzada, retomarás esta misma arquitectura de Mini
+        Banco para proteger los saldos internos con propiedades, modelar montos con objetos de dinero que se suman y
+        comparan mediante métodos mágicos, y extender distintos tipos de cuentas con contratos estrictos. Completar estas
+        tres etapas con todas las pruebas en verde te garantiza una base sólida para dar ese salto sin fricciones. Tómate unos minutos al concluir cada etapa para ejecutar tus propias pruebas borde: intenta depositar cero pesos, retirar más dinero del disponible, transferir entre cuentas distintas, filtrar una lista vacía con tu generador y sumar lotes profundamente anidados. Verificar tanto los caminos exitosos como los rechazos controlados consolida todo lo aprendido desde el primer módulo y deja tu Mini Banco listo para crecer con garantías reales. Recuerda también que la separación entre validación en decoradores, estado en instancias, consultas funcionales con ordenamiento y procesamiento perezoso con generadores refleja la arquitectura real de servicios profesionales en Python. Una vez que superes las tres etapas del proyecto y revises la rúbrica de cinco ítems, estarás preparado para incorporar propiedades, operadores sobrecargados y contratos abstractos en el siguiente módulo sin tener que descartar ni una sola pieza de tu diseño actual.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>mini_banco_etapa3.py</code>, pasa una lista vacía <code>[]</code> tanto a
+          <code>filtrar_movimientos</code> como a <code>sumar_lotes</code> y confirma que ambos casos borde devuelven
+          <code>[]</code> y <code>0</code> sin fallar.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>self</code> al decorar métodos de una clase</div>
+        <p>
+          Si tu decorador define <code>def wrapper(monto):</code> sin incluir <code>self</code> (o
+          <code>*args, **kwargs</code>), al llamar a <code>cuenta.depositar(1000)</code> recibirás
+          <code>TypeError: ... wrapper() takes 1 positional argument but 2 were given</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: acreditar al destino antes de comprobar saldo en origen</div>
+        <p>
+          En una transferencia bancaria, descuenta siempre del origen <em>primero</em> (lanzando <code>ValueError</code>
+          si no hay fondos suficientes) y solo entonces deposita en el destino, evitando crear dinero de la nada.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. Al decorar un método de instancia <code>depositar(self, monto)</code>, ¿qué firma de <code>wrapper</code> recibe correctamente la instancia y el monto?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! wrapper(self, monto) (o *args, **kwargs) recibe tanto la instancia como el monto.">
+            <input type="radio" name="q-m12-p4-1" value="a" /> <code>def wrapper(self, monto):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: falta el parámetro self que Python pasa automáticamente.">
+            <input type="radio" name="q-m12-p4-1" value="b" /> <code>def wrapper(monto):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: sin argumentos no puede recibir ni self ni monto.">
+            <input type="radio" name="q-m12-p4-1" value="c" /> <code>def wrapper():</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M12) ¿Por qué conviene usar <code>yield</code> en <code>filtrar_movimientos</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: yield no ordena los elementos.">
+            <input type="radio" name="q-m12-p4-2" value="a" /> Ordena automáticamente los montos de mayor a menor
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: yield devuelve un generador, no un diccionario.">
+            <input type="radio" name="q-m12-p4-2" value="b" /> Convierte los movimientos en un diccionario JSON
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Entrega los movimientos filtrados uno a uno bajo demanda sin duplicar listas grandes en memoria.">
+            <input type="radio" name="q-m12-p4-2" value="c" /> Produce resultados bajo demanda sin construir una lista completa en memoria
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. En <code>MiniBanco.transferir(origen, destino, monto)</code>, ¿qué debe ocurrir si la cuenta de origen no tiene saldo suficiente?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: acreditar al destino sin descontar del origen rompe el balance del banco.">
+            <input type="radio" name="q-m12-p4-3" value="a" /> Depositar en el destino y dejar el origen en negativo
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Debe lanzar ValueError antes de modificar el saldo del destino.">
+            <input type="radio" name="q-m12-p4-3" value="b" /> Lanzar <code>ValueError</code> y no modificar el saldo de ninguna cuenta
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar la cuenta destruiría los datos del cliente.">
+            <input type="radio" name="q-m12-p4-3" value="c" /> Eliminar la cuenta del diccionario
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Construye el Mini Banco en 3 etapas</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m12-p4-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m12-p4-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m12-p4-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Rúbrica de autoevaluación (5 ítems)</h2>
+        <ul>
+          <li>Mi decorador conserva <code>__name__</code> con <code>@wraps(fn)</code> y bloquea montos <code>&lt;= 0</code> con <code>ValueError</code>.</li>
+          <li><code>CuentaBancaria</code> y <code>MiniBanco</code> mantienen <code>moneda="CLP"</code> y métodos limpios compatibles con M13.</li>
+          <li><code>ranking_por_saldo()</code> usa <code>sorted()</code> con <code>lambda</code> sin mutar el registro de cuentas.</li>
+          <li><code>filtrar_movimientos()</code> usa <code>yield</code> perezoso y maneja listas vacías sin fallar.</li>
+          <li><code>sumar_lotes()</code> maneja listas anidadas de cualquier profundidad con caso base claro.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Ya tienes la base del Mini Banco lista. En el
+          <a href="#m13-leccion-1">Módulo 13 · Lección 1: POO Avanzada</a> lo extenderás con encapsulamiento,
+          <code>@property</code>, <code>Dinero</code> y métodos mágicos.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

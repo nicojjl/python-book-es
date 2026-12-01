@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 1. Definir una función — Libro de Python</title>
+  <meta name="description" content="Módulo 7 · Lección 1: Definir una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Bucles while y Proyecto Integrador 2 Al terminar esta lección..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-1.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Lección 1. Definir una función — Libro de Python" />
+  <meta property="og:description" content="Módulo 7 · Lección 1: Definir una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Bucles while y Proyecto Integrador 2 Al terminar esta lección..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-1.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lección 1. Definir una función — Libro de Python" />
+  <meta name="twitter:description" content="Módulo 7 · Lección 1: Definir una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Bucles while y Proyecto Integrador 2 Al terminar esta lección..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Definir una función","description":"Módulo 7 · Lección 1: Definir una función ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Bucles while y Proyecto Integrador 2 Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#m7-leccion-1";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#m7-leccion-1">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Módulo 7. Funciones</strong></p>
+    <h1>Lección 1. Definir una función</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    
+      <h1>Módulo 7 · Lección 1: Definir una función</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m6-leccion-2">Bucles <code>while</code></a> y <a href="#m6-proyecto-2">Proyecto Integrador 2</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Definir una función en <code>snake_case</code> con <code>def</code>, <span lang="en">docstring</span> y llamarla con paréntesis.</li>
+            <li>Distinguir entre <strong>parámetro</strong> (hueco en la definición) y <strong>argumento</strong> (valor pasado al llamar).</li>
+            <li>Explicar el alcance local frente al alcance global y diagnosticar <code>NameError</code> y <code>UnboundLocalError</code>.</li>
+            <li>Trazar paso a paso qué ocurre en memoria al invocar la misma función con distintos argumentos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En el cajero de kiosco del Módulo 6 viste lo cómodo que sería reutilizar un cálculo de descuento o un saludo en
+        distintos puntos del programa sin copiar y pegar las mismas cinco líneas cada vez. Si la tasa de impuesto cambia
+        mañana y pegaste la fórmula en diez lugares, basta olvidar uno para cobrar mal. En esta lección aprenderás a
+        empaquetar tareas con nombre propio mediante <strong>funciones</strong> (<code>def</code>).
+      </p>
+
+      <h2>1. Una receta con nombre: definir con <code>def</code> y llamar</h2>
+      <p>
+        El modelo mental más claro de una función es una <strong>receta con nombre</strong> guardada en un cuaderno.
+        Escribir la receta con <code>def nombre_funcion():</code> no cocina nada todavía: Python solo compila el bloque
+        indentado y lo guarda en memoria bajo ese nombre. Recién cuando la <strong>llamas</strong> escribiendo sus
+        paréntesis —por ejemplo <code>saludar_feria()</code>— Python salta al interior de la receta, ejecuta sus
+        instrucciones de arriba abajo y vuelve a la línea siguiente.
+      </p>
+      <p>
+        Justo en la primera línea del cuerpo suele escribirse un <strong><span lang="en">docstring</span></strong> entre triples comillas
+        <code>"""..."""</code>. Ese comentario estructurado explica brevemente qué hace la función y permite consultar su
+        propósito al instante mediante la función integrada <code>help()</code> o el atributo <code>__doc__</code>.
+        Separar el trabajo en funciones cortas cumple el principio de no repetir código: cuando necesitas corregir un
+        mensaje o una fórmula, editas una única definición y todo el programa se actualiza de inmediato.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-1-a">Si borras la línea <code>saludar_feria()</code> del siguiente código y dejas solo el bloque <code>def</code>, ¿aparecerá el saludo en pantalla?</label>
+          <textarea id="pred-m7-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No aparecería ningún saludo. <code>def</code> únicamente registra la función en memoria; solo la llamada con paréntesis ejecuta su cuerpo.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="greeter.py">
+        <textarea class="code-editor" spellcheck="false">def saludar_feria():
+    """Muestra un saludo de bienvenida para la feria del barrio."""
+    print("¡Bienvenido a la feria libre de Valparaíso!")
+
+saludar_feria()
+print("Documentación:", saludar_feria.__doc__)</textarea>
+      </div>
+
+      <div class="flow-diagram" id="m7-flow-fn" aria-label="Definir vs llamar una función">
+        <div class="flow-node" data-fn-step="0">
+          <div class="flow-node-title">1. Definir (<code>def</code>)</div>
+          <div class="flow-node-sub">Guarda la receta en memoria (aún no imprime nada)</div>
+        </div>
+        <div class="flow-arrow" data-fn-arrow="0" aria-hidden="true">→</div>
+        <div class="flow-node" data-fn-step="1">
+          <div class="flow-node-title">2. Llamar (<code>saludar()</code>)</div>
+          <div class="flow-node-sub">Ejecuta los pasos de la receta</div>
+        </div>
+        <div class="flow-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m7-fn-sim-btn">▶ Simular definición y llamada</button>
+          <span id="m7-fn-status" class="flow-status">Pulsa para ver la diferencia entre definir y llamar.</span>
+        </div>
+      </div>
+
+      <h2>2. Parámetros (huecos) frente a argumentos (valores)</h2>
+      <p>
+        Una receta fija sirve poco si siempre cocina lo mismo. Para que una función se adapte a cada situación, le
+        agregamos <strong>parámetros</strong> dentro de los paréntesis de <code>def</code>: son los huecos con nombre que
+        esperan recibir datos. Cuando llamas a la función, entregas <strong>argumentos</strong>: los valores concretos que
+        llenan esos huecos en esa ejecución puntual.
+      </p>
+      <p>
+        Cada llamada crea su propio espacio temporal en la pila de llamadas (<em>call stack</em>). Así puedes llamar a
+        <code>saludar_cliente("camila", "temuco")</code> y enseguida a <code>saludar_cliente("mateo", "córdoba")</code>
+        sin que la segunda llamada pise ni altere las variables de la primera. Cuando termina la ejecución de la función,
+        Python libera ese marco temporal y regresa a la línea siguiente del programa principal.
+      </p>
+
+      <div class="code-playground" data-filename="parametros_multiples.py">
+        <textarea class="code-editor" spellcheck="false">def saludar_cliente(nombre, ciudad):
+    """Imprime un saludo personalizado con nombre y ciudad."""
+    mensaje = f"Hola, {nombre.title()} desde {ciudad.title()}."
+    print(mensaje)
+
+saludar_cliente("camila", "temuco")
+saludar_cliente("mateo", "córdoba")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega una tercera llamada con tu propio nombre y ciudad. Luego intenta llamar a <code>saludar_cliente("ana")</code>
+          olvidando el segundo argumento y observa el mensaje exacto de <code>TypeError</code> que muestra Python.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m7-param-viz">
+        <div class="widget-title">Visualizador: el argumento viaja hacia el parámetro</div>
+        <div class="demo-controls">
+          <input type="text" class="judge-inputs-field" id="m7-pv-arg" value="ana" aria-label="Argumento" />
+          <button type="button" class="code-btn btn-viz-copy" id="m7-pv-run">Pasar argumento →</button>
+        </div>
+        <div class="mem-grid" id="m7-pv-grid"></div>
+      </div>
+
+      <h2>3. Alcance local frente a alcance global</h2>
+      <p>
+        Toda variable creada dentro de una función —incluidos sus parámetros— tiene <strong>alcance local</strong>: nace
+        al iniciar la llamada y desaparece por completo cuando la función termina. Desde adentro puedes <em>leer</em> una
+        variable global definida fuera de la función, pero desde afuera nunca puedes leer una variable local. Además, si
+        intentas reasignar una variable global dentro de una función con <code>+=</code> sin recibirla como parámetro,
+        Python detiene el programa con <code>UnboundLocalError</code>.
+      </p>
+      <p>
+        Esta separación entre alcance local y global es una ventaja enorme al depurar programas medianos: si dos funciones
+        distintas usan una variable auxiliar llamada <code>subtotal</code>, nunca chocan entre sí porque cada una vive en
+        su propio marco aislado. Para depurar una función, acostúmbrate a trazar en papel qué argumentos entran, qué valor
+        toma cada variable local línea a línea y qué ocurre al salir del marco.
+      </p>
+
+      <div class="code-playground" data-filename="scope_demo.py">
+        <textarea class="code-editor" spellcheck="false">moneda = "CLP"
+
+def mostrar_precio(monto):
+    etiqueta = f"Precio: {monto} {moneda}"
+    print(etiqueta)
+
+mostrar_precio(2500)
+print("Moneda global:", moneda)</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="error_scope_local.py" data-expected-error="NameError">
+        <textarea class="code-editor" spellcheck="false">def preparar_clave():
+    secreto = 42
+    print("Dentro:", secreto)
+
+preparar_clave()
+print(secreto)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: leer una variable local fuera de la función</div>
+        <p>
+          Intentar imprimir <code>secreto</code> fuera de <code>preparar_clave()</code> produce en Python 3.12:
+        </p>
+        <pre><code>NameError: name 'secreto' is not defined</code></pre>
+        <p>
+          La variable <code>secreto</code> dejó de existir en cuanto terminó la función. Si necesitas usar ese resultado
+          afuera, deberás devolverlo con <code>return</code> (lo verás en la Lección 3).
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: modificar una variable global con <code>+=</code> dentro de <code>def</code></div>
+        <p>
+          Si defines <code>total = 10</code> afuera y escribes <code>total += 1</code> dentro de una función sin pasarla
+          como parámetro, Python 3.12 lanza:
+        </p>
+        <pre><code>UnboundLocalError: cannot access local variable 'total' where it is not associated with a value</code></pre>
+        <p>
+          También recuerda que si olvidas un argumento obligatorio al llamar, verás
+          <code>TypeError: saludar() missing 1 required positional argument: 'nombre'</code>. Pasa siempre los datos
+          necesarios como parámetros y evita depender de variables globales mutables.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En <code>def cobrar(monto):</code> y la llamada <code>cobrar(1500)</code>, ¿qué es <code>1500</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: monto es el parámetro en la definición; 1500 es el valor concreto enviado en la llamada.">
+            <input type="radio" name="q-m7-1-1" value="a" /> El parámetro
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El argumento es el valor real que pasas al invocar la función.">
+            <input type="radio" name="q-m7-1-1" value="b" /> El argumento
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el docstring es el texto documental entre triples comillas al inicio de la función.">
+            <input type="radio" name="q-m7-1-1" value="c" /> El <span lang="en">docstring</span>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M6) Si lees una cantidad con <code>input()</code> antes de pasarla a una función que multiplica precios, ¿qué conversión necesitas?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: .strip() devuelve str; multiplicar una cadena por un entero la repite como texto.">
+            <input type="radio" name="q-m7-1-2" value="a" /> Solo <code>.strip()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: str() mantiene el valor como texto.">
+            <input type="radio" name="q-m7-1-2" value="b" /> <code>str()</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! int() o float() convierte el texto de input() en un número operable.">
+            <input type="radio" name="q-m7-1-2" value="c" /> <code>int()</code> o <code>float()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Defines <code>def f(): x = 5</code>, llamas a <code>f()</code> y luego ejecutas <code>print(x)</code> afuera. ¿Qué ocurre?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! x es una variable local de f() y deja de existir al terminar la llamada.">
+            <input type="radio" name="q-m7-1-3" value="a" /> Lanza <code>NameError</code> porque <code>x</code> es local
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: las variables locales no sobreviven fuera de la función.">
+            <input type="radio" name="q-m7-1-3" value="b" /> Imprime <code>5</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no imprime None por una variable inexistente; lanza NameError.">
+            <input type="radio" name="q-m7-1-3" value="c" /> Imprime <code>None</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>def</code> registra una receta en memoria; solo llamarla con paréntesis <code>()</code> ejecuta su cuerpo.</li>
+          <li>El parámetro es la variable en la firma; el argumento es el valor real entregado en cada llamada.</li>
+          <li>Usa docstrings <code>"""..."""</code> para documentar el propósito de cada función.</li>
+          <li>Las variables creadas dentro de una función son locales y desaparecen al terminar la llamada.</li>
+          <li>Evita mutar variables globales con <code>+=</code> dentro de <code>def</code> para no disparar <code>UnboundLocalError</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-2">Lección 2: Pasar argumentos</a> verás cómo combinar
+          argumentos posicionales, con nombre y valores por defecto sin caer en la trampa de los defaults mutables.
+        </p>
+      </section>
+
+  </main>
+</body>
+</html>

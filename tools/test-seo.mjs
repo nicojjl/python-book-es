@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { loadAllBookData } from "./load-book.mjs";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const BASE_URL = "https://nicojjl.github.io/python-book-es/";
+const { chapters } = loadAllBookData(ROOT);
+const chapterIds = new Set(chapters.map((c) => c.id));
+
+console.log("=== TESTS DE SEO, SITEMAP, CANONICALS Y JSON-LD ===");
+
+// 1. index.html
+const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${BASE_URL}"`), "index.html debe tener canonical absoluto");
+assert.match(indexHtml, /<meta property="og:site_name" content="Libro de Python"/, "index.html debe tener og:site_name");
+assert.match(indexHtml, /<meta property="og:image" content="https:\/\/nicojjl\.github\.io\/python-book-es\/assets\/og-image\.png"/, "index.html debe apuntar og:image a assets/og-image.png");
+assert.match(indexHtml, /<meta property="og:image:alt"/, "index.html debe tener og:image:alt");
+assert.match(indexHtml, /<meta name="twitter:card" content="summary_large_image"/, "index.html debe tener twitter:card");
+assert.match(indexHtml, /<noscript>/, "index.html debe incluir <noscript>");
+
+const indexLdMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+assert.ok(indexLdMatch, "index.html debe tener JSON-LD");
+const indexLd = JSON.parse(indexLdMatch[1]);
+assert.equal(indexLd.inLanguage, "es");
+assert.equal(indexLd.isAccessibleForFree, true);
+assert.equal(indexLd.aggregateRating, undefined, "No debe haber valoraciones inventadas en JSON-LD");
+assert.equal(indexLd.offers, undefined, "No debe haber precios inventados en JSON-LD");
+console.log("  ✅ index.html (canonical, OG, Twitter Card, JSON-LD válido, <noscript>)");
+
+// 2. Verificar que og:image existe en disco
+assert.ok(fs.existsSync(path.join(ROOT, "assets/og-image.png")), "assets/og-image.png debe existir");
+console.log("  ✅ assets/og-image.png verificado en disco");
+
+// 3. lecciones/<id>.html
+const canonicals = new Set([BASE_URL]);
+for (const ch of chapters) {
+  const fp = path.join(ROOT, "lecciones", `${ch.id}.html`);
+  assert.ok(fs.existsSync(fp), `Falta página prerenderizada: lecciones/${ch.id}.html`);
+  const html = fs.readFileSync(fp, "utf8");
+  const canMatch = html.match(/<link rel="canonical" href="(https:\/\/[^"]+)"/);
+  assert.ok(canMatch, `lecciones/${ch.id}.html debe tener canonical absoluto`);
+  assert.ok(!canonicals.has(canMatch[1]), `Canonical duplicado: ${canMatch[1]}`);
+  canonicals.add(canMatch[1]);
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, `lecciones/${ch.id}.html debe tener JSON-LD`);
+  const ld = JSON.parse(ldMatch[1]);
+  assert.equal(ld["@type"], "LearningResource");
+  assert.equal(ld.inLanguage, "es");
+}
+console.log(`  ✅ ${chapters.length} páginas en lecciones/ verificadas (canonicals únicos y JSON-LD parseable)`);
+
+// 4. robots.txt, sitemap.xml y 404.html
+const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
+assert.match(robots, new RegExp(`Sitemap:\\s*${BASE_URL}sitemap\\.xml`), "robots.txt debe apuntar al sitemap");
+
+const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+assert.equal(locs.length, chapters.length + 1, "sitemap.xml debe contener portada + todas las lecciones");
+for (const loc of locs) {
+  if (loc === BASE_URL) continue;
+  const m = loc.match(/\/lecciones\/([^/]+)\.html$/);
+  assert.ok(m && chapterIds.has(m[1]), `URL inválida en sitemap.xml: ${loc}`);
+}
+
+const notFound = fs.readFileSync(path.join(ROOT, "404.html"), "utf8");
+assert.match(notFound, /Página no encontrada/, "404.html debe tener mensaje en español");
+
+// 5. Service Worker no debe precachear lecciones/
+const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+assert.ok(!sw.includes("lecciones/"), "sw.js no debe incluir lecciones/ en su precaché");
+
+console.log("  ✅ robots.txt, sitemap.xml, 404.html y exclusión en sw.js verificados");
+console.log("\n✅ test:seo OK.");

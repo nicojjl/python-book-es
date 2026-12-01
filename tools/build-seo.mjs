@@ -1,0 +1,186 @@
+import fs from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
+import { loadAllBookData } from "./load-book.mjs";
+
+export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
+const OG_IMAGE_URL = `${BASE_URL}assets/og-image.png`;
+const OG_IMAGE_ALT = "El Lenguaje de Programación Python 3 — Libro interactivo en español";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const { chapters, modules } = loadAllBookData(ROOT);
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function stripTags(html) {
+  return String(html || "")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getLastModDate() {
+  try {
+    const out = execSync("git log -1 --format=%cs -- data/", {
+      cwd: ROOT,
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString("utf8")
+      .trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+const lastMod = getLastModDate();
+const leccionesDir = path.join(ROOT, "lecciones");
+fs.mkdirSync(leccionesDir, { recursive: true });
+
+// Limpiar lecciones obsoletas si existieran
+const validFiles = new Set(chapters.map((c) => `${c.id}.html`));
+for (const f of fs.readdirSync(leccionesDir)) {
+  if (f.endsWith(".html") && !validFiles.has(f)) {
+    fs.unlinkSync(path.join(leccionesDir, f));
+  }
+}
+
+const modTitleById = new Map(modules.map((m) => [m.id, m.title]));
+
+for (const ch of chapters) {
+  const modTitle = modTitleById.get(ch.moduleId) || "Libro de Python";
+  const plain = stripTags(ch.html);
+  const desc = (plain.slice(0, 155).trim() || `${ch.title} — ${modTitle}.`).replace(/\s+\S*$/, "") + "...";
+  const canonicalUrl = `${BASE_URL}lecciones/${ch.id}.html`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: ch.title,
+    description: desc,
+    url: canonicalUrl,
+    inLanguage: "es",
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    isPartOf: {
+      "@type": "Course",
+      name: "El Lenguaje de Programación Python — Libro Interactivo en Español",
+      url: BASE_URL,
+    },
+  };
+
+  const pageHtml = `<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(ch.title)} — Libro de Python</title>
+  <meta name="description" content="${escapeHtml(desc)}" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="${escapeHtml(ch.title)} — Libro de Python" />
+  <meta property="og:description" content="${escapeHtml(desc)}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(ch.title)} — Libro de Python" />
+  <meta name="twitter:description" content="${escapeHtml(desc)}" />
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <script>
+    (function () {
+      var target = "../index.html#${ch.id}";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#${ch.id}">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>${escapeHtml(modTitle)}</strong></p>
+    <h1>${escapeHtml(ch.title)}</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    ${ch.html}
+  </main>
+</body>
+</html>
+`;
+
+  fs.writeFileSync(path.join(leccionesDir, `${ch.id}.html`), pageHtml, "utf8");
+}
+
+// robots.txt
+const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${BASE_URL}sitemap.xml
+`;
+fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt, "utf8");
+
+// sitemap.xml
+const urls = [
+  { loc: BASE_URL, priority: "1.0" },
+  ...chapters.map((c) => ({
+    loc: `${BASE_URL}lecciones/${c.id}.html`,
+    priority: "0.7",
+  })),
+];
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (u) =>
+      `  <url>\n    <loc>${u.loc}</loc>${lastMod ? `\n    <lastmod>${lastMod}</lastmod>` : ""}\n    <priority>${u.priority}</priority>\n  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
+
+// 404.html
+const knownIdsJson = JSON.stringify(chapters.map((c) => c.id));
+const notFoundHtml = `<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página no encontrada — Libro de Python</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var known = new Set(${knownIdsJson});
+      var pathPart = window.location.pathname.replace(/\\/$/, "").split("/").pop() || "";
+      var slug = pathPart.replace(/\\.html$/i, "");
+      if (known.has(slug)) {
+        window.location.replace(${JSON.stringify(BASE_URL)} + "#" + slug);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" style="max-width:720px;margin:4rem auto;padding:0 1.5rem;">
+    <h1>Página no encontrada (404)</h1>
+    <p>La ruta solicitada no existe en <strong>Libro de Python</strong> o cambió de dirección.</p>
+    <p><a href="${BASE_URL}" class="code-btn run-btn" style="display:inline-block;padding:10px 16px;text-decoration:none;">Volver a la portada</a></p>
+  </main>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(ROOT, "404.html"), notFoundHtml, "utf8");
+
+console.log(`✅ SEO generado: ${chapters.length} páginas en lecciones/, robots.txt, sitemap.xml y 404.html.`);

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen de la Ruta: Web y APIs — Libro de Python</title>
+  <meta name="description" content="Resumen de la Ruta: Web y APIs en Python En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo..." />
+  <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/mweb-resumen.html" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_419" />
+  <meta property="og:site_name" content="Libro de Python" />
+  <meta property="og:title" content="Resumen de la Ruta: Web y APIs — Libro de Python" />
+  <meta property="og:description" content="Resumen de la Ruta: Web y APIs en Python En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo..." />
+  <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/mweb-resumen.html" />
+  <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resumen de la Ruta: Web y APIs — Libro de Python" />
+  <meta name="twitter:description" content="Resumen de la Ruta: Web y APIs en Python En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo..." />
+  <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Resumen de la Ruta: Web y APIs","description":"Resumen de la Ruta: Web y APIs en Python En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo...","url":"https://nicojjl.github.io/python-book-es/lecciones/mweb-resumen.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script>
+    (function () {
+      var target = "../index.html#mweb-resumen";
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
+    <p><a href="../index.html#mweb-resumen">Abrir esta lección en la aplicación interactiva</a> · <a href="../index.html">Ir a la portada</a></p>
+    <p><strong>Ruta: Web y APIs</strong></p>
+    <h1>Resumen de la Ruta: Web y APIs</h1>
+    <noscript>
+      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+    </noscript>
+    <h1>Resumen de la Ruta: Web y APIs en Python</h1>
+<p>En esta ruta opcional aprendiste cómo funciona HTTP por dentro, cómo diseñar contratos JSON limpios y cómo probar tanto clientes como servidores en memoria sin depender de la red real ni de librerías externas.</p>
+<h2>Tabla maestra: situación en la API → código de estado HTTP</h2>
+<table class="summary-table">
+  <thead><tr><th scope="col">Situación</th><th scope="col">Código HTTP</th><th scope="col">Qué debe hacer tu API o cliente</th></tr></thead>
+  <tbody>
+    <tr><td>Consulta exitosa (<code>GET</code>)</td><td><code>200 OK</code></td><td>Devolver el JSON del recurso con <code>Content-Type: application/json; charset=utf-8</code>.</td></tr>
+    <tr><td>Recurso creado (<code>POST</code> válido)</td><td><code>201 Created</code></td><td>Confirmar la creación o movimiento con el nuevo estado serializado.</td></tr>
+    <tr><td>JSON sintácticamente roto</td><td><code>400 Bad Request</code></td><td>Capturar <code>JSONDecodeError</code> sin tocar el repositorio.</td></tr>
+    <tr><td>Token ausente o inválido</td><td><code>401 Unauthorized</code></td><td>Rechazar antes de ejecutar lógica usando <code>hmac.compare_digest</code>.</td></tr>
+    <tr><td>Ruta o recurso inexistente</td><td><code>404 Not Found</code></td><td>Informar que el identificador o ruta no existe sin crear nada.</td></tr>
+    <tr><td>Conflicto de negocio (ej. sobregiro o cupo ocupado)</td><td><code>409 Conflict</code></td><td>Revertir o abortar la operación dejando intacto el saldo o estado previo.</td></tr>
+    <tr><td>Cuerpo excede límite permitido</td><td><code>413 Payload Too Large</code></td><td>Rechazar antes de parsear el JSON para proteger la memoria.</td></tr>
+    <tr><td>JSON válido pero campos faltantes o tipos/valores inválidos</td><td><code>422 Unprocessable Entity</code></td><td>Validar esquema y reglas antes de escribir en el repositorio.</td></tr>
+    <tr><td>Error interno inesperado o caída remota</td><td><code>500</code> / <code>503</code></td><td>El cliente puede reintentar solo peticiones <code>GET</code> de forma acotada.</td></tr>
+  </tbody>
+</table>
+<h2>Principios de arquitectura para pruebas deterministas sin red</h2>
+<p>Para probar clientes HTTP sin depender de internet ni exponer credenciales, inyecta siempre una función de transporte que devuelva respuestas predefinidas (<code>200</code>, <code>404</code>, <code>500</code>, JSON roto o <code>TimeoutError</code>) y construye tus URLs exclusivamente con <code>urllib.parse.urlencode</code> y <code>quote</code>.</p>
+<p>Del lado del servidor, modela tu API como una función pura <code>manejar(solicitud, repo)</code> o una función WSGI compatible con <code>wsgiref.util</code>. Valida primero la autenticación, el tamaño del cuerpo, el formato JSON y las reglas de dominio antes de mutar el repositorio, y serializa las respuestas con <code>sort_keys=True</code> para garantizar determinismo total.</p>
+<h2>Lista de verificación antes de pasar a Mini Banco v9</h2>
+<ul>
+  <li>Ningún módulo o prueba usa <code>eval()</code>, <code>exec()</code> ni concatena parámetros de URL a mano.</li>
+  <li>Toda petición de escritura inválida (<code>400</code>, <code>401</code>, <code>409</code>, <code>422</code>) deja el estado del repositorio exactamente igual que antes.</li>
+  <li>Cualquier ejemplo de servidor con puerto (<code>http.server</code>, Flask, FastAPI) o llamada a red real está claramente separado como referencia de ejecución local en tu computador con Python 3.12.</li>
+</ul>
+<p>Al dominar estos principios puedes diseñar, probar y mantener APIs limpias y seguras en cualquier <span lang="en">framework</span> moderno, conservando siempre una separación clara entre la capa HTTP, la validación de entradas y el repositorio de persistencia.</p>
+<p>Recuerda además que probar tus clientes con transporte inyectable y tus <span lang="en">endpoints</span> con funciones puras te permite verificar cada código de estado (<code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>404</code>, <code>409</code>, <code>413</code>, <code>422</code>) en milisegundos sin depender de redes externas ni exponer secretos reales en tu repositorio.</p>
+
+  </main>
+</body>
+</html>
