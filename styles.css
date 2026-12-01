@@ -3357,11 +3357,12 @@ body.sidebar-collapsed .sidebar {
   gap: 8px;
   font-size: 1rem;
   font-weight: 800;
-  color: var(--fg);
+  color: #ffffff;
 }
 .nav-course-logo {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  color: var(--accent);
+  border-radius: 50%;
+  object-fit: cover;
 }
