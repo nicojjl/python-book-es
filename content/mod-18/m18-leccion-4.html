@@ -1,0 +1,138 @@
+<h1>Lección 4. Programación asíncrona I: corrutinas y bucle de eventos</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-leccion-3">Pools y multiprocessing (M18-L3)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Escribir corrutinas con <code>async def</code> y ceder el control al bucle de eventos con <code>await</code>.</li>
+      <li>Ejecutar programas asíncronos de forma portable con <code>asyncio.run(main())</code> y combinar corrutinas con <code>asyncio.gather</code>.</li>
+      <li>Evitar las trampas clásicas: corrutinas sin esperar, <code>time.sleep</code> bloqueante y bucle ya activo.</li>
+    </ul>
+  </div>
+</section>
+<p>A diferencia de hilos y procesos —que dependen del sistema operativo—, <strong><code>asyncio</code> corre de verdad tanto en CPython 3.12 como en el navegador con Pyodide 0.26.4</strong>. Volviendo a nuestra analogía de la cocina, <code>asyncio</code> es un cocinero ágil que jamás se queda mirando una olla: en cuanto pone a hervir algo (<code>await</code>), suelta voluntariamente el turno al <strong>bucle de eventos</strong> para atender el siguiente pedido.</p>
+<h2>1. Corrutinas, <code>await</code> y <code>asyncio.run(main())</code></h2>
+<p>Una función definida con <code>async def</code> no ejecuta su cuerpo al ser llamada: devuelve un <strong>objeto corrutina</strong> que solo avanza cuando alguien la espera con <code>await</code> o la entrega al bucle de eventos mediante <code>asyncio.run(main())</code>. Dentro de una corrutina, <code>await asyncio.sleep(0)</code> cede el turno inmediatamente al bucle de eventos sin bloquear ni introducir retardos reales, lo que nos permite comprobar el intercalado cooperativo de forma 100 % determinista.</p>
+<div class="callout callout-info">
+  <strong>Nota sobre <code>await</code> de nivel superior vs <code>asyncio.run(main())</code>:</strong> algunos notebooks y consolas web permiten escribir <code>await main()</code> directamente afuera de una función, pero en un script estándar de Python 3.12 (y en el validador del libro) eso produce <code>SyntaxError</code>. En este módulo preferimos siempre la forma portable <strong><code>asyncio.run(main())</code></strong>.
+</div>
+<div id="m18-async-demo" class="viz-card"></div>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si ejecutas dos corrutinas con <code>asyncio.gather(tarea('A'), tarea('B'))</code> y cada una imprime inicio, hace <code>await asyncio.sleep(0)</code> e imprime fin, ¿en qué orden exacto aparecerán las 4 líneas?</p>
+</details>
+<div class="code-playground" data-filename="asyncio_intercalado.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+
+async def consultar_sucursal(nombre, registro):
+    registro.append(f"inicio:{nombre}")
+    await asyncio.sleep(0)
+    registro.append(f"fin:{nombre}")
+    return f"OK-{nombre}"
+
+async def main():
+    traza = []
+    resultados = await asyncio.gather(
+        consultar_sucursal("Valparaiso", traza),
+        consultar_sucursal("Lima", traza),
+        consultar_sucursal("Bogota", traza),
+    )
+    print("Traza cooperativa:", traza)
+    print("Resultados ordenados:", resultados)
+
+asyncio.run(main())</textarea>
+</div>
+<p>Entender el papel del <strong>bucle de eventos</strong> (<em><span lang="en">event loop</span></em>) elimina casi toda la confusión inicial con <code>asyncio</code>. A diferencia de los hilos del sistema operativo —donde el kernel interrumpe tu código en cualquier instrucción sin avisar (multitarea expropiativa)—, en <code>asyncio</code> la multitarea es <strong>cooperativa</strong>: una corrutina nunca es interrumpida mientras ejecuta código Python normal; solo cede el control en los puntos explícitos marcados con <code>await</code>. Esa propiedad vuelve mucho más fácil razonar sobre tu programa porque sabes exactamente en qué líneas puede entrar otra tarea.</p>
+<p>Sin embargo, esa misma cooperación conlleva una responsabilidad estricta: cualquier operación bloqueante dentro de una corrutina —como <code>time.sleep()</code>, una lectura de archivo enorme sin delegar o un bucle matemático de varios segundos sin pausas— monopoliza el único hilo del bucle de eventos y congela todas las demás tareas pendientes. Cuando necesites combinar una librería bloqueante antigua dentro de un flujo <code>asyncio</code> en CPython local, la biblioteca estándar ofrece <code>await asyncio.to_thread(funcion_bloqueante, *args)</code> para enviarla a un hilo auxiliar sin detener el bucle principal.</p>
+<p>En la práctica diaria, organiza siempre tu aplicación asíncrona con una única función raíz <code>async def main():</code> invocada una sola vez con <code>asyncio.run(main())</code>, y coordina las operaciones concurrentes internas con <code>asyncio.gather()</code> o tareas explícitas.</p>
+<h2>2. Serie (<code>await</code> uno tras otro) frente a concurrencia (<code>asyncio.gather</code>)</h2>
+<p>Un error muy común al empezar con <code>asyncio</code> es escribir <code>r1 = await f(1); r2 = await f(2)</code> dentro de la misma corrutina esperando que corran a la vez. Ese código sigue siendo <strong>completamente secuencial</strong>: la segunda corrutina ni siquiera se inicia hasta que la primera termina. Para lanzarlas concurrentemente debes agruparlas con <code>await asyncio.gather(...)</code>, que además garantiza devolver la lista de resultados en el mismo orden en que pasaste las corrutinas.</p>
+<div class="code-playground" data-filename="asyncio_serie_vs_gather.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+
+async def paso(nombre, log):
+    log.append(f"abre-{nombre}")
+    await asyncio.sleep(0)
+    log.append(f"cierra-{nombre}")
+    return nombre
+
+async def main():
+    log_serie = []
+    await paso("A", log_serie)
+    await paso("B", log_serie)
+
+    log_gather = []
+    await asyncio.gather(paso("A", log_gather), paso("B", log_gather))
+
+    print("Serie: ", log_serie)
+    print("Gather:", log_gather)
+
+asyncio.run(main())</textarea>
+</div>
+<p>Observa también la diferencia entre crear una corrutina y programarla como tarea activa: llamar a <code>consultar_sucursal("Lima", traza)</code> solo construye el objeto corrutina en memoria sin ejecutar ni una línea todavía. Recién cuando pasas ese objeto a <code>await</code>, a <code>asyncio.gather(...)</code> o a <code>asyncio.create_task(...)</code> el bucle de eventos comienza a avanzar su ejecución paso a paso. Esta separación explícita te permite componer flujos complejos de manera predecible: puedes construir primero la lista completa de corrutinas que corresponden a tus sucursales, validar que la lista no esté vacía y luego dispararlas todas juntas en un solo punto con <code>await asyncio.gather(*tareas)</code>.</p>
+<p>Mantener la disciplina de nunca mezclar llamadas bloqueantes de red o disco dentro de funciones <code>async def</code> garantiza que el bucle de eventos responda siempre en milisegundos y que tus pruebas sigan siendo reproducibles tanto en Pyodide como en CPython 3.12.</p>
+<h2>3. Trampas reales de <code>asyncio</code> en Python 3.12</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Llamar una corrutina sin <code>await</code>:</strong> si escribes <code>saludar()</code> olvidando <code>await</code>, el cuerpo nunca corre y Python 3.12 emite el aviso real <code>RuntimeWarning: coroutine 'saludar' was never awaited</code>. Tampoco uses jamás <code>time.sleep()</code> dentro de una corrutina porque congela todo el bucle de eventos.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Llamar a <code>asyncio.run()</code> dentro de un bucle ya activo:</strong> invocar <code>asyncio.run()</code> desde una función <code>async def</code> que ya está corriendo falla en Python 3.12 con el error real: <code>RuntimeError: asyncio.run() cannot be called from a running event loop</code>. Dentro de una corrutina usa siempre <code>await</code>.
+</div>
+<div class="code-playground" data-filename="asyncio_trampas_reales.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+
+async def interna():
+    return "listo"
+
+async def main():
+    # 1. Error real si intentas llamar asyncio.run() dentro de un bucle activo:
+    coro = interna()
+    try:
+        asyncio.run(coro)
+    except RuntimeError as err:
+        print("Error real:", type(err).__name__, "->", err)
+    finally:
+        coro.close()  # cerramos la corrutina no esperada para evitar RuntimeWarning
+
+    # 2. Forma correcta dentro de async def:
+    print("Con await:", await interna())
+
+asyncio.run(main())</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 4.</strong> En Mini Banco v6, consultar múltiples sucursales con <code>asyncio.gather</code> nos permitirá recolectar lotes de extractos de forma concurrente y recibir los resultados en el orden determinista de la lista de sucursales.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué ocurre si ejecutas <code>r1 = await f(); r2 = await g()</code> en vez de <code>await asyncio.gather(f(), g())</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Para que avancen concurrentemente debes usar gather o create_task."><input type="radio" name="m18l4q1" value="a" /> <code>g()</code> no empieza hasta que <code>f()</code> termine por completo (ejecución secuencial).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: await seguido espera secuencialmente y asyncio usa un solo hilo."><input type="radio" name="m18l4q1" value="b" /> Ambas corren en paralelo en dos núcleos distintos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es sintácticamente válido, solo que pierde la concurrencia."><input type="radio" name="m18l4q1" value="c" /> Lanza <code>RuntimeError</code> automáticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: ¿por qué los extractos recibidos desde sucursales externas deben normalizarse con <code>unicodedata.normalize('NFC', texto)</code> antes de compararse?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Normalizar en la frontera evita duplicados invisibles."><input type="radio" name="m18l4q2" value="a" /> Porque tildes compuestas y descompuestas (NFD) se ven iguales pero fallan al comparar con <code>==</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: asyncio maneja str Unicode sin problemas."><input type="radio" name="m18l4q2" value="b" /> Porque <code>asyncio</code> no soporta cadenas Unicode.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: normalize recibe y devuelve str."><input type="radio" name="m18l4q2" value="c" /> Porque convierte texto a bytes.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Por qué nunca debes usar <code>time.sleep(2)</code> dentro de una corrutina <code>async def</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Usa siempre await asyncio.sleep(...) para ceder el control."><input type="radio" name="m18l4q3" value="a" /> Porque bloquea todo el hilo del bucle de eventos e impide que cualquier otra corrutina avance.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sí existe, pero es bloqueante."><input type="radio" name="m18l4q3" value="b" /> Porque <code>time.sleep</code> no existe en Python 3.12.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: funciona en cualquier hilo, pero congela el bucle de eventos."><input type="radio" name="m18l4q3" value="c" /> Porque solo funciona en <code>multiprocessing</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) <code>async def</code> define una corrutina; <code>await</code> cede el turno al bucle de eventos. (2) Usa siempre <code>asyncio.run(main())</code> como punto de entrada portable. (3) <code>asyncio.gather()</code> ejecuta corrutinas concurrentemente y devuelve resultados en el orden original. (4) Evita <code>time.sleep()</code> dentro de corrutinas y nunca llames <code>asyncio.run()</code> dentro de un bucle ya activo. (5) Toda corrutina creada debe esperarse con <code>await</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 5 controlarás límites de concurrencia con <code>Semaphore</code>, colas <code>asyncio.Queue</code> y cancelación con <code>wait_for</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e18-3"></div>
+<div class="exercise-mount" data-exercise-id="ej-m18-4-2"></div>

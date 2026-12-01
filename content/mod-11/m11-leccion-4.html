@@ -1,0 +1,177 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m4-leccion-2">Condicionales (M4-L2)</a>, <a href="#m5-leccion-3">Tuplas (M5-L3)</a> y <a href="#m11-leccion-3">Desempaquetado (M11-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Desestructurar comandos en forma de secuencias y diccionarios con <code>match / case</code>.</li>
+            <li>Restringir patrones mediante guardas <code>if</code> sin anidar condicionales innecesarios.</li>
+            <li>Evitar la captura accidental de constantes usando literales o atributos con punto (<code>Enum</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 11 · Lección 4: match / case (Python 3.10+)</h1>
+
+      <p>Piensa en la consola de una terminal de buses interurbanos en Santiago: recibe órdenes con formas muy distintas, como <code>("salir",)</code>, <code>("boleto", "Valdivia", 2)</code> o un diccionario <code>{"tipo": "pago", "monto": 12500}</code>. Verificar cada mensaje con cadenas de <code>if isinstance(...) and len(...)</code> se vuelve enseguida un laberinto difícil de leer y propenso a olvidos. Desde Python 3.10, la sentencia <code>match / case</code> inspecciona la <strong>forma</strong> de los datos y desempaqueta sus piezas en un solo paso, haciendo que cada regla parezca una especificación legible.</p>
+
+      <h2>1. Patrones de secuencias y captura de variables</h2>
+      <p>Observa primero la forma larga con <code>if / elif</code> para reconocer una tupla de tres elementos que representa un boleto:</p>
+      <pre><code># Forma larga (comprobaciones manuales de tipo y longitud)
+if isinstance(cmd, tuple) and len(cmd) == 3 and cmd[0] == "boleto":
+    destino, cantidad = cmd[1], cmd[2]
+    print(f"{cantidad} boleto(s) a {destino}")</code></pre>
+      <p>Con <code>match / case</code> declaras directamente el molde que esperas. Los literales como <code>"boleto"</code> o <code>"salir"</code> se comparan por igualdad exacta, mientras que los nombres libres como <code>destino</code> y <code>cantidad</code> capturan los valores de esas posiciones. Igual que en el desempaquetado de la lección anterior, puedes usar <code>*escalas</code> para capturar una cantidad variable de elementos intermedios o finales. Además, puedes combinar varias alternativas equivalentes en un solo caso mediante el operador <code>|</code> (por ejemplo <code>case ("salir",) | ("q",):</code>) sin duplicar el cuerpo de la rama. El comodín <code>case _:</code> coincide con cualquier valor no reconocido y siempre va al final.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente, ¿qué cadena devolverá <code>interpretar(("ruta", "Arica", "Iquique", "Antofagasta"))</code> gracias al patrón con <code>*escalas</code>? ¿Y qué devolverá <code>("ayuda",)</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="match_secuencias.py">
+        <textarea class="code-editor" spellcheck="false">def interpretar(cmd):
+    match cmd:
+        case ("salir",):
+            return "Cerrando sesión"
+        case ("boleto", destino, cantidad):
+            return f"{cantidad} boleto(s) a {destino}"
+        case ("ruta", origen, *escalas):
+            return f"Desde {origen} con {len(escalas)} parada(s)"
+        case _:
+            return "Comando desconocido"
+
+print(interpretar(("boleto", "Valdivia", 2)))
+print(interpretar(("ruta", "Arica", "Iquique", "Antofagasta")))
+print(interpretar(("ayuda",)))</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Añade una nueva rama <code>case ("cancelar", codigo):</code> antes de <code>case _:</code> que devuelva <code>f"Reserva {codigo} cancelada"</code> y pruébala llamando a <code>interpretar(("cancelar", "BUS-402"))</code>. Después verifica qué ocurre si pasas una tupla con un argumento adicional inesperado: comprobarás que cae limpiamente en la rama comodín <code>case _:</code> sin lanzar errores de índice.</p>
+      </div>
+
+      <h2>2. Patrones de diccionarios y guardas (<code>if</code>)</h2>
+      <p>Los patrones de diccionarios comprueban que existan determinadas claves con valores o moldes compatibles e ignoran cualquier clave adicional presente en el diccionario (como <code>"moneda"</code> o <code>"hora"</code>). Eso encaja muy bien con mensajes JSON recibidos desde APIs o formularios. Además, puedes añadir una <strong>guarda</strong> <code>if condicion</code> después del patrón: Python primero verifica que la forma coincida, liga las variables capturadas y solo entra a la rama si la guarda resulta verdadera; si es falsa, continúa probando los casos siguientes.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>¿Qué rama atenderá el evento <code>{"tipo": "pago", "monto": -500}</code> cuando la primera rama exige la guarda <code>if monto &gt; 0</code>? ¿Importa que el primer evento tenga la clave extra <code>"moneda"</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="match_diccionarios.py">
+        <textarea class="code-editor" spellcheck="false">def procesar_evento(evento):
+    match evento:
+        case {"tipo": "pago", "monto": monto} if monto > 0:
+            return f"Pago aprobado por ${monto}"
+        case {"tipo": "pago", "monto": monto}:
+            return f"Monto inválido: {monto}"
+        case {"tipo": "aviso", "texto": msg}:
+            return f"Aviso: {msg}"
+        case _:
+            return "Evento ignorado"
+
+print(procesar_evento({"tipo": "pago", "monto": 12500, "moneda": "CLP"}))
+print(procesar_evento({"tipo": "pago", "monto": -500}))
+print(procesar_evento({"tipo": "aviso", "texto": "Andén 4 habilitado"}))</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Prueba pasar a <code>procesar_evento</code> un pago con <code>"monto": 0</code> y observa qué rama lo captura. Luego añade una rama nueva <code>case {"tipo": "reembolso", "monto": m} if m &gt; 0:</code> antes de <code>case _:</code> para comprobar que el orden de los patrones define la prioridad de evaluación.</p>
+      </div>
+
+      <p>También puedes restringir el tipo esperado directamente en el patrón usando clases incorporadas como <code>int(n)</code> o <code>str(texto)</code>: por ejemplo, <code>case {"tipo": "pago", "monto": int(monto)} if monto &gt; 0:</code> rechaza automáticamente cadenas como <code>"12500"</code> sin tener que escribir llamadas separadas a <code>isinstance()</code>. Esta combinación de molde, verificación de tipo y guarda es lo que convierte a <code>match / case</code> en una herramienta tan clara para validar mensajes externos.</p>
+
+      <h3>Simulador interactivo de <code>match / case</code></h3>
+      <div id="m11-match-demo" class="viz-card"></div>
+
+      <h2>3. Constantes con punto y la trampa de la captura de nombres</h2>
+      <p>Esta es la sutileza que más sorprende a quien viene de <code>switch</code> en otros lenguajes: en <code>match / case</code>, un identificador simple sin punto —como <code>case OK:</code>— <strong>NO</strong> compara contra la variable <code>OK</code>, sino que actúa como patrón de captura que coincide con cualquier valor y sobrescribe <code>OK</code>. Para comparar por valor contra una constante debes usar un <strong>nombre con punto</strong>, como un atributo de una enumeración <code>Enum</code> (por ejemplo <code>Estado.OK</code>).</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Como <code>Estado.OK</code> y <code>Estado.PENDIENTE</code> llevan punto, Python los compara por valor. ¿Qué imprime <code>describir(Estado.PENDIENTE)</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="match_enum_const.py">
+        <textarea class="code-editor" spellcheck="false">from enum import Enum
+
+class Estado(Enum):
+    OK = 200
+    PENDIENTE = 202
+    ERROR = 500
+
+def describir(estado):
+    match estado:
+        case Estado.OK:
+            return "Operación completada"
+        case Estado.PENDIENTE:
+            return "En cola de proceso"
+        case Estado.ERROR:
+            return "Fallo del servicio"
+        case _:
+            return "Estado no catalogado"
+
+print(describir(Estado.OK))
+print(describir(Estado.PENDIENTE))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: escribir <code>case CONSTANTE:</code> sin punto</div>
+        <p>Si escribes <code>case OK:</code> antes de otros casos pensando que comparará con <code>OK = 200</code>, Python 3.12 ni siquiera ejecuta el programa y lanza <code>SyntaxError: name capture 'OK' makes remaining patterns unreachable</code>. Usa siempre literales (<code>200</code>, <code>"ok"</code>) o atributos con punto (<code>Estado.OK</code>).</p>
+      </div>
+
+      <p>Por último, conviene saber cuándo <strong>no</strong> necesitas <code>match / case</code>. Si solo comparas una variable contra dos valores simples (<code>if edad &gt;= 18:</code>), un <code>if / else</code> tradicional sigue siendo más directo. Y si solo traduces una clave exacta a un resultado fijo sin desestructurar tuplas ni diccionarios, un diccionario de búsqueda (como verás con funciones en el Módulo 12) resulta igual de claro y más compacto. Reserva <code>match / case</code> para cuando realmente inspeccionas la forma de datos compuestos, etiquetas de comandos o mensajes heterogéneos.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: colocar <code>case _:</code> antes de los casos específicos</div>
+        <p>Como <code>match</code> evalúa de arriba hacia abajo y <code>_</code> captura cualquier entrada, poner <code>case _:</code> antes de otras ramas las vuelve inalcanzables y también provoca un <code>SyntaxError</code>. Déjalo siempre como último recurso.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Por qué conviene usar <code>Estado.OK</code> (con punto) en lugar de una variable suelta <code>OK</code> dentro de un <code>case</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: las mayúsculas son completamente válidas en Python; el detalle es la regla de captura de match."><input type="radio" name="m11l4q1" value="a" /> Porque las variables en mayúsculas están prohibidas en Python.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Un nombre con punto como Estado.OK se compara por valor; un nombre sin punto captura cualquier entrada."><input type="radio" name="m11l4q1" value="b" /> Porque un nombre sin punto captura cualquier valor en lugar de compararlo.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: match funciona con literales, secuencias, diccionarios y clases, no solo con Enum."><input type="radio" name="m11l4q1" value="c" /> Porque <code>match</code> solo acepta clases <code>Enum</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M10) Al diseñar pruebas unitarias para una función con <code>match / case</code>, ¿qué caso borde debes incluir siempre además de los comandos válidos?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: repetir el mismo comando válido no ejercita las demás ramas ni el comodín."><input type="radio" name="m11l4q2" value="a" /> Solo repetir el primer comando válido tres veces.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: match / case requiere pruebas como cualquier otra estructura de control."><input type="radio" name="m11l4q2" value="b" /> Ninguno: el bloque <code>match</code> se verifica solo.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M10: probar un comando desconocido verifica la rama comodín case _: y evita regresiones."><input type="radio" name="m11l4q2" value="c" /> Un comando desconocido o mal formado para ejercitar la rama <code>case _:</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Coincide <code>{"tipo": "pago", "monto": 50, "moneda": "USD"}</code> con <code>case {"tipo": "pago", "monto": m}:</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Los patrones de diccionario comprueban las claves declaradas e ignoran claves extra como 'moneda'."><input type="radio" name="m11l4q3" value="a" /> Sí, captura <code>m = 50</code> e ignora <code>"moneda"</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: en Python, los patrones de diccionario son parciales y permiten claves adicionales."><input type="radio" name="m11l4q3" value="b" /> No, porque sobra la clave <code>"moneda"</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: si una clave no coincide o falta, el patrón simplemente no hace match y pasa al siguiente case."><input type="radio" name="m11l4q3" value="c" /> Lanza <code>KeyError</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>match / case</code> inspecciona la estructura de secuencias y diccionarios mientras desempaqueta sus valores.</li>
+          <li>Las guardas <code>if condicion</code> filtran un patrón solo después de que la forma haya coincidido.</li>
+          <li>Los patrones de diccionario verifican las claves nombradas e ignoran las adicionales.</li>
+          <li>Usa literales o nombres con punto (<code>Enum</code>) para comparar constantes; un nombre sin punto captura todo.</li>
+          <li>Coloca siempre el comodín <code>case _:</code> al final para manejar entradas no previstas.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> consolida todo el estilo idiomático en el <a href="#m11-resumen">Resumen del Módulo 11</a> antes de pasar a programación funcional en el Módulo 12.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e11-8"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m11-4-2"></div>

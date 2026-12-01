@@ -1,0 +1,186 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-leccion-1">Big-O (M16-L1)</a> y <a href="#m12-leccion-5">Recursión (M12-L5)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Implementar búsqueda binaria iterativa <code>O(log n)</code> sin caer en bucles infinitos ni errores <em>off-by-one</em>.</li>
+            <li>Escribir desde cero ordenamiento por inserción (<code>O(n²)</code>) y Merge Sort (<code>O(n log n)</code>).</li>
+            <li>Explicar la estabilidad de Timsort y usar <code>sorted(..., key=...)</code> con múltiples criterios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 4: Búsqueda y ordenamiento</h1>
+
+      <p>Piensa en buscar el apellido «Morales» en una guía ordenada de 100 000 clientes de una cooperativa: nunca empiezas en la página 1 leyendo uno por uno (<code>O(n)</code>); abres por la mitad, descartas toda una mitad de golpe y repites hasta llegar en menos de 17 pasos (<code>O(log n)</code>). Ese salto solo es posible si los datos están <strong>ordenados</strong>. En esta lección implementarás a mano la búsqueda binaria, el ordenamiento por inserción y Merge Sort, entendiendo sus trazas paso a paso y su costo real.</p>
+
+      <h2>1. Búsqueda binaria a mano: <code>O(log n)</code> e invariante de límites</h2>
+      <p><strong>Problema:</strong> encontrar la posición de <code>objetivo</code> en una lista ordenada ascendentemente. <strong>Idea:</strong> mantén el intervalo cerrado <code>[izq, der]</code> donde todavía puede vivir el objetivo. Calcula <code>medio = (izq + der) // 2</code>: si <code>lista[medio] == objetivo</code> terminas; si es menor, descartas toda la mitad izquierda haciendo <code>izq = medio + 1</code>; si es mayor, haces <code>der = medio - 1</code>. Si el bucle termina (<code>izq &gt; der</code>), el elemento no existe y devuelves <code>-1</code>.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Paso</th><th scope="col"><code>izq</code></th><th scope="col"><code>der</code></th><th scope="col"><code>medio</code></th><th scope="col"><code>lista[medio]</code> vs <code>23</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0</td><td>6</td><td>3</td><td><code>16 &lt; 23</code> → <code>izq = 4</code></td></tr>
+          <tr><td>2</td><td>4</td><td>6</td><td>5</td><td><code>30 &gt; 23</code> → <code>der = 4</code></td></tr>
+          <tr><td>3</td><td>4</td><td>4</td><td>4</td><td><code>23 == 23</code> → encontrado en índice 4</td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Buscamos el número <code>777</code> dentro de una lista ordenada de <code>1024</code> enteros contando las comparaciones. ¿Será menor o igual a <code>11</code> pasos?</p>
+      </details>
+
+      <div class="code-playground" data-filename="busqueda_binaria_mano.py">
+        <textarea class="code-editor" spellcheck="false">def busqueda_binaria(lista, objetivo):
+    # Invariante: si objetivo está en lista, su índice pertenece a [izq, der]
+    izq, der = 0, len(lista) - 1
+    comparaciones = 0
+    while izq <= der:
+        medio = (izq + der) // 2
+        comparaciones += 1
+        if lista[medio] == objetivo:
+            return medio, comparaciones
+        elif lista[medio] < objetivo:
+            izq = medio + 1
+        else:
+            der = medio - 1
+    return -1, comparaciones
+
+datos = list(range(1024))
+print("Buscar 777:", busqueda_binaria(datos, 777))
+print("Buscar 2000 (ausente):", busqueda_binaria(datos, 2000))</textarea>
+      </div>
+
+      <h2>2. Ordenamiento por inserción (<code>O(n²)</code>) frente a Merge Sort (<code>O(n log n)</code>)</h2>
+      <p><strong>Ordenamiento por inserción:</strong> igual que al ordenar cartas en tu mano, mantiene un prefijo ordenado a la izquierda y desliza cada elemento nuevo hacia atrás hasta su hueco exacto. Es simple, <strong>estable</strong> y rápido (<code>O(n)</code>) si la lista ya está casi ordenada, pero <code>O(n²)</code> en el peor caso.</p>
+      <p><strong>Merge Sort (divide y vencerás):</strong> divide la lista por la mitad recursivamente hasta listas de tamaño 1 (ya ordenadas por definición) y luego <strong>mezcla</strong> dos mitades ordenadas en tiempo lineal <code>O(n)</code>. Como hay <code>log₂(n)</code> niveles de división y cada nivel hace <code>O(n)</code> trabajo al mezclar, garantiza siempre <code>O(n log n)</code> en mejor, promedio y peor caso, usando <code>O(n)</code> espacio extra.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ejecutamos tanto <code>ordenar_insercion</code> como <code>merge_sort</code> sobre <code>[38, 27, 43, 3, 9, 82, 10]</code>. ¿Producen exactamente el mismo resultado sin mutar la lista original?</p>
+      </details>
+
+      <div class="code-playground" data-filename="insercion_y_mergesort.py">
+        <textarea class="code-editor" spellcheck="false">def ordenar_insercion(lista):
+    # Invariante: res[:i] siempre está ordenado ascendentemente
+    res = list(lista)
+    for i in range(1, len(res)):
+        clave = res[i]
+        j = i - 1
+        while j >= 0 and res[j] > clave:
+            res[j + 1] = res[j]
+            j -= 1
+        res[j + 1] = clave
+    return res
+
+def mezclar(izq, der):
+    salida, i, j = [], 0, 0
+    while i < len(izq) and j < len(der):
+        if izq[i] <= der[j]:  # <= garantiza estabilidad
+            salida.append(izq[i])
+            i += 1
+        else:
+            salida.append(der[j])
+            j += 1
+    salida.extend(izq[i:])
+    salida.extend(der[j:])
+    return salida
+
+def merge_sort(lista):
+    if len(lista) <= 1:
+        return list(lista)
+    mitad = len(lista) // 2
+    return mezclar(merge_sort(lista[:mitad]), merge_sort(lista[mitad:]))
+
+orig = [38, 27, 43, 3, 9, 82, 10]
+print("Inserción:", ordenar_insercion(orig))
+print("MergeSort:", merge_sort(orig))
+print("Original intacto:", orig)</textarea>
+      </div>
+
+      <h3>Animador interactivo de algoritmos de ordenamiento</h3>
+      <div id="m16-sort-anim" class="viz-card"></div>
+
+      <p>La búsqueda binaria parece engañosamente simple en papel, pero concentra dos trampas clásicas que aparecen una y otra vez en código real: olvidar actualizar los extremos con <code>medio + 1</code> y <code>medio - 1</code> (lo que provoca bucles infinitos cuando quedan dos elementos) y confundir la condición de parada <code>izq &lt;= der</code> con <code>izq &lt; der</code>. Para verificar mentalmente cualquier variante de búsqueda binaria, define primero el <strong>invariante del intervalo</strong>: si el valor buscado existe en la lista ordenada, siempre está dentro de <code>[izq, der]</code>. Cada iteración debe descartar estrictamente al menos una posición, garantizando la terminación en a lo sumo ⌊log₂(n)⌋ + 1 pasos.</p>
+<p>En ordenamiento, conocer la diferencia entre algoritmos cuadráticos y algoritmos O(n log n) es solo la primera mitad del criterio técnico. <strong>Insertion Sort</strong> brilla cuando los datos ya están casi ordenados (por ejemplo, al insertar un nuevo movimiento bancario en una cartola histórica), alcanzando O(n) en el mejor caso con memoria auxiliar O(1) y preservando el orden relativo de elementos iguales (estabilidad). <strong>Merge Sort</strong>, en cambio, garantiza O(n log n) incluso en el peor caso —listas invertidas o con miles de duplicados— a cambio de reservar O(n) de memoria adicional durante la mezcla. Por esa combinación de fortalezas, el algoritmo interno de Python (Timsort) usa inserción directa para bloques pequeños y mezcla estable para combinarlos.</p>
+<p>Al implementar ordenamientos propios en esta lección, evita apoyarte en <code>sorted()</code> o <code>.sort()</code>: el objetivo es dominar las comparaciones, los desplazamientos y el costo de fusión que hay debajo de esas funciones.</p>
+<h2>3. Estabilidad, Timsort y trampas de límites</h2>
+      <p>Un algoritmo de ordenamiento es <strong>estable</strong> cuando dos elementos con la misma clave conservan su orden relativo original (clave en reportes financieros por fecha y luego por monto). El algoritmo nativo de Python, <strong>Timsort</strong>, combina Merge Sort con Inserción sobre bloques ya ordenados, siendo estable y <code>O(n log n)</code>. En los ejercicios de esta lección implementarás los algoritmos a mano; en proyectos reales usarás <code>sorted()</code> y el módulo estándar <code>bisect</code>.</p>
+
+      <div class="code-playground" data-filename="estabilidad_timsort.py">
+        <textarea class="code-editor" spellcheck="false">pagos = [
+    {"cliente": "Ana", "monto": 5000},
+    {"cliente": "Luis", "monto": 3000},
+    {"cliente": "Sofía", "monto": 5000},
+]
+ordenados = sorted(pagos, key=lambda p: p["monto"])
+print("Ana sigue antes que Sofía (estable):", [p["cliente"] for p in ordenados])</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: bucle infinito en búsqueda binaria</div>
+        <p>Si en un intervalo cerrado <code>while izq &lt;= der:</code> escribes <code>izq = medio</code> en lugar de <code>izq = medio + 1</code>, cuando <code>izq == der</code> y el elemento no coincide, <code>medio</code> vuelve a ser <code>izq</code> y el bucle gira para siempre. Avanza siempre <code>medio + 1</code> y retrocede <code>medio - 1</code>.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>&lt;</code> en vez de <code>&lt;=</code> al mezclar en Merge Sort</div>
+        <p>En <code>mezclar(izq, der)</code>, si escribes <code>if izq[i] &lt; der[j]:</code> en lugar de <code>&lt;=</code>, cuando hay empate se toma primero el elemento de la derecha, destruyendo la estabilidad del algoritmo.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 4</div>
+        <p>Implementamos <code>merge_sort_transacciones</code> para ordenar historiales bancarios por monto o fecha en <code>O(n log n)</code> garantizado, habilitando <code>buscar_monto_binaria</code> en <code>O(log n)</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué condición previa indispensable exige la búsqueda binaria para devolver resultados correctos?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: funciona con cualquier longitud, par o impar."><input type="radio" name="m16l4q1" value="a" /> Que la lista tenga longitud par.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Si la lista no está ordenada, descartar una mitad puede eliminar el elemento buscado."><input type="radio" name="m16l4q1" value="b" /> Que la lista esté ordenada previamente según el mismo criterio.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: funciona con enteros, flotantes, cadenas o cualquier tipo comparable."><input type="radio" name="m16l4q1" value="c" /> Que todos los elementos sean enteros positivos.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M15) Al depurar un bucle infinito en búsqueda binaria, ¿qué técnica del Módulo 15 te muestra al instante cómo cambian <code>izq</code>, <code>der</code> y <code>medio</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: imprimir f'{izq=}, {der=}, {medio=}' o inspeccionar en pdb revela de inmediato si los límites dejaron de estrecharse."><input type="radio" name="m16l4q2" value="a" /> Inspeccionar <code>f"{izq=}, {der=}, {medio=}"</code> o avanzar paso a paso con <code>pdb</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: tomllib solo lee archivos TOML."><input type="radio" name="m16l4q2" value="b" /> Parsear el código con <code>tomllib</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: .gitignore no inspecciona bucles."><input type="radio" name="m16l4q2" value="c" /> Añadir el archivo a <code>.gitignore</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Cuál es la complejidad temporal en el peor caso de Merge Sort y por qué?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: O(n²) es el peor caso de inserción o burbuja, no de Merge Sort."><input type="radio" name="m16l4q3" value="a" /> <code>O(n²)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: hace falta mezclar O(n) elementos en cada nivel."><input type="radio" name="m16l4q3" value="b" /> <code>O(log n)</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Divide en log₂(n) niveles y mezcla O(n) elementos por nivel: O(n log n) siempre."><input type="radio" name="m16l4q3" value="c" /> <code>O(n log n)</code>, con <code>O(n)</code> de memoria adicional.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>La búsqueda binaria divide el rango por la mitad en <code>O(log n)</code> sobre listas ordenadas.</li>
+          <li>Usa siempre <code>izq = medio + 1</code> y <code>der = medio - 1</code> para evitar bucles infinitos.</li>
+          <li>Inserción es <code>O(n²)</code> en el peor caso pero rápido en listas pequeñas o casi ordenadas.</li>
+          <li>Merge Sort garantiza <code>O(n log n)</code> en todos los casos y es estable usando <code>&lt;=</code> al mezclar.</li>
+          <li>Python usa Timsort (estable, <code>O(n log n)</code>) en <code>sorted()</code> y <code>.sort()</code>.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-leccion-4">Lección 5</a> construirás árboles binarios de búsqueda (BST) con inserción, búsqueda y recorridos completos.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-7"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-8"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-9"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-10"></div>

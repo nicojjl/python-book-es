@@ -1,0 +1,120 @@
+<h1>Lección 2. sys.argv y argparse</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mauto-leccion-1">Scripts reutilizables (AUTO-L1)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Definir argumentos posicionales, opciones (<code>--limite</code>), banderas booleanas (<code>--dry-run</code>) y <code>choices</code> con <code>argparse</code>.</li>
+      <li>Configurar <code>prog='...'</code> y pasar listas explícitas a <code>parse_args(argv)</code> para pruebas deterministas.</li>
+      <li>Diagnosticar errores reales de <code>argparse</code> (<code>SystemExit: 2</code>, argumentos faltantes y tipos inválidos).</li>
+    </ul>
+  </div>
+</section>
+<p>Leer <code>sys.argv</code> a mano sirve para un argumento suelto, pero en cuanto tu script necesita un archivo de entrada, un límite numérico opcional, una bandera <code>--dry-run</code> y un menú <code>--help</code> legible, los <code>if</code> manuales se vuelven un caos frágil. La biblioteca estándar incluye <code>argparse</code>, que valida tipos, genera ayuda automática, restringe valores permitidos y entrega mensajes de error claros por <code>stderr</code> sin instalar nada.</p>
+<h2>1. Posicionales, opciones, banderas, <code>choices</code> y <code>prog</code></h2>
+<p>Con <code>argparse.ArgumentParser(prog="feria.py", description="...")</code> defines qué espera tu script: un <strong>argumento posicional</strong> (sin guiones, obligatorio por defecto), una <strong>opción con valor</strong> (<code>--limite</code> con <code>type=int, default=10</code>), una <strong>bandera booleana</strong> (<code>--dry-run</code> con <code>action="store_true"</code>) y una lista cerrada de opciones válidas (<code>choices=["csv", "json"]</code>). Fijar <code>prog="..."</code> garantiza que la línea <code>usage: ...</code> sea idéntica sin importar desde qué ruta o nombre temporal se ejecute el archivo.</p>
+<p>Observa cómo cada tipo de argumento cumple un rol distinto en la interfaz de usuario de tu programa. Los <strong>argumentos posicionales</strong> (como <code>entrada</code>) representan el recurso principal sobre el cual actúa el script y su orden importa al escribir el comando. Las <strong>opciones con nombre</strong> (como <code>--limite 5</code> o <code>--formato json</code>) comienzan con doble guion, pueden escribirse en cualquier orden y admiten valores por defecto con <code>default=...</code> para que el usuario no tenga que repetir configuraciones frecuentes. Por último, las <strong>banderas booleanas</strong> (<code>action="store_true"</code>) no reciben ningún valor a continuación: su sola presencia en la línea de comandos cambia el atributo de <code>False</code> a <code>True</code>.</p>
+<p>Otra ventaja enorme de <code>argparse</code> frente a leer <code>sys.argv</code> manualmente es la validación automática de tipos y la ayuda integrada. Si declaras <code>type=int</code>, <code>argparse</code> convierte la cadena recibida en un entero antes de entregarte el objeto <code>Namespace</code>; si el usuario escribe texto no numérico, el parser detiene la ejecución antes de que tu lógica falle a mitad de camino. Y si alguien pasa <code>--help</code> o <code>-h</code>, <code>argparse</code> imprime la descripción, cada argumento con su texto <code>help=...</code> y termina limpiamente con código <code>0</code>.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si defines <code>parser.add_argument('--formato', choices=['csv', 'json'], default='csv')</code> y llamas a <code>parser.parse_args(['datos.txt', '--dry-run'])</code>, ¿qué valores tendrán <code>args.formato</code> y <code>args.dry_run</code>?</p>
+</details>
+<div class="code-playground" data-filename="argparse_basico_prog.py">
+  <textarea class="code-editor" spellcheck="false">import argparse
+
+def construir_parser():
+    p = argparse.ArgumentParser(prog="feria.py", description="Procesa ventas de la feria")
+    p.add_argument("entrada", help="Archivo de entrada")
+    p.add_argument("--limite", type=int, default=10, help="Maximo de filas")
+    p.add_argument("--formato", choices=["csv", "json"], default="csv")
+    p.add_argument("--dry-run", action="store_true", help="Simula sin escribir cambios")
+    return p
+
+parser = construir_parser()
+ns = parser.parse_args(["ventas.txt", "--limite", "5", "--dry-run"])
+print("entrada:", ns.entrada, "| limite:", ns.limite, "| formato:", ns.formato, "| dry_run:", ns.dry_run)</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Siempre acepta <code>argv=None</code> en <code>main(argv=None)</code>:</strong> pasar <code>parser.parse_args(argv)</code> permite que el usuario real use <code>sys.argv[1:]</code> cuando <code>argv is None</code>, y que tus pruebas pasen listas explícitas como <code>["--limite", "3"]</code> de forma determinista.
+</div>
+<h2>2. Trampas reales de <code>argparse</code> en Python 3.12</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Argumento requerido ausente o tipo inválido lanzan <code>SystemExit(2)</code>:</strong> en Python 3.12, omitir una opción marcada con <code>required=True</code> imprime en <code>stderr</code> <code>feria.py: error: the following arguments are required: --n</code> y lanza <code>SystemExit: 2</code>; pasar texto a un entero imprime <code>feria.py: error: argument --n: invalid int value: 'abc'</code> y también lanza <code>SystemExit: 2</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Llamar a <code>parse_args()</code> sin argumentos cuando el ejercicio inyecta una lista:</strong> si escribes <code>parser.parse_args()</code> ignorando el parámetro <code>argv</code> de tu función <code>main(argv)</code>, tus pruebas unitarias leerán <code>sys.argv</code> del sistema en vez de la lista de prueba.
+</div>
+<div class="code-playground" data-filename="argparse_errores_reales.py">
+  <textarea class="code-editor" spellcheck="false">import argparse
+
+parser = argparse.ArgumentParser(prog="feria.py")
+parser.add_argument("--n", type=int, required=True)
+
+for caso in ([], ["--n", "abc"], ["--n", "7"]):
+    try:
+        print("Caso", caso, "->", parser.parse_args(caso))
+    except SystemExit as err:
+        print("Caso", caso, "-> SystemExit:", err.code)</textarea>
+</div>
+<p>Cuando escribes pruebas unitarias o funciones de automatización en Python, es muy común querer verificar qué ocurre cuando el usuario comete un error de sintaxis al invocar la CLI. Por defecto, <code>argparse</code> llama internamente a <code>sys.exit(2)</code> al detectar un argumento faltante o inválido. Si envuelves <code>args = parser.parse_args(argv)</code> dentro de un bloque <code>try ... except SystemExit as err:</code> en tu función <code>main</code>, puedes capturar ese código de salida y devolverlo como entero sin abortar el proceso completo de pruebas.</p>
+<h2>3. Subcomandos con <code>add_subparsers</code></h2>
+<p>Herramientas reales como <code>git</code> o <code>pip</code> agrupan múltiples acciones bajo un mismo comando usando <code>subparsers = parser.add_subparsers(dest="comando", required=True)</code>. Cada subcomando (<code>saldo</code>, <code>depositar</code>, <code>exportar</code>) tiene sus propios argumentos y su propia ayuda <code>--help</code> independiente, manteniendo limpio el código de despacho.</p>
+<p>Imagina que administras una cooperativa de ahorro en Valparaíso y necesitas un único punto de entrada para registrar depósitos, consultar saldos y exportar reportes mensuales. En lugar de mantener tres scripts separados con código repetido, <code>add_subparsers(dest="comando", required=True)</code> crea un árbol de subcomandos donde el atributo <code>args.comando</code> te indica exactamente qué rama ejecutar. Puedes incluso asociar una función manejadora con <code>set_defaults(func=...)</code> o despachar con un condicional limpio según <code>args.comando</code>.</p>
+<div class="code-playground" data-filename="argparse_subcomandos.py">
+  <textarea class="code-editor" spellcheck="false">import argparse
+
+parser = argparse.ArgumentParser(prog="cooperativa.py")
+sub = parser.add_subparsers(dest="comando", required=True)
+
+p_dep = sub.add_parser("depositar", help="Abonar a una cuenta")
+p_dep.add_argument("--cuenta", required=True)
+p_dep.add_argument("--monto", type=int, required=True)
+
+p_sal = sub.add_parser("saldo", help="Consultar saldo")
+p_sal.add_argument("--cuenta", required=True)
+
+print(parser.parse_args(["depositar", "--cuenta", "CL-01", "--monto", "5000"]))
+print(parser.parse_args(["saldo", "--cuenta", "CL-01"]))</textarea>
+</div>
+<p>Piensa también en la experiencia de quien usará tu script seis meses después: un buen texto en <code>description=...</code> y en cada argumento <code>help=...</code> convierte la bandera <code>--help</code> en un manual vivo que nunca queda desactualizado. Además, puedes definir valores por defecto sensatos con <code>default=...</code> para las opciones menos frecuentes y exigir únicamente los datos indispensables mediante <code>required=True</code> o argumentos posicionales. De ese modo, tu herramienta es rápida para el uso diario y segura frente a olvidos o errores de tipeo en la terminal. Cuando alguien consulta el menú de ayuda en otro equipo, encuentra ejemplos claros, rangos esperados y opciones válidas sin tener que abrir el código fuente del archivo ni adivinar nombres de parámetros, lo que ahorra tiempo y evita errores operativos frecuentes en equipo.</p>
+<div class="callout callout-info">
+  <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> ejecuta <code>python3 cooperativa.py --help</code> o <code>python3 cooperativa.py depositar --cuenta CL-01 --monto 5000</code> en tu terminal para ver la ayuda generada automáticamente. En los playgrounds del navegador pasamos listas explícitas a <code>parse_args([...])</code> o mediante <code>data-args</code>.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 2.</strong> Acabas de prototipar exactamente los subcomandos que usará <strong>Mini Banco v8</strong> (<code>depositar</code>, <code>retirar</code>, <code>saldo</code> y <code>exportar</code>) sobre una sola CLI limpia.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué código de salida produce <code>argparse</code> cuando el usuario pasa texto a un argumento con <code>type=int</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! argparse estandariza el código 2 para errores de sintaxis o uso en CLI."><input type="radio" name="mautol2q1" value="a" /> <code>SystemExit(2)</code> con mensaje de error en <code>stderr</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: rechaza el argumento inválido antes de ejecutar el cuerpo."><input type="radio" name="mautol2q1" value="b" /> <code>0</code> y asigna <code>None</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: imprime el error y lanza SystemExit(2)."><input type="radio" name="mautol2q1" value="c" /> <code>KeyError</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M7: ¿por qué fijar <code>prog='mi_script.py'</code> y recibir <code>argv=None</code> en <code>parse_args(argv)</code> sigue las buenas prácticas de funciones de M7?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita depender del nombre temporal del archivo o del estado global."><input type="radio" name="mautol2q2" value="a" /> Hace que la función sea pura frente a sus argumentos y 100 % determinista en pruebas unitarias.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: organiza la función para que sea testable."><input type="radio" name="mautol2q2" value="b" /> Elimina la necesidad de <code>def</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo controla el nombre mostrado en usage:."><input type="radio" name="mautol2q2" value="c" /> Convierte todas las cadenas en enteros.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué parámetro de <code>add_argument</code> restringe un argumento a un conjunto cerrado de opciones?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Cualquier valor fuera de la lista falla automáticamente con error claro."><input type="radio" name="mautol2q3" value="a" /> <code>choices=['csv', 'json']</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso crea una bandera booleana sin valor adicional."><input type="radio" name="mautol2q3" value="b" /> <code>action='store_true'</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: default fija el valor cuando no se pasa la opción, pero no restringe otros valores."><input type="radio" name="mautol2q3" value="c" /> <code>default='csv'</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Usa <code>argparse</code> en lugar de parsear <code>sys.argv</code> a mano en scripts con opciones. (2) Combina posicionales, opciones (<code>--clave</code>), banderas (<code>store_true</code>) y <code>choices</code>. (3) Fija <code>prog="..."</code> para mensajes de uso reproducibles. (4) Los errores de argumentos lanzan <code>SystemExit(2)</code> hacia <code>stderr</code>. (5) Usa <code>add_subparsers(required=True)</code> para CLIs con múltiples subcomandos.<br>
+  <strong>Qué sigue:</strong> en la Lección 3 automatizarás carpetas y archivos de forma segura con <code>pathlib</code>, <code>shutil</code> y <code>--dry-run</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mauto-2-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-2-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-2-3"></div>

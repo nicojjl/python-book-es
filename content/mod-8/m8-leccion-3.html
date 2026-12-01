@@ -1,0 +1,253 @@
+
+      <h1>Módulo 8 · Lección 3: Herencia</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-2">Clases e instancias</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Crear una subclase con <code>class Hija(Padre):</code> e inicializar la clase base mediante <code>super().__init__(...)</code>.</li>
+            <li>Sobrescribir métodos heredados para adaptar el comportamiento en la clase hija.</li>
+            <li>Usar <strong>composición</strong> (instancias como atributos) cuando un objeto "tiene un" componente complejo.</li>
+            <li>Verificar relaciones de herencia con <code>isinstance()</code> y decidir entre herencia y composición.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Supón que ya tienes una clase <code>Vehiculo</code> probada con marca, modelo y kilometraje, y ahora necesitas
+        modelar un <code>BusElectrico</code> que además tenga batería y autonomía. Copiar y pegar toda la clase original
+        duplicaría errores. Con la <strong>herencia</strong>, una clase hija hereda automáticamente todos los atributos y
+        métodos de su clase padre y solo agrega o ajusta lo que la hace diferente.
+      </p>
+
+      <h2>1. Heredar con <code>super().__init__()</code> y sobrescribir métodos</h2>
+      <p>
+        Al escribir <code>class BusElectrico(Vehiculo):</code> indicas que todo bus eléctrico <strong>es un</strong>
+        vehículo. Dentro del <code>__init__</code> de la clase hija, llamas a <code>super().__init__(marca, modelo)</code>
+        para delegar la inicialización de los atributos heredados a la clase padre sin repetir código. Después, puedes
+        añadir atributos exclusivos (como <code>self.kwh</code>) o redefinir (<strong>sobrescribir</strong>) un método
+        del padre con el mismo nombre para cambiar su respuesta en la hija.
+      </p>
+
+      <div id="m8-inherit-tree" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-3-a">Al llamar a <code>ev.describir()</code>, ¿se ejecuta la versión de <code>Vehiculo</code> o la sobrescrita en <code>BusElectrico</code>?</label>
+          <textarea id="pred-m8-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python busca primero el método en la clase hija (<code>BusElectrico</code>), por lo que ejecuta la versión sobrescrita e incluye la capacidad en kWh.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="herencia_super.py">
+        <textarea class="code-editor" spellcheck="false">class Vehiculo:
+    def __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+
+    def describir(self):
+        return f"{self.marca} {self.modelo}"
+
+
+class BusElectrico(Vehiculo):
+    def __init__(self, marca, modelo, kwh=120):
+        super().__init__(marca, modelo)
+        self.kwh = kwh
+
+    def describir(self):
+        return f"{super().describir()} (eléctrico {self.kwh} kWh)"
+
+
+ev = BusElectrico("BYD", "K9", 250)
+print(ev.describir())
+print("¿Es Vehiculo?:", isinstance(ev, Vehiculo))</textarea>
+      </div>
+
+      <div id="m8-who-responds" class="viz-card"></div>
+
+      <h2>2. Composición: instancias como atributos ("tiene un")</h2>
+      <p>
+        Cuando una clase empieza a acumular demasiados detalles de un subcomponente —por ejemplo, voltaje, ciclos de
+        carga, temperatura y autonomía de una batería— conviene extraer ese componente a su propia clase
+        <code>Bateria</code> y guardar una instancia dentro de <code>BusElectrico</code> (<code>self.bateria = Bateria(kwh)</code>).
+      </p>
+      <p>
+        Esa técnica se llama <strong>composición</strong> y responde a la regla de diseño: usa herencia para relaciones
+        <strong>"es un"</strong> (un <code>BusElectrico</code> es un <code>Vehiculo</code>) y composición para
+        relaciones <strong>"tiene un"</strong> (un <code>BusElectrico</code> tiene una <code>Bateria</code>).
+      </p>
+
+      <div class="code-playground" data-filename="composicion_bateria.py">
+        <textarea class="code-editor" spellcheck="false">class Bateria:
+    def __init__(self, kwh=120):
+        self.kwh = kwh
+
+    def autonomia_km(self):
+        return self.kwh * 2
+
+
+class BusElectrico:
+    def __init__(self, marca, kwh=120):
+        self.marca = marca
+        self.bateria = Bateria(kwh)
+
+
+bus = BusElectrico("Yutong", 200)
+print(f"{bus.marca} -> autonomía: {bus.bateria.autonomia_km()} km")</textarea>
+      </div>
+
+      <p>
+        Comprender cómo Python resuelve un método en una jerarquía de herencia te ahorrará confusiones cuando depures
+        clases grandes. Cada vez que invocas <code>ev.describir()</code>, el intérprete sigue un orden de búsqueda claro:
+        primero revisa si el método está definido en la clase exacta del objeto (<code>BusElectrico</code>); si no lo
+        encuentra allí, sube hacia su clase padre (<code>Vehiculo</code>) y así sucesivamente hasta llegar a la clase
+        raíz <code>object</code>. Por eso, sobrescribir un método en la hija reemplaza el comportamiento únicamente para
+        las instancias hijas, dejando intactas a las instancias creadas directamente desde la clase padre.
+      </p>
+      <p>
+        Por otra parte, la composición se vuelve indispensable apenas notas que una clase empieza a crecer demasiado o a
+        mezclar responsabilidades distintas. Si un vehículo tiene motor, batería y registro de mantenciones, modelar cada
+        subsistema como una clase pequeña e independiente permite probar la batería por separado, reutilizarla en una
+        bicicleta eléctrica o un camión y mantener cada archivo corto y fácil de leer. En la práctica profesional, muchos
+        equipos prefieren la composición por defecto y reservan la herencia para especializaciones genuinas donde la
+        relación "es un" se cumple sin excepciones.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega un método <code>mejorar_bateria(self)</code> en <code>Bateria</code> que suba <code>self.kwh</code> a
+          <code>300</code> si es menor, llámalo con <code>bus.bateria.mejorar_bateria()</code> y vuelve a consultar
+          <code>autonomia_km()</code>.
+        </p>
+      </div>
+
+      <h2>3. Herencia vs. composición en la práctica</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Criterio</th><th scope="col">Herencia (<code>es un</code>)</th><th scope="col">Composición (<code>tiene un</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Relación natural</td><td><code>Admin</code> es un <code>Usuario</code>.</td><td><code>BusElectrico</code> tiene una <code>Bateria</code>.</td></tr>
+          <tr><td>Reutilización</td><td>Hereda interfaz y atributos del padre.</td><td>Delega trabajo a una instancia interna.</td></tr>
+          <tr><td>Flexibilidad</td><td>Acopla hija y padre en jerarquía fija.</td><td>Permite cambiar o combinar piezas fácilmente.</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Una pregunta práctica muy útil antes de elegir herencia es comprobar si la frase "todo X es siempre un Y" tiene
+        sentido real en tu problema. Un bus eléctrico siempre es un vehículo y un administrador siempre es un usuario,
+        por lo que heredar atributos y métodos base simplifica el diseño y evita duplicación. En cambio, una cafetería
+        contiene una máquina de café y un pedido contiene productos: ahí la composición mantiene cada clase pequeña,
+        intercambiable y mucho más fácil de mantener cuando cambian los requisitos del sistema.
+      </p>
+      <p>
+        Al escribir subclases, acostúmbrate también a verificar siempre que el constructor hijo invoque al constructor del
+        padre al comienzo de su cuerpo, antes de inicializar los atributos propios de la subclase.
+      </p>
+
+      <div class="code-playground" data-filename="error_olvido_super.py" data-expected-error="AttributeError">
+        <textarea class="code-editor" spellcheck="false">class Usuario:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+class Admin(Usuario):
+    def __init__(self, nombre, nivel):
+        self.nivel = nivel  # Faltó super().__init__(nombre)
+
+a = Admin("Camila", 1)
+print(a.nombre)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>super().__init__(...)</code> en la subclase</div>
+        <p>
+          Si defines <code>__init__</code> en la clase hija y olvidas llamar a <code>super().__init__(...)</code>, el
+          constructor del padre nunca se ejecuta y al leer un atributo heredado Python 3.12 lanza:
+        </p>
+        <pre><code>AttributeError: 'Admin' object has no attribute 'nombre'</code></pre>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: forzar herencia cuando la relación es "tiene un"</div>
+        <p>
+          Hacer <code>class Bus(Bateria):</code> solo para reutilizar <code>autonomia_km()</code> confunde el modelo:
+          un bus <em>no es</em> una batería. Usa composición (<code>self.bateria = Bateria(...)</code>) siempre que un
+          objeto contenga a otro como componente.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. Si una subclase define su propio <code>__init__</code>, ¿qué debe hacer para inicializar los atributos heredados?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! super().__init__(...) ejecuta el constructor de la clase padre sobre la misma instancia.">
+            <input type="radio" name="q-m8-3-1" value="a" /> Llamar a <code>super().__init__(...)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: cuando la hija define __init__, reemplaza al del padre salvo que llame a super().">
+            <input type="radio" name="q-m8-3-1" value="b" /> Nada, Python ejecuta ambos constructores solos
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: del no inicializa atributos heredados.">
+            <input type="radio" name="q-m8-3-1" value="c" /> Usar <code>del self</code> al principio
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué sucede si pasas una lista a un método sin copiarla y el método llama a <code>.pop()</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python pasa una referencia al mismo objeto lista, no una copia.">
+            <input type="radio" name="q-m8-3-2" value="a" /> La lista original afuera queda intacta
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: mutar una lista recibida es completamente válido y no lanza TypeError.">
+            <input type="radio" name="q-m8-3-2" value="b" /> Lanza <code>TypeError</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! La lista original también pierde el elemento porque ambas referencias apuntan al mismo objeto.">
+            <input type="radio" name="q-m8-3-2" value="c" /> La lista original afuera también se modifica
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. Quieres modelar que una <code>Cafeteria</code> tiene una <code>MaquinaCafe</code>. ¿Qué diseño encaja mejor?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: una cafetería no es una máquina de café; forzar herencia ensucia la jerarquía.">
+            <input type="radio" name="q-m8-3-3" value="a" /> Herencia: <code>class Cafeteria(MaquinaCafe):</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Es una relación 'tiene un', ideal para composición (self.maquina = MaquinaCafe()).">
+            <input type="radio" name="q-m8-3-3" value="b" /> Composición: guardar una instancia de <code>MaquinaCafe</code> como atributo
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: las variables globales rompen el aislamiento entre distintas cafeterías.">
+            <input type="radio" name="q-m8-3-3" value="c" /> Usar variables globales fuera de toda clase
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-6"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-7"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-8"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-9"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>class Hija(Padre):</code> hereda los atributos y métodos de la clase base sin duplicar código.</li>
+          <li>Llama a <code>super().__init__(...)</code> dentro del constructor de la hija para inicializar la parte heredada.</li>
+          <li>Redefinir un método con el mismo nombre en la hija sobrescribe el comportamiento heredado.</li>
+          <li>Usa herencia para relaciones "es un" y composición (instancias como atributos) para relaciones "tiene un".</li>
+          <li><code>isinstance(obj, Clase)</code> comprueba si un objeto pertenece a una clase o a cualquiera de sus subclases.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-4">Lección 4: Importar clases</a> aprenderás a separar tus
+          clases en módulos <code>.py</code> limpios y conectar módulos que dependen entre sí.
+        </p>
+      </section>

@@ -1,0 +1,138 @@
+<h1>Lección 2. SELECT, filtros, orden y agregaciones</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdb-leccion-1">Modelo relacional (MDB-L1)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Proyectar columnas explícitas en <code>SELECT</code> evitando <code>SELECT *</code> en código de producción.</li>
+      <li>Filtrar filas en el motor SQL con <code>WHERE</code>, <code>AND/OR</code>, <code>LIKE</code> y ordenar de forma determinista con <code>ORDER BY</code> y <code>LIMIT</code>.</li>
+      <li>Resumir conjuntos de filas con <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>GROUP BY</code> y <code>HAVING</code>.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que el inventario de una feria artesanal en Oaxaca tiene diez mil productos registrados en SQLite, pero tu pantalla solo necesita mostrar los tres cafés disponibles con menor precio. Si haces <code>SELECT * FROM inventario</code>, traes todas las columnas de los diez mil productos a Python para luego filtrarlos y ordenarlos en RAM: desperdicias memoria y trabajo. Dejar que SQLite filtre, ordene y agregue dentro del motor antes de entregarte el resultado es una de las mayores ventajas de usar una base de datos.</p>
+<p>En esta lección aprenderás a escribir consultas declarativas limpias que delegan el filtrado, la ordenación y la agregación directamente al motor SQLite, evitando traer tablas enteras a Python para procesarlas con bucles y listas.</p>
+<p>Recuerda comprobar siempre qué columnas necesitas mostrar realmente antes de escribir la consulta, evitando arrastrar campos pesados o innecesarios desde la base.</p>
+<h2>1. Proyección explícita, <code>WHERE</code> y <code>ORDER BY</code> determinista</h2>
+<p>Indica siempre las columnas exactas que necesitas (<code>SELECT nombre, precio FROM ...</code>) en lugar de <code>SELECT *</code>: así tu código no se rompe si mañana la tabla añade una columna nueva de auditoría y transfieres menos datos. Para filtrar, utiliza <code>WHERE</code> con operadores (<code>=</code>, <code>&gt;=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>) y cierra siempre tus consultas de listado con un <code>ORDER BY</code> explícito (por ejemplo <code>ORDER BY precio ASC, id ASC</code>) para garantizar que el orden sea 100 % determinista entre ejecuciones.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si ordenas un inventario por <code>ORDER BY precio DESC, nombre ASC</code> y hay dos productos con precio 4500, ¿cuál aparece primero?</p>
+</details>
+<div class="code-playground" data-filename="select_filtros_orden.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE feria (id INTEGER PRIMARY KEY, nombre TEXT, categoria TEXT, precio INTEGER, stock INTEGER)")
+con.executemany("INSERT INTO feria VALUES (?, ?, ?, ?, ?)", [
+    (1, "Café altura", "Bebida", 6500, 10),
+    (2, "Té verde", "Bebida", 4500, 0),
+    (3, "Miel bosque", "Despensa", 4500, 7),
+    (4, "Cacao puro", "Despensa", 5200, 4),
+])
+
+consulta = """
+    SELECT nombre, precio
+    FROM feria
+    WHERE stock > 0 AND precio <= 6500
+    ORDER BY precio DESC, nombre ASC
+    LIMIT 3
+"""
+print("Top disponibles:", con.execute(consulta).fetchall())
+con.close()</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Desempates en <code>ORDER BY</code>:</strong> sin una segunda columna única en <code>ORDER BY</code> (como <code>nombre ASC</code> o <code>id ASC</code>), SQLite no promete un orden fijo entre filas empatadas.
+</div>
+<p>Cuando empiezas a consultar bases de datos reales, una tentación frecuente es traer todas las filas con <code>SELECT * FROM tabla</code> y luego escribir bucles <code>for</code>, condicionales <code>if</code> y llamadas a <code>sorted()</code> en Python para filtrar y ordenar. Aunque en tablas de diez filas parece inofensivo, en tablas de cien mil filas obliga a construir cientos de miles de tuplas u objetos en la memoria de Python solo para descartar el noventa por ciento inmediatamente después.</p>
+<p>El motor de SQLite está escrito en C y diseñado precisamente para filtrar, proyectar columnas y ordenar usando sus índices internos antes de entregar una sola fila a Python. Además, usar <code>LIMIT</code> junto con <code>ORDER BY</code> permite implementar paginación determinista (por ejemplo, mostrar de 20 en 20 productos ordenados por precio y desempate por <code>id</code>) manteniendo constante el consumo de memoria RAM sin importar cuánto crezca el inventario.</p>
+<p>Acostúmbrate también a usar alias legibles con <code>AS</code> en columnas calculadas (como <code>SUM(monto) AS total_ventas</code>): cuando combines esto con <code>row_factory = sqlite3.Row</code>, podrás leer <code>fila["total_ventas"]</code> directamente en Python sin depender de posiciones numéricas frágiles.</p>
+<h2>2. Agregaciones con <code>COUNT</code>, <code>SUM</code>, <code>GROUP BY</code> y <code>HAVING</code></h2>
+<p>SQLite incluye funciones de agregación que resumen miles de filas en una sola operación: <code>COUNT(*)</code> cuenta filas, <code>SUM(col)</code> suma valores, <code>AVG(col)</code> calcula promedios, y <code>MIN</code>/<code>MAX</code> obtienen extremos. Al combinarlas con <code>GROUP BY categoria</code>, obtienes un resumen por cada grupo. Y recuerda la diferencia clave entre <code>WHERE</code> y <code>HAVING</code>: <code>WHERE</code> filtra <strong>filas individuales antes</strong> de agrupar; <code>HAVING</code> filtra <strong>grupos ya agregados después</strong> de ejecutar <code>GROUP BY</code>.</p>
+<div class="code-playground" data-filename="select_agregaciones.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE ventas (id INTEGER PRIMARY KEY, puesto TEXT, monto INTEGER)")
+con.executemany("INSERT INTO ventas VALUES (?, ?, ?)", [
+    (1, "Cerámica", 12000),
+    (2, "Textiles", 8000),
+    (3, "Cerámica", 15000),
+    (4, "Madera", 4000),
+])
+
+resumen = con.execute("""
+    SELECT puesto, COUNT(*) AS ops, SUM(monto) AS total
+    FROM ventas
+    GROUP BY puesto
+    HAVING SUM(monto) >= 8000
+    ORDER BY total DESC, puesto ASC
+""").fetchall()
+print("Puestos >= 8000:", resumen)
+con.close()</textarea>
+</div>
+<p>Otra ventaja enorme de trabajar con <code>SELECT</code> declarativo es que puedes combinar múltiples filtros y cálculos en una sola lectura atómica sin preocuparte por el orden interno en que SQLite guarda las páginas en disco. Mientras recuerdes proyectar únicamente las columnas necesarias, proteger tus agregaciones con <code>COALESCE</code> cuando el resultado pueda estar vacío y cerrar la consulta con un <code>ORDER BY</code> determinista, tus reportes serán rápidos, claros y reproducibles tanto en el navegador como en cualquier servidor local.</p>
+<p>Cuando necesites buscar subcadenas parciales de texto, recuerda también que el operador <code>LIKE</code> en SQLite es insensible a mayúsculas para caracteres ASCII (<code>%cafe%</code>), mientras que para búsquedas insensibles a tildes en español conviene guardar o normalizar una columna auxiliar en forma <code>NFC</code> sin marcas combinantes tal como aprendiste en el Módulo 17.</p>
+<p>Finalmente, si una consulta usa alias claros en cada cálculo agregado y proyecta únicamente los campos necesarios para la vista, el consumo de memoria se mantiene bajo incluso al consultar catálogos de miles de ítems en ferias regionales.</p>
+<h2>3. Trampas reales al consultar en SQLite</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — <code>SUM()</code> sobre tabla vacía o filtro sin coincidencias devuelve <code>None</code>:</strong> en Python 3.12 / SQLite, <code>SELECT SUM(monto) FROM ventas WHERE monto > 999999</code> devuelve <code>(None,)</code> (no <code>(0,)</code>!). Usar <code>COALESCE(SUM(monto), 0)</code> garantiza recibir siempre un entero <code>0</code> y evita <code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Comparar <code>NULL</code> con <code>=</code> o filtrar agregados en <code>WHERE</code>:</strong> escribir <code>WHERE SUM(monto) > 100</code> lanza <code>sqlite3.OperationalError: misuse of aggregate: SUM()</code>, y escribir <code>WHERE nota = NULL</code> nunca coincide con nada (usa siempre <code>IS NULL</code> o <code>IS NOT NULL</code>).
+</div>
+<div class="code-playground" data-filename="select_trampas_reales.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE pagos (id INTEGER PRIMARY KEY, monto INTEGER, nota TEXT)")
+con.execute("INSERT INTO pagos VALUES (1, 5000, NULL)")
+
+print("SUM sin COALESCE en vacio:", con.execute("SELECT SUM(monto) FROM pagos WHERE monto > 9999").fetchone())
+print("SUM con COALESCE:         ", con.execute("SELECT COALESCE(SUM(monto), 0) FROM pagos WHERE monto > 9999").fetchone())
+print("Filtro correcto IS NULL:  ", con.execute("SELECT id FROM pagos WHERE nota IS NULL ORDER BY id").fetchall())
+
+try:
+    con.execute("SELECT id FROM pagos WHERE SUM(monto) > 100")
+except sqlite3.OperationalError as err:
+    print("Error real agregado en WHERE:", type(err).__name__, "->", err)
+con.close()</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 2.</strong> En Mini Banco v7 calcularemos el total abonado, el total cargado y las últimas <em>k</em> transacciones de cualquier cuenta directamente con <code>SUM</code>, <code>WHERE</code> y <code>ORDER BY id DESC LIMIT ?</code> en SQL, sin cargar todo el historial a memoria.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué devuelve <code>SELECT COALESCE(SUM(monto), 0) FROM movimientos WHERE cuenta = 'NO-EXISTE'</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! COALESCE sustituye NULL/None por 0."><input type="radio" name="mdbl2q1" value="a" /> <code>(0,)</code>, evitando recibir <code>None</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso ocurriría sin COALESCE."><input type="radio" name="mdbl2q1" value="b" /> <code>(None,)</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: SUM sobre conjunto vacío nunca divide."><input type="radio" name="mdbl2q1" value="c" /> Lanza <code>ZeroDivisionError</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M16: si ya creaste un índice o clave primaria en SQLite y buscas por esa clave con <code>WHERE id = ?</code>, ¿con qué algoritmo interno evita SQLite escanear toda la tabla?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Aplica directamente la ventaja de búsqueda ordenada que viste en M16."><input type="radio" name="mdbl2q2" value="a" /> Búsqueda en árbol (B-Tree) en tiempo logarítmico O(log n) en vez de escaneo lineal O(n).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los índices mantienen la estructura ordenada continuamente."><input type="radio" name="mdbl2q2" value="b" /> Ordenamiento burbuja en cada consulta.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los B-Trees tienen altura logarítmica muy pequeña."><input type="radio" name="mdbl2q2" value="c" /> Recursión infinita.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Cuál es la diferencia entre <code>WHERE</code> y <code>HAVING</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Usar funciones agregadas dentro de WHERE lanza OperationalError."><input type="radio" name="mdbl2q3" value="a" /> <code>WHERE</code> filtra filas antes de agrupar; <code>HAVING</code> filtra grupos después de <code>GROUP BY</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: cumplen etapas distintas de la consulta."><input type="radio" name="mdbl2q3" value="b" /> Son sinónimos intercambiables.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: HAVING acompaña precisamente a GROUP BY."><input type="radio" name="mdbl2q3" value="c" /> <code>HAVING</code> solo funciona sin <code>GROUP BY</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Selecciona columnas explícitas en vez de <code>SELECT *</code>. (2) Deja que <code>WHERE</code> y <code>ORDER BY ... LIMIT</code> filtren y ordenen dentro de SQLite. (3) Usa siempre un desempate determinista en <code>ORDER BY</code>. (4) Protege <code>SUM()</code> sobre conjuntos vacíos con <code>COALESCE(SUM(...), 0)</code> y compara nulos con <code>IS NULL</code>. (5) Usa <code>WHERE</code> para filas individuales y <code>HAVING</code> para grupos agregados.<br>
+  <strong>Qué sigue:</strong> en la Lección 3 aprenderás a insertar, actualizar y borrar filas de forma segura bloqueando la inyección SQL con parámetros <code>?</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdb-2-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-2-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-2-3"></div>

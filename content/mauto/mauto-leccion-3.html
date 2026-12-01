@@ -1,0 +1,138 @@
+<h1>Lección 3. Automatizar archivos: pathlib, shutil y --dry-run</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mauto-leccion-2">argparse (AUTO-L2)</a> y <a href="#m14-leccion-1">pathlib (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Recorrer directorios de forma determinista con <code>Path.iterdir()</code>, <code>glob()</code> y <code>os.walk()</code> ordenados con <code>sorted()</code>.</li>
+      <li>Copiar, mover y renombrar archivos de manera segura con <code>shutil.copy2</code>, <code>shutil.move</code> y <code>Path.rename</code>.</li>
+      <li>Implementar siempre un modo simulacro (<code>--dry-run</code>) antes de ejecutar cambios destructivos en disco o VFS.</li>
+    </ul>
+  </div>
+</section>
+<p>Tienes una carpeta con trescientas fotos y boletas mezcladas llamadas <code>IMG_01.jpg</code>, <code>boleta_luz.pdf</code> y <code>resumen.csv</code>. Un pequeño error al escribir un bucle que renombra o mueve archivos puede sobrescribir veinte documentos en medio segundo sin papelera de reciclaje. Por eso los scripts profesionales de archivos combinan la claridad orientada a objetos de <code>pathlib</code>, las operaciones seguras de <code>shutil</code> y una regla innegociable: probar primero con <strong><code>--dry-run</code></strong>.</p>
+<h2>1. Recorrer carpetas de forma portable y determinista (<code>sorted()</code>)</h2>
+<p>Evita concatenar rutas con <code>carpeta + "/" + archivo</code> o usar rutas absolutas fijas de tu computador como <code>C:\Users\...</code> o <code>/home/usuario/...</code>: usa rutas relativas sobre <code>pathlib.Path</code> con el operador <code>/</code> (<code>base / "imagenes" / nombre</code>). Además, el sistema de archivos no garantiza el orden en que <code>iterdir()</code> o <code>os.walk()</code> devuelven los nombres: envuelve siempre tus listados con <code>sorted(..., key=lambda p: p.name)</code> para que tus scripts produzcan exactamente la misma salida en cualquier sistema operativo.</p>
+<p>Recuerda que dentro del navegador todas las operaciones de archivos ocurren dentro de una carpeta temporal aislada del <strong>VFS</strong> (nunca tocan el disco real de tu computador).</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si una carpeta tiene <code>a.jpg</code>, <code>b.csv</code> y <code>sub/c.jpg</code>, ¿cuáles archivos devuelve <code>sorted(p.name for p in base.glob('*.jpg'))</code> frente a <code>rglob('*.jpg')</code>?</p>
+</details>
+<div class="code-playground" data-filename="pathlib_recorrer_ordenado.py">
+  <textarea class="code-editor" spellcheck="false">from pathlib import Path
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    base = Path(tmp)
+    (base / "sub").mkdir()
+    for rel in ["b.csv", "a.jpg", "sub/c.jpg", "z.jpg"]:
+        (base / rel).write_text("demo", encoding="utf-8")
+
+    solo_raiz = sorted(p.name for p in base.glob("*.jpg"))
+    recursivo = sorted(p.relative_to(base).as_posix() for p in base.rglob("*.jpg"))
+    print("glob('*.jpg'): ", solo_raiz)
+    print("rglob('*.jpg'):", recursivo)</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Usa <code>.as_posix()</code> al comparar o reportar rutas:</strong> convierte separadores a <code>/</code> incluso si alguien ejecuta tu script en Windows, manteniendo salidas idénticas en cualquier máquina.
+</div>
+<p>Además de <code>glob()</code> y <code>rglob()</code>, la biblioteca estándar ofrece <code>os.walk(base)</code> cuando necesitas recorrer árboles profundos controlando qué subcarpetas podar sobre la marcha (por ejemplo, saltarte una carpeta <code>respaldos</code> modificando la lista <code>dirs[:]</code>). En todos los casos, ordena tanto los nombres de directorios como los de archivos con <code>sorted()</code> antes de procesarlos. También recuerda comprobar siempre <code>item.is_file()</code> antes de leer o mover un elemento, porque <code>iterdir()</code> devuelve tanto archivos como subcarpetas; intentar abrir una carpeta como si fuera un archivo de texto lanzará <code>IsADirectoryError</code>.</p>
+<h2>2. Copiar, mover y la regla obligatoria de <code>--dry-run</code></h2>
+<p><code>shutil.copy2(origen, destino)</code> copia un archivo preservando sus metadatos (fechas de modificación), mientras <code>shutil.move(origen, destino)</code> lo mueve incluso entre distintos discos. Antes de ejecutar un cambio real, el patrón profesional añade una bandera <code>dry_run=True</code> (activada con <code>--dry-run</code>): cuando está activa, el script crea únicamente la lista de acciones planificadas e imprime qué haría <strong>sin crear carpetas ni mover ni un solo archivo</strong>.</p>
+<p>Separar la fase de <strong>planificación</strong> (calcular el par origen-destino y verificar colisiones) de la fase de <strong>ejecución</strong> (crear directorios con <code>mkdir(parents=True, exist_ok=True)</code> y llamar a <code>shutil.move</code>) hace que tu código sea mucho más fácil de auditar. Cuando el usuario activa <code>--dry-run</code>, el script recorre exactamente la misma lógica de decisión y devuelve la lista de movimientos propuestos, pero omite las escrituras en el sistema de archivos. Así puedes revisar con calma que ninguna boleta ni fotografía vaya a parar a una carpeta equivocada antes de aplicar los cambios reales.</p>
+<div class="code-playground" data-filename="organizar_con_dry_run.py">
+  <textarea class="code-editor" spellcheck="false">from pathlib import Path
+import shutil
+import tempfile
+
+def organizar_por_extension(base, dry_run=False):
+    base = Path(base)
+    acciones = []
+    for archivo in sorted(base.iterdir(), key=lambda p: p.name):
+        if not archivo.is_file():
+            continue
+        ext = archivo.suffix.lstrip(".").lower() or "sin_ext"
+        destino = base / ext / archivo.name
+        acciones.append((archivo.name, f"{ext}/{archivo.name}"))
+        if not dry_run:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(archivo), str(destino))
+    return acciones
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp)
+    (p / "foto.jpg").write_text("img", encoding="utf-8")
+    (p / "datos.csv").write_text("a,b", encoding="utf-8")
+
+    print("Dry-run:", organizar_por_extension(p, dry_run=True))
+    print("Siguen en raiz tras dry-run:", sorted(x.name for x in p.iterdir()))
+    organizar_por_extension(p, dry_run=False)
+    print("Tras ejecucion real:", sorted(x.relative_to(p).as_posix() for x in p.rglob("*") if x.is_file()))</textarea>
+</div>
+<p>Cuando necesites respaldar archivos antes de transformarlos, prefiere <code>shutil.copy2</code> sobre <code>shutil.copy</code> para conservar la fecha original de modificación; y cuando trabajes en pruebas automatizadas, crea siempre tus archivos de ensayo dentro de <code>tempfile.TemporaryDirectory()</code> para que al salir del bloque <code>with</code> no quede basura residual.</p>
+<h2>3. Trampas reales con archivos y rutas</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Mover sobre una ruta inexistente o archivo faltante:</strong> si intentas copiar o abrir un archivo que no existe, Python 3.12 lanza <code>FileNotFoundError: [Errno 2] No such file or directory: 'ausente.txt'</code>. Y si mueves o escribes en un directorio protegido del sistema operativo en tu computador, el SO rechaza la operación con <code>PermissionError: [Errno 13] Permission denied</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Sobrescribir archivos silenciosamente sin verificar <code>destino.exists()</code> ni <code>--dry-run</code>:</strong> si dos carpetas tienen un archivo llamado <code>boleta.pdf</code> y los mueves a la misma carpeta destino con <code>shutil.move</code> sin comprobar si <code>destino.exists()</code>, el segundo pisa al primero sin avisar y pierdes el documento original.
+</div>
+<div class="code-playground" data-filename="trampas_archivos_reales.py">
+  <textarea class="code-editor" spellcheck="false">from pathlib import Path
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp)
+    try:
+        (p / "ausente.txt").read_text(encoding="utf-8")
+    except FileNotFoundError as err:
+        print("Error real FileNotFoundError:", type(err).__name__, "->", err.filename)
+
+    # Chequeo seguro anti-sobrescritura:
+    destino = p / "boleta.pdf"
+    destino.write_text("original", encoding="utf-8")
+    if destino.exists():
+        print("Protegido: destino ya existe, no se sobrescribe.")</textarea>
+</div>
+<p>Otro detalle práctico al automatizar carpetas es decidir qué hacer con archivos sin extensión o con mayúsculas mixtas (como <code>FOTO.JPG</code> frente a <code>foto.jpg</code>). Normalizar con <code>archivo.suffix.lstrip(".").lower() or "sin_ext"</code> evita crear carpetas duplicadas como <code>JPG/</code> y <code>jpg/</code> en sistemas sensibles a mayúsculas como Linux, manteniendo un único criterio limpio y predecible en cualquier equipo. Si además combinas ese criterio con un conteo final de archivos movidos y omitidos, tu reporte de ejecución queda completo y auditable desde la primera hasta la última corrida.</p>
+<div class="callout callout-info">
+  <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> ejecuta <code>python3 organizar.py ./descargas --dry-run</code> para revisar la lista de movimientos antes de correrlo sin <code>--dry-run</code>. Recuerda que <code>PermissionError</code> ocurre al escribir en rutas del sistema sin permisos o en archivos abiertos en modo exclusivo en Windows.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 3.</strong> El subcomando <code>exportar --salida reporte.csv</code> de Mini Banco v8 usará <code>pathlib.Path</code> para crear el directorio padre si hace falta (<code>mkdir(parents=True, exist_ok=True)</code>) y evitar errores al guardar archivos en rutas relativas.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué conviene envolver <code>base.iterdir()</code> con <code>sorted(..., key=lambda p: p.name)</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Evita pruebas inestables entre sistemas operativos."><input type="radio" name="mautol3q1" value="a" /> Porque el sistema de archivos no garantiza el orden de recorrido y <code>sorted()</code> hace el resultado 100 % determinista.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: funciona, pero en orden arbitrario."><input type="radio" name="mautol3q1" value="b" /> Porque sin <code>sorted()</code> Python lanza <code>FileNotFoundError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sorted() solo ordena la secuencia."><input type="radio" name="mautol3q1" value="c" /> Para borrar archivos duplicados.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M9: ¿qué método de <code>Path</code> evita que falle si las carpetas intermedias del destino aún no existen?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Crea toda la ruta padre sin fallar si ya existía."><input type="radio" name="mautol3q2" value="a" /> <code>destino.parent.mkdir(parents=True, exist_ok=True)</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: unlink() borra un archivo."><input type="radio" name="mautol3q2" value="b" /> <code>destino.unlink()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: rmtree() elimina un directorio completo."><input type="radio" name="mautol3q2" value="c" /> <code>shutil.rmtree()</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué debe ocurrir exactamente cuando el usuario pasa <code>--dry-run</code> a un organizador de archivos?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Permite auditar el impacto antes de modificar nada."><input type="radio" name="mautol3q3" value="a" /> Debe reportar las acciones planificadas sin mover, copiar, renombrar ni crear ningún archivo en disco.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: destruiría datos."><input type="radio" name="mautol3q3" value="b" /> Debe mover los archivos y luego borrarlos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es una ejecución normal en modo simulación."><input type="radio" name="mautol3q3" value="c" /> Debe lanzar <code>PermissionError</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Usa rutas relativas con <code>pathlib.Path</code> y ordena siempre los listados con <code>sorted()</code>. (2) Usa <code>shutil.copy2</code> y <code>shutil.move</code> para copiar y mover de forma segura. (3) Implementa siempre <code>--dry-run</code> para previsualizar cambios sin tocar archivos. (4) Comprueba <code>destino.exists()</code> antes de mover para evitar sobrescrituras silenciosas. (5) Captura <code>FileNotFoundError</code> y ten presente <code>PermissionError</code> en disco real.<br>
+  <strong>Qué sigue:</strong> en la Lección 4 dominarás flujos estándar (<code>stdin</code>, <code>stdout</code>, <code>stderr</code>), salidas CSV/JSON y registro con <code>logging</code> a archivo.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mauto-3-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-3-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-3-3"></div>

@@ -1,0 +1,238 @@
+
+      <h1>Módulo 7 · Lección 5: Número arbitrario de argumentos (*args / **kwargs)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-2">Pasar argumentos</a> y <a href="#m5-leccion-1">Diccionarios</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Recibir una cantidad variable de argumentos posicionales en una tupla mediante <code>*args</code>.</li>
+            <li>Recibir pares <code>clave=valor</code> arbitrarios en un diccionario mediante <code>**kwargs</code>.</li>
+            <li>Respetar el orden estricto de firma en Python (posicionales, <code>*args</code>, keyword-only, <code>**kwargs</code>).</li>
+            <li>Desempaquetar listas y diccionarios al llamar una función usando <code>*lista</code> y <code>**diccionario</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Piensa en la función integrada <code>print()</code>: funciona igual si le pasas cero valores, uno solo o diez
+        textos separados por comas, y además acepta opciones con nombre como <code>sep=" - "</code>. En una picada o en
+        un sistema de fichas de clientes tampoco sabes de antemano cuántos acompañamientos pedirá una mesa ni cuántos
+        datos opcionales traerá un perfil. Python resuelve esa flexibilidad con <code>*args</code> y <code>**kwargs</code>.
+      </p>
+
+      <h2>1. Empaquetar argumentos con <code>*args</code> (tupla) y <code>**kwargs</code> (diccionario)</h2>
+      <p>
+        Un asterisco delante de un parámetro —por convención <code>*args</code>, o un nombre descriptivo como
+        <code>*ingredientes</code>— recoge todos los argumentos posicionales sobrantes y los guarda en una
+        <strong>tupla</strong>. Si el llamador no pasa argumentos extra, la tupla simplemente llega vacía (<code>()</code>),
+        sin lanzar errores y lista para recorrerse con <code>for</code> o medirse con <code>len()</code>.
+      </p>
+      <p>
+        Dos asteriscos delante de un parámetro —como <code>**kwargs</code> o <code>**extras</code>— recogen todos los
+        argumentos con nombre sobrantes en un <strong>diccionario</strong>. Así puedes aceptar campos opcionales como
+        <code>ciudad="Valdivia"</code> o <code>plan="estudiante"</code> sin tener que listar veinte parámetros en la firma.
+        Lo que importa para Python son los asteriscos (<code>*</code> y <code>**</code>), no la palabra exacta que elijas
+        como nombre.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-5-a">Al llamar a <code>armar_completos("italiano", "palta", "tomate", "mayo")</code>, ¿qué tipo de colección recibirá <code>*agregados</code>?</label>
+          <textarea id="pred-m7-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>base</code> recibe <code>"italiano"</code> y <code>agregados</code> recibe la tupla <code>('palta', 'tomate', 'mayo')</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="args_kwargs_demo.py">
+        <textarea class="code-editor" spellcheck="false">def armar_completos(base, *agregados):
+    """Muestra un completo con cualquier cantidad de agregados."""
+    print(f"Base: {base} | Tupla:", agregados)
+    for item in agregados:
+        print(f" - {item}")
+
+def crear_ficha(nombre, ciudad, **extras):
+    """Construye un diccionario de ficha con campos opcionales."""
+    ficha = {"nombre": nombre, "ciudad": ciudad}
+    ficha.update(extras)
+    return ficha
+
+armar_completos("italiano", "palta", "tomate", "mayo")
+print(crear_ficha("Camila", "Valparaíso", carrera="Informática", beca=True))</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m7-varargs-demo">
+        <div class="widget-title">Demo interactiva: cómo se llenan <code>*args</code> y <code>**kwargs</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" data-va="1">1 argumento</button>
+          <button type="button" class="code-btn btn-viz-copy" data-va="3">3 ingredientes (*args)</button>
+          <button type="button" class="code-btn btn-viz-mod" data-va="kw">Pares clave=valor (**kwargs)</button>
+        </div>
+        <div class="demo-code-line" id="m7-va-call"></div>
+        <div class="demo-code-line" id="m7-va-res" style="margin-top: 8px;"></div>
+      </div>
+
+      <h2>2. Orden estricto de firma y parámetros solo por nombre</h2>
+      <p>
+        Cuando combinas varios tipos de parámetros en una misma función, Python impone un orden único de izquierda a
+        derecha: primero <strong>posicionales</strong>, luego <strong><code>*args</code></strong>, luego parámetros
+        <strong>solo por nombre</strong> (<em>keyword-only</em>) y por último <strong><code>**kwargs</code></strong>.
+        Todo parámetro escrito después de <code>*args</code> obliga al llamador a pasarlo explícitamente por nombre
+        (por ejemplo <code>urgente=True</code>), evitando confusiones con los argumentos posicionales sobrantes.
+      </p>
+      <p>
+        Esta disciplina hace tus funciones mucho más seguras en equipos grandes: si alguien intenta pasar una bandera
+        booleana sin escribir su nombre, queda atrapada en la tupla de <code>*args</code> y nunca activa por accidente
+        una opción crítica del sistema.
+      </p>
+
+      <p>
+        Fíjate además en cómo se lee la llamada cuando combinas argumentos posicionales, tuplas variables y metadatos
+        con nombre: el destino inicial queda siempre en la primera posición, las paradas intermedias se agrupan sin
+        importar si son una o cinco, la bandera de urgencia obliga a escribir su nombre para evitar errores y los
+        detalles adicionales quedan organizados en un diccionario fácil de recorrer o serializar más adelante.
+      </p>
+
+      <div class="code-playground" data-filename="signature_order.py">
+        <textarea class="code-editor" spellcheck="false">def registrar_envio(origen, *paradas, urgente=False, **detalles):
+    print("Origen:", origen, "| Urgente:", urgente)
+    print("Paradas (*args):", paradas)
+    print("Detalles (**kwargs):", detalles)
+
+registrar_envio("Santiago", "Rancagua", "Talca", urgente=True, peso_kg=4)</textarea>
+      </div>
+
+      <h2>3. Desempaquetar colecciones en la llamada (<code>*lista</code> y <code>**dict</code>)</h2>
+      <p>
+        Los mismos asteriscos funcionan en sentido contrario al invocar una función: escribir <code>f(*lista)</code>
+        desempaqueta cada elemento de una lista o tupla como argumento posicional individual, y escribir
+        <code>f(**diccionario)</code> desempaqueta cada par clave-valor como argumento con nombre. Esto resulta muy
+        práctico cuando los datos ya vienen guardados en colecciones y quieres pasarlos a una función que espera
+        parámetros separados.
+      </p>
+
+      <div class="code-playground" data-filename="desempaquetar_llamada.py">
+        <textarea class="code-editor" spellcheck="false">def calcular_total(precio, cantidad, descuento=0):
+    return precio * cantidad - descuento
+
+datos_pos = [1800, 3]
+opciones = {"descuento": 400}
+print("Total desempaquetado:", calcular_total(*datos_pos, **opciones))</textarea>
+      </div>
+
+      <p>
+        Pensar en los asteriscos como una pareja de cremalleras te ayudará a recordar ambos usos sin confundirlos nunca.
+        En la definición de la función, el asterisco simple y el doble asterisco cierran la cremallera: juntan argumentos
+        sueltos que vienen desde afuera dentro de una tupla o un diccionario para procesarlos cómodamente con bucles. En
+        la llamada, en cambio, esos mismos símbolos abren la cremallera: toman una lista o un diccionario que ya tienes en
+        memoria y reparten cada elemento hacia los parámetros correspondientes de la función receptora.
+      </p>
+      <p>
+        Un patrón muy común en programas reales consiste en escribir funciones intermediarias o envoltorios que reciben
+        argumentos arbitrarios y los reenvían hacia otra función interna. También resulta útil cuando construyes registros
+        de eventos, fichas de clientes o pedidos gastronómicos donde siempre existen uno o dos campos fijos obligatorios
+        y un número cambiante de detalles opcionales. Mantener esos campos fijos al principio de la firma y dejar los
+        parámetros flexibles al final garantiza que quien lea tu código entienda de inmediato qué datos son mínimos
+        indispensables y cuáles son completamente opcionales.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega una clave desconocida como <code>"propina": 500</code> dentro de <code>opciones</code> y ejecuta de nuevo
+          para ver cómo <code>**opciones</code> dispara un <code>TypeError</code> si la función no declara <code>**kwargs</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: invertir el orden de <code>*args</code> y <code>**kwargs</code></div>
+        <p>
+          Escribir <code>def mal(**kwargs, *args):</code> falla antes de ejecutarse con un error de sintaxis de Python 3.12:
+        </p>
+        <pre><code>SyntaxError: arguments cannot follow var-keyword argument</code></pre>
+        <p>
+          Recuerda siempre la secuencia: posicionales → <code>*args</code> → keyword-only → <code>**kwargs</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: abusar de <code>*args</code> y <code>**kwargs</code> cuando la firma es fija</div>
+        <p>
+          Si tu función siempre necesita exactamente <code>precio</code> y <code>cantidad</code>, declara ambos parámetros
+          explícitamente en lugar de esconderlos tras <code>*args</code>. Los parámetros explícitos documentan el contrato
+          y permiten que Python te avise con <code>TypeError</code> apenas falte un dato obligatorio.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. Dentro de <code>def sumar(*numeros):</code>, ¿de qué tipo es la variable <code>numeros</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! *args siempre empaqueta los argumentos posicionales sobrantes en una tupla.">
+            <input type="radio" name="q-m7-5-1" value="a" /> Una tupla (<code>tuple</code>)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: *args crea una tupla inmutable, no una lista mutable.">
+            <input type="radio" name="q-m7-5-1" value="b" /> Una lista (<code>list</code>)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el diccionario corresponde a **kwargs (doble asterisco).">
+            <input type="radio" name="q-m7-5-1" value="c" /> Un diccionario (<code>dict</code>)
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M6) ¿Cuál es la regla de oro sobre el tipo que devuelve <code>input()</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: input() nunca convierte automáticamente a entero.">
+            <input type="radio" name="q-m7-5-2" value="a" /> Devuelve <code>int</code> si el usuario escribe dígitos
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: devuelve None solo las funciones sin return, no input().">
+            <input type="radio" name="q-m7-5-2" value="b" /> Devuelve <code>None</code> si está vacío
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! input() devuelve siempre str sin importar qué teclee el usuario.">
+            <input type="radio" name="q-m7-5-2" value="c" /> Devuelve siempre una cadena de texto (<code>str</code>)
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. Si tienes <code>datos = {"precio": 2000, "cantidad": 4}</code>, ¿cómo lo pasas a <code>calcular_total(precio, cantidad)</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: un solo asterisco desempaqueta solo las claves como argumentos posicionales.">
+            <input type="radio" name="q-m7-5-3" value="a" /> <code>calcular_total(*datos)</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Doble asterisco ** desempaqueta los pares clave=valor hacia los parámetros con nombre.">
+            <input type="radio" name="q-m7-5-3" value="b" /> <code>calcular_total(**datos)</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: pasar el diccionario sin ** lo envía completo como primer argumento precio.">
+            <input type="radio" name="q-m7-5-3" value="c" /> <code>calcular_total(datos)</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-12"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-13"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-14"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>*args</code> recoge argumentos posicionales variables en una tupla; <code>**kwargs</code> recoge pares <code>clave=valor</code> en un diccionario.</li>
+          <li>Si no se envían argumentos extra, <code>*args</code> llega como <code>()</code> y <code>**kwargs</code> como <code>{}</code>.</li>
+          <li>El orden obligatorio de firma es: posicionales, <code>*args</code>, keyword-only y <code>**kwargs</code>.</li>
+          <li>Al llamar una función, <code>*lista</code> y <code>**diccionario</code> desempaquetan colecciones en argumentos individuales.</li>
+          <li>Usa <code>*args</code>/<code>**kwargs</code> solo cuando la variabilidad aporte valor; prefiere parámetros explícitos para firmas fijas.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m7-leccion-6">Lección 6: Guardar funciones en módulos</a> aprenderás a
+          organizar tus funciones en archivos <code>.py</code> separados e importarlos limpiamente.
+        </p>
+      </section>

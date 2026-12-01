@@ -1,0 +1,135 @@
+<h1>Lección 2. Hilos, condiciones de carrera y Lock</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-leccion-1">Concurrencia y GIL (M18-L1)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Entender el ciclo de vida de un hilo (<code>Thread</code>, <code>start</code>, <code>join</code>) y el estado compartido.</li>
+      <li>Reproducir de forma determinista una condición de carrera y corregirla con <code>threading.Lock</code>.</li>
+      <li>Reconocer un <em><span lang="en">deadlock</span></em> y usar colas seguras (<code>queue.Queue</code>) para comunicar trabajadores.</li>
+    </ul>
+  </div>
+</section>
+<p>Dos cajeros automáticos leen simultáneamente el saldo de una misma cuenta ($10.000), ambos comprueban que alcanza para retirar $6.000 y ambos escriben $4.000: el banco acaba de regalar $6.000 por una <strong>condición de carrera</strong>. Este fallo aparece siempre que dos flujos concurrentes leen, modifican y escriben el mismo dato sin coordinación. En esta lección verás exactamente cómo ocurre y cómo erradicarlo con <code>threading.Lock</code> y <code>queue.Queue</code>.</p>
+<h2>1. Condición de carrera determinista vs protección con <code>Lock</code></h2>
+<p>En Python, una operación aparentemente simple como <code>saldo += monto</code> se descompone internamente en tres pasos: <strong>leer</strong> el valor actual, <strong>sumar</strong> en una variable temporal y <strong>escribir</strong> el resultado. Si el planificador cambia de hilo entre leer y escribir, el segundo hilo pisa el trabajo del primero. En el navegador (Pyodide 0.26.4), <code>threading.Thread.start()</code> no crea hilos POSIX del sistema operativo; por eso reproducimos el intercalado exacto mediante un <strong>planificador cooperativo determinista con generadores</strong> (rotulado como simulación) y luego protegemos la sección crítica con un <code>threading.Lock</code> real de la biblioteca estándar.</p>
+<div id="m18-race-sim" class="viz-card"></div>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si dos tareas depositan +100 cada una sobre saldo 0, pero ambas leen 0 antes de escribir, ¿cuál será el saldo final sin Lock frente al saldo con Lock?</p>
+</details>
+<div class="code-playground" data-filename="carrera_vs_lock.py">
+  <textarea class="code-editor" spellcheck="false">import threading
+
+# Simulacion determinista del intercalado de 2 hilos (Pyodide + Python local)
+def ejecutar_sin_lock():
+    estado = {"saldo": 0}
+    def trabajador(monto):
+        leido = estado["saldo"]
+        yield "pausa_tras_leer"
+        estado["saldo"] = leido + monto
+
+    t1, t2 = trabajador(100), trabajador(100)
+    next(t1); next(t2)  # ambos leen 0 antes de que ninguno escriba
+    for t in (t1, t2):
+        try:
+            next(t)
+        except StopIteration:
+            pass
+    return estado["saldo"]
+
+def ejecutar_con_lock():
+    estado = {"saldo": 0}
+    candado = threading.Lock()
+    for monto in (100, 100):
+        with candado:
+            leido = estado["saldo"]
+            estado["saldo"] = leido + monto
+    return estado["saldo"]
+
+print("Saldo SIN Lock (condicion de carrera):", ejecutar_sin_lock())
+print("Saldo CON Lock (correcto):            ", ejecutar_con_lock())</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Olvidar <code>with lock:</code> o liberar manualmente:</strong> si llamas a <code>lock.acquire()</code> y ocurre una excepción antes de <code>lock.release()</code>, el candado queda bloqueado para siempre. Usa siempre el gestor de contexto <code>with lock:</code> (que garantiza liberar el candado incluso ante errores).
+</div>
+<p>Observa por qué las condiciones de carrera son tan difíciles de depurar en sistemas reales de producción: cuando ejecutas tu código en pruebas locales con diez operaciones, rara vez ocurre un cambio de hilo justo entre la lectura y la escritura, de modo que el programa parece funcionar sin errores durante semanas. Pero bajo carga real —por ejemplo, en el cierre de mes de una cooperativa con cientos de usuarios simultáneos— el intercalado indeseado ocurre varias veces por minuto y corrompe los saldos sin lanzar ninguna excepción.</p>
+<p>Una forma disciplinada de razonar sobre <code>threading.Lock</code> consiste en identificar primero cuál es exactamente el <strong>recurso compartido mutable</strong> y cuál es la <strong>invariante</strong> que nunca puede romperse (por ejemplo, que el saldo nunca sea negativo y que toda escritura refleje el último saldo confirmado). Todo fragmento de código que lee ese recurso para decidir cómo modificarlo forma una <em>sección crítica</em> y debe ejecutarse dentro de <code>with candado:</code>. Mantén la sección crítica lo más corta posible: prepara los datos, valida el formato de entrada y registra trazas fuera del candado, y reserva el bloqueo exclusivamente para la operación atómica sobre el estado compartido.</p>
+<h2>2. <em><span lang="en">Deadlock</span></em> (abrazo mortal) y comunicación con <code>queue.Queue</code></h2>
+<p>Un <strong><span lang="en">deadlock</span></strong> ocurre cuando el hilo A adquiere <code>lock_1</code> y espera por <code>lock_2</code>, mientras simultáneamente el hilo B adquirió <code>lock_2</code> y espera por <code>lock_1</code>: ninguno puede avanzar jamás (explicado aquí <strong>sin ejecutarlo</strong> para no colgar el proceso). La regla preventiva más simple es establecer un <strong>orden global fijo</strong> para adquirir candados (por ejemplo, ordenar siempre las cuentas por su identificador antes de bloquear ambas) o evitar compartir memoria mutable usando una cola segura <code>queue.Queue</code>.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Lanzar un hilo sin <code>.join()</code>:</strong> en CPython local, si el programa principal imprime el resultado antes de llamar a <code>hilo.join()</code>, leerá datos incompletos porque los hilos secundarios aún no han terminado su trabajo.
+</div>
+<div class="code-playground" data-filename="cola_caja_queue.py">
+  <textarea class="code-editor" spellcheck="false">import queue
+import threading
+
+# queue.Queue y threading.Lock funcionan de verdad en Pyodide y CPython 3.12
+cola = queue.Queue()
+candado = threading.Lock()
+procesados = []
+
+for pedido in ["BOLETA-01", "BOLETA-02", "BOLETA-03"]:
+    cola.put(pedido)
+
+while not cola.empty():
+    item = cola.get()
+    with candado:
+        procesados.append(item)
+    cola.task_done()
+
+print("Atendidos en orden FIFO:", procesados)</textarea>
+</div>
+<p>Al probar código con candados en tu equipo, recuerda también que <code>threading.RLock</code> permite reentrada desde el mismo hilo cuando una función protegida llama a otra función que adquiere el mismo candado, evitando bloqueos accidentales.</p>
+<h2>3. Referencia real en CPython 3.12 (hilos del sistema operativo)</h2>
+<p>En tu computador con CPython 3.12 puedes ejecutar <code>threading.Thread</code> directamente. El bloque siguiente verifica de forma determinista el contrato de <code>Lock</code> y documenta la salida real en CPython 3.12:</p>
+<div class="code-playground" data-filename="contrato_lock_reentrancia.py">
+  <textarea class="code-editor" spellcheck="false">import threading
+
+candado = threading.Lock()
+print("Adquirir 1ra vez (no bloqueante):", candado.acquire(blocking=False))
+print("Adquirir 2da vez ya ocupado:     ", candado.acquire(blocking=False))
+candado.release()
+print("Adquirir tras liberar:           ", candado.acquire(blocking=False))
+candado.release()</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (CPython 3.12):</strong> al crear 2 <code>threading.Thread</code> que incrementan un contador 100.000 veces cada uno con <code>with lock:</code> y esperar ambos con <code>t.join()</code>, la salida real en CPython 3.12 es siempre <code>Total protegido: 200000</code>. Sin <code>Lock</code>, el resultado varía entre ejecuciones y pierde miles de incrementos.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 2.</strong> En Mini Banco v6 envolveremos las actualizaciones de saldo de <code>IndiceCuentas</code> con un <code>Lock</code> explícito para que dos cargos simultáneos sobre la misma cuenta jamás produzcan un saldo negativo ni pierdan un abono.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué garantiza el uso de <code>with lock:</code> frente a llamar a <code>lock.acquire()</code> y <code>lock.release()</code> por separado?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Evita candados huérfanos que bloquean el resto del programa."><input type="radio" name="m18l2q1" value="a" /> Que el candado siempre se libera al salir del bloque, incluso si ocurre una excepción.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: Lock sincroniza memoria compartida, no elimina el GIL."><input type="radio" name="m18l2q1" value="b" /> Que el código corre en varios núcleos saltándose el GIL.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: join() sigue siendo necesario para esperar la finalización."><input type="radio" name="m18l2q1" value="c" /> Que los hilos no necesitan <code>.join()</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: si dos hilos escriben logs concurrentes con formato <code>YYYY-MM-DD [NIVEL] msg</code>, ¿qué herramienta de M17 permite extraer esos campos por nombre al auditarlos?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Mantienen el parser legible y resistente a cambios."><input type="radio" name="m18l2q2" value="a" /> Grupos con nombre <code>(?P&lt;campo&gt;...)</code> y <code>m.groupdict()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: dedent solo quita sangría común."><input type="radio" name="m18l2q2" value="b" /> <code>textwrap.dedent()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso solo codifica caracteres ASCII a bytes."><input type="radio" name="m18l2q2" value="c" /> <code>.encode('ascii')</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Cómo se previene un <span lang="en">deadlock</span> cuando una transferencia necesita bloquear tanto la cuenta origen como la cuenta destino?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Rompe la espera circular que origina el deadlock."><input type="radio" name="m18l2q3" value="a" /> Adquiriendo siempre ambos candados en un orden global determinista (por ejemplo, ordenando los IDs de cuenta).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso reintroduce condiciones de carrera."><input type="radio" name="m18l2q3" value="b" /> Eliminando los candados por completo.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: dormir no garantiza exclusión mutua ni elimina deadlocks."><input type="radio" name="m18l2q3" value="c" /> Usando <code>time.sleep(1)</code> antes de cada transferencia.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Una condición de carrera ocurre cuando dos flujos leen y escriben estado compartido sin sincronización. (2) Protege toda sección crítica con <code>with lock:</code>. (3) Espera siempre a tus hilos con <code>.join()</code> en CPython local. (4) Previene deadlocks adquiriendo candados en orden determinista o usando <code>queue.Queue</code>. (5) En el navegador, los modelos deterministas muestran exactamente el intercalado sin depender de hilos POSIX.<br>
+  <strong>Qué sigue:</strong> en la Lección 3 verás cómo repartir trabajo pesado en lotes con <code>concurrent.futures</code> y <code>multiprocessing</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e18-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-m18-2-2"></div>

@@ -1,0 +1,200 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m16-leccion-4">Árboles (M16-L5)</a> y <a href="#m16-leccion-2">Pilas y colas (M16-L2)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Representar redes reales (rutas de buses, transferencias entre cuentas) con listas de adyacencia en diccionarios.</li>
+            <li>Implementar BFS (búsqueda en anchura) para hallar el camino más corto en grafos no ponderados en <code>O(V + E)</code>.</li>
+            <li>Implementar DFS (búsqueda en profundidad) para explorar componentes conexas e islas en cuadrículas sin ciclos infinitos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 16 · Lección 6: Grafos (BFS y DFS)</h1>
+
+      <p>Piensa en la red de buses interurbanos del sur de Chile conectando Valdivia, Osorno, Puerto Montt, Temuco y Concepción, o en la red de transferencias entre clientes de una cooperativa bancaria. A diferencia de un árbol, aquí existen <strong>ciclos</strong> y múltiples caminos entre dos nodos. Esa estructura general es un <strong>grafo</strong> compuesto por vértices (<code>V</code>) y aristas (<code>E</code>). En esta lección implementarás los dos recorridos fundamentales: <strong>BFS</strong> y <strong>DFS</strong>.</p>
+
+      <h2>1. Lista de adyacencia y BFS (camino más corto)</h2>
+      <p><strong>Problema:</strong> encontrar la ruta con menor cantidad de transbordos entre dos ciudades. <strong>Idea:</strong> representamos el grafo como un diccionario <code>{nodo: [vecinos]}</code> (lista de adyacencia, espacio <code>O(V + E)</code>). <strong>BFS (Breadth-First Search)</strong> explora el grafo en ondas concéntricas usando una <strong>cola FIFO</strong> y un conjunto <code>visitados</code> (<code>O(1)</code>). Como visita primero todos los nodos a distancia 1, luego a distancia 2, etc., la primera vez que alcanza el destino garantiza el <strong>camino más corto en número de aristas</strong> en tiempo <code>O(V + E)</code>.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Paso BFS</th><th scope="col">Cola <code>(nodo, dist)</code></th><th scope="col"><code>visitados</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inicio</td><td><code>[("Temuco", 0)]</code></td><td><code>{"Temuco"}</code></td></tr>
+          <tr><td>Extrae Temuco</td><td><code>[("Valdivia", 1), ("Concepción", 1)]</code></td><td><code>{"Temuco", "Valdivia", "Concepción"}</code></td></tr>
+          <tr><td>Extrae Valdivia</td><td><code>[("Concepción", 1), ("Osorno", 2)]</code></td><td><code>+ "Osorno"</code></td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En la red de buses de abajo, ¿cuántos saltos mínimos encuentra BFS desde <code>"Temuco"</code> hasta <code>"Puerto Montt"</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="grafo_bfs_camino.py">
+        <textarea class="code-editor" spellcheck="false">from collections import deque
+
+rutas = {
+    "Temuco": ["Valdivia", "Concepción"],
+    "Valdivia": ["Temuco", "Osorno"],
+    "Concepción": ["Temuco"],
+    "Osorno": ["Valdivia", "Puerto Montt"],
+    "Puerto Montt": ["Osorno"],
+}
+
+def distancia_minima_bfs(grafo, inicio, destino):
+    # Invariante: cada nodo entra a la cola como máximo una vez, en su distancia mínima
+    visitados = {inicio}
+    cola = deque([(inicio, 0)])
+    while cola:
+        actual, dist = cola.popleft()
+        if actual == destino:
+            return dist
+        for vecino in grafo.get(actual, []):
+            if vecino not in visitados:
+                visitados.add(vecino)
+                cola.append((vecino, dist + 1))
+    return -1
+
+print("Temuco -> Puerto Montt:", distancia_minima_bfs(rutas, "Temuco", "Puerto Montt"))
+print("Temuco -> Arica (sin ruta):", distancia_minima_bfs(rutas, "Temuco", "Arica"))</textarea>
+      </div>
+
+      <h3>Visualizador interactivo de grafos (BFS y DFS)</h3>
+      <div id="m16-graph-viz" class="viz-card"></div>
+
+      <h2>2. DFS (Búsqueda en Profundidad) y exploración de cuadrículas</h2>
+      <p><strong>Problema:</strong> detectar ciclos, verificar si dos cuentas pertenecen a la misma red de transferencias o contar regiones conectadas (islas) en un mapa de cuadrícula. <strong>Idea:</strong> <strong>DFS (Depth-First Search)</strong> avanza tan profundo como puede por una rama antes de retroceder, usando recursión o una <strong>pila LIFO explícita</strong>. Su costo también es <code>O(V + E)</code>, y marcar cada nodo en <code>visitados</code> al descubrirlo evita quedar atrapado en ciclos.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Recorremos el grafo <code>rutas</code> con DFS iterativo usando una pila desde <code>"Temuco"</code>. ¿Cuántas ciudades alcanzables devuelve?</p>
+      </details>
+
+      <div class="code-playground" data-filename="grafo_dfs_iterativo.py">
+        <textarea class="code-editor" spellcheck="false">rutas = {
+    "Temuco": ["Valdivia", "Concepción"],
+    "Valdivia": ["Temuco", "Osorno"],
+    "Concepción": ["Temuco"],
+    "Osorno": ["Valdivia"],
+    "Chiloé": [],
+}
+
+def dfs_alcanzables(grafo, inicio):
+    visitados = set()
+    orden = []
+    pila = [inicio]
+    while pila:
+        actual = pila.pop()
+        if actual in visitados:
+            continue
+        visitados.add(actual)
+        orden.append(actual)
+        for vecino in reversed(grafo.get(actual, [])):
+            if vecino not in visitados:
+                pila.append(vecino)
+    return orden
+
+print("Orden DFS desde Temuco:", dfs_alcanzables(rutas, "Temuco"))</textarea>
+      </div>
+
+      <p>Modelar un problema como grafo empieza siempre eligiendo la representación adecuada. Una <strong>lista de adyacencia</strong> (por ejemplo, un diccionario que mapea cada nodo a la lista de sus vecinos) ocupa memoria proporcional a O(V + E), lo que resulta óptimo para grafos dispersos como redes de metro, rutas aéreas latinoamericanas o grafos de transferencias bancarias donde cada cuenta interactúa con una pequeña fracción del total. Una <strong>matriz de adyacencia</strong>, en cambio, ocupa O(V²) y permite consultar si existe una arista entre dos vértices en O(1), pero se vuelve inviable cuando el número de nodos crece a decenas de miles.</p>
+<p>Una vez representado el grafo, la elección entre <strong>BFS</strong> (búsqueda en anchura) y <strong>DFS</strong> (búsqueda en profundidad) responde a preguntas distintas. BFS explora por capas concéntricas usando una cola FIFO, por lo que garantiza encontrar el camino con menor cantidad de saltos en grafos no ponderados. DFS explora cada rama hasta el fondo usando una pila o recursión, y sobresale al detectar ciclos, explorar componentes conexas y construir ordenamientos topológicos.</p>
+<p>En ambos recorridos existe una regla innegociable: registrar los nodos en un conjunto <code>visitados</code> en el momento exacto en que se encolan o se visitan. Omitir esa marca convierte cualquier ciclo benigno (como dos cuentas que se transfieren mutuamente) en un bucle infinito o en una explosión exponencial de trabajo repetido.</p>
+<h2>3. Trampas clásicas en grafos: ciclos y marcado tardío</h2>
+      <p>En grafos no dirigidos o con ciclos, olvidar el conjunto <code>visitados</code> provoca un bucle infinito (o <code>RecursionError</code> en DFS recursivo). Además, en BFS debes marcar <code>visitados.add(vecino)</code> <strong>en el momento en que lo encolas</strong>, no cuando lo sacas de la cola: marcarlo tarde permite que el mismo nodo entre muchas veces a la cola degradando el rendimiento.</p>
+
+      <div class="code-playground" data-filename="dfs_cuadricula_demo.py">
+        <textarea class="code-editor" spellcheck="false">mapa = [
+    [1, 1, 0, 0],
+    [1, 0, 0, 1],
+    [0, 0, 1, 1],
+]
+
+def contar_islas(grid):
+    filas, cols = len(grid), len(grid[0]) if grid else 0
+    vistos = set()
+    islas = 0
+    for f in range(filas):
+        for c in range(cols):
+            if grid[f][c] == 1 and (f, c) not in vistos:
+                islas += 1
+                pila = [(f, c)]
+                vistos.add((f, c))
+                while pila:
+                    r, k = pila.pop()
+                    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        nr, nc = r + dr, k + dc
+                        if 0 <= nr < filas and 0 <= nc < cols and grid[nr][nc] == 1 and (nr, nc) not in vistos:
+                            vistos.add((nr, nc))
+                            pila.append((nr, nc))
+    return islas
+
+print("Islas detectadas:", contar_islas(mapa))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar una lista <code>visitados = []</code> en vez de un <code>set</code></div>
+        <p>Comprobar <code>vecino not in visitados</code> sobre una lista cuesta <code>O(V)</code> en cada arista, elevando BFS/DFS de <code>O(V + E)</code> a <code>O(V * E)</code>. Usa siempre un <code>set</code> para <code>visitados</code>.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: esperar que BFS halle el camino más barato con pesos distintos</div>
+        <p>BFS solo garantiza el camino mínimo cuando todas las aristas tienen el mismo peso (1 salto). Si las rutas tienen costos distintos en pesos o kilómetros, se necesita el algoritmo de Dijkstra con <code>heapq</code>.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 6</div>
+        <p>Modelar las transferencias entre clientes como un grafo dirigido permite usar BFS para detectar en cuántos saltos se conectan dos cuentas o hallar redes aisladas de movimientos con DFS.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿Qué algoritmo garantiza encontrar el camino con menor número de saltos en un grafo no ponderado?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! BFS explora por niveles de distancia creciente usando una cola FIFO."><input type="radio" name="m16l6q1" value="a" /> BFS (Búsqueda en Anchura).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: DFS puede encontrar primero un camino largo antes que uno corto."><input type="radio" name="m16l6q1" value="b" /> DFS (Búsqueda en Profundidad).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Insertion Sort ordena listas, no recorre grafos."><input type="radio" name="m16l6q1" value="c" /> Ordenamiento por inserción.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M15) ¿Qué tipo de dato anotado describe una lista de adyacencia de ciudades en Python 3.10+?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: list[str] solo guarda nombres sueltos sin vecinos."><input type="radio" name="m16l6q2" value="a" /> <code>list[str]</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M15: dict[str, list[str]] mapea cada ciudad a su lista de ciudades vecinas."><input type="radio" name="m16l6q2" value="b" /> <code>dict[str, list[str]]</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: un entero no representa una lista de vecinos."><input type="radio" name="m16l6q2" value="c" /> <code>dict[str, int]</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. En BFS, ¿en qué momento exacto debes añadir un vecino al conjunto <code>visitados</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: nunca marcarlo causa un bucle infinito en cualquier grafo con ciclo."><input type="radio" name="m16l6q3" value="a" /> Nunca, no hace falta.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: marcarlo al final del programa no impide revisitarlo durante el bucle."><input type="radio" name="m16l6q3" value="b" /> Después de que termine el bucle <code>while</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Marcarlo al encolarlo garantiza que cada vértice entre a la cola una única vez."><input type="radio" name="m16l6q3" value="c" /> Inmediatamente antes de encolarlo en la cola.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Un grafo se representa limpiamente con una lista de adyacencia <code>dict[nodo, list[vecino]]</code> en <code>O(V + E)</code>.</li>
+          <li>BFS usa cola FIFO y halla el camino mínimo en grafos no ponderados en <code>O(V + E)</code>.</li>
+          <li>DFS usa pila o recursión y es ideal para componentes conexas, detección de ciclos e islas en cuadrículas.</li>
+          <li>Usa siempre un <code>set</code> para <code>visitados</code> y marca cada vecino al encolarlo en BFS.</li>
+          <li>Si un grafo tiene pesos distintos por arista, BFS ya no garantiza el camino de menor costo.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m16-l7">Lección 7</a> dominarás programación dinámica (memoización y tabulación), dos punteros y ventana deslizante.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e16-14"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-15"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e16-16"></div>

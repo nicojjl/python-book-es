@@ -1,0 +1,213 @@
+
+      <h1>Módulo 12 · Lección 4: Generadores e iteradores</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-3">Decoradores</a> y <a href="#m3-leccion-1">Bucles <code>for</code></a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar el protocolo iterador de Python (<code>iter()</code>, <code>next()</code> y <code>StopIteration</code>).</li>
+            <li>Escribir funciones generadoras con <code>yield</code> que pausan y reanudan su estado entre entregas.</li>
+            <li>Comparar el consumo de memoria entre una lista completa y un generador perezoso (<em>lazy evaluation</em>).</li>
+            <li>Encadenar generadores en un <em>pipeline</em> de datos limpio y recordar que un generador se agota al recorrerlo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina procesar un millón de movimientos bancarios para encontrar los tres más altos. Si primero cargas una lista
+        completa con el millón de registros transformados en memoria, desperdicias gigabytes antes siquiera de mirar el
+        primero. Un <strong>generador</strong> con <code>yield</code> produce cada elemento uno por uno justo cuando lo
+        pides, ocupando memoria constante <code>O(1)</code>.
+      </p>
+
+      <h2>1. El protocolo iterador: <code>iter()</code>, <code>next()</code> y <code>StopIteration</code></h2>
+      <p>
+        Cada vez que ejecutas un bucle <code>for x in coleccion:</code>, Python pide un iterador con <code>iter(coleccion)</code>
+        y llama repetidamente a <code>next(it)</code> hasta recibir la señal de fin llamada <code>StopIteration</code>.
+        Cuando el bucle captura esa señal, termina limpiamente sin mostrar ningún error.
+      </p>
+
+      <div class="code-playground" data-filename="protocolo_iterador.py">
+        <textarea class="code-editor" spellcheck="false">colores = ["rojo", "azul"]
+it = iter(colores)
+print("Primero:", next(it))
+print("Segundo:", next(it))
+print("Tercero con defecto:", next(it, "FIN"))</textarea>
+      </div>
+
+      <h2>2. Funciones generadoras con <code>yield</code></h2>
+      <p>
+        Cualquier función que contenga <code>yield</code> en lugar de devolver una lista completa se convierte en un
+        <strong>generador</strong>. Al llamarla, no ejecuta el cuerpo todavía: entrega un objeto generador. Cada vez que
+        pides un elemento (con <code>next()</code> o un <code>for</code>), la función avanza hasta el siguiente
+        <code>yield</code>, entrega el valor y <strong>congela todas sus variables locales</strong> hasta la próxima
+        solicitud.
+      </p>
+
+      <div id="m12-gen-viz" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-4-a">Si recorres el generador <code>pares = generar_pares(6)</code> una vez con <code>list(pares)</code> y luego vuelves a ejecutar <code>list(pares)</code>, ¿qué devolverá la segunda vez?</label>
+          <textarea id="pred-m12-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La segunda vez devuelve <code>[]</code> (lista vacía) porque un generador es de un solo uso y queda agotado tras el primer recorrido.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="generador_yield.py">
+        <textarea class="code-editor" spellcheck="false">def generar_pares(limite):
+    """Produce números pares desde 0 hasta limite inclusive."""
+    n = 0
+    while n <= limite:
+        yield n
+        n += 2
+
+gen = generar_pares(6)
+print("Primer recorrido:", list(gen))
+print("Segundo recorrido (agotado):", list(gen))</textarea>
+      </div>
+
+      <div id="m12-gen-vs-list" class="interactive-widget"></div>
+
+      <h2>3. Pipelines perezosos y error <code>StopIteration</code></h2>
+      <p>
+        Puedes encadenar expresiones generadoras (<code>(x for x in ...)</code>) igual que tuberías de fábrica: el primer
+        generador lee los montos, el segundo filtra los mayores a un umbral y <code>sum()</code> los acumula sin crear
+        jamás una lista intermedia en memoria.
+      </p>
+
+      <div class="code-playground" data-filename="memoria_y_pipeline.py">
+        <textarea class="code-editor" spellcheck="false">movimientos = [1200, -500, 4500, 800, 9000]
+mayores = (m for m in movimientos if m >= 2000)
+con_bono = (m + 100 for m in mayores)
+print("Total pipeline:", sum(con_bono))</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="error_stop_iteration.py" data-expected-error="StopIteration">
+        <textarea class="code-editor" spellcheck="false">g = (x for x in [10])
+print(next(g))
+print(next(g))</textarea>
+      </div>
+
+      <p>
+        La evaluación perezosa que introducen los generadores cambia radicalmente la escala de datos que tus programas
+        pueden procesar sin quedarse sin memoria. Imagina leer un archivo de registros bancarios de varios cientos de
+        megabytes: si construyes una lista con todas las líneas filtradas y luego otra lista con los montos convertidos,
+        multiplicas el consumo de memoria antes de calcular un solo total. Al encadenar generadores, cada registro fluye
+        de una etapa a la siguiente de uno en uno, como piezas en una cinta transportadora, manteniendo el uso de memoria
+        prácticamente plano sin importar cuántos millones de filas tenga el archivo.
+      </p>
+      <p>
+        Otro beneficio inmediato de los generadores es la posibilidad de detener el cálculo apenas encuentras lo que
+        buscabas. Si solo necesitas los primeros cinco movimientos sospechosos de un historial enorme, un generador
+        calcula únicamente hasta el quinto hallazgo y nunca pierde tiempo procesando el resto de la secuencia. Incluso
+        puedes escribir generadores potencialmente infinitos —como secuencias de números de boleta o turnos correlativos—
+        y extraer de ellos exactamente la cantidad que necesites en cada sesión.
+      </p>
+      <p>
+        Recuerda siempre el contrato fundamental de todo iterador en Python: avanza únicamente hacia adelante y no guarda
+        copia de los elementos ya entregados. Si necesitas recorrer los mismos datos varias veces, ordenarlos o medir su
+        longitud total con anticipación, conviértelos conscientemente a una lista pequeña o crea una nueva instancia del
+        generador llamando otra vez a la función. Adoptar el hábito de usar generadores en flujos de filtrado, lectura de registros extensos y transformación paso a paso mantiene tus programas rápidos y amables con la memoria, incluso cuando el volumen de datos crece diez o cien veces respecto a tus pruebas iniciales. Cuando combines generadores con funciones integradas como suma, mínimo o máximo, obtendrás pipelines declarativos casi tan cortos como una frase en español y con consumo constante de memoria, incluso sobre millones de registros bancarios.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>generador_yield.py</code>, cambia <code>generar_pares(6)</code> por <code>generar_pares(10)</code> y
+          extrae únicamente los dos primeros valores con <code>next(gen)</code> para comprobar que el resto nunca se calcula.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: llamar a <code>next()</code> en un generador agotado</div>
+        <p>
+          Pedir un elemento más cuando ya no quedan valores dispara en Python 3.12:
+        </p>
+        <pre><code>StopIteration</code></pre>
+        <p>
+          Usa siempre un valor por defecto <code>next(gen, None)</code> o recorre el generador con un bucle <code>for</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: reutilizar un generador agotado creyendo que es una lista</div>
+        <p>
+          A diferencia de una lista, un generador no se rebobina: si haces <code>len</code> (que además lanza
+          <code>TypeError</code>) o lo recorres dos veces, la segunda vuelta dará vacío silenciosamente. Si necesitas
+          múltiples pasadas, vuelve a llamar a la función generadora o conviértelo a lista si es pequeño.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué hace la palabra clave <code>yield</code> dentro de una función generadora?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: eso es lo que hace return; yield pausa la función sin destruir su estado.">
+            <input type="radio" name="q-m12-4-1" value="a" /> Termina la función definitivamente y borra sus variables locales
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! yield entrega un valor y pausa la función conservando sus variables para la siguiente llamada.">
+            <input type="radio" name="q-m12-4-1" value="b" /> Entrega un valor y pausa el estado de la función hasta el próximo <code>next()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: yield produce un elemento a la vez, no construye una lista completa.">
+            <input type="radio" name="q-m12-4-1" value="c" /> Construye y devuelve una lista con todos los valores de inmediato
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué operador permite asignar y usar una variable dentro de una misma expresión (<em>walrus</em>)?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: == solo compara igualdad.">
+            <input type="radio" name="q-m12-4-2" value="a" /> <code>==</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: -&gt; se usa en anotaciones de retorno de funciones.">
+            <input type="radio" name="q-m12-4-2" value="b" /> <code>-&gt;</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El operador morsa := asigna un valor y lo devuelve como expresión.">
+            <input type="radio" name="q-m12-4-2" value="c" /> <code>:=</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué ocurre si intentas recorrer por segunda vez el mismo objeto generador <code>g</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! El generador ya quedó agotado en el primer recorrido y no produce más elementos.">
+            <input type="radio" name="q-m12-4-3" value="a" /> No entrega ningún elemento (queda vacío porque ya se agotó)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los generadores no se reinician automáticamente.">
+            <input type="radio" name="q-m12-4-3" value="b" /> Se reinicia automáticamente desde el primer elemento
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: un for sobre un generador agotado simplemente da 0 vueltas sin lanzar error.">
+            <input type="radio" name="q-m12-4-3" value="c" /> Lanza <code>ValueError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-8"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-9"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Los bucles <code>for</code> usan el protocolo iterador: <code>iter()</code>, <code>next()</code> y <code>StopIteration</code>.</li>
+          <li><code>yield</code> pausa una función generadora y conserva sus variables locales entre entregas.</li>
+          <li>Los generadores evalúan valores bajo demanda (<code>O(1)</code> en memoria) y permiten encadenar pipelines.</li>
+          <li>Un generador es de un solo uso: una vez agotado, no se rebobina.</li>
+          <li>Usa <code>next(gen, defecto)</code> si extraes valores manualmente para evitar <code>StopIteration</code>.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m12-leccion-5">Lección 5: Recursividad</a> aprenderás a resolver
+          problemas anidados dividiéndolos en subproblemas idénticos más pequeños con caso base y memoización.
+        </p>
+      </section>

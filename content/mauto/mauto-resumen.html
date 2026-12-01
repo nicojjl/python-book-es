@@ -1,0 +1,28 @@
+<h1>Resumen de la Ruta: Automatización en Python</h1>
+<p>En esta ruta opcional aprendiste a transformar scripts puntuales en herramientas de línea de comandos confiables, probables e idempotentes usando únicamente la biblioteca estándar de Python 3.12.</p>
+<h2>Tabla maestra: tarea de automatización → herramienta de la biblioteca estándar</h2>
+<table class="summary-table">
+  <thead><tr><th scope="col">Tarea</th><th scope="col">Herramienta estándar</th><th scope="col">En Pyodide / navegador</th></tr></thead>
+  <tbody>
+    <tr><td>Punto de entrada importable</td><td><code>if __name__ == "__main__":</code> + <code>main(argv=None)</code></td><td>Ejecutable real (<code>__name__ == "__main__"</code>)</td></tr>
+    <tr><td>Parsear flags, opciones y subcomandos</td><td><code>argparse.ArgumentParser(prog=...)</code></td><td>Ejecutable real con lista explícita o <code>data-args</code></td></tr>
+    <tr><td>Señalizar éxito o error al sistema</td><td>Retorno entero / <code>sys.exit(n)</code></td><td>Ejecutable real (<code>SystemExit</code> capturado)</td></tr>
+    <tr><td>Rutas y recorridos deterministas</td><td><code>pathlib.Path</code>, <code>sorted(iterdir())</code>, <code>os.walk</code></td><td>Ejecutable real sobre VFS temporal</td></tr>
+    <tr><td>Copiar y mover archivos con seguridad</td><td><code>shutil.copy2</code>, <code>shutil.move</code> + <code>--dry-run</code></td><td>Ejecutable real en VFS aislado</td></tr>
+    <tr><td>Separar datos de diagnósticos</td><td><code>sys.stdout</code> vs <code>sys.stderr</code></td><td>Ejecutable real (capturados por worker/juez)</td></tr>
+    <tr><td>Exportar tablas e informes</td><td><code>csv.DictWriter(..., newline="")</code>, <code>json.dumps</code></td><td>Ejecutable real en VFS</td></tr>
+    <tr><td>Bitácoras persistentes</td><td><code>logging.FileHandler</code></td><td>Ejecutable real en VFS (efímero al recargar)</td></tr>
+    <tr><td>Ejecutar comandos externos o programar tareas</td><td><code>subprocess</code>, <code>cron</code>, Programador de tareas</td><td>Solo lectura (ejecutar en Python 3.12 local)</td></tr>
+  </tbody>
+</table>
+<h2>Lista de verificación antes de pasar a Mini Banco v8</h2>
+<p>Antes de construir la CLI final de Mini Banco v8, verifica que tus funciones sigan estas cuatro reglas: nunca uses rutas absolutas ni <code>os.getcwd()</code> implícito, acepta siempre una lista de argumentos opcional <code>argv=None</code> para poder probar cada subcomando sin tocar <code>sys.argv</code> global, devuelve códigos de salida distintos de cero ante errores del dominio y asegúrate de que correr la exportación o la organización dos veces seguidas sea completamente idempotente.</p>
+<p>Recuerda también separar con claridad los mensajes de error (hacia <code>sys.stderr</code>) de los datos estructurados (hacia <code>sys.stdout</code> o archivo), de modo que cualquier otro programa o flujo automatizado pueda consumir la salida sin fallos de parseo.</p>
+<h2>Patrones clave de diseño para scripts confiables</h2>
+<ul>
+  <li><strong>Punto de entrada testeable:</strong> define siempre <code>def main(argv=None):</code> devolviendo un entero (<code>0</code> en éxito, distinto de <code>0</code> en error) y llama a <code>raise SystemExit(main())</code> dentro de <code>if __name__ == "__main__":</code>.</li>
+  <li><strong>Simulación previa obligatoria:</strong> en cualquier script que mueva, renombre o elimine archivos, incorpora una bandera <code>--dry-run</code> que informe las acciones planeadas sin modificar el disco.</li>
+  <li><strong>Determinismo y portabilidad:</strong> usa <code>pathlib.Path</code>, rutas relativas y <code>sorted()</code> sobre listados de directorios para evitar diferencias entre Linux, macOS, Windows y el navegador.</li>
+  <li><strong>Honestidad de entorno:</strong> prueba en el navegador toda la lógica de Python puro, archivos temporales y CLI; reserva la programación con <code>cron</code>, Programador de tareas o <code>subprocess</code> para tu terminal local con Python 3.12.</li>
+</ul>
+<p>Con estas herramientas cubres el ciclo completo de cualquier script de automatización: recibir parámetros validados, recorrer carpetas sin sorpresas, simular cambios antes de aplicarlos, separar salida de datos y errores, y registrar cada corrida de forma ordenada en cualquier computador con Python 3.12 o superior instalado.</p>

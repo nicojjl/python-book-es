@@ -42,7 +42,7 @@ Libro web interactivo en español para aprender **Python 3** desde cero hasta ni
 - **Ejecución de Python 3 en el navegador (Pyodide v0.26.4):** Web Worker aislado con cancelación de bucles infinitos y soporte para `input()` interactivo en línea.
 - **Juez local con análisis AST (`js/judge.js` + `js/pyodide.worker.js`):** evalúa casos de prueba visibles y ocultos (incluyendo `unittest` y proyectos multi-archivo) y verifica reglas estructurales sobre el árbol sintáctico (`ast` y `tokenize`) para evitar soluciones hardcodeadas.
 - **Sistema de archivos virtual (VFS):** precarga archivos de práctica (`alicia.txt`, `pi_digits.txt`, `cats.txt`, `dogs.txt`, `learning_python.txt`, `numeros.json`, `text_files/saludo.txt`) con persistencia en `localStorage` y botón de reinicio.
-- **Widgets interactivos (`js/widgets.js` y `js/widgets_pro.js`):** visualizadores de memoria y flujo, laboratorios de listas/diccionarios/slices, depurador paso a paso, simulador de Git, gráficos de complejidad Big-O, árboles BST, recorridos BFS/DFS, simulador de concurrencia y cuestionarios integrados.
+- **Widgets interactivos bajo demanda (`js/widgets/core.js` y `js/widgets/mod0..18.js`):** visualizadores de memoria y flujo, laboratorios de listas/diccionarios/slices, depurador paso a paso, simulador de Git, gráficos de complejidad Big-O, árboles BST, recorridos BFS/DFS, simulador de concurrencia y cuestionarios integrados.
 - **4 temas visuales:** *Papel* (`paper`), *Claro* (`light`), *Oscuro* (`coal`) y *Noche* (`ayu`).
 - **Temporizador Pomodoro integrado:** reloj en el topbar con anillo SVG, presets, duraciones configurables y alerta sonora mediante Web Audio API.
 - **Progreso, Leitner y respaldo local:** autoguardado unificado en `localStorage` (`js/storage.js`), repaso espaciado Leitner de 3 cajas (`js/eval.js`) y exportación/importación JSON con avisos proactivos (`js/backup.js`).
@@ -88,15 +88,24 @@ Para comprobar en navegador real que ninguna lección arroja errores de consola 
 - **Computer Modern Web Font:** fijada al commit inmutable `e9977be1283466992a2dede47a342655d8426fee` en jsDelivr (no se vendorizó en el repo porque el repositorio de origen no declara archivo de licencia explícito).
 - **Google Fonts:** `JetBrains Mono` y `STIX Two Text`.
 
+## Estructura del repositorio
+
+- `content/<mod>/<id>.html`: HTML fuente de las 165 lecciones.
+- `css/*.css`: parciales de estilos compilados en `styles.css` (más `css/pomodoro.css` diferido).
+- `js/`: núcleo de la app (`storage.js`, `loader.js`, `judge.js`, `pyodide.js`), `js/widgets/` (carga bajo demanda) y `js/pomodoro/` (carga diferida).
+- `data/`: artefactos generados (`intro.js`, `mod*.js`, `manifest.js`, `exercises/*.js`, `search-index.json`).
+- `lecciones/`: 165 páginas estáticas SEO (`sitemap.xml`, `robots.txt`, `404.html`).
+- `docs/`: arquitectura (`ARQUITECTURA.md`), decisiones (`DECISIONES.md`), accesibilidad (`ACCESIBILIDAD.md`) y estado (`ESTADO_FINAL.md`).
+
 ## Flujo de trabajo al editar
 
 El sitio publicado no requiere paso de *build* en el servidor, pero cuando edites capítulos, ejercicios, CSS o JavaScript antes de hacer *commit*, ejecuta:
 
 ```bash
-# Regenera data/manifest.js, data/exercises/*.js, data/search-index.json y hashes ?v=...
+# Compila content/*.html, css/*.css, manifiesto, búsqueda, SEO, hashes ?v=... y sw.js
 npm run build
 
-# Verifica contenido, AST, manifiesto, índice de búsqueda, hashes y enlaces
+# Ejecuta las 23 suites (AST, enlaces, accesibilidad, contraste, SEO, baseline, etc.)
 npm test
 ```
 

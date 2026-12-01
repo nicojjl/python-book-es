@@ -1,0 +1,156 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m9-leccion-3">Excepciones básicas (M9-L3)</a> y <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Leer un <em><span lang="en">traceback</span></em> real de Python 3.12 de abajo hacia arriba para aislar la causa raíz en segundos.</li>
+            <li>Usar con precisión las cuatro cláusulas <code>try / except / else / finally</code> sin ocultar errores ni valores de retorno.</li>
+            <li>Decidir qué capa del programa debe capturar una excepción y cuándo conviene dejarla propagar.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks</h1>
+
+      <p>Imagina que a las dos de la madrugada un proceso nocturno de transferencias en una cooperativa de Córdoba falla y deja en la pantalla diez líneas de <em><span lang="en">traceback</span></em>. Quien empieza a programar suele entrar en pánico y lee el mensaje de arriba hacia abajo intentando adivinar qué archivo rompió todo. En realidad, una excepción en Python funciona como una <strong>alarma que sube por la pila de llamadas</strong> desde la función más interna hasta que alguna capa decide atenderla con un <code>except</code> compatible. Dominar ese viaje —y saber leer un <span lang="en">traceback</span> al revés— convierte los fallos en tu mejor herramienta de diagnóstico.</p>
+
+      <h2>1. Lectura guiada de un <em><span lang="en">traceback</span></em> real (de abajo hacia arriba)</h2>
+      <p>Cuando una excepción no se captura, Python imprime la pila de llamadas en orden cronológico: la primera función que llamó arriba y el punto exacto donde estalló el error abajo. Por eso la regla práctica es leer siempre <strong>de abajo hacia arriba</strong>: primero miras la última línea (tipo de excepción y mensaje, por ejemplo <code>ZeroDivisionError: division by zero</code>), luego la línea inmediatamente superior (archivo, número de línea y expresión culpable) y solo después subes para entender con qué argumentos llegó tu programa hasta ahí.</p>
+      <pre><code>Traceback (most recent call last):
+  File "caja.py", line 8, in &lt;module&gt;
+    print(cuota_mensual(120000, 0))
+  File "caja.py", line 5, in cuota_mensual
+    return dividir(monto, cuotas)
+  File "caja.py", line 2, in dividir
+    return a / b
+ZeroDivisionError: division by zero</code></pre>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente llamamos a <code>cuota_mensual(120000, 0)</code> que a su vez llama a <code>dividir(a, b)</code>. ¿En qué función aparecerá la línea culpable justo encima de <code>ZeroDivisionError: division by zero</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="traceback_real.py" data-expected-error="ZeroDivisionError">
+        <textarea class="code-editor" spellcheck="false">def dividir(a, b):
+    return a / b
+
+def cuota_mensual(monto, cuotas):
+    return dividir(monto, cuotas)
+
+print(cuota_mensual(120000, 0))</textarea>
+      </div>
+
+      <h2>2. Flujo completo: <code>try / except / else / finally</code></h2>
+      <p>En el Módulo 9 viste lo básico de <code>try / except</code>. En código profesional cada una de las cuatro cláusulas tiene una misión exacta: <code>try</code> encierra <em>únicamente</em> la operación que puede fallar; <code>except TipoError as err:</code> atiende el fallo previsto; <code>else</code> corre solo si <code>try</code> terminó limpio (evitando capturar por accidente errores de pasos posteriores); y <code>finally</code> corre <strong>siempre</strong>, haya error, éxito o incluso un <code>return</code> previo, lo que lo hace ideal para liberar recursos o cerrar sesiones.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ejecutamos <code>procesar_pago("15000")</code> y luego <code>procesar_pago("mil")</code>. ¿En cuál de las dos llamadas se imprime <code>else</code> y en cuántas se imprime <code>finally</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="flujo_try_completo.py">
+        <textarea class="code-editor" spellcheck="false">def procesar_pago(texto):
+    try:
+        monto = int(texto)
+    except ValueError as err:
+        print("Rechazado:", err)
+        return None
+    else:
+        print("Validado en else:", monto)
+        return monto
+    finally:
+        print("Cierre de auditoría (finally)")
+
+print("R1:", procesar_pago("15000"))
+print("R2:", procesar_pago("mil"))</textarea>
+      </div>
+
+      <p>Veamos un criterio práctico que te ahorrará muchos errores de diseño: piensa en cada función como un nivel de responsabilidad. Una función de bajo nivel que convierte texto a número o lee un archivo solo debe capturar la excepción si puede resolverla localmente (por ejemplo, devolviendo un valor por defecto acordado). Si no puede resolverla, lo más limpio es <strong>no poner ningún <code>try</code></strong> y dejar que la excepción suba hasta la capa coordinadora que decide si reintenta, muestra un aviso al usuario o registra el incidente. Atrapar errores demasiado pronto y devolver <code>None</code> sin avisar suele provocar <code>TypeError: unsupported operand type(s)</code> diez líneas más adelante, lejos del origen real del problema.</p>
+      <p>Recuerda también que la cláusula <code>finally</code> se ejecuta incluso cuando el bloque <code>try</code> termina con <code>return</code>, <code>break</code> o una excepción no capturada; por eso es el lugar reservado exclusivamente para cerrar archivos, restaurar banderas o registrar marcas de cierre. Cuando domines la lectura de tracebacks de abajo hacia arriba y separes limpiamente las responsabilidades entre <code>try</code>, <code>except</code>, <code>else</code> y <code>finally</code>, tus programas fallarán de forma predecible y mucho más fácil de depurar en producción.</p>
+
+      <h3>Visualizador interactivo del flujo <code>try / except / else / finally</code></h3>
+      <div id="m14-finally-flow" class="viz-card"></div>
+
+      <h2>3. Dos errores críticos: <code>except:</code> demasiado amplio y <code>return</code> dentro de <code>finally</code></h2>
+      <p>Cuando escribes un <code>except:</code> desnudo (o un <code>except Exception:</code> que traga todo con <code>pass</code>), tu código atrapa también fallos de programación como <code>NameError</code>, <code>TypeError</code> o <code>KeyError</code>, convirtiendo un error evidente en un bug silencioso imposible de rastrear. Captura siempre la excepción más específica posible en la capa que realmente sabe cómo recuperarse; si una función auxiliar no sabe qué hacer ante un fallo, deja que la alarma suba hacia quien la llamó.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: colocar un <code>return</code> dentro de <code>finally</code></div>
+        <p>Como <code>finally</code> se ejecuta siempre al salir de la función, poner un <code>return</code> dentro de <code>finally</code> <strong>sobrescribe</strong> el valor devuelto por <code>try</code>/<code>else</code> e incluso <strong>silencia</strong> cualquier excepción que se estuviera propagando. Nunca pongas <code>return</code> ni <code>break</code> dentro de un bloque <code>finally</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="finally_enmascara_return.py">
+        <textarea class="code-editor" spellcheck="false">def ejemplo_peligroso():
+    try:
+        return "valor_real"
+    finally:
+        return "valor_enmascarado"
+
+def ejemplo_correcto():
+    try:
+        return "valor_real"
+    finally:
+        print("Limpieza sin sobrescribir el retorno")
+
+print("Peligroso devuelve:", ejemplo_peligroso())
+print("Correcto devuelve:", ejemplo_correcto())</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: <code>except Exception: pass</code> demasiado amplio</div>
+        <p>Capturar <code>Exception</code> sin registrar ni re-lanzar oculta fallos reales de tus propios objetos (como <code>AttributeError: 'CuentaBancaria' object has no attribute 'saldoo'</code>). Reserva <code>except Exception</code> solo para la frontera más externa de una aplicación que registra la traza completa antes de continuar o cerrar.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 1</div>
+        <p>En Mini Banco v1 (<a href="#m13-proyecto-minibanco">M13</a>) las cuentas lanzaban <code>ValueError</code>. Antes de crear nuestras excepciones propias en la Lección 2, aseguramos que cada operación en <code>CuentaBancaria</code> deje propagar errores inesperados y use <code>finally</code> únicamente para limpieza sin enmascarar retornos.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Al leer un <em><span lang="en">traceback</span></em> de Python 3.12 con cinco llamadas anidadas, ¿por dónde conviene empezar?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: la primera línea arriba suele ser el punto de entrada general, no la causa inmediata."><input type="radio" name="m14l1q1" value="a" /> Por la primera línea de arriba.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Abajo aparecen el tipo exacto de excepción, el mensaje y la línea inmediata donde se produjo el error."><input type="radio" name="m14l1q1" value="b" /> Por la última línea de abajo (tipo de error y mensaje) subiendo por la pila.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: la línea media no indica ni el tipo de error ni el origen exacto."><input type="radio" name="m14l1q1" value="c" /> Por la línea del medio.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M13) Si intentas asignar un campo en un <code>@dataclass(frozen=True)</code>, ¿qué excepción concreta debes capturar?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: ValueError corresponde a valores fuera de rango, no a inmutabilidad."><input type="radio" name="m14l1q2" value="a" /> <code>ValueError</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: KeyError corresponde a claves ausentes en diccionarios."><input type="radio" name="m14l1q2" value="b" /> <code>KeyError</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: dataclasses.FrozenInstanceError (subclase de AttributeError)."><input type="radio" name="m14l1q2" value="c" /> <code>FrozenInstanceError</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Qué ocurre si una función tiene <code>return 10</code> en <code>try</code> y <code>return 20</code> en <code>finally</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! El return dentro de finally sobrescribe el 10 y devuelve 20, ocultando incluso excepciones."><input type="radio" name="m14l1q3" value="a" /> Devuelve <code>20</code> porque <code>finally</code> enmascara el <code>return</code> anterior.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python ejecuta finally antes de abandonar la función, reemplazando el retorno."><input type="radio" name="m14l1q3" value="b" /> Devuelve <code>10</code> e ignora <code>finally</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: es sintaxis válida pero una trampa lógica muy peligrosa."><input type="radio" name="m14l1q3" value="c" /> Lanza <code>SyntaxError</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Una excepción viaja hacia arriba por la pila de llamadas hasta encontrar un <code>except</code> compatible.</li>
+          <li>Lee todo <em><span lang="en">traceback</span></em> de abajo hacia arriba: tipo y mensaje primero, luego la línea culpable.</li>
+          <li>Usa <code>try</code> pequeño, <code>except</code> específico, <code>else</code> para el camino feliz y <code>finally</code> para limpieza.</li>
+          <li>Nunca pongas <code>return</code> dentro de <code>finally</code> ni uses <code>except:</code> desnudo que oculte bugs.</li>
+          <li>Solo captura una excepción en la capa que realmente sabe recuperarse o traducirla.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m14-l2">Lección 2</a> crearás jerarquías de excepciones propias y aprenderás a encadenar causas con <code>raise ... from</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-m14-1-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m14-1-2"></div>

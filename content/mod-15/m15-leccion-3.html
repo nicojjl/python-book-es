@@ -1,0 +1,141 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m13-l5">Protocol (M13-L5)</a> y <a href="#m13-leccion-4">Dataclasses (M13-L6)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Escribir anotaciones de tipos modernas de Python 3.10+ (<code>list[int]</code>, <code>dict[str, int]</code>, <code>int | None</code>).</li>
+            <li>Explicar por qué Python <strong>no</strong> valida tipos en tiempo de ejecución y qué papel cumplen verificadores estáticos como <code>mypy</code>.</li>
+            <li>Inspeccionar anotaciones en tiempo de ejecución mediante <code>typing.get_type_hints()</code> y <code>inspect.signature()</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 15 · Lección 4: Anotaciones de tipos (<span lang="en">type hints</span>)</h1>
+
+      <p>Piensa en una anotación de tipo como un <strong>comentario estructurado que otra herramienta puede comprobar automáticamente antes de ejecutar tu código</strong>. Cuando lees <code>def transferir(origen: str, destino: str, monto: int) -&gt; bool:</code>, sabes en un segundo qué recibe y qué devuelve la función sin abrir su implementación. En Python 3.10+ ya no necesitas importar <code>List</code>, <code>Dict</code> ni <code>Optional</code> para lo cotidiano: puedes usar directamente <code>list[int]</code>, <code>dict[str, float]</code> y el operador unión <code>str | None</code>.</p>
+
+      <h2>1. Sintaxis moderna y tipos avanzados de <code>typing</code></h2>
+      <p>Además de los genéricos nativos (<code>list[T]</code>, <code>dict[K, V]</code>, <code>tuple[int, str]</code>) y la unión <code>A | B</code>, el módulo <code>typing</code> aporta herramientas muy expresivas: <code>Callable[[int], int]</code> para funciones pasadas como argumento, <code>Literal["deposito", "retiro"]</code> para restringir valores exactos permitidos y <code>TypedDict</code> para describir la forma exacta de un diccionario con claves fijas. Evita abusar de <code>Any</code>: poner <code>Any</code> en todos los parámetros desactiva por completo la ayuda del verificador estático.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente anotamos dos funciones con sintaxis moderna e inspeccionamos sus metadatos reales usando <code>typing.get_type_hints()</code>. ¿Qué diccionario devolverá para <code>aplicar_impuesto</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="type_hints_inspeccion.py">
+        <textarea class="code-editor" spellcheck="false">from typing import Callable, Literal, get_type_hints
+
+def aplicar_impuesto(monto: int, tasa: float = 0.19) -> int:
+    return round(monto * (1 + tasa))
+
+def operar(valor: int, fn: Callable[[int], int], modo: Literal["neto", "bruto"]) -> int:
+    return fn(valor) if modo == "bruto" else valor
+
+print("Hints:", get_type_hints(aplicar_impuesto))
+print("Resultado:", operar(1000, aplicar_impuesto, "bruto"))</textarea>
+      </div>
+
+      <h3>Simulación interactiva: verificador estático de tipos</h3>
+      <p><em>Nota — Simulación:</em> <code>mypy</code> no está instalado en Pyodide; este widget simula las alertas estáticas que verías en tu computador al correr <code>mypy minibanco/</code>.</p>
+      <div id="m15-type-checker" class="viz-card"></div>
+
+      <h2>2. Lo más importante: Python NO verifica tipos en tiempo de ejecución</h2>
+      <p>Esta es la confusión número uno sobre los <em><span lang="en">type hints</span></em>: anotar <code>def duplicar(n: int) -&gt; int:</code> <strong>NO impide</strong> que alguien llame a <code>duplicar("hola")</code> en tiempo de ejecución. El intérprete de Python guarda las anotaciones en el atributo <code>__annotations__</code>, pero ejecuta la función con tipado dinámico exactamente igual que antes. Quien detecta el error <code>Argument 1 to "duplicar" has incompatible type "str"; expected "int"</code> antes de desplegar es un <strong>verificador estático</strong> externo como <code>mypy</code> o <code>pyright</code> ejecutado en tu editor o en CI.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Llamamos a <code>duplicar("hola")</code> aunque el parámetro está anotado como <code>n: int</code>. ¿Lanzará <code>TypeError</code> o devolverá <code>"holahola"</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="hints_no_en_runtime.py">
+        <textarea class="code-editor" spellcheck="false">def duplicar(n: int) -> int:
+    return n * 2
+
+# Python NO bloquea la llamada aunque el tipo no coincida con la anotación:
+print("Llamada con int:", duplicar(5))
+print("Llamada con str (pasa en runtime!):", duplicar("hola"))
+print("Anotaciones guardadas:", duplicar.__annotations__)</textarea>
+      </div>
+
+      <h2>3. Inspección programática con <code>get_type_hints()</code> y verificación manual</h2>
+      <p>Aunque Python no impone las anotaciones automáticamente, bibliotecas como <code>pydantic</code>, <code>FastAPI</code> y tus propias herramientas de validación leen esos metadatos usando <code>typing.get_type_hints(fn)</code> e <code>inspect.signature(fn)</code>. Así puedes verificar en pruebas que tu API pública esté completamente anotada o construir validadores puntuales en la frontera del sistema.</p>
+
+      <div class="code-playground" data-filename="validar_firma_inspect.py">
+        <textarea class="code-editor" spellcheck="false">import inspect
+from typing import get_type_hints
+
+def buscar_cuenta(cuentas: dict[str, int], titular: str) -> int | None:
+    return cuentas.get(titular)
+
+firma = inspect.signature(buscar_cuenta)
+hints = get_type_hints(buscar_cuenta)
+print("Parámetros:", list(firma.parameters.keys()))
+print("Retorno anotado:", hints["return"])</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: creer que anotar <code>monto: int</code> sustituye la validación de negocio</div>
+        <p>Como Python ignora las anotaciones al ejecutar, nunca elimines tus comprobaciones de invariantes (<code>if monto &lt;= 0: raise MontoInvalidoError(...)</code>) confiando en que el <em><span lang="en">type hint</span></em> protegerá la función frente a entradas externas o JSON malformados.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>Any</code> en todas partes o anotar <code>list</code> sin tipo interno</div>
+        <p>Escribir <code>def total(items: list) -&gt; Any:</code> le impide a <code>mypy</code> detectar errores dentro de la lista o en el valor devuelto. Especifica siempre el tipo de los elementos (<code>list[int]</code>) y el tipo concreto de retorno (<code>int</code> o <code>int | None</code>).</p>
+      </div>
+
+      <p>¿Conviene anotar absolutamente todas las variables locales de una función? En la práctica, el mayor retorno de inversión está en anotar las <strong>fronteras públicas</strong>: parámetros y tipos de retorno de funciones, métodos de clases y campos de dataclasses. Dentro del cuerpo de la función, los verificadores estáticos como <code>mypy</code> y <code>pyright</code> suelen inferir automáticamente el tipo de las variables locales a partir de la expresión asignada (solo necesitas anotar una variable local cuando empieza vacía, por ejemplo <code>movimientos: list[str] = []</code>). Así obtienes autocompletado preciso en tu editor y detección temprana de errores sin llenar el código de ruido innecesario.</p>
+      <p>Recuerda además que en proyectos reales que se ejecutan en equipos grandes, ejecutar <code>mypy</code> dentro de la integración continua (CI) convierte los <em><span lang="en">type hints</span></em> en una red de seguridad automática junto a las pruebas unitarias: antes de fusionar un cambio a <code>main</code>, el verificador confirma que ningún módulo llama a <code>transferir()</code> pasando una cadena donde se esperaba un entero. Otro caso práctico habitual al anotar funciones que reciben colecciones de solo lectura es preferir <code>Sequence[int]</code> o <code>Iterable[int]</code> (de <code>collections.abc</code>) en lugar de <code>list[int]</code> cuando tu función no necesita mutar la colección: así aceptas listas, tuplas y generadores sin perder seguridad de tipos. Y cuando una clase todavía está definiéndose y un método se referencia a sí misma (como <code>def __add__(self, otro: "Dinero") -&gt; "Dinero":</code>), escribir el nombre entre comillas o añadir <code>from __future__ import annotations</code> al inicio del archivo resuelve la referencia adelantada limpiamente en Python 3.12. Al combinar <em><span lang="en">type hints</span></em> claros en tus firmas públicas con herramientas como <code>mypy</code> en tu computador local, transformas documentación que antes quedaba desactualizada en contratos vivos que se comprueban automáticamente cada vez que modificas un archivo del repositorio. Además, cuanto más explícitas sean las anotaciones en tus funciones y clases públicas, más rápido entenderán el proyecto quienes se sumen al equipo meses después y menos errores silenciosos de tipo se colarán en tus integraciones diarias de código en producción.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 4</div>
+        <p>Anotamos toda la API pública de <code>CuentaBancaria</code> y <code>MiniBanco</code> con tipos modernos (<code>titular: str</code>, <code>saldo: int = 0</code>, <code>moneda: str = "CLP"</code>, <code>-&gt; None</code>, <code>-&gt; int</code>) verificables con <code>typing.get_type_hints()</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Si defines <code>def doble(x: int) -&gt; int: return x * 2</code> y ejecutas <code>doble("ab")</code>, ¿qué ocurre en Python 3.12?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: Python no valida type hints en tiempo de ejecución."><input type="radio" name="m15l4q1" value="a" /> Lanza <code>TypeError</code> automáticamente.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Devuelve 'abab' porque Python ignora los type hints en runtime; para atraparlo antes se usa mypy o pyright."><input type="radio" name="m15l4q1" value="b" /> Devuelve <code>"abab"</code> porque los <em><span lang="en">type hints</span></em> no se aplican en tiempo de ejecución.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: las anotaciones son sintaxis válida y nunca producen SyntaxError al llamar."><input type="radio" name="m15l4q1" value="c" /> Lanza <code>SyntaxError</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M14) ¿Cuál es la anotación moderna correcta para una función que recibe una fecha <code>datetime</code> y puede devolver un <code>dict[str, str]</code> o <code>None</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! En Python 3.10+ se usa dict[str, str] | None directamente."><input type="radio" name="m15l4q2" value="a" /> <code>def convertir(fecha: datetime) -&gt; dict[str, str] | None:</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: Any oculta completamente el tipo real de retorno."><input type="radio" name="m15l4q2" value="b" /> <code>def convertir(fecha: Any) -&gt; Any:</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: dict[str] omite el tipo de los valores y None no puede ir sin |."><input type="radio" name="m15l4q2" value="c" /> <code>def convertir(fecha) -&gt; dict[str], None:</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué función de la biblioteca estándar permite leer en tiempo de ejecución las anotaciones resueltas de una función?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: tomllib lee archivos TOML."><input type="radio" name="m15l4q3" value="a" /> <code>tomllib.loads()</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: sys.settrace registra eventos de ejecución."><input type="radio" name="m15l4q3" value="b" /> <code>sys.settrace()</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! typing.get_type_hints(fn) devuelve un diccionario con los tipos de cada parámetro y de 'return'."><input type="radio" name="m15l4q3" value="c" /> <code>typing.get_type_hints()</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Usa sintaxis moderna 3.10+: <code>list[int]</code>, <code>dict[str, int]</code> y <code>int | None</code>.</li>
+          <li>Python no impone los <em><span lang="en">type hints</span></em> en tiempo de ejecución; sirven para documentación, editores y verificadores estáticos (<code>mypy</code>/<code>pyright</code>).</li>
+          <li><code>Callable</code>, <code>Literal</code> y <code>TypedDict</code> expresan contratos precisos sin caer en <code>Any</code>.</li>
+          <li><code>typing.get_type_hints()</code> e <code>inspect.signature()</code> permiten inspeccionar anotaciones en <span lang="en">runtime</span>.</li>
+          <li>Nunca reemplaces validaciones de negocio (<code>ValueError</code>/excepciones propias) por simples anotaciones de tipo.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m15-leccion-4">Lección 5</a> dominarás el modelo de pruebas estilo <code>pytest</code>: funciones <code>test_*</code>, <code>assert</code> limpio, parametrización y <em>fixtures</em>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e15-5"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e15-6"></div>

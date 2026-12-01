@@ -1,0 +1,178 @@
+
+      <h1>Módulo 0 · Lección 5: Leer un error</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m0-leccion-4">M0-L4: Tu entorno</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Identificar las partes clave de una traza de error (<em><span lang="en">traceback</span></em>): archivo, línea, tipo y mensaje.</li>
+            <li>Reconocer y corregir los 5 errores más comunes de principiante en Python.</li>
+            <li>Aplicar un método de depuración en 4 pasos (leer, reproducir, aislar y corregir) ante cualquier fallo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cuando aparece un bloque rojo en la pantalla, el impulso instintivo de cualquier principiante es pensar que "rompió algo" y cerrar el mensaje sin leerlo. Sin embargo, ese mensaje —llamado <strong>traza de error</strong> (<em><span lang="en">traceback</span></em>)— no es un regaño: es el informe más honesto y útil que Python puede darte para decirte exactamente dónde mirar. Aprender a leer errores desde el día cero te ahorrará horas de frustración a lo largo de todo tu aprendizaje.
+      </p>
+
+      <h2>1. Anatomía de una traza de error (<em><span lang="en">traceback</span></em>)</h2>
+      <p>
+        Todo mensaje de error en Python se lee mejor <strong>de abajo hacia arriba</strong>. En la <strong>última línea</strong> siempre aparecen dos piezas esenciales: el <strong>tipo de error</strong> (antes de los dos puntos, como <code>NameError</code>) y una <strong>explicación concreta</strong> en inglés breve (después de los dos puntos). Justo encima, Python indica el <strong>archivo</strong>, el <strong>número de línea</strong> y, en errores de escritura, un puntero <code>^</code> que marca la posición exacta donde se detuvo.
+      </p>
+      <p>
+        Conviene distinguir además dos momentos en los que puede aparecer un fallo. Los errores de escritura y formato (como <code>SyntaxError</code> o <code>IndentationError</code>) ocurren <strong>antes de que el programa arranque</strong>, durante la revisión previa del intérprete, por lo que no verás ninguna línea impresa aunque la parte superior del archivo esté bien. En cambio, los errores en tiempo de ejecución (<em><span lang="en">runtime</span> errors</em>, como <code>NameError</code>, <code>TypeError</code> o <code>ZeroDivisionError</code>) aparecen <strong>mientras Python va ejecutando línea por línea</strong>: las líneas anteriores que estaban correctas sí alcanzan a imprimirse antes de que el programa se detenga.
+      </p>
+
+      <div class="code-playground" data-filename="codigo_sano.py">
+        <textarea class="code-editor" spellcheck="false">print("Línea 1: todo en orden")
+print("Línea 2: 4 + 6 =", 4 + 6)</textarea>
+      </div>
+
+      <h2>2. Los 5 errores más comunes de principiante</h2>
+      <p>
+        Casi todos los fallos que verás durante tus primeras semanas pertenecen a una de estas cinco familias. Ejecuta cada playground de abajo para ver el mensaje real de Python y luego corrígelo tú mismo para comprobar cómo desaparece el error:
+      </p>
+
+      <p><strong>1) <code>SyntaxError</code> (error de escritura):</strong> olvidaste cerrar una comilla o un paréntesis. Python devuelve <code>SyntaxError: unterminated string literal (detected at line 1)</code> antes de ejecutar nada.</p>
+      <div class="code-playground" data-filename="err_syntax.py" data-expected-error="SyntaxError">
+        <textarea class="code-editor" spellcheck="false">print("Hola Valparaíso)</textarea>
+      </div>
+
+      <p><strong>2) <code>NameError</code> (nombre desconocido):</strong> usaste una variable o función que no existe o está mal escrita. Python devuelve <code>NameError: name 'saludo_pendiente' is not defined</code>.</p>
+      <div class="code-playground" data-filename="err_name.py" data-expected-error="NameError">
+        <textarea class="code-editor" spellcheck="false">print(saludo_pendiente)</textarea>
+      </div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar los siguientes 3 errores</summary>
+        <div class="predict-body">
+          <label for="pred-m0-5-a">¿Qué pasará si intentas sumar un texto con un número (<code>"Pasaje: " + 500</code>) o dividir <code>1200 / 0</code>?</label>
+          <textarea id="pred-m0-5-a" class="predict-input" rows="2" placeholder="Anota qué tipos de error esperas ver..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> mezclar texto con número mediante <code>+</code> lanza <code>TypeError</code>, y dividir por cero lanza <code>ZeroDivisionError</code>.</p>
+        </div>
+      </details>
+
+      <p><strong>3) <code>TypeError</code> (tipos incompatibles):</strong> intentaste unir texto y número con <code>+</code>. Python devuelve <code>TypeError: can only concatenate str (not "int") to str</code>. (Solución habitual: usar una coma en <code>print("Pasaje:", 500)</code>).</p>
+      <div class="code-playground" data-filename="err_type.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">print("Pasaje: " + 500)</textarea>
+      </div>
+
+      <p><strong>4) <code>IndentationError</code> (sangría inesperada):</strong> dejaste espacios extra al inicio de una línea que no pertenece a ningún bloque. Python devuelve <code>IndentationError: unexpected indent</code>.</p>
+      <div class="code-playground" data-filename="err_indent.py" data-expected-error="IndentationError">
+        <textarea class="code-editor" spellcheck="false">print("Línea 1")
+  print("Línea 2")</textarea>
+      </div>
+
+      <p><strong>5) <code>ZeroDivisionError</code> (división por cero):</strong> en matemáticas y en Python no es posible dividir por cero. Python devuelve <code>ZeroDivisionError: division by zero</code>.</p>
+      <div class="code-playground" data-filename="err_zero.py" data-expected-error="ZeroDivisionError">
+        <textarea class="code-editor" spellcheck="false">print("Promedio:", 1200 / 0)</textarea>
+      </div>
+
+      <h2>3. Método de depuración en 4 pasos</h2>
+      <p>
+        Cuando aparezca un error que no esperabas, evita cambiar líneas al azar. Sigue siempre esta secuencia ordenada de <strong>depuración</strong> (<em><span lang="en">debugging</span></em>):
+      </p>
+      <ol>
+        <li><strong>Leer:</strong> lee primero la última línea del error (tipo + mensaje) y anota el número de línea señalado.</li>
+        <li><strong>Reproducir:</strong> vuelve a ejecutar el código para confirmar que el fallo ocurre siempre en el mismo punto.</li>
+        <li><strong>Aislar:</strong> observa esa línea y la inmediatamente anterior (a veces un paréntesis abierto en la línea 1 recién falla en la línea 2).</li>
+        <li><strong>Corregir y verificar:</strong> haz un único cambio pequeño, vuelve a ejecutar y confirma que el error desapareció sin romper otra línea.</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Vuelve a los cinco playgrounds de la sección anterior, corrige cada error uno por uno (por ejemplo, cerrando la comilla en <code>err_syntax.py</code> o cambiando <code>+</code> por coma en <code>err_type.py</code>) y comprueba que todos terminan sin mensajes rojos. Si quieres ver el fallo original otra vez, pulsa <strong>Restablecer</strong>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: mirar solo la línea señalada e ignorar la anterior</div>
+        <p>
+          Si olvidas cerrar un paréntesis en la línea 1, Python suele reportar el <code>SyntaxError</code> en la línea 2. Cuando la línea marcada parece correcta, revisa siempre el final de la línea anterior.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: cambiar cinco cosas a la vez</div>
+        <p>
+          Si modificas varias líneas simultáneamente sin volver a ejecutar, no sabrás cuál cambio arregló el problema y cuál introdujo un error nuevo. Corrige un fallo por vez y ejecuta tras cada paso.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) ¿Por qué parte conviene empezar a leer una traza de error (<em><span lang="en">traceback</span></em>) de Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: las primeras líneas muestran rutas internas; el diagnóstico directo está al final.">
+            <input type="radio" name="q-m0-5-1" value="a" /> Por la primera línea, ignorando el final.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! La última línea indica el tipo de error y el mensaje concreto; luego subes al número de línea.">
+            <input type="radio" name="q-m0-5-1" value="b" /> Por la última línea (tipo y mensaje) y luego el número de línea señalado.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar el código sin leer el mensaje te impide aprender qué falló.">
+            <input type="radio" name="q-m0-5-1" value="c" /> No hace falta leerlo; basta con borrar todo y reescribir.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de M0-L4) Si modificaste un playground de error para probar una solución y quieres volver a ver el fallo original, ¿qué botón usas?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Restablecer devuelve el playground a su estado inicial en un clic.">
+            <input type="radio" name="q-m0-5-2" value="a" /> Restablecer.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Copiar solo guarda el código actual en el portapapeles.">
+            <input type="radio" name="q-m0-5-2" value="b" /> Copiar.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Ejecutar corre tu versión actual sin restaurar la original.">
+            <input type="radio" name="q-m0-5-2" value="c" /> Ejecutar.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) Al ejecutar <code>print("Total: " + 2500)</code>, ¿qué error lanza Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: la sintaxis de paréntesis y comillas es válida, así que no es SyntaxError.">
+            <input type="radio" name="q-m0-5-3" value="a" /> <code>SyntaxError</code>.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: no hay ninguna división por cero en esa instrucción.">
+            <input type="radio" name="q-m0-5-3" value="b" /> <code>ZeroDivisionError</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! No se puede concatenar directamente una cadena (str) con un entero (int) usando +.">
+            <input type="radio" name="q-m0-5-3" value="c" /> <code>TypeError</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Aplica el método de depuración en 4 pasos para reparar tres programas con errores reales, desde un fallo aislado (★) hasta un script con múltiples errores combinados (★★★).
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-5-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-5-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m0-5-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Una traza de error (<em><span lang="en">traceback</span></em>) se lee desde la última línea hacia arriba: tipo, mensaje y número de línea.</li>
+          <li><code>SyntaxError</code> e <code>IndentationError</code> ocurren antes de ejecutar por fallos de escritura o sangría.</li>
+          <li><code>NameError</code>, <code>TypeError</code> y <code>ZeroDivisionError</code> ocurren al ejecutar una operación inválida.</li>
+          <li>Depura siempre en 4 pasos: leer, reproducir, aislar y corregir un cambio a la vez.</li>
+          <li>Cuando una línea parece correcta, revisa el final de la línea inmediatamente anterior.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> realiza la <a href="#m0-diagnostico">Evaluación diagnóstica del Módulo 0</a> (sin nota) para confirmar si estás listo para el Módulo 1.
+        </p>
+      </section>
+    

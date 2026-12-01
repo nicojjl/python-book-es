@@ -1,0 +1,123 @@
+<h1>Lección 1. Tablas, filas y el modelo relacional</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m13-leccion-1">POO Avanzada (M13)</a> y <a href="#m14-leccion-1">Errores y Recursos (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Comprender el modelo relacional: tablas, columnas tipadas, filas y clave primaria.</li>
+      <li>Crear conexiones con <code>sqlite3.connect(':memory:')</code>, definir esquemas con <code>CREATE TABLE</code> y cerrar recursos.</li>
+      <li>Distinguir la persistencia efímera en el navegador frente a un archivo <code>.db</code> en Python local.</li>
+    </ul>
+  </div>
+</section>
+<p>Hasta ahora en este libro guardaste datos en listas, diccionarios y archivos JSON. Eso funciona muy bien para colecciones pequeñas que caben completas en memoria, pero cuando una cooperativa en Valdivia o una feria de libros en Bogotá acumula miles de socios y decenas de miles de movimientos, buscar sin escanear todo el archivo, impedir saldos negativos y evitar datos corruptos a mitad de un fallo se vuelve difícil. Para resolver exactamente ese problema nacieron las <strong>bases de datos relacionales</strong> y <strong>SQLite</strong>, incluido de serie en Python mediante <code>sqlite3</code>.</p>
+<h2>1. Modelo mental: una hoja de cálculo con reglas estrictas</h2>
+<p>Imagina una <strong>tabla</strong> como una hoja de cálculo disciplinada: cada <strong>columna</strong> tiene un nombre y un tipo esperado (<code>INTEGER</code>, <code>TEXT</code>, <code>REAL</code>), cada <strong>fila</strong> representa una entidad completa (un socio, un producto, una cuenta) y una columna especial llamada <strong>clave primaria (<code>PRIMARY KEY</code>)</strong> identifica de forma única a cada fila como su número de cédula o código interno.</p>
+<p>A diferencia de un diccionario en memoria o un archivo JSON que debes reescribir entero cada vez que cambia un campo, SQLite permite consultar y modificar filas puntuales de forma atómica usando el lenguaje <strong>SQL</strong>. En este navegador (Pyodide 0.26.4), todas las bases <code>:memory:</code> son <strong>efímeras</strong>: viven mientras dura la ejecución y se reinician al recargar la página; cuando ejecutes este mismo código en tu computador reemplazando <code>":memory:"</code> por una ruta como <code>"feria.db"</code>, los datos quedarán guardados en disco entre sesiones.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si creas una tabla <code>productos</code> con <code>id INTEGER PRIMARY KEY</code> y ejecutas <code>SELECT * FROM productos ORDER BY id</code> antes de insertar filas, ¿qué devuelve <code>fetchall()</code>?</p>
+</details>
+<div class="code-playground" data-filename="sqlite_conexion_memoria.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+with sqlite3.connect(":memory:") as con:
+    con.execute("""
+        CREATE TABLE productos (
+            id INTEGER PRIMARY KEY,
+            nombre TEXT NOT NULL,
+            precio INTEGER NOT NULL,
+            stock INTEGER NOT NULL
+        )
+    """)
+    con.execute("INSERT INTO productos (id, nombre, precio, stock) VALUES (1, 'Café grano', 6500, 12)")
+    con.execute("INSERT INTO productos (id, nombre, precio, stock) VALUES (2, 'Miel ulmo', 4800, 8)")
+    filas = con.execute("SELECT id, nombre, precio, stock FROM productos ORDER BY id").fetchall()
+
+print("Version SQLite:", sqlite3.sqlite_version)
+print("Filas leidas:  ", filas)</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Buenas prácticas de conexión:</strong> aunque <code>with sqlite3.connect(...) as con:</code> hace <code>commit</code> o <code>rollback</code> automático de transacciones, en scripts largos conviene llamar explícitamente a <code>con.close()</code> (o usar <code>contextlib.closing</code>) para liberar descriptores de archivo en disco.
+</div>
+<p>Comprender por qué SQLite exige declarar tipos y claves primarias desde el principio ahorra horas de depuración más adelante. En un archivo JSON cualquiera puedes guardar por error un saldo como texto <code>"5000"</code> en una fila y como entero <code>5000</code> en otra, o repetir dos veces el mismo código de producto sin que el formato proteste. Una tabla relacional impone un contrato estructural único sobre todas las filas: si defines <code>id INTEGER PRIMARY KEY</code> y <code>NOT NULL</code> en las columnas esenciales, ninguna inserción incompleta o duplicada podrá ensuciar tus datos.</p>
+<p>Otro concepto fundamental al trabajar con <code>sqlite3</code> en Python es distinguir entre el <strong>objeto conexión</strong> (<code>con</code>, que representa el canal abierto hacia la base en memoria o en disco) y el <strong>cursor</strong> (que recorre las filas devueltas por una consulta). Para simplificar tu código, <code>con.execute(...)</code> crea un cursor implícito listo para llamar <code>.fetchone()</code> (una fila o <code>None</code>) o <code>.fetchall()</code> (todas las filas en una lista).</p>
+<p>Recuerda siempre ser transparente respecto al entorno: en el navegador con Pyodide 0.26.4, <code>sqlite3.connect(":memory:")</code> vive solo durante la sesión actual; si quieres conservar tus tablas de una feria o cooperativa entre distintos días, ejecuta el mismo script en Python 3.12 local apuntando a un archivo <code>feria.db</code> en tu carpeta de proyecto.</p>
+<h2>2. <code>row_factory</code> para leer columnas por nombre</h2>
+<p>Por defecto, cada fila devuelta por <code>fetchall()</code> o <code>fetchone()</code> es una tupla posicional (<code>(1, "Café grano", 6500, 12)</code>). Si alguien agrega o reordena una columna en la consulta, los índices <code>fila[2]</code> se rompen en silencio. Asignar <code>con.row_factory = sqlite3.Row</code> hace que cada fila soporte acceso por nombre como un diccionario (<code>fila["nombre"]</code>) manteniendo la ligereza de una tupla, y se convierte limpiamente con <code>dict(fila)</code>.</p>
+<p>Además, usar <code>CREATE TABLE IF NOT EXISTS ...</code> evita errores cuando un script de inicialización se ejecuta más de una vez sobre una base existente, algo indispensable en aplicaciones reales que arrancan múltiples veces sin borrar datos previos.</p>
+<div class="code-playground" data-filename="sqlite_row_factory.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.row_factory = sqlite3.Row
+con.execute("CREATE TABLE IF NOT EXISTS socios (codigo TEXT PRIMARY KEY, nombre TEXT NOT NULL, ciudad TEXT NOT NULL)")
+con.execute("INSERT INTO socios VALUES ('S-01', 'Camila Rojas', 'Valparaíso')")
+con.execute("INSERT INTO socios VALUES ('S-02', 'Diego Paredes', 'Temuco')")
+
+filas = [dict(r) for r in con.execute("SELECT codigo, nombre, ciudad FROM socios ORDER BY codigo")]
+print("Como diccionarios:", filas)
+con.close()</textarea>
+</div>
+<p>Al diseñar tu primera tabla en SQLite, dedica unos segundos a elegir tipos e invariantes claros desde el inicio: <code>INTEGER</code> para contadores, cantidades y montos enteros (como pesos chilenos o centavos), <code>TEXT</code> para códigos, nombres y fechas en formato ISO (<code>YYYY-MM-DD</code>), y <code>NOT NULL</code> en todo campo obligatorio. Ese pequeño cuidado inicial evita conversiones ambiguas y simplifica cada consulta posterior.</p>
+<h2>3. Trampas reales de <code>sqlite3</code> en Python 3.12</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Consultar una tabla que no existe:</strong> si olvidas ejecutar <code>CREATE TABLE</code> o escribes mal el nombre de la tabla, Python 3.12 (SQLite 3.40.1) lanza inmediatamente <code>sqlite3.OperationalError: no such table: productos</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Repetir una clave primaria (<code>PRIMARY KEY</code>):</strong> intentar insertar dos filas con el mismo <code>id</code> viola la unicidad de la clave y lanza <code>sqlite3.IntegrityError: UNIQUE constraint failed: productos.id</code>.
+</div>
+<div class="code-playground" data-filename="sqlite_errores_iniciales.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+try:
+    con.execute("SELECT * FROM inexistente")
+except sqlite3.OperationalError as err:
+    print("Error tabla ausente:", type(err).__name__, "->", err)
+
+con.execute("CREATE TABLE cajas (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL)")
+con.execute("INSERT INTO cajas VALUES (1, 'Principal')")
+try:
+    con.execute("INSERT INTO cajas VALUES (1, 'Duplicada')")
+except sqlite3.IntegrityError as err:
+    print("Error clave duplicada:", type(err).__name__, "->", err)
+con.close()</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 1.</strong> Partiendo de <code>IndiceCuentas</code> y el formato de extractos de Mini Banco v6, en Mini Banco v7 diseñaremos una tabla relacional <code>cuentas</code> con <code>id TEXT PRIMARY KEY</code> y un repositorio que devuelve diccionarios idénticos gracias a <code>sqlite3.Row</code>.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué ocurre en el navegador (Pyodide) cuando te conectas con <code>sqlite3.connect(':memory:')</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Para persistir en disco real entre ejecuciones debes usar Python local con una ruta de archivo .db."><input type="radio" name="mdbl1q1" value="a" /> La base vive únicamente en RAM durante la sesión y se reinicia al recargar la página.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no existe comunicación con servidores externos."><input type="radio" name="mdbl1q1" value="b" /> Se guarda automáticamente en GitHub.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: :memory: soporta todo el lenguaje SQL de SQLite."><input type="radio" name="mdbl1q1" value="c" /> No soporta <code>CREATE TABLE</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ¿por qué conviene envolver la conexión o las operaciones en un gestor <code>with</code> y capturar <code>sqlite3.IntegrityError</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Aplica directamente las buenas prácticas de manejo de recursos y excepciones de M14."><input type="radio" name="mdbl1q2" value="a" /> Para garantizar cierre/transacción segura y responder explícitamente a violaciones de reglas sin dejar estado corrupto.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: funciona también fuera, pero sin gestión automática de transacciones."><input type="radio" name="mdbl1q2" value="b" /> Porque SQLite solo funciona dentro de bloques <code>with</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: with gestiona transacciones/recursos, no índices."><input type="radio" name="mdbl1q2" value="c" /> Para acelerar las consultas a O(1).</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué ventaja ofrece <code>con.row_factory = sqlite3.Row</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Y facilita convertir cada fila a dict(fila)."><input type="radio" name="mdbl1q3" value="a" /> Permite acceder a cada columna por su nombre (<code>fila['nombre']</code>) en vez de índices frágiles.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: para ordenar debes usar ORDER BY en SQL."><input type="radio" name="mdbl1q3" value="b" /> Ordena automáticamente las filas.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo cambia cómo se representan las filas devueltas."><input type="radio" name="mdbl1q3" value="c" /> Elimina la necesidad de <code>PRIMARY KEY</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Una tabla relacional es una estructura de columnas tipadas y filas identificadas por una <code>PRIMARY KEY</code>. (2) En Pyodide <code>:memory:</code> es efímero; la persistencia en disco requiere un archivo <code>.db</code> en Python local. (3) <code>con.row_factory = sqlite3.Row</code> permite leer columnas por nombre con seguridad. (4) Consultar tablas inexistentes lanza <code>OperationalError</code>. (5) Duplicar claves primarias lanza <code>IntegrityError</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 2 consultarás datos con <code>SELECT</code>, filtros <code>WHERE</code>, ordenamiento <code>ORDER BY</code> y agregaciones.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdb-1-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-1-2"></div>

@@ -1,0 +1,57 @@
+
+      <h1>Resumen del Módulo 13: POO Avanzada</h1>
+
+      <h2>Mapa del módulo</h2>
+      <p>En este módulo pasaste de escribir clases básicas a diseñar modelos de dominio idiomáticos, seguros y fáciles de extender. Cada herramienta que incorporaste elimina código repetitivo y hace explícitas las reglas del negocio directamente en tus objetos:</p>
+      <ul>
+        <li><strong><a href="#m13-leccion-1">Lección 1 — Representación y comparaciones</a>:</strong> distinguiste <code>__repr__</code> (técnico) de <code>__str__</code> (humano), implementaste igualdad y orden con <code>__eq__</code>, <code>__lt__</code>, <code>NotImplemented</code> y <code>@total_ordering</code>, y entendiste por qué definir <code>__eq__</code> desactiva <code>__hash__</code>.</li>
+        <li><strong><a href="#m13-l2">Lección 2 — Contenedores y operadores</a>:</strong> integraste tus clases con <code>len()</code>, <code>[]</code>, <code>for</code>, <code>in</code> y <code>+</code> mediante <code>__len__</code>, <code>__getitem__</code>, <code>__iter__</code>, <code>__contains__</code> y <code>__add__</code> sin mutar los operandos.</li>
+        <li><strong><a href="#m13-leccion-2">Lección 3 — Propiedades y tipos de métodos</a>:</strong> encapsulaste invariantes con <code>@property</code> y setters validados, creaste constructores alternativos con <code>@classmethod</code> y agrupaste utilidades puras con <code>@staticmethod</code>.</li>
+        <li><strong><a href="#m13-leccion-3">Lección 4 — Herencia múltiple, MRO y mixins</a>:</strong> predijiste el orden C3 con <code>Clase.__mro__</code>, diseñaste mixins pequeños colocados a la izquierda y aplicaste composición frente a herencia.</li>
+        <li><strong><a href="#m13-l5">Lección 5 — Contratos formales (<code>ABC</code> y <code>Protocol</code>)</a>:</strong> exigiste implementaciones obligatorias en ejecución con <code>abc.ABC</code> y definiste interfaces estructurales desacopladas con <code>typing.Protocol</code>.</li>
+        <li><strong><a href="#m13-leccion-4">Lección 6 — Clases de datos (<code>@dataclass</code>) y <code>__slots__</code></a>:</strong> generaste modelos inmutables con <code>frozen=True</code>, <code>field(default_factory=...)</code>, <code>__post_init__</code> y memoria compacta con <code>__slots__</code> / <code>slots=True</code>.</li>
+      </ul>
+
+      <h2>Errores reales de Python 3.12 para recordar</h2>
+      <ul>
+        <li><code>TypeError: unhashable type</code>: aparece al insertar en un <code>set</code> un objeto que define <code>__eq__</code> sin <code>__hash__</code>.</li>
+        <li><code>AttributeError: property '...' object has no setter</code>: ocurre al intentar reasignar una propiedad de solo lectura.</li>
+        <li><code>TypeError: Cannot create a consistent method resolution order (MRO)</code>: conflicto de orden entre clases base en herencia múltiple.</li>
+        <li><code>TypeError: Can't instantiate abstract class ...</code>: intento de instanciar una clase <code>ABC</code> sin implementar todos sus <code>@abstractmethod</code>.</li>
+        <li><code>FrozenInstanceError</code> y <code>AttributeError</code> en <code>__slots__</code>: intentos de mutar un dataclass congelado o agregar un atributo no declarado.</li>
+      </ul>
+
+      <h2>Siguiente paso</h2>
+      <p>Integra todas estas piezas construyendo <a href="#m13-proyecto-minibanco">Mini Banco v1</a> (especificado en <code>docs/MINIBANCO.md</code>) antes de pasar al <a href="#m14-leccion-1">Módulo 14: Errores, Recursos y Datos</a>.</p>
+
+      <h2>Insignias del Módulo 13</h2>
+      <div id="m13-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m13-b1"><div class="mod-badge-title">🪄 Mago de los <span lang="en">dunder</span></div><div class="mod-badge-desc">Lección 1 o E13.1 y E13.2.</div></div>
+        <div class="mod-badge" data-badge-id="m13-b2"><div class="mod-badge-title">🔒 Encapsulador</div><div class="mod-badge-desc">Lección 2 o E13.3 y E13.4.</div></div>
+        <div class="mod-badge" data-badge-id="m13-b3"><div class="mod-badge-title">🦆 Polimorfista</div><div class="mod-badge-desc">Lección 3 o E13.5.</div></div>
+        <div class="mod-badge" data-badge-id="m13-b4"><div class="mod-badge-title">🏛️ Arquitecto</div><div class="mod-badge-desc">Lección 4 o E13.6 y E13.7.</div></div>
+      </div>
+
+      <h2>Hoja de trucos</h2>
+      <div class="demo-controls">
+        <button type="button" id="m13-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m13-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Quiz final del Módulo 13 (10 preguntas)</h2>
+      <div id="mod13-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">1. ¿Qué método <span lang="en">dunder</span> se llama al hacer <code>print(obj)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q1" value="a" /> <code>__str__</code> (si existe; si no, <code>__repr__</code>).</label><label class="quiz-option"><input type="radio" name="m13q1" value="b" /> <code>__len__</code></label><label class="quiz-option"><input type="radio" name="m13q1" value="c" /> <code>__eq__</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">2. ¿Qué método <span lang="en">dunder</span> implementa el operador <code>+</code> entre dos objetos?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q2" value="a" /> <code>__plus__</code></label><label class="quiz-option"><input type="radio" name="m13q2" value="b" /> <code>__add__</code></label><label class="quiz-option"><input type="radio" name="m13q2" value="c" /> <code>__sum__</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Qué método permite que <code>len(mi_objeto)</code> funcione?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q3" value="a" /> <code>__size__</code></label><label class="quiz-option"><input type="radio" name="m13q3" value="b" /> <code>__count__</code></label><label class="quiz-option"><input type="radio" name="m13q3" value="c" /> <code>__len__</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">4. ¿Para qué sirve el decorador <code>@property</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q4" value="a" /> Exponer un método como atributo de lectura (y permitir setter con validación).</label><label class="quiz-option"><input type="radio" name="m13q4" value="b" /> Hacer la clase abstracta.</label><label class="quiz-option"><input type="radio" name="m13q4" value="c" /> Convertir en diccionario.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">5. ¿Qué primer parámetro recibe un <code>@classmethod</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q5" value="a" /> <code>self</code></label><label class="quiz-option"><input type="radio" name="m13q5" value="b" /> <code>cls</code></label><label class="quiz-option"><input type="radio" name="m13q5" value="c" /> Ninguno</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Qué problema ocurre si pones una lista <code>items = []</code> como atributo de clase y la modificas desde una instancia?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q6" value="a" /> Lanza <code>TypeError</code>.</label><label class="quiz-option"><input type="radio" name="m13q6" value="b" /> Se vuelve inmutable.</label><label class="quiz-option"><input type="radio" name="m13q6" value="c" /> Todas las instancias comparten la misma lista mutable.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">7. ¿Cómo inspeccionas el orden de resolución de métodos (MRO) de una clase <code>D</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q7" value="a" /> <code>D.__mro__</code> o <code>D.mro()</code></label><label class="quiz-option"><input type="radio" name="m13q7" value="b" /> <code>D.__bases__</code></label><label class="quiz-option"><input type="radio" name="m13q7" value="c" /> <code>len(D)</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">8. ¿Qué ocurre si intentas instanciar una subclase de <code>ABC</code> que no implementó un <code>@abstractmethod</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q8" value="a" /> Se crea con <code>None</code>.</label><label class="quiz-option"><input type="radio" name="m13q8" value="b" /> Python lanza <code>TypeError</code>.</label><label class="quiz-option"><input type="radio" name="m13q8" value="c" /> Se ignora el método.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">9. ¿Qué genera automáticamente <code>@dataclass</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q9" value="a" /> Solo <code>__str__</code>.</label><label class="quiz-option"><input type="radio" name="m13q9" value="b" /> Solo <code>__len__</code>.</label><label class="quiz-option"><input type="radio" name="m13q9" value="c" /> <code>__init__</code>, <code>__repr__</code> y <code>__eq__</code> entre otros.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">10. ¿Qué parámetro de <code>@dataclass</code> hace que las instancias sean inmutables?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m13q10" value="a" /> <code>frozen=True</code></label><label class="quiz-option"><input type="radio" name="m13q10" value="b" /> <code>order=True</code></label><label class="quiz-option"><input type="radio" name="m13q10" value="c" /> <code>const=True</code></label></div></div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>

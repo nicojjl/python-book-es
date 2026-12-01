@@ -12,33 +12,7 @@
     clearAllJudgeStorage,
     getSolvedSet,
     clearWidgetTimers,
-    initMod0Widgets,
-    initMod1FlowWidget,
-    initMod1VarsWidget,
-    initMod1StringLab,
-    initMod1DivLab,
-    initMod1IeeeLab,
-    initMod1CommentsToggle,
-    initMod2Widgets,
-    initMod2SortStepper,
-    initMod3Widgets,
-    initMod4Widgets,
-    initMod5Widgets,
-    initMod6Widgets,
-    initMod7Widgets,
-    initMod8Widgets,
-    initMod9Widgets,
-    initMod10Widgets,
-    initMod11Widgets,
-    initMod12Widgets,
-    initMod13Widgets,
-    initMod14Widgets,
-    initMod15Widgets,
-    initMod16Widgets,
-    initMod17Widgets,
-    initMod18Widgets,
-    initQuiz,
-    initPomodoro
+
   } = PyBook;
 
   const manifest = window.BOOK_MANIFEST || null;
@@ -779,33 +753,26 @@
     ) {
       PyBook.ensurePyodide().catch(() => {});
     }
-    if (typeof initMod0Widgets === "function") initMod0Widgets();
-    initMod1FlowWidget();
-    initMod1VarsWidget();
-    initMod1StringLab();
-    initMod1DivLab();
-    if (typeof initMod1IeeeLab === "function") initMod1IeeeLab();
-    if (typeof initMod1CommentsToggle === "function") initMod1CommentsToggle();
-    initMod2Widgets();
-    initMod2SortStepper();
-    initMod3Widgets();
-    initMod4Widgets();
-    initMod5Widgets();
-    initMod6Widgets();
-    initMod7Widgets();
-    initMod8Widgets();
-    initMod9Widgets();
-    initMod10Widgets();
-    if (typeof initMod11Widgets === "function") initMod11Widgets();
-    if (typeof initMod12Widgets === "function") initMod12Widgets();
+    const widgetKeys = Array.isArray(chapterMeta.widgets) ? chapterMeta.widgets : [];
+    if (widgetKeys.length && typeof PyBook.ensureWidgets === "function") {
+      try {
+        await PyBook.ensureWidgets(widgetKeys);
+      } catch (err) {
+        if (myToken !== activeRenderToken) return;
+        const warn = document.createElement("div");
+        warn.className = "module-load-error";
+        warn.setAttribute("role", "alert");
+        warn.innerHTML = `<p>No se pudieron cargar los widgets interactivos de esta lección.</p><button type="button" class="module-retry-btn">Reintentar</button>`;
+        warn.querySelector(".module-retry-btn")?.addEventListener("click", () => renderChapter(chapterMeta.id));
+        els.article.prepend(warn);
+      }
+    }
+    if (myToken !== activeRenderToken) return;
+    if (PyBook.widgets && typeof PyBook.widgets.mount === "function") {
+      PyBook.widgets.mount(widgetKeys);
+    }
     if (typeof initEvalLeitnerWidget === "function") initEvalLeitnerWidget();
-    if (typeof initMod13Widgets === "function") initMod13Widgets();
-    if (typeof initMod14Widgets === "function") initMod14Widgets();
-    if (typeof initMod15Widgets === "function") initMod15Widgets();
-    if (typeof initMod16Widgets === "function") initMod16Widgets();
-    if (typeof initMod17Widgets === "function") initMod17Widgets();
-    if (typeof initMod18Widgets === "function") initMod18Widgets();
-    initQuiz();
+    if (typeof PyBook.initQuiz === "function") PyBook.initQuiz();
     updateProgressUI();
     closeMobileSidebar();
     const wasInitial = isInitialPageLoad;
@@ -1221,7 +1188,37 @@
       backupCtrl = PyBook.backup.createUiController();
       if (backupCtrl) backupCtrl.renderUnavailableBanner();
     }
-    if (typeof PyBook.initPomodoro === "function") PyBook.initPomodoro();
+    {
+      const pomoToggle = document.getElementById("pomodoro-toggle");
+      const hasSavedPomo = Boolean(
+        PyBook.storage &&
+          (PyBook.storage.get("pybook_pomodoro_cfg", null) ||
+            PyBook.storage.get("pybook_study_calendar", null) ||
+            PyBook.storage.get("pybook_pomodoro_history", null))
+      );
+      if (hasSavedPomo && typeof PyBook.ensurePomodoro === "function") {
+        PyBook.ensurePomodoro().catch(() => {});
+      } else if (pomoToggle && typeof PyBook.ensurePomodoro === "function") {
+        const loadPomo = (openAfter) => {
+          PyBook.ensurePomodoro()
+            .then(() => {
+              if (openAfter && !pomoToggle.dataset.pomoOpenedOnce) {
+                pomoToggle.dataset.pomoOpenedOnce = "1";
+                const m = document.getElementById("pomodoro-menu");
+                if (m && m.classList.contains("hidden")) pomoToggle.click();
+              }
+            })
+            .catch(() => {});
+        };
+        pomoToggle.addEventListener("focus", () => loadPomo(false), { once: true });
+        pomoToggle.addEventListener("click", (e) => {
+          if (typeof PyBook.initPomodoro !== "function") {
+            e.preventDefault();
+            loadPomo(true);
+          }
+        });
+      }
+    }
     renderSidebar();
     updateProgressUI();
     initSidebarControls();

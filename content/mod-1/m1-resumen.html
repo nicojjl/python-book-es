@@ -1,0 +1,155 @@
+
+      <h1>Resumen del Módulo 1: Fundamentos de Python</h1>
+      <p>
+        Completaste el primer módulo técnico del libro. Ahora comprendes cómo el intérprete de Python lee y ejecuta un archivo <code>.py</code> de arriba hacia abajo, por qué las variables funcionan como etiquetas adhesivas sobre objetos en memoria y cómo trabajar con los tipos escalares esenciales (<code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code> y <code>None</code>) escribiendo código claro y mantenible bajo PEP 8 y el Zen de Python.
+      </p>
+
+      <h2>Mapa de conceptos clave</h2>
+      <ul>
+        <li><strong>Intérprete y ejecución secuencial (L1):</strong> Python revisa primero la sintaxis completa del archivo antes de ejecutar la primera línea. <code>print()</code> envía salidas a pantalla, admite múltiples argumentos separados por coma, soporta <code>sep</code> y <code>end</code>, y evalúa operaciones numéricas como <code>+</code> antes de imprimir.</li>
+        <li><strong>Variables como etiquetas (L2):</strong> todo dato es un objeto con identidad (<code>id()</code>), tipo (<code>type()</code>) y valor. Reasignar una etiqueta no altera otras variables que apuntaban al objeto original. Por convención PEP 8 usamos <code>snake_case</code> para variables y <code>MAYÚSCULAS</code> para constantes.</li>
+        <li><strong>Cadenas inmutables y <em><span lang="en">f-strings</span></em> (L3):</strong> los métodos de texto (<code>.strip()</code>, <code>.lower()</code>, <code>.upper()</code>, <code>.title()</code>, <code>.removeprefix()</code>, <code>.split()</code>, <code>.join()</code>) siempre devuelven una cadena nueva. El rebanado <code>[inicio:fin:paso]</code> extrae tramos con <code>fin</code> exclusivo, y las <em><span lang="en">f-strings</span></em> (<code>f"...{valor:.2f}..."</code>) permiten insertar y dar formato a variables con claridad.</li>
+        <li><strong>Números y conversiones explícitas (L4):</strong> distingue división decimal (<code>/</code>), división entera (<code>//</code>), módulo (<code>%</code>) y potencia (<code>**</code>). Recuerda la precisión binaria de los <code>float</code> (<code>0.1 + 0.2</code>) y convierte siempre texto numérico con <code>int()</code> o <code>float()</code> antes de sumar.</li>
+        <li><strong>Comentarios y Zen de Python (L5–L6):</strong> usa <code>#</code> para explicar el <em>porqué</em> (reglas de negocio o decisiones), nunca para repetir el <em>qué</em> obvio. Prefiere código explícito, simple y dividido en pasos legibles frente a expresiones comprimidas difíciles de depurar.</li>
+      </ul>
+
+      <h2>Chuleta rápida de errores comunes del Módulo 1</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Error real de Python</th>
+            <th scope="col">Causa habitual</th>
+            <th scope="col">Cómo corregirlo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SyntaxError</code></td>
+            <td>Comilla o paréntesis sin cerrar, o nombre de variable inválido (<code>1_var</code>).</td>
+            <td>Revisa la línea marcada y la anterior; cierra pares de comillas/paréntesis.</td>
+          </tr>
+          <tr>
+            <td><code>NameError</code></td>
+            <td>Variable o función mal escrita (<code>Print</code>, <code>mesage</code>) o usada antes de definirla.</td>
+            <td>Compara el nombre letra por letra y respeta mayúsculas/minúsculas.</td>
+          </tr>
+          <tr>
+            <td><code>TypeError</code></td>
+            <td>Mezclar <code>str</code> e <code>int</code> con <code>+</code> o sobrescribir <code>print</code> con un valor.</td>
+            <td>Usa <em><span lang="en">f-strings</span></em>, comas en <code>print()</code> o convierte con <code>int()</code>/<code>str()</code>.</td>
+          </tr>
+          <tr>
+            <td><code>ValueError</code></td>
+            <td>Llamar <code>int("3.14")</code> o <code>int("hola")</code> sobre texto no entero.</td>
+            <td>Usa <code>float()</code> para decimales o valida el texto antes de convertir.</td>
+          </tr>
+          <tr>
+            <td><code>ZeroDivisionError</code></td>
+            <td>Dividir por cero con <code>/</code>, <code>//</code> o <code>%</code>.</td>
+            <td>Asegúrate de que el divisor sea distinto de cero.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Autoevaluación del Módulo 1</h2>
+      <div class="quiz-container" id="mod1-quiz">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Qué hace el intérprete al ejecutar <code>hello_world.py</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q1" value="a" /> Genera un archivo .exe independiente antes de correr.</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b" /> Compila el código a <span lang="en">bytecode</span> y lo ejecuta en la Máquina Virtual de Python.</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="c" /> Ignora los errores de sintaxis hasta el final.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. ¿Cuál de estos nombres de variable es válido y sigue la convención de Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q2" value="a" /> <code>1_usuario</code></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="b" /> <code>nombre usuario</code></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="c" /> <code>nombre_usuario</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">3. ¿Qué indica un <code>NameError</code> en un <span lang="en">traceback</span>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q3" value="a" /> Que se usó una variable no definida o mal escrita.</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="b" /> Que falta cerrar un paréntesis.</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="c" /> Que se intentó dividir por cero.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Qué devuelve <code>"ada lovelace".title()</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q4" value="a" /> <code>"ADA LOVELACE"</code></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="b" /> <code>"Ada Lovelace"</code></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="c" /> <code>"ada lovelace"</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">5. ¿Qué método elimina espacios en blanco a ambos lados de una cadena?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q5" value="a" /> <code>lstrip()</code></label>
+            <label class="quiz-option"><input type="radio" name="q5" value="b" /> <code>rstrip()</code></label>
+            <label class="quiz-option"><input type="radio" name="q5" value="c" /> <code>strip()</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">6. ¿Qué representa la secuencia <code>\n</code> dentro de un string?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q6" value="a" /> Un salto de línea.</label>
+            <label class="quiz-option"><input type="radio" name="q6" value="b" /> Una tabulación.</label>
+            <label class="quiz-option"><input type="radio" name="q6" value="c" /> Un comentario oculto.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Cuál es el resultado de <code>3 ** 2</code> en Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q7" value="a" /> <code>6</code></label>
+            <label class="quiz-option"><input type="radio" name="q7" value="b" /> <code>9</code></label>
+            <label class="quiz-option"><input type="radio" name="q7" value="c" /> <code>1.5</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">8. ¿Cómo evitas un <code>TypeError</code> al concatenar texto con un número usando <code>+</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q8" value="a" /> Usando <code>int()</code> sobre el texto.</label>
+            <label class="quiz-option"><input type="radio" name="q8" value="b" /> Usando <code>//</code> en lugar de <code>+</code>.</label>
+            <label class="quiz-option"><input type="radio" name="q8" value="c" /> Convirtiendo el número con <code>str()</code> (o usando <span lang="en">f-strings</span>).</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">9. ¿Qué debe explicar principalmente un buen comentario con <code>#</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q9" value="a" /> El "por qué" detrás del código, no lo obvio.</label>
+            <label class="quiz-option"><input type="radio" name="q9" value="b" /> Traducir palabra por palabra cada variable.</label>
+            <label class="quiz-option"><input type="radio" name="q9" value="c" /> Sustituir los nombres descriptivos de variables.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. ¿Qué instrucción muestra el Zen de Python?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q10" value="a" /> <code>print(zen)</code></label>
+            <label class="quiz-option"><input type="radio" name="q10" value="b" /> <code>import this</code></label>
+            <label class="quiz-option"><input type="radio" name="q10" value="c" /> <code>help("python")</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <p class="lesson-next">
+        <strong>Siguiente módulo:</strong> avanza al <a href="#m2-leccion-1">Módulo 2 · Lección 1: ¿Qué es una lista?</a> para almacenar y manipular colecciones completas de datos.
+      </p>
+    

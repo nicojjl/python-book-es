@@ -1,0 +1,259 @@
+
+      <h1>Módulo 6 · Lección 1: Cómo funciona la función input()</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m4-leccion-2">Condicionales <code>if-elif-else</code></a> y <a href="#m5-leccion-4">Referencias y copias</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar por qué <code>input()</code> pausa el programa y siempre devuelve una cadena (<code>str</code>).</li>
+            <li>Limpiar texto ingresado por teclado con <code>.strip()</code> y <code>.lower()</code> antes de compararlo.</li>
+            <li>Convertir entradas a enteros o decimales con <code>int()</code> y <code>float()</code>, reconociendo <code>TypeError</code> y <code>ValueError</code>.</li>
+            <li>Usar el operador módulo (<code>%</code>) para comprobar paridad, múltiplos y turnos cíclicos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina la caja de una panadería en Valparaíso o de una cafetería en Bogotá: cada cliente pide una cantidad
+        distinta y paga montos distintos. Hasta ahora, todos tus programas llevaban los datos fijos dentro del código;
+        si querías calcular otra boleta, debías editar el archivo a mano. En esta lección abrirás la puerta de entrada
+        interactiva de Python con <code>input()</code> para que tus programas escuchen al usuario y respondan en tiempo real.
+      </p>
+
+      <h2>1. Cómo pausa el programa y devuelve texto <code>input()</code></h2>
+      <p>
+        Piensa en <code>input(mensaje)</code> como una ventanilla de atención: cuando Python llega a esa línea, imprime el
+        <em>mensaje</em> (conocido como <em>prompt</em>) y <strong>detiene la ejecución</strong> hasta que la persona escribe
+        algo y pulsa <code>Enter</code>. En ese momento, todo lo tecleado se empaqueta como una cadena de texto
+        (<code>str</code>) y se entrega a la expresión que esperaba el resultado.
+      </p>
+      <p>
+        Un hábito profesional desde el primer día es limpiar la entrada en cuanto llega. Quien teclea suele dejar espacios
+        sin darse cuenta al principio o al final (<code>"  camila  "</code>) o mezclar mayúsculas y minúsculas. Encadenar
+        <code>.strip()</code> quita los espacios sobrantes de los bordes y evita fallos silenciosos cuando luego comparas
+        texto o formateas un saludo.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m6-1-a">Si el usuario escribe <code>"  camila  "</code> con espacios extra, ¿qué imprimirá exactamente el programa?</label>
+          <textarea id="pred-m6-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>.strip()</code> elimina los espacios de los bordes y <code>.title()</code> pone la inicial en mayúscula, imprimiendo <code>¡Bienvenida al kiosco, Camila!</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="saludo_kiosco.py" data-inputs="  camila  ">
+        <textarea class="code-editor" spellcheck="false">aviso = "Sistema de pedidos del kiosco.\n"
+aviso += "¿Cuál es tu nombre? "
+
+cliente = input(aviso).strip()
+print(f"¡Bienvenida al kiosco, {cliente.title()}!")</textarea>
+      </div>
+
+      <p>
+        Observa cada paso que ocurre en memoria cuando corre este pequeño guion. Primero construimos el mensaje en dos
+        partes con el operador de asignación compuesta para que el código sea cómodo de leer y no supere el ancho de la
+        pantalla. El salto de línea separa la presentación de la pregunta final, y el espacio justo después del signo de
+        interrogación evita que el texto escrito por el usuario aparezca pegado al aviso en una consola real.
+      </p>
+      <p>
+        Cuando el usuario presiona la tecla de confirmación, Python crea una cadena nueva con exactamente los caracteres
+        tecleados, aplica el recorte de espacios en ambos extremos y guarda el texto limpio en la variable del cliente.
+        Esa disciplina de limpiar los datos en la frontera de entrada te ahorrará horas de depuración más adelante:
+        cuando una comparación falle en un programa real, muchas veces el culpable es un espacio invisible al final de
+        una palabra o una letra mayúscula inesperada.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Prueba pulsar <strong>▶ Ejecutar</strong> e ingresar tu nombre con espacios al inicio y todo en mayúsculas.
+          Luego quita <code>.strip()</code> y observa cómo cambia el espacio antes del signo de exclamación.
+        </p>
+      </div>
+
+      <h2>2. La regla de oro: <code>input()</code> siempre devuelve <code>str</code></h2>
+      <p>
+        Este es el modelo mental más importante del módulo: <strong><code>input()</code> nunca devuelve un número</strong>,
+        aunque el usuario escriba <code>5</code> o <code>1500</code>. Siempre entrega una cadena de caracteres
+        (<code>"5"</code>, <code>"1500"</code>). Por eso, si sumas dos entradas sin convertirlas, Python las concatena como
+        texto: <code>"5" + "3"</code> produce <code>"53"</code>, no <code>8</code>.
+      </p>
+      <p>
+        Para hacer aritmética o comparaciones numéricas necesitas convertir explícitamente el texto con <code>int()</code>
+        (enteros) o <code>float()</code> (decimales). En el siguiente ejemplo calculamos el total de una compra aplicando
+        el 19 % de IVA sobre el precio unitario y la cantidad ingresados por teclado.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m6-1-b">Si ingresas precio <code>1500</code> y cantidad <code>3</code>, ¿cuál será el subtotal y el total con 19 % de IVA?</label>
+          <textarea id="pred-m6-1-b" class="predict-input" rows="2" placeholder="Calcula el resultado antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El subtotal es <code>4500</code> y con el 19 % de IVA el total llega a <code>5355.0</code> (o <code>$5355</code> redondeado).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="boleta_iva.py" data-inputs="1500|3">
+        <textarea class="code-editor" spellcheck="false">precio = int(input("Precio unitario ($): "))
+cantidad = int(input("Cantidad de unidades: "))
+
+subtotal = precio * cantidad
+total_iva = round(subtotal * 1.19)
+
+print(f"Subtotal: ${subtotal}")
+print(f"Total con IVA (19%): ${total_iva}")</textarea>
+      </div>
+
+      <p>
+        ¿Qué pasa si la persona escribe una palabra como <code>"veinte"</code> donde el programa espera un entero?
+        <code>int()</code> no adivina palabras: detiene el programa con un <code>ValueError</code>. Ejecuta el siguiente
+        bloque para observar el mensaje real de Python 3.12 en acción.
+      </p>
+
+      <div class="code-playground" data-filename="error_conversion.py" data-inputs="veinte" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false"># Prueba escribir "veinte" para ver el ValueError real
+edad = int(input("Ingresa tu edad en números: "))
+print("Edad registrada:", edad)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: operar o comparar <code>input()</code> sin convertir</div>
+        <p>
+          Si guardas <code>edad = input("Edad: ")</code> y luego evalúas <code>if edad &gt; 10:</code>, Python lanza:
+        </p>
+        <pre><code>TypeError: '&gt;' not supported between instances of 'str' and 'int'</code></pre>
+        <p>
+          Y si intentas sumar texto con un entero (<code>"5" + 3</code>), obtendrás:
+        </p>
+        <pre><code>TypeError: can only concatenate str (not "int") to str</code></pre>
+        <p>
+          Peor aún, <code>"5" + "3"</code> no lanza error: produce silenciosamente <code>"53"</code>. Convierte siempre con
+          <code>int()</code> o <code>float()</code> apenas leas un dato numérico.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: pasar letras o decimales a <code>int()</code></div>
+        <p>
+          Llamar a <code>int("veinte")</code> o incluso a <code>int("3.14")</code> produce un error de valor:
+        </p>
+        <pre><code>ValueError: invalid literal for int() with base 10: 'veinte'</code></pre>
+        <p>
+          Si esperas decimales, usa <code>float(input(...))</code>. Además, recuerda que pulsar <code>Enter</code> sin
+          escribir nada devuelve la cadena vacía <code>""</code>, que también falla en <code>int("")</code>. En el
+          Módulo 9 aprenderás a capturar estos errores con <code>try/except</code> sin que el programa se cierre.
+        </p>
+      </div>
+
+      <h2>3. Paridad, múltiplos y turnos con el operador módulo (<code>%</code>)</h2>
+      <p>
+        Al recibir números desde el teclado, el operador módulo <code>%</code> es una herramienta muy práctica: devuelve
+        únicamente el <strong>resto</strong> de la división entera. Por ejemplo, <code>14 % 2</code> es <code>0</code>
+        (número par) y <code>15 % 2</code> es <code>1</code> (impar). También permite detectar múltiplos de cualquier
+        cantidad —como otorgar un cupón cada 5 clientes con <code>turno % 5 == 0</code>— o recorrer listas de forma
+        circular usando <code>posicion % len(lista)</code>.
+      </p>
+
+      <div class="code-playground" data-filename="turno_par_impar.py" data-inputs="14">
+        <textarea class="code-editor" spellcheck="false">turno = int(input("Número de turno: "))
+
+if turno % 2 == 0:
+    print(f"El turno {turno} pasa a caja PAR.")
+else:
+    print(f"El turno {turno} pasa a caja IMPAR (resto {turno % 2}).")</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m6-mod-calc">
+        <div class="widget-title">Calculadora visual de división larga: cociente (<code>//</code>) y resto (<code>%</code>)</div>
+        <div class="demo-controls">
+          <label>Dividendo: <input type="number" class="judge-inputs-field" id="m6-mod-a" value="7" min="0" max="999" style="width:80px;" /></label>
+          <label>Divisor: <input type="number" class="judge-inputs-field" id="m6-mod-b" value="3" min="1" max="99" style="width:80px;" /></label>
+        </div>
+        <div class="demo-code-line" id="m6-mod-drawing" style="white-space: pre;"></div>
+        <div class="div-cards" id="m6-mod-cards"></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔒 Seguridad: nunca uses <code>eval(input())</code></div>
+        <p>
+          Nunca intentes convertir entradas escribiendo <code>eval(input())</code>: <code>eval()</code> ejecuta cualquier
+          código Python que teclee el usuario, lo que abre una vulnerabilidad crítica. Usa siempre conversiones explícitas
+          como <code>int()</code> o <code>float()</code>.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. Si ejecutas <code>a = input()</code> y <code>b = input()</code> e ingresas <code>7</code> y <code>2</code>, ¿qué imprime <code>print(a + b)</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: input() devuelve texto (str), no enteros; sin int() no hay suma aritmética.">
+            <input type="radio" name="q-m6-1-1" value="a" /> <code>9</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Como ambas entradas son str, el operador + las concatena en '72'.">
+            <input type="radio" name="q-m6-1-1" value="b" /> <code>72</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: sumar dos str es válido en Python (concatenación); el TypeError solo ocurre al mezclar str con int.">
+            <input type="radio" name="q-m6-1-1" value="c" /> Lanza un <code>TypeError</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M4) Si <code>monto = 15000</code>, ¿qué condición comprueba si califica para envío gratis (desde 15000 inclusive)?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: &gt; 15000 excluye el borde exacto 15000.">
+            <input type="radio" name="q-m6-1-2" value="a" /> <code>monto &gt; 15000</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: == 15000 solo aceptaría compras de exactamente 15000 y rechazaría 20000.">
+            <input type="radio" name="q-m6-1-2" value="b" /> <code>monto == 15000</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! El operador &gt;= incluye tanto el límite 15000 como cualquier monto superior.">
+            <input type="radio" name="q-m6-1-2" value="c" /> <code>monto &gt;= 15000</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Quieres pedir un precio que puede tener decimales (por ejemplo <code>4.50</code>). ¿Qué expresión evita un <code>ValueError</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! float() acepta tanto enteros como números con punto decimal.">
+            <input type="radio" name="q-m6-1-3" value="a" /> <code>float(input("Precio: "))</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: int('4.50') lanza ValueError porque contiene un punto decimal.">
+            <input type="radio" name="q-m6-1-3" value="b" /> <code>int(input("Precio: "))</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: .strip() solo quita espacios; el resultado sigue siendo un str.">
+            <input type="radio" name="q-m6-1-3" value="c" /> <code>input("Precio: ").strip()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-7-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li><code>input(prompt)</code> detiene el programa hasta que el usuario pulsa <code>Enter</code> y siempre devuelve un <code>str</code>.</li>
+          <li>Encadenar <code>.strip()</code> y <code>.lower()</code> limpia espacios accidentales y diferencias de mayúsculas.</li>
+          <li>Usa <code>int()</code> para enteros y <code>float()</code> para decimales antes de sumar o comparar números.</li>
+          <li>Mezclar <code>str</code> e <code>int</code> provoca <code>TypeError</code>; convertir texto no numérico provoca <code>ValueError</code>.</li>
+          <li>El operador módulo <code>%</code> devuelve el resto entero y sirve para paridad, múltiplos y turnos cíclicos.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m6-leccion-2">Lección 2: Introducción a los bucles <code>while</code></a>
+          combinarás <code>input()</code> con repetición controlada por condición para construir menús y validaciones interactivas.
+        </p>
+      </section>
+    

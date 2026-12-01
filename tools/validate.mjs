@@ -571,10 +571,13 @@ function extractPlaygrounds(chapters) {
 // ---------------------------------------------------------------------------
 function validateHtmlStructure(chapters) {
   const validChapterIds = new Set(chapters.map((c) => c.id));
-  const widgetsJs =
-    fs.readFileSync(path.join(ROOT, "js/widgets.js"), "utf8") +
-    "\n" +
-    fs.readFileSync(path.join(ROOT, "js/widgets_pro.js"), "utf8");
+  const widgetsDir = path.join(ROOT, "js/widgets");
+  const widgetsJs = fs
+    .readdirSync(widgetsDir)
+    .filter((f) => f.endsWith(".js"))
+    .sort()
+    .map((f) => fs.readFileSync(path.join(widgetsDir, f), "utf8"))
+    .join("\n");
 
   for (const ch of chapters) {
     const html = ch.html;

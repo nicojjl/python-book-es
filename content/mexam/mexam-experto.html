@@ -1,0 +1,134 @@
+<h1>Examen Acumulativo 5: Experto (M17–M18)</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-leccion-1">Bloque correspondiente</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta evaluación podrás:</strong>
+    <ul>
+      <li>Demostrar dominio integrado de los módulos del bloque respondiendo 10 preguntas conceptuales y resolviendo 2 ejercicios prácticos.</li>
+      <li>Criterio explícito de aprobación: obtener <strong>≥ 8/10 aciertos</strong> en el cuestionario y <strong>2/2 ejercicios</strong> aprobados por el juez.</li>
+      <li>Identificar cada error con su enlace de origen para repasar exactamente la lección necesaria.</li>
+    </ul>
+  </div>
+</section>
+<p>Este examen acumulativo reúne los conceptos clave del bloque en una sola evaluación práctica. El criterio de aprobación sugerido es alcanzar al menos <strong>8 de 10 respuestas correctas</strong> en el cuestionario y aprobar los <strong>2 ejercicios prácticos</strong> sin pistas desbloqueadas a la fuerza. Cada alternativa errónea incluye un enlace directo a la lección de origen.</p>
+<h2>1. Repaso rápido de verificación</h2>
+<p>Antes de iniciar el examen, recuerda que el juez verifica tanto la salida exacta como las reglas estructurales AST del bloque: no uses atajos prohibidos, no devuelvas respuestas precalculadas ni silencies errores con <code>except: pass</code>.</p>
+<p>Puedes usar los dos bloques interactivos siguientes como borrador rápido para comprobar ideas antes de responder las preguntas y pasar a los ejercicios evaluados.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</p>
+</details>
+<div class="code-playground" data-filename="mexam-experto_borrador_1.py">
+  <textarea class="code-editor" spellcheck="false"># Borrador de verificacion rapida
+aprobado = lambda aciertos, ejs: aciertos >= 8 and ejs == 2
+print("8/10 + 2/2:", aprobado(8, 2))
+print("7/10 + 2/2:", aprobado(7, 2))</textarea>
+</div>
+<p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías, valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
+<p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple: cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
+<h2>2. Trampas frecuentes del bloque</h2>
+<p>Repasa estas dos trampas clásicas de Python 3.12 antes de enviar tus soluciones al juez.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Silenciar fallos con <code>except Exception: pass</code>:</strong> ocultar errores devuelve <code>None</code> y oculta fallos reales de datos o invariantes.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Precalcular resultados a mano:</strong> el analizador AST rechaza funciones que devuelven constantes en lugar de calcular sobre los parámetros.
+</div>
+<div class="code-playground" data-filename="mexam-experto_trampa_demo.py">
+  <textarea class="code-editor" spellcheck="false">try:
+    int("no_numero")
+except ValueError as err:
+    print("Error real capturado explicitamente:", type(err).__name__)</textarea>
+</div>
+<div class="code-playground" data-filename="mexam-experto_borrador_2.py">
+  <textarea class="code-editor" spellcheck="false"># Espacio libre de pruebas para el examen
+datos = [1, 2, 3, 4]
+print("Suma verificada:", sum(datos))</textarea>
+</div>
+<p>Recuerda que aprobar este examen acumulativo con ocho o más aciertos y ambos ejercicios en verde confirma que dominas las herramientas del bloque y estás listo para avanzar al siguiente nivel o combinar lo aprendido en el proyecto de portafolio. Si alguna pregunta falla, anótala mentalmente o repásala luego usando el sistema de tarjetas espaciadas Leitner en la página de Competencias.</p>
+<p>Por último, verifica que tu solución final en cada ejercicio práctico use identificadores claros en español sin tildes ni eñes, devuelva los valores mediante <code>return</code> cuando el enunciado lo pida y no dependa de variables globales ocultas ni de constantes escritas a mano.</p>
+<p>Durante el desarrollo del examen, trabaja con calma leyendo cada enunciado de principio a fin antes de escribir la primera línea de código. Si un ejercicio práctico te devuelve un error de sintaxis o un rechazo del analizador AST, lee el mensaje completo con atención: te indicará exactamente qué regla estructural falta cumplir o qué caso de prueba falló, permitiéndote corregir tu enfoque sin perder tiempo.</p>
+<p>Recuerda también que puedes guardar una copia de todo tu progreso —incluyendo lecciones completadas, ejercicios resueltos y tarjetas de repaso Leitner— en formato JSON local desde la página de Competencias y Respaldo en cualquier momento. Además, todos los ejercicios del examen están diseñados para ejecutarse de forma determinista y sin depender de recursos externos ni internet, de modo que puedas concentrarte únicamente en la lógica y la estructura de tu solución. Una vez que completes el cuestionario y ambos ejercicios prácticos, revisa el siguiente bloque del libro o consolida tu dominio integrando todo en el proyecto final de portafolio, aplicando pruebas unitarias, estructuras limpias y manejo explícito de errores en cada entrega profesional, verificando además tus casos borde con listas vacías, valores límite y entradas inesperadas antes de pasar al siguiente módulo.</p>
+<section class="quiz-container" aria-label="Cuestionario del examen (10 preguntas)">
+<h2>Cuestionario del examen (10 preguntas)</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué <code>'café' == 'cafe\u0301'</code> puede dar <code>False</code> sin normalizar?</p>
+  <label class="quiz-option" data-feedback="Correcto (M17-L1)."><input type="radio" name="mexamexpertoq1" value="a" /> Tienen distinta representación Unicode (NFC precompuesto vs NFD descompuesto).</label>
+  <label class="quiz-option" data-feedback="Revisa Unicode en M17-L1."><input type="radio" name="mexamexpertoq1" value="b" /> Porque Python no soporta tildes.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L1."><input type="radio" name="mexamexpertoq1" value="c" /> Porque == compara longitudes de archivo.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. En regex, ¿cuál es el riesgo del cuantificador codicioso <code>.*</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M17-L2)."><input type="radio" name="mexamexpertoq2" value="a" /> Consume todo hasta el último delimitador posible capturando de más.</label>
+  <label class="quiz-option" data-feedback="Revisa cuantificadores en M17-L2."><input type="radio" name="mexamexpertoq2" value="b" /> No coincide con ningún carácter.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L2."><input type="radio" name="mexamexpertoq2" value="c" /> Solo coincide con dígitos.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué ventaja ofrece <code>re.compile(patron)</code> cuando aplicas la misma regex mil veces?</p>
+  <label class="quiz-option" data-feedback="Correcto (M17-L2)."><input type="radio" name="mexamexpertoq3" value="a" /> Compila el autómata una sola vez evitando repetir trabajo.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L2."><input type="radio" name="mexamexpertoq3" value="b" /> Traduce la regex a SQL.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L2."><input type="radio" name="mexamexpertoq3" value="c" /> Elimina errores de lógica automáticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">4. ¿Qué permite pasar una función como reemplazo a <code>re.sub(patron, fn, texto)</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M17-L4)."><input type="radio" name="mexamexpertoq4" value="a" /> Transformar dinámicamente cada coincidencia (<code>Match</code>) según su contenido.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L4."><input type="radio" name="mexamexpertoq4" value="b" /> Reemplazar solo la primera letra del archivo.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L4."><input type="radio" name="mexamexpertoq4" value="c" /> Desactivar grupos con nombre.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">5. ¿Qué diferencia a una tarea limitada por E/S (I/O) de una limitada por CPU?</p>
+  <label class="quiz-option" data-feedback="Correcto (M18-L1)."><input type="radio" name="mexamexpertoq5" value="a" /> E/S espera red o disco (ideal para <code>asyncio</code>/hilos); CPU computa intensamente.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L1."><input type="radio" name="mexamexpertoq5" value="b" /> No hay diferencia en Python.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L1."><input type="radio" name="mexamexpertoq5" value="c" /> CPU se acelera con <code>time.sleep</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">6. ¿Por qué nunca debes llamar a <code>time.sleep(1)</code> dentro de una corrutina <code>async def</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M18-L4)."><input type="radio" name="mexamexpertoq6" value="a" /> Bloquea todo el bucle de eventos impidiendo que otras tareas avancen; usa <code>await asyncio.sleep(...)</code>.</label>
+  <label class="quiz-option" data-feedback="Revisa asyncio en M18-L4."><input type="radio" name="mexamexpertoq6" value="b" /> Lanza SyntaxError.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L4."><input type="radio" name="mexamexpertoq6" value="c" /> Borra el <span lang="en">event loop</span>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">7. ¿Qué resuelve <code>asyncio.Lock()</code> o <code>threading.Lock()</code> en una sección crítica?</p>
+  <label class="quiz-option" data-feedback="Correcto (M18-L3)."><input type="radio" name="mexamexpertoq7" value="a" /> Evita condiciones de carrera garantizando exclusión mutua al leer y actualizar estado.</label>
+  <label class="quiz-option" data-feedback="Revisa Lock en M18-L3."><input type="radio" name="mexamexpertoq7" value="b" /> Acelera las regex.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L3."><input type="radio" name="mexamexpertoq7" value="c" /> Reemplaza a try/except.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">8. ¿Para qué sirve <code>await asyncio.wait_for(coro, timeout=...)</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M18-L5)."><input type="radio" name="mexamexpertoq8" value="a" /> Limita el tiempo máximo de espera lanzando <code>TimeoutError</code> si se excede.</label>
+  <label class="quiz-option" data-feedback="Revisa wait_for en M18-L5."><input type="radio" name="mexamexpertoq8" value="b" /> Ejecuta en paralelo infinito.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L5."><input type="radio" name="mexamexpertoq8" value="c" /> Desactiva semáforos.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">9. ¿Cómo limita <code>asyncio.Semaphore(k)</code> un lote concurrente?</p>
+  <label class="quiz-option" data-feedback="Correcto (M18-L5)."><input type="radio" name="mexamexpertoq9" value="a" /> Permite como máximo <code>k</code> tareas activas simultáneamente dentro del bloque.</label>
+  <label class="quiz-option" data-feedback="Revisa Semaphore en M18-L5."><input type="radio" name="mexamexpertoq9" value="b" /> Detiene todas las tareas para siempre.</label>
+  <label class="quiz-option" data-feedback="Revisa M18-L5."><input type="radio" name="mexamexpertoq9" value="c" /> Convierte corrutinas en procesos.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">10. ¿Qué ocurre en Pyodide (navegador) respecto a hilos/procesos reales del sistema operativo?</p>
+  <label class="quiz-option" data-feedback="Correcto (M18-L2)."><input type="radio" name="mexamexpertoq10" value="a" /> Están restringidos por el sandbox WASM; <code>asyncio</code> cooperativo sí corre real.</label>
+  <label class="quiz-option" data-feedback="Revisa viabilidad en M18-L2."><input type="radio" name="mexamexpertoq10" value="b" /> Crea procesos Linux nativos.</label>
+  <label class="quiz-option" data-feedback="asyncio sí corre en Pyodide (M18-L2)."><input type="radio" name="mexamexpertoq10" value="c" /> No existe asyncio.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen y criterio:</strong> (1) Criterio de aprobación: ≥ 8/10 en el cuestionario y 2/2 ejercicios. (2) Cada error enlaza a su lección de origen. (3) Cero respuestas precalculadas. (4) Cero <code>except: pass</code>. (5) Registra tus tarjetas difíciles en el repaso espaciado Leitner.<br>
+  <strong>Qué sigue:</strong> resuelve ambos ejercicios prácticos abajo y continúa con el siguiente bloque o la página de Competencias y Repaso Leitner.
+</div>
+<h2>Ejercicios prácticos del examen</h2>
+<div class="exercise-mount" data-exercise-id="ej-mexam-experto-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mexam-experto-2"></div>

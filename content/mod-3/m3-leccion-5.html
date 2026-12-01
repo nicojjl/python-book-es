@@ -1,0 +1,178 @@
+
+      <h1>Módulo 3 · Lección 5: Tuplas</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-1">M3-L1 (Bucle for)</a> y <a href="#m2-leccion-2">M2-L2 (Mutabilidad)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Crear tuplas inmutables (<code>tuple</code>), incluida la sintaxis con coma final para tuplas de un elemento <code>(5,)</code>.</li>
+            <li>Desempaquetar una tupla en variables descriptivas (<code>ancho, alto = dims</code>) y recorrerla con <code>for</code>.</li>
+            <li>Distinguir entre intentar mutar una tupla (<code>TypeError</code>) y reasignar la variable a una tupla nueva.</li>
+            <li>Decidir cuándo conviene una tupla frente a una lista en un programa real.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        No todos los datos de un programa deben cambiar sobre la marcha: las coordenadas GPS de Valparaíso, el tamaño fijo de una boleta impresa o los precios de un menú del día no deberían sufrir un <code>.append()</code> por descuido. Para proteger colecciones fijas, Python ofrece la <strong>tupla</strong> (<code>tuple</code>): ordenada como una lista, pero <strong>inmutable</strong>.
+      </p>
+
+      <h2>1. Crear tuplas y la trampa de un solo elemento <code>(5,)</code></h2>
+      <p>
+        Una tupla se escribe normalmente con paréntesis y comas: <code>tarifas = (800, 1200)</code>. Puedes indexarla (<code>tarifas[0]</code>), medirla con <code>len()</code> y recorrerla con <code>for</code> igual que una lista. Sin embargo, para crear una tupla de <strong>un solo elemento</strong> es obligatoria la coma final: <code>(5,)</code> es una <code>tuple</code>, mientras que <code>(5)</code> son simples paréntesis matemáticos alrededor del entero <code>5</code>.
+      </p>
+
+      <div class="code-playground" data-filename="tuplas_basico.py">
+        <textarea class="code-editor" spellcheck="false">coordenada_valpo = (-33.0472, -71.6127)
+print("Latitud:", coordenada_valpo[0], "| Longitud:", coordenada_valpo[1])
+
+no_es_tupla = (5)
+si_es_tupla = (5,)
+print("Tipo de (5):", type(no_es_tupla))
+print("Tipo de (5,):", type(si_es_tupla))</textarea>
+      </div>
+
+      <p>
+        Observa la salida de las dos últimas líneas: es la coma —no los paréntesis— lo que le indica a Python que construya una tupla. Cuando escribes <code>(5)</code>, los paréntesis actúan igual que en aritmética (<code>(2 + 3) * 4</code>) y el resultado sigue siendo <code>&lt;class 'int'&gt;</code>; al agregar la coma final en <code>(5,)</code>, Python crea una <code>&lt;class 'tuple'&gt;</code> de longitud 1. Incluso puedes definir una tupla sin paréntesis escribiendo <code>par = 10, 20</code>, aunque los paréntesis hacen el código mucho más legible.</p>
+      <p>
+        ¿Por qué existen las tuplas si ya tenemos listas? Primero, por <strong>seguridad de diseño</strong>: una tupla comunica a cualquier persona que lea tu código (y al propio intérprete) que ese conjunto de valores representa un registro fijo que no debe alterarse durante la ejecución. Segundo, por <strong>eficiencia</strong>: al no necesitar espacio extra para crecer con <code>append()</code>, una tupla ocupa menos memoria que una lista equivalente. Tercero, porque más adelante verás que las tuplas de valores inmutables pueden servir como claves de diccionarios (algo prohibido para las listas).
+      </p>
+
+      <h2>2. Desempaquetado y por qué mutar lanza <code>TypeError</code></h2>
+      <p>
+        En lugar de recordar qué significa <code>registro[0]</code> y <code>registro[1]</code>, Python permite <strong>desempaquetar</strong> una tupla directamente en variables con nombre en una sola línea: <code>producto, precio = ("palta", 3800)</code>. Esa misma técnica funciona dentro de un bucle <code>for</code> cuando tienes una lista de tuplas del mismo tamaño, como una boleta con pares <code>(producto, precio)</code> o un registro de coordenadas <code>(latitud, longitud)</code>. Eso sí, la cantidad de variables a la izquierda debe coincidir exactamente con el largo de cada tupla; si sobran valores, Python 3.12 lanza <code>ValueError: too many values to unpack</code>, y si faltan, lanza <code>ValueError: not enough values to unpack</code>.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-5-a">En <code>desempaquetar_tupla.py</code>, cada elemento de <code>boleta</code> es una tupla <code>(producto, precio)</code>. ¿Qué hará <code>for producto, precio in boleta:</code> en cada vuelta?</label>
+          <textarea id="pred-m3-5-a" class="predict-input" rows="2" placeholder="Describe qué valores toman producto y precio en cada vuelta..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> en cada vuelta desempaqueta automáticamente el par en <code>producto</code> y <code>precio</code>, permitiendo imprimir y sumar sin usar índices numéricos.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="desempaquetar_tupla.py">
+        <textarea class="code-editor" spellcheck="false">boleta = [("pan", 1400), ("queso", 2600), ("palta", 3200)]
+total = 0
+
+for producto, precio in boleta:
+    total += precio
+    print(f"{producto.title()}: ${precio}")
+
+print(f"Total boleta: ${total}")</textarea>
+      </div>
+
+      <p>
+        Si intentas modificar una posición de una tupla ya creada, Python 3.12 bloquea el cambio con el error real <code>TypeError: 'tuple' object does not support item assignment</code>. Tampoco existen métodos mutadores como <code>.append()</code>, <code>.remove()</code>, <code>.pop()</code> ni <code>.sort()</code> sobre una tupla (si necesitas una vista ordenada de sus elementos, siempre puedes usar la función integrada <code>sorted(tupla)</code>, que devuelve una nueva lista ordenada sin tocar la tupla original). Prueba el error real en este editor y luego compáralo en el candado interactivo:
+      </p>
+
+      <div class="code-playground" data-filename="error_mutar_tupla.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">dimensiones = (200, 50)
+dimensiones[0] = 250</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m3-tuple-lock">
+        <div class="widget-title">Candado de Tupla vs. Lista</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m3-tl-mode-list">Modo Lista [200, 50]</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m3-tl-mode-tuple">Modo Tupla (200, 50)</button>
+          <button type="button" class="code-btn btn-viz-mod" id="m3-tl-mutate">Intentar dims[0] = 250</button>
+          <button type="button" class="code-btn" id="m3-tl-reassign">Reasignar dims = (250, 50)</button>
+        </div>
+        <div class="demo-code-line" id="m3-tl-code"></div>
+        <div class="list-visualizer" id="m3-tl-cells"></div>
+        <div id="m3-tl-msg" style="font-size:0.88rem;margin-top:6px;"></div>
+      </div>
+
+      <h2>3. Mutar (prohibido) frente a reasignar la variable (permitido)</h2>
+      <p>
+        Que la tupla en memoria sea inmutable no significa que la variable quede congelada para siempre. Recuerda la distinción clave entre <em>mutar un objeto</em> (cambiar una casilla interna, prohibido en tuplas, strings y números) y <em>reasignar un nombre</em> (despegar la etiqueta de la variable y apuntarla a una tupla completamente nueva). Cuando actualizas el menú del día completo, reasignas la variable a otra tupla y Python libera automáticamente la anterior si nadie más la usa:
+      </p>
+
+      <div class="code-playground" data-filename="reasignar_tupla.py">
+        <textarea class="code-editor" spellcheck="false">menu = ("cazuela", "humita", "empanada")
+print("Menú lunes:", menu)
+
+menu = ("cazuela", "pastel de choclo", "empanada")
+print("Menú martes:", menu)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>reasignar_tupla.py</code>, imprime <code>len(menu)</code> después de reasignar y agrega un bucle <code>for plato in menu:</code> para listar el menú del martes uno debajo del otro. Prueba también desempaquetar la tupla en tres variables (<code>plato1, plato2, plato3 = menu</code>) e imprimirlas en una sola <span lang="en">f-string</span> para comprobar lo limpio que resulta leer registros fijos sin índices numéricos.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: olvidar la coma en una tupla de 1 elemento</div>
+        <p>
+          Escribir <code>tarifa = (850)</code> guarda un <code>int</code>, no una tupla. Si necesitas una tupla de un único dato, escribe siempre <code>tarifa = (850,)</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: dejar una coma accidental al final de un string</div>
+        <p>
+          El descuido inverso también ocurre: escribir <code>ciudad = "Valparaíso",</code> crea la tupla <code>('Valparaíso',)</code> en vez de un string, lo que después provoca errores al llamar métodos de texto como <code>.upper()</code>.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l5">
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">1. (Esta lección) ¿Cuál de las siguientes expresiones crea realmente una tupla de un elemento?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: sin coma, (42) se evalúa simplemente como el entero 42."><input type="radio" name="qm3l5_1" value="a" /> <code>(42)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: los corchetes crean una lista, no una tupla."><input type="radio" name="qm3l5_1" value="b" /> <code>[42,]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! La coma final le indica a Python que construya una tuple de un elemento."><input type="radio" name="qm3l5_1" value="c" /> <code>(42,)</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2) Si una colección necesita crecer con <code>append()</code> y quitar elementos con <code>pop()</code>, ¿qué estructura debes elegir?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Las listas son mutables y ofrecen append(), pop(), insert() y remove()."><input type="radio" name="qm3l5_2" value="a" /> Una lista (<code>list</code>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: las tuplas son inmutables y no tienen append() ni pop()."><input type="radio" name="qm3l5_2" value="b" /> Una tupla (<code>tuple</code>).</label>
+            <label class="quiz-option" data-feedback="Incorrecto: los strings son inmutables y solo guardan texto."><input type="radio" name="qm3l5_2" value="c" /> Un string (<code>str</code>).</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) Ejecutas <code>t = (10, 20)</code> y luego <code>t[0] = 99</code>. ¿Qué mensaje exacto entrega Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el índice 0 sí existe; el problema es que la tupla no permite reasignar casillas."><input type="radio" name="qm3l5_3" value="a" /> <code>IndexError: tuple index out of range</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Las tuplas bloquean la asignación por índice con TypeError: 'tuple' object does not support item assignment."><input type="radio" name="qm3l5_3" value="b" /> <code>TypeError: 'tuple' object does not support item assignment</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: es un TypeError de ejecución, no un error de sintaxis."><input type="radio" name="qm3l5_3" value="c" /> <code>SyntaxError</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Una tupla (<code>tuple</code>) es una secuencia ordenada e inmutable escrita con paréntesis <code>(...)</code>.</li>
+        <li>Para tuplas de un elemento la coma es obligatoria: <code>(5,)</code>.</li>
+        <li>Desempaquetar (<code>a, b = tupla</code>) vuelve el código mucho más legible que usar <code>[0]</code> y <code>[1]</code>.</li>
+        <li>Intentar mutar una casilla lanza <code>TypeError: 'tuple' object does not support item assignment</code>.</li>
+        <li>Puedes reasignar la variable a una tupla nueva cuando necesites actualizar el conjunto completo sin romper la inmutabilidad del objeto previo. Si una tupla guarda una lista adentro, recuerda que la lista interna sigue siendo mutable.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-6">Lección 6 (Dar estilo a tu código con PEP 8)</a> aprenderás las reglas oficiales de legibilidad que usan los equipos profesionales de Python.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-4-13"></div>
+      <div class="exercise-judge" data-exercise-id="ej-m3-5-2"></div>
+    

@@ -1,0 +1,237 @@
+
+      <h1>Módulo 6 · Proyecto Integrador 2: Cajero interactivo de kiosco</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos del proyecto">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m6-resumen">Módulos 0 a 6 completos</a> (0 conceptos nuevos)</span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar este proyecto podrás:</strong>
+          <ul>
+            <li>Construir un programa interactivo completo usando <code>input()</code>, <code>int()</code> y bucles <code>while</code> con centinela.</li>
+            <li>Consultar precios en un diccionario de catálogo validando productos desconocidos sin provocar <code>KeyError</code>.</li>
+            <li>Acumular ítems en listas y diccionarios durante una sesión de compra multi-vuelta.</li>
+            <li>Aplicar reglas de descuento con <code>if-elif-else</code> y emitir una boleta final verificable.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Llegó el momento de juntar todo lo que dominas de los Módulos 0 al 6 en un programa real: el <strong>cajero
+        interactivo de un kiosco</strong>. No aprenderás sintaxis nueva; el reto es combinar diccionarios de precios,
+        listas, condicionales, conversión de tipos y bucles <code>while</code> en tres etapas progresivas que se prueban
+        con distintos clientes y carritos.
+      </p>
+
+      <h2>1. Arquitectura del cajero: catálogo, validación y una venta</h2>
+      <p>
+        Todo cajero parte de una fuente de verdad: un diccionario <code>catalogo</code> que asocia cada producto en
+        minúsculas con su precio en pesos. Cuando el cliente ingresa un nombre, lo limpiamos con
+        <code>.strip().lower()</code> y comprobamos <code>if producto in catalogo:</code> antes de leer la cantidad con
+        <code>int(input(...))</code>. Así evitamos buscar una clave inexistente y provocar un <code>KeyError</code>.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m6-p2-a">Si el cliente pide <code>"empanada"</code> y cantidad <code>2</code> con precio <code>1800</code>, ¿qué subtotal imprimirá el prototipo?</label>
+          <textarea id="pred-m6-p2-a" class="predict-input" rows="2" placeholder="Calcula el resultado antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Encuentra <code>"empanada"</code> en el diccionario, multiplica <code>1800 * 2</code> e imprime <code>2 x empanada = $3600</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="kiosco_etapa1.py" data-inputs="Empanada|2">
+        <textarea class="code-editor" spellcheck="false">catalogo = {
+    "cafe": 1200,
+    "empanada": 1800,
+    "jugo": 1500,
+    "galleta": 900
+}
+
+producto = input("Producto: ").strip().lower()
+if producto in catalogo:
+    cantidad = int(input("Cantidad: "))
+    subtotal = catalogo[producto] * cantidad
+    print(f"{cantidad} x {producto} = ${subtotal}")
+else:
+    print(f"Producto no encontrado: {producto}")</textarea>
+      </div>
+
+      <h2>2. Sesión multi-vuelta con <code>while</code> y centinela <code>"fin"</code></h2>
+      <p>
+        En un kiosco real nadie compra solo un artículo por boleta. Al envolver la lectura en un bucle
+        <code>while True:</code> con salida inmediata al leer <code>"fin"</code>, el cajero acepta tantos productos como
+        el cliente necesite. Si alguien escribe un artículo fuera de catálogo, mostramos un aviso y usamos
+        <code>continue</code> para volver a preguntar sin interrumpir la compra.
+      </p>
+
+      <div class="code-playground" data-filename="kiosco_etapa2.py" data-inputs="cafe|helado|jugo|fin">
+        <textarea class="code-editor" spellcheck="false">catalogo = {"cafe": 1200, "empanada": 1800, "jugo": 1500, "galleta": 900}
+carrito = []
+subtotal = 0
+
+while True:
+    producto = input("Producto (o 'fin'): ").strip().lower()
+    if producto == "fin":
+        break
+    if producto not in catalogo:
+        print(f"No disponible: {producto}")
+        continue
+    carrito.append(producto)
+    subtotal += catalogo[producto]
+
+print("Ítems:", len(carrito), "| Subtotal:", subtotal)</textarea>
+      </div>
+
+      <p>
+        Detente un momento a observar cómo encajan en este proyecto todas las herramientas que reuniste a lo largo de
+        los seis primeros módulos. No aparece ninguna instrucción nueva ni atajos avanzados: cada línea reutiliza un
+        concepto que ya dominas. El catálogo en diccionario funciona como tabla de consulta rápida en memoria; las
+        variables acumuladoras llevan la cuenta del subtotal y del descuento; la lista o el diccionario de carrito
+        conservan el historial de la sesión; los condicionales deciden si un artículo existe y si corresponde aplicar
+        rebaja; y el bucle repetitivo coordina todo el diálogo con la persona en la caja hasta que decide cerrar.
+      </p>
+      <p>
+        Diseñar el cajero en tres etapas independientes también refleja cómo se construye software en la práctica. En
+        lugar de escribir cincuenta líneas de una sola vez y descubrir al final que el total no cuadra, primero aseguras
+        que una consulta individual limpie el texto, verifique existencia en el catálogo y calcule un subtotal exacto.
+        Luego agregas la repetición indefinida con palabra de cierre y manejo de artículos desconocidos, probando incluso
+        el caso extremo en que el cliente no lleva ningún producto.
+      </p>
+      <p>
+        Finalmente, en la tercera etapa incorporas cantidades por artículo, acumulación de productos repetidos en un
+        diccionario y cálculo entero del diez por ciento de descuento cuando la compra alcanza el umbral definido.
+        Mantener el dinero en pesos enteros mediante división entera evita sorpresas con decimales binarios y facilita
+        comparar la boleta impresa contra casos de prueba automáticos. Antes de avanzar al reto final, asegúrate de
+        probar combinaciones con espacios extra, mayúsculas y productos que no estén en el catálogo para comprobar que tu
+        cajero responde con claridad en cualquier escenario.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Prueba ingresar únicamente <code>fin</code> desde la primera pregunta y verifica que el programa termina con
+          <code>0</code> ítems y subtotal <code>0</code> sin romperse.
+        </p>
+      </div>
+
+      <h2>3. Boleta final con cantidades acumuladas y descuento por tramo</h2>
+      <p>
+        Para cerrar el proyecto, combinamos un diccionario acumulador <code>carrito</code> (que suma unidades cuando un
+        cliente repite un producto usando <code>carrito.get(producto, 0) + cantidad</code>) con una regla de descuento: si
+        el subtotal alcanza o supera <code>$5000</code>, aplicamos un 10 % exacto mediante división entera
+        (<code>subtotal * 10 // 100</code>). Al final, recorremos <code>carrito.items()</code> con un <code>for</code>
+        para imprimir el resumen ordenado.
+      </p>
+
+      <div class="code-playground" data-filename="kiosco_etapa3.py" data-inputs="empanada|2|cafe|2|fin">
+        <textarea class="code-editor" spellcheck="false">catalogo = {"cafe": 1200, "empanada": 1800, "jugo": 1500, "galleta": 900}
+carrito = {}
+subtotal = 0
+
+while True:
+    producto = input("Producto (o 'fin'): ").strip().lower()
+    if producto == "fin":
+        break
+    if producto not in catalogo:
+        print(f"No disponible: {producto}")
+        continue
+    cantidad = int(input("Cantidad: "))
+    carrito[producto] = carrito.get(producto, 0) + cantidad
+    subtotal += catalogo[producto] * cantidad
+
+descuento = subtotal * 10 // 100 if subtotal >= 5000 else 0
+total = subtotal - descuento
+print(f"Subtotal: ${subtotal} | Descuento: ${descuento} | Total: ${total}")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: pedir la cantidad antes de comprobar si el producto existe</div>
+        <p>
+          Si llamas a <code>int(input("Cantidad: "))</code> antes de revisar <code>if producto in catalogo:</code>, el
+          programa consumirá una entrada de más cuando el producto no exista y desfasará todas las lecturas siguientes del
+          bucle <code>while</code>. Valida siempre el producto primero y usa <code>continue</code> si no figura en el
+          diccionario.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: sobrescribir en lugar de acumular unidades repetidas</div>
+        <p>
+          Si un cliente pide <code>"cafe"</code> dos veces en la misma sesión y escribes
+          <code>carrito[producto] = cantidad</code>, perderás el primer pedido. Usa siempre
+          <code>carrito[producto] = carrito.get(producto, 0) + cantidad</code> para sumar las unidades correctamente.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. En el cajero, ¿por qué conviene comprobar <code>if producto == "fin": break</code> antes de buscar en <code>catalogo</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los diccionarios sí admiten 'fin' como clave; el problema es que el bucle nunca saldría.">
+            <input type="radio" name="q-m6-p2-1" value="a" /> Porque los diccionarios prohíben la clave <code>"fin"</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Así 'fin' cierra la sesión de inmediato en vez de imprimirse como producto no disponible.">
+            <input type="radio" name="q-m6-p2-1" value="b" /> Para cerrar el bucle antes de tratar <code>"fin"</code> como un producto inexistente
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: break no convierte tipos; solo detiene el bucle while.">
+            <input type="radio" name="q-m6-p2-1" value="c" /> Para convertir <code>"fin"</code> a entero automáticamente
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M4/M6) Si el subtotal es exactamente <code>5000</code>, ¿qué condición otorga el descuento del 10 % desde 5000 inclusive?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! &gt;= incluye exactamente 5000 y cualquier monto mayor.">
+            <input type="radio" name="q-m6-p2-2" value="a" /> <code>subtotal &gt;= 5000</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: &gt; 5000 dejaría fuera una compra de exactamente 5000.">
+            <input type="radio" name="q-m6-p2-2" value="b" /> <code>subtotal &gt; 5000</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: == 5000 dejaría sin descuento a compras de 6000 o más.">
+            <input type="radio" name="q-m6-p2-2" value="c" /> <code>subtotal == 5000</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué ventaja da calcular el 10 % con <code>subtotal * 10 // 100</code> frente a <code>subtotal * 0.1</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: // es división entera, no devuelve una cadena de texto.">
+            <input type="radio" name="q-m6-p2-3" value="a" /> Devuelve directamente un <code>str</code> con signo peso
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: ambos operadores existen desde el Módulo 1 y son igual de rápidos aquí.">
+            <input type="radio" name="q-m6-p2-3" value="b" /> Evita tener que usar un bucle <code>while</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Mantiene el monto como entero exacto sin decimales flotantes como 500.0 o imprecisiones binarias.">
+            <input type="radio" name="q-m6-p2-3" value="c" /> Conserva un resultado entero exacto sin imprecisiones de punto flotante
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Construye el proyecto en 3 etapas</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m6-p2-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m6-p2-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m6-p2-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Rúbrica de autoevaluación (5 ítems)</h2>
+        <ul>
+          <li>Limpié las entradas de texto con <code>.strip().lower()</code> y convertí las cantidades con <code>int()</code>.</li>
+          <li>Mi bucle <code>while</code> siempre se detiene con el centinela <code>"fin"</code> sin quedar en bucle infinito.</li>
+          <li>Validé cada producto contra el diccionario <code>catalogo</code> antes de consultar su precio o pedir cantidad.</li>
+          <li>Probé casos borde: producto inexistente, carrito vacío y compra que supera el umbral de descuento.</li>
+          <li>Usé nombres en <code>snake_case</code> y calculé cada total desde las entradas reales sin valores escritos a mano.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Ya construyes programas interactivos completos. En el
+          <a href="#m7-leccion-1">Módulo 7 · Lección 1: Definir funciones</a> aprenderás a empaquetar cada parte del
+          cajero en funciones reutilizables con <code>def</code>.
+        </p>
+      </section>
+    

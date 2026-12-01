@@ -1,0 +1,210 @@
+
+      <h1>Módulo 4 · Lección 2: Pruebas condicionales</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m4-leccion-1">M4-L1 (Sentencia if)</a> y <a href="#m2-leccion-4">M2-L4 (Límites booleanos)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Construir expresiones booleanas usando <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code>.</li>
+            <li>Combinar múltiples condiciones con <code>and</code>, <code>or</code> y <code>not</code> aprovechando el cortocircuito.</li>
+            <li>Verificar pertenencia en listas con <code>in</code> / <code>not in</code> y reconocer valores <em>truthy</em> y <em>falsy</em>.</li>
+            <li>Evitar la trampa clásica <code>if opcion == "si" or "yes":</code> y el <code>TypeError</code> al comparar texto con número.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        En un sistema real rara vez basta una sola igualdad: para otorgar un descuento en la feria necesitas comprobar si el monto supera $10.000 <strong>y</strong> el cliente lleva bolsa reutilizable; para validar una entrada, revisar si el código está <strong>en</strong> la lista de invitados <strong>y no</strong> está bloqueado. Dominar las pruebas condicionales te permite expresar cualquier regla de negocio con precisión matemática.
+      </p>
+
+      <h2>1. Operadores de comparación y el error de mezclar texto con número</h2>
+      <p>
+        Además de <code>==</code> (igual) y <code>!=</code> (distinto), Python ofrece los cuatro operadores de orden: <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code>. Todos devuelven un booleano (<code>True</code> o <code>False</code>). Puedes comparar enteros con decimales sin problema (<code>1500.0 &gt;= 1500</code> es <code>True</code>), pero comparar un string con un número usando orden (<code>"18" &gt; 10</code>) lanza el mensaje real <code>TypeError: '&gt;' not supported between instances of 'str' and 'int'</code>.
+      </p>
+
+      <div class="code-playground" data-filename="comparaciones_tarifa.py">
+        <textarea class="code-editor" spellcheck="false">edad = 21
+saldo_bip = 1200
+
+print("¿Edad == 21?:", edad == 21)
+print("¿Edad != 18?:", edad != 18)
+print("¿Mayor o igual a 18?:", edad &gt;= 18)
+print("¿Saldo menor a 800?:", saldo_bip < 800)</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="error_str_int.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">edad_texto = "18"
+print(edad_texto > 10)</textarea>
+      </div>
+
+      <p>
+        Siempre que recibas un número guardado como texto, conviértelo primero con <code>int()</code> o <code>float()</code> (M1-L4) antes de compararlo con <code>&lt;</code> o <code>&gt;</code>. Fíjate también en una diferencia sutil: <code>"18" == 18</code> no lanza error, simplemente devuelve <code>False</code> porque un string nunca es igual a un entero; en cambio, <code>"18" &gt; 10</code> sí lanza <code>TypeError</code> porque no existe un orden natural entre letras y números.</p>
+      <p>
+        Prueba distintas combinaciones de valores y operadores en el laboratorio interactivo siguiente para comprobar al instante qué expresiones devuelven <code>True</code> y cuáles devuelven <code>False</code>. Fíjate especialmente en los casos límite donde ambos lados valen exactamente lo mismo: <code>18 &gt; 18</code> da <code>False</code>, pero <code>18 &gt;= 18</code> da <code>True</code>.
+      </p>
+
+      <div class="interactive-widget" id="m4-cond-lab">
+        <div class="widget-title">Laboratorio de condiciones</div>
+        <div class="demo-controls">
+          <input type="text" class="judge-inputs-field" id="m4-cond-left" value="18" aria-label="Valor izquierdo" />
+          <select id="m4-cond-op" class="code-btn" aria-label="Operador">
+            <option value="==">==</option>
+            <option value="!=">!=</option>
+            <option value="<">&lt;</option>
+            <option value=">">&gt;</option>
+            <option value="<=">&lt;=</option>
+            <option value=">=" selected>&gt;=</option>
+            <option value="in">in</option>
+            <option value="not in">not in</option>
+          </select>
+          <input type="text" class="judge-inputs-field" id="m4-cond-right" value="18" aria-label="Valor derecho" />
+        </div>
+        <div class="demo-code-line" id="m4-cond-result"></div>
+      </div>
+
+      <h2>2. Operadores lógicos (<code>and</code>, <code>or</code>, <code>not</code>) y cortocircuito</h2>
+      <p>
+        <code>and</code> devuelve <code>True</code> solo si ambas condiciones son verdaderas; <code>or</code> devuelve <code>True</code> si al menos una lo es; y <code>not</code> invierte el valor booleano. Python evalúa de izquierda a derecha en <strong>cortocircuito</strong> (<em>short-circuiting</em>): en una expresión <code>A and B</code>, si <code>A</code> resulta <code>False</code> el resultado ya está decidido y Python ni siquiera ejecuta <code>B</code>; de forma análoga, en <code>A or B</code>, si <code>A</code> ya es <code>True</code>, omite <code>B</code>.</p>
+      <p>
+        Este cortocircuito no es solo una optimización de velocidad: sirve como escudo de seguridad. Poner primero <code>cuotas != 0</code> delante de <code>monto / cuotas &gt; 500</code> garantiza que jamás intentarás dividir por cero. Si invirtieras el orden de ambos lados, el programa fallaría al instante con <code>ZeroDivisionError</code>. En cuanto a prioridad, Python evalúa siempre primero <code>not</code>, luego <code>and</code> y por último <code>or</code> (<code>not &gt; and &gt; or</code>). Cuando mezcles <code>and</code> y <code>or</code> en una misma regla de negocio —como <code>(es_socio or tiene_cupon) and monto &gt;= 5000</code>—, usa paréntesis explícitos para que cualquier lector entienda la intención sin dudar.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m4-2-a">En <code>cortocircuito_division.py</code>, <code>cuotas</code> vale <code>0</code> y la línea 4 evalúa <code>cuotas != 0 and monto / cuotas &gt; 500</code>. ¿Lanzará <code>ZeroDivisionError</code> o entrará al <code>else</code>?</label>
+          <textarea id="pred-m4-2-a" class="predict-input" rows="2" placeholder="Anota qué pasará con la división..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> no lanza error porque <code>cuotas != 0</code> es <code>False</code> y el cortocircuito de <code>and</code> detiene la evaluación antes de tocar <code>monto / cuotas</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="cortocircuito_division.py">
+        <textarea class="code-editor" spellcheck="false">monto = 12000
+cuotas = 0
+
+if cuotas != 0 and monto / cuotas > 500:
+    print("Cuota alta")
+else:
+    print("División evitada de forma segura (cuotas es 0)")</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m4-truth-table">
+        <div class="widget-title">Tabla de verdad interactiva: <code>and</code> / <code>or</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m4-tt-a">Condición A: True</button>
+          <button type="button" class="code-btn btn-viz-add" id="m4-tt-b">Condición B: True</button>
+        </div>
+        <div class="div-cards" id="m4-tt-cards"></div>
+      </div>
+
+      <div class="interactive-widget" id="m4-truth-lab">
+        <div class="widget-title">Evaluador de tablas de verdad + cortocircuito</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m4-tl-a">A: True</button>
+          <select id="m4-tl-op" class="code-btn" aria-label="Operador lógico">
+            <option value="and">and</option>
+            <option value="or">or</option>
+            <option value="not">not A</option>
+          </select>
+          <button type="button" class="code-btn btn-viz-add" id="m4-tl-b">B: True</button>
+        </div>
+        <div class="demo-code-line" id="m4-tl-out"></div>
+      </div>
+
+      <h2>3. Pertenencia (<code>in</code> / <code>not in</code>) y valores <em>truthy</em> / <em>falsy</em></h2>
+      <p>
+        Para comprobar si un dato aparece dentro de una lista, una tupla o un string, utiliza el operador de pertenencia <code>in</code> y su negación legible <code>not in</code>. Por ejemplo, <code>"palta" in compras</code> recorre la colección buscando coincidencia exacta y devuelve un booleano limpio sin que tengas que escribir bucles manuales.</p>
+      <p>
+        Además, en Python toda expresión puede actuar directamente como condición gracias a los valores de verdad implícitos: los valores vacíos o nulos (<code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>()</code>, <code>None</code> y <code>False</code>) son <strong>falsy</strong> (se comportan como falso), mientras que cualquier número distinto de cero o colección con al menos un elemento es <strong>truthy</strong> (se comporta como verdadero). Por eso <code>if not nombre:</code> detecta cadenas vacías con mucha más claridad que <code>if len(nombre) == 0:</code>.
+      </p>
+
+      <div class="code-playground" data-filename="pertenencia_y_truthy.py">
+        <textarea class="code-editor" spellcheck="false">suspendidos = ["carlos", "eva"]
+vecino = "lucia"
+
+if vecino not in suspendidos:
+    print(f"{vecino.title()} puede reservar cancha.")
+
+nombre = ""
+if not nombre:
+    print("Error: el nombre no puede estar vacío.")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia <code>vecino = "carlos"</code> y <code>nombre = "Sofía"</code> en <code>pertenencia_y_truthy.py</code> y vuelve a ejecutar. Verifica qué mensajes dejan de aparecer y por qué. Luego prueba cambiar <code>suspendidos</code> por una lista vacía y observa cómo cualquier vecino pasa la comprobación <code>not in</code> sin lanzar errores, lo que hace que este patrón sea igual de seguro tanto con listas largas como con listas vacías.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: escribir <code>if opcion == "si" or "yes":</code></div>
+        <p>
+          Python agrupa eso como <code>(opcion == "si") or ("yes")</code>. Como <code>"yes"</code> es un texto no vacío (<em>truthy</em>), el <code>if</code> se cumple <strong>siempre</strong>, incluso si <code>opcion == "no"</code>. Escribe <code>opcion == "si" or opcion == "yes"</code> o mejor aún <code>opcion in ("si", "yes")</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: confundir <code>"0"</code> (<em>truthy</em>) con <code>0</code> (<em>falsy</em>)</div>
+        <p>
+          El entero <code>0</code> es <em>falsy</em>, pero el string <code>"0"</code> tiene un carácter dentro y evalúa a <code>True</code>. Convierte a entero con <code>int()</code> antes de validar numéricamente para no dejar pasar ceros disfrazados de texto. Ten en cuenta además que <code>in</code> busca coincidencia exacta: en listas muy grandes de miles de elementos recorre uno por uno en tiempo lineal <code>O(n)</code>, lo que funciona perfecto para catálogos pequeños y luego optimizaremos con conjuntos (<code>set</code>) en módulos avanzados.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m4-l2">
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">1. (Esta lección) Si <code>resp = "no"</code>, ¿qué evalúa <code>resp == "si" or "s"</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: 's' no se compara contra resp; se evalúa por sí solo como string no vacío."><input type="radio" name="qm4l2_1" value="a" /> <code>False</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: es sintácticamente válido, por eso es una trampa lógica tan peligrosa."><input type="radio" name="qm4l2_1" value="b" /> Lanza <code>SyntaxError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! (resp == 'si') es False, pero 's' es truthy, así que la expresión completa siempre entra al if."><input type="radio" name="qm4l2_1" value="c" /> Un valor <em>truthy</em> (<code>"s"</code>), por lo que el <code>if</code> siempre entra.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M3) ¿Por qué conviene guardar una lista fija de códigos permitidos como tupla <code>("si", "yes")</code> en <code>if resp in ("si", "yes"):</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Es inmutable, compacta y deja claro que las opciones permitidas son fijas."><input type="radio" name="qm4l2_2" value="a" /> Porque las opciones son fijas y la tupla impide mutarlas por accidente.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: in funciona igual sobre listas, tuplas y strings."><input type="radio" name="qm4l2_2" value="b" /> Porque <code>in</code> no funciona con listas.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no ordenan sus elementos automáticamente."><input type="radio" name="qm4l2_2" value="c" /> Porque la tupla ordena las palabras automáticamente.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) ¿Qué ocurre al ejecutar <code>"25" &gt;= 18</code> en Python 3.12?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: Python no convierte strings a enteros automáticamente al comparar con &gt;=."><input type="radio" name="qm4l2_3" value="a" /> Devuelve <code>True</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! No se puede comparar orden entre str e int sin convertir primero con int()."><input type="radio" name="qm4l2_3" value="b" /> Lanza <code>TypeError: '&gt;=' not supported between instances of 'str' and 'int'</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: == devuelve False entre '25' y 18, pero &gt;= lanza TypeError."><input type="radio" name="qm4l2_3" value="c" /> Devuelve <code>False</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Las comparaciones <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> producen <code>True</code> o <code>False</code>.</li>
+        <li>Comparar texto con número usando <code>&lt;</code> o <code>&gt;</code> lanza <code>TypeError</code>.</li>
+        <li><code>and</code> y <code>or</code> usan cortocircuito de izquierda a derecha; precedencia <code>not &gt; and &gt; or</code>.</li>
+        <li>Usa <code>in</code> / <code>not in</code> para pertenencia y <code>if not texto:</code> para detectar vacíos.</li>
+        <li>Nunca abrevies <code>x == "a" or "b"</code>; escribe <code>x == "a" or x == "b"</code> o mejor aún <code>x in ("a", "b")</code> para comparar contra varios valores fijos de forma legible y libre de bugs silenciosos. Recuerda también que en tablas de verdad interactivas puedes verificar cada combinación de <code>A</code> y <code>B</code> antes de escribir condiciones compuestas largas, y que poner paréntesis explícitos cuando mezclas <code>and</code> con <code>or</code> ahorra horas de depuración.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m4-leccion-3">Lección 3 (Sentencias <code>if-elif-else</code>)</a> aprenderás a diseñar cadenas exclusivas de varias tarifas, evitar ramas muertas y elegir entre <code>elif</code> y múltiples <code>if</code> independientes.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-5-1"></div>
+      <div class="exercise-judge" data-exercise-id="ej-5-2"></div>
+    

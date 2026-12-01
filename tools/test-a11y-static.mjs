@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { loadAllBookData } from "./load-book.mjs";
 
 const indexHtml = fs.readFileSync("index.html", "utf8");
 const stylesCss = fs.readFileSync("styles.css", "utf8");
 const highlighterJs = fs.readFileSync("js/highlighter.js", "utf8");
 const judgeJs = fs.readFileSync("js/judge.js", "utf8");
-const widgetsJs = fs.readFileSync("js/widgets.js", "utf8");
-const widgetsProJs = fs.readFileSync("js/widgets_pro.js", "utf8");
+const widgetsJs = fs.readFileSync("js/widgets/core.js", "utf8");
+const widgetsProJs = widgetsJs;
 
 console.log("=== TESTS ESTÁTICOS DE ACCESIBILIDAD (WCAG 2.2 AA) ===");
 
@@ -21,19 +22,14 @@ assert.match(indexHtml, /id="a11y-announcer"[^>]*role="status"[^>]*aria-live="po
 assert.match(indexHtml, /<footer class="sidebar-footer">/, "Debe existir <footer class='sidebar-footer'>");
 console.log("  ✅ Estructura de index.html (lang, skip-link, landmarks, announcer)");
 
-// 2. data/mod*.js (165 capítulos)
-const dataFiles = fs
-  .readdirSync("data")
-  .filter((f) => f.endsWith(".js") && f.startsWith("mod"))
-  .sort();
-
+// 2. 165 capítulos (desde loadAllBookData)
+const { chapters: allChapters } = loadAllBookData(process.cwd());
 let chaptersChecked = 0;
-for (const f of dataFiles) {
-  const src = fs.readFileSync(path.join("data", f), "utf8");
-  const htmlBlocks = [...src.matchAll(/\bhtml\s*:\s*`([\s\S]*?)`(?:\s*,|\s*\})/g)];
-  for (const m of htmlBlocks) {
+for (const ch of allChapters) {
+  const f = ch.id;
+  {
     chaptersChecked++;
-    const html = m[1]
+    const html = (ch.html || "")
       .replace(/<textarea\b[\s\S]*?<\/textarea>/gi, '')
       .replace(/<pre\b[\s\S]*?<\/pre>/gi, '')
       .replace(/<code\b[\s\S]*?<\/code>/gi, '');
@@ -86,7 +82,7 @@ assert.match(stylesCss, /@media\s*\(\s*forced-colors:\s*active\s*\)/, "styles.cs
 console.log("  ✅ styles.css (:focus-visible global, prefers-reduced-motion único, forced-colors)");
 
 // 5. Sintaxis JS de todos los scripts del cliente
-const clientScripts = ["app.js", "sw.js", ...fs.readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => path.join("js", f))];
+const clientScripts = ["app.js", "sw.js", ...fs.readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => path.join("js", f)), ...fs.readdirSync("js/widgets").filter((f) => f.endsWith(".js")).map((f) => path.join("js/widgets", f)), ...fs.readdirSync("js/pomodoro").filter((f) => f.endsWith(".js")).map((f) => path.join("js/pomodoro", f))];
 for (const sf of clientScripts) {
   new vm.Script(fs.readFileSync(sf, "utf8"), { filename: sf });
 }

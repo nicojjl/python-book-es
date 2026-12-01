@@ -1,0 +1,113 @@
+<h1>Lección 1. Datos tabulares y lectura CSV con la biblioteca estándar</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m5-leccion-1">Diccionarios (M5)</a>, <a href="#m9-leccion-1">Archivos (M9)</a> y <a href="#m14-leccion-4">CSV y JSON (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Comprender la estructura tabular (filas como observaciones y columnas como variables con tipo).</li>
+      <li>Leer archivos CSV reales con comas internas, comillas y celdas vacías usando <code>csv.DictReader</code> y <code>io.StringIO</code>.</li>
+      <li>Usar <code>decimal.Decimal</code> para dinero en lugar de <code>float</code> binario.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que administras una feria libre en Valdivia y recibes cada domingo una planilla CSV con los puestos, productos vendidos y montos recaudados. Algunos nombres traen comas adentro (como <code>"Miel, frasco 500g"</code>) y algunas filas tienen celdas vacías. Antes de calcular cualquier total o promedio, necesitas leer esa tabla con precisión sin partir columnas por error ni perder centavos en redondeos binarios.</p>
+<h2>1. Modelo mental: la tabla como hoja de cálculo</h2>
+<p>Piensa en un conjunto de datos tabulares como una <strong>hoja de cálculo ordenada</strong>: cada <strong>fila</strong> representa una observación individual (una venta, un día de medición o un asistente a un taller), y cada <strong>columna</strong> representa un atributo del mismo tipo (fecha, categoría, monto). En Python estándar, la representación más natural es una lista de diccionarios (<code>list[dict]</code>), exactamente lo que entrega <code>csv.DictReader</code>.</p>
+<p>Todos los conjuntos de esta ruta son <strong>datos de ejemplo inventados</strong> cargados como cadenas CSV en <code>io.StringIO</code>, lo que garantiza que corran de forma idéntica en tu navegador y en Python local. Al leerlos con <code>csv.DictReader</code>, cada columna llega como cadena de texto (<code>str</code>), por lo que tú decides explícitamente qué columnas convertir a entero, fecha o <code>Decimal</code>.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si una fila CSV dice <code>2026-11-01,"Miel, 500g",4800</code>, ¿cuántas columnas devuelve <code>linea.split(',')</code> frente a <code>csv.reader</code>?</p>
+</details>
+<div class="code-playground" data-filename="csv_dictreader_comillas.py">
+  <textarea class="code-editor" spellcheck="false">import csv
+import io
+from decimal import Decimal
+
+# Datos de ejemplo inventados: ventas de una feria
+csv_feria = """fecha,producto,categoria,monto
+2026-11-01,"Miel, 500g",Dulces,4800.50
+2026-11-01,Pan amasado,Panaderia,1500.00
+2026-11-02,"Queso, cabra",Lacteos,
+"""
+
+filas = list(csv.DictReader(io.StringIO(csv_feria)))
+for f in filas:
+    monto = Decimal(f["monto"]) if f["monto"] else None
+    print(f["fecha"], "|", f["producto"], "|", monto)</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Usa <code>Decimal</code> para dinero:</strong> construye siempre <code>Decimal("0.1")</code> desde cadena de texto, nunca desde flotante (<code>Decimal(0.1)</code> arrastraría el error binario de <code>float</code>).
+</div>
+<h2>2. Tipos explícitos y la trampa binaria de <code>float</code></h2>
+<p>En computación, los números de punto flotante (<code>float</code>) representan fracciones en base 2, por lo que sumas cotidianas en base 10 como <code>0.1 + 0.2</code> producen <code>0.30000000000000004</code>. Para temperaturas o mediciones continuas eso es aceptable, pero en contabilidad o cajas de feria acumularía diferencias de pesos. El módulo estándar <code>decimal.Decimal</code> realiza aritmética exacta en base 10.</p>
+<p>De igual modo, cuando analices series de tiempo o fechas fijas en reportes (por ejemplo agrupar ventas por mes), convierte la cadena <code>"2026-11-01"</code> con <code>datetime.date.fromisoformat(texto)</code> para validar que la fecha exista realmente en el calendario.</p>
+<div class="code-playground" data-filename="decimal_vs_float_dinero.py">
+  <textarea class="code-editor" spellcheck="false">from decimal import Decimal
+import datetime
+
+print("float 0.1 + 0.2 =", 0.1 + 0.2)
+print("Decimal 0.1 + 0.2 =", Decimal("0.1") + Decimal("0.2"))
+
+fecha = datetime.date.fromisoformat("2026-11-01")
+print("Mes:", fecha.strftime("%Y-%m"))</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>No se ejecuta aquí (solo lectura — equivalente conceptual en <code>pandas</code>):</strong> en un computador con <code>pandas</code> instalado, la lectura anterior se escribiría en una línea:<br>
+  <code>import pandas as pd; df = pd.read_csv("feria.csv", dtype={"monto": str})</code>
+</div>
+<h2>3. Trampas reales al leer archivos CSV</h2>
+<p>Dos errores clásicos destruyen análisis completos antes de empezar: partir líneas CSV usando <code>.split(",")</code> sin respetar comillas y olvidar que las celdas vacías llegan como cadena vacía <code>""</code>.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Usar <code>split(",")</code> en lugar del módulo <code>csv</code>:</strong> si un producto contiene una coma entre comillas (<code>"Miel, 500g"</code>), <code>split(",")</code> parte el nombre en dos columnas falsas y desplaza todos los montos hacia la derecha.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Convertir celdas vacías directamente con <code>float("")</code> o <code>Decimal("")</code>:</strong> en Python 3.12, pasar una cadena vacía a <code>float("")</code> lanza <code>ValueError: could not convert string to float: ''</code> y detiene todo el proceso.
+</div>
+<div class="code-playground" data-filename="trampa_split_y_float_vacio.py">
+  <textarea class="code-editor" spellcheck="false">fila_cruda = '2026-11-01,"Miel, 500g",4800'
+print("split(',') rompe columnas:", fila_cruda.split(","))
+
+try:
+    float("")
+except ValueError as err:
+    print("Error real float(''):", type(err).__name__, "->", err)</textarea>
+</div>
+<p>Fíjate en cómo la demostración de arriba expone ambos errores reales: al dividir con <code>split(",")</code>, el nombre entre comillas se parte en dos columnas artificiales (<code>"Miel</code> y <code>500g"</code>), desplazando el resto de la fila; y al intentar convertir una celda vacía con <code>float("")</code>, Python lanza <code>ValueError</code>. Usar <code>csv.DictReader</code> junto con comprobaciones explícitas de cadenas vacías evita ambos problemas desde la primera línea.</p>
+<p>Además, recuerda que los archivos CSV pueden venir con espacios alrededor de los números o con separadores distintos según la configuración regional de una planilla. Inspeccionar siempre las primeras filas antes de sumar o promediar te ahorrará horas de depuración silenciosa en cualquier proyecto de análisis de datos. Recuerda también usar <code>fractions.Fraction</code> cuando trabajes con proporciones exactas (por ejemplo un tercio más un sexto) y <code>math.floor</code> o <code>math.ceil</code> cuando necesites redondear cantidades discretas de inventario o empaques sin perder precisión en los totales previos. En conjunto, dominar <code>csv.DictReader</code>, validar cadenas vacías, elegir <code>Decimal</code> para dinero y validar fechas con <code>datetime.date.fromisoformat</code> sienta la base de cualquier tubería de datos confiable en Python estándar, incluso antes de pensar en librerías externas. Con estos fundamentos claros, cualquier tabla pequeña o mediana que recibas de una feria, un taller o un municipio queda lista para limpiarse, resumirse y auditarse paso a paso con total precisión y reproducibilidad en cualquier entorno Python sin depender de paquetes externos ni configuraciones complejas, manteniendo el código limpio, legible y portable en cualquier sistema.</p>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 1.</strong> En <a href="#mweb-proyecto-minibanco-v9">Mini Banco v9</a> exportamos y consultamos saldos enteros; en <strong>Mini Banco v10</strong> leeremos el historial de transacciones CSV con <code>csv.DictReader</code> y usaremos <code>Decimal</code> para mantener centavos exactos en los reportes.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué debes usar <code>csv.DictReader</code> en lugar de <code>linea.split(',')</code> al leer tablas CSV?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Evita desalinear columnas cuando un texto contiene comas."><input type="radio" name="mdatosl1q1" value="a" /> Porque <code>csv</code> respeta campos con comas internas entre comillas y asocia cada valor al nombre de su columna.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: existe, pero no entiende el formato RFC de comillas CSV."><input type="radio" name="mdatosl1q1" value="b" /> Porque <code>split(',')</code> no existe en Python 3.12.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: csv entrega cadenas y tú conviertes cada tipo explícitamente."><input type="radio" name="mdatosl1q1" value="c" /> Para convertir automáticamente todas las cadenas en <code>float</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ¿qué ventaja ofrece <code>Decimal('0.1') + Decimal('0.2')</code> frente a <code>0.1 + 0.2</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita sorpresas como 0.30000000000000004 en montos."><input type="radio" name="mdatosl1q2" value="a" /> Calcula aritmética decimal exacta sin errores binarios de redondeo, ideal para dinero.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: su propósito es la exactitud decimal, no el cálculo vectorial."><input type="radio" name="mdatosl1q2" value="b" /> Es más rápido en cálculos de matrices 3D.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: debes validar cadenas vacías antes de construir un Decimal."><input type="radio" name="mdatosl1q2" value="c" /> Ignora las celdas vacías automáticamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué error lanza Python 3.12 al ejecutar <code>float('')</code> sobre una celda vacía?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Siempre comprueba si el texto está vacío antes de convertirlo."><input type="radio" name="mdatosl1q3" value="a" /> <code>ValueError: could not convert string to float: ''</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre con claves faltantes en diccionarios."><input type="radio" name="mdatosl1q3" value="b" /> <code>KeyError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no hay división alguna."><input type="radio" name="mdatosl1q3" value="c" /> <code>ZeroDivisionError</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) En datos tabulares, cada fila es una observación y cada columna un atributo con tipo definido. (2) Usa <code>csv.DictReader</code> para manejar comas internas, comillas y cabeceras. (3) Comprueba cadenas vacías antes de convertir tipos numéricos. (4) Usa <code>Decimal</code> desde texto para dinero y <code>datetime.date.fromisoformat</code> para fechas. (5) Todos los datasets aquí son datos de ejemplo inventados.<br>
+  <strong>Qué sigue:</strong> en la Lección 2 aprenderás a limpiar datos sucios: faltantes, errores de formato, duplicados y normalización de texto.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-1-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-1-2"></div>

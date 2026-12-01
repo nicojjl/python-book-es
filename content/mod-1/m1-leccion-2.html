@@ -1,0 +1,221 @@
+
+      <h1>Módulo 1 · Lección 2: Variables</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-leccion-1">M1-L1: Qué pasa cuando ejecutas hello_world.py</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Explicar el modelo de variables en Python como etiquetas adhesivas sobre objetos en memoria.</li>
+            <li>Crear, reutilizar y reasignar variables siguiendo las reglas de nombrado y <code>snake_case</code>.</li>
+            <li>Usar asignación múltiple y constantes por convención sin usar características de lecciones posteriores.</li>
+            <li>Diagnosticar un <code>NameError</code> identificando errores tipográficos o usos antes de asignar.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Supón que gestionas los precios de un almacén en Valparaíso y la tasa de IVA cambia del 19 % al 21 %. Si escribiste <code>0.19</code> a mano en cincuenta líneas distintas, tendrás que buscarlas una por una rezando por no olvidar ninguna. ¿Cómo guardamos un dato en memoria bajo un nombre claro para reutilizarlo y actualizarlo desde un único lugar? Para eso existen las <strong>variables</strong> (<em>variables</em>).
+      </p>
+
+      <h2>1. El modelo de objetos: etiquetas, no cajas</h2>
+      <p>
+        En muchos cursos se enseña que una variable es una "caja" donde guardas un valor. En Python esa metáfora suele confundir más adelante: aquí <strong>todo dato es un objeto en memoria</strong> y una variable es simplemente una <strong>etiqueta adhesiva</strong> (<em>reference</em>) que apunta hacia ese objeto.
+      </p>
+      <p>
+        Todo objeto en Python tiene tres propiedades fundamentales: su <strong>identidad</strong> única en memoria (<code>id()</code>), su <strong>tipo</strong> (<code>type()</code>) y su <strong>valor</strong>. Cuando reasignas una variable a un dato nuevo, Python no sobrescribe el texto anterior: crea un objeto nuevo y despega la etiqueta para pegarla sobre él.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-2-a">En <code>variables_etiquetas.py</code>, reasignamos <code>mensaje</code> a un texto distinto. ¿Cambiará el número devuelto por <code>id(mensaje)</code> o seguirá siendo el mismo?</label>
+          <textarea id="pred-m1-2-a" class="predict-input" rows="2" placeholder="Anota tu predicción antes de pulsar Ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> el <code>id()</code> cambia, porque Python crea un objeto de texto nuevo y mueve la etiqueta <code>mensaje</code> hacia él.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="variables_etiquetas.py">
+        <textarea class="code-editor" spellcheck="false">mensaje = "Hola Python"
+print(mensaje, "| id:", id(mensaje), "| tipo:", type(mensaje))
+
+mensaje = "Adiós Python"
+print(mensaje, "| nuevo id:", id(mensaje))</textarea>
+      </div>
+
+      <p>
+        Ahora observa qué ocurre cuando asignas una variable a otra (<code>b = a</code>). Ambas etiquetas apuntan al <strong>mismo objeto</strong> en memoria hasta que reasignes alguna de las dos. Comprueba el efecto en el siguiente bloque y en el simulador interactivo:
+      </p>
+
+      <div class="code-playground" data-filename="referencias_compartidas.py">
+        <textarea class="code-editor" spellcheck="false">a = 1000
+b = a
+print("¿Mismo objeto?", id(a) == id(b))
+
+a = 2000
+print("a:", a, "| b:", b, "| ¿Mismo objeto?", id(a) == id(b))</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>referencias_compartidas.py</code>, agrega una línea final <code>b = 2000</code> e imprime <code>a</code> y <code>b</code>. Comprueba que <code>a</code> y <code>b</code> ahora valen lo mismo sin interferir entre sí.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m1-vars-memory">
+        <div class="widget-title">Simulador animado: Variables como etiquetas en memoria</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" data-var-step="1">1. message = "Hola"</button>
+          <button type="button" class="code-btn btn-viz-mod" data-var-step="2">2. message = "Adiós"</button>
+          <button type="button" class="code-btn btn-viz-copy" data-var-step="3">3. a = 10; b = a; a = 20</button>
+          <button type="button" class="code-btn" data-var-step="reset">↺ Reiniciar</button>
+        </div>
+        <div class="mem-grid" id="m1-vars-grid"></div>
+        <div class="demo-code-line" id="m1-vars-code"></div>
+        <div class="flow-status" id="m1-vars-explain" style="margin-top: 6px;"></div>
+      </div>
+
+      <h2>2. Reglas de nombrado, <code>snake_case</code> y asignación múltiple</h2>
+      <p>
+        Python impone reglas claras para los nombres de variables: solo admiten letras, números y guiones bajos (<code>_</code>), jamás pueden empezar por un dígito y distinguen mayúsculas de minúsculas (<code>edad</code> y <code>Edad</code> son etiquetas distintas). Por convención oficial (PEP 8), las variables se escriben en minúsculas separadas por guiones bajos (<code>snake_case</code>, como <code>precio_pan</code>) y las <strong>constantes</strong> en <code>MAYÚSCULAS</code> (como <code>IVA_CHILE</code>).
+      </p>
+      <p>
+        Además, puedes crear varias variables en una misma línea usando <strong>asignación múltiple</strong> (<em>multiple assignment</em>) e incluso intercambiar sus valores sin variables temporales:
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m1-2-b">Si hacemos <code>x, y = 10, 20</code> y luego <code>x, y = y, x</code>, ¿qué imprimirá <code>print(x, y)</code>?</label>
+          <textarea id="pred-m1-2-b" class="predict-input" rows="2" placeholder="Anota qué valores esperas para x e y..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python evalúa toda la derecha primero y luego asigna a la izquierda, intercambiando ambos valores limpiamente (<code>20 10</code>).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="keywords_y_constantes.py">
+        <textarea class="code-editor" spellcheck="false">x, y, z = 10, 20, 30
+MAX_CONEXIONES = 5000
+print("Coordenadas:", x, y, z, "| Límite:", MAX_CONEXIONES)
+
+x, y = y, x
+print("Tras intercambiar -> x:", x, "| y:", y)</textarea>
+      </div>
+
+      <details class="under-the-hood">
+        <summary>🔧 Mira bajo el capó (opcional): palabras reservadas del lenguaje</summary>
+        <p>
+          Python reserva ciertas palabras clave (como <code>if</code>, <code>for</code>, <code>class</code> o <code>return</code>) que nunca puedes usar como nombres de variable. Más adelante aprenderás a usar <code>import</code> para inspeccionar módulos de la biblioteca estándar como <code>keyword</code>, donde vive la lista oficial <code>keyword.kwlist</code> (35 palabras en Python 3.12).
+        </p>
+      </details>
+
+      <h2>3. Tipado dinámico y cómo leer un <code>NameError</code></h2>
+      <p>
+        Python tiene <strong>tipado dinámico</strong> (<em>dynamic typing</em>): la misma etiqueta puede apuntar primero a un texto y después a un número, porque el tipo pertenece al objeto y no a la variable. Sin embargo, si intentas leer una etiqueta que nunca asignaste o que escribiste con una letra de menos, Python lanza un <code>NameError</code>. Ejecuta este bloque para ver el mensaje real:
+      </p>
+
+      <div class="code-playground" data-filename="error_nombre.py" data-expected-error="NameError">
+        <textarea class="code-editor" spellcheck="false">mensaje = "Hola lectores de Python"
+print(mesage)</textarea>
+      </div>
+
+      <p>
+        En Python 3.12 el intérprete incluso sugiere la corrección probable (<code>NameError: name 'mesage' is not defined</code>). Esta característica de tipado dinámico hace que escribir prototipos sea muy ágil, pero exige disciplina al nombrar tus etiquetas: elige siempre nombres descriptivos que revelen qué dato guardan y en qué unidad se mide (por ejemplo, <code>duracion_segundos</code> o <code>temperatura_celsius</code> en lugar de <code>d</code> o <code>t</code>). Cuando vuelvas a leer tu propio código dos semanas después, agradecerás haber escrito nombres que se lean casi como una oración en español. Leer el nombre exacto entre comillas simples y compararlo letra por letra con tu asignación resuelve casi el 100 % de estos fallos.
+      </p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: sobrescribir funciones integradas como <code>print</code></div>
+        <p>
+          Python te permite escribir <code>print = "hola"</code> porque <code>print</code> no es una palabra reservada. Pero desde ese instante pierdes la función y al volver a llamarla aparece:
+        </p>
+        <pre><code>TypeError: 'str' object is not callable</code></pre>
+        <p>
+          <strong>Cómo evitarlo:</strong> nunca llames a tus variables <code>print</code>, <code>list</code>, <code>str</code> o <code>id</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: empezar nombres con números o usar guion medio</div>
+        <p>
+          Nombres como <code>1_usuario</code> o <code>total-boleta</code> rompen las reglas léxicas y detienen el script antes de arrancar con:
+        </p>
+        <pre><code>SyntaxError: invalid decimal literal</code></pre>
+        <p>
+          <strong>Cómo evitarlo:</strong> usa siempre guion bajo (<code>usuario_1</code>, <code>total_boleta</code>) y empieza por una letra.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. (Esta lección) Si ejecutas <code>a = 500</code>, luego <code>b = a</code> y después <code>a = 900</code>, ¿qué valor tiene <code>b</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: reasignar a solo mueve la etiqueta a; no modifica el objeto al que apunta b.">
+            <input type="radio" name="q-m1-2-1" value="a" /> <code>900</code>, porque <code>b</code> siempre sigue a <code>a</code>.
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! b sigue apuntando al objeto 500 mientras a pasó a apuntar a 900.">
+            <input type="radio" name="q-m1-2-1" value="b" /> <code>500</code>, porque <code>b</code> sigue apuntando al objeto original.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: ambas variables son válidas y no se produce ningún error.">
+            <input type="radio" name="q-m1-2-1" value="c" /> Produce un <code>NameError</code>.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso de M1-L1) Si la línea 1 crea una variable válida pero la línea 2 olvida cerrar un paréntesis en <code>print(</code>, ¿qué imprime Python?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! La revisión de sintaxis detiene el archivo completo antes de ejecutar la línea 1.">
+            <input type="radio" name="q-m1-2-2" value="a" /> Nada: lanza <code>SyntaxError</code> antes de ejecutar la línea 1.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: SyntaxError impide que comience la ejecución.">
+            <input type="radio" name="q-m1-2-2" value="b" /> Ejecuta la línea 1 y falla recién al llegar a la línea 2.
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: un paréntesis sin cerrar es SyntaxError, no NameError.">
+            <input type="radio" name="q-m1-2-2" value="c" /> Lanza <code>NameError</code> en la línea 1.
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. (Aplicación) ¿Cuál de estos nombres cumple PEP 8 y es válido en Python para guardar el precio del pan?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los nombres de variables no pueden empezar con un dígito.">
+            <input type="radio" name="q-m1-2-3" value="a" /> <code>1_precio_pan</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el guion medio se interpreta como resta, no como parte del nombre.">
+            <input type="radio" name="q-m1-2-3" value="b" /> <code>precio-pan</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Usa minúsculas y guion bajo (snake_case) sin tildes ni espacios.">
+            <input type="radio" name="q-m1-2-3" value="c" /> <code>precio_pan</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <p>
+        Resuelve estos tres ejercicios para dominar creación, reasignación e intercambio de variables.
+      </p>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-2-2"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m1-2-3"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>En Python, una variable es una etiqueta (referencia) que apunta a un objeto en memoria.</li>
+          <li>Reasignar una variable crea un objeto nuevo y mueve la etiqueta, sin alterar otras etiquetas previas.</li>
+          <li>Usa <code>snake_case</code> en minúsculas para variables y <code>MAYÚSCULAS</code> para constantes (PEP 8).</li>
+          <li>La asignación múltiple (<code>a, b = b, a</code>) permite inicializar e intercambiar valores en una línea.</li>
+          <li>Un <code>NameError</code> indica una variable mal escrita o usada antes de definirla.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> en la <a href="#m1-leccion-3">Lección 3: Cadenas de texto (Strings)</a> aprenderás a limpiar, combinar y cortar texto con métodos modernos y <em><span lang="en">f-strings</span></em>.
+        </p>
+      </section>
+    

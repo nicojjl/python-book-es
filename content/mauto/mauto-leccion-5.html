@@ -1,0 +1,174 @@
+<h1>Lección 5. Scripts robustos, idempotencia y proyecto integrador</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 40 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mauto-leccion-4">E/S y logging (AUTO-L4)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Validar argumentos y rutas de entrada fallando rápido con mensajes en <code>stderr</code> y código de salida distinto de <code>0</code>.</li>
+      <li>Diseñar scripts <strong>idempotentes</strong>: ejecutarlos dos veces sobre la misma carpeta produce exactamente el mismo estado final sin errores ni duplicados.</li>
+      <li>Construir el proyecto integrador de la ruta: un organizador CLI de archivos por tipo con <code>--dry-run</code> e informe resumido.</li>
+    </ul>
+  </div>
+</section>
+<p>Un script que funciona solo la primera vez que lo corres es una trampa esperando explotar. Si un programador de tareas vuelve a lanzar tu script porque la primera corrida se cortó a mitad de camino, ¿duplica carpetas, falla porque el destino ya existe o sobrescribe archivos? En esta lección final de la ruta construirás scripts <strong>idempotentes</strong>, con validación estricta de errores y listos para automatización desatendida.</p>
+<h2>1. Idempotencia y validación temprana (<em>fail-fast</em>)</h2>
+<p>Decimos que una operación es <strong>idempotente</strong> cuando aplicarla una vez o aplicarla diez veces seguidas sobre los mismos datos deja exactamente el mismo resultado final. En un organizador de archivos, eso significa que si la carpeta <code>jpg/</code> ya existe y los archivos ya fueron movidos allí, una segunda ejecución no falla con <code>FileExistsError</code> ni mueve <code>jpg/foto.jpg</code> dentro de <code>jpg/jpg/foto.jpg</code>: solo organiza los archivos nuevos que estén en la raíz (ignorando subcarpetas ya creadas) y reporta cero cambios adicionales.</p>
+<p>Junto con la idempotencia, aplica <strong>validación temprana</strong>: antes de crear carpetas o abrir archivos de salida, comprueba que la carpeta origen exista y sea un directorio; si no, escribe en <code>stderr</code> y retorna código <code>1</code>.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si ejecutas un organizador idempotente dos veces sobre una carpeta que contiene <code>foto.jpg</code> y <code>notas.txt</code>, ¿cuántos archivos mueve en la primera corrida y cuántos en la segunda?</p>
+</details>
+<div class="code-playground" data-filename="organizador_idempotente.py">
+  <textarea class="code-editor" spellcheck="false">from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+def organizar_carpeta(origen, dry_run=False, err_stream=None):
+    err_stream = err_stream or sys.stderr
+    raiz = Path(origen)
+    if not raiz.exists() or not raiz.is_dir():
+        print(f"Error: carpeta inexistente: {raiz.name}", file=err_stream)
+        return 1, []
+    movidos = []
+    # Solo iterdir() en primer nivel -> nunca re-procesa subcarpetas ya organizadas (idempotente)
+    for item in sorted(raiz.iterdir(), key=lambda p: p.name):
+        if not item.is_file():
+            continue
+        ext = item.suffix.lstrip(".").lower() or "otros"
+        dest_dir = raiz / ext
+        dest = dest_dir / item.name
+        if dest.exists():
+            continue
+        movidos.append((item.name, f"{ext}/{item.name}"))
+        if not dry_run:
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(item), str(dest))
+    return 0, movidos
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp)
+    (p / "foto.jpg").write_text("img", encoding="utf-8")
+    (p / "notas.txt").write_text("txt", encoding="utf-8")
+    print("Corrida 1:", organizar_carpeta(p))
+    print("Corrida 2 (idempotente):", organizar_carpeta(p))
+    print("Carpeta ausente:", organizar_carpeta(p / "no_existe"))</textarea>
+</div>
+<p>Piensa en cómo se comporta un script robusto en una farmacia de Bogotá que cada noche clasifica comprobantes PDF, facturas XML y respaldos CSV en subcarpetas por extensión. Si el servidor se reinicia a mitad de la noche y el programador vuelve a lanzar el script diez minutos después, los comprobantes que ya estaban dentro de <code>pdf/</code> quedan intactos y solo se mueven los archivos nuevos que seguían pendientes en la carpeta raíz. Además, si por error ya existe un archivo con el mismo nombre en la carpeta destino, el script lo salta o lo reporta sin sobrescribir información contable.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Ocultar errores con <code>except Exception: pass</code>:</strong> silenciar excepciones devuelve código <code>0</code> incluso cuando falló el disco o faltó un argumento, haciendo imposible detectar fallos en ejecución automática. Registra el error y retorna un código distinto de <code>0</code>.
+</div>
+<div class="code-playground" data-filename="trampa_silenciar_errores.py">
+  <textarea class="code-editor" spellcheck="false">import io
+import sys
+
+def ejecutar_seguro(accion, err_stream=None):
+    err_stream = err_stream or sys.stderr
+    try:
+        accion()
+        return 0
+    except (OSError, ValueError) as err:
+        print(f"Fallo controlado: {err}", file=err_stream)
+        return 1
+
+buf = io.StringIO()
+codigo = ejecutar_seguro(lambda: (_ for _ in ()).throw(ValueError("Ruta invalida")), buf)
+print("Codigo retornado:", codigo, "| stderr:", buf.getvalue().strip())</textarea>
+</div>
+<h2>2. Programación de tareas periódicas (solo lectura / referencia externa)</h2>
+<div class="callout callout-info">
+  <strong>Solo lectura — Cómo se programa un script en el sistema operativo (no ejecutable en el navegador):</strong> Pyodide en el navegador no tiene demonio <code>cron</code> ni <code>subprocess</code> real hacia tu sistema. En tu computador real, una vez que tu script CLI es idempotente y devuelve códigos de salida correctos, puedes programarlo para correr cada noche a las 23:00:<br>
+  • <strong>Linux / macOS (<code>crontab -e</code>):</strong> <code>0 23 * * * /usr/bin/python3 /ruta/organizar.py /ruta/descargas &gt;&gt; /ruta/auto.log 2&gt;&amp;1</code><br>
+  • <strong>Windows (Programador de tareas / <code>schtasks</code>):</strong> apunta la acción a <code>python.exe</code> con argumentos <code>C:\ruta\organizar.py C:\ruta\descargas</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Rutas relativas ambiguas bajo <code>cron</code>:</strong> cuando <code>cron</code> ejecuta un script, su directorio actual suele ser la carpeta del usuario (no la carpeta donde vive el script). Pasa siempre la carpeta objetivo explícitamente por argumento CLI (<code>--origen ...</code>) en lugar de asumir <code>"."</code>.
+</div>
+<h2>3. Proyecto integrador de la ruta: organizador CLI completo</h2>
+<p>Este proyecto integra <code>argparse</code>, <code>pathlib</code>, <code>shutil</code>, <code>--dry-run</code>, idempotencia y códigos de salida en una sola función <code>main(argv=None)</code> verificable.</p>
+<p>En el proyecto integrador de abajo verás cómo todas las piezas de la ruta encajan juntas: <code>argparse</code> fija <code>prog="organizar.py"</code> y la bandera <code>--dry-run</code>; el bloque <code>try ... except SystemExit</code> captura errores de sintaxis; la validación temprana comprueba que el directorio exista antes de iterar; y el bucle ordenado con <code>sorted()</code> solo inspecciona archivos en primer nivel para garantizar idempotencia total entre corridas consecutivas.</p>
+<div class="code-playground" data-filename="proyecto_organizador_cli.py">
+  <textarea class="code-editor" spellcheck="false">import argparse
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="organizar.py")
+    parser.add_argument("carpeta", help="Carpeta a organizar por extension")
+    parser.add_argument("--dry-run", action="store_true")
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as err:
+        return err.code if isinstance(err.code, int) else 2
+
+    raiz = Path(args.carpeta)
+    if not raiz.exists() or not raiz.is_dir():
+        print(f"Error: no existe el directorio {args.carpeta}", file=sys.stderr)
+        return 1
+
+    conteo = 0
+    for item in sorted(raiz.iterdir(), key=lambda p: p.name):
+        if not item.is_file():
+            continue
+        ext = item.suffix.lstrip(".").lower() or "otros"
+        dest = raiz / ext / item.name
+        if not dest.exists():
+            conteo += 1
+            if not args.dry_run:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(item), str(dest))
+    print(f"Procesados: {conteo} (dry_run={args.dry_run})")
+    return 0
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp)
+    (p / "boleta.pdf").write_text("pdf", encoding="utf-8")
+    print("Dry-run exit:", main([str(p), "--dry-run"]))
+    print("Real exit:   ", main([str(p)]))
+    print("Idempotente: ", main([str(p)]))
+    print("Ausente exit:", main([str(p / "nada")]))</textarea>
+</div>
+<p>Por último, fíjate en que devolver siempre un código entero desde <code>main(argv=None)</code> te permite encadenar este organizador con alertas o respaldos posteriores: si el código es <code>0</code>, el siguiente paso del flujo se ejecuta; si es <code>1</code> o <code>2</code>, el flujo se detiene de forma segura sin propagar un estado inconsistente.</p>
+<div class="callout callout-info">
+  <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> ejecuta <code>python3 organizar.py ./descargas --dry-run</code> y luego <code>python3 organizar.py ./descargas</code>; volver a ejecutarlo imprimirá <code>Procesados: 0 (dry_run=False)</code> con código de salida <code>0</code>.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 5.</strong> Con el patrón completo de validación temprana, idempotencia, códigos de salida y pruebas con listas de argumentos, estás listo para construir la CLI completa de <strong>Mini Banco v8</strong>.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué significa que un script de automatización de archivos sea <em>idempotente</em>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Es clave para scripts programados o reintentados tras un fallo."><input type="radio" name="mautol5q1" value="a" /> Que ejecutarlo dos o más veces sobre los mismos datos produce el mismo estado final sin errores ni duplicados.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso destruiría los datos."><input type="radio" name="mautol5q1" value="b" /> Que borra todos los archivos al terminar.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: todo lo contrario, soporta re-ejecuciones seguras."><input type="radio" name="mautol5q1" value="c" /> Que solo funciona una vez.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ¿por qué debes evitar <code>except Exception: pass</code> en scripts desatendidos?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Registra el error en stderr y retorna un código distinto de 0."><input type="radio" name="mautol5q2" value="a" /> Porque oculta errores reales y hace que el script devuelva código 0 como si hubiera tenido éxito.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el problema es silenciar fallos."><input type="radio" name="mautol5q2" value="b" /> Porque <code>pass</code> consume mucha memoria RAM.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con argparse."><input type="radio" name="mautol5q2" value="c" /> Porque impide usar <code>argparse</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Por qué el bloque sobre <code>cron</code> y <code>schtasks</code> se presenta como referencia de solo lectura en el navegador?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Se explica honestamente cómo aplicarlo en tu computador local."><input type="radio" name="mautol5q3" value="a" /> Porque Pyodide en el navegador no puede registrar tareas en el sistema operativo del usuario ni ejecutar <code>subprocess</code> real.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sys.exit funciona normalmente."><input type="radio" name="mautol5q3" value="b" /> Porque Python 3.12 eliminó <code>sys.exit</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: pathlib es multiplataforma."><input type="radio" name="mautol5q3" value="c" /> Porque <code>pathlib</code> solo corre en Linux.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Valida carpetas y argumentos al inicio fallando rápido con código distinto de <code>0</code>. (2) Diseña scripts idempotentes que no re-procesen ni fallen en una segunda corrida. (3) Nunca silencies errores con <code>except: pass</code>. (4) Pasa rutas explícitas por CLI antes de programar tareas en <code>cron</code> o Windows. (5) Prueba siempre con <code>--dry-run</code> antes de mover archivos.<br>
+  <strong>Qué sigue:</strong> consulta la tabla de referencia en el <strong>Resumen de la Ruta de Automatización</strong> y completa la CLI de <strong>Mini Banco v8</strong>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mauto-5-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-5-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-5-3"></div>

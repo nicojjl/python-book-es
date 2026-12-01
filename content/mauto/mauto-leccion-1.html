@@ -1,0 +1,124 @@
+<h1>Lección 1. Del script al programa reutilizable</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m7-leccion-1">Funciones (M7)</a>, <a href="#m9-leccion-1">Archivos (M9)</a> y <a href="#m14-leccion-1">Errores y pathlib (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Estructurar scripts con <code>def main(argv=None)</code> e <code>if __name__ == '__main__':</code> para que sean importables sin efectos secundarios.</li>
+      <li>Comunicar éxito o error al sistema mediante códigos de salida (<code>0</code> vs distinto de <code>0</code>).</li>
+      <li>Leer variables de configuración con <code>os.environ</code> sin exponer credenciales en el código.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que escribiste un pequeño script para limpiar las ventas de una feria en Quito y guardarlo como CSV. Al principio lo corres tú a mano, pero la semana siguiente otra persona del equipo quiere importar una de tus funciones desde otro archivo —y de pronto tu script empieza a borrar y escribir archivos apenas lo importan—. Convertir un borrador rápido en una herramienta de automatización confiable empieza separando la lógica reutilizable del punto de entrada de la línea de comandos.</p>
+<h2>1. Modelo mental: receta, ingredientes y señal de término</h2>
+<p>Piensa en un script profesional como una <strong>receta que otra persona (o un programador de tareas nocturno) ejecutará sin que tú estés presente</strong>: los argumentos de entrada (<code>argv</code>) son los datos que le entregas al llegar; la función <code>main(argv=None)</code> orquesta el trabajo y devuelve un <strong>código de salida entero</strong> (<code>0</code> significa «todo salió bien»; cualquier entero distinto de <code>0</code>, como <code>1</code> o <code>2</code>, le avisa al sistema operativo o a otro script que algo falló).</p>
+<p>Proteger la ejecución automática con <code>if __name__ == "__main__":</code> evita que importar tu archivo como módulo dispare acciones indeseadas. Cuando Python ejecuta el archivo directamente, la variable especial <code>__name__</code> vale <code>"__main__"</code>; cuando otro módulo lo importa con <code>import mi_script</code>, <code>__name__</code> toma el nombre del módulo y ese bloque no se ejecuta.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si un script define <code>def saludar(nombre):</code> y pone el llamado principal dentro de <code>if __name__ == '__main__':</code>, ¿qué devuelve <code>main([])</code> cuando retorna <code>0</code>?</p>
+</details>
+<div class="code-playground" data-filename="script_reutilizable_main.py">
+  <textarea class="code-editor" spellcheck="false">import sys
+
+def procesar(nombre):
+    return f"Reporte generado para {nombre.strip()}"
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if not args:
+        print("Falta el nombre de la feria", file=sys.stderr)
+        return 1
+    print(procesar(args[0]))
+    return 0
+
+if __name__ == "__main__":
+    print("__name__ =", __name__)
+    codigo = main(["Feria Valdivia"])
+    print("Codigo de salida:", codigo)</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Regla de diseño para pruebas:</strong> hacer que <code>main(argv=None)</code> devuelva un entero (<code>0</code> o <code>1</code>) en lugar de llamar a <code>sys.exit()</code> en cada línea hace mucho más fácil probar tu script desde Python y desde pruebas unitarias sin matar el proceso.
+</div>
+<p>Fíjate en la firma <code>def main(argv=None):</code> del ejemplo anterior: si alguien llama a <code>main(["Feria Valdivia"])</code> desde una prueba automatizada o desde otro script, el programa usa exactamente esa lista sin tocar <code>sys.argv</code> global. Si en cambio alguien ejecuta el archivo desde la terminal, <code>argv</code> vale <code>None</code> y la expresión <code>sys.argv[1:] if argv is None else argv</code> toma los argumentos reales que escribió el usuario después del nombre del script. Ese pequeño patrón convierte un archivo rígido en una pieza modular que puedes probar en milisegundos, reutilizar en paquetes más grandes y encadenar con otras herramientas sin duplicar lógica ni depender de entradas por teclado con <code>input()</code>.</p>
+<h2>2. Códigos de salida y configuración con <code>os.environ</code></h2>
+<p>En automatización, imprimir un texto bonito no basta: si tu script falla al procesar un archivo ausente y termina con código <code>0</code>, cualquier flujo encadenado pensará que todo estuvo correcto y seguirá adelante con datos incompletos. Al devolver o lanzar <code>sys.exit(1)</code> (o <code>raise SystemExit(1)</code>), señalizas explícitamente el fallo. Por otro lado, para parámetros de entorno como el modo de ejecución o la carpeta de salida, <code>os.environ.get("FERIA_MODO", "produccion")</code> lee variables de entorno con un valor por defecto seguro.</p>
+<p>Cuando necesites probar cómo responde el intérprete ante un código de salida distinto de cero sin detener el resto de un programa de pruebas, puedes capturar <code>SystemExit</code> y leer su atributo <code>err.code</code>.</p>
+<div class="code-playground" data-filename="codigos_salida_environ.py">
+  <textarea class="code-editor" spellcheck="false">import os
+import sys
+
+def verificar_modo(env):
+    modo = env.get("MODO_FERIA", "seguro")
+    if modo not in ("seguro", "produccion"):
+        print(f"Modo invalido: {modo}", file=sys.stderr)
+        sys.exit(2)
+    return modo
+
+print("Modo por defecto:", verificar_modo(os.environ))
+try:
+    verificar_modo({"MODO_FERIA": "desconocido"})
+except SystemExit as err:
+    print("SystemExit capturado con codigo:", err.code)</textarea>
+</div>
+<p>Además de <code>MODO_FERIA</code>, en proyectos reales usarás variables de entorno para rutas de carpetas, niveles de registro o claves de servicios externos que jamás deben quedar escritas dentro del código fuente ni subirse a un repositorio Git. Cuando un compañero clona tu script en su computador, le basta definir la variable en su terminal antes de ejecutarlo, mientras tu código conserva un valor por defecto inofensivo para desarrollo local. Si una variable obligatoria falta en producción, la regla de oro es fallar de inmediato al iniciar <code>main()</code> imprimiendo un mensaje claro en <code>sys.stderr</code> y devolviendo un código de salida distinto de cero.</p>
+<h2>3. Trampas clásicas al escribir scripts de consola</h2>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Acceder a <code>sys.argv[1]</code> sin comprobar su longitud:</strong> si el usuario ejecuta tu script sin pasar argumentos y lees directo <code>sys.argv[1]</code>, Python 3.12 falla con <code>IndexError: list index out of range</code> en vez de mostrar un mensaje útil de ayuda y salir con código <code>1</code> o <code>2</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Imprimir el error con <code>print(...)</code> y salir con código <code>0</code>:</strong> si tu función escribe <code>"Error: archivo no encontrado"</code> y termina normalmente, el sistema operativo recibe código <code>0</code> (éxito) y nunca detiene una cadena de automatización. Usa <code>file=sys.stderr</code> y código distinto de cero.
+</div>
+<div class="code-playground" data-filename="trampa_sys_argv_indexerror.py" data-args='["--feria", "Santiago"]'>
+  <textarea class="code-editor" spellcheck="false">import sys
+
+def leer_primer_arg(argv):
+    return argv[1]
+
+try:
+    print(leer_primer_arg(["script.py"]))
+except IndexError as err:
+    print("Error real sin validar len(argv):", type(err).__name__, "->", err)
+
+print("Con script seguro usando data-args:", sys.argv)</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>En tu computador (Python 3.12.3, Linux/macOS/Windows):</strong> guarda el script como <code>reporte.py</code> y ejecuta <code>python3 reporte.py "Feria Valdivia"</code>; en consola verás <code>Reporte generado para Feria Valdivia</code> y al consultar <code>echo $?</code> (Linux/macOS) o <code>LASTEXITCODE</code> (PowerShell) obtendrás <code>0</code> (o <code>1</code> si faltó el argumento). En el navegador, los playgrounds inyectan <code>sys.argv</code> mediante <code>data-args</code> y no ejecutan una terminal real del sistema.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 1.</strong> Partiendo de <code>RepositorioSQLite</code> y <code>RepositorioMemoria</code> de Mini Banco v7, nuestra futura CLI de Mini Banco v8 usará exactamente la firma <code>main(argv=None, repo=None)</code> devolviendo <code>0</code> en operaciones exitosas y <code>1</code> ante errores de negocio.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Para qué sirve envolver la ejecución principal de un script dentro de <code>if __name__ == '__main__':</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Separa la librería reutilizable del punto de entrada."><input type="radio" name="mautol1q1" value="a" /> Para que puedas importar funciones del archivo desde otro módulo o prueba sin disparar la ejecución CLI.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no cambia la compilación del bytecode."><input type="radio" name="mautol1q1" value="b" /> Para que Python compile el archivo en C.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: controla únicamente cuándo se ejecuta el bloque principal."><input type="radio" name="mautol1q1" value="c" /> Para acelerar los bucles <code>for</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: si un script falla al validar sus argumentos, ¿qué combinación sigue las buenas prácticas de M14 y automatización?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Separa mensajes de error de la salida útil y avisa al sistema que falló."><input type="radio" name="mautol1q2" value="a" /> Escribir el mensaje en <code>sys.stderr</code> y terminar con código de salida distinto de <code>0</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: silenciar errores oculta fallos críticos."><input type="radio" name="mautol1q2" value="b" /> Capturar el error con <code>except: pass</code> y devolver <code>0</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: devuelve falso éxito al sistema."><input type="radio" name="mautol1q2" value="c" /> Usar <code>print</code> normal y retornar <code>0</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué pasa si ejecutas <code>sys.argv[1]</code> cuando el usuario no pasó ningún argumento?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Siempre verifica len(sys.argv) o usa argparse."><input type="radio" name="mautol1q3" value="a" /> Python lanza <code>IndexError: list index out of range</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: indexar fuera de rango siempre lanza IndexError."><input type="radio" name="mautol1q3" value="b" /> Devuelve <code>None</code> silenciosamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sys.argv no interactúa con el teclado."><input type="radio" name="mautol1q3" value="c" /> Pide el dato por <code>input()</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Un script reutilizable separa funciones puras de <code>main(argv=None)</code>. (2) <code>if __name__ == "__main__":</code> evita ejecuciones accidentales al importar. (3) Código de salida <code>0</code> indica éxito; distinto de <code>0</code> indica error. (4) Comprueba siempre <code>sys.argv</code> antes de indexar o delega en <code>argparse</code>. (5) Usa <code>os.environ.get(...)</code> para configuración externa.<br>
+  <strong>Qué sigue:</strong> en la Lección 2 reemplazarás el manejo manual de <code>sys.argv</code> por interfaces profesionales con <code>argparse</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mauto-1-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mauto-1-2"></div>

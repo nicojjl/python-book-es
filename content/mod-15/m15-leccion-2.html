@@ -1,0 +1,157 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m14-leccion-1">Lectura de tracebacks (M14-L1)</a> y <a href="#m14-leccion-3">logging (M14-L4)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Aplicar el método científico de depuración: reproducir, aislar hipótesis, observar estado y confirmar corrección.</li>
+            <li>Inspeccionar variables con <span lang="en">f-strings</span> de depuración (<code>f"{var=}"</code>), aserciones de invariantes (<code>assert</code>) y trazado con <code>sys.settrace</code>.</li>
+            <li>Usar los comandos esenciales de <code>pdb</code> (<code>n</code>, <code>s</code>, <code>p</code>, <code>c</code>, <code>q</code>) en sesiones locales de Python 3.12.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 15 · Lección 3: Depuración (<span lang="en">debugging</span>)</h1>
+
+      <p>Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario: primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees, la <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
+
+      <h2>1. Inspección rápida con <code>f"{x=}"</code> y trazado real con <code>sys.settrace</code></h2>
+      <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior, la biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Usamos <code>f"{subtotal=}"</code> y un trazador sencillo con <code>sys.settrace</code> sobre <code>calcular_total([1000, 2000])</code>. ¿Qué eventos <code>call</code> y <code>return</code> registrará la traza?</p>
+      </details>
+
+      <div class="code-playground" data-filename="debug_fstring_trace.py">
+        <textarea class="code-editor" spellcheck="false">import sys
+
+eventos = []
+
+def trazador(frame, evento, arg):
+    if frame.f_code.co_name == "calcular_total" and evento in ("call", "return"):
+        eventos.append((evento, arg))
+    return trazador
+
+def calcular_total(precios, tasa=0.19):
+    subtotal = sum(precios)
+    iva = round(subtotal * tasa)
+    print(f"Inspección -> {subtotal=}, {iva=}")
+    return subtotal + iva
+
+sys.settrace(trazador)
+res = calcular_total([1000, 2000])
+sys.settrace(None)
+print("Resultado:", res)
+print("Traza real (sys.settrace):", eventos)</textarea>
+      </div>
+
+      <h3>Simulación interactiva: depurador visual y detective de bugs</h3>
+      <p><em>Nota — Simulación:</em> estos dos paneles simulan la ejecución paso a paso y el análisis de bugs en el navegador.</p>
+      <div id="m15-visual-debugger" class="viz-card"></div>
+      <div id="m15-bug-detective" class="viz-card"></div>
+
+      <h2>2. Depuración interactiva con <code>breakpoint()</code> y <code>pdb</code> (en tu computador)</h2>
+      <p><strong>Aviso de entorno:</strong> <code>pdb</code> espera comandos interactivos desde una terminal real, por lo que no se ejecuta de forma interactiva dentro del navegador. En tu computador con Python 3.12, coloca <code>breakpoint()</code> en la línea sospechosa y ejecuta tu script; la salida real de una sesión en Python 3.12 luce así:</p>
+      <pre><code># Salida real copiada de Python 3.12 (ejecútalo en tu computador)
+&gt; caja.py(4)aplicar_descuento()
+-&gt; return precio - descuento
+(Pdb) p precio, descuento
+(10000, 1500)
+(Pdb) n
+--Return--
+&gt; caja.py(4)aplicar_descuento()-&gt;8500
+(Pdb) c</code></pre>
+      <p>Cinco comandos de <code>pdb</code> cubren el 90 % de las sesiones: <code>n</code> (<em>next</em>, siguiente línea), <code>s</code> (<em>step</em>, entrar a la función llamada), <code>p expr</code> (<em>print</em>, evaluar una expresión), <code>l</code> (<em>list</em>, ver el código alrededor) y <code>c</code> (<em>continue</em>, seguir hasta el siguiente punto de ruptura).</p>
+
+      <h2>3. Aserciones (<code>assert</code>) para detectar estados imposibles</h2>
+      <p>La sentencia <code>assert condicion, "mensaje"</code> verifica una <strong>invariante interna</strong> que nunca debería ser falsa si tu código está bien programado. Cuando falla, Python 3.12 lanza <code>AssertionError</code> con el mensaje indicado. Regla crucial: <strong>nunca uses <code>assert</code> para validar datos externos del usuario o permisos</strong>, porque ejecutar Python con la bandera de optimización <code>python3 -O</code> desactiva por completo todas las sentencias <code>assert</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ejecutamos <code>calcular_margen(1000, 1200)</code> donde una aserción exige <code>costo &lt;= venta</code>. ¿Qué excepción y mensaje exacto produce Python 3.12?</p>
+      </details>
+
+      <div class="code-playground" data-filename="error_assert.py" data-expected-error="AssertionError">
+        <textarea class="code-editor" spellcheck="false">def calcular_margen(venta, costo):
+    assert costo <= venta, f"Invariante rota: {costo=} > {venta=}"
+    return venta - costo
+
+calcular_margen(1000, 1200)</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="debug_invariante_ok.py">
+        <textarea class="code-editor" spellcheck="false">def promedio_seguro(valores):
+    if not valores:
+        raise ValueError("La lista no puede estar vacía")
+    total = sum(valores)
+    assert len(valores) > 0, "Longitud positiva garantizada"
+    return round(total / len(valores), 2)
+
+print("Promedio:", promedio_seguro([10, 20, 35]))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>assert</code> para validar entradas de usuario</div>
+        <p>Si validas un retiro bancario con <code>assert monto &gt; 0</code> y en producción alguien lanza el servidor con <code>python3 -O</code>, la validación desaparece por completo y permite retiros negativos. Usa siempre <code>if monto &lt;= 0: raise MontoInvalidoError(...)</code> para reglas de negocio.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: escribir <code>assert (condicion, "mensaje")</code> con paréntesis</div>
+        <p>En Python, <code>assert (False, "error")</code> evalúa una <strong>tupla no vacía</strong>, que siempre es verdadera (<code>True</code>), por lo que la aserción jamás falla (Python 3.12 emite un <code>SyntaxWarning</code>). Nunca rodees la condición y el mensaje juntos con paréntesis.</p>
+      </div>
+
+      <p>Una técnica especialmente efectiva cuando un error parece aparecer solo con archivos grandes o listas largas es la <strong>búsqueda binaria de bugs</strong>: reduce la entrada a la mitad hasta encontrar el caso mínimo que todavía reproduce el fallo. Una vez aislado ese ejemplo mínimo, combinas <code>f"{variable=}"</code> o una sesión breve de <code>pdb</code> para contrastar tu modelo mental con los valores reales en memoria. Cuando detectes la causa raíz, corrige el defecto y transforma ese mismo caso mínimo en una prueba automatizada permanente para garantizar que el bug nunca regrese en una futura refactorización. Recuerda también aprovechar los mensajes de <code>AssertionError</code> con contexto claro (por ejemplo <code>assert saldo &gt;= 0, f"Invariante rota: {saldo=}"</code>): cuando una suposición interna falla durante el desarrollo, un mensaje descriptivo te muestra los valores exactos en el instante del fallo sin tener que volver a ejecutar todo el programa bajo un depurador. Combinar reproducción mínima, <code>f"{x=}"</code>, <code>sys.settrace</code>/<code>pdb</code> y pruebas de regresión convierte la depuración en un proceso predecible y sereno. Conviene también acostumbrarse a revisar primero los supuestos más simples: tipos recibidos, signos de operaciones, límites de índices y casos vacíos, porque la mayoría de los errores reales se esconden justo en esas fronteras. Un buen hábito profesional consiste en comprobar esos límites antes de dar por resuelta cualquier incidencia.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 3</div>
+        <p>Definimos las invariantes internas de <code>MiniBanco</code>: las validaciones de entrada usan siempre <code>MontoInvalidoError</code> / <code>SaldoInsuficienteError</code> (nunca <code>assert</code>), y usamos <code>f"{saldo=}"</code> y trazas estructuradas para investigar bugs sin editar datos reales.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. ¿Por qué NO debes usar <code>assert monto &gt; 0</code> para validar datos ingresados por un usuario en producción?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: assert sí funciona en Python 3.12, el problema ocurre con la bandera -O."><input type="radio" name="m15l3q1" value="a" /> Porque <code>assert</code> fue eliminado en Python 3.12.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: assert no imprime la contraseña del usuario."><input type="radio" name="m15l3q1" value="b" /> Porque imprime automáticamente todas las variables locales.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Al ejecutar Python con -O (modo optimizado), todas las sentencias assert se omiten por completo."><input type="radio" name="m15l3q1" value="c" /> Porque ejecutar <code>python3 -O</code> elimina todas las sentencias <code>assert</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M14) Si estás depurando un servicio en producción y quieres dejar trazas que puedas encender o apagar por nivel sin editar el código, ¿qué herramienta usas?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M14: logging con nivel DEBUG/INFO permite activar diagnóstico sin tocar el código fuente."><input type="radio" name="m15l3q2" value="a" /> El módulo <code>logging</code> con niveles <code>DEBUG</code> / <code>INFO</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: breakpoint() detendría un servidor en producción esperando teclado."><input type="radio" name="m15l3q2" value="b" /> Dejar llamadas a <code>breakpoint()</code> activas en producción.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: print() no tiene niveles ni redirección configurable."><input type="radio" name="m15l3q2" value="c" /> Decenas de <code>print()</code> sueltos.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. ¿Qué produce exactamente <code>x = 42; print(f"{x=}")</code> en Python 3.12?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: la sintaxis '=' dentro de un f-string incluye el nombre de la variable y el signo '='."><input type="radio" name="m15l3q3" value="a" /> <code>42</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Muestra el nombre de la expresión seguido de '=' y su representación: x=42."><input type="radio" name="m15l3q3" value="b" /> <code>x=42</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: es una característica válida desde Python 3.8."><input type="radio" name="m15l3q3" value="c" /> <code>SyntaxError</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Depura con método: reproduce en pequeño, formula una hipótesis, verifica el estado y corrige.</li>
+          <li><code>f"{variable=}"</code> imprime nombre y valor al instante; <code>sys.settrace</code> traza llamadas y retornos.</li>
+          <li><code>breakpoint()</code> abre <code>pdb</code> en tu computador local (<code>n</code>, <code>s</code>, <code>p</code>, <code>l</code>, <code>c</code>).</li>
+          <li>Usa <code>assert</code> solo para invariantes internas, nunca para validar datos de usuarios ni con paréntesis de tupla.</li>
+          <li>Al terminar de corregir un bug, convierte el caso que lo reprodujo en una prueba automatizada.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m15-leccion-3">Lección 4</a> documentarás contratos con <em>type hints</em> y comprobarás qué hace y qué no hace Python con ellos.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e15-3"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e15-4"></div>

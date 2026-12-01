@@ -1,0 +1,260 @@
+
+      <h1>Módulo 8 · Lección 6: Dar estilo a las clases (PEP 8)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-5">Biblioteca estándar</a> y <a href="#m7-leccion-7">PEP 8 en funciones</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Nombrar clases en <code>PascalCase</code> y módulos, atributos y métodos en <code>snake_case</code>.</li>
+            <li>Aplicar el espaciado vertical oficial: 1 línea en blanco entre métodos y 2 líneas en blanco entre clases.</li>
+            <li>Ordenar las importaciones en grupos estándar (biblioteca estándar primero, módulos propios después).</li>
+            <li>Refactorizar clases desordenadas para que sean legibles, documentadas y conformes a PEP 8.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cuando un proyecto reúne cinco módulos y veinte clases, las convenciones visuales dejan de ser un capricho
+        estético: son la brújula que te permite distinguir al instante qué es una clase, qué es una instancia, qué viene
+        de la biblioteca estándar y dónde empieza cada método. En esta lección cerrarás el Módulo 8 dominando las reglas
+        PEP 8 específicas para clases.
+      </p>
+
+      <h2>1. <code>PascalCase</code> para clases y <code>snake_case</code> para todo lo demás</h2>
+      <p>
+        La regla de nomenclatura más importante de PEP 8 en POO separa visualmente el molde de sus instancias: los
+        nombres de <strong>clases</strong> se escriben en <code>PascalCase</code> (sin guiones bajos:
+        <code>CuentaAhorro</code>, <code>BusElectrico</code>), mientras que las <strong>instancias</strong>, los
+        <strong>atributos</strong>, los <strong>métodos</strong> y los <strong>módulos</strong> se escriben siempre en
+        <code>snake_case</code> (<code>mi_cuenta</code>, <code>calcular_saldo()</code>, <code>flota_buses.py</code>).
+      </p>
+      <p>
+        Además, toda clase pública debe comenzar con un <strong><span lang="en">docstring</span></strong> conciso que resuma qué entidad modela,
+        seguido de una línea en blanco antes de <code>__init__</code>. Esta disciplina hace que herramientas de
+        documentación y editores de código muestren descripciones útiles automáticamente.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-6-a">En el ejemplo de abajo, ¿qué convenciones visuales te permiten identificar al instante cuál identificador es la clase, cuál es el método y cuál es la instancia?</label>
+          <textarea id="pred-m8-6-a" class="predict-input" rows="2" placeholder="Anota tus observaciones antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>LibroBiblioteca</code> usa <code>PascalCase</code> (clase), <code>describir</code> usa <code>snake_case</code> (método) y <code>mi_libro</code> usa <code>snake_case</code> (instancia).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="pep8_clases.py">
+        <textarea class="code-editor" spellcheck="false">class LibroBiblioteca:
+    """Representa un libro disponible para préstamo."""
+
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+        self.disponible = True
+
+    def describir(self):
+        """Devuelve el título y autor formateados."""
+        estado = "disponible" if self.disponible else "prestado"
+        return f"{self.titulo} — {self.autor} ({estado})"
+
+
+mi_libro = LibroBiblioteca("Papelucho", "Marcela Paz")
+print(mi_libro.describir())</textarea>
+      </div>
+
+      <div id="m8-pep8-game" class="viz-card"></div>
+
+      <h2>2. Espaciado vertical y orden de importaciones</h2>
+      <p>
+        Dentro de una clase, los métodos se separan con <strong>una sola línea en blanco</strong>; entre dos clases
+        distintas (o entre una clase y el código principal al nivel superior del módulo) se dejan <strong>dos líneas en
+        blanco</strong>. Esta jerarquía visual permite escanear un archivo largo en segundos y reconocer dónde termina
+        una clase y comienza la siguiente.
+      </p>
+      <p>
+        En cuanto a las importaciones al inicio del archivo, PEP 8 establece un orden fijo separado por una línea en
+        blanco: primero los módulos de la <strong>biblioteca estándar</strong> (como <code>datetime</code> o
+        <code>random</code>), luego bibliotecas de terceros (si las hubiera) y al final tus <strong>módulos
+        propios</strong>.
+      </p>
+
+      <p>
+        Separar visualmente las importaciones estándar de tus archivos locales también ayuda a quien revisa tu código a
+        identificar al instante qué piezas vienen incluidas con Python y qué archivos deberá abrir dentro del proyecto
+        para entender una clase personalizada, ahorrando tiempo valioso en revisiones de código y mantenimiento futuro.
+      </p>
+
+      <div class="code-playground" data-filename="orden_imports_clases.py">
+        <textarea class="code-editor" spellcheck="false">from datetime import date
+
+
+class Prestamo:
+    """Registra la fecha de préstamo de un ejemplar."""
+
+    def __init__(self, libro, fecha_prestamo):
+        self.libro = libro
+        self.fecha_prestamo = fecha_prestamo
+
+    def resumen(self):
+        return f"{self.libro} prestado el {self.fecha_prestamo}"
+
+
+class Socio:
+    """Modela un socio de la biblioteca."""
+
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+
+p = Prestamo("Sub Terra", date(2026, 4, 10))
+s = Socio("Camila")
+print(s.nombre, "->", p.resumen())</textarea>
+      </div>
+
+      <h2>3. Clases cohesivas y métodos cortos</h2>
+      <p>
+        Igual que en las funciones del Módulo 7, una buena clase mantiene una <strong>responsabilidad clara</strong>: sus
+        atributos y métodos pertenecen al mismo concepto del dominio. Si notas que una clase acumula quince métodos que
+        hacen tareas desconectadas, divídela usando composición en dos o más clases pequeñas y cohesivas.
+      </p>
+
+      <div class="code-playground" data-filename="clases_cohesivas.py">
+        <textarea class="code-editor" spellcheck="false">class Direccion:
+    """Agrupa los datos de despacho de un cliente."""
+
+    def __init__(self, calle, ciudad):
+        self.calle = calle
+        self.ciudad = ciudad
+
+    def etiqueta(self):
+        return f"{self.calle}, {self.ciudad}"
+
+
+class Cliente:
+    """Representa a un cliente con su dirección de entrega."""
+
+    def __init__(self, nombre, direccion):
+        self.nombre = nombre
+        self.direccion = direccion
+
+    def ficha(self):
+        return f"{self.nombre} ({self.direccion.etiqueta()})"
+
+
+dir_cli = Direccion("Av. Argentina 120", "Valparaíso")
+cli = Cliente("Mateo", dir_cli)
+print(cli.ficha())</textarea>
+      </div>
+
+      <p>
+        Fíjate en cómo la separación entre <code>Direccion</code> y <code>Cliente</code> hace que cada clase sea corta,
+        clara y fácil de leer de principio a fin sin desplazarte por varias pantallas. Si el día de mañana una tienda
+        necesita almacenar dos direcciones distintas para el mismo cliente —por ejemplo una dirección de domicilio y otra
+        de trabajo— puedes reutilizar la misma clase <code>Direccion</code> sin duplicar campos ni métodos de formato.
+      </p>
+      <p>
+        Antes de cerrar cualquier archivo con clases nuevas, haz una pasada rápida de calidad con cuatro preguntas
+        concretas: todas las clases están en <code>PascalCase</code> con <span lang="en">docstring</span>; todos los métodos, atributos e
+        instancias están en <code>snake_case</code>; dejaste una línea en blanco entre métodos y dos entre clases; y las
+        importaciones estándar aparecen separadas arriba de tus módulos locales. Convertir esa lista breve en rutina
+        hará que tu código Python se sienta profesional desde el primer vistazo.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega un atributo opcional <code>region="Valparaíso"</code> a <code>Direccion</code> respetando PEP 8 (sin
+          espacios alrededor de <code>=</code>) e inclúyelo en el retorno de <code>etiqueta()</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: nombrar clases en <code>snake_case</code> o instancias en <code>PascalCase</code></div>
+        <p>
+          Si escribes <code>class cuenta_banco:</code> o <code>Cuenta = cuenta_banco()</code>, quien lea tu código creerá
+          que <code>cuenta_banco</code> es una función y que <code>Cuenta</code> es una clase. Respeta siempre
+          <code>class CuentaBanco:</code> y <code>mi_cuenta = CuentaBanco()</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: mezclar importaciones estándar y propias sin orden</div>
+        <p>
+          Intercalar <code>from mi_modulo import X</code> antes de <code>import random</code> dificulta detectar qué
+          dependencias vienen con Python y cuáles pertenecen a tu proyecto. Pon siempre la biblioteca estándar arriba,
+          una línea en blanco y luego tus módulos locales.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Cuál combinación cumple exactamente las convenciones de nombres de PEP 8?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: las clases van en PascalCase y los módulos en snake_case.">
+            <input type="radio" name="q-m8-6-1" value="a" /> Clase <code>bus_urbano</code>, módulo <code>FlotaBuses.py</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Clases en PascalCase; módulos, atributos, métodos e instancias en snake_case.">
+            <input type="radio" name="q-m8-6-1" value="b" /> Clase <code>BusUrbano</code>, módulo <code>flota_buses.py</code>, método <code>calcular_tarifa()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los métodos no se escriben en PascalCase.">
+            <input type="radio" name="q-m8-6-1" value="c" /> Clase <code>BusUrbano</code>, método <code>CalcularTarifa()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M7) En un método con parámetro por defecto <code>def cargar(self, monto=1000):</code>, ¿deben ir espacios alrededor de <code>=</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! En parámetros por defecto y argumentos con nombre no van espacios alrededor de =.">
+            <input type="radio" name="q-m8-6-2" value="a" /> No, se escribe <code>monto=1000</code> sin espacios
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los espacios alrededor de = se usan en asignaciones, no en valores por defecto.">
+            <input type="radio" name="q-m8-6-2" value="b" /> Sí, <code>monto = 1000</code> es obligatorio
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el espaciado es convención de estilo PEP 8, no afecta la ejecución.">
+            <input type="radio" name="q-m8-6-2" value="c" /> Solo si el valor es un string
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Cuántas líneas en blanco recomienda PEP 8 entre métodos dentro de una clase y entre dos clases distintas?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: dejar cero líneas pega visualmente todos los métodos.">
+            <input type="radio" name="q-m8-6-3" value="a" /> 0 entre métodos y 1 entre clases
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: entre métodos es 1 línea en blanco, no 2.">
+            <input type="radio" name="q-m8-6-3" value="b" /> 2 entre métodos y 1 entre clases
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! 1 línea en blanco entre métodos de una misma clase y 2 líneas en blanco entre clases.">
+            <input type="radio" name="q-m8-6-3" value="c" /> 1 entre métodos y 2 entre clases
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m8-6-1"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m8-6-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Usa <code>PascalCase</code> para clases y <code>snake_case</code> para módulos, atributos, métodos e instancias.</li>
+          <li>Documenta cada clase y método público con un <span lang="en">docstring</span> breve entre triples comillas.</li>
+          <li>Deja 1 línea en blanco entre métodos dentro de una clase y 2 líneas en blanco entre clases.</li>
+          <li>Ordena las importaciones: biblioteca estándar primero, línea en blanco, luego módulos propios.</li>
+          <li>Mantén cada clase enfocada en una responsabilidad clara usando composición cuando crezca.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Repasa tus insignias y hoja de trucos en el
+          <a href="#m8-resumen">Resumen del Módulo 8</a> antes de aprender a leer archivos y manejar errores en el
+          <a href="#m9-leccion-1">Módulo 9 · Lección 1</a>.
+        </p>
+      </section>

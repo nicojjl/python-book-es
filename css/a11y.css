@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Accesibilidad WCAG 2.2 AA (Foco, Contraste de Controles, Reflujo, Movimiento)
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 2px;
+}
+
+.code-editor-wrap:focus-within {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 2px;
+}
+
+.code-btn,
+.judge-inputs-field,
+.search-input,
+.pomo-btn,
+.pomo-input,
+.pomo-select,
+.quiz-option,
+.chapter-article input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.chapter-article select,
+.chapter-article textarea:not(.code-editor) {
+  border-color: var(--control-border);
+}
+
+.chapter-article {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.chapter-article pre {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .topbar,
+  .chapter-article,
+  .demo-controls {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible,
+  .code-editor-wrap:focus-within {
+    outline: 2px solid Highlight;
+  }
+  .code-btn,
+  .complete-btn,
+  .nav-btn,
+  .quiz-question,
+  .code-playground,
+  .callout {
+    border: 1px solid CanvasText;
+  }
+  .progress-bar-fill {
+    background-color: Highlight;
+  }
+}

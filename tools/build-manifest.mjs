@@ -48,6 +48,29 @@ function decodeEntities(s) {
     .replace(/&amp;/g, "&");
 }
 
+
+function extractWidgetKeys(html) {
+  const keys = new Set();
+  for (const m of String(html || "").matchAll(/\bid=["'](m\d+)-[^"']+["']/g)) {
+    const modKey = "mod" + m[1].slice(1);
+    if (fs.existsSync(path.join(ROOT, "js/widgets", `${modKey}.js`))) {
+      keys.add(modKey);
+    }
+  }
+  return [...keys].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+}
+
+function listWidgetFiles() {
+  const dir = path.join(ROOT, "js/widgets");
+  if (!fs.existsSync(dir)) return {};
+  const out = {};
+  for (const f of fs.readdirSync(dir).filter((x) => /^mod\d+\.js$/.test(x)).sort((a, b) => Number(a.slice(3, -3)) - Number(b.slice(3, -3)))) {
+    const key = f.replace(/\.js$/, "");
+    out[key] = `js/widgets/${f}`;
+  }
+  return out;
+}
+
 function extractHeadingsFromHtml(html, chapterId) {
   const matches = [...String(html || "").matchAll(/<h2(?:\s+[^>]*id="([^"]+)")?[^>]*>([\s\S]*?)<\/h2>/gi)];
   return matches.map((m, idx) => ({
@@ -143,6 +166,7 @@ export function buildAll({ write = true } = {}) {
       order,
       files: g ? g.files : [],
       exerciseCount: mounted.length,
+      widgets: extractWidgetKeys(ch.html),
       headings: extractHeadingsFromHtml(ch.html, ch.id),
     };
   });
@@ -166,6 +190,7 @@ export function buildAll({ write = true } = {}) {
     exerciseIds: Object.keys(exercises),
     extraExerciseFile: Object.keys(extraEx).length > 0 ? "data/exercises/extra.js" : null,
     extraExerciseCount: Object.keys(extraEx).length,
+    widgetFiles: listWidgetFiles(),
     modules: manifestModules,
     chapters: manifestChapters,
     assetHashes: existingHashes,

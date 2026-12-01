@@ -305,3 +305,23 @@ En un sitio estático alojado en GitHub Pages:
 2. Las páginas estáticas `lecciones/*.html` usan un `<script>` inline de redirección a `../index.html#<id>`, y numerosos widgets usan atributos `style="..."` inline.
 3. Un `<meta http-equiv="Content-Security-Policy">` no soporta `frame-ancestors` ni `report-uri`, y exigiría `'unsafe-inline'` en `style-src` y `script-src`, reduciendo su utilidad real sin añadir protección efectiva frente a XSS.
 **Decisión:** no activar `<meta http-equiv="Content-Security-Policy">` para no romper la redirección estática ni los estilos de widgets; la protección contra inyección se mantiene mediante `escapeHtml()` y nodos DOM.
+
+## D34. Red de seguridad de caracterización (`tools/test-baseline.mjs`) y smoke test (`tools/smoke-browser.mjs`) (2026-12-01)
+- **Decisión:** Congelar conteos globales, hashes SHA-256 del HTML normalizado de los 165 capítulos, IDs de widgets por capítulo, hashes de los 366 ejercicios y lista de variables/selectores CSS en `tools/baseline/snapshot.json`, validado en cada `npm test` (`test:baseline`).
+- **Motivo:** Garantizar que el refactor de mantenibilidad (widgets, Pomodoro, CSS y extracción de HTML) no altere el comportamiento observable ni el contenido educativo.
+
+## D35. Modularización de widgets bajo demanda (`js/widgets/core.js` + `mod0..mod18.js`) (2026-12-01)
+- **Decisión:** Sustituir `js/widgets.js` (4.394 líneas) y `js/widgets_pro.js` (809 líneas) por un núcleo ligero (`js/widgets/core.js`) con registro `PyBook.widgets.register` y 19 archivos por módulo cargados bajo demanda desde `js/loader.js` según `data/manifest.js`.
+- **Motivo:** Reducir la carga inicial en portada y aislar el mantenimiento de cada módulo, verificando en `test:manifest` que no queden widgets huérfanos ni faltantes.
+
+## D36. Pomodoro diferido y lógica pura testeable (`js/pomodoro/` + `css/pomodoro.css`) (2026-12-01)
+- **Decisión:** Mantener solo `#pomodoro-toggle` en `index.html` y cargar bajo demanda `css/pomodoro.css`, `js/pomodoro/logic.js` y `js/pomodoro/ui.js` al primer clic/foco (o al iniciar si el usuario ya tiene datos en `localStorage`).
+- **Motivo:** Evitar ~71 KB iniciales en portada para quienes no usan el temporizador, sin perder claves de almacenamiento, avisos `aria-live` ni alarmas Web Audio.
+
+## D37. CSS modular en parciales (`css/*.css` → `styles.css`) y auditoría de `!important` (2026-12-01)
+- **Decisión:** Dividir `styles.css` en 6 parciales (`temas`, `base`, `layout`, `lecciones`, `widgets`, `a11y`) concatenados por `tools/build-css.mjs` (`build:css` / `test:css`).
+- **Auditoría de `!important`:** Quedan **8** usos en `styles.css`, todos justificados: `.hidden` (`display: none !important`), `.code-btn.run-btn` y `.complete-btn.completed` (contraste `#ffffff`), `.desktop-only` y `.sidebar.collapsed` (overrides responsivos `@media (max-width: 768px)`), y las 3 reglas de `@media (prefers-reduced-motion: reduce)` (WCAG 2.3.3).
+
+## D38. Extracción de lecciones a `content/<mod>/<id>.html` (2026-12-01)
+- **Decisión:** Extraer el HTML de las 165 lecciones a archivos `.html` individuales bajo `content/` compilados hacia `data/*.js` mediante `tools/build-content.mjs` (`build:content` / `test:content`), más revisión automática de texto (`tools/test-text.mjs`).
+- **Motivo:** Permitir diffs limpios, corrector ortográfico y edición directa sin riesgo de romper los 165 hashes HTML del baseline ni la compatibilidad estática sin build en producción.

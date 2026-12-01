@@ -1,0 +1,135 @@
+<h1>Lección 5. Programación asíncrona II: tareas, semáforos, colas y cancelación</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m18-leccion-4">Asyncio I (M18-L4)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Limitar cuántas corrutinas acceden a la vez a un recurso externo usando <code>asyncio.Semaphore</code>.</li>
+      <li>Construir flujos productor-consumidor desacoplados con <code>asyncio.Queue</code> y señal de término.</li>
+      <li>Cortar operaciones lentas con <code>asyncio.wait_for</code> capturando <code>TimeoutError</code> y cancelando tareas limpiamente.</li>
+    </ul>
+  </div>
+</section>
+<p>Lanzar mil corrutinas de golpe con <code>asyncio.gather</code> contra la API de un proveedor puede saturar el servidor remoto y provocar bloqueos por límite de tasa (<em>rate limit</em>). Además, si una sola sucursal deja de responder, tu sistema no puede quedarse esperando indefinidamente. En esta lección aprenderás las tres herramientas de control de producción de <code>asyncio</code>: <strong>semáforos</strong>, <strong>colas asíncronas</strong> y <strong>tiempos de espera con cancelación</strong>.</p>
+<h2>1. Límite de concurrencia con <code>asyncio.Semaphore</code></h2>
+<p>Un <code>asyncio.Semaphore(limite)</code> actúa como un estacionamiento con <code>limite</code> cupos: cada corrutina entra mediante <code>async with sem:</code>; si los cupos están llenos, espera sin bloquear el bucle de eventos hasta que otra corrutina salga. Así puedes encolar cien descargas garantizando que nunca haya más de tres activas al mismo tiempo.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si lanzas 6 corrutinas con <code>asyncio.Semaphore(2)</code>, ¿cuál es el máximo número de corrutinas dentro del bloque <code>async with sem:</code> en cualquier instante?</p>
+</details>
+<div class="code-playground" data-filename="asyncio_semaforo.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+
+async def descargar(item, sem, estado):
+    async with sem:
+        estado["activas"] += 1
+        if estado["activas"] > estado["max_activas"]:
+            estado["max_activas"] = estado["activas"]
+        await asyncio.sleep(0)
+        estado["activas"] -= 1
+    return f"ok:{item}"
+
+async def main():
+    sem = asyncio.Semaphore(2)
+    estado = {"activas": 0, "max_activas": 0}
+    res = await asyncio.gather(*(descargar(i, sem, estado) for i in range(6)))
+    print("Pico maximo simultaneo:", estado["max_activas"])
+    print("Resultados:", res)
+
+asyncio.run(main())</textarea>
+</div>
+<p>Elegir bien el valor de <code>limite</code> en <code>asyncio.Semaphore(limite)</code> es una decisión de ingeniería de tráfico. Si el límite es 1, el semáforo se comporta exactamente igual que un <code>asyncio.Lock</code> y serializa todas las llamadas; si es demasiado alto (por ejemplo 500), puedes agotar los descriptores de archivos locales o disparar errores HTTP 429 (<em>Too Many Requests</em>) en el servidor remoto. En servicios web reales, valores moderados entre 5 y 20 suelen ofrecer el mejor equilibrio entre velocidad y estabilidad, y conviene exponer ese límite como parámetro configurable para ajustarlo sin tocar la lógica.</p>
+<p>Además de controlar la concurrencia con semáforos, las aplicaciones reales necesitan separar la velocidad a la que llegan eventos de la velocidad a la que se procesan. Si un productor genera tareas en ráfagas (por ejemplo, notificaciones de pago durante un evento masivo), pasar un argumento <code>maxsize</code> a <code>asyncio.Queue(maxsize=50)</code> introduce <strong>contrapresión (<em>backpressure</em>)</strong>: cuando la cola se llena, <code>await cola.put(item)</code> pausa automáticamente al productor hasta que los consumidores liberen espacio, evitando que la memoria RAM crezca sin control.</p>
+<p>Por último, al diseñar flujos con múltiples consumidores leyendo de una misma <code>asyncio.Queue</code>, recuerda enviar tantos centinelas <code>None</code> como consumidores activos existan, y asegúrate de capturar excepciones dentro del ciclo del consumidor para que un solo registro defectuoso no mate al trabajador y deje elementos huérfanos en la cola.</p>
+<h2>2. Productor y consumidor con <code>asyncio.Queue</code></h2>
+<p>El patrón productor-consumidor desacopla quién genera trabajo de quién lo procesa mediante <code>asyncio.Queue</code>. El productor inserta elementos con <code>await cola.put(item)</code> y al terminar envía un <strong>valor centinela</strong> (como <code>None</code>) por cada consumidor para que termine limpiamente. Cada consumidor lee con <code>await cola.get()</code> y confirma cada ítem con <code>cola.task_done()</code>.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Olvidar el centinela o <code>cola.task_done()</code>:</strong> si un consumidor hace <code>while True: item = await cola.get()</code> sin señal de salida o sin llamar <code>cola.task_done()</code> cuando el productor espera con <code>await cola.join()</code>, el programa queda colgado hasta que salta el timeout del worker (6 s en el navegador).
+</div>
+<div class="code-playground" data-filename="asyncio_cola_prod_cons.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+
+async def main():
+    cola = asyncio.Queue()
+    procesados = []
+
+    async def productor():
+        for tx in ["TX-1", "TX-2", "TX-3"]:
+            await cola.put(tx)
+        await cola.put(None)  # centinela de fin
+
+    async def consumidor():
+        while True:
+            item = await cola.get()
+            if item is None:
+                cola.task_done()
+                break
+            await asyncio.sleep(0)
+            procesados.append(f"proc:{item}")
+            cola.task_done()
+
+    await asyncio.gather(productor(), consumidor())
+    print("Procesados:", procesados)
+
+asyncio.run(main())</textarea>
+</div>
+<p>En sistemas reales de <span lang="en">backend</span> e ingeniería de datos, combinar <code>asyncio.Semaphore</code>, <code>asyncio.Queue</code> y <code>asyncio.wait_for</code> cubre la inmensa mayoría de los patrones de concurrencia asíncrona que verás en producción: el semáforo protege los servicios externos limitando peticiones simultáneas, la cola absorbe ráfagas de eventos con contrapresión controlada y <code>wait_for</code> acota el tiempo máximo que estás dispuesto a esperar por cualquier dependencia lenta o caída.</p>
+<p>Una buena práctica al usar <code>asyncio.wait_for</code> dentro de un lote de varias sucursales es envolver cada consulta individual en su propio bloque <code>try ... except TimeoutError:</code> en lugar de envolver el <code>gather</code> completo. Así, si una sola sucursal tarda demasiado, se cancela únicamente esa consulta y se registra un valor de respaldo sin perder las respuestas válidas que ya devolvieron las demás sucursales del lote. Además, durante las pruebas unitarias puedes inyectar corrutinas rápidas con <code>await asyncio.sleep(0)</code> para verificar el flujo normal y una corrutina lenta con un plazo mínimo para probar la ruta de <code>TimeoutError</code> en milisegundos; de esta forma tus pruebas unitarias verifican tanto el camino feliz como los fallos de latencia sin hacer esperar al equipo ni depender de conexiones externas.</p>
+<h2>3. Tiempos de espera con <code>asyncio.wait_for</code> y cancelación limpia</h2>
+<p>Cuando una corrutina puede demorar demasiado, envuélvela con <code>await asyncio.wait_for(coro, timeout=...)</code>. Si excede el plazo, Python 3.12 cancela automáticamente la tarea interna (inyectando <code>asyncio.CancelledError</code>) y lanza <code>TimeoutError</code> al llamador. También puedes crear tareas explícitas con <code>asyncio.create_task()</code> y cancelarlas con <code>tarea.cancel()</code>.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Tragar <code>asyncio.CancelledError</code> sin relanzarlo:</strong> en Python 3.12, <code>CancelledError</code> hereda de <code>BaseException</code> (no de <code>Exception</code>). Si lo capturas para limpiar un recurso, debes hacer <code>raise</code> al final del bloque <code>except asyncio.CancelledError:</code> para que la cancelación se complete correctamente.
+</div>
+<div class="code-playground" data-filename="asyncio_wait_for_cancel.py">
+  <textarea class="code-editor" spellcheck="false">import asyncio
+
+async def tarea_muy_lenta():
+    await asyncio.sleep(5)
+    return "nunca llega"
+
+async def main():
+    try:
+        await asyncio.wait_for(tarea_muy_lenta(), timeout=0.01)
+    except TimeoutError:
+        print("TimeoutError capturado limpiamente sin colgar el programa")
+
+asyncio.run(main())</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 5.</strong> En Mini Banco v6 combinaremos <code>asyncio.Semaphore</code> (para no saturar consultas a sucursales) con <code>asyncio.Lock</code> (para proteger la escritura de saldos en <code>IndiceCuentas</code>) y <code>asyncio.wait_for</code> para aislar sucursales lentas.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Para qué sirve <code>asyncio.Semaphore(3)</code> al consultar 50 sucursales con <code>asyncio.gather</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Protege los servicios externos contra saturación."><input type="radio" name="m18l5q1" value="a" /> Para garantizar que a lo sumo 3 corrutinas estén activas simultáneamente dentro de la sección controlada.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: todas las 50 se ejecutan, solo que por turnos de a 3."><input type="radio" name="m18l5q1" value="b" /> Para cancelar automáticamente las otras 47 sucursales.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: asyncio sigue corriendo en un único bucle de eventos."><input type="radio" name="m18l5q1" value="c" /> Para ejecutar el código en 3 procesos del sistema operativo.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M17: si un consumidor de <code>asyncio.Queue</code> recibe montos en texto como <code>'$4500'</code>, ¿qué regex de M17 rechaza <code>'$0'</code> directamente?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Exigir primer dígito 1-9 descarta ceros desde la validación."><input type="radio" name="m18l5q2" value="a" /> <code>r'\$([1-9]\d*)'</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \d* acepta incluso el signo peso sin dígitos y el valor cero."><input type="radio" name="m18l5q2" value="b" /> <code>r'\$\d*'</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: .* acepta cualquier cadena."><input type="radio" name="m18l5q2" value="c" /> <code>r'.*'</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué excepción lanza <code>asyncio.wait_for(coro, timeout=0.01)</code> en Python 3.12 cuando la corrutina excede el límite?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Puedes capturar TimeoutError para devolver un valor de respaldo."><input type="radio" name="m18l5q3" value="a" /> <code>TimeoutError</code> (y cancela la corrutina interna).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: KeyError corresponde a claves faltantes en diccionarios."><input type="radio" name="m18l5q3" value="b" /> <code>KeyError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: lanza TimeoutError explícitamente."><input type="radio" name="m18l5q3" value="c" /> Ninguna; devuelve <code>None</code> silenciosamente.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) <code>asyncio.Semaphore(k)</code> acota la concurrencia máxima sin perder tareas. (2) <code>asyncio.Queue</code> coordina productores y consumidores mediante <code>put</code>, <code>get</code>, <code>task_done</code> y centinelas. (3) <code>asyncio.wait_for</code> corta corrutinas lentas lanzando <code>TimeoutError</code>. (4) Si capturas <code>CancelledError</code> para limpieza, vuelve a lanzarlo con <code>raise</code>. (5) Usa siempre plazos mínimos o <code>sleep(0)</code> en pruebas para evitar demoras y falsos timeouts.<br>
+  <strong>Qué sigue:</strong> en la Lección 6 aprenderás a medir cuellos de botella antes de optimizar y abordarás el <strong>Proyecto Final del Libro</strong>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e18-4"></div>
+<div class="exercise-mount" data-exercise-id="ej-e18-5"></div>
+<div class="exercise-mount" data-exercise-id="ej-e18-6"></div>

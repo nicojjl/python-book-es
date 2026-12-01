@@ -79,6 +79,52 @@
     return promise;
   }
 
+
+  function ensureWidgets(widgetKeys) {
+    const keys = Array.isArray(widgetKeys) ? widgetKeys : [];
+    if (!keys.length) return Promise.resolve();
+    const manifest = getManifest();
+    const widgetFiles = manifest.widgetFiles || {};
+    const files = keys
+      .map((k) => widgetFiles[k])
+      .filter((f) => Boolean(f));
+    return Promise.all(files.map((f) => loadScript(f)));
+  }
+
+
+  const cssPromises = new Map();
+  function loadCss(relPath) {
+    if (!relPath) return Promise.resolve();
+    if (cssPromises.has(relPath)) return cssPromises.get(relPath);
+    const p = new Promise((resolve) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = resolveAssetUrl(relPath);
+      link.onload = () => resolve();
+      link.onerror = () => resolve();
+      document.head.appendChild(link);
+    });
+    cssPromises.set(relPath, p);
+    return p;
+  }
+
+  let pomodoroPromise = null;
+  function ensurePomodoro() {
+    if (typeof PyBook.initPomodoro === "function") return Promise.resolve();
+    if (pomodoroPromise) return pomodoroPromise;
+    pomodoroPromise = Promise.all([
+      loadCss("css/pomodoro.css"),
+      loadScript("js/pomodoro/logic.js"),
+      loadScript("js/pomodoro/ui.js"),
+    ]).then(() => {
+      if (typeof PyBook.initPomodoro === "function") PyBook.initPomodoro();
+    }).catch((err) => {
+      pomodoroPromise = null;
+      throw err;
+    });
+    return pomodoroPromise;
+  }
+
   function ensureAllModules() {
     const manifest = getManifest();
     const tasks = (manifest.modules || []).map((m) => ensureModule(m.id));
@@ -121,6 +167,8 @@
   }
 
   PyBook.ensureModule = ensureModule;
+  PyBook.ensureWidgets = ensureWidgets;
+  PyBook.ensurePomodoro = ensurePomodoro;
   PyBook.ensureAllModules = ensureAllModules;
   PyBook.getChapterData = getChapterData;
   PyBook.prefetchNext = prefetchNext;

@@ -40,6 +40,8 @@ Este documento describe la arquitectura de accesibilidad implementada en `python
 
 ## 3. Patrones ARIA por widget interactivo
 
+Cada familia de widgets vive en `js/widgets/mod0.js`–`js/widgets/mod18.js` (cargados bajo demanda) y comparte registro y helpers en `js/widgets/core.js`.
+
 | Módulo | Widget(s) | Patrón ARIA y control por teclado |
 | --- | --- | --- |
 | M0 | `#m0-algo-sorter` | Lista reordenable con botones nativos `↑` / `↓`, `aria-label` contextual, conservación de foco tras mover y `role="status"` en `#m0-algo-status`. |

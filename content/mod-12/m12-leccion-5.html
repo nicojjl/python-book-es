@@ -1,0 +1,222 @@
+
+      <h1>Módulo 12 · Lección 5: Recursividad</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-3">Decoradores</a> y <a href="#m7-leccion-1">Pila de llamadas</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Diseñar funciones recursivas combinando un <strong>caso base</strong> alcanzable y un <strong>paso recursivo</strong>.</li>
+            <li>Diagnosticar <code>RecursionError</code> cuando falta el caso base o el argumento no converge hacia él.</li>
+            <li>Acelerar recursiones repetitivas con memoización mediante <code>@functools.lru_cache</code>.</li>
+            <li>Decidir cuándo la recursividad aporta claridad (estructuras anidadas/árboles) frente a un bucle iterativo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina una caja que contiene sobres y otras cajas más pequeñas adentro, a una profundidad desconocida: un bucle
+        <code>for</code> simple solo abre el primer nivel. La <strong>recursividad</strong> —una función que se llama a sí
+        misma sobre una versión más pequeña del problema— resuelve estructuras anidadas en apenas cinco líneas limpias.
+      </p>
+
+      <h2>1. Caso base y paso recursivo</h2>
+      <p>
+        Toda función recursiva correcta necesita exactamente dos piezas: un <strong>caso base</strong> que responde de
+        inmediato sin volver a llamarse (por ejemplo <code>factorial(0) == 1</code>), y un <strong>paso recursivo</strong>
+        que reduce el problema acercándolo al caso base (<code>n * factorial(n - 1)</code>). Cada llamada apila un marco
+        nuevo en la pila de llamadas (<em>call stack</em>) hasta tocar el caso base y luego regresa resolviendo los
+        resultados pendientes hacia arriba.
+      </p>
+
+      <div id="m12-rec-viz" class="viz-card"></div>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-5-a">¿Qué resultado devuelve <code>factorial(4)</code> y cuántas veces se llama a <code>factorial</code> en total (incluyendo el caso base <code>0</code>)?</label>
+          <textarea id="pred-m12-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>24</code> (<code>4 * 3 * 2 * 1 * 1</code>) tras 5 llamadas (<code>4, 3, 2, 1, 0</code>).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="factorial_trazado.py">
+        <textarea class="code-editor" spellcheck="false">def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print("factorial(4) =", factorial(4))
+print("factorial(0) =", factorial(0))</textarea>
+      </div>
+
+      <h2>2. Memoización con <code>@lru_cache</code> y estructuras anidadas</h2>
+      <p>
+        Una recursión ingenua como Fibonacci recalcula los mismos subproblemas millones de veces. Aplicando el decorador
+        estándar <code>@lru_cache(maxsize=None)</code> de <code>functools</code>, Python guarda en caché el resultado de
+        cada argumento ya calculado y transforma un algoritmo exponencial en lineal en una sola línea. Además, la
+        recursividad brilla al recorrer listas o diccionarios anidados de profundidad arbitraria, donde la solución
+        iterativa sería mucho más verbosa.
+      </p>
+
+      <div class="code-playground" data-filename="fibonacci_memo.py">
+        <textarea class="code-editor" spellcheck="false">from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print("fib(10) =", fib(10))
+print("fib(30) =", fib(30))</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="aplanar_anidado.py">
+        <textarea class="code-editor" spellcheck="false">def aplanar(datos):
+    """Aplana listas anidadas de cualquier profundidad."""
+    salida = []
+    for elem in datos:
+        if isinstance(elem, list):
+            salida.extend(aplanar(elem))
+        else:
+            salida.append(elem)
+    return salida
+
+print(aplanar([1, [2, [3, 4]], 5]))</textarea>
+      </div>
+
+      <h2>3. Límite de pila y error <code>RecursionError</code></h2>
+      <p>
+        Para evitar que una recursión infinita agote la memoria del computador, Python impone un límite por defecto de
+        ~1.000 llamadas anidadas. Si olvidas el caso base o llamas con un valor que se aleja de él, Python 3.12 detiene
+        la ejecución con <code>RecursionError</code>.
+      </p>
+
+      <div class="code-playground" data-filename="error_recursion.py" data-expected-error="RecursionError">
+        <textarea class="code-editor" spellcheck="false">def contar_sin_fin(n):
+    return contar_sin_fin(n + 1)
+
+contar_sin_fin(1)</textarea>
+      </div>
+
+      <p>
+        Pensar de manera recursiva consiste en hacerse dos preguntas ordenadas antes de escribir una sola línea de código:
+        cuál es el caso más pequeño posible cuya respuesta conozco de inmediato sin subdividir nada, y cómo puedo reducir
+        cualquier caso más grande a uno o más subproblemas de la misma forma que estén estrictamente más cerca de ese
+        caso trivial. Cuando ambas respuestas son claras, el código recursivo suele resultar sorprendentemente breve y
+        refleja directamente la definición matemática o estructural del problema.
+      </p>
+      <p>
+        En la práctica profesional, el criterio clave es saber elegir entre iteración y recursividad. Para recorrer una
+        lista plana, sumar precios o contar turnos, un bucle tradicional es más rápido, usa memoria constante y jamás
+        corre riesgo de desbordar la pila de llamadas. En cambio, cuando trabajas con datos jerárquicos de profundidad
+        desconocida —como carpetas dentro de carpetas, categorías con subcategorías, expresiones aritméticas o lotes de
+        transferencias anidadas— la recursividad elimina la necesidad de administrar pilas manuales y deja el código
+        mucho más legible.
+      </p>
+      <p>
+        Finalmente, cuando un problema recursivo repite exactamente los mismos subproblemas una y otra vez, combinar la
+        recursividad con memoización mediante caché automática te ofrece lo mejor de ambos mundos: la claridad de la
+        definición recursiva junto con la velocidad de recordar resultados ya calculados. Antes de elegir recursividad en un problema nuevo, dibuja dos o tres niveles del árbol de llamadas en papel: si ves una estructura naturalmente jerárquica o una recurrencia con subproblemas repetidos que puedes memorizar, la solución recursiva será elegante y segura. En cambio, si el dibujo muestra una sola línea recta sin ramificaciones de miles de pasos, un bucle iterativo directo evitará el costo de apilar marcos y el riesgo de alcanzar el límite máximo de recursión.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>aplanar_anidado.py</code>, agrega un nivel extra de anidación (por ejemplo <code>[[[6]]]</code>) y
+          comprueba que la misma función de 7 líneas lo resuelve sin cambiar nada.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar el caso base o no acercarse a él</div>
+        <p>
+          Una función recursiva sin caso base alcanzable detiene el programa en Python 3.12 con:
+        </p>
+        <pre><code>RecursionError: maximum recursion depth exceeded</code></pre>
+        <p>
+          Antes de ejecutar cualquier función recursiva, comprueba siempre qué entrada detiene la recursión y si cada
+          llamada reduce estrictamente el tamaño del problema.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar recursividad para un recorrido lineal enorme</div>
+        <p>
+          Sumar una lista plana de 5.000 números con recursividad rompe el límite de pila de Python. Usa bucles
+          <code>for</code> para recorridos lineales simples y reserva la recursividad para árboles, carpetas o listas
+          anidadas.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué dos elementos son obligatorios en toda función recursiva que termina?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: los bucles while no son obligatorios en recursividad.">
+            <input type="radio" name="q-m12-5-1" value="a" /> Un bucle <code>while</code> y un <code>break</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Necesitas un caso base que detenga la recursión y un paso recursivo que reduzca el problema hacia él.">
+            <input type="radio" name="q-m12-5-1" value="b" /> Un caso base y un paso recursivo que se acerque al caso base
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: las variables globales no son necesarias ni recomendables en recursividad.">
+            <input type="radio" name="q-m12-5-1" value="c" /> Una variable global y un diccionario
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué estructura es ideal para comprobar pertenencia <code>x in vistos</code> en tiempo constante <code>O(1)</code>?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Un conjunto (set) comprueba pertenencia en O(1) promedio.">
+            <input type="radio" name="q-m12-5-2" value="a" /> Un conjunto (<code>set</code>)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: buscar en una lista recorre elemento por elemento en O(n).">
+            <input type="radio" name="q-m12-5-2" value="b" /> Una lista (<code>list</code>)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: una tupla también busca linealmente en O(n).">
+            <input type="radio" name="q-m12-5-2" value="c" /> Una tupla (<code>tuple</code>)
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué ventaja inmediata aporta decorar Fibonacci recursivo con <code>@lru_cache(maxsize=None)</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: @lru_cache no elimina la necesidad del caso base.">
+            <input type="radio" name="q-m12-5-3" value="a" /> Permite borrar el caso base
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: convierte resultados en caché, no en un generador.">
+            <input type="radio" name="q-m12-5-3" value="b" /> Convierte la función en un generador con <code>yield</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Memoriza resultados ya calculados y evita recalcular subproblemas repetidos.">
+            <input type="radio" name="q-m12-5-3" value="c" /> Almacena resultados previos evitando recalcular las mismas llamadas
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-10"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-11"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>La recursividad resuelve un problema dividiéndolo en versiones más pequeñas de sí mismo.</li>
+          <li>Toda función recursiva requiere un caso base alcanzable y un paso que reduzca el problema.</li>
+          <li>Sin caso base (o si la profundidad supera ~1.000 niveles), Python lanza <code>RecursionError</code>.</li>
+          <li><code>@functools.lru_cache</code> memoriza resultados repetidos y acelera drásticamente recursiones con solapamiento.</li>
+          <li>Prefiere bucles <code>for</code> para recorridos planos y recursividad para datos anidados o árboles.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Repasa tus insignias en el <a href="#m12-resumen">Resumen del Módulo 12</a> y luego
+          construye el <a href="#m12-proyecto-4">Proyecto Integrador 4: Mini Banco</a> como puente hacia el Módulo 13.
+        </p>
+      </section>

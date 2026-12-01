@@ -1,0 +1,174 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m9-leccion-1">Leer archivos (M9-L1)</a> y <a href="#m6-leccion-2">Bucles while (M6-L2)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Elegir el modo correcto (<code>"w"</code>, <code>"a"</code> o <code>"x"</code>) según quieras sobrescribir, añadir o proteger archivos.</li>
+            <li>Manejar el comportamiento de <code>write()</code> y <code>writelines()</code> respecto a los saltos de línea <code>
+</code>.</li>
+            <li>Verificar la persistencia real leyendo el archivo escrito en el VFS.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 9 · Lección 2: Escribir en un archivo</h1>
+
+      <p>Imagina el puesto de bienvenida de la Feria Internacional del Libro de Guadalajara: cada visitante deja su nombre y ciudad en una pantalla y necesitas guardarlos en un archivo para generar estadísticas al cierre del día. Si abres el archivo en el modo equivocado, cada nuevo visitante borraría a todos los anteriores. Entender cómo operan los modos de escritura <code>"w"</code>, <code>"a"</code> y <code>"x"</code> te permite guardar datos con precisión y evitar pérdidas accidentales.</p>
+
+      <h2>1. Modos de apertura: <code>"w"</code> (sobrescribir), <code>"a"</code> (añadir) y <code>"x"</code> (exclusivo)</h2>
+      <p>Al abrir un archivo para escribir, el segundo argumento de <code>open()</code> define el comportamiento sobre el disco. El modo <code>"w"</code> crea el archivo si no existe, pero si ya existe <strong>borra todo su contenido previo</strong> al instante sin pedir confirmación. El modo <code>"a"</code> (<em>append</em>) coloca el cursor al final para agregar texto nuevo conservando lo anterior. Por último, el modo <code>"x"</code> (creación exclusiva) solo crea el archivo si todavía no existe; si ya existe, protege los datos lanzando <code>FileExistsError</code>.</p>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Modo</th><th scope="col">Significado</th><th scope="col">Comportamiento si el archivo ya existe</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>'r'</code></td><td>Lectura (por defecto)</td><td>Lee sin modificar; falla con <code>FileNotFoundError</code> si falta.</td></tr>
+          <tr><td><code>'w'</code></td><td>Escritura (<em>write</em>)</td><td><strong>Borra todo</strong> el contenido anterior y escribe desde cero.</td></tr>
+          <tr><td><code>'a'</code></td><td>Añadir (<em>append</em>)</td><td>Conserva lo previo y escribe al final del archivo.</td></tr>
+          <tr><td><code>'x'</code></td><td>Creación exclusiva</td><td>Protege datos previos lanzando <code>FileExistsError</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el playground siguiente escribimos dos líneas en <code>feria.txt</code> con <code>"w"</code> y luego agregamos una tercera con <code>"a"</code>. ¿Cuántas líneas tendrá <code>feria.txt</code> al leerlo al final?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="escribir_y_anadir.py">
+        <textarea class="code-editor" spellcheck="false">with open("feria.txt", "w", encoding="utf-8") as f:
+    f.write("Elena - Guadalajara\n")
+    f.write("Tomás - Monterrey\n")
+
+with open("feria.txt", "a", encoding="utf-8") as f:
+    f.write("Sofía - Puebla\n")
+
+with open("feria.txt", encoding="utf-8") as f:
+    print(f.read().rstrip())</textarea>
+      </div>
+
+      <p>Cuando abres un archivo con <code>"w"</code> o <code>"a"</code>, Python escribe primero en un búfer de memoria por eficiencia y vuelca los datos al disco al cerrar el archivo. Esa es otra razón clave para usar siempre <code>with open(...) as f:</code>: al terminar el bloque indentado, Python vacía el búfer automáticamente y garantiza que los últimos caracteres realmente quedaron guardados. Si olvidas cerrar el archivo manualmente, tus datos pueden quedar truncados a mitad de línea. En el entorno interactivo de este libro, todos los archivos que creas viven en el <strong>sistema de archivos virtual (VFS)</strong> del navegador, por lo que puedes experimentar libremente sin riesgo de borrar documentos reales de tu computadora. Aprovecha el laboratorio inferior para alternar entre los modos y observar en vivo cuándo el archivo conserva su historial y cuándo se reinicia desde cero.</p>
+
+      <h3>Laboratorio interactivo de modos de archivo</h3>
+      <div class="interactive-widget" id="m9-file-modes-lab">
+        <div class="widget-title">Simulador de modos <code>"r"</code>, <code>"w"</code>, <code>"a"</code>, <code>"x"</code> sobre <code>notas.txt</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-copy" data-fmode="r">Modo "r" (leer)</button>
+          <button type="button" class="code-btn btn-viz-del" data-fmode="w">Modo "w" (sobrescribir)</button>
+          <button type="button" class="code-btn btn-viz-add" data-fmode="a">Modo "a" (añadir)</button>
+          <button type="button" class="code-btn btn-viz-mod" data-fmode="x">Modo "x" (exclusivo)</button>
+          <button type="button" class="code-btn" id="m9-fml-reset">↺ Reiniciar archivo</button>
+        </div>
+        <div class="demo-code-line" id="m9-fml-code"></div>
+        <div class="demo-code-line" id="m9-fml-content" style="margin-top:6px;white-space:pre-wrap;"></div>
+        <div id="m9-fml-msg" style="font-size:0.88rem;margin-top:6px;"></div>
+      </div>
+      <div id="m9-modes-demo" class="viz-card"></div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: sobrescribir sin querer con modo <code>"w"</code></div>
+        <p>Abrir un archivo existente con <code>open("bitacora.txt", "w")</code> trunca su tamaño a cero bytes inmediatamente, incluso antes de llamar a <code>f.write()</code>. Para registros acumulativos o libros de visitas, usa siempre <code>"a"</code> (añadir) y reserva <code>"w"</code> para regenerar un archivo completo desde cero.</p>
+      </div>
+
+      <h2>2. Protección contra sobrescritura con modo <code>"x"</code></h2>
+      <p>Cuando generas un comprobante único, una factura o un respaldo diario con fecha, sobrescribir un archivo ya existente sería un error grave. El modo <code>"x"</code> actúa como un seguro automático: si el archivo no existe, lo crea y te deja escribir; si ya existe, Python 3.12 interrumpe la operación con <code>FileExistsError</code> antes de tocar un solo byte del archivo original.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Primero creamos <code>respaldo.txt</code> con modo <code>"w"</code> y en la línea siguiente intentamos abrirlo otra vez con modo <code>"x"</code>. ¿Qué excepción exacta lanzará Python 3.12?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="modo_exclusivo_error.py" data-expected-error="FileExistsError">
+        <textarea class="code-editor" spellcheck="false">with open("respaldo.txt", "w", encoding="utf-8") as f:
+    f.write("Respaldo inicial\n")
+
+with open("respaldo.txt", "x", encoding="utf-8") as f:
+    f.write("Intento de sobrescribir\n")</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Cambia el segundo nombre de archivo de <code>"respaldo.txt"</code> a <code>"respaldo_2.txt"</code> en el bloque anterior y vuelve a ejecutarlo: comprobarás que el modo <code>"x"</code> crea el nuevo archivo sin error cuando la ruta está libre.</p>
+      </div>
+
+      <h2>3. Escribir múltiples líneas con <code>writelines()</code> y persistencia en VFS</h2>
+      <p>El método <code>f.write(texto)</code> solo acepta cadenas (<code>str</code>); si necesitas guardar números, conviértelos antes con <code>str()</code> o con un <span lang="en">f-string</span>. Si ya tienes una lista de líneas preparadas, <code>f.writelines(lista)</code> escribe todos sus elementos seguidos. Ten mucho cuidado con un detalle clásico: ni <code>write()</code> ni <code>writelines()</code> agregan saltos de línea <code>
+</code> por su cuenta; si los omites, todas las palabras quedarán pegadas en una sola línea.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Guardamos tres ciudades en <code>ciudades.txt</code> añadiendo <code>
+</code> al final de cada cadena. ¿Cuántas líneas leerá <code>f.readlines()</code> al abrir el archivo de vuelta?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="escribir_varias_lineas.py">
+        <textarea class="code-editor" spellcheck="false">ciudades = ["Oaxaca\n", "Mérida\n", "Querétaro\n"]
+
+with open("ciudades.txt", "w", encoding="utf-8") as f:
+    f.writelines(ciudades)
+
+with open("ciudades.txt", encoding="utf-8") as f:
+    lineas = f.readlines()
+
+print("Total de líneas:", len(lineas))
+for c in lineas:
+    print("-", c.strip())</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: pasar un número a <code>write()</code> u olvidar <code>
+</code></div>
+        <p>Llamar a <code>f.write(1500)</code> lanza en Python 3.12 <code>TypeError: write() argument must be str, not int</code>. Convierte siempre a cadena (por ejemplo <code>f.write(f"{monto}\n")</code>) y añade el salto de línea explícitamente cuando quieras separar registros.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué ocurre si abres un archivo existente que contiene 50 líneas con <code>open("notas.txt", "w")</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: para conservar las 50 líneas y escribir al final debes usar el modo 'a'."><input type="radio" name="m9l2q1" value="a" /> Conserva las 50 líneas y añade al final.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El modo 'w' vacía el archivo existente inmediatamente antes de escribir."><input type="radio" name="m9l2q1" value="b" /> Borra todo el contenido previo y deja el archivo listo para escribir desde cero.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: quien lanza FileExistsError cuando el archivo ya existe es el modo 'x'."><input type="radio" name="m9l2q1" value="c" /> Lanza <code>FileExistsError</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M8) Si una clase <code>RegistroVisitas</code> tiene un método <code>guardar(self, nombre)</code> que escribe en disco, ¿qué referencia representa <code>self</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: self no es el archivo; el archivo se abre dentro del método con with open(...)."><input type="radio" name="m9l2q2" value="a" /> El archivo abierto en el disco.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el nombre recibido viene en el segundo parámetro nombre."><input type="radio" name="m9l2q2" value="b" /> La cadena de texto del visitante.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M8: self siempre apunta a la instancia concreta de la clase sobre la que se invoca el método."><input type="radio" name="m9l2q2" value="c" /> La instancia actual de <code>RegistroVisitas</code> que invocó el método.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Quieres escribir <code>["Ana", "Luis"]</code> en dos líneas separadas usando <code>f.writelines(...)</code>. ¿Qué debes asegurarte de incluir?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! writelines() no añade saltos de línea automáticamente; cada elemento debe terminar en \n."><input type="radio" name="m9l2q3" value="a" /> Un salto de línea <code>
+</code> al final de cada cadena.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: usar modo 'r' impediría escribir (UnsupportedOperation)."><input type="radio" name="m9l2q3" value="b" /> Abrir el archivo en modo <code>"r"</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no necesitas cerrar el archivo manualmente si usas with."><input type="radio" name="m9l2q3" value="c" /> Llamar a <code>f.close()</code> entre cada nombre.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>El modo <code>"w"</code> crea o sobrescribe un archivo desde cero; el modo <code>"a"</code> añade al final sin borrar lo previo.</li>
+          <li>El modo <code>"x"</code> crea un archivo solo si no existe y lanza <code>FileExistsError</code> en caso contrario.</li>
+          <li><code>write()</code> exige una cadena (<code>str</code>) y lanza <code>TypeError</code> si recibe un número sin convertir.</li>
+          <li>Ni <code>write()</code> ni <code>writelines()</code> agregan <code>
+</code> automáticamente: inclúyelo de forma explícita.</li>
+          <li>Usa siempre <code>encoding="utf-8"</code> para conservar tildes y eñes correctamente.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m9-leccion-3">Lección 3</a> aprenderás a controlar errores en tiempo de ejecución con <code>try / except / else / finally</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-10-3"></div>
+      <div class="exercise-mount" data-exercise-id="ej-10-4"></div>
+      <div class="exercise-mount" data-exercise-id="ej-10-5"></div>

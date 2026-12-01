@@ -1,0 +1,212 @@
+
+      <h1>Módulo 3 · Lección 3: Crear listas numéricas</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m3-leccion-1">M3-L1 (Bucle for)</a> y <a href="#m1-leccion-4">M1-L4 (Números)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Generar secuencias de enteros con <code>range(inicio, fin, paso)</code> respetando el límite superior excluido.</li>
+            <li>Convertir un rango en lista con <code>list(range(...))</code> y construir listas derivadas con <code>for</code> y <code>append()</code>.</li>
+            <li>Calcular mínimo, máximo, suma y promedio de listas numéricas con <code>min()</code>, <code>max()</code>, <code>sum()</code> y <code>len()</code>.</li>
+            <li>Identificar por qué <code>range()</code> rechaza paso cero (<code>ValueError</code>) y decimales (<code>TypeError</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que registras las temperaturas de Valparaíso cada hora o necesitas numerar cien boletas seguidas. Escribir <code>[1, 2, 3, ..., 100]</code> a mano es tedioso y propenso a errores. Con <code>range()</code> generas secuencias exactas en una línea sin ocupar memoria innecesaria, y con <code>min()</code>, <code>max()</code> y <code>sum()</code> obtienes estadísticas al instante.
+      </p>
+
+      <h2>1. Cómo funciona <code>range()</code> y su semi-intervalo <code>[inicio, fin)</code></h2>
+      <p>
+        La función <code>range(inicio, fin)</code> sigue la regla del <strong>semi-intervalo</strong>: incluye <code>inicio</code> y se detiene justo antes de <code>fin</code>. Así, <code>range(1, 5)</code> produce <code>1, 2, 3, 4</code>. Si pasas un solo argumento, como <code>range(4)</code>, parte en <code>0</code> y entrega <code>0, 1, 2, 3</code>. Con un tercer argumento defines el <strong>paso</strong> (<code>step</code>), que incluso puede ser negativo para contar hacia atrás.
+      </p>
+      <p>
+        Además, <code>range</code> es un objeto de <strong>evaluación perezosa</strong> (<em>lazy</em>): en memoria solo guarda tres enteros (<code>start</code>, <code>stop</code>, <code>step</code>), sin crear todos los números de golpe. Si realmente necesitas una lista en memoria, lo envuelves con <code>list(range(...))</code>.
+      </p>
+
+      <div class="code-playground" data-filename="range_basico.py">
+        <textarea class="code-editor" spellcheck="false">rango = range(1, 1_000_001)
+print("Objeto range:", rango)
+print("Lista de 1 a 5:", list(range(1, 6)))
+
+for n in range(10, 0, -2):
+    print("Cuenta regresiva:", n)</textarea>
+      </div>
+
+      <p>
+        Observa la línea 5: <code>range(10, 0, -2)</code> empieza en <code>10</code>, resta <code>2</code> en cada vuelta y se detiene en <code>2</code> porque el límite <code>0</code> nunca se incluye. Si hubieras querido incluir el cero en la cuenta regresiva, el segundo argumento tendría que ser <code>-1</code> (<code>range(10, -1, -2)</code>). Del mismo modo, cuando avanzas hacia arriba con paso positivo, si el inicio es mayor o igual que el fin —como <code>range(10, 5)</code>—, Python no lanza error: simplemente produce una secuencia vacía.</p>
+      <p>
+        La ventaja práctica de esta evaluación perezosa se nota en programas grandes: recorrer <code>range(1, 1_000_001)</code> ocupa siempre la misma memoria diminuta que <code>range(1, 10)</code>, porque cada número se calcula justo cuando el bucle lo pide. Solo convierte un rango con <code>list(range(...))</code> cuando de verdad necesites guardar todos los valores simultáneamente para indexarlos, recortarlos o pasarlos a otra operación.
+      </p>
+      <p>
+        En los dos widgets interactivos de abajo puedes mover los límites <code>start</code>, <code>stop</code> y <code>step</code> para comprobar en tiempo real qué números entran en la secuencia y cuáles quedan excluidos en el borde superior. Probar varios pasos positivos y negativos te permitirá anticipar cualquier rango sin adivinar.
+      </p>
+
+      <div class="interactive-widget" id="m3-range-lab">
+        <div class="widget-title">Visualizador interactivo de <code>range(inicio, fin)</code></div>
+        <div class="slice-sliders">
+          <label>inicio: <strong id="m3-range-s-val">1</strong> <input type="range" id="m3-range-s" min="0" max="10" value="1" /></label>
+          <label>fin (no incluido): <strong id="m3-range-e-val">5</strong> <input type="range" id="m3-range-e" min="1" max="15" value="5" /></label>
+        </div>
+        <div class="list-visualizer" id="m3-range-cells"></div>
+        <div class="demo-code-line" id="m3-range-code"></div>
+      </div>
+
+      <div class="interactive-widget" id="m3-range-builder">
+        <div class="widget-title">Constructor visual de <code>range(start, stop, step)</code></div>
+        <div class="demo-controls">
+          <label>start: <input type="number" id="m3-rb-start" value="2" min="-20" max="20" style="width:62px;padding:4px 6px;" /></label>
+          <label>stop: <input type="number" id="m3-rb-stop" value="12" min="-20" max="25" style="width:62px;padding:4px 6px;" /></label>
+          <label>step: <input type="number" id="m3-rb-step" value="2" min="-10" max="10" style="width:62px;padding:4px 6px;" /></label>
+        </div>
+        <div class="demo-code-line" id="m3-rb-code"></div>
+        <div class="list-visualizer" id="m3-rb-cells"></div>
+        <div id="m3-rb-msg" style="font-size:0.88rem;margin-top:6px;"></div>
+      </div>
+
+      <h2>2. Construir listas transformadas y calcular estadísticas</h2>
+      <p>
+        Al combinar una lista vacía <code>[]</code>, un bucle <code>for</code> sobre <code>range()</code> y <code>.append()</code> puedes generar cualquier serie numérica (múltiplos, cuadrados, cubos o tablas de precios con recargo). Este patrón en tres pasos —crear lista vacía, recorrer valores y acumular con <code>append()</code>— aparecerá constantemente a lo largo de todo el libro porque separa con claridad el origen de los datos y su transformación.</p>
+      <p>
+        Una vez que tienes una lista de números, Python incluye tres funciones integradas optimizadas para resumirla sin escribir acumuladores a mano: <code>min(datos)</code> devuelve el menor valor, <code>max(datos)</code> devuelve el mayor y <code>sum(datos)</code> suma todos los elementos en una sola pasada lineal <code>O(n)</code>. Si además combinas <code>sum(datos) / len(datos)</code>, obtienes el promedio aritmético exacto en una sola expresión limpia y fácil de verificar.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-3-a">En <code>temperaturas_valpo.py</code>, ¿qué valor devuelve <code>min(temperaturas)</code>, cuál <code>max(temperaturas)</code> y cuántos elementos tiene la lista?</label>
+          <textarea id="pred-m3-3-a" class="predict-input" rows="2" placeholder="Anota mínimo, máximo y largo..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> el mínimo es <code>13</code>, el máximo es <code>22</code> y el promedio es <code>sum(temperaturas) / len(temperaturas)</code> = <code>17.5</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="temperaturas_valpo.py">
+        <textarea class="code-editor" spellcheck="false">temperaturas = [14, 18, 22, 19, 13, 19]
+print("Mínima:", min(temperaturas), "°C")
+print("Máxima:", max(temperaturas), "°C")
+print("Suma:", sum(temperaturas))
+print("Promedio:", sum(temperaturas) / len(temperaturas))</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="cuadrados_bucle.py">
+        <textarea class="code-editor" spellcheck="false">cuadrados = []
+for valor in range(1, 6):
+    cuadrados.append(valor ** 2)
+
+print("Cuadrados del 1 al 5:", cuadrados)
+print("Suma de cuadrados:", sum(cuadrados))</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Cambia <code>valor ** 2</code> por <code>valor ** 3</code> en <code>cuadrados_bucle.py</code> y amplía el rango a <code>range(1, 8)</code>. Antes de pulsar ejecutar, predice cuántos elementos tendrá la lista resultante y cuál será el último cubo; luego comprueba el resultado y verifica cuánto vale la suma total con <code>sum()</code> y cuál es el valor máximo con <code>max()</code>.
+        </p>
+      </div>
+
+      <details class="under-the-hood">
+        <summary>🔎 Adelanto opcional: comprensiones de listas (se enseñan en el Módulo 11)</summary>
+        <p>
+          Más adelante, en el <a href="#m11-leccion-2">Módulo 11 · Lección 2 (Comprensiones de listas)</a>, verás una forma compacta de escribir ese mismo bucle en una sola línea: <code>[v ** 2 for v in range(1, 6)]</code>. Aquí puedes explorarlo visualmente sin necesidad de usarlo todavía en los ejercicios de este módulo:
+        </p>
+        <div class="interactive-widget" id="m3-comp-lab">
+          <div class="widget-title">Demo interactiva (adelanto M11): expresiones de <span lang="en">list comprehension</span></div>
+          <div class="demo-controls">
+            <select id="m3-comp-expr" class="code-btn" aria-label="Expresión">
+              <option value="v ** 2">v ** 2 (cuadrados)</option>
+              <option value="v * 2">v * 2 (dobles)</option>
+              <option value="v + 10">v + 10 (sumar 10)</option>
+              <option value="v ** 3">v ** 3 (cubos)</option>
+            </select>
+          </div>
+          <div class="demo-code-line" id="m3-comp-code"></div>
+          <div class="list-visualizer" id="m3-comp-cells"></div>
+        </div>
+      </details>
+
+      <h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
+      <p>
+        <code>range()</code> exige exclusivamente enteros y prohíbe un paso igual a cero. Si pasas <code>0</code> como tercer argumento, Python 3.12 detiene la ejecución con <code>ValueError: range() arg 3 must not be zero</code> porque la secuencia jamás se acercaría al límite superior. Si en cambio pasas un número decimal como <code>range(0, 1, 0.5)</code>, lanza <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Cuando en un proyecto necesites avanzar en incrementos decimales (por ejemplo de medio grado en medio grado o de diez en diez centavos), la técnica estándar consiste en generar enteros con <code>range()</code> y dividir dentro del bucle (por ejemplo <code>n / 2</code> o <code>n / 10</code>).
+      </p>
+
+      <div class="code-playground" data-filename="error_range_cero.py" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false">print(list(range(1, 10, 0)))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: desfase por uno en el límite superior</div>
+        <p>
+          <code>range(1, 10)</code> termina en <code>9</code>, nunca en <code>10</code>. Si necesitas incluir el <code>10</code>, escribe <code>range(1, 11)</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: llamar a <code>min([])</code> o <code>max([])</code> sobre una lista vacía</div>
+        <p>
+          Aunque <code>sum([])</code> devuelve <code>0</code> sin problemas, pedir el mínimo o el máximo de una lista vacía produce <code>ValueError: min() arg is an empty sequence</code>.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m3-l3">
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">1. (Esta lección) ¿Qué lista produce <code>list(range(2, 10, 3))</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: el paso es 3, no 2."><input type="radio" name="qm3l3_1" value="a" /> <code>[2, 4, 6, 8]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: 10 no se alcanza ni está incluido; después de 8 vendría 11."><input type="radio" name="qm3l3_1" value="b" /> <code>[2, 5, 8, 10]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Empieza en 2, suma 3 (5), suma 3 (8) y se detiene antes de 10."><input type="radio" name="qm3l3_1" value="c" /> <code>[2, 5, 8]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2) Si tienes <code>precios = [500, 1200, 800]</code> y quieres saber cuántos elementos hay sin contarlos a mano, ¿qué función usas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! len(precios) devuelve 3 en tiempo constante O(1)."><input type="radio" name="qm3l3_2" value="a" /> <code>len(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: sum(precios) devuelve la suma (2500), no la cantidad de elementos."><input type="radio" name="qm3l3_2" value="b" /> <code>sum(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: max(precios) devuelve el mayor número (1200), no el total de elementos."><input type="radio" name="qm3l3_2" value="c" /> <code>max(precios)</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. (Aplicación) ¿Qué ocurre al ejecutar <code>list(range(1, 5, 0))</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: Python rechaza explícitamente el paso cero antes de iterar."><input type="radio" name="qm3l3_3" value="a" /> Devuelve una lista vacía <code>[]</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Un paso 0 jamás avanzaría hacia el final, por lo que Python lanza ValueError: range() arg 3 must not be zero."><input type="radio" name="qm3l3_3" value="b" /> Lanza <code>ValueError: range() arg 3 must not be zero</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: TypeError ocurre cuando pasas un float como 0.5, no el entero 0."><input type="radio" name="qm3l3_3" value="c" /> Lanza <code>TypeError</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>range(inicio, fin, paso)</code> genera enteros en el semi-intervalo <code>[inicio, fin)</code> de forma perezosa.</li>
+        <li>Usa <code>list(range(...))</code> cuando necesites guardar los números en una lista real.</li>
+        <li>Combina <code>[]</code>, <code>for</code> y <code>append()</code> para construir listas transformadas.</li>
+        <li><code>min()</code>, <code>max()</code> y <code>sum()</code> calculan extremos y totales en una sola llamada.</li>
+        <li>Un paso <code>0</code> lanza <code>ValueError: range() arg 3 must not be zero</code>; un paso decimal lanza <code>TypeError</code>; y pedir <code>min([])</code> o <code>max([])</code> sobre una lista vacía lanza <code>ValueError</code>. Comprobar siempre los extremos del rango ahorra casi todos los fallos numéricos.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m3-leccion-4">Lección 4 (Trabajar con una parte de una lista)</a> aprenderás a recortar segmentos con <em>slices</em> y a recorrer subconjuntos con <code>for</code>.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-4-3"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-4"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-5"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-6"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-7"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-8"></div>
+      <div class="exercise-judge" data-exercise-id="ej-4-9"></div>
+    

@@ -1,0 +1,120 @@
+<h1>Lección 5. Seguridad básica en APIs: tokens, secretos y validación</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mweb-leccion-4">Construir una API (WEB-L4)</a> y <a href="#mauto-leccion-1">Variables de entorno (AUTO-L1)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Mantener secretos y tokens fuera del código fuente usando variables de entorno y valores claramente ficticios en ejemplos.</li>
+      <li>Implementar autenticación conceptual por cabecera <code>Authorization: Bearer ...</code> devolviendo <code>401 Unauthorized</code> cuando falla.</li>
+      <li>Prevenir ejecución de código (nunca usar <code>eval</code>/<code>exec</code>), inyección en rutas/parámetros y ataques por cuerpos gigantes.</li>
+    </ul>
+  </div>
+</section>
+<p>Publicar una API sin reglas básicas de seguridad es como dejar la caja registradora de una tienda abierta en la vereda. Cualquier dato que llega en una petición HTTP —la ruta, los parámetros de consulta, las cabeceras o el cuerpo JSON— proviene del exterior y <strong>nunca debe recibir confianza ciega</strong>. En esta lección aprenderás las defensas mínimas obligatorias para cualquier API.</p>
+<h2>1. Nunca confiar en la entrada y secretos fuera del código</h2>
+<p>Primera regla: jamás escribas contraseñas o tokens reales dentro de tu código fuente ni los subas a Git; léelos desde <code>os.environ</code> como viste en <a href="#mauto-leccion-1">Automatización L1</a>, y en pruebas usa tokens ficticios explícitos como <code>"tok-demo-seguro"</code>. Segunda regla: valida el tamaño máximo del cuerpo (<code>len(cuerpo_raw) &gt; max_bytes</code> → <code>413 Payload Too Large</code>) antes de llamar a <code>json.loads</code>, para evitar que un cliente envíe gigabytes de basura para agotar la memoria.</p>
+<p>Tercera regla: jamás uses <code>eval()</code> ni <code>exec()</code> para interpretar un cuerpo JSON o parámetros de ruta, ya que permitiría a un atacante ejecutar código Python arbitrario en tu servidor. Usa siempre <code>json.loads()</code> y comparaciones estrictas de tipos. Asimismo, al leer cabeceras como <code>Authorization</code>, normaliza los nombres a minúsculas porque HTTP trata los nombres de cabecera sin distinguir mayúsculas.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si un cliente envía <code>Authorization: Bearer clave-mala</code> en lugar del token esperado <code>tok-demo-seguro</code>, ¿qué código HTTP corresponde devolver antes de ejecutar la operación?</p>
+</details>
+<div class="code-playground" data-filename="seguridad_token_y_tamano.py">
+  <textarea class="code-editor" spellcheck="false">import hmac
+import json
+
+def verificar_peticion(solicitud, token_esperado="tok-demo-seguro", max_bytes=4096):
+    cabs = {k.lower(): v for k, v in solicitud.get("cabeceras", {}).items()}
+    auth = cabs.get("authorization", "")
+    esperado = f"Bearer {token_esperado}"
+    if not hmac.compare_digest(auth, esperado):
+        return 401, {"error": "No autorizado"}
+
+    raw = solicitud.get("cuerpo", "")
+    if len(raw.encode("utf-8")) > max_bytes:
+        return 413, {"error": "Cuerpo demasiado grande"}
+
+    try:
+        datos = json.loads(raw) if raw else {}
+    except json.decoder.JSONDecodeError:
+        return 400, {"error": "JSON invalido"}
+    return 200, {"ok": True, "datos": datos}
+
+print("Sin token:", verificar_peticion({"cabeceras": {}, "cuerpo": "{}"}))
+print("Token OK: ", verificar_peticion({"cabeceras": {"Authorization": "Bearer tok-demo-seguro"}, "cuerpo": '{"x": 1}'}))
+print("Gigante:  ", verificar_peticion({"cabeceras": {"Authorization": "Bearer tok-demo-seguro"}, "cuerpo": "a" * 5000}))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Usa <code>hmac.compare_digest</code> para tokens:</strong> compara cadenas en tiempo constante y evita filtraciones por tiempo de respuesta.
+</div>
+<h2>2. Inyección en rutas y parámetros de archivo</h2>
+<p>¿Qué pasa si un parámetro de ruta viene como <code>"../../etc/passwd"</code> o <code>"CL-01; DROP TABLE"</code>? Si concatenas ese parámetro directamente a una ruta de archivo o a una consulta SQL, abres la puerta a ataques de <em>path traversal</em> o inyección SQL. Valida siempre los identificadores contra un patrón seguro (por ejemplo solo letras, números y guiones) y usa consultas SQL parametrizadas con <code>?</code> como aprendiste en <a href="#mdb-leccion-3">Bases de datos L3</a>.</p>
+<div class="code-playground" data-filename="validacion_identificador_ruta.py">
+  <textarea class="code-editor" spellcheck="false">import re
+
+PATRON_ID = re.compile(r"^[A-Za-z0-9_-]{2,20}$")
+
+def es_id_seguro(valor):
+    return bool(PATRON_ID.match(valor))
+
+for cand in ("CL-01", "P_204", "../secreto", "CL-01; DROP TABLE"):
+    print(f"{cand!r:22} -> seguro={es_id_seguro(cand)}")</textarea>
+</div>
+<h2>3. Trampas reales de seguridad en APIs</h2>
+<p>Incluso una API pequeña puede sufrir vulnerabilidades graves si confía en funciones dinámicas o expone detalles internos en sus respuestas de error.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Usar <code>eval()</code> sobre el cuerpo recibido:</strong> en Python 3.12, si un cliente envía <code>"__import__('os').listdir('.')"</code> y llamas a <code>eval(cuerpo)</code>, el servidor ejecuta código arbitrario; usa exclusivamente <code>json.loads()</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Devolver el detalle interno de la excepción o el token esperado en el error <code>401</code>:</strong> nunca incluyas trazas completas (<em>tracebacks</em>) ni el secreto esperado en la respuesta JSON al cliente; devuelve un mensaje genérico como <code>{"error": "No autorizado"}</code>.
+</div>
+<div class="code-playground" data-filename="trampa_eval_vs_jsonloads.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+entrada_peligrosa = "__import__('math').sqrt(16)"
+try:
+    json.loads(entrada_peligrosa)
+except json.decoder.JSONDecodeError as err:
+    print("json.loads rechaza codigo Python:", type(err).__name__)</textarea>
+</div>
+<p>En el ejemplo anterior queda claro por qué <code>json.loads()</code> es una barrera de seguridad indispensable: mientras <code>eval()</code> ejecutaría cualquier expresión Python oculta dentro de la cadena recibida, <code>json.loads()</code> únicamente reconoce tipos pasivos de datos (objetos, listas, cadenas, números, booleanos y <code>null</code>) y rechaza de inmediato cualquier código ejecutable lanzando <code>JSONDecodeError</code>.</p>
+<p>Combina siempre esa defensa con cuatro hábitos constantes en tus proyectos web: autentica antes de enrutar, limita el tamaño máximo del cuerpo entrante para evitar consumo excesivo de memoria, valida todo identificador de ruta contra una lista blanca de caracteres permitidos y nunca devuelvas detalles internos de excepciones ni tokens esperados en las respuestas de error. Con estas prácticas simples, tu API protege la integridad de los datos incluso frente a clientes maliciosos o peticiones defectuosas enviadas por error desde aplicaciones externas. Nunca olvides que la validación de entrada, el uso exclusivo de <code>json.loads()</code> y el resguardo de secretos en variables de entorno son obligatorios desde el primer día de desarrollo, no un adorno opcional para el final del proyecto. Al aplicar estas cuatro barreras de forma sistemática, reduces drásticamente la superficie de ataque de cualquier servicio web que publiques, manteniendo a salvo los datos de tus usuarios frente a entradas malintencionadas o descuidos frecuentes al construir formularios y peticiones HTTP desde clientes externos.</p>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> en producción real, define el token en la terminal con <code>export API_TOKEN="mi-secreto-largo"</code> (Linux/macOS) o <code>$env:API_TOKEN="mi-secreto-largo"</code> (PowerShell) y léelo con <code>os.environ["API_TOKEN"]</code>.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 5.</strong> Con verificación de token Bearer conceptual (<code>401</code>), límites de tamaño, validación de identificadores y cero <code>eval()</code>, ya tienes todas las piezas para construir la API completa de <strong>Mini Banco v9</strong>.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué nunca debes usar <code>eval()</code> para convertir el cuerpo de una petición HTTP en diccionario?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! json.loads() solo parsea datos JSON sin ejecutar código."><input type="radio" name="mwebl5q1" value="a" /> Porque ejecuta código Python arbitrario enviado por el atacante; debes usar <code>json.loads()</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el problema crítico es la ejecución remota de código."><input type="radio" name="mwebl5q1" value="b" /> Porque <code>eval()</code> no acepta números enteros.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: corre localmente y es muy peligroso sobre entradas externas."><input type="radio" name="mwebl5q1" value="c" /> Porque <code>eval()</code> requiere conexión a internet.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso AUTO-L1: ¿dónde deben almacenarse los tokens o contraseñas reales de una API?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita filtrar credenciales al compartir o subir el código."><input type="radio" name="mwebl5q2" value="a" /> En variables de entorno (<code>os.environ</code>) o gestores de secretos, nunca escritos en el código fuente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: quedaría expuesta en el repositorio."><input type="radio" name="mwebl5q2" value="b" /> En una variable global al inicio de <code>app.py</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: jamás se deben exponer secretos en respuestas."><input type="radio" name="mwebl5q2" value="c" /> Dentro de los mensajes de error <code>401</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué código HTTP corresponde devolver cuando falta o es inválido el token en <code>Authorization: Bearer ...</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Indica que la petición carece de credenciales válidas."><input type="radio" name="mwebl5q3" value="a" /> <code>401 Unauthorized</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: permitiría o fingiría acceso exitoso."><input type="radio" name="mwebl5q3" value="b" /> <code>200 OK</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: 404 oculta el problema de autenticación."><input type="radio" name="mwebl5q3" value="c" /> <code>404 Not Found</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Nunca confíes en entradas externas: valida tipos, rangos y formatos. (2) Mantén los secretos fuera del código fuente usando <code>os.environ</code>. (3) Valida el token Bearer devolviendo <code>401</code> ante fallo sin filtrar pistas. (4) Limita el tamaño del cuerpo (<code>413</code>) y valida identificadores contra inyección. (5) Usa siempre <code>json.loads()</code> y jamás <code>eval()</code> o <code>exec()</code>.<br>
+  <strong>Qué sigue:</strong> revisa la tabla maestra en el <strong>Resumen de la Ruta Web y APIs</strong> y construye la API completa de <strong>Mini Banco v9</strong>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mweb-5-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-5-2"></div>

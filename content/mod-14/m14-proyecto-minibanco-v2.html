@@ -1,0 +1,168 @@
+
+      <section class="lesson-meta" aria-label="Metadatos del proyecto">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> y <a href="#m14-resumen">Módulo 14 completo</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al completar Mini Banco v2 podrás:</strong>
+          <ul>
+            <li>Evolucionar <code>CuentaBancaria</code> de M13 con excepciones de dominio propias (<code>ErrorBanco</code>, <code>MontoInvalidoError</code>, <code>SaldoInsuficienteError</code>).</li>
+            <li>Registrar operaciones y rechazos mediante <code>logging.getLogger("minibanco")</code> con salida determinista.</li>
+            <li>Guardar y restaurar el estado del banco en JSON (VFS) usando un <code>default=</code> propio y encadenando archivos corruptos con <code>raise PersistenciaBancoError(...) from err</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 14 · Proyecto Mini Banco v2</h1>
+
+      <p>Siguiendo la regla de oro de <code>docs/MINIBANCO.md</code> —<strong>crece, no se reescribe</strong>—, aquí tomas exactamente las clases <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> que construiste en <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> y las equipas para producción: excepciones de dominio específicas, registro estructurado con <code>logging</code>, operación atómica con <code>with</code> y persistencia JSON resistente a archivos corruptos en el VFS.</p>
+
+      <h2>1. Etapa 1 (Guiada): Jerarquía de excepciones y cuentas v2</h2>
+      <p>En M13 prometimos mejorar los <code>ValueError</code> genéricos. Aquí defines <code>ErrorBanco(Exception)</code>, <code>MontoInvalidoError(ErrorBanco, ValueError)</code> y <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code> y actualizas <code>CuentaBancaria</code> (conservando <code>@property saldo</code>, <code>depositar</code>, <code>retirar</code> y <code>moneda="CLP"</code>) para lanzar cada error de dominio con precisión. Al heredar también de <code>ValueError</code>, todo el código cliente de M13 sigue siendo compatible sin modificar una línea.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Si <code>CuentaBancaria("Camila", 5000)</code> recibe <code>retirar(8000)</code> y luego <code>depositar(-100)</code>, ¿qué excepción concreta lanza cada operación?</p>
+      </details>
+
+      <div class="code-playground" data-filename="mb2_etapa1_demo.py">
+        <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+class CuentaDemo:
+    def __init__(self, saldo=0):
+        self._saldo = saldo
+
+    def retirar(self, monto):
+        if monto <= 0:
+            raise MontoInvalidoError("Monto inválido")
+        if monto > self._saldo:
+            raise SaldoInsuficienteError("Sin fondos")
+        self._saldo -= monto
+
+c = CuentaDemo(5000)
+for m in [8000, -100]:
+    try:
+        c.retirar(m)
+    except ErrorBanco as err:
+        print(type(err).__name__, "->", err)</textarea>
+      </div>
+
+      <p>Antes de escribir la Etapa 1, repasa el puente directo con el Módulo 13: no estamos tirando el código de <code>CuentaBancaria</code> ni cambiando los nombres de sus métodos públicos. Conservamos exactamente <code>titular</code>, <code>saldo</code> (como <code>@property</code> de solo lectura), <code>moneda="CLP"</code>, <code>depositar(monto)</code> y <code>retirar(monto)</code>. Lo que cambia es la precisión de los errores que emite el dominio: ahora una interfaz gráfica, una API o una suite de pruebas pueden distinguir al instante entre un monto mal ingresado (<code>MontoInvalidoError</code>) y una cuenta sin fondos disponibles (<code>SaldoInsuficienteError</code>).</p>
+
+      <div class="exercise-mount" data-exercise-id="ej-m14-mb-1"></div>
+
+      <h2>2. Etapa 2 (Aplicada): Trazabilidad con <code>logging</code> y contexto atómico</h2>
+      <p>En la segunda etapa incorporas el logger <code>logging.getLogger("minibanco")</code> en <code>MiniBanco.transferir(origen, destino, monto)</code>: cada transferencia exitosa emite un <code>INFO</code> determinista y cada rechazo por fondos o monto emite un <code>WARNING</code> antes de propagar la excepción. Además, envuelves la operación crítica en un gestor de contexto <code>transaccion_atomica(cuenta)</code> que restaura el saldo si algo falla a mitad de camino.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Configuramos <code>minibanco</code> con formato <code>%(levelname)s:%(name)s:%(message)s</code> (sin reloj variable). ¿Qué línea exacta aparecerá al transferir <code>3000</code> CLP de Ana a Luis?</p>
+      </details>
+
+      <div class="code-playground" data-filename="mb2_etapa2_demo.py">
+        <textarea class="code-editor" spellcheck="false">import logging
+import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s:%(name)s:%(message)s",
+    stream=sys.stdout,
+    force=True,
+)
+logger = logging.getLogger("minibanco")
+logger.info("Transferencia Ana->Luis: %d CLP", 3000)
+logger.warning("Rechazo en transferencia: saldo insuficiente")</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: registrar el error y tragarlo sin relanzar</div>
+        <p>Si en <code>transferir()</code> capturas <code>SaldoInsuficienteError</code> para emitir <code>logger.warning(...)</code> pero olvidas escribir <code>raise</code> después, quien llamó a <code>transferir()</code> creerá erróneamente que la transferencia se realizó con éxito.</p>
+      </div>
+
+      <p>Observa cómo colaboran las herramientas de las Lecciones 3 y 4 en esta segunda etapa: el gestor de contexto <code>transaccion_atomica(cuenta)</code> protege el estado en memoria restaurando el saldo original si ocurre cualquier fallo imprevisto dentro del bloque <code>with</code>, mientras que el logger nombrado <code>minibanco</code> deja una bitácora clara y determinista de cada transferencia aprobada (<code>INFO</code>) y de cada rechazo (<code>WARNING</code>) sin depender de <code>print()</code> ni de marcas de tiempo variables.</p>
+
+      <div class="exercise-mount" data-exercise-id="ej-m14-mb-2"></div>
+
+      <h2>3. Etapa 3 (Reto): Persistencia JSON con <code>default=</code> propio y tolerancia a archivo corrupto</h2>
+      <p>En la etapa final dotas a <code>MiniBanco</code> de <code>guardar_json(ruta, fecha)</code> (usando una función <code>default=</code> explícita para serializar <code>datetime</code> a ISO 8601, nunca <code>default=str</code>) y <code>@classmethod cargar_json(cls, ruta)</code>. Si el archivo JSON está dañado (<code>json.JSONDecodeError</code>) o le faltan claves obligatorias (<code>KeyError</code>), debes lanzar <code>PersistenciaBancoError("Archivo de banco corrupto") from err</code> encadenando la causa original.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Guardamos un estado JSON con <code>actualizado</code> como <code>datetime(2026, 11, 30, 12, 0)</code> en el VFS y lo leemos de vuelta. ¿Qué valor tendrá <code>data["actualizado"]</code> en el archivo JSON?</p>
+      </details>
+
+      <div class="code-playground" data-vfs="true" data-filename="mb2_etapa3_demo.py">
+        <textarea class="code-editor" spellcheck="false">import json
+from datetime import datetime
+
+def serializar_banco(obj):
+    if isinstance(obj, datetime):
+        return obj.isoformat()
+    raise TypeError(f"No serializable: {type(obj).__name__}")
+
+estado = {"actualizado": datetime(2026, 11, 30, 12, 0), "cuentas": [{"titular": "Ana", "saldo": 12000}]}
+with open("banco_demo.json", "w", encoding="utf-8") as f:
+    json.dump(estado, f, default=serializar_banco, ensure_ascii=False, indent=2)
+
+with open("banco_demo.json", encoding="utf-8") as f:
+    cargado = json.load(f)
+print("Actualizado:", cargado["actualizado"], "| Cuentas:", len(cargado["cuentas"]))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: ocultar la causa de un JSON corrupto sin <code>from err</code></div>
+        <p>Si traduces <code>json.JSONDecodeError</code> o <code>KeyError</code> a <code>PersistenciaBancoError</code> sin usar <code>raise PersistenciaBancoError(...) from err</code>, el equipo de soporte perderá la línea y columna exacta del archivo dañado almacenada en <code>__cause__</code>.</p>
+      </div>
+
+      <p>Con esta tercera etapa completas la arquitectura de Mini Banco v2: tu banco ya sobrevive entre ejecuciones guardando cuentas y fecha de actualización en JSON mediante un serializador <code>default=</code> explícito, se reconstruye limpiamente desde disco con <code>cargar_json()</code> y responde con <code>PersistenciaBancoError</code> encadenado (<code>raise ... from err</code>) si el archivo está ausente, truncado o le faltan claves obligatorias. En el Módulo 15 llevaremos esta misma base a un paquete profesional con pruebas automatizadas en <code>pytest</code>. Fíjate además en cómo cada etapa del proyecto se apoya directamente en las anteriores sin duplicar responsabilidades: las excepciones de la Etapa 1 (<code>ErrorBanco</code>, <code>MontoInvalidoError</code>, <code>SaldoInsuficienteError</code>) son exactamente las que captura y registra el logger de la Etapa 2; el gestor de contexto <code>transaccion_atomica</code> protege la consistencia en memoria ante cualquier imprevisto; y en la Etapa 3 la serialización JSON con <code>default=serializar_banco</code> reutiliza <code>CuentaBancaria.desde_diccionario()</code> que creaste en el Módulo 13. Cuando una prueba carga un archivo corrupto o incompleto en la Etapa 3, verifica tanto la excepción de dominio (<code>PersistenciaBancoError</code>) como la causa encadenada en <code>__cause__</code> (<code>JSONDecodeError</code> o <code>KeyError</code>). Antes de pasar al siguiente módulo, verifica que las tres etapas se ejecuten de punta a punta respetando la compatibilidad con el Módulo 13: las cuentas siguen usando <code>moneda="CLP"</code>, protegen <code>saldo</code> con <code>@property</code>, registran sus eventos en el logger <code>minibanco</code> y persisten su estado en el sistema de archivos virtual sin dejar archivos corruptos sin diagnosticar. Con Mini Banco v2 terminado, tu código tiene la robustez necesaria para empaquetarlo y automatizar pruebas avanzadas en el Módulo 15. Revisa el checklist final y ejecuta cada etapa verificando también los casos borde y archivos corruptos.</p>
+
+      <div class="exercise-mount" data-exercise-id="ej-m14-mb-3"></div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿Por qué <code>SaldoInsuficienteError</code> hereda de <code>(ErrorBanco, ValueError)</code> en Mini Banco v2?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Permite atrapar específicamente ErrorBanco/SaldoInsuficienteError sin romper código de M13 que aún captura ValueError."><input type="radio" name="m14mbq1" value="a" /> Para distinguir errores de dominio sin romper compatibilidad con código de M13 que captura <code>ValueError</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python permite herencia simple de Exception; aquí es una decisión deliberada de compatibilidad."><input type="radio" name="m14mbq1" value="b" /> Porque Python exige dos padres en toda excepción.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: logging funciona con cualquier excepción."><input type="radio" name="m14mbq1" value="c" /> Porque <code>logging</code> solo acepta <code>ValueError</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M13) ¿Qué método de clase introducido en Mini Banco v1 facilita reconstruir cada cuenta al leer el JSON en <code>cargar_json</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: __add__ suma objetos Dinero."><input type="radio" name="m14mbq2" value="a" /> <code>__add__</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: __slots__ controla atributos de memoria."><input type="radio" name="m14mbq2" value="b" /> <code>__slots__</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: CuentaBancaria.desde_diccionario(datos) construye cada cuenta limpiamente desde cada entrada JSON."><input type="radio" name="m14mbq2" value="c" /> <code>CuentaBancaria.desde_diccionario(datos)</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">3. Al cargar un archivo JSON corrupto en <code>cargar_json</code>, ¿qué debe ocurrir?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: usar default=str es de escritura, no de lectura."><input type="radio" name="m14mbq3" value="a" /> Ignorarlo en silencio con <code>except: pass</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Encadenar con raise PersistenciaBancoError(...) from err informa claramente el fallo preservando __cause__."><input type="radio" name="m14mbq3" value="b" /> Lanzar <code>PersistenciaBancoError</code> encadenado con <code>from err</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: borrar el archivo del usuario sin aviso haría perder evidencia del fallo."><input type="radio" name="m14mbq3" value="c" /> Borrar el archivo automáticamente.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Checklist de autoevaluación (5 ítems)</h3>
+        <ul>
+          <li><code>CuentaBancaria</code> conserva la API de M13 y lanza <code>MontoInvalidoError</code> / <code>SaldoInsuficienteError</code>.</li>
+          <li><code>MiniBanco.transferir</code> registra eventos <code>INFO</code> y <code>WARNING</code> con <code>logging.getLogger("minibanco")</code> y relanza rechazos.</li>
+          <li><code>transaccion_atomica</code> restaura el saldo si ocurre una excepción dentro del bloque <code>with</code>.</li>
+          <li><code>guardar_json</code> usa una función <code>default=</code> propia (sin <code>default=str</code>) para serializar <code>datetime</code>.</li>
+          <li><code>cargar_json</code> detecta archivos corruptos o incompletos lanzando <code>PersistenciaBancoError</code> con <code>raise ... from err</code>.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en el <a href="#m15-leccion-1">Módulo 15: Herramientas del Desarrollador</a> empaquetarás este mismo Mini Banco y escribirás una suite profesional con <code>pytest</code>.</p>
+      </div>

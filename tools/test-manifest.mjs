@@ -48,4 +48,19 @@ const sumEx = committed.modules.reduce((acc, m) => acc + m.exerciseCount, 0);
 assert.equal(sumEx, 366, `Suma de ejercicios esperada 366, obtenida ${sumEx}`);
 assert.equal(committed.totalExercises, 366);
 
+
+// (e) Widgets referenciados existen y no hay widgets muertos
+const usedWidgets = new Set();
+const widgetFiles = committed.widgetFiles || {};
+for (const ch of committed.chapters) {
+  for (const wk of ch.widgets || []) {
+    usedWidgets.add(wk);
+    assert.ok(widgetFiles[wk], `Lección '${ch.id}' referencia widget '${wk}' sin entrada en widgetFiles`);
+    assert.ok(fs.existsSync(path.join(ROOT, widgetFiles[wk])), `Archivo de widget faltante: ${widgetFiles[wk]}`);
+  }
+}
+for (const wk of Object.keys(widgetFiles)) {
+  assert.ok(usedWidgets.has(wk), `Widget '${wk}' (${widgetFiles[wk]}) no se usa en ninguna lección (código muerto)`);
+}
+
 console.log(`✅ test:manifest OK (${committed.totalChapters} capítulos, ${committed.totalExercises} ejercicios, ${fresh.generatedExFiles.size} archivos partidos verificados).`);

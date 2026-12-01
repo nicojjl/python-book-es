@@ -1,0 +1,188 @@
+
+      <h1>Módulo 5 · Lección 2: Trabajar con diccionarios</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m5-leccion-1">M5-L1 (Diccionarios)</a> y <a href="#m4-leccion-3">M4-L3 (if-elif-else)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Leer claves opcionales de forma segura con <code>.get(clave, default)</code> para evitar <code>KeyError</code>.</li>
+            <li>Insertar y actualizar pares conservando el orden de inserción garantizado desde Python 3.7+.</li>
+            <li>Eliminar entradas con <code>del</code> o extraerlas de forma segura con <code>.pop(clave, default)</code>.</li>
+            <li>Agrupar valores con <code>.setdefault()</code> y fusionar diccionarios sin mutarlos usando <code>|</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cuando recibes fichas reales de pasajeros o productos de una feria, casi siempre falta algún dato opcional: un cliente no anotó su correo o un artículo aún no tiene descuento. Si lees <code>ficha["descuento"]</code> directo con corchetes, el programa entero se cae con un <code>KeyError</code>. Aprender a consultar, actualizar y borrar pares de forma defensiva mantiene tus programas estables.
+      </p>
+
+      <h2>1. Lectura directa frente a <code>.get(clave, default)</code> y el <code>KeyError</code></h2>
+      <p>
+        Pedir una clave ausente con corchetes (<code>precios["tomate"]</code>) detiene el script con el mensaje real de Python 3.12: <code>KeyError: 'tomate'</code>. Para claves opcionales, el método <code>d.get(clave, respaldo)</code> devuelve el valor real si la clave existe o el respaldo indicado (o <code>None</code> si no pasas segundo argumento) sin lanzar error ni modificar el diccionario.
+      </p>
+
+      <div class="code-playground" data-filename="error_key_error.py" data-expected-error="KeyError">
+        <textarea class="code-editor" spellcheck="false">precios = {"palta": 3500}
+print(precios["tomate"])</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="lectura_segura_get.py">
+        <textarea class="code-editor" spellcheck="false">ficha = {"pasajero": "Camila", "tarifa": "tne"}
+
+descuento = ficha.get("descuento", 0)
+correo = ficha.get("correo")
+
+print("Descuento:", descuento)
+print("Correo:", correo)</textarea>
+      </div>
+
+      <p>
+        En la línea 3, <code>ficha.get("descuento", 0)</code> consulta la tabla hash por <code>"descuento"</code>; como no existe, retorna el valor de respaldo <code>0</code> sin agregar la clave ni alterar <code>ficha</code>. En la línea 4, al omitir el segundo argumento, <code>.get("correo")</code> devuelve <code>None</code>, que luego puedes validar de forma limpia con <code>if correo is None:</code> según las reglas de PEP 8 vistas en el Módulo 4.</p>
+      <p>
+        ¿Cuándo usar corchetes <code>d[clave]</code> y cuándo <code>d.get(clave, default)</code>? Usa corchetes cuando la clave es <strong>obligatoria</strong> y su ausencia representa un error real en tus datos que quieres detectar de inmediato. Usa <code>.get()</code> cuando la clave es <strong>opcional</strong> y existe un valor por defecto razonable (como <code>0</code> para un descuento o <code>"Sin especificar"</code> para una comuna).
+      </p>
+
+      <h2>2. Agregar, modificar, eliminar (<code>del</code> / <code>.pop()</code>) y orden de inserción</h2>
+      <p>
+        Los diccionarios son mutables y desde <strong>Python 3.7+</strong> garantizan oficialmente el <strong>orden exacto de inserción</strong>: cuando recorras o imprimas el diccionario, las claves aparecerán en el mismo orden en que fueron creadas. Asignar <code>d[clave] = valor</code> inserta la clave al final si era nueva, o actualiza su valor manteniendo su posición original si ya existía.</p>
+      <p>
+        Al escribir diccionarios de varias líneas, sigue el formato PEP 8: llave de apertura al final de la primera línea, cada par indentado con 4 espacios terminado en una coma final (<em>trailing comma</em>) y llave de cierre al margen izquierdo. Para eliminar entradas, usa <code>del d[clave]</code> cuando estés seguro de que la clave existe y quieras descartar su valor, o <code>d.pop(clave, respaldo)</code> cuando necesites recuperar el valor extraído o protegerte contra un <code>KeyError</code> si la clave ya había sido borrada.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m5-2-a">En <code>mutar_y_borrar.py</code> se ejecuta <code>perfil.pop("extra", "ninguno")</code> sobre una clave que no existe. ¿Lanzará <code>KeyError</code> o qué devolverá?</label>
+          <textarea id="pred-m5-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> no lanza error porque pasamos un segundo argumento de respaldo; devuelve <code>"ninguno"</code> y deja <code>perfil</code> sin cambios.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="mutar_y_borrar.py">
+        <textarea class="code-editor" spellcheck="false">perfil = {
+    "usuario": "diego_valpo",
+    "rol": "editor",
+    "token_temp": "abc99",
+}
+perfil["activo"] = True
+del perfil["token_temp"]
+rol_previo = perfil.pop("rol", "invitado")
+faltante = perfil.pop("extra", "ninguno")
+
+print("Rol quitado:", rol_previo, "| Faltante:", faltante)
+print("Perfil final:", perfil)</textarea>
+      </div>
+
+      <h2>3. Agrupar con <code>.setdefault()</code> y fusionar con <code>|</code></h2>
+      <p>
+        Cuando agrupas elementos en listas dentro de un diccionario (por ejemplo, personas por turno o pedidos por comuna), <code>d.setdefault(clave, [])</code> inserta una lista vacía únicamente si la clave todavía no existe y devuelve esa lista lista para encadenar <code>.append()</code>. Además, desde Python 3.9 puedes combinar dos diccionarios sin mutar ninguno de los originales usando el operador de unión <code>d1 | d2</code>: si ambos comparten una clave, el resultado conserva el valor del diccionario de la derecha (<code>d2</code>). Prueba agregar, consultar y borrar claves en la demo interactiva de abajo.
+      </p>
+
+      <div class="code-playground" data-filename="setdefault_y_union.py">
+        <textarea class="code-editor" spellcheck="false">turnos = {}
+turnos.setdefault("mañana", []).append("Ana")
+turnos.setdefault("mañana", []).append("Luis")
+print("Turnos:", turnos)
+
+base = {"tarifa": 700, "zona": "Valparaíso"}
+ajuste = {"tarifa": 250, "pase": "TNE"}
+final = base | ajuste
+print("Fusionado:", final)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Invierte el orden de la unión a <code>ajuste | base</code> en <code>setdefault_y_union.py</code> y observa qué valor gana ahora para la clave <code>"tarifa"</code>. Comprueba también que ni <code>base</code> ni <code>ajuste</code> fueron modificados imprimiendo ambos diccionarios al final. Luego agrega una nueva clave opcional en <code>ajuste</code> y observa cómo aparece al final del diccionario fusionado respetando el orden de inserción garantizado desde Python 3.7+. Esta combinación de <code>.get()</code>, <code>.pop()</code>, <code>.setdefault()</code> y <code>|</code> cubre la inmensa mayoría de las operaciones diarias con diccionarios en proyectos reales.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m5-dict-demo">
+        <div class="widget-title">Demo interactiva "Mi diccionario"</div>
+        <div class="demo-controls">
+          <input type="text" class="judge-inputs-field" id="m5-d-key" placeholder="Clave (ej. edad)" value="puntos" aria-label="Clave" />
+          <input type="text" class="judge-inputs-field" id="m5-d-val" placeholder="Valor (ej. 10)" value="10" aria-label="Valor" />
+        </div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" id="m5-d-set">Agregar / Modificar</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m5-d-get">Consultar con get()</button>
+          <button type="button" class="code-btn btn-viz-del" id="m5-d-del">Eliminar (del)</button>
+          <button type="button" class="code-btn" id="m5-d-reset">↺ Reiniciar</button>
+        </div>
+        <div class="mem-grid" id="m5-d-grid"></div>
+        <div class="demo-code-line" id="m5-d-code"></div>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: llamar dos veces a <code>del d[clave]</code></div>
+        <p>
+          La segunda llamada lanza <code>KeyError</code> porque la clave ya no existe. Cuando una clave pueda estar ausente, usa <code>d.pop(clave, None)</code> en lugar de <code>del</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: confundir valor <code>None</code> con clave ausente en <code>.get()</code></div>
+        <p>
+          Si <code>d = {"correo": None}</code>, entonces <code>d.get("correo")</code> devuelve <code>None</code> igual que si la clave no existiera. Para distinguir ambos casos con precisión, verifica primero <code>if "correo" in d:</code> antes de consultar su valor. Ese hábito te evita confundir un campo que el usuario dejó vacío a propósito con una clave que nunca existió en la ficha original, especialmente cuando procesas registros provenientes de formularios web o archivos externos.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m5-l2">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. (Esta lección) Tienes <code>stock = {"pan": 12}</code> y ejecutas <code>stock.get("queso", 0)</code>. ¿Qué ocurre?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! Devuelve el respaldo 0 y mantiene stock sin cambios."><input type="radio" name="qm5l2_1" value="a" /> Devuelve <code>0</code> sin modificar <code>stock</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: .get() nunca agrega la clave al diccionario (eso lo hace .setdefault())."><input type="radio" name="qm5l2_1" value="b" /> Agrega <code>"queso": 0</code> dentro de <code>stock</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: el propósito de .get() es justamente evitar KeyError."><input type="radio" name="qm5l2_1" value="c" /> Lanza <code>KeyError: 'queso'</code>.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">2. (Repaso M4) Si <code>correo = ficha.get("correo")</code> puede devolver <code>None</code>, ¿cómo lo compruebas siguiendo PEP 8?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: PEP 8 prohíbe == None y exige el operador is."><input type="radio" name="qm5l2_2" value="a" /> <code>if correo == None:</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! is None compara identidad contra el objeto único None según PEP 8."><input type="radio" name="qm5l2_2" value="b" /> <code>if correo is None:</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: not correo is None es menos legible que correo is not None."><input type="radio" name="qm5l2_2" value="c" /> <code>if not correo is None:</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. (Aplicación) ¿Qué devuelve <code>{"a": 1, "b": 2} | {"b": 9, "c": 3}</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: en d1 | d2, para claves repetidas prevalece el valor del diccionario de la derecha."><input type="radio" name="qm5l2_3" value="a" /> <code>{"a": 1, "b": 2, "c": 3}</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: el operador | es válido para fusionar diccionarios desde Python 3.9."><input type="radio" name="qm5l2_3" value="b" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Combina ambos diccionarios en uno nuevo y el valor 9 de la derecha sobrescribe a 2."><input type="radio" name="qm5l2_3" value="c" /> <code>{"a": 1, "b": 9, "c": 3}</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>d[k]</code> exige que la clave exista o lanza <code>KeyError</code>; <code>d.get(k, default)</code> es seguro para campos opcionales.</li>
+        <li>Los diccionarios conservan el orden de inserción (Python 3.7+).</li>
+        <li><code>del d[k]</code> descarta una clave existente; <code>d.pop(k, default)</code> la extrae de forma segura.</li>
+        <li><code>d.setdefault(k, [])</code> inicializa una lista solo si falta y la devuelve para agregar elementos.</li>
+        <li><code>d1 | d2</code> crea un nuevo diccionario fusionado donde gana el valor de la derecha sin modificar ninguno de los dos diccionarios originales. Si en cambio necesitas actualizar un diccionario existente en su sitio, existe la versión <code>d1 |= d2</code> (equivalente a <code>d1.update(d2)</code>). Recuerda también que el segundo argumento de <code>setdefault(k, expr)</code> se evalúa siempre antes de llamar al método, así que úsalo únicamente con valores simples como <code>[]</code> o <code>0</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m5-leccion-3">Lección 3 (Recorrer un diccionario)</a> aprenderás a iterar sobre claves, valores y pares con <code>.items()</code>, <code>sorted()</code> y <code>set()</code> sin caer en <code>RuntimeError</code> ni perder datos por modificar el diccionario mientras lo recorres en un bucle.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-6-1"></div>
+      <div class="exercise-judge" data-exercise-id="ej-6-2"></div>
+      <div class="exercise-judge" data-exercise-id="ej-6-3"></div>
+    

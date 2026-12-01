@@ -1,0 +1,175 @@
+<h1>Proyecto: Mini Banco v5 — Ingesta de texto y reportes</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m16-proyecto-minibanco-v4">Mini Banco v4 (M16)</a> y <a href="#m17-leccion-3">Proyecto Texto (M17-L5)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar este proyecto podrás:</strong>
+    <ul>
+      <li>Importar extractos de texto validados con regex con grupos con nombre sin abortar ante líneas corruptas.</li>
+      <li>Aplicar movimientos sobre <code>IndiceCuentas</code> de M16 respetando todas las invariantes previas.</li>
+      <li>Generar cartolas tabulares alineadas y glosas recortadas con <code>textwrap.shorten</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<p>Hasta el Módulo 16 tu <strong>Mini Banco v4</strong> ya gestionaba cuentas con <code>IndiceCuentas</code> en O(1), buscaba movimientos en O(log n), despachaba transferencias con cola FIFO y detectaba triangulaciones en grafos. Pero en la operación diaria de una cooperativa o fintech latinoamericana, los movimientos de corresponsales externos casi nunca llegan como objetos Python listos: llegan como <strong>extractos de texto plano</strong> con fechas, tipos, cuentas, montos y glosas llenas de espacios extra, tildes en NFD y alguna que otra línea corrupta.</p>
+
+<h2>1. Qué hereda de Mini Banco v4 y qué añade v5</h2>
+<p>Siguiendo la regla de continuidad de <code>docs/MINIBANCO.md</code>, Mini Banco v5 <strong>no reescribe</strong> las clases ni las invariantes de v1–v4: parte directamente de <code>IndiceCuentas</code> (saldos no negativos, identificadores únicos, errores explícitos <code>ValueError</code> y <code>KeyError</code>) y construye encima una tubería de texto en tres etapas limpias:</p>
+<ul>
+  <li><strong>Etapa 1 (Normalización y validación de líneas con regex):</strong> normaliza cada línea a <code>NFC</code>, valida el formato <code>YYYY-MM-DD | TIPO | CUENTA | MONTO | GLOSA</code> mediante un patrón compilado con grupos con nombre y rechaza líneas mal formadas registrando su número de línea sin interrumpir el resto del lote.</li>
+  <li><strong>Etapa 2 (Ingesta sobre <code>IndiceCuentas</code> de M16):</strong> aplica cada movimiento válido (<code>ABONO</code> suma saldo, <code>CARGO</code> descuenta saldo solo si hay fondos suficientes) manteniendo intactas las invariantes de v4 y reportando por separado los rechazos de formato y los rechazos de negocio.</li>
+  <li><strong>Etapa 3 (Reporte tabular formateado):</strong> produce una cartola profesional alineada con <span lang="en">f-strings</span> (<code>:&lt;</code>, <code>:&gt;</code>, <code>:,d</code>) y glosas recortadas con <code>textwrap.shorten</code> para que ninguna columna se desborde.</li>
+</ul>
+
+<p>Esta evolución refleja un escenario muy frecuente en ingeniería de software real: el núcleo del negocio ya funciona y tiene pruebas sólidas (tu <code>IndiceCuentas</code> y las invariantes de Mini Banco v1–v4), pero aparece un nuevo canal de entrada externo que no puedes controlar —en este caso, extractos de texto enviados por corresponsales o cajas vecinas—. Reescribir el núcleo desde cero introduciría regresiones innecesarias; en cambio, construir una <strong>capa adaptadora de texto</strong> delante de <code>IndiceCuentas</code> aísla toda la complejidad de Unicode, expresiones regulares y limpieza de glosas en funciones pequeñas, puras y fáciles de probar.</p>
+<p>Observa cómo cada pieza del Módulo 17 cumple un rol específico dentro de esta capa adaptadora: la normalización <code>NFC</code> evita que una glosa con tilde descompuesta desalinee el reporte o rompa una búsqueda por texto; el patrón compilado con <code>re.VERBOSE</code> y grupos con nombre valida fecha, tipo de operación, formato de cuenta, monto entero positivo y glosa no vacía en un solo paso verificable; el manejo explícito de errores por fila separa rechazos de formato de rechazos de negocio (como cuenta inexistente o saldo insuficiente); y el formateador final con <span lang="en">f-strings</span> y <code>textwrap.shorten</code> entrega una cartola legible tanto para auditoría humana como para pruebas automatizadas.</p>
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>Si un extracto tiene 2 líneas válidas y 1 línea corrupta en la fila 2, ¿qué saldo final debe quedar en <code>CL-01</code> y cuántas líneas se rechazan?</p></details>
+<h2>2. Demostración integrada sobre Mini Banco v4</h2>
+<p>Ejecuta este playground para observar cómo Mini Banco v5 importa un extracto con tildes descompuestas (NFD) y una línea mal formada, aplica los movimientos válidos sobre <code>IndiceCuentas</code> de M16 y genera el reporte final sin caerse.</p>
+<div class="code-playground" data-filename="minibanco_v5_demo.py">
+  <textarea class="code-editor" spellcheck="false">import re
+import textwrap
+import unicodedata
+
+# Reutilizamos exactamente IndiceCuentas de Mini Banco v4 (M16)
+class IndiceCuentas:
+    def __init__(self):
+        self._cuentas = {}
+
+    def registrar(self, cuenta_id, titular, saldo):
+        if saldo < 0:
+            raise ValueError("Saldo inicial no puede ser negativo")
+        if cuenta_id in self._cuentas:
+            raise ValueError("Cuenta duplicada")
+        self._cuentas[cuenta_id] = {"id": cuenta_id, "titular": titular, "saldo": saldo}
+
+    def obtener(self, cuenta_id):
+        if cuenta_id not in self._cuentas:
+            raise KeyError(cuenta_id)
+        return self._cuentas[cuenta_id]
+
+PATRON_LINEA = re.compile(r"""
+    ^(?P<fecha>\d{4}-\d{2}-\d{2})\s*\|\s*
+    (?P<tipo>ABONO|CARGO)\s*\|\s*
+    (?P<cuenta>[A-Z]{2}-\d{2,4})\s*\|\s*
+    (?P<monto>[1-9]\d*)\s*\|\s*
+    (?P<glosa>.+)$
+""", re.VERBOSE)
+
+extracto = """
+2026-11-28 | ABONO | CL-01 | 45000 | Depo\\u0301sito   remuneración
+LINEA CORRUPTA SIN SEPARADORES
+2026-11-29 | CARGO | CL-01 | 12500 | Pago cuenta luz departamento Valparaíso centro
+""".strip()
+
+banco = IndiceCuentas()
+banco.registrar("CL-01", "Camila Rojas", 10000)
+
+validos, rechazadas = [], []
+for num, linea in enumerate(extracto.splitlines(), 1):
+    limpia = unicodedata.normalize("NFC", linea).strip()
+    m = PATRON_LINEA.fullmatch(limpia)
+    if not m:
+        rechazadas.append((num, limpia))
+        continue
+    datos = m.groupdict()
+    datos["monto"] = int(datos["monto"])
+    datos["glosa"] = " ".join(datos["glosa"].split())
+    cta = banco.obtener(datos["cuenta"])
+    if datos["tipo"] == "ABONO":
+        cta["saldo"] += datos["monto"]
+    else:
+        cta["saldo"] -= datos["monto"]
+    validos.append(datos)
+
+print(f"Procesados: {len(validos)} | Rechazadas: {len(rechazadas)} | Saldo final: {banco.obtener('CL-01')['saldo']:,d}")
+for mov in validos:
+    glosa_corta = textwrap.shorten(mov["glosa"], width=24, placeholder="...")
+    print(f"{mov['fecha']}  {mov['tipo']:<5}  {mov['monto']:>8,d}  {glosa_corta:<24}")</textarea>
+</div>
+
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Abortar todo el lote ante una línea inválida:</strong> si lanzas una excepción sin capturar en la línea 2 del extracto, pierdes los 500 movimientos válidos que venían después. En procesamiento por lotes, captura los errores por línea, regístralos con su número de fila y continúa con el resto.
+</div>
+
+<p>Esta separación entre errores de formato y errores de negocio resulta clave cuando un equipo de soporte revisa por qué se rechazó una transferencia: un código de cuenta mal escrito se corrige en el archivo origen, mientras que un saldo insuficiente requiere aprobación financiera.</p>
+<h2>3. Validación de casos borde en extractos reales</h2>
+<p>En extractos bancarios reales aparecen líneas en blanco, montos en cero o negativos (<code>-500</code> o <code>0</code>) y cuentas que no existen en el índice. Comprueba cómo se filtran antes de tocar los saldos.</p>
+<div class="code-playground" data-filename="minibanco_v5_bordes.py">
+  <textarea class="code-editor" spellcheck="false">import re
+
+PATRON = re.compile(r"^(?P<fecha>\d{4}-\d{2}-\d{2})\s*\|\s*(?P<tipo>ABONO|CARGO)\s*\|\s*(?P<cuenta>[A-Z]{2}-\d{2,4})\s*\|\s*(?P<monto>[1-9]\d*)\s*\|\s*(?P<glosa>.+)$")
+
+pruebas = [
+    "2026-11-30 | ABONO | CL-01 | 0 | Monto cero invalido",
+    "2026-11-30 | RETIRO | CL-01 | 5000 | Tipo no permitido",
+    "2026-11-30 | CARGO | CL-01 | 5000 | Compra supermercado",
+]
+for p in pruebas:
+    print(bool(PATRON.fullmatch(p)), "<-", p)</textarea>
+</div>
+
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Permitir <code>\d+</code> en el monto:</strong> el patrón <code>\d+</code> acepta <code>"0"</code> o <code>"000"</code>, violando la invariante de Mini Banco de que todo movimiento debe tener monto estrictamente positivo. Usar <code>[1-9]\d*</code> rechaza el cero desde la propia regex.
+</div>
+
+<h2>4. Prueba de formato de reporte vacío y glosas largas</h2>
+<p>Antes de resolver las tres etapas evaluadas, comprueba que tu generador de reporte produzca encabezados claros incluso cuando una cuenta no tiene movimientos en el periodo.</p>
+<div class="code-playground" data-filename="minibanco_v5_reporte_vacio.py">
+  <textarea class="code-editor" spellcheck="false">import textwrap
+
+def render_cartola(cuenta_id, saldo, movimientos):
+    lineas = [f"CARTOLA {cuenta_id} | SALDO: {saldo:,d}", "-" * 48]
+    if not movimientos:
+        lineas.append("(Sin movimientos registrados)")
+        return "\\n".join(lineas)
+    for m in movimientos:
+        glosa = textwrap.shorten(m["glosa"], width=22, placeholder="...")
+        lineas.append(f"{m['fecha']} | {m['tipo']:<5} | {m['monto']:>8,d} | {glosa}")
+    return "\\n".join(lineas)
+
+print(render_cartola("CL-99", 0, []))</textarea>
+</div>
+
+<h2>Etapas del proyecto Mini Banco v5</h2>
+<p>Completa las tres etapas en orden progresivo: Etapa 1 (guiada), Etapa 2 (aplicada sobre <code>IndiceCuentas</code> de M16) y Etapa 3 (reto de reporte formateado).</p>
+<div class="exercise-mount" data-exercise-id="ej-m17-mb-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-m17-mb-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-m17-mb-3"></div>
+
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">1. ¿Qué debe hacer el importador de Mini Banco v5 cuando encuentra una línea mal formada en la fila 3 de un extracto de 20 líneas?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: una línea defectuosa no debe impedir procesar las líneas válidas."><input type="radio" name="m17mbq1" value="a" /> Detener el proceso y descartar las 17 líneas siguientes.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Así se conserva la resiliencia y la trazabilidad del lote."><input type="radio" name="m17mbq1" value="b" /> Registrar la fila 3 en la lista de errores y continuar procesando el resto.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: viola la invariante de montos estrictamente positivos."><input type="radio" name="m17mbq1" value="c" /> Reemplazar el monto por 0 e insertarla igual.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M16: ¿qué excepción lanza <code>IndiceCuentas.obtener()</code> cuando un extracto menciona una cuenta inexistente?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Y Mini Banco v5 debe capturarla para registrar el error de negocio sin abortar el lote."><input type="radio" name="m17mbq2" value="a" /> <code>KeyError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: IndiceCuentas usa un diccionario hash, no índices numéricos."><input type="radio" name="m17mbq2" value="b" /> <code>IndexError</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no hay división en la búsqueda por clave."><input type="radio" name="m17mbq2" value="c" /> <code>ZeroDivisionError</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">3. ¿Por qué el patrón de monto usa <code>[1-9]\d*</code> en lugar de <code>\d+</code>?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: \d+ acepta cualquier secuencia de dígitos, incluido 0."><input type="radio" name="m17mbq3" value="a" /> Porque <code>\d+</code> no acepta números mayores que 9.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Refuerza directamente la invariante de montos positivos."><input type="radio" name="m17mbq3" value="b" /> Para rechazar montos iguales a 0 o con ceros iniciales desde la validación regex.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: \d+ es completamente válido."><input type="radio" name="m17mbq3" value="c" /> Porque Python 3.12 eliminó <code>\d+</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+
+<div class="callout callout-note">
+  <strong>Checklist de autoevaluación (Mini Banco v5):</strong><br>
+  ☐ Todas las glosas quedan normalizadas en <code>NFC</code> y sin espacios duplicados.<br>
+  ☐ Las líneas mal formadas, tipos inválidos o montos en 0 se rechazan con su número de línea sin detener el lote.<br>
+  ☐ La Etapa 2 reutiliza <code>IndiceCuentas</code> de M16 y rechaza sobregiros o cuentas inexistentes.<br>
+  ☐ El reporte final alinea fechas, tipos y montos con separador de miles y recorta glosas largas con <code>textwrap.shorten</code>.<br>
+  <strong>Qué sigue:</strong> en el <strong>Módulo 18</strong> cerrarás la carrera profesional del libro integrando concurrencia, redes/APIs y la versión final del Mini Banco.
+</div>

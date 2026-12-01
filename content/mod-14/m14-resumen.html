@@ -1,0 +1,56 @@
+
+      <h1>Resumen del Módulo 14: Errores, Recursos y Datos Estructurados</h1>
+
+      <h2>Mapa del módulo</h2>
+      <p>En este módulo llevaste tus programas desde código que solo funciona en el camino feliz hasta software resiliente, observable y capaz de persistir datos reales de forma segura. Cada lección resolvió una necesidad práctica de ingeniería que ahora se integra directamente sobre Mini Banco v1:</p>
+      <ul>
+        <li><strong><a href="#m14-leccion-1">Lección 1 — Flujo de excepciones y tracebacks</a>:</strong> aprendiste a leer tracebacks de abajo hacia arriba, separar <code>try / except / else / finally</code> y evitar tanto <code>except:</code> desnudo como <code>return</code> dentro de <code>finally</code>.</li>
+        <li><strong><a href="#m14-l2">Lección 2 — Excepciones propias y <code>raise ... from</code></a>:</strong> diseñaste jerarquías heredadas de <code>Exception</code> con atributos de contexto y preservaste causas técnicas mediante <code>__cause__</code>.</li>
+        <li><strong><a href="#m14-leccion-2">Lección 3 — Administradores de contexto</a>:</strong> creaste tus propios bloques <code>with</code> con <code>__enter__</code>/<code>__exit__</code> y <code>@contextlib.contextmanager</code> protegido con <code>try / finally</code>.</li>
+        <li><strong><a href="#m14-leccion-3">Lección 4 — Registro con <code>logging</code></a>:</strong> reemplazaste <code>print()</code> por niveles de severidad, loggers nombrados, formateo perezoso y salidas deterministas para pruebas.</li>
+        <li><strong><a href="#m14-leccion-4">Lección 5 — Archivos y rutas (<code>pathlib</code> y <code>csv</code>)</a>:</strong> manipulaste rutas portables y tablas con <code>DictReader</code>/<code>DictWriter</code> y <code>newline=""</code>.</li>
+        <li><strong><a href="#m14-l6">Lección 6 — Datos estructurados (<code>json</code> y <code>datetime</code>)</a>:</strong> serializaste fechas con un <code>default=</code> explícito (sin <code>default=str</code>) y toleraste <code>JSONDecodeError</code> y <code>KeyError</code>.</li>
+      </ul>
+
+      <h2>Errores reales de Python 3.12 para recordar</h2>
+      <ul>
+        <li><code>ZeroDivisionError: division by zero</code> y tracebacks leídos siempre de abajo hacia arriba.</li>
+        <li><code>FileNotFoundError</code> al leer rutas o CSV inexistentes.</li>
+        <li><code>TypeError: Object of type datetime is not JSON serializable</code> al omitir un <code>default=</code> explícito.</li>
+        <li><code>json.decoder.JSONDecodeError</code> y <code>KeyError</code> al cargar archivos JSON corruptos o incompletos.</li>
+      </ul>
+
+      <h2>Siguiente paso</h2>
+      <p>Evoluciona tu aplicación del Módulo 13 construyendo <a href="#m14-proyecto-minibanco-v2">Mini Banco v2</a> antes de empaquetarlo y probarlo profesionalmente con <code>pytest</code> en el <a href="#m15-leccion-1">Módulo 15</a>.</p>
+
+      <h2>Insignias del Módulo 14</h2>
+      <div id="m14-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m14-b1"><div class="mod-badge-title">🚨 Lanzador de excepciones</div><div class="mod-badge-desc">Lección 1 o E14.1 y E14.2.</div></div>
+        <div class="mod-badge" data-badge-id="m14-b2"><div class="mod-badge-title">🧹 Gestor de contextos</div><div class="mod-badge-desc">Lección 2 o E14.3 y E14.4.</div></div>
+        <div class="mod-badge" data-badge-id="m14-b3"><div class="mod-badge-title">📜 Bitácora</div><div class="mod-badge-desc">Lección 3 o E14.5.</div></div>
+        <div class="mod-badge" data-badge-id="m14-b4"><div class="mod-badge-title">🗄️ Archivista</div><div class="mod-badge-desc">Lección 4 o E14.6 y E14.7.</div></div>
+      </div>
+
+      <h2>Hoja de trucos</h2>
+      <div class="demo-controls">
+        <button type="button" id="m14-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m14-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Quiz final del Módulo 14 (10 preguntas)</h2>
+      <div id="mod14-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿De qué clase suelen heredar las excepciones personalizadas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q1" value="a" /> <code>BaseObject</code></label><label class="quiz-option"><input type="radio" name="m14q1" value="b" /> <code>Exception</code></label><label class="quiz-option"><input type="radio" name="m14q1" value="c" /> <code>ErrorBase</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">2. ¿Cuándo se ejecuta el bloque <code>finally</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q2" value="a" /> Solo si hay error.</label><label class="quiz-option"><input type="radio" name="m14q2" value="b" /> Solo si no hay error.</label><label class="quiz-option"><input type="radio" name="m14q2" value="c" /> Siempre, ocurra o no una excepción.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">3. ¿Qué significa EAFP en Python?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q3" value="a" /> Intentar la operación dentro de <code>try-except</code> en lugar de comprobar todo antes.</label><label class="quiz-option"><input type="radio" name="m14q3" value="b" /> Usar solo <code>assert</code> para validar.</label><label class="quiz-option"><input type="radio" name="m14q3" value="c" /> Usar <code>except:</code> desnudo.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">4. ¿Qué dos métodos definen el protocolo de un administrador de contexto en una clase?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q4" value="a" /> <code>__open__</code> y <code>__close__</code></label><label class="quiz-option"><input type="radio" name="m14q4" value="b" /> <code>__enter__</code> y <code>__exit__</code></label><label class="quiz-option"><input type="radio" name="m14q4" value="c" /> <code>__start__</code> y <code>__stop__</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">5. ¿Qué decorador permite crear un <span lang="en">context manager</span> usando una función con <code>yield</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q5" value="a" /> <code>@dataclass</code></label><label class="quiz-option"><input type="radio" name="m14q5" value="b" /> <code>@wraps</code></label><label class="quiz-option"><input type="radio" name="m14q5" value="c" /> <code>@contextlib.contextmanager</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">6. ¿Qué método de <code>logging</code> registra además el <span lang="en">traceback</span> dentro de un bloque <code>except</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q6" value="a" /> <code>logger.exception(...)</code></label><label class="quiz-option"><input type="radio" name="m14q6" value="b" /> <code>logger.debug(...)</code></label><label class="quiz-option"><input type="radio" name="m14q6" value="c" /> <code>logger.print(...)</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">7. En <code>pathlib</code>, ¿qué método lee todo el texto de un <code>Path</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q7" value="a" /> <code>read_all()</code></label><label class="quiz-option"><input type="radio" name="m14q7" value="b" /> <code>read_text()</code></label><label class="quiz-option"><input type="radio" name="m14q7" value="c" /> <code>load_str()</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">8. ¿Qué clase del módulo <code>csv</code> devuelve cada fila como un diccionario usando la cabecera?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q8" value="a" /> <code>csv.reader</code></label><label class="quiz-option"><input type="radio" name="m14q8" value="b" /> <code>csv.writer</code></label><label class="quiz-option"><input type="radio" name="m14q8" value="c" /> <code>csv.DictReader</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">9. ¿Qué parámetro de <code>json.dumps()</code> mantiene tildes y ñ sin escaparlas como <code>\\u00f1</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q9" value="a" /> <code>ensure_ascii=False</code></label><label class="quiz-option"><input type="radio" name="m14q9" value="b" /> <code>indent=2</code></label><label class="quiz-option"><input type="radio" name="m14q9" value="c" /> <code>utf8=True</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">10. ¿Qué clase de <code>datetime</code> representa una duración o diferencia entre dos fechas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m14q10" value="a" /> <code>strptime</code></label><label class="quiz-option"><input type="radio" name="m14q10" value="b" /> <code>timedelta</code></label><label class="quiz-option"><input type="radio" name="m14q10" value="c" /> <code>strftime</code></label></div></div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>

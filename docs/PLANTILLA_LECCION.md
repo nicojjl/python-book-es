@@ -178,3 +178,10 @@ En `data/exercises.js`:
 
 - **Playgrounds (`.code-playground`):** admite opcionalmente `data-args='["--opcion", "valor"]'` (JSON válido de cadenas). Tanto el navegador (`app.js` → `js/pyodide.js` → `js/pyodide.worker.js`) como `tools/validate.mjs` establecen `sys.argv = ["script.py", *args]` antes de ejecutar el bloque.
 - **Tests de ejercicios (`data/exercises.js`):** cada caso `t` puede incluir `args: ["--opcion", "valor"]`, inyectado con exactamente el mismo formato en `js/judge.js` y `tools/validate.mjs`.
+
+
+---
+
+## Dónde editar el HTML de cada lección
+
+El HTML fuente de cada lección vive en `content/<moduleId>/<chapterId>.html`. Los archivos `data/mod*.js` e `intro.js` son artefactos generados para mantener compatibilidad sin paso de build en producción: tras editar un `.html` en `content/`, ejecuta `npm run build` y `npm test`.

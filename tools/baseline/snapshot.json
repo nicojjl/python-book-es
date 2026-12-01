@@ -1,0 +1,2545 @@
+{
+  "counts": {
+    "chapters": 165,
+    "exercises": 366,
+    "playgrounds": 445,
+    "solutions": 350,
+    "astChecks": 1445
+  },
+  "chapters": {
+    "portada": {
+      "htmlSha256": "119eb1c771d445d1fe3459a37d2501225da6ea5e420565841124e2e0b1207ec8",
+      "widgets": []
+    },
+    "m0-leccion-1": {
+      "htmlSha256": "0114c0dfec50e12d87bbbcd48bc7112d9307d43f9484cf34926928c2c7880c85",
+      "widgets": [
+        "exercise:ej-m0-1-1",
+        "exercise:ej-m0-1-2",
+        "exercise:ej-m0-1-3"
+      ]
+    },
+    "m0-leccion-2": {
+      "htmlSha256": "e7ce7e6f7d207f363223ce7ca907509789b341895dc975d975c2ebe86829b5fc",
+      "widgets": [
+        "m0-algo-check",
+        "m0-algo-list",
+        "m0-algo-reset",
+        "m0-algo-sorter",
+        "m0-algo-status"
+      ]
+    },
+    "m0-leccion-3": {
+      "htmlSha256": "1f24815e86ab2ea790c18aa2d827c7ea51e20b0e11451c90c6dc816250cb4965",
+      "widgets": []
+    },
+    "m0-leccion-4": {
+      "htmlSha256": "a637cb880984dcc901bdcb23d3d52033281dbe66e59f2651804ce756712c4903",
+      "widgets": [
+        "exercise:ej-m0-4-1",
+        "exercise:ej-m0-4-2",
+        "exercise:ej-m0-4-3"
+      ]
+    },
+    "m0-leccion-5": {
+      "htmlSha256": "5c23afece88474fec8e17f22f1fc49c71ece682f5914c2e6507911769aa146ea",
+      "widgets": [
+        "exercise:ej-m0-5-1",
+        "exercise:ej-m0-5-2",
+        "exercise:ej-m0-5-3"
+      ]
+    },
+    "m0-diagnostico": {
+      "htmlSha256": "09613c066376a52093b3c79d22639f44dcf57934a237267b7fa36016895a0c79",
+      "widgets": []
+    },
+    "m1-leccion-1": {
+      "htmlSha256": "bf6f17864cefbc5237cee2cde3fff5e50d5c55dc48b5a3104f09a1ad452875c9",
+      "widgets": [
+        "exercise:ej-m1-1-1",
+        "exercise:ej-m1-1-2",
+        "exercise:ej-m1-1-3",
+        "m1-flow-diagram",
+        "m1-flow-sim-btn",
+        "m1-flow-status"
+      ]
+    },
+    "m1-leccion-2": {
+      "htmlSha256": "85308b3d44f999dd06525be96d7ce9e278199c26350e327bb62ab339de75f99e",
+      "widgets": [
+        "exercise:ej-2-1",
+        "exercise:ej-2-2",
+        "exercise:ej-m1-2-3",
+        "m1-vars-code",
+        "m1-vars-explain",
+        "m1-vars-grid",
+        "m1-vars-memory"
+      ]
+    },
+    "m1-leccion-3": {
+      "htmlSha256": "a8099f0c7995ca27b464423488d7663ff127158647f78b5c46b5a2c7b1edb073",
+      "widgets": [
+        "exercise:ej-2-3",
+        "exercise:ej-2-4",
+        "exercise:ej-2-5",
+        "exercise:ej-2-6",
+        "exercise:ej-2-7",
+        "m1-slice-end",
+        "m1-slice-end-val",
+        "m1-slice-start",
+        "m1-slice-start-val",
+        "m1-slice-step",
+        "m1-slice-step-val",
+        "m1-str-chars",
+        "m1-str-code",
+        "m1-str-input",
+        "m1-string-lab"
+      ]
+    },
+    "m1-leccion-4": {
+      "htmlSha256": "5f2daab14ef2e4fb616e5c61bf21b0ad8770c3a5ba04a99e28db9962126f4be4",
+      "widgets": [
+        "exercise:ej-2-8",
+        "exercise:ej-2-9",
+        "exercise:ej-suma-input",
+        "m1-div-a",
+        "m1-div-a-val",
+        "m1-div-b",
+        "m1-div-b-val",
+        "m1-div-cards",
+        "m1-div-groups",
+        "m1-div-lab",
+        "m1-ieee-lab"
+      ]
+    },
+    "m1-leccion-5": {
+      "htmlSha256": "61b4a96f48b7e1ba858353139e769214282ff34632fd14c70bf28d7d0fa4b646",
+      "widgets": [
+        "exercise:ej-2-10",
+        "exercise:ej-m1-5-2",
+        "m1-comments-toggle"
+      ]
+    },
+    "m1-leccion-6": {
+      "htmlSha256": "b8ddab7c79b277afb9947fb8759555122991e054db30a944f4d296bf9a6fe0c5",
+      "widgets": [
+        "exercise:ej-2-11",
+        "exercise:ej-m1-6-2"
+      ]
+    },
+    "m1-resumen": {
+      "htmlSha256": "0c2cd47a60e9b486f6d75fe9e9f225c4c4a58073ea6e3d3ae163ce5a52b5d779",
+      "widgets": []
+    },
+    "m2-leccion-1": {
+      "htmlSha256": "2e7ce4007a214151221580c02089baba39dba64ddac4405a6218256eed0012a3",
+      "widgets": [
+        "exercise:ej-3-1",
+        "exercise:ej-3-2",
+        "exercise:ej-3-3",
+        "m2-index-cells",
+        "m2-index-readout",
+        "m2-index-visualizer"
+      ]
+    },
+    "m2-leccion-2": {
+      "htmlSha256": "c6877d356aae58eb378c1beabb7173ab5b9945a55d5b20f20ed4330c58aa228f",
+      "widgets": [
+        "exercise:ej-3-4",
+        "exercise:ej-3-5",
+        "exercise:ej-3-6",
+        "exercise:ej-3-7",
+        "m2-mutator-cells",
+        "m2-mutator-code",
+        "m2-mutator-demo",
+        "m2-mutator-popped"
+      ]
+    },
+    "m2-leccion-3": {
+      "htmlSha256": "0ad7e32535e8807003b8c0a45a545ae51da8340a635a0f0337d3f206317f4a17",
+      "widgets": [
+        "exercise:ej-3-10",
+        "exercise:ej-3-8",
+        "exercise:ej-3-9",
+        "m2-sort-demo",
+        "m2-sort-orig-badge",
+        "m2-sort-orig-cells",
+        "m2-sort-output",
+        "m2-sort-res-cells",
+        "m2-sort-stepper",
+        "m2-stepper-cells",
+        "m2-stepper-dataset",
+        "m2-stepper-explain",
+        "m2-stepper-next",
+        "m2-stepper-pause",
+        "m2-stepper-play",
+        "m2-stepper-reset",
+        "m2-stepper-rev"
+      ]
+    },
+    "m2-leccion-4": {
+      "htmlSha256": "d8ed3c8d8ec96022bdf5718cb5440bcbc5e03c043acdde39f729a71ac04016ef",
+      "widgets": [
+        "exercise:ej-3-11",
+        "exercise:ej-m2-4-2",
+        "m2-bounds-lab",
+        "m2-game-feedback",
+        "m2-game-next",
+        "m2-game-prompt",
+        "m2-index-game"
+      ]
+    },
+    "m2-resumen": {
+      "htmlSha256": "cf5733199aed57025113b32138b3794f1f0742a0386208eb99a4988c2ab1082b",
+      "widgets": [
+        "m2-badges",
+        "m2-cheat-table",
+        "m2-download-cheat",
+        "m2-print-cheat"
+      ]
+    },
+    "m3-leccion-1": {
+      "htmlSha256": "35e00b10066011bacc5cebdc2992391a2809b629f71eb7a26ade11a022eb05c4",
+      "widgets": [
+        "exercise:ej-m3-1-1",
+        "exercise:ej-m3-1-2",
+        "m3-for-cells",
+        "m3-for-next",
+        "m3-for-play",
+        "m3-for-reset",
+        "m3-for-status",
+        "m3-for-stepper",
+        "m3-indent-code",
+        "m3-indent-demo",
+        "m3-indent-out",
+        "m3-indent-toggle"
+      ]
+    },
+    "m3-leccion-2": {
+      "htmlSha256": "9e47d9ad89f22812ebf5602284d94a2e8af2bc8fbaddd4f3d8ec12f9648e5967",
+      "widgets": [
+        "exercise:ej-4-1",
+        "exercise:ej-4-2",
+        "m3-det-code",
+        "m3-det-counter",
+        "m3-det-feedback",
+        "m3-det-next",
+        "m3-indent-detective"
+      ]
+    },
+    "m3-leccion-3": {
+      "htmlSha256": "90fdbe6cd5ada02800c550a5b7ca0528e939a0bab9dcd2722d1ac4268dcc23cb",
+      "widgets": [
+        "exercise:ej-4-3",
+        "exercise:ej-4-4",
+        "exercise:ej-4-5",
+        "exercise:ej-4-6",
+        "exercise:ej-4-7",
+        "exercise:ej-4-8",
+        "exercise:ej-4-9",
+        "m3-comp-cells",
+        "m3-comp-code",
+        "m3-comp-expr",
+        "m3-comp-lab",
+        "m3-range-builder",
+        "m3-range-cells",
+        "m3-range-code",
+        "m3-range-e",
+        "m3-range-e-val",
+        "m3-range-lab",
+        "m3-range-s",
+        "m3-range-s-val",
+        "m3-rb-cells",
+        "m3-rb-code",
+        "m3-rb-msg",
+        "m3-rb-start",
+        "m3-rb-step",
+        "m3-rb-stop"
+      ]
+    },
+    "m3-leccion-4": {
+      "htmlSha256": "24026102cf46b482bc82509df6c01a471ed6348ab47c93c53958b43481a3673f",
+      "widgets": [
+        "exercise:ej-4-10",
+        "exercise:ej-4-11",
+        "exercise:ej-4-12",
+        "m3-copy-append",
+        "m3-copy-code",
+        "m3-copy-demo",
+        "m3-copy-new",
+        "m3-copy-orig",
+        "m3-sl-e",
+        "m3-sl-e-val",
+        "m3-sl-s",
+        "m3-sl-s-val",
+        "m3-slice-cells",
+        "m3-slice-code",
+        "m3-slice-lab"
+      ]
+    },
+    "m3-leccion-5": {
+      "htmlSha256": "f9eb6d26f299b0f9ec266a464f888bd06fa289796da034a8787c22589e168e8a",
+      "widgets": [
+        "exercise:ej-4-13",
+        "exercise:ej-m3-5-2",
+        "m3-tl-cells",
+        "m3-tl-code",
+        "m3-tl-mode-list",
+        "m3-tl-mode-tuple",
+        "m3-tl-msg",
+        "m3-tl-mutate",
+        "m3-tl-reassign",
+        "m3-tuple-lock"
+      ]
+    },
+    "m3-leccion-6": {
+      "htmlSha256": "731567f816f693cfa31216bafdc9c6398cc929f8f42b6fa741993345c1a2dfea",
+      "widgets": [
+        "exercise:ej-4-14",
+        "exercise:ej-4-15",
+        "m3-pep8-feedback",
+        "m3-pep8-game"
+      ]
+    },
+    "m3-resumen": {
+      "htmlSha256": "c95767787dde8ae6c6fb128422f07b54faa788acf61a538b98844b4dc3e33496",
+      "widgets": [
+        "m3-badges",
+        "m3-download-cheat",
+        "m3-print-cheat"
+      ]
+    },
+    "m3-proyecto-1": {
+      "htmlSha256": "0286cf65cba6081581e8ba089d334a26117e3e5203a6c4e97c24bf943a5162ac",
+      "widgets": [
+        "exercise:ej-m3-p1-1",
+        "exercise:ej-m3-p1-2",
+        "exercise:ej-m3-p1-3"
+      ]
+    },
+    "m4-leccion-1": {
+      "htmlSha256": "7a74e5efce52d5185d17ec84a4e98fce8629a7a3b367953259d352bf935ed44d",
+      "widgets": [
+        "exercise:ej-m4-1-1",
+        "exercise:ej-m4-1-2",
+        "m4-flow-if",
+        "m4-if-false-btn",
+        "m4-if-status",
+        "m4-if-true-btn"
+      ]
+    },
+    "m4-leccion-2": {
+      "htmlSha256": "65bdb8db182eca2bf9de3f80caa0cf400cc244e19f88069a42eaf05109336969",
+      "widgets": [
+        "exercise:ej-5-1",
+        "exercise:ej-5-2",
+        "m4-cond-lab",
+        "m4-cond-left",
+        "m4-cond-op",
+        "m4-cond-result",
+        "m4-cond-right",
+        "m4-tl-a",
+        "m4-tl-b",
+        "m4-tl-op",
+        "m4-tl-out",
+        "m4-truth-lab",
+        "m4-truth-table",
+        "m4-tt-a",
+        "m4-tt-b",
+        "m4-tt-cards"
+      ]
+    },
+    "m4-leccion-3": {
+      "htmlSha256": "d103cec46728277c8f793c35bd5f6a8b88b337acf7ddc8f9b14ddacf7ccb326a",
+      "widgets": [
+        "exercise:ej-5-3",
+        "exercise:ej-5-4",
+        "exercise:ej-5-5",
+        "exercise:ej-5-6",
+        "exercise:ej-5-7",
+        "m4-age-slider",
+        "m4-age-val",
+        "m4-br-age",
+        "m4-br-age-val",
+        "m4-br-panels",
+        "m4-branch-demo",
+        "m4-branch-lines",
+        "m4-branch-result",
+        "m4-branch-router",
+        "m4-pred-code",
+        "m4-pred-count",
+        "m4-pred-fb",
+        "m4-pred-opts",
+        "m4-predict-game"
+      ]
+    },
+    "m4-leccion-4": {
+      "htmlSha256": "9bd738468e83510226c532098122ef84fc317f509f523532234b05e51a89ec0d",
+      "widgets": [
+        "exercise:ej-5-10",
+        "exercise:ej-5-11",
+        "exercise:ej-5-8",
+        "exercise:ej-5-9",
+        "m4-pizza-checks",
+        "m4-pizza-demo",
+        "m4-pizza-out"
+      ]
+    },
+    "m4-leccion-5": {
+      "htmlSha256": "000b026fd1d48809f16484d0fe6275d98c964fa83e1dcbcf54aa53182587630b",
+      "widgets": [
+        "exercise:ej-5-12",
+        "exercise:ej-5-13",
+        "m4-pep8-if-fb",
+        "m4-pep8-if-game"
+      ]
+    },
+    "m4-resumen": {
+      "htmlSha256": "9e7dc110062b976501e745187029eb8128dcd3cbf066cf68b3ea10735bf2f683",
+      "widgets": [
+        "m4-badges",
+        "m4-download-cheat",
+        "m4-print-cheat"
+      ]
+    },
+    "m5-leccion-1": {
+      "htmlSha256": "285231f537a174faa25377a1668fca31203b742bc0244380e511d65b58b91f3c",
+      "widgets": [
+        "exercise:ej-m5-1-1",
+        "exercise:ej-m5-1-2",
+        "m5-card-anim",
+        "m5-card-grid",
+        "m5-card-status",
+        "m5-dict-card"
+      ]
+    },
+    "m5-leccion-2": {
+      "htmlSha256": "abfebc0f3356ebf2687b8c15ec3288ae147f4d774ce6829236673540a62b43fd",
+      "widgets": [
+        "exercise:ej-6-1",
+        "exercise:ej-6-2",
+        "exercise:ej-6-3",
+        "m5-d-code",
+        "m5-d-del",
+        "m5-d-get",
+        "m5-d-grid",
+        "m5-d-key",
+        "m5-d-reset",
+        "m5-d-set",
+        "m5-d-val",
+        "m5-dict-demo"
+      ]
+    },
+    "m5-leccion-3": {
+      "htmlSha256": "cc48b2c996043614b008b603c1e1b4b4669fb8d7ed979102080ecc1505b2bc15",
+      "widgets": [
+        "exercise:ej-6-4",
+        "exercise:ej-6-5",
+        "exercise:ej-6-6",
+        "m5-iter-cells",
+        "m5-iter-code",
+        "m5-iter-demo"
+      ]
+    },
+    "m5-leccion-4": {
+      "htmlSha256": "228003e95ecf145809fb9bf78efb35454f73038f551b7e0dc892ccf7a563e681",
+      "widgets": [
+        "exercise:ej-6-10",
+        "exercise:ej-6-11",
+        "exercise:ej-6-12",
+        "exercise:ej-6-7",
+        "exercise:ej-6-8",
+        "exercise:ej-6-9",
+        "m5-nav-check",
+        "m5-nav-count",
+        "m5-nav-fb",
+        "m5-nav-game",
+        "m5-nav-input",
+        "m5-nav-next",
+        "m5-nav-prompt",
+        "m5-nest-tree"
+      ]
+    },
+    "m5-resumen": {
+      "htmlSha256": "6d8f7db85410bdc2a8650a53430feb555c77be9350935e7619e79458903e659a",
+      "widgets": [
+        "m5-badges",
+        "m5-download-cheat",
+        "m5-print-cheat"
+      ]
+    },
+    "m6-leccion-1": {
+      "htmlSha256": "0eb4e3cb7c9e0d61316fb2e6074e742277d1e4e6746be2df585edf3746a8b4fa",
+      "widgets": [
+        "exercise:ej-7-1",
+        "exercise:ej-7-2",
+        "exercise:ej-7-3",
+        "m6-mod-a",
+        "m6-mod-b",
+        "m6-mod-calc",
+        "m6-mod-cards",
+        "m6-mod-drawing"
+      ]
+    },
+    "m6-leccion-2": {
+      "htmlSha256": "4b2339e9cf291a7ebf3d970658d7129eb86cb7995736eea7d28ff266cee4bedd",
+      "widgets": [
+        "exercise:ej-7-4",
+        "exercise:ej-7-5",
+        "exercise:ej-7-6",
+        "exercise:ej-7-7",
+        "m6-bc-break",
+        "m6-bc-cells",
+        "m6-bc-code",
+        "m6-bc-cont",
+        "m6-bc-msg",
+        "m6-break-continue-lab",
+        "m6-flow-while",
+        "m6-lg-code",
+        "m6-lg-count",
+        "m6-lg-fb",
+        "m6-lg-opts",
+        "m6-loops-game",
+        "m6-sim-all",
+        "m6-sim-inc",
+        "m6-sim-out",
+        "m6-sim-reset",
+        "m6-sim-step",
+        "m6-w-sim-btn",
+        "m6-w-status",
+        "m6-while-sim"
+      ]
+    },
+    "m6-leccion-3": {
+      "htmlSha256": "0b4e2de4c68d1c369db83bbf0810f96ff98ffa78e284fae873c745762b9be389",
+      "widgets": [
+        "exercise:ej-7-10",
+        "exercise:ej-7-8",
+        "exercise:ej-7-9",
+        "m6-conv-dst",
+        "m6-conv-reset",
+        "m6-conv-src",
+        "m6-conv-step",
+        "m6-conveyor-demo"
+      ]
+    },
+    "m6-resumen": {
+      "htmlSha256": "5477d74839b878f658879190a6b7701da741f89a8281e277703991b326ae8d2d",
+      "widgets": [
+        "m6-badges",
+        "m6-download-cheat",
+        "m6-print-cheat"
+      ]
+    },
+    "m6-proyecto-2": {
+      "htmlSha256": "d00fb03ac7a9eff90db6dc849c997ca5a5b9c844797bb6ca8d029a42554ca31e",
+      "widgets": [
+        "exercise:ej-m6-p2-1",
+        "exercise:ej-m6-p2-2",
+        "exercise:ej-m6-p2-3"
+      ]
+    },
+    "m7-leccion-1": {
+      "htmlSha256": "d67ceeee1f7d5def4b29d25bf8c63e844158420b509e4d4d2aa8d6931ba8c0cf",
+      "widgets": [
+        "exercise:ej-8-1",
+        "exercise:ej-8-2",
+        "m7-flow-fn",
+        "m7-fn-sim-btn",
+        "m7-fn-status",
+        "m7-param-viz",
+        "m7-pv-arg",
+        "m7-pv-grid",
+        "m7-pv-run"
+      ]
+    },
+    "m7-leccion-2": {
+      "htmlSha256": "c1d26d069cd68f6f45bf4b6046140000dfdf25a25d63987603df00901787ec7a",
+      "widgets": [
+        "exercise:ej-8-3",
+        "exercise:ej-8-4",
+        "exercise:ej-8-5",
+        "m7-call-game",
+        "m7-call-lab",
+        "m7-cg-code",
+        "m7-cg-count",
+        "m7-cg-fb",
+        "m7-cg-next",
+        "m7-cl-code",
+        "m7-cl-out",
+        "m7-mdl-bad",
+        "m7-mdl-call-a",
+        "m7-mdl-call-b",
+        "m7-mdl-code",
+        "m7-mdl-good",
+        "m7-mdl-out",
+        "m7-mdl-reset",
+        "m7-mutable-default-lab"
+      ]
+    },
+    "m7-leccion-3": {
+      "htmlSha256": "de3f34d8aa7a43707fda1dbf49ac55e166b878a9400dd23c41863340a6151d2d",
+      "widgets": [
+        "exercise:ej-8-6",
+        "exercise:ej-8-7",
+        "exercise:ej-8-8",
+        "m7-bb-in",
+        "m7-bb-out",
+        "m7-bb-print",
+        "m7-bb-ret",
+        "m7-blackbox"
+      ]
+    },
+    "m7-leccion-4": {
+      "htmlSha256": "f9bb42b6f02301cdcf53e62a6a85657af7b8d9493241cc55786d332db88c84f1",
+      "widgets": [
+        "exercise:ej-8-10",
+        "exercise:ej-8-11",
+        "exercise:ej-8-9",
+        "m7-fn-copy-viz",
+        "m7-fnc-code",
+        "m7-fnc-inner",
+        "m7-fnc-orig"
+      ]
+    },
+    "m7-leccion-5": {
+      "htmlSha256": "060c4b996278fd64cdf1c3ee63c90be4bce4f5e7d5f59fa3606a3d2eb99818b5",
+      "widgets": [
+        "exercise:ej-8-12",
+        "exercise:ej-8-13",
+        "exercise:ej-8-14",
+        "m7-va-call",
+        "m7-va-res",
+        "m7-varargs-demo"
+      ]
+    },
+    "m7-leccion-6": {
+      "htmlSha256": "9e2c49b02166ecee8e334024ed2eb692a04c11a6e9f06deb696a856924fd700e",
+      "widgets": [
+        "exercise:ej-8-15",
+        "exercise:ej-8-16",
+        "m7-ig-chk",
+        "m7-ig-code",
+        "m7-ig-count",
+        "m7-ig-fb",
+        "m7-ig-in",
+        "m7-ig-next",
+        "m7-import-game"
+      ]
+    },
+    "m7-leccion-7": {
+      "htmlSha256": "c4be30960e1086ee256c13cd4c9b36dbfc11be10c73e269815f1b068e97be947",
+      "widgets": [
+        "exercise:ej-8-17",
+        "exercise:ej-m7-7-2",
+        "m7-pep8-fn-fb",
+        "m7-pep8-fn-game"
+      ]
+    },
+    "m7-resumen": {
+      "htmlSha256": "aea785f9b02a7ed2a46061b52fb39867731a2ad43655b1ecdf3894a3c90ccdaf",
+      "widgets": [
+        "m7-badges",
+        "m7-download-cheat",
+        "m7-print-cheat"
+      ]
+    },
+    "m8-leccion-1": {
+      "htmlSha256": "9597059a1fc1edd59e400724377e7ed3a14d4e6959c045b768c1f525badabf80",
+      "widgets": [
+        "exercise:ej-9-1",
+        "exercise:ej-9-2",
+        "exercise:ej-9-3",
+        "m8-factory-viz",
+        "m8-mold-diagram"
+      ]
+    },
+    "m8-leccion-2": {
+      "htmlSha256": "1b3ba33b40d901b70fdd25260cb932b1e72fc4e14e8b29679a3424e8b7779faf",
+      "widgets": [
+        "exercise:ej-9-4",
+        "exercise:ej-9-5",
+        "m8-car-live",
+        "m8-class-vs-inst-lab",
+        "m8-cvi-add",
+        "m8-cvi-bad",
+        "m8-cvi-cards",
+        "m8-cvi-code",
+        "m8-cvi-good",
+        "m8-cvi-reset"
+      ]
+    },
+    "m8-leccion-3": {
+      "htmlSha256": "9a1fe4687dc868cc7b26904ca262a55bf09e4d3fa04cc2960b7703bd054216c7",
+      "widgets": [
+        "exercise:ej-9-6",
+        "exercise:ej-9-7",
+        "exercise:ej-9-8",
+        "exercise:ej-9-9",
+        "m8-inherit-tree",
+        "m8-who-responds"
+      ]
+    },
+    "m8-leccion-4": {
+      "htmlSha256": "1d4ebf68ca61027dd19ac1fcd631e2bb07a4891576e36811513ff74511218ba4",
+      "widgets": [
+        "exercise:ej-9-10",
+        "exercise:ej-9-11",
+        "exercise:ej-9-12"
+      ]
+    },
+    "m8-leccion-5": {
+      "htmlSha256": "d596e953a8ce37545a0a3449bb0abd41f2ef028915edaf7265bcd95c94ff6069",
+      "widgets": [
+        "exercise:ej-9-13",
+        "exercise:ej-9-14",
+        "exercise:ej-9-15",
+        "m8-stdlib-explorer"
+      ]
+    },
+    "m8-leccion-6": {
+      "htmlSha256": "49813346805bedec8a46fe02fdc147cb37fe08afbe380a849296835329be7b5d",
+      "widgets": [
+        "exercise:ej-m8-6-1",
+        "exercise:ej-m8-6-2",
+        "m8-pep8-game"
+      ]
+    },
+    "m8-resumen": {
+      "htmlSha256": "24ce3150f313840e0d9b76168f7e2fbe268ffd4efeda1a3bacb87da4b30d8cae",
+      "widgets": [
+        "m8-b1",
+        "m8-b2",
+        "m8-b3",
+        "m8-b4",
+        "m8-b5",
+        "m8-badges-grid",
+        "m8-cheatsheet-download",
+        "m8-cheatsheet-print"
+      ]
+    },
+    "m9-leccion-1": {
+      "htmlSha256": "f138077a3518cb583427f56d39da7af100d1e1fef8dbcdbaf0ec8d27624f2c8f",
+      "widgets": [
+        "exercise:ej-10-1",
+        "exercise:ej-10-2",
+        "m9-file-reader-viz",
+        "m9-path-tree"
+      ]
+    },
+    "m9-leccion-2": {
+      "htmlSha256": "effaa7689ada2978a35dbe516de736ba851f654bb7a11398f14803c2dc3263ca",
+      "widgets": [
+        "exercise:ej-10-3",
+        "exercise:ej-10-4",
+        "exercise:ej-10-5",
+        "m9-file-modes-lab",
+        "m9-fml-code",
+        "m9-fml-content",
+        "m9-fml-msg",
+        "m9-fml-reset",
+        "m9-modes-demo"
+      ]
+    },
+    "m9-leccion-3": {
+      "htmlSha256": "2ac3a1c449a63ae9aaaed51ee6302a69951a0fcb59133be7d9d669b526dc1e43",
+      "widgets": [
+        "exercise:ej-10-10",
+        "exercise:ej-10-6",
+        "exercise:ej-10-7",
+        "exercise:ej-10-8",
+        "exercise:ej-10-9",
+        "m9-catch-game",
+        "m9-try-flow"
+      ]
+    },
+    "m9-leccion-4": {
+      "htmlSha256": "0cf69174ce08a3d44dd695800f2d179c0a697e82eadd1831f51d29f51f67f3d1",
+      "widgets": [
+        "exercise:ej-10-11",
+        "exercise:ej-10-12",
+        "exercise:ej-10-13",
+        "m9-json-db"
+      ]
+    },
+    "m9-resumen": {
+      "htmlSha256": "a4fa9bc18f638f19e97f25061d96b6e149dceafa1dfd6334f596bc5c582917a6",
+      "widgets": [
+        "m9-b1",
+        "m9-b2",
+        "m9-b3",
+        "m9-b4",
+        "m9-b5",
+        "m9-badges-grid",
+        "m9-cheatsheet-download",
+        "m9-cheatsheet-print"
+      ]
+    },
+    "m9-proyecto-3": {
+      "htmlSha256": "355df023ffcea9e1812d724a95eaa9cf4e30a0ca7e02f171fc5ecada6d8c27cc",
+      "widgets": [
+        "exercise:ej-m9-p3-1",
+        "exercise:ej-m9-p3-2",
+        "exercise:ej-m9-p3-3"
+      ]
+    },
+    "m10-leccion-1": {
+      "htmlSha256": "b6e1d9a3c98ef85cfce52748dac17322a38bb664896cc863965704d969ce1374",
+      "widgets": [
+        "exercise:ej-11-1",
+        "exercise:ej-11-2",
+        "exercise:ej-m10-1-3",
+        "m10-pass-fail-game",
+        "m10-traffic-light"
+      ]
+    },
+    "m10-leccion-2": {
+      "htmlSha256": "e809e222be95b177713ae704ac9177a2cd2b5b5ae36c6499ef0316c8e33834c7",
+      "widgets": [
+        "exercise:ej-11-3",
+        "exercise:ej-m10-2-2",
+        "exercise:ej-m10-2-3",
+        "m10-setup-lifecycle"
+      ]
+    },
+    "m10-leccion-3": {
+      "htmlSha256": "f304ff92da6569fe180f1f6b45495443a69c77e45fbbf75842541aba3c4c34d9",
+      "widgets": [
+        "exercise:ej-m10-3-1",
+        "exercise:ej-m10-3-2",
+        "exercise:ej-m10-3-3",
+        "m10-tdd-code",
+        "m10-tdd-cycle",
+        "m10-tdd-demo",
+        "m10-tdd-green",
+        "m10-tdd-red",
+        "m10-tdd-ref",
+        "m10-tdd-status"
+      ]
+    },
+    "m10-resumen": {
+      "htmlSha256": "89b0fa77011e8eac518e538b5f8e2184e15266d95df347144fab7b979911d369",
+      "widgets": [
+        "m10-b1",
+        "m10-b2",
+        "m10-b3",
+        "m10-b4",
+        "m10-badges-grid",
+        "m10-cheatsheet-download",
+        "m10-cheatsheet-print"
+      ]
+    },
+    "m11-leccion-1": {
+      "htmlSha256": "de69561ee2ed6c4e5423e9c5793f97913a0e5533ba0e8883d773a50bf0020578",
+      "widgets": [
+        "exercise:ej-e11-1",
+        "exercise:ej-e11-2",
+        "m11-before-after"
+      ]
+    },
+    "m11-leccion-2": {
+      "htmlSha256": "a2ce799f1819ec34e46126d11722dd6d8c094ff2db3749e8c50be10a614537ed",
+      "widgets": [
+        "exercise:ej-e11-3",
+        "exercise:ej-e11-4",
+        "exercise:ej-e11-5",
+        "m11-loop-game",
+        "m11-venn-viz"
+      ]
+    },
+    "m11-leccion-3": {
+      "htmlSha256": "b6cb4c3dce840eee4e10a6a12842f573e71b1ea3d290f41e40882874ad421009",
+      "widgets": [
+        "exercise:ej-e11-6",
+        "exercise:ej-e11-7",
+        "m11-unpack-lab",
+        "m11-upk-cells",
+        "m11-upk-code",
+        "m11-upk-legend"
+      ]
+    },
+    "m11-leccion-4": {
+      "htmlSha256": "16080f85126d221a0289c234c9209ea6a454c80a51a6f2b2aaadfbb213d09696",
+      "widgets": [
+        "exercise:ej-e11-8",
+        "exercise:ej-m11-4-2",
+        "m11-match-demo"
+      ]
+    },
+    "m11-resumen": {
+      "htmlSha256": "886646984c95d60ff2076a399ca17231bf7edfbf53bf40826cac97ae95d45460",
+      "widgets": [
+        "m11-b1",
+        "m11-b2",
+        "m11-b3",
+        "m11-badges-grid",
+        "m11-cheatsheet-download",
+        "m11-cheatsheet-print"
+      ]
+    },
+    "m12-leccion-1": {
+      "htmlSha256": "f0177b65899e8c7820e88c50c3ed4196e7612a0cf84021c66afe9f7cd6b96496",
+      "widgets": [
+        "exercise:ej-e12-1",
+        "exercise:ej-e12-2"
+      ]
+    },
+    "m12-leccion-2": {
+      "htmlSha256": "8fc3f0af3bd30823a23611689f93c6b41727227b2918219f9476ba7a360e44f7",
+      "widgets": [
+        "exercise:ej-e12-3",
+        "exercise:ej-e12-4",
+        "m12-legb-viz",
+        "m12-scope-game"
+      ]
+    },
+    "m12-leccion-3": {
+      "htmlSha256": "14aa13b7eab8aa3adc0e554618c2f6e9fd0d47d9908f8a212f27adbe58433fa4",
+      "widgets": [
+        "exercise:ej-e12-5",
+        "exercise:ej-e12-6",
+        "exercise:ej-e12-7",
+        "m12-deco-viz"
+      ]
+    },
+    "m12-leccion-4": {
+      "htmlSha256": "2945876ab1176dc9875cd7433d5f996ee1183fad4841480b2e039ae8354f1932",
+      "widgets": [
+        "exercise:ej-e12-8",
+        "exercise:ej-e12-9",
+        "m12-gen-viz",
+        "m12-gen-vs-list"
+      ]
+    },
+    "m12-leccion-5": {
+      "htmlSha256": "63e7cc09dd2e9c8078d7b3a3975c249003fbc69bf5680bb692f4cde0b45aaf5b",
+      "widgets": [
+        "exercise:ej-e12-10",
+        "exercise:ej-e12-11",
+        "m12-rec-viz"
+      ]
+    },
+    "m12-resumen": {
+      "htmlSha256": "a9ae49ff23dda864dbeed61eb8f88e405f5ad1477c2fff418c8a18550e64d9e7",
+      "widgets": [
+        "m12-b1",
+        "m12-b2",
+        "m12-b3",
+        "m12-b4",
+        "m12-b5",
+        "m12-badges-grid",
+        "m12-cheatsheet-download",
+        "m12-cheatsheet-print"
+      ]
+    },
+    "m12-proyecto-4": {
+      "htmlSha256": "fc871d5b1e3720bfdb35e488617a8ed541e04afbbc125366d666dc7f8229a35d",
+      "widgets": [
+        "exercise:ej-m12-p4-1",
+        "exercise:ej-m12-p4-2",
+        "exercise:ej-m12-p4-3"
+      ]
+    },
+    "m13-leccion-1": {
+      "htmlSha256": "bf384e7b99aed45d8062d995801fa1ac711c3a6c8bbe9a887a2e8fea7af78e40",
+      "widgets": [
+        "exercise:ej-e13-1",
+        "exercise:ej-m13-1-2",
+        "m13-vector-demo"
+      ]
+    },
+    "m13-l2": {
+      "htmlSha256": "aa1738f5d05055e4900d01b3a04a71a68211507cd95a96a7c23af9f4203fd0f0",
+      "widgets": [
+        "exercise:ej-e13-2",
+        "exercise:ej-m13-2-2"
+      ]
+    },
+    "m13-leccion-2": {
+      "htmlSha256": "304fb272554fc82311507c3640c17a61dc9fdee94863ef6405dddf0a88a6f8bb",
+      "widgets": [
+        "exercise:ej-e13-3",
+        "exercise:ej-e13-4"
+      ]
+    },
+    "m13-leccion-3": {
+      "htmlSha256": "dd636cbd28813082adb564447382d4150833b50870f3dbb04bcfbd0e57c9b9fd",
+      "widgets": [
+        "exercise:ej-e13-5",
+        "exercise:ej-m13-4-2",
+        "m13-mro-game",
+        "m13-mro-viz"
+      ]
+    },
+    "m13-l5": {
+      "htmlSha256": "e35af13e1e47477deffe3ec36755729f9cbc60fef797bb2e7414d3f845b0ce78",
+      "widgets": [
+        "exercise:ej-e13-6",
+        "exercise:ej-m13-5-2"
+      ]
+    },
+    "m13-leccion-4": {
+      "htmlSha256": "eeeaf0902893c8865b6eadb726fa24de3ac8f96ebd3b25eb9ec4688c4412e022",
+      "widgets": [
+        "exercise:ej-e13-7",
+        "exercise:ej-m13-6-2"
+      ]
+    },
+    "m13-resumen": {
+      "htmlSha256": "ed63c8e2652d226237d6e2696e502d5527d55db876d8986ef202282f3377b40c",
+      "widgets": [
+        "m13-b1",
+        "m13-b2",
+        "m13-b3",
+        "m13-b4",
+        "m13-badges-grid",
+        "m13-cheatsheet-download",
+        "m13-cheatsheet-print"
+      ]
+    },
+    "m13-proyecto-minibanco": {
+      "htmlSha256": "aabd7d221a9d856dba00403b15ce59c72ca56332de35fc0ae22c50e3c8d93834",
+      "widgets": [
+        "exercise:ej-m13-mb-1",
+        "exercise:ej-m13-mb-2",
+        "exercise:ej-m13-mb-3"
+      ]
+    },
+    "m14-leccion-1": {
+      "htmlSha256": "cddf7dc71b22012c37f31b06b8958c862b146e7256da60e9e081e50614c1ccd1",
+      "widgets": [
+        "exercise:ej-m14-1-1",
+        "exercise:ej-m14-1-2",
+        "m14-finally-flow"
+      ]
+    },
+    "m14-l2": {
+      "htmlSha256": "05b13001ad6fabca7f2ad82f33c046264028a86e1d73f6189fddfada9b971d57",
+      "widgets": [
+        "exercise:ej-e14-1",
+        "exercise:ej-e14-2"
+      ]
+    },
+    "m14-leccion-2": {
+      "htmlSha256": "ceb6ba4ae2a71c5752cc2fb1948bb940c2f2154d75bf75b7dd0942a9298ebe83",
+      "widgets": [
+        "exercise:ej-e14-3",
+        "exercise:ej-e14-4"
+      ]
+    },
+    "m14-leccion-3": {
+      "htmlSha256": "8957d9d4ad838258e5559e626749aa9871d27945cb5c34ee3113b25de546fa3e",
+      "widgets": [
+        "exercise:ej-e14-5",
+        "exercise:ej-m14-4-2"
+      ]
+    },
+    "m14-leccion-4": {
+      "htmlSha256": "12f7e4dec6392cc36a516b41a60b85a7ddb48df75acd3cfc13201497fdcd794e",
+      "widgets": [
+        "exercise:ej-e14-6",
+        "exercise:ej-m14-5-2"
+      ]
+    },
+    "m14-l6": {
+      "htmlSha256": "89a0a8ae922ecbb78f1393ea8990477aa5267ce0112ff71484b5250b096968b3",
+      "widgets": [
+        "exercise:ej-e14-7",
+        "exercise:ej-m14-6-2"
+      ]
+    },
+    "m14-resumen": {
+      "htmlSha256": "78d06b2350766a61714b8952ac0c490a5c771a184dcf61d97a51cffc8c61f437",
+      "widgets": [
+        "m14-b1",
+        "m14-b2",
+        "m14-b3",
+        "m14-b4",
+        "m14-badges-grid",
+        "m14-cheatsheet-download",
+        "m14-cheatsheet-print"
+      ]
+    },
+    "m14-proyecto-minibanco-v2": {
+      "htmlSha256": "25f8023319d672791b24114927ec707594127ecf9e735b4ec4b3a0fbcd6ad810",
+      "widgets": [
+        "exercise:ej-m14-mb-1",
+        "exercise:ej-m14-mb-2",
+        "exercise:ej-m14-mb-3"
+      ]
+    },
+    "m15-leccion-1": {
+      "htmlSha256": "d2fe2b4d137b5c6f06ad6a7b718fc0448c478d8e41887a15e1c6838d4a4731c6",
+      "widgets": [
+        "exercise:ej-e15-1",
+        "exercise:ej-e15-2",
+        "m15-venv-term"
+      ]
+    },
+    "m15-l2": {
+      "htmlSha256": "e167fc1aef1a61ebeda58e8c14adf3c851acf97c9b9acced9c67690490f5178b",
+      "widgets": [
+        "exercise:ej-m15-2-1",
+        "exercise:ej-m15-2-2",
+        "m15-proj-tree"
+      ]
+    },
+    "m15-leccion-2": {
+      "htmlSha256": "0ab73504c7220ca0eccb31ef452107aaedeee1219181bc6bbf32aa5b033ecdbe",
+      "widgets": [
+        "exercise:ej-e15-3",
+        "exercise:ej-e15-4",
+        "m15-bug-detective",
+        "m15-visual-debugger"
+      ]
+    },
+    "m15-leccion-3": {
+      "htmlSha256": "6a419dce5d4a4f052de48d8960554aa2a0a61b4c6c65347b233e1fb7720b7483",
+      "widgets": [
+        "exercise:ej-e15-5",
+        "exercise:ej-e15-6",
+        "m15-type-checker"
+      ]
+    },
+    "m15-leccion-4": {
+      "htmlSha256": "8cc86c8e61a13a2eedc6882c5f7b22e073016cff18dbd83f57b4bca49079191a",
+      "widgets": [
+        "exercise:ej-e15-7",
+        "exercise:ej-e15-8",
+        "exercise:ej-e15-9",
+        "m15-pytest-demo"
+      ]
+    },
+    "m15-leccion-5": {
+      "htmlSha256": "b1cf1e07912e69bd8134654016b3ec9290bf1fe89a9efc455b92d2bd04a50cd4",
+      "widgets": [
+        "exercise:ej-e15-10",
+        "exercise:ej-e15-11",
+        "exercise:ej-e15-12",
+        "m15-git-sim"
+      ]
+    },
+    "m15-resumen": {
+      "htmlSha256": "f2264590671297de855684629a8f838264cc4212756c2ca6688826cdcb9f9d18",
+      "widgets": [
+        "m15-b1",
+        "m15-b2",
+        "m15-b3",
+        "m15-b4",
+        "m15-b5",
+        "m15-badges-grid",
+        "m15-cheatsheet-download",
+        "m15-cheatsheet-print"
+      ]
+    },
+    "m15-proyecto-minibanco-v3": {
+      "htmlSha256": "0ecd4ddac479be119eb0f807e92b226e1b5016f1a9c52cd8b28e6614cb2a0508",
+      "widgets": [
+        "exercise:ej-m15-mb-1",
+        "exercise:ej-m15-mb-2",
+        "exercise:ej-m15-mb-3"
+      ]
+    },
+    "m16-leccion-1": {
+      "htmlSha256": "bf236e3ecec4c36b328c7d17fc437e17ef40c25766f6110ad837229d8f12992a",
+      "widgets": [
+        "exercise:ej-e16-1",
+        "exercise:ej-e16-2",
+        "m16-bigo-chart",
+        "m16-bigo-game"
+      ]
+    },
+    "m16-leccion-2": {
+      "htmlSha256": "9205cae07cd55df77919e519af8e260d990cad5936d1f03345212383656b2a5f",
+      "widgets": [
+        "exercise:ej-e16-3",
+        "exercise:ej-e16-4",
+        "exercise:ej-e16-5",
+        "m16-linear-viz"
+      ]
+    },
+    "m16-l3": {
+      "htmlSha256": "588cb53cf18373f390e7d8be2e92a37068bcd03fcfae8cddf27576d91823a1b3",
+      "widgets": [
+        "exercise:ej-e16-6",
+        "exercise:ej-m16-3-2"
+      ]
+    },
+    "m16-leccion-3": {
+      "htmlSha256": "55bbf16fea7eef409f4512d33ae99f608b91c39d0509b5894b78180ac282f00c",
+      "widgets": [
+        "exercise:ej-e16-10",
+        "exercise:ej-e16-7",
+        "exercise:ej-e16-8",
+        "exercise:ej-e16-9",
+        "m16-sort-anim"
+      ]
+    },
+    "m16-leccion-4": {
+      "htmlSha256": "a7d2a2e66b069a55b256d3b007cfb34e227e7928e5333eb9654c734c3ad1056a",
+      "widgets": [
+        "exercise:ej-e16-11",
+        "exercise:ej-e16-12",
+        "exercise:ej-e16-13",
+        "m16-bst-viz"
+      ]
+    },
+    "m16-leccion-5": {
+      "htmlSha256": "30047031056ee0f03dd95b9f21f27cfb6c937d259938c34da0b2e7eeb7adc8f5",
+      "widgets": [
+        "exercise:ej-e16-14",
+        "exercise:ej-e16-15",
+        "exercise:ej-e16-16",
+        "m16-graph-viz"
+      ]
+    },
+    "m16-l7": {
+      "htmlSha256": "6751352bedbe759f50c372caa662ae0308b5389d7d3a156941af53ae6173c722",
+      "widgets": [
+        "exercise:ej-e16-20",
+        "exercise:ej-m16-7-2"
+      ]
+    },
+    "m16-leccion-6": {
+      "htmlSha256": "4fce3826afea4bf54617d388498792097262b9e646e488a639fab005b50adf47",
+      "widgets": [
+        "exercise:ej-e16-17",
+        "exercise:ej-e16-18",
+        "exercise:ej-e16-19"
+      ]
+    },
+    "m16-resumen": {
+      "htmlSha256": "388db829ab11de43fa00d061f8a4735327fc2ddf6f305d39e38301fbbf64d9a8",
+      "widgets": [
+        "m16-b1",
+        "m16-b2",
+        "m16-b3",
+        "m16-b4",
+        "m16-b5",
+        "m16-b6",
+        "m16-badges-grid",
+        "m16-cheatsheet-download",
+        "m16-cheatsheet-print"
+      ]
+    },
+    "m16-proyecto-minibanco-v4": {
+      "htmlSha256": "df497ad6b9ad53ec2a41a8eaf94d76774c95c4ff1a961daeeff5e3a826704ea0",
+      "widgets": [
+        "exercise:ej-m16-mb-1",
+        "exercise:ej-m16-mb-2",
+        "exercise:ej-m16-mb-3"
+      ]
+    },
+    "m17-leccion-1": {
+      "htmlSha256": "f2ccb74a5fc0e2e4a0fa95af0019e4611f1f89ddfa77b425961ed5c787d75b47",
+      "widgets": [
+        "exercise:ej-e17-2",
+        "exercise:ej-m17-1-2"
+      ]
+    },
+    "m17-l2": {
+      "htmlSha256": "4b3209c96bc944434f0bdafe3a9fbc385df1436969ffcbd714190f9dfc5c4fed",
+      "widgets": [
+        "exercise:ej-e17-1",
+        "exercise:ej-m17-2-2",
+        "m17-format-lab"
+      ]
+    },
+    "m17-leccion-2": {
+      "htmlSha256": "9d8a3fa607a6622c6e12bcf6c85f28bb435be141b36b2ca4f9eec8af04df9d56",
+      "widgets": [
+        "exercise:ej-e17-3",
+        "exercise:ej-e17-4",
+        "exercise:ej-m17-3-3",
+        "m17-pattern-hunter",
+        "m17-regex-tester"
+      ]
+    },
+    "m17-l4": {
+      "htmlSha256": "14b54fb4fdedc5a3b8da4d68c192f91cda9c19f1f5e54837cb026928eb5434a4",
+      "widgets": [
+        "exercise:ej-e17-5",
+        "exercise:ej-e17-6",
+        "exercise:ej-e17-7",
+        "exercise:ej-m17-4-4"
+      ]
+    },
+    "m17-leccion-3": {
+      "htmlSha256": "26eb777bf938861ec5063bcc92599b54d0dba17faa89f58c9ade854cf01fd115",
+      "widgets": [
+        "exercise:ej-e17-8",
+        "exercise:ej-m17-5-2"
+      ]
+    },
+    "m17-resumen": {
+      "htmlSha256": "dc3fba4071a2a1894385ed69fcb81e0bb36d9a140d5ce923c13118a5d568d4be",
+      "widgets": [
+        "m17-b1",
+        "m17-b2",
+        "m17-b3",
+        "m17-badges-grid",
+        "m17-cheatsheet-download",
+        "m17-cheatsheet-print"
+      ]
+    },
+    "m17-proyecto-minibanco-v5": {
+      "htmlSha256": "22c6c7fc7305e6a38329b111df13cc374dc1697ae7d6fb2208e5b570e1274e60",
+      "widgets": [
+        "exercise:ej-m17-mb-1",
+        "exercise:ej-m17-mb-2",
+        "exercise:ej-m17-mb-3"
+      ]
+    },
+    "m18-leccion-1": {
+      "htmlSha256": "cd26ba4c2f885b42c69f9219f8675c5f76f9892465a4a93683c8efe9cce98e48",
+      "widgets": [
+        "exercise:ej-m18-1-1",
+        "exercise:ej-m18-1-2",
+        "m18-timeline-anim",
+        "m18-tool-game"
+      ]
+    },
+    "m18-leccion-2": {
+      "htmlSha256": "5946cbb34f185b474cd638d1183d94f228d47818e6661a8732f17837b1dfece1",
+      "widgets": [
+        "exercise:ej-e18-1",
+        "exercise:ej-m18-2-2",
+        "m18-race-sim"
+      ]
+    },
+    "m18-leccion-3": {
+      "htmlSha256": "d843e14ca56241f6a568461246d8aa4c401dcb78b94d75721e681dd6c10f7d1f",
+      "widgets": [
+        "exercise:ej-e18-2",
+        "exercise:ej-m18-3-2",
+        "m18-mp-sim"
+      ]
+    },
+    "m18-leccion-4": {
+      "htmlSha256": "2a1d451bd98d991e81f8f4664bbd69cec938efe4907476ca36f06fbaf4dffff5",
+      "widgets": [
+        "exercise:ej-e18-3",
+        "exercise:ej-m18-4-2",
+        "m18-async-demo"
+      ]
+    },
+    "m18-l5": {
+      "htmlSha256": "c1a30c16c59cbf4385e64c24c5281f87613672421701d9b92b9121021e0199ba",
+      "widgets": [
+        "exercise:ej-e18-4",
+        "exercise:ej-e18-5",
+        "exercise:ej-e18-6"
+      ]
+    },
+    "m18-leccion-5": {
+      "htmlSha256": "da46fe0c9da9352c6414cd30a8298ee4e2287ed15edb0789fc264c6d37950d0c",
+      "widgets": [
+        "exercise:ej-e18-7",
+        "exercise:ej-e18-8"
+      ]
+    },
+    "m18-resumen": {
+      "htmlSha256": "06f94942c5f0a1d9d765c55f1d59db7e76f0ee7ab27a2f76ec798b13fe83a0a7",
+      "widgets": [
+        "m18-b1",
+        "m18-b2",
+        "m18-b3",
+        "m18-b4",
+        "m18-badges-grid",
+        "m18-cheatsheet-download",
+        "m18-cheatsheet-print"
+      ]
+    },
+    "m18-proyecto-minibanco-v6": {
+      "htmlSha256": "56451b7d8a61044410d610bf05ac81776eece835b9a1d1cf53a7530295613c81",
+      "widgets": [
+        "exercise:ej-m18-mb-1",
+        "exercise:ej-m18-mb-2",
+        "exercise:ej-m18-mb-3"
+      ]
+    },
+    "mdb-leccion-1": {
+      "htmlSha256": "3d3bdffa0e14293df82a6fb912ebc8db53b4fdc39ba3033362b1b3c816f517c6",
+      "widgets": [
+        "exercise:ej-mdb-1-1",
+        "exercise:ej-mdb-1-2"
+      ]
+    },
+    "mdb-leccion-2": {
+      "htmlSha256": "46dbd1fb21be40750f897308fdb32f93310e2148575c73b7ce0cdfe86f9e84f6",
+      "widgets": [
+        "exercise:ej-mdb-2-1",
+        "exercise:ej-mdb-2-2",
+        "exercise:ej-mdb-2-3"
+      ]
+    },
+    "mdb-leccion-3": {
+      "htmlSha256": "6263dc2af399e8df0e954bb3d3f6a48e6f700f5074dd2a30462c7bf0712af524",
+      "widgets": [
+        "exercise:ej-mdb-3-1",
+        "exercise:ej-mdb-3-2",
+        "exercise:ej-mdb-3-3"
+      ]
+    },
+    "mdb-leccion-4": {
+      "htmlSha256": "d8cb6d6513ea04bafbc31b2d62bf46269d02aecc5f9aa3a3d90e35f5a0ab56ce",
+      "widgets": [
+        "exercise:ej-mdb-4-1",
+        "exercise:ej-mdb-4-2"
+      ]
+    },
+    "mdb-leccion-5": {
+      "htmlSha256": "3596fbbb74f4883a4e60c2ea1b3b08b3e5d8eabc8b567aa9ea88e2a74b844cd3",
+      "widgets": [
+        "exercise:ej-mdb-5-1",
+        "exercise:ej-mdb-5-2",
+        "exercise:ej-mdb-5-3"
+      ]
+    },
+    "mdb-resumen": {
+      "htmlSha256": "a994fe129bb5d06580a89af0ae0cbbe52449f02090ca875d398edd1c74700511",
+      "widgets": []
+    },
+    "mdb-proyecto-minibanco-v7": {
+      "htmlSha256": "83b037282f569856071f03bfc48f436218921f5ffd6ad7370c3be30881b5152d",
+      "widgets": [
+        "exercise:ej-mdb-mb-1",
+        "exercise:ej-mdb-mb-2",
+        "exercise:ej-mdb-mb-3"
+      ]
+    },
+    "mauto-leccion-1": {
+      "htmlSha256": "c0e9e22b09ff50719f61123b50c6357a4229a42e7236f3463604c4056e3ddc5b",
+      "widgets": [
+        "exercise:ej-mauto-1-1",
+        "exercise:ej-mauto-1-2"
+      ]
+    },
+    "mauto-leccion-2": {
+      "htmlSha256": "8bb7db516c5bd2150b2c791e50be59a4fd7537b7393c187c3029115426fe6c6b",
+      "widgets": [
+        "exercise:ej-mauto-2-1",
+        "exercise:ej-mauto-2-2",
+        "exercise:ej-mauto-2-3"
+      ]
+    },
+    "mauto-leccion-3": {
+      "htmlSha256": "6689eeb009b134c04d5e9efe0723a9b450eb671bd0bf47125bdb60123a7f6ade",
+      "widgets": [
+        "exercise:ej-mauto-3-1",
+        "exercise:ej-mauto-3-2",
+        "exercise:ej-mauto-3-3"
+      ]
+    },
+    "mauto-leccion-4": {
+      "htmlSha256": "7906ef92016e5606a80626b52404618e06e56576a6d1090b8c29e59493bce6d9",
+      "widgets": [
+        "exercise:ej-mauto-4-1",
+        "exercise:ej-mauto-4-2"
+      ]
+    },
+    "mauto-leccion-5": {
+      "htmlSha256": "6eabc2491128c69330dd0fe123ceaebd2c8612666225ddc72121550f24f05a3d",
+      "widgets": [
+        "exercise:ej-mauto-5-1",
+        "exercise:ej-mauto-5-2",
+        "exercise:ej-mauto-5-3"
+      ]
+    },
+    "mauto-resumen": {
+      "htmlSha256": "065d18b3b980b1bdbad5ead9f30fb770c78f5ba10a075d67a573eadbcd1a33ad",
+      "widgets": []
+    },
+    "mauto-proyecto-minibanco-v8": {
+      "htmlSha256": "aceef6df74693e9acd175efa42381dec78d4b43c36a0f7bc063c2b9a14fe94bd",
+      "widgets": [
+        "exercise:ej-mauto-mb-1",
+        "exercise:ej-mauto-mb-2",
+        "exercise:ej-mauto-mb-3"
+      ]
+    },
+    "mweb-leccion-1": {
+      "htmlSha256": "d476bf38de64b3ec6fd21a617f2744de97effa7082c9839380ac5a80ee401e08",
+      "widgets": [
+        "exercise:ej-mweb-1-1",
+        "exercise:ej-mweb-1-2"
+      ]
+    },
+    "mweb-leccion-2": {
+      "htmlSha256": "10fa1f0ba2feeb59346f3a7f656a2365a39eb18b66527e4da2c56436dd23c497",
+      "widgets": [
+        "exercise:ej-mweb-2-1",
+        "exercise:ej-mweb-2-2",
+        "exercise:ej-mweb-2-3"
+      ]
+    },
+    "mweb-leccion-3": {
+      "htmlSha256": "f0b41c39b88333ebcf2a8d0d1e8884a56c7df7ead259999484671afbaa24347c",
+      "widgets": [
+        "exercise:ej-mweb-3-1",
+        "exercise:ej-mweb-3-2",
+        "exercise:ej-mweb-3-3"
+      ]
+    },
+    "mweb-leccion-4": {
+      "htmlSha256": "a54786caa3422e68145305cd835223d824cdcefb2106340d3ab31cbe86d2af66",
+      "widgets": [
+        "exercise:ej-mweb-4-1",
+        "exercise:ej-mweb-4-2",
+        "exercise:ej-mweb-4-3"
+      ]
+    },
+    "mweb-leccion-5": {
+      "htmlSha256": "09f45eb72eb74b55fbe0c12c9485b2ce64c6bcc58112736d6dbeeb2387b94f94",
+      "widgets": [
+        "exercise:ej-mweb-5-1",
+        "exercise:ej-mweb-5-2"
+      ]
+    },
+    "mweb-resumen": {
+      "htmlSha256": "bcf6539ac24bbbc7fe9d1b65a9e4aabb260be7c0bf6a6637b5cb2c19c8990d01",
+      "widgets": []
+    },
+    "mweb-proyecto-minibanco-v9": {
+      "htmlSha256": "cbf1c4ecc35b7cbdafd72e637f00c80b848e044fa445c3bfe2d05a65dd39f4a1",
+      "widgets": [
+        "exercise:ej-mweb-mb-1",
+        "exercise:ej-mweb-mb-2",
+        "exercise:ej-mweb-mb-3"
+      ]
+    },
+    "mdatos-leccion-1": {
+      "htmlSha256": "f28c22e92168421a3cb3b32321a73754a6323ea61dd9478164b0ee1547d919ee",
+      "widgets": [
+        "exercise:ej-mdatos-1-1",
+        "exercise:ej-mdatos-1-2"
+      ]
+    },
+    "mdatos-leccion-2": {
+      "htmlSha256": "9e1732fec80ab3eb1b3b578d404586168cd21d212d347061c424149d0512c3fa",
+      "widgets": [
+        "exercise:ej-mdatos-2-1",
+        "exercise:ej-mdatos-2-2",
+        "exercise:ej-mdatos-2-3"
+      ]
+    },
+    "mdatos-leccion-3": {
+      "htmlSha256": "5ac4a8f9045dd106a0a152b80af3d17ac949b64fdd47232e3fd63d1bd80f1f14",
+      "widgets": [
+        "exercise:ej-mdatos-3-1",
+        "exercise:ej-mdatos-3-2",
+        "exercise:ej-mdatos-3-3"
+      ]
+    },
+    "mdatos-leccion-4": {
+      "htmlSha256": "9263cd45272eec8048a32a7491f2bc4cbd3a4a4b122eb57845b8266c56a52bf7",
+      "widgets": [
+        "exercise:ej-mdatos-4-1",
+        "exercise:ej-mdatos-4-2",
+        "exercise:ej-mdatos-4-3"
+      ]
+    },
+    "mdatos-leccion-5": {
+      "htmlSha256": "bb91e041b5e14a6b1978b505e5163d74ca9a237b05e8d88b7d62f39d8fb9de71",
+      "widgets": [
+        "exercise:ej-mdatos-5-1",
+        "exercise:ej-mdatos-5-2"
+      ]
+    },
+    "mdatos-resumen": {
+      "htmlSha256": "a54d5c9f00a36049dfb62727955f29ce274bd3dfe4c4b144a159333e31655a26",
+      "widgets": []
+    },
+    "mdatos-proyecto-minibanco-v10": {
+      "htmlSha256": "34b2140551dd81621986210d8ba230bd0c09ac8dbc8a53cf1f9ed78c613a8679",
+      "widgets": [
+        "exercise:ej-mdatos-mb-1",
+        "exercise:ej-mdatos-mb-2",
+        "exercise:ej-mdatos-mb-3"
+      ]
+    },
+    "mportafolio-guia": {
+      "htmlSha256": "63d52359bad3134eae574f8a9e6847b67ba53381aff4213c939980521eec779a",
+      "widgets": [
+        "exercise:ej-mportafolio-1",
+        "exercise:ej-mportafolio-2",
+        "exercise:ej-mportafolio-3"
+      ]
+    },
+    "mdiag-inicial": {
+      "htmlSha256": "e628ef6cabe60cfaa7b381936894ac18060dead5b0a004971901442322c0c077",
+      "widgets": []
+    },
+    "mexam-fundamentos": {
+      "htmlSha256": "28ded3fbfe8d5f4b75061d0dd796ea3191787eb0876ad0cfec95021797c3482a",
+      "widgets": [
+        "exercise:ej-mexam-fundamentos-1",
+        "exercise:ej-mexam-fundamentos-2"
+      ]
+    },
+    "mexam-programador": {
+      "htmlSha256": "a7807c56c3cc6b5ad5f47a8b8da6b517a21dd80d5127318ad0f8e2f00bc18f23",
+      "widgets": [
+        "exercise:ej-mexam-programador-1",
+        "exercise:ej-mexam-programador-2"
+      ]
+    },
+    "mexam-profesional": {
+      "htmlSha256": "b397409900cba532463299a341656aef39cd1116f9c9f0e02e3a144aaf8d4fcb",
+      "widgets": [
+        "exercise:ej-mexam-profesional-1",
+        "exercise:ej-mexam-profesional-2"
+      ]
+    },
+    "mexam-algoritmico": {
+      "htmlSha256": "60cd1f5349ab010f2a5572be7d8defecd2fa8d515221e28cc6d78d889c924f5f",
+      "widgets": [
+        "exercise:ej-mexam-algoritmico-1",
+        "exercise:ej-mexam-algoritmico-2"
+      ]
+    },
+    "mexam-experto": {
+      "htmlSha256": "8e857f4a50650fd26ade42c60c2026aeb268eb70fcac2f093d11b60cdd3949c9",
+      "widgets": [
+        "exercise:ej-mexam-experto-1",
+        "exercise:ej-mexam-experto-2"
+      ]
+    },
+    "mexam-competencias": {
+      "htmlSha256": "4a3303e5545c8698773a21bba39ec0d040b3394552ad3e999f968c069723409a",
+      "widgets": []
+    }
+  },
+  "exercises": {
+    "ej-m0-1-1": "2f47e310d7f8ce5c77ecf8c81cc32a04a381d94f300028167e500998f25c39ef",
+    "ej-m0-1-2": "17865a87d792dd0cc51456a2d427aea041b8938fb4f889045e1331d8dd9f3c0f",
+    "ej-m0-1-3": "d8257b606eecd5920d2dccd5ca31a40609b33aeb6c2a085aac76407b17d6d2f0",
+    "ej-m0-4-1": "a7800689ed72140cb5b6906de9a1d88e4bc8c759679d66a064094e87396ee57c",
+    "ej-m0-4-2": "9ca32c7d50788bc7fecb700db50a3609909022bdfc5759a4b2dd4461cd257c52",
+    "ej-m0-4-3": "a1ab06ef939511cc06885cf30172d71b370ef74d2d7ea2f9ddd49d4c7d0ff1a5",
+    "ej-m0-5-1": "6a4c01782e0c34e60e3f13efb62f742e17903144555c3f4042b5fedbf452e63c",
+    "ej-m0-5-2": "c50393dc548bf5881a22f67b5e37741d2d1b75a3c6d7dc172fb1a5b9c8b6db15",
+    "ej-m0-5-3": "74128893688ada96b166e2540adad200cb22b982678918e5ea2a5d960c75665f",
+    "ej-m1-1-1": "34c0ad581510b85f9a71581c1c83d946c94ad9321e31c7c7a2de0dd4fbb4025b",
+    "ej-m1-1-2": "b2bec3b69e59e10c19f3b66483a583c7aa2de6dc3835303c5ffc9fec4176bac3",
+    "ej-m1-1-3": "a0df9f7f125c3ec1e82372387d515b7ea68149a7fe3f81d2338efedf64b36e1e",
+    "ej-2-1": "9a5a14655d7d148cafb6c1b2addecad0dbbd80d55a320ab8a5a1d92a839dddf4",
+    "ej-2-2": "9bea426a45bdf792687ec5ddc060e632ae0de65d0c55e1a1d8089e62a6e06d9d",
+    "ej-m1-2-3": "db9fc464f8c3d754a996eb95c76ccb12b723ed0349630385a98ab6396770ea5b",
+    "ej-2-3": "f7d8a7dc08ed3895febeda70f020858b13a9ea9a3ff129ba04b20accfe4888f3",
+    "ej-2-4": "6daf86386ea1e7dc6717114cf3c4b726e8df322b36628c253ba48fb7689f57a3",
+    "ej-2-5": "5941b9d2c59a4728ee8f2e758797baa87f0d19c6cd1b0fee15c609d72aeeaadd",
+    "ej-2-6": "dd9246ec0a803f0331ed3fc415933c472a375aa451c44ee004410119a8a2f579",
+    "ej-2-7": "91b72fce80d66476758920fb4fe33f214f7e5c7568af7857925dcce3dd594e36",
+    "ej-2-8": "75d3f6efa5e4043543cc660cbc13ead14d5c052866d83b9c9fbc3f8ce73afc0d",
+    "ej-2-9": "c2070ea85caadca10b981b84d5c7ab3a2ae795ff0223d0ae6514d98a8b7e3559",
+    "ej-suma-input": "8aaa19f61052cfaeb038d050b5fcb6b122fa8e5b75ca5ce9f9c7c8db78eda15b",
+    "ej-2-10": "2ea374b34197328b8ff771a247f72ba2538c64da1177d2a74912c7fcaa8d92d5",
+    "ej-m1-5-2": "c42cdea41ffa84c99a95f2ec0ed43ad241acda44bacbd78b8eced4b34b368273",
+    "ej-2-11": "b2a69c175ded2a3abee049fbd41df5cf339614f78edd2e880d36d9aa67a051e0",
+    "ej-m1-6-2": "a82145151645eb090f985b28d88235e6d8299525a0d6eb9a6ef4e53e45df644a",
+    "ej-3-1": "a10bd469be35440a398afc6e3e5bd6c746eaa14e12d33e272c39047dfb298fdd",
+    "ej-3-2": "8ef6848e263e310a279e0b443119db18a49b37e7315bab12fddef3c5a814b621",
+    "ej-3-3": "71a6c83727b03d2eb446d724fe6f0fa525dfd17ec0d300713675c56816b5f74b",
+    "ej-3-4": "581a8721c1e916bf068e45869d07efcff0740aaf87503ae64f138f8c87ab2fff",
+    "ej-3-5": "35ffabe04d0a019cdaae52e23ee35b51e91adda841b75ae417e5bf9749d21fde",
+    "ej-3-6": "e5cca07f5698a1bbae0985d94f102969ecbea2e386cb03603c40f01b580e0389",
+    "ej-3-7": "b1282cebb01e57abc1676d7eeae66b45700fdcfc4c5631ba86af4ed41b61267d",
+    "ej-3-8": "09f14850d9b15ab7c1e308b7b308c2f7358789a3c714522f9daf775946f21c42",
+    "ej-3-9": "525a7cba4407431bed1d201485a8fde2f253ee37a2d0e72874e47007174855c6",
+    "ej-3-10": "da1a061dc7f59813bb1396dbf212f4ddbab1c89d87accd62dab5f8db9710fd67",
+    "ej-3-11": "49c123dc5fc9744b2aada26c14ebee9bc0649b9e90e43182169742a7e1d9e218",
+    "ej-m2-4-2": "e7f32a9014aa300e5add57b86d5364c311207ac65866c56fe687071ddea36991",
+    "ej-m3-1-1": "b45a8f629140f848d973d810c6c6d07217b39e1abd8c54b82cc246de39770d81",
+    "ej-m3-1-2": "74d8f1536d878319ba163955008d989905cda7830351904f1143a49b40fd1be6",
+    "ej-4-1": "73eedef4bc3b3981d52870f0357d0149707f698a0c4058427276f217205eadbb",
+    "ej-4-2": "5b44b5c5dade76f1fadfb6e8f2dc3de828586519283020d362265c188bdc218f",
+    "ej-4-3": "b6a8e618d5b830289320d8945d79380b10ead97a8b9a39a21d76b2d79559c511",
+    "ej-4-4": "a33263b2a211c9e96bed0bd8a506e564d3ef4461899502e7786f8843cd8e8f28",
+    "ej-4-5": "ffe0263b3eaf835e9001a2549fa78583e674de96b4e870177b390c399b061d93",
+    "ej-4-6": "6df915ff5f264664a756c28961ea8355a2420b8591cf8c9e60dfb937f4728f61",
+    "ej-4-7": "a9a43eef3233e943f33917ef69fddbc8eb1a6cdf20e806dae33b005cb1a04fdc",
+    "ej-4-8": "944fed99aed2754617dd2ae9f06c95f4d958fdbfb00975dae73d62348ff4b210",
+    "ej-4-9": "9212de19236b5ccb7f08ab60e199df33db1cf033e1dea2eda53d970cadec4639",
+    "ej-4-10": "287accb4c451b4fc40e98f53b6ad1f86775ed45a9a7ae976e1e1912d3fbbd4ce",
+    "ej-4-11": "5a57707812ba79d97af53897a833c562cdc39ec80c4ac70c2e3b423ae9dc3f8e",
+    "ej-4-12": "723587d2a1b7136e3b8f28602b93c397386d56a9334f8408c5c66ebc7d939343",
+    "ej-4-13": "c95d2d80a8ce50b57b2af77e503ffa721510abc42f72e8c968e9eb13147422e3",
+    "ej-m3-5-2": "359e14854b4a7b2e6796f8be5183a98234f898a949966cc335df0eed166d3483",
+    "ej-4-14": "f0ccbe50423704dfc1fd10f1a1f3000f2c3a1213bbc8395b364bf08d8ce49aa2",
+    "ej-4-15": "8f9faa8b182727f5e189b9d06d8d8be2fffe4649a2d3cc273354f54ee5a1b8c6",
+    "ej-m3-p1-1": "3201b85bace90826331c99296adff26fa734ac0a3863506e77af5ad592853f81",
+    "ej-m3-p1-2": "ba8c4b96de561beac6912ce2f4ed3fab6eb874d9c79de211d8b143dcbdc94a0a",
+    "ej-m3-p1-3": "d329e60c0a38ca47c45a45de36f63e9bd72f30a3420a5d6899ec6f386f0b5dd6",
+    "ej-m4-1-1": "4922260301937a505252229c5a8b9bb46614583571d7d2d12db3a055d4579fc8",
+    "ej-m4-1-2": "353b11a1ff02b6a56bb27d255841fafac768c35da5f0e0ac26b269eaf7ee3d3b",
+    "ej-5-1": "6c948e4ecc93ee1f25f43a0ee140b33aa28f0d10bd38c77eaf1d9812d298c6bb",
+    "ej-5-2": "5204182128505ab1f225f022d0942a577a29a1acc28674c872985629e546118a",
+    "ej-5-3": "9ebc62ea8109e922037477d7ec7e06d56035a6d1a19645bc83fb7226c6aae07d",
+    "ej-5-4": "d2a13b9bcc02bb4822211094d821b014ca853ed861b2077bbbd06f3f0e58e7f0",
+    "ej-5-5": "6c68cb0cabf171a7568627a7c5d7c08cee45420e55055a059d6bfe912e7f395c",
+    "ej-5-6": "d8cf97fb500210154ac72eea7aa11a65a310d1b6f675cd32a9727190dbe20d7f",
+    "ej-5-7": "9795672382ed14a41affc005a23c93ea9ea7834421d8d3b492e4773d828a4251",
+    "ej-5-8": "44f39bf60d3f81334609598cdb7f3a37276fabf74489531189c6c20f09ed4ae2",
+    "ej-5-9": "dbe5912a4d912fe923fc9e6bc61b930d0c73f867d32f6198d880035638b7365f",
+    "ej-5-10": "a37b97585d6aec87ae7f07d9e5c9ebcd89a9d513b678cec33abfd855f527a4ac",
+    "ej-5-11": "645e7f117159d2b5e40b3087177fc553708c70ad546f2f625f9d96d346569e0d",
+    "ej-5-12": "47805eee5ec5de794f7520593a08c5ac4c003d65d35ec78a59c47a981b9f5def",
+    "ej-5-13": "42fbd928903658bd4d6dcb25d2d5c68c1e4c7b3b36d23dead0fdd437cab07524",
+    "ej-m5-1-1": "b65d7a89bfb49bd3076351b41199da7408e83b0a510a605d611ba1a0a238f82c",
+    "ej-m5-1-2": "6852674539b731fd1ad341f6ece2382e955e7559394a100c52102df0bbe5894d",
+    "ej-6-1": "369ba3219cd72620de1d864f0c28bab2e70f59dbd5c1d3aa31042d1be3c1060d",
+    "ej-6-2": "536050b28719b4ae88a6299699ea7c5f1a2720596c8be54f320263724cc74ec4",
+    "ej-6-3": "58fb8dbee40568df0dbf568472e30a851d56333e07437541d27dc9d2eea12091",
+    "ej-6-4": "ad84123361164ae22213d9c45ef8885f2bb34462eff0e11e093c22ec1e42fa24",
+    "ej-6-5": "695695ab8171ea879ac2de270e1383e013f5637dc47896dddc807bafa99574ca",
+    "ej-6-6": "5123b157bea70deee12b02ee8dcde150224e378376964c194d262ef74bdb0baf",
+    "ej-6-7": "3166a0228bf24185c3f465c79e1e437314c57d847402d16e4a5fc9d89d62d427",
+    "ej-6-8": "3e5f6d398629d4d23db4a5ed5913048ad300f53a00d7c44e67155db355fe4c50",
+    "ej-6-9": "969b83e7b5c6e4ab77be93d236c58db424e966018847c6eb92277d2232d8bfe7",
+    "ej-6-10": "ceb00a97bcd705a684aa10b74510c9b97f0d846b3c74da9e4ca4af33bc5f7daf",
+    "ej-6-11": "cdd2956bc91958e4050ae0d6f7c5cce10ea264803fbd76506d14b58d6bdb04d3",
+    "ej-6-12": "3259ab2c25cc5e35adbd72f9aaaf3e44c1caececb688d3344d7739c01330485b",
+    "ej-7-1": "efc8233913388862c21d5f22f8d9792cb6687074bd7371de51285ea4f407b63f",
+    "ej-7-2": "d72466121d42f7ea1e1ace387197c70065e3e06bfbe6e43456ed533768621063",
+    "ej-7-3": "fad946781276dccf979f2e5d66d9197a1e056bdb32a0703e9cc88499284d21ea",
+    "ej-7-4": "3721b9a78f4d37bcf4f17f9afb42469b7c237c96d1b7a34829e76a8b4f5f8df2",
+    "ej-7-5": "1b3d0d3140420b9e526507b37070b0ee24b2a5dee37dba58d8e59d31c3929945",
+    "ej-7-6": "f18b6a4a7de8b9f97ca74df69b16c8c83f007eb14b0157a5f280377f5d6486f3",
+    "ej-7-7": "3d51221c64b8cfe41645b0562a34cef7ae84db800543b3381c3192dc1935f80b",
+    "ej-7-8": "70bf7bd2f8066ac13cab457a6c2140efe413d54f010f9ec9e2ce42685674c883",
+    "ej-7-9": "34226649f0e126001869146b7e2b7be86dd431992273b1fa99ceea1b4d64c7c2",
+    "ej-7-10": "188f29c2e3283262522fbc124b39e0cbf329b7e637a48280485d0411612b1ee0",
+    "ej-m6-p2-1": "f58a264ef916fa75222941fde29c20797d750adfb8c02f143fed5f9c3893e63e",
+    "ej-m6-p2-2": "4f7643a7d71914de687f2eac0d35c488c2f6a4b32f38df4760631dca12134ff1",
+    "ej-m6-p2-3": "6b3493d6eb2e3ddb3c5ff7eecacbeca3481a76bf651cf0f3a7ed94a646f83750",
+    "ej-8-1": "d59857c14b14c99bf40765aa7ddcaf232d503616c4592644fc1f8ea9baa843c6",
+    "ej-8-2": "e2dbdb6fd98894ba3eff8737299663ec584697e7b0401737be84541d0926f038",
+    "ej-8-3": "a02cf8203d66f78e73994d2462ff6545f5c69e7bbf36a7ce74ecc74c3845f180",
+    "ej-8-4": "e66518291fe2947c6be713c94b054f795e90888069b86abb4db3aba0d554863a",
+    "ej-8-5": "37d88b9e83b5658d8b78c5c7961f3af47b88ccac9973410908bfbe9a128d9d5f",
+    "ej-8-6": "39f88c32602e3588ccb0d55625d65fdfd3db01b6bfde3e52bdae1431a46f3b56",
+    "ej-8-7": "16da30dbe5a4a7c3bd28ed512ec1e9c066590c2ce6af2a2a04e02a3a2e8d036a",
+    "ej-8-8": "5781bc7a7547fb463bdc0382b6d7c6de0ace446e16891cc152213de49328cb48",
+    "ej-8-9": "864764c52ddb44679517476d8d18e3a3428d4667ad97dc4cafe0875a98c2c459",
+    "ej-8-10": "6145d648741798bbe5265a8567f7ccdbbb9e3444516f46bd6eef86baa4427206",
+    "ej-8-11": "a9c073b38a485559be7d57a6a5b27cbe81600f50163c21540682c936644faba4",
+    "ej-8-12": "cf1936a6101f2c0f26b8ba0c06cece2db68707d7c7746f1b477f7cc7c5636be8",
+    "ej-8-13": "16ee0953ed8d3e27aafdbe9671cf093b3abd36976b235f92271adfaa047b11be",
+    "ej-8-14": "d428eac410c1106a32dbaa3fef1b334e482bca9dc715e03dea803faf266cc4bd",
+    "ej-8-15": "d22dccaa773c9d20531b7e9022a7de079a9fe79d7c400cd7b04408d8e6026b38",
+    "ej-8-16": "000eb1a481e5826c74ac03f1d3daabba269b08766701a4386cb34487329f6f76",
+    "ej-8-17": "b32aeca88594a8a0b9c01ac288f3e783778ca1a5bd34f074c42b36bbc248c9b8",
+    "ej-m7-7-2": "53724abf069fa5358064bf3d895f2249c48343c9c97a98c7f11248052c3fef4c",
+    "ej-9-1": "8d77fb5428c34ae1e2cef78379d77960096028de2becae3db848b1858ad83c18",
+    "ej-9-2": "779710a50d9c7271a112e11bfc2db7fc780189a7b2412658fe76adae072112b6",
+    "ej-9-3": "2fd8cf3771cfe9624969a52ec617b21d9f89531439b0750171694101528c3a05",
+    "ej-9-4": "335a3f4bd60203b344d0dc1beb549f02c1e3fefc2a837cbc2ef46e98f58eb90f",
+    "ej-9-5": "cd83c21d7c111bb85fd1ef3d9ee85c67f023bb93a1b590bbe2a7633f4ce59646",
+    "ej-9-6": "f5cf732320b242f45fb83fc7bdd6a47940dd829004692d503664859ec5a24010",
+    "ej-9-7": "58c5a0fc8bd9eec12aa14d00825896b9179aebbcd55dc33c4c54c8be31388244",
+    "ej-9-8": "76154b88336accde5ef19c1fe52b6170c99bd3cc8d95d364bdcc611f90490953",
+    "ej-9-9": "d4e5f2b91186012b68294ae3149aee1ae3b03e39a0f9e780256dc787ca647b53",
+    "ej-9-10": "ab81b9db2e1fb25db14590a8f0f07c456f071de5303461f609cd3c1a75463d97",
+    "ej-9-11": "a51ac00929fe7eb3824622957b966598ef82d6f61459be2ca33e8a80559ffdf0",
+    "ej-9-12": "11d4e8fcd7480633c3e995d8cad0e76afefbf35bcf2d6f0a7085bc2309eb05ef",
+    "ej-9-13": "f57e663b48793c4c75d409590f0ce6f588ffc82e4d1ecb823b052c52a8d82c27",
+    "ej-9-14": "21076b9f7b3ecb344a8a38e75a4cf6fcef50484c637d10afada0458c3bd7865a",
+    "ej-9-15": "09b20e222e66e96c073deadf0c3f7546b0ce2906ca9409224b822463c18ba760",
+    "ej-m8-6-1": "f73845a8a71dbdf3e60803638fb9a353e81156dcbd71a45e9afe83587df27cdb",
+    "ej-m8-6-2": "460b618a83c55b213ae848ac630c21dd6d38db95731dc2a4ecaf92ce0b701606",
+    "ej-10-1": "79e8899947735e787a319f8266b6b36a6ffb970c58656e99709e0b7e88f140e2",
+    "ej-10-2": "e0fde07c79b45c6f3c85dcd3add10814ebe2867b12242c9538020249b6635470",
+    "ej-10-3": "f4c11be1a7b798841bb2127797cff33ea783a2412b4dc918acefe61f0133e026",
+    "ej-10-4": "db97d285cab262e6ac9b14b34390f90570db9a16568c3b893376f275deea94b8",
+    "ej-10-5": "c56704a3076c571330601913b2f99bdd7584dc8d6b9ed831941e19bd6b88fcda",
+    "ej-10-6": "fe666e02b1e40d4114bfa0f66a4cf3890f184bb6ab50fa99a5026b50e9b8d05b",
+    "ej-10-7": "71ba805db88b701bb0c830acb740b94aa5d2ebf23bafb7fa67fa69d39e8352b8",
+    "ej-10-8": "219b675b926cd46f03fac6c5e2af089bf88d2318b8130809280ac32c3ea4d40d",
+    "ej-10-9": "5960a1aec11a75e82e4c12a4280200701b7e39c13d35aa2376f4838118b65038",
+    "ej-10-10": "420490b1ef63d13f594568a96ecf07833cd631efac636ed6224a7e06c8633e48",
+    "ej-10-11": "c77d6ade19e5971f1537411ff7da54c2e30ac5743864fb996046818527ce40fe",
+    "ej-10-12": "c3ae3e9f57df53952520481c6a5ab85e8a95fba637517ad64ddb6cbccd72eaa2",
+    "ej-10-13": "0b211b3eba8fffd1ec781117d3136b164be374948e21fc862c02febc8978fe55",
+    "ej-m9-p3-1": "bcdb20154da944eac5990d609787db62b2b6930c381b76539407cdd931b059b9",
+    "ej-m9-p3-2": "76cdf8ee7e3a8f980fb96000fa34915d12768888f7e9bc9661aba6d97fdb5568",
+    "ej-m9-p3-3": "4e5be00d088ccc7661f69a59cea9bb9397ef7df666800cfb7cd044998a64b4a0",
+    "ej-11-1": "aba3635c0c9fcdd0d1e7a532e07c9c26d9171a61e7a2e2f34f639672849258ba",
+    "ej-11-2": "4ca3c2acea0b142ecbb39e8d0fa6d570dbfacd60f96f98de6003a080e886107b",
+    "ej-m10-1-3": "f4ac74c7ce6fb84c07773d3c490e7ca863037f5fb76db3ea259e750e97a45ba0",
+    "ej-11-3": "a3ae1b108bfaceea607d09dcf56522c9216c7a1fd429b1e959276a1334feb1a7",
+    "ej-m10-2-2": "a324849bd3e17d8ea4c24ff897690e6971fe41a5b94aa37e5c17700876e203cc",
+    "ej-m10-2-3": "b1cb69816d910bb29fa1d38321ec07be780fbf1fe1f4d35059df090ddaef667b",
+    "ej-m10-3-1": "27aa2c74b6326799e9748236dc79e3198b8d16a427e21b5a570c673a4c65b07d",
+    "ej-m10-3-2": "2e87df3608c36e0ad6c10becdfcad7da3870acae8fc7e2240ad831de8055d81a",
+    "ej-m10-3-3": "c0f4be266c2b00b3b757e855641a8fb76bdb58ee1baf57d479af4fc68dd080e7",
+    "ej-e11-1": "0c6045d326a271226726ced044f99c9817a8f83aaac6a546e28f86b439f07685",
+    "ej-e11-2": "6730fb09b7d6f5aa61540480fcad7e50fae23527759540bb5c94a349c1bbb20c",
+    "ej-e11-3": "d942f2ed41b546cf45cc2379434fd185b8f086b42f454db925f254e87b716d40",
+    "ej-e11-4": "6bfc926896135e91b11e16504b84f43c694b56d94dda9752bddaec662cea021f",
+    "ej-e11-5": "8c27a1f7a1540cd306d04495978dae3588d5d32c1903c2f9a6cf367cf9bca71a",
+    "ej-e11-6": "d6f0c9eb2faca9c1de54e397a893502dc3a7cd28832acdc49d2a476eedf2a05e",
+    "ej-e11-7": "577f550f5e0e8f7b59a0077a1a1ea8af50455fb69a81afa01e03888c32e9d7f0",
+    "ej-e11-8": "0013664c6c97c441d7e5be8d17542bceb6d3aed4f2a1850f2d0e800763f313fc",
+    "ej-m11-4-2": "1ffe13268412e485cb70751c5211586dd34b39c750db61fbe907431ae8942ae5",
+    "ej-e12-1": "b7417d45884957225d7e3c4efef3007ee55dcf2d9438c029f1289a9aff5bbbe3",
+    "ej-e12-2": "3737a4ed3884d79292c00289802318a6a0c4fb2e5433b71f501d80efbadccdcc",
+    "ej-e12-3": "987c772d868da876517270f05c16e831453640077a336bac760b7337521e93c6",
+    "ej-e12-4": "9904ea072b4be440d61a7b950f344bd1eb2d85dfd94eb00b3d9e71df1f2075c8",
+    "ej-e12-5": "1f719aedcbaeae0040506376186dcda8d25c9b472fdab152e0ceb05e0da8c8ab",
+    "ej-e12-6": "4eb9ef6e80c0399db2938169e3c3367763bccd6d939e425c91a88b4037f9ce39",
+    "ej-e12-7": "dd638b1cdbd86cd09ae7a4b14c3f3ef6aa694c83e38c90a26d60c8818d1eafb8",
+    "ej-e12-8": "7b2d38a98d335584164a96992b72d09d649b05702105c7b32451ab2e72a1fc4c",
+    "ej-e12-9": "072a7fe030ba5f556e37ae0c7d53dc419387bd9d02caa6f621180e192feba905",
+    "ej-e12-10": "1e05293c7a6048d07632037fd32fd4f6e733b8963d08c344d6b6de4ff154f214",
+    "ej-e12-11": "e03896ee54691ff2cbdceb47cef429b4f3b6fb7f042797590350ae81f649c7b7",
+    "ej-m12-p4-1": "e70796896de2f392600dfee197725308f4a3ab9f7f43f45ebab600640a46a279",
+    "ej-m12-p4-2": "d19b88d4102d66b6f1fb7edad611889998621e83c0a7dc07593b098ec082996a",
+    "ej-m12-p4-3": "e0dcfb2cc8c9cc68cac0f9a1f93febbf2f8f7cd35c9e93fad8ee017bd17ed91e",
+    "ej-e13-1": "48b88c51d70b86c4255e5a0edac66f3a6a89c8c2b41fee93f376f00e001cdbdb",
+    "ej-m13-1-2": "2343254d0a3108df3e6ed90e6aa42f3ec8a7e05b75b07699f2b5e70e135694ee",
+    "ej-e13-2": "cba32f57e472856aa42bc373ebcd1d56f28ca1edce9e03c7e959bf96b8313a26",
+    "ej-m13-2-2": "79f2a5df014720d6b45eed67db8fb1039a8059486f13048bf0cc11770a545206",
+    "ej-e13-3": "eec075b4ac6c75f49b4071c8743e97796b87e889ea3897387939b0e37e21d51e",
+    "ej-e13-4": "d37e21f82efb81ac18b61a542748ad0f56d9c0db6915ffb175dd7ea46420d75d",
+    "ej-e13-5": "24458c0d01f7264e7469f84b796b21fc8a3c46093f0c5dce239c778cfa76a78a",
+    "ej-m13-4-2": "2f937ba9548dfce487954dcab8777681c923115f3bf68e6a240251c99f3856dc",
+    "ej-e13-6": "b1e9cc26c5227c6fffbaac009396a4b516103824f02f528d617f199e3717e433",
+    "ej-m13-5-2": "f1029cc69234b3123d760e0e15429ae42c4996b80c9a1b6c92fc37259a6fef64",
+    "ej-e13-7": "ddb85cdf52e517f1902f37549b7b76db34d932203009736db843a75131293dd4",
+    "ej-m13-6-2": "45dd0a73a94e5c2eb2bf8dafbdf4993070fcfbc702092e85a60ee13861f3e0dd",
+    "ej-m13-mb-1": "34d51cf48cae7cd2ecb952ba169b3296d095861f0846fae56846053171a87cae",
+    "ej-m13-mb-2": "8c24968adb1ac55f478b4d29441ba37f2f2757ec30d9a6261369a84c980c7cf2",
+    "ej-m13-mb-3": "1f00f2c0edbbd33250cc8263f0060f95e90bbcbc0744ef89e94771eb8e2124e2",
+    "ej-m14-1-1": "5daaf20c5227ce1defc31efd5f9b90a2756daad1399a84fbd33b98ba000d83fd",
+    "ej-m14-1-2": "5e592b5d482c8295eb7897f9c073c3d5f63cd828a45eaf9e7addecbccc69309d",
+    "ej-e14-1": "300209b788b31014318e4ba31b036a69c6ae0dfa4d4be560dc7e28c639575249",
+    "ej-e14-2": "27dd6fe24f2c2747e774804b391428752b4c9b0713e394319cdf391c0c16c5ae",
+    "ej-e14-3": "bf602c3958e428b70a73a7e2392defb487cf8156371a5a5ca15ca26e8a355684",
+    "ej-e14-4": "ea7a5b67bcf1535b9a89d712dacc0488b336581accf22811bfc35cd69a0b5014",
+    "ej-e14-5": "9d3b225523012a0dbe080b1a2cc78665ae0056c6a49c4b29aeac29aa3a6f70c9",
+    "ej-m14-4-2": "fdc582a6871cc2983df476bb7468239de9be98c7da084871dc8a2c6d740323f8",
+    "ej-e14-6": "2314aa43b12d8703078ab8692d9d562edf655d954d552251997f670bd54f120f",
+    "ej-m14-5-2": "5737dfaa69192e7207c5d4cb151968cd94c159def546ce4f0d658ce4448bc083",
+    "ej-e14-7": "8728d27b9f7ca6f9cb05d00d413a6c4f49ba664992cb1915aab6e643607b97d1",
+    "ej-m14-6-2": "0a588607e0d777d2d398aa9f6db868933e29fe8e2a20e858f9df7d8d5c3be187",
+    "ej-m14-mb-1": "88c91b25d285dfd3f08b77f3e1765a5f549198369395a0618df6248fffdca0b3",
+    "ej-m14-mb-2": "74e1d371865701a0824cf9af660ec6a88dd6b6b04198625771988786dc50519b",
+    "ej-m14-mb-3": "cec55ddf1cb398387170b2ad9103a30c63efcae56ff6253a77e36f8fb24266df",
+    "ej-e15-1": "14ab823e366c1ecc7543f6b321551ff1cb2a97ddd1bc7a642687f7bf17294566",
+    "ej-e15-2": "3e503c63576f21bca4fdcdd1a14d173be6e9d5946bd35cbbf6eafc1c3cc8a3ce",
+    "ej-m15-2-1": "ec0c1acd0daef611a602d1875da7523b320fe5a019ed44e6c2345a22eb1c1b2e",
+    "ej-m15-2-2": "366f714d500246d49859cd90e7f8416dce6afe02a902d0a384f06027dd2ddc1b",
+    "ej-e15-3": "d1b445eb02316b348f97b499111317fb37893b49e6bc43e315a9b16abeb3d4a0",
+    "ej-e15-4": "5c573ec1c139cbfffce7bab3fcb0e0d92c29c85a5a7027c5039ee9611a20f098",
+    "ej-e15-5": "a674248cb4978bcb57cb73c32c67a03e4af1d09c0ad146eae8295746dfe9d6d9",
+    "ej-e15-6": "4136a7c7accb442bfba125b9efb908386d442f15823e29ae5060223fe9d3980f",
+    "ej-e15-7": "0637b392f65a872394045e89d1eca613d789995d2eb09359158838326356b538",
+    "ej-e15-8": "924354cd6203a7d61b0a039d4c0ce1c14ac11e577a33c60ecff92b8bf20442b0",
+    "ej-e15-9": "457b3fe7a6974f04cee44cfcad679dc02d2b2ac078467f5a8feca069981109b9",
+    "ej-e15-10": "8dc41167187f3ff29af194c1982c3faa5280d53c8542cb6589d42eb094c575b4",
+    "ej-e15-11": "f139060ef59592fd6c7e5e1d8c89c9c90a575eb57ed6b2e2e42f6bd11dbb0d02",
+    "ej-e15-12": "2d35d5eae150f653baee761a16896a9ac0eb9d26f0616555104fd1a60fd6f839",
+    "ej-m15-mb-1": "a8660aa978e6d7b90704e36b279911e9032667a6ce7800cfefb3fb3d2c24767b",
+    "ej-m15-mb-2": "3da9f463612db21cde480ed51cdb6a598e31d7dcc657959b57f630017c85a3e1",
+    "ej-m15-mb-3": "82bb3ad577bfe2e08188856a48019e34b5fc932ae84d80778cfaa016f6a14742",
+    "ej-e16-1": "ee4ac3f8e8fbf11d4863418a68f8072b9844a983765784e30f56a1e9ab7c0784",
+    "ej-e16-2": "e3923c186097176d973a9f8a414aa6c727d5563742c281f073864eaacf94e9e1",
+    "ej-e16-3": "929bf3e2b97076fd06cceafbebabe02d576f74236c1a048d987a7cebe57d020d",
+    "ej-e16-4": "622eeebdd5273c1a109dc0c0b34b085a2dce8137e72f5026a5bb032fbd8c59a1",
+    "ej-e16-5": "4f187601ab707a1d9062de97949bc8b61db5059080a74d8ae068acc51fc0c37b",
+    "ej-e16-6": "979a2220a433491defac270211206f424dc7c21caff658fe2b0f0ebddfbbe029",
+    "ej-m16-3-2": "f1f54b324a2926e0e15c2654bb4aac57ed39d8a0fc70fe5e7b8fa393e950b63f",
+    "ej-e16-7": "f5fb40110c555801829c1fe7a104cd9113b92c75272756b20080b30eee7ed8b4",
+    "ej-e16-8": "de36df1970f6bc37dd1fb370f81a3d79239c529b182623f177554e458ed3ba63",
+    "ej-e16-9": "a8b7ca6370d9e38decf926fc14a000fa41d427c92736f5e0ce654b28e398b75d",
+    "ej-e16-10": "5a783b696ab4ffea09e0e583df680ccd752dcbe5d85025dd5715f89539c4912d",
+    "ej-e16-11": "c8a7e4ea2cd8f4d509e3baed2c303ebcbf3b08d41cb64ee087744bac5b7e3b2b",
+    "ej-e16-12": "54e98782d59ebf41d7969722ac63516ab54ac64c11fb4828f335c3f633b4cbb9",
+    "ej-e16-13": "9fa068cd7d0cc41550680cabd6abdf2ce49df68dbb7be150f1f36c1a3cb23f19",
+    "ej-e16-14": "373b8c458e07d39ecce582de7ed3b28e0fb0fa2768a7b1cc325c8cbd7c624106",
+    "ej-e16-15": "2b71eaaf8efb37f55f99052e01abe277ea78c5f47171d574b69ccc04b7013007",
+    "ej-e16-16": "19ff1fe8791cf015155dbd274774d8d931d52cd82b105918ed473ddc9415a1b8",
+    "ej-e16-20": "332051aedfbae503b3018ad71588d88d67fcaa02d29c299cdf97852695bb42df",
+    "ej-m16-7-2": "07b0cb62eb8331dbc4d81a221d2a55bbb152301f6a1a71a5a2d6a72172c2848c",
+    "ej-e16-17": "be07d91b3b1664161faa4035cefd347a8a340bf73889da2b546ca2bd5f6d07da",
+    "ej-e16-18": "9bfacdf03eabaa377e2aa1ed7a612f6f21f55e32068407248963719ee29f9bfb",
+    "ej-e16-19": "5e555b2d386995afe04d4e32c5c72a22f85624add6e24dbfcf5b7ee7e2d68613",
+    "ej-m16-mb-1": "1e28cd8d825431dc033da482df510f2c2c0b1f5a2059a11f495e8b81157f235e",
+    "ej-m16-mb-2": "c721c1225433bac999a7c056a19734c72ecc7bf0a3d54f54e19d7d467b8ce431",
+    "ej-m16-mb-3": "6bd00f537a25866ad53fa68448257c393a324c04fc1b13ddace1d7aee326f326",
+    "ej-e17-2": "70a310dd7171310f644e214f275822bc55579ef794f3caa26960654b8b2763be",
+    "ej-m17-1-2": "a976f36cab20c277494f19bfc784472ba68532e650db377afbbf3dc5dff66426",
+    "ej-e17-1": "de9e936a700964c831b2a6c80ab30d696db46ab8f9168a4746de66afe9119465",
+    "ej-m17-2-2": "c6421cdec77d6852c6411d0dd0b0bc37dab879691bf2cf8dea4172d3975b13d6",
+    "ej-e17-3": "67803a110b053f3104dcd352f681f7294304385bcb237ecf2e4b1c19b3742055",
+    "ej-e17-4": "98cc2d6e31388296b1dbfd56bb63a565bab1c9300263436b95817addde317fe6",
+    "ej-m17-3-3": "a984bc055fabe6e05c339bad4994a94735640d0da096aece2eb8a4e18f15d6e8",
+    "ej-e17-5": "502c07b5c0978b84417d98df4dc6d8702a2f057bde7d43a6008f54f21f41f7c3",
+    "ej-e17-6": "faf972bc164797b369fc0179fa0638d61b00e1e2e4554f7830e63e81fe6f9c9a",
+    "ej-e17-7": "1d377744f839f48792da148e3aaf0d4b4420f98877302dfd50db212a6cc2c1d5",
+    "ej-m17-4-4": "31d03c71548f28e96627c71b645330bc84d3bb8216f5f99d585e7877377363e0",
+    "ej-e17-8": "48812542b7c9fa8cdfcb9e68c5cfc04c66d9a3fd8194940dd4abb69619043bdc",
+    "ej-m17-5-2": "ddffd50cf86be95f4c2018d7b0565abe9f04b84671419a8e80e08a773cf720a7",
+    "ej-m17-mb-1": "25d5b903051db1dc918fc6b7583e33d2103b0d77f272bf27d04624a030bd2644",
+    "ej-m17-mb-2": "b05ca9eb45b9b5c485972be7cc1f5c75ba65b520397c98762b7487f61da03c12",
+    "ej-m17-mb-3": "d5371734d1d8cc6791fcef7a5955b24a57b9a4cd04ba921d288fbe64d2bfc8f7",
+    "ej-m18-1-1": "9de02a8cfedccd660949daec9a35ba1dcf63ba4e26dcbbd4db07346a30e0b937",
+    "ej-m18-1-2": "d397ecf09ff6b30bf01798f1c73fcf47216472101c054ea905bf4fb17e13457e",
+    "ej-e18-1": "d8e1b3fcde5b31a340c532a65bcb789fffec04730ffb74b259b22ff28142df59",
+    "ej-m18-2-2": "a8b744a081323efb8637b9773acd6cbde5710662058de8c402be0d71045f0f05",
+    "ej-e18-2": "1cdf51d3a89a26b663e8c9b812cc56f1cebbf15cab1923de7f6021cf56dd9d58",
+    "ej-m18-3-2": "a4fbf6cc2a24413fa5541b992c953f73faa3b28722ec0420e2f263ece2aaffc6",
+    "ej-e18-3": "db4972e131776732ef92eee03b7eed6a63dfca77c1d6f99e51c8bcbfc1ed5d1c",
+    "ej-m18-4-2": "9b4201defe511fba84667f1604f03118c5dd292d66daf41b0d160d2504341352",
+    "ej-e18-4": "2b4f584e9f252b9eeccdd9bd31cfce0c4fa7af6bae6972798a0240febc6f3fa0",
+    "ej-e18-5": "d1562ab271ff43c3ae1172d4252f80bcf524e357aabf6317ebae11deceaebe18",
+    "ej-e18-6": "a19d7b7f509bfeb9d1a295aa575a384e2a5d0ac6cbe6f70c1e181fc02fe4e2a7",
+    "ej-e18-7": "b65bd335a2345fea9827a74b9e8100e9718105192a9c47e16d1c3743803fbbbe",
+    "ej-e18-8": "732c10dfc88baba40b180415eafa0fb3e6a8b7ddee4c00869451abe945533842",
+    "ej-m18-mb-1": "64442d693bca12ce7f3a520735f193a71cfc163608d6504ddf0a2e55a6d9c250",
+    "ej-m18-mb-2": "e5cc55e43922f0537f9e9284e41d637d8bf0da4e3211718659eff8733461827c",
+    "ej-m18-mb-3": "cf263c03baf5c91191db6dec7c27cd190e1b9c286b8ae1e827d32fd9a5474dc9",
+    "ej-mdb-1-1": "4a8688b41bea89e94b81b293207ead4ba19920de302e74253cc0bb9ce79e839a",
+    "ej-mdb-1-2": "9aa7d0997da403bb95cf80cd30004c334be9e355e3f8a535e4723852eaf0b62b",
+    "ej-mdb-2-1": "f7c06c39e2bb14223ec46137a15890c48138b9acf45ebb3f49975fab5e4b87d8",
+    "ej-mdb-2-2": "d7c0b9324f7e89b53f18651eb6730bf8243974fcdd4e1d59c806ff3bd81bc99f",
+    "ej-mdb-2-3": "e56fdcf6176011f1b083f3ddc7ec4b213dce9f4259fcb8cfd05088aee071199a",
+    "ej-mdb-3-1": "95be5e4471eab1ec76569e6faae3e1d745538ed3e3a3455735bd39f7b2717e0b",
+    "ej-mdb-3-2": "e398a72046fc81cf6188278e753989a4b2bd83edd5e5cd6a33cae2af9d3be5a7",
+    "ej-mdb-3-3": "24d6b24fe628043059b91d97fc0eb390ec16e3969d00adcd03e32b783e81f459",
+    "ej-mdb-4-1": "5de201d68b95ee919a90cae77c09b0d24daf411d76ef96ceece01086071dee35",
+    "ej-mdb-4-2": "37158fb75de5128d61e8a5342577bed398173ba9ce342350c73dd0d78ca94a25",
+    "ej-mdb-5-1": "1f4e7c011b603c720338076755cbb48810e4fb8d1dd36b1c43849a053a3ae536",
+    "ej-mdb-5-2": "f1c0c835dcfe19bd6498fd12a4e938f7b7b36c3db46fc41ccd053a7f7e9990e3",
+    "ej-mdb-5-3": "ac66888806abd07068fee8746b5580d32cfabddde79002630bc31d26d1bb9b2c",
+    "ej-mdb-mb-1": "1a67880640292bbe4931edef8ba366be71d5e7d66cc9c72782b85c99270fdb6c",
+    "ej-mdb-mb-2": "e40b632f385576d9cc7ac63fabe1f03b4597e356742485ed0189b5fd27dfa9c7",
+    "ej-mdb-mb-3": "4b0dc5f91cdb3cdb43681dbb305721284ca2c8b9523579a2a0107d483d25e7b0",
+    "ej-mauto-1-1": "6f3863bb06d2329eaa6a2b62052d8041d81d4c01f1ae7e02edee1f38c72dc19d",
+    "ej-mauto-1-2": "dc82778dfe8e78647e329eacb2c750cc93d331849e7ebc4b879f4d5bc692ffa0",
+    "ej-mauto-2-1": "785d261f75bce77043eb6aa3189c47955b53da42341ae54f1b19b6c78a9cd592",
+    "ej-mauto-2-2": "ffad5bea6fa8e4066eb0fbccad9e59aebae4024b348d18abc99a2e4601e91417",
+    "ej-mauto-2-3": "99120afafe0fa3ccce578c1caab757bb73a0bbe255e7b70d1f5c20bcc2b256cb",
+    "ej-mauto-3-1": "34b6833f11975ac76061d9a91e264b683128cfe22265ebe0a186e94b5c1037c0",
+    "ej-mauto-3-2": "f890f61edc7f26ab48ed51b9be5cd01a93053909308c536ea76cd010320dbf35",
+    "ej-mauto-3-3": "79063f952348ca51249d1a85027a34147ffc8248ce2f9001048fa3949102c47b",
+    "ej-mauto-4-1": "ff2943353b3ea037d04f7af9795d8ff69b47cdd32f36d48a49b1c280acaa15f0",
+    "ej-mauto-4-2": "4a5f2ce34684a2c9b908817388a2bcef88eac27ea31ceae896d6ffa24c430213",
+    "ej-mauto-5-1": "21527867d754b89f752742c75b7df971df46f9cb4b4a0b60fd99988b567f861a",
+    "ej-mauto-5-2": "8f420abf716fe99fe33e2ad24849353cea6bc7064240e6dd608922f152111f67",
+    "ej-mauto-5-3": "b5b2cdfa1e39ad1b2585b1f0dc3f09b37cbe67b9239690e55eeb57f93d441253",
+    "ej-mauto-mb-1": "a91c4be589f1634fa6fc336681298a794879dd0b65f78598029e2ead7b33a91b",
+    "ej-mauto-mb-2": "6644c511fa501cb44b6bf49b538a83a89f8fb2d97e457d84361f83ad5966c8a8",
+    "ej-mauto-mb-3": "306119d25cd192951a8c77cc3e24b57ced6e818f54c6efe5d6faa51cd25c2880",
+    "ej-mweb-1-1": "e00d024eb24a6e8e5b6209eb89c55e4ddf8a2134e8855639f8a7a2d51872e84d",
+    "ej-mweb-1-2": "aaaebf46813994166930f614b556ae038cfff7b7e73dbf2a82cc18528e238d67",
+    "ej-mweb-2-1": "28e4b05f42795f663b0c8de52dc1d9af021f3265139eaca6a5353d54c51ffabc",
+    "ej-mweb-2-2": "e6e90b49459e6f75e18ec7aad518666f52ba2833504890f434610d11487c22e4",
+    "ej-mweb-2-3": "bc4986a9201e932fe10624de7d027e727a19c138176994f1e81516c5bd79bc92",
+    "ej-mweb-3-1": "0598a2f0b11e0bd5a1076692a0dc32ccd19bc20847c63a6727b204d5412bcc39",
+    "ej-mweb-3-2": "390da9558ed56ba112ff9360f198880382182cfd5ddf6913cd225b853d8fc2d6",
+    "ej-mweb-3-3": "ad133eb499b7f743ed743c785354e9bae7c0ad8b0e7c4b9aecc5e7583dbfe39e",
+    "ej-mweb-4-1": "940b6222e4c3f7efabb2f190e98077791315db824535197574b45dc81560c432",
+    "ej-mweb-4-2": "c392f2903ad0b275d829a69a91ea9214428b5a48ad1f8bd8100b0fd0abeec965",
+    "ej-mweb-4-3": "caeaf2cd2c48a18f807f7e090c6203f67c23f283f4658a765baa1addf0cc4070",
+    "ej-mweb-5-1": "fdeb37471eea9770fbf4d19bf01e3aabe1562637e326034cb92bf9ef25d3fc49",
+    "ej-mweb-5-2": "c8bb51de95c0cb56d572fc7c6553f340db69afe4cd028d49c046f6f251794c79",
+    "ej-mweb-mb-1": "bbdc2813b94bf6da4c74f27e363452cde2093c7dec50b3dfb52a2aac735ea3fa",
+    "ej-mweb-mb-2": "8a02588cc1fd53b860de9f0a3cef0c1d4ba51dce88532a7f8ebafc11f8f07e3b",
+    "ej-mweb-mb-3": "c01d93b9a5d5005bee3062dfb981e552cf4cf716ec82f354d2f40fc38fff33cd",
+    "ej-mdatos-1-1": "85a8e3ec683ee83dc59ae99a1c48033a53654dc53b9124fbceedfd211883c8ee",
+    "ej-mdatos-1-2": "e96528dd75d2214320bc08ed1a8245f88cbd3b29665c7da8c7f9453f27a6aa4b",
+    "ej-mdatos-2-1": "4a341bda2595f4e17529f1e5769e2f7bf316a243b67e18c3fec6ead27999fd85",
+    "ej-mdatos-2-2": "5feaafe4b6715ad0785bed5a1f64daad8c78223c5bf3b41d77ad734c0c8f44d1",
+    "ej-mdatos-2-3": "699f0d564fa59b1e5c40344e7d738d26cfb5109965cbcc3591c57b4dfe9b5efe",
+    "ej-mdatos-3-1": "9b019e141b385c9b337d30bd0ba7eaa695e86a5e6e0f2f4649f1cf7d8a97b295",
+    "ej-mdatos-3-2": "daa74535a18f751e202f5c6bc636324a89c44675124c16617568f17b2f5e41cc",
+    "ej-mdatos-3-3": "57bc4d83179565fb649fa0aec718e3b60c38ad6652e0fc1acb28fe73d8773582",
+    "ej-mdatos-4-1": "ff37f24e41a9f0afd51510c5be24ccee3afe12a662fb7572ea3a5b4f21470d47",
+    "ej-mdatos-4-2": "065ced5521c5c42f79042840bcd7b24d1d76e2089cb42ebb744b2709426741df",
+    "ej-mdatos-4-3": "686678bd2dc9c8a67a24460363f325d825affff4e2fc99188fe5023a458b7f0f",
+    "ej-mdatos-5-1": "06cf77260b82348ee0521fb58521bd2e59172b0cc3db4cc9159665a56e06abfb",
+    "ej-mdatos-5-2": "20b5e03fab45255a434d2d0682ebff92c38b08d7d01961e9abfacfbd54f4fd00",
+    "ej-mdatos-mb-1": "5db64f04d5e9876eb0f271a6fd88a606be6f270f2d74b8a6fcc526915c7fb756",
+    "ej-mdatos-mb-2": "1c878685afd19ff937952f25d0cfb59c9d8bdc889637f5de6ecaa661059fdc25",
+    "ej-mdatos-mb-3": "cb5a6da52929998d6b2da8f6745e01b695ddc56bb9e524abd299d2983d21d177",
+    "ej-mportafolio-1": "b9c48275cd7662a96c295de2e2f9a3931c0221b9a5bd993b6edb76d398987008",
+    "ej-mportafolio-2": "5ff5c6a8c4a024fdd7da033ce31ef53887e98d5abb38be7f9702d8bf9b13e66b",
+    "ej-mportafolio-3": "15d631c356b4dc7118d7deffab0e20517843cbaa5258f9e55874a58fec8b6dab",
+    "ej-mexam-fundamentos-1": "91ba46318617dd8394891001f95067120da8a7319f1d5fc87c8ddbf762653cb0",
+    "ej-mexam-fundamentos-2": "b8b5cd6262c436b6753f605bb67c8d95d819b2506b6ac8c3bab6eb1c90948d74",
+    "ej-mexam-programador-1": "a5952289d652bcaa57f4adfd2dad2339549ee8b7dae069bf2255f6238c0e9f9a",
+    "ej-mexam-programador-2": "e9c6a8173b211ff0fdbb12bfe0a2c4a0ca541af674c949f6ca2c299ee2ad0a42",
+    "ej-mexam-profesional-1": "074d29b4ea2f95dba21943c3d7c4931f674102d2b1f4a669781a7c51965df635",
+    "ej-mexam-profesional-2": "d6ca775ce67cc8ff2aec5351a0649f357c049dd7e22172bbb133eb07f929bfda",
+    "ej-mexam-algoritmico-1": "413bafbc32e743945987dc67d0b9f6cc05c1801bcd2974846c1ecf41f4eed96d",
+    "ej-mexam-algoritmico-2": "a187b85875bcd99f61693872fc583ad8e287f1402d72896b3732e6c8d5bbd36c",
+    "ej-mexam-experto-1": "221a9fa0631e913320ef79e0b6d8dc52208a6a1740e673f1cfd6260320c61ea6",
+    "ej-mexam-experto-2": "d4c176fec1ee3153374b47ac28fe3c1eaa661dab28995469d4d11802aac3fc52"
+  },
+  "css": {
+    "variables": [
+      "--accent",
+      "--accent-hover",
+      "--accent-link",
+      "--accent-soft",
+      "--bg",
+      "--border",
+      "--callout-bg",
+      "--callout-border",
+      "--code-card-bg",
+      "--code-fg",
+      "--code-header-bg",
+      "--control-border",
+      "--fg",
+      "--fg-muted",
+      "--inline-code-bg",
+      "--inline-code-fg",
+      "--output-bg",
+      "--output-err",
+      "--output-fg",
+      "--pomo-accent",
+      "--pomo-focus",
+      "--pomo-long",
+      "--pomo-short",
+      "--pomo-toast-color",
+      "--shadow",
+      "--sidebar-active-bg",
+      "--sidebar-active-fg",
+      "--sidebar-bg",
+      "--sidebar-border",
+      "--sidebar-done",
+      "--sidebar-fg",
+      "--sidebar-hover",
+      "--sidebar-muted",
+      "--table-header-bg",
+      "--tok-builtin",
+      "--tok-comment",
+      "--tok-func",
+      "--tok-keyword",
+      "--tok-number",
+      "--tok-op",
+      "--tok-string",
+      "--viz-add",
+      "--viz-add-bg",
+      "--viz-copy",
+      "--viz-copy-bg",
+      "--viz-del",
+      "--viz-del-bg",
+      "--viz-mod",
+      "--viz-mod-bg",
+      "--viz-neg",
+      "--viz-pos"
+    ],
+    "selectors": [
+      "#search-input",
+      "#search-input:focus",
+      "(forced-colors: active)",
+      "(max-width: 480px)",
+      "(max-width: 580px)",
+      "(max-width: 600px)",
+      "(max-width: 900px)",
+      "(prefers-reduced-motion: reduce)",
+      "*",
+      "*::after",
+      "*::before",
+      ".algo-bar",
+      ".algo-bar.is-cmp",
+      ".algo-bar.is-done",
+      ".algo-bar.is-swap",
+      ".algo-bars",
+      ".algo-list",
+      ".algo-move-btn:focus-visible",
+      ".algo-step-controls",
+      ".algo-step-num",
+      ".algo-step-row",
+      ".algo-step-text",
+      ".app-shell",
+      ".backup-action-link",
+      ".backup-action-link:hover",
+      ".backup-dismiss-btn",
+      ".backup-export-btn",
+      ".backup-toast",
+      ".backup-toast-actions",
+      ".badge-grid",
+      ".brand-link",
+      ".brand-link:hover",
+      ".btn-viz-add",
+      ".btn-viz-copy",
+      ".btn-viz-del",
+      ".btn-viz-mod",
+      ".callout",
+      ".callout p:last-child",
+      ".callout-title",
+      ".callout-trap",
+      ".chapter-actions",
+      ".chapter-article",
+      ".chapter-article code",
+      ".chapter-article h1",
+      ".chapter-article h1[tabindex=\"-1\"]:focus",
+      ".chapter-article h2",
+      ".chapter-article h3",
+      ".chapter-article input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])",
+      ".chapter-article li",
+      ".chapter-article ol",
+      ".chapter-article p",
+      ".chapter-article pre",
+      ".chapter-article select",
+      ".chapter-article table",
+      ".chapter-article td",
+      ".chapter-article textarea:not(.code-editor)",
+      ".chapter-article th",
+      ".chapter-article ul",
+      ".chapter-nav",
+      ".chapter-pager",
+      ".char-cell",
+      ".char-cell-glyph",
+      ".char-cell.is-sliced",
+      ".char-strip",
+      ".code-actions",
+      ".code-block",
+      ".code-block pre",
+      ".code-block pre code",
+      ".code-block-header",
+      ".code-btn",
+      ".code-btn.check-btn",
+      ".code-btn.check-btn:hover",
+      ".code-btn.run-btn",
+      ".code-btn.run-btn:disabled",
+      ".code-btn.run-btn:hover",
+      ".code-btn:hover",
+      ".code-editor",
+      ".code-editor-wrap",
+      ".code-editor-wrap:focus-within",
+      ".code-filename",
+      ".code-header",
+      ".code-highlight",
+      ".code-highlight code",
+      ".code-output",
+      ".code-output.has-error",
+      ".code-playground",
+      ".code-tab-btn",
+      ".code-tab-btn.is-active",
+      ".code-tabs",
+      ".complete-btn",
+      ".complete-btn.completed",
+      ".content-area",
+      ".demo-code-line",
+      ".demo-controls",
+      ".div-card",
+      ".div-card strong",
+      ".div-cards",
+      ".div-group-box",
+      ".div-groups",
+      ".div-rem-box",
+      ".div-rem-box .div-unit",
+      ".div-unit",
+      ".exercise-box",
+      ".exercise-box .code-playground",
+      ".exercise-header-row",
+      ".exercise-judge",
+      ".exercise-judge .code-actions",
+      ".exercise-judge .code-header",
+      ".exercise-level-badge",
+      ".exercise-solution",
+      ".exercise-solution[open] > .solution-toggle::before",
+      ".exercise-solved-badge",
+      ".exercise-title",
+      ".flow-arrow",
+      ".flow-arrow.is-active",
+      ".flow-controls",
+      ".flow-diagram",
+      ".flow-node",
+      ".flow-node-sub",
+      ".flow-node-title",
+      ".flow-node.is-active",
+      ".flow-status",
+      ".flow-status.is-bad",
+      ".flow-status.is-ok",
+      ".hidden",
+      ".hint-btn:focus-visible",
+      ".hints-controls",
+      ".hints-list",
+      ".hints-list li",
+      ".hints-section",
+      ".hints-status",
+      ".icon-btn",
+      ".icon-btn:hover",
+      ".interactive-widget",
+      ".judge-inputs-bar",
+      ".judge-inputs-bar label",
+      ".judge-inputs-field",
+      ".judge-item",
+      ".judge-item-details",
+      ".judge-list",
+      ".judge-report",
+      ".judge-section",
+      ".judge-section-title",
+      ".judge-section:last-child",
+      ".judge-summary",
+      ".judge-summary.is-fail",
+      ".judge-summary.is-ok",
+      ".lesson-meta",
+      ".lesson-meta-objectives li",
+      ".lesson-meta-objectives ul",
+      ".lesson-meta-pill a",
+      ".lesson-meta-row",
+      ".lesson-next",
+      ".lesson-summary-box",
+      ".lesson-summary-box h2",
+      ".list-cell",
+      ".list-cell-idx",
+      ".list-cell-neg",
+      ".list-cell-selected-tag",
+      ".list-cell-val",
+      ".list-cell.is-added",
+      ".list-cell.is-copy",
+      ".list-cell.is-removing",
+      ".list-cell.is-selected",
+      ".list-cell.is-updated",
+      ".list-cell:hover",
+      ".list-visualizer",
+      ".main-wrapper",
+      ".mem-arrow",
+      ".mem-col-title",
+      ".mem-grid",
+      ".mem-obj-pill",
+      ".mem-obj-pill.is-add",
+      ".mem-obj-pill.is-mod",
+      ".mem-obj-pill.is-unreferenced",
+      ".mem-var-pill",
+      ".mem-var-pill.is-add",
+      ".mem-var-pill.is-mod",
+      ".mobile-only",
+      ".mod-badge",
+      ".mod-badge-desc",
+      ".mod-badge-title",
+      ".mod-badge.is-unlocked",
+      ".module-load-error",
+      ".module-load-error p",
+      ".module-loading",
+      ".module-loading-spinner",
+      ".module-retry-btn",
+      ".module-retry-btn:hover",
+      ".nav-btn",
+      ".nav-caret-spacer",
+      ".nav-check",
+      ".nav-children",
+      ".nav-course-btn",
+      ".nav-course-btn span",
+      ".nav-course-logo",
+      ".nav-course-root",
+      ".nav-extra-badge",
+      ".nav-group",
+      ".nav-group.is-expanded > .nav-children",
+      ".nav-group.is-expanded > .nav-row > .nav-toggle-caret",
+      ".nav-item",
+      ".nav-item.active",
+      ".nav-item.is-sub",
+      ".nav-item:hover",
+      ".nav-label",
+      ".nav-label:hover",
+      ".nav-list",
+      ".nav-list.nav-children",
+      ".nav-module-btn",
+      ".nav-row",
+      ".nav-row.active",
+      ".nav-row.is-module",
+      ".nav-row.is-module:not(.nav-track-row)",
+      ".nav-row:hover",
+      ".nav-row[data-chapter-row]",
+      ".nav-status-icon",
+      ".nav-status-icon.is-done",
+      ".nav-status-icon.is-partial",
+      ".nav-sub-link",
+      ".nav-sub-link:hover",
+      ".nav-toggle-caret",
+      ".nav-toggle-caret:hover",
+      ".nav-track-row",
+      ".pager-dir",
+      ".pager-link",
+      ".pager-link.next",
+      ".pager-link:hover",
+      ".pager-title",
+      ".pomo-add-topic-btn",
+      ".pomo-add-topic-btn:hover",
+      ".pomo-add-topic-btn[aria-expanded=\"true\"]",
+      ".pomo-alarm-block",
+      ".pomo-alarm-row",
+      ".pomo-alarm-test-btn",
+      ".pomo-alarm-test-btn.is-ringing",
+      ".pomo-alarm-test-btn:hover",
+      ".pomo-btn",
+      ".pomo-cal-cell",
+      ".pomo-cal-cell-dot",
+      ".pomo-cal-cell-dots",
+      ".pomo-cal-cell.is-empty",
+      ".pomo-cal-cell.is-selected",
+      ".pomo-cal-cell.is-studied",
+      ".pomo-cal-cell.is-today",
+      ".pomo-cal-cell:hover:not(.is-empty)",
+      ".pomo-cal-grid",
+      ".pomo-cal-stats",
+      ".pomo-cal-weekdays",
+      ".pomo-chip",
+      ".pomo-chip-del",
+      ".pomo-chip-del:hover",
+      ".pomo-chip-dot",
+      ".pomo-chip.is-active",
+      ".pomo-chip:hover",
+      ".pomo-color-swatches",
+      ".pomo-controls",
+      ".pomo-course-chips",
+      ".pomo-ctrl-btn",
+      ".pomo-ctrl-btn:hover",
+      ".pomo-custom-inputs",
+      ".pomo-danger-btn",
+      ".pomo-danger-btn.is-armed",
+      ".pomo-danger-btn:hover",
+      ".pomo-danger-row",
+      ".pomo-day-entries",
+      ".pomo-day-label",
+      ".pomo-day-log",
+      ".pomo-day-log-head",
+      ".pomo-day-toggle-btn",
+      ".pomo-day-toggle-btn:hover",
+      ".pomo-day-toggle-btn[aria-pressed=\"true\"]",
+      ".pomo-dot",
+      ".pomo-dot.is-filled",
+      ".pomo-dots",
+      ".pomo-entry-badge",
+      ".pomo-entry-del",
+      ".pomo-entry-del:hover",
+      ".pomo-entry-item",
+      ".pomo-entry-text",
+      ".pomo-field-label",
+      ".pomo-footer",
+      ".pomo-header",
+      ".pomo-header-left",
+      ".pomo-icon-btn",
+      ".pomo-icon-btn:hover",
+      ".pomo-icon-btn[aria-pressed=\"true\"]",
+      ".pomo-input",
+      ".pomo-input-group",
+      ".pomo-input-group input",
+      ".pomo-input-group input:focus",
+      ".pomo-main",
+      ".pomo-note-input",
+      ".pomo-note-input:focus",
+      ".pomo-note-row",
+      ".pomo-note-save-btn",
+      ".pomo-note-save-btn:hover",
+      ".pomo-phase",
+      ".pomo-preset-btn",
+      ".pomo-preset-btn:hover",
+      ".pomo-presets",
+      ".pomo-range",
+      ".pomo-range::-moz-range-thumb",
+      ".pomo-range::-webkit-slider-thumb",
+      ".pomo-ring",
+      ".pomo-ring-bg",
+      ".pomo-ring-center",
+      ".pomo-ring-fg",
+      ".pomo-ring-wrap",
+      ".pomo-round-text",
+      ".pomo-round-wrap",
+      ".pomo-select",
+      ".pomo-select-box",
+      ".pomo-select-box::after",
+      ".pomo-select:focus",
+      ".pomo-shell",
+      ".pomo-side-header",
+      ".pomo-side-panel",
+      ".pomo-side-title",
+      ".pomo-start-btn",
+      ".pomo-start-btn:active",
+      ".pomo-start-btn:hover",
+      ".pomo-stat",
+      ".pomo-stat-lbl",
+      ".pomo-stat-val",
+      ".pomo-swatch",
+      ".pomo-swatch.is-selected",
+      ".pomo-swatch:hover",
+      ".pomo-switch",
+      ".pomo-switch input",
+      ".pomo-switch input:checked + .pomo-switch-slider",
+      ".pomo-switch input:checked + .pomo-switch-slider::before",
+      ".pomo-switch-slider",
+      ".pomo-switch-slider::before",
+      ".pomo-text-btn",
+      ".pomo-text-btn:hover",
+      ".pomo-time",
+      ".pomo-title",
+      ".pomo-toggle-row",
+      ".pomo-topic-creator",
+      ".pomo-topics-bar",
+      ".pomo-volume-block",
+      ".pomo-volume-head",
+      ".pomo-volume-head .pomo-field-label",
+      ".pomo-volume-value",
+      ".pomodoro-menu",
+      ".pomodoro-menu.has-side",
+      ".pomodoro-menu[data-phase=\"focus\"]",
+      ".pomodoro-menu[data-phase=\"long\"]",
+      ".pomodoro-menu[data-phase=\"short\"]",
+      ".pomodoro-picker",
+      ".pomodoro-pill",
+      ".pomodoro-status-dot",
+      ".pomodoro-stop-alarm-btn",
+      ".pomodoro-stop-alarm-btn:hover",
+      ".pomodoro-toast",
+      ".pomodoro-toast-msg",
+      ".pomodoro-toast[data-phase=\"focus\"]",
+      ".pomodoro-toast[data-phase=\"long\"]",
+      ".pomodoro-toast[data-phase=\"short\"]",
+      ".pomodoro-toggle-btn",
+      ".predict-body",
+      ".predict-body label",
+      ".predict-box",
+      ".predict-box summary",
+      ".predict-box summary:focus-visible",
+      ".predict-input",
+      ".predict-reveal",
+      ".progress-bar-fill",
+      ".progress-summary",
+      ".quiz-container",
+      ".quiz-diagnostic-rec",
+      ".quiz-diagnostic-rec a",
+      ".quiz-feedback",
+      ".quiz-feedback.is-correct",
+      ".quiz-feedback.is-wrong",
+      ".quiz-footer",
+      ".quiz-option",
+      ".quiz-option.is-correct-answer",
+      ".quiz-options",
+      ".quiz-question",
+      ".quiz-question-title",
+      ".quiz-question.is-correct",
+      ".quiz-question.is-wrong",
+      ".quiz-result",
+      ".readonly-badge",
+      ".reset-link",
+      ".reset-link:hover",
+      ".runtime-retry-btn",
+      ".runtime-retry-btn:hover",
+      ".rx-highlight",
+      ".rx-match",
+      ".search-bar",
+      ".search-inner",
+      ".search-input",
+      ".search-result-item",
+      ".search-result-item.is-active",
+      ".search-result-item:hover",
+      ".search-result-snippet",
+      ".search-result-title",
+      ".search-results",
+      ".search-results mark",
+      ".search-status",
+      ".sidebar",
+      ".sidebar-footer",
+      ".sidebar-header",
+      ".sidebar-overlay",
+      ".sidebar-progress-fill",
+      ".sidebar-progress-track",
+      ".sim-badge",
+      ".sim-term-input",
+      ".sim-term-log",
+      ".sim-term-prompt",
+      ".sim-term-row",
+      ".sim-terminal",
+      ".skip-link",
+      ".skip-link:focus",
+      ".skip-link:focus-visible",
+      ".slice-sliders",
+      ".slice-sliders label",
+      ".solution-code",
+      ".solution-code code",
+      ".solution-gate",
+      ".solution-gate-msg",
+      ".solution-header",
+      ".solution-toggle",
+      ".solution-toggle::-webkit-details-marker",
+      ".solution-toggle::before",
+      ".solution-toggle:hover",
+      ".sort-row-label",
+      ".sort-step-cell.is-comparing",
+      ".sort-step-cell.is-sorted",
+      ".sort-step-cell.is-swapping",
+      ".sr-only",
+      ".storage-warning-banner",
+      ".str-lab-input",
+      ".theme-menu",
+      ".theme-option",
+      ".theme-option:hover",
+      ".theme-picker",
+      ".tok-builtin",
+      ".tok-comment",
+      ".tok-func",
+      ".tok-keyword",
+      ".tok-number",
+      ".tok-op",
+      ".tok-string",
+      ".topbar",
+      ".topbar-left",
+      ".topbar-right",
+      ".topbar-title",
+      ".under-the-hood",
+      ".under-the-hood summary",
+      ".under-the-hood summary:focus-visible",
+      ".unittest-panel",
+      ".unlock-solution-btn:focus-visible",
+      ".ut-badge",
+      ".ut-badge.is-bad",
+      ".ut-badge.is-ok",
+      ".ut-dot",
+      ".ut-dot.ut-err",
+      ".ut-dot.ut-fail",
+      ".ut-dot.ut-pass",
+      ".ut-dots",
+      ".ut-header",
+      ".ut-hint",
+      ".vfs-chip.is-active",
+      ".vfs-file-chips",
+      ".vfs-panel",
+      ".vfs-panel-header",
+      ".vfs-preview",
+      ".viz-badge",
+      ".viz-badge.is-copy",
+      ".viz-badge.is-del",
+      ".viz-badge.is-mod",
+      ".widget-title",
+      ":focus-visible",
+      ":root",
+      "[data-theme=\"ayu\"]",
+      "[data-theme=\"ayu\"] .code-btn.run-btn",
+      "[data-theme=\"ayu\"] .complete-btn.completed",
+      "[data-theme=\"ayu\"] .pomodoro-menu",
+      "[data-theme=\"ayu\"] .pomodoro-toast[data-phase=\"focus\"]",
+      "[data-theme=\"ayu\"] .pomodoro-toast[data-phase=\"long\"]",
+      "[data-theme=\"ayu\"] .pomodoro-toast[data-phase=\"short\"]",
+      "[data-theme=\"coal\"]",
+      "[data-theme=\"coal\"] .pomodoro-menu",
+      "[data-theme=\"coal\"] .pomodoro-toast[data-phase=\"focus\"]",
+      "[data-theme=\"coal\"] .pomodoro-toast[data-phase=\"long\"]",
+      "[data-theme=\"coal\"] .pomodoro-toast[data-phase=\"short\"]",
+      "[data-theme=\"light\"]",
+      "[data-theme=\"paper\"]",
+      "a",
+      "a:hover",
+      "body",
+      "body.sidebar-collapsed .sidebar",
+      "body.sidebar-open-mobile .sidebar",
+      "cellEnter",
+      "cellExit",
+      "cellPulse",
+      "fieldset.quiz-question",
+      "flowPulse",
+      "html",
+      "legend.quiz-prompt",
+      "legend.quiz-question-title",
+      "print",
+      "pybook-spin"
+    ]
+  }
+}

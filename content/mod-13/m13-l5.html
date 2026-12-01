@@ -1,0 +1,186 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m13-leccion-3">Herencia múltiple y MRO (M13-L4)</a> y <a href="#m13-leccion-2">Propiedades (M13-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Definir contratos obligatorios en tiempo de ejecución mediante <code>abc.ABC</code> y <code>@abstractmethod</code>.</li>
+            <li>Declarar interfaces estructurales con <code>typing.Protocol</code> sin forzar herencia entre clases.</li>
+            <li>Decidir cuándo conviene un contrato nominal (<code>ABC</code>) y cuándo uno estructural (<code>Protocol</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 13 · Lección 5: Contratos formales: <code>ABC</code> y <code>Protocol</code></h1>
+
+      <p>Supón que dos equipos de una fintech en Lima programan distintos tipos de cuentas: <code>CuentaAhorro</code> y <code>CuentaCorriente</code>. Si solo dejas una clase base con <code>def retirar(self, monto): pass</code> o <code>raise NotImplementedError</code>, nadie descubrirá que olvidó implementar <code>retirar()</code> hasta que un cliente real intente sacar dinero en producción. Python resuelve esto con dos herramientas complementarias: las <strong>clases base abstractas (<code>ABC</code>)</strong> para contratos exigidos por herencia, y los <strong>protocolos (<code>Protocol</code>)</strong> para contratos estructurales sin herencia obligatoria.</p>
+
+      <h2>1. Contratos estrictos con <code>abc.ABC</code> y <code>@abstractmethod</code></h2>
+      <p>Antes de <code>abc</code>, la forma manual era escribir <code>raise NotImplementedError</code> dentro de la clase padre; el problema es que Python te dejaba instanciar la subclase incompleta sin quejarse. Al heredar de <code>abc.ABC</code> y decorar un método con <code>@abstractmethod</code>, Python verifica el contrato <strong>en el instante de instanciar</strong>: tanto intentar crear la clase abstracta directamente como crear una subclase que olvidó implementar algún método abstracto falla de inmediato con <code>TypeError</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p><code>CuentaBase(ABC)</code> exige <code>depositar</code> y <code>retirar</code>. <code>CuentaAhorro</code> implementa ambos y además aprovecha el método concreto heredado <code>resumen()</code>. ¿Cuánto saldo queda tras depositar 20 000 y retirar 7 500?</p>
+      </details>
+
+      <div class="code-playground" data-filename="abc_cuenta.py">
+        <textarea class="code-editor" spellcheck="false">from abc import ABC, abstractmethod
+
+class CuentaBase(ABC):
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    @abstractmethod
+    def depositar(self, monto):
+        pass
+
+    @abstractmethod
+    def retirar(self, monto):
+        pass
+
+    def resumen(self):
+        return f"{self.titular}: ${self._saldo}"
+
+class CuentaAhorro(CuentaBase):
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self._saldo += monto
+
+    def retirar(self, monto):
+        if monto <= 0 or monto > self._saldo:
+            raise ValueError("Fondos insuficientes")
+        self._saldo -= monto
+
+c = CuentaAhorro("Fernanda", 0)
+c.depositar(20000)
+c.retirar(7500)
+print(c.resumen())</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: instanciar una clase abstracta o una subclase incompleta</div>
+        <p>Si intentas instanciar <code>CuentaIncompleta()</code> sin haber implementado <code>retirar</code>, Python 3.12 detiene el programa inmediatamente con <code>TypeError: Can't instantiate abstract class CuentaIncompleta without an implementation for abstract method 'retirar'</code>.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_abc_incompleta.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">from abc import ABC, abstractmethod
+
+class CuentaBase(ABC):
+    @abstractmethod
+    def retirar(self, monto):
+        pass
+
+class CuentaIncompleta(CuentaBase):
+    pass
+
+CuentaIncompleta()</textarea>
+      </div>
+
+      <h2>2. Subtipado estructural con <code>typing.Protocol</code></h2>
+      <p>A veces quieres aceptar cualquier objeto que tenga un método <code>resumen() -&gt; str</code> (por ejemplo una cuenta, una tarjeta o un recibo creado por una librería externa que tú no puedes modificar para que herede de tu <code>ABC</code>). Ahí entra <code>typing.Protocol</code>: formaliza el <em><span lang="en">duck typing</span></em> declarando qué métodos y firmas debe tener un objeto <strong>sin exigir herencia</strong>. Si además decoras el protocolo con <code>@runtime_checkable</code>, puedes comprobarlo en ejecución con <code>isinstance(obj, Resumible)</code>.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Ni <code>Boleta</code> ni <code>Cupon</code> heredan de <code>Resumible</code>, pero <code>Boleta</code> sí tiene <code>resumen()</code> y <code>Cupon</code> no. ¿Qué devolverá <code>isinstance</code> para cada uno?</p>
+      </details>
+
+      <div class="code-playground" data-filename="protocol_demo.py">
+        <textarea class="code-editor" spellcheck="false">from typing import Protocol, runtime_checkable
+
+@runtime_checkable
+class Resumible(Protocol):
+    def resumen(self) -> str:
+        ...
+
+class Boleta:
+    def __init__(self, folio, total):
+        self.folio = folio
+        self.total = total
+
+    def resumen(self) -> str:
+        return f"Boleta #{self.folio}: ${self.total}"
+
+class Cupon:
+    def __init__(self, codigo):
+        self.codigo = codigo
+
+def imprimir_resumen(doc: Resumible):
+    print(doc.resumen())
+
+b = Boleta(104, 8900)
+c = Cupon("DESC10")
+print("¿Boleta es Resumible?:", isinstance(b, Resumible))
+print("¿Cupon es Resumible?:", isinstance(c, Resumible))
+imprimir_resumen(b)</textarea>
+      </div>
+
+      <h2>3. Cuándo usar <code>ABC</code>, cuándo <code>Protocol</code> y cuándo ninguno</h2>
+      <p>Usa <code>ABC</code> cuando construyes una familia de clases propias que comparten código común y quieres garantía estricta en tiempo de ejecución al instanciar. Usa <code>Protocol</code> cuando diseñas funciones desacopladas que deben aceptar objetos de terceros solo por su forma (lo profundizaremos con herramientas de tipado estático en el Módulo 15). Y <strong>no uses ninguno</strong> si solo tienes una única clase concreta: crear abstracciones sin una segunda implementación solo añade complejidad innecesaria.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: esperar que <code>@runtime_checkable</code> verifique tipos de argumentos</div>
+        <p>En tiempo de ejecución, <code>isinstance(obj, MiProtocolo)</code> comprueba únicamente que los nombres de métodos y atributos existan, <strong>no</strong> valida los tipos de sus parámetros ni de su retorno (eso lo hacen analizadores estáticos como mypy en el Módulo 15).</p>
+      </div>
+
+      <p>Comparemos cara a cara el modelo mental de ambos mecanismos. Una clase abstracta con <code>abc.ABC</code> representa un contrato <strong>nominal</strong>: «para ser aceptado aquí debes declarar explícitamente que heredas de <code>CuentaBase</code> e implementar cada <code>@abstractmethod</code>». Su enorme virtud es que permite compartir código común real —como atributos iniciales, validaciones compartidas o el método concreto <code>resumen()</code>— al mismo tiempo que prohíbe instanciar subclases incompletas desde el minuto cero.</p>
+      <p>Un <code>typing.Protocol</code> representa un contrato <strong>estructural</strong>: «no me importa de quién heredas ni en qué módulo te definieron; mientras tengas un método <code>resumen() -&gt; str</code>, puedes trabajar con mi función». Eso desacopla completamente los módulos de un proyecto grande: el módulo de reportes no necesita importar a las clases concretas de cuentas ni a las de boletas, solo declara un pequeño protocolo <code>Resumible</code> con los métodos mínimos que necesita invocar.</p>
+      <p>En diseño orientado a objetos moderno en Python, ambos conviven muy bien: defines un <code>ABC</code> dentro de tu propio núcleo de dominio (como <code>CuentaBase</code> en Mini Banco) cuando varias subclases comparten invariantes y comportamiento, y usas <code>Protocol</code> en las fronteras entre módulos o servicios para aceptar cualquier objeto compatible sin crear dependencias circulares. Recuerda también que puedes combinar <code>@property</code> y <code>@abstractmethod</code> poniendo <code>@property</code> arriba y <code>@abstractmethod</code> abajo para exigir una propiedad obligatoria en toda subclase. Así aseguras desde el diseño que tanto las cuentas actuales como cualquier tipo nuevo que se agregue en el futuro —por ejemplo una cuenta vista o un depósito a plazo— cumplan exactamente las mismas reglas antes de llegar a producción. Combinar contratos claros con mensajes de error tempranos reduce drásticamente el tiempo de depuración cuando varios programadores colaboran sobre el mismo paquete de software.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 5</div>
+        <p>Definimos <code>CuentaBase(ABC)</code> con los métodos abstractos <code>depositar</code> y <code>retirar</code> y la propiedad <code>saldo</code>. Tanto <code>CuentaBancaria</code> como <code>CuentaCorriente</code> cumplen exactamente ese contrato desde el momento en que se instancian.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿En qué momento detecta Python que una subclase de <code>ABC</code> olvidó implementar un <code>@abstractmethod</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: definir la clase incompleta todavía está permitido (podría ser otra clase abstracta intermedia)."><input type="radio" name="m13l5q1" value="a" /> Al escribir la línea <code>class Sub(Base):</code>.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Python lanza TypeError en cuanto intentas instanciar la subclase incompleta."><input type="radio" name="m13l5q1" value="b" /> Al intentar instanciar la subclase, lanzando <code>TypeError</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: nunca espera hasta llamar al método; falla antes, al crear el objeto."><input type="radio" name="m13l5q1" value="c" /> Solo cuando alguien invoca el método faltante.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M12) ¿Por qué conviene combinar <code>@property</code> encima de <code>@abstractmethod</code> en ese orden exacto?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: los decoradores se aplican de abajo hacia arriba; @abstractmethod debe ser el decorador más interno junto a def."><input type="radio" name="m13l5q2" value="a" /> Porque los decoradores se aplican de abajo hacia arriba y <code>@abstractmethod</code> debe quedar más cerca de <code>def</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: en decoradores el orden siempre importa."><input type="radio" name="m13l5q2" value="b" /> Porque el orden de los decoradores nunca importa en Python.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: @abstractmethod no requiere lambdas."><input type="radio" name="m13l5q2" value="c" /> Porque <code>@property</code> solo acepta funciones <code>lambda</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Necesitas aceptar cualquier objeto externo que tenga un método <code>enviar(texto)</code> sin poder modificar su clase para heredar de tu código. ¿Qué herramienta eliges?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: ABC requiere herencia explícita o registro virtual."><input type="radio" name="m13l5q3" value="a" /> <code>abc.ABC</code> con herencia obligatoria.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: __slots__ optimiza memoria, no define contratos estructurales."><input type="radio" name="m13l5q3" value="b" /> <code>__slots__</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! typing.Protocol define un contrato estructural que cualquier clase compatible cumple sin heredar."><input type="radio" name="m13l5q3" value="c" /> <code>typing.Protocol</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>abc.ABC</code> + <code>@abstractmethod</code> impiden instanciar clases incompletas lanzando <code>TypeError</code> al instante.</li>
+          <li>Una clase abstracta puede mezclar métodos abstractos obligatorios con métodos concretos reutilizables.</li>
+          <li><code>typing.Protocol</code> formaliza el <em><span lang="en">duck typing</span></em> sin exigir herencia entre clases.</li>
+          <li><code>@runtime_checkable</code> permite usar <code>isinstance()</code> con protocolos, pero solo verifica nombres de miembros.</li>
+          <li>Evita crear <code>ABC</code> o <code>Protocol</code> cuando solo existe una implementación concreta.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m13-leccion-4">Lección 6</a> eliminarás código repetitivo con <code>@dataclass</code> y optimizarás la memoria de miles de objetos con <code>__slots__</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e13-6"></div>
+      <div class="exercise-mount" data-exercise-id="ej-m13-5-2"></div>

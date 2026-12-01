@@ -1,0 +1,180 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-1">Funciones (M7-L1)</a> y <a href="#m11-leccion-2">Comprensiones y conjuntos (M11-L2)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Resumir condiciones sobre colecciones con cortocircuito mediante <code>any()</code> y <code>all()</code>.</li>
+            <li>Desempaquetar secuencias de largo variable con <code>*</code> y fusionar diccionarios sin mutarlos con <code>|</code>.</li>
+            <li>Aplicar el operador morsa <code>:=</code> cuando evita cálculos repetidos sin sacrificar claridad.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
+
+      <p>Una red de estaciones meteorológicas en Lima registra lecturas cada hora: necesitas saber al instante si alguna estación superó los 30 °C, comprobar que todas marcaron humedad válida, separar el encabezado y el pie de cada paquete de datos sin rebanar índices a mano y combinar ajustes generales con parámetros locales de cada estación. Python trae funciones y operadores pensados justo para estas tareas frecuentes, eliminando variables temporales y evitando recorrer más elementos de los necesarios.</p>
+
+      <h2>1. Evaluar colecciones con <code>any()</code>, <code>all()</code> y expresiones generadoras</h2>
+      <p>En la forma larga, averiguar si existe al menos un valor que supera un umbral obliga a mantener una bandera booleana y salir manualmente con <code>break</code>:</p>
+      <pre><code># Forma larga (bandera booleana manual)
+lecturas = [22, 26, 31, 24]
+hay_alerta = False
+for temp in lecturas:
+    if temp &gt;= 30:
+        hay_alerta = True
+        break</code></pre>
+      <p>Con <code>any(t &gt;= 30 for t in lecturas)</code> escribes la intención directamente y obtienes <strong>cortocircuito</strong>: la expresión generadora entre paréntesis calcula los valores uno por uno sin construir una lista intermedia en memoria, y <code>any()</code> devuelve <code>True</code> apenas encuentra la primera coincidencia. Su complemento <code>all(...)</code> exige que todos los elementos sean verdaderos y se detiene en el primer <code>False</code>. Junto con <code>sum()</code>, <code>min()</code> y <code>max()</code>, resuelven la mayoría de los resúmenes numéricos en una línea limpia.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Con <code>lecturas = [22, 26, 31, 24]</code>, ¿qué devolverán <code>any(t &gt;= 30 for t in lecturas)</code> y <code>all(t &gt; 20 for t in lecturas)</code>? ¿Qué pasaría si cambiáramos <code>22</code> por <code>18</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="builtins_pro.py">
+        <textarea class="code-editor" spellcheck="false">lecturas = [22, 26, 31, 24]
+
+print("¿Alguna alerta (>=30)?:", any(t >= 30 for t in lecturas))
+print("¿Todas sobre 20 °C?:", all(t > 20 for t in lecturas))
+print("Total acumulado:", sum(lecturas))
+print("Rango:", min(lecturas), "a", max(lecturas))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: colecciones vacías en <code>all([])</code> y <code>any([])</code></div>
+        <p>En lógica formal, <code>all([])</code> devuelve <code>True</code> porque no existe ningún elemento falso que lo contradiga, mientras que <code>any([])</code> devuelve <code>False</code>. Si una lista vacía debe rechazarse como inválida en tu programa, verifica primero <code>bool(datos) and all(...)</code>.</p>
+      </div>
+
+      <h2>2. Desempaquetado con estrella (<code>*</code>) y fusión de diccionarios (<code>|</code>)</h2>
+      <p>Para extraer el primero, el último y los elementos intermedios de una lista, la forma larga recurre a índices y rebanadas: <code>datos[0]</code>, <code>datos[1:-1]</code> y <code>datos[-1]</code>. El desempaquetado extendido escribe <code>primero, *medio, ultimo = datos</code>: la variable precedida por <code>*</code> recibe siempre una <strong>lista</strong> con todos los elementos sobrantes (incluso una lista vacía <code>[]</code> si solo había dos valores). También puedes intercambiar dos variables sin auxiliar con <code>a, b = b, a</code> y fusionar diccionarios sin mutarlos en Python 3.9+ con <code>base | local</code>, donde prevalecen las claves del operando derecho.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Si <code>registro = ["LIMA", 22, 25, 28, "OK"]</code> y hacemos <code>ciudad, *valores, estado = registro</code>, ¿qué contendrá <code>valores</code>? ¿Y qué valor tendrá la clave <code>"timeout"</code> en <code>base | local</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="desempaquetado_morsa.py">
+        <textarea class="code-editor" spellcheck="false">registro = ["LIMA", 22, 25, 28, "OK"]
+ciudad, *valores, estado = registro
+print(ciudad, valores, estado)
+
+# Intercambio sin variable temporal
+a, b = "sur", "norte"
+a, b = b, a
+print("Intercambiados:", a, b)
+
+# Fusión de diccionarios sin mutar (Python 3.9+)
+base = {"unidad": "C", "timeout": 10}
+local = {"timeout": 3, "ciudad": "Lima"}
+config = base | local
+print("Config final:", config)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>En el playground anterior, reduce <code>registro</code> a solo dos elementos <code>["LIMA", "OK"]</code> y vuelve a ejecutarlo: comprobarás que <code>*valores</code> recibe una lista vacía <code>[]</code> sin lanzar error. Después cambia el orden a <code>local | base</code> para observar cómo prevalecen las claves del diccionario que aparece a la derecha del operador <code>|</code>.</p>
+      </div>
+
+      <p>Una regla importante del desempaquetado extendido es que solo puede aparecer <strong>un</strong> objetivo con estrella por asignación: escribir <code>*a, *b = datos</code> produce un <code>SyntaxError</code> porque Python no puede adivinar dónde termina la primera lista y dónde empieza la segunda. Cuando trabajes con registros provenientes de archivos o tablas, combina el desempaquetado con nombres descriptivos como <code>cabecera, *filas, pie = lineas</code> para que el formato del archivo quede documentado en el propio código.</p>
+
+      <h3>Laboratorio interactivo de desempaquetado</h3>
+      <div class="interactive-widget" id="m11-unpack-lab">
+        <div class="widget-title">Desempaquetador visual con <code>*</code> sobre <code>[10, 20, 30, 40, 50]</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-copy" data-upk="mid">a, *b, c</button>
+          <button type="button" class="code-btn btn-viz-add" data-upk="head">*inicio, ultimo</button>
+          <button type="button" class="code-btn btn-viz-mod" data-upk="tail">primero, *resto</button>
+        </div>
+        <div class="demo-code-line" id="m11-upk-code"></div>
+        <div class="list-visualizer" id="m11-upk-cells"></div>
+        <div id="m11-upk-legend" style="font-size:0.86rem;margin-top:6px;"></div>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: sobran valores al desempaquetar sin <code>*</code></div>
+        <p>Si escribes <code>a, b = [10, 20, 30]</code> esperando que Python ignore el tercer elemento, Python 3.12 lanza <code>ValueError: too many values to unpack (expected 2)</code>. Usa <code>a, b, *_ = [10, 20, 30]</code> cuando quieras descartar explícitamente el resto.</p>
+      </div>
+
+      <div class="code-playground" data-filename="desempaquetado_error.py" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false">a, b = [10, 20, 30]
+print(a, b)</textarea>
+      </div>
+
+      <h2>3. Operador morsa (<code>:=</code>) y cuándo preferir comprensiones a <code>map</code>/<code>filter</code></h2>
+      <p>El operador morsa <code>:=</code> (introducido en Python 3.8) asigna un valor a una variable <strong>dentro de una expresión</strong>. Su uso más provechoso evita calcular dos veces una misma transformación dentro de un <code>if</code> o de una comprensión: en lugar de llamar a <code>raw.strip()</code> tanto en el filtro como en el resultado, escribes <code>len(limpia := raw.strip()) &gt;= 5</code> y reutilizas <code>limpia</code> enseguida. Úsalo solo cuando elimina repetición real y la línea sigue leyéndose sin esfuerzo.</p>
+      <p>Respecto a <code>map(func, seq)</code> y <code>filter(func, seq)</code>, resultan muy limpios cuando pasas directamente una función ya existente como <code>str.strip</code> o <code>int</code>; si además necesitas filtrar o combinar operaciones, una comprensión suele ser más legible. Recuerda también el límite del operador morsa: úsalo cuando evita repetir una llamada o simplifica un bucle de lectura, pero nunca encadenes varios <code>:=</code> en la misma línea. En el desempaquetado con estrella, la convención <code>*_</code> comunica a cualquier lector que esos valores intermedios o sobrantes se ignoran de forma intencional y no por descuido.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>En el bloque siguiente limpiamos espacios y exigimos <code>len(limpia) &gt;= 5</code> con <code>:=</code>. ¿Qué ciudades quedarán en la lista <code>largas</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="map_filter_vs_comp.py">
+        <textarea class="code-editor" spellcheck="false">entradas = ["  sol ", " montevideo ", " río", " santiago "]
+
+# map() brilla cuando ya existe una función directa
+limpias = list(map(str.strip, entradas))
+print("Limpias:", limpias)
+
+# Operador morsa (:=) evita llamar a .strip() dos veces
+largas = [limpia.upper() for raw in entradas if len(limpia := raw.strip()) >= 5]
+print("Largas (>=5):", largas)</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Cambia el umbral <code>5</code> por <code>9</code> en la comprensión con <code>:=</code> y añade <code>"  bogotá  "</code> a <code>entradas</code> para observar qué elementos pasan el filtro. Comprueba también que la variable <code>limpia</code> sigue existiendo tras la comprensión con el último valor evaluado.</p>
+      </div>
+
+      <details class="under-the-hood">
+        <summary>¿Cuándo se combinan <code>map</code> y <code>filter</code> con <code>lambda</code>?</summary>
+        <p>En programación funcional es habitual pasar funciones anónimas <code>lambda</code> a <code>map</code> y <code>filter</code>. Exploraremos esa técnica en detalle en <a href="#m12-leccion-1">Programación funcional (M12-L1)</a>.</p>
+      </details>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué devuelve <code>all([])</code> en Python?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: quien devuelve False con una lista vacía es any([])."><input type="radio" name="m11l3q1" value="a" /> <code>False</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! all([]) es True por vacuidad porque no hay ningún elemento falso; valida si la lista está vacía cuando haga falta."><input type="radio" name="m11l3q1" value="b" /> <code>True</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: all() acepta iterables vacíos sin lanzar excepciones."><input type="radio" name="m11l3q1" value="c" /> Lanza <code>ValueError</code>.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">2. (Repaso M10) Si varias pruebas unitarias necesitan el mismo diccionario de configuración inicial sin contaminarse entre sí, ¿dónde conviene crearlo?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M10: setUp() prepara datos frescos antes de cada método test_ para aislar las pruebas."><input type="radio" name="m11l3q2" value="a" /> Dentro de <code>setUp(self)</code> en tu clase de pruebas.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: mutar una variable global acopla los tests y provoca fallos dependientes del orden."><input type="radio" name="m11l3q2" value="b" /> Como variable global mutada por cada test.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los comentarios no crean objetos en tiempo de ejecución."><input type="radio" name="m11l3q2" value="c" /> Dentro de un comentario en la primera línea.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. Tras ejecutar <code>primero, *medio, ultimo = [10, 20, 30, 40]</code>, ¿qué valor tiene <code>medio</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: el desempaquetado con * siempre devuelve una list, nunca una tupla."><input type="radio" name="m11l3q3" value="a" /> <code>(20, 30)</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: *medio agrupa todos los elementos intermedios en una lista."><input type="radio" name="m11l3q3" value="b" /> <code>20</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! primero recibe 10, ultimo recibe 40 y *medio recibe la lista [20, 30]."><input type="radio" name="m11l3q3" value="c" /> <code>[20, 30]</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>any()</code> y <code>all()</code> evalúan expresiones generadoras con cortocircuito sin construir listas intermedias.</li>
+          <li>Recuerda comprobar secuencias vacías antes de llamar a <code>all()</code> si una entrada vacía debe dar <code>False</code>.</li>
+          <li>El desempaquetado con <code>*</code> extrae extremos y agrupa el resto en una lista sin índices frágiles.</li>
+          <li><code>d1 | d2</code> fusiona dos diccionarios en uno nuevo donde prevalecen las claves del operando derecho.</li>
+          <li>El operador morsa <code>:=</code> asigna dentro de una expresión para evitar cálculos repetidos cuando mejora la claridad.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m11-leccion-4">Lección 4</a> aprenderás coincidencia estructural de patrones con <code>match / case</code> (Python 3.10+).</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e11-6"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e11-7"></div>

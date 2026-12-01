@@ -1,0 +1,125 @@
+<h1>Lección 4. Agrupar y transformar: <code>Counter</code>, <code>defaultdict</code> y <code>groupby</code></h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdatos-leccion-3">Resumir datos (DAT-L3)</a> y <a href="#m11-leccion-1">Comprensiones y sorted (M11)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Contar frecuencias y obtener los elementos más comunes de forma determinista con <code>collections.Counter</code>.</li>
+      <li>Acumular listas o totales exactos con <code>collections.defaultdict</code> y <code>Decimal</code>.</li>
+      <li>Usar <code>itertools.groupby</code> ordenando previamente por la clave de agrupación y armar tablas cruzadas a mano.</li>
+    </ul>
+  </div>
+</section>
+<p>Una vez limpios tus datos, rara vez quieres un único promedio global: quieres saber cuánto se vendió <em>por categoría</em>, cuál es la asistencia promedio <em>por mes</em> o cuántas operaciones hubo en cada cruce de <em>tipo × categoría</em>. La biblioteca estándar ofrece <code>collections</code> e <code>itertools</code> para resolver agrupaciones y tablas cruzadas sin dependencias externas.</p>
+<h2>1. <code>Counter</code>, <code>defaultdict</code> y <code>accumulate</code></h2>
+<p><code>collections.Counter(elementos)</code> cuenta ocurrencias en una línea y entrega los más frecuentes con <code>.most_common(n)</code>. Para sumar montos <code>Decimal</code> o agrupar filas por clave sin escribir <code>if clave not in d: d[clave] = ...</code> en cada bucle, usa <code>defaultdict(lambda: Decimal("0"))</code> o <code>defaultdict(list)</code>. Por su parte, <code>itertools.accumulate(serie)</code> calcula sumas acumuladas paso a paso (útiles para curvas de crecimiento o saldo acumulado).</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si tienes una lista de ventas desordenadas por categoría <code>[('Pan', 10), ('Miel', 20), ('Pan', 5)]</code> y llamas directo a <code>itertools.groupby(..., key=itemgetter(0))</code> sin ordenar primero, ¿cuántos grupos devuelve?</p>
+</details>
+<div class="code-playground" data-filename="counter_defaultdict_accumulate.py">
+  <textarea class="code-editor" spellcheck="false">from collections import Counter, defaultdict
+from decimal import Decimal
+import itertools
+
+# Datos de ejemplo inventados: ventas de feria
+ventas = [
+    ("Panaderia", Decimal("1500")),
+    ("Dulces", Decimal("4800")),
+    ("Panaderia", Decimal("2200")),
+    ("Lacteos", Decimal("3100")),
+]
+
+conteo = Counter(cat for cat, _ in ventas)
+totales = defaultdict(lambda: Decimal("0"))
+for cat, monto in ventas:
+    totales[cat] += monto
+
+print("Conteo ordenado:", sorted(conteo.items()))
+print("Totales por cat:", {k: str(totales[k]) for k in sorted(totales)})
+print("Acumulado:", list(itertools.accumulate(m for _, m in ventas)))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Desempate determinista en rankings:</strong> al ordenar frecuencias usa <code>sorted(conteo.items(), key=lambda par: (-par[1], par[0]))</code> para que ante un empate el orden alfabético sea siempre idéntico.
+</div>
+<h2>2. <code>itertools.groupby</code> y tablas cruzadas</h2>
+<p>A diferencia de SQL <code>GROUP BY</code>, <code>itertools.groupby(iterable, key=...)</code> únicamente agrupa elementos <strong>consecutivos</strong> con la misma clave. Por eso es obligatorio ordenar primero los datos con <code>sorted(datos, key=clave)</code> (apoyándote en <code>operator.itemgetter</code>) antes de llamar a <code>groupby</code>. Con un diccionario anidado de dos niveles puedes además construir una <strong>tabla cruzada</strong> (por ejemplo, filas = mes y columnas = categoría) en pocas líneas.</p>
+<div class="code-playground" data-filename="groupby_ordenado_y_tabla_cruzada.py">
+  <textarea class="code-editor" spellcheck="false">from decimal import Decimal
+import itertools
+import operator
+
+# Datos de ejemplo inventados
+movs = [
+    ("2026-10", "Cafe", Decimal("2500")),
+    ("2026-11", "Pan", Decimal("1200")),
+    ("2026-10", "Pan", Decimal("1000")),
+    ("2026-11", "Cafe", Decimal("3000")),
+]
+
+clave_mes = operator.itemgetter(0)
+ordenados = sorted(movs, key=clave_mes)
+for mes, grupo in itertools.groupby(ordenados, key=clave_mes):
+    subtotal = sum((m for _, _, m in grupo), Decimal("0"))
+    print(f"Mes {mes}: {subtotal}")</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>No se ejecuta aquí (solo lectura — equivalente conceptual en <code>pandas</code>):</strong> en <code>pandas</code>, agrupar y hacer tablas cruzadas se escribe como:<br>
+  <code>df.groupby("mes")["monto"].sum()</code> y <code>pd.crosstab(df["mes"], df["categoria"])</code>
+</div>
+<h2>3. Trampas reales al agrupar en Python</h2>
+<p>Olvidar el paso previo de ordenación en <code>groupby</code> o consumir dos veces el iterador del grupo son dos tropiezos muy comunes.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Llamar a <code>itertools.groupby</code> sin ordenar primero por la misma clave:</strong> como viste en nuestra prueba inicial, <code>groupby(["a", "b", "a"])</code> produce tres grupos separados (<code>a</code>, <code>b</code>, <code>a</code>) en vez de dos, partiendo los totales.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Recorrer el iterador de grupo dos veces:</strong> el sub-iterador que entrega <code>groupby</code> se agota en la primera lectura; si necesitas usarlo dos veces (por ejemplo para contar y sumar), conviértelo primero a lista con <code>items = list(grupo)</code>.
+</div>
+<div class="code-playground" data-filename="trampa_groupby_sin_ordenar.py">
+  <textarea class="code-editor" spellcheck="false">import itertools
+
+datos = ["a", "b", "a"]
+print("Sin ordenar:", [(k, len(list(g))) for k, g in itertools.groupby(datos)])
+print("Ordenado:   ", [(k, len(list(g))) for k, g in itertools.groupby(sorted(datos))])</textarea>
+</div>
+<p>Mira el contraste en la salida anterior: al pasar <code>["a", "b", "a"]</code> sin ordenar, <code>itertools.groupby</code> devolvió tres grupos porque la segunda <code>"a"</code> no estaba pegada a la primera. Al ordenar primero con <code>sorted(datos)</code>, las dos ocurrencias de <code>"a"</code> quedaron juntas y se consolidaron en un único grupo de tamaño 2. Esta regla aplica igual cuando agrupas diccionarios o tuplas por mes o por categoría usando <code>operator.itemgetter</code>.</p>
+<p>También puedes combinar <code>defaultdict</code> en dos niveles (<code>defaultdict(lambda: defaultdict(lambda: Decimal("0")))</code>) para construir tablas cruzadas de mes contra categoría en pocas líneas, y usar <code>itertools.islice</code> cuando necesites mostrar únicamente las primeras cinco filas de un resumen largo sin copiar toda la lista en memoria. De este modo, combinar <code>Counter</code>, <code>defaultdict</code>, <code>itertools.groupby</code> (siempre ordenado primero) y <code>operator.itemgetter</code> te da un conjunto completo de herramientas para responder prácticamente cualquier pregunta de agrupación, conteo, ranking o cruce bidimensional usando únicamente la biblioteca estándar de Python. Por ejemplo, si necesitas armar una tabla cruzada donde las filas sean meses y las columnas sean categorías de gasto, basta recorrer una sola vez la lista limpia de movimientos acumulando en <code>tabla[mes][categoria] += monto</code> y luego imprimir las cabeceras y celdas en orden alfabético con <code>sorted()</code>. Este patrón de una sola pasada es rápido, claro y evita recorrer el archivo completo múltiples veces, preparándote mentalmente para usar luego tablas dinámicas o <code>groupby</code> en herramientas especializadas. Recuerda también que al construir tablas cruzadas o rankings en Python conviene convertir las claves y totales a estructuras ordenadas antes de imprimir o exportar, evitando que el orden de inserción de un diccionario o de un conjunto afecte la presentación. De este modo, cada informe por categoría o por mes resulta claro, reproducible y verificable línea por línea en pruebas automáticas y en revisiones manuales del equipo. Dominar estas agrupaciones en Python puro te dará una comprensión profunda de cómo funcionan por dentro las tablas dinámicas y las consultas agregadas antes de dar el salto a herramientas especializadas en proyectos locales de mayor escala con herramientas como pandas, donde estos mismos conceptos de agrupación, acumulación y desempate ordenado se aplican exactamente igual en tablas mucho más grandes y complejas del mundo profesional con miles o millones de filas ordenadas por clave y mes.</p>
+<p>Dominar <code>Counter</code>, <code>defaultdict</code> y <code>groupby</code> ordenado te permite resumir miles de registros en una sola pasada limpia y determinista.</p>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 4.</strong> En <strong>Mini Banco v10</strong> usaremos <code>defaultdict(lambda: Decimal("0"))</code> y <code>sorted()</code> para sumar el gasto por categoría y por mes de forma determinista.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué debes hacer SIEMPRE antes de pasar una lista a <code>itertools.groupby(datos, key=fn)</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! groupby solo fusiona elementos consecutivos iguales."><input type="radio" name="mdatosl4q1" value="a" /> Ordenar la lista previamente usando la misma clave (<code>sorted(datos, key=fn)</code>).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: perderías duplicados y orden."><input type="radio" name="mdatosl4q1" value="b" /> Convertir la lista en un <code>set</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: desordenaría aún más los grupos."><input type="radio" name="mdatosl4q1" value="c" /> Llamar a <code>random.shuffle</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M11: ¿para qué sirve <code>operator.itemgetter(0)</code> dentro de <code>sorted(..., key=...)</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita escribir lambdas triviales repetidas."><input type="radio" name="mdatosl4q2" value="a" /> Para extraer el primer elemento de cada tupla o fila de forma limpia y rápida como clave de orden.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo lee el índice 0 al comparar."><input type="radio" name="mdatosl4q2" value="b" /> Para eliminar el primer elemento de la lista.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no realiza aritmética."><input type="radio" name="mdatosl4q2" value="c" /> Para redondear números <code>Decimal</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. Si un <code>Counter</code> tiene empate entre dos categorías, ¿cómo garantizas que <code>most_common</code> no dependa del orden de inserción?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Desempata alfabéticamente de manera determinista."><input type="radio" name="mdatosl4q3" value="a" /> Ordenando <code>conteo.items()</code> con <code>key=lambda p: (-p[1], p[0])</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: perderías las frecuencias."><input type="radio" name="mdatosl4q3" value="b" /> Usando <code>set(conteo)</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no resuelve empates."><input type="radio" name="mdatosl4q3" value="c" /> Llamando a <code>groupby</code> sin ordenar.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Usa <code>Counter</code> para frecuencias y <code>defaultdict</code> para acumular totales o listas. (2) Ordena siempre con la misma clave antes de llamar a <code>itertools.groupby</code>. (3) Materializa <code>list(grupo)</code> si necesitas recorrer un grupo más de una vez. (4) Usa <code>itertools.accumulate</code> para acumulados y <code>islice</code> para tomar primeras filas. (5) Desempata ordenando explícitamente con <code>sorted()</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 5 construirás histogramas de texto alineados y gráficos SVG accesibles sin ninguna librería externa.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-4-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-4-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-4-3"></div>

@@ -1,0 +1,59 @@
+
+      <h1>Resumen del Módulo 16: Algoritmos y Estructuras de Datos</h1>
+
+      <h2>Tabla maestra de complejidades Big-O</h2>
+      <p>Con este módulo adquiriste el criterio fundamental para elegir estructuras de datos y algoritmos que escalen sin colapsar cuando tus datos crecen de decenas a millones de registros. Conserva esta tabla como referencia rápida:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Estructura / Algoritmo</th><th scope="col">Búsqueda / Acceso</th><th scope="col">Inserción / Extracción</th><th scope="col">Espacio extra</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lista Python (<code>list</code>)</td><td>Índice <code>O(1)</code> / Valor <code>O(n)</code></td><td>Final <code>O(1)</code> / Inicio <code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Pila (LIFO) / Cola enlazada (FIFO)</td><td>Extremo <code>O(1)</code></td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Lista enlazada simple</td><td><code>O(n)</code></td><td>Inicio <code>O(1)</code> / Medio <code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Tabla hash (<code>dict</code> / <code>set</code>)</td><td><code>O(1)</code> prom. / <code>O(n)</code> peor</td><td><code>O(1)</code> prom.</td><td><code>O(n)</code></td></tr>
+          <tr><td>Montículo binario (<code>heapq</code>)</td><td>Mínimo <code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>Búsqueda binaria</td><td><code>O(log n)</code></td><td>— (requiere ordenada)</td><td><code>O(1)</code></td></tr>
+          <tr><td>Inserción / Merge Sort</td><td>—</td><td><code>O(n²)</code> / <code>O(n log n)</code></td><td><code>O(1)</code> / <code>O(n)</code></td></tr>
+          <tr><td>BST equilibrado / degenerado</td><td><code>O(log n)</code> / <code>O(n)</code></td><td><code>O(log n)</code> / <code>O(n)</code></td><td><code>O(n)</code></td></tr>
+          <tr><td>BFS / DFS en grafos</td><td><code>O(V + E)</code></td><td>—</td><td><code>O(V)</code></td></tr>
+          <tr><td>DP (memoización / tabulación)</td><td><code>O(n)</code> típica</td><td>—</td><td><code>O(n)</code> o <code>O(1)</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Criterios rápidos para elegir estructura en producción</h2>
+<p>Cuando te enfrentes a un problema nuevo fuera del libro, empieza midiendo qué operación ocurre con mayor frecuencia: si predominan búsquedas exactas por clave o detección de duplicados, una tabla hash (<code>dict</code> o <code>set</code>) ofrece O(1) promedio; si necesitas orden dinámico o consultas por rango, un BST o una lista ordenada con búsqueda binaria mantiene O(log n); si atiendes tareas por orden de llegada o prioridad, una cola enlazada o un heap evita desplazamientos costosos; y si modelas relaciones arbitrarias entre entidades, un grafo con listas de adyacencia abre la puerta a BFS y DFS.</p>
+<p>Recuerda también verificar siempre dos aspectos que suelen pasarse por alto: la estabilidad de la memoria auxiliar y el comportamiento en el peor caso. Un algoritmo con buen promedio pero peor caso cuadrático puede ser vulnerable a entradas adversarias o picos de tráfico en horarios punta.</p>
+<h2>Siguiente paso</h2>
+      <p>Aplica tablas hash, Merge Sort y búsqueda binaria directamente sobre Mini Banco en <a href="#m16-proyecto-minibanco-v4">Mini Banco v4</a> antes de pasar al <a href="#m17-leccion-1">Módulo 17: Expresiones Regulares y Procesamiento de Texto</a>.</p>
+
+      <h2>Insignias del Módulo 16</h2>
+      <div id="m16-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m16-b1"><div class="mod-badge-title">📈 Analista de Big-O</div><div class="mod-badge-desc">Lección 1 o E16.1–E16.2.</div></div>
+        <div class="mod-badge" data-badge-id="m16-b2"><div class="mod-badge-title">🧱 Estructurado</div><div class="mod-badge-desc">Lección 2 o E16.3.</div></div>
+        <div class="mod-badge" data-badge-id="m16-b3"><div class="mod-badge-title">📊 Ordenador</div><div class="mod-badge-desc">Lección 3 o E16.7.</div></div>
+        <div class="mod-badge" data-badge-id="m16-b4"><div class="mod-badge-title">🌳 Jardinero</div><div class="mod-badge-desc">Lección 4 o E16.11.</div></div>
+        <div class="mod-badge" data-badge-id="m16-b5"><div class="mod-badge-title">🕸️ Navegante de grafos</div><div class="mod-badge-desc">Lección 5 o E16.14.</div></div>
+        <div class="mod-badge" data-badge-id="m16-b6"><div class="mod-badge-title">💼 Listo para entrevistas</div><div class="mod-badge-desc">Lección 6 o E16.17.</div></div>
+      </div>
+
+      <h2>Hoja de trucos</h2>
+      <div class="demo-controls">
+        <button type="button" id="m16-cheatsheet-download" class="code-btn">⬇ Descargar hoja de trucos (.txt)</button>
+        <button type="button" id="m16-cheatsheet-print" class="code-btn">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Quiz final del Módulo 16 (10 preguntas)</h2>
+      <div id="mod16-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">1. ¿Cuál es la complejidad de buscar <code>x in mi_set</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q1" value="a" /> O(n)</label><label class="quiz-option"><input type="radio" name="m16q1" value="b" /> O(n²)</label><label class="quiz-option"><input type="radio" name="m16q1" value="c" /> O(1) promedio</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">2. ¿Qué estructura sigue el orden LIFO?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q2" value="a" /> Cola</label><label class="quiz-option"><input type="radio" name="m16q2" value="b" /> Pila</label><label class="quiz-option"><input type="radio" name="m16q2" value="c" /> Grafo</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">3. ¿Por qué usar <code>deque.popleft()</code> en lugar de <code>list.pop(0)</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q3" value="a" /> Porque <code>deque.popleft()</code> es O(1) y <code>list.pop(0)</code> es O(n).</label><label class="quiz-option"><input type="radio" name="m16q3" value="b" /> Porque <code>list</code> no tiene <code>pop</code>.</label><label class="quiz-option"><input type="radio" name="m16q3" value="c" /> Solo por estética.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">4. ¿Qué requisito previo exige la búsqueda binaria?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q4" value="a" /> Que no haya ceros.</label><label class="quiz-option"><input type="radio" name="m16q4" value="b" /> Que sea un conjunto.</label><label class="quiz-option"><input type="radio" name="m16q4" value="c" /> Que la lista esté ordenada.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">5. ¿Qué algoritmo de ordenamiento usa Python internamente en <code>sorted()</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q5" value="a" /> Bubble Sort</label><label class="quiz-option"><input type="radio" name="m16q5" value="b" /> Timsort</label><label class="quiz-option"><input type="radio" name="m16q5" value="c" /> Bogosort</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">6. ¿Qué recorrido de un BST devuelve los elementos en orden ascendente?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q6" value="a" /> Inorden</label><label class="quiz-option"><input type="radio" name="m16q6" value="b" /> Preorden</label><label class="quiz-option"><input type="radio" name="m16q6" value="c" /> Postorden</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">7. ¿Qué estructura auxiliar usa BFS en grafos?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q7" value="a" /> Heap máximo</label><label class="quiz-option"><input type="radio" name="m16q7" value="b" /> Árbol</label><label class="quiz-option"><input type="radio" name="m16q7" value="c" /> Cola (FIFO)</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">8. ¿Qué algoritmo encuentra el camino más corto en un grafo con pesos positivos?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q8" value="a" /> DFS</label><label class="quiz-option"><input type="radio" name="m16q8" value="b" /> Dijkstra</label><label class="quiz-option"><input type="radio" name="m16q8" value="c" /> Insertion Sort</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">9. ¿Qué técnica evita recalcular subproblemas repetidos en programación dinámica?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q9" value="a" /> Memoización</label><label class="quiz-option"><input type="radio" name="m16q9" value="b" /> Fuerza bruta</label><label class="quiz-option"><input type="radio" name="m16q9" value="c" /> Búsqueda lineal</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">10. ¿Cuál es la complejidad de Merge Sort en el peor caso?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m16q10" value="a" /> O(n²)</label><label class="quiz-option"><input type="radio" name="m16q10" value="b" /> O(n)</label><label class="quiz-option"><input type="radio" name="m16q10" value="c" /> O(n log n)</label></div></div>
+        <div class="quiz-footer"><button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button><span class="quiz-result"></span></div>
+      </div>

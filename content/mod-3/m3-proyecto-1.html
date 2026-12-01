@@ -1,0 +1,161 @@
+
+      <h1>Proyecto Integrador 1. Mini-libreta semanal de gastos</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos del proyecto">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 35–45 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m1-resumen">Módulo 1</a>, <a href="#m2-resumen">Módulo 2</a> y <a href="#m3-resumen">Módulo 3</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al completar este proyecto integrador podrás:</strong>
+          <ul>
+            <li>Modelar gastos diarios como tuplas inmutables <code>(concepto, monto)</code> dentro de una lista mutable.</li>
+            <li>Recorrer registros con <code>for</code>, desempaquetar pares y acumular totales sin errores de indentación.</li>
+            <li>Calcular estadísticas (<code>sum()</code>, <code>min()</code>, <code>max()</code>, promedio) y extraer el top 3 con <code>sorted()</code> y <em><span lang="en">slicing</span></em>.</li>
+            <li>Entregar un reporte semanal limpio siguiendo PEP 8 y verificable contra criterios objetivos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Llegó el momento de unir todo lo que aprendiste desde el Módulo 0 hasta el Módulo 3 sin agregar ni un solo concepto nuevo. Vas a construir una <strong>mini-libreta semanal de gastos</strong> (feria, micro y almacén) dividida en tres etapas progresivas: primero una versión guiada, luego un panel de estadísticas y finalmente un cierre semanal completo con comparación por mitades.
+      </p>
+
+      <h2>1. Etapa 1 (Guiada): modelar y listar los gastos con tuplas y <code>for</code></h2>
+      <p>
+        Cada gasto de tu libreta tiene dos piezas fijas que no deberían alterarse por accidente: su descripción y su monto en pesos. Por eso representamos cada movimiento como una <strong>tupla inmutable</strong> <code>(concepto, monto)</code> (M3-L5) y agrupamos toda la semana dentro de una <strong>lista</strong> (M2-L1). Al recorrer la lista con <code>for concepto, monto in gastos:</code> (M3-L1), desempaquetamos ambos datos de forma limpia en variables con nombre y vamos sumando en un acumulador externo <code>total</code> junto con un contador <code>numero</code> para enumerar cada línea de la libreta. Este diseño evita índices mágicos como <code>gasto[0]</code> o <code>gasto[1]</code> y facilita detectar de inmediato cualquier fallo de indentación antes de avanzar a la segunda etapa.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m3-p1-a">En el ejemplo <code>modelo_libreta.py</code> de abajo, ¿qué pasaría si la última línea <code>print(f"Total: ...")</code> quedara indentada con 4 espacios dentro del bucle?</label>
+          <textarea id="pred-m3-p1-a" class="predict-input" rows="2" placeholder="Anota cómo cambiaría la salida..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> imprimiría un total parcial después de cada gasto en lugar de mostrar una única suma al final del reporte.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="modelo_libreta.py">
+        <textarea class="code-editor" spellcheck="false">gastos = [("feria", 4200), ("micro", 1600), ("panaderia", 2100)]
+total = 0
+
+for concepto, monto in gastos:
+    total += monto
+    print(f"- {concepto.title()}: ${monto}")
+
+print(f"Total acumulado: ${total}")</textarea>
+      </div>
+
+      <p>
+        Ahora resuelve la <strong>Etapa 1</strong> completando los huecos del registro de cuatro movimientos:
+      </p>
+      <div class="exercise-judge" data-exercise-id="ej-m3-p1-1"></div>
+
+      <h2>2. Etapa 2 (Aplicada): estadísticas y top 3 sin destruir el orden original</h2>
+      <p>
+        En la segunda etapa ampliarás la libreta para extraer métricas útiles: el total gastado, el gasto menor, el gasto mayor, el promedio diario y los <strong>tres montos más altos</strong> de la semana. Para lograrlo usando únicamente herramientas de M0–M3, construimos una lista auxiliar <code>montos = []</code> mediante <code>for</code> y <code>.append()</code> (M2-L2), aplicamos <code>sum()</code>, <code>min()</code>, <code>max()</code> y <code>len()</code> (M3-L3), y encadenamos <code>sorted(montos, reverse=True)[:3]</code> (M2-L3 + M3-L4) para obtener el podio de gastos sin alterar el orden cronológico original de los días. Fíjate en que separar la extracción de datos en <code>montos</code> te permite reutilizar todas las funciones estadísticas integradas de Python sin repetir bucles.
+      </p>
+
+      <div class="code-playground" data-filename="resumen_gastos.py">
+        <textarea class="code-editor" spellcheck="false">gastos = [("feria", 4500), ("micro", 1600), ("almacen", 3200), ("cafe", 2400)]
+montos = []
+for concepto, monto in gastos:
+    montos.append(monto)
+
+top_dos = sorted(montos, reverse=True)[:2]
+print("Montos:", montos)
+print("Top 2:", top_dos, "| Máximo:", max(montos))</textarea>
+      </div>
+
+      <p>
+        Pon en práctica esta ampliación en la <strong>Etapa 2</strong> con seis gastos semanales:
+      </p>
+      <div class="exercise-judge" data-exercise-id="ej-m3-p1-2"></div>
+
+      <h2>3. Etapa 3 (Reto): copia segura, mitades de semana y presupuesto fijo</h2>
+      <p>
+        En el cierre semanal necesitas conservar la lista base intacta creando una copia independiente con <code>[:]</code> (M3-L4), agregar un gasto olvidado del domingo con <code>append()</code> (M2-L2), dividir los montos en primera mitad (<code>[:3]</code>) y segunda mitad (<code>[3:]</code>) para comparar cuánto gastaste al inicio frente al cierre, y contrastar el total contra una tupla inmutable de metas <code>presupuesto = (15000, 10000)</code> (M3-L5).</p>
+      <p>
+        Fíjate en cómo cada pieza de este cierre resuelve un problema concreto sin recurrir todavía a condicionales ni diccionarios: la copia con <code>[:]</code> te garantiza que el registro original de cinco días nunca se pierde; los dos slices dividen la semana de forma limpia sin contar índices a mano; y la resta <code>meta_semanal - total_semana</code> te entrega de inmediato el saldo positivo o negativo respecto a tu objetivo semanal. En el Módulo 4 usarás ese mismo saldo para imprimir alertas automáticas con <code>if</code> y <code>else</code>.
+      </p>
+
+      <div class="code-playground" data-filename="cierre_semanal.py">
+        <textarea class="code-editor" spellcheck="false">montos_base = [3000, 1500, 2500, 4000, 2000]
+montos_semana = montos_base[:]
+montos_semana.append(3500)
+
+primera_mitad = sum(montos_semana[:3])
+segunda_mitad = sum(montos_semana[3:])
+print("Base intacta:", len(montos_base), "| Semana:", len(montos_semana))
+print("Mitad 1:", primera_mitad, "| Mitad 2:", segunda_mitad)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: intentar mutar una tupla de gasto o presupuesto</div>
+        <p>
+          Si intentas cambiar el monto dentro de una tupla con <code>gastos[0][1] = 5000</code>, Python 3.12 detiene el programa con <code>TypeError: 'tuple' object does not support item assignment</code>. Para cambiar un registro, reemplaza la tupla completa en la lista.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: usar <code>montos.sort()</code> antes de cortar las mitades</div>
+        <p>
+          Si ordenas <code>montos</code> en su sitio con <code>.sort()</code>, destruyes el orden cronológico de lunes a sábado y los slices <code>[:3]</code> y <code>[3:]</code> dejarán de representar las dos mitades de la semana. Usa siempre <code>sorted()</code> para rankings temporales.
+        </p>
+      </div>
+
+      <p>
+        Antes de enviar tu solución, comprueba que el nombre de cada variable esté en <code>snake_case</code>, que ningún total esté escrito a mano y que <code>montos_base</code> siga teniendo exactamente 5 registros al terminar. Completa ahora el reto integrador de la <strong>Etapa 3</strong>:
+      </p>
+      <div class="exercise-judge" data-exercise-id="ej-m3-p1-3"></div>
+
+      <h2>4. Verificación rápida y rúbrica de autoevaluación</h2>
+      <div class="quiz-container" id="quiz-m3-p1">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Por qué guardamos cada gasto como tupla <code>(concepto, monto)</code> dentro de una lista?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: las tuplas no permiten append(); es la lista exterior la que crece."><input type="radio" name="qm3p1_1" value="a" /> Porque las tuplas permiten agregar más columnas con <code>append()</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! La lista permite agregar nuevos gastos y cada tupla protege su par fijo contra mutaciones accidentales."><input type="radio" name="qm3p1_1" value="b" /> Para poder agregar gastos a la lista protegiendo cada registro fijo como inmutable.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: las listas también se pueden recorrer con for sin problema."><input type="radio" name="qm3p1_1" value="c" /> Porque un bucle <code>for</code> solo puede recorrer tuplas.</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M2–M3) Quieres obtener los 3 mayores montos sin perder el orden cronológico de <code>montos</code>. ¿Qué expresión es correcta?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! sorted(..., reverse=True) crea una copia ordenada de mayor a menor y [:3] recorta los tres primeros."><input type="radio" name="qm3p1_2" value="a" /> <code>sorted(montos, reverse=True)[:3]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: sort() muta montos permanentemente y devuelve None, así que None[:3] lanza TypeError."><input type="radio" name="qm3p1_2" value="b" /> <code>montos.sort(reverse=True)[:3]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() solo invierte el orden actual sin ordenar por valor."><input type="radio" name="qm3p1_2" value="c" /> <code>montos.reverse()[:3]</code></label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. Si <code>montos</code> tiene 6 elementos, ¿qué índices toma <code>montos[3:]</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: los índices 0, 1 y 2 pertenecen a montos[:3]."><input type="radio" name="qm3p1_3" value="a" /> Los índices <code>0, 1, 2</code>.</label>
+            <label class="quiz-option" data-feedback="Incorrecto: 3 es el inicio incluido; no salta al 4."><input type="radio" name="qm3p1_3" value="b" /> Solo los índices <code>4, 5</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Empieza en el índice 3 y avanza hasta el final (índices 3, 4 y 5)."><input type="radio" name="qm3p1_3" value="c" /> Los índices <code>3, 4, 5</code> (la segunda mitad).</label>
+          </div>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Checklist de autoevaluación (5 ítems) y qué sigue</h2>
+      <ul>
+        <li>☐ Usé nombres claros en <code>snake_case</code> sin tildes ni <code>ñ</code> en los identificadores de código.</li>
+        <li>☐ Todos los totales, mínimos, máximos y promedios se calculan con código (nada escrito a mano).</li>
+        <li>☐ Los <code>print()</code> de cierre quedan al margen izquierdo, fuera de la sangría de los bucles <code>for</code>.</li>
+        <li>☐ Conservé intactas las listas base usando <code>[:]</code> y <code>sorted()</code> en lugar de mutarlas por error.</li>
+        <li>☐ Mantuve 4 espacios por nivel y líneas limpias según PEP 8.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> ahora que dominas secuencias, bucles y tuplas, da el paso al <a href="#m4-leccion-1">Módulo 4 · Lección 1 (Sentencias <code>if</code>)</a> para que tus programas tomen decisiones automáticas (por ejemplo, avisarte si tus gastos superan el presupuesto semanal, clasificar montos altos o bajos y mostrar mensajes distintos según el saldo final de tu libreta).
+      </p>
+    

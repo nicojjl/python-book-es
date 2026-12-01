@@ -1,0 +1,205 @@
+
+      <h1>Módulo 2 · Lección 2: Cambiar, agregar y eliminar elementos</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25–30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-1">M2-L1 (¿Qué es una lista?)</a> y <a href="#m1-leccion-3">M1-L3 (Inmutabilidad de strings)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Reemplazar un elemento existente mediante asignación por índice (<code>lista[i] = nuevo</code>).</li>
+            <li>Agregar datos al final con <code>append()</code> o en una posición concreta con <code>insert()</code>.</li>
+            <li>Elegir correctamente entre <code>del</code>, <code>pop()</code> y <code>remove()</code> según si necesitas recuperar el elemento o borrar por valor.</li>
+            <li>Reconocer por qué <code>remove()</code> lanza <code>ValueError</code> cuando el valor buscado no existe.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Cuando armas una lista de compras para la feria, casi nunca queda igual del principio al fin: cambias las manzanas por peras, agregas cilantro al final, anotas pan al principio para no olvidarlo y tachas lo que ya metiste a la bolsa. A diferencia de los strings, las listas de Python son <strong>mutables</strong>: su contenido y su largo cambian en el mismo lugar de memoria.
+      </p>
+
+      <h2>1. Reemplazar, agregar al final (<code>append</code>) e insertar (<code>insert</code>)</h2>
+      <p>
+        En la Lección 3 del Módulo 1 viste que un string no se puede modificar por partes. Con una lista ocurre lo contrario: escribir <code>feria[0] = "durazno"</code> reemplaza directamente la referencia guardada en la casilla <code>0</code> sin crear una lista nueva.
+      </p>
+      <p>
+        Para agregar elementos nuevos existen dos métodos muy distintos en rendimiento. <code>append(valor)</code> agrega al final en <strong>tiempo constante amortizado <code>O(1)</code></strong> porque Python reserva algo de espacio extra al final del bloque. En cambio, <code>insert(i, valor)</code> coloca el dato en el índice <code>i</code> y debe desplazar una casilla a la derecha a todos los elementos que siguen, lo que cuesta <strong>tiempo lineal <code>O(n)</code></strong> si insertas al principio de una lista muy grande.
+      </p>
+
+      <div class="code-playground" data-filename="carrito_feria.py">
+        <textarea class="code-editor" spellcheck="false">feria = ["palta", "tomate", "lechuga"]
+feria[1] = "tomate cherry"
+feria.append("cilantro")
+feria.insert(0, "pan amasado")
+print("Lista actualizada:", feria)
+print("Total de productos:", len(feria))</textarea>
+      </div>
+
+      <p>
+        Fíjate en la línea 4: <code>feria.insert(0, "pan amasado")</code> empujó <code>"palta"</code> del índice <code>0</code> al <code>1</code>, y el resto se corrió una posición hacia la derecha. Todos los cambios ocurrieron sobre la misma lista <code>feria</code>, conservando exactamente el mismo contenedor en memoria.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>carrito_feria.py</code>, cambia el índice de <code>feria.insert(0, "pan amasado")</code> por <code>2</code> y vuelve a ejecutar el código. Observa qué elemento queda desplazado a la derecha y comprueba que <code>len(feria)</code> sigue siendo <code>5</code> porque insertaste la misma cantidad de productos, solo que en otra ubicación.
+        </p>
+      </div>
+
+      <h2>2. Construir una lista desde vacío <code>[]</code></h2>
+      <p>
+        En programas reales rara vez conoces todos los datos de antemano. El patrón más habitual consiste en empezar con una lista vacía (<code>cola = []</code>) e ir agregando elementos con <code>append()</code> a medida que aparecen.
+      </p>
+      <p>
+        Como las listas son mutables, una duda natural es qué pasa si escribes <code>respaldo = cola</code> y luego modificas una de las dos. Ese comportamiento (referencias, <code>is</code> frente a <code>==</code>, copia superficial y copia profunda) merece un estudio propio y lo veremos en profundidad en el <a href="#m5-leccion-4">Módulo 5 · Lección 4</a>. Por ahora, céntrate en dominar cómo mutar una sola lista con precisión.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m2-2-a">En <code>lista_desde_vacio.py</code> se ejecutan dos <code>append()</code> y luego un <code>insert(1, ...)</code>. ¿Qué elemento quedará en el índice <code>1</code> y cuál en el índice <code>-1</code>?</label>
+          <textarea id="pred-m2-2-a" class="predict-input" rows="2" placeholder="Anota el orden esperado de los tres elementos..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> tras los dos <code>append()</code> la lista es <code>["boleta 101", "boleta 102"]</code>; al insertar <code>"boleta urgente"</code> en el índice <code>1</code>, desplaza a <code>"boleta 102"</code> al final (<code>-1</code>).</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="lista_desde_vacio.py">
+        <textarea class="code-editor" spellcheck="false">turnos = []
+turnos.append("boleta 101")
+turnos.append("boleta 102")
+turnos.insert(1, "boleta urgente")
+print("Orden de atención:", turnos)
+print("Último en espera:", turnos[-1])</textarea>
+      </div>
+
+      <h2>3. Eliminar elementos: <code>del</code>, <code>pop()</code> y <code>remove()</code></h2>
+      <p>
+        Python entrega tres mecanismos para quitar datos de una lista, según si conoces la posición o el valor y si necesitas conservar el elemento eliminado:
+      </p>
+      <ul>
+        <li><strong><code>del lista[i]</code>:</strong> borra el elemento del índice <code>i</code> y lo descarta para siempre (no devuelve ningún valor).</li>
+        <li><strong><code>lista.pop([i])</code>:</strong> elimina el último elemento (o el del índice <code>i</code> si lo indicas) y <strong>lo devuelve</strong> para que puedas guardarlo en una variable o imprimirlo. <code>pop()</code> al final es <code>O(1)</code>; <code>pop(0)</code> es <code>O(n)</code>.</li>
+        <li><strong><code>lista.remove(valor)</code>:</strong> busca el elemento por su contenido de izquierda a derecha y borra únicamente la <strong>primera coincidencia</strong>.</li>
+      </ul>
+
+      <div class="code-playground" data-filename="despacho_pedidos.py">
+        <textarea class="code-editor" spellcheck="false">pedidos = ["empanada", "humita", "empanada", "pastel de choclo"]
+del pedidos[1]
+ultimo = pedidos.pop()
+pedidos.remove("empanada")
+print("Entregado con pop():", ultimo)
+print("Pendientes:", pedidos)</textarea>
+      </div>
+
+      <p>
+        Nota que en la línea 1 había dos <code>"empanada"</code>. Después de <code>del pedidos[1]</code> (que borró <code>"humita"</code>) y <code>pedidos.pop()</code> (que sacó y devolvió <code>"pastel de choclo"</code>), <code>pedidos.remove("empanada")</code> eliminó solo la primera aparición y dejó la segunda intacta. Elegir bien entre las tres operaciones hace tu código más legible: usa <code>del</code> cuando solo importa borrar por posición, <code>pop()</code> cuando necesitas mostrar o procesar el elemento que acabas de retirar, y <code>remove()</code> cuando conoces el valor pero no su índice exacto dentro de la lista.
+      </p>
+      <p>
+        En la demo interactiva siguiente puedes probar cada botón paso a paso y ver en tiempo real cómo se desplazan las casillas y qué valor devuelve <code>pop()</code> en el encabezado superior.
+      </p>
+
+      <div class="interactive-widget" id="m2-mutator-demo">
+        <div class="widget-title">Demo interactiva: modifica la lista en vivo <span id="m2-mutator-popped"></span></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-add" data-op="append">append("kiwi")</button>
+          <button type="button" class="code-btn btn-viz-add" data-op="insert">insert(1, "pera")</button>
+          <button type="button" class="code-btn btn-viz-mod" data-op="modify">frutas[0] = "fresa"</button>
+          <button type="button" class="code-btn btn-viz-del" data-op="pop">pop()</button>
+          <button type="button" class="code-btn btn-viz-del" data-op="remove">remove("uva")</button>
+          <button type="button" class="code-btn btn-viz-del" data-op="del">del frutas[0]</button>
+          <button type="button" class="code-btn" data-op="reset">↺ Reiniciar</button>
+        </div>
+        <div class="list-visualizer" id="m2-mutator-cells"></div>
+        <div class="demo-code-line" id="m2-mutator-code"></div>
+      </div>
+
+      <h2>4. Cuando <code>remove()</code> no encuentra el valor: <code>ValueError</code></h2>
+      <p>
+        Mientras <code>del</code> y <code>pop()</code> fallan con <code>IndexError</code> si les pasas una posición inexistente, <code>remove(valor)</code> busca por contenido y detiene el programa con <code>ValueError: list.remove(x): x not in list</code> cuando el elemento no está en la lista.
+      </p>
+
+      <div class="code-playground" data-filename="error_remove_valor.py" data-expected-error="ValueError">
+        <textarea class="code-editor" spellcheck="false">frutas = ["palta", "chirimoya"]
+frutas.remove("durazno")
+print(frutas)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: escribir <code>lista = lista.append("x")</code></div>
+        <p>
+          Los métodos <code>append()</code>, <code>insert()</code> y <code>remove()</code> modifican la lista en su sitio y devuelven <code>None</code>. Si asignas su resultado a la variable, reemplazas tu lista por <code>None</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: creer que <code>remove()</code> borra todos los duplicados</div>
+        <p>
+          <code>lista.remove(x)</code> elimina únicamente la primera aparición de <code>x</code>. En el Módulo 6 aprenderás a borrar todas las repeticiones con un bucle <code>while</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 3: abusar de <code>insert(0, x)</code> y <code>pop(0)</code></div>
+        <p>
+          Insertar o sacar en la posición <code>0</code> desplaza todos los demás elementos en memoria (<code>O(n)</code>). Cuando el orden lo permita, prefiere operar al final con <code>append()</code> y <code>pop()</code>.
+        </p>
+      </div>
+
+      <h2>5. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m2-l2">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. Necesitas quitar el último elemento de <code>pendientes</code> y mostrarlo en pantalla en un aviso. ¿Qué herramienta conviene usar?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: del borra el elemento sin devolverlo, así que no podrías guardarlo para mostrarlo."><input type="radio" name="qm2l2_1" value="a" /> <code>del pendientes[-1]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! pop() elimina el último elemento y lo devuelve para asignarlo a una variable o imprimirlo."><input type="radio" name="qm2l2_1" value="b" /> <code>pendientes.pop()</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: remove() exige conocer el valor exacto y devuelve None."><input type="radio" name="qm2l2_1" value="c" /> <code>pendientes.remove(-1)</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. (Repaso M1) Si ejecutas <code>total = 1200 + 800</code> y luego <code>compras = ["pan"]; compras = compras.append("queso")</code>, ¿qué contiene ahora <code>compras</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! append() muta la lista y devuelve None, sobrescribiendo la variable compras."><input type="radio" name="qm2l2_2" value="a" /> <code>None</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: esa sería la lista si hubieras llamado a compras.append('queso') sin reasignar compras = ..."><input type="radio" name="qm2l2_2" value="b" /> <code>["pan", "queso"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: la sintaxis es válida, no produce SyntaxError, pero sí un bug lógico al guardar None."><input type="radio" name="qm2l2_2" value="c" /> Lanza <code>SyntaxError</code>.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. Tienes <code>stock = ["sal", "azucar", "sal"]</code> y ejecutas <code>stock.remove("sal")</code>. ¿Cómo queda <code>stock</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: remove() solo elimina la primera coincidencia, no todas."><input type="radio" name="qm2l2_3" value="a" /> <code>["azucar"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: 'sal' sí existe en la lista, así que no lanza ValueError."><input type="radio" name="qm2l2_3" value="b" /> Lanza <code>ValueError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Se elimina la primera 'sal' (índice 0) y queda ['azucar', 'sal']."><input type="radio" name="qm2l2_3" value="c" /> <code>["azucar", "sal"]</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>6. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li>Las listas son mutables: puedes reemplazar una posición con <code>lista[i] = nuevo</code>.</li>
+        <li><code>append(x)</code> agrega al final en <code>O(1)</code>; <code>insert(i, x)</code> inserta en el índice <code>i</code> desplazando el resto (<code>O(n)</code>).</li>
+        <li><code>del lista[i]</code> borra por posición sin devolver; <code>pop([i])</code> borra y devuelve el dato.</li>
+        <li><code>remove(valor)</code> borra solo la primera coincidencia y lanza <code>ValueError</code> si el valor no existe.</li>
+        <li>Nunca reasignes el retorno de <code>append()</code>, <code>insert()</code> o <code>remove()</code> porque devuelven <code>None</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m2-leccion-3">Lección 3 (Organizar una lista)</a> aprenderás a ordenar datos de forma temporal o permanente con <code>sorted()</code>, <code>sort()</code> y <code>reverse()</code>.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-3-4"></div>
+      <div class="exercise-judge" data-exercise-id="ej-3-5"></div>
+      <div class="exercise-judge" data-exercise-id="ej-3-6"></div>
+      <div class="exercise-judge" data-exercise-id="ej-3-7"></div>
+    

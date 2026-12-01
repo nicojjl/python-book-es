@@ -1,0 +1,140 @@
+<h1>Lección 4. Claves, restricciones y JOIN</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdb-leccion-3">Parámetros e inyección SQL (MDB-L3)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Declarar reglas de negocio directamente en el esquema mediante <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code> y <code>FOREIGN KEY</code>.</li>
+      <li>Activar <code>PRAGMA foreign_keys = ON</code> en cada conexión SQLite para impedir registros huérfanos.</li>
+      <li>Combinar información de múltiples tablas con <code>INNER JOIN</code> y <code>LEFT JOIN</code> de forma determinista.</li>
+    </ul>
+  </div>
+</section>
+<p>Si guardas el nombre y correo del socio repetidos dentro de cada una de sus cien boletas, cuando el socio cambie de correo tendrás que actualizar cien filas distintas (y si falla a la mitad, la base queda inconsistente). El diseño relacional divide los datos en tablas sin duplicación —por ejemplo, <code>socios</code> por un lado y <code>pedidos</code> por otro— conectadas por una <strong>clave foránea (<code>FOREIGN KEY</code>)</strong> y combinadas al consultar mediante <code>JOIN</code>.</p>
+<p>Un esquema bien diseñado convierte las reglas del negocio —saldos no negativos, identificadores únicos, referencias válidas entre socios y pedidos— en invariantes automáticas del motor relacional, evitando que cualquier error futuro en Python corrompa tus tablas.</p>
+<p>En esta lección combinarás restricciones declarativas con consultas <code>INNER JOIN</code> y <code>LEFT JOIN</code> para cruzar entidades normalizadas sin duplicar datos ni perder registros sin movimientos.</p>
+<p>En aplicaciones reales de cooperativas, inventarios o registros académicos, confiar únicamente en validaciones dentro de Python deja expuesta la base de datos si otro script o tarea batch escribe directamente en el archivo; declarar restricciones en SQL convierte al propio motor en tu última línea de defensa.</p>
+<p>Asimismo, comprender cómo se comportan <code>INNER JOIN</code> y <code>LEFT JOIN</code> frente a filas sin correspondencia evita perder registros válidos o contar ocurrencias fantasma en tus reportes resumidos al agrupar pedidos, aportes de socios o categorías de productos sin ventas registradas durante el período consultado en la cooperativa.</p>
+<h2>1. Restricciones (<code>UNIQUE</code>, <code>CHECK</code>, <code>FOREIGN KEY</code>) y <code>PRAGMA</code></h2>
+<p>Las restricciones permiten que la propia base de datos rechace datos inválidos sin importar qué función o script intente escribirlos: <code>NOT NULL</code> prohíbe nulos, <code>UNIQUE</code> impide duplicados (como dos cuentas con el mismo RUT), <code>CHECK (saldo &gt;= 0)</code> garantiza invariantes numéricas y <code>REFERENCES tabla(col)</code> exige que el padre exista.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — En SQLite las claves foráneas vienen DESACTIVADAS por defecto:</strong> si no ejecutas <code>con.execute("PRAGMA foreign_keys = ON")</code> al abrir cada conexión, SQLite acepta insertar un pedido apuntando a un <code>socio_id = 999</code> inexistente sin lanzar ningún error. Activa siempre ese <code>PRAGMA</code> al conectarte.
+</div>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Con <code>PRAGMA foreign_keys = ON</code> activo y <code>CHECK (monto &gt; 0)</code> en la tabla <code>pedidos</code>, ¿qué excepción lanza SQLite si insertas un pedido con <code>monto = 0</code> o con un <code>socio_id</code> inexistente?</p>
+</details>
+<div class="code-playground" data-filename="restricciones_fk_check.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("PRAGMA foreign_keys = ON")
+con.execute("CREATE TABLE socios (id INTEGER PRIMARY KEY, rut TEXT UNIQUE NOT NULL)")
+con.execute("""
+    CREATE TABLE pedidos (
+        id INTEGER PRIMARY KEY,
+        socio_id INTEGER NOT NULL REFERENCES socios(id),
+        monto INTEGER NOT NULL CHECK (monto > 0)
+    )
+""")
+con.execute("INSERT INTO socios VALUES (1, '11.111.111-1')")
+
+for etiqueta, sql, params in [
+    ("FK inexistente", "INSERT INTO pedidos VALUES (1, 99, 5000)", ()),
+    ("CHECK monto=0", "INSERT INTO pedidos VALUES (2, 1, 0)", ()),
+    ("RUT duplicado", "INSERT INTO socios VALUES (2, '11.111.111-1')", ()),
+]:
+    try:
+        con.execute(sql, params)
+    except sqlite3.IntegrityError as err:
+        print(f"{etiqueta:14s} -> {type(err).__name__}: {err}")
+con.close()</textarea>
+</div>
+<p>Diseñar bien un esquema relacional consiste en decidir qué datos pertenecen a la misma entidad y qué datos deben separarse en una tabla relacionada. Cuando un mismo cliente realiza veinte compras en una cooperativa, repetir su nombre completo, teléfono y comuna en cada una de las veinte filas de ventas desperdicia espacio y abre la puerta a inconsistencias cada vez que el cliente actualiza su teléfono: si cambias diecinueve filas y olvidas una, tu base queda contradiciéndose a sí misma.</p>
+<p>Al separar <code>clientes</code> y <code>ventas</code>, cada venta guarda únicamente el identificador <code>cliente_id</code> apuntando a la clave primaria de <code>clientes</code>. Con <code>PRAGMA foreign_keys = ON</code> activo en cada conexión, SQLite impide registrar una venta para un <code>cliente_id</code> inexistente y también bloquea borrar un cliente que todavía tiene ventas asociadas (a menos que configures explícitamente una política como <code>ON DELETE CASCADE</code>). De ese modo, la integridad referencial deja de depender de la memoria de quien programa y pasa a ser garantizada por el propio motor.</p>
+<p>Al escribir consultas con <code>JOIN</code>, utiliza alias cortos y claros para cada tabla (como <code>s</code> para <code>socios</code> y <code>p</code> para <code>pedidos</code>) y califica siempre cada columna (<code>s.nombre</code>, <code>p.monto</code>) para evitar errores de ambigüedad cuando ambas tablas tienen una columna llamada <code>id</code>.</p>
+<h2>2. Combinar tablas con <code>INNER JOIN</code> y <code>LEFT JOIN</code></h2>
+<p>Para reconstruir la vista completa en una consulta, <code>INNER JOIN</code> devuelve únicamente las filas que tienen coincidencia en ambas tablas (por ejemplo, socios que sí han hecho pedidos). En cambio, <code>LEFT JOIN</code> conserva <strong>todas</strong> las filas de la tabla izquierda aunque no tengan filas relacionadas en la derecha (mostrando <code>NULL</code>/<code>None</code> en las columnas derechas, ideal para listar socios con <code>0</code> pedidos usando <code>COUNT(p.id)</code>).</p>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Usar <code>COUNT(*)</code> en vez de <code>COUNT(p.id)</code> en un <code>LEFT JOIN</code>:</strong> en un <code>LEFT JOIN</code>, un socio sin pedidos igualmente genera una fila con <code>p.id = NULL</code>. <code>COUNT(*)</code> contaría <code>1</code> pedido falso, mientras que <code>COUNT(p.id)</code> ignora los <code>NULL</code> y devuelve correctamente <code>0</code>.
+</div>
+<div class="code-playground" data-filename="joins_inner_vs_left.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE socios (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL)")
+con.execute("CREATE TABLE pedidos (id INTEGER PRIMARY KEY, socio_id INTEGER NOT NULL, monto INTEGER NOT NULL)")
+con.executemany("INSERT INTO socios VALUES (?, ?)", [(1, "Camila"), (2, "Diego"), (3, "Valentina")])
+con.executemany("INSERT INTO pedidos VALUES (?, ?, ?)", [(10, 1, 5000), (11, 1, 3000), (12, 2, 4000)])
+
+print("INNER JOIN:")
+for fila in con.execute("""
+    SELECT s.nombre, p.monto
+    FROM socios s
+    INNER JOIN pedidos p ON p.socio_id = s.id
+    ORDER BY s.nombre, p.id
+"""):
+    print(" ", fila)
+
+print("LEFT JOIN con COUNT(p.id) y COALESCE:")
+for fila in con.execute("""
+    SELECT s.nombre, COUNT(p.id) AS num_pedidos, COALESCE(SUM(p.monto), 0) AS total
+    FROM socios s
+    LEFT JOIN pedidos p ON p.socio_id = s.id
+    GROUP BY s.id, s.nombre
+    ORDER BY total DESC, s.nombre ASC
+"""):
+    print(" ", fila)
+con.close()</textarea>
+</div>
+<div class="code-playground" data-filename="join_filtro_orden.py">
+  <textarea class="code-editor" spellcheck="false">import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("PRAGMA foreign_keys = ON")
+con.execute("CREATE TABLE cat (id INTEGER PRIMARY KEY, nombre TEXT UNIQUE NOT NULL)")
+con.execute("CREATE TABLE prod (id INTEGER PRIMARY KEY, cat_id INTEGER REFERENCES cat(id), nombre TEXT, precio INTEGER)")
+con.executemany("INSERT INTO cat VALUES (?, ?)", [(1, "Café"), (2, "Miel")])
+con.executemany("INSERT INTO prod VALUES (?, ?, ?, ?)", [(1, 1, "Grano sur", 6500), (2, 1, "Molido", 5500)])
+
+rows = con.execute("SELECT c.nombre, COUNT(p.id) FROM cat c LEFT JOIN prod p ON p.cat_id = c.id GROUP BY c.id, c.nombre ORDER BY c.id").fetchall()
+print("Categorias con conteo:", rows)
+con.close()</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 4.</strong> Cuando combines tres o más tablas con <code>JOIN</code>, construye la consulta de forma incremental: primero verifica el cruce entre las dos primeras tablas con <code>ORDER BY</code> explícito, luego agrega el tercer <code>JOIN</code> y finalmente añade las agregaciones (<code>GROUP BY</code>, <code>COUNT</code>, <code>SUM</code>). Este enfoque paso a paso facilita detectar cualquier condición de cruce faltante antes de que multiplique filas por error.  En Mini Banco v7 definiremos las tablas <code>cuentas</code> (<code>CHECK (saldo &gt;= 0)</code>) y <code>transacciones</code> (<code>FOREIGN KEY</code> hacia <code>cuentas</code> y <code>CHECK (monto &gt; 0)</code>) con <code>PRAGMA foreign_keys = ON</code>, de modo que la propia base impida transferencias hacia cuentas inexistentes o saldos negativos.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué debes ejecutar en cada nueva conexión SQLite para que se validen las claves foráneas (<code>FOREIGN KEY</code>)?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! En SQLite viene desactivado por defecto por compatibilidad histórica."><input type="radio" name="mdbl4q1" value="a" /> <code>con.execute('PRAGMA foreign_keys = ON')</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sin ese PRAGMA, SQLite ignora las restricciones REFERENCES."><input type="radio" name="mdbl4q1" value="b" /> Nada; SQLite siempre las valida automáticamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: row_factory solo cambia el formato de las filas devueltas."><input type="radio" name="mdbl4q1" value="c" /> <code>con.row_factory = sqlite3.Row</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M13: ¿qué relación guarda una clave foránea en SQL con la composición entre objetos de POO vista en M13?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Conecta entidades distintas sin duplicar atributos."><input type="radio" name="mdbl4q2" value="a" /> Modela una relación «tiene muchos / pertenece a» manteniendo referencias válidas entre entidades separadas.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: las claves foráneas modelan relaciones de datos."><input type="radio" name="mdbl4q2" value="b" /> Reemplaza el uso de funciones.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación con tipos de colección."><input type="radio" name="mdbl4q2" value="c" /> Convierte listas en tuplas.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. En un <code>LEFT JOIN</code> de <code>socios</code> con <code>pedidos</code>, ¿por qué debes usar <code>COUNT(p.id)</code> en vez de <code>COUNT(*)</code> para contar los pedidos de cada socio?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Es una diferencia crítica al reportar elementos con cero ocurrencias."><input type="radio" name="mdbl4q3" value="a" /> Porque <code>COUNT(*)</code> cuenta la fila vacía de un socio sin pedidos como 1, mientras <code>COUNT(p.id)</code> ignora <code>NULL</code> y da 0.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: sí funciona, pero cuenta filas con NULL."><input type="radio" name="mdbl4q3" value="b" /> Porque <code>COUNT(*)</code> no funciona con <code>GROUP BY</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: COUNT solo cuenta valores no nulos."><input type="radio" name="mdbl4q3" value="c" /> Porque <code>COUNT(p.id)</code> suma los montos.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) <code>UNIQUE</code>, <code>NOT NULL</code> y <code>CHECK</code> protegen la integridad de los datos en el propio motor. (2) Activa siempre <code>PRAGMA foreign_keys = ON</code> al abrir una conexión SQLite. (3) <code>INNER JOIN</code> devuelve solo coincidencias en ambas tablas; <code>LEFT JOIN</code> conserva toda la tabla izquierda. (4) Usa <code>COUNT(col_derecha)</code> y <code>COALESCE(SUM(...), 0)</code> al resumir <code>LEFT JOIN</code>. (5) Toda violación de restricción lanza <code>sqlite3.IntegrityError</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 5 dominarás transacciones atómicas ("todo o nada"), índices con <code>EXPLAIN QUERY PLAN</code> y el proyecto integrador.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdb-4-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdb-4-2"></div>

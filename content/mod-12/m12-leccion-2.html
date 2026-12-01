@@ -1,0 +1,227 @@
+
+      <h1>Módulo 12 · Lección 2: Alcance (LEGB) y closures</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m12-leccion-1">Funciones como objetos</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Predecir qué variable encuentra Python aplicando la regla <strong>LEGB</strong> (Local, Enclosing, Global, Built-in).</li>
+            <li>Construir <strong>closures</strong> (fábricas de funciones) que recuerden configuración privada sin usar variables globales.</li>
+            <li>Modificar una variable del ámbito envolvente de forma explícita con <code>nonlocal</code> evitando <code>UnboundLocalError</code>.</li>
+            <li>Detectar y corregir el bug clásico de <em>late binding</em> al crear funciones dentro de un bucle <code>for</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que necesitas fabricar varias calculadoras de descuento distintas —una del 10 % para estudiantes y otra
+        del 25 % para convenios— sin escribir una clase completa ni usar variables globales. En Python puedes devolver una
+        función desde otra función y dejar que la función devuelta "recuerde" su tasa en una mochila privada llamada
+        <strong><span lang="en">closure</span></strong>.
+      </p>
+
+      <h2>1. La regla LEGB: en qué orden busca Python un nombre</h2>
+      <p>
+        Cada vez que usas un nombre de variable, Python lo busca en cuatro capas ordenadas de adentro hacia afuera:
+        <strong>L</strong>ocal (dentro de la función actual), <strong>E</strong>nclosing (en funciones externas que la
+        contienen), <strong>G</strong>lobal (al nivel del módulo) y <strong>B</strong>uilt-in (nombres integrados como
+        <code>len</code> o <code>print</code>). Apenas encuentra una coincidencia, detiene la búsqueda.
+      </p>
+
+      <div id="m12-legb-viz" class="viz-card"></div>
+
+      <div class="code-playground" data-filename="regla_legb.py">
+        <textarea class="code-editor" spellcheck="false">x = "global"
+
+def externa():
+    x = "enclosing"
+    def interna():
+        x = "local"
+        print("Desde interna:", x)
+    interna()
+    print("Desde externa:", x)
+
+externa()
+print("Desde módulo:", x)</textarea>
+      </div>
+
+      <div id="m12-scope-game" class="viz-card"></div>
+
+      <h2>2. Closures y la palabra clave <code>nonlocal</code></h2>
+      <p>
+        Un <strong><span lang="en">closure</span></strong> nace cuando una función interna usa variables definidas en su función externa y esa
+        función interna es devuelta al exterior. Aunque la función externa ya terminó, Python mantiene vivas las celdas
+        de memoria que necesita la función interna. Si la función interna solo <em>lee</em> la variable externa, no hace
+        falta declarar nada especial; pero si necesita <em>reasignarla</em> (como un contador <code>n += 1</code>), debe
+        declarar <code>nonlocal n</code> para avisar a Python que no está creando una variable local nueva.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m12-2-a">Si creas dos contadores independientes <code>c1 = crear_contador()</code> y <code>c2 = crear_contador()</code>, ¿llamar dos veces a <code>c1()</code> afecta el primer valor de <code>c2()</code>?</label>
+          <textarea id="pred-m12-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No se afectan: cada llamada a <code>crear_contador()</code> fabrica su propia celda privada, así que <code>c1</code> devuelve <code>1, 2</code> y <code>c2</code> arranca en <code>1</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="closures_contador.py">
+        <textarea class="code-editor" spellcheck="false">def crear_contador(inicio=0):
+    cuenta = inicio
+    def siguiente():
+        nonlocal cuenta
+        cuenta += 1
+        return cuenta
+    return siguiente
+
+c1 = crear_contador()
+c2 = crear_contador(100)
+print("c1:", c1(), c1())
+print("c2:", c2(), c2())</textarea>
+      </div>
+
+      <h2>3. La trampa de <em>late binding</em> en bucles y <code>UnboundLocalError</code></h2>
+      <p>
+        Cuando creas varias funciones dentro de un bucle <code>for i in range(3):</code>, las funciones no copian el
+        valor actual de <code>i</code> al definirse: capturan la variable <code>i</code> misma y la leen recién cuando se
+        ejecutan (<em>late binding</em>), por lo que todas ven el último valor (<code>2</code>). Para fijar el valor de
+        cada vuelta, pásalo como argumento por defecto (<code>lambda x, k=i: x + k</code>).
+      </p>
+
+      <div class="code-playground" data-filename="late_binding_trampa.py">
+        <textarea class="code-editor" spellcheck="false"># Captura temprana correcta fijando k=i en el parámetro por defecto
+sumadores = [lambda x, k=i: x + k for i in range(3)]
+print("Con k=i:", [f(10) for f in sumadores])</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="error_nonlocal.py" data-expected-error="UnboundLocalError">
+        <textarea class="code-editor" spellcheck="false">def externa():
+    c = 0
+    def incrementar():
+        c += 1  # Faltó nonlocal c
+    incrementar()
+
+externa()</textarea>
+      </div>
+
+      <p>
+        La regla de resolución de nombres en cuatro niveles explica casi todos los misterios de alcance que aparecen al
+        crecer un programa en Python. Cuando una función pequeña vive dentro de otra función, puede leer sin esfuerzo
+        toda la configuración recibida por su función envolvente —como una tasa de descuento, un prefijo de boleta o un
+        límite máximo— sin contaminar el espacio global del archivo ni obligar a crear una clase completa cuando solo
+        necesitas un comportamiento sencillo con estado privado.
+      </p>
+      <p>
+        Un punto práctico fundamental es recordar la diferencia entre leer y reasignar una variable envolvente. Mientras
+        solo consultes su valor o llames a métodos de un contenedor, Python encuentra la variable automáticamente en el
+        ámbito envolvente. En cambio, en cuanto escribes una asignación o una suma compuesta dentro de la función
+        interna, el compilador asume que quieres crear una variable local nueva a menos que declares explícitamente que
+        pertenece al ámbito envolvente. Esa protección evita modificar variables externas por accidente cuando reutilizas
+        nombres comunes como contador o total.
+      </p>
+      <p>
+        Por último, el fenómeno de captura tardía en bucles suele sorprender incluso a programadores con experiencia:
+        recordar que las funciones creadas dentro de un bucle comparten la misma referencia de la variable de iteración
+        y fijar su valor mediante un parámetro por defecto te evitará bugs sutiles en callbacks, tablas de botones y fábricas de validadores. Cada vez que una función interna recuerde estado privado sin ensuciar el espacio global, comprobarás lo limpio que resulta encapsular configuraciones pequeñas en closures bien nombrados y fáciles de probar. Antes de crear una clase completa para guardar un solo número o parámetro de configuración, pregúntate siempre si un <span lang="en">closure</span> limpio resuelve el problema en la mitad de líneas y con el mismo nivel de aislamiento.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          En <code>closures_contador.py</code>, agrega un parámetro <code>paso=1</code> a <code>crear_contador</code> y
+          haz que <code>siguiente()</code> sume <code>paso</code> en cada llamada para contar de 5 en 5.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: olvidar <code>nonlocal</code> al reasignar una variable envolvente</div>
+        <p>
+          Escribir <code>c += 1</code> dentro de una función anidada sin <code>nonlocal c</code> provoca en Python 3.12:
+        </p>
+        <pre><code>UnboundLocalError: cannot access local variable 'c' where it is not associated with a value</code></pre>
+        <p>
+          Declara <code>nonlocal c</code> al principio de la función interna cuando necesites reasignar una variable de la
+          función externa.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: sobrescribir nombres Built-in como <code>list</code> o <code>sum</code></div>
+        <p>
+          Como Local y Global se buscan antes que Built-in en LEGB, asignar <code>sum = 10</code> oculta la función
+          integrada <code>sum()</code> en ese ámbito y provoca <code>TypeError: 'int' object is not callable</code> al
+          intentar usarla después.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. En la regla LEGB, ¿qué significa la letra <strong>E</strong>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: E no se refiere a errores ni excepciones.">
+            <input type="radio" name="q-m12-2-1" value="a" /> Error (excepciones capturadas)
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: el ámbito del módulo corresponde a la letra G (Global).">
+            <input type="radio" name="q-m12-2-1" value="b" /> Externo del sistema operativo
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Enclosing es el ámbito de las funciones externas que envuelven a una función anidada.">
+            <input type="radio" name="q-m12-2-1" value="c" /> Enclosing (ámbito de funciones envolventes)
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M11) ¿Qué función integrada permite recorrer una lista obteniendo a la vez índice y valor?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: zip() combina varias listas en paralelo, no genera índices automáticamente.">
+            <input type="radio" name="q-m12-2-2" value="a" /> <code>zip()</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! enumerate(lista) entrega pares (indice, elemento) de forma limpia.">
+            <input type="radio" name="q-m12-2-2" value="b" /> <code>enumerate()</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: sorted() ordena elementos, no entrega pares índice-valor.">
+            <input type="radio" name="q-m12-2-2" value="c" /> <code>sorted()</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Dentro de un <span lang="en">closure</span>, ¿qué palabra clave necesitas para reasignar una variable definida en la función externa?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! nonlocal vincula la variable al ámbito envolvente más cercano.">
+            <input type="radio" name="q-m12-2-3" value="a" /> <code>nonlocal</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: global apunta al nivel del módulo, no a la función envolvente.">
+            <input type="radio" name="q-m12-2-3" value="b" /> <code>global</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: return sale de la función, no declara el ámbito de una variable.">
+            <input type="radio" name="q-m12-2-3" value="c" /> <code>return</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-3"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-e12-4"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Python resuelve nombres en orden LEGB: Local → Enclosing → Global → Built-in.</li>
+          <li>Un <span lang="en">closure</span> es una función interna que recuerda variables del ámbito envolvente tras finalizar la función externa.</li>
+          <li>Usa <code>nonlocal</code> si el <span lang="en">closure</span> necesita reasignar una variable envolvente.</li>
+          <li>En bucles <code>for</code>, fija el valor de cada iteración con un parámetro por defecto (<code>k=i</code>) para evitar <em>late binding</em>.</li>
+          <li>Nunca uses nombres integrados (<code>list</code>, <code>sum</code>, <code>str</code>) como variables propias.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m12-leccion-3">Lección 3: Decoradores</a> combinarás funciones como
+          objetos y closures para envolver funciones existentes con <code>@decorador</code> sin modificar su código interno.
+        </p>
+      </section>

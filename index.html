@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="manifest" href="manifest.webmanifest?v=a912f64f" />
-  <link rel="stylesheet" href="styles.css?v=957a3e48" />
+  <link rel="stylesheet" href="styles.css?v=6c2122cc" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -123,202 +123,6 @@
               <span id="pomodoro-pill" class="pomodoro-pill hidden">25:00</span>
             </button>
 
-            <div id="pomodoro-menu" class="pomodoro-menu hidden" data-phase="focus" role="dialog" aria-label="Temporizador Pomodoro">
-              <div class="pomo-shell">
-                <div class="pomo-main">
-                  <div class="pomo-header">
-                    <div class="pomo-header-left">
-                      <button id="pomo-settings-btn" class="pomo-icon-btn" type="button" title="Ajustes de tiempos" aria-label="Ajustes" aria-pressed="false">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <line x1="4" y1="6" x2="20" y2="6"></line>
-                          <line x1="4" y1="12" x2="20" y2="12"></line>
-                          <line x1="4" y1="18" x2="20" y2="18"></line>
-                          <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
-                          <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
-                          <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
-                        </svg>
-                      </button>
-                      <button id="pomo-cal-btn" class="pomo-icon-btn" type="button" title="Calendario de estudio (opcional)" aria-label="Calendario de estudio" aria-pressed="false">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                          <line x1="16" y1="2" x2="16" y2="6"></line>
-                          <line x1="8" y1="2" x2="8" y2="6"></line>
-                          <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                      </button>
-                    </div>
-                    <span class="pomo-title">Pomodoro</span>
-                    <button id="pomo-close-btn" class="pomo-icon-btn" type="button" title="Cerrar" aria-label="Cerrar Pomodoro">✕</button>
-                  </div>
-
-                  <div class="pomo-ring-wrap">
-                    <svg class="pomo-ring" viewBox="0 0 160 160" width="156" height="156" aria-hidden="true">
-                      <circle class="pomo-ring-bg" cx="80" cy="80" r="68" fill="none" stroke-width="5"></circle>
-                      <circle id="pomo-ring-progress" class="pomo-ring-fg" cx="80" cy="80" r="68" fill="none" stroke-width="5.5" stroke-dasharray="427.26" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 80 80)"></circle>
-                    </svg>
-                    <div class="pomo-ring-center">
-                      <span id="pomo-time-display" class="pomo-time">25:00</span>
-                      <span id="pomo-phase-label" class="pomo-phase">Enfoque</span>
-                    </div>
-                  </div>
-
-                  <div class="pomo-controls">
-                    <button id="pomo-prev-btn" class="pomo-ctrl-btn" type="button" title="Reiniciar fase actual" aria-label="Reiniciar fase actual">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <rect x="4" y="5" width="3" height="14" rx="1"></rect>
-                        <polygon points="19,5 9,12 19,19"></polygon>
-                      </svg>
-                    </button>
-                    <button id="pomo-start-btn" class="pomo-start-btn" type="button" title="Iniciar o pausar" aria-label="Iniciar">
-                      <svg id="pomo-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <polygon points="7,4 20,12 7,20"></polygon>
-                      </svg>
-                      <svg id="pomo-pause-icon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <rect x="6" y="4" width="4.5" height="16" rx="1"></rect>
-                        <rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect>
-                      </svg>
-                    </button>
-                    <button id="pomo-skip-btn" class="pomo-ctrl-btn" type="button" title="Saltar a la siguiente fase" aria-label="Saltar fase">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <polygon points="5,5 15,12 5,19"></polygon>
-                        <rect x="17" y="5" width="3" height="14" rx="1"></rect>
-                      </svg>
-                    </button>
-                  </div>
-
-                  <div class="pomo-footer">
-                    <div class="pomo-round-wrap" title="Ronda actual">
-                      <span id="pomo-round-text" class="pomo-round-text">1 / 4</span>
-                      <div id="pomo-dots" class="pomo-dots" aria-label="Ciclos completados">
-                        <span class="pomo-dot"></span>
-                        <span class="pomo-dot"></span>
-                        <span class="pomo-dot"></span>
-                        <span class="pomo-dot"></span>
-                      </div>
-                    </div>
-                    <button id="pomo-reset-btn" class="pomo-text-btn" type="button" title="Reiniciar ciclo completo">Reiniciar</button>
-                    <button id="pomo-sound-btn" class="pomo-icon-btn" type="button" title="Silenciar o activar sonido" aria-label="Sonido"><span aria-hidden="true">🔊</span></button>
-                  </div>
-                </div>
-
-                <!-- Panel lateral opcional: Bitácora y Calendario de estudio -->
-                <div id="pomo-cal-panel" class="pomo-side-panel hidden" aria-label="Calendario de estudio">
-                  <div class="pomo-side-header">
-                    <button id="pomo-cal-prev" class="pomo-icon-btn" type="button" aria-label="Mes anterior">‹</button>
-                    <span id="pomo-cal-month" class="pomo-side-title">Noviembre 2026</span>
-                    <button id="pomo-cal-next" class="pomo-icon-btn" type="button" aria-label="Mes siguiente">›</button>
-                  </div>
-                  <div class="pomo-cal-weekdays" aria-hidden="true">
-                    <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
-                  </div>
-                  <div id="pomo-cal-grid" class="pomo-cal-grid"></div>
-
-                  <div class="pomo-day-log">
-                    <div class="pomo-day-log-head">
-                      <span id="pomo-cal-detail" class="pomo-day-label">Hoy</span>
-                      <button id="pomo-day-toggle-btn" class="pomo-day-toggle-btn" type="button" aria-pressed="false">Marcar estudiado</button>
-                    </div>
-
-                    <div class="pomo-topics-bar">
-                      <div class="pomo-course-chips" id="pomo-course-chips" aria-label="Temas de estudio"></div>
-                      <button id="pomo-add-topic-toggle" class="pomo-add-topic-btn" type="button" title="Crear nuevo tema con color">+ Tema</button>
-                    </div>
-
-                    <div id="pomo-topic-creator" class="pomo-topic-creator hidden">
-                      <div class="pomo-note-row">
-                        <input id="pomo-new-topic-input" class="pomo-note-input" type="text" maxlength="28" placeholder="Ej: Redes, Cálculo, FIS-121" aria-label="Nombre del nuevo tema" />
-                        <button id="pomo-create-topic-btn" class="pomo-note-save-btn" type="button">Crear</button>
-                      </div>
-                      <div id="pomo-color-swatches" class="pomo-color-swatches" role="radiogroup" aria-label="Color del tema"></div>
-                    </div>
-
-                    <div class="pomo-note-row">
-                      <input id="pomo-day-note-input" class="pomo-note-input" type="text" maxlength="120" placeholder="¿Qué estudiaste? (puedes agregar varios)" aria-label="Qué estudiaste este día" />
-                      <button id="pomo-day-save-btn" class="pomo-note-save-btn" type="button" title="Agregar registro al día">+ Agregar</button>
-                    </div>
-
-                    <div id="pomo-day-entries" class="pomo-day-entries hidden" aria-label="Registros del día"></div>
-                  </div>
-
-                  <div class="pomo-cal-stats">
-                    <div class="pomo-stat">
-                      <span class="pomo-stat-val" id="pomo-stat-streak">0d</span>
-                      <span class="pomo-stat-lbl">Racha</span>
-                    </div>
-                    <div class="pomo-stat">
-                      <span class="pomo-stat-val" id="pomo-stat-month">0</span>
-                      <span class="pomo-stat-lbl">Mes</span>
-                    </div>
-                    <div class="pomo-stat">
-                      <span class="pomo-stat-val" id="pomo-stat-total">0</span>
-                      <span class="pomo-stat-lbl">Total</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Panel lateral opcional: Ajustes (solo visible al hacer clic) -->
-                <div id="pomo-settings-panel" class="pomo-side-panel hidden" aria-label="Ajustes del Pomodoro">
-                  <div class="pomo-side-header">
-                    <span class="pomo-side-title">Ajustes</span>
-                  </div>
-                  <div class="pomo-presets">
-                    <button type="button" class="pomo-preset-btn" data-pomo-focus="25" data-pomo-short="5" data-pomo-long="15">25/5</button>
-                    <button type="button" class="pomo-preset-btn" data-pomo-focus="50" data-pomo-short="10" data-pomo-long="20">50/10</button>
-                    <button type="button" class="pomo-preset-btn" data-pomo-focus="15" data-pomo-short="3" data-pomo-long="10">15/3</button>
-                  </div>
-                  <div class="pomo-custom-inputs">
-                    <label class="pomo-input-group">
-                      <span>Enfoque (min)</span>
-                      <input id="pomo-focus-input" type="number" min="1" max="120" value="25" />
-                    </label>
-                    <label class="pomo-input-group">
-                      <span>Descanso corto</span>
-                      <input id="pomo-break-input" type="number" min="1" max="60" value="5" />
-                    </label>
-                    <label class="pomo-input-group">
-                      <span>Descanso largo</span>
-                      <input id="pomo-long-input" type="number" min="1" max="60" value="15" />
-                    </label>
-                    <label class="pomo-input-group">
-                      <span>Rondas</span>
-                      <input id="pomo-rounds-input" type="number" min="2" max="8" value="4" />
-                    </label>
-                  </div>
-                  <div class="pomo-alarm-block">
-                    <span class="pomo-field-label">Alarma (hasta 30 s)</span>
-                    <div class="pomo-alarm-row">
-                      <div class="pomo-select-box">
-                        <select id="pomo-alarm-select" class="pomo-select" aria-label="Sonido de alarma">
-                          <option value="campana">1. Campana suave</option>
-                          <option value="digital">2. Reloj digital</option>
-                          <option value="marimba">3. Marimba tranquila</option>
-                          <option value="radar">4. Pulso radar</option>
-                          <option value="acorde">5. Acorde ascendente</option>
-                        </select>
-                      </div>
-                      <button id="pomo-alarm-test-btn" class="pomo-alarm-test-btn" type="button" title="Probar o detener alarma">Probar</button>
-                    </div>
-                  </div>
-                  <div class="pomo-volume-block">
-                    <div class="pomo-volume-head">
-                      <span class="pomo-field-label">Volumen</span>
-                      <span id="pomo-volume-value" class="pomo-volume-value">75%</span>
-                    </div>
-                    <input id="pomo-volume-input" class="pomo-range" type="range" min="0" max="100" step="5" value="75" aria-label="Volumen de la alarma" />
-                  </div>
-                  <label class="pomo-toggle-row">
-                    <span class="pomo-switch">
-                      <input id="pomo-autostart-input" type="checkbox" />
-                      <span class="pomo-switch-slider" aria-hidden="true"></span>
-                    </span>
-                    <span>Auto-iniciar siguiente fase</span>
-                  </label>
-                  <div class="pomo-danger-row">
-                    <button id="pomo-clear-cal-btn" class="pomo-danger-btn" type="button">Reiniciar calendario</button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           <a href="https://github.com/nicojjl/python-book-es" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Repositorio en GitHub" aria-label="Repositorio en GitHub">
@@ -369,12 +173,8 @@
     </div>
   </div>
 
-  <div id="pomodoro-toast" class="pomodoro-toast hidden" data-phase="focus" role="status" aria-live="polite">
-    <span id="pomodoro-toast-msg" class="pomodoro-toast-msg"></span>
-    <button id="pomodoro-stop-alarm-btn" class="pomodoro-stop-alarm-btn hidden" type="button">Detener alarma</button>
-  </div>
-  <script defer src="data/manifest.js?v=023cf8cf"></script>
-  <script defer src="js/loader.js?v=2d69dab4"></script>
+  <script defer src="data/manifest.js?v=70fb8cdb"></script>
+  <script defer src="js/loader.js?v=908e553b"></script>
   <script defer src="js/storage.js?v=8311978f"></script>
   <script defer src="js/highlighter.js?v=82c082df"></script>
   <script defer src="js/eval.js?v=8c0b393c"></script>
@@ -383,9 +183,7 @@
   <script defer src="js/hints-logic.js?v=6bbbc890"></script>
   <script defer src="js/judge.js?v=db592b36"></script>
   <script defer src="js/algo-sorter-logic.js?v=862e4127"></script>
-  <script defer src="js/widgets.js?v=9d25251e"></script>
-  <script defer src="js/widgets_pro.js?v=d1f3df6c"></script>
-  <script defer src="js/pomodoro.js?v=a7be90ba"></script>
-  <script defer src="app.js?v=a1acb7b1"></script>
+  <script defer src="js/widgets/core.js?v=560a8b0b"></script>
+  <script defer src="app.js?v=7ebeb22e"></script>
 </body>
 </html>

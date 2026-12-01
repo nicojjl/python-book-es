@@ -1,0 +1,185 @@
+<h1>Evaluación Diagnóstica Inicial (Orientativa)</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m0-leccion-1">Ninguno (punto de entrada para ubicar tu nivel)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta evaluación podrás:</strong>
+    <ul>
+      <li>Identificar en qué módulo te conviene iniciar o retomar la lectura según tus conocimientos previos.</li>
+      <li>Detectar brechas puntuales en fundamentos, POO, archivos, estilo pythónico o complejidad.</li>
+      <li>Comprender cómo interpretar tu puntaje de manera orientativa sin considerarlo una certificación formal.</li>
+    </ul>
+  </div>
+</section>
+<p>¿Ya programaste algo antes o quieres saber exactamente desde qué módulo empezar el libro? Esta evaluación diagnóstica reúne <strong>16 preguntas breves</strong> que recorren desde aritmética y listas hasta POO, complejidad y expresiones regulares. Es una herramienta <strong>estrictamente orientativa</strong> (no es un examen oficial ni una certificación) pensada para ahorrarte tiempo y dirigirte directo a la lección adecuada.</p>
+<h2>1. Cómo interpretar tu resultado orientativo</h2>
+<p>Cada pregunta indica entre paréntesis la lección exacta donde se enseña ese tema. Responde sin adivinar y pulsa <strong>Comprobar respuestas</strong> al final del cuestionario para revisar la retroalimentación de cada alternativa:</p>
+<ul>
+  <li><strong>0–4 aciertos:</strong> empieza desde <a href="#m0-leccion-1">Módulo 0</a> o <a href="#m1-leccion-1">Módulo 1</a> para construir bases firmes paso a paso.</li>
+  <li><strong>5–9 aciertos:</strong> ya manejas sintaxis inicial; revisa tus fallos puntuales y arranca en <a href="#m7-leccion-1">Módulo 7 (Funciones)</a> o <a href="#m8-leccion-1">Módulo 8 (POO)</a>.</li>
+  <li><strong>10–13 aciertos:</strong> tienes buen dominio de Python base; continúa en <a href="#m13-leccion-1">Módulo 13 (Profesional)</a> o en las rutas opcionales.</li>
+  <li><strong>14–16 aciertos:</strong> puedes ir directo a <a href="#m16-leccion-1">M16 (Algorítmico)</a>, <a href="#m17-leccion-1">M17–M18</a> o al <a href="#mportafolio-guia">Proyecto Final de Portafolio</a>.</li>
+</ul>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Antes de empezar el cuestionario: si dudas entre dos opciones en una pregunta del diagnóstico, ¿conviene adivinar o marcar la que realmente entiendes para obtener una ubicación honesta?</p>
+</details>
+<div class="code-playground" data-filename="diag_calibracion_demo.py">
+  <textarea class="code-editor" spellcheck="false">def recomendar_modulo(aciertos):
+    if aciertos <= 4:
+        return "M0 / M1 (Fundamentos desde cero)"
+    if aciertos <= 9:
+        return "M7 / M8 (Funciones y POO)"
+    if aciertos <= 13:
+        return "M13 (Nivel Profesional)"
+    return "M16-M18 o Rutas y Portafolio"
+
+for pts in (2, 7, 12, 15):
+    print(f"{pts:2d}/16 -> {recomendar_modulo(pts)}")</textarea>
+</div>
+<h2>2. Trampas típicas que mide este diagnóstico</h2>
+<p>Muchas preguntas del diagnóstico evalúan si conoces cómo responde Python 3.12 ante errores cotidianos de tipos y sintaxis en lugar de suponer comportamientos de otros lenguajes.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Suponer que <code>int("12.5")</code> trunca decimales automáticamente:</strong> en Python 3.12 lanzar <code>int("12.5")</code> falla con <code>ValueError: invalid literal for int() with base 10: '12.5'</code>; primero debes convertir a <code>float</code> o <code>Decimal</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Sumar texto con números sin convertir tipos:</strong> <code>"Total: " + 10</code> produce <code>TypeError: can only concatenate str (not "int") to str</code>.
+</div>
+<div class="code-playground" data-filename="diag_trampas_reales.py">
+  <textarea class="code-editor" spellcheck="false">for fn in (lambda: int("12.5"), lambda: "Total: " + 10):
+    try:
+        fn()
+    except (ValueError, TypeError) as err:
+        print("Error real:", type(err).__name__, "->", err)</textarea>
+</div>
+<p>Fíjate en las dos excepciones reales mostradas arriba: Python 3.12 nunca convierte silenciosamente cadenas con punto decimal dentro de <code>int()</code> ni mezcla texto con enteros sin conversión explícita. Si al leer una pregunta del diagnóstico reconoces de inmediato por qué falla y sabes qué función usar para resolverlo, es una señal clara de que puedes avanzar al bloque siguiente; si en cambio dudas o te sorprende el resultado, conviene repasar la lección enlazada antes de saltar módulos.</p>
+<p>Recuerda también que este cuestionario cubre únicamente nociones puntuales de sintaxis y modelos mentales; la verdadera práctica está en los ejercicios autocorregibles de cada capítulo y en los proyectos integradores de Mini Banco.</p>
+<h2>3. Prueba rápida de tu entorno antes del cuestionario</h2>
+<p>Ejecuta este último bloque para confirmar que el intérprete del navegador responde de manera determinista antes de completar las 16 preguntas de diagnóstico.</p>
+<p>Cuando termines el cuestionario, no te preocupes si obtienes un puntaje intermedio: el objetivo del diagnóstico es detectar exactamente qué piezas te falta consolidar para que aproveches el libro sin repetir temas que ya dominas ni saltar conceptos fundamentales que luego necesitarás en proyectos más complejos. Tómate diez o quince minutos con tranquilidad y responde cada pregunta según lo que ya sabes hoy, sin presiones ni cronómetros estrictos, para obtener una ruta de estudio realista y útil.</p>
+<div class="code-playground" data-filename="diag_entorno_listo.py">
+  <textarea class="code-editor" spellcheck="false">import sys
+print("Python en navegador listo:", sys.version.split()[0])
+print("Ejemplo de comprension:", [n * n for n in range(1, 5)])</textarea>
+</div>
+<section class="quiz-container" aria-label="Cuestionario diagnóstico (16 preguntas)">
+<h2>Cuestionario diagnóstico (16 preguntas)</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué imprime <code>print(2 + 3 * 4)</code> en Python? (<a href='#m1-leccion-2'>M1-L2</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: la multiplicación tiene prioridad sobre la suma (M1-L2)."><input type="radio" name="mdiagqq1" value="a" /> <code>14</code></label>
+  <label class="quiz-option" data-feedback="Revisa la precedencia de operadores en M1-L2."><input type="radio" name="mdiagqq1" value="b" /> <code>20</code></label>
+  <label class="quiz-option" data-feedback="Revisa las operaciones aritméticas básicas en M1-L2."><input type="radio" name="mdiagqq1" value="c" /> <code>24</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Si ejecutas <code>int('12.5')</code>, ¿qué ocurre? (<a href='#m2-leccion-1'>M2-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: int() no acepta punto decimal en cadena (M2-L1)."><input type="radio" name="mdiagqq2" value="a" /> <code>ValueError</code></label>
+  <label class="quiz-option" data-feedback="Revisa conversión de tipos en M2-L1."><input type="radio" name="mdiagqq2" value="b" /> <code>12</code></label>
+  <label class="quiz-option" data-feedback="Revisa int() frente a float() en M2-L1."><input type="radio" name="mdiagqq2" value="c" /> <code>12.5</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. En una lista <code>nums = [10, 20, 30]</code>, ¿qué devuelve <code>nums[-1]</code>? (<a href='#m3-leccion-1'>M3-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: los índices negativos cuentan desde el final (M3-L1)."><input type="radio" name="mdiagqq3" value="a" /> <code>30</code></label>
+  <label class="quiz-option" data-feedback="Revisa indexación negativa en M3-L1."><input type="radio" name="mdiagqq3" value="b" /> <code>10</code></label>
+  <label class="quiz-option" data-feedback="Revisa acceso por índice en M3-L1."><input type="radio" name="mdiagqq3" value="c" /> <code>IndexError</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">4. ¿Cuál es la diferencia clave entre <code>if/elif</code> y múltiples <code>if</code> seguidos? (<a href='#m4-leccion-1'>M4-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: las ramas elif son mutuamente excluyentes (M4-L1)."><input type="radio" name="mdiagqq4" value="a" /> Con <code>if/elif</code> se ejecuta como máximo una rama.</label>
+  <label class="quiz-option" data-feedback="Revisa condicionales en M4-L1."><input type="radio" name="mdiagqq4" value="b" /> <code>elif</code> repite el bloque varias veces.</label>
+  <label class="quiz-option" data-feedback="Revisa control de flujo en M4-L1."><input type="radio" name="mdiagqq4" value="c" /> No hay diferencia.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">5. ¿Cómo evitas <code>KeyError</code> al leer una clave opcional de un diccionario <code>d</code>? (<a href='#m5-leccion-1'>M5-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: .get() devuelve el valor por defecto si falta la clave (M5-L1)."><input type="radio" name="mdiagqq5" value="a" /> <code>d.get('clave', valor_defecto)</code></label>
+  <label class="quiz-option" data-feedback="Revisa acceso seguro a diccionarios en M5-L1."><input type="radio" name="mdiagqq5" value="b" /> <code>d['clave']</code></label>
+  <label class="quiz-option" data-feedback="Revisa métodos de dict en M5-L1."><input type="radio" name="mdiagqq5" value="c" /> <code>d.append('clave')</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">6. ¿Para qué sirve <code>break</code> dentro de un bucle <code>while</code>? (<a href='#m6-leccion-2'>M6-L2</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: break sale del bucle más interno (M6-L2)."><input type="radio" name="mdiagqq6" value="a" /> Termina el bucle inmediatamente.</label>
+  <label class="quiz-option" data-feedback="Eso es continue; revisa M6-L2."><input type="radio" name="mdiagqq6" value="b" /> Salta solo la iteración actual.</label>
+  <label class="quiz-option" data-feedback="Revisa bucles en M6-L2."><input type="radio" name="mdiagqq6" value="c" /> Reinicia el programa.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">7. ¿Qué devuelve una función en Python si no tiene sentencia <code>return</code>? (<a href='#m7-leccion-1'>M7-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: toda función sin return explícito retorna None (M7-L1)."><input type="radio" name="mdiagqq7" value="a" /> <code>None</code></label>
+  <label class="quiz-option" data-feedback="Revisa funciones en M7-L1."><input type="radio" name="mdiagqq7" value="b" /> <code>0</code></label>
+  <label class="quiz-option" data-feedback="Revisa retorno de funciones en M7-L1."><input type="radio" name="mdiagqq7" value="c" /> <code>False</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">8. En una subclase, ¿qué función llama al inicializador de la clase padre? (<a href='#m8-leccion-3'>M8-L3</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: super() delega en la clase base (M8-L3)."><input type="radio" name="mdiagqq8" value="a" /> <code>super().__init__(...)</code></label>
+  <label class="quiz-option" data-feedback="Revisa herencia en M8-L3."><input type="radio" name="mdiagqq8" value="b" /> <code>self.parent()</code></label>
+  <label class="quiz-option" data-feedback="Revisa POO en M8-L3."><input type="radio" name="mdiagqq8" value="c" /> <code>init_base()</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">9. ¿Por qué conviene abrir archivos con <code>with open(...) as f:</code>? (<a href='#m9-leccion-1'>M9-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: el gestor de contexto garantiza el cierre (M9-L1)."><input type="radio" name="mdiagqq9" value="a" /> Cierra el archivo automáticamente incluso si ocurre un error.</label>
+  <label class="quiz-option" data-feedback="Revisa manejo de archivos en M9-L1."><input type="radio" name="mdiagqq9" value="b" /> Convierte el archivo en JSON.</label>
+  <label class="quiz-option" data-feedback="Revisa M9-L1."><input type="radio" name="mdiagqq9" value="c" /> Evita tener que pasar la ruta.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">10. En <code>unittest</code>, ¿qué método verifica que dos valores son iguales? (<a href='#m10-leccion-1'>M10-L1</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: assertEqual reporta diferencias claras (M10-L1)."><input type="radio" name="mdiagqq10" value="a" /> <code>self.assertEqual(a, b)</code></label>
+  <label class="quiz-option" data-feedback="Revisa unittest en M10-L1."><input type="radio" name="mdiagqq10" value="b" /> <code>self.check(a, b)</code></label>
+  <label class="quiz-option" data-feedback="Revisa pruebas unitarias en M10-L1."><input type="radio" name="mdiagqq10" value="c" /> <code>print(a == b)</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">11. ¿Qué produce <code>[x * 2 for x in range(3)]</code>? (<a href='#m11-leccion-2'>M11-L2</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: comprensión de lista sobre 0, 1 y 2 (M11-L2)."><input type="radio" name="mdiagqq11" value="a" /> <code>[0, 2, 4]</code></label>
+  <label class="quiz-option" data-feedback="Recuerda que range(3) empieza en 0 (M11-L2)."><input type="radio" name="mdiagqq11" value="b" /> <code>[2, 4, 6]</code></label>
+  <label class="quiz-option" data-feedback="Revisa comprensiones de lista en M11-L2."><input type="radio" name="mdiagqq11" value="c" /> <code>(0, 2, 4)</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">12. ¿Qué palabra clave convierte una función en generador perezoso? (<a href='#m12-leccion-3'>M12-L3</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: yield produce valores bajo demanda (M12-L3)."><input type="radio" name="mdiagqq12" value="a" /> <code>yield</code></label>
+  <label class="quiz-option" data-feedback="Revisa generadores en M12-L3."><input type="radio" name="mdiagqq12" value="b" /> <code>lambda</code></label>
+  <label class="quiz-option" data-feedback="Revisa M12-L3."><input type="radio" name="mdiagqq12" value="c" /> <code>nonlocal</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">13. ¿Qué decorador reduce código repetitivo al definir clases de datos? (<a href='#m13-leccion-4'>M13-L4</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: genera __init__, __repr__ y __eq__ (M13-L4)."><input type="radio" name="mdiagqq13" value="a" /> <code>@dataclass</code></label>
+  <label class="quiz-option" data-feedback="Revisa dataclasses en M13-L4."><input type="radio" name="mdiagqq13" value="b" /> <code>@staticmethod</code></label>
+  <label class="quiz-option" data-feedback="Revisa M13-L4."><input type="radio" name="mdiagqq13" value="c" /> <code>@property</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">14. ¿Por qué se usa <code>Decimal</code> en lugar de <code>float</code> para montos monetarios? (<a href='#mdatos-leccion-1'>DAT-L1</a> / <a href='#m14-leccion-4'>M14-L4</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: aritmética decimal exacta en base 10."><input type="radio" name="mdiagqq14" value="a" /> Evita errores binarios como <code>0.1 + 0.2 = 0.30000000000000004</code>.</label>
+  <label class="quiz-option" data-feedback="Revisa tipos numéricos para dinero."><input type="radio" name="mdiagqq14" value="b" /> No existe división en Decimal.</label>
+  <label class="quiz-option" data-feedback="Revisa DAT-L1."><input type="radio" name="mdiagqq14" value="c" /> Es obligatorio para usar print().</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">15. ¿Cuál es la complejidad de buscar un elemento en un diccionario promedio frente a una lista? (<a href='#m16-leccion-2'>M16-L2</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: las tablas hash permiten acceso constante promedio (M16-L2)."><input type="radio" name="mdiagqq15" value="a" /> O(1) en diccionario vs O(n) en lista.</label>
+  <label class="quiz-option" data-feedback="Revisa Big-O en M16-L2."><input type="radio" name="mdiagqq15" value="b" /> O(n^2) en diccionario vs O(1) en lista.</label>
+  <label class="quiz-option" data-feedback="Revisa M16-L2."><input type="radio" name="mdiagqq15" value="c" /> Ambas son O(log n).</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">16. En expresiones regulares, ¿qué hace <code>(?P&lt;monto&gt;\d+)</code>? (<a href='#m17-leccion-3'>M17-L3</a>)</p>
+  <label class="quiz-option" data-feedback="Correcto: nombra capturas para leerlas con claridad (M17-L3)."><input type="radio" name="mdiagqq16" value="a" /> Define un grupo con nombre <code>monto</code> accesible vía <code>.groupdict()</code>.</label>
+  <label class="quiz-option" data-feedback="Revisa regex con nombre en M17-L3."><input type="radio" name="mdiagqq16" value="b" /> Borra todos los dígitos.</label>
+  <label class="quiz-option" data-feedback="Revisa M17-L3."><input type="radio" name="mdiagqq16" value="c" /> Ejecuta una corrutina asyncio.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Este diagnóstico orientativo de 16 preguntas ubica tu punto de partida ideal. (2) Cada pregunta enlaza a la lección exacta donde se enseña el tema. (3) No adivines al responder para obtener una recomendación útil. (4) No constituye una certificación formal ni mide habilidades de diseño abierto. (5) Puedes repetirlo tras completar un bloque para medir tu avance.<br>
+  <strong>Qué sigue:</strong> dirígete al módulo recomendado en el índice o revisa los <strong>Exámenes Acumulativos</strong> en la sección de Evaluación.
+</div>

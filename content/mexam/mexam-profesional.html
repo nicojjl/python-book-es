@@ -1,0 +1,134 @@
+<h1>Examen Acumulativo 3: Profesional (M13–M15)</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m15-leccion-1">Bloque correspondiente</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta evaluación podrás:</strong>
+    <ul>
+      <li>Demostrar dominio integrado de los módulos del bloque respondiendo 10 preguntas conceptuales y resolviendo 2 ejercicios prácticos.</li>
+      <li>Criterio explícito de aprobación: obtener <strong>≥ 8/10 aciertos</strong> en el cuestionario y <strong>2/2 ejercicios</strong> aprobados por el juez.</li>
+      <li>Identificar cada error con su enlace de origen para repasar exactamente la lección necesaria.</li>
+    </ul>
+  </div>
+</section>
+<p>Este examen acumulativo reúne los conceptos clave del bloque en una sola evaluación práctica. El criterio de aprobación sugerido es alcanzar al menos <strong>8 de 10 respuestas correctas</strong> en el cuestionario y aprobar los <strong>2 ejercicios prácticos</strong> sin pistas desbloqueadas a la fuerza. Cada alternativa errónea incluye un enlace directo a la lección de origen.</p>
+<h2>1. Repaso rápido de verificación</h2>
+<p>Antes de iniciar el examen, recuerda que el juez verifica tanto la salida exacta como las reglas estructurales AST del bloque: no uses atajos prohibidos, no devuelvas respuestas precalculadas ni silencies errores con <code>except: pass</code>.</p>
+<p>Puedes usar los dos bloques interactivos siguientes como borrador rápido para comprobar ideas antes de responder las preguntas y pasar a los ejercicios evaluados.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si repruebas una pregunta del examen, ¿qué debes revisar primero según la retroalimentación?</p>
+</details>
+<div class="code-playground" data-filename="mexam-profesional_borrador_1.py">
+  <textarea class="code-editor" spellcheck="false"># Borrador de verificacion rapida
+aprobado = lambda aciertos, ejs: aciertos >= 8 and ejs == 2
+print("8/10 + 2/2:", aprobado(8, 2))
+print("7/10 + 2/2:", aprobado(7, 2))</textarea>
+</div>
+<p>Al resolver los ejercicios del examen, tómate un minuto para leer los casos de prueba visibles y anticipar qué casos borde podrían quedar ocultos: listas vacías, valores límite iguales al umbral, entradas con tipos inválidos o secuencias repetidas. Un código robusto no solo aprueba el primer ejemplo del enunciado, sino que mantiene sus invariantes limpias frente a cualquier entrada válida o inválida prevista en la especificación.</p>
+<p>Ten en cuenta también cómo funciona la retroalimentación inmediata de las diez preguntas de selección múltiple: cada opción incorrecta te remite directamente al número de módulo y lección donde se explica ese concepto, para que no pierdas tiempo buscando en todo el libro qué necesitas reforzar.</p>
+<h2>2. Trampas frecuentes del bloque</h2>
+<p>Repasa estas dos trampas clásicas de Python 3.12 antes de enviar tus soluciones al juez.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Silenciar fallos con <code>except Exception: pass</code>:</strong> ocultar errores devuelve <code>None</code> y oculta fallos reales de datos o invariantes.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Precalcular resultados a mano:</strong> el analizador AST rechaza funciones que devuelven constantes en lugar de calcular sobre los parámetros.
+</div>
+<div class="code-playground" data-filename="mexam-profesional_trampa_demo.py">
+  <textarea class="code-editor" spellcheck="false">try:
+    int("no_numero")
+except ValueError as err:
+    print("Error real capturado explicitamente:", type(err).__name__)</textarea>
+</div>
+<div class="code-playground" data-filename="mexam-profesional_borrador_2.py">
+  <textarea class="code-editor" spellcheck="false"># Espacio libre de pruebas para el examen
+datos = [1, 2, 3, 4]
+print("Suma verificada:", sum(datos))</textarea>
+</div>
+<p>Recuerda que aprobar este examen acumulativo con ocho o más aciertos y ambos ejercicios en verde confirma que dominas las herramientas del bloque y estás listo para avanzar al siguiente nivel o combinar lo aprendido en el proyecto de portafolio. Si alguna pregunta falla, anótala mentalmente o repásala luego usando el sistema de tarjetas espaciadas Leitner en la página de Competencias.</p>
+<p>Por último, verifica que tu solución final en cada ejercicio práctico use identificadores claros en español sin tildes ni eñes, devuelva los valores mediante <code>return</code> cuando el enunciado lo pida y no dependa de variables globales ocultas ni de constantes escritas a mano.</p>
+<p>Durante el desarrollo del examen, trabaja con calma leyendo cada enunciado de principio a fin antes de escribir la primera línea de código. Si un ejercicio práctico te devuelve un error de sintaxis o un rechazo del analizador AST, lee el mensaje completo con atención: te indicará exactamente qué regla estructural falta cumplir o qué caso de prueba falló, permitiéndote corregir tu enfoque sin perder tiempo.</p>
+<p>Recuerda también que puedes guardar una copia de todo tu progreso —incluyendo lecciones completadas, ejercicios resueltos y tarjetas de repaso Leitner— en formato JSON local desde la página de Competencias y Respaldo en cualquier momento. Además, todos los ejercicios del examen están diseñados para ejecutarse de forma determinista y sin depender de recursos externos ni internet, de modo que puedas concentrarte únicamente en la lógica y la estructura de tu solución. Una vez que completes el cuestionario y ambos ejercicios prácticos, revisa el siguiente bloque del libro o consolida tu dominio integrando todo en el proyecto final de portafolio, aplicando pruebas unitarias, estructuras limpias y manejo explícito de errores en cada entrega profesional, verificando además tus casos borde con listas vacías, valores límite y entradas inesperadas antes de pasar al siguiente módulo.</p>
+<section class="quiz-container" aria-label="Cuestionario del examen (10 preguntas)">
+<h2>Cuestionario del examen (10 preguntas)</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué método especial permite comparar objetos con <code>&lt;</code> para ordenarlos?</p>
+  <label class="quiz-option" data-feedback="Correcto (M13-L1)."><input type="radio" name="mexamprofesionalq1" value="a" /> <code>__lt__(self, otro)</code></label>
+  <label class="quiz-option" data-feedback="Revisa métodos especiales en M13-L1."><input type="radio" name="mexamprofesionalq1" value="b" /> <code>__str__(self)</code></label>
+  <label class="quiz-option" data-feedback="Revisa M13-L1."><input type="radio" name="mexamprofesionalq1" value="c" /> <code>__len__(self)</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. ¿Qué logra <code>@property</code> junto a <code>@prop.setter</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M13-L2)."><input type="radio" name="mexamprofesionalq2" value="a" /> Validar asignaciones manteniendo sintaxis de atributo.</label>
+  <label class="quiz-option" data-feedback="Revisa propiedades en M13-L2."><input type="radio" name="mexamprofesionalq2" value="b" /> Ocultar todos los errores.</label>
+  <label class="quiz-option" data-feedback="Revisa M13-L2."><input type="radio" name="mexamprofesionalq2" value="c" /> Hacer la clase abstracta.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Para qué se define <code>__slots__</code> en una clase con millones de instancias?</p>
+  <label class="quiz-option" data-feedback="Correcto (M13-L5)."><input type="radio" name="mexamprofesionalq3" value="a" /> Reduce memoria evitando crear un diccionario <code>__dict__</code> por instancia.</label>
+  <label class="quiz-option" data-feedback="Revisa __slots__ en M13-L5."><input type="radio" name="mexamprofesionalq3" value="b" /> Permite herencia múltiple automática.</label>
+  <label class="quiz-option" data-feedback="Revisa M13-L5."><input type="radio" name="mexamprofesionalq3" value="c" /> Serializa a JSON.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">4. ¿Qué garantiza <code>@dataclass(frozen=True)</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M13-L4)."><input type="radio" name="mexamprofesionalq4" value="a" /> Instancias inmutables y hashables si sus campos lo son.</label>
+  <label class="quiz-option" data-feedback="Revisa frozen=True en M13-L4."><input type="radio" name="mexamprofesionalq4" value="b" /> Que los campos puedan mutarse libremente.</label>
+  <label class="quiz-option" data-feedback="Revisa M13-L4."><input type="radio" name="mexamprofesionalq4" value="c" /> Que la clase no tenga __init__.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">5. Al abrir un archivo CSV en escritura, ¿por qué se pasa <code>newline=''</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M14-L4)."><input type="radio" name="mexamprofesionalq5" value="a" /> Evita filas en blanco dobles en Windows.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L4."><input type="radio" name="mexamprofesionalq5" value="b" /> Borra la cabecera.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L4."><input type="radio" name="mexamprofesionalq5" value="c" /> Cifra el CSV.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">6. ¿Qué módulo estándar parsea archivos <code>pyproject.toml</code> desde Python 3.11?</p>
+  <label class="quiz-option" data-feedback="Correcto (M15-L1)."><input type="radio" name="mexamprofesionalq6" value="a" /> <code>tomllib</code></label>
+  <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq6" value="b" /> <code>csv</code></label>
+  <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq6" value="c" /> <code>sqlite3</code></label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">7. ¿Qué ventaja ofrece <code>logging</code> frente a usar <code>print()</code> en producción?</p>
+  <label class="quiz-option" data-feedback="Correcto (M14-L3)."><input type="radio" name="mexamprofesionalq7" value="a" /> Soporta niveles (INFO, WARNING, ERROR), formatos y múltiples destinos.</label>
+  <label class="quiz-option" data-feedback="Revisa logging en M14-L3."><input type="radio" name="mexamprofesionalq7" value="b" /> Es más corto de escribir.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L3."><input type="radio" name="mexamprofesionalq7" value="c" /> Elimina errores de sintaxis.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">8. ¿Qué hace <code>raise ErrorNegocio('detalle') from err</code>?</p>
+  <label class="quiz-option" data-feedback="Correcto (M14-L1)."><input type="radio" name="mexamprofesionalq8" value="a" /> Encadena la causa original preservando el contexto del fallo.</label>
+  <label class="quiz-option" data-feedback="Revisa encadenamiento en M14-L1."><input type="radio" name="mexamprofesionalq8" value="b" /> Ignora la excepción.</label>
+  <label class="quiz-option" data-feedback="Revisa M14-L1."><input type="radio" name="mexamprofesionalq8" value="c" /> Convierte el error en warning.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">9. ¿Por qué fijar versiones exactas (<code>==</code>) en un entorno profesional?</p>
+  <label class="quiz-option" data-feedback="Correcto (M15-L1)."><input type="radio" name="mexamprofesionalq9" value="a" /> Asegura builds reproducibles sin roturas inesperadas por actualizaciones.</label>
+  <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq9" value="b" /> Impide usar Git.</label>
+  <label class="quiz-option" data-feedback="Revisa M15-L1."><input type="radio" name="mexamprofesionalq9" value="c" /> Acelera la CPU.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">10. ¿Qué comprueba una anotación de tipo como <code>def total(x: int) -&gt; int:</code> en tiempo de ejecución?</p>
+  <label class="quiz-option" data-feedback="Correcto (M15-L3)."><input type="radio" name="mexamprofesionalq10" value="a" /> No detiene la ejecución por sí sola; documenta y permite chequeo estático.</label>
+  <label class="quiz-option" data-feedback="Python no fuerza tipos en runtime (M15-L3)."><input type="radio" name="mexamprofesionalq10" value="b" /> Lanza TypeError automático si pasas float.</label>
+  <label class="quiz-option" data-feedback="Revisa M15-L3."><input type="radio" name="mexamprofesionalq10" value="c" /> Compila a binario.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen y criterio:</strong> (1) Criterio de aprobación: ≥ 8/10 en el cuestionario y 2/2 ejercicios. (2) Cada error enlaza a su lección de origen. (3) Cero respuestas precalculadas. (4) Cero <code>except: pass</code>. (5) Registra tus tarjetas difíciles en el repaso espaciado Leitner.<br>
+  <strong>Qué sigue:</strong> resuelve ambos ejercicios prácticos abajo y continúa con el siguiente bloque o la página de Competencias y Repaso Leitner.
+</div>
+<h2>Ejercicios prácticos del examen</h2>
+<div class="exercise-mount" data-exercise-id="ej-mexam-profesional-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mexam-profesional-2"></div>

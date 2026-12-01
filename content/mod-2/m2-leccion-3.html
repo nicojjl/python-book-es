@@ -1,0 +1,208 @@
+
+      <h1>Módulo 2 · Lección 3: Organizar una lista</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20–25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m2-leccion-2">M2-L2 (Modificar listas)</a> y <a href="#m1-leccion-4">M1-L4 (Números)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Distinguir entre ordenar una lista permanentemente con <code>sort()</code> y crear una vista temporal con <code>sorted()</code>.</li>
+            <li>Personalizar el orden con <code>reverse=True</code> y con funciones clave como <code>key=str.lower</code> o <code>key=len</code>.</li>
+            <li>Invertir el orden actual de una lista con <code>reverse()</code> y medir su tamaño en tiempo constante con <code>len()</code>.</li>
+            <li>Identificar por qué ordenar listas con tipos mezclados dispara un <code>TypeError</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Imagina que registras los puntajes de un torneo escolar o los precios de un almacén en el orden exacto en que llegaron. Ahora necesitas mostrar un ranking de mayor a menor en pantalla, pero sin destruir el orden cronológico original. Elegir entre <code>sort()</code> y <code>sorted()</code> evita que pierdas datos por accidente.
+      </p>
+
+      <h2>1. Orden Unicode y criterio personalizado con <code>key=</code></h2>
+      <p>
+        Cuando Python ordena textos, no usa el alfabeto español tradicional sino el código numérico <strong>Unicode / ASCII</strong> de cada carácter. En esa tabla todas las mayúsculas (<code>"A"</code> = 65 hasta <code>"Z"</code> = 90) van <strong>antes</strong> que todas las minúsculas (<code>"a"</code> = 97 hasta <code>"z"</code> = 122), por lo que <code>"Zoe"</code> aparece antes que <code>"ana"</code> si no indicas otro criterio.
+      </p>
+      <p>
+        Para ordenar sin distinguir mayúsculas de minúsculas, o para ordenar palabras por su cantidad de letras, pasas una función en el parámetro <code>key=</code> (por ejemplo <code>key=str.lower</code> o <code>key=len</code>). Python aplica esa función solo para comparar posiciones y conserva los textos originales sin modificarlos. Además, el algoritmo interno de Python (<em>Timsort</em>) es <strong>estable</strong>: si dos elementos empatan en la clave, mantienen el orden relativo que tenían antes.
+      </p>
+
+      <div class="code-playground" data-filename="orden_unicode_y_key.py">
+        <textarea class="code-editor" spellcheck="false">participantes = ["camilo", "Ana", "beatriz", "Zoe"]
+print("Unicode estricto:", sorted(participantes))
+print("Sin distinción:", sorted(participantes, key=str.lower))
+print("Por largo (desc):", sorted(participantes, key=len, reverse=True))</textarea>
+      </div>
+
+      <p>
+        En la línea 2, <code>"Ana"</code> y <code>"Zoe"</code> quedan al principio por empezar con mayúscula. En la línea 3, <code>key=str.lower</code> compara en minúsculas y devuelve el orden alfabético esperado. En la línea 4, <code>"Ana"</code> y <code>"Zoe"</code> empatan con 3 letras y conservan su orden original gracias a la estabilidad de Timsort.
+      </p>
+      <p>
+        Fíjate en un detalle importante sobre la sintaxis de <code>key=</code>: pasamos el nombre de la función sin paréntesis (<code>key=str.lower</code> o <code>key=len</code>), nunca <code>key=len()</code>. Cuando omites los paréntesis, le entregas la herramienta a Python para que él la invoque automáticamente sobre cada elemento de la lista durante la comparación.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega tu propio nombre con inicial minúscula a <code>participantes</code> en <code>orden_unicode_y_key.py</code> y ejecuta de nuevo. Compara en qué posición aparece en la línea 2 (orden Unicode) frente a la línea 3 (<code>key=str.lower</code>) y comprueba si empata en largo con otro nombre en la línea 4.
+        </p>
+      </div>
+
+      <div class="interactive-widget" id="m2-sort-stepper">
+        <div class="widget-title">Visualizador animado de ordenamiento paso a paso</div>
+        <div class="demo-controls">
+          <select id="m2-stepper-dataset" class="code-btn" aria-label="Tipo de datos">
+            <option value="text">Texto: ["bmw", "audi", "toyota", "subaru"]</option>
+            <option value="nums">Números: [42, 15, 88, 7, 23]</option>
+          </select>
+          <button type="button" class="code-btn" id="m2-stepper-rev">reverse=False</button>
+          <button type="button" class="code-btn btn-viz-add" id="m2-stepper-play">▶ Animar paso a paso</button>
+          <button type="button" class="code-btn" id="m2-stepper-pause">⏸ Pausar</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m2-stepper-next">⏭ Siguiente paso</button>
+          <button type="button" class="code-btn" id="m2-stepper-reset">↺ Reiniciar</button>
+        </div>
+        <div class="list-visualizer" id="m2-stepper-cells"></div>
+        <div class="demo-code-line" id="m2-stepper-explain">Pulsa "▶ Animar paso a paso" o "⏭ Siguiente paso" para comenzar.</div>
+      </div>
+
+      <h2>2. <code>sort()</code> permanente frente a <code>sorted()</code> temporal</h2>
+      <p>
+        El método <code>lista.sort()</code> reordena los elementos <strong>dentro del mismo objeto en memoria</strong> (<em>in-place</em>), destruye el orden previo y devuelve <code>None</code> para dejarte en claro que mutó la lista. En cambio, la función integrada <code>sorted(lista)</code> construye y devuelve una <strong>lista nueva</strong> ordenada, dejando intacta la original.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m2-3-a">Mira <code>sort_vs_sorted.py</code>. ¿Qué valor quedará guardado en la variable <code>retorno</code> de la línea 5 y cómo quedará <code>ciudades</code> al final?</label>
+          <textarea id="pred-m2-3-a" class="predict-input" rows="2" placeholder="Anota qué devolverá ciudades.sort()..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>retorno</code> recibe <code>None</code> porque <code>.sort()</code> muta la lista directamente sin devolverla, y <code>ciudades</code> queda ordenada alfabéticamente.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="sort_vs_sorted.py">
+        <textarea class="code-editor" spellcheck="false">ciudades = ["Valdivia", "Arica", "Temuco", "Iquique"]
+vista = sorted(ciudades)
+print("Vista sorted():", vista)
+print("Original intacta:", ciudades)
+
+retorno = ciudades.sort()
+print("Retorno de sort():", retorno, "| Mutada:", ciudades)</textarea>
+      </div>
+
+      <p>
+        Por ese diseño explícito, si necesitas conservar el orden original de llegada (por ejemplo, para reportes, boletas o auditorías), usa siempre <code>sorted()</code> y guarda su resultado en una variable nueva como <code>vista</code> o <code>ranking</code>. Reserva <code>.sort()</code> para cuando ya no te importa el orden previo y quieres ahorrar memoria ordenando la lista directamente en su lugar. Recuerda además que <code>sorted()</code> acepta cualquier colección iterable, mientras que <code>.sort()</code> es un método exclusivo de las listas.
+      </p>
+
+      <div class="interactive-widget" id="m2-sort-demo">
+        <div class="widget-title">Demo interactiva: <code>sort()</code> vs. <code>sorted()</code></div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-copy" data-sort-op="sorted">sorted(autos)</button>
+          <button type="button" class="code-btn btn-viz-mod" data-sort-op="sort">autos.sort()</button>
+          <button type="button" class="code-btn btn-viz-mod" data-sort-op="sort-rev">autos.sort(reverse=True)</button>
+          <button type="button" class="code-btn" data-sort-op="reset">↺ Reiniciar</button>
+        </div>
+        <div class="sort-row-label">Lista original <code>autos</code>: <span id="m2-sort-orig-badge"></span></div>
+        <div class="list-visualizer" id="m2-sort-orig-cells"></div>
+        <div class="sort-row-label">Resultado devuelto:</div>
+        <div class="list-visualizer" id="m2-sort-res-cells"></div>
+        <div class="demo-code-line" id="m2-sort-output">Elige una operación para comparar el efecto.</div>
+      </div>
+
+      <h2>3. Invertir con <code>reverse()</code>, medir con <code>len()</code> y listas mixtas</h2>
+      <p>
+        El método <code>lista.reverse()</code> invierte el orden actual de los elementos tal como están —no los ordena alfabéticamente— y también muta en sitio devolviendo <code>None</code>. Si lo llamas dos veces seguidas, recuperas el orden inicial. Por su parte, <code>len(lista)</code> consulta el tamaño guardado internamente en tiempo constante <code>O(1)</code>.
+      </p>
+
+      <div class="code-playground" data-filename="reverse_y_len.py">
+        <textarea class="code-editor" spellcheck="false">paradas = ["Valparaíso", "Viña del Mar", "Quilpué", "Limache"]
+paradas.reverse()
+print("Vuelta (invertida):", paradas)
+print("Total de paradas:", len(paradas))</textarea>
+      </div>
+
+      <p>
+        Finalmente, recuerda que ordenar exige comparar elementos entre sí con el operador <code>&lt;</code>. En una lista homogénea de precios o nombres, Python sabe siempre cuál va primero; pero si mezclas números y textos en la misma lista, no inventa una regla arbitraria y detiene el programa con <code>TypeError: '&lt;' not supported between instances of 'str' and 'int'</code>. Comprobar que todos tus elementos comparten el mismo tipo antes de llamar a <code>sorted()</code> o <code>sort()</code> evita este fallo de raíz:
+      </p>
+
+      <div class="code-playground" data-filename="orden_mixto.py" data-expected-error="TypeError">
+        <textarea class="code-editor" spellcheck="false">mezcla = [1, "a"]
+print(sorted(mezcla))</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 1: escribir <code>puntajes = puntajes.sort()</code></div>
+        <p>
+          Tanto <code>list.sort()</code> como <code>list.reverse()</code> mutan en sitio y devuelven <code>None</code>. Nunca reasignes su valor de retorno a tu variable o perderás la lista.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 2: ordenar números guardados como texto</div>
+        <p>
+          En orden alfabético de strings, <code>"10"</code> va antes que <code>"2"</code> porque compara el carácter <code>"1"</code> con <code>"2"</code>. Si tus precios o puntajes son strings, usa <code>key=int</code> o conviértelos primero a enteros (repaso de M1-L4).
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común 3: confundir <code>reverse()</code> con <code>sort(reverse=True)</code></div>
+        <p>
+          <code>reverse()</code> solo da vuelta el orden actual (el último pasa a ser el primero); <code>sort(reverse=True)</code> ordena de mayor a menor o de la Z a la A.
+        </p>
+      </div>
+
+      <h2>4. Comprueba lo que aprendiste</h2>
+      <div class="quiz-container" id="quiz-m2-l3">
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">1. Necesitas mostrar una lista <code>precios</code> de menor a mayor en un resumen, pero conservando el orden original en <code>precios</code>. ¿Qué usas?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="¡Correcto! sorted(precios) crea una lista nueva ordenada y deja la lista original sin cambios."><input type="radio" name="qm2l3_1" value="a" /> <code>sorted(precios)</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: precios.sort() modifica precios permanentemente y devuelve None."><input type="radio" name="qm2l3_1" value="b" /> <code>precios.sort()</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() invierte el orden actual, no ordena de menor a mayor, y además muta la lista."><input type="radio" name="qm2l3_1" value="c" /> <code>precios.reverse()</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">2. (Repaso M1) ¿Qué devuelve <code>sorted(["10", "2", "9"])</code> sin parámetro <code>key=</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: eso ocurriría con enteros [10, 2, 9] o usando key=int, pero aquí son strings."><input type="radio" name="qm2l3_2" value="a" /> <code>["2", "9", "10"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: todos los elementos son strings, así que Python sí puede compararlos sin TypeError."><input type="radio" name="qm2l3_2" value="b" /> Lanza <code>TypeError</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! Como son strings, se comparan carácter por carácter y '1' es menor que '2'."><input type="radio" name="qm2l3_2" value="c" /> <code>["10", "2", "9"]</code></label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">3. Si <code>equipos = ["Ñublense", "Audax", "Cobresal"]</code> y ejecutas <code>equipos.reverse()</code>, ¿cómo queda <code>equipos</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() no ordena alfabéticamente; solo invierte las posiciones actuales."><input type="radio" name="qm2l3_3" value="a" /> <code>["Ñublense", "Cobresal", "Audax"]</code></label>
+            <label class="quiz-option" data-feedback="¡Correcto! Da vuelta la lista tal cual estaba: Cobresal pasa al inicio y Ñublense al final."><input type="radio" name="qm2l3_3" value="b" /> <code>["Cobresal", "Audax", "Ñublense"]</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: reverse() muta la lista original; no la deja intacta."><input type="radio" name="qm2l3_3" value="c" /> Queda igual porque <code>reverse()</code> devuelve una copia.</label>
+          </div>
+                  <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <h2>5. Resumen en 5 líneas y qué sigue</h2>
+      <ul>
+        <li><code>sorted(lista)</code> devuelve una lista nueva ordenada y mantiene intacta la original.</li>
+        <li><code>lista.sort()</code> y <code>lista.reverse()</code> modifican la lista en su sitio y devuelven <code>None</code>.</li>
+        <li>Usa <code>reverse=True</code> para orden descendente y <code>key=str.lower</code> o <code>key=len</code> para criterios propios.</li>
+        <li><code>len(lista)</code> entrega la cantidad de elementos en tiempo constante <code>O(1)</code>.</li>
+        <li>Ordenar tipos incompatibles (como <code>int</code> y <code>str</code>) produce un <code>TypeError</code>.</li>
+      </ul>
+      <p>
+        <strong>Qué sigue:</strong> en la <a href="#m2-leccion-4">Lección 4 (Evitar errores de índice)</a> aprenderás a leer el <code>IndexError</code> con calma y a comprobar límites válidos antes de que tu programa falle.
+      </p>
+
+      <div class="exercise-judge" data-exercise-id="ej-3-8"></div>
+      <div class="exercise-judge" data-exercise-id="ej-3-9"></div>
+      <div class="exercise-judge" data-exercise-id="ej-3-10"></div>
+    

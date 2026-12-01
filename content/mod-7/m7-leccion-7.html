@@ -1,0 +1,256 @@
+
+      <h1>Módulo 7 · Lección 7: Dar estilo a las funciones (PEP 8)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 20 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m7-leccion-6">Módulos</a> y <a href="#m3-leccion-6">Estilo PEP 8 básico</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Aplicar las convenciones PEP 8 para funciones: <code>snake_case</code>, sin espacios en <code>param=defecto</code> y dos líneas en blanco entre definiciones.</li>
+            <li>Dividir firmas largas de más de 79 caracteres con sangría colgante legible.</li>
+            <li>Aplicar el principio de responsabilidad única dividiendo funciones extensas en pasos pequeños y claros.</li>
+            <li>Refactorizar una función desordenada en una versión limpia, documentada y verificable.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Un programa se escribe una vez pero se lee decenas de veces: por ti mismo al mes siguiente o por tus compañeros
+        de equipo. Dos funciones pueden devolver exactamente el mismo número y, sin embargo, una resulta cristalina al
+        primer vistazo mientras la otra esconde errores entre nombres crípticos y bloques gigantes. En esta última lección
+        del Módulo 7 aplicarás PEP 8 específicamente al diseño de funciones limpias.
+      </p>
+
+      <h2>1. Nombres en <code>snake_case</code>, docstrings y espaciado PEP 8</h2>
+      <p>
+        La guía oficial <strong>PEP 8</strong> establece cuatro reglas de oro para escribir funciones en Python: los
+        nombres usan minúsculas y guiones bajos (<code>calcular_descuento</code>, nunca <code>CalcularDescuento</code>);
+        los valores por defecto y argumentos con nombre se escriben <strong>sin espacios alrededor del signo
+        <code>=</code></strong> (<code>tasa=0.19</code>); cada función pública lleva un <span lang="en">docstring</span> conciso en imperativo;
+        y las funciones al nivel superior del archivo se separan con <strong>dos líneas en blanco</strong> para que el ojo
+        distinga rápido dónde empieza cada pieza.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m7-7-a">¿Cambiaría la salida del siguiente programa si quitáramos el <span lang="en">docstring</span> y escribiéramos <code>tasa = 0.19</code> con espacios?</label>
+          <textarea id="pred-m7-7-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La salida numérica sería idéntica, pero el código violaría PEP 8 y perdería su documentación accesible con <code>help()</code>.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="pep8_funciones.py">
+        <textarea class="code-editor" spellcheck="false">def calcular_precio_final(monto, tasa=0.19):
+    """Devuelve el monto con IVA aplicado y redondeado a entero."""
+    return round(monto * (1 + tasa))
+
+
+def formatear_boleta(cliente, total):
+    """Construye una línea legible de resumen para la boleta."""
+    return f"{cliente.title()} -> Total: ${total}"
+
+
+total = calcular_precio_final(5000, tasa=0.19)
+print(formatear_boleta("lucía", total))</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m7-pep8-fn-game">
+        <div class="widget-title">Mini juego: ¿Cuál función cumple PEP 8?</div>
+        <div class="div-cards">
+          <div class="div-card">
+            <strong>Versión A</strong>
+            <pre style="margin:6px 0 0; font-size:0.78rem;"><code>def CrearPerfil(nombre, rol = "invitado"):
+  return {"nombre": nombre, "rol": rol}</code></pre>
+          </div>
+          <div class="div-card">
+            <strong>Versión B</strong>
+            <pre style="margin:6px 0 0; font-size:0.78rem;"><code>def crear_perfil(nombre, rol="invitado"):
+    """Devuelve un diccionario con el perfil."""
+    return {"nombre": nombre, "rol": rol}</code></pre>
+          </div>
+        </div>
+        <div class="demo-controls" style="margin-top: 10px;">
+          <button type="button" class="code-btn" data-pep7="a">Elegir Versión A</button>
+          <button type="button" class="code-btn btn-viz-add" data-pep7="b">Elegir Versión B</button>
+        </div>
+        <div id="m7-pep8-fn-fb" style="font-size: 0.9rem;"></div>
+      </div>
+
+      <h2>2. Firmas largas y sangría colgante (≤ 79 caracteres)</h2>
+      <p>
+        Cuando una función necesita cuatro o cinco parámetros con valores por defecto, escribirlos todos en una sola línea
+        obliga a desplazar la pantalla hacia la derecha. PEP 8 recomienda mantener las líneas en un máximo de
+        <strong>79 caracteres</strong> y partir la firma en varias líneas con sangría colgante clara, dejando el cierre
+        de paréntesis <code>):</code> alineado antes del cuerpo de la función.
+      </p>
+
+      <p>
+        Observa también la coma final después del último parámetro en el ejemplo de abajo: es un detalle muy apreciado
+        en proyectos colaborativos porque permite agregar un parámetro nuevo en una línea adicional sin modificar la
+        línea anterior en el historial de cambios de tu repositorio.
+      </p>
+
+      <div class="code-playground" data-filename="long_signature.py">
+        <textarea class="code-editor" spellcheck="false">def registrar_encomienda(
+    remitente,
+    destinatario,
+    ciudad_destino,
+    peso_kg=1.0,
+    fragil=False,
+):
+    """Devuelve un resumen estructurado de la encomienda."""
+    return {
+        "de": remitente,
+        "para": destinatario,
+        "ciudad": ciudad_destino,
+        "peso_kg": peso_kg,
+        "fragil": fragil,
+    }
+
+
+print(registrar_encomienda("Ana", "Diego", "Temuco", fragil=True))</textarea>
+      </div>
+
+      <h2>3. Responsabilidad única: funciones pequeñas que hacen una sola cosa</h2>
+      <p>
+        Más allá de los espacios y las comillas, el verdadero secreto del código mantenible es el <strong>principio de
+        responsabilidad única</strong>: cada función debe encargarse de una tarea concreta y bien definida. Si una misma
+        función valida datos, calcula descuentos, aplica impuestos e imprime el recibo completo, cualquier cambio mínimo
+        obliga a tocar un bloque frágil de cincuenta líneas.
+      </p>
+      <p>
+        Al dividir ese flujo en funciones cortas —una para calcular el descuento y otra para armar el texto del resumen—
+        puedes reutilizar el cálculo en una planilla, en una web o en un script de consola sin tocar una sola coma de la
+        lógica matemática.
+      </p>
+
+      <div class="code-playground" data-filename="single_responsibility.py">
+        <textarea class="code-editor" spellcheck="false">def calcular_descuento(subtotal, porcentaje=10):
+    """Devuelve el monto entero de descuento."""
+    return subtotal * porcentaje // 100
+
+
+def resumir_compra(subtotal, porcentaje=10):
+    """Combina cálculo y formato en un resumen legible."""
+    descuento = calcular_descuento(subtotal, porcentaje)
+    total = subtotal - descuento
+    return f"Subtotal: ${subtotal} | Desc: ${descuento} | Total: ${total}"
+
+
+print(resumir_compra(8000, porcentaje=15))</textarea>
+      </div>
+
+      <p>
+        Adoptar estas convenciones desde tus primeros proyectos convierte el estilo limpio en memoria muscular. Cuando
+        todas tus funciones respetan nombres descriptivos, límites de ancho de línea y separación visual uniforme, tu
+        atención deja de gastarse en descifrar la forma del texto y se concentra por completo en la lógica del problema.
+        Además, las funciones pequeñas de responsabilidad única son las más sencillas de probar: puedes verificar cada
+        cálculo con casos típicos, valores en el límite y casos inesperados sin tener que montar todo el sistema cada
+        vez.
+      </p>
+      <p>
+        Antes de dar por terminada una función nueva, haz una revisión rápida de diez segundos: comprueba si su nombre
+        describe exactamente lo que devuelve, si sus parámetros tienen nombres claros sin abreviaturas crípticas, si
+        incluye una frase breve de documentación y si podrías explicarle a otra persona qué hace sin usar la palabra
+        <em>y</em> tres veces seguidas.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega una tercera función pequeña <code>es_envio_gratis(total)</code> que devuelva <code>True</code> si
+          <code>total &gt;= 10000</code> y pruébala con dos montos distintos sin modificar <code>calcular_descuento</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: mezclar espacios alrededor de <code>=</code> en firmas y llamadas</div>
+        <p>
+          En asignaciones de variables sí se usan espacios (<code>tasa = 0.19</code>), pero dentro de paréntesis para
+          valores por defecto y argumentos con nombre PEP 8 pide <strong>no poner espacios</strong>:
+          <code>def f(tasa=0.19):</code> y <code>f(tasa=0.10)</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: nombres genéricos como <code>hacer()</code> o <code>procesar_todo()</code></div>
+        <p>
+          Si necesitas un verbo tan vago como <code>procesar_todo</code>, suele ser señal de que la función está haciendo
+          demasiadas cosas a la vez. Nombra cada función con un verbo específico de su acción real
+          (<code>calcular_tarifa</code>, <code>validar_rut</code>, <code>formatear_nombre</code>) y divide cualquier
+          bloque que haga más de una tarea.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Cuál de estas firmas cumple estrictamente las reglas de PEP 8?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: usa CamelCase y espacios alrededor de = en el parámetro por defecto.">
+            <input type="radio" name="q-m7-7-1" value="a" /> <code>def CalcularTotal(monto, iva = 0.19):</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Usa snake_case para el nombre y sin espacios alrededor de = en el valor por defecto.">
+            <input type="radio" name="q-m7-7-1" value="b" /> <code>def calcular_total(monto, iva=0.19):</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: en Python las constantes van en MAYÚSCULAS, no los nombres de funciones.">
+            <input type="radio" name="q-m7-7-1" value="c" /> <code>def CALCULAR_TOTAL(monto, iva=0.19):</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M6) ¿Qué riesgo existe al escribir <code>while True:</code> sin un <code>break</code> alcanzable?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: while True: es sintácticamente válido; no lanza SyntaxError.">
+            <input type="radio" name="q-m7-7-2" value="a" /> Lanza <code>SyntaxError</code> antes de correr
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: un bucle sin salida no se detiene solo en 0 vueltas.">
+            <input type="radio" name="q-m7-7-2" value="b" /> Ejecuta el cuerpo exactamente una vez
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Produce un bucle infinito que debe cortarse manualmente o por timeout.">
+            <input type="radio" name="q-m7-7-2" value="c" /> Crea un bucle infinito
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Cuántas líneas en blanco recomienda PEP 8 entre dos funciones definidas al nivel superior de un módulo?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! PEP 8 especifica exactamente dos líneas en blanco entre funciones top-level.">
+            <input type="radio" name="q-m7-7-3" value="a" /> Dos líneas en blanco
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: una sola línea en blanco se usa para métodos dentro de una clase, no funciones top-level.">
+            <input type="radio" name="q-m7-7-3" value="b" /> Ninguna línea en blanco
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: cinco líneas desperdician espacio vertical y rompen la convención.">
+            <input type="radio" name="q-m7-7-3" value="c" /> Cinco líneas en blanco
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-8-17"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-m7-7-2"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Nombra funciones en <code>snake_case</code> usando verbos claros y descriptivos.</li>
+          <li>No pongas espacios alrededor de <code>=</code> en parámetros por defecto ni en argumentos con nombre.</li>
+          <li>Separa las funciones de nivel superior con dos líneas en blanco e incluye un <span lang="en">docstring</span> breve.</li>
+          <li>Divide firmas que superen los 79 caracteres con sangría colgante limpia.</li>
+          <li>Aplica responsabilidad única: una función pequeña y clara por tarea.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> Repasa tus insignias y hoja de trucos en el
+          <a href="#m7-resumen">Resumen del Módulo 7</a> antes de dar el salto a la Programación Orientada a Objetos en el
+          <a href="#m8-leccion-1">Módulo 8 · Lección 1</a>.
+        </p>
+      </section>

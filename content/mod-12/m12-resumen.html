@@ -1,0 +1,76 @@
+
+      <h1>Resumen del Módulo 12</h1>
+      <p>
+        Con este módulo completaste el bloque fundamental de Python (Módulos 0 a 12) dominando las herramientas más
+        potentes alrededor de las funciones. Aprendiste que las funciones son objetos de primera clase que pueden
+        guardarse en tablas de despacho o escribirse de forma breve con <code>lambda</code>, comprendiste el orden de
+        resolución <strong>LEGB</strong> y cómo los <strong>closures</strong> con <code>nonlocal</code> encapsulan estado
+        privado.
+      </p>
+      <p>
+        También construiste <strong>decoradores</strong> reutilizables con <code>@functools.wraps</code>, diseñaste
+        <strong>generadores</strong> perezosos con <code>yield</code> para procesar datos en memoria constante
+        <code>O(1)</code> y aplicaste <strong>recursividad</strong> con caso base y <code>@lru_cache</code> para
+        estructuras anidadas.
+      </p>
+
+      <h2>Insignias del Módulo 12</h2>
+      <div id="m12-badges-grid" class="badge-grid">
+        <div class="mod-badge" data-badge-id="m12-b1"><div class="mod-badge-title">⚡ Funcional</div><div class="mod-badge-desc">Lección 1 o E12.1 y E12.2.</div></div>
+        <div class="mod-badge" data-badge-id="m12-b2"><div class="mod-badge-title">🧠 Recordador</div><div class="mod-badge-desc">Lección 2 o E12.3 y E12.4.</div></div>
+        <div class="mod-badge" data-badge-id="m12-b3"><div class="mod-badge-title">🎁 Decorador</div><div class="mod-badge-desc">Lección 3 o E12.5 a E12.7.</div></div>
+        <div class="mod-badge" data-badge-id="m12-b4"><div class="mod-badge-title">🦥 Perezoso (en el buen sentido)</div><div class="mod-badge-desc">Lección 4 o E12.8 y E12.9.</div></div>
+        <div class="mod-badge" data-badge-id="m12-b5"><div class="mod-badge-title">🌀 Recursión controlada</div><div class="mod-badge-desc">Lección 5 o E12.10 y E12.11.</div></div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 12</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m12-cheatsheet-print">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m12-cheatsheet-download">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Concepto</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>lambda</code></td><td><code>sorted(l, key=lambda x: x[1])</code></td><td>Función anónima breve de una expresión.</td></tr>
+          <tr><td><span lang="en">Closure</span> + <code>nonlocal</code></td><td><code>nonlocal cuenta</code></td><td>Reasigna una variable del ámbito envolvente.</td></tr>
+          <tr><td>Decorador</td><td><code>@wraps(fn)</code> + <code>@mi_deco</code></td><td>Envuelve funciones conservando metadatos.</td></tr>
+          <tr><td>Generador</td><td><code>yield valor</code></td><td>Produce elementos bajo demanda en memoria <code>O(1)</code>.</td></tr>
+          <tr><td>Recursividad + caché</td><td><code>@lru_cache(maxsize=None)</code></td><td>Resuelve problemas anidados sin recalcular subproblemas.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores típicos para recordar</h2>
+      <ul>
+        <li>Pasar <code>fn()</code> con paréntesis en vez de <code>fn</code> y disparar <code>TypeError: ... is not callable</code>.</li>
+        <li>Olvidar <code>nonlocal</code> en un <span lang="en">closure</span> (<code>UnboundLocalError</code>) o <code>return</code> en un decorador (devuelve <code>None</code>).</li>
+        <li>Reutilizar un generador agotado o llamar a <code>next()</code> sin defecto (<code>StopIteration</code>).</li>
+        <li>Omitir el caso base en una función recursiva (<code>RecursionError</code>).</li>
+      </ul>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final antes de pasar al Proyecto Integrador 4.</p>
+
+      <div id="mod12-quiz" class="quiz-container">
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">1. ¿Qué significa que las funciones son ciudadanos de primera clase?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q1" value="a" /> Que solo existen en módulos.</label><label class="quiz-option"><input type="radio" name="m12q1" value="b" /> Que pueden asignarse a variables, guardarse en colecciones y pasarse como argumentos.</label><label class="quiz-option"><input type="radio" name="m12q1" value="c" /> Que no aceptan parámetros.</label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">2. ¿Cuántas expresiones puede contener el cuerpo de una función <code>lambda</code>?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q2" value="a" /> Una sola expresión.</label><label class="quiz-option"><input type="radio" name="m12q2" value="b" /> Hasta 5 sentencias.</label><label class="quiz-option"><input type="radio" name="m12q2" value="c" /> Cualquier bucle <code>for</code>.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">3. ¿Qué significa la sigla LEGB?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q3" value="a" /> List, Enum, Global, Bool.</label><label class="quiz-option"><input type="radio" name="m12q3" value="b" /> Loop, Else, Generator, Break.</label><label class="quiz-option"><input type="radio" name="m12q3" value="c" /> Local, Enclosing, Global, Built-in.</label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">4. ¿Qué palabra clave permite a una función interna modificar una variable del ámbito envolvente (enclosing)?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q4" value="a" /> <code>global</code></label><label class="quiz-option"><input type="radio" name="m12q4" value="b" /> <code>nonlocal</code></label><label class="quiz-option"><input type="radio" name="m12q4" value="c" /> <code>outer</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">5. ¿Para qué sirve <code>@functools.wraps(fn)</code> dentro de un decorador?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q5" value="a" /> Preserva metadatos como <code>__name__</code> y <code>__doc__</code> de la función decorada.</label><label class="quiz-option"><input type="radio" name="m12q5" value="b" /> Acelera los bucles.</label><label class="quiz-option"><input type="radio" name="m12q5" value="c" /> Evita usar <code>*args</code>.</label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">6. ¿Qué decorador de <code>functools</code> memoriza resultados de llamadas repetidas?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q6" value="a" /> <code>@wraps</code></label><label class="quiz-option"><input type="radio" name="m12q6" value="b" /> <code>@partial</code></label><label class="quiz-option"><input type="radio" name="m12q6" value="c" /> <code>@lru_cache</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">7. ¿Qué palabra clave convierte una función en un generador perezoso?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q7" value="a" /> <code>return</code></label><label class="quiz-option"><input type="radio" name="m12q7" value="b" /> <code>yield</code></label><label class="quiz-option"><input type="radio" name="m12q7" value="c" /> <code>next</code></label></div></div>
+        <div class="quiz-question" data-answer="a"><div class="quiz-question-title">8. ¿Qué excepción lanza un iterador cuando ya no quedan más elementos?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q8" value="a" /> <code>StopIteration</code></label><label class="quiz-option"><input type="radio" name="m12q8" value="b" /> <code>IndexError</code></label><label class="quiz-option"><input type="radio" name="m12q8" value="c" /> <code>ValueError</code></label></div></div>
+        <div class="quiz-question" data-answer="c"><div class="quiz-question-title">9. ¿Qué función de <code>itertools</code> permite tomar los primeros N elementos de un generador infinito?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q9" value="a" /> <code>itertools.cycle</code></label><label class="quiz-option"><input type="radio" name="m12q9" value="b" /> <code>itertools.count</code></label><label class="quiz-option"><input type="radio" name="m12q9" value="c" /> <code>itertools.islice</code></label></div></div>
+        <div class="quiz-question" data-answer="b"><div class="quiz-question-title">10. ¿Qué ocurre si una función recursiva no tiene caso base?</div><div class="quiz-options"><label class="quiz-option"><input type="radio" name="m12q10" value="a" /> Devuelve <code>0</code>.</label><label class="quiz-option"><input type="radio" name="m12q10" value="b" /> Lanza <code>RecursionError</code> al agotar la pila.</label><label class="quiz-option"><input type="radio" name="m12q10" value="c" /> Se convierte en generador.</label></div></div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <p class="lesson-next">
+        <strong>Siguiente paso:</strong> Integra todo M0–M12 en el
+        <a href="#m12-proyecto-4">Proyecto Integrador 4: Mini Banco</a>, que deja lista la base para el Módulo 13.
+      </p>

@@ -1,0 +1,106 @@
+<h1>Lección 3. Resumir datos: <code>statistics</code>, atípicos y honestidad estadística</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mdatos-leccion-2">Limpiar datos (DAT-L2)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Calcular media, mediana, moda, desviación estándar, cuartiles y correlación con el módulo estándar <code>statistics</code>.</li>
+      <li>Distinguir cuándo usar la <strong>mediana</strong> frente a la <strong>media</strong> ante valores atípicos extremos.</li>
+      <li>Aplicar honestidad estadística: reconocer por qué <strong>correlación no es causalidad</strong> y no generalizar muestras diminutas.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que analizas las ventas diarias de diez puestos en una feria artesanal: nueve puestos vendieron entre $15.000 y $25.000, y uno vendió $900.000 por un pedido institucional único. Si publicas únicamente el promedio ($108.000), harás creer a cualquiera que un puesto típico gana cinco veces más de lo real. Resumir datos es mirar el bosque sin dejarse engañar por un solo árbol gigante.</p>
+<h2>1. Media, mediana, dispersión y cuartiles con <code>statistics</code></h2>
+<p>La biblioteca estándar incluye el módulo <code>statistics</code> con funciones listas para usar: <code>mean(datos)</code> (promedio aritmético), <code>median(datos)</code> (valor central resistente a extremos), <code>mode(datos)</code> (valor más frecuente), <code>stdev(datos)</code> (desviación estándar muestral), <code>quantiles(datos, n=4)</code> (cuartiles) y <code>correlation(x, y)</code> (correlación de Pearson). Cuando un conjunto está sesgado por un valor atípico, reportar <strong>mediana + cuartiles</strong> (o mediana junto a la media) cuenta la historia completa.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>En la lista <code>[15, 18, 20, 22, 900]</code>, ¿qué valor cambia drásticamente al quitar el <code>900</code>: <code>statistics.mean</code> o <code>statistics.median</code>?</p>
+</details>
+<div class="code-playground" data-filename="statistics_media_mediana_cuartiles.py">
+  <textarea class="code-editor" spellcheck="false">import statistics
+
+# Datos de ejemplo inventados: ventas en miles de pesos
+ventas = [15, 18, 19, 20, 21, 22, 24, 25, 900]
+print(f"Media:   {statistics.mean(ventas):.2f}")
+print(f"Mediana: {statistics.median(ventas):.2f}")
+print(f"Stdev:   {statistics.stdev(ventas):.2f}")
+print("Cuartiles:", [round(q, 2) for q in statistics.quantiles(ventas, n=4)])</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Muestras pequeñas:</strong> si solo tienes 4 o 5 datos, evita sacar conclusiones definitivas o generalizaciones fuertes; indícalo explícitamente en tu reporte.
+</div>
+<h2>2. Honestidad estadística: correlación no es causalidad</h2>
+<p>Con <code>statistics.correlation(x, y)</code> puedes medir si dos variables suben o bajan juntas (un valor cercano a <code>1.0</code> o <code>-1.0</code>). Sin embargo, <strong>correlación no implica causalidad</strong>: en nuestros datos de ejemplo inventados sobre temperaturas mensuales, las ventas de helados y el consumo de protector solar tienen una correlación cercana a <code>0.99</code>, pero comprar helados no causa quemaduras solares; ambas variables responden a una tercera causa común (el calor del verano).</p>
+<div class="code-playground" data-filename="correlacion_no_es_causalidad.py">
+  <textarea class="code-editor" spellcheck="false">import statistics
+
+# Datos de ejemplo inventados (meses de primavera-verano)
+temp_c   = [16, 19, 23, 27, 30]
+helados  = [40, 62, 85, 110, 132]
+bloquead = [12, 20, 29, 41, 49]
+
+r = statistics.correlation(helados, bloquead)
+print(f"Correlacion helados vs bloqueador: {r:.2f} (causa comun: temperatura)")</textarea>
+</div>
+<div class="callout callout-info">
+  <strong>No se ejecuta aquí (solo lectura — equivalente conceptual en <code>pandas</code>):</strong> en <code>pandas</code>, el resumen de media, desviación y cuartiles se obtiene con <code>df["ventas"].describe()</code>.
+</div>
+<h2>3. Trampas reales con <code>statistics</code></h2>
+<p>Pasar listas vacías, tener un solo dato para la desviación estándar o dividir por cero al calcular promedios manuales son fallos frecuentes cuando un filtro deja cero filas.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Llamar a <code>statistics.mean([])</code> o dividir por cero:</strong> en Python 3.12, pasar una lista vacía lanza <code>StatisticsError: mean requires at least one data point</code> (y un cálculo manual <code>sum(x)/len(x)</code> lanza <code>ZeroDivisionError: division by zero</code>).
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Pedir <code>stdev</code> con menos de 2 elementos:</strong> <code>statistics.stdev([10])</code> falla con <code>StatisticsError: stdev requires at least two data points</code>.
+</div>
+<div class="code-playground" data-filename="trampa_statisticserror_y_zerodiv.py">
+  <textarea class="code-editor" spellcheck="false">import statistics
+
+for fn in (lambda: statistics.mean([]), lambda: statistics.stdev([10]), lambda: sum([]) / len([])):
+    try:
+        fn()
+    except (statistics.StatisticsError, ZeroDivisionError) as err:
+        print("Error real:", type(err).__name__, "->", err)</textarea>
+</div>
+<p>Si comparas los números de la primera demostración, el impacto de un solo valor atípico salta a la vista: ocho puestos vendieron entre 15 y 25 mil pesos, pero el noveno puesto vendió 900 mil pesos. Ese único dato empujó la media hasta superar los 118 mil pesos, mientras que la mediana permaneció en 21 mil pesos, reflejando con fidelidad lo que ganó un puesto típico de la feria.</p>
+<p>Por eso, cada vez que presentes un informe numérico sobre ingresos, tiempos de espera o consumos, acompaña la media con la mediana y los cuartiles. Además, cuando uses <code>random.Random(42)</code> para tomar muestras reproducibles de prueba, fija siempre la semilla para que tus compañeros obtengan exactamente la misma muestra y las mismas métricas en cualquier computador. Asimismo, si calculas un resumen para un curso pequeño de cuatro estudiantes o una semana de tres días, deja anotado explícitamente el tamaño de la muestra junto a cada indicador para no inducir conclusiones apresuradas sobre tendencias más amplias. Finalmente, cuando explores pares de variables con <code>statistics.correlation</code>, pregúntate siempre si existe una tercera variable oculta (como la estación del año, el tamaño de la tienda o el día de la semana) que explique ambas variaciones simultáneamente. Esta mirada crítica te protege de tomar decisiones equivocadas basadas en coincidencias numéricas pasajeras o en promedios engañosos. En resumen, combinar medidas centrales (media y mediana), medidas de dispersión (desviación estándar y cuartiles) y una lectura crítica del contexto te da una base sólida para interpretar cualquier conjunto numérico con honestidad, sin exagerar hallazgos sobre muestras pequeñas ni confundir correlaciones aparentes con relaciones de causa y efecto reales. De este modo tus análisis estadísticos resultan claros, responsables y fáciles de verificar por cualquier persona que lea tus cifras.</p>
+<p>Por eso, al analizar cualquier tabla numérica, verifica siempre el tamaño de la muestra, revisa si existen valores extremos que distorsionen el promedio y confirma con sentido crítico si una correlación observada tiene respaldo real o responde a un factor externo común.</p>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 3.</strong> En <strong>Mini Banco v10</strong> calcularemos tanto la media como la mediana de los montos de transacción y marcaremos como atípica cualquier operación que supere el doble de la mediana.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. Cuando un conjunto de ingresos contiene un único valor 100 veces mayor que el resto, ¿qué medida representa mejor el caso típico?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! La media se dispara hacia el valor atípico."><input type="radio" name="mdatosl3q1" value="a" /> La mediana (<code>statistics.median</code>), porque no se deja arrastrar por extremos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el promedio queda distorsionado."><input type="radio" name="mdatosl3q1" value="b" /> La media aritmética exclusivamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: produce ZeroDivisionError."><input type="radio" name="mdatosl3q1" value="c" /> Dividir por cero.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso DAT-L2: ¿qué ocurre si un filtro previo deja 0 filas válidas y llamas a <code>statistics.mean(valores)</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita caídas en reportes vacíos."><input type="radio" name="mdatosl3q2" value="a" /> Lanza <code>statistics.StatisticsError</code>; debes comprobar <code>if not valores:</code> antes.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: Python rechaza calcular media sin datos."><input type="radio" name="mdatosl3q2" value="b" /> Devuelve <code>0.0</code> silenciosamente.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: lanza StatisticsError."><input type="radio" name="mdatosl3q2" value="c" /> Devuelve <code>None</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. Si dos series inventadas tienen <code>statistics.correlation(x, y) == 0.98</code>, ¿qué puedes concluir con rigor?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Puede existir una tercera variable o coincidencia."><input type="radio" name="mdatosl3q3" value="a" /> Que varían juntas de forma lineal, pero eso por sí solo NO demuestra que una cause a la otra.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: correlación no implica causalidad."><input type="radio" name="mdatosl3q3" value="b" /> Que <code>x</code> causa obligatoriamente a <code>y</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: no tiene relación."><input type="radio" name="mdatosl3q3" value="c" /> Que la mediana es igual a la moda.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Usa <code>statistics</code> para media, mediana, moda, <code>stdev</code>, cuartiles y correlación. (2) Acompaña siempre la media con la mediana cuando existan valores atípicos. (3) Comprueba listas vacías antes de llamar a <code>mean</code> o <code>stdev</code>. (4) Recuerda que correlación alta no prueba causalidad. (5) No saques conclusiones fuertes de muestras diminutas.<br>
+  <strong>Qué sigue:</strong> en la Lección 4 agruparás datos por categoría y mes usando <code>Counter</code>, <code>defaultdict</code> y <code>itertools.groupby</code>.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-3-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-3-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-3-3"></div>

@@ -1,0 +1,138 @@
+<h1>Lección 3. Consumir una API: URLs, errores y transporte inyectable</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mweb-leccion-2">JSON y diseño de API (WEB-L2)</a> y <a href="#m14-leccion-1">Excepciones (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Desacoplar la lógica de un cliente HTTP de la red real usando una función de <strong>transporte inyectable</strong>.</li>
+      <li>Manejar respuestas <code>200</code>, <code>404</code>, <code>500</code>, JSON corrupto y tiempos de espera simulados (<code>TimeoutError</code>).</li>
+      <li>Aplicar reintentos controlados solo ante fallos transitorios sin duplicar efectos ni colgar el programa.</li>
+    </ul>
+  </div>
+</section>
+<p>Si escribes una función que consulta tarifas de un colectivo rural o el catálogo de una feria agrícola llamando directamente a internet en cada línea, tus pruebas unitarias fallarán cada vez que se corte el Wi-Fi o cambie el servidor externo. La solución profesional consiste en recibir el <strong>transporte</strong> como parámetro: una función que simula el envío HTTP y permite probar éxito, errores <code>404</code>, caídas <code>500</code>, JSON roto y <em>timeouts</em> de manera 100 % determinista.</p>
+<h2>1. El patrón de transporte inyectable</h2>
+<p>Imagina que tu cliente llama a <code>transporte(metodo, url, cabeceras, cuerpo, timeout=2.0)</code> y espera recibir un diccionario <code>{"estado": int, "cuerpo": str}</code> (o una excepción como <code>TimeoutError</code> o <code>OSError</code>). Al separar el <em>qué pedir y cómo interpretar</em> del <em>cómo viajar por la red</em>, el mismo código funciona tanto con respuestas simuladas en el navegador como conectado a <code>urllib.request</code> en tu computador.</p>
+<p>Cuando diseñes funciones cliente, devuelve siempre una estructura predecible (por ejemplo un diccionario con clave booleana <code>"ok"</code>) en lugar de propagar excepciones crudas de red hacia la interfaz de usuario. Así quien llama a tu cliente puede mostrar un aviso amigable ante un corte temporal sin cerrar el programa.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si el transporte devuelve <code>{'estado': 200, 'cuerpo': '{roto'}</code>, ¿tu cliente debe lanzar <code>JSONDecodeError</code> sin control o devolver un error estructurado claro?</p>
+</details>
+<div class="code-playground" data-filename="cliente_transporte_inyectable.py">
+  <textarea class="code-editor" spellcheck="false">import json
+from urllib.parse import urlencode
+
+def consultar_tarifa(origen, destino, transporte):
+    url = "https://tarifas.ejemplo.cl/v1/ruta?" + urlencode({"origen": origen, "destino": destino})
+    try:
+        resp = transporte("GET", url, {"Accept": "application/json"}, None, timeout=2.0)
+    except TimeoutError:
+        return {"ok": False, "error": "timeout"}
+    if resp["estado"] != 200:
+        return {"ok": False, "error": f"http_{resp['estado']}"}
+    try:
+        datos = json.loads(resp["cuerpo"])
+        return {"ok": True, "tarifa": datos["tarifa"]}
+    except (json.decoder.JSONDecodeError, KeyError):
+        return {"ok": False, "error": "respuesta_invalida"}
+
+# Respuestas simuladas (sin red)
+def sim_ok(m, u, h, b, timeout=2.0):
+    return {"estado": 200, "cuerpo": '{"tarifa": 1800}'}
+def sim_timeout(m, u, h, b, timeout=2.0):
+    raise TimeoutError("tiempo agotado")
+
+print("Respuesta simulada OK:", consultar_tarifa("Viña", "Valparaíso", sim_ok))
+print("Respuesta simulada Timeout:", consultar_tarifa("Viña", "Valparaíso", sim_timeout))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Fija siempre un <code>timeout</code>:</strong> en Python local, <code>urlopen(url)</code> sin <code>timeout</code> puede quedarse colgado indefinidamente si el servidor remoto nunca responde.
+</div>
+<h2>2. Reintentos controlados solo ante fallos transitorios</h2>
+<p>Cuando un servidor responde <code>404 Not Found</code> o <code>400 Bad Request</code>, reintentar tres veces seguidas es inútil: el recurso seguirá sin existir y solo desperdiciarás tiempo. En cambio, un fallo transitorio como <code>503 Service Unavailable</code>, <code>500</code> o un <code>TimeoutError</code> en una petición de lectura (<code>GET</code>) sí amerita un número acotado de reintentos (por ejemplo, <code>max_intentos=3</code>) antes de rendirse con un mensaje claro.</p>
+<p>Recuerda no usar <code>time.sleep()</code> largo dentro de pruebas unitarias ni en código didáctico del navegador: pasa una lista o contador en el transporte simulado para verificar que el bucle reintenta exactamente las veces esperadas y se detiene apenas obtiene una respuesta <code>200</code> o un error definitivo <code>4xx</code>.</p>
+<div class="code-playground" data-filename="cliente_con_reintentos.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+def pedir_con_reintentos(url, transporte, max_intentos=3):
+    for intento in range(1, max_intentos + 1):
+        try:
+            resp = transporte("GET", url)
+        except TimeoutError:
+            if intento == max_intentos:
+                return {"ok": False, "intentos": intento, "error": "timeout"}
+            continue
+        if resp["estado"] == 200:
+            return {"ok": True, "intentos": intento, "datos": json.loads(resp["cuerpo"])}
+        if 400 <= resp["estado"] < 500:
+            return {"ok": False, "intentos": intento, "error": f"cliente_{resp['estado']}"}
+        if intento == max_intentos:
+            return {"ok": False, "intentos": intento, "error": f"servidor_{resp['estado']}"}
+
+estados = iter([{"estado": 503, "cuerpo": ""}, {"estado": 200, "cuerpo": '{"ok": true}'}])
+print("Reintento 503->200:", pedir_con_reintentos("/api", lambda m, u: next(estados)))
+print("Error 404 sin reintentar:", pedir_con_reintentos("/api", lambda m, u: {"estado": 404, "cuerpo": ""}))</textarea>
+</div>
+<h2>3. Trampas reales de clientes HTTP en Python</h2>
+<p>Consumir APIs en el mundo real exige desconfiar incluso de respuestas con estado <code>200</code>: el servidor remoto puede cambiar el nombre de un campo o devolver HTML de mantenimiento en lugar de JSON.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Ignorar <code>urllib.error.URLError</code> o <code>HTTPError</code> sin red:</strong> en Python local, intentar abrir una dirección sin servidor escuchando lanza <code>URLError: [Errno 111] Connection refused</code> (y en el navegador Pyodide está bloqueado por CORS/red). Además, <code>requests</code> no viene en la biblioteca estándar y no está disponible aquí.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Reintentar un <code>POST</code> ciegamente tras un timeout:</strong> si enviaste una transferencia bancaria y la respuesta tardó mucho, reintentar sin una clave de idempotencia puede cobrar dos veces al cliente.
+</div>
+<div class="code-playground" data-filename="trampa_keyerror_y_respuestas.py">
+  <textarea class="code-editor" spellcheck="false">import json
+
+# Ejemplo de respuesta simulada con campo ausente
+resp_simulada = {"estado": 200, "cuerpo": json.dumps({"ciudad": "Valparaíso"})}
+try:
+    datos = json.loads(resp_simulada["cuerpo"])
+    print(datos["temperatura"])
+except KeyError as err:
+    print("Error real KeyError por campo ausente en API:", type(err).__name__, "->", err)</textarea>
+</div>
+<p>Fíjate en lo limpio que resulta probar un cliente diseñado con transporte inyectable: en menos de un milisegundo puedes simular cinco escenarios distintos —respuesta <code>200</code> con datos completos, <code>200</code> con JSON truncado, <code>404</code> definitivo, caída temporal <code>503</code> seguida de recuperación y <code>TimeoutError</code>— sin levantar ningún servidor externo ni esperar segundos reales en la red.</p>
+<p>Cuando lleves este mismo código a producción en tu computador, solo tendrás que escribir una pequeña función adaptadora de cinco líneas que envuelva <code>urllib.request.urlopen</code> con <code>timeout</code> y traduzca <code>HTTPError</code> o <code>URLError</code> al mismo formato de diccionario o excepción esperada por tu cliente, manteniendo intacta toda tu lógica de validación, manejo de errores y reintentos sin duplicar código en absoluto. Además, esta separación facilita probar cada escenario límite desde cualquier suite automática sin depender de servidores externos ni conexiones lentas, y te permite automatizar la validación completa de tu cliente dentro de cualquier sistema de integración continua con resultados reproducibles en cada ejecución sin depender de la disponibilidad de servidores externos.</p>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> en un Python local con acceso a red puedes usar la biblioteca estándar así:<br>
+  <code>python3 -c "import urllib.request; print(urllib.request.urlopen('https://httpbin.org/get', timeout=5).status)"</code> → imprime <code>200</code> (nota: la disponibilidad y datos de cualquier servicio externo pueden cambiar con el tiempo).
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 3.</strong> Gracias a este patrón, más adelante podrás escribir un cliente o batería de pruebas para <strong>Mini Banco v9</strong> que llame directamente a <code>manejar(solicitud, repo)</code> como transporte en memoria sin levantar ningún puerto TCP.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué inyectar una función <code>transporte</code> en un cliente HTTP mejora la calidad de las pruebas?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Desacopla tu lógica de negocio de la red física."><input type="radio" name="mwebl3q1" value="a" /> Permite probar éxito, 404, 500, JSON corrupto y timeouts de forma determinista sin depender de internet.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es una técnica de diseño de software."><input type="radio" name="mwebl3q1" value="b" /> Aumenta la velocidad del Wi-Fi.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el cliente sigue parseando y validando el JSON."><input type="radio" name="mwebl3q1" value="c" /> Elimina la necesidad de usar <code>json.loads</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ante un error <code>404 Not Found</code> en un cliente <code>GET</code>, ¿qué debe hacer la lógica de reintentos?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Solo se reintentan fallos transitorios (5xx o timeouts en lecturas)."><input type="radio" name="mwebl3q2" value="a" /> Detenerse de inmediato sin reintentar, porque es un error definitivo del recurso solicitado.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: desperdicia recursos y no cambiará el 404."><input type="radio" name="mwebl3q2" value="b" /> Reintentar 10 veces seguidas.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: silenciar errores oculta el problema."><input type="radio" name="mwebl3q2" value="c" /> Capturar el error con <code>except: pass</code> y devolver <code>None</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Cuál librería HTTP viene incluida en la biblioteca estándar de Python 3.12 (a diferencia de <code>requests</code>)?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! requests es una librería externa de terceros."><input type="radio" name="mwebl3q3" value="a" /> <code>urllib.request</code> y <code>urllib.parse</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: Flask es un framework externo de servidor."><input type="radio" name="mwebl3q3" value="b" /> <code>flask</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: FastAPI también es externo."><input type="radio" name="mwebl3q3" value="c" /> <code>fastapi</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) Recibe una función <code>transporte</code> inyectable para probar clientes sin red. (2) Valida el código de estado antes de parsear JSON y captura <code>JSONDecodeError</code> y <code>KeyError</code>. (3) Reintenta solo fallos transitorios (<code>5xx</code>, <code>TimeoutError</code> en <code>GET</code>) con límite máximo. (4) No reintentes errores <code>4xx</code> ni operaciones de escritura no idempotentes. (5) En Python local usa <code>urllib.request.urlopen(..., timeout=...)</code>.<br>
+  <strong>Qué sigue:</strong> en la Lección 4 pasarás al otro lado del mostrador para construir tu propio enrutador y una aplicación WSGI como función pura.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mweb-3-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-3-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-3-3"></div>

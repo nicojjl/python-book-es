@@ -1,0 +1,178 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m13-l2">Contenedores y operadores (M13-L2)</a> y <a href="#m12-leccion-3">Decoradores (M12-L3)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Validar lecturas y escrituras de atributos sin romper la sintaxis limpia mediante <code>@property</code> y <code>@x.setter</code>.</li>
+            <li>Crear constructores alternativos con <code>@classmethod</code> y utilidades relacionadas con <code>@staticmethod</code>.</li>
+            <li>Aplicar las convenciones de visibilidad <code>_interno</code> y <code>__privado</code> (name mangling) en Python.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 13 · Lección 3: Propiedades y tipos de métodos</h1>
+
+      <p>En la primera versión de una cuenta bancaria dejaste <code>self.saldo</code> como un atributo público cualquiera. Dos meses después, alguien del equipo escribe <code>cuenta.saldo = -50000</code> por error y rompe todas las reglas del negocio. En Java te obligarían desde el día uno a escribir <code>getSaldo()</code> y <code>setSaldo()</code> en todas partes; en Python empiezas con atributos simples y, cuando necesitas validación o cálculo dinámico, los conviertes en <strong>propiedades</strong> (<code>@property</code>) sin cambiar ni una sola línea del código cliente que lee <code>cuenta.saldo</code>.</p>
+
+      <h2>1. Encapsulación pythónica con <code>@property</code> y <em>setters</em></h2>
+      <p>Observa primero el enfoque manual: escribir métodos <code>obtener_saldo()</code> y <code>fijar_saldo(valor)</code> vuelve más verbosa toda la interfaz. Con <code>@property</code> expones un método como si fuera un atributo normal, guardando el estado real en un atributo interno con guion bajo (<code>self._saldo</code>). Si solo defines <code>@property</code> sin <code>@saldo.setter</code>, el atributo queda <strong>de solo lectura</strong>. Si defines <code>@saldo.setter</code>, puedes validar cualquier asignación <code>obj.saldo = valor</code> antes de guardarla.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>La clase <code>Boveda</code> protege <code>_saldo</code> con <code>@property</code> y valida en <code>@saldo.setter</code> que no sea negativo. ¿Qué ocurre al asignar <code>boveda.saldo = 25000</code> y luego intentar <code>boveda.saldo = -100</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="property_boveda.py">
+        <textarea class="code-editor" spellcheck="false">class Boveda:
+    def __init__(self, saldo_inicial=0):
+        self.saldo = saldo_inicial  # pasa por el setter
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    @saldo.setter
+    def saldo(self, valor):
+        if valor < 0:
+            raise ValueError("El saldo no puede ser negativo")
+        self._saldo = valor
+
+boveda = Boveda(10000)
+boveda.saldo = 25000
+print("Saldo validado:", boveda.saldo)
+try:
+    boveda.saldo = -100
+except ValueError as err:
+    print("Bloqueado:", err)</textarea>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: recursión infinita dentro de <code>@property</code></div>
+        <p>Si dentro del getter <code>def saldo(self):</code> escribes <code>return self.saldo</code> en lugar de <code>return self._saldo</code>, el método se llama a sí mismo sin parar hasta provocar <code>RecursionError: maximum recursion depth exceeded</code>. Usa siempre el prefijo interno <code>_</code> para el campo real.</p>
+      </div>
+
+      <div class="code-playground" data-filename="error_solo_lectura.py" data-expected-error="AttributeError">
+        <textarea class="code-editor" spellcheck="false">class CuentaSoloLectura:
+    def __init__(self, saldo):
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+c = CuentaSoloLectura(5000)
+c.saldo = 9999</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>En <code>error_solo_lectura.py</code> verás el error real de Python 3.12: <code>AttributeError: property 'saldo' of 'CuentaSoloLectura' object has no setter</code>. Ese bloqueo automático es justo lo que usamos en Mini Banco para obligar a pasar por <code>depositar()</code> y <code>retirar()</code>.</p>
+      </div>
+
+      <h2>2. Métodos de instancia, <code>@classmethod</code> y <code>@staticmethod</code></h2>
+      <p>No todos los métodos de una clase necesitan una instancia ya creada:</p>
+      <ul>
+        <li><strong>Método de instancia (<code>self</code>):</strong> lee o modifica el estado de un objeto concreto.</li>
+        <li><strong>Método de clase (<code>@classmethod</code>, recibe <code>cls</code>):</strong> opera sobre la clase entera y brilla como <strong>constructor alternativo</strong> (por ejemplo <code>Cuenta.desde_diccionario(datos)</code> o <code>Fecha.desde_iso("2026-11-30")</code>). Usar <code>cls(...)</code> garantiza que funcione bien también en subclases.</li>
+        <li><strong>Método estático (<code>@staticmethod</code>, sin <code>self</code> ni <code>cls</code>):</strong> una función auxiliar agrupada en la clase por cohesión lógica (por ejemplo <code>es_monto_valido(monto)</code>).</li>
+      </ul>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Creamos una cuenta usando <code>Cuenta.desde_texto("Camila:18000")</code> y validamos montos con <code>Cuenta.es_monto_valido(-5)</code>. ¿Qué clase devuelve <code>desde_texto</code> si la invocamos desde una subclase <code>CuentaVIP</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="classmethod_staticmethod.py">
+        <textarea class="code-editor" spellcheck="false">class Cuenta:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    @classmethod
+    def desde_texto(cls, linea):
+        titular, monto = linea.split(":")
+        return cls(titular.strip(), int(monto))
+
+    @staticmethod
+    def es_monto_valido(monto):
+        return isinstance(monto, (int, float)) and monto > 0
+
+class CuentaVIP(Cuenta):
+    pass
+
+c1 = Cuenta.desde_texto("Camila:18000")
+c2 = CuentaVIP.desde_texto("Mateo:95000")
+print(c1.titular, c1.saldo, type(c1).__name__)
+print(c2.titular, c2.saldo, type(c2).__name__)
+print("¿-5 válido?:", Cuenta.es_monto_valido(-5))</textarea>
+      </div>
+
+      <h2>3. Convenciones de visibilidad: <code>_interno</code> frente a <code>__privado</code></h2>
+      <p>En Python no existen campos estrictamente privados al estilo C++: la filosofía del lenguaje confía en convenciones explícitas. Un solo guion bajo (<code>_saldo</code>) comunica a otros programadores «detalle interno de implementación, no lo toques directamente». Dos guiones bajos al inicio sin guiones al final (<code>__pin</code>) activan el <em>name mangling</em>: Python renombra internamente el atributo a <code>_Clase__pin</code> para evitar colisiones accidentales de nombres en jerarquías de herencia profunda.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: usar <code>Cuenta(...)</code> fijo dentro de un <code>@classmethod</code></div>
+        <p>Si dentro de <code>@classmethod def desde_texto(cls, linea):</code> escribes <code>return Cuenta(...)</code> en vez de <code>return cls(...)</code>, cualquier subclase como <code>CuentaVIP.desde_texto(...)</code> devolverá erróneamente una <code>Cuenta</code> base perdiendo los métodos de la subclase.</p>
+      </div>
+
+      <p>Una gran ventaja arquitectónica de <code>@property</code> es el <strong>diseño evolutivo</strong>. En una feria local o en un prototipo rápido puedes empezar con un atributo sencillo <code>self.precio = precio</code>. Cuando el sistema crece y necesitas impedir precios negativos o calcular el precio con IVA incluido al vuelo, reemplazas el atributo por un <code>@property</code> con su <code>@precio.setter</code>: todas las líneas del proyecto que leían <code>producto.precio</code> o asignaban <code>producto.precio = 3500</code> siguen funcionando sin tocar ni una sola llamada externa.</p>
+      <p>También es frecuente confundir cuándo elegir <code>@classmethod</code> frente a <code>@staticmethod</code>. Pregúntate simplemente si el método necesita conocer la clase (<code>cls</code>) para construir instancias o leer atributos de clase compartidos. Si la respuesta es sí —por ejemplo, construir una <code>Fecha</code> a partir de una cadena ISO <code>"2026-11-30"</code> o levantar una <code>CuentaBancaria</code> desde un diccionario JSON—, usa siempre <code>@classmethod</code>. Si la función no necesita ni la instancia ni la clase, sino que es una regla de validación pura (como verificar que una tasa esté entre 0 y 100 o que un monto sea positivo), usa <code>@staticmethod</code> o una función de módulo normal.</p>
+      <p>Por último, sobre visibilidad: el <em>name mangling</em> con doble guion bajo (<code>__secreto</code>) no es un mecanismo de seguridad criptográfica, sino una herramienta para evitar que una subclase sobrescriba por accidente un atributo interno crítico de la clase base. Para el 95 % de los casos cotidianos, un solo guion bajo (<code>_saldo</code>) más <code>@property</code> es la forma más limpia y pythónica. Además, una propiedad no tiene por qué respaldarse siempre en un atributo guardado: puedes crear propiedades <strong>calculadas</strong> como <code>temperatura.fahrenheit</code> o <code>rectangulo.area</code> que se recalculan al vuelo a partir del estado interno, garantizando que nunca queden desactualizadas cuando cambia el valor base. Así eliminas estados duplicados y evitas desincronizaciones sutiles entre atributos relacionados dentro del mismo objeto.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 3</div>
+        <p><code>CuentaBancaria</code> ahora protege <code>_saldo</code> con <code>@property saldo</code> de solo lectura, añade el constructor alternativo <code>@classmethod desde_diccionario(cls, datos)</code> y centraliza la validación de montos positivos en <code>@staticmethod</code>.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">1. ¿Qué excepción lanza Python 3.12 si intentas asignar un valor a una propiedad definida solo con <code>@property</code> (sin setter)?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: ValueError se lanza manualmente cuando un setter rechaza un valor inválido."><input type="radio" name="m13l3q1" value="a" /> <code>ValueError</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Python lanza AttributeError: property '...' object has no setter."><input type="radio" name="m13l3q1" value="b" /> <code>AttributeError</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: KeyError ocurre al buscar una clave ausente en un diccionario."><input type="radio" name="m13l3q1" value="c" /> <code>KeyError</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">2. (Repaso M12) ¿Qué hace internamente escribir <code>@classmethod</code> sobre un método?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: no elimina el método; cambia cómo se enlaza su primer argumento."><input type="radio" name="m13l3q2" value="a" /> Convierte el método en una variable global.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: un classmethod recibe la clase cls, no un generador."><input type="radio" name="m13l3q2" value="b" /> Obliga a usar <code>yield</code> dentro del método.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M12: es un decorador incorporado que envuelve la función para pasar automáticamente la clase cls como primer parámetro."><input type="radio" name="m13l3q2" value="c" /> Envuelve la función como descriptor/decorador para inyectar <code>cls</code> automáticamente.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. Quieres crear un constructor alternativo <code>Producto.desde_csv("Pan,1200")</code> que siga funcionando en subclases como <code>ProductoImportado</code>. ¿Qué decorador eliges?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! @classmethod recibe cls, por lo que ProductoImportado.desde_csv(...) construye una instancia de ProductoImportado."><input type="radio" name="m13l3q3" value="a" /> <code>@classmethod</code> devolviendo <code>cls(...)</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: @staticmethod no recibe cls, así que tendría que nombrar la clase fija Producto."><input type="radio" name="m13l3q3" value="b" /> <code>@staticmethod</code> devolviendo <code>Producto(...)</code>.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: @property se usa sobre instancias existentes, no como constructor alternativo."><input type="radio" name="m13l3q3" value="c" /> <code>@property</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li><code>@property</code> convierte un método en atributo calculado o de solo lectura sin romper código cliente.</li>
+          <li><code>@nombre.setter</code> valida asignaciones; guarda siempre el valor real en <code>self._nombre</code> para evitar recursión infinita.</li>
+          <li><code>@classmethod</code> recibe <code>cls</code> y es la herramienta ideal para constructores alternativos compatibles con herencia.</li>
+          <li><code>@staticmethod</code> agrupa utilidades puras relacionadas con la clase que no necesitan <code>self</code> ni <code>cls</code>.</li>
+          <li><code>_interno</code> señala uso privado por convención; <code>__privado</code> activa <em>name mangling</em> para evitar choques en subclases.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m13-leccion-3">Lección 4</a> explorarás herencia múltiple, el algoritmo MRO (C3) y el patrón <em>Mixin</em>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e13-3"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e13-4"></div>

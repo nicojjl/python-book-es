@@ -1,0 +1,264 @@
+
+      <h1>Módulo 8 · Lección 2: Trabajar con clases e instancias</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m8-leccion-1">Crear y usar una clase</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Definir atributos con valor inicial por defecto dentro de <code>__init__</code> sin exigirlos como parámetro.</li>
+            <li>Actualizar e incrementar atributos a través de métodos validadores que protejan reglas del negocio.</li>
+            <li>Distinguir entre <strong>atributos de instancia</strong> (únicos por objeto) y <strong>atributos de clase</strong> (compartidos).</li>
+            <li>Evitar el error de declarar listas o diccionarios mutables directamente a nivel de clase.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="lesson-hook">
+        Un vehículo recién salido de la automotora siempre parte con <code>0</code> kilómetros en el odómetro, y una
+        tarjeta de transporte no debería aceptar que alguien le asigne saldo negativo por error. En esta lección verás
+        cómo controlar el estado interno de tus instancias mediante valores iniciales, métodos con validación y una
+        separación clara entre atributos de clase y de instancia.
+      </p>
+
+      <h2>1. Atributos con valor inicial y métodos que validan cambios</h2>
+      <p>
+        No todos los atributos tienen que recibirse como parámetros en <code>__init__</code>. Si todo bus o automóvil
+        comienza con <code>self.kilometraje = 0</code>, basta asignarlo directamente dentro del constructor. Luego, en
+        lugar de modificar <code>bus.kilometraje = -50</code> a mano desde afuera, ofreces métodos dedicados como
+        <code>actualizar_kilometraje(nuevo_km)</code> e <code>incrementar_kilometraje(km)</code> que rechazan retrocesos
+        o valores negativos.
+      </p>
+      <p>
+        Este principio se conoce como <strong>encapsulamiento de reglas</strong>: la propia clase cuida que su estado
+        permanezca siempre coherente, sin depender de que cada parte del programa recuerde repetir el mismo
+        <code>if</code> antes de tocar un atributo.
+      </p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <div class="predict-body">
+          <label for="pred-m8-2-a">Si el odómetro está en <code>120</code> km e intentas llamar a <code>actualizar_odometro(80)</code>, ¿qué valor quedará guardado al final?</label>
+          <textarea id="pred-m8-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción antes de ejecutar..."></textarea>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Queda en <code>120</code> km porque la validación impide retroceder el odómetro.</p>
+        </div>
+      </details>
+
+      <div class="code-playground" data-filename="odometro_validado.py">
+        <textarea class="code-editor" spellcheck="false">class BusInterurbano:
+    """Representa un bus con control seguro de kilometraje."""
+
+    def __init__(self, marca, modelo, anio):
+        self.marca = marca
+        self.modelo = modelo
+        self.anio = anio
+        self.odometro = 0
+
+    def actualizar_odometro(self, km):
+        if km >= self.odometro:
+            self.odometro = km
+            return True
+        return False
+
+    def sumar_viaje(self, km):
+        if km > 0:
+            self.odometro += km
+
+
+bus = BusInterurbano("Marcopolo", "Paradiso", 2024)
+bus.actualizar_odometro(120)
+print("¿Permitió retroceder a 80?:", bus.actualizar_odometro(80))
+bus.sumar_viaje(45)
+print("Kilometraje final:", bus.odometro)</textarea>
+      </div>
+
+      <div id="m8-car-live" class="viz-card"></div>
+
+      <h2>2. Atributos de instancia frente a atributos de clase</h2>
+      <p>
+        Un <strong>atributo de instancia</strong> se crea dentro de <code>__init__</code> usando <code>self.nombre</code>
+        y pertenece exclusivamente a ese objeto. Un <strong>atributo de clase</strong>, en cambio, se declara directamente
+        en el cuerpo de la clase (fuera de <code>__init__</code>) y es <strong>compartido por todas las instancias</strong>.
+      </p>
+      <p>
+        Los atributos de clase son ideales para constantes comunes como <code>IVA = 0.19</code> o
+        <code>MONEDA = "CLP"</code>, o para un contador compartido de objetos creados. Sin embargo, si colocas una lista
+        mutable como <code>pedidos = []</code> a nivel de clase y haces <code>self.pedidos.append(...)</code>, todas las
+        instancias escribirán sobre la misma lista compartida.
+      </p>
+
+      <div class="code-playground" data-filename="atributos_clase_vs_instancia.py">
+        <textarea class="code-editor" spellcheck="false">class ProductoFeria:
+    moneda = "CLP"  # Atributo de clase (constante compartida)
+
+    def __init__(self, nombre, precio):
+        self.nombre = nombre
+        self.precio = precio
+        self.etiquetas = []  # Atributo de instancia (propio de cada objeto)
+
+    def agregar_etiqueta(self, texto):
+        self.etiquetas.append(texto)
+
+
+p1 = ProductoFeria("Palta Hass", 3800)
+p2 = ProductoFeria("Tomate Limachino", 1600)
+p1.agregar_etiqueta("oferta")
+print(p1.nombre, p1.etiquetas, p1.moneda)
+print(p2.nombre, p2.etiquetas, p2.moneda)</textarea>
+      </div>
+
+      <div class="interactive-widget" id="m8-class-vs-inst-lab">
+        <div class="widget-title">Atributo de clase mutable vs. atributo de instancia</div>
+        <div class="demo-controls">
+          <button type="button" class="code-btn btn-viz-del" id="m8-cvi-bad">Modo Trampa (atributo de clase)</button>
+          <button type="button" class="code-btn btn-viz-add" id="m8-cvi-good">Modo Correcto (self.trucos = [])</button>
+          <button type="button" class="code-btn btn-viz-copy" id="m8-cvi-add">Agregar truco a perro1</button>
+          <button type="button" class="code-btn" id="m8-cvi-reset">↺ Reiniciar</button>
+        </div>
+        <div class="demo-code-line" id="m8-cvi-code"></div>
+        <div class="div-cards" id="m8-cvi-cards" style="margin-top:8px;"></div>
+      </div>
+
+      <h2>3. Métodos especiales útiles: <code>__str__</code> para imprimir limpio</h2>
+      <p>
+        Si imprimes directamente una instancia sin definir <code>__str__(self)</code>, Python muestra una cadena técnica
+        poco legible con la dirección de memoria (como <code>&lt;__main__.Bus object at 0x...&gt;</code>). Al definir
+        <code>__str__(self)</code> devolviendo una cadena descriptiva, cualquier <code>print(instancia)</code> o
+        <span lang="en">f-string</span> mostrará un resumen claro y determinista.
+      </p>
+
+      <p>
+        Además de facilitar la depuración en consola, implementar este método convierte tus instancias en salidas claras
+        para boletas, registros de eventos y pruebas automáticas, sin depender nunca de direcciones de memoria variables.
+      </p>
+
+      <div class="code-playground" data-filename="metodo_str.py">
+        <textarea class="code-editor" spellcheck="false">class TarjetaTransporte:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def __str__(self):
+        return f"Tarjeta({self.titular}, saldo=${self.saldo})"
+
+
+t = TarjetaTransporte("Sofía", 4200)
+print(t)</textarea>
+      </div>
+
+      <p>
+        Pensar en los métodos como guardianes del estado cambia por completo la manera en que diseñas programas medianos.
+        En lugar de repartir validaciones repetidas por todo tu archivo principal cada vez que un usuario recarga una
+        tarjeta o registra un viaje en bus, concentras la regla una sola vez dentro del método de la clase. Si mañana la
+        empresa decide prohibir recargas mayores a un límite diario o exigir un mínimo de saldo, editas un único método y
+        todas las instancias del sistema heredan la regla nueva al instante.
+      </p>
+      <p>
+        También conviene distinguir bien cuándo un dato merece ser atributo de clase y cuándo pertenece a la instancia.
+        Pregúntate siempre si ese valor puede variar de un objeto a otro o si podría modificarse en plena ejecución. Una
+        moneda oficial o una tasa fija compartida encaja bien como atributo de clase; en cambio, un saldo, un odómetro,
+        un carrito de compras o una lista de etiquetas siempre deben crearse en <code>__init__</code> sobre
+        <code>self</code> para garantizar aislamiento completo entre objetos.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>
+          Agrega un método <code>pagar_pasaje(self, tarifa)</code> que solo descuente si <code>self.saldo &gt;= tarifa</code>
+          y devuelva <code>True</code> o <code>False</code>. Prueba llamarlo dos veces seguidas y luego imprime
+          <code>t</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: lista mutable declarada como atributo de clase</div>
+        <p>
+          Si declaras <code>etiquetas = []</code> directamente bajo <code>class Producto:</code> en vez de
+          <code>self.etiquetas = []</code> dentro de <code>__init__</code>, llamar a <code>p1.etiquetas.append("oferta")</code>
+          también hace aparecer <code>"oferta"</code> dentro de <code>p2.etiquetas</code>. Inicializa siempre las
+          colecciones mutables dentro de <code>__init__</code>.
+        </p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: devolver algo que no sea <code>str</code> desde <code>__str__</code></div>
+        <p>
+          Si escribes <code>def __str__(self): return self.saldo</code> devolviendo un entero en lugar de una cadena,
+          al hacer <code>print(t)</code> Python 3.12 lanza:
+        </p>
+        <pre><code>TypeError: __str__ returned non-string (type int)</code></pre>
+        <p>
+          Asegúrate de que <code>__str__</code> devuelva siempre una cadena (<code>str</code>), por ejemplo usando una <span lang="en">f-string</span>.
+        </p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">1. ¿Dónde debes inicializar una lista propia de cada instancia (por ejemplo el historial de compras de un cliente)?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: fuera de __init__ se vuelve atributo de clase compartido por todos los clientes.">
+            <input type="radio" name="q-m8-2-1" value="a" /> Directamente en el cuerpo de la clase como <code>historial = []</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: como valor por defecto mutable en __init__ también se comparte entre instancias.">
+            <input type="radio" name="q-m8-2-1" value="b" /> Como valor por defecto <code>def __init__(self, historial=[]):</code>
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Asignar self.historial = [] dentro de __init__ crea una lista nueva e independiente para cada instancia.">
+            <input type="radio" name="q-m8-2-1" value="c" /> Dentro de <code>__init__</code> con <code>self.historial = []</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M7) ¿Qué patrón evita el bug del valor por defecto mutable cuando un parámetro opcional recibe una lista?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: pasar lista=[] en la firma crea una única lista compartida.">
+            <input type="radio" name="q-m8-2-2" value="a" /> Usar <code>lista=[]</code> directamente en la firma
+          </label>
+          <label class="quiz-option" data-feedback="¡Correcto! Usar lista=None e inicializar [] dentro si es None garantiza aislamiento entre llamadas.">
+            <input type="radio" name="q-m8-2-2" value="b" /> Usar <code>lista=None</code> y crear <code>[]</code> dentro si es <code>None</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: usar *args cambia la firma a tupla de argumentos variables.">
+            <input type="radio" name="q-m8-2-2" value="c" /> Reemplazarlo siempre por <code>*args</code>
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">3. ¿Por qué conviene actualizar el odómetro con un método en lugar de asignarlo directo desde afuera?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Un método permite validar reglas como rechazar retrocesos o montos negativos en un solo lugar.">
+            <input type="radio" name="q-m8-2-3" value="a" /> Porque el método puede validar reglas y rechazar valores inválidos
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: Python permite asignar atributos directamente, aunque saltarse la validación sea riesgoso.">
+            <input type="radio" name="q-m8-2-3" value="b" /> Porque Python prohíbe modificar atributos con el operador <code>=</code>
+          </label>
+          <label class="quiz-option" data-feedback="Incorrecto: los atributos de instancia no desaparecen al asignarlos.">
+            <input type="radio" name="q-m8-2-3" value="c" /> Porque asignar un atributo directo borra la instancia
+          </label>
+          <div class="quiz-feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <button type="button" class="code-btn quiz-submit-btn">Comprobar respuestas</button>
+        <span class="quiz-result" role="status" aria-live="polite"></span>
+      </section>
+
+      <h2>Practica lo aprendido</h2>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-4"></div>
+      <div class="exercise-judge exercise-mount" data-exercise-id="ej-9-5"></div>
+
+      <section class="lesson-summary-box">
+        <h2>Resumen en 5 líneas</h2>
+        <ul>
+          <li>Los atributos con valor inicial fijo (como <code>self.odometro = 0</code>) se asignan dentro de <code>__init__</code>.</li>
+          <li>Usa métodos validadores para proteger las reglas del estado y evitar datos inconsistentes.</li>
+          <li>Los atributos de instancia viven en <code>self</code>; los atributos de clase se comparten entre todos los objetos.</li>
+          <li>Nunca declares listas o diccionarios mutables a nivel de clase si deben ser propios de cada instancia.</li>
+          <li>Define <code>__str__(self)</code> devolviendo una cadena para que <code>print(objeto)</code> sea claro y determinista.</li>
+        </ul>
+        <p class="lesson-next">
+          <strong>Qué sigue:</strong> En la <a href="#m8-leccion-3">Lección 3: Herencia</a> aprenderás a crear clases
+          especializadas a partir de una clase base usando <code>super()</code>, sobrescritura y composición.
+        </p>
+      </section>

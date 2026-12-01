@@ -1,0 +1,175 @@
+
+      <h1>Resumen del Módulo 6</h1>
+      <p>
+        En este módulo diste un salto decisivo: tus programas dejaron de tener datos fijos y ahora conversan con el
+        usuario en tiempo real. Aprendiste que <code>input()</code> siempre devuelve una cadena de texto
+        (<code>str</code>), por lo que limpiar con <code>.strip().lower()</code> y convertir con <code>int()</code> o
+        <code>float()</code> es indispensable antes de calcular o comparar números.
+      </p>
+      <p>
+        También dominaste la repetición indefinida con <code>while</code>: sabes distinguir cuándo conviene frente a
+        <code>for</code>, cómo controlar sesiones mediante contadores, valores centinela, banderas booleanas,
+        <code>break</code> y <code>continue</code>, y cómo verificar siempre la condición de progreso para evitar bucles
+        infinitos. Finalmente, aplicaste <code>while</code> para vaciar colas con <code>.pop()</code>, purgar duplicados
+        con <code>.remove()</code> y poblar diccionarios validando entradas.
+      </p>
+
+      <h2>Insignias del Módulo 6</h2>
+      <div class="badge-grid" id="m6-badges">
+        <div class="mod-badge" data-badge="conversador">
+          <div class="mod-badge-title">💬 Conversador</div>
+          <div class="mod-badge-desc">Completa la Lección 1 del Módulo 6.</div>
+        </div>
+        <div class="mod-badge" data-badge="dueno-bucle">
+          <div class="mod-badge-title">🔄 Dueño del bucle</div>
+          <div class="mod-badge-desc">Completa la Lección 2 del Módulo 6.</div>
+        </div>
+        <div class="mod-badge" data-badge="rompe-bucles">
+          <div class="mod-badge-title">⚡ Rompe-bucles</div>
+          <div class="mod-badge-desc">Resuelve el Ejercicio 7-6 (<code>break</code> / bandera).</div>
+        </div>
+        <div class="mod-badge" data-badge="domador">
+          <div class="mod-badge-title">♾️ Domador de infinitos</div>
+          <div class="mod-badge-desc">Resuelve el Ejercicio 7-7 (Bucle infinito).</div>
+        </div>
+        <div class="mod-badge" data-badge="gestor">
+          <div class="mod-badge-title">📦 Gestor de datos</div>
+          <div class="mod-badge-desc">Completa la Lección 3 del Módulo 6.</div>
+        </div>
+      </div>
+
+      <h2>Hoja de trucos (Cheat Sheet) del Módulo 6</h2>
+      <div class="demo-controls">
+        <button type="button" class="code-btn" id="m6-print-cheat">🖨️ Imprimir / Guardar PDF</button>
+        <button type="button" class="code-btn" id="m6-download-cheat">⬇ Descargar resumen (.txt)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Herramienta</th><th scope="col">Sintaxis</th><th scope="col">Uso principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>input()</code></td><td><code>x = input("Nombre: ").strip()</code></td><td>Lee texto del usuario (<code>str</code>) y limpia espacios.</td></tr>
+          <tr><td><code>int()</code> / <code>float()</code></td><td><code>edad = int(input("Edad: "))</code></td><td>Convierte texto numérico antes de sumar o comparar.</td></tr>
+          <tr><td>Módulo <code>%</code></td><td><code>n % 2 == 0</code></td><td>Obtiene el resto de la división entera (paridad y múltiplos).</td></tr>
+          <tr><td><code>while</code> + centinela</td><td><code>while cmd != "fin":</code></td><td>Repite lecturas hasta recibir la palabra de cierre.</td></tr>
+          <tr><td><code>while</code> + bandera</td><td><code>while activo:</code></td><td>Ordena múltiples condiciones de salida en un solo bucle.</td></tr>
+          <tr><td><code>break</code> / <code>continue</code></td><td><code>break</code> / <code>continue</code></td><td>Sale del bucle por completo / salta solo la vuelta actual.</td></tr>
+          <tr><td>Vaciar cola</td><td><code>while a: b.append(a.pop())</code></td><td>Transfiere elementos de una lista a otra de forma segura.</td></tr>
+          <tr><td>Borrar repetidos</td><td><code>while x in l: l.remove(x)</code></td><td>Elimina todas las apariciones de <code>x</code> sin saltar índices.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Errores típicos para recordar</h2>
+      <ul>
+        <li>Sumar dos entradas sin convertir (<code>"5" + "3"</code> da <code>"53"</code>) o comparar <code>str</code> con <code>int</code> (<code>TypeError</code>).</li>
+        <li>Pasar palabras o decimales a <code>int()</code> (<code>ValueError</code>); para decimales usa <code>float()</code>.</li>
+        <li>Poner <code>n += 1</code> después de un <code>continue</code> o usar <code>while True:</code> sin un <code>break</code> alcanzable (bucle infinito).</li>
+        <li>Modificar una lista con <code>.remove()</code> dentro de un <code>for</code> directo en lugar de usar <code>while valor in lista:</code>.</li>
+      </ul>
+
+      <h2>Mini quiz final (10 preguntas)</h2>
+      <p>Selecciona la respuesta correcta para cada pregunta y comprueba tu puntuación al final antes de pasar al Proyecto Integrador 2.</p>
+
+      <div class="quiz-container" id="mod6-quiz">
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">1. ¿Qué tipo de dato devuelve siempre <code>input()</code> en Python 3?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q1" value="a" /> <code>int</code> si escribes dígitos.</label>
+            <label class="quiz-option"><input type="radio" name="m6q1" value="b" /> Siempre <code>str</code> (cadena de texto).</label>
+            <label class="quiz-option"><input type="radio" name="m6q1" value="c" /> <code>bool</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">2. ¿Qué ocurre si el usuario escribe <code>"veinte"</code> cuando tu código ejecuta <code>int(input())</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q2" value="a" /> Lanza <code>ValueError</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q2" value="b" /> Devuelve <code>0</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q2" value="c" /> Devuelve <code>"veinte"</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">3. ¿Cuál es el resultado de <code>17 % 5</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q3" value="a" /> <code>3</code></label>
+            <label class="quiz-option"><input type="radio" name="m6q3" value="b" /> <code>3.4</code></label>
+            <label class="quiz-option"><input type="radio" name="m6q3" value="c" /> <code>2</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">4. ¿Cuándo conviene usar un bucle <code>while</code> en lugar de <code>for</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q4" value="a" /> Cuando solo quieres recorrer una tupla fija.</label>
+            <label class="quiz-option"><input type="radio" name="m6q4" value="b" /> Cuando repites mientras una condición sea verdadera o modificas la lista.</label>
+            <label class="quiz-option"><input type="radio" name="m6q4" value="c" /> Nunca, son idénticos.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">5. ¿Qué hace <code>break</code> dentro de un bucle?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q5" value="a" /> Sale inmediatamente del bucle actual.</label>
+            <label class="quiz-option"><input type="radio" name="m6q5" value="b" /> Salta solo a la siguiente iteración.</label>
+            <label class="quiz-option"><input type="radio" name="m6q5" value="c" /> Reinicia el programa desde la línea 1.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">6. ¿Qué hace <code>continue</code> dentro de un bucle?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q6" value="a" /> Termina el bucle para siempre.</label>
+            <label class="quiz-option"><input type="radio" name="m6q6" value="b" /> Pausa el programa 5 segundos.</label>
+            <label class="quiz-option"><input type="radio" name="m6q6" value="c" /> Salta el resto de la vuelta actual y vuelve a evaluar la condición.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">7. ¿Por qué se produce un bucle infinito en <code>x = 1; while x &lt;= 5: print(x)</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q7" value="a" /> Porque falta <code>else:</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q7" value="b" /> Porque <code>x</code> nunca se actualiza y <code>x &lt;= 5</code> siempre es <code>True</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q7" value="c" /> Porque <code>print()</code> no funciona en <code>while</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <div class="quiz-question-title">8. ¿Cómo eliminas TODAS las apariciones de <code>"humita"</code> en <code>comanda</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q8" value="a" /> <code>while "humita" in comanda: comanda.remove("humita")</code></label>
+            <label class="quiz-option"><input type="radio" name="m6q8" value="b" /> <code>comanda.remove("humita")</code> una sola vez.</label>
+            <label class="quiz-option"><input type="radio" name="m6q8" value="c" /> <code>del comanda["humita"]</code></label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <div class="quiz-question-title">9. ¿Qué ventaja tiene usar una bandera (<code>activo = True</code>) en un <code>while</code>?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q9" value="a" /> Hace que el código corra más lento.</label>
+            <label class="quiz-option"><input type="radio" name="m6q9" value="b" /> Evita usar <code>if</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q9" value="c" /> Permite que múltiples eventos distintos detengan el bucle limpiamente.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <div class="quiz-question-title">10. ¿Qué ocurre si evalúas <code>"5" + "3"</code> tras dos llamadas a <code>input()</code> sin convertir?</div>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="m6q10" value="a" /> Devuelve el entero <code>8</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q10" value="b" /> Concatena las cadenas y devuelve <code>"53"</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q10" value="c" /> Lanza <code>ValueError</code>.</label>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar puntuación</button>
+          <span class="quiz-result"></span>
+        </div>
+      </div>
+
+      <p class="lesson-next">
+        <strong>Siguiente paso:</strong> Pon a prueba todo lo aprendido desde el Módulo 0 hasta el Módulo 6 en el
+        <a href="#m6-proyecto-2">Proyecto Integrador 2: Cajero interactivo de kiosco</a>.
+      </p>
+    

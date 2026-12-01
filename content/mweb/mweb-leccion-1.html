@@ -1,0 +1,115 @@
+<h1>Lección 1. Cómo conversa la web: cliente, servidor, URL y HTTP</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m7-leccion-1">Funciones (M7)</a> y <a href="#m14-leccion-4">JSON y logging (M14)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Entender el modelo petición–respuesta entre cliente y servidor usando la metáfora de carta, sobre y sello.</li>
+      <li>Desarmar y construir URLs de forma segura con <code>urllib.parse</code> (<code>urlparse</code>, <code>quote</code>, <code>urlencode</code>).</li>
+      <li>Distinguir métodos HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), cabeceras y códigos de estado con <code>http.HTTPStatus</code>.</li>
+    </ul>
+  </div>
+</section>
+<p>Imagina que necesitas consultar el pronóstico del tiempo en Valparaíso desde un programa Python, o publicar en línea el inventario diario de una feria agrícola en Temuco para que una aplicación móvil lo muestre. Cada vez que una aplicación pide o envía información por internet, ocurre una conversación estructurada bajo un protocolo común: <strong>HTTP</strong>. Antes de tocar cualquier red real, puedes modelar y verificar cada pieza de esa conversación usando solo datos y la biblioteca estándar de Python.</p>
+<h2>1. Modelo mental: la carta, el sobre, la ventanilla y el sello</h2>
+<p>Piensa en una <strong>petición HTTP</strong> como enviar una carta certificada a una ventanilla con reglas estrictas. La <strong>URL</strong> es la dirección completa del destinatario (protocolo, servidor, ruta y parámetros de consulta). El <strong>método HTTP</strong> indica qué trámite quieres hacer en esa ventanilla: <code>GET</code> pide información sin modificar nada, <code>POST</code> entrega datos para crear algo nuevo, <code>PUT</code> reemplaza un recurso y <code>DELETE</code> lo elimina. Las <strong>cabeceras</strong> son las anotaciones escritas en el sobre (por ejemplo, <code>Content-Type: application/json</code> avisa qué idioma o formato va adentro), y el <strong>cuerpo</strong> es la hoja dentro del sobre.</p>
+<p>Cuando la ventanilla procesa tu carta, devuelve una <strong>respuesta HTTP</strong> con su propio <strong>código de estado</strong> —como un sello oficial estampado en el recibo—: los códigos <code>2xx</code> (<code>200 OK</code>, <code>201 Created</code>) indican éxito; los <code>4xx</code> (<code>400 Bad Request</code>, <code>404 Not Found</code>, <code>422 Unprocessable Entity</code>) señalan un error en tu solicitud; y los <code>5xx</code> (<code>500 Internal Server Error</code>) indican que falló el servidor. Separar la dirección, el sobre, el contenido y el sello te permite depurar cualquier intercambio web sin adivinar qué ocurrió.</p>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si construyes una URL con <code>urllib.parse.urlencode({'ciudad': 'Valparaíso', 'dias': 3})</code>, ¿por qué desaparece la letra <code>í</code> y aparece <code>%C3%AD</code>?</p>
+</details>
+<div class="code-playground" data-filename="url_parse_y_construccion.py">
+  <textarea class="code-editor" spellcheck="false">from urllib.parse import urlparse, parse_qs, urlencode, quote
+
+url = "https://clima.ejemplo.cl/v1/pronostico?ciudad=Valpara%C3%ADso&dias=3"
+partes = urlparse(url)
+print("Esquema:", partes.scheme)
+print("Host:   ", partes.netloc)
+print("Ruta:   ", partes.path)
+print("Params: ", parse_qs(partes.query))
+
+consulta = urlencode({"ciudad": "Valparaíso", "dias": 3})
+print("Codificada:", f"https://clima.ejemplo.cl/v1/pronostico?{consulta}")
+print("Segmento con quote:", quote("café & té"))</textarea>
+</div>
+<div class="callout callout-tip">
+  <strong>Todo sin red en el navegador:</strong> <code>urllib.parse</code>, <code>http.HTTPStatus</code> y <code>email.message.Message</code> funcionan al 100 % en memoria sin abrir conexiones externas.
+</div>
+<h2>2. Cabeceras y códigos de estado con <code>http.HTTPStatus</code></h2>
+<p>En vez de memorizar números sueltos en tu código, Python ofrece la enumeración <code>http.HTTPStatus</code>, donde <code>HTTPStatus.OK.value</code> vale <code>200</code> y <code>HTTPStatus.NOT_FOUND.phrase</code> vale <code>"Not Found"</code>. Para leer o armar cabeceras respetando que sus nombres no distinguen mayúsculas de minúsculas (<code>content-type</code> equivale a <code>Content-Type</code>), puedes usar <code>email.message.Message</code> de la biblioteca estándar.</p>
+<p>Además, recuerda que HTTP separa claramente los metadatos del sobre (cabeceras) del contenido útil (cuerpo). Si un servidor devuelve texto JSON, lo correcto es incluir <code>Content-Type: application/json; charset=utf-8</code> para que el cliente sepa exactamente cómo decodificar los bytes recibidos sin adivinar la codificación ni perder tildes o eñes. Asimismo, en peticiones <code>GET</code> el cuerpo suele ir vacío y los filtros viajan en la cadena de consulta después del signo <code>?</code>, mientras que en <code>POST</code> los datos complejos viajan serializados dentro del cuerpo.</p>
+<div class="code-playground" data-filename="cabeceras_y_httpstatus.py">
+  <textarea class="code-editor" spellcheck="false">from email.message import Message
+from http import HTTPStatus
+import json
+
+for st in (HTTPStatus.OK, HTTPStatus.CREATED, HTTPStatus.BAD_REQUEST, HTTPStatus.NOT_FOUND, HTTPStatus.UNPROCESSABLE_ENTITY):
+    print(f"{st.value} -> {st.phrase}")
+
+cab = Message()
+cab["Content-Type"] = "application/json; charset=utf-8"
+print("Tipo MIME:", cab.get_content_type(), "| Charset:", cab.get_content_charset())
+
+# Respuesta simulada en memoria
+respuesta = {"estado": HTTPStatus.OK.value, "cuerpo": json.dumps({"ciudad": "Valparaíso", "temp_c": 18}, sort_keys=True)}
+print("Respuesta simulada:", respuesta)</textarea>
+</div>
+<h2>3. Trampas reales al armar URLs y omitir cabeceras</h2>
+<p>Muchos errores silenciosos en integraciones web nacen antes de enviar la petición: un espacio sin codificar o un carácter <code>&amp;</code> dentro del nombre de un producto altera los parámetros que recibe el servidor, y omitir el encabezado <code>Content-Type</code> hace que el receptor trate tu JSON como texto plano sin estructura.</p>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Concatenar cadenas a mano en lugar de usar <code>quote</code> o <code>urlencode</code>:</strong> si armas <code>"/buscar?q=" + "café & té"</code> a mano, el carácter <code>&amp;</code> parte el parámetro en dos (<code>q="café "</code> y un parámetro vacío <code>" té"</code>), y los espacios o tildes rompen la URL. Usa siempre <code>urlencode</code> o <code>quote</code>.
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Olvidar <code>Content-Type: application/json</code> al enviar JSON:</strong> muchos servidores rechazan la petición con <code>415 Unsupported Media Type</code> o no parsean el cuerpo si envías un diccionario serializado sin declarar el encabezado <code>Content-Type</code>.
+</div>
+<div class="code-playground" data-filename="trampa_url_sin_quote.py">
+  <textarea class="code-editor" spellcheck="false">from urllib.parse import parse_qs, urlparse, urlencode
+
+termino = "café & té"
+url_rota = f"https://feria.ejemplo.cl/productos?q={termino}&orden=precio"
+url_sana = "https://feria.ejemplo.cl/productos?" + urlencode({"q": termino, "orden": "precio"})
+
+print("URL rota parseada:", parse_qs(urlparse(url_rota).query))
+print("URL sana parseada:", parse_qs(urlparse(url_sana).query))</textarea>
+</div>
+<p>Fíjate en la diferencia práctica de la demostración anterior: en la URL rota, el símbolo <code>&amp;</code> rompió el término de búsqueda y dejó la palabra <code>té</code> fuera del parámetro <code>q</code>; en la URL sana, <code>urlencode</code> lo transformó en <code>%26</code> y el servidor reconstruyó exactamente <code>café &amp; té</code> sin perder ni un carácter. Acostumbrarte a delegar siempre la codificación de rutas y consultas en <code>urllib.parse</code> elimina una clase entera de errores difíciles de detectar.</p>
+<div class="callout callout-info">
+  <strong>Ejecútalo en tu computador (Python 3.12.3, Linux/macOS/Windows, 2026-11-30):</strong> para levantar un servidor estático rápido de prueba en una carpeta local, ejecuta <code>python3 -m http.server 8000</code> en tu terminal; verás <code>Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...</code>. En el navegador (Pyodide), abrir puertos TCP o conectar a servidores locales está restringido por el sandbox.
+</div>
+<div class="callout callout-info">
+  <strong>Mini banco: paso 1.</strong> Partiendo de la CLI de <a href="#mauto-proyecto-minibanco-v8">Mini Banco v8</a> y el repositorio de <a href="#mdb-proyecto-minibanco-v7">v7</a>, en Mini Banco v9 representaremos cada solicitud como un diccionario <code>{"metodo", "ruta", "cabeceras", "cuerpo"}</code> y cada respuesta con su código HTTP, cabeceras JSON y cuerpo serializado.
+</div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué herramienta de la biblioteca estándar debes usar para codificar parámetros de consulta con espacios, tildes o el símbolo <code>&amp;</code>?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Escapa caracteres especiales de forma segura según el estándar de URLs."><input type="radio" name="mwebl1q1" value="a" /> <code>urllib.parse.urlencode</code> o <code>quote</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el símbolo &amp; y los espacios corrompen la consulta."><input type="radio" name="mwebl1q1" value="b" /> Concatenación directa con <code>+</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: json.loads decodifica texto JSON, no codifica URLs."><input type="radio" name="mwebl1q1" value="c" /> <code>json.loads</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso M14: ¿por qué conviene incluir <code>charset=utf-8</code> junto a <code>Content-Type: application/json</code>?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Evita errores de codificación entre clientes y servidores."><input type="radio" name="mwebl1q2" value="a" /> Para garantizar que tildes y eñes en español se decodifiquen correctamente sin ambigüedad.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: solo declara el formato y la codificación del texto."><input type="radio" name="mwebl1q2" value="b" /> Para comprimir el archivo en ZIP.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: el método va en la línea de petición, no en el charset."><input type="radio" name="mwebl1q2" value="c" /> Para cambiar el método de <code>GET</code> a <code>POST</code>.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. En la metáfora de HTTP, ¿qué representa el código de estado (<code>200</code>, <code>404</code>, <code>500</code>)?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Permite decidir rápidamente cómo reaccionar sin adivinar."><input type="radio" name="mwebl1q3" value="a" /> El sello oficial en la respuesta que resume si la gestión tuvo éxito, tuvo un error del cliente o falló en el servidor.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: es el resultado resumido de la respuesta HTTP."><input type="radio" name="mwebl1q3" value="b" /> La dirección IP física del usuario.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: eso se controla aparte en la validación del servidor."><input type="radio" name="mwebl1q3" value="c" /> El tamaño máximo de un archivo.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) HTTP organiza la web en peticiones (URL, método, cabeceras, cuerpo) y respuestas (estado, cabeceras, cuerpo). (2) Nunca concatenes parámetros a mano: usa <code>urllib.parse.urlencode</code> y <code>quote</code>. (3) <code>http.HTTPStatus</code> evita números mágicos en tu código. (4) Declara siempre <code>Content-Type: application/json; charset=utf-8</code> al intercambiar JSON. (5) En el navegador modelamos peticiones y respuestas como datos puros sin red.<br>
+  <strong>Qué sigue:</strong> en la Lección 2 diseñarás recursos JSON, rutas REST limpias y elegirás códigos de estado coherentes.
+</div>
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-mweb-1-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mweb-1-2"></div>

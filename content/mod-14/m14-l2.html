@@ -1,0 +1,168 @@
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+          <span class="lesson-meta-pill">📌 Prerrequisitos: <a href="#m14-leccion-1">Flujo de excepciones (M14-L1)</a> y <a href="#m13-leccion-3">Herencia (M13-L4)</a></span>
+        </div>
+        <div class="lesson-meta-objectives">
+          <strong>Al terminar esta lección podrás:</strong>
+          <ul>
+            <li>Diseñar una jerarquía de excepciones propias heredando de <code>Exception</code> con atributos de contexto útiles.</li>
+            <li>Reemplazar errores genéricos (<code>ValueError</code>) por errores de dominio precisos sin romper compatibilidad.</li>
+            <li>Preservar la causa original de un fallo técnico entre capas usando <code>raise ErrorDominio(...) from err</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <h1>Módulo 14 · Lección 2: Excepciones propias, <code>raise</code> y <code>raise ... from</code></h1>
+
+      <p>En <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> dejamos una promesa explícita: tanto un monto negativo como un retiro sin fondos lanzaban el mismo <code>ValueError</code> genérico. Si la interfaz de tu cooperativa quiere mostrar un botón «Solicitar aumento de sobregiro» solo cuando faltan fondos —pero nunca cuando alguien teclea <code>-500</code>—, depender de comparar cadenas de texto en el mensaje de <code>ValueError</code> es frágil y se rompe al cambiar una palabra. La solución profesional es definir una <strong>jerarquía de excepciones propias</strong> del dominio.</p>
+
+      <h2>1. Jerarquía de excepciones de dominio con contexto</h2>
+      <p>Antes de crear excepciones propias, toda falla de negocio se mezclaba bajo <code>ValueError</code>. Al definir una clase base <code>class ErrorBanco(Exception): pass</code> y derivar subclases concretas (<code>MontoInvalidoError</code>, <code>SaldoInsuficienteError</code>), quien llama a tu biblioteca puede elegir el nivel de granularidad: capturar <code>except SaldoInsuficienteError:</code> para ofrecer una alternativa puntual, o capturar <code>except ErrorBanco:</code> para atrapar cualquier error de negocio del banco en un solo lugar. Además, puedes guardar atributos como <code>self.saldo</code> y <code>self.monto</code> dentro de la excepción para que quien la captura tome decisiones exactas sin analizar texto.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Definimos <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code> guardando <code>saldo</code> y <code>monto</code>. Si capturamos <code>except SaldoInsuficienteError as e:</code>, ¿qué valor tendrá <code>e.faltante</code> al intentar retirar <code>15000</code> con saldo <code>10000</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="jerarquia_banco.py">
+        <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    def __init__(self, saldo, monto):
+        self.saldo = saldo
+        self.monto = monto
+        self.faltante = monto - saldo
+        super().__init__(f"Saldo {saldo} insuficiente para retirar {monto}")
+
+def retirar(saldo, monto):
+    if monto <= 0:
+        raise MontoInvalidoError("El monto debe ser positivo")
+    if monto > saldo:
+        raise SaldoInsuficienteError(saldo, monto)
+    return saldo - monto
+
+try:
+    retirar(10000, 15000)
+except SaldoInsuficienteError as err:
+    print("Error:", err)
+    print("Faltan:", err.faltante)
+    print("¿Es también ErrorBanco y ValueError?:", isinstance(err, ErrorBanco), isinstance(err, ValueError))</textarea>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🔍 Investiga y modifica</div>
+        <p>Fíjate en por qué heredamos de <code>(ErrorBanco, ValueError)</code>: así cualquier prueba o código del Módulo 13 que aún atrape <code>except ValueError:</code> sigue funcionando sin romperse, mientras el código nuevo puede distinguir <code>SaldoInsuficienteError</code> de <code>MontoInvalidoError</code>.</p>
+      </div>
+
+      <h2>2. Encadenamiento de excepciones con <code>raise ... from err</code></h2>
+      <p>Supón que una función de alto nivel <code>cargar_config_banco(texto)</code> llama a <code>int(texto)</code> y ocurre un <code>ValueError</code> interno. Si quieres traducir ese error técnico a un error claro de tu dominio (<code>ConfigBancoError</code>) sin perder la pista de qué lo causó realmente, usas <code>raise ConfigBancoError("Tasa inválida") from err</code>. Python guarda el error original en el atributo <code>__cause__</code> e imprime ambos en el <span lang="en">traceback</span> conectados por <em>«The above exception was the direct cause of the following exception»</em>. En cambio, si escribes <code>raise ... from None</code>, ocultas deliberadamente el detalle interno.</p>
+
+      <details class="predict-box">
+        <summary>🔮 Predice antes de ejecutar</summary>
+        <p>Al convertir <code>"abc"</code> dentro de <code>parsear_monto</code> y relanzar <code>MontoInvalidoError(...) from err</code>, ¿qué tipo tendrá <code>e.__cause__</code>?</p>
+      </details>
+
+      <div class="code-playground" data-filename="raise_from_demo.py">
+        <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):
+    pass
+
+class MontoInvalidoError(ErrorBanco, ValueError):
+    pass
+
+def parsear_monto(texto):
+    try:
+        valor = int(texto)
+    except ValueError as err:
+        raise MontoInvalidoError(f"Monto no numérico: {texto!r}") from err
+    if valor <= 0:
+        raise MontoInvalidoError("El monto debe ser mayor a cero")
+    return valor
+
+try:
+    parsear_monto("abc")
+except MontoInvalidoError as err:
+    print("Dominio:", type(err).__name__, "-", err)
+    print("Causa original:", type(err.__cause__).__name__)</textarea>
+      </div>
+
+      <div class="code-playground" data-filename="error_dominio_no_capturado.py" data-expected-error="SaldoInsuficienteError">
+        <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):
+    pass
+
+class SaldoInsuficienteError(ErrorBanco, ValueError):
+    pass
+
+raise SaldoInsuficienteError("Fondos insuficientes: saldo 5000, retiro 9000")</textarea>
+      </div>
+
+      <h2>3. Reglas para heredar de <code>Exception</code> y no de <code>BaseException</code></h2>
+      <p>Toda excepción que definas en tu proyecto debe heredar de <code>Exception</code> (nunca directamente de <code>BaseException</code>). <code>BaseException</code> está reservada para señales del sistema como <code>KeyboardInterrupt</code> y <code>SystemExit</code>; si heredaras de ella, un <code>except Exception:</code> en un servidor web no podría atrapar tus errores de negocio. Recuerda también que al re-lanzar la misma excepción tras registrarla, debes escribir simplemente <code>raise</code> sin argumentos para no truncar la traza original.</p>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: escribir <code>raise err</code> sin <code>from</code> al traducir excepciones</div>
+        <p>Si capturas un error técnico y lanzas una excepción nueva sin <code>from err</code>, Python interpreta que ocurrió un <em>segundo</em> error accidental mientras atendías el primero (<code>__context__</code> en vez de <code>__cause__</code>). Usa siempre <code>raise NuevoError(...) from err</code> cuando la traducción sea intencional.</p>
+      </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ Trampa común: poner una excepción padre antes de una subclase en <code>except</code></div>
+        <p>Python evalúa las cláusulas <code>except</code> de arriba hacia abajo. Si escribes <code>except ErrorBanco:</code> encima de <code>except SaldoInsuficienteError:</code>, la rama hija jamás se ejecutará porque la madre ya la capturó primero. Ordena siempre de la más específica a la más general.</p>
+      </div>
+
+      <p>Piensa en cómo escala este patrón en un equipo real. Cuando publicas un módulo bancario o de inventario con su propia jerarquía de excepciones documentada, cualquier otro programador que integre tu código puede escribir bloques <code>except</code> precisos y expresivos sin leer tu implementación interna línea por línea. Además, al heredar las excepciones de validación de una combinación como <code>(ErrorBanco, ValueError)</code> durante una migración gradual, garantizas retrocompatibilidad con el código antiguo mientras habilitas el manejo fino en el código nuevo.</p>
+      <p>Por otro lado, el encadenamiento con <code>raise ErrorDominio(...) from err</code> es vital cuando trabajas en capas: la capa de disco conoce <code>FileNotFoundError</code> o <code>JSONDecodeError</code>, pero la capa de interfaz de usuario solo debería conocer <code>PersistenciaBancoError</code>. Gracias a <code>__cause__</code>, el usuario recibe un mensaje entendible y el desarrollador conserva intacta la causa técnica original en los registros. Un consejo adicional al diseñar jerarquías de errores: mantén nombres claros terminados en <code>Error</code> (como <code>MontoInvalidoError</code> o <code>PersistenciaBancoError</code>) siguiendo la convención de PEP 8 y de la biblioteca estándar de Python. Evita crear veinte subclases innecesarias si nadie va a capturarlas de manera diferente: crea una nueva excepción de dominio solo cuando un llamador real necesite reaccionar de forma distinta ante ese fallo o cuando quieras adjuntar atributos estructurados útiles para recuperación automática. En Mini Banco, distinguir entre un monto mal formado y un saldo insuficiente justifica plenamente separar ambas clases desde hoy. Recuerda también que al probar tus propias excepciones en <code>unittest</code> o <code>pytest</code>, comprobar los atributos personalizados de la excepción capturada valida tanto el tipo como los datos de contexto.</p>
+
+      <div class="callout">
+        <div class="callout-title">🏦 Mini banco: paso 2</div>
+        <p>Reemplazamos los <code>ValueError</code> genéricos que dejamos marcados en <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> por <code>ErrorBanco</code>, <code>MontoInvalidoError(ErrorBanco, ValueError)</code> y <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code>, manteniendo compatibilidad total con las pruebas anteriores.</p>
+      </div>
+
+      <section class="quiz-container" aria-label="Comprueba lo aprendido">
+        <h2>Comprueba lo aprendido</h2>
+        <div class="quiz-question" data-answer="a">
+          <p class="quiz-prompt">1. ¿De qué clase estándar debe heredar la raíz de tus excepciones de dominio (por ejemplo <code>ErrorBanco</code>)?</p>
+          <label class="quiz-option" data-feedback="¡Correcto! Exception es la base estándar de todas las excepciones de aplicación en Python."><input type="radio" name="m14l2q1" value="a" /> <code>Exception</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: BaseException se reserva para señales de sistema como KeyboardInterrupt o SystemExit."><input type="radio" name="m14l2q1" value="b" /> <code>BaseException</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: object no es una excepción; Python lanza TypeError al intentar hacer raise de un object."><input type="radio" name="m14l2q1" value="c" /> <code>object</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="b">
+          <p class="quiz-prompt">2. (Repaso M13) En <code>class SaldoInsuficienteError(ErrorBanco, ValueError):</code>, ¿qué herramienta del Módulo 13 define el orden de búsqueda de métodos?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: __slots__ controla el almacenamiento de atributos, no la herencia múltiple."><input type="radio" name="m14l2q2" value="a" /> <code>__slots__</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! Repaso de M13: el MRO calculado por el algoritmo C3 determina el orden de resolución en herencia múltiple."><input type="radio" name="m14l2q2" value="b" /> El orden de resolución de métodos (MRO / C3).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: @staticmethod no controla la jerarquía de clases."><input type="radio" name="m14l2q2" value="c" /> <code>@staticmethod</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-question" data-answer="c">
+          <p class="quiz-prompt">3. ¿Qué atributo de la nueva excepción guarda la causa explícita cuando ejecutas <code>raise ErrorDominio("fallo") from err</code>?</p>
+          <label class="quiz-option" data-feedback="Incorrecto: __dict__ guarda los atributos de instancia del objeto."><input type="radio" name="m14l2q3" value="a" /> <code>__dict__</code></label>
+          <label class="quiz-option" data-feedback="Incorrecto: __name__ es el nombre de una clase o función, no la causa encadenada."><input type="radio" name="m14l2q3" value="b" /> <code>__name__</code></label>
+          <label class="quiz-option" data-feedback="¡Correcto! raise ... from err establece explícitamente el atributo __cause__ de la nueva excepción."><input type="radio" name="m14l2q3" value="c" /> <code>__cause__</code></label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer">
+          <button type="button" class="complete-btn quiz-submit-btn">Comprobar respuestas</button>
+          <span class="quiz-result"></span>
+        </div>
+      </section>
+
+      <div class="lesson-summary">
+        <h3>Resumen en 5 puntos</h3>
+        <ul>
+          <li>Crea una raíz común (<code>ErrorBanco(Exception)</code>) y subclases específicas para cada regla del dominio.</li>
+          <li>Nunca heredes excepciones de negocio directamente desde <code>BaseException</code>.</li>
+          <li>Añadir atributos de contexto (<code>saldo</code>, <code>monto</code>) evita analizar mensajes de texto con cadenas.</li>
+          <li>Usa <code>raise NuevoError(...) from err</code> para traducir fallos técnicos preservando <code>__cause__</code>.</li>
+          <li>Ordena las cláusulas <code>except</code> siempre desde la subclase más concreta hasta la base más general.</li>
+        </ul>
+        <p><strong>Qué sigue:</strong> en la <a href="#m14-leccion-2">Lección 3</a> diseñarás tus propios administradores de contexto con <code>__enter__</code>/<code>__exit__</code> y <code>@contextlib.contextmanager</code>.</p>
+      </div>
+
+      <h2>Práctica</h2>
+      <div class="exercise-mount" data-exercise-id="ej-e14-1"></div>
+      <div class="exercise-mount" data-exercise-id="ej-e14-2"></div>

@@ -1,0 +1,121 @@
+<h1>Lección 2. Formato avanzado y comparación de texto</h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#m17-leccion-1">Unicode y bytes (M17-L1)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Construir tablas alineadas y cifras con separador de miles usando el mini-lenguaje de <span lang="en">f-strings</span>.</li>
+      <li>Envolver párrafos y acortar glosas largas respetando palabras mediante <code>textwrap</code>.</li>
+      <li>Sugerir coincidencias aproximadas y generar diffs legibles con <code>difflib</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<p>Un dato correcto presentado en una salida caótica —columnas chuecas, montos sin separador de miles o párrafos que desbordan la consola— cuesta horas de revisión en cualquier equipo de operaciones. Piensa en una boleta de almacén en Valdivia o una cartola bancaria en Lima: alinear textos a la izquierda, cifras a la derecha, envolver glosas largas sin cortar palabras y mostrar qué cambió entre dos versiones de un contrato son tareas diarias que la biblioteca estándar de Python resuelve sin instalar nada.</p>
+
+<h2>1. Mini-lenguaje de formato en <span lang="en">f-strings</span></h2>
+<p>Después de los dos puntos dentro de una llave (<code>{valor:especificacion}</code>), Python ofrece un mini-lenguaje preciso para controlar relleno, alineación (<code>&lt;</code> izquierda, <code>&gt;</code> derecha, <code>^</code> centrado), ancho mínimo, signo, separador de miles (<code>,</code>) y precisión decimal (<code>.2f</code>). Así evitas sumar espacios a mano con <code>" " * n</code> y garantizas columnas perfectamente rectas con fuentes monoespaciadas.</p>
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿hacia qué lado se alinea por defecto un texto frente a un número si solo indicas el ancho <code>{x:10}</code>?</p></details>
+<div class="code-playground" data-filename="fstrings_tabla.py">
+  <textarea class="code-editor" spellcheck="false">productos = [
+    ("Café grano 500g", 2, 6450),
+    ("Pan amasado", 4, 950),
+    ("Queso mantecoso", 1, 4890),
+]
+print(f"{'Producto':<18} {'Cant':>4} {'Subtotal':>10}")
+print("-" * 34)
+total = 0
+for nombre, cant, precio in productos:
+    sub = cant * precio
+    total += sub
+    print(f"{nombre:<18} {cant:>4d} {sub:>10,d}")
+print("-" * 34)
+print(f"{'TOTAL':<23} {total:>10,d}")</textarea>
+</div>
+
+<div id="m17-format-lab" class="viz-card"></div>
+
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Especificador incompatible con el tipo:</strong> si aplicas formato decimal <code>:.2f</code> a una cadena (<code>f"{'1200':.2f}"</code>), Python 3.12 lanza <code>ValueError: Unknown format code 'f' for object of type 'str'</code>. Convierte primero a <code>int</code> o <code>float</code> (o usa <code>Decimal</code> en finanzas) antes de formatear.
+</div>
+
+<p>Dominar el mini-lenguaje de formato te ahorra escribir lógica frágil de concatenación cada vez que generas boletas, reportes diarios de caja, recibos de transferencia o tablas de diagnóstico en consola. Fíjate en el orden estricto de los componentes dentro de la especificación de formato: primero el carácter de relleno y la alineación (<code>&lt;</code>, <code>&gt;</code>, <code>^</code>), luego el signo (<code>+</code> para mostrar siempre el signo en variaciones financieras), después el ancho total de columna, el separador de miles (<code>,</code> o <code>_</code>), la precisión decimal (<code>.2f</code>) y finalmente el código de tipo (<code>d</code>, <code>f</code>, <code>s</code>, <code>%</code>). Por ejemplo, <code>f"{0.045:+.1%}"</code> produce <code>"+4.5%"</code> en una sola expresión legible.</p>
+<p>En reportes financieros de Chile, Perú o Colombia donde las cifras enteras superan con facilidad el millón, alinear los montos a la derecha con separador de miles permite comparar órdenes de magnitud de un solo vistazo: las unidades, decenas y centenas quedan en la misma vertical y cualquier error de un cero extra salta a la vista de inmediato. Además, el ancho y la precisión también pueden ser variables dinámicas anidadas (<code>f"{valor:>{ancho},d}"</code>), lo que permite adaptar automáticamente el ancho de una tabla al título más largo de tus datos sin recalcular espacios a mano.</p>
+<p>Un detalle práctico importante al alinear texto en español: el ancho de columna en <span lang="en">f-strings</span> cuenta puntos de código Unicode, por lo que si una cadena llega en forma descompuesta (NFD), una sola letra con tilde ocupará dos posiciones lógicas y desplazará la columna un espacio hacia la izquierda. Por eso, normalizar a <code>NFC</code> antes de formatear tablas es una buena práctica que conecta directamente la Lección 1 con esta lección.</p>
+<h2>2. Ajuste de párrafos y glosas con <code>textwrap</code></h2>
+<p>Al escribir plantillas multilínea dentro de funciones indentadas, las comillas triples arrastran los espacios de sangría del código fuente. <code>textwrap.dedent()</code> elimina la sangría común sin tocar el contenido; <code>textwrap.fill(texto, width=40)</code> envuelve párrafos respetando límites de palabra; y <code>textwrap.shorten(texto, width=28, placeholder="...")</code> recorta glosas demasiado largas para que nunca rompan una tabla de ancho fijo.</p>
+<div class="code-playground" data-filename="textwrap_demo.py">
+  <textarea class="code-editor" spellcheck="false">import textwrap
+
+plantilla = textwrap.dedent("""
+    Transferencia recibida desde Cooperativa del Sur
+    para pago de cuota mensual de equipamiento.
+""").strip()
+
+print("=== Párrafo ajustado a 34 columnas ===")
+print(textwrap.fill(plantilla, width=34))
+print("=== Glosa acortada a 28 columnas ===")
+print(textwrap.shorten(plantilla, width=28, placeholder="..."))</textarea>
+</div>
+
+<div class="callout callout-trap">
+  <strong>Trampa 2 — <code>width</code> más pequeño que <code>placeholder</code>:</strong> en Python 3.12, llamar a <code>textwrap.shorten("Hola mundo", width=2, placeholder="...")</code> falla con <code>ValueError: placeholder too large for max width</code>. Además, si una palabra sola supera <code>width</code>, <code>shorten()</code> devuelve solo el <code>placeholder</code>.
+</div>
+
+<p>Cuando combines <code>textwrap.dedent()</code> con plantillas de correos o informes largos, recuerda que <code>dedent()</code> elimina solo los espacios comunes a todas las líneas no vacías; si mezclas tabulaciones y espacios en el mismo bloque, el cálculo de sangría puede quedar desigual. Mantener siempre cuatro espacios consistentes garantiza salidas limpias.</p>
+<h2>3. Comparación de texto y sugerencias con <code>difflib</code></h2>
+<p>Cuando un usuario escribe <code>"Valparaso"</code> en un buscador o necesitas auditar qué líneas cambiaron entre la versión 1 y la versión 2 de un archivo de configuración, el módulo estándar <code>difflib</code> ofrece dos herramientas inmediatas: <code>get_close_matches(palabra, candidatos, n=3, cutoff=0.6)</code> para sugerir correcciones deterministas por similitud de secuencias, y <code>unified_diff(antes, despues, lineterm="")</code> para generar diferencias en el mismo formato estándar que <code>git diff</code>.</p>
+<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿qué líneas marcará <code>unified_diff</code> con <code>-</code> y cuáles con <code>+</code> al comparar dos versiones de una lista de tarifas?</p></details>
+<div class="code-playground" data-filename="difflib_demo.py">
+  <textarea class="code-editor" spellcheck="false">import difflib
+
+comunas = ["Valparaíso", "Viña del Mar", "Concepción", "Antofagasta", "Temuco"]
+print("Sugerencias para 'Valparaso':", difflib.get_close_matches("Valparaso", comunas, n=2, cutoff=0.6))
+
+v1 = ["tarifa_base=1200", "comision=0.02", "moneda=CLP"]
+v2 = ["tarifa_base=1200", "comision=0.015", "moneda=CLP", "tope=500000"]
+diff = list(difflib.unified_diff(v1, v2, fromfile="v1.cfg", tofile="v2.cfg", lineterm=""))
+for linea in diff:
+    print(linea)</textarea>
+</div>
+
+<div class="callout callout-info">
+  <strong>Mini banco: paso 2.</strong> En Mini Banco v5, las cartolas de clientes tienen glosas de longitud variable y montos de hasta siete cifras. Combinar <span lang="en">f-strings</span> alineados (<code>:&lt;10</code>, <code>:&gt;12,d</code>) con <code>textwrap.shorten</code> garantiza que el reporte final de Mini Banco v5 se imprima impecable incluso con descripciones de 90 caracteres.
+</div>
+
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Qué produce <code>f'{4500:>8,d}'</code> en Python 3.12?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! &gt; alinea a la derecha, 8 fija el ancho y ,d agrega separador de miles entero."><input type="radio" name="m17l2q1" value="a" /> <code>'   4,500'</code> (alineado a la derecha en 8 caracteres con separador de miles).</label>
+  <label class="quiz-option" data-feedback="Incorrecto:  es izquierda; &gt; alinea a la derecha."><input type="radio" name="m17l2q1" value="b" /> <code>'4,500   '</code> (alineado a la izquierda).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: d formatea enteros, no flotantes."><input type="radio" name="m17l2q1" value="c" /> <code>'4500.00'</code> con dos decimales.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">2. Repaso M16: si quieres mostrar el Top-3 de movimientos de mayor monto en una tabla formateada a partir de 50.000 registros sin ordenar todo el historial, ¿qué estructura de M16 conviene usar antes de formatear?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: extraer los 3 mayores con una lista enlazada no reduce las comparaciones."><input type="radio" name="m17l2q2" value="a" /> Una lista enlazada simple recorriendo desde la cabeza.</label>
+  <label class="quiz-option" data-feedback="¡Correcto! Mantienes un min-heap de tamaño 3 y solo formateas esos 3 registros finales."><input type="radio" name="m17l2q2" value="b" /> Un montículo (<code>heapq</code>) de tamaño k en O(n log k).</label>
+  <label class="quiz-option" data-feedback="Incorrecto: la búsqueda binaria requiere que la lista ya esté ordenada."><input type="radio" name="m17l2q2" value="c" /> Una búsqueda binaria sobre la lista desordenada.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="b">
+  <p class="quiz-prompt">3. ¿Qué hace <code>textwrap.shorten('Pago de arriendo mensual', width=16, placeholder='...')</code>?</p>
+  <label class="quiz-option" data-feedback="Incorrecto: shorten() nunca corta palabras por la mitad."><input type="radio" name="m17l2q3" value="a" /> Corta a la mitad la palabra <code>'arriendo'</code>.</label>
+  <label class="quiz-option" data-feedback="¡Exacto! Encaja las palabras completas que caben junto al placeholder."><input type="radio" name="m17l2q3" value="b" /> Devuelve <code>'Pago de...'</code> respetando límites de palabra dentro de 16 caracteres.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: shorten() normaliza espacios y solo falla si placeholder excede width."><input type="radio" name="m17l2q3" value="c" /> Lanza <code>ValueError</code> porque el texto tiene espacios.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+
+<div class="callout callout-note">
+  <strong>Resumen en 5 líneas:</strong> (1) El mini-lenguaje de <span lang="en">f-strings</span> (<code>:&lt;</code>, <code>:&gt;</code>, <code>:^</code>, <code>:,</code>, <code>:.2f</code>) construye tablas alineadas sin concatenar espacios a mano. (2) Evita aplicar códigos numéricos a cadenas para prevenir <code>ValueError</code>. (3) <code>textwrap.dedent</code>, <code>fill</code> y <code>shorten</code> limpian y ajustan texto multilínea respetando palabras. (4) <code>difflib.get_close_matches</code> sugiere correcciones y <code>unified_diff</code> compara versiones línea a línea. (5) Todas estas utilidades son deterministas y parte de la biblioteca estándar.<br>
+  <strong>Qué sigue:</strong> en la Lección 3 entrarás a las expresiones regulares (<code>re</code>) para buscar y validar patrones complejos en texto libre.
+</div>
+
+<h2>Práctica</h2>
+<div class="exercise-mount" data-exercise-id="ej-e17-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-m17-2-2"></div>

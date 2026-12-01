@@ -1,0 +1,150 @@
+<h1>Proyecto: Mini Banco v10 — Reporte estadístico del historial con <code>Decimal</code></h1>
+<section class="lesson-meta" aria-label="Metadatos de la lección">
+  <div class="lesson-meta-row">
+    <span class="lesson-meta-pill">⏱ Tiempo estimado: 50 min</span>
+    <span class="lesson-meta-pill">📌 Prerrequisito: <a href="#mweb-proyecto-minibanco-v9">Mini Banco v9 (WEB)</a> y <a href="#mdatos-leccion-5">Visualizar sin librerías (DAT-L5)</a></span>
+  </div>
+  <div class="lesson-meta-objectives">
+    <strong>Al terminar esta lección podrás:</strong>
+    <ul>
+      <li>Ingestar un CSV de transacciones (con filas inválidas y duplicadas) usando <code>csv.DictReader</code> y <code>Decimal</code> sin abortar ni perder el conteo de descartes.</li>
+      <li>Agrupar gastos por categoría y por mes, calcular media y mediana con <code>statistics</code> y detectar transacciones atípicas.</li>
+      <li>Generar un histograma de texto alineado y exportar el resumen agregado a CSV con <code>csv.DictWriter</code> partiendo de v9.</li>
+    </ul>
+  </div>
+</section>
+<p>A lo largo de la evolución de Mini Banco construiste clases y propiedades (v1–v3), índices O(1) (v4), parser de extractos (v5), concurrencia (v6), SQLite (v7), CLI (v8) y API HTTP (v9). En <strong>Mini Banco v10</strong> cierras el ciclo añadiendo <strong>inteligencia de datos</strong> sobre el historial del banco usando exclusivamente la biblioteca estándar: limpieza auditable, métricas exactas con <code>Decimal</code>, detección de atípicos, histograma de texto y exportación CSV.</p>
+<h2>1. Arquitectura v9 → v10 y etapas del proyecto</h2>
+<p>Mini Banco v10 reutiliza los movimientos generados o almacenados por v7/v8/v9 sin modificar ninguno de sus nombres públicos. Toda la lógica de reporte trabaja sobre transacciones limpias con fecha <code>YYYY-MM</code>, categoría normalizada y monto exacto en <code>Decimal</code>:</p>
+<ul>
+  <li><strong>Etapa 1 (Guiada):</strong> ingestar transacciones desde CSV con <code>csv.DictReader</code> y <code>Decimal</code>, descartando filas con monto inválido y duplicados por <code>id_tx</code> y reportando el conteo exacto de descartes.</li>
+  <li><strong>Etapa 2 (Aplicada):</strong> agrupar totales por categoría y por mes, calcular media y mediana de montos y listar los <code>id_tx</code> atípicos (<code>monto &gt; 2 * mediana</code>).</li>
+  <li><strong>Etapa 3 (Reto):</strong> integrar el informe completo sobre un CSV con filas inválidas y duplicadas, dibujar el histograma de texto alineado por categoría y exportar el resumen a CSV.</li>
+</ul>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <p>Si un historial limpio tiene montos <code>[1000, 1200, 1500, 1800, 12000]</code>, ¿cuál es la mediana y qué transacción supera el umbral atípico de <code>2 * mediana</code>?</p>
+</details>
+<h2>2. Demostración integrada con datos de ejemplo inventados</h2>
+<div class="code-playground" data-filename="minibanco_v10_reporte_demo.py">
+  <textarea class="code-editor" spellcheck="false">from collections import defaultdict
+import csv
+from decimal import Decimal, InvalidOperation
+import io
+import statistics
+
+# Datos de ejemplo inventados de movimientos Mini Banco
+csv_movs = """id_tx,fecha,categoria,monto
+TX-1,2026-10-05,Alimentacion,4500.50
+TX-2,2026-10-05,Alimentacion,4500.50
+TX-1,2026-10-05,Alimentacion,4500.50
+TX-3,2026-10-12,Transporte,1800.00
+TX-4,2026-11-02,Salud,35000.00
+TX-5,2026-11-08,Transporte,
+"""
+
+vistos = set()
+validas = []
+desc_fmt, desc_dup = 0, 0
+for f in csv.DictReader(io.StringIO(csv_movs)):
+    tid = f["id_tx"].strip()
+    if tid in vistos:
+        desc_dup += 1
+        continue
+    try:
+        monto = Decimal(f["monto"].strip())
+        if monto <= 0:
+            raise InvalidOperation()
+    except InvalidOperation:
+        desc_fmt += 1
+        continue
+    vistos.add(tid)
+    validas.append({"id_tx": tid, "mes": f["fecha"][:7], "cat": f["categoria"].strip(), "monto": monto})
+
+por_cat = defaultdict(lambda: Decimal("0"))
+for tx in validas:
+    por_cat[tx["cat"]] += tx["monto"]
+
+montos = [tx["monto"] for tx in validas]
+mediana = statistics.median(montos)
+atipicos = [tx["id_tx"] for tx in validas if tx["monto"] > 2 * mediana]
+print(f"Validas: {len(validas)} | Desc formato: {desc_fmt} | Desc dup: {desc_dup}")
+print(f"Media: {statistics.mean(montos):.2f} | Mediana: {mediana:.2f} | Atipicos: {atipicos}")
+print("Por categoria:", {k: str(por_cat[k]) for k in sorted(por_cat)})</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 1 — Sumar montos con <code>float</code> antes de exportar el reporte bancario:</strong> acumular cientos de transacciones con <code>float</code> introduce decimales fantasma (<code>0.30000000000000004</code>); usa <code>Decimal</code> en todas las sumas y formatea con <code>:.2f</code>.
+</div>
+<h2>3. Exportación CSV y visualización en texto</h2>
+<p>Para que el informe de Mini Banco v10 pueda abrirse tanto en consola como en una planilla de cálculo, genera dos salidas complementarias: un histograma de texto con barras alineadas por categoría y un archivo CSV ordenado alfabéticamente usando <code>csv.DictWriter(..., newline="")</code>.</p>
+<div class="code-playground" data-filename="minibanco_v10_exportar_y_barras.py">
+  <textarea class="code-editor" spellcheck="false">import csv
+from decimal import Decimal
+import io
+
+totales = {"Alimentacion": Decimal("9001.00"), "Salud": Decimal("35000.00"), "Transporte": Decimal("1800.00")}
+max_v = max(totales.values())
+for cat in sorted(totales):
+    n = round(float(totales[cat] / max_v) * 16) if max_v > 0 else 0
+    print(f"{cat.ljust(13)} | {('#' * n).ljust(16)} | {totales[cat]:.2f}")
+
+buf = io.StringIO()
+w = csv.DictWriter(buf, fieldnames=["categoria", "total"], lineterminator="\n")
+w.writeheader()
+for cat in sorted(totales):
+    w.writerow({"categoria": cat, "total": f"{totales[cat]:.2f}"})
+print("CSV exportado:\n" + buf.getvalue().strip())</textarea>
+</div>
+<div class="callout callout-trap">
+  <strong>Trampa 2 — Calcular <code>statistics.median</code> o <code>mean</code> cuando todas las filas del CSV fueron descartadas:</strong> si el archivo de entrada trae cero transacciones válidas, protege la llamada comprobando <code>if not validas:</code> antes de invocar a <code>statistics</code>.
+</div>
+<div class="code-playground" data-filename="minibanco_v10_vacio_seguro.py">
+  <textarea class="code-editor" spellcheck="false">from decimal import Decimal
+import statistics
+
+def resumir_seguro(montos):
+    if not montos:
+        return {"cantidad": 0, "media": Decimal("0.00"), "mediana": Decimal("0.00")}
+    return {"cantidad": len(montos), "media": statistics.mean(montos), "mediana": statistics.median(montos)}
+
+print("Historial vacio:", resumir_seguro([]))</textarea>
+</div>
+<p>En el ejemplo anterior queda reflejada la importancia de validar antes de resumir: si todas las filas del archivo vienen vacías o corruptas, <code>resumir_seguro([])</code> devuelve conteo cero y valores decimales neutros en lugar de romperse con <code>StatisticsError</code>. Del mismo modo, en el exportador CSV fijamos <code>lineterminator="
+"</code> o <code>newline=""</code> para que el archivo generado sea limpio y portable entre sistemas.</p>
+<p>A continuación completarás las tres etapas del proyecto Mini Banco v10: primero la ingesta tolerante con conteo de descartes y <code>Decimal</code>; segundo el resumen por categoría, mes y detección de transacciones atípicas; y tercero el reporte integral con histograma de texto y exportación CSV sobre datos sucios con filas inválidas y duplicadas. Al finalizar, comprobarás cómo el módulo de datos se acopla limpiamente al historial existente de Mini Banco sin alterar ni una sola línea de las versiones anteriores. De hecho, puedes tomar el archivo CSV exportado por la CLI de Mini Banco v8 o las transacciones procesadas por la API de Mini Banco v9 y alimentar directamente estas funciones de análisis estadístico sin cambiar ni un solo nombre público del núcleo bancario. Esa continuidad demuestra cómo una arquitectura modular permite crecer desde la consola hasta SQL, la web y la ciencia de datos manteniendo intacta la base del sistema. Gracias a esta integración, cualquier reporte mensual o auditoría contable parte de datos validados, suma montos con exactitud decimal y entrega tanto salidas visuales en consola como archivos CSV listos para compartir o archivar en cualquier flujo de trabajo. Así cierras la evolución completa de Mini Banco integrando modelado de datos, persistencia, automatización, web y análisis estadístico con exactitud decimal y visualización clara en cualquier entorno de Python 3.12 sin depender de librerías externas ni instalaciones adicionales.</p>
+<h2>Etapas del proyecto Mini Banco v10</h2>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-mb-1"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-mb-2"></div>
+<div class="exercise-mount" data-exercise-id="ej-mdatos-mb-3"></div>
+<section class="quiz-container" aria-label="Comprueba lo aprendido">
+<h2>Comprueba lo aprendido</h2>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">1. ¿Por qué Mini Banco v10 usa <code>Decimal</code> en lugar de <code>float</code> para sumar transacciones por categoría y mes?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Garantiza exactitud decimal en reportes financieros."><input type="radio" name="mdatosmbq1" value="a" /> Para evitar errores binarios de punto flotante (<code>0.1 + 0.2</code>) en sumas monetarias.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: csv entrega cadenas de texto."><input type="radio" name="mdatosmbq1" value="b" /> Porque <code>csv.DictReader</code> solo lee números <code>Decimal</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: InvalidOperation ayuda a detectar datos inválidos."><input type="radio" name="mdatosmbq1" value="c" /> Para desactivar las excepciones.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">2. Repaso DAT-L2: si un CSV trae 2 filas con monto vacío y 1 duplicada por <code>id_tx</code>, ¿qué debe hacer el informe de Mini Banco v10?</p>
+  <label class="quiz-option" data-feedback="¡Correcto! Mantiene trazabilidad total de la limpieza."><input type="radio" name="mdatosmbq2" value="a" /> Descartarlas sin modificar el resto y reportar exactamente cuántas se descartaron por formato y cuántas por duplicado.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: ocultaría los descartes."><input type="radio" name="mdatosmbq2" value="b" /> Detener todo con <code>except: pass</code>.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: corrompería los totales reales."><input type="radio" name="mdatosmbq2" value="c" /> Inventar montos aleatorios.</label>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-question" data-answer="a">
+  <p class="quiz-prompt">3. ¿Qué aportarían <code>pandas</code> y <code>matplotlib</code> al llevar este mismo análisis a un proyecto local en tu computador?</p>
+  <label class="quiz-option" data-feedback="¡Exacto! Lo aprendido aquí se transfiere directamente."><input type="radio" name="mdatosmbq3" value="a" /> <code>pandas</code> permitiría tablas vectorizadas (<code>DataFrame</code>) para millones de filas y <code>matplotlib</code> gráficos exportables a PNG/PDF sobre los mismos conceptos.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: siempre hace falta limpiar y validar datos."><input type="radio" name="mdatosmbq3" value="b" /> Reemplazarían la necesidad de limpiar datos sucios.</label>
+  <label class="quiz-option" data-feedback="Incorrecto: los flotantes siguen siendo binarios en IEEE 754."><input type="radio" name="mdatosmbq3" value="c" /> Permitirían usar <code>float</code> sin redondeo binario.</label>
+  <div class="quiz-feedback"></div>
+</div>
+</section>
+<div class="callout callout-note">
+  <strong>Checklist de autoevaluación (Mini Banco v10):</strong><br>
+  ☐ Ingesta CSV con <code>csv.DictReader</code> y <code>Decimal</code> reportando descartes por formato y duplicados.<br>
+  ☐ Agrupa totales por categoría y por mes en orden determinista.<br>
+  ☐ Calcula media, mediana y transacciones atípicas protegiendo listas vacías.<br>
+  ☐ Genera histograma de texto alineado y exporta resumen a CSV.<br>
+  <strong>Qué sigue:</strong> en tu computador (Python 3.12), cuando necesites procesar cientos de miles de filas o generar gráficos de publicación, podrás instalar <code>pandas</code> y <code>matplotlib</code> aplicando exactamente estos mismos conceptos de limpieza, agrupación y visualización honesta.
+</div>
