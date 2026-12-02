@@ -1,9 +1,18 @@
-/* Web Worker para ejecutar Pyodide de forma aislada y cancelable */
+/* Web Worker para ejecutar Pyodide de forma aislada y cancelable (local-first con respaldo CDN) */
+const LOCAL_PYODIDE_BASE = "../vendor/pyodide/";
+const CDN_PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+let pyodideIndexURL = LOCAL_PYODIDE_BASE;
 let pyodideImportError = null;
+
 try {
-  importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
-} catch (err) {
-  pyodideImportError = err;
+  importScripts(`${LOCAL_PYODIDE_BASE}pyodide.js`);
+} catch (_localErr) {
+  pyodideIndexURL = CDN_PYODIDE_BASE;
+  try {
+    importScripts(`${CDN_PYODIDE_BASE}pyodide.js`);
+  } catch (cdnErr) {
+    pyodideImportError = cdnErr;
+  }
 }
 
 let pyodideInstance = null;
@@ -11,11 +20,11 @@ let pyodideReadyPromise = null;
 
 async function getPyodide() {
   if (pyodideImportError || typeof self.loadPyodide !== "function") {
-    throw new Error("No se pudo descargar Python desde el servidor. Revisa tu conexión e inténtalo de nuevo.");
+    throw new Error("No se pudo cargar Python local ni desde el servidor. Ejecuta 'npm run setup:offline' o revisa tu conexión.");
   }
   if (pyodideInstance) return pyodideInstance;
   if (!pyodideReadyPromise) {
-    pyodideReadyPromise = self.loadPyodide().then((py) => {
+    pyodideReadyPromise = self.loadPyodide({ indexURL: pyodideIndexURL }).then((py) => {
       pyodideInstance = py;
       return py;
     }).catch((err) => {

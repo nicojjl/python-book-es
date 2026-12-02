@@ -19,6 +19,12 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   const manifest = JSON.parse(JSON.stringify(sb.BOOK_MANIFEST));
 
   const shellSet = new Set(["./", "index.html", "assets/python-logo.png", "assets/icon-192.png", "assets/icon-512.png"]);
+  const fontsDir = path.join(ROOT, "assets/fonts");
+  if (fs.existsSync(fontsDir)) {
+    for (const f of fs.readdirSync(fontsDir).sort()) {
+      if (f.endsWith(".woff2")) shellSet.add(`assets/fonts/${f}`);
+    }
+  }
 
   const linkMatches = [...indexHtml.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
   const scriptMatches = [...indexHtml.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => m[1]);

@@ -40,6 +40,7 @@ console.log(`  ✅ shuffleQuizOptions distribuye uniformemente ('a' primero en $
 // 2. Verificar eliminación de Computer Modern sin licencia
 const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 assert.ok(!idx.includes("computer-modern-web-font"), "index.html no debe cargar Computer Modern sin licencia verificada");
+assert.ok(!idx.includes("fonts.googleapis.com") && !idx.includes("fonts.gstatic.com"), "index.html no debe depender de Google Fonts externo (usar assets/fonts/ local)");
 const notices = fs.readFileSync(path.join(ROOT, "THIRD_PARTY_NOTICES.md"), "utf8");
 assert.ok(!notices.includes("Sin verificar"), "THIRD_PARTY_NOTICES.md no debe tener recursos sin licencia verificada");
 console.log("  ✅ Fuentes 100% con licencia verificada (STIX Two Text + JetBrains Mono OFL-1.1)");

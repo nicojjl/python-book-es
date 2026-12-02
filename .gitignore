@@ -18,3 +18,4 @@ tmp/
 *.zip
 *.tar.gz
 *.tgz
+vendor/pyodide/
