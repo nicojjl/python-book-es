@@ -222,7 +222,7 @@ function runReport(chapters, modules) {
     const callouts = (ch.html.match(/class="[^"]*\bcallout\b/gi) || []).length;
     const playgrounds = (ch.html.match(/class="[^"]*\bcode-playground\b/gi) || []).length;
     const widgets = (ch.html.match(/class="[^"]*\bviz-card\b/gi) || []).length;
-    const exs = (ch.html.match(/class="[^"]*\bexercise-mount\b/gi) || []).length;
+    const exs = (ch.html.match(/data-exercise-id="[^"]+"/gi) || []).length;
 
     const isV2 = ch.v === 2;
     console.log(

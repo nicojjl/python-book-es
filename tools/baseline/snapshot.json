@@ -77,7 +77,7 @@
       ]
     },
     "m1-leccion-3": {
-      "htmlSha256": "4fcbdebda2fffdc65ded9937889070b2a22b332adb15a308e0b2fa18a9ddee09",
+      "htmlSha256": "bdc05a9579389fdd00f502a3cdea12a92a3f27210ca6683e85fa0c6f5977181a",
       "widgets": [
         "exercise:ej-m1-p3",
         "exercise:ej-m1-p4",
@@ -934,7 +934,7 @@
       ]
     },
     "m12-proyecto-4": {
-      "htmlSha256": "ca3f3efc1bbde1bb996c2f2e8414b21a8da552b06d0f73ba994c4ed4a6c614fb",
+      "htmlSha256": "484667473f264bb3dcf101c50113d7ac5714fcea465d91792180ebdd7b9eed48",
       "widgets": [
         "exercise:ej-m12-p4-1",
         "exercise:ej-m12-p4-2",

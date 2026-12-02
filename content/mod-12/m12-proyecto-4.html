@@ -159,7 +159,7 @@ print("Total lotes:", sumar_lotes([1000, [2000, [500, 500]], 1000]))</textarea>
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: olvidar <code>self</code> al decorar métodos de una clase</div>
         <p>
-          Si tu decorador define <code>def wrapper(monto, moneda='CLP'):</code> sin incluir <code>self</code> (o
+          Si tu decorador define <code>def wrapper(monto):</code> sin incluir <code>self</code> (o
           <code>*args, **kwargs</code>), al llamar a <code>cuenta.depositar(1000)</code> recibirás
           <code>TypeError: ... wrapper() takes 1 positional argument but 2 were given</code>.
         </p>

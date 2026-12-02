@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const BASE_URL = process.env.SMOKE_URL || "http://127.0.0.1:8123/index.html";
@@ -22,12 +23,17 @@ async function main() {
   try {
     ({ chromium } = await import("playwright"));
   } catch {
+    try {
+      const req = createRequire(import.meta.url);
+      ({ chromium } = req("playwright"));
+    } catch {
     console.error("Playwright no está instalado. Instálalo en un directorio temporal:");
     console.error("  npm install --prefix /tmp/pw playwright && NODE_PATH=/tmp/pw/node_modules node tools/smoke-browser.mjs");
     process.exit(2);
+    }
   }
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
   const page = await browser.newPage();
   const consoleErrors = [];
   page.on("console", (msg) => {
