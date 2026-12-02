@@ -68,4 +68,10 @@ assert.match(cssSrc, /\.predict-reveal\.is-concealed\s*\{\s*display:\s*none;/, "
 assert.ok(!/\.predict-reveal\s*\{\s*display:\s*none;/.test(cssSrc), "css/lecciones.css NO debe ocultar .predict-reveal por defecto (rompería <noscript>)");
 console.log("  ✅ Bloques PRIMM 'Predice' ocultan respuesta solo vía JS con botón accesible (compatible con <noscript>)");
 
+
+// Verificar que no queden IDs legados ej-N-M (numeración desplazada) en exercises.js
+const legacyIdHit = exSrc.match(/id:\s*"ej-\d+-\d+"/);
+assert.ok(!legacyIdHit, `Se encontró un ID legado ej-N-M en data/exercises.js: ${legacyIdHit && legacyIdHit[0]}`);
+console.log("  ✅ 0 IDs legados ej-N-M en data/exercises.js (numeración alineada a cada módulo)");
+
 console.log("\n✅ test:concept-order OK.");

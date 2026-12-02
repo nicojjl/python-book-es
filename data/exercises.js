@@ -338,8 +338,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], message: "No hardcodees las líneas ya unidas: usa `sep` y `end`." }
     ]
   },
-  "ej-2-1": {
-    id: "ej-2-1",
+  "ej-m1-p1": {
+    id: "ej-m1-p1",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M1-L2 introduce variables sin input(); los astChecks exigen la variable aviso e impiden hardcodear el texto en print().",
@@ -366,8 +366,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["Biblioteca abierta hasta las 20:00"], message: "Imprime la variable `aviso` en vez de pasar el texto literal directo a `print()`." }
     ]
   },
-  "ej-2-2": {
-    id: "ej-2-2",
+  "ej-m1-p2": {
+    id: "ej-m1-p2",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M1-L2 evalúa reasignación de variables sin input(); requireReassignVars y forbidHardcoded impiden hardcodear.",
@@ -399,7 +399,7 @@ window.BOOK_EXERCISES = {
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M1-L2 evalúa asignación múltiple e intercambio de variables sin input().",
-    title: "Ejercicio 1.6: Reto — Intercambio de origen y destino",
+    title: "Ejercicio M1.6: Reto — Intercambio de origen y destino",
     description: "Asigna <code>origen, destino = \"Valparaíso\", \"La Serena\"</code>, imprime <code>Ida: Valparaíso -> La Serena</code> pasando las variables a <code>print()</code>, intercambia <code>origen, destino = destino, origen</code> e imprime <code>Vuelta: La Serena -> Valparaíso</code>.",
     filename: "intercambio_ruta.py",
     starterCode: "origen = \"Valparaíso\"\ndestino = \"La Serena\"\n# Imprime la ida, intercambia origen y destino en una línea e imprime la vuelta\n",
@@ -422,8 +422,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso"], message: "No escribas las rutas fijas: imprime las variables `origen` y `destino`." }
     ]
   },
-  "ej-2-3": {
-    id: "ej-2-3",
+  "ej-m1-p3": {
+    id: "ej-m1-p3",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M1-L3 evalúa f-strings con una variable sin input(); requireFString y forbidHardcoded impiden hardcodear.",
@@ -450,8 +450,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["Hola Sofía, tu pedido de pan está listo."], message: "Interpola `{cliente}` en una f-string en lugar de escribir el texto fijo." }
     ]
   },
-  "ej-2-4": {
-    id: "ej-2-4",
+  "ej-m1-p4": {
+    id: "ej-m1-p4",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M1-L3 evalúa métodos .lower(), .upper() y .title() sobre una cadena fija sin input().",
@@ -478,12 +478,12 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar"], message: "No escribas las salidas fijas: usa los métodos sobre `ciudad`." }
     ]
   },
-  "ej-2-5": {
-    id: "ej-2-5",
+  "ej-m1-p5": {
+    id: "ej-m1-p5",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M1-L3 evalúa comillas internas y f-strings sin input().",
-    title: "Ejercicio 1.9: Cita de Gabriela Mistral",
+    title: "Ejercicio M1.9: Cita de Gabriela Mistral",
     description: "Usando las variables <code>autora</code> y <code>frase</code> junto con una <em>f-string</em>, imprime exactamente: <code>Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\"</code>.",
     filename: "cita_mistral.py",
     starterCode: "autora = \"Gabriela Mistral\"\nfrase = \"Donde haya un árbol que plantar, plántalo tú.\"\n# Imprime la cita incluyendo las comillas dobles alrededor de {frase}\n",
@@ -506,8 +506,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\""], message: "Interpola `{autora}` y `{frase}` en la f-string." }
     ]
   },
-  "ej-2-6": {
-    id: "ej-2-6",
+  "ej-m1-p6": {
+    id: "ej-m1-p6",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M1-L3 evalúa .strip() y repr() sobre una cadena con espacios y tabulación sin input().",
@@ -534,8 +534,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["BOL-408"], message: "Obtén `BOL-408` llamando a `codigo.strip()`." }
     ]
   },
-  "ej-2-7": {
-    id: "ej-2-7",
+  "ej-m1-p7": {
+    id: "ej-m1-p7",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M1-L3 evalúa encadenamiento de strip(), removeprefix() y removesuffix() sin input().",
@@ -563,12 +563,12 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: ["Dominio limpio: portal.usm.cl", "portal.usm.cl"], message: "No escribas el dominio fijo: extráelo desde `enlace`." }
     ]
   },
-  "ej-2-8": {
-    id: "ej-2-8",
+  "ej-m1-p8": {
+    id: "ej-m1-p8",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M1-L4 evalúa los operadores aritméticos +, -, * y // sin input().",
-    title: "Ejercicio 1.12: Cuatro operaciones que dan 12",
+    title: "Ejercicio M1.12: Cuatro operaciones que dan 12",
     description: "Escribe 4 llamadas a <code>print()</code> que muestren el número <code>12</code> usando respectivamente suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>) y división entera (<code>//</code>).",
     filename: "operaciones_doce.py",
     starterCode: "# Imprime 12 en cuatro líneas usando +, -, * y //\n",
@@ -593,12 +593,12 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: [12, "12"], message: "No imprimas `12` fijo: calcúlalo con los operadores." }
     ]
   },
-  "ej-2-9": {
-    id: "ej-2-9",
+  "ej-m1-p9": {
+    id: "ej-m1-p9",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M1-L4 evalúa división entera // y módulo % sobre variables definidas sin input().",
-    title: "Ejercicio 1.13: Reparto de empanadas con // y %",
+    title: "Ejercicio M1.13: Reparto de empanadas con // y %",
     description: "Dadas <code>empanadas = 23</code> y <code>personas = 4</code>, calcula <code>por_persona</code> usando <code>//</code> y <code>sobran</code> usando <code>%</code>, e imprime con una <em>f-string</em>: <code>Cada persona recibe 5 y sobran 3</code>.",
     filename: "reparto_empanadas.py",
     starterCode: "empanadas = 23\npersonas = 4\n# Calcula por_persona (//) y sobran (%) e imprime con f-string\n",
@@ -652,8 +652,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: [4000, 4760, "4000", "4760", "Subtotal: 4000 | Total: 4760"], message: "No hardcodees `4000` ni `4760`: calcúlalos convirtiendo con `int()`." }
     ]
   },
-  "ej-2-10": {
-    id: "ej-2-10",
+  "ej-m1-p10": {
+    id: "ej-m1-p10",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M1-L5 evalúa escritura de comentarios con # junto a una conversión numérica determinista sin input().",
@@ -712,8 +712,8 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: [8500.0, 8500, "Precio final: 8500.0"], message: "No escribas `8500.0` fijo: calcúlalo desde `precio` y `descuento`." }
     ]
   },
-  "ej-2-11": {
-    id: "ej-2-11",
+  "ej-m1-p11": {
+    id: "ej-m1-p11",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "ID heredado conservado; reescrito sin import this (import se enseña en M7-L6) para aplicar legibilidad del Zen de Python.",
@@ -771,9 +771,9 @@ window.BOOK_EXERCISES = {
       { forbidHardcoded: [2050, "Tarifa total del viaje: 2050"], message: "No escribas `2050` fijo: calcúlalo con las variables." }
     ]
   },
-  "ej-3-1": {
-    id: "ej-3-1",
-    title: "Ejercicio 3-1: Estaciones de metro por índice",
+  "ej-m2-p1": {
+    id: "ej-m2-p1",
+    title: "Ejercicio M2.1: Estaciones de metro por índice",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M2-L1 enseña creación e indexación de listas sin input() (introducido en M6-L1); los astChecks exigen lista, variable estaciones e impiden imprimir literales hardcodeados.",
@@ -819,9 +819,9 @@ print(estaciones[-1])`,
     ]
   },
 
-  "ej-3-2": {
-    id: "ej-3-2",
-    title: "Ejercicio 3-2: Aviso de paraderos con f-strings y .title()",
+  "ej-m2-p2": {
+    id: "ej-m2-p2",
+    title: "Ejercicio M2.2: Aviso de paraderos con f-strings y .title()",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M2-L1 no usa input(); el ejercicio combina indexación de listas con f-strings y .title() (repaso M1-L3), verificado mediante astChecks.",
@@ -866,9 +866,9 @@ print(f"Término: {paraderos[-1].title()}")`,
     ]
   },
 
-  "ej-3-3": {
-    id: "ej-3-3",
-    title: "Ejercicio 3-3: Cartelera de horarios de micro",
+  "ej-m2-p3": {
+    id: "ej-m2-p3",
+    title: "Ejercicio M2.3: Cartelera de horarios de micro",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M2-L1 no usa input(); evalúa índice positivo, índice negativo, len() y f-strings sobre una lista fija con verificación AST.",
@@ -918,9 +918,9 @@ print(f"Total salidas: {len(horarios)}")`,
     ]
   },
 
-  "ej-3-4": {
-    id: "ej-3-4",
-    title: "Ejercicio 3-4: Lista de feria desde cero con append()",
+  "ej-m2-p4": {
+    id: "ej-m2-p4",
+    title: "Ejercicio M2.4: Lista de feria desde cero con append()",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M2-L2 no usa input(); el ejercicio verifica la construcción incremental de una lista desde [] usando append() mediante astChecks.",
@@ -965,9 +965,9 @@ print(len(feria))`,
     ]
   },
 
-  "ej-3-5": {
-    id: "ej-3-5",
-    title: "Ejercicio 3-5: Reemplazar producto agotado en la feria",
+  "ej-m2-p5": {
+    id: "ej-m2-p5",
+    title: "Ejercicio M2.5: Reemplazar producto agotado en la feria",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M2-L2 no usa input(); el ejercicio valida mutación por índice (`lista[i] = ...`) y f-string con astChecks.",
@@ -1019,9 +1019,9 @@ print(compras)`,
     ]
   },
 
-  "ej-3-6": {
-    id: "ej-3-6",
-    title: "Ejercicio 3-6: Ampliar la cola de pedidos con insert() y append()",
+  "ej-m2-p6": {
+    id: "ej-m2-p6",
+    title: "Ejercicio M2.6: Ampliar la cola de pedidos con insert() y append()",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M2-L2 no usa input() ni bucles; verifica el uso combinado de insert() al inicio, insert() en medio y append() al final.",
@@ -1066,9 +1066,9 @@ print(len(pedidos))`,
     ]
   },
 
-  "ej-3-7": {
-    id: "ej-3-7",
-    title: "Ejercicio 3-7: Despachar y limpiar pedidos con pop(), remove() y del",
+  "ej-m2-p7": {
+    id: "ej-m2-p7",
+    title: "Ejercicio M2.7: Despachar y limpiar pedidos con pop(), remove() y del",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M2-L2 no usa input(); combina las tres formas de eliminación (pop, remove y del) con salida determinista y validación AST.",
@@ -1123,9 +1123,9 @@ print(bandeja)`,
     ]
   },
 
-  "ej-3-8": {
-    id: "ej-3-8",
-    title: "Ejercicio 3-8: Ranking temporal y permanente de ciudades",
+  "ej-m2-p8": {
+    id: "ej-m2-p8",
+    title: "Ejercicio M2.8: Ranking temporal y permanente de ciudades",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M2-L3 no usa input(); evalúa la diferencia entre sorted(), reverse() y sort() sobre una lista fija con reglas AST.",
@@ -1178,9 +1178,9 @@ print(ciudades)`,
     ]
   },
 
-  "ej-3-9": {
-    id: "ej-3-9",
-    title: "Ejercicio 3-9: Puntajes de mayor a menor y conteo con len()",
+  "ej-m2-p9": {
+    id: "ej-m2-p9",
+    title: "Ejercicio M2.9: Puntajes de mayor a menor y conteo con len()",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M2-L3 no usa input(); practica sorted(..., reverse=True) y len() con argumentos con nombre y verificación AST.",
@@ -1230,9 +1230,9 @@ print(f"Jugadores: {len(puntajes)}")`,
     ]
   },
 
-  "ej-3-10": {
-    id: "ej-3-10",
-    title: "Ejercicio 3-10: Inventario completo de panadería",
+  "ej-m2-p10": {
+    id: "ej-m2-p10",
+    title: "Ejercicio M2.10: Inventario completo de panadería",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M2-L3 no usa input(); ejercicio integrador de todas las operaciones de listas de M2 con verificación AST estricta.",
@@ -1297,9 +1297,9 @@ print(f"Total: {len(panes)} | Vendido: {vendido}")`,
     ]
   },
 
-  "ej-3-11": {
-    id: "ej-3-11",
-    title: "Ejercicio 3-11: Reparar un IndexError en horarios de micro",
+  "ej-m2-p11": {
+    id: "ej-m2-p11",
+    title: "Ejercicio M2.11: Reparar un IndexError en horarios de micro",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M2-L4 no usa input(); el reto exige diagnosticar y reparar un IndexError real manteniendo la lista e imprimiendo el último elemento sin hardcodear.",
@@ -1490,9 +1490,9 @@ print(f"Total feria: \${total}")`,
     ]
   },
 
-  "ej-4-1": {
-    id: "ej-4-1",
-    title: "Ejercicio 4-1: Reparar indentación en menú de empanadas",
+  "ej-m3-p1": {
+    id: "ej-m3-p1",
+    title: "Ejercicio M3.3: Reparar indentación en menú de empanadas",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M3-L2 no usa input(); verifica corrección de error sintáctico y lógico de indentación sobre una lista fija.",
@@ -1536,9 +1536,9 @@ print("Todas recién horneadas.")`,
     ]
   },
 
-  "ej-4-2": {
-    id: "ej-4-2",
-    title: "Ejercicio 4-2: Corregir dos puntos y error lógico en cierre de caja",
+  "ej-m3-p2": {
+    id: "ej-m3-p2",
+    title: "Ejercicio M3.4: Corregir dos puntos y error lógico en cierre de caja",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L2 no usa input(); combina reparación de SyntaxError (`:`) y error lógico de indentación con acumulador.",
@@ -1586,9 +1586,9 @@ print(f"Caja cerrada: \${total}")`,
     ]
   },
 
-  "ej-4-3": {
-    id: "ej-4-3",
-    title: "Ejercicio 4-3: Numerar boletas del 1 al 10 con range()",
+  "ej-m3-p3": {
+    id: "ej-m3-p3",
+    title: "Ejercicio M3.5: Numerar boletas del 1 al 10 con range()",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input(); practica range(1, 11) y el límite superior excluido verificado por AST.",
@@ -1618,9 +1618,9 @@ print(f"Caja cerrada: \${total}")`,
     ]
   },
 
-  "ej-4-4": {
-    id: "ej-4-4",
-    title: "Ejercicio 4-4: Lista de días de abril con list(range())",
+  "ej-m3-p4": {
+    id: "ej-m3-p4",
+    title: "Ejercicio M3.6: Lista de días de abril con list(range())",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input(); evalúa materialización de range() con list() y estadísticas rápidas sin hardcode.",
@@ -1656,9 +1656,9 @@ print(f"Total días: {len(dias)}")`,
     ]
   },
 
-  "ej-4-5": {
-    id: "ej-4-5",
-    title: "Ejercicio 4-5: Resumen estadístico de 1 a 1000",
+  "ej-m3-p5": {
+    id: "ej-m3-p5",
+    title: "Ejercicio M3.7: Resumen estadístico de 1 a 1000",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input(); verifica min(), max() y sum() sobre list(range(1, 1001)) impidiendo el 500500 precalculado.",
@@ -1689,9 +1689,9 @@ print(sum(numeros))`,
     ]
   },
 
-  "ej-4-6": {
-    id: "ej-4-6",
-    title: "Ejercicio 4-6: Casillas impares de la feria con paso 2",
+  "ej-m3-p6": {
+    id: "ej-m3-p6",
+    title: "Ejercicio M3.8: Casillas impares de la feria con paso 2",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input(); evalúa el tercer parámetro (paso) de range(1, 20, 2) mediante AST.",
@@ -1721,9 +1721,9 @@ print(sum(numeros))`,
     ]
   },
 
-  "ej-4-7": {
-    id: "ej-4-7",
-    title: "Ejercicio 4-7: Horarios de buses cada 3 minutos (múltiplos de 3)",
+  "ej-m3-p7": {
+    id: "ej-m3-p7",
+    title: "Ejercicio M3.9: Horarios de buses cada 3 minutos (múltiplos de 3)",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input(); evalúa range() con paso 3 para múltiplos de 3 del 3 al 30.",
@@ -1753,9 +1753,9 @@ print(sum(numeros))`,
     ]
   },
 
-  "ej-4-8": {
-    id: "ej-4-8",
-    title: "Ejercicio 4-8: Cubos del 1 al 10 con bucle y append()",
+  "ej-m3-p8": {
+    id: "ej-m3-p8",
+    title: "Ejercicio M3.10: Cubos del 1 al 10 con bucle y append()",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input(); practica construcción de lista con for, ** 3 y append() con validación AST.",
@@ -1792,9 +1792,9 @@ for cubo in cubos:
     ]
   },
 
-  "ej-4-9": {
-    id: "ej-4-9",
-    title: "Ejercicio 4-9: Temperaturas de Valparaíso en Fahrenheit y promedio",
+  "ej-m3-p9": {
+    id: "ej-m3-p9",
+    title: "Ejercicio M3.11: Temperaturas de Valparaíso en Fahrenheit y promedio",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M3-L3 no usa input() ni comprensiones (M11-L2); construye una lista transformada con for + append() y calcula su promedio.",
@@ -1838,9 +1838,9 @@ print(f"Promedio: {promedio} °F")`,
     ]
   },
 
-  "ej-4-10": {
-    id: "ej-4-10",
-    title: "Ejercicio 4-10: Segmentos de una semana de ventas (slices)",
+  "ej-m3-p10": {
+    id: "ej-m3-p10",
+    title: "Ejercicio M3.12: Segmentos de una semana de ventas (slices)",
     level: 1,
     noVariableInput: true,
     noVariableInputReason: "M3-L4 no usa input(); evalúa slicing de inicio, medio y final con salida exacta y reglas AST.",
@@ -1885,9 +1885,9 @@ print("Cierre:", dias[-3:])`,
     ]
   },
 
-  "ej-4-11": {
-    id: "ej-4-11",
-    title: "Ejercicio 4-11: Copia independiente de lista de feria con [:]",
+  "ej-m3-p11": {
+    id: "ej-m3-p11",
+    title: "Ejercicio M3.13: Copia independiente de lista de feria con [:]",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L4 no usa input(); evalúa copia independiente con [:] frente a alias, append() y bucles for.",
@@ -1946,9 +1946,9 @@ for item in canasta_vecino:
     ]
   },
 
-  "ej-4-12": {
-    id: "ej-4-12",
-    title: "Ejercicio 4-12: Top 3 y lista invertida de puntajes sin mutar",
+  "ej-m3-p12": {
+    id: "ej-m3-p12",
+    title: "Ejercicio M3.14: Top 3 y lista invertida de puntajes sin mutar",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M3-L4 no usa input(); combina sorted(..., reverse=True), slicing [:3] y [::-1] verificados por AST.",
@@ -1990,9 +1990,9 @@ print("Original:", puntajes)`,
     ]
   },
 
-  "ej-4-13": {
-    id: "ej-4-13",
-    title: "Ejercicio 4-13: Menú fijo de colación en tupla y reasignación",
+  "ej-m3-p13": {
+    id: "ej-m3-p13",
+    title: "Ejercicio M3.15: Menú fijo de colación en tupla y reasignación",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L5 no usa input(); evalúa definición de tupla, recorrido con for y reasignación completa de variable.",
@@ -2092,9 +2092,9 @@ print(f"Resumen: {resumen}")`,
     ]
   },
 
-  "ej-4-14": {
-    id: "ej-4-14",
-    title: "Ejercicio 4-14: Refactorizar reporte de notas según PEP 8",
+  "ej-m3-p14": {
+    id: "ej-m3-p14",
+    title: "Ejercicio M3.17: Refactorizar reporte de notas según PEP 8",
     level: 2,
     noVariableInput: true,
     noVariableInputReason: "M3-L6 no usa input(); el starter está incompleto y con mal estilo, obligando a renombrar a snake_case y completar el cálculo.",
@@ -2132,9 +2132,9 @@ print(f"Promedio: {promedio:.1f}")`,
     ]
   },
 
-  "ej-4-15": {
-    id: "ej-4-15",
-    title: "Ejercicio 4-15: Limpiar script de destinos bajo PEP 8",
+  "ej-m3-p15": {
+    id: "ej-m3-p15",
+    title: "Ejercicio M3.18: Limpiar script de destinos bajo PEP 8",
     level: 3,
     noVariableInput: true,
     noVariableInputReason: "M3-L6 no usa input(); exige refactorizar un script con estilo deficiente (2 espacios, nombres en mayúscula) a PEP 8 completo.",
@@ -2449,9 +2449,9 @@ print(f"Sin stock: {agotados}")`,
     ]
   },
 
-  "ej-5-1": {
-    id: "ej-5-1",
-    title: "Ejercicio 5-1: Descuento en la feria con and",
+  "ej-m4-p1": {
+    id: "ej-m4-p1",
+    title: "Ejercicio M4.3: Descuento en la feria con and",
     level: 1,
     description:
       "Un puesto ofrece 10 % de descuento solo si <code>monto &gt;= 10000</code> <strong>y</strong> <code>lleva_bolsa</code> es <code>True</code>. Imprime <code>Descuento aplicado</code> si cumple ambas condiciones, o <code>Sin descuento</code> en caso contrario.",
@@ -2484,9 +2484,9 @@ else:
     ]
   },
 
-  "ej-5-2": {
-    id: "ej-5-2",
-    title: "Ejercicio 5-2: Acceso con código permitido (in y or)",
+  "ej-m4-p2": {
+    id: "ej-m4-p2",
+    title: "Ejercicio M4.4: Acceso con código permitido (in y or)",
     level: 2,
     description:
       "Un vecino puede entrar al gimnasio si <code>es_socio</code> es <code>True</code> <strong>o</strong> su <code>codigo</code> está en la tupla <code>invitados = (\"INV-01\", \"INV-02\", \"INV-03\")</code>. Imprime <code>Acceso permitido</code> o <code>Acceso denegado</code>.",
@@ -2522,9 +2522,9 @@ else:
     ]
   },
 
-  "ej-5-3": {
-    id: "ej-5-3",
-    title: "Ejercicio 5-3: Alerta de viento en Valparaíso (if simple)",
+  "ej-m4-p3": {
+    id: "ej-m4-p3",
+    title: "Ejercicio M4.5: Alerta de viento en Valparaíso (if simple)",
     level: 1,
     description:
       "Si <code>viento_kmh &gt;= 45</code>, imprime <code>Alerta de viento fuerte</code>. Si el viento es menor a 45, el programa no debe imprimir nada.",
@@ -2552,9 +2552,9 @@ if viento_kmh >= 45:
     ]
   },
 
-  "ej-5-4": {
-    id: "ej-5-4",
-    title: "Ejercicio 5-4: Aprobado o reprobado en nota chilena (if-else)",
+  "ej-m4-p4": {
+    id: "ej-m4-p4",
+    title: "Ejercicio M4.6: Aprobado o reprobado en nota chilena (if-else)",
     level: 1,
     description:
       "En escala de 1.0 a 7.0, se aprueba desde <code>4.0</code> inclusive. Dada la variable <code>nota</code>, imprime <code>Aprobado</code> si <code>nota &gt;= 4.0</code>, o <code>Reprobado</code> en caso contrario.",
@@ -2584,9 +2584,9 @@ else:
     ]
   },
 
-  "ej-5-5": {
-    id: "ej-5-5",
-    title: "Ejercicio 5-5: Clasificar temperatura en Valparaíso (if-elif-else)",
+  "ej-m4-p5": {
+    id: "ej-m4-p5",
+    title: "Ejercicio M4.7: Clasificar temperatura en Valparaíso (if-elif-else)",
     level: 2,
     description:
       "Clasifica <code>temp</code> (en °C) usando <code>if-elif-else</code>:<br>• Menor a <code>12</code> → <code>Frío</code><br>• De <code>12</code> a <code>22</code> inclusive → <code>Templado</code><br>• Mayor a <code>22</code> → <code>Caluroso</code>",
@@ -2620,9 +2620,9 @@ else:
     ]
   },
 
-  "ej-5-6": {
-    id: "ej-5-6",
-    title: "Ejercicio 5-6: Tarifas de ascensor patrimonial por edad",
+  "ej-m4-p6": {
+    id: "ej-m4-p6",
+    title: "Ejercicio M4.8: Tarifas de ascensor patrimonial por edad",
     level: 2,
     description:
       "Calcula el pasaje según <code>edad</code> usando <code>if-elif-else</code> (sin <code>input()</code>):<br>• Menor a <code>6</code> → <code>Gratis</code><br>• Menor a <code>18</code> → <code>Escolar: $250</code><br>• Menor a <code>65</code> → <code>Adulto: $700</code><br>• <code>65</code> o más → <code>Adulto mayor: $350</code>",
@@ -2658,9 +2658,9 @@ else:
     ]
   },
 
-  "ej-5-7": {
-    id: "ej-5-7",
-    title: "Ejercicio 5-7: Beneficios acumulativos en boleta (múltiples if)",
+  "ej-m4-p7": {
+    id: "ej-m4-p7",
+    title: "Ejercicio M4.9: Beneficios acumulativos en boleta (múltiples if)",
     level: 3,
     description:
       "Un cliente puede acumular dos beneficios independientes sobre su <code>compra</code>:<br>• Si <code>\"palta\" in compra</code> → imprime <code>Promo palta aplicada</code>.<br>• Si <code>len(compra) &gt;= 3</code> → imprime <code>Despacho gratis</code>.<br>Usa dos <code>if</code> independientes (no <code>elif</code>) para que puedan cumplirse ambos.",
@@ -2692,9 +2692,9 @@ if len(compra) >= 3:
     ]
   },
 
-  "ej-5-8": {
-    id: "ej-5-8",
-    title: "Ejercicio 5-8: Saludo especial a administración en lista de turnos",
+  "ej-m4-p8": {
+    id: "ej-m4-p8",
+    title: "Ejercicio M4.10: Saludo especial a administración en lista de turnos",
     level: 1,
     description:
       "Recorre la lista <code>usuarios</code> con <code>for</code>. Si el usuario es <code>\"admin\"</code>, imprime <code>Hola admin, ¿ver reporte diario?</code>; para cualquier otro usuario imprime <code>Hola &lt;nombre&gt;, bienvenido.</code> (con <code>.title()</code>).",
@@ -2726,9 +2726,9 @@ for usuario in usuarios:
     ]
   },
 
-  "ej-5-9": {
-    id: "ej-5-9",
-    title: "Ejercicio 5-9: Proteger carrito vacío con if lista:",
+  "ej-m4-p9": {
+    id: "ej-m4-p9",
+    title: "Ejercicio M4.11: Proteger carrito vacío con if lista:",
     level: 2,
     description:
       "Dada la lista <code>carrito</code>, comprueba primero si tiene elementos con <code>if carrito:</code>. Si tiene elementos, recórrela con <code>for</code> imprimiendo <code>Procesando &lt;item&gt;</code>; si está vacía, imprime <code>Carrito vacío</code>.",
@@ -2760,9 +2760,9 @@ else:
     ]
   },
 
-  "ej-5-10": {
-    id: "ej-5-10",
-    title: "Ejercicio 5-10: Validar pedidos contra catálogo normalizando mayúsculas",
+  "ej-m4-p10": {
+    id: "ej-m4-p10",
+    title: "Ejercicio M4.12: Validar pedidos contra catálogo normalizando mayúsculas",
     level: 2,
     description:
       "Tienes el catálogo fijo <code>disponibles = (\"palta\", \"tomate\", \"pan\", \"queso\")</code> y la lista <code>pedidos</code>. Recorre <code>pedidos</code> con <code>for</code>: si <code>pedido.strip().lower() in disponibles</code>, imprime <code>OK: &lt;pedido limpio&gt;</code>; si no, imprime <code>Sin stock: &lt;pedido limpio&gt;</code> (en minúsculas).",
@@ -2798,9 +2798,9 @@ for pedido in pedidos:
     ]
   },
 
-  "ej-5-11": {
-    id: "ej-5-11",
-    title: "Ejercicio 5-11: Medallas y lugares del 1 al 5 (for + if-elif-else)",
+  "ej-m4-p11": {
+    id: "ej-m4-p11",
+    title: "Ejercicio M4.13: Medallas y lugares del 1 al 5 (for + if-elif-else)",
     level: 3,
     description:
       "Recorre <code>puestos = list(range(1, 6))</code> con <code>for</code>. Imprime <code>1.º Oro</code>, <code>2.º Plata</code>, <code>3.º Bronce</code> y para los demás puestos <code>&lt;n&gt;.º Participante</code>.",
@@ -2836,9 +2836,9 @@ for puesto in puestos:
     ]
   },
 
-  "ej-5-12": {
-    id: "ej-5-12",
-    title: "Ejercicio 5-12: Refactorizar rango laboral a estilo PEP 8",
+  "ej-m4-p12": {
+    id: "ej-m4-p12",
+    title: "Ejercicio M4.14: Refactorizar rango laboral a estilo PEP 8",
     level: 2,
     description:
       "Escribe una validación limpia bajo <strong>PEP 8</strong> con comparación encadenada: si <code>18 &lt;= edad &lt;= 65</code>, imprime <code>Edad laboral válida</code>; si no, imprime <code>Fuera de rango laboral</code>.",
@@ -2870,9 +2870,9 @@ else:
     ]
   },
 
-  "ej-5-13": {
-    id: "ej-5-13",
-    title: "Ejercicio 5-13: Validar cupón opcional con is None (PEP 8)",
+  "ej-m4-p13": {
+    id: "ej-m4-p13",
+    title: "Ejercicio M4.15: Validar cupón opcional con is None (PEP 8)",
     level: 3,
     description:
       "Dadas <code>activo</code> (booleano) y <code>cupon</code> (puede ser <code>None</code> o un número entero, incluso <code>0</code>), sigue PEP 8 (sin <code>== True</code> ni <code>== None</code>):<br>• Si <code>not activo</code> → imprime <code>Cuenta inactiva</code>.<br>• Si <code>cupon is None</code> → imprime <code>Sin cupón</code>.<br>• En otro caso → imprime <code>Cupón aplicado: $&lt;cupon&gt;</code>.",
@@ -2975,9 +2975,9 @@ else:
     ]
   },
 
-  "ej-6-1": {
-    id: "ej-6-1",
-    title: "Ejercicio 6-1: Lectura segura de ficha de pasajero con .get()",
+  "ej-m5-p1": {
+    id: "ej-m5-p1",
+    title: "Ejercicio M5.3: Lectura segura de ficha de pasajero con .get()",
     level: 1,
     description:
       "Dada una <code>ficha</code> de pasajero que siempre tiene <code>\"nombre\"</code> pero puede no incluir <code>\"descuento\"</code>, usa <code>ficha.get(\"descuento\", 0)</code> para imprimir <code>&lt;nombre&gt; - Descuento: $&lt;descuento&gt;</code> sin provocar <code>KeyError</code>.",
@@ -3005,9 +3005,9 @@ print(f"{ficha['nombre']} - Descuento: \${descuento}")`,
     ]
   },
 
-  "ej-6-2": {
-    id: "ej-6-2",
-    title: "Ejercicio 6-2: Actualizar inventario y quitar clave temporal con .pop()",
+  "ej-m5-p2": {
+    id: "ej-m5-p2",
+    title: "Ejercicio M5.4: Actualizar inventario y quitar clave temporal con .pop()",
     level: 2,
     description:
       "Dado el diccionario <code>stock</code>, suma <code>5</code> al valor actual de <code>\"pan\"</code> (o inicia en <code>5</code> si falta), elimina la clave <code>\"temporal\"</code> de forma segura con <code>.pop(\"temporal\", None)</code> e imprime <code>Pan: &lt;valor&gt; | Claves: &lt;len(stock)&gt;</code>.",
@@ -3036,9 +3036,9 @@ print(f"Pan: {stock['pan']} | Claves: {len(stock)}")`,
     ]
   },
 
-  "ej-6-3": {
-    id: "ej-6-3",
-    title: "Ejercicio 6-3: Fusionar configuración base y de usuario con |",
+  "ej-m5-p3": {
+    id: "ej-m5-p3",
+    title: "Ejercicio M5.5: Fusionar configuración base y de usuario con |",
     level: 2,
     description:
       "Dados dos diccionarios <code>base</code> y <code>usuario</code>, fúsionalos en <code>config = base | usuario</code> (sin mutar <code>base</code>) e imprime <code>Tema: &lt;tema&gt; | Idioma: &lt;idioma&gt; | Base intacta: &lt;base['tema']&gt;</code>.",
@@ -3068,9 +3068,9 @@ print(f"Tema: {config['tema']} | Idioma: {config['idioma']} | Base intacta: {bas
     ]
   },
 
-  "ej-6-4": {
-    id: "ej-6-4",
-    title: "Ejercicio 6-4: Glosario técnico ordenado alfabéticamente",
+  "ej-m5-p4": {
+    id: "ej-m5-p4",
+    title: "Ejercicio M5.6: Glosario técnico ordenado alfabéticamente",
     level: 1,
     description:
       "Dado el diccionario <code>glosario</code>, recórrelo en orden alfabético por clave usando <code>sorted(glosario)</code> e imprime cada entrada con el formato <code>&lt;término&gt;: &lt;definición&gt;</code>. Si está vacío, imprime <code>Glosario vacío</code>.",
@@ -3102,9 +3102,9 @@ else:
     ]
   },
 
-  "ej-6-5": {
-    id: "ej-6-5",
-    title: "Ejercicio 6-5: Comunas únicas y total en encuesta de campeonato",
+  "ej-m5-p5": {
+    id: "ej-m5-p5",
+    title: "Ejercicio M5.7: Comunas únicas y total en encuesta de campeonato",
     level: 2,
     description:
       "Dado el diccionario <code>sedes</code> (<code>{equipo: comuna}</code>), imprime en la primera línea la lista ordenada de comunas únicas usando <code>sorted(set(sedes.values()))</code> y en la segunda línea <code>Equipos: &lt;len(sedes)&gt;</code>.",
@@ -3131,9 +3131,9 @@ print(f"Equipos: {len(sedes)}")`,
     ]
   },
 
-  "ej-6-6": {
-    id: "ej-6-6",
-    title: "Ejercicio 6-6: Limpiar cuentas de prueba sin RuntimeError",
+  "ej-m5-p6": {
+    id: "ej-m5-p6",
+    title: "Ejercicio M5.8: Limpiar cuentas de prueba sin RuntimeError",
     level: 3,
     description:
       "Dado el diccionario <code>cuentas</code>, elimina todas las claves que comiencen con <code>\"test_\"</code> iterando sobre una copia en lista <code>list(cuentas.keys())</code> (para evitar <code>RuntimeError</code>). Imprime al final la lista ordenada de claves restantes con <code>sorted(cuentas)</code>.",
@@ -3165,9 +3165,9 @@ print(sorted(cuentas))`,
     ]
   },
 
-  "ej-6-7": {
-    id: "ej-6-7",
-    title: "Ejercicio 6-7: Sumar ventas en una lista de diccionarios",
+  "ej-m5-p7": {
+    id: "ej-m5-p7",
+    title: "Ejercicio M5.9: Sumar ventas en una lista de diccionarios",
     level: 1,
     description:
       "Dada la lista de diccionarios <code>puestos</code> (cada uno con <code>\"nombre\"</code> y <code>\"ventas\"</code>), recórrela con <code>for</code> acumulando <code>total</code> e imprime <code>Total feria: $&lt;total&gt;</code>.",
@@ -3204,9 +3204,9 @@ print(f"Total feria: \${total}")`,
     ]
   },
 
-  "ej-6-8": {
-    id: "ej-6-8",
-    title: "Ejercicio 6-8: Recorrer un diccionario de listas (pasillos de feria)",
+  "ej-m5-p8": {
+    id: "ej-m5-p8",
+    title: "Ejercicio M5.10: Recorrer un diccionario de listas (pasillos de feria)",
     level: 2,
     description:
       "Dado el diccionario de listas <code>pasillos</code> (<code>{pasillo: [productos]}</code>), recórrelo en orden alfabético por clave usando <code>sorted(pasillos)</code> e imprime cada línea con formato <code>&lt;pasillo&gt;: &lt;cantidad&gt; productos</code>.",
@@ -3239,9 +3239,9 @@ for pasillo in sorted(pasillos):
     ]
   },
 
-  "ej-6-9": {
-    id: "ej-6-9",
-    title: "Ejercicio 6-9: Lectura segura encadenada en diccionario de diccionarios",
+  "ej-m5-p9": {
+    id: "ej-m5-p9",
+    title: "Ejercicio M5.11: Lectura segura encadenada en diccionario de diccionarios",
     level: 2,
     description:
       "Dado <code>pasajeros</code> (diccionario de diccionarios) y una clave <code>usuario</code>, usa <code>pasajeros.get(usuario, {}).get(\"comuna\", \"Desconocida\")</code> para imprimir <code>Comuna: &lt;valor&gt;</code> sin lanzar <code>KeyError</code>.",
@@ -3276,9 +3276,9 @@ print(f"Comuna: {comuna}")`,
     ]
   },
 
-  "ej-6-10": {
-    id: "ej-6-10",
-    title: "Ejercicio 6-10: Agrupar pedidos por comuna con .setdefault()",
+  "ej-m5-p10": {
+    id: "ej-m5-p10",
+    title: "Ejercicio M5.12: Agrupar pedidos por comuna con .setdefault()",
     level: 2,
     description:
       "Dada la lista de tuplas <code>entregas</code> con pares <code>(comuna, cliente)</code>, agrupa los clientes en un diccionario <code>por_comuna = {}</code> usando <code>por_comuna.setdefault(comuna, []).append(cliente)</code>. Luego imprime cada comuna ordenada con <code>sorted(por_comuna)</code>: <code>&lt;comuna&gt;: &lt;lista&gt;</code>.",
@@ -3311,9 +3311,9 @@ for comuna in sorted(por_comuna):
     ]
   },
 
-  "ej-6-11": {
-    id: "ej-6-11",
-    title: "Ejercicio 6-11: Ranking del campeonato ordenado por puntaje (sin lambda)",
+  "ej-m5-p11": {
+    id: "ej-m5-p11",
+    title: "Ejercicio M5.13: Ranking del campeonato ordenado por puntaje (sin lambda)",
     level: 3,
     description:
       "Dado el diccionario <code>tabla</code> (<code>{equipo: puntos}</code>), construye una lista <code>pares = []</code> con tuplas <code>(puntos, equipo)</code> usando <code>.items()</code> y recórrela ordenada de mayor a menor con <code>sorted(pares, reverse=True)</code> imprimiendo <code>&lt;equipo&gt;: &lt;puntos&gt; pts</code>.",
@@ -3347,9 +3347,9 @@ for puntos, equipo in sorted(pares, reverse=True):
     ]
   },
 
-  "ej-6-12": {
-    id: "ej-6-12",
-    title: "Ejercicio 6-12: Copia profunda con deepcopy() y verificación is vs ==",
+  "ej-m5-p12": {
+    id: "ej-m5-p12",
+    title: "Ejercicio M5.14: Copia profunda con deepcopy() y verificación is vs ==",
     level: 3,
     description:
       "Dado el diccionario anidado <code>original</code> con una lista interna bajo <code>\"compras\"</code>, crea <code>clon = copy.deepcopy(original)</code>, agrega <code>\"palta\"</code> a <code>clon[\"compras\"]</code> e imprime exactamente tres líneas:<br>1) <code>Mismo objeto: False</code> (evaluando <code>clon is original</code>)<br>2) <code>Misma lista interna: False</code> (evaluando <code>clon['compras'] is original['compras']</code>)<br>3) <code>Original intacto: &lt;original['compras']&gt;</code>",
@@ -3386,10 +3386,10 @@ print(f"Original intacto: {original['compras']}")`,
     ]
   },
 
-  "ej-7-1": {
-    id: "ej-7-1",
+  "ej-m6-p1": {
+    id: "ej-m6-p1",
     level: 1,
-    title: "Ejercicio 7-1: Pedido de empanada en el kiosco",
+    title: "Ejercicio M6.1: Pedido de empanada en el kiosco",
     description:
       "Pregunta al cliente qué sabor de empanada desea usando <code>input()</code>, limpia espacios y pasa a minúsculas con <code>.strip().lower()</code>, e imprime exactamente <code>Preparando tu empanada de &lt;sabor&gt;.</code>.",
     filename: "ejercicio_7_1.py",
@@ -3426,10 +3426,10 @@ print(f"Preparando tu empanada de {sabor}.")`,
     ]
   },
 
-  "ej-7-2": {
-    id: "ej-7-2",
+  "ej-m6-p2": {
+    id: "ej-m6-p2",
     level: 2,
-    title: "Ejercicio 7-2: Reserva de mesa en la picada",
+    title: "Ejercicio M6.2: Reserva de mesa en la picada",
     description:
       "Pide cuántas personas vienen a almorzar usando <code>int(input())</code>. Si son <strong>más de 8</strong>, imprime <code>Deberán esperar por una mesa grande.</code>; en caso contrario (8 o menos), imprime <code>Tu mesa está lista.</code>.",
     filename: "ejercicio_7_2.py",
@@ -3471,10 +3471,10 @@ else:
     ]
   },
 
-  "ej-7-3": {
-    id: "ej-7-3",
+  "ej-m6-p3": {
+    id: "ej-m6-p3",
     level: 3,
-    title: "Ejercicio 7-3: Boleto con cupón cada 10 clientes",
+    title: "Ejercicio M6.3: Boleto con cupón cada 10 clientes",
     description:
       "Pide un número de turno entero con <code>int(input())</code> y usa el operador módulo (<code>%</code>) para comprobar si es múltiplo de 10. Imprime <code>&lt;numero&gt; gana cupón</code> si el resto es 0, o <code>&lt;numero&gt; sin cupón</code> en caso contrario.",
     filename: "ejercicio_7_3.py",
@@ -3517,10 +3517,10 @@ else:
     ]
   },
 
-  "ej-7-4": {
-    id: "ej-7-4",
+  "ej-m6-p4": {
+    id: "ej-m6-p4",
     level: 1,
-    title: "Ejercicio 7-4: Comanda de empanadas con centinela",
+    title: "Ejercicio M6.4: Comanda de empanadas con centinela",
     description:
       "Usa un bucle <code>while</code> para pedir rellenos de empanada con <code>input().strip().lower()</code> hasta que el usuario escriba <code>'fin'</code>. Por cada relleno válido imprime <code>Agregado: &lt;relleno&gt;</code> y al terminar imprime <code>Comanda cerrada.</code>.",
     filename: "ejercicio_7_4.py",
@@ -3564,10 +3564,10 @@ print("Comanda cerrada.")`,
     ]
   },
 
-  "ej-7-5": {
-    id: "ej-7-5",
+  "ej-m6-p5": {
+    id: "ej-m6-p5",
     level: 2,
-    title: "Ejercicio 7-5: Boletería de teatro por edad",
+    title: "Ejercicio M6.5: Boletería de teatro por edad",
     description:
       "En un bucle <code>while</code>, pide la edad (o <code>'fin'</code> para cerrar). Convierte cada edad con <code>int()</code> e imprime: <code>Gratis ($0)</code> si es menor de 3, <code>Entrada: $3000</code> si está entre 3 y 12 inclusive, o <code>Entrada: $5000</code> si es mayor de 12.",
     filename: "ejercicio_7_5.py",
@@ -3616,10 +3616,10 @@ print("Comanda cerrada.")`,
     ]
   },
 
-  "ej-7-6": {
-    id: "ej-7-6",
+  "ej-m6-p6": {
+    id: "ej-m6-p6",
     level: 2,
-    title: "Ejercicio 7-6: Validación de clave con break y límite de intentos",
+    title: "Ejercicio M6.6: Validación de clave con break y límite de intentos",
     description:
       "Usa un bucle <code>while</code> con <code>break</code> para pedir una clave con <code>input().strip().lower()</code> (máximo 3 intentos). Si escribe <code>'fin'</code>, imprime <code>Operación cancelada.</code> y sal; si acierta <code>'4321'</code>, imprime <code>Acceso concedido.</code> y sal; si agota los 3 intentos sin acertar, imprime <code>Cuenta bloqueada.</code>.",
     filename: "ejercicio_7_6.py",
@@ -3669,10 +3669,10 @@ else:
     ]
   },
 
-  "ej-7-7": {
-    id: "ej-7-7",
+  "ej-m6-p7": {
+    id: "ej-m6-p7",
     level: 3,
-    title: "Ejercicio 7-7: Domar el bucle infinito con tope por teclado",
+    title: "Ejercicio M6.7: Domar el bucle infinito con tope por teclado",
     description:
       "Lee un entero <code>limite = int(input())</code> y corrige el bucle <code>while</code> para que imprima los números del <code>1</code> hasta <code>limite</code> (uno por línea) sin caer en bucle infinito, y luego imprima <code>Fin</code>. Agrega un comentario <code>#</code> explicando qué pasaría si faltara <code>x += 1</code>.",
     filename: "ejercicio_7_7.py",
@@ -3720,10 +3720,10 @@ print("Fin")`,
     ]
   },
 
-  "ej-7-8": {
-    id: "ej-7-8",
+  "ej-m6-p8": {
+    id: "ej-m6-p8",
     level: 1,
-    title: "Ejercicio 7-8: Cola de sanguchería con while y pop()",
+    title: "Ejercicio M6.8: Cola de sanguchería con while y pop()",
     description:
       "Recibes una lista <code>pedidos</code>. Usa <code>while pedidos:</code> junto con <code>pedidos.pop()</code> y <code>terminados.append()</code> para preparar cada sándwich imprimiendo <code>Preparado: &lt;pedido&gt;</code> y al final <code>Total preparados: &lt;n&gt;</code>.",
     filename: "ejercicio_7_8.py",
@@ -3774,10 +3774,10 @@ print(f"Total preparados: {len(terminados)}")`,
     ]
   },
 
-  "ej-7-9": {
-    id: "ej-7-9",
+  "ej-m6-p9": {
+    id: "ej-m6-p9",
     level: 2,
-    title: "Ejercicio 7-9: Sin humitas en la picada",
+    title: "Ejercicio M6.9: Sin humitas en la picada",
     description:
       "Recibes una lista <code>pedidos</code> que puede contener <code>'humita'</code> varias veces (incluso seguidas). Elimina todas las apariciones usando <code>while 'humita' in pedidos:</code> y <code>pedidos.remove('humita')</code>, e imprime <code>Disponibles: &lt;lista&gt;</code>.",
     filename: "ejercicio_7_9.py",
@@ -3819,10 +3819,10 @@ print("Disponibles:", pedidos)`,
     ]
   },
 
-  "ej-7-10": {
-    id: "ej-7-10",
+  "ej-m6-p10": {
+    id: "ej-m6-p10",
     level: 3,
-    title: "Ejercicio 7-10: Encuesta de destinos latinoamericanos",
+    title: "Ejercicio M6.10: Encuesta de destinos latinoamericanos",
     description:
       "Crea una encuesta con un diccionario <code>respuestas = {}</code> y un bucle <code>while</code>: en cada vuelta lee <code>nombre</code> y <code>destino</code> con <code>input().strip()</code>, guárdalos en <code>respuestas[nombre] = destino</code> y pregunta si continúa (<code>'si'</code>/<code>'no'</code>). Al finalizar, imprime cada par como <code>&lt;nombre&gt; -&gt; &lt;destino&gt;</code>.",
     filename: "ejercicio_7_10.py",
@@ -4066,10 +4066,10 @@ print(f"Total: \${total}")`,
     ]
   },
 
-  "ej-8-1": {
-    id: "ej-8-1",
+  "ej-m7-p1": {
+    id: "ej-m7-p1",
     level: 1,
-    title: "Ejercicio 8-1: Aviso de feria con función",
+    title: "Ejercicio M7.1: Aviso de feria con función",
     description:
       "Define una función <code>mostrar_mensaje(tema=\"funciones\")</code> con docstring que imprima <code>Hoy practico &lt;tema&gt; en Python.</code> y llámala al menos una vez al final del archivo.",
     filename: "ejercicio_8_1.py",
@@ -4112,10 +4112,10 @@ mostrar_mensaje()`,
     ]
   },
 
-  "ej-8-2": {
-    id: "ej-8-2",
+  "ej-m7-p2": {
+    id: "ej-m7-p2",
     level: 2,
-    title: "Ejercicio 8-2: Saludo de biblioteca con parámetro",
+    title: "Ejercicio M7.2: Saludo de biblioteca con parámetro",
     description:
       "Escribe una función <code>libro_favorito(titulo)</code> que imprima <code>Recomendación del día: &lt;titulo&gt;.</code> usando el parámetro recibido, y llámala con un título de ejemplo.",
     filename: "ejercicio_8_2.py",
@@ -4157,10 +4157,10 @@ libro_favorito("Pedro Páramo")`,
     ]
   },
 
-  "ej-8-3": {
-    id: "ej-8-3",
+  "ej-m7-p3": {
+    id: "ej-m7-p3",
     level: 1,
-    title: "Ejercicio 8-3: Etiqueta de polera (posicional y keyword)",
+    title: "Ejercicio M7.3: Etiqueta de polera (posicional y keyword)",
     description:
       "Crea <code>hacer_camiseta(talla, mensaje)</code> que imprima <code>Talla &lt;talla&gt;: &lt;mensaje&gt;</code>. Llámala una vez con argumentos posicionales y otra con argumentos con nombre (<code>talla=...</code>, <code>mensaje=...</code>).",
     filename: "ejercicio_8_3.py",
@@ -4204,10 +4204,10 @@ hacer_camiseta(mensaje="Código limpio", talla="L")`,
     ]
   },
 
-  "ej-8-4": {
-    id: "ej-8-4",
+  "ej-m7-p4": {
+    id: "ej-m7-p4",
     level: 2,
-    title: "Ejercicio 8-4: Estampado con valores por defecto",
+    title: "Ejercicio M7.4: Estampado con valores por defecto",
     description:
       "Define <code>hacer_camiseta(talla=\"L\", mensaje=\"Hecho en Python\")</code> para que imprima <code>Talla &lt;talla&gt; | &lt;mensaje&gt;</code> y llámala al menos una vez aprovechando sus valores por defecto.",
     filename: "ejercicio_8_4.py",
@@ -4251,10 +4251,10 @@ hacer_camiseta(talla="M")`,
     ]
   },
 
-  "ej-8-5": {
-    id: "ej-8-5",
+  "ej-m7-p5": {
+    id: "ej-m7-p5",
     level: 2,
-    title: "Ejercicio 8-5: Ruta de ciudades con país por defecto",
+    title: "Ejercicio M7.5: Ruta de ciudades con país por defecto",
     description:
       "Crea <code>describir_ciudad(ciudad, pais=\"Chile\")</code> que imprima <code>&lt;ciudad&gt; está en &lt;pais&gt;.</code> usando los parámetros recibidos, y llámala al menos una vez.",
     filename: "ejercicio_8_5.py",
@@ -4298,10 +4298,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-6": {
-    id: "ej-8-6",
+  "ej-m7-p6": {
+    id: "ej-m7-p6",
     level: 1,
-    title: "Ejercicio 8-6: Formatear ciudad y país con return",
+    title: "Ejercicio M7.6: Formatear ciudad y país con return",
     description:
       "Escribe una función <code>ciudad_pais(ciudad, pais)</code> que <strong>devuelva</strong> (con <code>return</code>, sin imprimir adentro) la cadena <code>\"&lt;Ciudad&gt;, &lt;Pais&gt;\"</code> aplicando <code>.strip().title()</code> a ambos parámetros.",
     filename: "ejercicio_8_6.py",
@@ -4342,10 +4342,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-7": {
-    id: "ej-8-7",
+  "ej-m7-p7": {
+    id: "ej-m7-p7",
     level: 2,
-    title: "Ejercicio 8-7: Calculadora de tarifa de colectivo",
+    title: "Ejercicio M7.7: Calculadora de tarifa de colectivo",
     description:
       "Define <code>calcular_tarifa(tramos, tarifa_base=750, estudiante=False)</code> que <strong>devuelva</strong> el valor entero del pasaje: <code>tramos * tarifa_base</code>, o la mitad entera (<code>// 2</code>) si <code>estudiante</code> es <code>True</code>. Si <code>tramos &lt;= 0</code>, devuelve <code>0</code>.",
     filename: "ejercicio_8_7.py",
@@ -4392,10 +4392,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-8": {
-    id: "ej-8-8",
+  "ej-m7-p8": {
+    id: "ej-m7-p8",
     level: 3,
-    title: "Ejercicio 8-8: Ficha de álbum musical en diccionario",
+    title: "Ejercicio M7.8: Ficha de álbum musical en diccionario",
     description:
       "Crea <code>crear_album(artista, titulo, canciones=None)</code> que <strong>devuelva</strong> un diccionario con claves <code>'artista'</code> y <code>'titulo'</code>. Solo si <code>canciones</code> no es <code>None</code>, agrega también la clave <code>'canciones'</code>.",
     filename: "ejercicio_8_8.py",
@@ -4440,10 +4440,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-9": {
-    id: "ej-8-9",
+  "ej-m7-p9": {
+    id: "ej-m7-p9",
     level: 1,
-    title: "Ejercicio 8-9: Normalizar lista de nombres (función pura)",
+    title: "Ejercicio M7.9: Normalizar lista de nombres (función pura)",
     description:
       "Escribe una función pura <code>normalizar_nombres(nombres)</code> que recorra la lista recibida y <strong>devuelva una lista nueva</strong> con cada nombre limpio con <code>.strip().title()</code>, sin modificar la lista original.",
     filename: "ejercicio_8_9.py",
@@ -4487,10 +4487,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-10": {
-    id: "ej-8-10",
+  "ej-m7-p10": {
+    id: "ej-m7-p10",
     level: 2,
-    title: "Ejercicio 8-10: Despachar cola de pedidos (mutadora)",
+    title: "Ejercicio M7.10: Despachar cola de pedidos (mutadora)",
     description:
       "Escribe <code>despachar_pedidos(pendientes, despachados)</code> que use <code>while pendientes:</code> y <code>.pop()</code> para mover todos los elementos de <code>pendientes</code> hacia <code>despachados</code>.",
     filename: "ejercicio_8_10.py",
@@ -4533,10 +4533,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-11": {
-    id: "ej-8-11",
+  "ej-m7-p11": {
+    id: "ej-m7-p11",
     level: 3,
-    title: "Ejercicio 8-11: Proteger la lista original con copia",
+    title: "Ejercicio M7.11: Proteger la lista original con copia",
     description:
       "Escribe <code>simular_despacho(pendientes)</code> que copie la lista recibida con <code>pendientes[:]</code>, vacíe solo la copia con <code>while</code> y <code>.pop()</code> hacia una lista nueva y la <strong>devuelva</strong> con <code>return</code>, manteniendo intacta la lista <code>pendientes</code> del llamador.",
     filename: "ejercicio_8_11.py",
@@ -4581,10 +4581,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-12": {
-    id: "ej-8-12",
+  "ej-m7-p12": {
+    id: "ej-m7-p12",
     level: 1,
-    title: "Ejercicio 8-12: Sumar compras con *montos (*args)",
+    title: "Ejercicio M7.12: Sumar compras con *montos (*args)",
     description:
       "Define <code>sumar_boletas(*montos)</code> que acepte cualquier cantidad de montos numéricos y <strong>devuelva</strong> su suma total (<code>0</code> si no se pasa ningún argumento).",
     filename: "ejercicio_8_12.py",
@@ -4628,10 +4628,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-13": {
-    id: "ej-8-13",
+  "ej-m7-p13": {
+    id: "ej-m7-p13",
     level: 2,
-    title: "Ejercicio 8-13: Perfil de estudiante (**extras)",
+    title: "Ejercicio M7.13: Perfil de estudiante (**extras)",
     description:
       "Escribe <code>crear_perfil(nombre, apellido, **extras)</code> que <strong>devuelva</strong> un diccionario con <code>'nombre'</code>, <code>'apellido'</code> y todos los pares clave-valor recibidos en <code>**extras</code>.",
     filename: "ejercicio_8_13.py",
@@ -4674,10 +4674,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-14": {
-    id: "ej-8-14",
+  "ej-m7-p14": {
+    id: "ej-m7-p14",
     level: 3,
-    title: "Ejercicio 8-14: Ficha de vehículo con *args y **kwargs",
+    title: "Ejercicio M7.14: Ficha de vehículo con *args y **kwargs",
     description:
       "Define <code>registrar_vehiculo(marca, modelo, *accesorios, **detalles)</code> que <strong>devuelva</strong> un diccionario con claves <code>'marca'</code>, <code>'modelo'</code>, <code>'accesorios'</code> (la tupla recibida) y todas las claves de <code>**detalles</code>.",
     filename: "ejercicio_8_14.py",
@@ -4724,10 +4724,10 @@ describir_ciudad("Cusco", "Perú")`,
     ]
   },
 
-  "ej-8-15": {
-    id: "ej-8-15",
+  "ej-m7-p15": {
+    id: "ej-m7-p15",
     level: 2,
-    title: "Ejercicio 8-15: Importar funciones de cálculo desde módulo propio",
+    title: "Ejercicio M7.15: Importar funciones de cálculo desde módulo propio",
     description:
       "En <code>main.py</code>, importa <code>aplicar_descuento</code> desde <code>precios.py</code> y define una función <code>cobrar(monto, porcentaje)</code> en <code>main.py</code> que llame a <code>aplicar_descuento</code> y devuelva el total final.",
     mainFile: "main.py",
@@ -4782,10 +4782,10 @@ def cobrar(monto, porcentaje):
     ]
   },
 
-  "ej-8-16": {
-    id: "ej-8-16",
+  "ej-m7-p16": {
+    id: "ej-m7-p16",
     level: 2,
-    title: "Ejercicio 8-16: Importar con alias desde mimodulo.py",
+    title: "Ejercicio M7.16: Importar con alias desde mimodulo.py",
     description:
       "En <code>main.py</code>, importa <code>formatear_saludo</code> desde <code>mimodulo.py</code> usando un alias (<code>as</code>) y crea una función <code>saludar_persona(nombre)</code> que llame al alias y devuelva el texto resultante.",
     mainFile: "main.py",
@@ -4840,10 +4840,10 @@ def saludar_persona(nombre):
     ]
   },
 
-  "ej-8-17": {
-    id: "ej-8-17",
+  "ej-m7-p17": {
+    id: "ej-m7-p17",
     level: 2,
-    title: "Ejercicio 8-17: Refactorizar una función a PEP 8",
+    title: "Ejercicio M7.17: Refactorizar una función a PEP 8",
     description:
       "Corrige el código inicial para que cumpla PEP 8: renombra la función a <code>mostrar_ciudad(ciudad, pais=\"Chile\")</code> (<code>snake_case</code>), agrega un docstring <code>\"\"\"...\"\"\"</code>, usa 4 espacios de indentación, quita los espacios alrededor de <code>=</code> y devuelve <code>f\"{ciudad} ({pais})\"</code> con <code>return</code>.",
     filename: "ejercicio_8_17.py",
@@ -4935,10 +4935,10 @@ def total_con_iva(monto, tasa=0.19):
     ]
   },
 
-  "ej-9-1": {
-    id: "ej-9-1",
+  "ej-m8-p1": {
+    id: "ej-m8-p1",
     level: 1,
-    title: "Ejercicio 9-1: Clase Picada con métodos básicos",
+    title: "Ejercicio M8.1: Clase Picada con métodos básicos",
     description:
       "Crea una clase <code>Restaurante</code> con <code>__init__(self, nombre, cocina)</code> que guarde ambos atributos, y dos métodos que <strong>devuelvan</strong> texto con <code>return</code>: <code>describir(self)</code> devolviendo <code>&lt;nombre&gt; sirve cocina &lt;cocina&gt;.</code> y <code>abrir(self)</code> devolviendo <code>&lt;nombre&gt; está abierto.</code>.",
     filename: "ejercicio_9_1.py",
@@ -4990,10 +4990,10 @@ def total_con_iva(monto, tasa=0.19):
     ]
   },
 
-  "ej-9-2": {
-    id: "ej-9-2",
+  "ej-m8-p2": {
+    id: "ej-m8-p2",
     level: 2,
-    title: "Ejercicio 9-2: Múltiples instancias de CuentaKiosco",
+    title: "Ejercicio M8.2: Múltiples instancias de CuentaKiosco",
     description:
       "Define la clase <code>CuentaKiosco</code> con <code>__init__(self, titular, saldo=0)</code>, un método <code>cargar(self, monto)</code> que sume <code>monto</code> a <code>self.saldo</code> solo si <code>monto &gt; 0</code> y devuelva el saldo, y <code>resumen(self)</code> que devuelva <code>&lt;titular&gt;: $&lt;saldo&gt;</code>.",
     filename: "ejercicio_9_2.py",
@@ -5046,10 +5046,10 @@ def total_con_iva(monto, tasa=0.19):
     ]
   },
 
-  "ej-9-3": {
-    id: "ej-9-3",
+  "ej-m8-p3": {
+    id: "ej-m8-p3",
     level: 2,
-    title: "Ejercicio 9-3: Clase Usuario de comunidad",
+    title: "Ejercicio M8.3: Clase Usuario de comunidad",
     description:
       "Crea la clase <code>Usuario</code> con <code>__init__(self, nombre, apellido, ciudad)</code> y dos métodos con <code>return</code>: <code>nombre_completo(self)</code> devolviendo <code>&lt;Nombre&gt; &lt;Apellido&gt;</code> (con <code>.title()</code>) y <code>saludar(self)</code> devolviendo <code>Hola, &lt;Nombre&gt; de &lt;Ciudad&gt;!</code>.",
     filename: "ejercicio_9_3.py",
@@ -5101,10 +5101,10 @@ def total_con_iva(monto, tasa=0.19):
     ]
   },
 
-  "ej-9-4": {
-    id: "ej-9-4",
+  "ej-m8-p4": {
+    id: "ej-m8-p4",
     level: 2,
-    title: "Ejercicio 9-4: Control de comensales atendidos",
+    title: "Ejercicio M8.4: Control de comensales atendidos",
     description:
       "Amplía <code>Restaurante</code> con un atributo inicial <code>self.clientes_atendidos = 0</code> en <code>__init__(self, nombre, cocina)</code>, un método <code>fijar_atendidos(self, cantidad)</code> que solo actualice si <code>cantidad &gt;= self.clientes_atendidos</code> y <code>sumar_atendidos(self, nuevos)</code> que sume solo si <code>nuevos &gt; 0</code>.",
     filename: "ejercicio_9_4.py",
@@ -5162,10 +5162,10 @@ def total_con_iva(monto, tasa=0.19):
     ]
   },
 
-  "ej-9-5": {
-    id: "ej-9-5",
+  "ej-m8-p5": {
+    id: "ej-m8-p5",
     level: 2,
-    title: "Ejercicio 9-5: Contador de intentos de acceso",
+    title: "Ejercicio M8.5: Contador de intentos de acceso",
     description:
       "Crea la clase <code>CuentaUsuario</code> con <code>__init__(self, alias)</code> que inicialice <code>self.intentos = 0</code>, un método <code>registrar_intento(self)</code> que incremente en 1 y devuelva <code>self.intentos</code>, y <code>reiniciar_intentos(self)</code> que lo deje en <code>0</code>.",
     filename: "ejercicio_9_5.py",
@@ -5217,10 +5217,10 @@ def total_con_iva(monto, tasa=0.19):
     ]
   },
 
-  "ej-9-6": {
-    id: "ej-9-6",
+  "ej-m8-p6": {
+    id: "ej-m8-p6",
     level: 1,
-    title: "Ejercicio 9-6: Subclase Heladeria heredando de Restaurante",
+    title: "Ejercicio M8.6: Subclase Heladeria heredando de Restaurante",
     description:
       "Crea una clase base <code>Restaurante(nombre, cocina)</code> y una subclase <code>Heladeria(Restaurante)</code> cuyo <code>__init__(self, nombre, sabores=None)</code> llame a <code>super().__init__(nombre, \"heladería\")</code>, guarde una copia de <code>sabores</code> (o <code>[]</code> si es <code>None</code>) y tenga <code>listar_sabores(self)</code> devolviendo los sabores unidos con <code>\", \"</code>.",
     filename: "ejercicio_9_6.py",
@@ -5277,10 +5277,10 @@ class Heladeria(Restaurante):
     ]
   },
 
-  "ej-9-7": {
-    id: "ej-9-7",
+  "ej-m8-p7": {
+    id: "ej-m8-p7",
     level: 2,
-    title: "Ejercicio 9-7: Subclase Administrador con permisos",
+    title: "Ejercicio M8.7: Subclase Administrador con permisos",
     description:
       "Crea <code>Usuario(nombre)</code> y la subclase <code>Administrador(Usuario)</code> cuyo <code>__init__(self, nombre, permisos=None)</code> llame a <code>super().__init__(nombre)</code> y guarde <code>self.permisos</code>. Agrega <code>tiene_permiso(self, accion)</code> que devuelva <code>True</code> si <code>accion in self.permisos</code>.",
     filename: "ejercicio_9_7.py",
@@ -5335,10 +5335,10 @@ class Administrador(Usuario):
     ]
   },
 
-  "ej-9-8": {
-    id: "ej-9-8",
+  "ej-m8-p8": {
+    id: "ej-m8-p8",
     level: 2,
-    title: "Ejercicio 9-8: Composición con clase Privilegios",
+    title: "Ejercicio M8.8: Composición con clase Privilegios",
     description:
       "Aplica composición: define <code>Privilegios(lista=None)</code> con método <code>contar(self)</code> que devuelva cuántos privilegios tiene, y <code>Admin(nombre, lista=None)</code> que guarde <code>self.privilegios = Privilegios(lista)</code> como atributo.",
     filename: "ejercicio_9_8.py",
@@ -5390,10 +5390,10 @@ class Admin:
     ]
   },
 
-  "ej-9-9": {
-    id: "ej-9-9",
+  "ej-m8-p9": {
+    id: "ej-m8-p9",
     level: 3,
-    title: "Ejercicio 9-9: Mejorar batería en BusElectrico (composición)",
+    title: "Ejercicio M8.9: Mejorar batería en BusElectrico (composición)",
     description:
       "Define <code>Bateria(kwh=120)</code> con <code>autonomia(self)</code> devolviendo <code>self.kwh * 2</code> y <code>mejorar(self)</code> que suba <code>self.kwh</code> a <code>250</code> solo si es menor que <code>250</code>. Luego define <code>BusElectrico(marca, kwh=120)</code> que guarde <code>self.bateria = Bateria(kwh)</code>.",
     filename: "ejercicio_9_9.py",
@@ -5451,10 +5451,10 @@ class BusElectrico:
     ]
   },
 
-  "ej-9-10": {
-    id: "ej-9-10",
+  "ej-m8-p10": {
+    id: "ej-m8-p10",
     level: 1,
-    title: "Ejercicio 9-10: Importar clase Restaurante desde módulo",
+    title: "Ejercicio M8.10: Importar clase Restaurante desde módulo",
     description:
       "En <code>main.py</code>, importa <code>Restaurante</code> desde <code>restaurante.py</code> y define una función <code>crear_resumen(nombre, cocina)</code> que instancie <code>Restaurante</code> y devuelva <code>r.describir()</code>.",
     mainFile: "main.py",
@@ -5518,10 +5518,10 @@ def crear_resumen(nombre, cocina):
     ]
   },
 
-  "ej-9-11": {
-    id: "ej-9-11",
+  "ej-m8-p11": {
+    id: "ej-m8-p11",
     level: 2,
-    title: "Ejercicio 9-11: Importar Admin desde módulo usuarios",
+    title: "Ejercicio M8.11: Importar Admin desde módulo usuarios",
     description:
       "En <code>main.py</code>, importa <code>Admin</code> desde <code>usuarios.py</code> y define <code>total_permisos(nombre, lista)</code> que cree una instancia de <code>Admin</code> y devuelva <code>len(admin.permisos)</code>.",
     mainFile: "main.py",
@@ -5579,10 +5579,10 @@ def total_permisos(nombre, lista):
     ]
   },
 
-  "ej-9-12": {
-    id: "ej-9-12",
+  "ej-m8-p12": {
+    id: "ej-m8-p12",
     level: 3,
-    title: "Ejercicio 9-12: Cadena de dos módulos (base -> subclase -> main)",
+    title: "Ejercicio M8.12: Cadena de dos módulos (base -> subclase -> main)",
     description:
       "En <code>main.py</code>, importa <code>BusElectrico</code> desde <code>electrico.py</code> (que a su vez hereda de <code>vehiculo.py</code>) y define <code>resumen_bus(marca, kwh)</code> devolviendo <code>bus.describir()</code>.",
     mainFile: "main.py",
@@ -5658,10 +5658,10 @@ def resumen_bus(marca, kwh):
     ]
   },
 
-  "ej-9-13": {
-    id: "ej-9-13",
+  "ej-m8-p13": {
+    id: "ej-m8-p13",
     level: 1,
-    title: "Ejercicio 9-13: Clase Dado usando random.randint",
+    title: "Ejercicio M8.13: Clase Dado usando random.randint",
     description:
       "Importa <code>random</code> y crea la clase <code>Dado</code> con <code>__init__(self, caras=6)</code> y el método <code>lanzar(self)</code> que devuelva <code>random.randint(1, self.caras)</code>.",
     filename: "ejercicio_9_13.py",
@@ -5714,10 +5714,10 @@ class Dado:
     ]
   },
 
-  "ej-9-14": {
-    id: "ej-9-14",
+  "ej-m8-p14": {
+    id: "ej-m8-p14",
     level: 2,
-    title: "Ejercicio 9-14: Sorteo seguro con random.choice",
+    title: "Ejercicio M8.14: Sorteo seguro con random.choice",
     description:
       "Importa <code>random</code> y escribe la función <code>sortear_ganador(participantes)</code>: si la lista está vacía devuelve <code>None</code>; de lo contrario devuelve un elemento elegido con <code>random.choice(participantes)</code>.",
     filename: "ejercicio_9_14.py",
@@ -5765,10 +5765,10 @@ def sortear_ganador(participantes):
     ]
   },
 
-  "ej-9-15": {
-    id: "ej-9-15",
+  "ej-m8-p15": {
+    id: "ej-m8-p15",
     level: 3,
-    title: "Ejercicio 9-15: Ranking de ventas con collections.Counter",
+    title: "Ejercicio M8.15: Ranking de ventas con collections.Counter",
     description:
       "Importa <code>Counter</code> desde <code>collections</code> y define <code>top_productos(ventas, n=2)</code> que devuelva <code>Counter(ventas).most_common(n)</code>.",
     filename: "ejercicio_9_15.py",
@@ -5929,10 +5929,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-1": {
-    id: "ej-10-1",
+  "ej-m9-p1": {
+    id: "ej-m9-p1",
     level: 1,
-    title: "Ejercicio 10-1: Contar líneas útiles de una bitácora",
+    title: "Ejercicio M9.1: Contar líneas útiles de una bitácora",
     description:
       "Define <code>contar_lineas_utiles(ruta)</code> que abra <code>ruta</code> con <code>with open(..., encoding='utf-8')</code>, ignore líneas en blanco tras aplicar <code>.strip()</code> y devuelva la tupla <code>(cantidad, texto_unido)</code> uniendo las líneas útiles con <code>' | '</code>.",
     filename: "ejercicio_10_1.py",
@@ -5984,10 +5984,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-2": {
-    id: "ej-10-2",
+  "ej-m9-p2": {
+    id: "ej-m9-p2",
     level: 1,
-    title: "Ejercicio 10-2: Reemplazar términos en un archivo",
+    title: "Ejercicio M9.2: Reemplazar términos en un archivo",
     description:
       "Define <code>reemplazar_en_archivo(ruta, viejo, nuevo)</code> que lea <code>ruta</code> con <code>with open(..., encoding='utf-8')</code> y devuelva una lista con cada línea limpia (<code>.strip()</code>) tras sustituir <code>viejo</code> por <code>nuevo</code>.",
     filename: "ejercicio_10_2.py",
@@ -6037,10 +6037,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-3": {
-    id: "ej-10-3",
+  "ej-m9-p3": {
+    id: "ej-m9-p3",
     level: 1,
-    title: "Ejercicio 10-3: Registrar invitado en archivo",
+    title: "Ejercicio M9.3: Registrar invitado en archivo",
     description:
       "Define <code>registrar_invitado(ruta, nombre)</code> que escriba <code>f'Invitado: {nombre}\\n'</code> en <code>ruta</code> usando modo <code>'w'</code> con <code>with open</code>, y luego lea el archivo para devolver su texto limpio (<code>.strip()</code>).",
     filename: "ejercicio_10_3.py",
@@ -6089,10 +6089,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-4": {
-    id: "ej-10-4",
+  "ej-m9-p4": {
+    id: "ej-m9-p4",
     level: 2,
-    title: "Ejercicio 10-4: Libro de visitas acumulativo (Feria de Guadalajara)",
+    title: "Ejercicio M9.4: Libro de visitas acumulativo (Feria de Guadalajara)",
     description:
       "Define <code>agregar_visitas(ruta, nombres)</code> que añada cada nombre de la lista al final de <code>ruta</code> en modo <code>'a'</code> con el formato <code>f'Visita: {nombre}\\n'</code>, y devuelva la cantidad total de líneas acumuladas en el archivo.",
     filename: "ejercicio_10_4.py",
@@ -6143,10 +6143,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-5": {
-    id: "ej-10-5",
+  "ej-m9-p5": {
+    id: "ej-m9-p5",
     level: 2,
-    title: "Ejercicio 10-5: Respaldo exclusivo con modo 'x'",
+    title: "Ejercicio M9.5: Respaldo exclusivo con modo 'x'",
     description:
       "Define <code>crear_respaldo_seguro(ruta, lineas)</code> que intente crear <code>ruta</code> con modo <code>'x'</code> escribiendo cada texto de <code>lineas</code> terminado en <code>\\n</code> y devuelva <code>'CREADO'</code>. Si el archivo ya existe, captura <code>FileExistsError</code> y devuelve <code>'YA_EXISTE'</code> sin sobrescribirlo.",
     filename: "ejercicio_10_5.py",
@@ -6199,10 +6199,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-6": {
-    id: "ej-10-6",
+  "ej-m9-p6": {
+    id: "ej-m9-p6",
     level: 1,
-    title: "Ejercicio 10-6: Suma segura con try / except / else",
+    title: "Ejercicio M9.6: Suma segura con try / except / else",
     description:
       "Define <code>sumar_seguro(a, b)</code> que convierta ambos argumentos a <code>int</code> dentro de <code>try</code>. Si ocurre <code>ValueError</code> devuelve <code>'ERROR_VALOR'</code>; en la cláusula <code>else:</code> devuelve la suma entera.",
     filename: "ejercicio_10_6.py",
@@ -6255,10 +6255,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-7": {
-    id: "ej-10-7",
+  "ej-m9-p7": {
+    id: "ej-m9-p7",
     level: 2,
-    title: "Ejercicio 10-7: Dividir cuenta de café en Montevideo",
+    title: "Ejercicio M9.7: Dividir cuenta de café en Montevideo",
     description:
       "Define <code>dividir_cuenta(total, personas)</code> que convierta <code>total</code> a <code>float</code> y <code>personas</code> a <code>int</code> y calcule <code>total / personas</code>. Captura <code>ValueError</code> devolviendo <code>'DATO_INVALIDO'</code>, <code>ZeroDivisionError</code> devolviendo <code>'SIN_PERSONAS'</code> y en <code>else:</code> devuelve <code>round(cuota, 2)</code>.",
     filename: "ejercicio_10_7.py",
@@ -6312,10 +6312,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-8": {
-    id: "ej-10-8",
+  "ej-m9-p8": {
+    id: "ej-m9-p8",
     level: 2,
-    title: "Ejercicio 10-8: Leer lote de archivos reportando faltantes",
+    title: "Ejercicio M9.8: Leer lote de archivos reportando faltantes",
     description:
       "Define <code>leer_inventario(rutas)</code> que recorra la lista <code>rutas</code> con un <code>for</code>, abra cada archivo con <code>with open</code> dentro de <code>try</code> y añada a una lista resultado las líneas limpias unidas por <code>','</code>. Si un archivo no existe, captura <code>FileNotFoundError</code> y añade <code>f'FALTA:{ruta}'</code> sin detener el bucle.",
     filename: "ejercicio_10_8.py",
@@ -6373,10 +6373,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-9": {
-    id: "ej-10-9",
+  "ej-m9-p9": {
+    id: "ej-m9-p9",
     level: 2,
-    title: "Ejercicio 10-9: Lectura silenciosa con pass",
+    title: "Ejercicio M9.9: Lectura silenciosa con pass",
     description:
       "Define <code>leer_silencioso(rutas)</code> que recorra <code>rutas</code>, acumule en una sola lista todas las líneas limpias (<code>.strip()</code>) de los archivos que sí existen y use <code>pass</code> dentro de <code>except FileNotFoundError:</code> para omitir los archivos ausentes sin error.",
     filename: "ejercicio_10_9.py",
@@ -6435,10 +6435,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-10": {
-    id: "ej-10-10",
+  "ej-m9-p10": {
+    id: "ej-m9-p10",
     level: 2,
-    title: "Ejercicio 10-10: Contar apariciones de un término en un texto",
+    title: "Ejercicio M9.10: Contar apariciones de un término en un texto",
     description:
       "Define <code>contar_termino(ruta, palabra)</code> que lea <code>ruta</code> con <code>with open</code> dentro de <code>try / except FileNotFoundError</code>. Si el archivo no existe devuelve <code>-1</code>; si existe, devuelve cuántas veces aparece <code>palabra</code> sin distinguir mayúsculas ni minúsculas.",
     filename: "ejercicio_10_10.py",
@@ -6492,10 +6492,10 @@ class Cliente:
     ]
   },
 
-  "ej-10-11": {
-    id: "ej-10-11",
+  "ej-m9-p11": {
+    id: "ej-m9-p11",
     level: 1,
-    title: "Ejercicio 10-11: Guardar y leer un número favorito en JSON",
+    title: "Ejercicio M9.11: Guardar y leer un número favorito en JSON",
     description:
       "Importa <code>json</code> y define dos funciones: <code>guardar_numero(numero, ruta)</code> que guarde <code>numero</code> en <code>ruta</code> con <code>json.dump()</code>, y <code>leer_numero(ruta)</code> que lo recupere con <code>json.load()</code> y lo devuelva.",
     filename: "ejercicio_10_11.py",
@@ -6555,10 +6555,10 @@ def leer_numero(ruta):
     ]
   },
 
-  "ej-10-12": {
-    id: "ej-10-12",
+  "ej-m9-p12": {
+    id: "ej-m9-p12",
     level: 2,
-    title: "Ejercicio 10-12: Cargar o inicializar configuración JSON",
+    title: "Ejercicio M9.12: Cargar o inicializar configuración JSON",
     description:
       "Define <code>cargar_o_inicializar(ruta, defecto)</code> que intente leer <code>ruta</code> con <code>json.load()</code>. Si el archivo no existe o está corrupto (<code>FileNotFoundError</code> o <code>json.JSONDecodeError</code>), guarda <code>defecto</code> en <code>ruta</code> con <code>json.dump()</code> y devuelve <code>defecto</code>.",
     filename: "ejercicio_10_12.py",
@@ -6617,10 +6617,10 @@ def cargar_o_inicializar(ruta, defecto):
     ]
   },
 
-  "ej-10-13": {
-    id: "ej-10-13",
+  "ej-m9-p13": {
+    id: "ej-m9-p13",
     level: 3,
-    title: "Ejercicio 10-13: Verificar lector refactorizado en funciones",
+    title: "Ejercicio M9.13: Verificar lector refactorizado en funciones",
     description:
       "Refactoriza el patrón de usuario JSON en tres funciones colaboradoras: <code>obtener_perfil(ruta)</code> (devuelve el diccionario guardado o <code>None</code> si falta/está corrupto), <code>guardar_perfil(ruta, perfil)</code> y <code>verificar_lector(ruta, nombre_actual)</code>. Si el perfil guardado tiene <code>'nombre' == nombre_actual</code> devuelve <code>f'BIENVENIDO:{nombre_actual}'</code>; en caso contrario guarda <code>{'nombre': nombre_actual}</code> y devuelve <code>f'REGISTRADO:{nombre_actual}'</code>.",
     filename: "ejercicio_10_13.py",
@@ -6951,8 +6951,8 @@ def exportar_resumen(ruta_json, ruta_txt):
     ]
   },
 
-  "ej-11-1": {
-    id: "ej-11-1",
+  "ej-m10-p1": {
+    id: "ej-m10-p1",
     level: 1,
     title: "Ejercicio 11-1 (Tipo i): Completar pruebas de ciudad y país",
     description:
@@ -7030,8 +7030,8 @@ unittest.main(argv=[""], exit=False)`
     ]
   },
 
-  "ej-11-2": {
-    id: "ej-11-2",
+  "ej-m10-p2": {
+    id: "ej-m10-p2",
     level: 2,
     title: "Ejercicio 11-2 (Tipo iii): Corregir población opcional y verificar con pruebas",
     description:
@@ -7198,8 +7198,8 @@ unittest.main(argv=[""], exit=False)`
     ]
   },
 
-  "ej-11-3": {
-    id: "ej-11-3",
+  "ej-m10-p3": {
+    id: "ej-m10-p3",
     level: 2,
     title: "Ejercicio 11-3 (Tipo i/ii): Probar la clase Empleado con setUp()",
     description:

@@ -74,14 +74,14 @@ test("ej-m1-1-2 rechaza print('Total a pagar: ' + '1500') y aprueba solución of
 
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
-test("M1 ej-2-1 rechaza print directo hardcodeado y aprueba solución oficial", () => {
-  const ex = exercises["ej-2-1"];
+test("M1 ej-m1-p1 rechaza print directo hardcodeado y aprueba solución oficial", () => {
+  const ex = exercises["ej-m1-p1"];
   assert.equal(runAst('print("Biblioteca abierta hasta las 20:00")', ex.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
 });
 
-test("M1 ej-2-8 rechaza 12 precalculado y concatenación '1' + '2', y aprueba solución oficial", () => {
-  const ex = exercises["ej-2-8"];
+test("M1 ej-m1-p8 rechaza 12 precalculado y concatenación '1' + '2', y aprueba solución oficial", () => {
+  const ex = exercises["ej-m1-p8"];
   assert.equal(runAst("print(12)\nprint(12)\nprint(12)\nprint(12)", ex.astChecks).every((x) => x.ok), false);
   assert.equal(runAst('print("1" + "2")\nprint(20 - 8)\nprint(3 * 4)\nprint(25 // 2)', ex.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
@@ -93,11 +93,11 @@ test("M1 ej-suma-input rechaza 4000/4760 precalculados y aprueba solución ofici
   assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
 });
 
-test("M1 ej-2-10, ej-m1-5-2, ej-2-11 y ej-m1-6-2 rechazan salidas hardcodeadas y aprueban soluciones oficiales", () => {
+test("M1 ej-m1-p10, ej-m1-5-2, ej-m1-p11 y ej-m1-6-2 rechazan salidas hardcodeadas y aprueban soluciones oficiales", () => {
   for (const [id, cheat] of [
-    ["ej-2-10", 'print("20 °C equivalen a 68.0 °F")'],
+    ["ej-m1-p10", 'print("20 °C equivalen a 68.0 °F")'],
     ["ej-m1-5-2", 'print("Precio final: 8500.0")'],
-    ["ej-2-11", 'print("Total por 3 entradas: 13500")'],
+    ["ej-m1-p11", 'print("Total por 3 entradas: 13500")'],
     ["ej-m1-6-2", 'print("Tarifa total del viaje: 2050")']
   ]) {
     const ex = exercises[id];
@@ -108,40 +108,40 @@ test("M1 ej-2-10, ej-m1-5-2, ej-2-11 y ej-m1-6-2 rechazan salidas hardcodeadas y
 
 console.log(`\n✅ Total actualizado: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
-test("M2 ej-3-1 y ej-3-11 rechazan print directo hardcodeado y aprueban soluciones oficiales", () => {
-  const ex1 = exercises["ej-3-1"];
+test("M2 ej-m2-p1 y ej-m2-p11 rechazan print directo hardcodeado y aprueban soluciones oficiales", () => {
+  const ex1 = exercises["ej-m2-p1"];
   assert.equal(runAst('estaciones = ["Baquedano", "Salvador", "Tobalaba"]\nprint("Baquedano")\nprint("Salvador")\nprint("Tobalaba")', ex1.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
 
-  const ex11 = exercises["ej-3-11"];
+  const ex11 = exercises["ej-m2-p11"];
   assert.equal(runAst('recorridos = ["501", "506", "516"]\nprint("516")', ex11.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
 });
 
-test("M2 ej-3-8 rechaza listas ya ordenadas a mano y aprueba solución oficial", () => {
-  const ex = exercises["ej-3-8"];
+test("M2 ej-m2-p8 rechaza listas ya ordenadas a mano y aprueba solución oficial", () => {
+  const ex = exercises["ej-m2-p8"];
   const cheat = 'ciudades = ["Valdivia", "Arica", "Temuco", "Iquique"]\nprint([\'Arica\', \'Iquique\', \'Temuco\', \'Valdivia\'])';
   assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
 });
 
-test("M2 ej-3-3 y ej-3-9 rechazan números precalculados y ranking escrito a mano", () => {
-  const ex3 = exercises["ej-3-3"];
+test("M2 ej-m2-p3 y ej-m2-p9 rechazan números precalculados y ranking escrito a mano", () => {
+  const ex3 = exercises["ej-m2-p3"];
   assert.equal(runAst('horarios = ["07:15", "08:00", "08:45", "09:30"]\nprint("Total salidas: 4")', ex3.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex3.solution, ex3.astChecks).every((x) => x.ok), true);
 
-  const ex9 = exercises["ej-3-9"];
+  const ex9 = exercises["ej-m2-p9"];
   assert.equal(runAst('puntajes = [42, 85, 63, 91, 58]\nranking = [91, 85, 63, 58, 42]\nprint(ranking)\nprint("Jugadores: 5")', ex9.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex9.solution, ex9.astChecks).every((x) => x.ok), true);
 });
 
-test("M2 ej-3-4, ej-3-5, ej-3-6, ej-3-7, ej-3-10 y ej-m2-4-2 rechazan trampas y aprueban soluciones", () => {
+test("M2 ej-m2-p4, ej-m2-p5, ej-m2-p6, ej-m2-p7, ej-m2-p10 y ej-m2-4-2 rechazan trampas y aprueban soluciones", () => {
   for (const [id, cheat] of [
-    ["ej-3-4", "print(\"['palta', 'tomate', 'cilantro']\")\nprint(\"3\")"],
-    ["ej-3-5", "compras = ['pan', 'palta', 'jamón']\nprint('Sin stock: queso')\nprint(compras)"],
-    ["ej-3-6", "pedidos = ['café', 'empanada', 'jugo', 'humita', 'kuchen']\nprint(pedidos)\nprint(5)"],
-    ["ej-3-7", "bandeja = ['café']\nprint('Entregado: queque')\nprint(bandeja)"],
-    ["ej-3-10", "panes = ['marraqueta', 'coliza', 'amasado']\nprint(panes)"],
+    ["ej-m2-p4", "print(\"['palta', 'tomate', 'cilantro']\")\nprint(\"3\")"],
+    ["ej-m2-p5", "compras = ['pan', 'palta', 'jamón']\nprint('Sin stock: queso')\nprint(compras)"],
+    ["ej-m2-p6", "pedidos = ['café', 'empanada', 'jugo', 'humita', 'kuchen']\nprint(pedidos)\nprint(5)"],
+    ["ej-m2-p7", "bandeja = ['café']\nprint('Entregado: queque')\nprint(bandeja)"],
+    ["ej-m2-p10", "panes = ['marraqueta', 'coliza', 'amasado']\nprint(panes)"],
     ["ej-m2-4-2", "turnos = ['mañana', 'tarde', 'noche']\nprint('True')\nprint('False')\nprint('[]')"]
   ]) {
     const ex = exercises[id];
@@ -152,12 +152,12 @@ test("M2 ej-3-4, ej-3-5, ej-3-6, ej-3-7, ej-3-10 y ej-m2-4-2 rechazan trampas y 
 
 console.log(`\n✅ Total actualizado M2: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
-test("M3 ej-m3-1-1, ej-m3-1-2, ej-4-1 y ej-4-2 rechazan salidas hardcodeadas y aprueban soluciones", () => {
+test("M3 ej-m3-1-1, ej-m3-1-2, ej-m3-p1 y ej-m3-p2 rechazan salidas hardcodeadas y aprueban soluciones", () => {
   for (const [id, cheat] of [
     ["ej-m3-1-1", 'recorridos = ["501", "506", "602"]\nprint("Recorrido 501 en servicio")\nprint("Recorrido 506 en servicio")\nprint("Recorrido 602 en servicio")'],
     ["ej-m3-1-2", 'precios = [1200, 1800, 950, 2050]\nprint("Total feria: $6000")'],
-    ["ej-4-1", 'rellenos = ["pino", "queso", "marisco"]\nprint("Empanada de pino")\nprint("Empanada de queso")\nprint("Empanada de marisco")\nprint("Todas recién horneadas.")'],
-    ["ej-4-2", 'ventas = [1500, 2100, 1200]\nprint("Caja cerrada: $4800")']
+    ["ej-m3-p1", 'rellenos = ["pino", "queso", "marisco"]\nprint("Empanada de pino")\nprint("Empanada de queso")\nprint("Empanada de marisco")\nprint("Todas recién horneadas.")'],
+    ["ej-m3-p2", 'ventas = [1500, 2100, 1200]\nprint("Caja cerrada: $4800")']
   ]) {
     const ex = exercises[id];
     assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false, `${id} debería rechazar trampa`);
@@ -165,15 +165,15 @@ test("M3 ej-m3-1-1, ej-m3-1-2, ej-4-1 y ej-4-2 rechazan salidas hardcodeadas y a
   }
 });
 
-test("M3 ej-4-3 a ej-4-9 rechazan números/listas precalculadas y aprueban soluciones", () => {
+test("M3 ej-m3-p3 a ej-m3-p9 rechazan números/listas precalculadas y aprueban soluciones", () => {
   for (const [id, cheat] of [
-    ["ej-4-3", "print(1)\nprint(10)"],
-    ["ej-4-4", 'dias = [1, 30]\nprint("Primer día: 1")\nprint("Último día: 30")\nprint("Total días: 30")'],
-    ["ej-4-5", "print(1)\nprint(1000)\nprint(500500)"],
-    ["ej-4-6", "print(1)\nprint(19)"],
-    ["ej-4-7", "print(3)\nprint(30)"],
-    ["ej-4-8", "cubos = [1, 8, 27, 1000]\nprint(1000)"],
-    ["ej-4-9", 'celsius = [15, 20, 25, 10]\nprint("[59.0, 68.0, 77.0, 50.0]")\nprint("Promedio: 63.5 °F")']
+    ["ej-m3-p3", "print(1)\nprint(10)"],
+    ["ej-m3-p4", 'dias = [1, 30]\nprint("Primer día: 1")\nprint("Último día: 30")\nprint("Total días: 30")'],
+    ["ej-m3-p5", "print(1)\nprint(1000)\nprint(500500)"],
+    ["ej-m3-p6", "print(1)\nprint(19)"],
+    ["ej-m3-p7", "print(3)\nprint(30)"],
+    ["ej-m3-p8", "cubos = [1, 8, 27, 1000]\nprint(1000)"],
+    ["ej-m3-p9", 'celsius = [15, 20, 25, 10]\nprint("[59.0, 68.0, 77.0, 50.0]")\nprint("Promedio: 63.5 °F")']
   ]) {
     const ex = exercises[id];
     assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false, `${id} debería rechazar trampa`);
@@ -181,15 +181,15 @@ test("M3 ej-4-3 a ej-4-9 rechazan números/listas precalculadas y aprueban soluc
   }
 });
 
-test("M3 ej-4-10 a ej-4-15 y ej-m3-5-2 rechazan listas ya ordenadas o salidas escritas a mano", () => {
+test("M3 ej-m3-p10 a ej-m3-p15 y ej-m3-5-2 rechazan listas ya ordenadas o salidas escritas a mano", () => {
   for (const [id, cheat] of [
-    ["ej-4-10", "dias = ['lunes']\nprint(\"['lunes', 'martes', 'miércoles']\")"],
-    ["ej-4-11", "mi_canasta = ['palta']\nprint('- queso')\nprint('- huevo')"],
-    ["ej-4-12", "puntajes = [72, 95, 81, 88, 64]\nprint('Podio:', '[95, 88, 81]')\nprint('Invertida:', '[64, 88, 81, 95, 72]')"],
-    ["ej-4-13", "menu = ('cazuela',)\nprint('- cazuela')\nprint('- porotos')"],
+    ["ej-m3-p10", "dias = ['lunes']\nprint(\"['lunes', 'martes', 'miércoles']\")"],
+    ["ej-m3-p11", "mi_canasta = ['palta']\nprint('- queso')\nprint('- huevo')"],
+    ["ej-m3-p12", "puntajes = [72, 95, 81, 88, 64]\nprint('Podio:', '[95, 88, 81]')\nprint('Invertida:', '[64, 88, 81, 95, 72]')"],
+    ["ej-m3-p13", "menu = ('cazuela',)\nprint('- cazuela')\nprint('- porotos')"],
     ["ej-m3-5-2", "boleta = [('pan', 1200)]\nprint('Pan: $1200')\nprint('Resumen: (7000,)')"],
-    ["ej-4-14", "notas = [5.5, 6.5, 6.0, 6.0]\nprint('Total: 24.0')\nprint('Promedio: 6.0')"],
-    ["ej-4-15", "destinos = ['valparaíso']\nprint('Destino: Valparaíso')\nprint('Total destinos: 3')"]
+    ["ej-m3-p14", "notas = [5.5, 6.5, 6.0, 6.0]\nprint('Total: 24.0')\nprint('Promedio: 6.0')"],
+    ["ej-m3-p15", "destinos = ['valparaíso']\nprint('Destino: Valparaíso')\nprint('Total destinos: 3')"]
   ]) {
     const ex = exercises[id];
     assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false, `${id} debería rechazar trampa`);
@@ -212,7 +212,7 @@ test("Proyecto Integrador 1 (ej-m3-p1-1..3) rechaza salidas/totales precalculado
 console.log(`\n✅ Total actualizado M3 + Proyecto 1: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
 test("M4 forbidTrivialIf y requireIfUsesVars rechazan if True:, if 1 == 1:, rama muerta y condicional sin variable", () => {
-  const ex = exercises["ej-5-4"];
+  const ex = exercises["ej-m4-p4"];
   // Trampa 1: print directo sin condicional
   assert.equal(runAst('nota = 4.0\nprint("Aprobado")', ex.astChecks).every((x) => x.ok), false);
   // Trampa 2: if True:
@@ -227,12 +227,12 @@ test("M4 forbidTrivialIf y requireIfUsesVars rechazan if True:, if 1 == 1:, rama
   assert.equal(runAst(ex.solution, ex.astChecks).every((x) => x.ok), true);
 });
 
-test("M4 todos los ejercicios (ej-m4-1-1..2 y ej-5-1..13) rechazan trampas y aprueban soluciones", () => {
+test("M4 todos los ejercicios (ej-m4-1-1..2 y ej-m4-p1..13) rechazan trampas y aprueban soluciones", () => {
   const m4Ids = [
     "ej-m4-1-1", "ej-m4-1-2",
-    "ej-5-1", "ej-5-2", "ej-5-3", "ej-5-4", "ej-5-5",
-    "ej-5-6", "ej-5-7", "ej-5-8", "ej-5-9", "ej-5-10",
-    "ej-5-11", "ej-5-12", "ej-5-13"
+    "ej-m4-p1", "ej-m4-p2", "ej-m4-p3", "ej-m4-p4", "ej-m4-p5",
+    "ej-m4-p6", "ej-m4-p7", "ej-m4-p8", "ej-m4-p9", "ej-m4-p10",
+    "ej-m4-p11", "ej-m4-p12", "ej-m4-p13"
   ];
   for (const id of m4Ids) {
     const ex = exercises[id];
@@ -244,21 +244,21 @@ test("M4 todos los ejercicios (ej-m4-1-1..2 y ej-5-1..13) rechazan trampas y apr
 
 console.log(`\n✅ Total actualizado M4: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
-test("M5 ej-m5-1-1, ej-m5-1-2, ej-6-1 a ej-6-11 rechazan salidas hardcodeadas y aprueban soluciones", () => {
+test("M5 ej-m5-1-1, ej-m5-1-2, ej-m5-p1 a ej-m5-p11 rechazan salidas hardcodeadas y aprueban soluciones", () => {
   for (const [id, cheat] of [
     ["ej-m5-1-1", 'producto = {"nombre": "Palta Hass", "precio": 3800}\nprint("Palta Hass: $3800")'],
     ["ej-m5-1-2", 'precios = {"palta": 3800}\nbuscado = "palta"\nif True:\n    print("Precio: $3800")'],
-    ["ej-6-1", 'ficha = {"nombre": "Camila"}\nprint("Camila - Descuento: $0")'],
-    ["ej-6-2", 'stock = {"pan": 15, "queso": 4}\nprint("Pan: 15 | Claves: 2")'],
-    ["ej-6-3", 'config = {"tema": "oscuro", "idioma": "es"}\nprint("Tema: oscuro | Idioma: es | Base intacta: claro")'],
-    ["ej-6-4", 'glosario = {"a": "1"}\nif True:\n    print("a: 1")'],
-    ["ej-6-5", 'sedes = {"A": "Valparaíso"}\nprint(["Valparaíso"])\nprint("Equipos: 1")'],
-    ["ej-6-6", 'cuentas = {"camila": "ok"}\nprint(["camila"])'],
-    ["ej-6-7", 'puestos = [{"nombre": "A", "ventas": 20500}]\nprint("Total feria: $20500")'],
-    ["ej-6-8", 'pasillos = {"frutas": ["palta"]}\nprint("frutas: 1 productos")'],
-    ["ej-6-9", 'pasajeros = {"camila": {"comuna": "Valparaíso"}}\nprint("Comuna: Valparaíso")'],
-    ["ej-6-10", 'por_comuna = {"Valparaíso": ["Ana"]}\nprint("Valparaíso: [\'Ana\']")'],
-    ["ej-6-11", 'tabla = {"Playa Ancha": 24}\nprint("Playa Ancha: 24 pts")']
+    ["ej-m5-p1", 'ficha = {"nombre": "Camila"}\nprint("Camila - Descuento: $0")'],
+    ["ej-m5-p2", 'stock = {"pan": 15, "queso": 4}\nprint("Pan: 15 | Claves: 2")'],
+    ["ej-m5-p3", 'config = {"tema": "oscuro", "idioma": "es"}\nprint("Tema: oscuro | Idioma: es | Base intacta: claro")'],
+    ["ej-m5-p4", 'glosario = {"a": "1"}\nif True:\n    print("a: 1")'],
+    ["ej-m5-p5", 'sedes = {"A": "Valparaíso"}\nprint(["Valparaíso"])\nprint("Equipos: 1")'],
+    ["ej-m5-p6", 'cuentas = {"camila": "ok"}\nprint(["camila"])'],
+    ["ej-m5-p7", 'puestos = [{"nombre": "A", "ventas": 20500}]\nprint("Total feria: $20500")'],
+    ["ej-m5-p8", 'pasillos = {"frutas": ["palta"]}\nprint("frutas: 1 productos")'],
+    ["ej-m5-p9", 'pasajeros = {"camila": {"comuna": "Valparaíso"}}\nprint("Comuna: Valparaíso")'],
+    ["ej-m5-p10", 'por_comuna = {"Valparaíso": ["Ana"]}\nprint("Valparaíso: [\'Ana\']")'],
+    ["ej-m5-p11", 'tabla = {"Playa Ancha": 24}\nprint("Playa Ancha: 24 pts")']
   ]) {
     const ex = exercises[id];
     assert.equal(runAst(cheat, ex.astChecks).every((x) => x.ok), false, `${id} debería rechazar trampa`);
@@ -266,8 +266,8 @@ test("M5 ej-m5-1-1, ej-m5-1-2, ej-6-1 a ej-6-11 rechazan salidas hardcodeadas y 
   }
 });
 
-test("M5 ej-6-12 rechaza alias/copia superficial y False hardcodeado, y aprueba deepcopy()", () => {
-  const ex = exercises["ej-6-12"];
+test("M5 ej-m5-p12 rechaza alias/copia superficial y False hardcodeado, y aprueba deepcopy()", () => {
+  const ex = exercises["ej-m5-p12"];
   const cheatAlias = 'import copy\noriginal = {"cliente": "Camila", "compras": ["pan"]}\nclon = original\nprint("Mismo objeto: False")\nprint("Misma lista interna: False")\nprint(original["compras"])';
   const cheatShallow = 'import copy\noriginal = {"cliente": "Camila", "compras": ["pan"]}\nclon = original.copy()\nclon["compras"].append("palta")\nprint(f"Mismo objeto: {clon is original}")\nprint(f"Misma lista interna: {clon["compras"] is original["compras"]}")\nprint(f"Original intacto: {original["compras"]}")';
   assert.equal(runAst(cheatAlias, ex.astChecks).every((x) => x.ok), false);
@@ -278,7 +278,7 @@ test("M5 ej-6-12 rechaza alias/copia superficial y False hardcodeado, y aprueba 
 console.log(`\n✅ Total actualizado M5: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
 test("M6 requireInputUsed y forbidInfiniteWhileTrue rechazan trampas específicas con el analizador real", () => {
-  const ex1 = exercises["ej-7-1"];
+  const ex1 = exercises["ej-m6-p1"];
   // Trampa 1: print directo sin input()
   assert.equal(runAst('print("Preparando tu empanada de pino.")', ex1.astChecks).every((x) => x.ok), false);
   // Trampa 2: input() desnudo sin usar el valor
@@ -288,21 +288,21 @@ test("M6 requireInputUsed y forbidInfiniteWhileTrue rechazan trampas específica
   // Solución oficial pasa
   assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
 
-  // Trampa 4: conversión int() omitida en ej-7-2
-  const ex2 = exercises["ej-7-2"];
+  // Trampa 4: conversión int() omitida en ej-m6-p2
+  const ex2 = exercises["ej-m6-p2"];
   assert.equal(runAst('personas = input("Personas: ")\nif personas > "8":\n    print("Deberán esperar por una mesa grande.")', ex2.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex2.solution, ex2.astChecks).every((x) => x.ok), true);
 
-  // Trampa 5: while True sin break en ej-7-5 y ej-m6-p2-2
-  const ex5 = exercises["ej-7-5"];
+  // Trampa 5: while True sin break en ej-m6-p5 y ej-m6-p2-2
+  const ex5 = exercises["ej-m6-p5"];
   assert.equal(runAst('while True:\n    edad = int(input("Edad: "))\n    if edad < 3:\n        print("Gratis ($0)")\n    elif edad <= 12:\n        print("Entrada: $3000")\n    else:\n        print("Entrada: $5000")', ex5.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex5.solution, ex5.astChecks).every((x) => x.ok), true);
 });
 
-test("M6 (ej-7-1..10) y Proyecto Integrador 2 (ej-m6-p2-1..3) rechazan trampas y aprueban soluciones", () => {
+test("M6 (ej-m6-p1..10) y Proyecto Integrador 2 (ej-m6-p2-1..3) rechazan trampas y aprueban soluciones", () => {
   const m6Ids = [
-    "ej-7-1", "ej-7-2", "ej-7-3", "ej-7-4", "ej-7-5",
-    "ej-7-6", "ej-7-7", "ej-7-8", "ej-7-9", "ej-7-10",
+    "ej-m6-p1", "ej-m6-p2", "ej-m6-p3", "ej-m6-p4", "ej-m6-p5",
+    "ej-m6-p6", "ej-m6-p7", "ej-m6-p8", "ej-m6-p9", "ej-m6-p10",
     "ej-m6-p2-1", "ej-m6-p2-2", "ej-m6-p2-3"
   ];
   for (const id of m6Ids) {
@@ -317,7 +317,7 @@ console.log(`\n✅ Total actualizado M6 + Proyecto 2: ${passed}/${passed} prueba
 
 test("M7 trampas de funciones con el analizador real (print sin return, return fijo, param ignorado, no llamada, default mutable)", () => {
   // 1. Función que imprime en vez de devolver (requireReturn)
-  const ex6 = exercises["ej-8-6"];
+  const ex6 = exercises["ej-m7-p6"];
   assert.equal(runAst('def ciudad_pais(ciudad, pais):\n    print(f"{ciudad}, {pais}")', ex6.astChecks).every((x) => x.ok), false);
   // 2. return de un valor fijo constante (forbidConstReturn)
   assert.equal(runAst('def ciudad_pais(ciudad, pais):\n    _ = (ciudad, pais)\n    return "Santiago, Chile"', ex6.astChecks).every((x) => x.ok), false);
@@ -326,22 +326,22 @@ test("M7 trampas de funciones con el analizador real (print sin return, return f
   assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
 
   // 4. Función definida pero nunca llamada (requireDefCalled)
-  const ex2 = exercises["ej-8-2"];
+  const ex2 = exercises["ej-m7-p2"];
   assert.equal(runAst('def libro_favorito(titulo):\n    print(titulo)', ex2.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex2.solution, ex2.astChecks).every((x) => x.ok), true);
 
   // 5. Valor por defecto mutable def f(x, lista=[]) (forbidMutableDefaults)
-  const ex8 = exercises["ej-8-8"];
+  const ex8 = exercises["ej-m7-p8"];
   assert.equal(runAst('def crear_album(artista, titulo, canciones=[]):\n    return {"artista": artista, "titulo": titulo, "canciones": canciones}', ex8.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
 });
 
-test("M7 todos los ejercicios (ej-8-1..17 y ej-m7-7-2) rechazan trampas y aprueban soluciones", () => {
+test("M7 todos los ejercicios (ej-m7-p1..17 y ej-m7-7-2) rechazan trampas y aprueban soluciones", () => {
   const m7Ids = [
-    "ej-8-1", "ej-8-2", "ej-8-3", "ej-8-4", "ej-8-5",
-    "ej-8-6", "ej-8-7", "ej-8-8", "ej-8-9", "ej-8-10",
-    "ej-8-11", "ej-8-12", "ej-8-13", "ej-8-14", "ej-8-15",
-    "ej-8-16", "ej-8-17", "ej-m7-7-2"
+    "ej-m7-p1", "ej-m7-p2", "ej-m7-p3", "ej-m7-p4", "ej-m7-p5",
+    "ej-m7-p6", "ej-m7-p7", "ej-m7-p8", "ej-m7-p9", "ej-m7-p10",
+    "ej-m7-p11", "ej-m7-p12", "ej-m7-p13", "ej-m7-p14", "ej-m7-p15",
+    "ej-m7-p16", "ej-m7-p17", "ej-m7-7-2"
   ];
   for (const id of m7Ids) {
     const ex = exercises[id];
@@ -355,28 +355,28 @@ console.log(`\n✅ Total actualizado M7: ${passed}/${passed} pruebas unitarias d
 
 test("M8 trampas de POO con el analizador real (sin class, sin super, default mutable, print en vez de return)", () => {
   // 1. Salida escrita a mano sin class
-  const ex1 = exercises["ej-9-1"];
+  const ex1 = exercises["ej-m8-p1"];
   assert.equal(runAst('print("La Picada sirve cocina chilena.")', ex1.astChecks).every((x) => x.ok), false);
   // 2. Clase con return constante hardcodeado
   assert.equal(runAst('class Restaurante:\n    def __init__(self, n, c):\n        self.n = n\n    def describir(self):\n        return "fijo"\n    def abrir(self):\n        return "abierto"', ex1.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
 
-  // 3. Subclase sin super() o con default mutable en ej-9-6
-  const ex6 = exercises["ej-9-6"];
+  // 3. Subclase sin super() o con default mutable en ej-m8-p6
+  const ex6 = exercises["ej-m8-p6"];
   assert.equal(runAst('class Restaurante:\n    pass\nclass Heladeria(Restaurante):\n    def __init__(self, nombre, sabores=[]):\n        self.nombre = nombre\n        self.sabores = sabores', ex6.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
 
-  // 4. Composición omitida en ej-9-8
-  const ex8 = exercises["ej-9-8"];
+  // 4. Composición omitida en ej-m8-p8
+  const ex8 = exercises["ej-m8-p8"];
   assert.equal(runAst('class Privilegios:\n    pass\nclass Admin:\n    def __init__(self, nombre):\n        self.nombre = nombre', ex8.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex8.solution, ex8.astChecks).every((x) => x.ok), true);
 });
 
-test("M8 todos los ejercicios (ej-9-1..15 y ej-m8-6-1..2) rechazan trampas y aprueban soluciones", () => {
+test("M8 todos los ejercicios (ej-m8-p1..15 y ej-m8-6-1..2) rechazan trampas y aprueban soluciones", () => {
   const m8Ids = [
-    "ej-9-1", "ej-9-2", "ej-9-3", "ej-9-4", "ej-9-5",
-    "ej-9-6", "ej-9-7", "ej-9-8", "ej-9-9", "ej-9-10",
-    "ej-9-11", "ej-9-12", "ej-9-13", "ej-9-14", "ej-9-15",
+    "ej-m8-p1", "ej-m8-p2", "ej-m8-p3", "ej-m8-p4", "ej-m8-p5",
+    "ej-m8-p6", "ej-m8-p7", "ej-m8-p8", "ej-m8-p9", "ej-m8-p10",
+    "ej-m8-p11", "ej-m8-p12", "ej-m8-p13", "ej-m8-p14", "ej-m8-p15",
     "ej-m8-6-1", "ej-m8-6-2"
   ];
   for (const id of m8Ids) {
@@ -403,10 +403,10 @@ test("M10 trampas de testing con el analizador real (pass vacío, assertTrue(Tru
   assert.equal(runAst(ex.solutionFiles[ex.mainFile], ex.astChecks).every((x) => x.ok), true);
 });
 
-test("M10 todos los ejercicios (ej-11-1..3 y ej-m10-*) rechazan trampas y aprueban soluciones", () => {
+test("M10 todos los ejercicios (ej-m10-p1..3 y ej-m10-*) rechazan trampas y aprueban soluciones", () => {
   const m10Ids = [
-    "ej-11-1", "ej-11-2", "ej-m10-1-3",
-    "ej-11-3", "ej-m10-2-2", "ej-m10-2-3",
+    "ej-m10-p1", "ej-m10-p2", "ej-m10-1-3",
+    "ej-m10-p3", "ej-m10-2-2", "ej-m10-2-3",
     "ej-m10-3-1", "ej-m10-3-2", "ej-m10-3-3"
   ];
   for (const id of m10Ids) {
@@ -513,23 +513,23 @@ test("M11 todos los ejercicios (ej-e11-1..8 y ej-m11-4-2) rechazan trampas y apr
 console.log(`\n✅ Total actualizado M11: ${passed}/${passed} pruebas unitarias de AST pasaron.`);
 
 test("M9 trampas de archivos, excepciones y JSON con el analizador real (sin with, sin try/except, sin except específico, sin json)", () => {
-  // 1. Lectura sin with open en ej-10-1
-  const ex1 = exercises["ej-10-1"];
+  // 1. Lectura sin with open en ej-m9-p1
+  const ex1 = exercises["ej-m9-p1"];
   assert.equal(runAst('def contar_lineas_utiles(ruta):\n    f = open(ruta)\n    t = f.read()\n    f.close()\n    return 1, t', ex1.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex1.solution, ex1.astChecks).every((x) => x.ok), true);
 
-  // 2. Suma sin try/except/else en ej-10-6
-  const ex6 = exercises["ej-10-6"];
+  // 2. Suma sin try/except/else en ej-m9-p6
+  const ex6 = exercises["ej-m9-p6"];
   assert.equal(runAst('def sumar_seguro(a, b):\n    if a.isdigit() and b.isdigit():\n        return int(a) + int(b)\n    return "ERROR_VALOR"', ex6.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex6.solution, ex6.astChecks).every((x) => x.ok), true);
 
-  // 3. except: desnudo sin FileNotFoundError en ej-10-9
-  const ex9 = exercises["ej-10-9"];
+  // 3. except: desnudo sin FileNotFoundError en ej-m9-p9
+  const ex9 = exercises["ej-m9-p9"];
   assert.equal(runAst('def leer_silencioso(rutas):\n    res = []\n    for r in rutas:\n        try:\n            with open(r) as f:\n                res.append(f.read().strip())\n        except:\n            pass\n    return res', ex9.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex9.solution, ex9.astChecks).every((x) => x.ok), true);
 
-  // 4. Sin import json en ej-10-11 y ej-m9-p3-1
-  const ex11 = exercises["ej-10-11"];
+  // 4. Sin import json en ej-m9-p11 y ej-m9-p3-1
+  const ex11 = exercises["ej-m9-p11"];
   assert.equal(runAst('def guardar_numero(numero, ruta):\n    with open(ruta, "w") as f:\n        f.write(str(numero))\ndef leer_numero(ruta):\n    with open(ruta) as f:\n        return int(f.read())', ex11.astChecks).every((x) => x.ok), false);
   assert.equal(runAst(ex11.solution, ex11.astChecks).every((x) => x.ok), true);
 
@@ -539,11 +539,11 @@ test("M9 trampas de archivos, excepciones y JSON con el analizador real (sin wit
   assert.equal(runAst(p3e2.solution, p3e2.astChecks).every((x) => x.ok), true);
 });
 
-test("M9 (ej-10-1..13) y Proyecto Integrador 3 (ej-m9-p3-1..3) rechazan trampas y aprueban soluciones", () => {
+test("M9 (ej-m9-p1..13) y Proyecto Integrador 3 (ej-m9-p3-1..3) rechazan trampas y aprueban soluciones", () => {
   const m9Ids = [
-    "ej-10-1", "ej-10-2", "ej-10-3", "ej-10-4", "ej-10-5",
-    "ej-10-6", "ej-10-7", "ej-10-8", "ej-10-9", "ej-10-10",
-    "ej-10-11", "ej-10-12", "ej-10-13",
+    "ej-m9-p1", "ej-m9-p2", "ej-m9-p3", "ej-m9-p4", "ej-m9-p5",
+    "ej-m9-p6", "ej-m9-p7", "ej-m9-p8", "ej-m9-p9", "ej-m9-p10",
+    "ej-m9-p11", "ej-m9-p12", "ej-m9-p13",
     "ej-m9-p3-1", "ej-m9-p3-2", "ej-m9-p3-3"
   ];
   for (const id of m9Ids) {

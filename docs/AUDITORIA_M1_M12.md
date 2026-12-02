@@ -123,7 +123,7 @@
 | :--- | :--- | :--- |
 | `m1-leccion-1` (playground `inspeccionar_bytecode.py`) | `import` | M7-L6 (`m7-leccion-6`) |
 | `m5-leccion-4` (playground `deepcopy_demo.py`) | `import` | M7-L6 (`m7-leccion-6`) |
-| `m5-leccion-4` (starter `ej-6-12`) | `import` | M7-L6 (`m7-leccion-6`) |
+| `m5-leccion-4` (starter `ej-m5-p12`) | `import` | M7-L6 (`m7-leccion-6`) |
 
 ---
 

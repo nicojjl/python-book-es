@@ -65,11 +65,11 @@
       ]
     },
     "m1-leccion-2": {
-      "htmlSha256": "31a4f6ea1a08e177827cf7b7dac5ddd1e8d76fb717b536a9867ab57dfdc76634",
+      "htmlSha256": "31973e509d870d7b04dc263d9aaf16c4c1a8dc2af42dc268740596652a7eb852",
       "widgets": [
-        "exercise:ej-2-1",
-        "exercise:ej-2-2",
         "exercise:ej-m1-2-3",
+        "exercise:ej-m1-p1",
+        "exercise:ej-m1-p2",
         "m1-vars-code",
         "m1-vars-explain",
         "m1-vars-grid",
@@ -77,13 +77,13 @@
       ]
     },
     "m1-leccion-3": {
-      "htmlSha256": "7b5d8c3b313d06754cefc09d93dd52b7c5c322d28fae747ee2041792f1fd2564",
+      "htmlSha256": "6a97c04f68b308d3aadb15a8659f6edda103b78f97ee0e65d7f8ddb176ba9690",
       "widgets": [
-        "exercise:ej-2-3",
-        "exercise:ej-2-4",
-        "exercise:ej-2-5",
-        "exercise:ej-2-6",
-        "exercise:ej-2-7",
+        "exercise:ej-m1-p3",
+        "exercise:ej-m1-p4",
+        "exercise:ej-m1-p5",
+        "exercise:ej-m1-p6",
+        "exercise:ej-m1-p7",
         "m1-slice-end",
         "m1-slice-end-val",
         "m1-slice-start",
@@ -97,10 +97,10 @@
       ]
     },
     "m1-leccion-4": {
-      "htmlSha256": "5df44a75dd20294e7b89492eb0c01c47b169bc2ba4608fffd8322d30a8af7c90",
+      "htmlSha256": "48901e9c73c98dc25eba4b8251721c8248b3de73418574d5ce49bf4b247894f0",
       "widgets": [
-        "exercise:ej-2-8",
-        "exercise:ej-2-9",
+        "exercise:ej-m1-p8",
+        "exercise:ej-m1-p9",
         "exercise:ej-suma-input",
         "m1-div-a",
         "m1-div-a-val",
@@ -113,18 +113,18 @@
       ]
     },
     "m1-leccion-5": {
-      "htmlSha256": "bc6943e288fc920a2953716676c325e4d477abf313994587ed426465e1a74b87",
+      "htmlSha256": "12f8cb46933feaff376da6965a7a8deafaa957566ffb14719d6a14d8cdcdeae3",
       "widgets": [
-        "exercise:ej-2-10",
         "exercise:ej-m1-5-2",
+        "exercise:ej-m1-p10",
         "m1-comments-toggle"
       ]
     },
     "m1-leccion-6": {
-      "htmlSha256": "b8ddab7c79b277afb9947fb8759555122991e054db30a944f4d296bf9a6fe0c5",
+      "htmlSha256": "909c3b4006cfb27bc5297fbdd1f937e7fe18e1f79db5fe9aa1dcbb0f646d6735",
       "widgets": [
-        "exercise:ej-2-11",
-        "exercise:ej-m1-6-2"
+        "exercise:ej-m1-6-2",
+        "exercise:ej-m1-p11"
       ]
     },
     "m1-resumen": {
@@ -132,23 +132,23 @@
       "widgets": []
     },
     "m2-leccion-1": {
-      "htmlSha256": "2e7ce4007a214151221580c02089baba39dba64ddac4405a6218256eed0012a3",
+      "htmlSha256": "21f5c82168029aa9e3a6b1cb8d83ff883dba2739dd7ae8baad79c97a25303185",
       "widgets": [
-        "exercise:ej-3-1",
-        "exercise:ej-3-2",
-        "exercise:ej-3-3",
+        "exercise:ej-m2-p1",
+        "exercise:ej-m2-p2",
+        "exercise:ej-m2-p3",
         "m2-index-cells",
         "m2-index-readout",
         "m2-index-visualizer"
       ]
     },
     "m2-leccion-2": {
-      "htmlSha256": "df6d6e0949a4d43fb615a8bf055fd5fd745fd076fad821ae3f713e61c212d6bb",
+      "htmlSha256": "a16091371a9be3729bf2e1455207cdac7ba5604f8f260acd482697f59316a5dd",
       "widgets": [
-        "exercise:ej-3-4",
-        "exercise:ej-3-5",
-        "exercise:ej-3-6",
-        "exercise:ej-3-7",
+        "exercise:ej-m2-p4",
+        "exercise:ej-m2-p5",
+        "exercise:ej-m2-p6",
+        "exercise:ej-m2-p7",
         "m2-mutator-cells",
         "m2-mutator-code",
         "m2-mutator-demo",
@@ -156,11 +156,11 @@
       ]
     },
     "m2-leccion-3": {
-      "htmlSha256": "2182e13762739a41a8aa45cdeb74a98bd33a8c451bdb59f2f061bf2d2acad1bd",
+      "htmlSha256": "42e0b04c2a5cab447e7cb102534af1350d875340a12f6663345f20af99bf6a67",
       "widgets": [
-        "exercise:ej-3-10",
-        "exercise:ej-3-8",
-        "exercise:ej-3-9",
+        "exercise:ej-m2-p10",
+        "exercise:ej-m2-p8",
+        "exercise:ej-m2-p9",
         "m2-sort-demo",
         "m2-sort-orig-badge",
         "m2-sort-orig-cells",
@@ -178,10 +178,10 @@
       ]
     },
     "m2-leccion-4": {
-      "htmlSha256": "1415bdb85946160390328a0cbc4a41d3e870c72fb880066e1c41f82833dc44e5",
+      "htmlSha256": "04d76c4d0ff1663b87f3b8cf30f07d97655f42d4d7a24bbb486184e50fc17ff2",
       "widgets": [
-        "exercise:ej-3-11",
         "exercise:ej-m2-4-2",
+        "exercise:ej-m2-p11",
         "m2-bounds-lab",
         "m2-game-feedback",
         "m2-game-next",
@@ -216,10 +216,10 @@
       ]
     },
     "m3-leccion-2": {
-      "htmlSha256": "4e3909ff157dc0a4413bba9dd3edb6dc974b3604b85267ee3e8489a4552e3cc4",
+      "htmlSha256": "0dd3a67128fabaaad3456f5e1c81f9e987984724061a77402f80d160ce09c7e3",
       "widgets": [
-        "exercise:ej-4-1",
-        "exercise:ej-4-2",
+        "exercise:ej-m3-p1",
+        "exercise:ej-m3-p2",
         "m3-det-code",
         "m3-det-counter",
         "m3-det-feedback",
@@ -228,15 +228,15 @@
       ]
     },
     "m3-leccion-3": {
-      "htmlSha256": "10a3dacb02b7ecc83b3664bf2dd68f1aae6dad005165130db0ea20e306abf64a",
+      "htmlSha256": "1e12f37f142bf2448dcef701e141bc1d1a162feafe20dc12e54ac7bb775b80f8",
       "widgets": [
-        "exercise:ej-4-3",
-        "exercise:ej-4-4",
-        "exercise:ej-4-5",
-        "exercise:ej-4-6",
-        "exercise:ej-4-7",
-        "exercise:ej-4-8",
-        "exercise:ej-4-9",
+        "exercise:ej-m3-p3",
+        "exercise:ej-m3-p4",
+        "exercise:ej-m3-p5",
+        "exercise:ej-m3-p6",
+        "exercise:ej-m3-p7",
+        "exercise:ej-m3-p8",
+        "exercise:ej-m3-p9",
         "m3-comp-cells",
         "m3-comp-code",
         "m3-comp-expr",
@@ -258,11 +258,11 @@
       ]
     },
     "m3-leccion-4": {
-      "htmlSha256": "3ee9116cbabf1ad8ade20928cae8003de461284b5d08f16a71546421a3f6c6fd",
+      "htmlSha256": "eac2e6527bdf4a0ccd5edcd78a36664f20bd47357d16a001a9e6893e0456ccee",
       "widgets": [
-        "exercise:ej-4-10",
-        "exercise:ej-4-11",
-        "exercise:ej-4-12",
+        "exercise:ej-m3-p10",
+        "exercise:ej-m3-p11",
+        "exercise:ej-m3-p12",
         "m3-copy-append",
         "m3-copy-code",
         "m3-copy-demo",
@@ -278,10 +278,10 @@
       ]
     },
     "m3-leccion-5": {
-      "htmlSha256": "f9eb6d26f299b0f9ec266a464f888bd06fa289796da034a8787c22589e168e8a",
+      "htmlSha256": "7252bb61af6f79b3f5f32fb378687e830db6e454c705e6a3d43ccee6b4cce0e6",
       "widgets": [
-        "exercise:ej-4-13",
         "exercise:ej-m3-5-2",
+        "exercise:ej-m3-p13",
         "m3-tl-cells",
         "m3-tl-code",
         "m3-tl-mode-list",
@@ -293,10 +293,10 @@
       ]
     },
     "m3-leccion-6": {
-      "htmlSha256": "0f67285ef8e2d217c6a433270c87f8cc4a081d30bec16de7284624883bdd092c",
+      "htmlSha256": "9d707e3a88726bbf820a59e6d7311c67da7c2282c03112c3219d1ed6ff25f324",
       "widgets": [
-        "exercise:ej-4-14",
-        "exercise:ej-4-15",
+        "exercise:ej-m3-p14",
+        "exercise:ej-m3-p15",
         "m3-pep8-feedback",
         "m3-pep8-game"
       ]
@@ -329,10 +329,10 @@
       ]
     },
     "m4-leccion-2": {
-      "htmlSha256": "51f8be7fe80caa3b7b888018f4d2d50d435579cb67a89f1dc5e9bbc2902adbdd",
+      "htmlSha256": "8da9b054085a5877e872bc901a78344a0a37225d798d98148fb85d3750e42952",
       "widgets": [
-        "exercise:ej-5-1",
-        "exercise:ej-5-2",
+        "exercise:ej-m4-p1",
+        "exercise:ej-m4-p2",
         "m4-cond-lab",
         "m4-cond-left",
         "m4-cond-op",
@@ -350,13 +350,13 @@
       ]
     },
     "m4-leccion-3": {
-      "htmlSha256": "611c46d39fcd12cb74fc104ba6d18b0126262efd7d458907a619e6b891adf9d6",
+      "htmlSha256": "d8454256b696f932500450e9631184b3ba86e3016410ae197969bb4da481bb09",
       "widgets": [
-        "exercise:ej-5-3",
-        "exercise:ej-5-4",
-        "exercise:ej-5-5",
-        "exercise:ej-5-6",
-        "exercise:ej-5-7",
+        "exercise:ej-m4-p3",
+        "exercise:ej-m4-p4",
+        "exercise:ej-m4-p5",
+        "exercise:ej-m4-p6",
+        "exercise:ej-m4-p7",
         "m4-age-slider",
         "m4-age-val",
         "m4-br-age",
@@ -374,22 +374,22 @@
       ]
     },
     "m4-leccion-4": {
-      "htmlSha256": "c98e856033838d863380f3ddba150e2bbee5c9f96cbafc77b98538581f785968",
+      "htmlSha256": "a0fca3b8a75d7f034f1898f92b66ffa35ee4ee1a4f5ba5952eeb029e2e1f1029",
       "widgets": [
-        "exercise:ej-5-10",
-        "exercise:ej-5-11",
-        "exercise:ej-5-8",
-        "exercise:ej-5-9",
+        "exercise:ej-m4-p10",
+        "exercise:ej-m4-p11",
+        "exercise:ej-m4-p8",
+        "exercise:ej-m4-p9",
         "m4-pizza-checks",
         "m4-pizza-demo",
         "m4-pizza-out"
       ]
     },
     "m4-leccion-5": {
-      "htmlSha256": "f5bdf43541159e3018430f3cf50d57c0a160fb0dcfc241cbcb5acd0c7c77cfb4",
+      "htmlSha256": "077f67988b41e35df629f0f8076324add41cf825173e5127d39c0d296e25ad0f",
       "widgets": [
-        "exercise:ej-5-12",
-        "exercise:ej-5-13",
+        "exercise:ej-m4-p12",
+        "exercise:ej-m4-p13",
         "m4-pep8-if-fb",
         "m4-pep8-if-game"
       ]
@@ -414,11 +414,11 @@
       ]
     },
     "m5-leccion-2": {
-      "htmlSha256": "abfebc0f3356ebf2687b8c15ec3288ae147f4d774ce6829236673540a62b43fd",
+      "htmlSha256": "09cd2938ac8be3620ea07d64df501afc2e85918b242e7d5581e04b016f656112",
       "widgets": [
-        "exercise:ej-6-1",
-        "exercise:ej-6-2",
-        "exercise:ej-6-3",
+        "exercise:ej-m5-p1",
+        "exercise:ej-m5-p2",
+        "exercise:ej-m5-p3",
         "m5-d-code",
         "m5-d-del",
         "m5-d-get",
@@ -431,25 +431,25 @@
       ]
     },
     "m5-leccion-3": {
-      "htmlSha256": "717453de844391bfd25cc34712055864e981fa7892196287ed7da79330a4b0c6",
+      "htmlSha256": "73677037b07af4a81bf7440248e0a79133d5eadaa78ed667b1d04bf84cfd5766",
       "widgets": [
-        "exercise:ej-6-4",
-        "exercise:ej-6-5",
-        "exercise:ej-6-6",
+        "exercise:ej-m5-p4",
+        "exercise:ej-m5-p5",
+        "exercise:ej-m5-p6",
         "m5-iter-cells",
         "m5-iter-code",
         "m5-iter-demo"
       ]
     },
     "m5-leccion-4": {
-      "htmlSha256": "c0f39b0eaa1c9bf667a47fee8471524fd5095e6920f26a8c1806be0c2422a959",
+      "htmlSha256": "a12735dffe41f7dbf22ab141ba35fc36cf4aaa9f15af4bd7947a8643f0aa1c54",
       "widgets": [
-        "exercise:ej-6-10",
-        "exercise:ej-6-11",
-        "exercise:ej-6-12",
-        "exercise:ej-6-7",
-        "exercise:ej-6-8",
-        "exercise:ej-6-9",
+        "exercise:ej-m5-p10",
+        "exercise:ej-m5-p11",
+        "exercise:ej-m5-p12",
+        "exercise:ej-m5-p7",
+        "exercise:ej-m5-p8",
+        "exercise:ej-m5-p9",
         "m5-nav-check",
         "m5-nav-count",
         "m5-nav-fb",
@@ -469,11 +469,11 @@
       ]
     },
     "m6-leccion-1": {
-      "htmlSha256": "08dae191bbf832124561d801415dcfaa1f4b809dd84495190ff00d2cbfa981db",
+      "htmlSha256": "4d0654c955fee3361475b445ab23745b1045d63dc093e89114d14d4222739e15",
       "widgets": [
-        "exercise:ej-7-1",
-        "exercise:ej-7-2",
-        "exercise:ej-7-3",
+        "exercise:ej-m6-p1",
+        "exercise:ej-m6-p2",
+        "exercise:ej-m6-p3",
         "m6-mod-a",
         "m6-mod-b",
         "m6-mod-calc",
@@ -482,12 +482,12 @@
       ]
     },
     "m6-leccion-2": {
-      "htmlSha256": "4b2339e9cf291a7ebf3d970658d7129eb86cb7995736eea7d28ff266cee4bedd",
+      "htmlSha256": "82aa3093dbb61e056d10fcf306c3eb9fd6100909135edc03a6d1de277e33f127",
       "widgets": [
-        "exercise:ej-7-4",
-        "exercise:ej-7-5",
-        "exercise:ej-7-6",
-        "exercise:ej-7-7",
+        "exercise:ej-m6-p4",
+        "exercise:ej-m6-p5",
+        "exercise:ej-m6-p6",
+        "exercise:ej-m6-p7",
         "m6-bc-break",
         "m6-bc-cells",
         "m6-bc-code",
@@ -511,11 +511,11 @@
       ]
     },
     "m6-leccion-3": {
-      "htmlSha256": "7f3c8281fa9cf8a6c99ceb2a108d89b71f867b9032037ca5900e3cc74556e6a5",
+      "htmlSha256": "d4738a2c7f6f3def6b095388a1098af18c7fa6ffba55a72ba2aafd3187a2aeab",
       "widgets": [
-        "exercise:ej-7-10",
-        "exercise:ej-7-8",
-        "exercise:ej-7-9",
+        "exercise:ej-m6-p10",
+        "exercise:ej-m6-p8",
+        "exercise:ej-m6-p9",
         "m6-conv-dst",
         "m6-conv-reset",
         "m6-conv-src",
@@ -540,10 +540,10 @@
       ]
     },
     "m7-leccion-1": {
-      "htmlSha256": "d67ceeee1f7d5def4b29d25bf8c63e844158420b509e4d4d2aa8d6931ba8c0cf",
+      "htmlSha256": "b72dbe7fcea099d5dc45f1cea7be2dcf16400131cb721ac648486b19275d8d7c",
       "widgets": [
-        "exercise:ej-8-1",
-        "exercise:ej-8-2",
+        "exercise:ej-m7-p1",
+        "exercise:ej-m7-p2",
         "m7-flow-fn",
         "m7-fn-sim-btn",
         "m7-fn-status",
@@ -554,11 +554,11 @@
       ]
     },
     "m7-leccion-2": {
-      "htmlSha256": "c1d26d069cd68f6f45bf4b6046140000dfdf25a25d63987603df00901787ec7a",
+      "htmlSha256": "56cc3f55f4b6d5ea411dd0026b324e675afbb946b29c9c9a96eeb6eecec193c6",
       "widgets": [
-        "exercise:ej-8-3",
-        "exercise:ej-8-4",
-        "exercise:ej-8-5",
+        "exercise:ej-m7-p3",
+        "exercise:ej-m7-p4",
+        "exercise:ej-m7-p5",
         "m7-call-game",
         "m7-call-lab",
         "m7-cg-code",
@@ -578,11 +578,11 @@
       ]
     },
     "m7-leccion-3": {
-      "htmlSha256": "705b49f629af351093e8b85a981727f8859a80bda8e5bdaa9a3aec233a1752f7",
+      "htmlSha256": "709d99c2a257e4f6832b7b25db2e891aac46e06154d0158108492bd2f78f2b17",
       "widgets": [
-        "exercise:ej-8-6",
-        "exercise:ej-8-7",
-        "exercise:ej-8-8",
+        "exercise:ej-m7-p6",
+        "exercise:ej-m7-p7",
+        "exercise:ej-m7-p8",
         "m7-bb-in",
         "m7-bb-out",
         "m7-bb-print",
@@ -591,11 +591,11 @@
       ]
     },
     "m7-leccion-4": {
-      "htmlSha256": "0a375cfe5a46133b2fa97ae9d52495d7293f049355d0af4ee02cc4324c66537a",
+      "htmlSha256": "8af8971e9695aa0df293640d9a82f526d39f6a8014f3d702adb92bdac5c045dd",
       "widgets": [
-        "exercise:ej-8-10",
-        "exercise:ej-8-11",
-        "exercise:ej-8-9",
+        "exercise:ej-m7-p10",
+        "exercise:ej-m7-p11",
+        "exercise:ej-m7-p9",
         "m7-fn-copy-viz",
         "m7-fnc-code",
         "m7-fnc-inner",
@@ -603,21 +603,21 @@
       ]
     },
     "m7-leccion-5": {
-      "htmlSha256": "1f8f885d7e3a5c915e4f95d46e0e4e406a7421c451f1033b6ef45419943586f4",
+      "htmlSha256": "154c2577873e73973afbb495ea063bed3e71702eefb4a74ca4bffa75306daf03",
       "widgets": [
-        "exercise:ej-8-12",
-        "exercise:ej-8-13",
-        "exercise:ej-8-14",
+        "exercise:ej-m7-p12",
+        "exercise:ej-m7-p13",
+        "exercise:ej-m7-p14",
         "m7-va-call",
         "m7-va-res",
         "m7-varargs-demo"
       ]
     },
     "m7-leccion-6": {
-      "htmlSha256": "ced4a5b1589288bd8289ae4abea36a966a3a858a5d22c116afdb29b44c46506a",
+      "htmlSha256": "6a08a85de1119b2677cfc564983ea09a81636dbc44024af28879565a53cdacdc",
       "widgets": [
-        "exercise:ej-8-15",
-        "exercise:ej-8-16",
+        "exercise:ej-m7-p15",
+        "exercise:ej-m7-p16",
         "m7-ig-chk",
         "m7-ig-code",
         "m7-ig-count",
@@ -628,10 +628,10 @@
       ]
     },
     "m7-leccion-7": {
-      "htmlSha256": "6fccab7b3e92194f5b1858b2b3d2790fa364d04dcf2404e249ae37813a580864",
+      "htmlSha256": "b333d495ce5ba6e103e781386f9dc234fcac99f1de04ac0a27e6af773e05d6bc",
       "widgets": [
-        "exercise:ej-8-17",
         "exercise:ej-m7-7-2",
+        "exercise:ej-m7-p17",
         "m7-pep8-fn-fb",
         "m7-pep8-fn-game"
       ]
@@ -645,20 +645,20 @@
       ]
     },
     "m8-leccion-1": {
-      "htmlSha256": "233e857903720db766b2952b483d9493183e2815451b563e050dd5c39a2ff75c",
+      "htmlSha256": "19b31d31f46bd34c774ccece756a5614758c0af1c35c4ee1f2ce7ca926ebd16b",
       "widgets": [
-        "exercise:ej-9-1",
-        "exercise:ej-9-2",
-        "exercise:ej-9-3",
+        "exercise:ej-m8-p1",
+        "exercise:ej-m8-p2",
+        "exercise:ej-m8-p3",
         "m8-factory-viz",
         "m8-mold-diagram"
       ]
     },
     "m8-leccion-2": {
-      "htmlSha256": "0c6d3a3b09cf140520cf137abda7497def24e5d61a306062d4652650b1138122",
+      "htmlSha256": "53533216e0c8dd876b6e45dc5ea6d46386580e376696a2de873e7e1c131bc884",
       "widgets": [
-        "exercise:ej-9-4",
-        "exercise:ej-9-5",
+        "exercise:ej-m8-p4",
+        "exercise:ej-m8-p5",
         "m8-car-live",
         "m8-class-vs-inst-lab",
         "m8-cvi-add",
@@ -670,30 +670,30 @@
       ]
     },
     "m8-leccion-3": {
-      "htmlSha256": "76294d3437f103661a6045c4c6519ab02c200fc4d94f2f7824192402619d02ac",
+      "htmlSha256": "94e0ddb0e5fd085c23b9706c91dd9c0ce53768b2aab49ec8dafe6ef673d9489f",
       "widgets": [
-        "exercise:ej-9-6",
-        "exercise:ej-9-7",
-        "exercise:ej-9-8",
-        "exercise:ej-9-9",
+        "exercise:ej-m8-p6",
+        "exercise:ej-m8-p7",
+        "exercise:ej-m8-p8",
+        "exercise:ej-m8-p9",
         "m8-inherit-tree",
         "m8-who-responds"
       ]
     },
     "m8-leccion-4": {
-      "htmlSha256": "bf5b812e7b0c177f6e89ec4c7ac5793b0a1eb16d89eba8bb466cc4c1db42ba56",
+      "htmlSha256": "140264ca898a1b32d5e95530093b58bc782fcb5f499797e95ec762ce98cc6b28",
       "widgets": [
-        "exercise:ej-9-10",
-        "exercise:ej-9-11",
-        "exercise:ej-9-12"
+        "exercise:ej-m8-p10",
+        "exercise:ej-m8-p11",
+        "exercise:ej-m8-p12"
       ]
     },
     "m8-leccion-5": {
-      "htmlSha256": "c21b0c70cf87ff7740adc6a2a1fd3708eed6c73daa240f2dbf7eca521919592f",
+      "htmlSha256": "d1b2685bb8e3c5ea507c694945e655c5377332cf0fd30a530e6a3f41f1f4d119",
       "widgets": [
-        "exercise:ej-9-13",
-        "exercise:ej-9-14",
-        "exercise:ej-9-15",
+        "exercise:ej-m8-p13",
+        "exercise:ej-m8-p14",
+        "exercise:ej-m8-p15",
         "m8-stdlib-explorer"
       ]
     },
@@ -719,20 +719,20 @@
       ]
     },
     "m9-leccion-1": {
-      "htmlSha256": "5ceff999fb2fb3bb043fc9732f9812608cfe96cf6947758222dc1e1b308d8f11",
+      "htmlSha256": "3ef9ec04c07b91a0c9f93daeee63a7be05e7f0bdb0485a83d9ee26507afb9604",
       "widgets": [
-        "exercise:ej-10-1",
-        "exercise:ej-10-2",
+        "exercise:ej-m9-p1",
+        "exercise:ej-m9-p2",
         "m9-file-reader-viz",
         "m9-path-tree"
       ]
     },
     "m9-leccion-2": {
-      "htmlSha256": "d94f1807d2167cdc6e1169c3bf981699d106f38b53dab027779e23cd66d1e753",
+      "htmlSha256": "fb9a3e5fb7706bbf1af326a21420415d4383478d1128cfafe4674644b8544b87",
       "widgets": [
-        "exercise:ej-10-3",
-        "exercise:ej-10-4",
-        "exercise:ej-10-5",
+        "exercise:ej-m9-p3",
+        "exercise:ej-m9-p4",
+        "exercise:ej-m9-p5",
         "m9-file-modes-lab",
         "m9-fml-code",
         "m9-fml-content",
@@ -742,23 +742,23 @@
       ]
     },
     "m9-leccion-3": {
-      "htmlSha256": "36e15f853636a895c9c310e0c3996e24b0023df25c30dc4a3bf23b319de09866",
+      "htmlSha256": "f4dbce861a923834079ee3a499b33330824897ad63e6f98acb745be9bbb7d7d6",
       "widgets": [
-        "exercise:ej-10-10",
-        "exercise:ej-10-6",
-        "exercise:ej-10-7",
-        "exercise:ej-10-8",
-        "exercise:ej-10-9",
+        "exercise:ej-m9-p10",
+        "exercise:ej-m9-p6",
+        "exercise:ej-m9-p7",
+        "exercise:ej-m9-p8",
+        "exercise:ej-m9-p9",
         "m9-catch-game",
         "m9-try-flow"
       ]
     },
     "m9-leccion-4": {
-      "htmlSha256": "ade1285fa498da30cad5c2bbc600d127ef7374900973860a34d1ebfee6c90423",
+      "htmlSha256": "ef3afb1dd8e6b1f61f689cf9cfc92afd4438f25d1adb0e697caa46343aa08d2e",
       "widgets": [
-        "exercise:ej-10-11",
-        "exercise:ej-10-12",
-        "exercise:ej-10-13",
+        "exercise:ej-m9-p11",
+        "exercise:ej-m9-p12",
+        "exercise:ej-m9-p13",
         "m9-json-db"
       ]
     },
@@ -785,21 +785,21 @@
       ]
     },
     "m10-leccion-1": {
-      "htmlSha256": "26902d6019b144a0c34ca320028576af29a126ac165429036729f96caffa3446",
+      "htmlSha256": "53547daffbe5ded88bb27abb589ee7374efd7196e83dca6aed4ab76421169e04",
       "widgets": [
-        "exercise:ej-11-1",
-        "exercise:ej-11-2",
         "exercise:ej-m10-1-3",
+        "exercise:ej-m10-p1",
+        "exercise:ej-m10-p2",
         "m10-pass-fail-game",
         "m10-traffic-light"
       ]
     },
     "m10-leccion-2": {
-      "htmlSha256": "955b3f71e3d6dde6487e3f71d685c6a463269f855b3ab86774a178d2bbe6ff89",
+      "htmlSha256": "cec355017b5ab28a85e786350591ecaea115a5203efdcfe2c1d703ee41c25094",
       "widgets": [
-        "exercise:ej-11-3",
         "exercise:ej-m10-2-2",
         "exercise:ej-m10-2-3",
+        "exercise:ej-m10-p3",
         "m10-setup-lifecycle"
       ]
     },
@@ -1633,151 +1633,151 @@
     "ej-m1-1-1": "34c0ad581510b85f9a71581c1c83d946c94ad9321e31c7c7a2de0dd4fbb4025b",
     "ej-m1-1-2": "b2bec3b69e59e10c19f3b66483a583c7aa2de6dc3835303c5ffc9fec4176bac3",
     "ej-m1-1-3": "a0df9f7f125c3ec1e82372387d515b7ea68149a7fe3f81d2338efedf64b36e1e",
-    "ej-2-1": "9a5a14655d7d148cafb6c1b2addecad0dbbd80d55a320ab8a5a1d92a839dddf4",
-    "ej-2-2": "9bea426a45bdf792687ec5ddc060e632ae0de65d0c55e1a1d8089e62a6e06d9d",
-    "ej-m1-2-3": "db9fc464f8c3d754a996eb95c76ccb12b723ed0349630385a98ab6396770ea5b",
-    "ej-2-3": "f7d8a7dc08ed3895febeda70f020858b13a9ea9a3ff129ba04b20accfe4888f3",
-    "ej-2-4": "6daf86386ea1e7dc6717114cf3c4b726e8df322b36628c253ba48fb7689f57a3",
-    "ej-2-5": "5941b9d2c59a4728ee8f2e758797baa87f0d19c6cd1b0fee15c609d72aeeaadd",
-    "ej-2-6": "dd9246ec0a803f0331ed3fc415933c472a375aa451c44ee004410119a8a2f579",
-    "ej-2-7": "91b72fce80d66476758920fb4fe33f214f7e5c7568af7857925dcce3dd594e36",
-    "ej-2-8": "75d3f6efa5e4043543cc660cbc13ead14d5c052866d83b9c9fbc3f8ce73afc0d",
-    "ej-2-9": "c2070ea85caadca10b981b84d5c7ab3a2ae795ff0223d0ae6514d98a8b7e3559",
+    "ej-m1-p1": "f550e4033be17868fdb9b7afb5e21cfa7ef213e18cb727e44f931768fd4e548d",
+    "ej-m1-p2": "87dfe2256f6100726c3fd86ed1924f34e99f19ebb735c0e32df004438c2ac0c7",
+    "ej-m1-2-3": "16a23922a68ca2414b32efffc1d8d85d0346249b9cf379d6fa157f4b2e693dc5",
+    "ej-m1-p3": "9be6484f07bb3e94b97c53e056866550d5ee58ca72e92d59d66abd8002bfcff9",
+    "ej-m1-p4": "dd571c89c9de7745561e767bd982259db97117fb6b6c589bc1c958267d13a27f",
+    "ej-m1-p5": "da8a737cebc57a438fa1f834fb2d3f6ccc59808ab9f9e8d613bf578cb75c3f26",
+    "ej-m1-p6": "f33895e8760aab8c9eb064c873e3de780b89df437c9b1e5393c12302db50a4c5",
+    "ej-m1-p7": "042b576bee06b1edd4f97b81f950266e4ee02243e0d8b9e5ac7e4d3a151dec88",
+    "ej-m1-p8": "58c5f203ebb752ad84c44bf261e36ca4b133ca659a72d32d32851a3bcde0b450",
+    "ej-m1-p9": "95153b2883d3495ec7a1efe32479e755953819f5696489bc0e2c9a6e1a1b0868",
     "ej-suma-input": "8aaa19f61052cfaeb038d050b5fcb6b122fa8e5b75ca5ce9f9c7c8db78eda15b",
-    "ej-2-10": "2ea374b34197328b8ff771a247f72ba2538c64da1177d2a74912c7fcaa8d92d5",
+    "ej-m1-p10": "fc000e5a3b2aecfa8891a87c8ff02f710a1cc86489015ae7d0f20066fb845377",
     "ej-m1-5-2": "c42cdea41ffa84c99a95f2ec0ed43ad241acda44bacbd78b8eced4b34b368273",
-    "ej-2-11": "b2a69c175ded2a3abee049fbd41df5cf339614f78edd2e880d36d9aa67a051e0",
+    "ej-m1-p11": "3c74d3df3bb944dd6d7824402c6587784645b8a1abf04a58d7f0e3fae6806ac9",
     "ej-m1-6-2": "a82145151645eb090f985b28d88235e6d8299525a0d6eb9a6ef4e53e45df644a",
-    "ej-3-1": "a10bd469be35440a398afc6e3e5bd6c746eaa14e12d33e272c39047dfb298fdd",
-    "ej-3-2": "8ef6848e263e310a279e0b443119db18a49b37e7315bab12fddef3c5a814b621",
-    "ej-3-3": "71a6c83727b03d2eb446d724fe6f0fa525dfd17ec0d300713675c56816b5f74b",
-    "ej-3-4": "581a8721c1e916bf068e45869d07efcff0740aaf87503ae64f138f8c87ab2fff",
-    "ej-3-5": "35ffabe04d0a019cdaae52e23ee35b51e91adda841b75ae417e5bf9749d21fde",
-    "ej-3-6": "e5cca07f5698a1bbae0985d94f102969ecbea2e386cb03603c40f01b580e0389",
-    "ej-3-7": "b1282cebb01e57abc1676d7eeae66b45700fdcfc4c5631ba86af4ed41b61267d",
-    "ej-3-8": "09f14850d9b15ab7c1e308b7b308c2f7358789a3c714522f9daf775946f21c42",
-    "ej-3-9": "525a7cba4407431bed1d201485a8fde2f253ee37a2d0e72874e47007174855c6",
-    "ej-3-10": "da1a061dc7f59813bb1396dbf212f4ddbab1c89d87accd62dab5f8db9710fd67",
-    "ej-3-11": "49c123dc5fc9744b2aada26c14ebee9bc0649b9e90e43182169742a7e1d9e218",
+    "ej-m2-p1": "b9d43ed39c2886810d3d5b759dc359002c38d3c778088a15c922cd2cbc34c7fc",
+    "ej-m2-p2": "6b5d0a1dbf0a650feba8d4c7b62403d01843f3bbdd798abbe62da3d0cd3f8204",
+    "ej-m2-p3": "8dbb0fd178df0e007b84cd108e93cfebdefe290c5a952be2ce4222bd31f4005b",
+    "ej-m2-p4": "e732e79e7cd4e0c30771d46d5a92c6818837dd0565b8b030c28091f7df2307fc",
+    "ej-m2-p5": "ebda0d79d04f2061bccb912e5efa004013dc52e73466cfb33cf9ad51d592399f",
+    "ej-m2-p6": "88caa413a9c38bed76bc9a9e6d49b64b8eb10fbcb49443fe0d81ed3fc424dfbf",
+    "ej-m2-p7": "9c9f031e078eee69d5315378d42c95fd9fd85b49b5da830bf75edbef01f5e82d",
+    "ej-m2-p8": "a74bbda0d8aff86ffb8438912f5aac42e2f00e0228ef1278c7d009241d535478",
+    "ej-m2-p9": "cb7e7d1530c561d90c4a781be9d0d3c85286b317e5b84492b3e4a307dc77b76c",
+    "ej-m2-p10": "f98b24d48468f6629329c2ed739fa7958d128a3d62c3966ef69f51d55734960a",
+    "ej-m2-p11": "6e092df6a6fcf568f00c65e812edeb0f0e78516cf41dfce4ea31c3cba3cc0e57",
     "ej-m2-4-2": "e7f32a9014aa300e5add57b86d5364c311207ac65866c56fe687071ddea36991",
     "ej-m3-1-1": "b45a8f629140f848d973d810c6c6d07217b39e1abd8c54b82cc246de39770d81",
     "ej-m3-1-2": "74d8f1536d878319ba163955008d989905cda7830351904f1143a49b40fd1be6",
-    "ej-4-1": "73eedef4bc3b3981d52870f0357d0149707f698a0c4058427276f217205eadbb",
-    "ej-4-2": "5b44b5c5dade76f1fadfb6e8f2dc3de828586519283020d362265c188bdc218f",
-    "ej-4-3": "b6a8e618d5b830289320d8945d79380b10ead97a8b9a39a21d76b2d79559c511",
-    "ej-4-4": "a33263b2a211c9e96bed0bd8a506e564d3ef4461899502e7786f8843cd8e8f28",
-    "ej-4-5": "ffe0263b3eaf835e9001a2549fa78583e674de96b4e870177b390c399b061d93",
-    "ej-4-6": "6df915ff5f264664a756c28961ea8355a2420b8591cf8c9e60dfb937f4728f61",
-    "ej-4-7": "a9a43eef3233e943f33917ef69fddbc8eb1a6cdf20e806dae33b005cb1a04fdc",
-    "ej-4-8": "944fed99aed2754617dd2ae9f06c95f4d958fdbfb00975dae73d62348ff4b210",
-    "ej-4-9": "9212de19236b5ccb7f08ab60e199df33db1cf033e1dea2eda53d970cadec4639",
-    "ej-4-10": "287accb4c451b4fc40e98f53b6ad1f86775ed45a9a7ae976e1e1912d3fbbd4ce",
-    "ej-4-11": "5a57707812ba79d97af53897a833c562cdc39ec80c4ac70c2e3b423ae9dc3f8e",
-    "ej-4-12": "723587d2a1b7136e3b8f28602b93c397386d56a9334f8408c5c66ebc7d939343",
-    "ej-4-13": "c95d2d80a8ce50b57b2af77e503ffa721510abc42f72e8c968e9eb13147422e3",
+    "ej-m3-p1": "956567b14c5806a6d79fdd8445823021c96fd38bbe4337aa0b256aa36528bc0a",
+    "ej-m3-p2": "65b10f3279acca769482f2c7577291bc39e8237444f481611c4774a4b119c6a9",
+    "ej-m3-p3": "5e2aa1043e727485caba2e2737a7230a40fe947af391cedea1d4098e2ea31780",
+    "ej-m3-p4": "d64c2c2a1236627fcecbf69245d0e84c7d360db2374de9dfd546875dd598e013",
+    "ej-m3-p5": "63a7a587e3d9ba8d11bd604e01f378466eea4848b9c522d5909a6b6679a40935",
+    "ej-m3-p6": "0697df62e65d150baad255d13be87cf962f14062ac60002a0b3e8eb79b9ca5b5",
+    "ej-m3-p7": "7ebeaa36261ffe26bf563c0897a70bffcb942ccb9c9604155ed86b553f23c75d",
+    "ej-m3-p8": "ba02d8c16a8261322768a9f024cab67541423e680d0fadc2c053dbf087901316",
+    "ej-m3-p9": "080516625876ca89bb35f3b117a17cfb30291b4f71e667b741ae91bd548d38e2",
+    "ej-m3-p10": "f8af57b2e910dc0830ab9d32905d2dc598ea90393e2e1e52a1881c205bb4d634",
+    "ej-m3-p11": "8ffe331502f396bad85562857a361b5d39877faabefe867ef903ac569c66cc33",
+    "ej-m3-p12": "f1e051d6488b7eee3a95357cde524ad9afc623fe1beb837d5191c6ce56df2bf1",
+    "ej-m3-p13": "aa36e3fe53ddc1c237811b08ec19b2ac3aa8a6f22ad6c75e4041fae928659f6c",
     "ej-m3-5-2": "359e14854b4a7b2e6796f8be5183a98234f898a949966cc335df0eed166d3483",
-    "ej-4-14": "f0ccbe50423704dfc1fd10f1a1f3000f2c3a1213bbc8395b364bf08d8ce49aa2",
-    "ej-4-15": "8f9faa8b182727f5e189b9d06d8d8be2fffe4649a2d3cc273354f54ee5a1b8c6",
+    "ej-m3-p14": "6dcd545ae40b4fc641a9d46e1c7dfbc0133974cf4549741aeae84090f9214f57",
+    "ej-m3-p15": "1649f05901af1ce29ef5cf7ecab1908667656509a6e5d7bfb005d12858520a38",
     "ej-m3-p1-1": "3201b85bace90826331c99296adff26fa734ac0a3863506e77af5ad592853f81",
     "ej-m3-p1-2": "ba8c4b96de561beac6912ce2f4ed3fab6eb874d9c79de211d8b143dcbdc94a0a",
     "ej-m3-p1-3": "d329e60c0a38ca47c45a45de36f63e9bd72f30a3420a5d6899ec6f386f0b5dd6",
     "ej-m4-1-1": "4922260301937a505252229c5a8b9bb46614583571d7d2d12db3a055d4579fc8",
     "ej-m4-1-2": "353b11a1ff02b6a56bb27d255841fafac768c35da5f0e0ac26b269eaf7ee3d3b",
-    "ej-5-1": "6c948e4ecc93ee1f25f43a0ee140b33aa28f0d10bd38c77eaf1d9812d298c6bb",
-    "ej-5-2": "5204182128505ab1f225f022d0942a577a29a1acc28674c872985629e546118a",
-    "ej-5-3": "9ebc62ea8109e922037477d7ec7e06d56035a6d1a19645bc83fb7226c6aae07d",
-    "ej-5-4": "d2a13b9bcc02bb4822211094d821b014ca853ed861b2077bbbd06f3f0e58e7f0",
-    "ej-5-5": "6c68cb0cabf171a7568627a7c5d7c08cee45420e55055a059d6bfe912e7f395c",
-    "ej-5-6": "d8cf97fb500210154ac72eea7aa11a65a310d1b6f675cd32a9727190dbe20d7f",
-    "ej-5-7": "9795672382ed14a41affc005a23c93ea9ea7834421d8d3b492e4773d828a4251",
-    "ej-5-8": "44f39bf60d3f81334609598cdb7f3a37276fabf74489531189c6c20f09ed4ae2",
-    "ej-5-9": "dbe5912a4d912fe923fc9e6bc61b930d0c73f867d32f6198d880035638b7365f",
-    "ej-5-10": "a37b97585d6aec87ae7f07d9e5c9ebcd89a9d513b678cec33abfd855f527a4ac",
-    "ej-5-11": "645e7f117159d2b5e40b3087177fc553708c70ad546f2f625f9d96d346569e0d",
-    "ej-5-12": "47805eee5ec5de794f7520593a08c5ac4c003d65d35ec78a59c47a981b9f5def",
-    "ej-5-13": "42fbd928903658bd4d6dcb25d2d5c68c1e4c7b3b36d23dead0fdd437cab07524",
+    "ej-m4-p1": "ee0b02162cb56e9904b833d8d9794fe650ce74f5fa0dccbc2a9f41e3cf6d5edd",
+    "ej-m4-p2": "e407cf1a43d0c1c06fc02b5ff605754d58eee529fecb662bc304beb093b387c4",
+    "ej-m4-p3": "8b3273d3146c7167729bb7f0d05052b3f89e250b2f71735091139e25c533b5a8",
+    "ej-m4-p4": "1214bb3d8753c0e1670378b7a1a6650cf222f6e45be07c43b884df23ac0b6dd1",
+    "ej-m4-p5": "e1896723ad27c3726a19e5820c8b53149a396287077d6653f76c24e088a79626",
+    "ej-m4-p6": "bb2841648f818e78c51f959fd0a4f33454a3494354642494cb4d65dd27b25705",
+    "ej-m4-p7": "44dd5ede655a4e86052f5858bcc25963a43f6024a3ad65f8bed8a331cb53d7f7",
+    "ej-m4-p8": "beec2452bba40c7795e65aae262ea4b567e1267c4c84f1c50fe39c42acdc70af",
+    "ej-m4-p9": "d415f3f285e1365d9f617becf5e89dbed61507f1cf5969c6b79d2cf5c9097642",
+    "ej-m4-p10": "f7cd2df873aade456031a80561e945a08e9a3023269afe5567f39c9be694dac1",
+    "ej-m4-p11": "3b85b80ac5a8c02071d5701a1f675fb3e13ff0164bb2727ad58478b363d68ae5",
+    "ej-m4-p12": "b689802d61c72b2ee91a83fe209a33a69db0ee89ef85a75e6c82373ebae11aba",
+    "ej-m4-p13": "cc9d693febd737e6ee888aa3bc84c5ea7b495375c39e07aab76cebc6b67475ca",
     "ej-m5-1-1": "b65d7a89bfb49bd3076351b41199da7408e83b0a510a605d611ba1a0a238f82c",
     "ej-m5-1-2": "6852674539b731fd1ad341f6ece2382e955e7559394a100c52102df0bbe5894d",
-    "ej-6-1": "369ba3219cd72620de1d864f0c28bab2e70f59dbd5c1d3aa31042d1be3c1060d",
-    "ej-6-2": "536050b28719b4ae88a6299699ea7c5f1a2720596c8be54f320263724cc74ec4",
-    "ej-6-3": "58fb8dbee40568df0dbf568472e30a851d56333e07437541d27dc9d2eea12091",
-    "ej-6-4": "ad84123361164ae22213d9c45ef8885f2bb34462eff0e11e093c22ec1e42fa24",
-    "ej-6-5": "695695ab8171ea879ac2de270e1383e013f5637dc47896dddc807bafa99574ca",
-    "ej-6-6": "5123b157bea70deee12b02ee8dcde150224e378376964c194d262ef74bdb0baf",
-    "ej-6-7": "3166a0228bf24185c3f465c79e1e437314c57d847402d16e4a5fc9d89d62d427",
-    "ej-6-8": "3e5f6d398629d4d23db4a5ed5913048ad300f53a00d7c44e67155db355fe4c50",
-    "ej-6-9": "969b83e7b5c6e4ab77be93d236c58db424e966018847c6eb92277d2232d8bfe7",
-    "ej-6-10": "ceb00a97bcd705a684aa10b74510c9b97f0d846b3c74da9e4ca4af33bc5f7daf",
-    "ej-6-11": "cdd2956bc91958e4050ae0d6f7c5cce10ea264803fbd76506d14b58d6bdb04d3",
-    "ej-6-12": "3259ab2c25cc5e35adbd72f9aaaf3e44c1caececb688d3344d7739c01330485b",
-    "ej-7-1": "efc8233913388862c21d5f22f8d9792cb6687074bd7371de51285ea4f407b63f",
-    "ej-7-2": "d72466121d42f7ea1e1ace387197c70065e3e06bfbe6e43456ed533768621063",
-    "ej-7-3": "fad946781276dccf979f2e5d66d9197a1e056bdb32a0703e9cc88499284d21ea",
-    "ej-7-4": "3721b9a78f4d37bcf4f17f9afb42469b7c237c96d1b7a34829e76a8b4f5f8df2",
-    "ej-7-5": "1b3d0d3140420b9e526507b37070b0ee24b2a5dee37dba58d8e59d31c3929945",
-    "ej-7-6": "f18b6a4a7de8b9f97ca74df69b16c8c83f007eb14b0157a5f280377f5d6486f3",
-    "ej-7-7": "3d51221c64b8cfe41645b0562a34cef7ae84db800543b3381c3192dc1935f80b",
-    "ej-7-8": "70bf7bd2f8066ac13cab457a6c2140efe413d54f010f9ec9e2ce42685674c883",
-    "ej-7-9": "34226649f0e126001869146b7e2b7be86dd431992273b1fa99ceea1b4d64c7c2",
-    "ej-7-10": "188f29c2e3283262522fbc124b39e0cbf329b7e637a48280485d0411612b1ee0",
+    "ej-m5-p1": "c78575931ddbd7cc37fcc6f14ca3097e120aaa2e0b7808a2aebe5ca1580550af",
+    "ej-m5-p2": "b3e5347754c9d1e61b74f58ff9133cd10e6b52f5aedf8a7c98ca3cca34018427",
+    "ej-m5-p3": "a8c1028ddc9d45d0acce6aa0d17a027251267e3b7352ee7a7a72fe41d4b4602a",
+    "ej-m5-p4": "2884d6694fddc1c85bfe2cf5dac9bc3ceafe3ad4e986544632c75bcfbc34c767",
+    "ej-m5-p5": "55ff91384415e7306a77414e4c88bed7390666f2aab8607cb09fddb0b5f3bb22",
+    "ej-m5-p6": "98d91d0a4b8f5675c01a3daa3d5924b2119bbf06c499ce88b11eda8df3577cce",
+    "ej-m5-p7": "8daaa2985103bd30fa71629d2389c196fd8da4ad58693ea10f2e4278e761e878",
+    "ej-m5-p8": "85f0f09ad2706e6c6a311f844839617b74c3e887d1432d1491ebf71e6e28ad35",
+    "ej-m5-p9": "f794d81a94a5bffbeefdf8c0c3ac8036edde7fbb7e255414e52dc6dcec36c2a0",
+    "ej-m5-p10": "6d96f2a6dc083817da27bdeac1747ad6851bd2c74e23d287b2d0150acd16789c",
+    "ej-m5-p11": "22a64fd0d4e136cd72b363039f95259cfdef0625edfb77a56de611900b644ca4",
+    "ej-m5-p12": "6ab7c15cfb587f72a8196f4084fb1f6c60fd4960c8ea769c274cd109ac0968ca",
+    "ej-m6-p1": "17a8e28adc5ef18555a9c1218473a303f78d498809310b3c036c44dba800cd63",
+    "ej-m6-p2": "e252d0bafcd896fe359abc2c214febeb9075c1a0b4c94c643c4d047a5fd95af7",
+    "ej-m6-p3": "22a9ca6ad9cf052aeab7b8550febc4e721246dfc85524cde689899ac62ef6e4d",
+    "ej-m6-p4": "1b3bdc896893edb3156e5cf3fa298b5cee32cf7eae035fc597bd138b6f83a867",
+    "ej-m6-p5": "1c842890629b68ad1842e606714377f75523270641c907aa5d92e14ee31f6059",
+    "ej-m6-p6": "39b4062e5a74e47eaf489119170af6e0f44d94b2e5756645ff8f0323a21cb6e6",
+    "ej-m6-p7": "89d07402da7576dfd0ea917d460766d854949d26af581b30218014a5aa61783e",
+    "ej-m6-p8": "b029e4b1b03345af89c878e8f477f4b8cadb0504a2d5730d8686d96e07f105ac",
+    "ej-m6-p9": "049b3c335af9bac93c75bf5896566cc987dea07b839fb25bab688bd705b3483a",
+    "ej-m6-p10": "8a1af8d74877125a59857f5976b25da038b479b7cc2b444cbc36f23be463ccd8",
     "ej-m6-p2-1": "f58a264ef916fa75222941fde29c20797d750adfb8c02f143fed5f9c3893e63e",
     "ej-m6-p2-2": "4f7643a7d71914de687f2eac0d35c488c2f6a4b32f38df4760631dca12134ff1",
     "ej-m6-p2-3": "6b3493d6eb2e3ddb3c5ff7eecacbeca3481a76bf651cf0f3a7ed94a646f83750",
-    "ej-8-1": "d59857c14b14c99bf40765aa7ddcaf232d503616c4592644fc1f8ea9baa843c6",
-    "ej-8-2": "e2dbdb6fd98894ba3eff8737299663ec584697e7b0401737be84541d0926f038",
-    "ej-8-3": "a02cf8203d66f78e73994d2462ff6545f5c69e7bbf36a7ce74ecc74c3845f180",
-    "ej-8-4": "e66518291fe2947c6be713c94b054f795e90888069b86abb4db3aba0d554863a",
-    "ej-8-5": "37d88b9e83b5658d8b78c5c7961f3af47b88ccac9973410908bfbe9a128d9d5f",
-    "ej-8-6": "39f88c32602e3588ccb0d55625d65fdfd3db01b6bfde3e52bdae1431a46f3b56",
-    "ej-8-7": "16da30dbe5a4a7c3bd28ed512ec1e9c066590c2ce6af2a2a04e02a3a2e8d036a",
-    "ej-8-8": "5781bc7a7547fb463bdc0382b6d7c6de0ace446e16891cc152213de49328cb48",
-    "ej-8-9": "864764c52ddb44679517476d8d18e3a3428d4667ad97dc4cafe0875a98c2c459",
-    "ej-8-10": "6145d648741798bbe5265a8567f7ccdbbb9e3444516f46bd6eef86baa4427206",
-    "ej-8-11": "a9c073b38a485559be7d57a6a5b27cbe81600f50163c21540682c936644faba4",
-    "ej-8-12": "cf1936a6101f2c0f26b8ba0c06cece2db68707d7c7746f1b477f7cc7c5636be8",
-    "ej-8-13": "16ee0953ed8d3e27aafdbe9671cf093b3abd36976b235f92271adfaa047b11be",
-    "ej-8-14": "d428eac410c1106a32dbaa3fef1b334e482bca9dc715e03dea803faf266cc4bd",
-    "ej-8-15": "d22dccaa773c9d20531b7e9022a7de079a9fe79d7c400cd7b04408d8e6026b38",
-    "ej-8-16": "000eb1a481e5826c74ac03f1d3daabba269b08766701a4386cb34487329f6f76",
-    "ej-8-17": "b32aeca88594a8a0b9c01ac288f3e783778ca1a5bd34f074c42b36bbc248c9b8",
+    "ej-m7-p1": "351b9eef4d138a41bbc1d9c1abcb47f63b025cf21f1125acd10010f420ad7bf2",
+    "ej-m7-p2": "84129c5c16bebdca77353d1c21b7c2c778014ca6e2d97f1d9634478c20766d7e",
+    "ej-m7-p3": "cca52d90448d8f07849994d013a2abe54625e946039611bffc253208383fd86f",
+    "ej-m7-p4": "76181ad73d260ff84f6225bef9a3a1a1c3b9a78f97dcff3bf787870eb18e6520",
+    "ej-m7-p5": "5f7696bdde0154772ab62db11cf3db7fb1235bd559127913512c1c4a002f9d20",
+    "ej-m7-p6": "daf96552f6545a635f47320d9626bdaf9158a4801a7dd3dc6d39511c470f448c",
+    "ej-m7-p7": "68cafeb435bf065c20143f2f31f31e637a4767046c216d20eefed84aed721aa4",
+    "ej-m7-p8": "3fd61f8b5eb8a418743d5a57dc702b14ac3365ecba038903ff9204bf45cd14d3",
+    "ej-m7-p9": "95ebe09123103136d1f3d21e19ec19d485bee73e15d065f58edfc8591e25fca1",
+    "ej-m7-p10": "eefe2792476ea37e36f0579b1f8b458c1b817dfe92738b6135217f08aff8e102",
+    "ej-m7-p11": "eda40a0a5db07860e1120c00926959426fd255a3f29c6b86d0e9dfeb886159af",
+    "ej-m7-p12": "d57c8d4782d5801afd23bbdf8ac60ace0390db95beb3e44f7580422aeb7bc6c5",
+    "ej-m7-p13": "5a6421b942679a394b78f493ff0d186bda8d92bf35e35e55d1ba68aa5c54fc21",
+    "ej-m7-p14": "61760726a172dba18730e1258a313e1f1b7b909d734d237f5ebf209eb7283e1d",
+    "ej-m7-p15": "a0f0e48c28e519ff3951defa579af99a7dc1e4bec2cc8b1532dac2737e970a3d",
+    "ej-m7-p16": "44176912cbbba57d6eb8cb1fa7362acccb3d26e0fd7ab813f786338e4b1ba3cb",
+    "ej-m7-p17": "2255f9a66bf2206674b11819a396cc441992e5145b72b4609109ccfaca33fe09",
     "ej-m7-7-2": "53724abf069fa5358064bf3d895f2249c48343c9c97a98c7f11248052c3fef4c",
-    "ej-9-1": "8d77fb5428c34ae1e2cef78379d77960096028de2becae3db848b1858ad83c18",
-    "ej-9-2": "779710a50d9c7271a112e11bfc2db7fc780189a7b2412658fe76adae072112b6",
-    "ej-9-3": "2fd8cf3771cfe9624969a52ec617b21d9f89531439b0750171694101528c3a05",
-    "ej-9-4": "335a3f4bd60203b344d0dc1beb549f02c1e3fefc2a837cbc2ef46e98f58eb90f",
-    "ej-9-5": "cd83c21d7c111bb85fd1ef3d9ee85c67f023bb93a1b590bbe2a7633f4ce59646",
-    "ej-9-6": "f5cf732320b242f45fb83fc7bdd6a47940dd829004692d503664859ec5a24010",
-    "ej-9-7": "58c5a0fc8bd9eec12aa14d00825896b9179aebbcd55dc33c4c54c8be31388244",
-    "ej-9-8": "76154b88336accde5ef19c1fe52b6170c99bd3cc8d95d364bdcc611f90490953",
-    "ej-9-9": "d4e5f2b91186012b68294ae3149aee1ae3b03e39a0f9e780256dc787ca647b53",
-    "ej-9-10": "ab81b9db2e1fb25db14590a8f0f07c456f071de5303461f609cd3c1a75463d97",
-    "ej-9-11": "a51ac00929fe7eb3824622957b966598ef82d6f61459be2ca33e8a80559ffdf0",
-    "ej-9-12": "11d4e8fcd7480633c3e995d8cad0e76afefbf35bcf2d6f0a7085bc2309eb05ef",
-    "ej-9-13": "f57e663b48793c4c75d409590f0ce6f588ffc82e4d1ecb823b052c52a8d82c27",
-    "ej-9-14": "21076b9f7b3ecb344a8a38e75a4cf6fcef50484c637d10afada0458c3bd7865a",
-    "ej-9-15": "09b20e222e66e96c073deadf0c3f7546b0ce2906ca9409224b822463c18ba760",
+    "ej-m8-p1": "e7ec2d33f6cc1397709e5834b7b0de92f8d88deebddcf8e90333237168e84665",
+    "ej-m8-p2": "1d6f423d7af1aa2695ace1e76ec9cdb619c8c41174976af69901ee5e4aee2bce",
+    "ej-m8-p3": "2942cee2fc9c26c6b0d4444e4dcf7760d5ea4f659137426350c07da89a9097db",
+    "ej-m8-p4": "3c46d13230ffc70b38229acb2da1143b69d070741f87b052fddb49727ec77c64",
+    "ej-m8-p5": "d470c25050a480a6d9960961c0e53077529902010371f6d2aa85aacc1bc735f4",
+    "ej-m8-p6": "ca3b60f43f45b528febb0cd348683328f306d8317e79b4763fe48a91dba93fcb",
+    "ej-m8-p7": "b808728ee24937f7dfd10ceebf41959216484dd46821057dd2117813837e75e1",
+    "ej-m8-p8": "01989cb2e5086fef81000f15049f838c148a9410f0a525b65144b10138096217",
+    "ej-m8-p9": "ba04b9489e56ef1fe3018822e64885df4371070176e49d6ef3654c0a57671b84",
+    "ej-m8-p10": "9cf8e9dbdb37da56c53c0b1b177404e732d946a8b460f0126d6e6f3e20743cf6",
+    "ej-m8-p11": "5e27b4dc0254c738da5af792abb845cc3512803dcd7386b39887a4fc5516c20c",
+    "ej-m8-p12": "3f77ee916a8645ce0d86f6ce326001c498c31128e136dbef999e1de62019534d",
+    "ej-m8-p13": "f2e388664fbec3d150103d1c917962ad8d5acc7c382c1077e94b85f540ed1b40",
+    "ej-m8-p14": "5cd96e1a738c5b8c5bdde8e3016425e72d9ce6ee7ad33f7e4c3fc672e9a4e613",
+    "ej-m8-p15": "0dde16d0285b314ce7d23f49131228644abfd53669929ce8f289b5ede5cbfb4a",
     "ej-m8-6-1": "f73845a8a71dbdf3e60803638fb9a353e81156dcbd71a45e9afe83587df27cdb",
     "ej-m8-6-2": "460b618a83c55b213ae848ac630c21dd6d38db95731dc2a4ecaf92ce0b701606",
-    "ej-10-1": "7c58279e55da87b2ff7f496fa3dddd6414509c7bd4b6cc9da33104d57e7351dc",
-    "ej-10-2": "578fbe17e17585350ab1ec204cbd4bbeb5b11870a7dacaa8572ef58119356539",
-    "ej-10-3": "f4c11be1a7b798841bb2127797cff33ea783a2412b4dc918acefe61f0133e026",
-    "ej-10-4": "db97d285cab262e6ac9b14b34390f90570db9a16568c3b893376f275deea94b8",
-    "ej-10-5": "173f76d3516f8a9cf0965b54650a753478a5a2bc4280855b87b098187264086f",
-    "ej-10-6": "fe666e02b1e40d4114bfa0f66a4cf3890f184bb6ab50fa99a5026b50e9b8d05b",
-    "ej-10-7": "71ba805db88b701bb0c830acb740b94aa5d2ebf23bafb7fa67fa69d39e8352b8",
-    "ej-10-8": "9a16e3b4279f83e59ffcf867b3aea448b1d4d66a8cf6e08bd5a5f2f946a51d48",
-    "ej-10-9": "d16ea33055ff71f36166618b486786fe5d84038e249d602711fabd43d90aa4b1",
-    "ej-10-10": "ad7703c7a7d2d6a2cb8f8e0d98c354422be92c974b48a5ea332023f3e592185c",
-    "ej-10-11": "c77d6ade19e5971f1537411ff7da54c2e30ac5743864fb996046818527ce40fe",
-    "ej-10-12": "c3ae3e9f57df53952520481c6a5ab85e8a95fba637517ad64ddb6cbccd72eaa2",
-    "ej-10-13": "0b211b3eba8fffd1ec781117d3136b164be374948e21fc862c02febc8978fe55",
+    "ej-m9-p1": "e7e758f37bfa31129a91371b5dc26f02a580b07f5ad0254767229da350219835",
+    "ej-m9-p2": "20159bdf0f1d2c63f5871c0a78b085377d6177ae5fe116fd67c4a45bdc9e84de",
+    "ej-m9-p3": "42c8cbc623e58304bf4e171f86d8a25b8304210103fbb15d9455b444d55a102f",
+    "ej-m9-p4": "e76a7468f9cf16eda2bf9f85329d67d5e9d7775d84ff0eded3c08de139d3940a",
+    "ej-m9-p5": "0170119d95a50fab351dfa64b64fd0a4c941fe60d7b902a1eec09b374d3d6379",
+    "ej-m9-p6": "a7c5e5a06a904fdbf83818b8753dc63ed22b20ca04348a2704e58b9009561457",
+    "ej-m9-p7": "6048883e653cdb4fa089796e5c428509c177aa1c78a0430ccf3c5f5d64ed1dea",
+    "ej-m9-p8": "7dc3da73b4743e6ad6a538aa84e52ccd18a117f2a1043ab6df53bd9d6ba38866",
+    "ej-m9-p9": "99434cb2817741afbfd00db42974f0ba24a8d93a0de993ebf3da670f6fc0ef3e",
+    "ej-m9-p10": "c2bb10903572d2e3668ebe9af73385a2bf84dd444bf138d7750c485601ef1548",
+    "ej-m9-p11": "9fcbfce483b6bab740141fe3e3c4c2ff4b5242589e4ac28c5d8488b941035c9b",
+    "ej-m9-p12": "e3da852e545c074e905a9644880e91f5fceac11af6d5365e7f88dbedef220507",
+    "ej-m9-p13": "0a258bbf8007ab8ada34a79dbf964f7755a9597ee5355d1ec949fb0d84a0a96d",
     "ej-m9-p3-1": "bcdb20154da944eac5990d609787db62b2b6930c381b76539407cdd931b059b9",
     "ej-m9-p3-2": "76cdf8ee7e3a8f980fb96000fa34915d12768888f7e9bc9661aba6d97fdb5568",
     "ej-m9-p3-3": "4e5be00d088ccc7661f69a59cea9bb9397ef7df666800cfb7cd044998a64b4a0",
-    "ej-11-1": "aba3635c0c9fcdd0d1e7a532e07c9c26d9171a61e7a2e2f34f639672849258ba",
-    "ej-11-2": "4ca3c2acea0b142ecbb39e8d0fa6d570dbfacd60f96f98de6003a080e886107b",
+    "ej-m10-p1": "cb3745cde2361af81bc352c9db148db3512dc1a915c1aee05a097202354bcae3",
+    "ej-m10-p2": "88e05b474ccff836d273c6d72282c30a8285aa6b8b0230e0571388a6173c578c",
     "ej-m10-1-3": "f4ac74c7ce6fb84c07773d3c490e7ca863037f5fb76db3ea259e750e97a45ba0",
-    "ej-11-3": "a3ae1b108bfaceea607d09dcf56522c9216c7a1fd429b1e959276a1334feb1a7",
+    "ej-m10-p3": "215c5ef191bd09c2baf1b1d62e6f7e8f115cc6594960b53bdca1b6bd58af24c4",
     "ej-m10-2-2": "a324849bd3e17d8ea4c24ff897690e6971fe41a5b94aa37e5c17700876e203cc",
     "ej-m10-2-3": "b1cb69816d910bb29fa1d38321ec07be780fbf1fe1f4d35059df090ddaef667b",
     "ej-m10-3-1": "27aa2c74b6326799e9748236dc79e3198b8d16a427e21b5a570c673a4c65b07d",

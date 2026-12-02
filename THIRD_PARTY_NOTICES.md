@@ -27,3 +27,7 @@ Los archivos precargados en `DEFAULT_VFS_FILES` (`js/pyodide.js`) son fragmentos
 ## 3. Recursos gráficos propios
 
 - `assets/python-logo.png`, `assets/icon-192.png`, `assets/icon-512.png`, `assets/og-image.svg`, `assets/og-image.png`: recursos generados para el proyecto.
+
+## Inspiración curricular
+
+- La progresión introductoria de temas en los módulos básicos (M1–M10: variables, listas, bucles, condicionales, diccionarios, `while`, funciones, clases, archivos y pruebas) sigue la secuencia didáctica habitual de textos introductorios de Python como *Python Crash Course* (Eric Matthes, No Starch Press). Todo el código, las explicaciones, los contextos locales y los conjuntos de pruebas han sido redactados y adaptados en español para uso educativo local.
