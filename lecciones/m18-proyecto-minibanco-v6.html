@@ -51,7 +51,7 @@
     </ul>
   </div>
 </section>
-<p>Llegaste al cierre de la serie <strong>Mini Banco</strong> que comenzó en el Módulo 13. En v4 (M16) construiste <code>IndiceCuentas</code> O(1), colas FIFO y grafos antifraude; en v5 (M17) añadiste normalización Unicode, validación regex tolerante a fallos y cartolas formateadas. En esta versión final <strong>v6</strong>, varias sucursales envían extractos concurrentemente hacia el mismo banco: tu misión es procesarlos con <code>asyncio</code> protegiendo el saldo compartido con <code>Lock</code> para que jamás se pierda un abono ni se apruebe un sobregiro.</p>
+<p class="lesson-hook">Llegaste al cierre de la serie <strong>Mini Banco</strong> que comenzó en el Módulo 13. En v4 (M16) construiste <code>IndiceCuentas</code> O(1), colas FIFO y grafos antifraude; en v5 (M17) añadiste normalización Unicode, validación regex tolerante a fallos y cartolas formateadas. En esta versión final <strong>v6</strong>, varias sucursales envían extractos concurrentemente hacia el mismo banco: tu misión es procesarlos con <code>asyncio</code> protegiendo el saldo compartido con <code>Lock</code> para que jamás se pierda un abono ni se apruebe un sobregiro.</p>
 <h2>1. Continuidad M13 → M18: qué hereda v6 sin reescribir</h2>
 <p>Siguiendo estrictamente <code>docs/MINIBANCO.md</code>, Mini Banco v6 conserva intactas las clases, nombres públicos e invariantes de las versiones anteriores. Saldos siempre mayores o iguales a cero, montos estrictamente positivos, cuentas únicas en <code>IndiceCuentas</code>, normalización <code>NFC</code> y validación regex con grupos con nombre de v5. Encima de esa base probada añade una capa de coordinación concurrente en tres etapas:</p>
 <ul>
@@ -61,7 +61,11 @@
 </ul>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si dos sucursales intentan cargar $7.000 cada una sobre una cuenta con saldo $10.000 de forma concurrente protegida con <code>asyncio.Lock</code>, ¿cuántos cargos se aprueban y cuál queda como saldo final?</p>
+  <div class="predict-body">
+    <label for="pred-m18-proyecto-minibanco-v6-a">Si dos sucursales intentan cargar $7.000 cada una sobre una cuenta con saldo $10.000 de forma concurrente protegida con <code>asyncio.Lock</code>, ¿cuántos cargos se aprueban y cuál queda como saldo final?</label>
+    <textarea id="pred-m18-proyecto-minibanco-v6-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se aprueba solo <code>1</code> cargo (saldo final <code>$3.000</code>) y el segundo se rechaza porque <code>asyncio.Lock</code> evita la condición de carrera.</p>
+  </div>
 </details>
 <p>Detente un momento a observar todo el camino recorrido en la serie <strong>Mini Banco</strong> desde el Módulo 13 hasta aquí: en M13 diseñaste el modelo de dominio orientado a objetos y sus protocolos. En M14 blindaste los errores de negocio, recursos y serialización. En M15 organizaste pruebas automatizadas y estructura profesional; en M16 reemplazaste búsquedas lineales por <code>IndiceCuentas</code> O(1), búsqueda binaria O(log n), colas FIFO, heaps y grafos antifraude; en M17 incorporaste normalización Unicode, expresiones regulares tolerantes a líneas corruptas y cartolas formateadas. Finalmente, ahora en M18 añades concurrencia segura con <code>asyncio</code>, semáforos y candados.</p>
 <p>Esta arquitectura por capas explica por qué los sistemas bien diseñados escalan sin reescribirse desde cero: cada versión añadió una responsabilidad acotada sin romper las garantías anteriores. En las tres etapas evaluadas de cierre comprobarás en la práctica que la cadena completa M13 → M18 funciona de punta a punta de forma determinista y sin condiciones de carrera.</p>

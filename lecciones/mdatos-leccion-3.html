@@ -51,12 +51,16 @@
     </ul>
   </div>
 </section>
-<p>Imagina que analizas las ventas diarias de diez puestos en una feria artesanal: nueve puestos vendieron entre $15.000 y $25.000, y uno vendió $900.000 por un pedido institucional único. Si publicas únicamente el promedio ($108.000), harás creer a cualquiera que un puesto típico gana cinco veces más de lo real. Resumir datos es mirar el bosque sin dejarse engañar por un solo árbol gigante.</p>
+<p class="lesson-hook">Imagina que analizas las ventas diarias de diez puestos en una feria artesanal: nueve puestos vendieron entre $15.000 y $25.000, y uno vendió $900.000 por un pedido institucional único. Si publicas únicamente el promedio ($108.000), harás creer a cualquiera que un puesto típico gana cinco veces más de lo real. Resumir datos es mirar el bosque sin dejarse engañar por un solo árbol gigante.</p>
 <h2>1. Media, mediana, dispersión y cuartiles con <code>statistics</code></h2>
 <p>La biblioteca estándar incluye el módulo <code>statistics</code> con funciones listas para usar: <code>mean(datos)</code> (promedio aritmético), <code>median(datos)</code> (valor central resistente a extremos), <code>mode(datos)</code> (valor más frecuente), <code>stdev(datos)</code> (desviación estándar muestral), <code>quantiles(datos, n=4)</code> (cuartiles) y <code>correlation(x, y)</code> (correlación de Pearson). Cuando un conjunto está sesgado por un valor atípico, reportar <strong>mediana + cuartiles</strong> (o mediana junto a la media) cuenta la historia completa.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>En la lista <code>[15, 18, 20, 22, 900]</code>, ¿qué valor cambia drásticamente al quitar el <code>900</code>: <code>statistics.mean</code> o <code>statistics.median</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdatos-leccion-3-a">En la lista <code>[15, 18, 20, 22, 900]</code>, ¿qué valor cambia drásticamente al quitar el <code>900</code>: <code>statistics.mean</code> o <code>statistics.median</code>?</label>
+    <textarea id="pred-mdatos-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Cambia drásticamente <code>statistics.mean</code> (pasa de <code>195</code> a <code>18.75</code>); <code>statistics.median</code> apenas varía (de <code>20</code> a <code>19</code>).</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="statistics_media_mediana_cuartiles.py">
   <textarea class="code-editor" spellcheck="false">import statistics

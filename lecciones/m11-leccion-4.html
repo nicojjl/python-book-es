@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 4. match / case (Python 3.10+) — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado (M11-L3) Al terminar esta lección podrás:..." />
+  <meta name="description" content="Módulo 11 · Lección 4: match / case (Python 3.10+) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 4. match / case (Python 3.10+) — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado (M11-L3) Al terminar esta lección podrás:..." />
+  <meta property="og:description" content="Módulo 11 · Lección 4: match / case (Python 3.10+) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. match / case (Python 3.10+) — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado (M11-L3) Al terminar esta lección podrás:..." />
+  <meta name="twitter:description" content="Módulo 11 · Lección 4: match / case (Python 3.10+) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. match / case (Python 3.10+)","description":"⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado (M11-L3) Al terminar esta lección podrás:...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. match / case (Python 3.10+)","description":"Módulo 11 · Lección 4: match / case (Python 3.10+) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Condicionales (M4-L2) , Tuplas (M5-L3) y Desempaquetado...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m11-leccion-4";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 11 · Lección 4: match / case (Python 3.10+)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 11 · Lección 4: match / case (Python 3.10+)</h1>
-
-      <p>Piensa en la consola de una terminal de buses interurbanos en Santiago: recibe órdenes con formas muy distintas, como <code>("salir",)</code>, <code>("boleto", "Valdivia", 2)</code> o un diccionario <code>{"tipo": "pago", "monto": 12500}</code>. Verificar cada mensaje con cadenas de <code>if isinstance(...) and len(...)</code> se vuelve enseguida un laberinto difícil de leer y propenso a olvidos. Desde Python 3.10, la sentencia <code>match / case</code> inspecciona la <strong>forma</strong> de los datos y desempaqueta sus piezas en un solo paso, haciendo que cada regla parezca una especificación legible.</p>
+      <p class="lesson-hook">Piensa en la consola de una terminal de buses interurbanos en Santiago: recibe órdenes con formas muy distintas, como <code>("salir",)</code>, <code>("boleto", "Valdivia", 2)</code> o un diccionario <code>{"tipo": "pago", "monto": 12500}</code>. Verificar cada mensaje con cadenas de <code>if isinstance(...) and len(...)</code> se vuelve enseguida un laberinto difícil de leer y propenso a olvidos. Desde Python 3.10, la sentencia <code>match / case</code> inspecciona la <strong>forma</strong> de los datos y desempaqueta sus piezas en un solo paso, haciendo que cada regla parezca una especificación legible.</p>
 
       <h2>1. Patrones de secuencias y captura de variables</h2>
       <p>Observa primero la forma larga con <code>if / elif</code> para reconocer una tupla de tres elementos que representa un boleto:</p>
@@ -65,9 +65,13 @@ if isinstance(cmd, tuple) and len(cmd) == 3 and cmd[0] == "boleto":
       <p>Con <code>match / case</code> declaras directamente el molde que esperas. Los literales como <code>"boleto"</code> o <code>"salir"</code> se comparan por igualdad exacta, mientras que los nombres libres como <code>destino</code> y <code>cantidad</code> capturan los valores de esas posiciones. Igual que en el desempaquetado de la lección anterior, puedes usar <code>*escalas</code> para capturar una cantidad variable de elementos intermedios o finales. Además, puedes combinar varias alternativas equivalentes en un solo caso mediante el operador <code>|</code> (por ejemplo <code>case ("salir",) | ("q",):</code>) sin duplicar el cuerpo de la rama. El comodín <code>case _:</code> coincide con cualquier valor no reconocido y siempre va al final.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente, ¿qué cadena devolverá <code>interpretar(("ruta", "Arica", "Iquique", "Antofagasta"))</code> gracias al patrón con <code>*escalas</code>? ¿Y qué devolverá <code>("ayuda",)</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-4-a">En el playground siguiente, ¿qué cadena devolverá <code>interpretar(("ruta", "Arica", "Iquique", "Antofagasta"))</code> gracias al patrón con <code>*escalas</code>? ¿Y qué devolverá <code>("ayuda",)</code>?</label>
+    <textarea id="pred-m11-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Para la ruta captura las escalas en una lista mediante <code>*escalas</code> y para <code>("ayuda",)</code> entra en la rama de ayuda.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="match_secuencias.py">
         <textarea class="code-editor" spellcheck="false">def interpretar(cmd):
@@ -95,9 +99,13 @@ print(interpretar(("ayuda",)))</textarea>
       <p>Los patrones de diccionarios comprueban que existan determinadas claves con valores o moldes compatibles e ignoran cualquier clave adicional presente en el diccionario (como <code>"moneda"</code> o <code>"hora"</code>). Eso encaja muy bien con mensajes JSON recibidos desde APIs o formularios. Además, puedes añadir una <strong>guarda</strong> <code>if condicion</code> después del patrón: Python primero verifica que la forma coincida, liga las variables capturadas y solo entra a la rama si la guarda resulta verdadera; si es falsa, continúa probando los casos siguientes.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>¿Qué rama atenderá el evento <code>{"tipo": "pago", "monto": -500}</code> cuando la primera rama exige la guarda <code>if monto &gt; 0</code>? ¿Importa que el primer evento tenga la clave extra <code>"moneda"</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-4-b">¿Qué rama atenderá el evento <code>{"tipo": "pago", "monto": -500}</code> cuando la primera rama exige la guarda <code>if monto &gt; 0</code>? ¿Importa que el primer evento tenga la clave extra <code>"moneda"</code>?</label>
+    <textarea id="pred-m11-leccion-4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La primera rama no coincide porque <code>-500 &gt; 0</code> es falso y cae en la rama de rechazo; la clave extra <code>"moneda"</code> no estorba al patrón.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="match_diccionarios.py">
         <textarea class="code-editor" spellcheck="false">def procesar_evento(evento):
@@ -130,9 +138,13 @@ print(procesar_evento({"tipo": "aviso", "texto": "Andén 4 habilitado"}))</texta
       <p>Esta es la sutileza que más sorprende a quien viene de <code>switch</code> en otros lenguajes. En <code>match / case</code>, un identificador simple sin punto —como <code>case OK:</code>— <strong>NO</strong> compara contra la variable <code>OK</code>, sino que actúa como patrón de captura que coincide con cualquier valor y sobrescribe <code>OK</code>. Para comparar por valor contra una constante debes usar un <strong>nombre con punto</strong>, como un atributo de una enumeración <code>Enum</code> (por ejemplo <code>Estado.OK</code>).</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Como <code>Estado.OK</code> y <code>Estado.PENDIENTE</code> llevan punto, Python los compara por valor. ¿Qué imprime <code>describir(Estado.PENDIENTE)</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-4-c">Como <code>Estado.OK</code> y <code>Estado.PENDIENTE</code> llevan punto, Python los compara por valor. ¿Qué imprime <code>describir(Estado.PENDIENTE)</code>?</label>
+    <textarea id="pred-m11-leccion-4-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprime el mensaje de la rama <code>Estado.PENDIENTE</code> porque los nombres con punto se comparan por valor, no se capturan como variables.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="match_enum_const.py">
         <textarea class="code-editor" spellcheck="false">from enum import Enum

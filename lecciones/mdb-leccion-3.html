@@ -51,7 +51,7 @@
     </ul>
   </div>
 </section>
-<p>Uno de los fallos de seguridad más costosos de la historia informática —la <strong>inyección SQL</strong>— nace de una línea de código aparentemente inocente. Construir una consulta pegando texto del usuario con un <span lang="en">f-string</span> (<code>f"SELECT * FROM usuarios WHERE rut = '{rut}'"</code>). Si un atacante escribe <code>"' OR '1'='1"</code>, altera la lógica completa de tu consulta y puede leer o borrar toda la base de datos. En esta lección aprenderás a escribir sentencias de modificación seguras desde el primer día.</p>
+<p class="lesson-hook">Uno de los fallos de seguridad más costosos de la historia informática —la <strong>inyección SQL</strong>— nace de una línea de código aparentemente inocente. Construir una consulta pegando texto del usuario con un <span lang="en">f-string</span> (<code>f"SELECT * FROM usuarios WHERE rut = '{rut}'"</code>). Si un atacante escribe <code>"' OR '1'='1"</code>, altera la lógica completa de tu consulta y puede leer o borrar toda la base de datos. En esta lección aprenderás a escribir sentencias de modificación seguras desde el primer día.</p>
 <p>Dominar la parametrización de consultas y el uso controlado de <code>executemany()</code>, <code>UPDATE</code> y <code>DELETE</code> con <code>WHERE</code> específico marca la frontera entre un script frágil y un sistema seguro apto para producción.</p>
 <p>Antes de ejecutar cualquier sentencia que modifique filas existentes, tómate el hábito de comprobar la condición <code>WHERE</code> primero con un <code>SELECT</code> equivalente para confirmar qué registros exactos serán modificados o eliminados.</p>
 <p>Separar estrictamente la plantilla SQL compilada de los datos proporcionados por el usuario protege tanto la confidencialidad como la integridad de cada tabla, incluso cuando los textos incluyen comillas simples, guiones o palabras reservadas del lenguaje SQL como <code>SELECT</code>, <code>DROP</code> o <code>UNION</code> enviadas desde formularios reales, cajas vecinas o archivos externos sin validación previa de formato ni longitud.</p>
@@ -59,7 +59,11 @@
 <p>Cuando pasas valores mediante una tupla al segundo argumento de <code>con.execute(sql, (val1, val2))</code>, SQLite compila primero la estructura de la sentencia SQL y luego enlaza cada marcador <code>?</code> como un dato literal aislado. Es físicamente imposible que el contenido del parámetro se interprete como instrucción SQL, sin importar cuántas comillas o palabras clave contenga.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si consultas <code>f"SELECT codigo FROM cuentas WHERE codigo = '{entrada}'"</code> pasando <code>entrada = "X' OR '1'='1"</code>, ¿cuántas filas devuelve frente a la consulta parametrizada con <code>?</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdb-leccion-3-a">Si consultas <code>f"SELECT codigo FROM cuentas WHERE codigo = '{entrada}'"</code> pasando <code>entrada = "X' OR '1'='1"</code>, ¿cuántas filas devuelve frente a la consulta parametrizada con <code>?</code>?</label>
+    <textarea id="pred-mdb-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La consulta con f-string sufre inyección SQL y devuelve todas las filas de la tabla; la parametrizada con <code>?</code> trata la entrada como texto literal y devuelve <code>0</code> filas.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="inyeccion_sql_demo.py">
   <textarea class="code-editor" spellcheck="false">import sqlite3

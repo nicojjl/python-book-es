@@ -52,7 +52,7 @@
   </div>
 </section>
 
-<p>Hasta el Módulo 16 tu <strong>Mini Banco v4</strong> ya gestionaba cuentas con <code>IndiceCuentas</code> en O(1), buscaba movimientos en O(log n), despachaba transferencias con cola FIFO y detectaba triangulaciones en grafos. Pero en la operación diaria de una cooperativa o fintech latinoamericana, los movimientos de corresponsales externos casi nunca llegan como objetos Python listos. Llegan como <strong>extractos de texto plano</strong> con fechas, tipos, cuentas, montos y glosas llenas de espacios extra, tildes en NFD y alguna que otra línea corrupta.</p>
+<p class="lesson-hook">Hasta el Módulo 16 tu <strong>Mini Banco v4</strong> ya gestionaba cuentas con <code>IndiceCuentas</code> en O(1), buscaba movimientos en O(log n), despachaba transferencias con cola FIFO y detectaba triangulaciones en grafos. Pero en la operación diaria de una cooperativa o fintech latinoamericana, los movimientos de corresponsales externos casi nunca llegan como objetos Python listos. Llegan como <strong>extractos de texto plano</strong> con fechas, tipos, cuentas, montos y glosas llenas de espacios extra, tildes en NFD y alguna que otra línea corrupta.</p>
 
 <h2>1. Qué hereda de Mini Banco v4 y qué añade v5</h2>
 <p>Siguiendo la regla de continuidad de <code>docs/MINIBANCO.md</code>, Mini Banco v5 <strong>no reescribe</strong> las clases ni las invariantes de v1–v4. Parte directamente de <code>IndiceCuentas</code> (saldos no negativos, identificadores únicos, errores explícitos <code>ValueError</code> y <code>KeyError</code>) y construye encima una tubería de texto en tres etapas limpias:</p>
@@ -64,7 +64,14 @@
 
 <p>Esta evolución refleja un escenario muy frecuente en ingeniería de software real: el núcleo del negocio ya funciona y tiene pruebas sólidas (tu <code>IndiceCuentas</code> y las invariantes de Mini Banco v1–v4). Sin embargo, aparece un nuevo canal de entrada externo que no puedes controlar —en este caso, extractos de texto enviados por corresponsales o cajas vecinas—. Reescribir el núcleo desde cero introduciría regresiones innecesarias; en cambio, construir una <strong>capa adaptadora de texto</strong> delante de <code>IndiceCuentas</code> aísla toda la complejidad de Unicode, expresiones regulares y limpieza de glosas en funciones pequeñas, puras y fáciles de probar.</p>
 <p>Observa cómo cada pieza del Módulo 17 cumple un rol específico dentro de esta capa adaptadora: la normalización <code>NFC</code> evita que una glosa con tilde descompuesta desalinee el reporte o rompa una búsqueda por texto. El patrón compilado con <code>re.VERBOSE</code> y grupos con nombre valida fecha, tipo de operación, formato de cuenta, monto entero positivo y glosa no vacía en un solo paso verificable. El manejo explícito de errores por fila separa rechazos de formato de rechazos de negocio (como cuenta inexistente o saldo insuficiente). Finalmente, el formateador final con <span lang="en">f-strings</span> y <code>textwrap.shorten</code> entrega una cartola legible tanto para auditoría humana como para pruebas automatizadas.</p>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>Si un extracto tiene 2 líneas válidas y 1 línea corrupta en la fila 2, ¿qué saldo final debe quedar en <code>CL-01</code> y cuántas líneas se rechazan?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-proyecto-minibanco-v5-a">Si un extracto tiene 2 líneas válidas y 1 línea corrupta en la fila 2, ¿qué saldo final debe quedar en <code>CL-01</code> y cuántas líneas se rechazan?</label>
+    <textarea id="pred-m17-proyecto-minibanco-v5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se procesan las <code>2</code> líneas válidas actualizando el saldo de <code>CL-01</code> y se rechaza exactamente <code>1</code> línea corrupta.</p>
+  </div>
+</details>
 <h2>2. Demostración integrada sobre Mini Banco v4</h2>
 <p>Ejecuta este playground para observar cómo Mini Banco v5 importa un extracto con tildes descompuestas (NFD) y una línea mal formada, aplica los movimientos válidos sobre <code>IndiceCuentas</code> de M16 y genera el reporte final sin caerse.</p>
 <div class="code-playground" data-filename="minibanco_v5_demo.py">

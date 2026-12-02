@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 4. Almacenar datos (JSON) — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta lección podrás: Guardar y recuperar listas y..." />
+  <meta name="description" content="Módulo 9 · Lección 4: Almacenar datos (JSON) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 4. Almacenar datos (JSON) — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta lección podrás: Guardar y recuperar listas y..." />
+  <meta property="og:description" content="Módulo 9 · Lección 4: Almacenar datos (JSON) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Almacenar datos (JSON) — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta lección podrás: Guardar y recuperar listas y..." />
+  <meta name="twitter:description" content="Módulo 9 · Lección 4: Almacenar datos (JSON) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Almacenar datos (JSON)","description":"⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta lección podrás: Guardar y recuperar listas y...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Almacenar datos (JSON)","description":"Módulo 9 · Lección 4: Almacenar datos (JSON) ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Diccionarios (M5-L1) y Excepciones (M9-L3) Al terminar esta...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m9-leccion-4";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 9 · Lección 4: Almacenar datos (JSON)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 9 · Lección 4: Almacenar datos (JSON)</h1>
-
-      <p>Una aplicación de biblioteca comunitaria en Bogotá quiere recordar el perfil de cada lector: su nombre, libros favoritos (una lista) y si tiene préstamos activos (un booleano). Guardar todo eso como texto plano obliga a inventar separadores y volver a analizar cada línea al leer. El formato <strong>JSON</strong> (<em>JavaScript Object Notation</em>) resuelve ese problema de raíz: conserva la estructura de diccionarios, listas, números y booleanos en un archivo ligero, legible por humanos y compatible con casi cualquier lenguaje moderno.</p>
+      <p class="lesson-hook">Una aplicación de biblioteca comunitaria en Bogotá quiere recordar el perfil de cada lector: su nombre, libros favoritos (una lista) y si tiene préstamos activos (un booleano). Guardar todo eso como texto plano obliga a inventar separadores y volver a analizar cada línea al leer. El formato <strong>JSON</strong> (<em>JavaScript Object Notation</em>) resuelve ese problema de raíz: conserva la estructura de diccionarios, listas, números y booleanos en un archivo ligero, legible por humanos y compatible con casi cualquier lenguaje moderno.</p>
 
       <h2>1. Equivalencias Python ↔ JSON y <code>dump/load</code> frente a <code>dumps/loads</code></h2>
       <p>El módulo estándar <code>json</code> ofrece cuatro funciones clave. Las que <strong>no</strong> llevan <code>s</code> al final (<code>json.dump(obj, f)</code> y <code>json.load(f)</code>) trabajan directamente con un archivo abierto. Las que llevan <code>s</code> de <em>string</em> (<code>json.dumps(obj)</code> y <code>json.loads(texto)</code>) convierten hacia y desde cadenas en memoria. Al guardar texto en español, pasar <code>ensure_ascii=False, indent=2</code> conserva tildes legibles y formatea el archivo con sangría ordenada.</p>
@@ -74,9 +74,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Guardamos un diccionario con un booleano <code>True</code> y una tupla <code>(2025, 2026)</code> en <code>perfil.json</code>. Al recuperarlo con <code>json.load()</code>, ¿de qué tipo volverá la tupla?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-4-a">Guardamos un diccionario con un booleano <code>True</code> y una tupla <code>(2025, 2026)</code> en <code>perfil.json</code>. Al recuperarlo con <code>json.load()</code>, ¿de qué tipo volverá la tupla?</label>
+    <textarea id="pred-m9-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Vuelve como una <code>list</code> (<code>[2025, 2026]</code>), porque JSON no tiene tipo tupla y serializa ambas como arreglos.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="json_dump_load.py">
         <textarea class="code-editor" spellcheck="false">import json
@@ -113,9 +117,13 @@ print("Tipo de anios:", type(cargado["anios"]).__name__)</textarea>
       <p>Un archivo JSON puede existir en el disco y aun así estar vacío o dañado (por ejemplo, si el programa se cerró a mitad de escritura o alguien editó una coma de más). Al intentar leerlo con <code>json.load()</code>, Python 3.12 lanza <code>json.decoder.JSONDecodeError</code> (que es subclase de <code>ValueError</code>). En código real conviene capturar tanto <code>FileNotFoundError</code> como <code>json.JSONDecodeError</code> para recuperarte limpiamente.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>El playground siguiente escribe un texto incompleto <code>"{roto:"</code> en <code>corrupto.json</code> y luego llama a <code>json.load(f)</code>. ¿Qué excepción exacta produce Python?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-4-b">El playground siguiente escribe un texto incompleto <code>"{roto:"</code> en <code>corrupto.json</code> y luego llama a <code>json.load(f)</code>. ¿Qué excepción exacta produce Python?</label>
+    <textarea id="pred-m9-leccion-4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Lanza <code>json.JSONDecodeError</code> (subclase de <code>ValueError</code>) indicando dónde se rompió la sintaxis JSON.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="json_corrupto.py" data-expected-error="JSONDecodeError">
         <textarea class="code-editor" spellcheck="false">import json
@@ -132,9 +140,13 @@ print(datos)</textarea>
       <p>Uno de los patrones más útiles al trabajar con persistencia es <em>cargar si existe; si no, pedir datos y guardar</em>. Observa primero la versión directa en un solo flujo y luego cómo mejora drásticamente al refactorizarla en funciones pequeñas con una única responsabilidad (cargar usuario, pedir nuevo usuario y saludar). Separar esas piezas hace que luego sea facilísimo probarlas en el Módulo 10.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Como <code>usuario.json</code> todavía no existe en el VFS, el programa pedirá un nombre (<code>"Camila"</code>), lo guardará y confirmará el registro. ¿Qué pasaría si lo ejecutases una segunda vez con el archivo ya creado?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-4-c">Como <code>usuario.json</code> todavía no existe en el VFS, el programa pedirá un nombre (<code>"Camila"</code>), lo guardará y confirmará el registro. ¿Qué pasaría si lo ejecutases una segunda vez con el archivo ya creado?</label>
+    <textarea id="pred-m9-leccion-4-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Como <code>usuario.json</code> ya existe, lo lee directamente y saluda a <code>"Camila"</code> sin volver a pedir el nombre.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="recordar_usuario.py" data-inputs="Camila">
         <textarea class="code-editor" spellcheck="false">import json

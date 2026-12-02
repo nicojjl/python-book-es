@@ -1,4 +1,6 @@
 
+      <h1>Módulo 13 · Lección 5: Contratos formales: <code>ABC</code> y <code>Protocol</code></h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 5: Contratos formales: <code>ABC</code> y <code>Protocol</code></h1>
-
-      <p>Supón que dos equipos de una fintech en Lima programan distintos tipos de cuentas: <code>CuentaAhorro</code> y <code>CuentaCorriente</code>. Si solo dejas una clase base con <code>def retirar(self, monto): pass</code> o <code>raise NotImplementedError</code>, nadie descubrirá que olvidó implementar <code>retirar()</code> hasta que un cliente real intente sacar dinero en producción. Python resuelve esto con dos herramientas complementarias: las <strong>clases base abstractas (<code>ABC</code>)</strong> para contratos exigidos por herencia, y los <strong>protocolos (<code>Protocol</code>)</strong> para contratos estructurales sin herencia obligatoria.</p>
+      <p class="lesson-hook">Supón que dos equipos de una fintech en Lima programan distintos tipos de cuentas: <code>CuentaAhorro</code> y <code>CuentaCorriente</code>. Si solo dejas una clase base con <code>def retirar(self, monto): pass</code> o <code>raise NotImplementedError</code>, nadie descubrirá que olvidó implementar <code>retirar()</code> hasta que un cliente real intente sacar dinero en producción. Python resuelve esto con dos herramientas complementarias: las <strong>clases base abstractas (<code>ABC</code>)</strong> para contratos exigidos por herencia, y los <strong>protocolos (<code>Protocol</code>)</strong> para contratos estructurales sin herencia obligatoria.</p>
 
       <h2>1. Contratos estrictos con <code>abc.ABC</code> y <code>@abstractmethod</code></h2>
       <p>Antes de <code>abc</code>, la forma manual era escribir <code>raise NotImplementedError</code> dentro de la clase padre; el problema es que Python te dejaba instanciar la subclase incompleta sin quejarse. Al heredar de <code>abc.ABC</code> y decorar un método con <code>@abstractmethod</code>, Python verifica el contrato <strong>en el instante de instanciar</strong>: tanto intentar crear la clase abstracta directamente como crear una subclase que olvidó implementar algún método abstracto falla de inmediato con <code>TypeError</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p><code>CuentaBase(ABC)</code> exige <code>depositar</code> y <code>retirar</code>. <code>CuentaAhorro</code> implementa ambos y además aprovecha el método concreto heredado <code>resumen()</code>. ¿Cuánto saldo queda tras depositar 20 000 y retirar 7 500?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-l5-a"><code>CuentaBase(ABC)</code> exige <code>depositar</code> y <code>retirar</code>. <code>CuentaAhorro</code> implementa ambos y además aprovecha el método concreto heredado <code>resumen()</code>. ¿Cuánto saldo queda tras depositar 20 000 y retirar 7 500?</label>
+    <textarea id="pred-m13-l5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Queda un saldo de <code>12500</code>, reflejado automáticamente por el método concreto <code>resumen()</code> heredado de <code>CuentaBase</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="abc_cuenta.py">
         <textarea class="code-editor" spellcheck="false">from abc import ABC, abstractmethod
@@ -89,9 +93,13 @@ CuentaIncompleta()</textarea>
       <p>A veces quieres aceptar cualquier objeto que tenga un método <code>resumen() -&gt; str</code> (por ejemplo una cuenta, una tarjeta o un recibo creado por una librería externa que tú no puedes modificar para que herede de tu <code>ABC</code>). Ahí entra <code>typing.Protocol</code>: formaliza el <em><span lang="en">duck typing</span></em> declarando qué métodos y firmas debe tener un objeto <strong>sin exigir herencia</strong>. Si además decoras el protocolo con <code>@runtime_checkable</code>, puedes comprobarlo en ejecución con <code>isinstance(obj, Resumible)</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ni <code>Boleta</code> ni <code>Cupon</code> heredan de <code>Resumible</code>, pero <code>Boleta</code> sí tiene <code>resumen()</code> y <code>Cupon</code> no. ¿Qué devolverá <code>isinstance</code> para cada uno?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-l5-b">Ni <code>Boleta</code> ni <code>Cupon</code> heredan de <code>Resumible</code>, pero <code>Boleta</code> sí tiene <code>resumen()</code> y <code>Cupon</code> no. ¿Qué devolverá <code>isinstance</code> para cada uno?</label>
+    <textarea id="pred-m13-l5-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>isinstance(Boleta(), Resumible)</code> devuelve <code>True</code> por tipado estructural (<code>Protocol</code>) y para <code>Cupon()</code> devuelve <code>False</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="protocol_demo.py">
         <textarea class="code-editor" spellcheck="false">from typing import Protocol, runtime_checkable

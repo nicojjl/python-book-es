@@ -1,4 +1,6 @@
 
+      <h1>Módulo 15 · Lección 6: Git y GitHub (con simulador)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,9 +16,7 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 6: Git y GitHub (con simulador)</h1>
-
-      <p>Piensa en un <strong>commit</strong> de Git como una <em>fotografía completa de tu proyecto acompañada de un mensaje que explica el porqué del cambio</em>. En lugar de guardar carpetas llamadas <code>proyecto_final</code>, <code>proyecto_final_v2_ahora_si</code>, Git mantiene un historial exacto con ramas independientes para trabajar en nuevas funciones sin romper la rama principal <code>main</code>. <strong>Aviso de entorno:</strong> el binario <code>git</code> no corre dentro de Pyodide en el navegador. Aquí combinamos salidas reales copiadas de <code>git version 2.39.5</code>, un simulador visual y playgrounds ejecutables en Python para practicar las reglas de <code>.gitignore</code>, grafos de commits y detección de conflictos.</p>
+      <p class="lesson-hook">Piensa en un <strong>commit</strong> de Git como una <em>fotografía completa de tu proyecto acompañada de un mensaje que explica el porqué del cambio</em>. En lugar de guardar carpetas llamadas <code>proyecto_final</code>, <code>proyecto_final_v2_ahora_si</code>, Git mantiene un historial exacto con ramas independientes para trabajar en nuevas funciones sin romper la rama principal <code>main</code>. <strong>Aviso de entorno:</strong> el binario <code>git</code> no corre dentro de Pyodide en el navegador. Aquí combinamos salidas reales copiadas de <code>git version 2.39.5</code>, un simulador visual y playgrounds ejecutables en Python para practicar las reglas de <code>.gitignore</code>, grafos de commits y detección de conflictos.</p>
 
       <h2>1. Las tres áreas de Git y el flujo diario</h2>
       <p>Todo archivo en un repositorio pasa por tres zonas. El <strong>Working Directory</strong> (donde editas), el <strong>Staging Area</strong> (la bandeja donde eliges exactamente qué cambios entran en la próxima foto con <code>git add</code>) y el <strong>Repositorio</strong> (el historial inmutable guardado con <code>git commit -m "..."</code>). En tu computador con Git 2.39.5, el ciclo mínimo luce así:</p>
@@ -27,9 +27,13 @@ git commit -m "feat(minibanco): inicializar paquete v3"
 git checkout -b feat/reportes</code></pre>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Modelamos en Python el ciclo de las tres áreas (<code>working</code>, <code>staging</code>, <code>commits</code>). Si modificamos dos archivos pero solo hacemos <code>add</code> de uno antes de <code>commit</code>, ¿cuántos archivos quedan dentro de la foto del commit?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-5-a">Modelamos en Python el ciclo de las tres áreas (<code>working</code>, <code>staging</code>, <code>commits</code>). Si modificamos dos archivos pero solo hacemos <code>add</code> de uno antes de <code>commit</code>, ¿cuántos archivos quedan dentro de la foto del commit?</label>
+    <textarea id="pred-m15-leccion-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Solo queda <code>1</code> archivo en la foto del commit: el que pasó explícitamente al área de <code>staging</code> con <code>add</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="git_tres_areas_modelo.py">
         <textarea class="code-editor" spellcheck="false">working = {"cuentas.py": "v2", "borrador.tmp": "wip"}
@@ -54,9 +58,13 @@ print("Staging tras commit:", staging)</textarea>
       <p>Antes del primer commit, todo proyecto Python debe incluir un archivo <code>.gitignore</code> que excluya entornos virtuales (<code>.venv/</code>), cachés compiladas (<code>__pycache__/</code>, <code>*.pyc</code>), archivos de pruebas temporales (<code>.pytest_cache/</code>) y secretos locales (<code>.env</code>). Podemos comprobar con el módulo estándar <code>fnmatch</code> exactamente qué archivos coinciden con las reglas de un <code>.gitignore</code>:</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Evaluamos cinco rutas contra un <code>.gitignore</code> típico de Python. ¿Cuáles quedarán ignoradas y cuáles sí entrarán al repositorio?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-5-b">Evaluamos cinco rutas contra un <code>.gitignore</code> típico de Python. ¿Cuáles quedarán ignoradas y cuáles sí entrarán al repositorio?</label>
+    <textarea id="pred-m15-leccion-5-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Quedan ignoradas las rutas que coinciden con patrones de <code>.gitignore</code> (como <code>.venv/</code> o <code>__pycache__/</code>) y entran los archivos fuente.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="gitignore_matcher.py">
         <textarea class="code-editor" spellcheck="false">from fnmatch import fnmatch
@@ -77,9 +85,13 @@ print("Ignorados por .gitignore:", ignorados)</textarea>
       <p>Cuando dos ramas editan la misma línea de un mismo archivo y ejecutas <code>git merge</code>, Git no adivina cuál versión vale. Detiene la fusión e inserta marcadores explícitos <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> para que decidas manualmente la versión final, guardes el archivo, hagas <code>git add</code> y cierres con <code>git commit</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Escribimos un detector real en Python que revisa si un archivo aún contiene marcadores de conflicto sin resolver antes de hacer commit. ¿Qué devuelve para el bloque en conflicto y para el bloque ya limpio?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-5-c">Escribimos un detector real en Python que revisa si un archivo aún contiene marcadores de conflicto sin resolver antes de hacer commit. ¿Qué devuelve para el bloque en conflicto y para el bloque ya limpio?</label>
+    <textarea id="pred-m15-leccion-5-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>True</code> (conflicto detectado) cuando encuentra <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> y <code>False</code> en el bloque limpio.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="detector_conflictos_git.py">
         <textarea class="code-editor" spellcheck="false">MARCADORES = ("<<<<<<<", "=======", ">>>>>>>")

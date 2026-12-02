@@ -1,4 +1,6 @@
 
+      <h1>Módulo 9 · Lección 1: Leer desde un archivo</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 9 · Lección 1: Leer desde un archivo</h1>
-
-      <p>Hasta ahora todos tus programas vivían en la memoria RAM: apenas terminaba la ejecución, cualquier dato ingresado desaparecía. Piensa en una estación meteorológica en Santiago que registra temperaturas diarias en un archivo de texto <code>bitacora.txt</code>: para analizar esos registros sin copiarlos a mano dentro del código, tu programa necesita leer archivos directamente del disco. En esta lección aprenderás cómo abre, recorre y cierra archivos Python de manera segura y portable usando el sistema de archivos virtual (VFS) del libro.</p>
+      <p class="lesson-hook">Hasta ahora todos tus programas vivían en la memoria RAM: apenas terminaba la ejecución, cualquier dato ingresado desaparecía. Piensa en una estación meteorológica en Santiago que registra temperaturas diarias en un archivo de texto <code>bitacora.txt</code>: para analizar esos registros sin copiarlos a mano dentro del código, tu programa necesita leer archivos directamente del disco. En esta lección aprenderás cómo abre, recorre y cierra archivos Python de manera segura y portable usando el sistema de archivos virtual (VFS) del libro.</p>
 
       <h2>1. Por qué <code>with open(...) as f:</code> es obligatorio frente a <code>close()</code> manual</h2>
       <p>Cada vez que abres un archivo, el sistema operativo te presta un <em>descriptor de archivo</em>. Si abres el archivo con <code>f = open("datos.txt")</code> y olvidas llamar a <code>f.close()</code> —o si ocurre un error antes de llegar a esa línea—, el recurso queda abierto innecesariamente. La sentencia <code>with</code> (llamada <strong>gestor de contexto</strong>) garantiza que Python cerrará el archivo de forma automática en cuanto termine el bloque indentado, incluso si ocurre una excepción dentro. Además, especificar <code>encoding="utf-8"</code> asegura que tildes y eñes se lean igual en Windows, macOS y Linux.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente leemos <code>bitacora_python.txt</code> dos veces: primero completo con <code>.read()</code> y luego línea por línea en un bucle <code>for</code>. ¿Por qué llamamos a <code>.strip()</code> al imprimir cada línea?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-1-a">En el playground siguiente leemos <code>bitacora_python.txt</code> dos veces: primero completo con <code>.read()</code> y luego línea por línea en un bucle <code>for</code>. ¿Por qué llamamos a <code>.strip()</code> al imprimir cada línea?</label>
+    <textarea id="pred-m9-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Porque cada línea leída del archivo trae su propio <code>\n</code> al final y <code>print()</code> agrega otro, lo que produciría líneas en blanco dobles.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="leer_completo.py">
         <textarea class="code-editor" spellcheck="false">with open("bitacora_python.txt", encoding="utf-8") as f:
@@ -41,8 +45,7 @@ with open("bitacora_python.txt", encoding="utf-8") as f:
 
       <div class="callout">
         <div class="callout-title">🔍 Investiga y modifica</div>
-        <p>Quita <code>.strip()</code> del segundo bucle y vuelve a ejecutar: verás líneas en blanco dobles porque cada línea leída del archivo conserva su salto de línea <code>
-</code> final y <code>print()</code> agrega otro automáticamente.</p>
+        <p>Quita <code>.strip()</code> del segundo bucle y vuelve a ejecutar: verás líneas en blanco dobles porque cada línea leída del archivo conserva su salto de línea <code>\n</code> final y <code>print()</code> agrega otro automáticamente.</p>
       </div>
 
       <p>Piensa en el archivo abierto como una cinta con un <strong>cursor de lectura</strong> que empieza en el primer carácter y avanza a medida que lees. Si llamas a <code>f.read()</code> una vez, el cursor llega al final del archivo; una segunda llamada inmediata a <code>f.read()</code> dentro del mismo <code>with</code> devolverá una cadena vacía <code>""</code> porque ya no queda nada por delante. Si necesitas recorrer el contenido de nuevo, lo más limpio es guardar el texto en una variable o volver a abrir el archivo en otro bloque <code>with</code>.</p>
@@ -60,9 +63,13 @@ with open("bitacora_python.txt", encoding="utf-8") as f:
       <p>Cargar un archivo pequeño con <code>.read()</code> o <code>.readlines()</code> es cómodo cuando necesitas buscar una subcadena en todo el texto (por ejemplo, buscar tu fecha de cumpleaños dentro de los dígitos de <code>constantes_pi.txt</code>). Sin embargo, si el archivo pesa varios gigabytes —como un registro de accesos de un servidor—, <code>.read()</code> puede agotar la RAM. Iterar directamente con <code>for linea in f:</code> lee una sola línea a la vez en memoria constante <strong>O(1)</strong> y funciona tanto para archivos pequeños como enormes.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>El archivo <code>constantes_pi.txt</code> guarda los primeros 30 decimales de pi repartidos en tres líneas con espacios a la izquierda. Al unir cada línea con <code>linea.strip()</code> y buscar <code>"1509"</code>, ¿lo encontrará dentro de esos primeros 30 dígitos?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-1-b">El archivo <code>constantes_pi.txt</code> guarda los primeros 30 decimales de pi repartidos en tres líneas con espacios a la izquierda. Al unir cada línea con <code>linea.strip()</code> y buscar <code>"1509"</code>, ¿lo encontrará dentro de esos primeros 30 dígitos?</label>
+    <textarea id="pred-m9-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Al quitar espacios con <code>.strip()</code> y unir las tres líneas, la búsqueda verifica si la subcadena continua aparece en los 30 decimales.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="pi_cumple.py" data-inputs="1509">
         <textarea class="code-editor" spellcheck="false">with open("constantes_pi.txt", encoding="utf-8") as f:
@@ -82,9 +89,13 @@ print("Dígitos analizados:", len(cadena_pi))</textarea>
       <p>Una <strong>ruta relativa</strong> busca el archivo a partir de la carpeta actual del programa (por ejemplo <code>text_files/saludo.txt</code>), mientras que una <strong>ruta absoluta</strong> parte desde la raíz del sistema. Para evitar mezclar barras inclinadas entre Windows (<code>\</code>) y Linux/macOS (<code>/</code>), Python moderno incluye el módulo estándar <code>pathlib</code>. Con <code>Path("text_files") / "saludo.txt"</code> construyes rutas limpias e independientes del sistema operativo, y puedes leer texto directamente con <code>ruta.read_text(encoding="utf-8")</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Usamos <code>Path("text_files") / "saludo.txt"</code>. ¿Qué imprime <code>ruta.exists()</code> y qué texto devuelve <code>ruta.read_text(encoding="utf-8")</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-1-c">Usamos <code>Path("text_files") / "saludo.txt"</code>. ¿Qué imprime <code>ruta.exists()</code> y qué texto devuelve <code>ruta.read_text(encoding="utf-8")</code>?</label>
+    <textarea id="pred-m9-leccion-1-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>ruta.exists()</code> imprime <code>True</code> y <code>read_text(encoding="utf-8")</code> devuelve el contenido completo del archivo como <code>str</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="rutas_pathlib.py">
         <textarea class="code-editor" spellcheck="false">from pathlib import Path
@@ -141,8 +152,7 @@ print("Contenido:", ruta.read_text(encoding="utf-8").strip())</textarea>
         <ul>
           <li>Usa siempre <code>with open(ruta, encoding="utf-8") as f:</code> para cerrar archivos automáticamente.</li>
           <li><code>.read()</code> carga todo el texto en RAM; <code>for linea in f:</code> recorre línea a línea en memoria constante.</li>
-          <li>Cada línea de un archivo conserva <code>
-</code> al final; usa <code>.strip()</code> o <code>.rstrip()</code> al limpiarla.</li>
+          <li>Cada línea de un archivo conserva <code>\n</code> al final; usa <code>.strip()</code> o <code>.rstrip()</code> al limpiarla.</li>
           <li><code>pathlib.Path</code> construye rutas portables entre sistemas operativos con el operador <code>/</code>.</li>
           <li>Una ruta incorrecta lanza <code>FileNotFoundError</code>; leer un archivo cerrado lanza <code>ValueError</code>.</li>
         </ul>

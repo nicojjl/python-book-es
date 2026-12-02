@@ -13,7 +13,7 @@
     </ul>
   </div>
 </section>
-<p>A diferencia de hilos y procesos —que dependen del sistema operativo—, <strong><code>asyncio</code> corre de verdad tanto en CPython 3.12 como en el navegador con Pyodide 0.26.4</strong>. Volviendo a nuestra analogía de la cocina, <code>asyncio</code> es un cocinero ágil que jamás se queda mirando una olla: en cuanto pone a hervir algo (<code>await</code>), suelta voluntariamente el turno al <strong>bucle de eventos</strong> para atender el siguiente pedido.</p>
+<p class="lesson-hook">A diferencia de hilos y procesos —que dependen del sistema operativo—, <strong><code>asyncio</code> corre de verdad tanto en CPython 3.12 como en el navegador con Pyodide 0.26.4</strong>. Volviendo a nuestra analogía de la cocina, <code>asyncio</code> es un cocinero ágil que jamás se queda mirando una olla: en cuanto pone a hervir algo (<code>await</code>), suelta voluntariamente el turno al <strong>bucle de eventos</strong> para atender el siguiente pedido.</p>
 <h2>1. Corrutinas, <code>await</code> y <code>asyncio.run(main())</code></h2>
 <p>Una función definida con <code>async def</code> no ejecuta su cuerpo al ser llamada: devuelve un <strong>objeto corrutina</strong> que solo avanza cuando alguien la espera con <code>await</code> o la entrega al bucle de eventos mediante <code>asyncio.run(main())</code>. Dentro de una corrutina, <code>await asyncio.sleep(0)</code> cede el turno inmediatamente al bucle de eventos sin bloquear ni introducir retardos reales, lo que nos permite comprobar el intercalado cooperativo de forma 100 % determinista.</p>
 <div class="callout callout-info">
@@ -22,7 +22,11 @@
 <div id="m18-async-demo" class="viz-card"></div>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si ejecutas dos corrutinas con <code>asyncio.gather(tarea('A'), tarea('B'))</code> y cada una imprime inicio, hace <code>await asyncio.sleep(0)</code> e imprime fin, ¿en qué orden exacto aparecerán las 4 líneas?</p>
+  <div class="predict-body">
+    <label for="pred-m18-leccion-4-a">Si ejecutas dos corrutinas con <code>asyncio.gather(tarea('A'), tarea('B'))</code> y cada una imprime inicio, hace <code>await asyncio.sleep(0)</code> e imprime fin, ¿en qué orden exacto aparecerán las 4 líneas?</label>
+    <textarea id="pred-m18-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Aparecen intercaladas: inicio de <code>A</code>, inicio de <code>B</code>, fin de <code>A</code> y fin de <code>B</code>, porque <code>await asyncio.sleep(0)</code> cede el turno.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="asyncio_intercalado.py">
   <textarea class="code-editor" spellcheck="false">import asyncio

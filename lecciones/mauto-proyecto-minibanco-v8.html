@@ -51,7 +51,7 @@
     </ul>
   </div>
 </section>
-<p>Hasta Mini Banco v7 ya contabas con un núcleo bancario completo y dos backends intercambiables: memoria/JSON y SQLite transaccional. Pero para operar ese banco desde scripts automáticos o desde una terminal sin abrir un editor Python, necesitas una <strong>interfaz de línea de comandos (CLI)</strong> profesional. En <strong>Mini Banco v8</strong> construirás esa CLI con <code>argparse</code> sin reescribir una sola línea de la lógica de v7.</p>
+<p class="lesson-hook">Hasta Mini Banco v7 ya contabas con un núcleo bancario completo y dos backends intercambiables: memoria/JSON y SQLite transaccional. Pero para operar ese banco desde scripts automáticos o desde una terminal sin abrir un editor Python, necesitas una <strong>interfaz de línea de comandos (CLI)</strong> profesional. En <strong>Mini Banco v8</strong> construirás esa CLI con <code>argparse</code> sin reescribir una sola línea de la lógica de v7.</p>
 <h2>1. Diseño de subcomandos y compatibilidad v7 → v8</h2>
 <p>Nuestra función raíz <code>main(argv=None, repo=None)</code> recibe una lista explícita de argumentos (o lee <code>sys.argv[1:]</code> cuando <code>argv is None</code>) y un repositorio cualquiera que implemente <code>obtener(id)</code>, <code>depositar(id, monto)</code>, <code>retirar(id, monto)</code> y <code>listar_ordenadas()</code>. Así, tanto un repositorio en memoria/JSON como <code>RepositorioSQLite</code> de v7 producen exactamente la misma salida y los mismos códigos de retorno:</p>
 <ul>
@@ -61,7 +61,11 @@
 </ul>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si ejecutas <code>main(['retirar', '--cuenta', 'CL-01', '--monto', '99999'], repo)</code> cuando <code>CL-01</code> solo tiene $5.000, ¿qué código de retorno debe devolver <code>main</code> y en cuánto queda el saldo?</p>
+  <div class="predict-body">
+    <label for="pred-mauto-proyecto-minibanco-v8-a">Si ejecutas <code>main(['retirar', '--cuenta', 'CL-01', '--monto', '99999'], repo)</code> cuando <code>CL-01</code> solo tiene $5.000, ¿qué código de retorno debe devolver <code>main</code> y en cuánto queda el saldo?</label>
+    <textarea id="pred-mauto-proyecto-minibanco-v8-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>main</code> devuelve un código distinto de <code>0</code> (error de saldo insuficiente) y el saldo de <code>CL-01</code> permanece intacto en $5.000.</p>
+  </div>
 </details>
 <p>¿Por qué insistimos en desacoplar la interfaz CLI (<code>argparse</code>) del motor de persistencia (<code>RepoMemoria</code> o <code>RepositorioSQLite</code>)? Porque en el mundo real los programas evolucionan por capas: hoy un script local guarda cuentas en un archivo JSON para pruebas rápidas, mañana migra a una base SQLite transaccional y pasado mañana puede exponerse como API web. Al mantener un contrato uniforme entre <code>main(argv=None, repo=None)</code> y el repositorio, ni un solo subcomando necesita saber si los datos viven en memoria, en un archivo JSON o en tablas SQL.</p>
 <p>Fíjate también en cómo el manejo de errores respeta las reglas de negocio de ambos mundos: cuando alguien intenta retirar más saldo del disponible o consultar una cuenta inexistente, el repositorio lanza <code>ValueError</code> o <code>KeyError</code> (o SQLite dispara <code>sqlite3.IntegrityError</code>). La CLI intercepta esas excepciones del dominio, imprime un mensaje limpio en <code>sys.stderr</code> y retorna código <code>1</code> sin dejar cambios parciales ni escribir mensajes de error en <code>stdout</code>.</p>

@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 4. Búsqueda y ordenamiento — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar búsqueda binaria iterativa..." />
+  <meta name="description" content="Módulo 16 · Lección 4: Búsqueda y ordenamiento ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 4. Búsqueda y ordenamiento — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar búsqueda binaria iterativa..." />
+  <meta property="og:description" content="Módulo 16 · Lección 4: Búsqueda y ordenamiento ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 4. Búsqueda y ordenamiento — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar búsqueda binaria iterativa..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 4: Búsqueda y ordenamiento ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Búsqueda y ordenamiento","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar búsqueda binaria iterativa...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 4. Búsqueda y ordenamiento","description":"Módulo 16 · Lección 4: Búsqueda y ordenamiento ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Big-O (M16-L1) y Recursión (M12-L5) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-leccion-3";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Lección 4: Búsqueda y ordenamiento</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 4: Búsqueda y ordenamiento</h1>
-
-      <p>Piensa en buscar el apellido «Morales» en una guía ordenada de 100 000 clientes de una cooperativa: nunca empiezas en la página 1 leyendo uno por uno (<code>O(n)</code>). Abres por la mitad, descartas toda una mitad de golpe y repites hasta llegar en menos de 17 pasos (<code>O(log n)</code>). Ese salto solo es posible si los datos están <strong>ordenados</strong>. En esta lección implementarás a mano la búsqueda binaria, el ordenamiento por inserción y Merge Sort, entendiendo sus trazas paso a paso y su costo real.</p>
+      <p class="lesson-hook">Piensa en buscar el apellido «Morales» en una guía ordenada de 100 000 clientes de una cooperativa: nunca empiezas en la página 1 leyendo uno por uno (<code>O(n)</code>). Abres por la mitad, descartas toda una mitad de golpe y repites hasta llegar en menos de 17 pasos (<code>O(log n)</code>). Ese salto solo es posible si los datos están <strong>ordenados</strong>. En esta lección implementarás a mano la búsqueda binaria, el ordenamiento por inserción y Merge Sort, entendiendo sus trazas paso a paso y su costo real.</p>
 
       <h2>1. Búsqueda binaria a mano: <code>O(log n)</code> e invariante de límites</h2>
       <p><strong>Problema:</strong> encontrar la posición de <code>objetivo</code> en una lista ordenada ascendentemente. <strong>Idea:</strong> mantén el intervalo cerrado <code>[izq, der]</code> donde todavía puede vivir el objetivo. Calcula <code>medio = (izq + der) // 2</code>: si <code>lista[medio] == objetivo</code> terminas; si es menor, descartas toda la mitad izquierda haciendo <code>izq = medio + 1</code>; si es mayor, haces <code>der = medio - 1</code>. Si el bucle termina (<code>izq &gt; der</code>), el elemento no existe y devuelves <code>-1</code>.</p>
@@ -70,9 +70,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Buscamos el número <code>777</code> dentro de una lista ordenada de <code>1024</code> enteros contando las comparaciones. ¿Será menor o igual a <code>11</code> pasos?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-3-a">Buscamos el número <code>777</code> dentro de una lista ordenada de <code>1024</code> enteros contando las comparaciones. ¿Será menor o igual a <code>11</code> pasos?</label>
+    <textarea id="pred-m16-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sí: como <code>log₂(1024) = 10</code>, la búsqueda binaria necesita como máximo <code>11</code> comparaciones.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="busqueda_binaria_mano.py">
         <textarea class="code-editor" spellcheck="false">def busqueda_binaria(lista, objetivo):
@@ -100,9 +104,13 @@ print("Buscar 2000 (ausente):", busqueda_binaria(datos, 2000))</textarea>
       <p><strong>Merge Sort (divide y vencerás):</strong> divide la lista por la mitad recursivamente hasta listas de tamaño 1 (ya ordenadas por definición) y luego <strong>mezcla</strong> dos mitades ordenadas en tiempo lineal <code>O(n)</code>. Como hay <code>log₂(n)</code> niveles de división y cada nivel hace <code>O(n)</code> trabajo al mezclar, garantiza siempre <code>O(n log n)</code> en mejor, promedio y peor caso, usando <code>O(n)</code> espacio extra.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ejecutamos tanto <code>ordenar_insercion</code> como <code>merge_sort</code> sobre <code>[38, 27, 43, 3, 9, 82, 10]</code>. ¿Producen exactamente el mismo resultado sin mutar la lista original?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-3-b">Ejecutamos tanto <code>ordenar_insercion</code> como <code>merge_sort</code> sobre <code>[38, 27, 43, 3, 9, 82, 10]</code>. ¿Producen exactamente el mismo resultado sin mutar la lista original?</label>
+    <textarea id="pred-m16-leccion-3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sí: ambos producen <code>[3, 9, 10, 27, 38, 43, 82]</code> y dejan sin modificar la lista original.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="insercion_y_mergesort.py">
         <textarea class="code-editor" spellcheck="false">def ordenar_insercion(lista):

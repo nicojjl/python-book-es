@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 2. Escribir en un archivo — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta lección podrás: Elegir el modo correcto ( &quot;w&quot;..." />
+  <meta name="description" content="Módulo 9 · Lección 2: Escribir en un archivo ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 2. Escribir en un archivo — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta lección podrás: Elegir el modo correcto ( &quot;w&quot;..." />
+  <meta property="og:description" content="Módulo 9 · Lección 2: Escribir en un archivo ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Escribir en un archivo — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta lección podrás: Elegir el modo correcto ( &quot;w&quot;..." />
+  <meta name="twitter:description" content="Módulo 9 · Lección 2: Escribir en un archivo ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Escribir en un archivo","description":"⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta lección podrás: Elegir el modo correcto ( \"w\"...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Escribir en un archivo","description":"Módulo 9 · Lección 2: Escribir en un archivo ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Leer archivos (M9-L1) y Bucles while (M6-L2) Al terminar esta...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m9-leccion-2";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 9 · Lección 2: Escribir en un archivo</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
@@ -46,16 +48,13 @@
           <strong>Al terminar esta lección podrás:</strong>
           <ul>
             <li>Elegir el modo correcto (<code>"w"</code>, <code>"a"</code> o <code>"x"</code>) según quieras sobrescribir, añadir o proteger archivos.</li>
-            <li>Manejar el comportamiento de <code>write()</code> y <code>writelines()</code> respecto a los saltos de línea <code>
-</code>.</li>
+            <li>Manejar el comportamiento de <code>write()</code> y <code>writelines()</code> respecto a los saltos de línea <code>\n</code>.</li>
             <li>Verificar la persistencia real leyendo el archivo escrito en el VFS.</li>
           </ul>
         </div>
       </section>
 
-      <h1>Módulo 9 · Lección 2: Escribir en un archivo</h1>
-
-      <p>Imagina el puesto de bienvenida de la Feria Internacional del Libro de Guadalajara: cada visitante deja su nombre y ciudad en una pantalla y necesitas guardarlos en un archivo para generar estadísticas al cierre del día. Si abres el archivo en el modo equivocado, cada nuevo visitante borraría a todos los anteriores. Entender cómo operan los modos de escritura <code>"w"</code>, <code>"a"</code> y <code>"x"</code> te permite guardar datos con precisión y evitar pérdidas accidentales.</p>
+      <p class="lesson-hook">Imagina el puesto de bienvenida de la Feria Internacional del Libro de Guadalajara: cada visitante deja su nombre y ciudad en una pantalla y necesitas guardarlos en un archivo para generar estadísticas al cierre del día. Si abres el archivo en el modo equivocado, cada nuevo visitante borraría a todos los anteriores. Entender cómo operan los modos de escritura <code>"w"</code>, <code>"a"</code> y <code>"x"</code> te permite guardar datos con precisión y evitar pérdidas accidentales.</p>
 
       <h2>1. Modos de apertura: <code>"w"</code> (sobrescribir), <code>"a"</code> (añadir) y <code>"x"</code> (exclusivo)</h2>
       <p>Al abrir un archivo para escribir, el segundo argumento de <code>open()</code> define el comportamiento sobre el disco. El modo <code>"w"</code> crea el archivo si no existe, pero si ya existe <strong>borra todo su contenido previo</strong> al instante sin pedir confirmación. El modo <code>"a"</code> (<em>append</em>) coloca el cursor al final para agregar texto nuevo conservando lo anterior. Por último, el modo <code>"x"</code> (creación exclusiva) solo crea el archivo si todavía no existe; si ya existe, protege los datos lanzando <code>FileExistsError</code>.</p>
@@ -73,9 +72,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente escribimos dos líneas en <code>feria.txt</code> con <code>"w"</code> y luego agregamos una tercera con <code>"a"</code>. ¿Cuántas líneas tendrá <code>feria.txt</code> al leerlo al final?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-2-a">En el playground siguiente escribimos dos líneas en <code>feria.txt</code> con <code>"w"</code> y luego agregamos una tercera con <code>"a"</code>. ¿Cuántas líneas tendrá <code>feria.txt</code> al leerlo al final?</label>
+    <textarea id="pred-m9-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Tendrá exactamente <code>3</code> líneas: <code>"w"</code> escribe las dos primeras y <code>"a"</code> agrega la tercera sin borrar las anteriores.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="escribir_y_anadir.py">
         <textarea class="code-editor" spellcheck="false">with open("feria.txt", "w", encoding="utf-8") as f:
@@ -116,9 +119,13 @@ with open("feria.txt", encoding="utf-8") as f:
       <p>Cuando generas un comprobante único, una factura o un respaldo diario con fecha, sobrescribir un archivo ya existente sería un error grave. El modo <code>"x"</code> actúa como un seguro automático: si el archivo no existe, lo crea y te deja escribir; si ya existe, Python 3.12 interrumpe la operación con <code>FileExistsError</code> antes de tocar un solo byte del archivo original.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Primero creamos <code>respaldo.txt</code> con modo <code>"w"</code> y en la línea siguiente intentamos abrirlo otra vez con modo <code>"x"</code>. ¿Qué excepción exacta lanzará Python 3.12?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-2-b">Primero creamos <code>respaldo.txt</code> con modo <code>"w"</code> y en la línea siguiente intentamos abrirlo otra vez con modo <code>"x"</code>. ¿Qué excepción exacta lanzará Python 3.12?</label>
+    <textarea id="pred-m9-leccion-2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Lanza <code>FileExistsError</code> porque el modo <code>"x"</code> exige creación exclusiva y falla si el archivo ya existe.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="modo_exclusivo_error.py" data-expected-error="FileExistsError">
         <textarea class="code-editor" spellcheck="false">with open("respaldo.txt", "w", encoding="utf-8") as f:
@@ -134,14 +141,16 @@ with open("respaldo.txt", "x", encoding="utf-8") as f:
       </div>
 
       <h2>3. Escribir múltiples líneas con <code>writelines()</code> y persistencia en VFS</h2>
-      <p>El método <code>f.write(texto)</code> solo acepta cadenas (<code>str</code>); si necesitas guardar números, conviértelos antes con <code>str()</code> o con un <span lang="en">f-string</span>. Si ya tienes una lista de líneas preparadas, <code>f.writelines(lista)</code> escribe todos sus elementos seguidos. Ten mucho cuidado con un detalle clásico: ni <code>write()</code> ni <code>writelines()</code> agregan saltos de línea <code>
-</code> por su cuenta; si los omites, todas las palabras quedarán pegadas en una sola línea.</p>
+      <p>El método <code>f.write(texto)</code> solo acepta cadenas (<code>str</code>); si necesitas guardar números, conviértelos antes con <code>str()</code> o con un <span lang="en">f-string</span>. Si ya tienes una lista de líneas preparadas, <code>f.writelines(lista)</code> escribe todos sus elementos seguidos. Ten mucho cuidado con un detalle clásico: ni <code>write()</code> ni <code>writelines()</code> agregan saltos de línea <code>\n</code> por su cuenta; si los omites, todas las palabras quedarán pegadas en una sola línea.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Guardamos tres ciudades en <code>ciudades.txt</code> añadiendo <code>
-</code> al final de cada cadena. ¿Cuántas líneas leerá <code>f.readlines()</code> al abrir el archivo de vuelta?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-2-c">Guardamos tres ciudades en <code>ciudades.txt</code> añadiendo <code>\n</code> al final de cada cadena. ¿Cuántas líneas leerá <code>f.readlines()</code> al abrir el archivo de vuelta?</label>
+    <textarea id="pred-m9-leccion-2-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Leerá exactamente <code>3</code> elementos en la lista, uno por cada ciudad terminada en <code>\n</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="escribir_varias_lineas.py">
         <textarea class="code-editor" spellcheck="false">ciudades = ["Oaxaca\n", "Mérida\n", "Querétaro\n"]
@@ -158,8 +167,7 @@ for c in lineas:
       </div>
 
       <div class="callout callout-trap">
-        <div class="callout-title">⚠️ Trampa común: pasar un número a <code>write()</code> u olvidar <code>
-</code></div>
+        <div class="callout-title">⚠️ Trampa común: pasar un número a <code>write()</code> u olvidar <code>\n</code></div>
         <p>Llamar a <code>f.write(1500)</code> lanza en Python 3.12 <code>TypeError: write() argument must be str, not int</code>. Convierte siempre a cadena (por ejemplo <code>f.write(f"{monto}\n")</code>) y añade el salto de línea explícitamente cuando quieras separar registros.</p>
       </div>
 
@@ -181,8 +189,7 @@ for c in lineas:
         </div>
         <div class="quiz-question" data-answer="a">
           <p class="quiz-prompt">3. Quieres escribir <code>["Ana", "Luis"]</code> en dos líneas separadas usando <code>f.writelines(...)</code>. ¿Qué debes asegurarte de incluir?</p>
-          <label class="quiz-option" data-feedback="¡Correcto! writelines() no añade saltos de línea automáticamente; cada elemento debe terminar en \n."><input type="radio" name="m9l2q3" value="a" /> Un salto de línea <code>
-</code> al final de cada cadena.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! writelines() no añade saltos de línea automáticamente; cada elemento debe terminar en \n."><input type="radio" name="m9l2q3" value="a" /> Un salto de línea <code>\n</code> al final de cada cadena.</label>
           <label class="quiz-option" data-feedback="Incorrecto: usar modo 'r' impediría escribir (UnsupportedOperation)."><input type="radio" name="m9l2q3" value="b" /> Abrir el archivo en modo <code>"r"</code>.</label>
           <label class="quiz-option" data-feedback="Incorrecto: no necesitas cerrar el archivo manualmente si usas with."><input type="radio" name="m9l2q3" value="c" /> Llamar a <code>f.close()</code> entre cada nombre.</label>
           <div class="quiz-feedback" aria-live="polite"></div>
@@ -199,8 +206,7 @@ for c in lineas:
           <li>El modo <code>"w"</code> crea o sobrescribe un archivo desde cero; el modo <code>"a"</code> añade al final sin borrar lo previo.</li>
           <li>El modo <code>"x"</code> crea un archivo solo si no existe y lanza <code>FileExistsError</code> en caso contrario.</li>
           <li><code>write()</code> exige una cadena (<code>str</code>) y lanza <code>TypeError</code> si recibe un número sin convertir.</li>
-          <li>Ni <code>write()</code> ni <code>writelines()</code> agregan <code>
-</code> automáticamente: inclúyelo de forma explícita.</li>
+          <li>Ni <code>write()</code> ni <code>writelines()</code> agregan <code>\n</code> automáticamente: inclúyelo de forma explícita.</li>
           <li>Usa siempre <code>encoding="utf-8"</code> para conservar tildes y eñes correctamente.</li>
         </ul>
         <p><strong>Qué sigue:</strong> en la <a href="#m9-leccion-3">Lección 3</a> aprenderás a controlar errores en tiempo de ejecución con <code>try / except / else / finally</code>.</p>

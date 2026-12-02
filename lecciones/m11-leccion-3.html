@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 3. Funciones incorporadas y desempaquetado — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos (M11-L2) Al terminar esta lección podrás: Resumir condiciones..." />
+  <meta name="description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 3. Funciones incorporadas y desempaquetado — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos (M11-L2) Al terminar esta lección podrás: Resumir condiciones..." />
+  <meta property="og:description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Funciones incorporadas y desempaquetado — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos (M11-L2) Al terminar esta lección podrás: Resumir condiciones..." />
+  <meta name="twitter:description" content="Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Funciones incorporadas y desempaquetado","description":"⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos (M11-L2) Al terminar esta lección podrás: Resumir condiciones...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Funciones incorporadas y desempaquetado","description":"Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Funciones (M7-L1) y Comprensiones y conjuntos...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m11-leccion-3";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 11 · Lección 3: Funciones incorporadas y desempaquetado</h1>
-
-      <p>Una red de estaciones meteorológicas en Lima registra lecturas cada hora. Necesitas saber al instante si alguna superó los 30 °C y comprobar que todas marcaron humedad válida. También quieres separar el encabezado y el pie de cada paquete de datos sin rebanar índices a mano y combinar ajustes generales con parámetros locales de cada estación. Python trae funciones y operadores pensados justo para estas tareas frecuentes, eliminando variables temporales y evitando recorrer más elementos de los necesarios.</p>
+      <p class="lesson-hook">Una red de estaciones meteorológicas en Lima registra lecturas cada hora. Necesitas saber al instante si alguna superó los 30 °C y comprobar que todas marcaron humedad válida. También quieres separar el encabezado y el pie de cada paquete de datos sin rebanar índices a mano y combinar ajustes generales con parámetros locales de cada estación. Python trae funciones y operadores pensados justo para estas tareas frecuentes, eliminando variables temporales y evitando recorrer más elementos de los necesarios.</p>
 
       <h2>1. Evaluar colecciones con <code>any()</code>, <code>all()</code> y expresiones generadoras</h2>
       <p>En la forma larga, averiguar si existe al menos un valor que supera un umbral obliga a mantener una bandera booleana y salir manualmente con <code>break</code>:</p>
@@ -68,9 +68,13 @@ for temp in lecturas:
       <p>Con <code>any(t &gt;= 30 for t in lecturas)</code> escribes la intención directamente y obtienes <strong>cortocircuito</strong>. La expresión generadora entre paréntesis calcula los valores uno por uno sin construir una lista intermedia en memoria, y <code>any()</code> devuelve <code>True</code> apenas encuentra la primera coincidencia. Su complemento <code>all(...)</code> exige que todos los elementos sean verdaderos y se detiene en el primer <code>False</code>. Junto con <code>sum()</code>, <code>min()</code> y <code>max()</code>, resuelven la mayoría de los resúmenes numéricos en una línea limpia.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Con <code>lecturas = [22, 26, 31, 24]</code>, ¿qué devolverán <code>any(t &gt;= 30 for t in lecturas)</code> y <code>all(t &gt; 20 for t in lecturas)</code>? ¿Qué pasaría si cambiáramos <code>22</code> por <code>18</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-3-a">Con <code>lecturas = [22, 26, 31, 24]</code>, ¿qué devolverán <code>any(t &gt;= 30 for t in lecturas)</code> y <code>all(t &gt; 20 for t in lecturas)</code>? ¿Qué pasaría si cambiáramos <code>22</code> por <code>18</code>?</label>
+    <textarea id="pred-m11-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelven <code>True</code> y <code>True</code>; si cambias <code>22</code> por <code>18</code>, <code>all()</code> pasa a <code>False</code> mientras <code>any()</code> sigue en <code>True</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="builtins_pro.py">
         <textarea class="code-editor" spellcheck="false">lecturas = [22, 26, 31, 24]
@@ -90,9 +94,13 @@ print("Rango:", min(lecturas), "a", max(lecturas))</textarea>
       <p>Para extraer el primero, el último y los elementos intermedios de una lista, la forma larga recurre a índices y rebanadas: <code>datos[0]</code>, <code>datos[1:-1]</code> y <code>datos[-1]</code>. El desempaquetado extendido escribe <code>primero, *medio, ultimo = datos</code>: la variable precedida por <code>*</code> recibe siempre una <strong>lista</strong> con todos los elementos sobrantes (incluso una lista vacía <code>[]</code> si solo había dos valores). También puedes intercambiar dos variables sin auxiliar con <code>a, b = b, a</code> y fusionar diccionarios sin mutarlos en Python 3.9+ con <code>base | local</code>, donde prevalecen las claves del operando derecho.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Si <code>registro = ["LIMA", 22, 25, 28, "OK"]</code> y hacemos <code>ciudad, *valores, estado = registro</code>, ¿qué contendrá <code>valores</code>? ¿Y qué valor tendrá la clave <code>"timeout"</code> en <code>base | local</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-3-b">Si <code>registro = ["LIMA", 22, 25, 28, "OK"]</code> y hacemos <code>ciudad, *valores, estado = registro</code>, ¿qué contendrá <code>valores</code>? ¿Y qué valor tendrá la clave <code>"timeout"</code> en <code>base | local</code>?</label>
+    <textarea id="pred-m11-leccion-3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>valores</code> contendrá la lista <code>[22, 25, 28]</code> y en <code>base | local</code> gana el valor de <code>"timeout"</code> definido en <code>local</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="desempaquetado_morsa.py">
         <textarea class="code-editor" spellcheck="false">registro = ["LIMA", 22, 25, 28, "OK"]
@@ -146,9 +154,13 @@ print(a, b)</textarea>
       <p>Respecto a <code>map(func, seq)</code> y <code>filter(func, seq)</code>, resultan muy limpios cuando pasas directamente una función ya existente como <code>str.strip</code> o <code>int</code>; si además necesitas filtrar o combinar operaciones, una comprensión suele ser más legible. Recuerda también el límite del operador morsa: úsalo cuando evita repetir una llamada o simplifica un bucle de lectura, pero nunca encadenes varios <code>:=</code> en la misma línea. En el desempaquetado con estrella, la convención <code>*_</code> comunica a cualquier lector que esos valores intermedios o sobrantes se ignoran de forma intencional y no por descuido.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el bloque siguiente limpiamos espacios y exigimos <code>len(limpia) &gt;= 5</code> con <code>:=</code>. ¿Qué ciudades quedarán en la lista <code>largas</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-3-c">En el bloque siguiente limpiamos espacios y exigimos <code>len(limpia) &gt;= 5</code> con <code>:=</code>. ¿Qué ciudades quedarán en la lista <code>largas</code>?</label>
+    <textarea id="pred-m11-leccion-3-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Quedarán solo las ciudades cuyo nombre limpio (sin espacios externos) tenga al menos <code>5</code> caracteres.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="map_filter_vs_comp.py">
         <textarea class="code-editor" spellcheck="false">entradas = ["  sol ", " montevideo ", " río", " santiago "]

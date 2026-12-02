@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 2. Excepciones propias, raise y raise ... from — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia (M13-L4) Al terminar esta lección podrás: Diseñar una jerarquía de..." />
+  <meta name="description" content="Módulo 14 · Lección 2: Excepciones propias, raise y raise ... from ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-l2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 2. Excepciones propias, raise y raise ... from — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia (M13-L4) Al terminar esta lección podrás: Diseñar una jerarquía de..." />
+  <meta property="og:description" content="Módulo 14 · Lección 2: Excepciones propias, raise y raise ... from ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-l2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Excepciones propias, raise y raise ... from — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia (M13-L4) Al terminar esta lección podrás: Diseñar una jerarquía de..." />
+  <meta name="twitter:description" content="Módulo 14 · Lección 2: Excepciones propias, raise y raise ... from ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Excepciones propias, raise y raise ... from","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia (M13-L4) Al terminar esta lección podrás: Diseñar una jerarquía de...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Excepciones propias, raise y raise ... from","description":"Módulo 14 · Lección 2: Excepciones propias, raise y raise ... from ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Flujo de excepciones (M14-L1) y Herencia...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m14-l2";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 14 · Lección 2: Excepciones propias, <code>raise</code> y <code>raise ... from</code></h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 14 · Lección 2: Excepciones propias, <code>raise</code> y <code>raise ... from</code></h1>
-
-      <p>En <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> dejamos una promesa explícita: tanto un monto negativo como un retiro sin fondos lanzaban el mismo <code>ValueError</code> genérico. Si la interfaz de tu cooperativa quiere mostrar un botón «Solicitar aumento de sobregiro» solo cuando faltan fondos —pero nunca cuando alguien teclea <code>-500</code>—, depender de comparar cadenas de texto en el mensaje de <code>ValueError</code> es frágil y se rompe al cambiar una palabra. La solución profesional es definir una <strong>jerarquía de excepciones propias</strong> del dominio.</p>
+      <p class="lesson-hook">En <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> dejamos una promesa explícita: tanto un monto negativo como un retiro sin fondos lanzaban el mismo <code>ValueError</code> genérico. Si la interfaz de tu cooperativa quiere mostrar un botón «Solicitar aumento de sobregiro» solo cuando faltan fondos —pero nunca cuando alguien teclea <code>-500</code>—, depender de comparar cadenas de texto en el mensaje de <code>ValueError</code> es frágil y se rompe al cambiar una palabra. La solución profesional es definir una <strong>jerarquía de excepciones propias</strong> del dominio.</p>
 
       <h2>1. Jerarquía de excepciones de dominio con contexto</h2>
       <p>Antes de crear excepciones propias, toda falla de negocio se mezclaba bajo <code>ValueError</code>. Al definir una clase base <code>class ErrorBanco(Exception): pass</code> y derivar subclases concretas (<code>MontoInvalidoError</code>, <code>SaldoInsuficienteError</code>), quien llama a tu biblioteca puede elegir el nivel de granularidad. Capturar <code>except SaldoInsuficienteError:</code> para ofrecer una alternativa puntual, o capturar <code>except ErrorBanco:</code> para atrapar cualquier error de negocio del banco en un solo lugar. Además, puedes guardar atributos como <code>self.saldo</code> y <code>self.monto</code> dentro de la excepción para que quien la captura tome decisiones exactas sin analizar texto.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Definimos <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code> guardando <code>saldo</code> y <code>monto</code>. Si capturamos <code>except SaldoInsuficienteError as e:</code>, ¿qué valor tendrá <code>e.faltante</code> al intentar retirar <code>15000</code> con saldo <code>10000</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-l2-a">Definimos <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code> guardando <code>saldo</code> y <code>monto</code>. Si capturamos <code>except SaldoInsuficienteError as e:</code>, ¿qué valor tendrá <code>e.faltante</code> al intentar retirar <code>15000</code> con saldo <code>10000</code>?</label>
+    <textarea id="pred-m14-l2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>e.faltante</code> vale <code>5000</code>, que es la diferencia entre el monto solicitado (<code>15000</code>) y el saldo disponible (<code>10000</code>).</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="jerarquia_banco.py">
         <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):
@@ -102,9 +106,13 @@ except SaldoInsuficienteError as err:
       <p>Supón que una función de alto nivel <code>cargar_config_banco(texto)</code> llama a <code>int(texto)</code> y ocurre un <code>ValueError</code> interno. Si quieres traducir ese error técnico a un error claro de tu dominio (<code>ConfigBancoError</code>) sin perder la pista de qué lo causó realmente, usas <code>raise ConfigBancoError("Tasa inválida") from err</code>. Python guarda el error original en el atributo <code>__cause__</code> e imprime ambos en el <span lang="en">traceback</span> conectados por <em>«The above exception was the direct cause of the following exception»</em>. En cambio, si escribes <code>raise ... from None</code>, ocultas deliberadamente el detalle interno.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Al convertir <code>"abc"</code> dentro de <code>parsear_monto</code> y relanzar <code>MontoInvalidoError(...) from err</code>, ¿qué tipo tendrá <code>e.__cause__</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-l2-b">Al convertir <code>"abc"</code> dentro de <code>parsear_monto</code> y relanzar <code>MontoInvalidoError(...) from err</code>, ¿qué tipo tendrá <code>e.__cause__</code>?</label>
+    <textarea id="pred-m14-l2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>e.__cause__</code> conserva la excepción original de tipo <code>ValueError</code> gracias al encadenamiento explícito con <code>from err</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="raise_from_demo.py">
         <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):

@@ -51,7 +51,7 @@
     </ul>
   </div>
 </section>
-<p>¿Ya programaste algo antes o quieres saber exactamente desde qué módulo empezar el libro? Esta evaluación diagnóstica reúne <strong>16 preguntas breves</strong> que recorren desde aritmética y listas hasta POO, complejidad y expresiones regulares. Es una herramienta <strong>estrictamente orientativa</strong> (no es un examen oficial ni una certificación) pensada para ahorrarte tiempo y dirigirte directo a la lección adecuada.</p>
+<p class="lesson-hook">¿Ya programaste algo antes o quieres saber exactamente desde qué módulo empezar el libro? Esta evaluación diagnóstica reúne <strong>16 preguntas breves</strong> que recorren desde aritmética y listas hasta POO, complejidad y expresiones regulares. Es una herramienta <strong>estrictamente orientativa</strong> (no es un examen oficial ni una certificación) pensada para ahorrarte tiempo y dirigirte directo a la lección adecuada.</p>
 <h2>1. Cómo interpretar tu resultado orientativo</h2>
 <p>Cada pregunta indica entre paréntesis la lección exacta donde se enseña ese tema. Responde sin adivinar y pulsa <strong>Comprobar respuestas</strong> al final del cuestionario para revisar la retroalimentación de cada alternativa:</p>
 <ul>
@@ -62,7 +62,11 @@
 </ul>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Antes de empezar el cuestionario: si dudas entre dos opciones en una pregunta del diagnóstico, ¿conviene adivinar o marcar la que realmente entiendes para obtener una ubicación honesta?</p>
+  <div class="predict-body">
+    <label for="pred-mdiag-inicial-a">Antes de empezar el cuestionario: si dudas entre dos opciones en una pregunta del diagnóstico, ¿conviene adivinar o marcar la que realmente entiendes para obtener una ubicación honesta?</label>
+    <textarea id="pred-mdiag-inicial-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Conviene marcar solo lo que realmente entiendes: adivinar inflaría tu resultado y te saltaría lecciones base necesarias.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="diag_calibracion_demo.py">
   <textarea class="code-editor" spellcheck="false">def recomendar_modulo(aciertos):

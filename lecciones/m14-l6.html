@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 6. Datos estructurados: json y datetime — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e..." />
+  <meta name="description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 6. Datos estructurados: json y datetime — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e..." />
+  <meta property="og:description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Datos estructurados: json y datetime — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e..." />
+  <meta name="twitter:description" content="Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Datos estructurados: json y datetime","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al terminar esta lección podrás: Operar con fechas, horas e...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Datos estructurados: json y datetime","description":"Módulo 14 · Lección 6: Datos estructurados: json y datetime ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: JSON básico (M9-L4) y Dataclasses (M13-L6) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m14-l6";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 14 · Lección 6: Datos estructurados: <code>json</code> y <code>datetime</code></h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 14 · Lección 6: Datos estructurados: <code>json</code> y <code>datetime</code></h1>
-
-      <p>Cada transferencia en Mini Banco lleva una marca de fecha y hora exacta para calcular vencimientos, intereses o reportes mensuales. En Python, el módulo estándar <code>datetime</code> modela fechas (<code>date</code>), instantes (<code>datetime</code>) y diferencias de tiempo (<code>timedelta</code>) con aritmética limpia. Sin embargo, apenas intentas guardar un diccionario que contiene un <code>datetime</code> en JSON, Python detiene el programa porque JSON no tiene un tipo nativo de fecha. En esta lección aprenderás a serializar y reconstruir fechas correctamente sin caer en atajos peligrosos.</p>
+      <p class="lesson-hook">Cada transferencia en Mini Banco lleva una marca de fecha y hora exacta para calcular vencimientos, intereses o reportes mensuales. En Python, el módulo estándar <code>datetime</code> modela fechas (<code>date</code>), instantes (<code>datetime</code>) y diferencias de tiempo (<code>timedelta</code>) con aritmética limpia. Sin embargo, apenas intentas guardar un diccionario que contiene un <code>datetime</code> en JSON, Python detiene el programa porque JSON no tiene un tipo nativo de fecha. En esta lección aprenderás a serializar y reconstruir fechas correctamente sin caer en atajos peligrosos.</p>
 
       <h2>1. Fechas deterministas y aritmética con <code>datetime</code> y <code>timedelta</code></h2>
       <p>Una regla fundamental al escribir ejemplos y pruebas automatizadas es la <strong>determinismo temporal</strong>: si tu función llama directamente a <code>datetime.now()</code> o <code>date.today()</code>, el resultado cambiará mañana y tus pruebas se volverán frágiles. En código bien diseñado pasas la fecha como parámetro explícito (por ejemplo <code>date(2026, 11, 30)</code>) o la parseas desde formato estándar ISO 8601 con <code>date.fromisoformat("2026-11-30")</code>. Restar dos fechas devuelve un objeto <code>timedelta</code> cuya propiedad <code>.days</code> indica los días exactos transcurridos.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Calculamos los días entre <code>date(2026, 10, 15)</code> y <code>date(2026, 11, 17)</code> y sumamos <code>timedelta(days=10)</code> a la fecha final. ¿Cuántos días hay de diferencia?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-l6-a">Calculamos los días entre <code>date(2026, 10, 15)</code> y <code>date(2026, 11, 17)</code> y sumamos <code>timedelta(days=10)</code> a la fecha final. ¿Cuántos días hay de diferencia?</label>
+    <textarea id="pred-m14-l6-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Hay exactamente <code>33</code> días de diferencia entre el 15 de octubre y el 17 de noviembre de 2026.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="datetime_determinista.py">
         <textarea class="code-editor" spellcheck="false">from datetime import date, datetime, timedelta
@@ -91,9 +95,13 @@ print(json.dumps(evento))</textarea>
       </div>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Usamos nuestra función explícita <code>serializar(obj)</code> con <code>json.dumps(..., default=serializar)</code> y luego reconstruimos el <code>datetime</code> con <code>datetime.fromisoformat(...)</code>. ¿Qué tipo recupera <code>reconstruido["fecha"]</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-l6-b">Usamos nuestra función explícita <code>serializar(obj)</code> con <code>json.dumps(..., default=serializar)</code> y luego reconstruimos el <code>datetime</code> con <code>datetime.fromisoformat(...)</code>. ¿Qué tipo recupera <code>reconstruido["fecha"]</code>?</label>
+    <textarea id="pred-m14-l6-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Recupera un objeto real de tipo <code>datetime.datetime</code> en lugar de una cadena de texto.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="json_default_propio.py">
         <textarea class="code-editor" spellcheck="false">import json

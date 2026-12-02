@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Imagina que necesitas consultar el pronóstico del tiempo en Valparaíso desde un programa Python, o publicar en línea el inventario diario de una feria agrícola en Temuco para que una aplicación móvil lo muestre. Cada vez que una aplicación pide o envía información por internet, ocurre una conversación estructurada bajo un protocolo común: <strong>HTTP</strong>. Antes de tocar cualquier red real, puedes modelar y verificar cada pieza de esa conversación usando solo datos y la biblioteca estándar de Python.</p>
+<p class="lesson-hook">Imagina que necesitas consultar el pronóstico del tiempo en Valparaíso desde un programa Python, o publicar en línea el inventario diario de una feria agrícola en Temuco para que una aplicación móvil lo muestre. Cada vez que una aplicación pide o envía información por internet, ocurre una conversación estructurada bajo un protocolo común: <strong>HTTP</strong>. Antes de tocar cualquier red real, puedes modelar y verificar cada pieza de esa conversación usando solo datos y la biblioteca estándar de Python.</p>
 <h2>1. Modelo mental: la carta, el sobre, la ventanilla y el sello</h2>
 <p>Piensa en una <strong>petición HTTP</strong> como enviar una carta certificada a una ventanilla con reglas estrictas. La <strong>URL</strong> es la dirección completa del destinatario (protocolo, servidor, ruta y parámetros de consulta). El <strong>método HTTP</strong> indica qué trámite quieres hacer en esa ventanilla: <code>GET</code> pide información sin modificar nada, <code>POST</code> entrega datos para crear algo nuevo, <code>PUT</code> reemplaza un recurso y <code>DELETE</code> lo elimina. Las <strong>cabeceras</strong> son las anotaciones escritas en el sobre (por ejemplo, <code>Content-Type: application/json</code> avisa qué idioma o formato va adentro), y el <strong>cuerpo</strong> es la hoja dentro del sobre.</p>
 <p>Cuando la ventanilla procesa tu carta, devuelve una <strong>respuesta HTTP</strong> con su propio <strong>código de estado</strong> —como un sello oficial estampado en el recibo—: los códigos <code>2xx</code> (<code>200 OK</code>, <code>201 Created</code>) indican éxito. Los <code>4xx</code> (<code>400 Bad Request</code>, <code>404 Not Found</code>, <code>422 Unprocessable Entity</code>) señalan un error en tu solicitud. Finalmente, los <code>5xx</code> (<code>500 Internal Server Error</code>) indican que falló el servidor. Separar la dirección, el sobre, el contenido y el sello te permite depurar cualquier intercambio web sin adivinar qué ocurrió.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si construyes una URL con <code>urllib.parse.urlencode({'ciudad': 'Valparaíso', 'dias': 3})</code>, ¿por qué desaparece la letra <code>í</code> y aparece <code>%C3%AD</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mweb-leccion-1-a">Si construyes una URL con <code>urllib.parse.urlencode({'ciudad': 'Valparaíso', 'dias': 3})</code>, ¿por qué desaparece la letra <code>í</code> y aparece <code>%C3%AD</code>?</label>
+    <textarea id="pred-mweb-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Porque las URL solo admiten caracteres ASCII seguros y <code>urlencode</code> codifica <code>í</code> en UTF-8 porcentual como <code>%C3%AD</code>.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="url_parse_y_construccion.py">
   <textarea class="code-editor" spellcheck="false">from urllib.parse import urlparse, parse_qs, urlencode, quote

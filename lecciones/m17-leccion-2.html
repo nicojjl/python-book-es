@@ -52,9 +52,16 @@
   </div>
 </section>
 
-<p>Cuando necesitas extraer todos los correos de una planilla de inscritos, validar si un número de teléfono chileno o una patente vehicular cumple el formato oficial, o localizar fechas dentro de un texto libre, encadenar decenas de <code>.split()</code> e <code>if</code> se vuelve frágil e ilegible. Las <strong>expresiones regulares (regex)</strong> son un lenguaje compacto para describir patrones de texto. En Python se usan mediante el módulo estándar <code>re</code> y conviene aprenderlas paso a paso con un modelo mental claro.</p>
+<p class="lesson-hook">Cuando necesitas extraer todos los correos de una planilla de inscritos, validar si un número de teléfono chileno o una patente vehicular cumple el formato oficial, o localizar fechas dentro de un texto libre, encadenar decenas de <code>.split()</code> e <code>if</code> se vuelve frágil e ilegible. Las <strong>expresiones regulares (regex)</strong> son un lenguaje compacto para describir patrones de texto. En Python se usan mediante el módulo estándar <code>re</code> y conviene aprenderlas paso a paso con un modelo mental claro.</p>
 
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>Al deslizar <code>r"[A-Z]2-\d3"</code> sobre <code>"CL-042, CL-908 y C-12"</code>, ¿cuántas coincidencias encontrará <code>re.findall</code>?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-leccion-2-a">Al deslizar <code>r"\b[A-Z]{2}-\d{3}\b"</code> sobre <code>"CL-042, CL-908 y C-12"</code>, ¿cuántas coincidencias encontrará <code>re.findall</code>?</label>
+    <textarea id="pred-m17-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Encuentra <code>2</code> coincidencias (<code>'CL-042'</code> y <code>'CL-908'</code>); <code>'C-12'</code> no cumple las 2 letras y 3 dígitos.</p>
+  </div>
+</details>
 <h2>1. Modelo mental: una plantilla que se desliza sobre el texto</h2>
 <p>Piensa en una expresión regular como una <strong>plantilla transparente con casillas</strong> que el motor <code>re</code> desliza de izquierda a derecha sobre la cadena, intentando hacer coincidir cada casilla con el carácter debajo. Cada construcción básica responde a una pregunta concreta:</p>
 <ul>

@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proyecto Mini Banco v3 — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3 podrás: Empaquetar Mini Banco de M14 con..." />
+  <meta name="description" content="Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Proyecto Mini Banco v3 — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3 podrás: Empaquetar Mini Banco de M14 con..." />
+  <meta property="og:description" content="Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto Mini Banco v3 — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3 podrás: Empaquetar Mini Banco de M14 con..." />
+  <meta name="twitter:description" content="Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v3","description":"⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3 podrás: Empaquetar Mini Banco de M14 con...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v3","description":"Módulo 15 · Proyecto Mini Banco v3 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v2 (M14) y Módulo 15 completo Al completar Mini Banco v3...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m15-proyecto-minibanco-v3";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 15 · Proyecto Mini Banco v3</h1>
+
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Proyecto Mini Banco v3</h1>
-
-      <p>Siguiendo <code>docs/MINIBANCO.md</code>, en <strong>Mini Banco v3</strong> no reescribimos las reglas de negocio de M13 ni las excepciones de M14: profesionalizamos el proyecto alrededor del código existente. Vas a definir su configuración <code>pyproject.toml</code> y estructura de paquete, añadir <em><span lang="en">type hints</span></em> completos a su API pública y blindar las operaciones bancarias con una suite de pruebas estilo <code>pytest</code> verificada automáticamente contra implementaciones mutantes.</p>
+      <p class="lesson-hook">Siguiendo <code>docs/MINIBANCO.md</code>, en <strong>Mini Banco v3</strong> no reescribimos las reglas de negocio de M13 ni las excepciones de M14: profesionalizamos el proyecto alrededor del código existente. Vas a definir su configuración <code>pyproject.toml</code> y estructura de paquete, añadir <em><span lang="en">type hints</span></em> completos a su API pública y blindar las operaciones bancarias con una suite de pruebas estilo <code>pytest</code> verificada automáticamente contra implementaciones mutantes.</p>
 
       <h2>1. Etapa 1 (Guiada): Manifiesto <code>pyproject.toml</code> y verificación de paquete</h2>
       <p>Todo paquete Python distribuible parte de un manifiesto <code>pyproject.toml</code> válido. En esta etapa completarás una función que lee el archivo <code>pyproject.toml</code> con <code>tomllib.loads()</code>, valida que existan los campos obligatorios (<code>name</code>, <code>version</code>, <code>requires-python</code>) y verifica que las dependencias de desarrollo incluyan <code>pytest</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Parseamos un <code>pyproject.toml</code> de Mini Banco v3 con <code>tomllib.loads()</code> y comprobamos su nombre y versión. ¿Qué diccionario resumen devolverá?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-proyecto-minibanco-v3-a">Parseamos un <code>pyproject.toml</code> de Mini Banco v3 con <code>tomllib.loads()</code> y comprobamos su nombre y versión. ¿Qué diccionario resumen devolverá?</label>
+    <textarea id="pred-m15-proyecto-minibanco-v3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve un diccionario con el <code>nombre</code> y la <code>version</code> extraídos de la sección <code>[project]</code> del archivo TOML.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb3_etapa1_demo.py">
         <textarea class="code-editor" spellcheck="false">import tomllib
@@ -87,9 +91,13 @@ print(data["project"]["name"], data["project"]["version"], len(data["project"]["
       <p>Partiendo directamente de <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> de M14 (con <code>ErrorBanco</code>, <code>MontoInvalidoError</code> y <code>SaldoInsuficienteError</code>), añades anotaciones de tipo modernas en cada método público (<code>depositar(self, monto: int) -&gt; None</code>, <code>retirar(self, monto: int) -&gt; None</code>, <code>transferir(self, origen: str, destino: str, monto: int) -&gt; None</code>) sin usar <code>Any</code>, y lo comprobamos en ejecución con <code>typing.get_type_hints()</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Inspeccionamos con <code>get_type_hints()</code> un método anotado <code>depositar(self, monto: int) -&gt; None</code>. ¿Qué claves contendrá el diccionario de anotaciones?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-proyecto-minibanco-v3-b">Inspeccionamos con <code>get_type_hints()</code> un método anotado <code>depositar(self, monto: int) -&gt; None</code>. ¿Qué claves contendrá el diccionario de anotaciones?</label>
+    <textarea id="pred-m15-proyecto-minibanco-v3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Contiene las claves <code>'monto'</code> (<code>int</code>) y <code>'return'</code> (<code>NoneType</code>); <code>self</code> no se anota.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb3_etapa2_demo.py">
         <textarea class="code-editor" spellcheck="false">from typing import get_type_hints
@@ -114,9 +122,13 @@ print("Hints de depositar:", get_type_hints(CuentaDemo.depositar))</textarea>
       <p>En la etapa final escribes la suite de pruebas del paquete en funciones <code>test_*</code> con <code>assert</code> nativos (importando <code>CuentaBancaria</code>, <code>MiniBanco</code>, <code>MontoInvalidoError</code> y <code>SaldoInsuficienteError</code> desde <code>minibanco_core.py</code>). Igual que en el Módulo 10, el juez ejecutará tu suite contra la implementación sana (debe pasar 100 %) y contra <strong>dos mutantes defectuosos</strong> (uno que permite retirar sin fondos y otro que no resta en origen al transferir). Tu suite debe atrapar ambos mutantes lanzando <code>AssertionError</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>¿Por qué una prueba de transferencia que solo verifica <code>destino.saldo</code> sin verificar <code>origen.saldo</code> dejaría escapar un mutante que duplica dinero?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-proyecto-minibanco-v3-c">¿Por qué una prueba de transferencia que solo verifica <code>destino.saldo</code> sin verificar <code>origen.saldo</code> dejaría escapar un mutante que duplica dinero?</label>
+    <textarea id="pred-m15-proyecto-minibanco-v3-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Porque si un mutante elimina el descuento en <code>origen.saldo</code>, <code>destino.saldo</code> igual subiría y la prueba daría un falso positivo.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb3_etapa3_demo.py">
         <textarea class="code-editor" spellcheck="false">def test_ejemplo():

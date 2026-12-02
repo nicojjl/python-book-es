@@ -51,12 +51,16 @@
     </ul>
   </div>
 </section>
-<p>Un resumen numérico dice mucho, pero un gráfico deja ver al instante qué categoría domina el presupuesto o en qué rango se concentran las temperaturas de un mes. Aunque en el navegador no cargamos <code>matplotlib</code> ni librerías externas, Python puro puede generar dos visualizaciones profesionales y 100 % deterministas: <strong>barras e histogramas en texto</strong> para la terminal y <strong>gráficos vectoriales SVG</strong> listos para cualquier página web.</p>
+<p class="lesson-hook">Un resumen numérico dice mucho, pero un gráfico deja ver al instante qué categoría domina el presupuesto o en qué rango se concentran las temperaturas de un mes. Aunque en el navegador no cargamos <code>matplotlib</code> ni librerías externas, Python puro puede generar dos visualizaciones profesionales y 100 % deterministas: <strong>barras e histogramas en texto</strong> para la terminal y <strong>gráficos vectoriales SVG</strong> listos para cualquier página web.</p>
 <h2>1. Gráficos de barras e histogramas en texto alineado</h2>
 <p>Para que un gráfico de texto sea legible, todas las etiquetas deben ocupar el mismo ancho con <code>etiqueta.ljust(ancho)</code> y cada barra debe escalarse proporcionalmente al valor máximo. Si el máximo es <code>4800</code> y el ancho máximo de barra es <code>20</code> caracteres, una categoría con <code>2400</code> recibe <code>round(2400 / 4800 * 20) = 10</code> bloques (<code>"#" * 10</code>). Si todos los valores son cero, protege el cálculo contra división por cero devolviendo barras vacías.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si la categoría máxima vale <code>4000</code> y fijas un ancho máximo de <code>20</code> símbolos <code>#</code>, ¿cuántos <code>#</code> dibuja una categoría con valor <code>1000</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdatos-leccion-5-a">Si la categoría máxima vale <code>4000</code> y fijas un ancho máximo de <code>20</code> símbolos <code>#</code>, ¿cuántos <code>#</code> dibuja una categoría con valor <code>1000</code>?</label>
+    <textarea id="pred-mdatos-leccion-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Dibuja exactamente <code>5</code> símbolos <code>#</code>, ya que <code>1000 / 4000 = 0.25</code> y <code>0.25 * 20 = 5</code>.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="histograma_texto_alineado.py">
   <textarea class="code-editor" spellcheck="false"># Datos de ejemplo inventados: ventas por categoria

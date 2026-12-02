@@ -1,4 +1,6 @@
 
+      <h1>Módulo 15 · Lección 4: Anotaciones de tipos (<span lang="en">type hints</span>)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 4: Anotaciones de tipos (<span lang="en">type hints</span>)</h1>
-
-      <p>Piensa en una anotación de tipo como un <strong>comentario estructurado que otra herramienta puede comprobar automáticamente antes de ejecutar tu código</strong>. Cuando lees <code>def transferir(origen: str, destino: str, monto: int) -&gt; bool:</code>, sabes en un segundo qué recibe y qué devuelve la función sin abrir su implementación. En Python 3.10+ ya no necesitas importar <code>List</code>, <code>Dict</code> ni <code>Optional</code> para lo cotidiano: puedes usar directamente <code>list[int]</code>, <code>dict[str, float]</code> y el operador unión <code>str | None</code>.</p>
+      <p class="lesson-hook">Piensa en una anotación de tipo como un <strong>comentario estructurado que otra herramienta puede comprobar automáticamente antes de ejecutar tu código</strong>. Cuando lees <code>def transferir(origen: str, destino: str, monto: int) -&gt; bool:</code>, sabes en un segundo qué recibe y qué devuelve la función sin abrir su implementación. En Python 3.10+ ya no necesitas importar <code>List</code>, <code>Dict</code> ni <code>Optional</code> para lo cotidiano: puedes usar directamente <code>list[int]</code>, <code>dict[str, float]</code> y el operador unión <code>str | None</code>.</p>
 
       <h2>1. Sintaxis moderna y tipos avanzados de <code>typing</code></h2>
       <p>Además de los genéricos nativos (<code>list[T]</code>, <code>dict[K, V]</code>, <code>tuple[int, str]</code>) y la unión <code>A | B</code>, el módulo <code>typing</code> aporta herramientas muy expresivas. <code>Callable[[int], int]</code> para funciones pasadas como argumento, <code>Literal["deposito", "retiro"]</code> para restringir valores exactos permitidos y <code>TypedDict</code> para describir la forma exacta de un diccionario con claves fijas. Evita abusar de <code>Any</code>: poner <code>Any</code> en todos los parámetros desactiva por completo la ayuda del verificador estático.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente anotamos dos funciones con sintaxis moderna e inspeccionamos sus metadatos reales usando <code>typing.get_type_hints()</code>. ¿Qué diccionario devolverá para <code>aplicar_impuesto</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-3-a">En el playground siguiente anotamos dos funciones con sintaxis moderna e inspeccionamos sus metadatos reales usando <code>typing.get_type_hints()</code>. ¿Qué diccionario devolverá para <code>aplicar_impuesto</code>?</label>
+    <textarea id="pred-m15-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve un diccionario que mapea cada parámetro y <code>'return'</code> a sus tipos reales (<code>int</code>/<code>float</code>).</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="type_hints_inspeccion.py">
         <textarea class="code-editor" spellcheck="false">from typing import Callable, Literal, get_type_hints
@@ -47,9 +51,13 @@ print("Resultado:", operar(1000, aplicar_impuesto, "bruto"))</textarea>
       <p>Esta es la confusión número uno sobre los <em><span lang="en">type hints</span></em>: anotar <code>def duplicar(n: int) -&gt; int:</code> <strong>NO impide</strong> que alguien llame a <code>duplicar("hola")</code> en tiempo de ejecución. El intérprete de Python guarda las anotaciones en el atributo <code>__annotations__</code>, pero ejecuta la función con tipado dinámico exactamente igual que antes. Quien detecta el error <code>Argument 1 to "duplicar" has incompatible type "str"; expected "int"</code> antes de desplegar es un <strong>verificador estático</strong> externo como <code>mypy</code> o <code>pyright</code> ejecutado en tu editor o en CI.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Llamamos a <code>duplicar("hola")</code> aunque el parámetro está anotado como <code>n: int</code>. ¿Lanzará <code>TypeError</code> o devolverá <code>"holahola"</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-3-b">Llamamos a <code>duplicar("hola")</code> aunque el parámetro está anotado como <code>n: int</code>. ¿Lanzará <code>TypeError</code> o devolverá <code>"holahola"</code>?</label>
+    <textarea id="pred-m15-leccion-3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>"holahola"</code> sin lanzar <code>TypeError</code>: Python no impone las anotaciones de tipo en tiempo de ejecución.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="hints_no_en_runtime.py">
         <textarea class="code-editor" spellcheck="false">def duplicar(n: int) -> int:

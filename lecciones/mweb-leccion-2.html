@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Cuando dos programas distintos —por ejemplo, una aplicación móvil de reservas de un consultorio en Concepción y un servidor en Python— necesitan entenderse sin ambigüedad, acuerdan un contrato llamado <strong>API</strong>. El formato universal de mensajes para ese contrato es <strong>JSON</strong>, y su diseño gira en torno a <em>recursos</em> (sustantivos en la URL) y <em>acciones</em> (verbos HTTP). Un contrato bien diseñado hace obvio qué ruta llamar y cómo interpretar cada respuesta.</p>
+<p class="lesson-hook">Cuando dos programas distintos —por ejemplo, una aplicación móvil de reservas de un consultorio en Concepción y un servidor en Python— necesitan entenderse sin ambigüedad, acuerdan un contrato llamado <strong>API</strong>. El formato universal de mensajes para ese contrato es <strong>JSON</strong>, y su diseño gira en torno a <em>recursos</em> (sustantivos en la URL) y <em>acciones</em> (verbos HTTP). Un contrato bien diseñado hace obvio qué ruta llamar y cómo interpretar cada respuesta.</p>
 <h2>1. Recursos, rutas y verbos HTTP</h2>
 <p>Un buen diseño de API evita meter verbos en la URL como <code>/crearProducto</code> o <code>/borrarReserva</code>. En su lugar, la ruta nombra el recurso en plural (<code>/reservas</code> para la colección y <code>/reservas/R-12</code> para un elemento puntual) y el verbo HTTP indica la operación. <code>GET</code> lee sin efectos secundarios, <code>POST</code> crea un recurso nuevo devolviendo <code>201 Created</code>, <code>PUT</code> o <code>PATCH</code> actualiza y <code>DELETE</code> elimina.</p>
 <p>Al serializar respuestas JSON en Python, usar <code>json.dumps(datos, ensure_ascii=False, sort_keys=True)</code> conserva tildes y eñes legibles y garantiza que el orden de las claves sea siempre idéntico entre ejecuciones, facilitando tanto la depuración como las pruebas automatizadas. Además, devolver un diccionario uniforme como <code>{"error": "..."}</code> en fallos permite que cualquier cliente sepa exactamente dónde buscar el motivo del rechazo.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si envías <code>POST /reservas</code> con JSON sintácticamente válido (<code>{"paciente": "Ana", "hora": ""}</code>), pero el campo <code>hora</code> viene vacío, ¿corresponde responder <code>400</code>, <code>404</code> o <code>422</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mweb-leccion-2-a">Si envías <code>POST /reservas</code> con JSON sintácticamente válido (<code>{"paciente": "Ana", "hora": ""}</code>), pero el campo <code>hora</code> viene vacío, ¿corresponde responder <code>400</code>, <code>404</code> o <code>422</code>?</label>
+    <textarea id="pred-mweb-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Corresponde responder <code>422 Unprocessable Entity</code>: el JSON es válido sintácticamente, pero incumple una regla de validación del dominio.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="diseno_api_recursos_json.py">
   <textarea class="code-editor" spellcheck="false">import json

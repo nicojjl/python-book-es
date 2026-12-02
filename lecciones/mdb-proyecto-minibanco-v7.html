@@ -51,7 +51,7 @@
     </ul>
   </div>
 </section>
-<p>En Mini Banco v1–v6 guardaste las cuentas y movimientos en memoria o en JSON. Eso cumplió su objetivo hasta el Módulo 18, pero al escalar o ante un fallo a mitad de una transferencia entre dos cuentas, mantener archivos JSON sincronizados sin corrupción se vuelve frágil. En esta versión <strong>v7</strong> reemplazarás la capa de almacenamiento por <strong>SQLite</strong> conservando intactos los nombres públicos y las invariantes de negocio para que ambos repositorios (JSON y SQLite) sigan siendo intercambiables.</p>
+<p class="lesson-hook">En Mini Banco v1–v6 guardaste las cuentas y movimientos en memoria o en JSON. Eso cumplió su objetivo hasta el Módulo 18, pero al escalar o ante un fallo a mitad de una transferencia entre dos cuentas, mantener archivos JSON sincronizados sin corrupción se vuelve frágil. En esta versión <strong>v7</strong> reemplazarás la capa de almacenamiento por <strong>SQLite</strong> conservando intactos los nombres públicos y las invariantes de negocio para que ambos repositorios (JSON y SQLite) sigan siendo intercambiables.</p>
 <p>Este proyecto integrador de cierre demuestra cómo una arquitectura limpia permite evolucionar desde listas y JSON hacia persistencia relacional en SQLite manteniendo intactos los nombres públicos, las validaciones y todas las invariantes de negocio.</p>
 <p>Al respetar la misma firma de métodos públicos y devolver diccionarios estándar desde <code>RepositorioSQLite</code>, cualquier módulo de negocio o suite de pruebas puede alternar entre almacenamiento en memoria/JSON y base de datos SQLite sin cambiar una sola línea en la capa superior ni en las pruebas unitarias existentes.</p>
 <h2>1. Contrato común intercambiable (JSON / SQLite)</h2>
@@ -63,7 +63,11 @@
 </ul>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si <code>CL-01</code> tiene $10.000 y <code>CL-02</code> tiene $2.000, e intentas transferir $15.000 de <code>CL-01</code> a <code>CL-02</code> dentro de <code>with con:</code>, ¿cuánto queda en cada cuenta y cuántas filas quedan en <code>transacciones</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdb-proyecto-minibanco-v7-a">Si <code>CL-01</code> tiene $10.000 y <code>CL-02</code> tiene $2.000, e intentas transferir $15.000 de <code>CL-01</code> a <code>CL-02</code> dentro de <code>with con:</code>, ¿cuánto queda en cada cuenta y cuántas filas quedan en <code>transacciones</code>?</label>
+    <textarea id="pred-mdb-proyecto-minibanco-v7-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>CL-01</code> conserva $10.000, <code>CL-02</code> conserva $2.000 y quedan <code>0</code> filas nuevas en <code>transacciones</code> gracias al <code>ROLLBACK</code>.</p>
+  </div>
 </details>
 <p>Separar la lógica de negocio de la tecnología de almacenamiento mediante un contrato común (lo que en ingeniería se conoce como el <strong>patrón Repositorio</strong>) es una de las decisiones arquitectónicas más rentables que puedes aplicar. Gracias a esta separación, puedes ejecutar tus pruebas unitarias rápidas en memoria o en JSON durante el desarrollo diario, y conectar exactamente las mismas reglas de negocio a <code>RepositorioSQLite</code> en producción sin duplicar validaciones ni reescribir los casos de uso.</p>
 <p>Además, al respaldar ese repositorio con las restricciones nativas de SQLite (<code>PRIMARY KEY</code>, <code>CHECK (saldo &gt;= 0)</code>, <code>CHECK (monto &gt; 0)</code> y <code>FOREIGN KEY</code>), obtienes una doble barrera de seguridad. Tanto tu código Python como el motor de base de datos impiden que una transferencia deje dinero negativo o movimientos apuntando a cuentas inexistentes.</p>

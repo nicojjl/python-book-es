@@ -1,4 +1,6 @@
 
+      <h1>Módulo 13 · Proyecto Mini Banco v1</h1>
+
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Proyecto Mini Banco v1</h1>
-
-      <p><strong>Mini Banco</strong> es el proyecto hilo conductor que crecerá contigo desde el Módulo 13 hasta el Módulo 18 (documentado en <code>docs/MINIBANCO.md</code>). En lugar de reescribir un sistema nuevo cada módulo, aquí elevas la base de <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> que iniciaste en el Módulo 12 incorporando POO avanzada: objetos de valor inmutables, contratos abstractos, mixins de auditoría y contenedores pythónicos. Las validaciones usan <code>ValueError</code> estándar por ahora; <a href="#m14-leccion-1">lo mejoraremos con excepciones propias y logging en el Módulo 14</a>.</p>
+      <p class="lesson-hook"><strong>Mini Banco</strong> es el proyecto hilo conductor que crecerá contigo desde el Módulo 13 hasta el Módulo 18 (documentado en <code>docs/MINIBANCO.md</code>). En lugar de reescribir un sistema nuevo cada módulo, aquí elevas la base de <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> que iniciaste en el Módulo 12 incorporando POO avanzada: objetos de valor inmutables, contratos abstractos, mixins de auditoría y contenedores pythónicos. Las validaciones usan <code>ValueError</code> estándar por ahora; <a href="#m14-leccion-1">lo mejoraremos con excepciones propias y logging en el Módulo 14</a>.</p>
 
       <h2>1. Etapa 1 (Guiada): Objetos de valor <code>Dinero</code> y <code>Transaccion</code></h2>
       <p>Todo sistema financiero confiable empieza modelando sus valores atómicos como objetos inmutables para evitar que una transacción ya registrada pueda alterarse después. En esta etapa guiada completarás <code>Dinero(monto, moneda="CLP")</code> y <code>Transaccion(tipo, monto, detalle)</code> usando <code>@dataclass(frozen=True, slots=True)</code>, validación en <code>__post_init__</code> y suma segura <code>__add__</code> que rechaza sumar monedas distintas con <code>ValueError</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground demostrativo creamos dos montos en pesos chilenos (<code>CLP</code>) y los sumamos. ¿Qué ocurre si luego intentamos sumar <code>Dinero(1000, "CLP") + Dinero(10, "USD")</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-proyecto-minibanco-a">En el playground demostrativo creamos dos montos en pesos chilenos (<code>CLP</code>) y los sumamos. ¿Qué ocurre si luego intentamos sumar <code>Dinero(1000, "CLP") + Dinero(10, "USD")</code>?</label>
+    <textarea id="pred-m13-proyecto-minibanco-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Lanza <code>ValueError</code> (o devuelve <code>NotImplemented</code>) porque no se pueden sumar monedas distintas sin tipo de cambio.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb_etapa1_demo.py">
         <textarea class="code-editor" spellcheck="false">from dataclasses import dataclass
@@ -63,9 +67,13 @@ except ValueError as err:
       <p>En la segunda etapa construyes la jerarquía formal de cuentas: <code>CuentaBase(ABC)</code> fija el contrato obligatorio (<code>@property saldo</code>, <code>depositar</code>, <code>retirar</code>), <code>AuditoriaMixin</code> aporta el historial de eventos. Además, <code>CuentaBancaria(AuditoriaMixin, CuentaBase)</code> protege <code>_saldo</code> como solo lectura, expone sus transacciones mediante <code>__len__</code> e <code>__iter__</code> y valida montos positivos y fondos suficientes con <code>ValueError</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Si <code>CuentaBancaria</code> hereda de <code>(AuditoriaMixin, CuentaBase)</code>, ¿en qué orden aparecen las clases en <code>CuentaBancaria.__mro__</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-proyecto-minibanco-b">Si <code>CuentaBancaria</code> hereda de <code>(AuditoriaMixin, CuentaBase)</code>, ¿en qué orden aparecen las clases en <code>CuentaBancaria.__mro__</code>?</label>
+    <textarea id="pred-m13-proyecto-minibanco-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Aparecen en orden <code>CuentaBancaria</code> → <code>AuditoriaMixin</code> → <code>CuentaBase</code> → <code>object</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb_etapa2_demo.py">
         <textarea class="code-editor" spellcheck="false">from abc import ABC, abstractmethod
@@ -96,9 +104,13 @@ print("MRO:", [c.__name__ for c in CuentaDemo.__mro__])</textarea>
       <p>En la etapa final amplías el sistema sin reescribir lo anterior. Creas <code>CuentaCorriente(CuentaBancaria)</code> que acepta <code>limite_sobregiro</code> (permitiendo retirar hasta <code>self.saldo + self.limite_sobregiro</code>) y la clase coordinadora <code>MiniBanco</code> con protocolo contenedor (<code>__len__</code>, <code>__contains__</code>, <code>__getitem__</code>), <code>abrir_cuenta(cuenta)</code> y <code>transferir(origen, destino, monto)</code> atómica (si el retiro falla por fondos insuficientes, el destino no recibe nada).</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Una <code>CuentaCorriente</code> con saldo <code>10000</code> y <code>limite_sobregiro=5000</code> intenta retirar <code>14000</code> y luego <code>2000</code> más. ¿Cuál de los dos retiros se aprueba y cuál lanza <code>ValueError</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-proyecto-minibanco-c">Una <code>CuentaCorriente</code> con saldo <code>10000</code> y <code>limite_sobregiro=5000</code> intenta retirar <code>14000</code> y luego <code>2000</code> más. ¿Cuál de los dos retiros se aprueba y cuál lanza <code>ValueError</code>?</label>
+    <textarea id="pred-m13-proyecto-minibanco-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El retiro de <code>14000</code> se aprueba (saldo <code>-4000</code>, dentro del sobregiro de <code>5000</code>); el de <code>2000</code> supera el límite y lanza <code>ValueError</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb_etapa3_demo.py">
         <textarea class="code-editor" spellcheck="false">saldo = 10000

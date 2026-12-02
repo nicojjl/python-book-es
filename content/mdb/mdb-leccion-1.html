@@ -13,13 +13,17 @@
     </ul>
   </div>
 </section>
-<p>Hasta ahora en este libro guardaste datos en listas, diccionarios y archivos JSON. Eso funciona muy bien para colecciones pequeñas que caben completas en memoria. Sin embargo, cuando una cooperativa en Valdivia o una feria de libros en Bogotá acumula miles de socios y decenas de miles de movimientos, buscar sin escanear todo el archivo, impedir saldos negativos y evitar datos corruptos a mitad de un fallo se vuelve difícil. Para resolver exactamente ese problema nacieron las <strong>bases de datos relacionales</strong> y <strong>SQLite</strong>, incluido de serie en Python mediante <code>sqlite3</code>.</p>
+<p class="lesson-hook">Hasta ahora en este libro guardaste datos en listas, diccionarios y archivos JSON. Eso funciona muy bien para colecciones pequeñas que caben completas en memoria. Sin embargo, cuando una cooperativa en Valdivia o una feria de libros en Bogotá acumula miles de socios y decenas de miles de movimientos, buscar sin escanear todo el archivo, impedir saldos negativos y evitar datos corruptos a mitad de un fallo se vuelve difícil. Para resolver exactamente ese problema nacieron las <strong>bases de datos relacionales</strong> y <strong>SQLite</strong>, incluido de serie en Python mediante <code>sqlite3</code>.</p>
 <h2>1. Modelo mental: una hoja de cálculo con reglas estrictas</h2>
 <p>Imagina una <strong>tabla</strong> como una hoja de cálculo disciplinada. Cada <strong>columna</strong> tiene un nombre y un tipo esperado (<code>INTEGER</code>, <code>TEXT</code>, <code>REAL</code>), cada <strong>fila</strong> representa una entidad completa (un socio, un producto, una cuenta) y una columna especial llamada <strong>clave primaria (<code>PRIMARY KEY</code>)</strong> identifica de forma única a cada fila como su número de cédula o código interno.</p>
 <p>A diferencia de un diccionario en memoria o un archivo JSON que debes reescribir entero cada vez que cambia un campo, SQLite permite consultar y modificar filas puntuales de forma atómica usando el lenguaje <strong>SQL</strong>. En este navegador (Pyodide 0.26.4), todas las bases <code>:memory:</code> son <strong>efímeras</strong>: viven mientras dura la ejecución y se reinician al recargar la página. Cuando ejecutes este mismo código en tu computador reemplazando <code>":memory:"</code> por una ruta como <code>"feria.db"</code>, los datos quedarán guardados en disco entre sesiones.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si creas una tabla <code>productos</code> con <code>id INTEGER PRIMARY KEY</code> y ejecutas <code>SELECT * FROM productos ORDER BY id</code> antes de insertar filas, ¿qué devuelve <code>fetchall()</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdb-leccion-1-a">Si creas una tabla <code>productos</code> con <code>id INTEGER PRIMARY KEY</code> y ejecutas <code>SELECT * FROM productos ORDER BY id</code> antes de insertar filas, ¿qué devuelve <code>fetchall()</code>?</label>
+    <textarea id="pred-mdb-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve una lista vacía <code>[]</code>: la tabla existe con su esquema, pero todavía no contiene filas.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="sqlite_conexion_memoria.py">
   <textarea class="code-editor" spellcheck="false">import sqlite3

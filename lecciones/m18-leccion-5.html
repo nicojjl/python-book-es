@@ -51,12 +51,16 @@
     </ul>
   </div>
 </section>
-<p>Donald Knuth advirtió hace décadas que «la optimización prematura es la raíz de todos los males». Antes de introducir concurrencia o reescribir un módulo entero, todo ingeniero profesional <strong>mide primero</strong> para descubrir dónde se va realmente el trabajo. Muy a menudo, cambiar una búsqueda lineal en lista por un conjunto (<code>set</code>) o evitar concatenar cadenas en un bucle aporta una aceleración de 50× sin añadir ni una sola línea de complejidad concurrente.</p>
+<p class="lesson-hook">Donald Knuth advirtió hace décadas que «la optimización prematura es la raíz de todos los males». Antes de introducir concurrencia o reescribir un módulo entero, todo ingeniero profesional <strong>mide primero</strong> para descubrir dónde se va realmente el trabajo. Muy a menudo, cambiar una búsqueda lineal en lista por un conjunto (<code>set</code>) o evitar concatenar cadenas en un bucle aporta una aceleración de 50× sin añadir ni una sola línea de complejidad concurrente.</p>
 <h2>1. Medir antes de optimizar: conteo de operaciones y <code>cProfile</code></h2>
 <p>En Python local, el módulo estándar <code>cProfile</code> cuenta cuántas veces se llama cada función y cuánto tiempo acumulado consume. Para experimentos deterministas independientes del hardware (como en el navegador y el validador), contar operaciones elementales revela el mismo cuello de botella con precisión exacta. Observa la diferencia al cruzar 400 cuentas contra una lista de bloqueo de 400 elementos:</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Al buscar 400 códigos dentro de una lista de 400 bloqueados sin <code>set</code>, ¿cuántas comparaciones ejecuta el enfoque ingenuo frente al conjunto hash?</p>
+  <div class="predict-body">
+    <label for="pred-m18-leccion-5-a">Al buscar 400 códigos dentro de una lista de 400 bloqueados sin <code>set</code>, ¿cuántas comparaciones ejecuta el enfoque ingenuo frente al conjunto hash?</label>
+    <textarea id="pred-m18-leccion-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La lista realiza hasta <code>160.000</code> comparaciones (<code>400 × 400</code>); el conjunto <code>set</code> resuelve las <code>400</code> consultas en <code>O(1)</code> cada una.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="perfilado_cuello_botella.py">
   <textarea class="code-editor" spellcheck="false"># Medicion determinista por conteo de comparaciones (sin depender del reloj)

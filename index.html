@@ -26,7 +26,7 @@
   <!-- Tipografía científica/editorial (STIX Two Text, OFL-1.1) y monoespaciada técnica (JetBrains Mono, OFL-1.1) -->
 
   <link rel="manifest" href="manifest.webmanifest?v=a912f64f" />
-  <link rel="stylesheet" href="styles.css?v=eabfa042" />
+  <link rel="stylesheet" href="styles.css?v=86e33444" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -59,6 +59,10 @@
         <span id="exercises-counter" class="runtime-status">Ejercicios: 0/0</span>
         <span id="offline-status" class="runtime-status hidden"></span>
         <button id="offline-download-btn" class="reset-link hidden" type="button">Descargar para uso sin conexión</button>
+        <button id="leitner-review-btn" class="reset-link" type="button">🧠 Repaso espaciado (Leitner)</button>
+        <button id="export-progress-btn" class="reset-link" type="button">💾 Exportar respaldo JSON</button>
+        <button id="import-progress-btn" class="reset-link" type="button">📂 Importar respaldo JSON</button>
+        <input id="import-progress-file" type="file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo" />
         <button id="certificate-btn" class="reset-link" type="button">🎓 Certificado de dominio</button>
         <button id="reset-progress-btn" class="reset-link" type="button">Reiniciar progreso</button>
         <a href="LICENSE-CONTENT.md" class="reset-link" target="_blank" rel="noopener">Licencia CC BY 4.0</a>
@@ -202,17 +206,17 @@
     </div>
   </div>
 
-  <script defer src="data/manifest.js?v=a0162b16"></script>
+  <script defer src="data/manifest.js?v=e4291b8e"></script>
   <script defer src="js/loader.js?v=908e553b"></script>
   <script defer src="js/storage.js?v=e376cff6"></script>
   <script defer src="js/highlighter.js?v=0e0af63f"></script>
-  <script defer src="js/eval.js?v=8c0b393c"></script>
-  <script defer src="js/backup.js?v=b9fd9455"></script>
+  <script defer src="js/eval.js?v=c5f48597"></script>
+  <script defer src="js/backup.js?v=0d0bb0b2"></script>
   <script defer src="js/pyodide.js?v=22876ba9"></script>
   <script defer src="js/hints-logic.js?v=6bbbc890"></script>
-  <script defer src="js/judge.js?v=6de7463c"></script>
+  <script defer src="js/judge.js?v=73ea6f3f"></script>
   <script defer src="js/algo-sorter-logic.js?v=862e4127"></script>
-  <script defer src="js/widgets/core.js?v=8c2687a8"></script>
+  <script defer src="js/widgets/core.js?v=5a638e83"></script>
   <script defer src="app.js?v=7ce44efb"></script>
 </body>
 </html>

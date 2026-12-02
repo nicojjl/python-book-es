@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 3. Tablas hash, conjuntos y heaps — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una..." />
+  <meta name="description" content="Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 3. Tablas hash, conjuntos y heaps — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una..." />
+  <meta property="og:description" content="Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Tablas hash, conjuntos y heaps — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Tablas hash, conjuntos y heaps","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__ (M13-L1) Al terminar esta lección podrás: Construir una...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Tablas hash, conjuntos y heaps","description":"Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Estructuras lineales (M16-L2) y __eq__ y __hash__...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-l3";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 3: Tablas hash, conjuntos y heaps</h1>
-
-      <p>¿Cómo logra un diccionario de Python encontrar la cuenta de «Camila» entre un millón de clientes en prácticamente el mismo tiempo que entre diez? El secreto no es la magia, sino una estructura llamada <strong>tabla hash</strong>: transforma la clave en un número entero mediante una función hash y usa el resto de la división (<code>indice = hash_clave % capacidad</code>) para saltar directamente a una cubeta (<em>bucket</em>) de un arreglo interno. En esta lección construirás una tabla hash real con manejo de colisiones y aprenderás además a usar <strong>heaps</strong> (colas de prioridad) con <code>heapq</code>.</p>
+      <p class="lesson-hook">¿Cómo logra un diccionario de Python encontrar la cuenta de «Camila» entre un millón de clientes en prácticamente el mismo tiempo que entre diez? El secreto no es la magia, sino una estructura llamada <strong>tabla hash</strong>: transforma la clave en un número entero mediante una función hash y usa el resto de la división (<code>indice = hash_clave % capacidad</code>) para saltar directamente a una cubeta (<em>bucket</em>) de un arreglo interno. En esta lección construirás una tabla hash real con manejo de colisiones y aprenderás además a usar <strong>heaps</strong> (colas de prioridad) con <code>heapq</code>.</p>
 
       <h2>1. Tabla hash desde cero con encadenamiento (colisiones)</h2>
       <p><strong>Problema:</strong> almacenar pares clave-valor con búsqueda promedio <code>O(1)</code> aunque dos claves distintas caigan en la misma cubeta (una <strong>colisión</strong>). <strong>Idea:</strong> cada posición del arreglo interno guarda una pequeña lista de pares <code>[clave, valor]</code> (<em>encadenamiento</em>). Para calcular la cubeta de forma determinista usamos una función hash sencilla basada en la suma de códigos de caracteres módulo la capacidad. Mientras el <strong>factor de carga</strong> (<code>n / capacidad</code>) se mantenga bajo (idealmente menor a <code>0.75</code>), cada cubeta tiene en promedio menos de un elemento y la búsqueda cuesta <code>O(1)</code>. Si todas las claves colisionaran en una sola cubeta, el peor caso se degradaría a <code>O(n)</code>.</p>
@@ -70,9 +70,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Insertamos cuatro cuentas en una <code>TablaHash(capacidad=4)</code> y actualizamos el saldo de <code>"Ana"</code>. ¿Qué valor devolverá <code>obtener("Ana")</code> y cuántas colisiones ocurrirán al insertar?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-l3-a">Insertamos cuatro cuentas en una <code>TablaHash(capacidad=4)</code> y actualizamos el saldo de <code>"Ana"</code>. ¿Qué valor devolverá <code>obtener("Ana")</code> y cuántas colisiones ocurrirán al insertar?</label>
+    <textarea id="pred-m16-l3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>obtener("Ana")</code> devuelve el saldo actualizado, y con 4 claves en 4 cubetas se resuelven las colisiones por encadenamiento sin perder datos.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="tabla_hash_encadenamiento.py">
         <textarea class="code-editor" spellcheck="false">class TablaHash:
@@ -114,9 +118,13 @@ print("Saldo Ana:", tabla.obtener("Ana"), "| Total claves:", len(tabla))</textar
       <p>Contar cuántas veces aparece cada palabra usando <code>lista.count(p)</code> dentro de un bucle cuesta <code>O(n²)</code>; con una tabla hash —o directamente con <code>collections.Counter</code>— recorres los datos una sola vez en <code>O(n)</code>. Por otro lado, cuando necesitas extraer siempre el elemento de <strong>menor prioridad</strong> (por ejemplo, la urgencia médica más grave o la transferencia de mayor prioridad) sin reordenar toda la lista cada vez (<code>O(n log n)</code>), usas un <strong>montículo binario (<em>min-heap</em>)</strong> mediante el módulo estándar <code>heapq</code>. <code>heappush</code> y <code>heappop</code> cuestan solo <code>O(log n)</code> y consultar el mínimo <code>heap[0]</code> cuesta <code>O(1)</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Encolamos tres urgencias con prioridades <code>(3, "Consulta")</code>, <code>(1, "Emergencia")</code> y <code>(2, "Control")</code> en un <code>heapq</code>. ¿En qué orden exacto saldrán al hacer <code>heappop</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-l3-b">Encolamos tres urgencias con prioridades <code>(3, "Consulta")</code>, <code>(1, "Emergencia")</code> y <code>(2, "Control")</code> en un <code>heapq</code>. ¿En qué orden exacto saldrán al hacer <code>heappop</code>?</label>
+    <textarea id="pred-m16-l3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Salen en orden de prioridad ascendente: primero <code>(1, "Emergencia")</code>, luego <code>(2, "Control")</code> y al final <code>(3, "Consulta")</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="counter_y_heapq.py">
         <textarea class="code-editor" spellcheck="false">from collections import Counter

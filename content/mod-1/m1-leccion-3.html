@@ -111,18 +111,15 @@ print(f"Usuario: {usuario} | Dominio: {dominio}")</textarea>
       </div>
 
       <p>
-        Por último, las <strong>secuencias de escape</strong> como <code>
-</code> (salto de línea) y <code>	</code> (tabulación) controlan el diseño del texto. Cuando escribes rutas de Windows con barras invertidas, usa una <strong>cadena cruda</strong> (<em>raw string</em>) con prefijo <code>r"..."</code> para que Python trate cada barra como texto literal. Así evitas saltos o tabulaciones accidentales dentro de la ruta:
+        Por último, las <strong>secuencias de escape</strong> como <code>\n</code> (salto de línea) y <code>	</code> (tabulación) controlan el diseño del texto. Cuando escribes rutas de Windows con barras invertidas, usa una <strong>cadena cruda</strong> (<em>raw string</em>) con prefijo <code>r"..."</code> para que Python trate cada barra como texto literal. Así evitas saltos o tabulaciones accidentales dentro de la ruta:
       </p>
 
       <details class="predict-box">
         <summary>🔮 Predice antes de ejecutar</summary>
         <div class="predict-body">
-          <label for="pred-m1-3-b">¿Qué diferencia verás entre <code>print("Con escape:\n\tLínea tabulada")</code> y la cadena cruda <code>r"C:
-uevoarchivo.txt"</code>?</label>
+          <label for="pred-m1-3-b">¿Qué diferencia verás entre <code>print("Con escape:\n\tLínea tabulada")</code> y la cadena cruda <code>r"C:\nuevoarchivo.txt"</code>?</label>
           <textarea id="pred-m1-3-b" class="predict-input" rows="2" placeholder="Describe cómo saldrá cada una..."></textarea>
-          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> la primera salta de línea y tabula; la segunda muestra las barras literalmente sin interpretar <code>
-</code> como salto.</p>
+          <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> la primera salta de línea y tabula; la segunda muestra las barras literalmente sin interpretar <code>\n</code> como salto.</p>
         </div>
       </details>
 

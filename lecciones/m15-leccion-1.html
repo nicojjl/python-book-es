@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 1. Entornos virtuales y paquetes — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada..." />
+  <meta name="description" content="Módulo 15 · Lección 1: Entornos virtuales y paquetes ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 1. Entornos virtuales y paquetes — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada..." />
+  <meta property="og:description" content="Módulo 15 · Lección 1: Entornos virtuales y paquetes ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Entornos virtuales y paquetes — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada..." />
+  <meta name="twitter:description" content="Módulo 15 · Lección 1: Entornos virtuales y paquetes ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Entornos virtuales y paquetes","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al terminar esta lección podrás: Explicar por qué cada...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Entornos virtuales y paquetes","description":"Módulo 15 · Lección 1: Entornos virtuales y paquetes ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Módulos e import (M7-L6) y Mini Banco v2 (M14) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m15-leccion-1";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 15 · Lección 1: Entornos virtuales y paquetes</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 1: Entornos virtuales y paquetes</h1>
-
-      <p>Imagina que trabajas en dos proyectos en tu computador en Santiago: un sistema de facturación antiguo que necesita la librería <code>requests==2.28.0</code> y una aplicación nueva de análisis que exige <code>requests&gt;=2.32.0</code>. Si instalas todo en el Python global del sistema operativo, actualizar un proyecto rompe inmediatamente el otro. Un <strong>entorno virtual</strong> funciona como una <em>caja de herramientas aislada por proyecto</em>: guarda su propia copia del intérprete y de las librerías dentro de una carpeta local (<code>.venv/</code>) sin contaminar ningún otro trabajo.</p>
+      <p class="lesson-hook">Imagina que trabajas en dos proyectos en tu computador en Santiago: un sistema de facturación antiguo que necesita la librería <code>requests==2.28.0</code> y una aplicación nueva de análisis que exige <code>requests&gt;=2.32.0</code>. Si instalas todo en el Python global del sistema operativo, actualizar un proyecto rompe inmediatamente el otro. Un <strong>entorno virtual</strong> funciona como una <em>caja de herramientas aislada por proyecto</em>: guarda su propia copia del intérprete y de las librerías dentro de una carpeta local (<code>.venv/</code>) sin contaminar ningún otro trabajo.</p>
 
       <h2>1. Ciclo de vida de un entorno virtual con <code>venv</code> y <code>pip</code></h2>
       <p><strong>Aviso de entorno:</strong> en el navegador (Pyodide 0.26.4) no se ejecutan subprocesos reales de <code>venv</code> ni descargas de red con <code>pip</code>. Para ejecutar estos comandos de verdad, corre los siguientes pasos en la terminal de tu computador (salida real verificada en Python 3.12):</p>
@@ -73,9 +73,13 @@ pip freeze &gt; requirements.txt</code></pre>
       <p>¿Cómo sabe Python desde qué carpeta importar los módulos cuando activas <code>.venv</code>? Modifica la lista <code>sys.path</code> para anteponer la carpeta <code>site-packages</code> del entorno virtual delante de la instalación global. Podemos comprobar esa mecánica real en Python 3.12 directamente aquí:</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente inspeccionamos cómo <code>sys.path</code> decide dónde buscar módulos y qué ocurre cuando intentamos importar un paquete que no está instalado en el entorno activo.</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-1-a">En el playground siguiente inspeccionamos cómo <code>sys.path</code> decide dónde buscar módulos y qué ocurre cuando intentamos importar un paquete que no está instalado en el entorno activo.</label>
+    <textarea id="pred-m15-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Python recorre <code>sys.path</code> en orden y, al no encontrar el paquete en ninguna ruta, lanza <code>ModuleNotFoundError</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="inspeccion_entorno.py">
         <textarea class="code-editor" spellcheck="false">import sys
@@ -93,9 +97,13 @@ print("Módulo estándar 'json' ya disponible:", "json" in sys.stdlib_module_nam
       <p>Instalar librerías sin fijar versiones (escribir solo <code>requests</code>) es una receta para el clásico «en mi máquina sí funciona»: seis meses después, una nueva versión mayor puede cambiar una función y romper tu proyecto. Por eso se usan especificadores explícitos: <code>==2.32.3</code> fija la versión exacta (reproducibilidad total en despliegues), <code>&gt;=2.31,&lt;3.0</code> acepta parches compatibles y <code>~=2.32.0</code> (<em>compatible release</em>) permite actualizaciones menores dentro de <code>2.32.x</code> sin saltar a <code>2.33</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Escribimos un analizador real en Python puro para leer un archivo <code>requirements.txt</code> ignorando comentarios (<code>#</code>) y líneas vacías. ¿Cuántas dependencias activas detectará?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-1-b">Escribimos un analizador real en Python puro para leer un archivo <code>requirements.txt</code> ignorando comentarios (<code>#</code>) y líneas vacías. ¿Cuántas dependencias activas detectará?</label>
+    <textarea id="pred-m15-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Detecta únicamente las líneas con paquetes reales, descartando comentarios con <code>#</code> y líneas en blanco.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="requisitos_parser.py">
         <textarea class="code-editor" spellcheck="false">contenido = '''# Dependencias de la cooperativa

@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Imagina que recibes el registro de asistencia a un taller comunitario en La Serena o el consumo de agua de un edificio: algunos nombres de categorías vienen escritos como <code>"Panadería"</code>, <code>"panaderia"</code> y <code>" PANADERIA "</code>; dos filas idénticas aparecen repetidas. Finalmente, un registro trae <code>"N/A"</code> en el campo numérico. Antes de resumir o graficar, necesitas <strong>limpiar</strong> esos ingredientes sin ocultar ni inventar datos en silencio.</p>
+<p class="lesson-hook">Imagina que recibes el registro de asistencia a un taller comunitario en La Serena o el consumo de agua de un edificio: algunos nombres de categorías vienen escritos como <code>"Panadería"</code>, <code>"panaderia"</code> y <code>" PANADERIA "</code>; dos filas idénticas aparecen repetidas. Finalmente, un registro trae <code>"N/A"</code> en el campo numérico. Antes de resumir o graficar, necesitas <strong>limpiar</strong> esos ingredientes sin ocultar ni inventar datos en silencio.</p>
 <h2>1. Modelo mental: revisar los ingredientes antes de cocinar</h2>
 <p>Limpiar datos es como revisar los ingredientes antes de cocinar: separas lo que viene dañado, quitas envoltorios repetidos y unificas medidas. En términos técnicos, toda rutina de limpieza honesta devuelve dos cosas: los <strong>registros limpios</strong> y un <strong>resumen de calidad</strong> (cuántas filas entraron, cuántas se descartaron por formato inválido y cuántas por duplicadas). Nunca uses <code>except Exception: pass</code> para borrar errores sin dejar rastro.</p>
 <p>Para normalizar categorías de texto en español reutilizamos <code>unicodedata.normalize("NFD", ...)</code> y <code>.casefold()</code> vistos en <a href="#m17-leccion-1">Módulo 17</a>: así <code>" Panadería "</code> y <code>"panaderia"</code> se unifican bajo la misma clave limpia <code>"panaderia"</code>.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si una tabla tiene 5 filas, de las cuales 1 tiene monto vacío y 1 está duplicada, ¿por qué conviene devolver tanto las 3 filas limpias como el conteo de descartes?</p>
+  <div class="predict-body">
+    <label for="pred-mdatos-leccion-2-a">Si una tabla tiene 5 filas, de las cuales 1 tiene monto vacío y 1 está duplicada, ¿por qué conviene devolver tanto las 3 filas limpias como el conteo de descartes?</label>
+    <textarea id="pred-mdatos-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Porque permite auditar cuántas filas se perdieron por calidad de datos y verificar que la suma final coincide con las <code>5</code> filas originales.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="limpiar_y_normalizar_tabla.py">
   <textarea class="code-editor" spellcheck="false">import csv

@@ -1,4 +1,6 @@
 
+      <h1>Módulo 13 · Lección 1: Representación y comparaciones</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 1: Representación y comparaciones</h1>
-
-      <p>Cuando imprimes una instancia de una clase que escribiste en el Módulo 8, Python muestra algo como <code>&lt;Cuenta object at 0x...&gt;</code>: un mensaje útil para el intérprete. Sin embargo, inútil para una persona que depura una transferencia en una cooperativa de ahorro en Santiago. Peor aún, si comparas dos objetos con los mismos datos mediante <code>==</code>, Python responde <code>False</code> porque por defecto compara direcciones de memoria, no valores. En esta primera lección del Módulo 13 aprenderás a enseñar a tus clases a presentarse y compararse como tipos nativos de Python.</p>
+      <p class="lesson-hook">Cuando imprimes una instancia de una clase que escribiste en el Módulo 8, Python muestra algo como <code>&lt;Cuenta object at 0x...&gt;</code>: un mensaje útil para el intérprete. Sin embargo, inútil para una persona que depura una transferencia en una cooperativa de ahorro en Santiago. Peor aún, si comparas dos objetos con los mismos datos mediante <code>==</code>, Python responde <code>False</code> porque por defecto compara direcciones de memoria, no valores. En esta primera lección del Módulo 13 aprenderás a enseñar a tus clases a presentarse y compararse como tipos nativos de Python.</p>
 
       <h2>1. Representación legible: <code>__repr__</code> frente a <code>__str__</code></h2>
       <p>Los <strong>métodos especiales</strong> (o <em><span lang="en">dunder</span></em>, por <em>double underscore</em>) son el protocolo interno que Python invoca cuando usas <code>print()</code>, <code>str()</code>, <code>repr()</code>, <code>==</code> o <code>&lt;</code>. Antes de definir ninguno, tendrías que llamar manualmente a métodos ad hoc como <code>dinero.mostrar()</code> en todo tu programa. Al implementar <code>__repr__(self)</code> defines una representación técnica inequívoca pensada para desarrolladores (idealmente válida como expresión Python, por ejemplo <code>Dinero(15000, 'CLP')</code>). Al implementar <code>__str__(self)</code> defines el formato amigable para personas (por ejemplo <code>$15.000 CLP</code>). Si solo escribes <code>__repr__</code>, Python lo reutiliza automáticamente cuando alguien llama a <code>str()</code> o <code>print()</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente definimos tanto <code>__repr__</code> como <code>__str__</code> en la clase <code>Dinero</code>. ¿Cuál de los dos aparece cuando imprimimos <code>pago</code> directamente y cuál aparece cuando imprimimos una lista <code>[pago]</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-1-a">En el playground siguiente definimos tanto <code>__repr__</code> como <code>__str__</code> en la clase <code>Dinero</code>. ¿Cuál de los dos aparece cuando imprimimos <code>pago</code> directamente y cuál aparece cuando imprimimos una lista <code>[pago]</code>?</label>
+    <textarea id="pred-m13-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>print(pago)</code> usa <code>__str__</code> (<code>$15000 CLP</code>) y dentro de la lista <code>[pago]</code> Python llama a <code>__repr__</code> (<code>Dinero(15000, 'CLP')</code>).</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="repr_vs_str.py">
         <textarea class="code-editor" spellcheck="false">class Dinero:
@@ -54,9 +58,13 @@ print("Dentro de una lista (usa __repr__):", [pago])</textarea>
       <p>Para ordenar objetos con <code>sorted()</code> basta definir <code>__eq__</code> y <code>__lt__</code> (menor que). Si quieres los seis operadores (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) sin repetir código, decora tu clase con <code>@functools.total_ordering</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Definimos <code>__eq__</code> y <code>__lt__</code> en <code>Dinero</code> exigiendo la misma moneda para comparar orden. ¿Qué devolverá <code>a == b</code> y en qué orden saldrá <code>sorted([c, a, d])</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-1-b">Definimos <code>__eq__</code> y <code>__lt__</code> en <code>Dinero</code> exigiendo la misma moneda para comparar orden. ¿Qué devolverá <code>a == b</code> y en qué orden saldrá <code>sorted([c, a, d])</code>?</label>
+    <textarea id="pred-m13-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>a == b</code> devuelve <code>True</code> si coinciden monto y moneda, y <code>sorted([c, a, d])</code> los ordena de menor a mayor monto.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="comparaciones_dinero.py">
         <textarea class="code-editor" spellcheck="false">from functools import total_ordering

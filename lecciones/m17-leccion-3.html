@@ -52,7 +52,7 @@
   </div>
 </section>
 
-<p>En lugar de depender de archivos externos que fallan fuera del navegador, en esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con <span lang="en">f-strings</span>.</p>
+<p class="lesson-hook">En lugar de depender de archivos externos que fallan fuera del navegador, en esta lección construirás desde cero un <strong>analizador de texto completo y portable</strong> sobre una crónica original breve: <em>Crónica de la Feria del Libro de Valparaíso</em>. Combinarás normalización Unicode (<code>NFC</code> + <code>casefold()</code>), tokenización con expresiones regulares, conteo determinista de frecuencias y salida tabular formateada con <span lang="en">f-strings</span>.</p>
 
 <h2>1. Enunciado, objetivos y criterios de aceptación</h2>
 <p>El texto de práctica está incrustado como constante en Python para que cada bloque se ejecute de forma idéntica en el navegador (Pyodide), en el validador automático y en cualquier instalación local de Python 3.12, sin depender de <code>alicia.txt</code> ni de archivos ausentes.</p>
@@ -67,7 +67,14 @@
 <p>Separar cálculo y presentación tiene además una ventaja inmediata para las pruebas automáticas. Tus funciones de análisis devuelven estructuras de datos limpias (diccionarios, listas de tuplas ordenadas, promedios redondeados) que puedes verificar con aserciones exactas independientemente del ancho de pantalla o del formato visual del reporte. Y al probar con entradas adversas —cadena vacía, texto compuesto solo de signos de puntuación, palabras repetidas con distintas mayúsculas o tildes codificadas en NFD— confirmas que ninguna etapa asume datos «perfectos».</p>
 <p>Presta especial atención al determinismo en el ranking de frecuencias: cuando dos palabras aparecen exactamente la misma cantidad de veces (por ejemplo, tres ocurrencias cada una), ordenar solo por <code>-conteo</code> puede dejar el desempate atado al orden de primera aparición. Usar la clave <code>(-conteo, palabra)</code> garantiza que el resultado sea 100 % reproducible en cualquier corrida.</p>
 <h2>2. Paso 1: Normalización, tokenización y frecuencias deterministas</h2>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿qué ocurre si divides por <code>len(palabras)</code> en un texto que solo contiene signos de puntuación como <code>"!!! ..."</code>?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-leccion-3-a">¿qué ocurre si divides por <code>len(palabras)</code> en un texto que solo contiene signos de puntuación como <code>"!!! ..."</code>?</label>
+    <textarea id="pred-m17-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>len(palabras)</code> es <code>0</code> y dividir directo lanza <code>ZeroDivisionError</code> si no proteges el caso vacío.</p>
+  </div>
+</details>
 <div class="code-playground" data-filename="proyecto_texto_tokens.py">
   <textarea class="code-editor" spellcheck="false">import re
 import unicodedata

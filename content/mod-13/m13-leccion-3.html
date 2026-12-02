@@ -1,4 +1,6 @@
 
+      <h1>Módulo 13 · Lección 4: Herencia múltiple, MRO y mixins</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 4: Herencia múltiple, MRO y mixins</h1>
-
-      <p>Imagina que tu cooperativa bancaria tiene cuentas, clientes y préstamos, y quieres que los tres lleven un registro de auditoría y se puedan exportar a diccionario sin copiar y pegar el mismo código en tres clases distintas. Antes de duplicar métodos a mano, Python permite combinar capacidades pequeñas mediante <strong>herencia múltiple</strong> y <strong>mixins</strong>. Eso sí: cuando una clase hereda de varias madres a la vez, necesitas entender exactamente en qué orden busca Python cada método.</p>
+      <p class="lesson-hook">Imagina que tu cooperativa bancaria tiene cuentas, clientes y préstamos, y quieres que los tres lleven un registro de auditoría y se puedan exportar a diccionario sin copiar y pegar el mismo código en tres clases distintas. Antes de duplicar métodos a mano, Python permite combinar capacidades pequeñas mediante <strong>herencia múltiple</strong> y <strong>mixins</strong>. Eso sí: cuando una clase hereda de varias madres a la vez, necesitas entender exactamente en qué orden busca Python cada método.</p>
 
       <h2>1. Polimorfismo por <em><span lang="en">Duck Typing</span></em> y herencia múltiple</h2>
       <p>En Python, si un objeto camina como pato y grazna como pato, se trata como pato: cualquier función que recorre una lista y llama a <code>item.describir()</code> funciona con todas las clases que implementen ese método, aunque no compartan herencia. Cuando sí compartes código mediante herencia múltiple —<code>class Hija(BaseA, BaseB):</code>—, el peligro clásico es el <strong>problema del diamante</strong>: dos ramas heredan de una misma clase raíz y ambas sobrescriben un método. Python resuelve la ambigüedad de forma determinista con el algoritmo <strong>C3 Linearization</strong>, que calcula el <strong>MRO</strong> (<em>Method Resolution Order</em>), inspeccionable en <code>Clase.__mro__</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Tenemos <code>class CuentaAuditada(AuditoriaMixin, CuentaSimple):</code>. Antes de ejecutar el código, predice el orden exacto de clases que aparecerá en <code>[c.__name__ for c in CuentaAuditada.__mro__]</code> y qué método <code>depositar</code> se ejecutará primero.</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-3-a">Tenemos <code>class CuentaAuditada(AuditoriaMixin, CuentaSimple):</code>. Antes de ejecutar el código, predice el orden exacto de clases que aparecerá en <code>[c.__name__ for c in CuentaAuditada.__mro__]</code> y qué método <code>depositar</code> se ejecutará primero.</label>
+    <textarea id="pred-m13-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El MRO es <code>['CuentaAuditada', 'AuditoriaMixin', 'CuentaSimple', 'object']</code> y se ejecuta primero <code>AuditoriaMixin.depositar</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mixin_mro.py">
         <textarea class="code-editor" spellcheck="false">class AuditoriaMixin:
@@ -61,9 +65,13 @@ print("Auditoría:", c.auditoria)</textarea>
       <p>Un <strong>mixin</strong> es una clase pequeña que aporta una sola capacidad transversal (auditoría, serialización a texto, marcas de tiempo) y <strong>no está pensada para instanciarse sola</strong>. Tres reglas mantienen tus mixins limpios: (1) colócalos siempre a la <strong>izquierda</strong> de la clase principal (<code>class CuentaAuditada(AuditoriaMixin, CuentaSimple):</code>). (2) Evita definir un <code>__init__</code> rígido que choque con el constructor de la clase principal, o usa <code>super().__init__(*args, **kwargs)</code>; (3) recuerda que <code>super()</code> no significa «mi padre directo», sino «la siguiente clase en el MRO de <code>type(self)</code>».</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En un diamante clásico <code>D(B, C)</code> donde tanto <code>B</code> como <code>C</code> heredan de <code>A</code> y usan <code>super()</code>, ¿cuántas veces se ejecuta <code>A.saludar</code>: una o dos?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-3-b">En un diamante clásico <code>D(B, C)</code> donde tanto <code>B</code> como <code>C</code> heredan de <code>A</code> y usan <code>super()</code>, ¿cuántas veces se ejecuta <code>A.saludar</code>: una o dos?</label>
+    <textarea id="pred-m13-leccion-3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se ejecuta exactamente <code>1</code> vez: <code>super()</code> sigue la linealización C3 del MRO y evita duplicar llamadas al ancestro común.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="diamante_super.py">
         <textarea class="code-editor" spellcheck="false">class A:

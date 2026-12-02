@@ -51,12 +51,16 @@
     </ul>
   </div>
 </section>
-<p>Una vez limpios tus datos, rara vez quieres un único promedio global: quieres saber cuánto se vendió <em>por categoría</em>, cuál es la asistencia promedio <em>por mes</em> o cuántas operaciones hubo en cada cruce de <em>tipo × categoría</em>. La biblioteca estándar ofrece <code>collections</code> e <code>itertools</code> para resolver agrupaciones y tablas cruzadas sin dependencias externas.</p>
+<p class="lesson-hook">Una vez limpios tus datos, rara vez quieres un único promedio global: quieres saber cuánto se vendió <em>por categoría</em>, cuál es la asistencia promedio <em>por mes</em> o cuántas operaciones hubo en cada cruce de <em>tipo × categoría</em>. La biblioteca estándar ofrece <code>collections</code> e <code>itertools</code> para resolver agrupaciones y tablas cruzadas sin dependencias externas.</p>
 <h2>1. <code>Counter</code>, <code>defaultdict</code> y <code>accumulate</code></h2>
 <p><code>collections.Counter(elementos)</code> cuenta ocurrencias en una línea y entrega los más frecuentes con <code>.most_common(n)</code>. Para sumar montos <code>Decimal</code> o agrupar filas por clave sin escribir <code>if clave not in d: d[clave] = ...</code> en cada bucle, usa <code>defaultdict(lambda: Decimal("0"))</code> o <code>defaultdict(list)</code>. Por su parte, <code>itertools.accumulate(serie)</code> calcula sumas acumuladas paso a paso (útiles para curvas de crecimiento o saldo acumulado).</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si tienes una lista de ventas desordenadas por categoría <code>[('Pan', 10), ('Miel', 20), ('Pan', 5)]</code> y llamas directo a <code>itertools.groupby(..., key=itemgetter(0))</code> sin ordenar primero, ¿cuántos grupos devuelve?</p>
+  <div class="predict-body">
+    <label for="pred-mdatos-leccion-4-a">Si tienes una lista de ventas desordenadas por categoría <code>[('Pan', 10), ('Miel', 20), ('Pan', 5)]</code> y llamas directo a <code>itertools.groupby(..., key=itemgetter(0))</code> sin ordenar primero, ¿cuántos grupos devuelve?</label>
+    <textarea id="pred-mdatos-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>3</code> grupos (<code>'Pan'</code>, <code>'Miel'</code>, <code>'Pan'</code>) porque <code>groupby</code> solo agrupa elementos consecutivos iguales.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="counter_defaultdict_accumulate.py">
   <textarea class="code-editor" spellcheck="false">from collections import Counter, defaultdict

@@ -1,4 +1,6 @@
 
+      <h1>Módulo 13 · Lección 6: Clases de datos (<code>@dataclass</code>) y <code>__slots__</code></h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 6: Clases de datos (<code>@dataclass</code>) y <code>__slots__</code></h1>
-
-      <p>Piensa en cuántas líneas repetitivas escribiste en la Lección 1 solo para declarar una clase que guarda tres campos: <code>__init__</code> asignando cada parámetro, <code>__repr__</code> formateando cada atributo y <code>__eq__</code> comparándolos uno por uno. Si una feria de artesanías o un banco maneja diez modelos de datos distintos (<code>Producto</code>, <code>Transaccion</code>, <code>Cliente</code>), ese código repetitivo se convierte en una fuente constante de errores. El decorador <code>@dataclass</code> genera esos métodos automáticamente a partir de anotaciones de tipo, y <code>__slots__</code> te permite controlar la huella de memoria cuando creas cientos de miles de instancias.</p>
+      <p class="lesson-hook">Piensa en cuántas líneas repetitivas escribiste en la Lección 1 solo para declarar una clase que guarda tres campos: <code>__init__</code> asignando cada parámetro, <code>__repr__</code> formateando cada atributo y <code>__eq__</code> comparándolos uno por uno. Si una feria de artesanías o un banco maneja diez modelos de datos distintos (<code>Producto</code>, <code>Transaccion</code>, <code>Cliente</code>), ese código repetitivo se convierte en una fuente constante de errores. El decorador <code>@dataclass</code> genera esos métodos automáticamente a partir de anotaciones de tipo, y <code>__slots__</code> te permite controlar la huella de memoria cuando creas cientos de miles de instancias.</p>
 
       <h2>1. De clase manual a <code>@dataclass</code>, <code>frozen=True</code> y <code>default_factory</code></h2>
       <p>Una clase escrita a mano de 20 líneas se reduce con <code>@dataclass</code> a cinco líneas declarativas. Además puedes activar opciones poderosas: <code>frozen=True</code> vuelve cada instancia <strong>inmutable</strong> y automáticamente <span lang="en">hashable</span> (lista para entrar en un <code>set</code> o clave de <code>dict</code>); <code>order=True</code> genera <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code> comparando los campos en orden. Finalmente, <code>__post_init__(self)</code> se ejecuta justo después de <code>__init__</code> para validar invariantes (como exigir <code>monto &gt; 0</code>). Cuando un campo tenga un valor por defecto mutable como una lista, usa siempre <code>field(default_factory=list)</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Creamos dos instancias de <code>Transaccion</code> con <code>frozen=True</code> e intentamos meterlas en un <code>set</code>. ¿Cuántos elementos únicos tendrá el conjunto y qué produce <code>asdict(t1)</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-4-a">Creamos dos instancias de <code>Transaccion</code> con <code>frozen=True</code> e intentamos meterlas en un <code>set</code>. ¿Cuántos elementos únicos tendrá el conjunto y qué produce <code>asdict(t1)</code>?</label>
+    <textarea id="pred-m13-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Como las instancias son inmutables y hasheables, los duplicados se eliminan en el <code>set</code> y <code>asdict(t1)</code> devuelve un diccionario plano.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="dataclass_transaccion.py">
         <textarea class="code-editor" spellcheck="false">from dataclasses import dataclass, field, asdict, replace
@@ -77,9 +81,13 @@ t.monto = 50000</textarea>
       <p>Por defecto, cada objeto de Python guarda sus atributos en un diccionario interno <code>__dict__</code>, lo que te permite añadir atributos dinámicos en cualquier momento, pero consume memoria adicional por cada instancia. Al declarar <code>__slots__ = ("tipo", "monto")</code> (o pasar <code>slots=True</code> en <code>@dataclass(frozen=True, slots=True)</code> desde Python 3.10), Python elimina <code>__dict__</code> y reserva un espacio fijo y compacto solo para esos campos. Así ahorras memoria en lotes grandes y detectas al instante errores tipográficos como <code>t.montoo = 5</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente definimos <code>__slots__ = ("codigo", "precio")</code> en <code>ItemFeria</code>. ¿Qué imprime <code>hasattr(item, "__dict__")</code> y qué pasa al intentar asignar <code>item.descuento = 10</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-4-b">En el playground siguiente definimos <code>__slots__ = ("codigo", "precio")</code> en <code>ItemFeria</code>. ¿Qué imprime <code>hasattr(item, "__dict__")</code> y qué pasa al intentar asignar <code>item.descuento = 10</code>?</label>
+    <textarea id="pred-m13-leccion-4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>hasattr(item, "__dict__")</code> imprime <code>False</code> y asignar <code>item.descuento = 10</code> lanza <code>AttributeError</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="slots_demo.py" data-expected-error="AttributeError">
         <textarea class="code-editor" spellcheck="false">class ItemFeria:

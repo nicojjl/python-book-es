@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Del lado del servidor, una aplicación web no es magia. Es una función que recibe una solicitud, decide qué manejador corresponde según el método y la ruta, valida los datos de entrada, consulta o actualiza un repositorio y construye una respuesta JSON. En Python existe además un estándar oficial llamado <strong>WSGI</strong> (<em>Web Server Gateway Interface</em>) que permite probar aplicaciones web reales llamándolas con un simple diccionario <code>environ</code>.</p>
+<p class="lesson-hook">Del lado del servidor, una aplicación web no es magia. Es una función que recibe una solicitud, decide qué manejador corresponde según el método y la ruta, valida los datos de entrada, consulta o actualiza un repositorio y construye una respuesta JSON. En Python existe además un estándar oficial llamado <strong>WSGI</strong> (<em>Web Server Gateway Interface</em>) que permite probar aplicaciones web reales llamándolas con un simple diccionario <code>environ</code>.</p>
 <h2>1. Enrutador con parámetros de ruta y validación</h2>
 <p>Si escribes <code>if ruta == "/cuentas/CL-01":</code>, tu API solo servirá para una única cuenta escrita a mano. En lugar de eso, divide la ruta por barras (<code>segmentos = ruta.strip("/").split("/")</code>) o usa patrones con <code>re</code> para extraer el parámetro dinámico <code>id</code> en <code>/cuentas/{id}</code> y <code>/cuentas/{id}/depositos</code>. Luego, valida el cuerpo JSON antes de tocar el repositorio: si falta un campo o el monto es inválido, responde <code>422</code> dejando el repositorio intacto.</p>
 <p>Trabajar con segmentos limpios también te permite distinguir fácilmente entre una ruta que no existe (<code>404</code>) y una ruta válida cuyo método HTTP no corresponde o cuyo cuerpo trae datos erróneos. Mantener esa separación clara desde el primer borrador evita enredos cuando tu API crece de dos rutas a veinte.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si llega <code>POST /feria/P-01/stock</code> con cuerpo <code>{"cantidad": -5}</code>, ¿debe cambiar el stock guardado antes o después de validar que <code>cantidad &gt; 0</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mweb-leccion-4-a">Si llega <code>POST /feria/P-01/stock</code> con cuerpo <code>{"cantidad": -5}</code>, ¿debe cambiar el stock guardado antes o después de validar que <code>cantidad &gt; 0</code>?</label>
+    <textarea id="pred-mweb-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Siempre después de validar: si <code>cantidad &lt;= 0</code>, se rechaza la petición y nunca se muta el stock guardado.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="enrutador_minimo_puro.py">
   <textarea class="code-editor" spellcheck="false">import json

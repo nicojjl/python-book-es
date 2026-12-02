@@ -13,7 +13,7 @@
     </ul>
   </div>
 </section>
-<p>Si guardas el nombre y correo del socio repetidos dentro de cada una de sus cien boletas, cuando el socio cambie de correo tendrás que actualizar cien filas distintas (y si falla a la mitad, la base queda inconsistente). El diseño relacional divide los datos en tablas sin duplicación —por ejemplo, <code>socios</code> por un lado y <code>pedidos</code> por otro— conectadas por una <strong>clave foránea (<code>FOREIGN KEY</code>)</strong> y combinadas al consultar mediante <code>JOIN</code>.</p>
+<p class="lesson-hook">Si guardas el nombre y correo del socio repetidos dentro de cada una de sus cien boletas, cuando el socio cambie de correo tendrás que actualizar cien filas distintas (y si falla a la mitad, la base queda inconsistente). El diseño relacional divide los datos en tablas sin duplicación —por ejemplo, <code>socios</code> por un lado y <code>pedidos</code> por otro— conectadas por una <strong>clave foránea (<code>FOREIGN KEY</code>)</strong> y combinadas al consultar mediante <code>JOIN</code>.</p>
 <p>Un esquema bien diseñado convierte las reglas del negocio —saldos no negativos, identificadores únicos, referencias válidas entre socios y pedidos— en invariantes automáticas del motor relacional, evitando que cualquier error futuro en Python corrompa tus tablas.</p>
 <p>En esta lección combinarás restricciones declarativas con consultas <code>INNER JOIN</code> y <code>LEFT JOIN</code> para cruzar entidades normalizadas sin duplicar datos ni perder registros sin movimientos.</p>
 <p>En aplicaciones reales de cooperativas, inventarios o registros académicos, confiar únicamente en validaciones dentro de Python deja expuesta la base de datos si otro script o tarea batch escribe directamente en el archivo. Declarar restricciones en SQL convierte al propio motor en tu última línea de defensa.</p>
@@ -25,7 +25,11 @@
 </div>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Con <code>PRAGMA foreign_keys = ON</code> activo y <code>CHECK (monto &gt; 0)</code> en la tabla <code>pedidos</code>, ¿qué excepción lanza SQLite si insertas un pedido con <code>monto = 0</code> o con un <code>socio_id</code> inexistente?</p>
+  <div class="predict-body">
+    <label for="pred-mdb-leccion-4-a">Con <code>PRAGMA foreign_keys = ON</code> activo y <code>CHECK (monto &gt; 0)</code> en la tabla <code>pedidos</code>, ¿qué excepción lanza SQLite si insertas un pedido con <code>monto = 0</code> o con un <code>socio_id</code> inexistente?</label>
+    <textarea id="pred-mdb-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> SQLite lanza <code>sqlite3.IntegrityError</code> porque se viola una restricción declarada (<code>CHECK</code> o <code>FOREIGN KEY</code>).</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="restricciones_fk_check.py">
   <textarea class="code-editor" spellcheck="false">import sqlite3

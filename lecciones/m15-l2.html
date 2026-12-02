@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 2. Estructura de proyecto y pyproject.toml — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio..." />
+  <meta name="description" content="Módulo 15 · Lección 2: Estructura de proyecto y pyproject.toml ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 2. Estructura de proyecto y pyproject.toml — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio..." />
+  <meta property="og:description" content="Módulo 15 · Lección 2: Estructura de proyecto y pyproject.toml ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Estructura de proyecto y pyproject.toml — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio..." />
+  <meta name="twitter:description" content="Módulo 15 · Lección 2: Estructura de proyecto y pyproject.toml ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Estructura de proyecto y pyproject.toml","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib (M14-L5) Al terminar esta lección podrás: Organizar un repositorio...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Estructura de proyecto y pyproject.toml","description":"Módulo 15 · Lección 2: Estructura de proyecto y pyproject.toml ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Entornos virtuales (M15-L1) y pathlib...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m15-l2";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 15 · Lección 2: Estructura de proyecto y <code>pyproject.toml</code></h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 2: Estructura de proyecto y <code>pyproject.toml</code></h1>
-
-      <p>Al principio de tu aprendizaje todo cabía en un archivo <code>programa.py</code>. Pero cuando tu aplicación crece —como Mini Banco, que ya tiene excepciones propias, cuentas, persistencia JSON y pruebas— meter 600 líneas en un solo archivo dificulta encontrar errores y colaborar con otras personas. La solución es estructurar tu repositorio como un <strong>paquete Python</strong> con responsabilidades separadas y un único archivo de configuración estándar: <strong><code>pyproject.toml</code></strong>.</p>
+      <p class="lesson-hook">Al principio de tu aprendizaje todo cabía en un archivo <code>programa.py</code>. Pero cuando tu aplicación crece —como Mini Banco, que ya tiene excepciones propias, cuentas, persistencia JSON y pruebas— meter 600 líneas en un solo archivo dificulta encontrar errores y colaborar con otras personas. La solución es estructurar tu repositorio como un <strong>paquete Python</strong> con responsabilidades separadas y un único archivo de configuración estándar: <strong><code>pyproject.toml</code></strong>.</p>
 
       <h2>1. Estructura profesional de un paquete Python</h2>
       <p>En Python, una carpeta con un archivo <code>__init__.py</code> se convierte en un <strong>paquete importable</strong>. El archivo <code>__init__.py</code> define qué clases y funciones expones como API pública (por ejemplo <code>from minibanco import CuentaBancaria, MiniBanco</code>) sin obligar a los usuarios a memorizar en qué subarchivo interno vive cada clase. Separar el código fuente (<code>minibanco/</code> o <code>src/minibanco/</code>) de las pruebas (<code>tests/</code>) y la documentación (<code>README.md</code>) evita importaciones accidentales y hace que herramientas como <code>pytest</code> y <code>mypy</code> descubran todo automáticamente.</p>
@@ -64,9 +64,13 @@
       <div id="m15-proj-tree" class="viz-card"></div>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente creamos en el VFS un paquete real <code>minibanco_demo/</code> con <code>__init__.py</code> y <code>modelos.py</code>, y luego lo importamos con <code>from minibanco_demo import Dinero</code>. ¿Funcionará la importación directa desde el paquete?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-l2-a">En el playground siguiente creamos en el VFS un paquete real <code>minibanco_demo/</code> con <code>__init__.py</code> y <code>modelos.py</code>, y luego lo importamos con <code>from minibanco_demo import Dinero</code>. ¿Funcionará la importación directa desde el paquete?</label>
+    <textarea id="pred-m15-l2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sí: al reexportar <code>Dinero</code> en <code>__init__.py</code>, <code>from minibanco_demo import Dinero</code> funciona directamente.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="paquete_vfs_demo.py">
         <textarea class="code-editor" spellcheck="false">from pathlib import Path
@@ -101,9 +105,13 @@ print("Importado desde paquete:", Dinero(5000).m)</textarea>
       <p>Desde Python 3.11 la biblioteca estándar incluye <code>tomllib</code>, que convierte un texto TOML en diccionarios y listas nativos de Python mediante <code>tomllib.loads(texto)</code> (o <code>tomllib.load(f)</code> abriendo el archivo en modo binario <code>"rb"</code>). Eso te permite escribir scripts reales de verificación de proyectos sin instalar librerías externas.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Parseamos el <code>pyproject.toml</code> de Mini Banco con <code>tomllib.loads()</code>. ¿Qué nombre, versión y dependencias de desarrollo devolverá el diccionario resultante?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-l2-b">Parseamos el <code>pyproject.toml</code> de Mini Banco con <code>tomllib.loads()</code>. ¿Qué nombre, versión y dependencias de desarrollo devolverá el diccionario resultante?</label>
+    <textarea id="pred-m15-l2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve el nombre del proyecto, su versión declarada y la lista de dependencias bajo la tabla de desarrollo en el diccionario parseado.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="leer_pyproject.py">
         <textarea class="code-editor" spellcheck="false">import tomllib

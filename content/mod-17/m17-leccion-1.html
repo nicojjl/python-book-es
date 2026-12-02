@@ -14,11 +14,18 @@
   </div>
 </section>
 
-<p>Imagina que descargas la nómina de socios de una cooperativa agrícola en Temuco o el padrón de una feria en Bogotá y, al abrir el archivo en Python, aparece <code>ConcepcÃ³n</code> en lugar de <code>Concepción</code> o salta un <code>UnicodeDecodeError</code> antes de leer la primera fila. Ese problema no es un fallo misterioso de Python: ocurre cuando se confunde el <strong>texto abstracto</strong> (<code>str</code>) con su <strong>representación en disco</strong> (<code>bytes</code>). En esta lección construirás el modelo mental exacto para codificar, decodificar y normalizar texto en español sin sorpresas.</p>
+<p class="lesson-hook">Imagina que descargas la nómina de socios de una cooperativa agrícola en Temuco o el padrón de una feria en Bogotá y, al abrir el archivo en Python, aparece <code>ConcepcÃ³n</code> en lugar de <code>Concepción</code> o salta un <code>UnicodeDecodeError</code> antes de leer la primera fila. Ese problema no es un fallo misterioso de Python: ocurre cuando se confunde el <strong>texto abstracto</strong> (<code>str</code>) con su <strong>representación en disco</strong> (<code>bytes</code>). En esta lección construirás el modelo mental exacto para codificar, decodificar y normalizar texto en español sin sorpresas.</p>
 
 <h2>1. Modelo mental: puntos de código (<code>str</code>) frente a <code>bytes</code></h2>
 <p>En Python 3, una cadena <code>str</code> es una secuencia inmutable de <strong>puntos de código Unicode</strong>: cada letra, tilde, signo de puntuación o emoji del mundo tiene un identificador numérico único (por ejemplo, <code>U+00F1</code> para <code>ñ</code> y <code>U+00E9</code> para <code>é</code>). En cambio, un objeto <code>bytes</code> es una secuencia de enteros entre 0 y 255 lista para guardarse en disco o viajar por la red. La frontera entre ambos mundos es explícita: <code>.encode("utf-8")</code> traduce texto a bytes, y <code>.decode("utf-8")</code> traduce bytes a texto.</p>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿cuántos caracteres tiene <code>"Valparaíso"</code> y cuántos bytes ocupa en UTF-8 frente a Latin-1?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-leccion-1-a">¿cuántos caracteres tiene <code>"Valparaíso"</code> y cuántos bytes ocupa en UTF-8 frente a Latin-1?</label>
+    <textarea id="pred-m17-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Tiene <code>10</code> caracteres; ocupa <code>11</code> bytes en UTF-8 (la <code>í</code> usa 2 bytes) y <code>10</code> bytes en Latin-1.</p>
+  </div>
+</details>
 <div class="code-playground" data-filename="unicode_bytes_modelo.py">
   <textarea class="code-editor" spellcheck="false">ciudad = "Valparaíso"
 utf8 = ciudad.encode("utf-8")
@@ -41,7 +48,14 @@ print("Decodificado:", utf8.decode("utf-8"))</textarea>
 <div class="callout callout-trap">
   <strong>Trampa 1 — Leer bytes Latin-1 como UTF-8:</strong> en Python 3.12, ejecutar <code>"ñoño".encode("latin-1").decode("utf-8")</code> falla con la salida real: <code>UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 0: invalid continuation byte</code>. Nunca «adivines» ignorando errores con <code>errors="ignore"</code> en datos financieros porque borrarías letras sin aviso; verifica la codificación de origen.
 </div>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿qué ocurre al intentar codificar <code>"Café €"</code> en <code>ascii</code>? Ejecuta este bloque para ver el error real y su captura controlada.</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-leccion-1-b">¿qué ocurre al intentar codificar <code>"Café €"</code> en <code>ascii</code>? Ejecuta este bloque para ver el error real y su captura controlada.</label>
+    <textarea id="pred-m17-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Lanza <code>UnicodeEncodeError</code> porque ni <code>é</code> ni <code>€</code> existen en la tabla ASCII de 7 bits.</p>
+  </div>
+</details>
 <div class="code-playground" data-filename="errores_codificacion.py">
   <textarea class="code-editor" spellcheck="false">crudo_latin = "niño".encode("latin-1")
 try:

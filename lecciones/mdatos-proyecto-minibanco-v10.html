@@ -51,7 +51,7 @@
     </ul>
   </div>
 </section>
-<p>A lo largo de la evolución de Mini Banco construiste clases y propiedades (v1–v3), índices O(1) (v4), parser de extractos (v5), concurrencia (v6), SQLite (v7), CLI (v8) y API HTTP (v9). En <strong>Mini Banco v10</strong> cierras el ciclo añadiendo <strong>inteligencia de datos</strong> sobre el historial del banco usando exclusivamente la biblioteca estándar: limpieza auditable, métricas exactas con <code>Decimal</code>, detección de atípicos, histograma de texto y exportación CSV.</p>
+<p class="lesson-hook">A lo largo de la evolución de Mini Banco construiste clases y propiedades (v1–v3), índices O(1) (v4), parser de extractos (v5), concurrencia (v6), SQLite (v7), CLI (v8) y API HTTP (v9). En <strong>Mini Banco v10</strong> cierras el ciclo añadiendo <strong>inteligencia de datos</strong> sobre el historial del banco usando exclusivamente la biblioteca estándar: limpieza auditable, métricas exactas con <code>Decimal</code>, detección de atípicos, histograma de texto y exportación CSV.</p>
 <h2>1. Arquitectura v9 → v10 y etapas del proyecto</h2>
 <p>Mini Banco v10 reutiliza los movimientos generados o almacenados por v7/v8/v9 sin modificar ninguno de sus nombres públicos. Toda la lógica de reporte trabaja sobre transacciones limpias con fecha <code>YYYY-MM</code>, categoría normalizada y monto exacto en <code>Decimal</code>:</p>
 <ul>
@@ -61,7 +61,11 @@
 </ul>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si un historial limpio tiene montos <code>[1000, 1200, 1500, 1800, 12000]</code>, ¿cuál es la mediana y qué transacción supera el umbral atípico de <code>2 * mediana</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdatos-proyecto-minibanco-v10-a">Si un historial limpio tiene montos <code>[1000, 1200, 1500, 1800, 12000]</code>, ¿cuál es la mediana y qué transacción supera el umbral atípico de <code>2 * mediana</code>?</label>
+    <textarea id="pred-mdatos-proyecto-minibanco-v10-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La mediana es <code>1500</code> y el umbral es <code>3000</code>, por lo que la transacción de <code>12000</code> queda marcada como atípica.</p>
+  </div>
 </details>
 <h2>2. Demostración integrada con datos de ejemplo inventados</h2>
 <div class="code-playground" data-filename="minibanco_v10_reporte_demo.py">
@@ -147,8 +151,7 @@ def resumir_seguro(montos):
 
 print("Historial vacio:", resumir_seguro([]))</textarea>
 </div>
-<p>En el ejemplo anterior queda reflejada la importancia de validar antes de resumir: si todas las filas del archivo vienen vacías o corruptas, <code>resumir_seguro([])</code> devuelve conteo cero y valores decimales neutros en lugar de romperse con <code>StatisticsError</code>. Del mismo modo, en el exportador CSV fijamos <code>lineterminator="
-"</code> o <code>newline=""</code> para que el archivo generado sea limpio y portable entre sistemas.</p>
+<p>En el ejemplo anterior queda reflejada la importancia de validar antes de resumir: si todas las filas del archivo vienen vacías o corruptas, <code>resumir_seguro([])</code> devuelve conteo cero y valores decimales neutros en lugar de romperse con <code>StatisticsError</code>. Del mismo modo, en el exportador CSV fijamos <code>lineterminator="\n"</code> o <code>newline=""</code> para que el archivo generado sea limpio y portable entre sistemas.</p>
 <p>A continuación completarás las tres etapas del proyecto Mini Banco v10: primero la ingesta tolerante con conteo de descartes y <code>Decimal</code>; segundo el resumen por categoría, mes y detección de transacciones atípicas. Finalmente, tercero el reporte integral con histograma de texto y exportación CSV sobre datos sucios con filas inválidas y duplicadas. Al finalizar, comprobarás cómo el módulo de datos se acopla limpiamente al historial existente de Mini Banco sin alterar ni una sola línea de las versiones anteriores. De hecho, puedes tomar el archivo CSV exportado por la CLI de Mini Banco v8 o las transacciones procesadas por la API de Mini Banco v9 y alimentar directamente estas funciones de análisis estadístico sin cambiar ni un solo nombre público del núcleo bancario. Esa continuidad demuestra cómo una arquitectura modular permite crecer desde la consola hasta SQL, la web y la ciencia de datos manteniendo intacta la base del sistema. Gracias a esta integración, cualquier reporte mensual o auditoría contable parte de datos validados, suma montos con exactitud decimal y entrega tanto salidas visuales en consola como archivos CSV listos para compartir o archivar en cualquier flujo de trabajo. Así cierras la evolución completa de Mini Banco integrando modelado de datos, persistencia, automatización, web y análisis estadístico con exactitud decimal y visualización clara en cualquier entorno de Python 3.12 sin depender de librerías externas ni instalaciones adicionales.</p>
 <h2>Etapas del proyecto Mini Banco v10</h2>
 <div class="exercise-mount" data-exercise-id="ej-mdatos-mb-1"></div>

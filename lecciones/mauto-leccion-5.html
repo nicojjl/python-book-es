@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Un script que funciona solo la primera vez que lo corres es una trampa esperando explotar. Si un programador de tareas vuelve a lanzar tu script porque la primera corrida se cortó a mitad de camino, ¿duplica carpetas, falla porque el destino ya existe o sobrescribe archivos? En esta lección final de la ruta construirás scripts <strong>idempotentes</strong>, con validación estricta de errores y listos para automatización desatendida.</p>
+<p class="lesson-hook">Un script que funciona solo la primera vez que lo corres es una trampa esperando explotar. Si un programador de tareas vuelve a lanzar tu script porque la primera corrida se cortó a mitad de camino, ¿duplica carpetas, falla porque el destino ya existe o sobrescribe archivos? En esta lección final de la ruta construirás scripts <strong>idempotentes</strong>, con validación estricta de errores y listos para automatización desatendida.</p>
 <h2>1. Idempotencia y validación temprana (<em>fail-fast</em>)</h2>
 <p>Decimos que una operación es <strong>idempotente</strong> cuando aplicarla una vez o aplicarla diez veces seguidas sobre los mismos datos deja exactamente el mismo resultado final. En un organizador de archivos, eso significa que si la carpeta <code>jpg/</code> ya existe y los archivos ya fueron movidos allí, una segunda ejecución no falla con <code>FileExistsError</code> ni mueve <code>jpg/foto.jpg</code> dentro de <code>jpg/jpg/foto.jpg</code>. Solo organiza los archivos nuevos que estén en la raíz (ignorando subcarpetas ya creadas) y reporta cero cambios adicionales.</p>
 <p>Junto con la idempotencia, aplica <strong>validación temprana</strong>: antes de crear carpetas o abrir archivos de salida, comprueba que la carpeta origen exista y sea un directorio; si no, escribe en <code>stderr</code> y retorna código <code>1</code>.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si ejecutas un organizador idempotente dos veces sobre una carpeta que contiene <code>foto.jpg</code> y <code>notas.txt</code>, ¿cuántos archivos mueve en la primera corrida y cuántos en la segunda?</p>
+  <div class="predict-body">
+    <label for="pred-mauto-leccion-5-a">Si ejecutas un organizador idempotente dos veces sobre una carpeta que contiene <code>foto.jpg</code> y <code>notas.txt</code>, ¿cuántos archivos mueve en la primera corrida y cuántos en la segunda?</label>
+    <textarea id="pred-mauto-leccion-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> En la primera corrida mueve los <code>2</code> archivos a sus carpetas; en la segunda mueve <code>0</code> porque ya están organizados.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="organizador_idempotente.py">
   <textarea class="code-editor" spellcheck="false">from pathlib import Path

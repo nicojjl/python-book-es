@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proyecto Mini Banco v4 — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con..." />
+  <meta name="description" content="Módulo 16 · Proyecto Mini Banco v4 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Proyecto Mini Banco v4 — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con..." />
+  <meta property="og:description" content="Módulo 16 · Proyecto Mini Banco v4 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto Mini Banco v4 — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con..." />
+  <meta name="twitter:description" content="Módulo 16 · Proyecto Mini Banco v4 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v4","description":"⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4 podrás: Indexar cuentas de MiniBanco con...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v4","description":"Módulo 16 · Proyecto Mini Banco v4 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v3 (M15) y Módulo 16 completo Al completar Mini Banco v4...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-proyecto-minibanco-v4";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Proyecto Mini Banco v4</h1>
+
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Proyecto Mini Banco v4</h1>
-
-      <p>Partiendo de la base tipada y probada de <a href="#m15-proyecto-minibanco-v3">Mini Banco v3 (M15)</a>, en <strong>Mini Banco v4</strong> (<code>docs/MINIBANCO.md</code>) preparamos al banco para atender miles de cuentas y transacciones sin degradar su rendimiento. Conservando intactos todos los nombres públicos anteriores (<code>CuentaBancaria</code>, <code>Transaccion</code>, <code>MiniBanco</code>), construirás un índice hash con encadenamiento, un ordenamiento Merge Sort estable propio y una búsqueda binaria verificada determinísticamente por contador de operaciones.</p>
+      <p class="lesson-hook">Partiendo de la base tipada y probada de <a href="#m15-proyecto-minibanco-v3">Mini Banco v3 (M15)</a>, en <strong>Mini Banco v4</strong> (<code>docs/MINIBANCO.md</code>) preparamos al banco para atender miles de cuentas y transacciones sin degradar su rendimiento. Conservando intactos todos los nombres públicos anteriores (<code>CuentaBancaria</code>, <code>Transaccion</code>, <code>MiniBanco</code>), construirás un índice hash con encadenamiento, un ordenamiento Merge Sort estable propio y una búsqueda binaria verificada determinísticamente por contador de operaciones.</p>
 
       <h2>1. Etapa 1 (Guiada): Índice hash con encadenamiento (<code>IndiceHashCuentas</code>)</h2>
       <p>En esta primera etapa implementas <code>IndiceHashCuentas(capacidad=16)</code> con manejo de colisiones por encadenamiento (<code>guardar(titular, cuenta)</code>, <code>obtener(titular)</code> y <code>__len__</code>) para localizar cualquier <code>CuentaBancaria</code> en <code>O(1)</code> promedio sin usar un diccionario global oculto.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground demostrativo guardamos 3 cuentas en 4 cubetas y consultamos una existente y una inexistente. ¿Qué excepción lanza la inexistente?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-proyecto-minibanco-v4-a">En el playground demostrativo guardamos 3 cuentas en 4 cubetas y consultamos una existente y una inexistente. ¿Qué excepción lanza la inexistente?</label>
+    <textarea id="pred-m16-proyecto-minibanco-v4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Lanza <code>KeyError</code> porque la clave no existe en la cubeta correspondiente de la tabla hash.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb4_etapa1_demo.py">
         <textarea class="code-editor" spellcheck="false">cubetas = [[] for _ in range(4)]
@@ -80,9 +84,13 @@ print("Distribución por cubetas:", [len(c) for c in cubetas])</textarea>
       <p>Cuando un auditor pide el historial completo ordenado por <code>"monto"</code> o por <code>"fecha"</code>, debes ordenar de forma estable y garantizada en <code>O(n log n)</code>. En esta etapa implementas <code>merge_sort_transacciones(transacciones, clave="monto")</code> desde cero —sin llamar a <code>sorted()</code> ni <code>.sort()</code>— preservando el orden relativo de las transacciones con igual monto.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Si dos transacciones tienen el mismo monto <code>5000</code> (primero <code>"T1"</code> y luego <code>"T2"</code>), ¿cuál debe quedar primero tras un Merge Sort estable?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-proyecto-minibanco-v4-b">Si dos transacciones tienen el mismo monto <code>5000</code> (primero <code>"T1"</code> y luego <code>"T2"</code>), ¿cuál debe quedar primero tras un Merge Sort estable?</label>
+    <textarea id="pred-m16-proyecto-minibanco-v4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debe quedar primero <code>"T1"</code>: un ordenamiento estable preserva el orden relativo original ante empates.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb4_etapa2_demo.py">
         <textarea class="code-editor" spellcheck="false">txs = [{"id": "T1", "monto": 5000}, {"id": "T3", "monto": 2000}, {"id": "T2", "monto": 5000}]
@@ -101,9 +109,13 @@ print("Entrada:", [t["id"] for t in txs])</textarea>
       <p>En la etapa final combinas <code>merge_sort_transacciones</code> con <code>buscar_monto_binaria(transacciones_ordenadas, monto_objetivo)</code>: devuelves <code>(indice, comparaciones)</code> (o <code>(-1, comparaciones)</code> si no existe) y el juez verifica determinísticamente sobre 2048 transacciones que <code>comparaciones &lt;= 13</code> (imposible para un escaneo lineal <code>O(n)</code>).</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Sobre 2048 transacciones ordenadas, ¿cuál es el máximo teórico de pasos de búsqueda binaria (<code>log₂(2048) + 1</code>)?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-proyecto-minibanco-v4-c">Sobre 2048 transacciones ordenadas, ¿cuál es el máximo teórico de pasos de búsqueda binaria (<code>log₂(2048) + 1</code>)?</label>
+    <textarea id="pred-m16-proyecto-minibanco-v4-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El máximo teórico es <code>12</code> comparaciones (<code>log₂(2048) + 1 = 11 + 1</code>).</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb4_etapa3_demo.py">
         <textarea class="code-editor" spellcheck="false">import math

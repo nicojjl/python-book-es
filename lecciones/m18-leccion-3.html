@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Cuando una empresa de telemetría en Antofagasta debe validar firmas hash o calcular promedios sobre millones de lecturas de sensores, usar hilos en Python choca contra el GIL. La solución estándar de Python es <code>multiprocessing</code> y la interfaz de alto nivel <code>concurrent.futures.ProcessPoolExecutor</code>: lanzar varios procesos independientes del sistema operativo, cada uno con su propio intérprete y su propia memoria, repartirles trozos de datos y recoger los resultados.</p>
+<p class="lesson-hook">Cuando una empresa de telemetría en Antofagasta debe validar firmas hash o calcular promedios sobre millones de lecturas de sensores, usar hilos en Python choca contra el GIL. La solución estándar de Python es <code>multiprocessing</code> y la interfaz de alto nivel <code>concurrent.futures.ProcessPoolExecutor</code>: lanzar varios procesos independientes del sistema operativo, cada uno con su propio intérprete y su propia memoria, repartirles trozos de datos y recoger los resultados.</p>
 <h2>1. Modelo <em>map-reduce</em> por lotes y <code>concurrent.futures</code></h2>
 <p>Crear un proceso nuevo para cada elemento de una lista desperdicia más tiempo en iniciar el proceso que en calcular. El patrón correcto es <strong>particionar en lotes (<em>chunks</em>)</strong> según el número de trabajadores (<code>workers</code>), procesar cada lote de forma pura (sin depender de variables globales mutables) y combinar los resultados parciales en orden determinista. Como Pyodide 0.26.4 en el navegador no puede hacer <code>fork</code> ni lanzar procesos del SO, ejecutamos aquí el <strong>modelo determinista de pool por lotes</strong> usando la biblioteca estándar (rotulado como simulación cooperativa) y mostramos la sintaxis real de <code>ProcessPoolExecutor</code> para tu computador.</p>
 <div id="m18-mp-sim" class="viz-card"></div>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si repartes 10 elementos en 3 lotes contiguos equilibrados, ¿de qué tamaño queda cada lote y el resultado combinado cambia respecto a procesarlos en serie?</p>
+  <div class="predict-body">
+    <label for="pred-m18-leccion-3-a">Si repartes 10 elementos en 3 lotes contiguos equilibrados, ¿de qué tamaño queda cada lote y el resultado combinado cambia respecto a procesarlos en serie?</label>
+    <textarea id="pred-m18-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Quedan lotes de tamaños <code>4, 3, 3</code> y el resultado combinado es idéntico al procesamiento en serie.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="pool_lotes_determinista.py">
   <textarea class="code-editor" spellcheck="false"># Simulacion determinista de un ProcessPoolExecutor por lotes (Pyodide + CPython)

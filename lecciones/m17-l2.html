@@ -52,11 +52,18 @@
   </div>
 </section>
 
-<p>Un dato correcto presentado en una salida caótica —columnas chuecas, montos sin separador de miles o párrafos que desbordan la consola— cuesta horas de revisión en cualquier equipo de operaciones. Piensa en una boleta de almacén en Valdivia o una cartola bancaria en Lima. Alinear textos a la izquierda, cifras a la derecha, envolver glosas largas sin cortar palabras y mostrar qué cambió entre dos versiones de un contrato son tareas diarias que la biblioteca estándar de Python resuelve sin instalar nada.</p>
+<p class="lesson-hook">Un dato correcto presentado en una salida caótica —columnas chuecas, montos sin separador de miles o párrafos que desbordan la consola— cuesta horas de revisión en cualquier equipo de operaciones. Piensa en una boleta de almacén en Valdivia o una cartola bancaria en Lima. Alinear textos a la izquierda, cifras a la derecha, envolver glosas largas sin cortar palabras y mostrar qué cambió entre dos versiones de un contrato son tareas diarias que la biblioteca estándar de Python resuelve sin instalar nada.</p>
 
 <h2>1. Mini-lenguaje de formato en <span lang="en">f-strings</span></h2>
 <p>Después de los dos puntos dentro de una llave (<code>{valor:especificacion}</code>), Python ofrece un mini-lenguaje preciso para controlar relleno, alineación (<code>&lt;</code> izquierda, <code>&gt;</code> derecha, <code>^</code> centrado), ancho mínimo, signo, separador de miles (<code>,</code>) y precisión decimal (<code>.2f</code>). Así evitas sumar espacios a mano con <code>" " * n</code> y garantizas columnas perfectamente rectas con fuentes monoespaciadas.</p>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿hacia qué lado se alinea por defecto un texto frente a un número si solo indicas el ancho <code>{x:10}</code>?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-l2-a">¿hacia qué lado se alinea por defecto un texto frente a un número si solo indicas el ancho <code>{x:10}</code>?</label>
+    <textarea id="pred-m17-l2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El texto se alinea por defecto a la izquierda y los números a la derecha dentro del ancho de <code>10</code> caracteres.</p>
+  </div>
+</details>
 <div class="code-playground" data-filename="fstrings_tabla.py">
   <textarea class="code-editor" spellcheck="false">productos = [
     ("Café grano 500g", 2, 6450),
@@ -106,7 +113,14 @@ print(textwrap.shorten(plantilla, width=28, placeholder="..."))</textarea>
 <p>Cuando combines <code>textwrap.dedent()</code> con plantillas de correos o informes largos, recuerda que <code>dedent()</code> elimina solo los espacios comunes a todas las líneas no vacías; si mezclas tabulaciones y espacios en el mismo bloque, el cálculo de sangría puede quedar desigual. Mantener siempre cuatro espacios consistentes garantiza salidas limpias.</p>
 <h2>3. Comparación de texto y sugerencias con <code>difflib</code></h2>
 <p>Cuando un usuario escribe <code>"Valparaso"</code> en un buscador o necesitas auditar qué líneas cambiaron entre la versión 1 y la versión 2 de un archivo de configuración, el módulo estándar <code>difflib</code> ofrece dos herramientas inmediatas. <code>get_close_matches(palabra, candidatos, n=3, cutoff=0.6)</code> para sugerir correcciones deterministas por similitud de secuencias, y <code>unified_diff(antes, despues, lineterm="")</code> para generar diferencias en el mismo formato estándar que <code>git diff</code>.</p>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿qué líneas marcará <code>unified_diff</code> con <code>-</code> y cuáles con <code>+</code> al comparar dos versiones de una lista de tarifas?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-l2-b">¿qué líneas marcará <code>unified_diff</code> con <code>-</code> y cuáles con <code>+</code> al comparar dos versiones de una lista de tarifas?</label>
+    <textarea id="pred-m17-l2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Marca con <code>-</code> las líneas eliminadas o reemplazadas de la versión antigua y con <code>+</code> las líneas nuevas agregadas.</p>
+  </div>
+</details>
 <div class="code-playground" data-filename="difflib_demo.py">
   <textarea class="code-editor" spellcheck="false">import difflib
 

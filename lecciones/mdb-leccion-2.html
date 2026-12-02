@@ -51,14 +51,18 @@
     </ul>
   </div>
 </section>
-<p>Imagina que el inventario de una feria artesanal en Oaxaca tiene diez mil productos registrados en SQLite, pero tu pantalla solo necesita mostrar los tres cafés disponibles con menor precio. Si haces <code>SELECT * FROM inventario</code>, traes todas las columnas de los diez mil productos a Python para luego filtrarlos y ordenarlos en RAM: desperdicias memoria y trabajo. Dejar que SQLite filtre, ordene y agregue dentro del motor antes de entregarte el resultado es una de las mayores ventajas de usar una base de datos.</p>
+<p class="lesson-hook">Imagina que el inventario de una feria artesanal en Oaxaca tiene diez mil productos registrados en SQLite, pero tu pantalla solo necesita mostrar los tres cafés disponibles con menor precio. Si haces <code>SELECT * FROM inventario</code>, traes todas las columnas de los diez mil productos a Python para luego filtrarlos y ordenarlos en RAM: desperdicias memoria y trabajo. Dejar que SQLite filtre, ordene y agregue dentro del motor antes de entregarte el resultado es una de las mayores ventajas de usar una base de datos.</p>
 <p>En esta lección aprenderás a escribir consultas declarativas limpias que delegan el filtrado, la ordenación y la agregación directamente al motor SQLite, evitando traer tablas enteras a Python para procesarlas con bucles y listas.</p>
 <p>Recuerda comprobar siempre qué columnas necesitas mostrar realmente antes de escribir la consulta, evitando arrastrar campos pesados o innecesarios desde la base.</p>
 <h2>1. Proyección explícita, <code>WHERE</code> y <code>ORDER BY</code> determinista</h2>
 <p>Indica siempre las columnas exactas que necesitas (<code>SELECT nombre, precio FROM ...</code>) en lugar de <code>SELECT *</code>: así tu código no se rompe si mañana la tabla añade una columna nueva de auditoría y transfieres menos datos. Para filtrar, utiliza <code>WHERE</code> con operadores (<code>=</code>, <code>&gt;=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>) y cierra siempre tus consultas de listado con un <code>ORDER BY</code> explícito (por ejemplo <code>ORDER BY precio ASC, id ASC</code>) para garantizar que el orden sea 100 % determinista entre ejecuciones.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si ordenas un inventario por <code>ORDER BY precio DESC, nombre ASC</code> y hay dos productos con precio 4500, ¿cuál aparece primero?</p>
+  <div class="predict-body">
+    <label for="pred-mdb-leccion-2-a">Si ordenas un inventario por <code>ORDER BY precio DESC, nombre ASC</code> y hay dos productos con precio 4500, ¿cuál aparece primero?</label>
+    <textarea id="pred-mdb-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Aparece primero el que vaya antes alfabéticamente según <code>nombre ASC</code>, que actúa como criterio de desempate.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="select_filtros_orden.py">
   <textarea class="code-editor" spellcheck="false">import sqlite3

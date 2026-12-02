@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 1. Complejidad (Big-O) — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O..." />
+  <meta name="description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 1. Complejidad (Big-O) — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O..." />
+  <meta property="og:description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Complejidad (Big-O) — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Complejidad (Big-O)","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección podrás: Calcular la complejidad temporal Big-O...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Complejidad (Big-O)","description":"Módulo 16 · Lección 1: Complejidad (Big-O) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Bucles (M6-L1) y Mini Banco v3 (M15) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-leccion-1";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Lección 1: Complejidad (Big-O)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 1: Complejidad (Big-O)</h1>
-
-      <p>Tu cooperativa bancaria en Valparaíso probó su buscador de transacciones con 50 registros y respondió al instante. Meses después, el historial llega a 100 000 movimientos y la pantalla se congela durante varios segundos. ¿Por qué un código que parecía veloz colapsa al crecer los datos? Medir segundos con un reloj depende del computador, de la carga del navegador y del sistema operativo. La notación <strong>Big-O</strong> resuelve ese problema: mide <strong>cómo crece la cantidad de operaciones</strong> cuando el tamaño de entrada <code>n</code> se multiplica por 10 o por 1000, independientemente del hardware.</p>
+      <p class="lesson-hook">Tu cooperativa bancaria en Valparaíso probó su buscador de transacciones con 50 registros y respondió al instante. Meses después, el historial llega a 100 000 movimientos y la pantalla se congela durante varios segundos. ¿Por qué un código que parecía veloz colapsa al crecer los datos? Medir segundos con un reloj depende del computador, de la carga del navegador y del sistema operativo. La notación <strong>Big-O</strong> resuelve ese problema: mide <strong>cómo crece la cantidad de operaciones</strong> cuando el tamaño de entrada <code>n</code> se multiplica por 10 o por 1000, independientemente del hardware.</p>
 
       <h2>1. Método para calcular Big-O contando operaciones</h2>
       <p><strong>Problema:</strong> predecir si una función aguantará un millón de datos sin esperar a que falle en producción. <strong>Idea:</strong> en vez de medir milisegundos, cuenta cuántas veces se ejecuta la línea dominante (la comparación o suma más repetida) en función de <code>n</code>, luego aplica dos reglas de simplificación. (1) Conserva solo el término que crece más rápido (<code>n² + 5n + 10</code> se simplifica a <code>O(n²)</code>). (2) Descarta constantes multiplicativas (<code>3n</code> sigue siendo <code>O(n)</code>).</p>
@@ -70,9 +70,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente contamos operaciones reales (sin reloj) para <code>n = 10, 100, 1000</code> en tres funciones: <code>pasos_log</code>, <code>pasos_lineal</code> y <code>pasos_cuadratico</code>. Cuando <code>n</code> pasa de 100 a 1000 (x10), ¿por cuánto se multiplican los pasos de la función cuadrática?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-1-a">En el playground siguiente contamos operaciones reales (sin reloj) para <code>n = 10, 100, 1000</code> en tres funciones: <code>pasos_log</code>, <code>pasos_lineal</code> y <code>pasos_cuadratico</code>. Cuando <code>n</code> pasa de 100 a 1000 (x10), ¿por cuánto se multiplican los pasos de la función cuadrática?</label>
+    <textarea id="pred-m16-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Se multiplican por <code>100</code> (10²), pasando de ~10.000 pasos a ~1.000.000.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="bigo_conteo_operaciones.py">
         <textarea class="code-editor" spellcheck="false">def pasos_log(n):
@@ -111,9 +115,13 @@ for n in (10, 100, 1000):
       <p>Una línea corta en Python no siempre cuesta <code>O(1)</code>. Detrás de operaciones tan inocentes como <code>x in lista</code>, <code>lista.insert(0, x)</code> o <code>lista.pop(0)</code> hay bucles internos en C que recorren o desplazan todos los elementos en <code>O(n)</code>. Si metes cualquiera de esas operaciones dentro de un <code>for</code> de tamaño <code>n</code>, acabas construyendo un algoritmo <code>O(n²)</code> sin escribir un segundo <code>for</code> visible. En cambio, <code>x in conjunto</code> y <code>clave in diccionario</code> usan tablas hash con costo promedio <code>O(1)</code>, y <code>lista.append(x)</code> / <code>lista.pop()</code> al final cuestan <code>O(1)</code> amortizado.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Buscamos un elemento que NO existe en una lista de 500 elementos (escaneo lineal) frente a un diccionario (1 búsqueda directa). ¿Cuántas comparaciones hace cada enfoque?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-1-b">Buscamos un elemento que NO existe en una lista de 500 elementos (escaneo lineal) frente a un diccionario (1 búsqueda directa). ¿Cuántas comparaciones hace cada enfoque?</label>
+    <textarea id="pred-m16-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El escaneo lineal hace las <code>500</code> comparaciones completas; el diccionario resuelve la ausencia en <code>1</code> búsqueda <code>O(1)</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="costos_ocultos_python.py">
         <textarea class="code-editor" spellcheck="false">def buscar_lineal_contando(lista, objetivo):

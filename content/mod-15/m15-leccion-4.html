@@ -1,4 +1,6 @@
 
+      <h1>Módulo 15 · Lección 5: pytest, el estándar actual</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 5: pytest, el estándar actual</h1>
-
-      <p>En el Módulo 10 aprendiste a escribir pruebas unitarias con <code>unittest.TestCase</code>, creando una clase y memorizando <code>assertEqual</code>, <code>assertTrue</code> y <code>assertRaises</code>. Piensa en una prueba automatizada como un <strong>revisor incansable que verifica cada cambio antes de llegar a los usuarios</strong>. En la industria actual, la gran mayoría de los proyectos Python utilizan <strong><code>pytest</code></strong> porque elimina toda esa ceremonia: escribes funciones simples que empiezan por <code>test_</code> y usas el <code>assert</code> nativo de Python.</p>
+      <p class="lesson-hook">En el Módulo 10 aprendiste a escribir pruebas unitarias con <code>unittest.TestCase</code>, creando una clase y memorizando <code>assertEqual</code>, <code>assertTrue</code> y <code>assertRaises</code>. Piensa en una prueba automatizada como un <strong>revisor incansable que verifica cada cambio antes de llegar a los usuarios</strong>. En la industria actual, la gran mayoría de los proyectos Python utilizan <strong><code>pytest</code></strong> porque elimina toda esa ceremonia: escribes funciones simples que empiezan por <code>test_</code> y usas el <code>assert</code> nativo de Python.</p>
 
       <h2>1. Modelo mental real de <code>pytest</code> (con mini-ejecutor en biblioteca estándar)</h2>
       <p><strong>Aviso de entorno:</strong> <code>pytest</code> es un paquete externo que no viene instalado en Pyodide 0.26.4. Para que puedas experimentar su <strong>modelo mental real</strong> (descubrimiento automático de funciones <code>test_*</code>, evaluación de <code>assert</code> simples y reporte detallado de <code>AssertionError</code> con valor esperado frente a obtenido), aquí usamos un mini-ejecutor de 15 líneas en Python estándar. La diferencia con el <code>pytest</code> real en tu computador (<code>pip install pytest</code> y luego <code>pytest -v</code>) es que <code>pytest</code> real además reescribe el AST de cada <code>assert</code> para mostrar diferencias ricas sin escribir mensajes manuales, descubre archivos <code>test_*.py</code> en carpetas y gestiona plugins y <em>fixtures</em> por inyección automática.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ejecutamos nuestro mini-ejecutor sobre tres funciones <code>test_*</code> (dos pasan y una falla a propósito para mostrar el reporte esperado vs obtenido). ¿Cuál será el resumen final de pruebas pasadas y falladas?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-4-a">Ejecutamos nuestro mini-ejecutor sobre tres funciones <code>test_*</code> (dos pasan y una falla a propósito para mostrar el reporte esperado vs obtenido). ¿Cuál será el resumen final de pruebas pasadas y falladas?</label>
+    <textarea id="pred-m15-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Muestra <code>2</code> pruebas pasadas y <code>1</code> fallada, detallando el valor esperado frente al obtenido.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mini_pytest_runner.py">
         <textarea class="code-editor" spellcheck="false">def aplicar_descuento(precio: int, pct: int) -> int:
@@ -66,9 +70,13 @@ ejecutar_pruebas(globals())</textarea>
       <p>En <code>pytest</code> real verificas excepciones con <code>with pytest.raises(MontoInvalidoError):</code> (equivalente directo al administrador de contexto que construiste en el Módulo 14). Para evitar copiar y pegar cinco pruebas casi iguales, usas <code>@pytest.mark.parametrize("entrada,esperado", [...])</code>. Además, para entregar datos frescos y aislados a cada prueba usas <em>fixtures</em> (funciones fábrica que crean un objeto limpio cada vez para que una prueba nunca contamine a la siguiente).</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Construimos un gestor <code>exigir_error(TipoError)</code> con <code>@contextmanager</code> (el mismo mecanismo interno de <code>pytest.raises</code>) y ejecutamos una tabla parametrizada de 3 casos. ¿Pasarán todos?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-4-b">Construimos un gestor <code>exigir_error(TipoError)</code> con <code>@contextmanager</code> (el mismo mecanismo interno de <code>pytest.raises</code>) y ejecutamos una tabla parametrizada de 3 casos. ¿Pasarán todos?</label>
+    <textarea id="pred-m15-leccion-4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sí: los <code>3</code> casos parametrizados cumplen la condición esperada y <code>exigir_error</code> valida las excepciones sin detener el lote.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="raises_y_parametrize.py">
         <textarea class="code-editor" spellcheck="false">from contextlib import contextmanager

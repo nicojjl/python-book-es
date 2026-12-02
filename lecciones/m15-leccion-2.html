@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 3. Depuración (debugging) — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al terminar esta lección podrás: Aplicar el método..." />
+  <meta name="description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 3. Depuración (debugging) — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al terminar esta lección podrás: Aplicar el método..." />
+  <meta property="og:description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Depuración (debugging) — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al terminar esta lección podrás: Aplicar el método..." />
+  <meta name="twitter:description" content="Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Depuración (debugging)","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al terminar esta lección podrás: Aplicar el método...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Depuración (debugging)","description":"Módulo 15 · Lección 3: Depuración ( debugging ) ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Lectura de tracebacks (M14-L1) y logging (M14-L4) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m15-leccion-2";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 15 · Lección 3: Depuración (<span lang="en">debugging</span>)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 15 · Lección 3: Depuración (<span lang="en">debugging</span>)</h1>
-
-      <p>Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario. Primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees, la <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
+      <p class="lesson-hook">Cambiar líneas al azar esperando que el error desaparezca es la forma más lenta de depurar. Piensa en la depuración como el trabajo de un detective en una ferretería con un error de inventario. Primero <strong>reproduces</strong> el fallo con el caso más pequeño posible, luego formulas una <strong>hipótesis</strong> sobre qué variable tiene un valor distinto al que crees, la <strong>compruebas</strong> inspeccionando el estado real y solo entonces corriges el código. Python incluye herramientas ligeras y potentes para observar cada paso sin adivinar.</p>
 
       <h2>1. Inspección rápida con <code>f"{x=}"</code> y trazado real con <code>sys.settrace</code></h2>
       <p>Desde Python 3.8 puedes escribir <code>f"{precio=}"</code> dentro de cualquier <span lang="en">f-string</span>: imprime automáticamente tanto el nombre de la expresión como su valor (<code>precio=4500</code>), evitando mensajes ambiguos como <code>print(4500)</code>. Y cuando quieres ver la secuencia exacta de llamadas y retornos de una función recursiva o compleja sin modificar su interior, la biblioteca estándar ofrece <code>sys.settrace</code>, el mismo motor interno sobre el que está construido el depurador <code>pdb</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Usamos <code>f"{subtotal=}"</code> y un trazador sencillo con <code>sys.settrace</code> sobre <code>calcular_total([1000, 2000])</code>. ¿Qué eventos <code>call</code> y <code>return</code> registrará la traza?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-2-a">Usamos <code>f"{subtotal=}"</code> y un trazador sencillo con <code>sys.settrace</code> sobre <code>calcular_total([1000, 2000])</code>. ¿Qué eventos <code>call</code> y <code>return</code> registrará la traza?</label>
+    <textarea id="pred-m15-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Registra un evento <code>call</code> al entrar a <code>calcular_total</code> y un evento <code>return</code> al devolver el resultado calculado.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="debug_fstring_trace.py">
         <textarea class="code-editor" spellcheck="false">import sys
@@ -109,9 +113,13 @@ print("Traza real (sys.settrace):", eventos)</textarea>
       <p>La sentencia <code>assert condicion, "mensaje"</code> verifica una <strong>invariante interna</strong> que nunca debería ser falsa si tu código está bien programado. Cuando falla, Python 3.12 lanza <code>AssertionError</code> con el mensaje indicado. Regla crucial: <strong>nunca uses <code>assert</code> para validar datos externos del usuario o permisos</strong>, porque ejecutar Python con la bandera de optimización <code>python3 -O</code> desactiva por completo todas las sentencias <code>assert</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ejecutamos <code>calcular_margen(1000, 1200)</code> donde una aserción exige <code>costo &lt;= venta</code>. ¿Qué excepción y mensaje exacto produce Python 3.12?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m15-leccion-2-b">Ejecutamos <code>calcular_margen(1000, 1200)</code> donde una aserción exige <code>costo &lt;= venta</code>. ¿Qué excepción y mensaje exacto produce Python 3.12?</label>
+    <textarea id="pred-m15-leccion-2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Como <code>1000 &lt;= 1200</code> sí se cumple, pasa sin error; si el costo supera la venta, lanza <code>AssertionError</code> con el mensaje indicado.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="error_assert.py" data-expected-error="AssertionError">
         <textarea class="code-editor" spellcheck="false">def calcular_margen(venta, costo):

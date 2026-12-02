@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 3. Excepciones — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en..." />
+  <meta name="description" content="Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 3. Excepciones — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en..." />
+  <meta property="og:description" content="Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 3. Excepciones — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en..." />
+  <meta name="twitter:description" content="Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Excepciones","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección podrás: Controlar errores en...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Excepciones","description":"Módulo 9 · Lección 3: Excepciones ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Escribir archivos (M9-L2) y Condicionales (M4-L1) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m9-leccion-3";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 9 · Lección 3: Excepciones</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 9 · Lección 3: Excepciones</h1>
-
-      <p>Imagina una caja rápida en un café de Montevideo donde el personal divide la cuenta entre los comensales: tarde o temprano alguien escribirá <code>0</code> personas o tecleará <code>"dos"</code> en lugar de <code>2</code>. Sin manejo de excepciones, el programa se detiene de golpe mostrando un <em><span lang="en">traceback</span></em> técnico incomprensible y pierde el trabajo de la sesión. Python representa estos imprevistos como objetos llamados <strong>excepciones</strong> que puedes interceptar y resolver limpiamente sin que el programa colapse.</p>
+      <p class="lesson-hook">Imagina una caja rápida en un café de Montevideo donde el personal divide la cuenta entre los comensales: tarde o temprano alguien escribirá <code>0</code> personas o tecleará <code>"dos"</code> en lugar de <code>2</code>. Sin manejo de excepciones, el programa se detiene de golpe mostrando un <em><span lang="en">traceback</span></em> técnico incomprensible y pierde el trabajo de la sesión. Python representa estos imprevistos como objetos llamados <strong>excepciones</strong> que puedes interceptar y resolver limpiamente sin que el programa colapse.</p>
 
       <h2>1. Flujo completo de <code>try / except / else / finally</code></h2>
       <p>Un bloque defensivo bien escrito mantiene el bloque <code>try</code> lo más pequeño posible: solo las líneas que realmente pueden fallar. Si ocurre el error previsto, Python salta al bloque <code>except TipoDeError:</code>. Si <strong>no</strong> ocurrió ningún error en <code>try</code>, se ejecuta el bloque <code>else:</code> (ideal para continuar usando las variables que sí se calcularon bien). Por último, <code>finally:</code> se ejecuta <em>siempre</em>, haya habido error o no, para tareas de limpieza.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ejecutaremos la calculadora de división con las entradas simuladas <code>10</code> y <code>2</code>, luego <code>10</code> y <code>0</code>, y por último <code>q</code> para salir. ¿Qué mensaje imprimirá en el segundo intento y por qué el programa no se detiene?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-3-a">Ejecutaremos la calculadora de división con las entradas simuladas <code>10</code> y <code>2</code>, luego <code>10</code> y <code>0</code>, y por último <code>q</code> para salir. ¿Qué mensaje imprimirá en el segundo intento y por qué el programa no se detiene?</label>
+    <textarea id="pred-m9-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Captura <code>ZeroDivisionError</code> e imprime un aviso amigable sin cerrar el bucle, permitiendo seguir hasta ingresar <code>q</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="division_segura.py" data-inputs="10|2|10|0|q">
         <textarea class="code-editor" spellcheck="false">print("Escribe 'q' para salir.")
@@ -129,9 +133,13 @@ print(numero * 2)</textarea>
       <p>Al procesar un lote de archivos —por ejemplo, inventarios de varias sucursales—, que falte un archivo opcional no debería impedir leer los demás. Colocar el <code>try / except FileNotFoundError</code> <strong>dentro</strong> del bucle <code>for</code> permite saltar el archivo ausente y continuar con el resto. Cuando el usuario final no necesita ver una advertencia por cada archivo ausente, puedes escribir simplemente <code>pass</code> dentro del <code>except</code> para fallar en silencio de forma deliberada.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>El bucle recorre <code>["gatos.txt", "peces.txt", "perros.txt"]</code>. En el VFS existen <code>gatos.txt</code> y <code>perros.txt</code>, pero no <code>peces.txt</code>. ¿Se imprimirá el contenido de <code>perros.txt</code> después de encontrar el archivo faltante?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m9-leccion-3-b">El bucle recorre <code>["gatos.txt", "peces.txt", "perros.txt"]</code>. En el VFS existen <code>gatos.txt</code> y <code>perros.txt</code>, pero no <code>peces.txt</code>. ¿Se imprimirá el contenido de <code>perros.txt</code> después de encontrar el archivo faltante?</label>
+    <textarea id="pred-m9-leccion-3-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sí: al capturar <code>FileNotFoundError</code> dentro del bucle para <code>peces.txt</code>, la ejecución continúa y lee <code>perros.txt</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="multiples_archivos.py">
         <textarea class="code-editor" spellcheck="false">archivos = ["gatos.txt", "peces.txt", "perros.txt"]

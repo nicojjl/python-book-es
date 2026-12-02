@@ -13,7 +13,7 @@
     </ul>
   </div>
 </section>
-<p>En <a href="#mdb-proyecto-minibanco-v7">Mini Banco v7</a> dotaste a tu banco de persistencia relacional con SQLite y en <a href="#mauto-proyecto-minibanco-v8">Mini Banco v8</a> lo operaste desde la terminal con <code>argparse</code>. En <strong>Mini Banco v9</strong> darás el último paso de arquitectura: exponer ese mismo repositorio intercambiable como una <strong>API HTTP JSON</strong> pura, probada en memoria sin servidores reales ni librerías externas.</p>
+<p class="lesson-hook">En <a href="#mdb-proyecto-minibanco-v7">Mini Banco v7</a> dotaste a tu banco de persistencia relacional con SQLite y en <a href="#mauto-proyecto-minibanco-v8">Mini Banco v8</a> lo operaste desde la terminal con <code>argparse</code>. En <strong>Mini Banco v9</strong> darás el último paso de arquitectura: exponer ese mismo repositorio intercambiable como una <strong>API HTTP JSON</strong> pura, probada en memoria sin servidores reales ni librerías externas.</p>
 <h2>1. Contrato de rutas, códigos HTTP y compatibilidad v7/v8 → v9</h2>
 <p>Nuestra función principal <code>manejar(solicitud, repo, token_esperado="tok-demo-seguro")</code> recibe un diccionario <code>{"metodo", "ruta", "cabeceras", "cuerpo"}</code> y nunca toca los nombres públicos ni las reglas de negocio de v7/v8. Primero valida la cabecera <code>Authorization: Bearer &lt;token&gt;</code> (<code>401</code> si falla); luego enruta por segmentos de ruta y valida JSON y esquema antes de invocar al repositorio:</p>
 <ul>
@@ -24,7 +24,11 @@
 <p>Esta arquitectura por capas demuestra el valor real del desacoplamiento: tanto la CLI de v8 como la API de v9 reutilizan exactamente los mismos métodos del repositorio sin duplicar consultas SQL ni reglas contables.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si envías <code>POST /transferencias</code> con <code>monto: 99999</code> cuando la cuenta origen solo tiene <code>5000</code>, ¿qué código HTTP devuelve la API y qué ocurre con ambos saldos?</p>
+  <div class="predict-body">
+    <label for="pred-mweb-proyecto-minibanco-v9-a">Si envías <code>POST /transferencias</code> con <code>monto: 99999</code> cuando la cuenta origen solo tiene <code>5000</code>, ¿qué código HTTP devuelve la API y qué ocurre con ambos saldos?</label>
+    <textarea id="pred-mweb-proyecto-minibanco-v9-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>409</code>/<code>422</code> por fondos insuficientes y ambos saldos permanecen completamente sin cambios.</p>
+  </div>
 </details>
 <h2>2. Demostración integrada sobre repositorio en memoria y SQLite</h2>
 <div class="code-playground" data-filename="minibanco_v9_api_demo.py">

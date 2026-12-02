@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 8. Técnicas de resolución y entrevistas — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón..." />
+  <meta name="description" content="Módulo 16 · Lección 8: Técnicas de resolución y entrevistas ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 8. Técnicas de resolución y entrevistas — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón..." />
+  <meta property="og:description" content="Módulo 16 · Lección 8: Técnicas de resolución y entrevistas ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 8. Técnicas de resolución y entrevistas — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 8: Técnicas de resolución y entrevistas ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 8. Técnicas de resolución y entrevistas","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al terminar esta lección podrás: Reconocer qué patrón...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 8. Técnicas de resolución y entrevistas","description":"Módulo 16 · Lección 8: Técnicas de resolución y entrevistas ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Tablas hash (M16-L3) y DP y patrones (M16-L7) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-leccion-6";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Lección 8: Técnicas de resolución y entrevistas</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 8: Técnicas de resolución y entrevistas</h1>
-
-      <p>En una entrevista técnica real nadie espera que hayas memorizado 500 soluciones de memoria. Lo que evalúan es tu capacidad para <strong>reconocer la estructura del problema</strong>, comunicar tus decisiones con claridad y bajar una solución inicial <code>O(n²)</code> a una solución limpia <code>O(n)</code> o <code>O(n log n)</code> usando los patrones que ya construiste en las lecciones 1 a 7. Esta lección reúne el mapa completo de patrones del módulo y un banco graduado de práctica.</p>
+      <p class="lesson-hook">En una entrevista técnica real nadie espera que hayas memorizado 500 soluciones de memoria. Lo que evalúan es tu capacidad para <strong>reconocer la estructura del problema</strong>, comunicar tus decisiones con claridad y bajar una solución inicial <code>O(n²)</code> a una solución limpia <code>O(n)</code> o <code>O(n log n)</code> usando los patrones que ya construiste en las lecciones 1 a 7. Esta lección reúne el mapa completo de patrones del módulo y un banco graduado de práctica.</p>
 
       <h2>1. Mapa de reconocimiento: problema → patrón → lección</h2>
       <p>Antes de escribir una sola línea de código, identifica la pista clave del enunciado en esta tabla (todos los patrones fueron enseñados y practicados en las lecciones anteriores):</p>
@@ -76,9 +76,13 @@
       <p><strong>Paso 1 (Aclarar bordes):</strong> ¿puede la lista estar vacía?, ¿hay números negativos?, ¿puede usarse el mismo índice dos veces? <strong>Paso 2 (Fuerza bruta):</strong> dos bucles anidados revisan todos los pares en <code>O(n²)</code>. <strong>Paso 3 (Optimizar con patrón):</strong> mientras recorres la lista, guardas en un diccionario <code>vistos[valor] = indice</code> y preguntas en <code>O(1)</code> si <code>objetivo - valor</code> ya fue visto antes. <strong>Paso 4 (Trazar a mano y validar):</strong> compruebas el caso normal, duplicados (<code>[5, 5]</code> con objetivo <code>10</code>) y ausencia de solución.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Buscamos dos facturas que sumen <code>15000</code> en <code>[4000, 11000, 8000, 7000]</code> usando el diccionario <code>vistos</code>. ¿Qué par de índices devuelve y cuántas iteraciones realiza?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-6-a">Buscamos dos facturas que sumen <code>15000</code> en <code>[4000, 11000, 8000, 7000]</code> usando el diccionario <code>vistos</code>. ¿Qué par de índices devuelve y cuántas iteraciones realiza?</label>
+    <textarea id="pred-m16-leccion-6-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve el par de índices <code>(0, 1)</code> (<code>4000 + 11000 = 15000</code>) en apenas <code>2</code> iteraciones.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="patron_two_sum.py">
         <textarea class="code-editor" spellcheck="false">def dos_facturas(montos, objetivo):
@@ -103,9 +107,13 @@ print("Con duplicados [5, 5]:", dos_facturas([5, 5], 10))</textarea>
       <p>Otro ejemplo clásico es comprobar si dos palabras son anagramas: ordenar ambas cadenas funciona en <code>O(n log n)</code>, pero contar frecuencias con un diccionario o <code>Counter</code> lo resuelve en <code>O(n)</code>. Y para el subarreglo contiguo de suma máxima (por ejemplo, la mejor racha de balance diario en un negocio con días de ganancia y días de pérdida), Kadane recorre la serie una única vez en <code>O(n)</code> y espacio <code>O(1)</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En <code>balances = [-2, 1, -3, 4, -1, 2, 1, -5, 4]</code>, ¿cuál es la suma del mejor subarreglo contiguo calculada por Kadane?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-6-b">En <code>balances = [-2, 1, -3, 4, -1, 2, 1, -5, 4]</code>, ¿cuál es la suma del mejor subarreglo contiguo calculada por Kadane?</label>
+    <textarea id="pred-m16-leccion-6-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La suma máxima es <code>6</code>, correspondiente al subarreglo contiguo <code>[4, -1, 2, 1]</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="patron_kadane_anagrama.py">
         <textarea class="code-editor" spellcheck="false">from collections import Counter

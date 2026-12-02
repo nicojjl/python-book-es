@@ -13,13 +13,17 @@
     </ul>
   </div>
 </section>
-<p>Publicar una API sin reglas básicas de seguridad es como dejar la caja registradora de una tienda abierta en la vereda. Cualquier dato que llega en una petición HTTP —la ruta, los parámetros de consulta, las cabeceras o el cuerpo JSON— proviene del exterior y <strong>nunca debe recibir confianza ciega</strong>. En esta lección aprenderás las defensas mínimas obligatorias para cualquier API.</p>
+<p class="lesson-hook">Publicar una API sin reglas básicas de seguridad es como dejar la caja registradora de una tienda abierta en la vereda. Cualquier dato que llega en una petición HTTP —la ruta, los parámetros de consulta, las cabeceras o el cuerpo JSON— proviene del exterior y <strong>nunca debe recibir confianza ciega</strong>. En esta lección aprenderás las defensas mínimas obligatorias para cualquier API.</p>
 <h2>1. Nunca confiar en la entrada y secretos fuera del código</h2>
 <p>Primera regla: jamás escribas contraseñas o tokens reales dentro de tu código fuente ni los subas a Git; léelos desde <code>os.environ</code> como viste en <a href="#mauto-leccion-1">Automatización L1</a>, y en pruebas usa tokens ficticios explícitos como <code>"tok-demo-seguro"</code>. Segunda regla: valida el tamaño máximo del cuerpo (<code>len(cuerpo_raw) &gt; max_bytes</code> → <code>413 Payload Too Large</code>) antes de llamar a <code>json.loads</code>, para evitar que un cliente envíe gigabytes de basura para agotar la memoria.</p>
 <p>Tercera regla: jamás uses <code>eval()</code> ni <code>exec()</code> para interpretar un cuerpo JSON o parámetros de ruta, ya que permitiría a un atacante ejecutar código Python arbitrario en tu servidor. Usa siempre <code>json.loads()</code> y comparaciones estrictas de tipos. Asimismo, al leer cabeceras como <code>Authorization</code>, normaliza los nombres a minúsculas porque HTTP trata los nombres de cabecera sin distinguir mayúsculas.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si un cliente envía <code>Authorization: Bearer clave-mala</code> en lugar del token esperado <code>tok-demo-seguro</code>, ¿qué código HTTP corresponde devolver antes de ejecutar la operación?</p>
+  <div class="predict-body">
+    <label for="pred-mweb-leccion-5-a">Si un cliente envía <code>Authorization: Bearer clave-mala</code> en lugar del token esperado <code>tok-demo-seguro</code>, ¿qué código HTTP corresponde devolver antes de ejecutar la operación?</label>
+    <textarea id="pred-mweb-leccion-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Corresponde devolver <code>401 Unauthorized</code> de inmediato antes de ejecutar cualquier acción protegida.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="seguridad_token_y_tamano.py">
   <textarea class="code-editor" spellcheck="false">import hmac

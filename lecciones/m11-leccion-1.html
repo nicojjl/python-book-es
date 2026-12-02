@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 1. Recorrer con elegancia — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias..." />
+  <meta name="description" content="Módulo 11 · Lección 1: Recorrer con elegancia ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 1. Recorrer con elegancia — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias..." />
+  <meta property="og:description" content="Módulo 11 · Lección 1: Recorrer con elegancia ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 1. Recorrer con elegancia — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias..." />
+  <meta name="twitter:description" content="Módulo 11 · Lección 1: Recorrer con elegancia ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Recorrer con elegancia","description":"⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al terminar esta lección podrás: Recorrer secuencias...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 1. Recorrer con elegancia","description":"Módulo 11 · Lección 1: Recorrer con elegancia ⏱ Tiempo estimado: 25 min 📌 Prerrequisitos: Listas (M5-L1) , Bucles for (M6-L1) y Funciones (M7-L1) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m11-leccion-1";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 11 · Lección 1: Recorrer con elegancia</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 25 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 11 · Lección 1: Recorrer con elegancia</h1>
-
-      <p>Imagina que cronometras la llegada de los atletas en la Maratón de Buenos Aires y guardas dos listas separadas: los nombres de quienes cruzan la meta y sus tiempos en minutos. Si aprendiste a programar en otro lenguaje, tu primer impulso será declarar un contador <code>i = 0</code>, recorrer <code>range(len(corredores))</code> y consultar <code>corredores[i]</code> y <code>tiempos[i]</code> en cada vuelta. Ese código funciona, pero llena la pantalla de mecánica innecesaria y facilita errores de índice fuera de rango. En Python existe una forma más directa y expresiva de escribir la misma intención: el estilo <strong>pythónico</strong>.</p>
+      <p class="lesson-hook">Imagina que cronometras la llegada de los atletas en la Maratón de Buenos Aires y guardas dos listas separadas: los nombres de quienes cruzan la meta y sus tiempos en minutos. Si aprendiste a programar en otro lenguaje, tu primer impulso será declarar un contador <code>i = 0</code>, recorrer <code>range(len(corredores))</code> y consultar <code>corredores[i]</code> y <code>tiempos[i]</code> en cada vuelta. Ese código funciona, pero llena la pantalla de mecánica innecesaria y facilita errores de índice fuera de rango. En Python existe una forma más directa y expresiva de escribir la misma intención: el estilo <strong>pythónico</strong>.</p>
 
       <h2>1. Índices sin contadores manuales con <code>enumerate()</code></h2>
       <p>Antes de adoptar el atajo, conviene ver la versión larga para apreciar qué problema resuelve. Cuando necesitas mostrar la posición de cada elemento junto a su valor, el patrón clásico construye un rango de enteros y accede a la lista mediante corchetes:</p>
@@ -65,9 +65,13 @@ for i in range(len(corredores)):
       <p>Con <code>enumerate(iterable, start=1)</code>, Python produce directamente pares <code>(posicion, elemento)</code> en cada vuelta del bucle. Desaparece la variable contador, no llamas a <code>len()</code> y lees la intención de inmediato. El parámetro opcional <code>start</code> fija el número inicial: por defecto vale <code>0</code>, pero para listados dirigidos a personas pasar <code>start=1</code> elimina los <code>i + 1</code> repartidos por el cuerpo. Ten presente que <code>start</code> solo ajusta el número que entrega el iterador; los índices internos de la lista original no cambian.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente pasamos <code>start=1</code> a <code>enumerate(corredores, start=1)</code>. ¿Qué puesto aparecerá junto a <code>"Valentina"</code>? ¿Se habrá modificado la lista <code>corredores</code> al terminar el bucle?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-1-a">En el playground siguiente pasamos <code>start=1</code> a <code>enumerate(corredores, start=1)</code>. ¿Qué puesto aparecerá junto a <code>"Valentina"</code>? ¿Se habrá modificado la lista <code>corredores</code> al terminar el bucle?</label>
+    <textarea id="pred-m11-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>"Valentina"</code> aparece en el puesto <code>3</code> y la lista <code>corredores</code> permanece intacta porque <code>enumerate()</code> no la muta.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="enumerate_demo.py">
         <textarea class="code-editor" spellcheck="false">corredores = ["Camila", "Mateo", "Valentina"]
@@ -93,9 +97,13 @@ for i in range(len(ciudades)):
       <p>La función incorporada <code>zip(a, b)</code> empareja los elementos correspondientes de ambos iterables como el cierre de una chaqueta, y funciona igual con tres o más colecciones. Por defecto, si una lista es más corta, <code>zip()</code> se detiene en silencio al agotar la más corta. Desde Python 3.10 puedes pasar <code>strict=True</code> para exigir que todas tengan exactamente el mismo largo y descubrir datos faltantes al instante en lugar de perder registros sin aviso.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>La lista <code>ciudades</code> tiene cuatro elementos y <code>temperaturas</code> solo tres. ¿Cuántas líneas imprimirá el bucle con <code>zip(ciudades, temperaturas)</code> sin <code>strict=True</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-1-b">La lista <code>ciudades</code> tiene cuatro elementos y <code>temperaturas</code> solo tres. ¿Cuántas líneas imprimirá el bucle con <code>zip(ciudades, temperaturas)</code> sin <code>strict=True</code>?</label>
+    <textarea id="pred-m11-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Imprimirá solo <code>3</code> líneas: sin <code>strict=True</code>, <code>zip()</code> se detiene al agotarse la secuencia más corta.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="zip_demo.py">
         <textarea class="code-editor" spellcheck="false">ciudades = ["Quito", "Bogotá", "Lima", "La Paz"]
@@ -123,9 +131,13 @@ for ciudad, temp in zip(ciudades, temperaturas, strict=True):
       <p>De manera parecida, <code>reversed(secuencia)</code> permite recorrer una lista o tupla del final hacia el principio sin crear una copia completa con <code>lista[::-1]</code>, lo que ahorra memoria en colecciones grandes. Además, el algoritmo de ordenamiento de Python (<em>Timsort</em>) es <strong>estable</strong>: si dos envíos tienen exactamente el mismo peso, conservan su orden relativo original. Conviene recordar también que <code>reversed()</code> requiere una secuencia con tamaño y orden definidos, por lo que funciona con listas, tuplas y cadenas, pero no con conjuntos (<code>set</code>). Si necesitas recorrer un resultado de <code>zip()</code> o <code>enumerate()</code> más de una vez, conviértelo primero con <code>list(...)</code> antes de iterar.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ordenamos <code>envios</code> por <code>"peso_kg"</code> con <code>reverse=True</code>. ¿Qué ciudad saldrá en el puesto 1 y cuál seguirá siendo el primer elemento de <code>envios</code> al final del programa?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-1-c">Ordenamos <code>envios</code> por <code>"peso_kg"</code> con <code>reverse=True</code>. ¿Qué ciudad saldrá en el puesto 1 y cuál seguirá siendo el primer elemento de <code>envios</code> al final del programa?</label>
+    <textarea id="pred-m11-leccion-1-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sale primero el envío más pesado según <code>peso_kg</code>, pero <code>envios</code> conserva su orden original porque <code>sorted()</code> devuelve una lista nueva.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="sorted_reversed.py">
         <textarea class="code-editor" spellcheck="false">envios = [

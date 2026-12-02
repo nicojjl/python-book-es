@@ -1,4 +1,6 @@
 
+      <h1>Módulo 11 · Lección 2: Comprensiones y conjuntos</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,9 +16,7 @@
         </div>
       </section>
 
-      <h1>Módulo 11 · Lección 2: Comprensiones y conjuntos</h1>
-
-      <p>En una cafetería de especialidad en Bogotá revisas los pedidos del turno de la mañana. Quieres filtrar solo las bebidas con precio igual o superior a 10 000 pesos, aplicarles un diez por ciento de descuento y saber qué clientes compraron en ambas sucursales sin repetir nombres. Con bucles clásicos declaras listas vacías, encadenas llamadas a <code>.append()</code> y haces búsquedas lineales lentas. Las <strong>comprensiones</strong> describen la transformación como una fórmula declarativa, y los <strong>conjuntos</strong> (<code>set</code>) eliminan duplicados y responden consultas de pertenencia casi al instante.</p>
+      <p class="lesson-hook">En una cafetería de especialidad en Bogotá revisas los pedidos del turno de la mañana. Quieres filtrar solo las bebidas con precio igual o superior a 10 000 pesos, aplicarles un diez por ciento de descuento y saber qué clientes compraron en ambas sucursales sin repetir nombres. Con bucles clásicos declaras listas vacías, encadenas llamadas a <code>.append()</code> y haces búsquedas lineales lentas. Las <strong>comprensiones</strong> describen la transformación como una fórmula declarativa, y los <strong>conjuntos</strong> (<code>set</code>) eliminan duplicados y responden consultas de pertenencia casi al instante.</p>
 
       <h2>1. Comprensiones de listas: de bucle <code>for</code> a una expresión</h2>
       <p>Mira primero la forma larga para filtrar y transformar una lista. Declaras una lista vacía, recorres los elementos, evalúas una condición y llamas a <code>append()</code> en cada coincidencia:</p>
@@ -30,9 +30,13 @@ for p in precios:
       <p>Conviene distinguir dos posiciones del <code>if</code> dentro de una comprensión. Cuando el <code>if</code> va al <strong>final</strong>, decide qué elementos entran y cuáles se descartan. Cuando necesitas transformar <em>todos</em> los elementos eligiendo entre dos valores distintos, usas una expresión condicional al <strong>principio</strong>: <code>["caro" if p &gt;= 10000 else "normal" for p in precios]</code>. Mantener esa diferencia clara evita errores de sintaxis muy frecuentes al empezar.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente recorremos <code>range(1, 9)</code> filtrando los números pares y elevándolos al cuadrado. ¿Cuántos valores tendrá <code>cuadrados_pares</code> y cuál será el último?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-2-a">En el playground siguiente recorremos <code>range(1, 9)</code> filtrando los números pares y elevándolos al cuadrado. ¿Cuántos valores tendrá <code>cuadrados_pares</code> y cuál será el último?</label>
+    <textarea id="pred-m11-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>cuadrados_pares</code> tendrá <code>4</code> valores (<code>[4, 16, 36, 64]</code>) y el último será <code>64</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="comprensiones.py">
         <textarea class="code-editor" spellcheck="false">precios = [8500, 12000, 15500, 9000]
@@ -52,9 +56,13 @@ print("Cuadrados pares:", cuadrados_pares)</textarea>
       <p>La misma idea funciona con llaves y dos puntos para construir diccionarios: <code>{clave: valor for ...}</code>. Resulta ideal para convertir monedas, normalizar claves o invertir mapas uno a uno. Sin embargo, una comprensión <em>no</em> es un concurso para meter cinco responsabilidades en una línea. Regla práctica: si necesitas más de dos filtros, lógica con efectos secundarios como <code>print()</code> o bucles anidados difíciles de leer en voz alta, la solución más pythónica sigue siendo el bucle <code>for</code> tradicional.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Al invertir <code>monedas = {"CL": "peso", "PE": "sol", "UY": "peso"}</code> con <code>{v: k for k, v in monedas.items()}</code>, ¿cuántas claves quedarán en el diccionario invertido y qué país conservará <code>"peso"</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-2-b">Al invertir <code>monedas = {"CL": "peso", "PE": "sol", "UY": "peso"}</code> con <code>{v: k for k, v in monedas.items()}</code>, ¿cuántas claves quedarán en el diccionario invertido y qué país conservará <code>"peso"</code>?</label>
+    <textarea id="pred-m11-leccion-2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Quedarán <code>2</code> claves (<code>'peso'</code> y <code>'sol'</code>); la clave <code>'peso'</code> conserva <code>'UY'</code> porque el último valor sobrescribe al anterior.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="legibilidad_comp.py">
         <textarea class="code-editor" spellcheck="false">tarifas_usd = {"cafe": 3.5, "te": 2.0, "pastel": 4.5}
@@ -80,9 +88,13 @@ print("Invertido (colisión de valor):", invertido)</textarea>
       <p>Un <code>set</code> almacena elementos únicos, sin índice numérico y con comprobación de pertenencia <code>x in conjunto</code> en tiempo promedio <strong>O(1)</strong> (en una lista, buscar recorre elemento por elemento en O(n)). Puedes crearlo con <code>set(lista)</code>, con literales <code>{"rojo", "azul"}</code> o con una <strong>comprensión de conjunto</strong> <code>{nombre[0] for nombre in nombres}</code>. Además soporta directamente los operadores de teoría de conjuntos: unión (<code>|</code>), intersección (<code>&amp;</code>), diferencia (<code>-</code>) y diferencia simétrica (<code>^</code>).</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Dados los clubes de lectura <code>club_norte</code> y <code>club_sur</code>, ¿qué nombres devuelve la diferencia simétrica <code>club_norte ^ club_sur</code> y por qué llamamos a <code>sorted(...)</code> antes de imprimir?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m11-leccion-2-c">Dados los clubes de lectura <code>club_norte</code> y <code>club_sur</code>, ¿qué nombres devuelve la diferencia simétrica <code>club_norte ^ club_sur</code> y por qué llamamos a <code>sorted(...)</code> antes de imprimir?</label>
+    <textarea id="pred-m11-leccion-2-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve quienes están en un solo club pero no en ambos, y <code>sorted(...)</code> garantiza una salida ordenada y determinista.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="conjuntos_ops.py">
         <textarea class="code-editor" spellcheck="false">club_norte = {"Ana", "Diego", "Sofía"}

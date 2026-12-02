@@ -1,4 +1,6 @@
 
+      <h1>Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,9 +16,7 @@
         </div>
       </section>
 
-      <h1>Módulo 14 · Lección 1: Excepciones: flujo completo y lectura de tracebacks</h1>
-
-      <p>Imagina que a las dos de la madrugada un proceso nocturno de transferencias en una cooperativa de Córdoba falla y deja en la pantalla diez líneas de <em><span lang="en">traceback</span></em>. Quien empieza a programar suele entrar en pánico y lee el mensaje de arriba hacia abajo intentando adivinar qué archivo rompió todo. En realidad, una excepción en Python funciona como una <strong>alarma que sube por la pila de llamadas</strong> desde la función más interna hasta que alguna capa decide atenderla con un <code>except</code> compatible. Dominar ese viaje —y saber leer un <span lang="en">traceback</span> al revés— convierte los fallos en tu mejor herramienta de diagnóstico.</p>
+      <p class="lesson-hook">Imagina que a las dos de la madrugada un proceso nocturno de transferencias en una cooperativa de Córdoba falla y deja en la pantalla diez líneas de <em><span lang="en">traceback</span></em>. Quien empieza a programar suele entrar en pánico y lee el mensaje de arriba hacia abajo intentando adivinar qué archivo rompió todo. En realidad, una excepción en Python funciona como una <strong>alarma que sube por la pila de llamadas</strong> desde la función más interna hasta que alguna capa decide atenderla con un <code>except</code> compatible. Dominar ese viaje —y saber leer un <span lang="en">traceback</span> al revés— convierte los fallos en tu mejor herramienta de diagnóstico.</p>
 
       <h2>1. Lectura guiada de un <em><span lang="en">traceback</span></em> real (de abajo hacia arriba)</h2>
       <p>Cuando una excepción no se captura, Python imprime la pila de llamadas en orden cronológico: la primera función que llamó arriba y el punto exacto donde estalló el error abajo. Por eso la regla práctica es leer siempre <strong>de abajo hacia arriba</strong>: primero miras la última línea (tipo de excepción y mensaje, por ejemplo <code>ZeroDivisionError: division by zero</code>), luego la línea inmediatamente superior (archivo, número de línea y expresión culpable) y solo después subes para entender con qué argumentos llegó tu programa hasta ahí.</p>
@@ -30,9 +30,13 @@
 ZeroDivisionError: division by zero</code></pre>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente llamamos a <code>cuota_mensual(120000, 0)</code> que a su vez llama a <code>dividir(a, b)</code>. ¿En qué función aparecerá la línea culpable justo encima de <code>ZeroDivisionError: division by zero</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-leccion-1-a">En el playground siguiente llamamos a <code>cuota_mensual(120000, 0)</code> que a su vez llama a <code>dividir(a, b)</code>. ¿En qué función aparecerá la línea culpable justo encima de <code>ZeroDivisionError: division by zero</code>?</label>
+    <textarea id="pred-m14-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Aparece en <code>dividir(a, b)</code>, en la línea <code>return a / b</code>, que está al fondo del traceback.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="traceback_real.py" data-expected-error="ZeroDivisionError">
         <textarea class="code-editor" spellcheck="false">def dividir(a, b):
@@ -48,9 +52,13 @@ print(cuota_mensual(120000, 0))</textarea>
       <p>En el Módulo 9 viste lo básico de <code>try / except</code>. En código profesional cada una de las cuatro cláusulas tiene una misión exacta: <code>try</code> encierra <em>únicamente</em> la operación que puede fallar. <code>except TipoError as err:</code> atiende el fallo previsto; <code>else</code> corre solo si <code>try</code> terminó limpio (evitando capturar por accidente errores de pasos posteriores). Finalmente, <code>finally</code> corre <strong>siempre</strong>, haya error, éxito o incluso un <code>return</code> previo, lo que lo hace ideal para liberar recursos o cerrar sesiones.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Ejecutamos <code>procesar_pago("15000")</code> y luego <code>procesar_pago("mil")</code>. ¿En cuál de las dos llamadas se imprime <code>else</code> y en cuántas se imprime <code>finally</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-leccion-1-b">Ejecutamos <code>procesar_pago("15000")</code> y luego <code>procesar_pago("mil")</code>. ¿En cuál de las dos llamadas se imprime <code>else</code> y en cuántas se imprime <code>finally</code>?</label>
+    <textarea id="pred-m14-leccion-1-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>else</code> solo se imprime en <code>procesar_pago("15000")</code> (sin error), mientras que <code>finally</code> se imprime en ambas llamadas.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="flujo_try_completo.py">
         <textarea class="code-editor" spellcheck="false">def procesar_pago(texto):

@@ -13,12 +13,16 @@
     </ul>
   </div>
 </section>
-<p>Lanzar mil corrutinas de golpe con <code>asyncio.gather</code> contra la API de un proveedor puede saturar el servidor remoto y provocar bloqueos por límite de tasa (<em>rate limit</em>). Además, si una sola sucursal deja de responder, tu sistema no puede quedarse esperando indefinidamente. En esta lección aprenderás las tres herramientas de control de producción de <code>asyncio</code>: <strong>semáforos</strong>, <strong>colas asíncronas</strong> y <strong>tiempos de espera con cancelación</strong>.</p>
+<p class="lesson-hook">Lanzar mil corrutinas de golpe con <code>asyncio.gather</code> contra la API de un proveedor puede saturar el servidor remoto y provocar bloqueos por límite de tasa (<em>rate limit</em>). Además, si una sola sucursal deja de responder, tu sistema no puede quedarse esperando indefinidamente. En esta lección aprenderás las tres herramientas de control de producción de <code>asyncio</code>: <strong>semáforos</strong>, <strong>colas asíncronas</strong> y <strong>tiempos de espera con cancelación</strong>.</p>
 <h2>1. Límite de concurrencia con <code>asyncio.Semaphore</code></h2>
 <p>Un <code>asyncio.Semaphore(limite)</code> actúa como un estacionamiento con <code>limite</code> cupos: cada corrutina entra mediante <code>async with sem:</code>; si los cupos están llenos, espera sin bloquear el bucle de eventos hasta que otra corrutina salga. Así puedes encolar cien descargas garantizando que nunca haya más de tres activas al mismo tiempo.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si lanzas 6 corrutinas con <code>asyncio.Semaphore(2)</code>, ¿cuál es el máximo número de corrutinas dentro del bloque <code>async with sem:</code> en cualquier instante?</p>
+  <div class="predict-body">
+    <label for="pred-m18-l5-a">Si lanzas 6 corrutinas con <code>asyncio.Semaphore(2)</code>, ¿cuál es el máximo número de corrutinas dentro del bloque <code>async with sem:</code> en cualquier instante?</label>
+    <textarea id="pred-m18-l5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Como máximo <code>2</code> corrutinas a la vez: el semáforo bloquea a las restantes hasta que alguna libere su permiso.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="asyncio_semaforo.py">
   <textarea class="code-editor" spellcheck="false">import asyncio

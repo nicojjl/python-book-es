@@ -1,4 +1,6 @@
 
+      <h1>Módulo 14 · Lección 3: Administradores de contexto</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,9 +16,7 @@
         </div>
       </section>
 
-      <h1>Módulo 14 · Lección 3: Administradores de contexto</h1>
-
-      <p>Desde el Módulo 9 sabes que abrir un archivo con <code>with open(...) as f:</code> garantiza su cierre pase lo que pase. Pero <code>with</code> no es exclusivo de los archivos: piensa en un <code>with</code> como una <strong>promesa garantizada de configuración y limpieza</strong>. Cada vez que una tarea tiene un «antes» y un «después» obligatorio —abrir y cerrar una conexión, cambiar temporalmente de carpeta, medir una operación o revertir el saldo de una cuenta si falla un paso intermedio—, puedes encapsular esa promesa en tu propio administrador de contexto.</p>
+      <p class="lesson-hook">Desde el Módulo 9 sabes que abrir un archivo con <code>with open(...) as f:</code> garantiza su cierre pase lo que pase. Pero <code>with</code> no es exclusivo de los archivos: piensa en un <code>with</code> como una <strong>promesa garantizada de configuración y limpieza</strong>. Cada vez que una tarea tiene un «antes» y un «después» obligatorio —abrir y cerrar una conexión, cambiar temporalmente de carpeta, medir una operación o revertir el saldo de una cuenta si falla un paso intermedio—, puedes encapsular esa promesa en tu propio administrador de contexto.</p>
 
       <h2>1. Cómo funciona <code>with</code> por dentro: <code>__enter__</code> y <code>__exit__</code></h2>
       <p>En la forma manual, cada persona que usa tu recurso tiene que recordar envolver su código en <code>try / finally</code>. Si creas una clase que implemente dos métodos especiales, Python automatiza esa garantía para siempre:</p>
@@ -26,9 +26,13 @@
       </ul>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Implementamos <code>TransaccionSegura(cuenta)</code>: al entrar guarda una copia del saldo, y si ocurre un error dentro del bloque <code>with</code> restaura el saldo original (<em>rollback</em>) antes de propagar la excepción. ¿Con qué saldo quedará la cuenta tras el error?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-leccion-2-a">Implementamos <code>TransaccionSegura(cuenta)</code>: al entrar guarda una copia del saldo, y si ocurre un error dentro del bloque <code>with</code> restaura el saldo original (<em>rollback</em>) antes de propagar la excepción. ¿Con qué saldo quedará la cuenta tras el error?</label>
+    <textarea id="pred-m14-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Queda con el saldo original intacto gracias al <em>rollback</em> ejecutado en <code>__exit__</code> antes de propagar la excepción.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="contexto_clase_rollback.py">
         <textarea class="code-editor" spellcheck="false">class CuentaSimple:
@@ -64,9 +68,13 @@ print("Saldo final seguro:", cuenta.saldo)</textarea>
       <p>Regla crítica: envuelve siempre el <code>yield</code> en un bloque <code>try / finally</code> dentro de tu función <code>@contextmanager</code>. Si ocurre una excepción dentro del <code>with</code> del usuario, Python la inyecta exactamente en la línea del <code>yield</code>; sin <code>try / finally</code>, tu código de limpieza posterior nunca se ejecutaría.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En <code>bloque_etiquetado(nombre)</code> imprimimos un encabezado antes de <code>yield</code> y un pie en <code>finally</code>. ¿Se imprimirá el pie incluso cuando ocurra una excepción dentro del bloque <code>with</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-leccion-2-b">En <code>bloque_etiquetado(nombre)</code> imprimimos un encabezado antes de <code>yield</code> y un pie en <code>finally</code>. ¿Se imprimirá el pie incluso cuando ocurra una excepción dentro del bloque <code>with</code>?</label>
+    <textarea id="pred-m14-leccion-2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Sí: el bloque <code>finally</code> tras el <code>yield</code> se ejecuta siempre, incluso cuando el cuerpo del <code>with</code> lanza una excepción.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="contextmanager_demo.py">
         <textarea class="code-editor" spellcheck="false">from contextlib import contextmanager

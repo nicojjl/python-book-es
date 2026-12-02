@@ -1,4 +1,6 @@
 
+      <h1>Módulo 16 · Lección 2: Estructuras de datos lineales</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -14,9 +16,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 2: Estructuras de datos lineales</h1>
-
-      <p>Piensa en dos escenas cotidianas en un consultorio de salud en Concepción: por un lado, los pacientes esperan su turno en una fila ordenada donde el primero en llegar es el primero en pasar (<strong>cola FIFO</strong>). Por otro, el botón «Deshacer» del sistema de fichas médicas revierte siempre la última acción registrada (<strong>pila LIFO</strong>). Las listas de Python son arreglos dinámicos excelentes para indexar en <code>O(1)</code>, pero lentos al insertar o borrar al principio (<code>O(n)</code>). Construir pilas, colas y <strong>listas enlazadas</strong> desde cero te enseña exactamente cómo funcionan estas piezas por dentro.</p>
+      <p class="lesson-hook">Piensa en dos escenas cotidianas en un consultorio de salud en Concepción: por un lado, los pacientes esperan su turno en una fila ordenada donde el primero en llegar es el primero en pasar (<strong>cola FIFO</strong>). Por otro, el botón «Deshacer» del sistema de fichas médicas revierte siempre la última acción registrada (<strong>pila LIFO</strong>). Las listas de Python son arreglos dinámicos excelentes para indexar en <code>O(1)</code>, pero lentos al insertar o borrar al principio (<code>O(n)</code>). Construir pilas, colas y <strong>listas enlazadas</strong> desde cero te enseña exactamente cómo funcionan estas piezas por dentro.</p>
 
       <h2>1. Pilas (LIFO) y Colas (FIFO) implementadas desde cero</h2>
       <p><strong>Problema:</strong> atender turnos en orden de llegada sin pagar <code>O(n)</code> en cada extracción del frente. <strong>Idea:</strong> una pila apila y extrae por el extremo superior con <code>append</code> y <code>pop</code> (<code>O(1)</code>). Para una cola propia en <code>O(1)</code> sin usar <code>collections.deque</code>, mantenemos nodos enlazados con dos punteros —<code>frente</code> y <code>final</code>—: encolar añade al <code>final</code> y desencolar avanza <code>frente = frente.siguiente</code> en tiempo constante exacto.</p>
@@ -32,9 +32,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Insertamos <code>"Ana"</code>, <code>"Luis"</code> y <code>"Sofía"</code> en nuestra <code>ColaEnlazada</code> y llamamos dos veces a <code>desencolar()</code>. ¿Quién queda esperando al frente?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-2-a">Insertamos <code>"Ana"</code>, <code>"Luis"</code> y <code>"Sofía"</code> en nuestra <code>ColaEnlazada</code> y llamamos dos veces a <code>desencolar()</code>. ¿Quién queda esperando al frente?</label>
+    <textarea id="pred-m16-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Tras desencolar a <code>"Ana"</code> y <code>"Luis"</code> (orden FIFO), queda esperando al frente <code>"Sofía"</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="pila_y_cola_propias.py">
         <textarea class="code-editor" spellcheck="false">class NodoCola:
@@ -88,9 +92,13 @@ print("Quedan en espera:", len(cola))</textarea>
       <p><strong>Problema:</strong> insertar y eliminar elementos en los extremos o en medio sin mover bloques contiguos de memoria. <strong>Idea:</strong> cada <code>Nodo</code> guarda su <code>valor</code> y una referencia <code>siguiente</code> al próximo nodo. Insertar al inicio cuesta <code>O(1)</code> (solo apuntas <code>nuevo.siguiente = self.cabeza</code>), mientras que buscar o borrar por valor recorre la cadena en <code>O(n)</code>. Al borrar un nodo intermedio, reconectas <code>anterior.siguiente = actual.siguiente</code> para no perder el resto de la lista.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Construimos una <code>ListaEnlazada</code> con <code>10 → 20 → 30</code>, borramos <code>20</code> e insertamos <code>5</code> al inicio. ¿Qué lista devolverá <code>a_lista()</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-2-b">Construimos una <code>ListaEnlazada</code> con <code>10 → 20 → 30</code>, borramos <code>20</code> e insertamos <code>5</code> al inicio. ¿Qué lista devolverá <code>a_lista()</code>?</label>
+    <textarea id="pred-m16-leccion-2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve <code>[5, 10, 30]</code>: primero se elimina el nodo <code>20</code> y luego se enlaza <code>5</code> como nueva cabeza.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="lista_enlazada_completa.py">
         <textarea class="code-editor" spellcheck="false">class Nodo:

@@ -51,13 +51,17 @@
     </ul>
   </div>
 </section>
-<p>Escribir ejercicios aislados de veinte líneas te enseña la sintaxis. Sin embargo, construir una aplicación completa desde cero exige algo distinto: <strong>planificar antes de programar</strong>, separar responsabilidades en módulos, manejar errores sin perder datos y demostrar con pruebas automatizadas que cada requisito funciona. En este proyecto final elegirás una de las tres opciones documentadas en <code>docs/PORTAFOLIO.md</code> y validarás la opción oficial directamente aquí en el navegador.</p>
+<p class="lesson-hook">Escribir ejercicios aislados de veinte líneas te enseña la sintaxis. Sin embargo, construir una aplicación completa desde cero exige algo distinto: <strong>planificar antes de programar</strong>, separar responsabilidades en módulos, manejar errores sin perder datos y demostrar con pruebas automatizadas que cada requisito funciona. En este proyecto final elegirás una de las tres opciones documentadas en <code>docs/PORTAFOLIO.md</code> y validarás la opción oficial directamente aquí en el navegador.</p>
 <h2>1. Guía de planificación: descomponer, listar riesgos y entregar por hitos</h2>
 <p>Antes de abrir el editor, divide el problema en tres capas claras: <strong>ingesta/limpieza</strong> (leer datos externos sin confiar en ellos), <strong>núcleo de negocio</strong> (reglas exactas con <code>Decimal</code> e invariantes protegidas) e <strong>interfaz</strong> (API pura <code>manejar</code>, CLI <code>argparse</code> o reporte). Anota los riesgos principales desde el día uno —por ejemplo, celdas vacías en CSV, stock insuficiente en ventas simultáneas o duplicados— y define entregas cortas por hitos. Hito 1 (esqueleto + pruebas base), Hito 2 (reglas de negocio + errores), Hito 3 (reporte + documentación).</p>
 <p>La opción oficial evaluable automáticamente en este entorno es el <strong>Gestor de Feria Agrícola con API pura y Reporte Estadístico</strong> (Opción A), que combina OOP, validación de JSON/CSV, <code>Decimal</code>, <code>statistics</code> y enrutamiento HTTP sin red.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si un cliente envía <code>POST /ventas</code> pidiendo 10 unidades de un producto que solo tiene 4 en stock, ¿qué código HTTP debe responder la API y qué valor debe conservar el stock?</p>
+  <div class="predict-body">
+    <label for="pred-mportafolio-guia-a">Si un cliente envía <code>POST /ventas</code> pidiendo 10 unidades de un producto que solo tiene 4 en stock, ¿qué código HTTP debe responder la API y qué valor debe conservar el stock?</label>
+    <textarea id="pred-mportafolio-guia-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Responde <code>409 Conflict</code> (o <code>422</code> según la regla de negocio) y el stock permanece intacto en <code>4</code> unidades.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="portafolio_arquitectura_feria.py">
   <textarea class="code-editor" spellcheck="false">from decimal import Decimal

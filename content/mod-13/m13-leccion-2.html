@@ -1,4 +1,6 @@
 
+      <h1>Módulo 13 · Lección 3: Propiedades y tipos de métodos</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 3: Propiedades y tipos de métodos</h1>
-
-      <p>En la primera versión de una cuenta bancaria dejaste <code>self.saldo</code> como un atributo público cualquiera. Dos meses después, alguien del equipo escribe <code>cuenta.saldo = -50000</code> por error y rompe todas las reglas del negocio. En Java te obligarían desde el día uno a escribir <code>getSaldo()</code> y <code>setSaldo()</code> en todas partes. En Python empiezas con atributos simples y, cuando necesitas validación o cálculo dinámico, los conviertes en <strong>propiedades</strong> (<code>@property</code>) sin cambiar ni una sola línea del código cliente que lee <code>cuenta.saldo</code>.</p>
+      <p class="lesson-hook">En la primera versión de una cuenta bancaria dejaste <code>self.saldo</code> como un atributo público cualquiera. Dos meses después, alguien del equipo escribe <code>cuenta.saldo = -50000</code> por error y rompe todas las reglas del negocio. En Java te obligarían desde el día uno a escribir <code>getSaldo()</code> y <code>setSaldo()</code> en todas partes. En Python empiezas con atributos simples y, cuando necesitas validación o cálculo dinámico, los conviertes en <strong>propiedades</strong> (<code>@property</code>) sin cambiar ni una sola línea del código cliente que lee <code>cuenta.saldo</code>.</p>
 
       <h2>1. Encapsulación pythónica con <code>@property</code> y <em>setters</em></h2>
       <p>Observa primero el enfoque manual: escribir métodos <code>obtener_saldo()</code> y <code>fijar_saldo(valor)</code> vuelve más verbosa toda la interfaz. Con <code>@property</code> expones un método como si fuera un atributo normal, guardando el estado real en un atributo interno con guion bajo (<code>self._saldo</code>). Si solo defines <code>@property</code> sin <code>@saldo.setter</code>, el atributo queda <strong>de solo lectura</strong>. Si defines <code>@saldo.setter</code>, puedes validar cualquier asignación <code>obj.saldo = valor</code> antes de guardarla.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>La clase <code>Boveda</code> protege <code>_saldo</code> con <code>@property</code> y valida en <code>@saldo.setter</code> que no sea negativo. ¿Qué ocurre al asignar <code>boveda.saldo = 25000</code> y luego intentar <code>boveda.saldo = -100</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-2-a">La clase <code>Boveda</code> protege <code>_saldo</code> con <code>@property</code> y valida en <code>@saldo.setter</code> que no sea negativo. ¿Qué ocurre al asignar <code>boveda.saldo = 25000</code> y luego intentar <code>boveda.saldo = -100</code>?</label>
+    <textarea id="pred-m13-leccion-2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La primera asignación actualiza <code>_saldo</code> a <code>25000</code>; la segunda dispara la validación del setter y lanza <code>ValueError</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="property_boveda.py">
         <textarea class="code-editor" spellcheck="false">class Boveda:
@@ -82,9 +86,13 @@ c.saldo = 9999</textarea>
       </ul>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Creamos una cuenta usando <code>Cuenta.desde_texto("Camila:18000")</code> y validamos montos con <code>Cuenta.es_monto_valido(-5)</code>. ¿Qué clase devuelve <code>desde_texto</code> si la invocamos desde una subclase <code>CuentaVIP</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-leccion-2-b">Creamos una cuenta usando <code>Cuenta.desde_texto("Camila:18000")</code> y validamos montos con <code>Cuenta.es_monto_valido(-5)</code>. ¿Qué clase devuelve <code>desde_texto</code> si la invocamos desde una subclase <code>CuentaVIP</code>?</label>
+    <textarea id="pred-m13-leccion-2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve una instancia de <code>CuentaVIP</code> porque <code>@classmethod</code> recibe <code>cls</code> y construye el objeto usando la subclase invocada.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="classmethod_staticmethod.py">
         <textarea class="code-editor" spellcheck="false">class Cuenta:

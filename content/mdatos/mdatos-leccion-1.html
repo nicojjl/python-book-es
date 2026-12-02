@@ -13,13 +13,17 @@
     </ul>
   </div>
 </section>
-<p>Imagina que administras una feria libre en Valdivia y recibes cada domingo una planilla CSV con los puestos, productos vendidos y montos recaudados. Algunos nombres traen comas adentro (como <code>"Miel, frasco 500g"</code>) y algunas filas tienen celdas vacías. Antes de calcular cualquier total o promedio, necesitas leer esa tabla con precisión sin partir columnas por error ni perder centavos en redondeos binarios.</p>
+<p class="lesson-hook">Imagina que administras una feria libre en Valdivia y recibes cada domingo una planilla CSV con los puestos, productos vendidos y montos recaudados. Algunos nombres traen comas adentro (como <code>"Miel, frasco 500g"</code>) y algunas filas tienen celdas vacías. Antes de calcular cualquier total o promedio, necesitas leer esa tabla con precisión sin partir columnas por error ni perder centavos en redondeos binarios.</p>
 <h2>1. Modelo mental: la tabla como hoja de cálculo</h2>
 <p>Piensa en un conjunto de datos tabulares como una <strong>hoja de cálculo ordenada</strong>: cada <strong>fila</strong> representa una observación individual (una venta, un día de medición o un asistente a un taller). Además, cada <strong>columna</strong> representa un atributo del mismo tipo (fecha, categoría, monto). En Python estándar, la representación más natural es una lista de diccionarios (<code>list[dict]</code>), exactamente lo que entrega <code>csv.DictReader</code>.</p>
 <p>Todos los conjuntos de esta ruta son <strong>datos de ejemplo inventados</strong> cargados como cadenas CSV en <code>io.StringIO</code>, lo que garantiza que corran de forma idéntica en tu navegador y en Python local. Al leerlos con <code>csv.DictReader</code>, cada columna llega como cadena de texto (<code>str</code>), por lo que tú decides explícitamente qué columnas convertir a entero, fecha o <code>Decimal</code>.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si una fila CSV dice <code>2026-11-01,"Miel, 500g",4800</code>, ¿cuántas columnas devuelve <code>linea.split(',')</code> frente a <code>csv.reader</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mdatos-leccion-1-a">Si una fila CSV dice <code>2026-11-01,"Miel, 500g",4800</code>, ¿cuántas columnas devuelve <code>linea.split(',')</code> frente a <code>csv.reader</code>?</label>
+    <textarea id="pred-mdatos-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>linea.split(',')</code> parte la coma interna y devuelve <code>4</code> columnas; <code>csv.reader</code> respeta las comillas y devuelve <code>3</code>.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="csv_dictreader_comillas.py">
   <textarea class="code-editor" spellcheck="false">import csv

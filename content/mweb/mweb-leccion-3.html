@@ -13,13 +13,17 @@
     </ul>
   </div>
 </section>
-<p>Si escribes una función que consulta tarifas de un colectivo rural o el catálogo de una feria agrícola llamando directamente a internet en cada línea, tus pruebas unitarias fallarán cada vez que se corte el Wi-Fi o cambie el servidor externo. La solución profesional consiste en recibir el <strong>transporte</strong> como parámetro: una función que simula el envío HTTP y permite probar éxito, errores <code>404</code>, caídas <code>500</code>, JSON roto y <em>timeouts</em> de manera 100 % determinista.</p>
+<p class="lesson-hook">Si escribes una función que consulta tarifas de un colectivo rural o el catálogo de una feria agrícola llamando directamente a internet en cada línea, tus pruebas unitarias fallarán cada vez que se corte el Wi-Fi o cambie el servidor externo. La solución profesional consiste en recibir el <strong>transporte</strong> como parámetro: una función que simula el envío HTTP y permite probar éxito, errores <code>404</code>, caídas <code>500</code>, JSON roto y <em>timeouts</em> de manera 100 % determinista.</p>
 <h2>1. El patrón de transporte inyectable</h2>
 <p>Imagina que tu cliente llama a <code>transporte(metodo, url, cabeceras, cuerpo, timeout=2.0)</code> y espera recibir un diccionario <code>{"estado": int, "cuerpo": str}</code> (o una excepción como <code>TimeoutError</code> o <code>OSError</code>). Al separar el <em>qué pedir y cómo interpretar</em> del <em>cómo viajar por la red</em>, el mismo código funciona tanto con respuestas simuladas en el navegador como conectado a <code>urllib.request</code> en tu computador.</p>
 <p>Cuando diseñes funciones cliente, devuelve siempre una estructura predecible (por ejemplo un diccionario con clave booleana <code>"ok"</code>) en lugar de propagar excepciones crudas de red hacia la interfaz de usuario. Así quien llama a tu cliente puede mostrar un aviso amigable ante un corte temporal sin cerrar el programa.</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si el transporte devuelve <code>{'estado': 200, 'cuerpo': '{roto'}</code>, ¿tu cliente debe lanzar <code>JSONDecodeError</code> sin control o devolver un error estructurado claro?</p>
+  <div class="predict-body">
+    <label for="pred-mweb-leccion-3-a">Si el transporte devuelve <code>{'estado': 200, 'cuerpo': '{roto'}</code>, ¿tu cliente debe lanzar <code>JSONDecodeError</code> sin control o devolver un error estructurado claro?</label>
+    <textarea id="pred-mweb-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Debe capturar <code>JSONDecodeError</code> y devolver un error estructurado claro para que el cliente no se caiga sin control.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="cliente_transporte_inyectable.py">
   <textarea class="code-editor" spellcheck="false">import json

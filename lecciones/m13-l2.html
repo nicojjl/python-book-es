@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 2. Contenedores y operadores — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores (M12-L4) Al terminar esta lección podrás: Integrar tus..." />
+  <meta name="description" content="Módulo 13 · Lección 2: Contenedores y operadores ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-l2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 2. Contenedores y operadores — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores (M12-L4) Al terminar esta lección podrás: Integrar tus..." />
+  <meta property="og:description" content="Módulo 13 · Lección 2: Contenedores y operadores ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-l2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 2. Contenedores y operadores — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores (M12-L4) Al terminar esta lección podrás: Integrar tus..." />
+  <meta name="twitter:description" content="Módulo 13 · Lección 2: Contenedores y operadores ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Contenedores y operadores","description":"⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores (M12-L4) Al terminar esta lección podrás: Integrar tus...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 2. Contenedores y operadores","description":"Módulo 13 · Lección 2: Contenedores y operadores ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Representación y comparaciones (M13-L1) y Generadores...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-l2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m13-l2";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 13 · Lección 2: Contenedores y operadores</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 13 · Lección 2: Contenedores y operadores</h1>
-
-      <p>Piensa en una cartelera de movimientos bancarios o un mazo de cartas de truco argentino. En vez de obligar a quien usa tu clase a escribir <code>len(cuenta.movimientos)</code> o <code>for m in cuenta.obtener_todos():</code>, ¿no sería mucho más natural escribir <code>len(cuenta)</code>, <code>cuenta[0]</code>, <code>for m in cuenta:</code> y <code>monto1 + monto2</code>? Python no reserva esos operadores solo para listas y números incorporados: cualquier clase puede adoptarlos implementando el <strong>protocolo contenedor</strong> y los métodos aritméticos.</p>
+      <p class="lesson-hook">Piensa en una cartelera de movimientos bancarios o un mazo de cartas de truco argentino. En vez de obligar a quien usa tu clase a escribir <code>len(cuenta.movimientos)</code> o <code>for m in cuenta.obtener_todos():</code>, ¿no sería mucho más natural escribir <code>len(cuenta)</code>, <code>cuenta[0]</code>, <code>for m in cuenta:</code> y <code>monto1 + monto2</code>? Python no reserva esos operadores solo para listas y números incorporados: cualquier clase puede adoptarlos implementando el <strong>protocolo contenedor</strong> y los métodos aritméticos.</p>
 
       <h2>1. Protocolo contenedor: <code>__len__</code>, <code>__getitem__</code>, <code>__iter__</code> y <code>__contains__</code></h2>
       <p>En la versión manual, cada operación exige recordar nombres de métodos distintos (<code>cantidad()</code>, <code>obtener(i)</code>, <code>existe(x)</code>). Al implementar los métodos <span lang="en">dunder</span> estándar, tu clase se integra de golpe con todo el ecosistema de Python (<code>len()</code>, rebanadas <code>c[:2]</code>, <code>for</code>, <code>in</code> y <code>bool()</code>):</p>
@@ -66,9 +66,13 @@
       </ul>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En el playground siguiente creamos un <code>LibroMovimientos</code> con tres registros. ¿Qué imprimirá <code>len(libro)</code>, <code>libro[-1]</code> y <code>"café" in libro</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-l2-a">En el playground siguiente creamos un <code>LibroMovimientos</code> con tres registros. ¿Qué imprimirá <code>len(libro)</code>, <code>libro[-1]</code> y <code>"café" in libro</code>?</label>
+    <textarea id="pred-m13-l2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>len(libro)</code> devuelve <code>3</code>, <code>libro[-1]</code> devuelve el último registro y <code>"café" in libro</code> evalúa la pertenencia mediante <code>__contains__</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="protocolo_contenedor.py">
         <textarea class="code-editor" spellcheck="false">class LibroMovimientos:
@@ -107,9 +111,13 @@ for item in libro:
       <p>Sumar dos objetos de dominio —como dos <code>Dinero</code> o dos <code>Fraccion</code>— se expresa con <code>__add__(self, otro)</code>. Hay dos reglas de oro: primera, <code>a + b</code> <strong>nunca debe mutar</strong> a <code>a</code> ni a <code>b</code>, sino devolver una instancia nueva; segunda, si <code>otro</code> no es del tipo esperado, devuelve <code>NotImplemented</code> para que Python lance un <code>TypeError</code> claro.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Sumamos <code>Dinero(12000, "CLP") + Dinero(3500, "CLP")</code>. ¿Cambia el valor de <code>d1</code> después de la suma?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m13-l2-b">Sumamos <code>Dinero(12000, "CLP") + Dinero(3500, "CLP")</code>. ¿Cambia el valor de <code>d1</code> después de la suma?</label>
+    <textarea id="pred-m13-l2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> No: <code>__add__</code> devuelve una nueva instancia de <code>Dinero</code> con <code>15500</code> y deja intacto a <code>d1</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="operador_add.py">
         <textarea class="code-editor" spellcheck="false">class Dinero:

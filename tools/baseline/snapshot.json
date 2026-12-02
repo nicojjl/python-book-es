@@ -77,7 +77,7 @@
       ]
     },
     "m1-leccion-3": {
-      "htmlSha256": "6a97c04f68b308d3aadb15a8659f6edda103b78f97ee0e65d7f8ddb176ba9690",
+      "htmlSha256": "4fcbdebda2fffdc65ded9937889070b2a22b332adb15a308e0b2fa18a9ddee09",
       "widgets": [
         "exercise:ej-m1-p3",
         "exercise:ej-m1-p4",
@@ -719,7 +719,7 @@
       ]
     },
     "m9-leccion-1": {
-      "htmlSha256": "3ef9ec04c07b91a0c9f93daeee63a7be05e7f0bdb0485a83d9ee26507afb9604",
+      "htmlSha256": "7c82c5036e21cdbbe630adad0c678ceb60f6338b2f3781905e22dda5ab787755",
       "widgets": [
         "exercise:ej-m9-p1",
         "exercise:ej-m9-p2",
@@ -728,7 +728,7 @@
       ]
     },
     "m9-leccion-2": {
-      "htmlSha256": "fb9a3e5fb7706bbf1af326a21420415d4383478d1128cfafe4674644b8544b87",
+      "htmlSha256": "f65adb4acf4c11c84396efeed4b34c8ced6c3254d3d0359207893fd87fd26340",
       "widgets": [
         "exercise:ej-m9-p3",
         "exercise:ej-m9-p4",
@@ -742,7 +742,7 @@
       ]
     },
     "m9-leccion-3": {
-      "htmlSha256": "f4dbce861a923834079ee3a499b33330824897ad63e6f98acb745be9bbb7d7d6",
+      "htmlSha256": "c8816dcf84f738eca7bee5993556c404229c4b2cb6df2d02401fa7ef4c54436b",
       "widgets": [
         "exercise:ej-m9-p10",
         "exercise:ej-m9-p6",
@@ -754,7 +754,7 @@
       ]
     },
     "m9-leccion-4": {
-      "htmlSha256": "ef3afb1dd8e6b1f61f689cf9cfc92afd4438f25d1adb0e697caa46343aa08d2e",
+      "htmlSha256": "aadc490db36685deec607554567ac8f5b7731998241b2dc4e6a70f1ced8fe022",
       "widgets": [
         "exercise:ej-m9-p11",
         "exercise:ej-m9-p12",
@@ -763,7 +763,7 @@
       ]
     },
     "m9-resumen": {
-      "htmlSha256": "c0de4ca24830d45f67a55a2af70342d25933b3cef6d184ae76a061b6a7b1ee05",
+      "htmlSha256": "6cb839b44939960d494cac20fec0debd120da38c6fce7e3808d59fb7af5fe156",
       "widgets": [
         "m9-b1",
         "m9-b2",
@@ -776,7 +776,7 @@
       ]
     },
     "m9-proyecto-3": {
-      "htmlSha256": "442591a6806f9127552b2ed018a8386b365494e00dbb4174594ac454f7fc6d9d",
+      "htmlSha256": "df17d70c2449b2dd3af8cca3a06a775d38407a5fb2a9ee5879de291681f9ad56",
       "widgets": [
         "exercise:ej-m9-p3-1",
         "exercise:ej-m9-p3-2",
@@ -831,7 +831,7 @@
       ]
     },
     "m11-leccion-1": {
-      "htmlSha256": "542cf7637db8283b087154b4cbc53fc5ee47783ba34f581dfde7cc91adf52169",
+      "htmlSha256": "467b4a37b0bb11e9732a4b565509a445c15f60c06a98025fd4dee0b67d83a1a7",
       "widgets": [
         "exercise:ej-e11-1",
         "exercise:ej-e11-2",
@@ -839,7 +839,7 @@
       ]
     },
     "m11-leccion-2": {
-      "htmlSha256": "92be57cd5b83eb0f0a6004a53b1c063de267443d3be6864c918f135580430d46",
+      "htmlSha256": "bf61b38d423429b00f9513d54d0c1195d1b45891d1afe89b521db5361f9426a9",
       "widgets": [
         "exercise:ej-e11-3",
         "exercise:ej-e11-4",
@@ -849,7 +849,7 @@
       ]
     },
     "m11-leccion-3": {
-      "htmlSha256": "8c284c780a1758e76205b5f029b94283e75e7c17be4ae2402a160fd3c9e6db7d",
+      "htmlSha256": "d043879f138404491f4f4d6b509bae8dada852a06ef39b7709aa7562352635fe",
       "widgets": [
         "exercise:ej-e11-6",
         "exercise:ej-e11-7",
@@ -860,7 +860,7 @@
       ]
     },
     "m11-leccion-4": {
-      "htmlSha256": "fff746aae55fb231cf2b2e825ce2837d7ebf3f2c2b5a4dfe171a05c049805747",
+      "htmlSha256": "2c629a3f8618b7f38d92bd18ec9aa3820dd68b4821367ed7815a1632e2be5025",
       "widgets": [
         "exercise:ej-e11-8",
         "exercise:ej-m11-4-2",
@@ -943,7 +943,7 @@
       ]
     },
     "m13-leccion-1": {
-      "htmlSha256": "f83b6f01159a6b54479fc37015855869d1093886cd069beda94d9f6e040e8f7e",
+      "htmlSha256": "c147e68ead820be25a1ab9e8beda116d93a668955d4170fe8282658022f89afe",
       "widgets": [
         "exercise:ej-e13-1",
         "exercise:ej-m13-1-2",
@@ -951,21 +951,21 @@
       ]
     },
     "m13-l2": {
-      "htmlSha256": "1d2345b593e0e619cf6c9616c079a45e21041bc67a97a66f2faa3adac6a25cc7",
+      "htmlSha256": "f7c9c8579dcf9ae1053c3db7edfdfd35b084fcc8903195e0b68cea29f4eeb8bf",
       "widgets": [
         "exercise:ej-e13-2",
         "exercise:ej-m13-2-2"
       ]
     },
     "m13-leccion-2": {
-      "htmlSha256": "7def8fab90368b46cc74faae74b1850f7fd077c6b223067b33e1aa9e592fa6a3",
+      "htmlSha256": "483355258c33529cb93449c2734dc03ef2d43cdaa6a19f2a0d72248dc98318b4",
       "widgets": [
         "exercise:ej-e13-3",
         "exercise:ej-e13-4"
       ]
     },
     "m13-leccion-3": {
-      "htmlSha256": "506330b45490c9ba61e2b20c5ca114056ced4d7bbfe37ee27823140b67fa8336",
+      "htmlSha256": "7298bfa271e0d29fd102a52d108f36b269292165458266b39d376e75a6a9e94a",
       "widgets": [
         "exercise:ej-e13-5",
         "exercise:ej-m13-4-2",
@@ -974,14 +974,14 @@
       ]
     },
     "m13-l5": {
-      "htmlSha256": "34024bd11751f8c5dfe036a546e68196cc11c93780cb8723d38e8e9f55f84ffd",
+      "htmlSha256": "1b543e6645b96712147bdd87159c07d95663f2ecda440b70c87570e7d84ab9e9",
       "widgets": [
         "exercise:ej-e13-6",
         "exercise:ej-m13-5-2"
       ]
     },
     "m13-leccion-4": {
-      "htmlSha256": "0ed9df006ee03cb83bbc69c45083f90e53fcc34b583a49434d7707a2e1b9e7e0",
+      "htmlSha256": "190810aa3f4724d7eba756141f51eaffd876179a002bc3adec73bfeceeb44ca1",
       "widgets": [
         "exercise:ej-e13-7",
         "exercise:ej-m13-6-2"
@@ -1000,7 +1000,7 @@
       ]
     },
     "m13-proyecto-minibanco": {
-      "htmlSha256": "5b9ac7d84329b44a96d4a7e1c501cb16bafef954dc10b0e19a11324028d3246f",
+      "htmlSha256": "4e4d83252c97d740d1faa1a285d3ae3da0072868e3dff977603afbc6ebbd871e",
       "widgets": [
         "exercise:ej-m13-mb-1",
         "exercise:ej-m13-mb-2",
@@ -1009,7 +1009,7 @@
       ]
     },
     "m14-leccion-1": {
-      "htmlSha256": "6a36a316a8c9e00a74b8d98af2a3b5ef574ebf13dc71b99bd0f7baff1fc81eea",
+      "htmlSha256": "9de7d1574a3289a2021053156c49e4bdb24ff39db06057825fa472cb38351dbe",
       "widgets": [
         "exercise:ej-m14-1-1",
         "exercise:ej-m14-1-2",
@@ -1017,35 +1017,35 @@
       ]
     },
     "m14-l2": {
-      "htmlSha256": "754be4eab1472b5590dac404080248d3400e078abc2e9e2298e18f2a5fbb163f",
+      "htmlSha256": "c834875be11ec34a6871472d54d04739e048dd326d256385613f354c3892631b",
       "widgets": [
         "exercise:ej-e14-1",
         "exercise:ej-e14-2"
       ]
     },
     "m14-leccion-2": {
-      "htmlSha256": "bc0f5e8a86b31402ec4ed55d1e662d75d0628556b9118528c252d9865a86ca66",
+      "htmlSha256": "4d27d564a8dc1aa35b7d92931921df7ae41bd4a3544d732a3d1a6d7b8b3a2755",
       "widgets": [
         "exercise:ej-e14-3",
         "exercise:ej-e14-4"
       ]
     },
     "m14-leccion-3": {
-      "htmlSha256": "ea806990364af8f80d81a2a20fcf4dd06abcc97ee88117754825bcb03c86f217",
+      "htmlSha256": "0e8c0688084ee3cc63a2c117a1b2ae9e4b8e6f3b3bf05110ed7d528bfb0ec9dd",
       "widgets": [
         "exercise:ej-e14-5",
         "exercise:ej-m14-4-2"
       ]
     },
     "m14-leccion-4": {
-      "htmlSha256": "4934c3d0bda3572924b3b9e11f7d97c87bc1639c308181d3c173e6c3d4b98815",
+      "htmlSha256": "d7f8d5816ea7d49b213e2c38a11e551972cd550faaa14f747fc1cbfbf64b53b3",
       "widgets": [
         "exercise:ej-e14-6",
         "exercise:ej-m14-5-2"
       ]
     },
     "m14-l6": {
-      "htmlSha256": "6305a1230efdc86e6dc8b41526090994a61f8cc0aec81697a50032b9e5f37e2f",
+      "htmlSha256": "3e0acbacb213797529dded3bf774965e526b24d5423db6c1f723d570caa51d54",
       "widgets": [
         "exercise:ej-e14-7",
         "exercise:ej-m14-6-2"
@@ -1064,7 +1064,7 @@
       ]
     },
     "m14-proyecto-minibanco-v2": {
-      "htmlSha256": "8b6d2741b8c2c4ca128464b7ba11c458838f66d923abb4f2ca5512f329e9052d",
+      "htmlSha256": "b2895afc6916afdba9cfaa258236d4be5120ab63664bbafdfcf48536c3b76312",
       "widgets": [
         "exercise:ej-m14-mb-1",
         "exercise:ej-m14-mb-2",
@@ -1073,7 +1073,7 @@
       ]
     },
     "m15-leccion-1": {
-      "htmlSha256": "014cb7eff8fff14278e5d913007e02f4c701d9bb569a9912540536f35e2ae23e",
+      "htmlSha256": "1ba7372b0370cec47462e5a4e8379e67cbde5e0fe06238faeddf93ea62e05462",
       "widgets": [
         "exercise:ej-e15-1",
         "exercise:ej-e15-2",
@@ -1081,7 +1081,7 @@
       ]
     },
     "m15-l2": {
-      "htmlSha256": "d0e650958e83d252d5b5a54700ffc7537f54076f3248da449af1476dc84d4eeb",
+      "htmlSha256": "c0f90a55ac02e97282837bff43d14ed67a46e6b061d0d5fa9051af90668413bc",
       "widgets": [
         "exercise:ej-m15-2-1",
         "exercise:ej-m15-2-2",
@@ -1089,7 +1089,7 @@
       ]
     },
     "m15-leccion-2": {
-      "htmlSha256": "a9bc9bc39a8358c4454d39a29f6cb2bbbcbed613ad701d8282121e8172a833ab",
+      "htmlSha256": "95877253a0e19358fc0114fd19e7446d10f0da348c38ca7ff731c68c351e2c10",
       "widgets": [
         "exercise:ej-e15-3",
         "exercise:ej-e15-4",
@@ -1098,7 +1098,7 @@
       ]
     },
     "m15-leccion-3": {
-      "htmlSha256": "8ed2a475a83ddc9781569f0cac58126292a1c5cbb3e78b7c3f2b182472040022",
+      "htmlSha256": "c41e86f7a2c487c0a3fdc89103d0af6c5079f2a4804c5bac8d07d3bb2741fbcb",
       "widgets": [
         "exercise:ej-e15-5",
         "exercise:ej-e15-6",
@@ -1106,7 +1106,7 @@
       ]
     },
     "m15-leccion-4": {
-      "htmlSha256": "1437eb498f0e9e468c16deba95571e7aa77ee41f8335c3f3990218f7ceccbc9b",
+      "htmlSha256": "b8c4bec06fd8db523c658f772e9e70e07039ff0f62ea4f60291547879a228f84",
       "widgets": [
         "exercise:ej-e15-7",
         "exercise:ej-e15-8",
@@ -1115,7 +1115,7 @@
       ]
     },
     "m15-leccion-5": {
-      "htmlSha256": "fd2acbcdd1df5ca9426f9c585075b9989e382b6f1a2afc6a7b8c693a8b126843",
+      "htmlSha256": "4bd8892af16673a40827fe0ff62a97f7221d3652d6a4eee7f10a8c875a28bcd9",
       "widgets": [
         "exercise:ej-e15-10",
         "exercise:ej-e15-11",
@@ -1137,7 +1137,7 @@
       ]
     },
     "m15-proyecto-minibanco-v3": {
-      "htmlSha256": "08a3c663e9aa8ee1fde20adf9d61862e0a1c25941e2793df57abdac1d9c28a25",
+      "htmlSha256": "5cc46e2c879d523502bc69afb8185719630335574ef8583b52cd77823a1dcf26",
       "widgets": [
         "exercise:ej-m15-mb-1",
         "exercise:ej-m15-mb-2",
@@ -1145,7 +1145,7 @@
       ]
     },
     "m16-leccion-1": {
-      "htmlSha256": "ae1b8e71c5b919f070fbc76df848286713beee6881afa410ec57c13abb897438",
+      "htmlSha256": "8671cdea783a6cf8e8399252ae44f87666a161e9b14b6d89425df1111fb34fec",
       "widgets": [
         "exercise:ej-e16-1",
         "exercise:ej-e16-2",
@@ -1154,7 +1154,7 @@
       ]
     },
     "m16-leccion-2": {
-      "htmlSha256": "502c4bba5550b96dea85dbc9e92c59fd36d53ef1a904dd5e6e0c69e2b6b39a76",
+      "htmlSha256": "d254b17382667e5f8814e6bf12eeb5dea75dab9204eb1a6e206613b376a9be44",
       "widgets": [
         "exercise:ej-e16-3",
         "exercise:ej-e16-4",
@@ -1163,14 +1163,14 @@
       ]
     },
     "m16-l3": {
-      "htmlSha256": "97f219f69fc50ce62d35fe981a517cb324cebd782560b7b67677373c8444a82b",
+      "htmlSha256": "1239d29bdd6e10fcfc263fde761baa1a314f36704208d981cbe19375c129d183",
       "widgets": [
         "exercise:ej-e16-6",
         "exercise:ej-m16-3-2"
       ]
     },
     "m16-leccion-3": {
-      "htmlSha256": "cd69ba46278bbaf859567e193f1e202a8ae1cae6f9a169d44e58a33edd9a3331",
+      "htmlSha256": "c716fee68cc6e429b54ffa0609f6e6aebbb6ba8d04618639dfc61c1901449b27",
       "widgets": [
         "exercise:ej-e16-10",
         "exercise:ej-e16-7",
@@ -1180,7 +1180,7 @@
       ]
     },
     "m16-leccion-4": {
-      "htmlSha256": "3931116c63643f4ad10f20e880b1972b35387b7f982d96c26d2ecaa05414d715",
+      "htmlSha256": "5f58ad7bfbf27255ff6a221e69e5c9dfd6c0201826b44ed405862196b848d51d",
       "widgets": [
         "exercise:ej-e16-11",
         "exercise:ej-e16-12",
@@ -1189,7 +1189,7 @@
       ]
     },
     "m16-leccion-5": {
-      "htmlSha256": "ffda445af88dc593cb27b7efdd1e6ce426956e0fbfc90d6c7f86922d9a65916a",
+      "htmlSha256": "32070cae8b5892c1a926c6763995cacb103fb3f49bc2e3363263cc779b8b1ec5",
       "widgets": [
         "exercise:ej-e16-14",
         "exercise:ej-e16-15",
@@ -1198,14 +1198,14 @@
       ]
     },
     "m16-l7": {
-      "htmlSha256": "e741c3c347fa201bc792a5edb13ffc53ce571a26dc79697f279155331df6720a",
+      "htmlSha256": "534cc02fe8d036e8d9bd8ca782049aeb1f48d5e3a90b65abc832a24197342d59",
       "widgets": [
         "exercise:ej-e16-20",
         "exercise:ej-m16-7-2"
       ]
     },
     "m16-leccion-6": {
-      "htmlSha256": "0517b8d522e863d9ebe62d2f579f34aaae3ddbc890b2917edbf9894663befc20",
+      "htmlSha256": "4089c1d89797d3dfe0514def0a3ab54d873cb3f961fb88fdb6072348586af8d9",
       "widgets": [
         "exercise:ej-e16-17",
         "exercise:ej-e16-18",
@@ -1227,7 +1227,7 @@
       ]
     },
     "m16-proyecto-minibanco-v4": {
-      "htmlSha256": "687a3482d5d9abfa096344f55708d21f820704dbd6ad3f64a9760d071caa2e8f",
+      "htmlSha256": "1cb7819b375b822dc1b5eabfd7bde730c73d64782447a3f64f5bce58fdf3455b",
       "widgets": [
         "exercise:ej-m16-mb-1",
         "exercise:ej-m16-mb-2",
@@ -1236,14 +1236,14 @@
       ]
     },
     "m17-leccion-1": {
-      "htmlSha256": "9ddc8d69ea43ec55b1cacf8e4f72e334736e02611df050b06c888c02cb6dec98",
+      "htmlSha256": "fd294e9a0700a8dcf346ced3f713f56ec8b5f0a5733a94b2f5a3f76478fb6726",
       "widgets": [
         "exercise:ej-e17-2",
         "exercise:ej-m17-1-2"
       ]
     },
     "m17-l2": {
-      "htmlSha256": "15d7fc792d3be8b67fd07d55f3903f681cb6dbbc225f1e37ede9532814d5bc00",
+      "htmlSha256": "f74a32ba13c074b422da8fa580247b9398ce69a6efb5a35d1910eac67e4870bd",
       "widgets": [
         "exercise:ej-e17-1",
         "exercise:ej-m17-2-2",
@@ -1251,7 +1251,7 @@
       ]
     },
     "m17-leccion-2": {
-      "htmlSha256": "ba23991116e602d83b8e959f022f233ae783423e198f6faea6ccd8e495decbd0",
+      "htmlSha256": "5206e72c9be9ab6eb2082b32e24429e0c07872058961627b4b82f8d89f5eadf1",
       "widgets": [
         "exercise:ej-e17-3",
         "exercise:ej-e17-4",
@@ -1261,7 +1261,7 @@
       ]
     },
     "m17-l4": {
-      "htmlSha256": "a74f7ff594488b228ffc6a7e73c17abc95736a6b380187c2c5213a70c84cbca7",
+      "htmlSha256": "6182a69a7fbf62035ca3c72ab084abe2f93a24cbd5d46ee06a120a5f679f2776",
       "widgets": [
         "exercise:ej-e17-5",
         "exercise:ej-e17-6",
@@ -1270,7 +1270,7 @@
       ]
     },
     "m17-leccion-3": {
-      "htmlSha256": "e13c18771fb44e8b9d4b32ae3ccf793836e2f831811c4c3100a07135f2e45e3e",
+      "htmlSha256": "5ce2c9fd956fd742b3079bf2291fefbaaa5d934fa4b1a5645ef849cc8aeeb685",
       "widgets": [
         "exercise:ej-e17-8",
         "exercise:ej-m17-5-2"
@@ -1288,7 +1288,7 @@
       ]
     },
     "m17-proyecto-minibanco-v5": {
-      "htmlSha256": "b3642fc6430a8762a5582f96b67c94b9abc3dfa6e8db5a82bf0bb38d8ea20caf",
+      "htmlSha256": "aa54b11bb270635258af409742edd61624cc8d0c813c9bcfd76c609319c3f334",
       "widgets": [
         "exercise:ej-m17-mb-1",
         "exercise:ej-m17-mb-2",
@@ -1296,7 +1296,7 @@
       ]
     },
     "m18-leccion-1": {
-      "htmlSha256": "8c49fe8b625888f1c1d151e47c61a7159caecad510aa10364dd8bd7930793188",
+      "htmlSha256": "bf425f5cbcf4463621ddafb724c162f521f19ed45c5168d077903d28f1fcb2ff",
       "widgets": [
         "exercise:ej-m18-1-1",
         "exercise:ej-m18-1-2",
@@ -1305,7 +1305,7 @@
       ]
     },
     "m18-leccion-2": {
-      "htmlSha256": "5bc6673f35ea6714e616f7127aa4f0b9d270b82ba3aad6a77df58d0361d58a71",
+      "htmlSha256": "a217d7f852eb2fa066573e2e78d2968b6c1f7698b24505eb3b3bc18c0ea54db4",
       "widgets": [
         "exercise:ej-e18-1",
         "exercise:ej-m18-2-2",
@@ -1313,7 +1313,7 @@
       ]
     },
     "m18-leccion-3": {
-      "htmlSha256": "4eb754e4da09efd70d66e78aa1a8d3c153db147fe96d93cfe5ec9554af3d1cf9",
+      "htmlSha256": "e857ef1ef61b298cbc4705711766e55ff3affbb14db50430013920be145e9a2e",
       "widgets": [
         "exercise:ej-e18-2",
         "exercise:ej-m18-3-2",
@@ -1321,7 +1321,7 @@
       ]
     },
     "m18-leccion-4": {
-      "htmlSha256": "0374030e03e709ec01bf90346a05f2eec96b22cb2d3a9835c539218509360908",
+      "htmlSha256": "c00535c06cc9de940dfa2350458ec43295507e747939280cd293d7266d07a357",
       "widgets": [
         "exercise:ej-e18-3",
         "exercise:ej-m18-4-2",
@@ -1329,7 +1329,7 @@
       ]
     },
     "m18-l5": {
-      "htmlSha256": "7714320148f663d273457d47b33e28e87d7137bd2410259dea4e56c63881399d",
+      "htmlSha256": "1c4d7c631704e091d9e3a82474df285bc0b020600c9a41dc8a3cd544a6f02238",
       "widgets": [
         "exercise:ej-e18-4",
         "exercise:ej-e18-5",
@@ -1337,7 +1337,7 @@
       ]
     },
     "m18-leccion-5": {
-      "htmlSha256": "0c432d8ba6ea2fa039eb07854c60412898dcdb9c3e57534e93ce82f6e6c81512",
+      "htmlSha256": "a5e4bda622f31bdcf20f1742e9934143405adf42b31eaa77e4b6868218324158",
       "widgets": [
         "exercise:ej-e18-7",
         "exercise:ej-e18-8"
@@ -1356,7 +1356,7 @@
       ]
     },
     "m18-proyecto-minibanco-v6": {
-      "htmlSha256": "7d1318ebd5ed1e0b8206d4971e1f1a72cfac7a7becd0e6f2dbe2d3e399a3b61c",
+      "htmlSha256": "5e536ca433fb1d654b9ecd8ccce918b247705cd3a5dba6ce77a70317fd369910",
       "widgets": [
         "exercise:ej-m18-mb-1",
         "exercise:ej-m18-mb-2",
@@ -1364,14 +1364,14 @@
       ]
     },
     "mdb-leccion-1": {
-      "htmlSha256": "6dd70c17e7f93a0ba897e82ebf5c13035b8087d9eefcb32dcdd825ad4cb4ad58",
+      "htmlSha256": "ad3126fd66ec782bc806a0996c0b63fb64397d6339b8f04e647a00a5c80fc377",
       "widgets": [
         "exercise:ej-mdb-1-1",
         "exercise:ej-mdb-1-2"
       ]
     },
     "mdb-leccion-2": {
-      "htmlSha256": "72ec449a10be2079ff6bec9255eef6d632dcacb6738518297a5933a506b2a464",
+      "htmlSha256": "0847bd8965517a7c8d01a50678e36306a07a1926bed56a072bffeae53ccca2bd",
       "widgets": [
         "exercise:ej-mdb-2-1",
         "exercise:ej-mdb-2-2",
@@ -1379,7 +1379,7 @@
       ]
     },
     "mdb-leccion-3": {
-      "htmlSha256": "7dbc33758d8d2ac099c00275037d311e70596557e1400d3e2444cfb2bfea7626",
+      "htmlSha256": "04680b05431b260660a22ba4262665081fbf356f1b8368f0abb0d6840b6518fd",
       "widgets": [
         "exercise:ej-mdb-3-1",
         "exercise:ej-mdb-3-2",
@@ -1387,14 +1387,14 @@
       ]
     },
     "mdb-leccion-4": {
-      "htmlSha256": "b2e49edc3300846def2c10aa3d8b77a035f39065ae88ac0ef72166e1b83aa893",
+      "htmlSha256": "d84a45ada243f7c138cb83ba8f8dbbf856a6ee856ec9899c0498b4ac3248bca6",
       "widgets": [
         "exercise:ej-mdb-4-1",
         "exercise:ej-mdb-4-2"
       ]
     },
     "mdb-leccion-5": {
-      "htmlSha256": "41690f20342ff65dee9fe9a0c1b043087b8f849c5b824552c4e265a136e2c16e",
+      "htmlSha256": "a379772012277de46fd32212ce60c2c69fa3ef8099282a5cf8b061f454d1529d",
       "widgets": [
         "exercise:ej-mdb-5-1",
         "exercise:ej-mdb-5-2",
@@ -1406,7 +1406,7 @@
       "widgets": []
     },
     "mdb-proyecto-minibanco-v7": {
-      "htmlSha256": "f0a7c28a916037aed3307aa7db8edd2358a504313e0c46bb5e8de073c95941fc",
+      "htmlSha256": "3f15c9060f5920f89316e899946416510e4cee86b25f83b89473a929831b76b5",
       "widgets": [
         "exercise:ej-mdb-mb-1",
         "exercise:ej-mdb-mb-2",
@@ -1415,14 +1415,14 @@
       ]
     },
     "mauto-leccion-1": {
-      "htmlSha256": "5321abcdd124f59661c315a5b35497271a0ed4533adf23b9596b0ed2198c8479",
+      "htmlSha256": "31b101a9dbc561b1068f875bbe83d319fbd0b5665b9513d8f274546f230c8f73",
       "widgets": [
         "exercise:ej-mauto-1-1",
         "exercise:ej-mauto-1-2"
       ]
     },
     "mauto-leccion-2": {
-      "htmlSha256": "7c10301b8a1210244f1d0a6ecea1e3eeb39f1460647a6784e642949b09f8ee7e",
+      "htmlSha256": "a694a889fcecd209480e040dddf38d9addc59bcd1e22676843ae3abb48fe893b",
       "widgets": [
         "exercise:ej-mauto-2-1",
         "exercise:ej-mauto-2-2",
@@ -1430,7 +1430,7 @@
       ]
     },
     "mauto-leccion-3": {
-      "htmlSha256": "f0c1cc0bf96a7d529bffa35ee40dba9c8d00e649eeed91c7e8e8eb418a1895e3",
+      "htmlSha256": "c029cacf355f7b70e21701434bf080bb016c8768719293cac9cead9439de6820",
       "widgets": [
         "exercise:ej-mauto-3-1",
         "exercise:ej-mauto-3-2",
@@ -1438,14 +1438,14 @@
       ]
     },
     "mauto-leccion-4": {
-      "htmlSha256": "871aedfd779364682d7f887c52519609c0563a6aedd3974aadb2a82ef190ae00",
+      "htmlSha256": "bdc6bd6a2541208bde871f930b54dfe0e4b4e32728fb9b2146059549453b66f0",
       "widgets": [
         "exercise:ej-mauto-4-1",
         "exercise:ej-mauto-4-2"
       ]
     },
     "mauto-leccion-5": {
-      "htmlSha256": "677c1806b5966775ff6a61ddbdeb119ca6429a4be071029882addc5c31a0c2a0",
+      "htmlSha256": "fef6c2d53998506d8599d6ad432e8054d886e3f3d74bcf36c557933dda107d83",
       "widgets": [
         "exercise:ej-mauto-5-1",
         "exercise:ej-mauto-5-2",
@@ -1457,7 +1457,7 @@
       "widgets": []
     },
     "mauto-proyecto-minibanco-v8": {
-      "htmlSha256": "116658ec2c681d4b034458b8c52cf859e694a75108e6b499399b83bbcbc4c5fc",
+      "htmlSha256": "cd4146044c3252ded3581e9ac7dcaf2294d71164b1ac5adb8ce653247df2d0d6",
       "widgets": [
         "exercise:ej-mauto-mb-1",
         "exercise:ej-mauto-mb-2",
@@ -1466,14 +1466,14 @@
       ]
     },
     "mweb-leccion-1": {
-      "htmlSha256": "12f1a55007caf1ef6c7a24ede8ff1dda375d04ea830b35078fd6f76e3c3bb701",
+      "htmlSha256": "26cac45f74e133f87c6d41dd0286e3672a5fc4f075898633f5b880a80ff33837",
       "widgets": [
         "exercise:ej-mweb-1-1",
         "exercise:ej-mweb-1-2"
       ]
     },
     "mweb-leccion-2": {
-      "htmlSha256": "9aa9366e6fc76bd221ed358cc8c471085965660911de143a76f24c696c073983",
+      "htmlSha256": "df845361ee6eeee0db4002b783ea3b5f52ce810ff37e86960fdf34a876f82adc",
       "widgets": [
         "exercise:ej-mweb-2-1",
         "exercise:ej-mweb-2-2",
@@ -1481,7 +1481,7 @@
       ]
     },
     "mweb-leccion-3": {
-      "htmlSha256": "d85d492e4832ae8d8c23551c68a68de7fca40e0e882cb9802c3a0f4d84396aa2",
+      "htmlSha256": "8a8ab327ac1a0e73bdaa5297ec44df211d16b3f6c4bba76318b1adf1884a9171",
       "widgets": [
         "exercise:ej-mweb-3-1",
         "exercise:ej-mweb-3-2",
@@ -1489,7 +1489,7 @@
       ]
     },
     "mweb-leccion-4": {
-      "htmlSha256": "1c14760488a3530d6f939e48fa9bed955c163fa5fa4df562e2d16575e4e1736e",
+      "htmlSha256": "e3b47846037064adac43564a887c84e726c71bdbd92ed1f78e0b0f8da79a7058",
       "widgets": [
         "exercise:ej-mweb-4-1",
         "exercise:ej-mweb-4-2",
@@ -1497,7 +1497,7 @@
       ]
     },
     "mweb-leccion-5": {
-      "htmlSha256": "d062669f83641a5c74073171d25d5fdb8e6eed0262f5846b408fb70cf0c0cd7b",
+      "htmlSha256": "7acc3dff7ac4f2a40796630bdd0da3266d49ff12a83dc3a64b7477b8223e01fb",
       "widgets": [
         "exercise:ej-mweb-5-1",
         "exercise:ej-mweb-5-2"
@@ -1508,7 +1508,7 @@
       "widgets": []
     },
     "mweb-proyecto-minibanco-v9": {
-      "htmlSha256": "f22b24263c46cad6b20503c3f2faa6b169a84e8b9c007a03a3cbd2d3932f9c9f",
+      "htmlSha256": "27b5eb38ddc2d612cbea4cb957ca3af64678579c4aaf4df3d4dc2e20590023d4",
       "widgets": [
         "exercise:ej-mweb-mb-1",
         "exercise:ej-mweb-mb-2",
@@ -1517,14 +1517,14 @@
       ]
     },
     "mdatos-leccion-1": {
-      "htmlSha256": "91f3cf3de4e132e6c71e4754c4f04afe4e9f7f9a7887b280fc66f5d3fcb8c392",
+      "htmlSha256": "02c5df9c981334b41ecad259a03d10408a00e8d59298aff4e4c45064cb2504b2",
       "widgets": [
         "exercise:ej-mdatos-1-1",
         "exercise:ej-mdatos-1-2"
       ]
     },
     "mdatos-leccion-2": {
-      "htmlSha256": "ee9bf8eb4c9fd1ca5df2a2922b2dabfe6ba4cead121ade60b41013e012747fc0",
+      "htmlSha256": "ecc4d4cdb8f4c1e5458ea1b0717fca4f64580db68ddd164a4f6cab7fb264d915",
       "widgets": [
         "exercise:ej-mdatos-2-1",
         "exercise:ej-mdatos-2-2",
@@ -1532,7 +1532,7 @@
       ]
     },
     "mdatos-leccion-3": {
-      "htmlSha256": "3df7325436a04315cf1e061f07239901e6a9fd88fb381c2f8d6de0fef95c5e72",
+      "htmlSha256": "48e1359d447e10763279605d5c3b7983ef1c4b876996021066b0d8c3f7cf6663",
       "widgets": [
         "exercise:ej-mdatos-3-1",
         "exercise:ej-mdatos-3-2",
@@ -1540,7 +1540,7 @@
       ]
     },
     "mdatos-leccion-4": {
-      "htmlSha256": "6f73ef02c813cff6f4590c01b88ec78074409e86ebcb5c647c960403a31f757a",
+      "htmlSha256": "80cf26ae47c363aa553b998a6a453f09371287213e615bc26f925789a533a7da",
       "widgets": [
         "exercise:ej-mdatos-4-1",
         "exercise:ej-mdatos-4-2",
@@ -1548,7 +1548,7 @@
       ]
     },
     "mdatos-leccion-5": {
-      "htmlSha256": "65d8bc6f227585d81dbcf2635de5dcdc7446efa1a789c1d32ef19687596dc956",
+      "htmlSha256": "02bdd5774fa9ad054d501539b79005a4ddd696f6d263c1b5439d27110a502859",
       "widgets": [
         "exercise:ej-mdatos-5-1",
         "exercise:ej-mdatos-5-2"
@@ -1559,7 +1559,7 @@
       "widgets": []
     },
     "mdatos-proyecto-minibanco-v10": {
-      "htmlSha256": "ed38e5d088d4c0e837c28625c375dd07ff02282dc75220afcfe707c5e6957f64",
+      "htmlSha256": "2670eb234f624b7a301d34ef692c1054cba0414d63de4580fb6d162a49c29fb1",
       "widgets": [
         "exercise:ej-mdatos-mb-1",
         "exercise:ej-mdatos-mb-2",
@@ -1568,7 +1568,7 @@
       ]
     },
     "mportafolio-guia": {
-      "htmlSha256": "b4469e01026a3df9fbbb290cb2043f74af06f61cd28e8d469baab15c0ab6e46f",
+      "htmlSha256": "1e70cbd32c34f2539dd5620e6c5c9a654071b7b28bd2395165cfa194df8613de",
       "widgets": [
         "exercise:ej-mportafolio-1",
         "exercise:ej-mportafolio-2",
@@ -1577,46 +1577,46 @@
       ]
     },
     "mdiag-inicial": {
-      "htmlSha256": "54cd12b7aedbf6cc9e6f0bb862043fc5a03096a0e97d198980796f0efeee248c",
+      "htmlSha256": "483fddec6d4f0577ccba9913292f8d726bf352b2ea62792ba35bfc9a53451206",
       "widgets": []
     },
     "mexam-fundamentos": {
-      "htmlSha256": "7ad657753755580777a31a61dece91d5a3bd8c36d84b4eca0261497ffeb4fcd2",
+      "htmlSha256": "a23bdbf1533334a0f12823688245f2413c9a894175c528b1d71767c52ecec25c",
       "widgets": [
         "exercise:ej-mexam-fundamentos-1",
         "exercise:ej-mexam-fundamentos-2"
       ]
     },
     "mexam-programador": {
-      "htmlSha256": "8fef95943e8e4640c6ffa79e9dcba058fd251de447cda49fa4c39cb478fbce74",
+      "htmlSha256": "4bd80297b5635092eb6c24b7c1723d1294cce63f9e30a8ae401cfb595d62f890",
       "widgets": [
         "exercise:ej-mexam-programador-1",
         "exercise:ej-mexam-programador-2"
       ]
     },
     "mexam-profesional": {
-      "htmlSha256": "e3e3e70a431c0da162f8177d21e5d7dd1a7908d92df0a2739af146f9e5aade40",
+      "htmlSha256": "c0a94f9ba0762fe845138437704c05845cb3473ca44d7b88f40461466f887cf8",
       "widgets": [
         "exercise:ej-mexam-profesional-1",
         "exercise:ej-mexam-profesional-2"
       ]
     },
     "mexam-algoritmico": {
-      "htmlSha256": "8926370518bbfcdd2eb40115bf353fd8ba8e6b0de02862e0f37b8280cf08c350",
+      "htmlSha256": "3b7d5b3480cd0ccf3937ffdb8794b9f337530736afcf50e62350177a32b7a198",
       "widgets": [
         "exercise:ej-mexam-algoritmico-1",
         "exercise:ej-mexam-algoritmico-2"
       ]
     },
     "mexam-experto": {
-      "htmlSha256": "31170ea9652ce0c1ef9d781dfb4d779c084bd40a26e80eab49345e27e8cc9de5",
+      "htmlSha256": "c71aef527d65c2bb27ed6df6c2c3776c0f9ee6e3781145f617c69fbab4583749",
       "widgets": [
         "exercise:ej-mexam-experto-1",
         "exercise:ej-mexam-experto-2"
       ]
     },
     "mexam-competencias": {
-      "htmlSha256": "4a3303e5545c8698773a21bba39ec0d040b3394552ad3e999f968c069723409a",
+      "htmlSha256": "8bff36463c9fdb6d3cd6fc40dd2c3ae380ef1c9a801ee1c9886e4c91df23b02a",
       "widgets": []
     }
   },
@@ -2284,6 +2284,22 @@
       ".judge-summary",
       ".judge-summary.is-fail",
       ".judge-summary.is-ok",
+      ".leitner-box-stat",
+      ".leitner-box-stat strong",
+      ".leitner-dialog",
+      ".leitner-empty",
+      ".leitner-header",
+      ".leitner-header h2",
+      ".leitner-item",
+      ".leitner-item-actions",
+      ".leitner-item-info",
+      ".leitner-item-link",
+      ".leitner-item-link:hover",
+      ".leitner-item-meta",
+      ".leitner-list",
+      ".leitner-modal",
+      ".leitner-modal.hidden",
+      ".leitner-summary",
       ".lesson-meta",
       ".lesson-meta-objectives li",
       ".lesson-meta-objectives ul",

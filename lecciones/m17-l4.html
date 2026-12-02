@@ -52,7 +52,7 @@
   </div>
 </section>
 
-<p>Detectar si un texto coincide con un patrón es solo la mitad del trabajo. En producción casi siempre necesitas <strong>extraer campos estructurados</strong> (fecha, cuenta, monto y glosa desde un log), <strong>transformar valores al vuelo</strong> (por ejemplo, censurar parcialmente correos o convertir fechas al formato ISO) y evitar que un patrón mal escrito capture media página de más o congele el servidor. En esta lección verás las herramientas avanzadas de <code>re</code> y sus trampas reales.</p>
+<p class="lesson-hook">Detectar si un texto coincide con un patrón es solo la mitad del trabajo. En producción casi siempre necesitas <strong>extraer campos estructurados</strong> (fecha, cuenta, monto y glosa desde un log), <strong>transformar valores al vuelo</strong> (por ejemplo, censurar parcialmente correos o convertir fechas al formato ISO) y evitar que un patrón mal escrito capture media página de más o congele el servidor. En esta lección verás las herramientas avanzadas de <code>re</code> y sus trampas reales.</p>
 
 <h2>1. Grupos posicionales, grupos con nombre y grupos opcionales (<code>None</code>)</h2>
 <p>Rodear una subexpresión con paréntesis <code>(...)</code> crea un <strong>grupo de captura</strong> accesible con <code>m.group(1)</code>, <code>m.group(2)</code>, etc. Sin embargo, cuando un patrón tiene cuatro o cinco campos, recordar qué era el grupo 3 se vuelve propenso a errores. Los <strong>grupos con nombre</strong> <code>(?P&lt;nombre&gt;...)</code> permiten leer cada campo por su nombre con <code>m.group("fecha")</code> o convertir toda la coincidencia en un diccionario listo para usar con <code>m.groupdict()</code>.</p>
@@ -80,7 +80,14 @@ for linea in lineas:
 <p>También existen las <strong>aserciones de mirada adelante (<em>lookaheads</em>)</strong> con sintaxis <code>(?=...)</code>: verifican que una condición se cumpla más adelante en la cadena <em>sin consumir caracteres</em>. Son el recurso estándar para validadores con múltiples requisitos independientes —como exigir que una contraseña contenga al menos una mayúscula, un dígito y un mínimo de ocho caracteres— en una sola evaluación con <code>re.fullmatch()</code>.</p>
 <h2>2. Sustitución dinámica con <code>re.sub()</code> y funciones</h2>
 <p><code>re.sub(patron, reemplazo, texto)</code> no solo acepta una cadena fija o referencias como <code>r"\3-\2-\1"</code>: también acepta una <strong>función</strong> que recibe cada objeto <code>Match</code> y devuelve el texto transformado. Eso te permite calcular valores (por ejemplo, aplicar un recargo, enmascarar dígitos manteniendo los últimos 4 o normalizar monedas) directamente durante la sustitución.</p>
-<details class="predict-box"><summary>🔮 Predice antes de ejecutar</summary><p>¿cómo transformará <code>enmascarar</code> el correo <code>"camila.rojas@feria.cl"</code>?</p></details>
+<details class="predict-box">
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m17-l4-a">¿cómo transformará <code>enmascarar</code> el correo <code>"camila.rojas@feria.cl"</code>?</label>
+    <textarea id="pred-m17-l4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Oculta la parte local del correo (conservando solo el inicio o máscara con <code>*</code>) y mantiene visible el dominio <code>@feria.cl</code>.</p>
+  </div>
+</details>
 <div class="code-playground" data-filename="regex_sub_funcion.py">
   <textarea class="code-editor" spellcheck="false">import re
 

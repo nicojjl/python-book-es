@@ -1,4 +1,6 @@
 
+      <h1>Módulo 16 · Lección 7: Recursión, programación dinámica y patrones</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -14,9 +16,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 7: Recursión, programación dinámica y patrones</h1>
-
-      <p>Muchos problemas que a primera vista parecen exigir fuerza bruta <code>O(2^n)</code> o <code>O(n²)</code> —como calcular formas de subir una escalera, hallar la mejor racha de ventas en una semana o detectar pares que suman un monto exacto— esconden una estructura repetitiva. En esta lección aprenderás las tres herramientas más poderosas para bajar esa complejidad a <code>O(n)</code>: <strong>Programación Dinámica (DP)</strong>, <strong>Dos Punteros</strong> y <strong>Ventana Deslizante</strong>.</p>
+      <p class="lesson-hook">Muchos problemas que a primera vista parecen exigir fuerza bruta <code>O(2^n)</code> o <code>O(n²)</code> —como calcular formas de subir una escalera, hallar la mejor racha de ventas en una semana o detectar pares que suman un monto exacto— esconden una estructura repetitiva. En esta lección aprenderás las tres herramientas más poderosas para bajar esa complejidad a <code>O(n)</code>: <strong>Programación Dinámica (DP)</strong>, <strong>Dos Punteros</strong> y <strong>Ventana Deslizante</strong>.</p>
 
       <p>Dominar la transición desde una recurrencia recursiva hacia una solución con memoización o tabulación marca la diferencia entre soluciones que colapsan con treinta elementos y algoritmos capaces de procesar decenas de miles de estados en milisegundos. A lo largo de esta lección compararás siempre el conteo exacto de llamadas antes y después de memorizar.</p>
 <h2>1. Programación Dinámica: memoización manual frente a fuerza bruta</h2>
@@ -31,9 +31,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Comparamos el número exacto de llamadas para <code>n = 20</code> entre Fibonacci ingenuo y Fibonacci con diccionario <code>memo</code>. ¿Cuántas llamadas ahorra la memoización?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-l7-a">Comparamos el número exacto de llamadas para <code>n = 20</code> entre Fibonacci ingenuo y Fibonacci con diccionario <code>memo</code>. ¿Cuántas llamadas ahorra la memoización?</label>
+    <textarea id="pred-m16-l7-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La versión ingenua supera las <code>21.000</code> llamadas, mientras que con <code>memo</code> baja a unas pocas decenas, ahorrando más del 99 %.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="dp_fib_conteo.py">
         <textarea class="code-editor" spellcheck="false">llamadas_ingenuo = 0
@@ -68,9 +72,13 @@ print(f"Memo(20)   ={r2} en {llamadas_memo} llamadas")</textarea>
       <p><strong>Ventana Deslizante (<em>Sliding Window</em>):</strong> para calcular la suma máxima de <code>k</code> días consecutivos de ventas, en vez de volver a sumar <code>k</code> elementos en cada posición (<code>O(n * k)</code>), mantienes la suma actual de la ventana y en cada paso sumas el elemento que entra y restas el que sale en <code>O(1)</code> por paso (<code>O(n)</code> total).</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Con ventas diarias <code>[4, 2, 7, 1, 9, 3]</code> y ventana <code>k = 3</code>, ¿cuál es la suma máxima de 3 días consecutivos?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-l7-b">Con ventas diarias <code>[4, 2, 7, 1, 9, 3]</code> y ventana <code>k = 3</code>, ¿cuál es la suma máxima de 3 días consecutivos?</label>
+    <textarea id="pred-m16-l7-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> La suma máxima de 3 días consecutivos es <code>17</code> (la ventana <code>[7, 1, 9]</code>).</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="ventana_y_punteros.py">
         <textarea class="code-editor" spellcheck="false">def max_ventana(ventas, k):

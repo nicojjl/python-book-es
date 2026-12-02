@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proyecto Mini Banco v2 — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2 podrás: Evolucionar CuentaBancaria de..." />
+  <meta name="description" content="Módulo 14 · Proyecto Mini Banco v2 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m14-proyecto-minibanco-v2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Proyecto Mini Banco v2 — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2 podrás: Evolucionar CuentaBancaria de..." />
+  <meta property="og:description" content="Módulo 14 · Proyecto Mini Banco v2 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m14-proyecto-minibanco-v2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Proyecto Mini Banco v2 — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2 podrás: Evolucionar CuentaBancaria de..." />
+  <meta name="twitter:description" content="Módulo 14 · Proyecto Mini Banco v2 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v2","description":"⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2 podrás: Evolucionar CuentaBancaria de...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-proyecto-minibanco-v2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Proyecto Mini Banco v2","description":"Módulo 14 · Proyecto Mini Banco v2 ⏱ Tiempo estimado: 45 min 📌 Prerrequisitos: Mini Banco v1 (M13) y Módulo 14 completo Al completar Mini Banco v2...","url":"https://nicojjl.github.io/python-book-es/lecciones/m14-proyecto-minibanco-v2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m14-proyecto-minibanco-v2";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 14 · Proyecto Mini Banco v2</h1>
+
       <section class="lesson-meta" aria-label="Metadatos del proyecto">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 45 min</span>
@@ -52,17 +54,19 @@
         </div>
       </section>
 
-      <h1>Módulo 14 · Proyecto Mini Banco v2</h1>
-
-      <p>Siguiendo la regla de oro de <code>docs/MINIBANCO.md</code> —<strong>crece, no se reescribe</strong>—, aquí tomas exactamente las clases <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> que construiste en <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> y las equipas para producción. Excepciones de dominio específicas, registro estructurado con <code>logging</code>, operación atómica con <code>with</code> y persistencia JSON resistente a archivos corruptos en el VFS.</p>
+      <p class="lesson-hook">Siguiendo la regla de oro de <code>docs/MINIBANCO.md</code> —<strong>crece, no se reescribe</strong>—, aquí tomas exactamente las clases <code>CuentaBancaria(titular, saldo=0, moneda="CLP")</code> y <code>MiniBanco</code> que construiste en <a href="#m13-proyecto-minibanco">Mini Banco v1 (M13)</a> y las equipas para producción. Excepciones de dominio específicas, registro estructurado con <code>logging</code>, operación atómica con <code>with</code> y persistencia JSON resistente a archivos corruptos en el VFS.</p>
 
       <h2>1. Etapa 1 (Guiada): Jerarquía de excepciones y cuentas v2</h2>
       <p>En M13 prometimos mejorar los <code>ValueError</code> genéricos. Aquí defines <code>ErrorBanco(Exception)</code>, <code>MontoInvalidoError(ErrorBanco, ValueError)</code> y <code>SaldoInsuficienteError(ErrorBanco, ValueError)</code> y actualizas <code>CuentaBancaria</code> (conservando <code>@property saldo</code>, <code>depositar</code>, <code>retirar</code> y <code>moneda="CLP"</code>) para lanzar cada error de dominio con precisión. Al heredar también de <code>ValueError</code>, todo el código cliente de M13 sigue siendo compatible sin modificar una línea.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Si <code>CuentaBancaria("Camila", 5000)</code> recibe <code>retirar(8000)</code> y luego <code>depositar(-100)</code>, ¿qué excepción concreta lanza cada operación?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-proyecto-minibanco-v2-a">Si <code>CuentaBancaria("Camila", 5000)</code> recibe <code>retirar(8000)</code> y luego <code>depositar(-100)</code>, ¿qué excepción concreta lanza cada operación?</label>
+    <textarea id="pred-m14-proyecto-minibanco-v2-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>retirar(8000)</code> lanza <code>SaldoInsuficienteError</code> y <code>depositar(-100)</code> lanza <code>MontoInvalidoError</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb2_etapa1_demo.py">
         <textarea class="code-editor" spellcheck="false">class ErrorBanco(Exception):
@@ -101,9 +105,13 @@ for m in [8000, -100]:
       <p>En la segunda etapa incorporas el logger <code>logging.getLogger("minibanco")</code> en <code>MiniBanco.transferir(origen, destino, monto)</code>: cada transferencia exitosa emite un <code>INFO</code> determinista y cada rechazo por fondos o monto emite un <code>WARNING</code> antes de propagar la excepción. Además, envuelves la operación crítica en un gestor de contexto <code>transaccion_atomica(cuenta)</code> que restaura el saldo si algo falla a mitad de camino.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Configuramos <code>minibanco</code> con formato <code>%(levelname)s:%(name)s:%(message)s</code> (sin reloj variable). ¿Qué línea exacta aparecerá al transferir <code>3000</code> CLP de Ana a Luis?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-proyecto-minibanco-v2-b">Configuramos <code>minibanco</code> con formato <code>%(levelname)s:%(name)s:%(message)s</code> (sin reloj variable). ¿Qué línea exacta aparecerá al transferir <code>3000</code> CLP de Ana a Luis?</label>
+    <textarea id="pred-m14-proyecto-minibanco-v2-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Aparece la línea determinista con prefijo <code>INFO:minibanco:</code> registrando la transferencia de <code>3000</code> CLP de Ana a Luis.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="mb2_etapa2_demo.py">
         <textarea class="code-editor" spellcheck="false">import logging
@@ -133,9 +141,13 @@ logger.warning("Rechazo en transferencia: saldo insuficiente")</textarea>
       <p>En la etapa final dotas a <code>MiniBanco</code> de <code>guardar_json(ruta, fecha)</code> (usando una función <code>default=</code> explícita para serializar <code>datetime</code> a ISO 8601, nunca <code>default=str</code>) y <code>@classmethod cargar_json(cls, ruta)</code>. Si el archivo JSON está dañado (<code>json.JSONDecodeError</code>) o le faltan claves obligatorias (<code>KeyError</code>), debes lanzar <code>PersistenciaBancoError("Archivo de banco corrupto") from err</code> encadenando la causa original.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Guardamos un estado JSON con <code>actualizado</code> como <code>datetime(2026, 11, 30, 12, 0)</code> en el VFS y lo leemos de vuelta. ¿Qué valor tendrá <code>data["actualizado"]</code> en el archivo JSON?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-proyecto-minibanco-v2-c">Guardamos un estado JSON con <code>actualizado</code> como <code>datetime(2026, 11, 30, 12, 0)</code> en el VFS y lo leemos de vuelta. ¿Qué valor tendrá <code>data["actualizado"]</code> en el archivo JSON?</label>
+    <textarea id="pred-m14-proyecto-minibanco-v2-c" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>data["actualizado"]</code> se serializa como texto ISO 8601: <code>"2026-11-30T12:00:00"</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="mb2_etapa3_demo.py">
         <textarea class="code-editor" spellcheck="false">import json

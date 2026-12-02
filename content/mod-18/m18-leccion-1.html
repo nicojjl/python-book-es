@@ -13,14 +13,18 @@
     </ul>
   </div>
 </section>
-<p>Imagina un servicio de monitoreo en Santiago que debe consultar el estado de veinte sucursales por red mientras calcula indicadores financieros en lote. Si consulta una sucursal tras otra esperando cada respuesta, el programa pasa el noventa por ciento del tiempo sin hacer nada esperando a la red. Pero si intentas acelerar un cálculo matemático intensivo agregando diez hilos en CPython, descubrirás con sorpresa que no corre más rápido. Entender por qué ocurre eso requiere separar tres conceptos que suelen confundirse: <strong>concurrencia</strong>, <strong>paralelismo</strong> y el <strong>GIL</strong>.</p>
+<p class="lesson-hook">Imagina un servicio de monitoreo en Santiago que debe consultar el estado de veinte sucursales por red mientras calcula indicadores financieros en lote. Si consulta una sucursal tras otra esperando cada respuesta, el programa pasa el noventa por ciento del tiempo sin hacer nada esperando a la red. Pero si intentas acelerar un cálculo matemático intensivo agregando diez hilos en CPython, descubrirás con sorpresa que no corre más rápido. Entender por qué ocurre eso requiere separar tres conceptos que suelen confundirse: <strong>concurrencia</strong>, <strong>paralelismo</strong> y el <strong>GIL</strong>.</p>
 <h2>1. Modelo mental: la cocina, los cocineros y una sola llave</h2>
 <p>Piensa en tu programa como una cocina profesional. <strong>Concurrencia</strong> es un solo cocinero atendiendo varias ollas a la vez: mientras el arroz hierve (espera de entrada/salida o <em>I/O-bound</em>), pica las verduras y revisa la salsa. No hace dos acciones en el mismo microsegundo, pero avanza varias tareas sin quedarse inmóvil mirando una olla. <strong>Paralelismo</strong>, en cambio, son varios cocineros trabajando al mismo tiempo en mesones distintos (varios núcleos de CPU), ideal para trabajo pesado de cálculo (<em>CPU-bound</em>) como comprimir imágenes o procesar millones de filas.</p>
 <p>¿Qué es entonces el <strong>GIL</strong> (<em>Global Interpreter Lock</em>) de CPython? Imagina que la cocina tiene una sola llave maestra para tocar el inventario de ingredientes (la memoria interna y el conteo de referencias de objetos Python). Aunque contrates cuatro cocineros (hilos de <code>threading</code>), solo uno puede sostener la llave a la vez cuando ejecuta <span lang="en">bytecode</span> Python. En tareas de red o disco, el cocinero suelta la llave mientras espera la respuesta y otro avanza. En cálculo puro de CPU en Python, todos hacen fila por la misma llave y el paralelismo real exige procesos separados (<code>multiprocessing</code>), cada uno con su propia cocina y su propia llave.</p>
 <div id="m18-timeline-anim" class="viz-card"></div>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si tienes 4 tareas de espera de red de 100 pasos cada una, ¿cuántos pasos totales toma ejecutarlas en serie frente a ejecutarlas de forma concurrente intercalada?</p>
+  <div class="predict-body">
+    <label for="pred-m18-leccion-1-a">Si tienes 4 tareas de espera de red de 100 pasos cada una, ¿cuántos pasos totales toma ejecutarlas en serie frente a ejecutarlas de forma concurrente intercalada?</label>
+    <textarea id="pred-m18-leccion-1-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> En serie toman <code>400</code> pasos; intercaladas de forma concurrente completan en torno a <code>100</code> pasos totales.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="modelo_concurrencia_pasos.py">
   <textarea class="code-editor" spellcheck="false"># Simulacion determinista en el navegador (sin reloj real):

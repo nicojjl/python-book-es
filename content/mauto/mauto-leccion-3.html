@@ -13,13 +13,17 @@
     </ul>
   </div>
 </section>
-<p>Tienes una carpeta con trescientas fotos y boletas mezcladas llamadas <code>IMG_01.jpg</code>, <code>boleta_luz.pdf</code> y <code>resumen.csv</code>. Un pequeño error al escribir un bucle que renombra o mueve archivos puede sobrescribir veinte documentos en medio segundo sin papelera de reciclaje. Por eso los scripts profesionales de archivos combinan la claridad orientada a objetos de <code>pathlib</code>, las operaciones seguras de <code>shutil</code> y una regla innegociable: probar primero con <strong><code>--dry-run</code></strong>.</p>
+<p class="lesson-hook">Tienes una carpeta con trescientas fotos y boletas mezcladas llamadas <code>IMG_01.jpg</code>, <code>boleta_luz.pdf</code> y <code>resumen.csv</code>. Un pequeño error al escribir un bucle que renombra o mueve archivos puede sobrescribir veinte documentos en medio segundo sin papelera de reciclaje. Por eso los scripts profesionales de archivos combinan la claridad orientada a objetos de <code>pathlib</code>, las operaciones seguras de <code>shutil</code> y una regla innegociable: probar primero con <strong><code>--dry-run</code></strong>.</p>
 <h2>1. Recorrer carpetas de forma portable y determinista (<code>sorted()</code>)</h2>
 <p>Evita concatenar rutas con <code>carpeta + "/" + archivo</code> o usar rutas absolutas fijas de tu computador como <code>C:\Users\...</code> o <code>/home/usuario/...</code>: usa rutas relativas sobre <code>pathlib.Path</code> con el operador <code>/</code> (<code>base / "imagenes" / nombre</code>). Además, el sistema de archivos no garantiza el orden en que <code>iterdir()</code> o <code>os.walk()</code> devuelven los nombres: envuelve siempre tus listados con <code>sorted(..., key=lambda p: p.name)</code> para que tus scripts produzcan exactamente la misma salida en cualquier sistema operativo.</p>
 <p>Recuerda que dentro del navegador todas las operaciones de archivos ocurren dentro de una carpeta temporal aislada del <strong>VFS</strong> (nunca tocan el disco real de tu computador).</p>
 <details class="predict-box">
   <summary>🔮 Predice antes de ejecutar</summary>
-  <p>Si una carpeta tiene <code>a.jpg</code>, <code>b.csv</code> y <code>sub/c.jpg</code>, ¿cuáles archivos devuelve <code>sorted(p.name for p in base.glob('*.jpg'))</code> frente a <code>rglob('*.jpg')</code>?</p>
+  <div class="predict-body">
+    <label for="pred-mauto-leccion-3-a">Si una carpeta tiene <code>a.jpg</code>, <code>b.csv</code> y <code>sub/c.jpg</code>, ¿cuáles archivos devuelve <code>sorted(p.name for p in base.glob('*.jpg'))</code> frente a <code>rglob('*.jpg')</code>?</label>
+    <textarea id="pred-mauto-leccion-3-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>glob('*.jpg')</code> devuelve solo <code>['a.jpg']</code>; <code>rglob('*.jpg')</code> busca recursivamente y devuelve <code>['a.jpg', 'c.jpg']</code>.</p>
+  </div>
 </details>
 <div class="code-playground" data-filename="pathlib_recorrer_ordenado.py">
   <textarea class="code-editor" spellcheck="false">from pathlib import Path

@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 6. Grafos (BFS y DFS) — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección podrás: Representar redes reales (rutas..." />
+  <meta name="description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 6. Grafos (BFS y DFS) — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección podrás: Representar redes reales (rutas..." />
+  <meta property="og:description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 6. Grafos (BFS y DFS) — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección podrás: Representar redes reales (rutas..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Grafos (BFS y DFS)","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección podrás: Representar redes reales (rutas...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 6. Grafos (BFS y DFS)","description":"Módulo 16 · Lección 6: Grafos (BFS y DFS) ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Árboles (M16-L5) y Pilas y colas (M16-L2) Al terminar esta lección...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-leccion-5";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Lección 6: Grafos (BFS y DFS)</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 6: Grafos (BFS y DFS)</h1>
-
-      <p>Piensa en la red de buses interurbanos del sur de Chile conectando Valdivia, Osorno, Puerto Montt, Temuco y Concepción, o en la red de transferencias entre clientes de una cooperativa bancaria. A diferencia de un árbol, aquí existen <strong>ciclos</strong> y múltiples caminos entre dos nodos. Esa estructura general es un <strong>grafo</strong> compuesto por vértices (<code>V</code>) y aristas (<code>E</code>). En esta lección implementarás los dos recorridos fundamentales: <strong>BFS</strong> y <strong>DFS</strong>.</p>
+      <p class="lesson-hook">Piensa en la red de buses interurbanos del sur de Chile conectando Valdivia, Osorno, Puerto Montt, Temuco y Concepción, o en la red de transferencias entre clientes de una cooperativa bancaria. A diferencia de un árbol, aquí existen <strong>ciclos</strong> y múltiples caminos entre dos nodos. Esa estructura general es un <strong>grafo</strong> compuesto por vértices (<code>V</code>) y aristas (<code>E</code>). En esta lección implementarás los dos recorridos fundamentales: <strong>BFS</strong> y <strong>DFS</strong>.</p>
 
       <h2>1. Lista de adyacencia y BFS (camino más corto)</h2>
       <p><strong>Problema:</strong> encontrar la ruta con menor cantidad de transbordos entre dos ciudades. <strong>Idea:</strong> representamos el grafo como un diccionario <code>{nodo: [vecinos]}</code> (lista de adyacencia, espacio <code>O(V + E)</code>). <strong>BFS (Breadth-First Search)</strong> explora el grafo en ondas concéntricas usando una <strong>cola FIFO</strong> y un conjunto <code>visitados</code> (<code>O(1)</code>). Como visita primero todos los nodos a distancia 1, luego a distancia 2, etc., la primera vez que alcanza el destino garantiza el <strong>camino más corto en número de aristas</strong> en tiempo <code>O(V + E)</code>.</p>
@@ -70,9 +70,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>En la red de buses de abajo, ¿cuántos saltos mínimos encuentra BFS desde <code>"Temuco"</code> hasta <code>"Puerto Montt"</code>?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-5-a">En la red de buses de abajo, ¿cuántos saltos mínimos encuentra BFS desde <code>"Temuco"</code> hasta <code>"Puerto Montt"</code>?</label>
+    <textarea id="pred-m16-leccion-5-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> BFS encuentra el camino con el mínimo número de saltos (aristas) entre <code>"Temuco"</code> y <code>"Puerto Montt"</code> explorando por niveles.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="grafo_bfs_camino.py">
         <textarea class="code-editor" spellcheck="false">from collections import deque
@@ -110,9 +114,13 @@ print("Temuco -> Arica (sin ruta):", distancia_minima_bfs(rutas, "Temuco", "Aric
       <p><strong>Problema:</strong> detectar ciclos, verificar si dos cuentas pertenecen a la misma red de transferencias o contar regiones conectadas (islas) en un mapa de cuadrícula. <strong>Idea:</strong> <strong>DFS (Depth-First Search)</strong> avanza tan profundo como puede por una rama antes de retroceder, usando recursión o una <strong>pila LIFO explícita</strong>. Su costo también es <code>O(V + E)</code>, y marcar cada nodo en <code>visitados</code> al descubrirlo evita quedar atrapado en ciclos.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Recorremos el grafo <code>rutas</code> con DFS iterativo usando una pila desde <code>"Temuco"</code>. ¿Cuántas ciudades alcanzables devuelve?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-5-b">Recorremos el grafo <code>rutas</code> con DFS iterativo usando una pila desde <code>"Temuco"</code>. ¿Cuántas ciudades alcanzables devuelve?</label>
+    <textarea id="pred-m16-leccion-5-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Devuelve todas las ciudades conectadas desde <code>"Temuco"</code> sin repetir nodos gracias al conjunto <code>visitados</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="grafo_dfs_iterativo.py">
         <textarea class="code-editor" spellcheck="false">rutas = {

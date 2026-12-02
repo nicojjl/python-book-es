@@ -1,4 +1,6 @@
 
+      <h1>Módulo 14 · Lección 5: Archivos y rutas: <code>pathlib</code> y <code>csv</code></h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 30 min</span>
@@ -14,17 +16,19 @@
         </div>
       </section>
 
-      <h1>Módulo 14 · Lección 5: Archivos y rutas: <code>pathlib</code> y <code>csv</code></h1>
-
-      <p>Una feria agrícola en Talca exporta sus ventas diarias en archivos <code>.csv</code> para abrirlos en planillas de cálculo. Quien intenta leer un CSV haciendo <code>linea.split(",")</code> pronto tropieza con nombres que contienen comas entre comillas (<code>"Queso, artesanal"</code>) o con rutas concatenadas a mano con barras invertidas que fallan al cambiar de sistema operativo. En esta lección combinarás <code>pathlib.Path</code> para trabajar con carpetas y rutas portables junto con el módulo estándar <code>csv</code> para leer y generar tablas limpias en el sistema de archivos virtual (VFS).</p>
+      <p class="lesson-hook">Una feria agrícola en Talca exporta sus ventas diarias en archivos <code>.csv</code> para abrirlos en planillas de cálculo. Quien intenta leer un CSV haciendo <code>linea.split(",")</code> pronto tropieza con nombres que contienen comas entre comillas (<code>"Queso, artesanal"</code>) o con rutas concatenadas a mano con barras invertidas que fallan al cambiar de sistema operativo. En esta lección combinarás <code>pathlib.Path</code> para trabajar con carpetas y rutas portables junto con el módulo estándar <code>csv</code> para leer y generar tablas limpias en el sistema de archivos virtual (VFS).</p>
 
       <h2>1. Rutas orientadas a objetos con <code>pathlib.Path</code></h2>
       <p>En lugar de concatenar cadenas con <code>os.path.join</code>, <code>Path</code> trata cada ruta como un objeto con propiedades expresivas. <code>ruta.name</code> (nombre con extensión), <code>ruta.stem</code> (nombre sin extensión), <code>ruta.suffix</code> (extensión como <code>".csv"</code>), <code>ruta.parent</code> (carpeta contenedora) y <code>ruta.mkdir(parents=True, exist_ok=True)</code> para crear carpetas anidadas sin error si ya existen. También puedes buscar archivos por patrón con <code>carpeta.glob("*.csv")</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Creamos una subcarpeta <code>reportes/2026</code> en el VFS, escribimos dos archivos y consultamos <code>ruta.stem</code>, <code>ruta.suffix</code> y los nombres encontrados con <code>sorted(p.name for p in base.glob("*.txt"))</code>. ¿Cuántos archivos aparecerán?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-leccion-4-a">Creamos una subcarpeta <code>reportes/2026</code> en el VFS, escribimos dos archivos y consultamos <code>ruta.stem</code>, <code>ruta.suffix</code> y los nombres encontrados con <code>sorted(p.name for p in base.glob("*.txt"))</code>. ¿Cuántos archivos aparecerán?</label>
+    <textarea id="pred-m14-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> Aparecen exactamente <code>2</code> archivos <code>.txt</code> devueltos en orden alfabético por <code>sorted(...)</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="pathlib_avanzado.py">
         <textarea class="code-editor" spellcheck="false">from pathlib import Path
@@ -43,9 +47,13 @@ print("Archivos .txt:", sorted(p.name for p in base.glob("*.txt")))</textarea>
       <p>El módulo estándar <code>csv</code> maneja automáticamente comillas, comas internas y saltos de línea. Trabajar con <code>DictWriter</code> y <code>DictReader</code> te permite referirte a cada columna por su nombre de encabezado (<code>fila["producto"]</code>, <code>fila["monto"]</code>) en vez de recordar si el precio era la columna <code>[2]</code> o <code>[3]</code>. Dos reglas obligatorias al trabajar con <code>csv</code>: abre siempre el archivo con <code>newline=""</code> y <code>encoding="utf-8"</code>, y recuerda que <code>DictReader</code> entrega <strong>todos los valores como cadenas (<code>str</code>)</strong>, por lo que debes convertir los campos numéricos explícitamente con <code>int()</code> o <code>float()</code>.</p>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Escribimos dos ventas (una con coma dentro del nombre: <code>"Miel, ulmo"</code>) en <code>ventas.csv</code> y luego sumamos sus montos convirtiendo <code>int(fila["monto"])</code>. ¿Cuál será el total?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m14-leccion-4-b">Escribimos dos ventas (una con coma dentro del nombre: <code>"Miel, ulmo"</code>) en <code>ventas.csv</code> y luego sumamos sus montos convirtiendo <code>int(fila["monto"])</code>. ¿Cuál será el total?</label>
+    <textarea id="pred-m14-leccion-4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> El total es la suma exacta de ambos montos enteros; <code>csv.DictReader</code> maneja la coma interna de <code>"Miel, ulmo"</code> sin romper columnas.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-vfs="true" data-filename="csv_dict_demo.py">
         <textarea class="code-editor" spellcheck="false">import csv

@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 5. Árboles y BST completo — Libro de Python</title>
-  <meta name="description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol..." />
+  <meta name="description" content="Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
   <meta property="og:site_name" content="Libro de Python" />
   <meta property="og:title" content="Lección 5. Árboles y BST completo — Libro de Python" />
-  <meta property="og:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol..." />
+  <meta property="og:description" content="Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lección 5. Árboles y BST completo — Libro de Python" />
-  <meta name="twitter:description" content="⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol..." />
+  <meta name="twitter:description" content="Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Árboles y BST completo","description":"⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al terminar esta lección podrás: Implementar un árbol...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 5. Árboles y BST completo","description":"Módulo 16 · Lección 5: Árboles y BST completo ⏱ Tiempo estimado: 35 min 📌 Prerrequisitos: Búsqueda y ordenamiento (M16-L4) y Recursión (M12-L5) Al...","url":"https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
   <script>
     (function () {
       var target = "../index.html#m16-leccion-4";
@@ -37,6 +37,8 @@
       <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
     </noscript>
     
+      <h1>Módulo 16 · Lección 5: Árboles y BST completo</h1>
+
       <section class="lesson-meta" aria-label="Metadatos de la lección">
         <div class="lesson-meta-row">
           <span class="lesson-meta-pill">⏱ Tiempo estimado: 35 min</span>
@@ -52,9 +54,7 @@
         </div>
       </section>
 
-      <h1>Módulo 16 · Lección 5: Árboles y BST completo</h1>
-
-      <p>Una lista ordenada permite búsqueda binaria en <code>O(log n)</code>, pero insertar un elemento nuevo en el medio cuesta <code>O(n)</code> porque hay que desplazar el resto. Un <strong>Árbol Binario de Búsqueda (BST)</strong> combina lo mejor de ambos mundos. Organiza los datos en una jerarquía de nodos donde todo valor en el subárbol izquierdo es estrictamente menor que el nodo actual y todo valor en el subárbol derecho es mayor. Si el árbol se mantiene equilibrado, tanto buscar como insertar cuestan <code>O(log n)</code>.</p>
+      <p class="lesson-hook">Una lista ordenada permite búsqueda binaria en <code>O(log n)</code>, pero insertar un elemento nuevo en el medio cuesta <code>O(n)</code> porque hay que desplazar el resto. Un <strong>Árbol Binario de Búsqueda (BST)</strong> combina lo mejor de ambos mundos. Organiza los datos en una jerarquía de nodos donde todo valor en el subárbol izquierdo es estrictamente menor que el nodo actual y todo valor en el subárbol derecho es mayor. Si el árbol se mantiene equilibrado, tanto buscar como insertar cuestan <code>O(log n)</code>.</p>
 
       <h2>1. Inserción y búsqueda en un BST desde cero</h2>
       <p><strong>Problema:</strong> mantener una colección ordenada dinámica con inserción y búsqueda rápidas. <strong>Idea:</strong> cada <code>NodoBST</code> guarda <code>valor</code>, <code>izq</code> y <code>der</code>. Para insertar un valor nuevo partiendo desde <code>raiz</code>, bajas a la izquierda si es menor o a la derecha si es mayor hasta encontrar un hueco <code>None</code>. Para buscar haces el mismo descenso descartando la mitad del árbol en cada nivel.</p>
@@ -71,9 +71,13 @@
       </table>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Insertamos <code>[50, 30, 70, 20, 40, 60, 80]</code> en nuestro <code>BST</code>. ¿Qué secuencia devuelve el recorrido <code>in_order()</code> y cuál es la altura del árbol?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-4-a">Insertamos <code>[50, 30, 70, 20, 40, 60, 80]</code> en nuestro <code>BST</code>. ¿Qué secuencia devuelve el recorrido <code>in_order()</code> y cuál es la altura del árbol?</label>
+    <textarea id="pred-m16-leccion-4-a" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> <code>in_order()</code> devuelve la secuencia ordenada <code>[20, 30, 40, 50, 60, 70, 80]</code> y la altura del árbol balanceado es <code>3</code>.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="bst_completo.py">
         <textarea class="code-editor" spellcheck="false">class NodoBST:
@@ -144,9 +148,13 @@ print("¿Está 40?:", arbol.buscar(40), "| ¿Está 99?:", arbol.buscar(99))</tex
       </ul>
 
       <details class="predict-box">
-        <summary>🔮 Predice antes de ejecutar</summary>
-        <p>Sobre un árbol con raíz <code>50</code> e hijos <code>30</code> y <code>70</code>, ¿qué elemento sale primero en Pre-Order y cuál sale último en Post-Order?</p>
-      </details>
+  <summary>🔮 Predice antes de ejecutar</summary>
+  <div class="predict-body">
+    <label for="pred-m16-leccion-4-b">Sobre un árbol con raíz <code>50</code> e hijos <code>30</code> y <code>70</code>, ¿qué elemento sale primero en Pre-Order y cuál sale último en Post-Order?</label>
+    <textarea id="pred-m16-leccion-4-b" class="predict-input" rows="2" placeholder="Escribe tu predicción aquí antes de pulsar Ejecutar..."></textarea>
+    <p class="predict-reveal"><strong>Qué ocurre en realidad:</strong> En Pre-Order sale primero la raíz (<code>50</code>) y en Post-Order la raíz (<code>50</code>) sale siempre al final.</p>
+  </div>
+</details>
 
       <div class="code-playground" data-filename="recorridos_bst.py">
         <textarea class="code-editor" spellcheck="false">from collections import deque
