@@ -1,0 +1,258 @@
+/* Estilos internos de las lecciones de Lectura en Inglés dentro de #chapter-article (usa las variables nativas de css/temas.css) */
+.chapter-article .stage-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 1.25rem 0;
+  background: var(--code-card-bg);
+}
+
+.chapter-article .stage-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.chapter-article .ctrl-btn {
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.chapter-article .ctrl-btn:hover {
+  border-color: var(--accent);
+}
+
+.chapter-article .microtexts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.chapter-article .microtext-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.chapter-article .microtext-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.chapter-article .microtext-body {
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.chapter-article .microtext-body p {
+  margin: 0 0 8px;
+  text-align: left;
+  hyphens: none;
+}
+
+.chapter-article .microtext-body p:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-article .gloss-btn {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dotted var(--accent);
+  padding: 0 2px;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.chapter-article .gloss-btn[data-kind="trap"] {
+  border-bottom: 2px dashed var(--viz-del);
+}
+
+.chapter-article .gloss-btn[data-kind="seen"] {
+  border-bottom: 1px dotted var(--fg-muted);
+}
+
+.chapter-article .gloss-btn:hover,
+.chapter-article .gloss-btn[aria-expanded="true"] {
+  background: var(--callout-bg);
+}
+
+.gloss-popover {
+  position: fixed;
+  z-index: 80;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.gloss-popover.hidden {
+  display: none;
+}
+
+.gloss-pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.gloss-pop-term {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.gloss-pop-tag {
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--callout-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gloss-pop-tag.is-trap {
+  color: var(--viz-del);
+}
+
+.gloss-pop-es {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.gloss-pop-meta {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  margin: 0 0 8px;
+}
+
+.gloss-pop-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.gloss-pop-actions .ctrl-btn {
+  font-family: inherit;
+  font-size: 0.84rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.chapter-article .leitner-warmup-list,
+.chapter-article .vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.chapter-article .vocab-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.chapter-article .vocab-word {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.chapter-article .vocab-es {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.chapter-article .vocab-colloc,
+.chapter-article .vocab-ex {
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+  margin-top: 4px;
+}
+
+.chapter-article .vocab-card-foot {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.chapter-article .reading-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.96rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  margin: 8px 0;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.chapter-article .model-reveal {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--viz-add);
+  background: var(--callout-bg);
+  border-radius: 0 6px 6px 0;
+}
+
+.chapter-article .model-reveal.is-concealed {
+  display: none;
+}
+
+.chapter-article .status-bar {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+}
+
+.chapter-article .quiz-feedback.is-ok {
+  color: var(--viz-add);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.chapter-article .quiz-feedback.is-err {
+  color: var(--viz-del);
+  font-weight: 600;
+  margin-top: 6px;
+}

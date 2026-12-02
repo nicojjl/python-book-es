@@ -51,6 +51,7 @@
     set.add(lessonId);
     storage.set(COMPLETED_KEY, [...set]);
     renderCompletedBadges();
+    if (typeof onProgressChangeCb === "function") onProgressChangeCb();
   }
 
   function initBackupControls() {
@@ -494,14 +495,51 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  let globalListenersWired = false;
+  let onProgressChangeCb = null;
+
+  function ensurePopoverElement() {
+    let pop = document.getElementById("gloss-popover");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "gloss-popover";
+      pop.className = "gloss-popover hidden";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-modal", "false");
+      pop.setAttribute("aria-label", "Glosa de vocabulario");
+      document.body.appendChild(pop);
+    }
+    return pop;
+  }
+
+  function mountLesson(lessonId, onProgressChange) {
+    practiceAllMode = false;
+    onProgressChangeCb = typeof onProgressChange === "function" ? onProgressChange : null;
+    if (lessonId) document.body.dataset.lessonId = lessonId;
+    const pop = ensurePopoverElement();
+    pop.classList.add("hidden");
     vocabCatalog = buildCatalogFromDom();
-    initThemeAndFov();
     initGlosses();
     renderWarmup();
     renderCompletedBadges();
     initQuiz();
     initRevealsAndSave();
     initBackupControls();
-  });
+  }
+
+  window.ReadBook = window.ReadBook || {};
+  window.ReadBook.mountLesson = mountLesson;
+
+  // Solo auto-inicializar cuando se abre una página standalone de ingles/*.html
+  if (document.body && document.body.dataset && document.body.dataset.lessonId) {
+    const startStandalone = () => {
+      initThemeAndFov();
+      mountLesson(document.body.dataset.lessonId);
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startStandalone);
+    } else {
+      startStandalone();
+    }
+  }
 })();

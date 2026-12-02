@@ -22,6 +22,8 @@
   --callout-border: #b8561c;
   --danger: #b91c1c;
   --success: #15803d;
+  --viz-del: var(--danger);
+  --viz-add: var(--success);
   --shadow: 0 8px 24px rgba(38, 36, 34, 0.14);
 }
 

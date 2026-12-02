@@ -382,19 +382,15 @@
     } catch {
       // noop
     }
-    const inglesLessons = [
-      { id: "a1-u1-l1", href: "ingles/index.html", title: "L1 · Primer contacto" },
-      { id: "a1-u1-l2", href: "ingles/a1-u1-l2.html", title: "L2 · Números, saludos y directorio" },
-      { id: "a1-u1-l3", href: "ingles/a1-u1-l3.html", title: "L3 · Correo y cierre U1" },
-    ];
-    const inglesItemsHtml = inglesLessons
+    const inglesItemsHtml = INGLES_LESSONS
       .map((l) => {
-        const mark = inglesDone.has(l.id) ? "✓" : "";
+        const mark = inglesDone.has(l.lessonId) ? "✓" : "";
+        const isCurrent = l.id === currentChapterId;
         return `
           <li>
-            <div class="nav-row">
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(l.id)}">
               <span class="nav-caret-spacer" aria-hidden="true"></span>
-              <a href="${l.href}" class="nav-label">${escapeHtml(l.title)}</a>
+              <a href="#${escapeHtml(l.id)}" class="nav-label" data-id="${escapeHtml(l.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(l.shortTitle)}</a>
               <span class="nav-status-icon" aria-hidden="true">${mark}</span>
             </div>
           </li>
@@ -787,7 +783,102 @@
   /* ========================================================================
      Renderizado de Capítulo
      ======================================================================== */
+  const INGLES_LESSONS = [
+    { id: "ingles-a1-u1-l1", lessonId: "a1-u1-l1", file: "ingles/index.html", shortTitle: "L1 · Primer contacto", title: "Inglés A1 · U1-L1: Primer contacto" },
+    { id: "ingles-a1-u1-l2", lessonId: "a1-u1-l2", file: "ingles/a1-u1-l2.html", shortTitle: "L2 · Números, saludos y directorio", title: "Inglés A1 · U1-L2: Números, saludos y directorio" },
+    { id: "ingles-a1-u1-l3", lessonId: "a1-u1-l3", file: "ingles/a1-u1-l3.html", shortTitle: "L3 · Correo y cierre U1", title: "Inglés A1 · U1-L3: Correo y cierre U1" },
+  ];
+
+  let inglesAssetsPromise = null;
+  function ensureInglesAssets() {
+    if (inglesAssetsPromise) return inglesAssetsPromise;
+    inglesAssetsPromise = (async () => {
+      if (!document.getElementById("ingles-inline-css")) {
+        const link = document.createElement("link");
+        link.id = "ingles-inline-css";
+        link.rel = "stylesheet";
+        link.href = "ingles/css/lectura-inline.css";
+        document.head.appendChild(link);
+      }
+      const loadScript = (src) =>
+        new Promise((resolve, reject) => {
+          if (document.querySelector(`script[src="${src}"]`)) return resolve();
+          const sc = document.createElement("script");
+          sc.src = src;
+          sc.onload = () => resolve();
+          sc.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+          document.body.appendChild(sc);
+        });
+      await loadScript("ingles/js/storage.js");
+      await loadScript("ingles/js/eval.js");
+      await loadScript("ingles/js/lectura-glosas.js");
+    })();
+    return inglesAssetsPromise;
+  }
+
+  async function renderInglesChapter(meta, idx, myToken) {
+    currentChapterId = meta.id;
+    els.topbarTitle.textContent = meta.title;
+    document.title = `${meta.title} — Libro de Python`;
+
+    expandedNodes.add("course-ingles");
+    expandedNodes.add("ingles-a1-u1");
+    renderSidebar();
+
+    const prev = INGLES_LESSONS[idx - 1];
+    const next = INGLES_LESSONS[idx + 1];
+    if (prev) {
+      els.prevLink.href = `#${prev.id}`;
+      els.prevTitle.textContent = prev.shortTitle;
+      els.prevLink.classList.remove("hidden");
+    } else {
+      els.prevLink.classList.add("hidden");
+    }
+    if (next) {
+      els.nextLink.href = `#${next.id}`;
+      els.nextTitle.textContent = next.shortTitle;
+      els.nextLink.classList.remove("hidden");
+    } else {
+      els.nextLink.classList.add("hidden");
+    }
+
+    clearWidgetTimers();
+    els.article.innerHTML = '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando lección de inglés...</span></div>';
+
+    try {
+      await ensureInglesAssets();
+      const resp = await fetch(meta.file);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const rawHtml = await resp.text();
+      if (myToken !== activeRenderToken) return;
+      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+      const art = doc.querySelector("article.lesson-article");
+      if (!art) throw new Error("No se encontró el contenido de la lección.");
+      // Quitar navegación duplicada interna: usamos el .chapter-pager nativo del libro
+      art.querySelectorAll('nav[aria-label="Navegación entre lecciones"]').forEach((n) => n.remove());
+      els.article.innerHTML = art.innerHTML;
+      if (window.ReadBook && typeof window.ReadBook.mountLesson === "function") {
+        window.ReadBook.mountLesson(meta.lessonId, () => renderSidebar());
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+      closeMobileSidebar();
+      announce(`Lección cargada: ${meta.title}`);
+    } catch (err) {
+      if (myToken !== activeRenderToken) return;
+      els.article.innerHTML = `<div class="module-load-error" role="alert"><p>No se pudo cargar la lección de inglés (${escapeHtml(err.message || String(err))}).</p></div>`;
+    }
+  }
+
   async function renderChapter(chapterId) {
+    const pop = document.getElementById("gloss-popover");
+    if (pop) pop.classList.add("hidden");
+
+    const inglesIdx = INGLES_LESSONS.findIndex((l) => l.id === chapterId);
+    if (inglesIdx >= 0) {
+      const myToken = ++activeRenderToken;
+      await renderInglesChapter(INGLES_LESSONS[inglesIdx], inglesIdx, myToken);
+      return;
+    }
     const idx = chapters.findIndex((c) => c.id === chapterId);
     const safeIdx = idx >= 0 ? idx : 0;
     const chapterMeta = chapters[safeIdx];
