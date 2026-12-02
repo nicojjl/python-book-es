@@ -1,0 +1,208 @@
+/**
+ * Motor Leitner con fechas de vencimiento (dueAt), consultas suaves (lookups)
+ * y respaldo/importación JSON para Lectura en Inglés A1–C2 (ReadBookEval).
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.ReadBookEval = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const LEITNER_KEY = "readbook_leitner_v1";
+  const EXPORT_SCHEMA = "readbook_progress_export_v1";
+  const PROGRESS_KEYS = Object.freeze({
+    completed: "readbook_completed_v1",
+    leitner: LEITNER_KEY,
+  });
+
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const BOX_INTERVAL_DAYS = Object.freeze({ 1: 1, 2: 3, 3: 7 });
+
+  function createLeitnerState(items, now = Date.now()) {
+    const boxes = {};
+    for (const item of items || []) {
+      const id = typeof item === "string" ? item : item && item.id;
+      if (!id) continue;
+      boxes[id] = {
+        box: 1,
+        hits: 0,
+        misses: 0,
+        lookups: 0,
+        es: (typeof item === "object" && item.es) || "",
+        colloc: (typeof item === "object" && item.colloc) || "",
+        addedAt: now,
+        dueAt: now + BOX_INTERVAL_DAYS[1] * DAY_MS,
+      };
+    }
+    return { version: 1, boxes };
+  }
+
+  function addLeitnerCard(state, itemId, meta = {}, now = Date.now()) {
+    const next = {
+      version: 1,
+      boxes: { ...(state && state.boxes ? state.boxes : {}) },
+    };
+    if (!itemId) return next;
+    if (!next.boxes[itemId]) {
+      next.boxes[itemId] = {
+        box: 1,
+        hits: 0,
+        misses: 0,
+        lookups: 0,
+        es: meta.es || "",
+        colloc: meta.colloc || "",
+        addedAt: now,
+        dueAt: now + BOX_INTERVAL_DAYS[1] * DAY_MS,
+      };
+    }
+    return next;
+  }
+
+  function recordLeitnerAnswer(state, itemId, isCorrect, now = Date.now()) {
+    const next = {
+      version: 1,
+      boxes: { ...(state && state.boxes ? state.boxes : {}) },
+    };
+    if (!itemId) return next;
+    const prev = next.boxes[itemId] || {
+      box: 1,
+      hits: 0,
+      misses: 0,
+      lookups: 0,
+      es: "",
+      colloc: "",
+      addedAt: now,
+      dueAt: now,
+    };
+    const newBox = isCorrect ? Math.min(3, (prev.box || 1) + 1) : 1;
+    const intervalDays = BOX_INTERVAL_DAYS[newBox] || 1;
+    next.boxes[itemId] = {
+      ...prev,
+      box: newBox,
+      hits: (prev.hits || 0) + (isCorrect ? 1 : 0),
+      misses: (prev.misses || 0) + (isCorrect ? 0 : 1),
+      lookups: prev.lookups || 0,
+      addedAt: prev.addedAt || now,
+      dueAt: now + intervalDays * DAY_MS,
+    };
+    return next;
+  }
+
+  /**
+   * Consulta suave: solo suma lookups si la tarjeta YA existe en el mazo
+   * (no crea tarjetas silenciosamente ni baja la caja).
+   */
+  function recordLeitnerLookup(state, itemId) {
+    const next = {
+      version: 1,
+      boxes: { ...(state && state.boxes ? state.boxes : {}) },
+    };
+    if (!itemId || !next.boxes[itemId]) return next;
+    const prev = next.boxes[itemId];
+    next.boxes[itemId] = {
+      ...prev,
+      lookups: (prev.lookups || 0) + 1,
+    };
+    return next;
+  }
+
+  /**
+   * Selecciona el siguiente lote de repaso.
+   * Orden de prioridad: box ascendente -> dueAt más antiguo -> lookups descendente -> alfabético.
+   */
+  function pickNextLeitnerBatch(state, opts = {}) {
+    const options = typeof opts === "number" ? { limit: opts } : opts || {};
+    const max = typeof options.limit === "number" && options.limit > 0 ? options.limit : 6;
+    const now = typeof options.now === "number" ? options.now : Date.now();
+    const includeNotDue = Boolean(options.includeNotDue);
+    const prefix = typeof options.prefix === "string" ? options.prefix : "";
+    const boxes = (state && state.boxes) || {};
+
+    return Object.keys(boxes)
+      .filter((id) => (!prefix || id.startsWith(prefix)))
+      .filter((id) => includeNotDue || !boxes[id].dueAt || boxes[id].dueAt <= now)
+      .sort((a, b) => {
+        const ea = boxes[a] || {};
+        const eb = boxes[b] || {};
+        const ba = ea.box || 1;
+        const bb = eb.box || 1;
+        if (ba !== bb) return ba - bb;
+        const da = typeof ea.dueAt === "number" ? ea.dueAt : 0;
+        const db = typeof eb.dueAt === "number" ? eb.dueAt : 0;
+        if (da !== db) return da - db;
+        const la = ea.lookups || 0;
+        const lb = eb.lookups || 0;
+        if (la !== lb) return lb - la;
+        return a.localeCompare(b);
+      })
+      .slice(0, max);
+  }
+
+  function safeParseJson(raw, fallback) {
+    if (!raw || typeof raw !== "string") return fallback;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function exportProgressSnapshot(storage) {
+    const payload = {
+      schema: EXPORT_SCHEMA,
+      version: 1,
+      completed: safeParseJson(storage.getItem(PROGRESS_KEYS.completed), []),
+      leitner: safeParseJson(storage.getItem(PROGRESS_KEYS.leitner), { version: 1, boxes: {} }),
+    };
+    return JSON.stringify(payload, null, 2);
+  }
+
+  function importProgressSnapshot(rawJson, storage) {
+    if (typeof rawJson !== "string" || !rawJson.trim()) {
+      return { ok: false, error: "Archivo vacío o ilegible." };
+    }
+    let data;
+    try {
+      data = JSON.parse(rawJson);
+    } catch {
+      return { ok: false, error: "JSON mal formado: no se modificó el progreso actual." };
+    }
+    if (!data || typeof data !== "object" || data.schema !== EXPORT_SCHEMA || data.version !== 1) {
+      return { ok: false, error: "Esquema o versión incompatible." };
+    }
+    if (!Array.isArray(data.completed)) {
+      return { ok: false, error: "Lista de lecciones completadas inválida." };
+    }
+    if (
+      !data.leitner ||
+      typeof data.leitner !== "object" ||
+      Array.isArray(data.leitner) ||
+      !data.leitner.boxes ||
+      typeof data.leitner.boxes !== "object" ||
+      Array.isArray(data.leitner.boxes)
+    ) {
+      return { ok: false, error: "Estado Leitner inválido." };
+    }
+    storage.setItem(PROGRESS_KEYS.completed, JSON.stringify(data.completed));
+    storage.setItem(PROGRESS_KEYS.leitner, JSON.stringify(data.leitner));
+    return { ok: true };
+  }
+
+  return {
+    LEITNER_KEY,
+    EXPORT_SCHEMA,
+    PROGRESS_KEYS,
+    DAY_MS,
+    BOX_INTERVAL_DAYS,
+    createLeitnerState,
+    addLeitnerCard,
+    recordLeitnerAnswer,
+    recordLeitnerLookup,
+    pickNextLeitnerBatch,
+    exportProgressSnapshot,
+    importProgressSnapshot,
+  };
+});

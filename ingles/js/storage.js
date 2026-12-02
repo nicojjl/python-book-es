@@ -1,0 +1,120 @@
+/**
+ * Módulo único de persistencia para Lectura en Inglés A1–C2 (espacio de nombres ReadBook).
+ * Aislado completamente de python-book-es (usa prefijo readbook_*).
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    const ReadBook = (root.ReadBook = root.ReadBook || {});
+    ReadBook.storage = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const KEYS = Object.freeze({
+    LEITNER: { key: "readbook_leitner_v1", group: "progress", schemaVersion: 1 },
+    COMPLETED: { key: "readbook_completed_v1", group: "progress", schemaVersion: 1 },
+    THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
+    FOV: { key: "readbook_fov_v1", group: "prefs", schemaVersion: 1 },
+  });
+
+  const memStore = new Map();
+  let storageAvailable = null;
+
+  function isAvailable() {
+    if (storageAvailable !== null) return storageAvailable;
+    try {
+      const probe = "__readbook_probe__";
+      localStorage.setItem(probe, "1");
+      localStorage.removeItem(probe);
+      storageAvailable = true;
+    } catch {
+      storageAvailable = false;
+    }
+    return storageAvailable;
+  }
+
+  function get(key, fallback = null) {
+    let raw = null;
+    if (isAvailable()) {
+      try {
+        raw = localStorage.getItem(key);
+      } catch {
+        raw = memStore.has(key) ? memStore.get(key) : null;
+      }
+    } else {
+      raw = memStore.has(key) ? memStore.get(key) : null;
+    }
+    if (raw === null || raw === undefined) return fallback;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function set(key, value) {
+    const serialized = JSON.stringify(value);
+    memStore.set(key, serialized);
+    if (isAvailable()) {
+      try {
+        localStorage.setItem(key, serialized);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function remove(key) {
+    memStore.delete(key);
+    if (isAvailable()) {
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        // noop
+      }
+    }
+  }
+
+  function clearGroups(groups) {
+    const setG = new Set(Array.isArray(groups) ? groups : [groups]);
+    for (const entry of Object.values(KEYS)) {
+      if (setG.has(entry.group)) {
+        remove(entry.key);
+      }
+    }
+  }
+
+  function createEvalAdapter() {
+    return {
+      getItem(k) {
+        const val = get(k, null);
+        return val === null ? null : JSON.stringify(val);
+      },
+      setItem(k, v) {
+        let parsed = v;
+        if (typeof v === "string") {
+          try {
+            parsed = JSON.parse(v);
+          } catch {
+            parsed = v;
+          }
+        }
+        set(k, parsed);
+      },
+    };
+  }
+
+  return {
+    KEYS,
+    isAvailable,
+    get,
+    set,
+    remove,
+    clearGroups,
+    createEvalAdapter,
+  };
+});

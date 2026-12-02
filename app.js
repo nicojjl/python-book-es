@@ -370,6 +370,38 @@
       .join("");
 
     const courseExpanded = expandedNodes.has("course-python");
+    const inglesExpanded = expandedNodes.has("course-ingles");
+    const inglesU1Expanded = expandedNodes.has("ingles-a1-u1");
+    let inglesDone = new Set();
+    try {
+      const rawDone = localStorage.getItem("readbook_completed_v1");
+      if (rawDone) {
+        const parsedDone = JSON.parse(rawDone);
+        if (Array.isArray(parsedDone)) inglesDone = new Set(parsedDone);
+      }
+    } catch {
+      // noop
+    }
+    const inglesLessons = [
+      { id: "a1-u1-l1", href: "ingles/index.html", title: "L1 · Primer contacto" },
+      { id: "a1-u1-l2", href: "ingles/a1-u1-l2.html", title: "L2 · Números, saludos y directorio" },
+      { id: "a1-u1-l3", href: "ingles/a1-u1-l3.html", title: "L3 · Correo y cierre U1" },
+    ];
+    const inglesItemsHtml = inglesLessons
+      .map((l) => {
+        const mark = inglesDone.has(l.id) ? "✓" : "";
+        return `
+          <li>
+            <div class="nav-row">
+              <span class="nav-caret-spacer" aria-hidden="true"></span>
+              <a href="${l.href}" class="nav-label">${escapeHtml(l.title)}</a>
+              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+            </div>
+          </li>
+        `;
+      })
+      .join("");
+
     els.nav.innerHTML = `
       <ul class="nav-list">
         <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
@@ -379,6 +411,23 @@
           </div>
           <ul id="nav-children-course-python" class="nav-list nav-children">
             ${tracksHtml}
+          </ul>
+        </li>
+        <li class="nav-group ${inglesExpanded ? "is-expanded" : ""}" data-node-id="course-ingles">
+          <div class="nav-row is-module nav-track-row nav-course-root">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles" aria-label="Expandir o colapsar curso Inglés">▸</button>
+            <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles"><span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span><span>Inglés (A1–C2)</span></button>
+          </div>
+          <ul id="nav-children-course-ingles" class="nav-list nav-children">
+            <li class="nav-group ${inglesU1Expanded ? "is-expanded" : ""}" data-node-id="ingles-a1-u1">
+              <div class="nav-row is-module">
+                <button type="button" class="nav-toggle-caret" aria-expanded="${inglesU1Expanded ? "true" : "false"}" aria-controls="nav-children-ingles-a1-u1" aria-label="Expandir o colapsar Nivel A1 Unidad 1">▸</button>
+                <button type="button" class="nav-module-btn" aria-expanded="${inglesU1Expanded ? "true" : "false"}" aria-controls="nav-children-ingles-a1-u1">Nivel A1 · Unidad 1</button>
+              </div>
+              <ul id="nav-children-ingles-a1-u1" class="nav-list nav-children">
+                ${inglesItemsHtml}
+              </ul>
+            </li>
           </ul>
         </li>
       </ul>
