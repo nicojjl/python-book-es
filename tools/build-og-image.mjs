@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { PYTHON_BIN } from "./python-bin.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const logoPath = path.join(ROOT, "assets", "python-logo.png");
 const svgPath = path.join(ROOT, "assets", "og-image.svg");
 const pngPath = path.join(ROOT, "assets", "og-image.png");
@@ -100,5 +102,5 @@ draw.text((1076, 524), "nicojjl.github.io/python-book-es", font=f_url, fill="#5f
 img.save(${JSON.stringify(pngPath)}, format="PNG", optimize=True)
 `;
 
-execFileSync("python3", ["-c", pyScript], { stdio: "inherit" });
+execFileSync(PYTHON_BIN, ["-c", pyScript], { stdio: "inherit" });
 console.log(`✅ Generado ${path.relative(ROOT, pngPath)} (1200x630)`);

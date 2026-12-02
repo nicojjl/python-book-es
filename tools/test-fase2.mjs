@@ -9,8 +9,10 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { PYTHON_BIN } from "./python-bin.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workerSrc = fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js"), "utf8");
 const highlighterSrc = fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8");
 const judgeSrc = fs.readFileSync(path.join(ROOT, "js/judge.js"), "utf8");
@@ -23,7 +25,7 @@ const styleMatch = workerSrc.match(/if \(action === "style_check"\)[\s\S]*?const
 assert.ok(styleMatch, "style_check debe existir en js/pyodide.worker.js");
 const stylePy = styleMatch[1].replace(/\\\\/g, "\\");
 
-const runPy = (script) => execFileSync("python3", ["-c", script], { encoding: "utf8" }).trim();
+const runPy = (script) => execFileSync(PYTHON_BIN, ["-c", script], { encoding: "utf8" }).trim();
 
 const cleanOut = runPy(`
 __style_code__ = """def calcular_iva(monto):

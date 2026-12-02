@@ -6,8 +6,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { buildSearchIndex } from "./build-search-index.mjs";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const indexPath = path.join(ROOT, "data/search-index.json");
 
 assert.ok(fs.existsSync(indexPath), "Falta data/search-index.json (ejecuta npm run build:search)");

@@ -2,7 +2,9 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+import { fileURLToPath } from "node:url";
+import { PYTHON_BIN } from "./python-bin.mjs";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chapters } = loadAllBookData(ROOT);
 const validIds = new Set(chapters.map((c) => c.id));
 const broken = [];
@@ -55,7 +57,7 @@ assert med == decimal.Decimal("8000")
 print("MINI_BANCO_CHAIN_M13_TO_V10_OK", saldo_final, med)
 `;
 
-const res = spawnSync("python3", ["-c", pyChain], { encoding: "utf8" });
+const res = spawnSync(PYTHON_BIN, ["-c", pyChain], { encoding: "utf8" });
 if (res.status !== 0 || !res.stdout.includes("MINI_BANCO_CHAIN_M13_TO_V10_OK")) {
   console.error("Fallo en cadena Mini Banco:", res.stderr || res.stdout);
   process.exit(1);

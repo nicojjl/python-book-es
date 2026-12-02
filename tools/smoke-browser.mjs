@@ -7,9 +7,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
 const BASE_URL = process.env.SMOKE_URL || "http://127.0.0.1:8123/index.html";
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const sb = { window: {} };
 sb.window = sb;

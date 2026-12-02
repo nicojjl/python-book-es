@@ -6,8 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadAllBookData } from "./load-book.mjs";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function decodeEntities(str) {
   return String(str || "")
@@ -52,7 +53,7 @@ export function buildSearchIndex({ write = true } = {}) {
 
 const isMain =
   process.argv[1] &&
-  path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
   const res = buildSearchIndex({ write: true });

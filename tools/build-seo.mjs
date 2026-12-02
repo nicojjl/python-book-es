@@ -2,12 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
+import { fileURLToPath } from "node:url";
 
 export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
 const OG_IMAGE_URL = `${BASE_URL}assets/og-image.png`;
 const OG_IMAGE_ALT = "El Lenguaje de Programación Python 3 — Libro interactivo en español";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chapters, modules } = loadAllBookData(ROOT);
 
 function escapeHtml(str) {

@@ -6,8 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const DATA_GROUPS = [
   { modId: "intro", modTitle: "Introducción", track: "track-basico", files: ["data/intro.js"], globalVars: ["BOOK_INTRO"] },
@@ -202,7 +203,7 @@ export function buildAll({ write = true } = {}) {
   return { manifestObj, manifestContent, generatedExFiles };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { manifestObj, generatedExFiles } = buildAll({ write: true });
   console.log(`✅ Generado data/manifest.js (${manifestObj.totalChapters} capítulos, ${manifestObj.totalExercises} ejercicios) y ${generatedExFiles.size} archivos en data/exercises/.`);
 }

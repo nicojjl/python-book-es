@@ -9,8 +9,10 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { PYTHON_BIN } from "./python-bin.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workerJs = fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js"), "utf8");
 const astMatch = workerJs.match(/const\s+AST_ANALYZER_PY\s*=\s*`([\s\S]*?)`;/);
 assert.ok(astMatch, "No se pudo extraer AST_ANALYZER_PY de js/pyodide.worker.js");
@@ -23,7 +25,7 @@ const exercises = sb.BOOK_EXERCISES;
 
 function runAst(code, checks) {
   const py = `${AST_PY}\nimport json\nprint(_analyze(${JSON.stringify(code)}, ${JSON.stringify(JSON.stringify(checks))}))`;
-  const proc = spawnSync("python3", ["-c", py], { encoding: "utf8" });
+  const proc = spawnSync(PYTHON_BIN, ["-c", py], { encoding: "utf8" });
   assert.equal(proc.status, 0, proc.stderr);
   return JSON.parse(proc.stdout);
 }

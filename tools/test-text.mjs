@@ -9,8 +9,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { loadAllBookData } from "./load-book.mjs";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chapters } = loadAllBookData(ROOT);
 
 const SKIP_TAGS = new Set(["pre", "code", "textarea", "script", "style"]);

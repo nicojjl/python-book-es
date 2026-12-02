@@ -85,8 +85,7 @@ Para comprobar en navegador real que ninguna lección arroja errores de consola 
 ## Dependencias externas
 
 - **Pyodide (`v0.26.4`):** fijado en `js/pyodide.worker.js` (`https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js`). **Nota de seguridad:** los Web Workers cargados con `importScripts()` no admiten atributos SRI (`integrity`), por lo que la versión se fija explícitamente a `v0.26.4`.
-- **Computer Modern Web Font:** fijada al commit inmutable `e9977be1283466992a2dede47a342655d8426fee` en jsDelivr (no se vendorizó en el repo porque el repositorio de origen no declara archivo de licencia explícito).
-- **Google Fonts:** `JetBrains Mono` y `STIX Two Text`.
+- **Fuentes locales autoalojadas (`assets/fonts/`):** `STIX Two Text` y `JetBrains Mono` (14 archivos `.woff2` bajo licencia **SIL OFL-1.1**, precacheados por `sw.js` sin llamadas a Google Fonts ni a terceros).
 
 ## Estructura del repositorio
 

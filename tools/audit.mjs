@@ -12,8 +12,10 @@ import path from "node:path";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
+import { fileURLToPath } from "node:url";
+import { PYTHON_BIN } from "./python-bin.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_FILE = path.join(ROOT, "docs/AUDITORIA_M1_M12.md");
 
 function decodeHtmlEntities(str) {
@@ -156,7 +158,7 @@ sys.stdout.write(json.dumps(res_out))
   const BATCH = 35;
   for (let i = 0; i < tasks.length; i += BATCH) {
     const chunk = tasks.slice(i, i + BATCH);
-    const proc = spawnSync("python3", ["-c", pyRunner], {
+    const proc = spawnSync(PYTHON_BIN, ["-c", pyRunner], {
       input: JSON.stringify({ vfs, tasks: chunk }),
       encoding: "utf8",
       timeout: 30000,
@@ -239,7 +241,7 @@ for it in items:
 sys.stdout.write(json.dumps(out))
 `;
 
-  const proc = spawnSync("python3", ["-c", pyScanner], {
+  const proc = spawnSync(PYTHON_BIN, ["-c", pyScanner], {
     input: JSON.stringify(items),
     encoding: "utf8",
     maxBuffer: 10 * 1024 * 1024

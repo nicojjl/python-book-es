@@ -14,8 +14,10 @@ import vm from "node:vm";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
+import { fileURLToPath } from "node:url";
+import { PYTHON_BIN } from "./python-bin.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPORT_ONLY = process.argv.includes("--report");
 
 const errors = [];
@@ -432,7 +434,7 @@ sys.stdout.write(json.dumps(out_results))
   const BATCH_SIZE = 25;
   for (let i = 0; i < tasks.length; i += BATCH_SIZE) {
     const chunk = tasks.slice(i, i + BATCH_SIZE);
-    const proc = spawnSync("python3", ["-c", runnerCode], {
+    const proc = spawnSync(PYTHON_BIN, ["-c", runnerCode], {
       input: JSON.stringify({ vfs: vfsFiles, tasks: chunk }),
       encoding: "utf8",
       timeout: 30000,
@@ -441,7 +443,7 @@ sys.stdout.write(json.dumps(out_results))
     if (proc.error || proc.status !== 0) {
       // Fallback: run individually with 10s timeout so a single hanging script is isolated
       for (const t of chunk) {
-        const p1 = spawnSync("python3", ["-c", runnerCode], {
+        const p1 = spawnSync(PYTHON_BIN, ["-c", runnerCode], {
           input: JSON.stringify({ vfs: vfsFiles, tasks: [t] }),
           encoding: "utf8",
           timeout: 10000,
