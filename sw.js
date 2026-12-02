@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "39983570ca";
+const CACHE_VERSION = "5ce4fcb0f4";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=e4291b8e",
+  "data/manifest.js?v=65588df9",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=0d0bb0b2",
@@ -72,7 +72,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod10_part1.js?v=5f0d59f2",
   "data/mod10_part2.js?v=225f6150",
   "data/mod11.js?v=99c38baf",
-  "data/mod12.js?v=4ce7d139",
+  "data/mod12.js?v=fe7fe956",
   "data/mod13.js?v=ab551dbd",
   "data/mod14.js?v=043b183c",
   "data/mod15.js?v=21b5b795",
@@ -87,12 +87,12 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod3_part2.js?v=9f21232e",
   "data/mod4_part1.js?v=7e060a9a",
   "data/mod4_part2.js?v=9c68b5f8",
-  "data/mod5_part1.js?v=4a5ac91a",
-  "data/mod5_part2.js?v=89ac1f22",
+  "data/mod5_part1.js?v=502ad03c",
+  "data/mod5_part2.js?v=92c01ff0",
   "data/mod6_part1.js?v=2833483f",
-  "data/mod6_part2.js?v=b5527ac4",
-  "data/mod7_part1.js?v=ef85c74d",
-  "data/mod7_part2.js?v=f788448f",
+  "data/mod6_part2.js?v=c162e962",
+  "data/mod7_part1.js?v=5cc28868",
+  "data/mod7_part2.js?v=0491be5c",
   "data/mod8_part1.js?v=099bf861",
   "data/mod8_part2.js?v=d2ba79f4",
   "data/mod9_part1.js?v=7e7b079f",
@@ -103,7 +103,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=d3497e3a",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=0c719503",
+  "data/search-index.json?v=be108039",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",

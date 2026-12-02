@@ -39,22 +39,22 @@
 | `m4-resumen` | mod-4 | No | 419 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m5-leccion-1` | mod-5 | Sí | 901 | 5 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
 | `m5-leccion-2` | mod-5 | Sí | 905 | 5 | 6 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m5-leccion-3` | mod-5 | Sí | 903 | 5 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m5-leccion-4` | mod-5 | Sí | 911 | 5 | 6 | 2 | 4 | 2 | 6 | Sí | Sí | Sí | Sí |
-| `m5-resumen` | mod-5 | No | 435 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m5-leccion-3` | mod-5 | Sí | 904 | 5 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m5-leccion-4` | mod-5 | Sí | 912 | 5 | 6 | 2 | 4 | 2 | 6 | Sí | Sí | Sí | Sí |
+| `m5-resumen` | mod-5 | No | 474 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m6-leccion-1` | mod-6 | Sí | 956 | 6 | 8 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m6-leccion-2` | mod-6 | Sí | 928 | 7 | 6 | 2 | 4 | 4 | 4 | Sí | Sí | Sí | Sí |
 | `m6-leccion-3` | mod-6 | Sí | 916 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m6-resumen` | mod-6 | No | 543 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
-| `m6-proyecto-2` | mod-6 | Sí | 903 | 6 | 6 | 2 | 3 | 0 | 3 | Sí | Sí | Sí | Sí |
+| `m6-resumen` | mod-6 | No | 599 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m6-proyecto-2` | mod-6 | Sí | 905 | 6 | 6 | 2 | 3 | 0 | 3 | Sí | Sí | Sí | Sí |
 | `m7-leccion-1` | mod-7 | Sí | 906 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
 | `m7-leccion-2` | mod-7 | Sí | 919 | 6 | 6 | 2 | 4 | 3 | 3 | Sí | Sí | Sí | Sí |
 | `m7-leccion-3` | mod-7 | Sí | 914 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m7-leccion-4` | mod-7 | Sí | 932 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
+| `m7-leccion-4` | mod-7 | Sí | 945 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m7-leccion-5` | mod-7 | Sí | 909 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m7-leccion-6` | mod-7 | Sí | 900 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
+| `m7-leccion-6` | mod-7 | Sí | 902 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
 | `m7-leccion-7` | mod-7 | Sí | 931 | 6 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
-| `m7-resumen` | mod-7 | No | 534 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m7-resumen` | mod-7 | No | 590 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m8-leccion-1` | mod-8 | Sí | 902 | 6 | 6 | 2 | 3 | 2 | 3 | Sí | Sí | Sí | Sí |
 | `m8-leccion-2` | mod-8 | Sí | 914 | 6 | 6 | 2 | 3 | 2 | 2 | Sí | Sí | Sí | Sí |
 | `m8-leccion-3` | mod-8 | Sí | 921 | 6 | 6 | 2 | 3 | 2 | 4 | Sí | Sí | Sí | Sí |
@@ -78,11 +78,11 @@
 | `m11-leccion-4` | mod-11 | Sí | 974 | 5 | 8 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
 | `m11-resumen` | mod-11 | No | 536 | 7 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m12-leccion-1` | mod-12 | Sí | 900 | 6 | 6 | 2 | 4 | 0 | 2 | Sí | Sí | Sí | Sí |
-| `m12-leccion-2` | mod-12 | Sí | 912 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
+| `m12-leccion-2` | mod-12 | Sí | 916 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
 | `m12-leccion-3` | mod-12 | Sí | 903 | 6 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m12-leccion-4` | mod-12 | Sí | 909 | 6 | 6 | 2 | 4 | 2 | 2 | Sí | Sí | Sí | Sí |
-| `m12-leccion-5` | mod-12 | Sí | 904 | 6 | 6 | 2 | 4 | 1 | 2 | Sí | Sí | Sí | Sí |
-| `m12-resumen` | mod-12 | No | 454 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
+| `m12-leccion-5` | mod-12 | Sí | 908 | 6 | 6 | 2 | 4 | 1 | 2 | Sí | Sí | Sí | Sí |
+| `m12-resumen` | mod-12 | No | 459 | 4 | 0 | 0 | 0 | 0 | 0 | No | No | No | No |
 | `m12-proyecto-4` | mod-12 | Sí | 901 | 7 | 6 | 2 | 3 | 0 | 4 | Sí | Sí | Sí | Sí |
 
 ---

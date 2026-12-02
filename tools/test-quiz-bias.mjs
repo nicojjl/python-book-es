@@ -53,7 +53,12 @@ for (const mod of MODS) {
     }
   }
   if (mTot > 0) {
-    console.log(`  ${mod.padEnd(13)}: ${String(mLong).padStart(2)}/${String(mTot).padStart(2)} (${((100 * mLong) / Math.max(1, mTot)).toFixed(1)}%)`);
+    const mPct = (100 * mLong) / Math.max(1, mTot);
+    console.log(`  ${mod.padEnd(13)}: ${String(mLong).padStart(2)}/${String(mTot).padStart(2)} (${mPct.toFixed(1)}%)`);
+    assert.ok(
+      mPct <= 40.0,
+      `Sesgo de longitud demasiado alto en el módulo ${mod}: ${mPct.toFixed(1)}% (máximo por módulo: 40%)`
+    );
   }
 }
 

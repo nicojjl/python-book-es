@@ -178,8 +178,8 @@ for clave in cuentas:
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. (Esta lección) ¿Cómo evitas <code>RuntimeError: dictionary changed size during iteration</code> si necesitas borrar claves dentro de un <code>for</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" data-feedback="Incorrecto: .keys() devuelve una vista viva, así que sigue lanzando RuntimeError."><input type="radio" name="qm5l3_1" value="a" /> Iterando sobre <code>d.keys()</code> directamente.</label>
-            <label class="quiz-option" data-feedback="¡Correcto! list(d.keys()) congela una copia de las claves antes de empezar el bucle."><input type="radio" name="qm5l3_1" value="b" /> Iterando sobre una copia en lista: <code>for k in list(d.keys()):</code></label>
+            <label class="quiz-option" data-feedback="Incorrecto: .keys() devuelve una vista viva, así que sigue lanzando RuntimeError."><input type="radio" name="qm5l3_1" value="a" /> Iterando directamente sobre la vista viva <code>d.keys()</code>.</label>
+            <label class="quiz-option" data-feedback="¡Correcto! list(d.keys()) congela una copia de las claves antes de empezar el bucle."><input type="radio" name="qm5l3_1" value="b" /> Iterando sobre una copia: <code>for k in list(d):</code></label>
             <label class="quiz-option" data-feedback="Incorrecto: .pop() también cambia el tamaño del diccionario durante la iteración."><input type="radio" name="qm5l3_1" value="c" /> Usando <code>d.pop(k)</code> en lugar de <code>del d[k]</code>.</label>
           </div>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>

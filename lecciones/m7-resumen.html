@@ -122,16 +122,16 @@
           <div class="quiz-question-title">2. ¿Cuál es la diferencia entre parámetro y argumento?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m7q2" value="a" /> El parámetro es la variable en <code>def</code>; el argumento es el valor pasado al llamar.</label>
-            <label class="quiz-option"><input type="radio" name="m7q2" value="b" /> Son exactamente lo mismo.</label>
-            <label class="quiz-option"><input type="radio" name="m7q2" value="c" /> El parámetro solo existe en módulos.</label>
+            <label class="quiz-option"><input type="radio" name="m7q2" value="b" /> Son sinónimos exactos que Python usa de forma indistinta en definición y llamada.</label>
+            <label class="quiz-option"><input type="radio" name="m7q2" value="c" /> El parámetro solo existe en módulos externos; en funciones locales se llama argumento.</label>
           </div>
         </div>
 
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">3. ¿Dónde deben colocarse los parámetros con valor por defecto en <code>def</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m7q3" value="a" /> Siempre al principio.</label>
-            <label class="quiz-option"><input type="radio" name="m7q3" value="b" /> En cualquier posición.</label>
+            <label class="quiz-option"><input type="radio" name="m7q3" value="a" /> Siempre al principio, antes de los parámetros obligatorios sin valor inicial.</label>
+            <label class="quiz-option"><input type="radio" name="m7q3" value="b" /> En cualquier posición de la firma, sin importar el orden respecto a los obligatorios.</label>
             <label class="quiz-option"><input type="radio" name="m7q3" value="c" /> Después de todos los parámetros sin valor por defecto.</label>
           </div>
         </div>
@@ -159,7 +159,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m7q6" value="a" /> Una lista.</label>
             <label class="quiz-option"><input type="radio" name="m7q6" value="b" /> Un diccionario.</label>
-            <label class="quiz-option"><input type="radio" name="m7q6" value="c" /> Una tupla.</label>
+            <label class="quiz-option"><input type="radio" name="m7q6" value="c" /> Una tupla ordenada.</label>
           </div>
         </div>
 
@@ -168,7 +168,7 @@
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m7q7" value="a" /> Una tupla.</label>
             <label class="quiz-option"><input type="radio" name="m7q7" value="b" /> Un diccionario.</label>
-            <label class="quiz-option"><input type="radio" name="m7q7" value="c" /> Un conjunto.</label>
+            <label class="quiz-option"><input type="radio" name="m7q7" value="c" /> Un conjunto sin orden.</label>
           </div>
         </div>
 
@@ -184,8 +184,8 @@
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">9. ¿Por qué no se recomienda <code>from modulo import *</code> en proyectos reales?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m7q9" value="a" /> Porque no funciona en Python 3.</label>
-            <label class="quiz-option"><input type="radio" name="m7q9" value="b" /> Porque borra el módulo original.</label>
+            <label class="quiz-option"><input type="radio" name="m7q9" value="a" /> Porque la sintaxis de comodín fue eliminada en Python 3 y lanza un error de sintaxis.</label>
+            <label class="quiz-option"><input type="radio" name="m7q9" value="b" /> Porque sobrescribe el archivo del módulo original en disco al importar sus símbolos.</label>
             <label class="quiz-option"><input type="radio" name="m7q9" value="c" /> Porque puede provocar conflictos de nombres y hace el código menos legible.</label>
           </div>
         </div>

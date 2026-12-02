@@ -75,9 +75,9 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué tipo de dato devuelve siempre <code>input()</code> en Python 3?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m6q1" value="a" /> <code>int</code> si escribes dígitos.</label>
+            <label class="quiz-option"><input type="radio" name="m6q1" value="a" /> <code>int</code> si escribes dígitos o <code>float</code> con punto.</label>
             <label class="quiz-option"><input type="radio" name="m6q1" value="b" /> Siempre <code>str</code> (cadena de texto).</label>
-            <label class="quiz-option"><input type="radio" name="m6q1" value="c" /> <code>bool</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q1" value="c" /> <code>bool</code> si escribes verdadero o falso.</label>
           </div>
         </div>
 
@@ -102,9 +102,9 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">4. ¿Cuándo conviene usar un bucle <code>while</code> en lugar de <code>for</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m6q4" value="a" /> Cuando solo quieres recorrer una tupla fija.</label>
+            <label class="quiz-option"><input type="radio" name="m6q4" value="a" /> Cuando recorres una tupla fija sabiendo de antemano cuántas vueltas darás.</label>
             <label class="quiz-option"><input type="radio" name="m6q4" value="b" /> Cuando repites mientras una condición sea verdadera o modificas la lista.</label>
-            <label class="quiz-option"><input type="radio" name="m6q4" value="c" /> Nunca, son idénticos.</label>
+            <label class="quiz-option"><input type="radio" name="m6q4" value="c" /> Nunca: <code>for</code> y <code>while</code> son intercambiables en todos los casos.</label>
           </div>
         </div>
 
@@ -120,8 +120,8 @@
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">6. ¿Qué hace <code>continue</code> dentro de un bucle?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m6q6" value="a" /> Termina el bucle para siempre.</label>
-            <label class="quiz-option"><input type="radio" name="m6q6" value="b" /> Pausa el programa 5 segundos.</label>
+            <label class="quiz-option"><input type="radio" name="m6q6" value="a" /> Termina el bucle por completo y salta directo a la línea siguiente al cierre.</label>
+            <label class="quiz-option"><input type="radio" name="m6q6" value="b" /> Pausa el programa temporalmente hasta que el usuario pulse Enter.</label>
             <label class="quiz-option"><input type="radio" name="m6q6" value="c" /> Salta el resto de la vuelta actual y vuelve a evaluar la condición.</label>
           </div>
         </div>
@@ -129,9 +129,9 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">7. ¿Por qué se produce un bucle infinito en <code>x = 1; while x &lt;= 5: print(x)</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m6q7" value="a" /> Porque falta <code>else:</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q7" value="a" /> Porque falta una rama <code>else:</code> obligatoria al final de todo <code>while</code>.</label>
             <label class="quiz-option"><input type="radio" name="m6q7" value="b" /> Porque <code>x</code> nunca se actualiza y <code>x &lt;= 5</code> siempre es <code>True</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m6q7" value="c" /> Porque <code>print()</code> no funciona en <code>while</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q7" value="c" /> Porque <code>print()</code> bloquea la actualización automática de variables en <code>while</code>.</label>
           </div>
         </div>
 
@@ -147,8 +147,8 @@
         <div class="quiz-question" data-answer="c">
           <div class="quiz-question-title">9. ¿Qué ventaja tiene usar una bandera (<code>activo = True</code>) en un <code>while</code>?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m6q9" value="a" /> Hace que el código corra más lento.</label>
-            <label class="quiz-option"><input type="radio" name="m6q9" value="b" /> Evita usar <code>if</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m6q9" value="a" /> Hace que el programa corra más lento al evaluar una variable extra en cada vuelta.</label>
+            <label class="quiz-option"><input type="radio" name="m6q9" value="b" /> Evita escribir condicionales <code>if</code> dentro del cuerpo del bucle.</label>
             <label class="quiz-option"><input type="radio" name="m6q9" value="c" /> Permite que múltiples eventos distintos detengan el bucle limpiamente.</label>
           </div>
         </div>

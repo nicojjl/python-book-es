@@ -168,10 +168,10 @@ print(f"Subtotal: ${subtotal} | Descuento: ${descuento} | Total: ${total}")</tex
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. En el cajero, ¿por qué conviene comprobar <code>if producto == "fin": break</code> antes de buscar en <code>catalogo</code>?</p>
           <label class="quiz-option" data-feedback="Incorrecto: los diccionarios sí admiten 'fin' como clave; el problema es que el bucle nunca saldría.">
-            <input type="radio" name="q-m6-p2-1" value="a" /> Porque los diccionarios prohíben la clave <code>"fin"</code>
+            <input type="radio" name="q-m6-p2-1" value="a" /> Porque los diccionarios reservan la clave <code>"fin"</code> para terminar programas
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! Así 'fin' cierra la sesión de inmediato en vez de imprimirse como producto no disponible.">
-            <input type="radio" name="q-m6-p2-1" value="b" /> Para cerrar el bucle antes de tratar <code>"fin"</code> como un producto inexistente
+            <input type="radio" name="q-m6-p2-1" value="b" /> Para detener el bucle antes de buscar <code>"fin"</code> en el menú
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: break no convierte tipos; solo detiene el bucle while.">
             <input type="radio" name="q-m6-p2-1" value="c" /> Para convertir <code>"fin"</code> a entero automáticamente

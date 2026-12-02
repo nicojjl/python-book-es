@@ -97,9 +97,9 @@
         <div class="quiz-question" data-answer="b">
           <div class="quiz-question-title">1. ¿Qué símbolos delimitan un diccionario en Python?</div>
           <div class="quiz-options">
-            <label class="quiz-option"><input type="radio" name="m5q1" value="a" /> Corchetes <code>[]</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m5q1" value="a" /> Corchetes <code>[]</code> con pares separados por comas.</label>
             <label class="quiz-option"><input type="radio" name="m5q1" value="b" /> Llaves <code>{}</code> con pares <code>clave: valor</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m5q1" value="c" /> Paréntesis <code>()</code>.</label>
+            <label class="quiz-option"><input type="radio" name="m5q1" value="c" /> Paréntesis <code>()</code> con pares clave y valor.</label>
           </div>
         </div>
 
@@ -116,8 +116,8 @@
           <div class="quiz-question-title">3. ¿Para qué sirve <code>d.get("puntos", 0)</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m5q3" value="a" /> Devuelve el valor de <code>"puntos"</code> o <code>0</code> si la clave no existe.</label>
-            <label class="quiz-option"><input type="radio" name="m5q3" value="b" /> Elimina la clave <code>"puntos"</code>.</label>
-            <label class="quiz-option"><input type="radio" name="m5q3" value="c" /> Ordena el diccionario.</label>
+            <label class="quiz-option"><input type="radio" name="m5q3" value="b" /> Elimina la clave <code>"puntos"</code> y devuelve <code>0</code> si ya no existía.</label>
+            <label class="quiz-option"><input type="radio" name="m5q3" value="c" /> Ordena el diccionario por sus valores de menor a mayor.</label>
           </div>
         </div>
 
@@ -143,7 +143,7 @@
           <div class="quiz-question-title">6. Si haces <code>for x in diccionario:</code>, ¿qué recibe <code>x</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m5q6" value="a" /> Cada clave del diccionario (equivale a <code>.keys()</code>).</label>
-            <label class="quiz-option"><input type="radio" name="m5q6" value="b" /> Cada valor del diccionario.</label>
+            <label class="quiz-option"><input type="radio" name="m5q6" value="b" /> Cada valor asociado a las claves (equivale a <code>.values()</code>).</label>
             <label class="quiz-option"><input type="radio" name="m5q6" value="c" /> Un número de índice.</label>
           </div>
         </div>
@@ -170,8 +170,8 @@
           <div class="quiz-question-title">9. ¿Qué estructura representa mejor "una persona con varios lugares favoritos"?</div>
           <div class="quiz-options">
             <label class="quiz-option"><input type="radio" name="m5q9" value="a" /> Una lista dentro de un diccionario (<code>{"ana": ["valdivia", "chiloé"]}</code>).</label>
-            <label class="quiz-option"><input type="radio" name="m5q9" value="b" /> Una tupla vacía.</label>
-            <label class="quiz-option"><input type="radio" name="m5q9" value="c" /> Un entero.</label>
+            <label class="quiz-option"><input type="radio" name="m5q9" value="b" /> Una tupla vacía por cada persona (<code>("ana", ())</code>) sin admitir cambios.</label>
+            <label class="quiz-option"><input type="radio" name="m5q9" value="c" /> Un contador entero con el total de destinos.</label>
           </div>
         </div>
 

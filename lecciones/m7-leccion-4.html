@@ -214,13 +214,13 @@ print("Con IVA:", finales)</textarea>
         <div class="quiz-question" data-answer="b">
           <p class="quiz-prompt">1. Si llamas a <code>vaciar(cola[:])</code> donde <code>vaciar</code> usa <code>.pop()</code>, ¿cómo queda <code>cola</code> al terminar?</p>
           <label class="quiz-option" data-feedback="Incorrecto: cola[:] envió una copia independiente, así que .pop() no toca el original.">
-            <input type="radio" name="q-m7-4-1" value="a" /> Vacía (<code>[]</code>)
+            <input type="radio" name="q-m7-4-1" value="a" /> Vacía (<code>[]</code>) porque <code>pop()</code> vació también la lista original
           </label>
           <label class="quiz-option" data-feedback="¡Correcto! El slicing [:] crea una copia superficial y protege la lista original.">
             <input type="radio" name="q-m7-4-1" value="b" /> Intacta con todos sus elementos originales
           </label>
           <label class="quiz-option" data-feedback="Incorrecto: el slicing [:] es sintaxis válida sobre cualquier lista.">
-            <input type="radio" name="q-m7-4-1" value="c" /> Lanza <code>TypeError</code>
+            <input type="radio" name="q-m7-4-1" value="c" /> Lanza <code>TypeError</code> al intentar copiar una lista con rebanado
           </label>
           <div class="quiz-feedback" role="status" aria-live="polite"></div>
         </div>
