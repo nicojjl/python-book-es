@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 import vm from "node:vm";
 import { loadAllBookData } from "./load-book.mjs";
 
@@ -23,7 +26,7 @@ assert.match(indexHtml, /<footer class="sidebar-footer">/, "Debe existir <footer
 console.log("  ✅ Estructura de index.html (lang, skip-link, landmarks, announcer)");
 
 // 2. 165 capítulos (desde loadAllBookData)
-const { chapters: allChapters } = loadAllBookData(process.cwd());
+const { chapters: allChapters } = loadAllBookData(ROOT);
 let chaptersChecked = 0;
 for (const ch of allChapters) {
   const f = ch.id;

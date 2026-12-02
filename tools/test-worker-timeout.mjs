@@ -3,9 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { getPythonBin } from "./python-bin.mjs";
 
-const ROOT = process.cwd();
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pyodideSrc = fs.readFileSync(path.join(ROOT, "js/pyodide.js"), "utf8");
 
 function createHarness() {

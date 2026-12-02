@@ -24,7 +24,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["1. Hervir el agua", "2. Servir el té caliente"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["1. Hervir el agua", "2. Servir el té caliente"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["1. Hervir el agua", "2. Servir el té caliente"], "hidden": true},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["1. Hervir el agua", "2. Servir el té caliente"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa la función `print()`." },
@@ -53,7 +54,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["1. Subir en Plaza Sotomayor", "2. Pagar el pasaje", "3. Bajar en Cerro Alegre"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["1. Subir en Plaza Sotomayor", "2. Pagar el pasaje", "3. Bajar en Cerro Alegre"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["1. Subir en Plaza Sotomayor", "2. Pagar el pasaje", "3. Bajar en Cerro Alegre"], "hidden": true},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["1. Subir en Plaza Sotomayor", "2. Pagar el pasaje", "3. Bajar en Cerro Alegre"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` para mostrar cada paso." },
@@ -82,7 +84,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Verdulería El Puerto", "Paltas y tomates", "Total a pagar: 2400"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Verdulería El Puerto", "Paltas y tomates", "Total a pagar: 2400"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Verdulería El Puerto", "Paltas y tomates", "Total a pagar: 2400"], "hidden": true},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Verdulería El Puerto", "Paltas y tomates", "Total a pagar: 2400"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` para imprimir las tres líneas." },
@@ -112,7 +115,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Entorno verificado", "Python activo: sí"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Entorno verificado", "Python activo: sí"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Entorno verificado", "Python activo: sí"], "hidden": true},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Entorno verificado", "Python activo: sí"], "hidden": true}
     ],
     astChecks: [
       { requireImports: ["sys"], message: "Mantén `import sys` en el programa." },
@@ -142,7 +146,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Versión principal: 3"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Versión principal: 3"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Versión principal: 3"], "hidden": true},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Versión principal: 3"], "hidden": true}
     ],
     astChecks: [
       { requireImports: ["sys"], message: "Importa `sys`." },
@@ -172,7 +177,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Python | 3 | Listo en navegador"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Python | 3 | Listo en navegador"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Python | 3 | Listo en navegador"], "hidden": true},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Python | 3 | Listo en navegador"], "hidden": true}
     ],
     astChecks: [
       { requireImports: ["sys"], message: "Importa `sys`." },
@@ -203,7 +209,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Pasaje escolar: 250"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Pasaje escolar: 250"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Pasaje escolar: 250"], "hidden": true},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Pasaje escolar: 250"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()`." },
@@ -232,7 +239,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Reparto de cuenta", "Cuota por persona: 3000.0"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Reparto de cuenta", "Cuota por persona: 3000.0"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Reparto de cuenta", "Cuota por persona: 3000.0"], "hidden": true},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Reparto de cuenta", "Cuota por persona: 3000.0"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()`." },
@@ -262,7 +270,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Resumen semanal", "Pasajes: 6400", "Almuerzos: 12000"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Resumen semanal", "Pasajes: 6400", "Almuerzos: 12000"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Resumen semanal", "Pasajes: 6400", "Almuerzos: 12000"], "hidden": true},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Resumen semanal", "Pasajes: 6400", "Almuerzos: 12000"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` en las tres líneas." },
@@ -292,7 +301,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Farmacia del Barrio", "Turno confirmado para: María y Matías"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Farmacia del Barrio", "Turno confirmado para: María y Matías"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Farmacia del Barrio", "Turno confirmado para: María y Matías"], "hidden": true},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Farmacia del Barrio", "Turno confirmado para: María y Matías"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa la función `print()`." },
@@ -321,7 +331,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"], "hidden": true},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["=== Almacén La Esquina ===", "Producto: Pan amasado", "Total a pagar: 1500"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa `print()` para mostrar las tres líneas." },
@@ -354,7 +365,8 @@ window.BOOK_EXERCISES = {
         ]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], "hidden": true},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Terminal Sur | Valparaíso | Andén 4", "Próxima parada: Viña del Mar — Salida confirmada"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["print"], message: "Usa la función `print()`." },
@@ -384,7 +396,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Biblioteca abierta hasta las 20:00"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(aviso, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Biblioteca abierta hasta las 20:00", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(aviso, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Biblioteca abierta hasta las 20:00", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Biblioteca abierta hasta las 20:00"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["aviso"], message: "Define la variable `aviso`." },
@@ -414,7 +427,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Turno mañana: Dra. Rojas", "Turno tarde: Dr. Muñoz"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(turno, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Turno mañana: Dra. Rojas", "Turno tarde: Dr. Muñoz", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(turno, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Turno mañana: Dra. Rojas", "Turno tarde: Dr. Muñoz", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Turno mañana: Dra. Rojas", "Turno tarde: Dr. Muñoz"], "hidden": true}
     ],
     astChecks: [
       { requireReassignVars: ["turno"], message: "Reasigna la variable `turno` al menos una vez." },
@@ -444,7 +458,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(origen, str) and isinstance(destino, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(origen, str) and isinstance(destino, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Ida: Valparaíso -> La Serena", "Vuelta: La Serena -> Valparaíso"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["origen", "destino"], message: "Usa las variables `origen` y `destino`." },
@@ -474,7 +489,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Hola Sofía, tu pedido de pan está listo."]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(cliente, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Hola Sofía, tu pedido de pan está listo.", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(cliente, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Hola Sofía, tu pedido de pan está listo.", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Hola Sofía, tu pedido de pan está listo."], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["cliente"], message: "Define la variable `cliente`." },
@@ -504,7 +520,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(ciudad, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(ciudad, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["viña del mar", "VIÑA DEL MAR", "Viña Del Mar"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["ciudad"], message: "Usa la variable `ciudad`." },
@@ -534,7 +551,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\""]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(autora, str) and isinstance(frase, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\"", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(autora, str) and isinstance(frase, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\"", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Gabriela Mistral escribió: \"Donde haya un árbol que plantar, plántalo tú.\""], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["autora", "frase"], message: "Conserva las variables `autora` y `frase`." },
@@ -564,7 +582,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["'  \\tBOL-408\\n  '", "BOL-408"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(codigo, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["'  \\tBOL-408\\n  '", "BOL-408", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(codigo, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["'  \\tBOL-408\\n  '", "BOL-408", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["'  \\tBOL-408\\n  '", "BOL-408"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["codigo"], message: "Usa la variable `codigo`." },
@@ -594,7 +613,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Dominio limpio: portal.usm.cl"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(enlace, str) and isinstance(dominio, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Dominio limpio: portal.usm.cl", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(enlace, str) and isinstance(dominio, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Dominio limpio: portal.usm.cl", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Dominio limpio: portal.usm.cl"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["enlace"], message: "Usa la variable `enlace`." },
@@ -625,7 +645,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["12", "12", "12", "12"]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["12", "12", "12", "12"], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedLines": ["12", "12", "12", "12"], "hidden": true},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["12", "12", "12", "12"], "hidden": true}
     ],
     astChecks: [
       { requireNumericAdd: true, message: "Incluye una suma numérica con `+`." },
@@ -657,7 +678,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Cada persona recibe 5 y sobran 3"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(empanadas, int) and isinstance(personas, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Cada persona recibe 5 y sobran 3", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(empanadas, int) and isinstance(personas, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Cada persona recibe 5 y sobran 3", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Cada persona recibe 5 y sobran 3"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["empanadas", "personas", "por_persona", "sobran"], message: "Define `por_persona` y `sobran`." },
@@ -689,7 +711,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Subtotal: 4000 | Total: 4760"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precio_pan, str) and isinstance(precio_queso, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Subtotal: 4000 | Total: 4760", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precio_pan, str) and isinstance(precio_queso, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Subtotal: 4000 | Total: 4760", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Subtotal: 4000 | Total: 4760"], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["int", "print"], message: "Usa `int()` para convertir las cadenas a enteros." },
@@ -720,7 +743,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["20 °C equivalen a 68.0 °F"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(celsius, int) and isinstance(fahrenheit, float), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["20 °C equivalen a 68.0 °F", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(celsius, int) and isinstance(fahrenheit, float), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["20 °C equivalen a 68.0 °F", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["20 °C equivalen a 68.0 °F"], "hidden": true}
     ],
     astChecks: [
       { requireComment: true, message: "Incluye al menos un comentario con `#`." },
@@ -751,7 +775,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Precio final: 8500.0"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precio, int) and isinstance(descuento, float), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Precio final: 8500.0", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precio, int) and isinstance(descuento, float), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Precio final: 8500.0", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Precio final: 8500.0"], "hidden": true}
     ],
     astChecks: [
       { requireComment: true, message: "Incluye un comentario con `#` explicando la regla." },
@@ -784,7 +809,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Total por 3 entradas: 13500"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precio_entrada, int) and isinstance(cantidad_entradas, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total por 3 entradas: 13500", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precio_entrada, int) and isinstance(cantidad_entradas, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total por 3 entradas: 13500", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Total por 3 entradas: 13500"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["precio_entrada", "cantidad_entradas", "total_pagar"], message: "Define `precio_entrada`, `cantidad_entradas` y `total_pagar`." },
@@ -815,7 +841,8 @@ window.BOOK_EXERCISES = {
         expectedLines: ["Tarifa total del viaje: 2050"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(tarifa_base, int) and isinstance(km_recorridos, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Tarifa total del viaje: 2050", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(tarifa_base, int) and isinstance(km_recorridos, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Tarifa total del viaje: 2050", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Tarifa total del viaje: 2050"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["tarifa_base", "km_recorridos", "costo_km", "total_viaje"], message: "Define las cuatro variables explícitas pedidas." },
@@ -853,7 +880,8 @@ print(estaciones[-1])`,
         expectedLines: ["Baquedano", "Salvador", "Tobalaba"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(estaciones, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Baquedano", "Salvador", "Tobalaba", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(estaciones, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Baquedano", "Salvador", "Tobalaba", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Baquedano", "Salvador", "Tobalaba"], "hidden": true}
     ],
     astChecks: [
       {
@@ -902,7 +930,8 @@ print(f"Término: {paraderos[-1].title()}")`,
         expectedLines: ["Inicio: Plaza Italia", "Término: Los Dominicos"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(paraderos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Inicio: Plaza Italia", "Término: Los Dominicos", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(paraderos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Inicio: Plaza Italia", "Término: Los Dominicos", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Inicio: Plaza Italia", "Término: Los Dominicos"], "hidden": true}
     ],
     astChecks: [
       {
@@ -956,7 +985,8 @@ print(f"Total salidas: {len(horarios)}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(horarios, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Primera salida: 07:15", "Penúltima salida: 08:45", "Total salidas: 4", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(horarios, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Primera salida: 07:15", "Penúltima salida: 08:45", "Total salidas: 4", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Primera salida: 07:15", "Penúltima salida: 08:45", "Total salidas: 4"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1009,7 +1039,8 @@ print(len(feria))`,
         expectedLines: ["['palta', 'tomate', 'cilantro']", "3"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(feria, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['palta', 'tomate', 'cilantro']", "3", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(feria, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['palta', 'tomate', 'cilantro']", "3", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["['palta', 'tomate', 'cilantro']", "3"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1057,7 +1088,8 @@ print(compras)`,
         expectedLines: ["Sin stock: queso", "['pan', 'palta', 'jamón']"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(compras, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Sin stock: queso", "['pan', 'palta', 'jamón']", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(compras, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Sin stock: queso", "['pan', 'palta', 'jamón']", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Sin stock: queso", "['pan', 'palta', 'jamón']"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1114,7 +1146,8 @@ print(len(pedidos))`,
         expectedLines: ["['café', 'empanada', 'jugo', 'humita', 'kuchen']", "5"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(pedidos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['café', 'empanada', 'jugo', 'humita', 'kuchen']", "5", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(pedidos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['café', 'empanada', 'jugo', 'humita', 'kuchen']", "5", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["['café', 'empanada', 'jugo', 'humita', 'kuchen']", "5"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1165,7 +1198,8 @@ print(bandeja)`,
         expectedLines: ["Entregado: queque", "['café']"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(bandeja, list) and isinstance(entregado, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Entregado: queque", "['café']", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(bandeja, list) and isinstance(entregado, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Entregado: queque", "['café']", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Entregado: queque", "['café']"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1227,7 +1261,8 @@ print(ciudades)`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(ciudades, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['Arica', 'Iquique', 'Temuco', 'Valdivia']", "['Valdivia', 'Arica', 'Temuco', 'Iquique']", "['Iquique', 'Temuco', 'Arica', 'Valdivia']", "['Arica', 'Iquique', 'Temuco', 'Valdivia']", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(ciudades, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['Arica', 'Iquique', 'Temuco', 'Valdivia']", "['Valdivia', 'Arica', 'Temuco', 'Iquique']", "['Iquique', 'Temuco', 'Arica', 'Valdivia']", "['Arica', 'Iquique', 'Temuco', 'Valdivia']", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["['Arica', 'Iquique', 'Temuco', 'Valdivia']", "['Valdivia', 'Arica', 'Temuco', 'Iquique']", "['Iquique', 'Temuco', 'Arica', 'Valdivia']", "['Arica', 'Iquique', 'Temuco', 'Valdivia']"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1276,7 +1311,8 @@ print(f"Jugadores: {len(puntajes)}")`,
         expectedLines: ["[91, 85, 63, 58, 42]", "Jugadores: 5"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(puntajes, list) and isinstance(ranking, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["[91, 85, 63, 58, 42]", "Jugadores: 5", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(puntajes, list) and isinstance(ranking, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["[91, 85, 63, 58, 42]", "Jugadores: 5", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["[91, 85, 63, 58, 42]", "Jugadores: 5"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1341,7 +1377,8 @@ print(f"Total: {len(panes)} | Vendido: {vendido}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(panes, list) and isinstance(vendido, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['amasado', 'coliza', 'marraqueta']", "['marraqueta', 'coliza', 'amasado']", "Total: 3 | Vendido: ciabatta", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(panes, list) and isinstance(vendido, str), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["['amasado', 'coliza', 'marraqueta']", "['marraqueta', 'coliza', 'amasado']", "Total: 3 | Vendido: ciabatta", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["['amasado', 'coliza', 'marraqueta']", "['marraqueta', 'coliza', 'amasado']", "Total: 3 | Vendido: ciabatta"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1398,7 +1435,8 @@ print(recorridos[-1])`,
         expectedLines: ["516"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(recorridos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["516", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(recorridos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["516", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["516"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1452,7 +1490,8 @@ print(turnos[10:15])`,
         expectedLines: ["True", "False", "[]"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(turnos, list) and isinstance(n, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["True", "False", "[]", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(turnos, list) and isinstance(n, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["True", "False", "[]", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["True", "False", "[]"], "hidden": true}
     ],
     astChecks: [
       {
@@ -1509,7 +1548,8 @@ for recorrido in recorridos:
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(recorridos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Recorrido 501 en servicio", "Recorrido 506 en servicio", "Recorrido 602 en servicio", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(recorridos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Recorrido 501 en servicio", "Recorrido 506 en servicio", "Recorrido 602 en servicio", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Recorrido 501 en servicio", "Recorrido 506 en servicio", "Recorrido 602 en servicio"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `recorridos`." },
@@ -1558,7 +1598,8 @@ print(f"Total feria: \${total}")`,
         expectedLines: ["Total feria: $6000"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precios, list) and isinstance(total, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total feria: $6000", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(precios, list) and isinstance(total, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total feria: $6000", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 1 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Total feria: $6000"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `precios`." },
@@ -1607,7 +1648,8 @@ print("Todas recién horneadas.")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(rellenos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Empanada de pino", "Empanada de queso", "Empanada de marisco", "Todas recién horneadas.", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(rellenos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Empanada de pino", "Empanada de queso", "Empanada de marisco", "Todas recién horneadas.", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Empanada de pino", "Empanada de queso", "Empanada de marisco", "Todas recién horneadas."], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `rellenos`." },
@@ -1659,7 +1701,8 @@ print(f"Caja cerrada: \${total}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(ventas, list) and isinstance(total, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Venta: $1500", "Venta: $2100", "Venta: $1200", "Caja cerrada: $4800", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(ventas, list) and isinstance(total, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Venta: $1500", "Venta: $2100", "Venta: $1200", "Caja cerrada: $4800", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Venta: $1500", "Venta: $2100", "Venta: $1200", "Caja cerrada: $4800"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `ventas`." },
@@ -1697,7 +1740,8 @@ print(f"Caja cerrada: \${total}")`,
         expectedNumericLines: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedNumericLines": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedNumericLines": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "hidden": true},
+      {"label": "Caso borde: exactamente 10 valor(es) numérico(s) exacto(s)", "inputs": [], "expectedNumericLines": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "hidden": true}
     ],
     astChecks: [
       { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
@@ -1733,7 +1777,8 @@ print(f"Total días: {len(dias)}")`,
         expectedLines: ["Primer día: 1", "Último día: 30", "Total días: 30"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(dias, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Primer día: 1", "Último día: 30", "Total días: 30", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(dias, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Primer día: 1", "Último día: 30", "Total días: 30", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Primer día: 1", "Último día: 30", "Total días: 30"], "hidden": true}
     ],
     astChecks: [
       { requireVars: ["dias"], message: "Guarda la lista en `dias`." },
@@ -1773,7 +1818,8 @@ print(sum(numeros))`,
         expectedNumericLines: [1, 1000, 500500]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(numeros, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["1", "1000", "500500", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(numeros, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["1", "1000", "500500", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 valor(es) numérico(s) exacto(s)", "inputs": [], "expectedNumericLines": [1, 1000, 500500], "hidden": true}
     ],
     astChecks: [
       { requireCalls: ["list", "range", "min", "max", "sum", "print"], message: "Debes usar `list()`, `range()`, `min()`, `max()`, `sum()` y `print()`." },
@@ -1806,7 +1852,8 @@ print(sum(numeros))`,
         expectedNumericLines: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedNumericLines": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedNumericLines": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19], "hidden": true},
+      {"label": "Caso borde: exactamente 10 valor(es) numérico(s) exacto(s)", "inputs": [], "expectedNumericLines": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19], "hidden": true}
     ],
     astChecks: [
       { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
@@ -1840,7 +1887,8 @@ print(sum(numeros))`,
         expectedNumericLines: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
       }
     ,
-      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedNumericLines": [3, 6, 9, 12, 15, 18, 21, 24, 27, 30], "hidden": true}
+      {"label": "Caso oculto: verificación determinista de salida exacta", "inputs": [], "expectedNumericLines": [3, 6, 9, 12, 15, 18, 21, 24, 27, 30], "hidden": true},
+      {"label": "Caso borde: exactamente 10 valor(es) numérico(s) exacto(s)", "inputs": [], "expectedNumericLines": [3, 6, 9, 12, 15, 18, 21, 24, 27, 30], "hidden": true}
     ],
     astChecks: [
       { requireLoops: ["for"], message: "Debes usar un bucle `for`." },
@@ -1879,7 +1927,8 @@ for cubo in cubos:
         expectedNumericLines: [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(cubos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["1", "8", "27", "64", "125", "216", "343", "512", "729", "1000", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(cubos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["1", "8", "27", "64", "125", "216", "343", "512", "729", "1000", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 10 valor(es) numérico(s) exacto(s)", "inputs": [], "expectedNumericLines": [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Inicia la lista `cubos = []`." },
@@ -1924,7 +1973,8 @@ print(f"Promedio: {promedio} °F")`,
         expectedLines: ["[59.0, 68.0, 77.0, 50.0]", "Promedio: 63.5 °F"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(celsius, list) and isinstance(fahrenheit, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["[59.0, 68.0, 77.0, 50.0]", "Promedio: 63.5 °F", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(celsius, list) and isinstance(fahrenheit, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["[59.0, 68.0, 77.0, 50.0]", "Promedio: 63.5 °F", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["[59.0, 68.0, 77.0, 50.0]", "Promedio: 63.5 °F"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén `celsius` y `fahrenheit = []`." },
@@ -1970,7 +2020,8 @@ print("Cierre:", dias[-3:])`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(dias, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Inicio: ['lunes', 'martes', 'miércoles']", "Medio: ['miércoles', 'jueves', 'viernes']", "Cierre: ['viernes', 'sábado', 'domingo']", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(dias, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Inicio: ['lunes', 'martes', 'miércoles']", "Medio: ['miércoles', 'jueves', 'viernes']", "Cierre: ['viernes', 'sábado', 'domingo']", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Inicio: ['lunes', 'martes', 'miércoles']", "Medio: ['miércoles', 'jueves', 'viernes']", "Cierre: ['viernes', 'sábado', 'domingo']"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `dias`." },
@@ -2036,7 +2087,8 @@ for item in canasta_vecino:
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(mi_canasta, list) and isinstance(canasta_vecino, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Mía:", "- palta", "- tomate", "- pan", "- queso", "Vecino:", "- palta", "- tomate", "- pan", "- huevo", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(mi_canasta, list) and isinstance(canasta_vecino, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Mía:", "- palta", "- tomate", "- pan", "- queso", "Vecino:", "- palta", "- tomate", "- pan", "- huevo", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 10 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Mía:", "- palta", "- tomate", "- pan", "- queso", "Vecino:", "- palta", "- tomate", "- pan", "- huevo"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén `mi_canasta`." },
@@ -2082,7 +2134,8 @@ print("Original:", puntajes)`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(puntajes, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Podio: [95, 88, 81]", "Invertida: [64, 88, 81, 95, 72]", "Original: [72, 95, 81, 88, 64]", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(puntajes, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Podio: [95, 88, 81]", "Invertida: [64, 88, 81, 95, 72]", "Original: [72, 95, 81, 88, 64]", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 3 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Podio: [95, 88, 81]", "Invertida: [64, 88, 81, 95, 72]", "Original: [72, 95, 81, 88, 64]"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `puntajes`." },
@@ -2139,7 +2192,8 @@ for plato in menu:
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(menu, tuple), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Menú lunes:", "- cazuela", "- humita", "- charquicán", "Menú martes:", "- cazuela", "- pastel de choclo", "- porotos", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(menu, tuple), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Menú lunes:", "- cazuela", "- humita", "- charquicán", "Menú martes:", "- cazuela", "- pastel de choclo", "- porotos", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 8 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Menú lunes:", "- cazuela", "- humita", "- charquicán", "Menú martes:", "- cazuela", "- pastel de choclo", "- porotos"], "hidden": true}
     ],
     astChecks: [
       { requireTuples: true, message: "Debes definir tuplas con paréntesis `(...)`." },
@@ -2188,7 +2242,8 @@ print(f"Resumen: {resumen}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(boleta, list) and isinstance(total, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Pan: $1200", "Queso: $2500", "Palta: $3300", "Resumen: (7000,)", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(boleta, list) and isinstance(total, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Pan: $1200", "Queso: $2500", "Palta: $3300", "Resumen: (7000,)", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Pan: $1200", "Queso: $2500", "Palta: $3300", "Resumen: (7000,)"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista de tuplas `boleta`." },
@@ -2233,7 +2288,8 @@ print(f"Promedio: {promedio:.1f}")`,
         expectedLines: ["Total: 24.0", "Promedio: 6.0"]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(notas, list) and isinstance(total, float), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total: 24.0", "Promedio: 6.0", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(notas, list) and isinstance(total, float), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total: 24.0", "Promedio: 6.0", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 2 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Total: 24.0", "Promedio: 6.0"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Define la lista `notas`." },
@@ -2279,7 +2335,8 @@ print(f"Total destinos: {len(destinos)}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(destinos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Destino: Valparaíso", "Destino: Viña Del Mar", "Destino: Quilpué", "Total destinos: 3", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(destinos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Destino: Valparaíso", "Destino: Viña Del Mar", "Destino: Quilpué", "Total destinos: 3", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Destino: Valparaíso", "Destino: Viña Del Mar", "Destino: Quilpué", "Total destinos: 3"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Define la lista `destinos`." },
@@ -2347,7 +2404,8 @@ print(f"Total gastado: \${total}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(gastos, list) and isinstance(numero, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["[1] Feria: $4200", "[2] Micro: $1600", "[3] Panaderia: $2100", "[4] Almacen: $3000", "Total gastado: $10900", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(gastos, list) and isinstance(numero, int), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["[1] Feria: $4200", "[2] Micro: $1600", "[3] Panaderia: $2100", "[4] Almacen: $3000", "Total gastado: $10900", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 5 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["[1] Feria: $4200", "[2] Micro: $1600", "[3] Panaderia: $2100", "[4] Almacen: $3000", "Total gastado: $10900"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén la lista `gastos`." },
@@ -2421,7 +2479,8 @@ print(f"Orden original intacto: {montos}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(gastos, list) and isinstance(montos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total: $18000 | Promedio: $3000.0", "Mínimo: $1200 | Máximo: $5400", "Top 3: [5400, 4200, 3600]", "Orden original intacto: [4200, 1200, 3600, 1800, 5400, 1800]", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(gastos, list) and isinstance(montos, list), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Total: $18000 | Promedio: $3000.0", "Mínimo: $1200 | Máximo: $5400", "Top 3: [5400, 4200, 3600]", "Orden original intacto: [4200, 1200, 3600, 1800, 5400, 1800]", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Total: $18000 | Promedio: $3000.0", "Mínimo: $1200 | Máximo: $5400", "Top 3: [5400, 4200, 3600]", "Orden original intacto: [4200, 1200, 3600, 1800, 5400, 1800]"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén `gastos` y `montos = []`." },
@@ -2484,7 +2543,8 @@ print(f"Saldo frente a meta: \${diferencia}")`,
         ]
       }
     ,
-      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(montos_base, list) and isinstance(presupuesto, tuple), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Base intacta: 5 registros", "Primera mitad: $7000 | Segunda mitad: $9500", "Total semana: $16500 | Meta semanal: $15000", "Saldo frente a meta: $-1500", "HIDDEN_STATE_OK"]}
+      {"label": "Caso oculto: verifica tipos y estado final en memoria", "inputs": [], "hidden": true, "appendCode": "assert isinstance(montos_base, list) and isinstance(presupuesto, tuple), \"Verifica los tipos y nombres de tus variables\"\nprint(\"HIDDEN_STATE_OK\")", "expectedLines": ["Base intacta: 5 registros", "Primera mitad: $7000 | Segunda mitad: $9500", "Total semana: $16500 | Meta semanal: $15000", "Saldo frente a meta: $-1500", "HIDDEN_STATE_OK"]},
+      {"label": "Caso borde: exactamente 4 línea(s) sin salidas extra ni líneas vacías", "inputs": [], "expectedLines": ["Base intacta: 5 registros", "Primera mitad: $7000 | Segunda mitad: $9500", "Total semana: $16500 | Meta semanal: $15000", "Saldo frente a meta: $-1500"], "hidden": true}
     ],
     astChecks: [
       { requireLists: true, message: "Mantén `montos_base`." },

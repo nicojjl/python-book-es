@@ -7,8 +7,8 @@ Este documento detalla las dependencias externas y los materiales de práctica i
 | Componente | Versión / Referencia | Origen | Licencia | Notas |
 | --- | --- | --- | --- | --- |
 | **Pyodide** | `v0.26.4` | `https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js` (`js/pyodide.worker.js`) | **MPL-2.0** (Mozilla Public License 2.0) | Incluye CPython 3.12 compilado a WebAssembly y su biblioteca estándar. |
-| **JetBrains Mono** | Google Fonts CSS2 | `https://fonts.googleapis.com/css2?family=JetBrains+Mono...` (`index.html`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente monoespaciada para editores y bloques de código. |
-| **STIX Two Text** | Google Fonts CSS2 | `https://fonts.googleapis.com/css2?family=STIX+Two+Text...` (`index.html`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente tipográfica de respaldo para texto científico/matemático. |
+| **JetBrains Mono** | Autoalojada local (`.woff2`) | `assets/fonts/JetBrainsMono-*.woff2` (`css/base.css`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente monoespaciada autoalojada 100 % offline para editores y bloques de código. |
+| **STIX Two Text** | Autoalojada local (`.woff2`) | `assets/fonts/STIXTwoText-*.woff2` (`css/base.css`) | **SIL Open Font License 1.1** (OFL-1.1) | Fuente tipográfica académica autoalojada 100 % offline para lectura principal. |
 
 *(No se utilizan otras librerías de `unpkg`, `cdnjs` ni paquetes externos en `package.json`.)*
 

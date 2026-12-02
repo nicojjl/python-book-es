@@ -104,7 +104,7 @@ El sitio publicado no requiere paso de *build* en el servidor, pero cuando edite
 # Compila content/*.html, css/*.css, manifiesto, búsqueda, SEO, hashes ?v=... y sw.js
 npm run build
 
-# Ejecuta las 23 suites (AST, enlaces, accesibilidad, contraste, SEO, baseline, etc.)
+# Ejecuta las 31 suites (AST, enlaces, accesibilidad, contraste, SEO, baseline, etc.)
 npm test
 ```
 

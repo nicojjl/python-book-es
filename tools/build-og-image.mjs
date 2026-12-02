@@ -35,7 +35,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <text x="276" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="bold" fill="#b8561c">Python 3</text>
 
   <text x="128" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#262422">Aprende desde cero hasta nivel profesional directamente en tu navegador.</text>
-  <text x="128" y="406" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#5f5b56">26 módulos · 165 lecciones · 366 ejercicios con Pyodide y juez AST</text>
+  <text x="128" y="406" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#5f5b56">26 módulos · 165 lecciones · 376 ejercicios con Pyodide y juez AST</text>
 
   <rect x="128" y="458" width="220" height="54" rx="10" fill="#b8561c"/>
   <text x="238" y="493" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" fill="#ffffff">100 % Gratuito</text>
@@ -89,7 +89,7 @@ draw.text((276, 174), "El Lenguaje de Programación", font=f_title, fill="#26242
 draw.text((276, 232), "Python 3", font=f_py, fill="#b8561c")
 
 draw.text((128, 336), "Aprende desde cero hasta nivel profesional directamente en tu navegador.", font=f_sub, fill="#262422")
-draw.text((128, 378), "26 módulos · 165 lecciones · 366 ejercicios con Pyodide y juez AST", font=f_meta, fill="#5f5b56")
+draw.text((128, 378), "26 módulos · 165 lecciones · 376 ejercicios con Pyodide y juez AST", font=f_meta, fill="#5f5b56")
 
 draw.rounded_rectangle([128, 448, 356, 504], radius=10, fill="#b8561c")
 draw.text((242, 476), "100 % Gratuito", font=f_btn, fill="#ffffff", anchor="mm")

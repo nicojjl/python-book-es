@@ -45,7 +45,7 @@
     "test:paso1": "node tools/test-paso1-calidad.mjs",
     "test:quiz-bias": "node tools/test-quiz-bias.mjs",
     "test:concept-order": "node tools/test-concept-order.mjs",
-    "start": "python3 -m http.server 8000",
+    "start": "node tools/serve.mjs",
     "setup:offline": "node tools/download-pyodide-local.mjs"
   },
   "engines": {
