@@ -496,6 +496,9 @@
 
     els.resetProgressBtn.addEventListener("click", () => {
       PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
+      if (PyBook.storage.KEYS && PyBook.storage.KEYS.BACKUP_META) {
+        PyBook.storage.remove(PyBook.storage.KEYS.BACKUP_META.key);
+      }
       clearAllJudgeStorage();
       renderChapter(currentChapterId);
     });

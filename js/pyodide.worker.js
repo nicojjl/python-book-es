@@ -754,22 +754,10 @@ __tc_json__ = json.dumps(__issues__)
     pyFiles.destroy();
 
     const wrapper = `
-import builtins as __builtins_mod__, importlib as __importlib__, os as __os_mod__, sys as __sys_mod__
+import builtins as __builtins_mod__, importlib as __importlib__, os as __os_mod__, sys as __sys_mod__, tempfile as __tempfile__
 __sys_mod__.modules.pop("this", None)
 __orig_argv__ = list(__sys_mod__.argv)
-__sys_mod__.argv = ["script.py"] + list(__judge_args__)
-if "." not in __sys_mod__.path:
-    __sys_mod__.path.insert(0, ".")
-for __fname__, __fcontent__ in __virtual_files__.items():
-    __parent__ = __os_mod__.path.dirname(__fname__)
-    if __parent__:
-        __os_mod__.makedirs(__parent__, exist_ok=True)
-    with open(__fname__, "w", encoding="utf-8") as __vf__:
-        __vf__.write(__fcontent__)
-    if __fname__.endswith(".py"):
-        __sys_mod__.modules.pop(__fname__[:-3], None)
-__importlib__.invalidate_caches()
-
+__orig_cwd__ = __os_mod__.getcwd()
 __orig_input__ = __builtins_mod__.input
 __input_iter__ = iter(__judge_inputs__)
 
@@ -788,36 +776,63 @@ def __judge_input__(prompt=""):
             raise __NeedInputSignal__(str(prompt))
         raise EOFError("El programa pidió más entradas con input() de las esperadas.")
 
-__builtins_mod__.input = __judge_input__
 __need_prompt__ = None
 __exit_code__ = 0
-try:
-    _ns = {"__name__": "__main__"}
-    exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)
-except __NeedInputSignal__ as sig:
-    __need_prompt__ = sig.prompt
-except SystemExit as __se__:
-    __exit_code__ = 0 if __se__.code is None else __se__.code
-finally:
-    __builtins_mod__.input = __orig_input__
-    __sys_mod__.argv = __orig_argv__
-
 __vfs_snapshot__ = {}
-for __root__, __dirs__, __fnames__ in __os_mod__.walk("."):
-    __dirs__[:] = [d for d in __dirs__ if not d.startswith(".") and d != "__pycache__"]
-    for __fn__ in __fnames__:
-        if __fn__.endswith((".txt", ".json", ".csv")):
-            __rel__ = __os_mod__.path.relpath(__os_mod__.path.join(__root__, __fn__), ".").replace("\\\\", "/")
-            try:
-                with open(__rel__, "r", encoding="utf-8", errors="replace") as __rf__:
-                    __txt__ = __rf__.read(4000)
-                __vfs_snapshot__[__rel__] = __txt__
-            except Exception:
-                pass
+
+with __tempfile__.TemporaryDirectory(prefix="pybook_run_") as __run_dir__:
+    __sys_mod__.argv = ["script.py"] + list(__judge_args__)
+    __os_mod__.chdir(__run_dir__)
+    __added_path__ = False
+    if __run_dir__ not in __sys_mod__.path:
+        __sys_mod__.path.insert(0, __run_dir__)
+        __added_path__ = True
+    if "." not in __sys_mod__.path:
+        __sys_mod__.path.insert(0, ".")
+    try:
+        for __fname__, __fcontent__ in __virtual_files__.items():
+            __parent__ = __os_mod__.path.dirname(__fname__)
+            if __parent__:
+                __os_mod__.makedirs(__parent__, exist_ok=True)
+            with open(__fname__, "w", encoding="utf-8") as __vf__:
+                __vf__.write(__fcontent__)
+            if __fname__.endswith(".py"):
+                __mod_name__ = __fname__[:-3].replace("/", ".").replace("\\\\", ".")
+                __sys_mod__.modules.pop(__mod_name__, None)
+                __sys_mod__.modules.pop(__mod_name__.split(".")[0], None)
+        __importlib__.invalidate_caches()
+
+        __builtins_mod__.input = __judge_input__
+        try:
+            _ns = {"__name__": "__main__"}
+            exec(compile(__judge_code__, "<ejercicio>", "exec"), _ns)
+        except __NeedInputSignal__ as sig:
+            __need_prompt__ = sig.prompt
+        except SystemExit as __se__:
+            __exit_code__ = 0 if __se__.code is None else __se__.code
+
+        for __root__, __dirs__, __fnames__ in __os_mod__.walk("."):
+            __dirs__[:] = [d for d in __dirs__ if not d.startswith(".") and d != "__pycache__"]
+            for __fn__ in __fnames__:
+                if __fn__.endswith((".txt", ".json", ".csv")):
+                    __rel__ = __os_mod__.path.relpath(__os_mod__.path.join(__root__, __fn__), ".").replace("\\\\", "/")
+                    try:
+                        with open(__rel__, "r", encoding="utf-8", errors="replace") as __rf__:
+                            __txt__ = __rf__.read(4000)
+                        __vfs_snapshot__[__rel__] = __txt__
+                    except Exception:
+                        pass
+    finally:
+        __builtins_mod__.input = __orig_input__
+        __sys_mod__.argv = __orig_argv__
+        if __added_path__ and __run_dir__ in __sys_mod__.path:
+            __sys_mod__.path.remove(__run_dir__)
+        __os_mod__.chdir(__orig_cwd__)
 `;
 
     try {
-      if (/\bsqlite3\b/.test(code)) {
+      const allSrc = [code, ...Object.values(files && typeof files === "object" ? files : {})].join("\n");
+      if (/\bsqlite3\b/.test(allSrc)) {
         await py.loadPackage("sqlite3");
       }
       await py.runPythonAsync(wrapper, { globals });

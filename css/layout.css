@@ -552,6 +552,12 @@ body.sidebar-collapsed .sidebar {
     hyphens: none;
   }
 
+  .chapter-article table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   .chapter-pager {
     grid-template-columns: 1fr;
   }

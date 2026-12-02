@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
+import { getPythonBin } from "./python-bin.mjs";
 
 const ROOT = process.cwd();
 const pyodideSrc = fs.readFileSync(path.join(ROOT, "js/pyodide.js"), "utf8");
@@ -180,6 +182,48 @@ await test("(c) Fallo o timeout de carga (30 s) muestra mensaje de conexión y a
   assert.match(result.output, /No se pudo cargar Python/i);
   assert.doesNotMatch(result.output, /bucle infinito/i);
   assert.equal(h.statusEl.textContent, "Error al cargar Python");
+});
+
+await test("(d) Cada ejecución corre en TemporaryDirectory aislado (sin archivos residuales) y detecta sqlite3 en files", async () => {
+  const workerSrc = fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js"), "utf8");
+  assert.match(workerSrc, /TemporaryDirectory/, "js/pyodide.worker.js debe aislar cada ejecución con TemporaryDirectory");
+  assert.match(workerSrc, /Object\.values\(files/, "js/pyodide.worker.js debe detectar sqlite3 también en files");
+
+  // Extraer el wrapper Python literal del worker y ejecutar 2 corridas seguidas en el mismo proceso Python
+  const m = workerSrc.match(/const wrapper = `([\s\S]*?)`;/);
+  assert.ok(m, "No se pudo extraer el bloque wrapper de js/pyodide.worker.js");
+  const wrapperPy = m[1].replace(/\\\\/g, "\\");
+
+  const pyRunner = `
+import json, os
+
+WRAPPER = ${JSON.stringify(wrapperPy)}
+
+def run_once(code, vfiles):
+    g = {
+        "__name__": "__main__",
+        "__judge_code__": code,
+        "__judge_inputs__": [],
+        "__interactive_mode__": False,
+        "__judge_args__": [],
+        "__virtual_files__": vfiles,
+    }
+    exec(WRAPPER, g)
+    return g["__vfs_snapshot__"]
+
+cwd_before = os.getcwd()
+snap1 = run_once('with open("residuo.txt", "w", encoding="utf-8") as f: f.write("temporal")', {})
+snap2 = run_once('import os; open("check.txt", "w", encoding="utf-8").write("SI" if os.path.exists("residuo.txt") else "NO")', {})
+cwd_after = os.getcwd()
+print(json.dumps({"snap1": snap1, "snap2": snap2, "cwd_same": cwd_before == cwd_after}))
+`;
+  const res = spawnSync(getPythonBin(), ["-c", pyRunner], { encoding: "utf8" });
+  assert.equal(res.status, 0, `Error ejecutando wrapper en Python: ${res.stderr}`);
+  const out = JSON.parse(res.stdout.trim());
+  assert.equal(out.snap1["residuo.txt"], "temporal");
+  assert.equal(out.snap2["check.txt"], "NO", "La segunda corrida no debe ver archivos residuales de la primera");
+  assert.equal("residuo.txt" in out.snap2, false);
+  assert.equal(out.cwd_same, true, "El CWD original debe restaurarse en finally");
 });
 
 console.log(`\n✅ ${passed}/${passed} pruebas de timeouts del worker pasaron.`);
