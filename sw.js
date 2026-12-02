@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "6ab54afc86";
+const CACHE_VERSION = "8a1d28bf4c";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -26,6 +26,16 @@ const PRECACHE_SHELL = [
   "assets/python-logo.png",
   "data/manifest.js?v=353e4ba6",
   "index.html",
+  "ingles/a1-u1-l2.html",
+  "ingles/a1-u1-l3.html",
+  "ingles/css/base.css",
+  "ingles/css/lectura.css",
+  "ingles/css/themes.css",
+  "ingles/data/cognates.json",
+  "ingles/index.html",
+  "ingles/js/eval.js",
+  "ingles/js/lectura-glosas.js",
+  "ingles/js/storage.js",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=0d0bb0b2",
   "js/eval.js?v=c5f48597",

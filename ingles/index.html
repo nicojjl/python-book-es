@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lectura en Inglés A1 · U1-L1: Primer contacto</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/lectura.css" />
+</head>
+<body data-lesson-id="a1-u1-l1">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-title">Lectura en Inglés A1 · U1-L1: Primer contacto</div>
+    <div class="topbar-controls">
+      <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">← Python 3</a>
+      <nav aria-label="Lecciones de la Unidad 1" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l1" href="index.html" aria-current="page" style="text-decoration:none;border-color:var(--accent);font-weight:700;">L1</a>
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l2" href="a1-u1-l2.html" style="text-decoration:none;">L2</a>
+        <a class="ctrl-btn" data-nav-lesson="a1-u1-l3" href="a1-u1-l3.html" style="text-decoration:none;">L3</a>
+      </nav>
+      <label class="sr-only" for="theme-select">Tema visual</label>
+      <select id="theme-select" class="ctrl-select" aria-label="Tema visual">
+        <option value="paper">Tema: Papel</option>
+        <option value="light">Tema: Claro</option>
+        <option value="coal">Tema: Carbón</option>
+        <option value="ayu">Tema: Ayu</option>
+      </select>
+      <label class="sr-only" for="fov-select">Ancho de lectura</label>
+      <select id="fov-select" class="ctrl-select" aria-label="Ancho de lectura (FOV)">
+        <option value="0.75">Ancho: 0.75×</option>
+        <option value="1" selected>Ancho: 1.0×</option>
+        <option value="1.25">Ancho: 1.25×</option>
+        <option value="1.5">Ancho: 1.5×</option>
+        <option value="full">Ancho: Max</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="content-area">
+    <article class="lesson-article">
+      <h1>Nivel A1 · Unidad 1 · Lección 1: Primer contacto (carteles, tarjetas e interfaz)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span>⏱ 25 minutos</span>
+          <span>📖 Nivel A1 · 3 microtextos emparejados (~97 palabras)</span>
+          <span>🎯 Solo lectura (comprensión escrita)</span>
+        </div>
+        <strong>Al terminar esta lección podrás:</strong>
+        <ul>
+          <li>Localizar información concreta en un cartel de recepción, una tarjeta de visitante y una pantalla de registro.</li>
+          <li>Reconocer el verbo <code>to be</code> (<code>I am</code>, <code>you are</code>, <code>he is</code>, <code>she is</code>, <code>it is</code>) al leer presentaciones breves.</li>
+          <li>Evitar dos falsos amigos frecuentes: <code>library</code> y <code>exit</code>.</li>
+        </ul>
+      </section>
+
+      <p class="lesson-hook">
+        Entras por primera vez a un centro tecnológico en otro país: en la recepción hay un cartel, recibes una tarjeta de visitante y frente a ti aparece una pantalla en inglés. Reconoces muchas palabras internacionales, pero dos de ellas significan algo muy distinto a lo que parecen en español.
+      </p>
+
+      <!-- 1. Calentamiento Leitner (3 min) -->
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario en memoria</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <!-- 2. Pre-lectura (2 min) -->
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Pre-lectura (2 min)</span>
+        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <label for="pre-read-input">Vas a leer 3 microtextos de un mismo lugar (el Central Tech Hub): un cartel de recepción, una tarjeta de visitante y una pantalla de registro. ¿Qué 3 datos concretos esperas encontrar?</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: horario de apertura, número de piso o laboratorio, botones de acción..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
+        <div id="pre-read-model" class="model-reveal">
+          <strong>Qué buscar al escanear:</strong> horas y pisos, nombres de personas y roles, y botones de interfaz como <code>Open</code>, <code>Save</code> o <code>Close</code>.
+        </div>
+      </section>
+
+      <!-- Mini nota gramatical para leer (3 líneas) -->
+      <section class="stage-card" aria-labelledby="stage-gram">
+        <span class="stage-badge">Clave para leer · Verbo to be</span>
+        <h2 id="stage-gram" style="margin-top: 4px;">Cómo leer <code>am / is / are</code></h2>
+        <p style="margin: 0 0 6px;">En inglés, el verbo <em>ser/estar</em> cambia según la persona: <code>I am</code> (yo soy/estoy), <code>you are</code> (tú eres/estás), <code>he is</code> (él es/está), <code>she is</code> (ella es/está) e <code>it is</code> (eso es/está).</p>
+        <p style="margin: 0;">No necesitas memorizar reglas para escribir: basta con reconocer quién es el sujeto cuando lees una frase.</p>
+      </section>
+
+      <!-- 3. Lectura con glosas accesibles (8 min) -->
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 2 falsos amigos</span>
+        <h2 id="stage-3" style="margin-top: 4px;">Tres microtextos del Central Tech Hub</h2>
+        <p class="status-bar" style="margin-top: 0;">
+          Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo. Abre cualquier glosa con clic, tap o teclado (<code>Enter</code>/<code>Espacio</code>) y ciérrala con <code>Escape</code>.
+        </p>
+
+        <div class="microtexts-grid">
+          <div class="microtext-card">
+            <div class="microtext-label">Texto A · Cartel de recepción</div>
+            <div class="microtext-body" lang="en">
+              <p><strong><button type="button" class="gloss-btn" data-kind="new" data-term="Welcome" data-es="Bienvenido/a" data-colloc="Welcome to + lugar">Welcome</button> to Central Tech Hub!</strong></p>
+              <p>The reception office is <button type="button" class="gloss-btn" data-kind="new" data-term="open" data-es="abierto/a (o abrir)" data-colloc="open from 8 to 18">open</button> from 8 to 18. The digital <button type="button" class="gloss-btn" data-kind="trap" data-term="library" data-es="biblioteca (NO librería)" data-colloc="digital library" data-note="Librería se dice 'bookshop' o 'bookstore'.">library</button> is on <button type="button" class="gloss-btn" data-kind="new" data-term="floor" data-es="piso / planta" data-colloc="on Floor 2">Floor</button> 2.</p>
+              <p>The <button type="button" class="gloss-btn" data-kind="trap" data-term="exit" data-es="salida (NO éxito)" data-colloc="emergency exit" data-note="Éxito se dice 'success'.">exit</button> is on Floor 1, in the reception area. Wi-Fi internet is active in the central area.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto B · Tarjeta de visitante</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>VISITOR <button type="button" class="gloss-btn" data-kind="new" data-term="badge" data-es="credencial / tarjeta" data-colloc="visitor badge">BADGE</button> #42</strong></p>
+              <p><button type="button" class="gloss-btn" data-kind="new" data-term="name" data-es="nombre" data-colloc="full name">Name</button>: Ana Soto. She is a university student in the Python program.</p>
+              <p><button type="button" class="gloss-btn" data-kind="new" data-term="room" data-es="sala / habitación" data-colloc="Room / Lab 4">Room</button>: Lab 4. Tutor: Luis Pérez. He is a computer mentor in Lab 4.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto C · Pantalla del kiosco (UI)</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Hello! I am Kiosk 1.</strong></p>
+              <p>You are in the central reception area. It is Lab 4 information panel.</p>
+              <p>Verify your visitor <button type="button" class="gloss-btn" data-kind="new" data-term="name" data-es="nombre" data-colloc="visitor name">name</button> and <button type="button" class="gloss-btn" data-kind="new" data-term="save" data-es="guardar" data-colloc="save profile">Save</button>. Menu: [ Open ] · [ Save ] · [ <button type="button" class="gloss-btn" data-kind="new" data-term="close" data-es="cerrar" data-colloc="close menu">Close</button> ].</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Comprensión (6 min) -->
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
+        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. (Escaneo) ¿En qué piso está la biblioteca digital según el Texto A?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 8 y 18 son las horas de apertura de la recepción, no el número de piso."><input type="radio" name="q1" value="a" /> En el piso 8.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El Texto A indica: 'The digital library is on Floor 2'."><input type="radio" name="q1" value="b" /> En el piso 2.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 42 es el número de la credencial de visitante en el Texto B."><input type="radio" name="q1" value="c" /> En el piso 42.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. (Falso amigo) En el Texto A, ¿qué indica la palabra «exit»?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Exit' significa salida; 'éxito' en inglés es 'success'."><input type="radio" name="q2" value="a" /> La salida del edificio en el piso 1.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: es un falso amigo frecuente; 'éxito' se dice 'success'."><input type="radio" name="q2" value="b" /> El premio al éxito del programa.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 'library' es biblioteca y 'exit' no significa librería."><input type="radio" name="q2" value="c" /> La librería técnica de la recepción.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. (Gramática para leer: he is / she is) Según el Texto B, ¿quién es mentor de computación en Lab 4?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: de Ana el texto dice 'She is a university student' (ella es estudiante)."><input type="radio" name="q3" value="a" /> Ana Soto, porque el texto dice «She is a student».</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Kiosk 1 es la pantalla de registro del Texto C, no un mentor."><input type="radio" name="q3" value="b" /> Kiosk 1, porque dice «I am Kiosk 1» en el Texto C.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El texto dice 'Tutor: Luis Pérez. He is a computer mentor in Lab 4'."><input type="radio" name="q3" value="c" /> Luis Pérez, porque el texto dice «He is a computer mentor».</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. (Vocabulario en contexto) En el Texto B, ¿qué dato aparece junto a «Room: Lab 4»?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: el horario de apertura está en el Texto A ('open from 8 to 18')."><input type="radio" name="q4" value="a" /> El horario de apertura de la recepción.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Room' significa sala o habitación; aquí señala la sala asignada (Lab 4)."><input type="radio" name="q4" value="b" /> La sala asignada a la visitante (Lab 4).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: la red Wi-Fi se menciona en el Texto A, no en la línea 'Room'."><input type="radio" name="q4" value="c" /> El nombre de la red Wi-Fi del centro.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. (Interfaz técnica) En el Texto C, ¿qué opción del menú debes pulsar después de verificar tu nombre?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! El Texto C indica 'Verify your visitor name and Save' (Guardar)."><input type="radio" name="q5" value="a" /> El botón Save (guardar).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 'Close' cierra el menú sin guardar los datos verificados."><input type="radio" name="q5" value="b" /> El botón Close (cerrar).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 'Open' sirve para abrir, no para guardar el registro."><input type="radio" name="q5" value="c" /> El botón Open (abrir).</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+      </section>
+
+      <!-- 5. Vocabulario (4 min) -->
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 2 falsos amigos</span>
+        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="welcome" data-vocab-es="bienvenido/a"><div class="vocab-word">welcome</div><div class="vocab-es">bienvenido/a</div><div class="vocab-colloc">welcome to + lugar</div><div class="vocab-ex">Welcome to Central Tech Hub!</div></div>
+          <div class="vocab-card" data-vocab-term="open" data-vocab-es="abierto/a (o abrir)"><div class="vocab-word">open</div><div class="vocab-es">abierto/a (o abrir)</div><div class="vocab-colloc">open from 8 to 18</div><div class="vocab-ex">The office is open from 8 to 18.</div></div>
+          <div class="vocab-card" data-vocab-term="floor" data-vocab-es="piso / planta"><div class="vocab-word">floor</div><div class="vocab-es">piso / planta</div><div class="vocab-colloc">on Floor 2</div><div class="vocab-ex">The digital library is on Floor 2.</div></div>
+          <div class="vocab-card" data-vocab-term="badge" data-vocab-es="credencial / tarjeta"><div class="vocab-word">badge</div><div class="vocab-es">credencial / tarjeta</div><div class="vocab-colloc">visitor badge</div><div class="vocab-ex">Visitor Badge #42.</div></div>
+          <div class="vocab-card" data-vocab-term="room" data-vocab-es="sala / habitación"><div class="vocab-word">room</div><div class="vocab-es">sala / habitación</div><div class="vocab-colloc">Room / Lab 4</div><div class="vocab-ex">Room: Lab 4.</div></div>
+          <div class="vocab-card" data-vocab-term="name" data-vocab-es="nombre"><div class="vocab-word">name</div><div class="vocab-es">nombre</div><div class="vocab-colloc">visitor name</div><div class="vocab-ex">Verify your visitor name.</div></div>
+          <div class="vocab-card" data-vocab-term="save" data-vocab-es="guardar"><div class="vocab-word">save</div><div class="vocab-es">guardar</div><div class="vocab-colloc">save profile</div><div class="vocab-ex">Verify your name and Save.</div></div>
+          <div class="vocab-card" data-vocab-term="close" data-vocab-es="cerrar"><div class="vocab-word">close</div><div class="vocab-es">cerrar</div><div class="vocab-colloc">close menu</div><div class="vocab-ex">Menu: Open, Save or Close.</div></div>
+          <div class="vocab-card" data-vocab-term="library" data-vocab-es="biblioteca (NO librería)"><div class="vocab-word">library <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">biblioteca (NO librería)</div><div class="vocab-colloc">digital library</div><div class="vocab-ex">The digital library is on Floor 2.</div></div>
+          <div class="vocab-card" data-vocab-term="exit" data-vocab-es="salida (NO éxito)"><div class="vocab-word">exit <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">salida (NO éxito)</div><div class="vocab-colloc">emergency exit</div><div class="vocab-ex">The exit is on Floor 1.</div></div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 10 tarjetas en Leitner</button>
+          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+        </div>
+      </section>
+
+      <!-- 6. Cierre (2 min) -->
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
+        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <label for="summary-input">Escribe en español (1 frase) qué información entrega el conjunto de los tres textos:</label>
+        <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal">
+          <strong>Resumen modelo:</strong> Los tres textos guían la llegada de Ana Soto (estudiante visitante #42, con tutor Luis Pérez en Lab 4) al Central Tech Hub: indican el horario de 8 a 18, la biblioteca digital en el piso 2, la salida en el piso 1 y cómo verificar y guardar su nombre en el kiosco.
+        </div>
+      </section>
+
+      <nav aria-label="Navegación entre lecciones" style="display:flex;justify-content:flex-end;margin-top:20px;">
+        <a class="ctrl-btn" href="a1-u1-l2.html" style="text-decoration:none;font-weight:700;">Siguiente: A1 · U1-L2 (Números y etiquetas) →</a>
+      </nav>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/eval.js"></script>
+  <script src="js/lectura-glosas.js"></script>
+</body>
+</html>

@@ -27,6 +27,21 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     }
   }
 
+  const inglesDir = path.join(ROOT, "ingles");
+  if (fs.existsSync(inglesDir)) {
+    for (const f of fs.readdirSync(inglesDir).sort()) {
+      if (f.endsWith(".html")) shellSet.add(`ingles/${f}`);
+    }
+    for (const [sub, ext] of [["css", ".css"], ["js", ".js"], ["data", ".json"]]) {
+      const subDir = path.join(inglesDir, sub);
+      if (fs.existsSync(subDir)) {
+        for (const f of fs.readdirSync(subDir).sort()) {
+          if (f.endsWith(ext)) shellSet.add(`ingles/${sub}/${f}`);
+        }
+      }
+    }
+  }
+
   const linkMatches = [...indexHtml.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
   const scriptMatches = [...indexHtml.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => m[1]);
 
