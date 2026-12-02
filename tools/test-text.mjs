@@ -54,10 +54,15 @@ function extractProseNodes(html) {
 
 const repeatedIssues = [];
 const doubleSpaceIssues = [];
+const backslashIssues = [];
 
 for (const ch of chapters) {
   const fp = path.join(ROOT, "content", ch.moduleId || "misc", `${ch.id}.html`);
   const html = fs.existsSync(fp) ? fs.readFileSync(fp, "utf8") : ch.html || "";
+  const htmlOutsideBlocks = html.replace(/<(textarea|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
+  for (const m of htmlOutsideBlocks.matchAll(/\\{4,}/g)) {
+    backslashIssues.push(`${ch.id}: ${m[0].length} barras invertidas consecutivas`);
+  }
   const nodes = extractProseNodes(html);
 
   for (const node of nodes) {
@@ -76,8 +81,10 @@ for (const ch of chapters) {
 console.log(`=== REVISIÓN AUTOMÁTICA DE TEXTO (${chapters.length} lecciones) ===`);
 console.log(`  Palabras repetidas consecutivas: ${repeatedIssues.length}`);
 console.log(`  Dobles espacios en prosa: ${doubleSpaceIssues.length}`);
+console.log(`  Secuencias \\\\{4,} fuera de <textarea>/<pre>: ${backslashIssues.length}`);
 
 const newRepeated = repeatedIssues.filter((x) => x !== 'm5-leccion-2: "lista lista"');
 assert.equal(newRepeated.length, 0, `Palabras repetidas nuevas: ${newRepeated.join(", ")}`);
 assert.ok(doubleSpaceIssues.length <= 2, `Dobles espacios nuevos: ${doubleSpaceIssues.slice(0, 5).join(", ")}`);
+assert.equal(backslashIssues.length, 0, `Barras invertidas corrompidas (\\{4,}): ${backslashIssues.join(", ")}`);
 console.log("✅ test:text OK.");

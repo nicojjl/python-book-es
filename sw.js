@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "d01c4b228a";
+const CACHE_VERSION = "e701961580";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=39d0a15e",
+  "data/manifest.js?v=20f553cb",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=0d0bb0b2",
@@ -77,7 +77,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod14.js?v=043b183c",
   "data/mod15.js?v=21b5b795",
   "data/mod16.js?v=9d60bdaf",
-  "data/mod17.js?v=48607ed8",
+  "data/mod17.js?v=30ca502b",
   "data/mod18.js?v=847bb737",
   "data/mod1_part1.js?v=c42f5b61",
   "data/mod1_part2.js?v=a5f98dea",
@@ -103,7 +103,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=d3497e3a",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=b5b2a52d",
+  "data/search-index.json?v=531efe6b",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",

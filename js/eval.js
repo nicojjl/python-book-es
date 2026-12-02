@@ -97,7 +97,14 @@
     if (!data.hints || typeof data.hints !== "object" || Array.isArray(data.hints)) {
       return { ok: false, error: "Objeto de pistas inválido." };
     }
-    if (!data.leitner || typeof data.leitner !== "object" || typeof data.leitner.boxes !== "object") {
+    if (
+      !data.leitner ||
+      typeof data.leitner !== "object" ||
+      Array.isArray(data.leitner) ||
+      !data.leitner.boxes ||
+      typeof data.leitner.boxes !== "object" ||
+      Array.isArray(data.leitner.boxes)
+    ) {
       return { ok: false, error: "Estado Leitner inválido." };
     }
     storage.setItem(PROGRESS_KEYS.completed, JSON.stringify(data.completed));

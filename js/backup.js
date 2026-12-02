@@ -12,6 +12,49 @@
   const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
   /**
+   * Mapea simétricamente las claves del snapshot de PyBookEval (PROGRESS_KEYS)
+   * a las claves reales de PyBook.storage.KEYS tanto al leer como al escribir.
+   */
+  function createEvalStorageAdapter(storage) {
+    if (!storage || !storage.KEYS) {
+      throw new Error("Se requiere un módulo PyBook.storage válido.");
+    }
+    const keyMap = {
+      pybook_completed_v1: storage.KEYS.PROGRESS.key,
+      pybook_solved_v1: storage.KEYS.SOLVED_EXERCISES.key,
+      pybook_hints_v1: storage.KEYS.HINTS_USED.key,
+      pybook_leitner_v1: storage.KEYS.EVAL_LEITNER.key,
+    };
+    const fallbacks = {
+      pybook_completed_v1: [],
+      pybook_solved_v1: [],
+      pybook_hints_v1: {},
+      pybook_leitner_v1: { version: 1, boxes: {} },
+    };
+
+    return {
+      getItem(k) {
+        const realKey = keyMap[k] || k;
+        const fb = Object.prototype.hasOwnProperty.call(fallbacks, k) ? fallbacks[k] : null;
+        const val = storage.get(realKey, fb);
+        return val === null ? null : JSON.stringify(val);
+      },
+      setItem(k, v) {
+        const realKey = keyMap[k] || k;
+        let parsed = v;
+        if (typeof v === "string") {
+          try {
+            parsed = JSON.parse(v);
+          } catch {
+            parsed = v;
+          }
+        }
+        storage.set(realKey, parsed);
+      },
+    };
+  }
+
+  /**
    * Lógica pura de umbrales (testeable en Node sin DOM).
    */
   function evaluateBackupPrompt({
@@ -26,7 +69,6 @@
   }) {
     const dismissed = new Set(Array.isArray(dismissedThresholds) ? dismissedThresholds : []);
 
-    // Buscar el umbral más alto alcanzado que aún no haya sido descartado
     let pendingThreshold = null;
     for (const t of THRESHOLDS) {
       if (solvedCount >= t && !dismissed.has(t)) {
@@ -41,7 +83,6 @@
       };
     }
 
-    // Recordatorio si pasaron > 30 días desde el último respaldo y hay progreso nuevo
     if (typeof lastBackupAt === "number" && lastBackupAt > 0) {
       const elapsed = now - lastBackupAt;
       const hasNewProgress =
@@ -63,6 +104,38 @@
     return null;
   }
 
+  function getEvalMod() {
+    if (typeof PyBookEval !== "undefined") return PyBookEval;
+    if (typeof window !== "undefined" && window.PyBookEval) return window.PyBookEval;
+    return null;
+  }
+
+  function getLeitnerState() {
+    if (!PyBook || !PyBook.storage) return { version: 1, boxes: {} };
+    const st = PyBook.storage.get(PyBook.storage.KEYS.EVAL_LEITNER.key, { version: 1, boxes: {} });
+    if (!st || typeof st !== "object" || !st.boxes || typeof st.boxes !== "object") {
+      return { version: 1, boxes: {} };
+    }
+    return st;
+  }
+
+  function recordLeitner(itemId, isCorrect) {
+    if (!itemId || !PyBook || !PyBook.storage) return null;
+    const evalMod = getEvalMod();
+    if (!evalMod || typeof evalMod.recordLeitnerAnswer !== "function") return null;
+    const current = getLeitnerState();
+    const next = evalMod.recordLeitnerAnswer(current, String(itemId), Boolean(isCorrect));
+    PyBook.storage.set(PyBook.storage.KEYS.EVAL_LEITNER.key, next);
+    return next;
+  }
+
+  function getLeitnerBatch(limit = 10) {
+    const evalMod = getEvalMod();
+    const st = getLeitnerState();
+    if (!evalMod || typeof evalMod.pickNextLeitnerBatch !== "function") return [];
+    return evalMod.pickNextLeitnerBatch(st, limit);
+  }
+
   function createUiController() {
     if (!PyBook || !PyBook.storage) return null;
     const storage = PyBook.storage;
@@ -78,32 +151,11 @@
     }
 
     function buildStorageAdapterForEval() {
-      return {
-        getItem(k) {
-          if (k === "pybook_completed_v1") {
-            return JSON.stringify(storage.get(storage.KEYS.PROGRESS.key, []));
-          }
-          if (k === "pybook_solved_v1") {
-            return JSON.stringify(storage.get(storage.KEYS.SOLVED_EXERCISES.key, []));
-          }
-          if (k === "pybook_hints_v1") {
-            return JSON.stringify(storage.get(storage.KEYS.HINTS_USED.key, {}));
-          }
-          const v = storage.get(k, null);
-          return v === null ? null : JSON.stringify(v);
-        },
-        setItem(k, v) {
-          try {
-            storage.set(k, JSON.parse(v));
-          } catch {
-            storage.set(k, v);
-          }
-        },
-      };
+      return createEvalStorageAdapter(storage);
     }
 
     function triggerProgressExport() {
-      const evalMod = typeof PyBookEval !== "undefined" ? PyBookEval : window.PyBookEval;
+      const evalMod = getEvalMod();
       let jsonStr = "";
       if (evalMod && typeof evalMod.exportProgressSnapshot === "function") {
         jsonStr = evalMod.exportProgressSnapshot(buildStorageAdapterForEval());
@@ -143,6 +195,18 @@
 
       const toast = document.getElementById("backup-toast");
       if (toast) toast.classList.add("hidden");
+    }
+
+    function importProgressFromJson(rawJson) {
+      const evalMod = getEvalMod();
+      if (!evalMod || typeof evalMod.importProgressSnapshot !== "function") {
+        return { ok: false, error: "Módulo de evaluación no disponible." };
+      }
+      const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
+      if (res.ok && typeof PyBook.updateProgressUI === "function") {
+        PyBook.updateProgressUI();
+      }
+      return res;
     }
 
     function renderUnavailableBanner() {
@@ -222,13 +286,14 @@
     }
 
     return {
+      buildStorageAdapterForEval,
       renderUnavailableBanner,
       checkAndShowPrompt,
       triggerProgressExport,
+      importProgressFromJson,
     };
   }
 
-  
   const PSET_IDS_ALL = [
     "ej-pset-m9",
     "ej-pset-m12",
@@ -315,6 +380,307 @@
 </svg>`;
   }
 
+  function resolveChapterHashForItem(itemId, manifestOverride) {
+    const manifest =
+      manifestOverride ||
+      (typeof window !== "undefined" && window.BOOK_MANIFEST) ||
+      (typeof globalThis !== "undefined" && globalThis.BOOK_MANIFEST) ||
+      {};
+    const chapters = Array.isArray(manifest.chapters) ? manifest.chapters : [];
+    const findCh = (id) => chapters.find((ch) => ch.id === id) || null;
+    const raw = String(itemId || "");
+
+    if (raw.startsWith("ej:")) {
+      const exId = raw.slice(3);
+      const found = chapters.find((ch) => Array.isArray(ch.exercises) && ch.exercises.includes(exId));
+      if (found) return { hash: `#${found.id}`, label: `Ejercicio ${exId} · ${found.title}` };
+      return { hash: "#portada", label: `Ejercicio ${exId}` };
+    }
+
+    if (raw.startsWith("quiz:")) {
+      const rest = raw.slice(5);
+
+      // Formato actual: quiz:<chapterId>:<questionId>
+      if (rest.includes(":")) {
+        const colonIdx = rest.indexOf(":");
+        const chapterId = rest.slice(0, colonIdx);
+        const qId = rest.slice(colonIdx + 1) || "pregunta";
+        const exactCh = findCh(chapterId);
+        if (exactCh) {
+          return { hash: `#${exactCh.id}`, label: `Quiz (${qId}) · ${exactCh.title}` };
+        }
+        if (chapterId && chapterId !== "portada") {
+          return { hash: `#${chapterId}`, label: `Quiz (${qId}) · ${chapterId}` };
+        }
+      }
+
+      // Compatibilidad hacia atrás: quiz:<legacyId>
+      const exact = findCh(rest);
+      if (exact) return { hash: `#${exact.id}`, label: `Quiz · ${exact.title}` };
+
+      // Rutas con lección numerada: mautol2q1, mdbl1q1, mwebl3q2, mdatosl4q1
+      const routeLessonM = rest.match(/^(?:q[-_]?)?(mdb|mauto|mweb|mdatos)[-._]?l(?:eccion)?[-._]?(\d+)/i);
+      if (routeLessonM) {
+        const targetId = `${routeLessonM[1].toLowerCase()}-leccion-${routeLessonM[2]}`;
+        const ch = findCh(targetId);
+        if (ch) return { hash: `#${ch.id}`, label: `Quiz (${rest}) · ${ch.title}` };
+        return { hash: `#${targetId}`, label: `Quiz (${rest}) · ${targetId}` };
+      }
+
+      // Rutas especiales: mportafolio, mdiag, mexam*
+      const lower = rest.toLowerCase();
+      if (/^(?:q[-_]?)?mportafolio/.test(lower)) {
+        const ch = findCh("mportafolio-guia");
+        return { hash: "#mportafolio-guia", label: ch ? `Quiz (${rest}) · ${ch.title}` : `Quiz · ${rest}` };
+      }
+      if (/^(?:q[-_]?)?mdiag/.test(lower)) {
+        const ch = findCh("mdiag-inicial");
+        return { hash: "#mdiag-inicial", label: ch ? `Quiz (${rest}) · ${ch.title}` : `Quiz · ${rest}` };
+      }
+      const examM = lower.match(/^(?:q[-_]?)?mexam[-_]?(fundamentos|programador|profesional|algoritmico|experto|competencias)?/);
+      if (examM) {
+        const targetId = examM[1] ? `mexam-${examM[1]}` : "mexam-fundamentos";
+        const ch = findCh(targetId) || chapters.find((c) => c.id.startsWith("mexam-"));
+        if (ch) return { hash: `#${ch.id}`, label: `Quiz (${rest}) · ${ch.title}` };
+        return { hash: `#${targetId}`, label: `Quiz (${rest}) · ${targetId}` };
+      }
+
+      // Módulos numéricos con lección: q-m1-5-1, m13l2q1, qm2l1_1
+      const numDashM = rest.match(/^(?:q[-_]?)?m(\d+)[-_](\d+)(?:[-_]|$)/i);
+      const numLM = rest.match(/^(?:q[-_]?)?m(\d+)l(\d+)/i);
+      const modLecM = numDashM || numLM;
+      if (modLecM) {
+        const targetId = `m${modLecM[1]}-leccion-${modLecM[2]}`;
+        const ch = findCh(targetId);
+        if (ch) return { hash: `#${ch.id}`, label: `Quiz (${rest}) · ${ch.title}` };
+        if (!chapters.length) return { hash: `#${targetId}`, label: `Quiz (${rest}) · ${targetId}` };
+      }
+
+      const modM = rest.match(/m(\d+)/i);
+      if (modM) {
+        const modCh = chapters.find((ch) => ch.moduleId === `mod-${modM[1]}`);
+        if (modCh) return { hash: `#${modCh.id}`, label: `Quiz (${rest}) · ${modCh.title}` };
+      }
+      return { hash: "#portada", label: `Quiz · ${rest}` };
+    }
+    return { hash: "#portada", label: raw };
+  }
+
+  function openLeitnerModal(triggerBtn) {
+    if (typeof document === "undefined") return;
+    let modal = document.getElementById("leitner-modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "leitner-modal";
+      modal.className = "leitner-modal hidden";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "leitner-modal-title");
+      document.body.appendChild(modal);
+    }
+
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      if (triggerBtn && typeof triggerBtn.focus === "function") triggerBtn.focus();
+    };
+
+    const render = (opts = {}) => {
+      const st = getLeitnerState();
+      const boxes = st.boxes || {};
+      const entries = Object.values(boxes);
+      const c1 = entries.filter((e) => (e.box || 1) === 1).length;
+      const c2 = entries.filter((e) => e.box === 2).length;
+      const c3 = entries.filter((e) => e.box >= 3).length;
+      const batch = getLeitnerBatch(10);
+
+      const itemsHtml = batch.length
+        ? `<ul class="leitner-list">${batch
+            .map((id) => {
+              const info = boxes[id] || { box: 1, hits: 0, misses: 0 };
+              const target = resolveChapterHashForItem(id);
+              return `<li class="leitner-item">
+                <div class="leitner-item-info">
+                  <a href="${escSvg(target.hash)}" class="leitner-item-link" data-leitner-nav="1">${escSvg(target.label)}</a>
+                  <span class="leitner-item-meta">Caja ${info.box || 1} · Aciertos: ${info.hits || 0} · Fallos: ${info.misses || 0}</span>
+                </div>
+                <div class="leitner-item-actions">
+                  <button type="button" class="code-btn" data-leitner-ok="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar como dominado">✓ Lo dominé</button>
+                  <button type="button" class="code-btn" data-leitner-miss="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar para repasar">↺ Repasar</button>
+                </div>
+              </li>`;
+            })
+            .join("")}</ul>`
+        : `<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
+
+      modal.innerHTML = `
+        <div class="leitner-dialog">
+          <div class="leitner-header">
+            <h2 id="leitner-modal-title">🧠 Repaso espaciado (Leitner)</h2>
+            <button type="button" class="code-btn leitner-close-btn" aria-label="Cerrar repaso espaciado">✕</button>
+          </div>
+          <div class="leitner-live-status sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="leitner-summary">
+            <div class="leitner-box-stat"><strong>${c1}</strong>Caja 1 · Reforzar</div>
+            <div class="leitner-box-stat"><strong>${c2}</strong>Caja 2 · En progreso</div>
+            <div class="leitner-box-stat"><strong>${c3}</strong>Caja 3 · Dominados</div>
+          </div>
+          ${itemsHtml}
+        </div>
+      `;
+
+      const liveEl = modal.querySelector(".leitner-live-status");
+      if (liveEl && opts.statusMsg) {
+        liveEl.textContent = opts.statusMsg;
+      }
+
+      modal.querySelector(".leitner-close-btn")?.addEventListener("click", closeModal);
+      modal.querySelectorAll("[data-leitner-nav]").forEach((a) => {
+        a.addEventListener("click", () => { modal.classList.add("hidden"); });
+      });
+      modal.querySelectorAll("[data-leitner-ok]").forEach((b, idx) => {
+        b.addEventListener("click", () => {
+          const itemId = b.dataset.leitnerOk;
+          const label = b.dataset.leitnerLabel || itemId;
+          const updated = recordLeitner(itemId, true);
+          const newBox = updated?.boxes?.[itemId]?.box || 1;
+          render({
+            focusAction: "ok",
+            focusIndex: idx,
+            statusMsg: `Tarjeta "${label}" actualizada a Caja ${newBox}.`,
+          });
+        });
+      });
+      modal.querySelectorAll("[data-leitner-miss]").forEach((b, idx) => {
+        b.addEventListener("click", () => {
+          const itemId = b.dataset.leitnerMiss;
+          const label = b.dataset.leitnerLabel || itemId;
+          recordLeitner(itemId, false);
+          render({
+            focusAction: "miss",
+            focusIndex: idx,
+            statusMsg: `Tarjeta "${label}" enviada a Caja 1 para repasar.`,
+          });
+        });
+      });
+
+      if (opts.focusAction) {
+        const selector = opts.focusAction === "ok" ? "[data-leitner-ok]" : "[data-leitner-miss]";
+        const btns = modal.querySelectorAll(selector);
+        if (btns.length) {
+          const targetIdx = Math.min(Math.max(0, opts.focusIndex || 0), btns.length - 1);
+          btns[targetIdx].focus();
+        } else {
+          modal.querySelector(".leitner-close-btn")?.focus();
+        }
+      }
+    };
+
+    modal.onclick = (e) => {
+      if (e.target === modal) closeModal();
+    };
+    modal.onkeydown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          modal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (!focusables.length) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    render();
+    modal.classList.remove("hidden");
+    modal.querySelector(".leitner-close-btn")?.focus();
+  }
+
+  function wireSidebarBackupControls() {
+    if (typeof document === "undefined" || !PyBook || !PyBook.storage) return;
+    const ctrl = createUiController();
+    if (!ctrl) return;
+
+    const exportBtn = document.getElementById("export-progress-btn");
+    if (exportBtn && !exportBtn.dataset.wired) {
+      exportBtn.dataset.wired = "1";
+      exportBtn.addEventListener("click", () => ctrl.triggerProgressExport());
+    }
+
+    const importBtn = document.getElementById("import-progress-btn");
+    const importInput = document.getElementById("import-progress-file");
+    if (importBtn && importInput && !importBtn.dataset.wired) {
+      importBtn.dataset.wired = "1";
+      importBtn.addEventListener("click", () => {
+        importInput.value = "";
+        importInput.click();
+      });
+      importInput.addEventListener("change", () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const raw = String(reader.result || "");
+          if (
+            typeof window !== "undefined" &&
+            typeof window.confirm === "function" &&
+            !window.confirm("¿Reemplazar tu progreso actual con el respaldo JSON seleccionado?")
+          ) {
+            return;
+          }
+          const res = ctrl.importProgressFromJson(raw);
+          if (res.ok) {
+            const hasPersistentStorage =
+              PyBook.storage && typeof PyBook.storage.isAvailable === "function" && PyBook.storage.isAvailable();
+            if (hasPersistentStorage) {
+              if (typeof window !== "undefined" && typeof window.alert === "function") {
+                window.alert("Respaldo importado correctamente. Se recargará la vista con tu progreso.");
+              }
+              if (typeof window !== "undefined" && window.location && typeof window.location.reload === "function") {
+                window.location.reload();
+              }
+            } else {
+              if (typeof PyBook.updateProgressUI === "function") {
+                PyBook.updateProgressUI();
+              }
+              if (typeof window !== "undefined" && typeof window.alert === "function") {
+                window.alert(
+                  "Respaldo importado en memoria correctamente. Tu progreso ya está activo en esta sesión sin recargar."
+                );
+              }
+            }
+          } else if (typeof window !== "undefined" && typeof window.alert === "function") {
+            window.alert(`No se pudo importar el respaldo: ${res.error || "archivo inválido"}`);
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    }
+
+    const leitnerBtn = document.getElementById("leitner-review-btn");
+    if (leitnerBtn && !leitnerBtn.dataset.wired) {
+      leitnerBtn.dataset.wired = "1";
+      leitnerBtn.addEventListener("click", () => openLeitnerModal(leitnerBtn));
+    }
+  }
+
   function wireCertificateButton() {
     if (typeof document === "undefined" || !PyBook || !PyBook.storage) return;
     const btn = document.getElementById("certificate-btn");
@@ -355,22 +721,34 @@
     });
   }
 
+  function wireAllUi() {
+    wireCertificateButton();
+    wireSidebarBackupControls();
+  }
+
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", wireCertificateButton);
+      document.addEventListener("DOMContentLoaded", wireAllUi);
     } else {
-      wireCertificateButton();
+      wireAllUi();
     }
   }
 
   return {
     THRESHOLDS,
     THIRTY_DAYS_MS,
+    createEvalStorageAdapter,
     evaluateBackupPrompt,
+    getLeitnerState,
+    recordLeitner,
+    getLeitnerBatch,
+    resolveChapterHashForItem,
+    openLeitnerModal,
     buildCertificateSvg,
     computeCertCode,
     PSET_IDS_ALL,
     wireCertificateButton,
+    wireSidebarBackupControls,
     createUiController,
   };
 });

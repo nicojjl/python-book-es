@@ -1251,7 +1251,7 @@
       ]
     },
     "m17-leccion-2": {
-      "htmlSha256": "5206e72c9be9ab6eb2082b32e24429e0c07872058961627b4b82f8d89f5eadf1",
+      "htmlSha256": "5e33a9d41e6ba7d43a0399f36e2f8459e08da853c8d588a5acd608bd22bedb41",
       "widgets": [
         "exercise:ej-e17-3",
         "exercise:ej-e17-4",
@@ -1277,7 +1277,7 @@
       ]
     },
     "m17-resumen": {
-      "htmlSha256": "599717165dde8c58438ce48e448c1486ba6364e44678f8e82bcf99965f13a8b1",
+      "htmlSha256": "68df41b9130ee52972a77ca2e4a47ce1c457068fc016d59a154bb4a66186f2a3",
       "widgets": [
         "m17-b1",
         "m17-b2",

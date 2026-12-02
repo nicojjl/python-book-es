@@ -9,6 +9,7 @@ function makeMemoryStorage(initial = {}) {
   return {
     getItem(k) { return map.has(k) ? map.get(k) : null; },
     setItem(k, v) { map.set(k, String(v)); },
+    clear() { map.clear(); },
     dump() { return Object.fromEntries(map.entries()); },
   };
 }
@@ -50,24 +51,35 @@ test("pickNextLeitnerBatch prioriza caja 1 sobre cajas 2 y 3 de forma determinis
   assert.deepEqual(batch, ["q2", "q1", "q3"]);
 });
 
-test("Exportar e importar progreso válido preserva todo el estado", () => {
-  const st1 = makeMemoryStorage({
+test("Ciclo completo exportar → limpiar → importar preserva progreso y cajas Leitner", () => {
+  let leitner = evalMod.createLeitnerState(["ej:ej-m1-p1", "quiz:m1-leccion-1"]);
+  leitner = evalMod.recordLeitnerAnswer(leitner, "ej:ej-m1-p1", true);
+  leitner = evalMod.recordLeitnerAnswer(leitner, "quiz:m1-leccion-1", false);
+
+  const st = makeMemoryStorage({
     [evalMod.PROGRESS_KEYS.completed]: JSON.stringify(["m1-leccion-1"]),
-    [evalMod.PROGRESS_KEYS.solved]: JSON.stringify(["ej-1-1"]),
-    [evalMod.PROGRESS_KEYS.hints]: JSON.stringify({ "ej-1-1": 2 }),
-    [evalMod.PROGRESS_KEYS.leitner]: JSON.stringify({ version: 1, boxes: { q1: { box: 2, hits: 1, misses: 0 } } }),
+    [evalMod.PROGRESS_KEYS.solved]: JSON.stringify(["ej-m1-p1"]),
+    [evalMod.PROGRESS_KEYS.hints]: JSON.stringify({ "ej-m1-p1": 1 }),
+    [evalMod.PROGRESS_KEYS.leitner]: JSON.stringify(leitner),
   });
-  const exported = evalMod.exportProgressSnapshot(st1);
-  const st2 = makeMemoryStorage();
-  const res = evalMod.importProgressSnapshot(exported, st2);
+  const before = st.dump();
+  const exported = evalMod.exportProgressSnapshot(st);
+
+  st.clear();
+  assert.deepEqual(st.dump(), {});
+
+  const res = evalMod.importProgressSnapshot(exported, st);
   assert.equal(res.ok, true);
-  assert.deepEqual(st2.dump(), st1.dump());
+  assert.deepEqual(st.dump(), before);
+
+  const restoredLeitner = JSON.parse(st.getItem(evalMod.PROGRESS_KEYS.leitner));
+  assert.deepEqual(evalMod.pickNextLeitnerBatch(restoredLeitner, 2), ["quiz:m1-leccion-1", "ej:ej-m1-p1"]);
 });
 
 test("Importar JSON corrupto o esquema inválido se rechaza sin romper progreso actual", () => {
   const st = makeMemoryStorage({
     [evalMod.PROGRESS_KEYS.completed]: JSON.stringify(["m1-leccion-1"]),
-    [evalMod.PROGRESS_KEYS.solved]: JSON.stringify(["ej-1-1"]),
+    [evalMod.PROGRESS_KEYS.solved]: JSON.stringify(["ej-m1-p1"]),
   });
   const before = st.dump();
 
@@ -81,6 +93,36 @@ test("Importar JSON corrupto o esquema inválido se rechaza sin romper progreso 
 
   const r3 = evalMod.importProgressSnapshot(JSON.stringify({ schema: "pybook_progress_export_v1", version: 1, completed: "no_array", solved: [] }), st);
   assert.equal(r3.ok, false);
+  assert.deepEqual(st.dump(), before);
+});
+
+test("Importar rechaza leitner.boxes null o array sin modificar progreso actual", () => {
+  const st = makeMemoryStorage({
+    [evalMod.PROGRESS_KEYS.completed]: JSON.stringify(["m1-leccion-1"]),
+    [evalMod.PROGRESS_KEYS.solved]: JSON.stringify(["ej-m1-p1"]),
+  });
+  const before = st.dump();
+
+  const payloadNull = JSON.stringify({
+    schema: "pybook_progress_export_v1",
+    version: 1,
+    completed: [],
+    solved: [],
+    hints: {},
+    leitner: { version: 1, boxes: null },
+  });
+  assert.equal(evalMod.importProgressSnapshot(payloadNull, st).ok, false);
+  assert.deepEqual(st.dump(), before);
+
+  const payloadArr = JSON.stringify({
+    schema: "pybook_progress_export_v1",
+    version: 1,
+    completed: [],
+    solved: [],
+    hints: {},
+    leitner: { version: 1, boxes: [] },
+  });
+  assert.equal(evalMod.importProgressSnapshot(payloadArr, st).ok, false);
   assert.deepEqual(st.dump(), before);
 });
 

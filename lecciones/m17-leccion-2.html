@@ -114,7 +114,7 @@ print("fullmatch extra:", bool(re.fullmatch(r"\d{4}-[A-Z]{2}", "2026-CL!!!")))</
 <div class="code-playground" data-filename="regex_trampas_basicas.py">
   <textarea class="code-editor" spellcheck="false">import re
 
-print("Sin r (trampa \\\\b):", re.findall("\\bsol\b", "el sol sale"))
+print("Sin r (trampa \\b):", re.findall("\bsol\b", "el sol sale"))
 print("Con r (correcto):  ", re.findall(r"\bsol\b", "el sol sale"))
 
 try:

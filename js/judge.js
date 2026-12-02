@@ -612,6 +612,9 @@
           const allTestsOk = testResults.every((r) => r.passed);
           const allAstOk = astResults.every((r) => r.ok);
 
+          if (PyBook.backup && typeof PyBook.backup.recordLeitner === "function") {
+            PyBook.backup.recordLeitner(`ej:${ex.id}`, Boolean(allTestsOk && allAstOk));
+          }
           if (allTestsOk && allAstOk) {
             markExerciseSolved(ex.id);
             solvedBadge.classList.remove("hidden");

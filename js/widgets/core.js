@@ -458,7 +458,7 @@
         const questions = quizEl.querySelectorAll(".quiz-question");
         let score = 0;
 
-        questions.forEach((qEl) => {
+        questions.forEach((qEl, qIdx) => {
           const expected = qEl.dataset.answer;
           const selected = qEl.querySelector("input[type='radio']:checked");
           qEl.classList.remove("is-correct", "is-wrong");
@@ -470,7 +470,21 @@
           const selectedOpt = selected?.closest(".quiz-option");
           const optFeedback = selectedOpt?.dataset.feedback || selected?.dataset.feedback || "";
 
-          if (selected && selected.value === expected) {
+          const isCorrectAns = Boolean(selected && selected.value === expected);
+          if (selected && PyBook.backup && typeof PyBook.backup.recordLeitner === "function") {
+            const activeChapter =
+              (typeof window !== "undefined" && window.location && window.location.hash
+                ? window.location.hash.replace(/^#/, "")
+                : "") || "portada";
+            const rawQId =
+              selected.name ||
+              qEl.id ||
+              (qEl.dataset.lesson ? `${qEl.dataset.lesson}-p${qIdx + 1}` : `p${qIdx + 1}`);
+            const qCardId = `quiz:${activeChapter}:${rawQId}`;
+            PyBook.backup.recordLeitner(qCardId, isCorrectAns);
+          }
+
+          if (isCorrectAns) {
             score += 1;
             qEl.classList.add("is-correct");
             if (feedbackEl) {

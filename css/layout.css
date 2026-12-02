@@ -899,3 +899,129 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
   line-height: 1.35;
   color: var(--fg-muted);
 }
+
+
+/* ==========================================================================
+   Modal de Repaso Espaciado (Leitner)
+   ========================================================================== */
+.leitner-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 16px;
+}
+
+.leitner-modal.hidden {
+  display: none;
+}
+
+.leitner-dialog {
+  width: 100%;
+  max-width: 620px;
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--code-card-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  animation: pySlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.leitner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.leitner-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.leitner-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.leitner-box-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.leitner-box-stat strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.leitner-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leitner-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+}
+
+.leitner-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.leitner-item-link {
+  color: var(--accent-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.leitner-item-link:hover {
+  text-decoration: underline;
+}
+
+.leitner-item-meta {
+  font-size: 0.76rem;
+  color: var(--fg-muted);
+}
+
+.leitner-item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.leitner-empty {
+  color: var(--fg-muted);
+  font-style: italic;
+  margin: 8px 0;
+}
