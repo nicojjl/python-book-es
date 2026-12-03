@@ -1235,6 +1235,831 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a2",
+      "code": "A2",
+      "title": "Nivel A2 · Plataforma",
+      "targetVocab": 1500,
+      "plannedLessons": 36,
+      "units": [
+        {
+          "id": "ingles-a2-u1",
+          "code": "U1",
+          "title": "Nivel A2 · Unidad 1",
+          "topic": "Biografías y pasado: biografía breve y línea de tiempo",
+          "grammar": [
+            "was / were",
+            "pasado simple regular (-ed)",
+            "marcadores yesterday / ago / last"
+          ],
+          "requiredPatterns": [
+            "\\b(was|were)\\b",
+            "\\b[a-z]+ed\\b",
+            "\\b(yesterday|ago|last)\\b"
+          ],
+          "strategy": "Ordenar eventos cronológicamente en biografías y líneas de tiempo",
+          "prerequisites": [
+            "a1-evaluacion-a"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u1-l1",
+              "lessonId": "a2-u1-l1",
+              "file": "ingles/a2/u1-l1.html",
+              "shortTitle": "A2 L1 · Biografía y línea de tiempo",
+              "title": "Inglés A2 · U1-L1: Biografía breve y línea de tiempo",
+              "grammar": "was/were, pasado regular (-ed) y marcadores yesterday/ago/last",
+              "strategy": "Ordenar hitos cronológicos; falso amigo success",
+              "prerequisites": [
+                "a1-evaluacion-a"
+              ],
+              "vocab": [
+                "born",
+                "childhood",
+                "invent",
+                "machine",
+                "publish",
+                "famous",
+                "century",
+                "prize",
+                "success"
+              ]
+            },
+            {
+              "id": "ingles-a2-u1-l2",
+              "lessonId": "a2-u1-l2",
+              "file": "ingles/a2/u1-l2.html",
+              "shortTitle": "A2 L2 · Historia de un invento",
+              "title": "Inglés A2 · U1-L2: Línea de tiempo de una radio local",
+              "grammar": "was/were, pasado regular (-ed) y marcadores de tiempo pasado",
+              "strategy": "Reconstruir secuencia de hechos; falso amigo realize",
+              "prerequisites": [
+                "a2-u1-l1"
+              ],
+              "vocab": [
+                "village",
+                "signal",
+                "repair",
+                "borrow",
+                "neighbor",
+                "crowd",
+                "proud",
+                "memory",
+                "realize"
+              ]
+            },
+            {
+              "id": "ingles-a2-u1-l3",
+              "lessonId": "a2-u1-l3",
+              "file": "ingles/a2/u1-l3.html",
+              "shortTitle": "A2 L3 · Diario de ayer",
+              "title": "Inglés A2 · U1-L3: Diario cronológico de un proyecto",
+              "grammar": "Consolidación de was/were, pasado regular (-ed) y yesterday/ago/last",
+              "strategy": "Distinguir causa y orden temporal; falso amigo embarrassed",
+              "prerequisites": [
+                "a2-u1-l2"
+              ],
+              "vocab": [
+                "finish",
+                "fix",
+                "mistake",
+                "explain",
+                "clap",
+                "smile",
+                "tired",
+                "yesterday",
+                "embarrassed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u2",
+          "code": "U2",
+          "title": "Nivel A2 · Unidad 2",
+          "topic": "Viajes y vacaciones: postales largas y blog de viaje",
+          "grammar": [
+            "verbos irregulares frecuentes (went, saw, had, took, made)",
+            "preguntas con did"
+          ],
+          "requiredPatterns": [
+            "\\b(went|saw|had|took|made)\\b",
+            "\\bdid\\b"
+          ],
+          "strategy": "Seguir relatos de viaje con verbos irregulares y preguntas en pasado",
+          "prerequisites": [
+            "a2-u1-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u2-l1",
+              "lessonId": "a2-u2-l1",
+              "file": "ingles/a2/u2-l1.html",
+              "shortTitle": "A2 L4 · Postal larga desde el sur",
+              "title": "Inglés A2 · U2-L1: Postal larga desde Chiloé",
+              "grammar": "went, saw, had, took, made y preguntas con did",
+              "strategy": "Reconocer verbos irregulares en contexto; falso amigo sympathetic",
+              "prerequisites": [
+                "a2-u1-l3"
+              ],
+              "vocab": [
+                "island",
+                "ferry",
+                "harbor",
+                "raincoat",
+                "wooden",
+                "seafood",
+                "souvenir",
+                "view",
+                "sympathetic"
+              ]
+            },
+            {
+              "id": "ingles-a2-u2-l2",
+              "lessonId": "a2-u2-l2",
+              "file": "ingles/a2/u2-l2.html",
+              "shortTitle": "A2 L5 · Blog de viaje andino",
+              "title": "Inglés A2 · U2-L2: Entrada de blog de viaje en Cusco",
+              "grammar": "went, saw, had, took, made y preguntas con did",
+              "strategy": "Separar hechos del viaje de opiniones del autor; falso amigo introduce",
+              "prerequisites": [
+                "a2-u2-l1"
+              ],
+              "vocab": [
+                "luggage",
+                "hostel",
+                "valley",
+                "hike",
+                "sunrise",
+                "guidebook",
+                "journey",
+                "altitude",
+                "introduce"
+              ]
+            },
+            {
+              "id": "ingles-a2-u2-l3",
+              "lessonId": "a2-u2-l3",
+              "file": "ingles/a2/u2-l3.html",
+              "shortTitle": "A2 L6 · Imprevistos en el aeropuerto",
+              "title": "Inglés A2 · U2-L3: Crónica de imprevistos de viaje",
+              "grammar": "Consolidación de verbos irregulares en pasado y preguntas con did",
+              "strategy": "Inferir soluciones ante retrasos de vuelo; falso amigo argument",
+              "prerequisites": [
+                "a2-u2-l2"
+              ],
+              "vocab": [
+                "delay",
+                "passport",
+                "counter",
+                "refund",
+                "blanket",
+                "flight",
+                "gate",
+                "boarding",
+                "argument"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u3",
+          "code": "U3",
+          "title": "Nivel A2 · Unidad 3",
+          "topic": "Planes y futuro: invitaciones a eventos y agenda semanal",
+          "grammar": [
+            "going to",
+            "will (decisiones y promesas)",
+            "presente continuo con valor de futuro"
+          ],
+          "requiredPatterns": [
+            "\\bgoing\\s+to\\b",
+            "\\bwill\\b",
+            "\\b(am|is|are|'m|'re|'s)\\s+[a-z]+ing\\b"
+          ],
+          "strategy": "Distinguir planes confirmados, intenciones y promesas al leer agendas",
+          "prerequisites": [
+            "a2-u2-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u3-l1",
+              "lessonId": "a2-u3-l1",
+              "file": "ingles/a2/u3-l1.html",
+              "shortTitle": "A2 L7 · Invitación a feria tech",
+              "title": "Inglés A2 · U3-L1: Invitación a evento comunitario",
+              "grammar": "going to, will y presente continuo con valor de futuro",
+              "strategy": "Identificar compromisos y confirmaciones en invitaciones; falso amigo billion",
+              "prerequisites": [
+                "a2-u2-l3"
+              ],
+              "vocab": [
+                "invite",
+                "guest",
+                "stage",
+                "workshop",
+                "poster",
+                "snack",
+                "confirm",
+                "venue",
+                "billion"
+              ]
+            },
+            {
+              "id": "ingles-a2-u3-l2",
+              "lessonId": "a2-u3-l2",
+              "file": "ingles/a2/u3-l2.html",
+              "shortTitle": "A2 L8 · Agenda semanal de equipo",
+              "title": "Inglés A2 · U3-L2: Agenda semanal y entregas",
+              "grammar": "going to, will (promesas/decisiones) y presente continuo futuro",
+              "strategy": "Cruzar fechas límite y responsables en una agenda; falso amigo support",
+              "prerequisites": [
+                "a2-u3-l1"
+              ],
+              "vocab": [
+                "deadline",
+                "review",
+                "backup",
+                "client",
+                "folder",
+                "laptop",
+                "slides",
+                "promise",
+                "support"
+              ]
+            },
+            {
+              "id": "ingles-a2-u3-l3",
+              "lessonId": "a2-u3-l3",
+              "file": "ingles/a2/u3-l3.html",
+              "shortTitle": "A2 L9 · Planes de escapada",
+              "title": "Inglés A2 · U3-L3: Planes de fin de semana largo",
+              "grammar": "Consolidación de going to, will y presente continuo futuro",
+              "strategy": "Anticipar preparativos e inferir necesidades; falso amigo advise",
+              "prerequisites": [
+                "a2-u3-l2"
+              ],
+              "vocab": [
+                "cabin",
+                "trail",
+                "tent",
+                "flashlight",
+                "weather",
+                "pack",
+                "depart",
+                "return",
+                "advise"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u4",
+          "code": "U4",
+          "title": "Nivel A2 · Unidad 4",
+          "topic": "Comparar y elegir: reseñas reales y anuncios comparativos",
+          "grammar": [
+            "comparativos y superlativos (-er/-est, more/most)",
+            "as... as",
+            "too / enough"
+          ],
+          "requiredPatterns": [
+            "\\b(more|most|[a-z]+(er|est))\\b",
+            "\\bas\\s+[a-z]+\\s+as\\b",
+            "\\b(too|enough)\\b"
+          ],
+          "strategy": "Contrastar ventajas, límites (too/enough) y precio-calidad en reseñas",
+          "prerequisites": [
+            "a2-u3-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u4-l1",
+              "lessonId": "a2-u4-l1",
+              "file": "ingles/a2/u4-l1.html",
+              "shortTitle": "A2 L10 · Reseñas de audífonos",
+              "title": "Inglés A2 · U4-L1: Reseñas comparativas de audífonos",
+              "grammar": "Comparativos/superlativos (-er/-est, more/most), as...as y too/enough",
+              "strategy": "Evaluar criterios de compra en reseñas; falso amigo deception",
+              "prerequisites": [
+                "a2-u3-l3"
+              ],
+              "vocab": [
+                "battery",
+                "weight",
+                "comfort",
+                "noise",
+                "cable",
+                "charge",
+                "wireless",
+                "durable",
+                "deception"
+              ]
+            },
+            {
+              "id": "ingles-a2-u4-l2",
+              "lessonId": "a2-u4-l2",
+              "file": "ingles/a2/u4-l2.html",
+              "shortTitle": "A2 L11 · Comparar bicicletas",
+              "title": "Inglés A2 · U4-L2: Anuncios comparativos de bicicletas",
+              "grammar": "Comparativos/superlativos, as...as y too/enough",
+              "strategy": "Elegir la mejor opción según restricciones del comprador; falso amigo sane",
+              "prerequisites": [
+                "a2-u4-l1"
+              ],
+              "vocab": [
+                "frame",
+                "wheel",
+                "brake",
+                "helmet",
+                "basket",
+                "steel",
+                "narrow",
+                "slope",
+                "sane"
+              ]
+            },
+            {
+              "id": "ingles-a2-u4-l3",
+              "lessonId": "a2-u4-l3",
+              "file": "ingles/a2/u4-l3.html",
+              "shortTitle": "A2 L12 · Elegir lector o tablet",
+              "title": "Inglés A2 · U4-L3: Reseña de lector electrónico vs. tablet",
+              "grammar": "Consolidación de comparativos, superlativos, as...as y too/enough",
+              "strategy": "Detectar excesos (too) y suficiencia (enough); falso amigo educated",
+              "prerequisites": [
+                "a2-u4-l2"
+              ],
+              "vocab": [
+                "glare",
+                "bright",
+                "matte",
+                "pocket",
+                "stylus",
+                "storage",
+                "sync",
+                "eye",
+                "educated"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-repaso-1-unit",
+          "code": "R1",
+          "title": "Nivel A2 · Repaso 1 (U1–U4)",
+          "topic": "Repaso acumulativo de A2 Unidades 1 a 4",
+          "grammar": [
+            "pasado simple (was/were, -ed, irregulares, did)",
+            "futuro (going to, will, -ing)",
+            "comparativos, superlativos, as...as, too/enough"
+          ],
+          "requiredPatterns": [
+            "\\b(was|were)\\b",
+            "\\b(went|saw|had|took|made)\\b",
+            "\\bgoing\\s+to\\b",
+            "\\b(too|enough)\\b"
+          ],
+          "strategy": "Integrar pasado, futuro y comparaciones en 2 textos inéditos (~180 pal.)",
+          "prerequisites": [
+            "a2-u4-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-repaso-1",
+              "lessonId": "a2-repaso-1",
+              "file": "ingles/a2/repaso-1.html",
+              "shortTitle": "A2 L13 · Repaso Acumulativo 1",
+              "title": "Inglés A2 · L13: Repaso Acumulativo 1 (U1–U4)",
+              "kind": "review",
+              "wordRange": [
+                150,
+                230
+              ],
+              "newGlosses": [
+                0,
+                2
+              ],
+              "trapGlosses": [
+                0,
+                1
+              ],
+              "grammar": "Integración A2 U1–U4 (pasado regular/irregular, futuro y comparativos)",
+              "strategy": "2 textos inéditos (~180 pal.) reciclando vocabulario A2 U1–U4 + Leitner",
+              "prerequisites": [
+                "a2-u4-l3"
+              ],
+              "vocab": [
+                "grateful",
+                "smooth"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u5",
+          "code": "U5",
+          "title": "Nivel A2 · Unidad 5",
+          "topic": "Salud y cuerpo: farmacia, médico y receta simple",
+          "grammar": [
+            "should / shouldn't",
+            "have to"
+          ],
+          "requiredPatterns": [
+            "\\b(should|shouldn't)\\b",
+            "\\bhave\\s+to\\b"
+          ],
+          "strategy": "Distinguir consejos (should) de obligaciones médicas (have to)",
+          "prerequisites": [
+            "a2-repaso-1"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u5-l1",
+              "lessonId": "a2-u5-l1",
+              "file": "ingles/a2/u5-l1.html",
+              "shortTitle": "A2 L14 · Folleto de farmacia",
+              "title": "Inglés A2 · U5-L1: Folleto de farmacia y síntomas",
+              "grammar": "should/shouldn't y have to",
+              "strategy": "Identificar síntomas y dosis; falso amigo constipated",
+              "prerequisites": [
+                "a2-repaso-1"
+              ],
+              "vocab": [
+                "headache",
+                "fever",
+                "pain",
+                "medicine",
+                "cough",
+                "throat",
+                "rest",
+                "dose",
+                "constipated"
+              ]
+            },
+            {
+              "id": "ingles-a2-u5-l2",
+              "lessonId": "a2-u5-l2",
+              "file": "ingles/a2/u5-l2.html",
+              "shortTitle": "A2 L15 · Mensaje al médico",
+              "title": "Inglés A2 · U5-L2: Mensaje al médico y cita",
+              "grammar": "should/shouldn't y have to",
+              "strategy": "Describir síntomas y seguir indicaciones previas; falso amigo intoxicated",
+              "prerequisites": [
+                "a2-u5-l1"
+              ],
+              "vocab": [
+                "stomach",
+                "backache",
+                "appointment",
+                "symptom",
+                "temperature",
+                "sleepy",
+                "allergy",
+                "dizzy",
+                "intoxicated"
+              ]
+            },
+            {
+              "id": "ingles-a2-u5-l3",
+              "lessonId": "a2-u5-l3",
+              "file": "ingles/a2/u5-l3.html",
+              "shortTitle": "A2 L16 · Receta médica simple",
+              "title": "Inglés A2 · U5-L3: Indicaciones de receta simple",
+              "grammar": "Consolidación de should/shouldn't y have to",
+              "strategy": "Verificar dosis, horarios y precauciones; falso amigo recipe",
+              "prerequisites": [
+                "a2-u5-l2"
+              ],
+              "vocab": [
+                "pill",
+                "tablet",
+                "spoon",
+                "meal",
+                "empty",
+                "avoid",
+                "swallow",
+                "pharmacy",
+                "recipe"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u6",
+          "code": "U6",
+          "title": "Nivel A2 · Unidad 6",
+          "topic": "Trabajo y estudios: oferta laboral, CV básico y horario",
+          "grammar": [
+            "present perfect para experiencia (Have you ever...?)",
+            "for / since"
+          ],
+          "requiredPatterns": [
+            "\\b(have|has)\\s+(you\\s+ever\\s+)?[a-z]+(ed|en)\\b",
+            "\\b(for|since)\\b"
+          ],
+          "strategy": "Evaluar experiencia acumulada (for/since) en ofertas y CVs",
+          "prerequisites": [
+            "a2-u5-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u6-l1",
+              "lessonId": "a2-u6-l1",
+              "file": "ingles/a2/u6-l1.html",
+              "shortTitle": "A2 L17 · Oferta de empleo",
+              "title": "Inglés A2 · U6-L1: Oferta de empleo simple",
+              "grammar": "Present perfect (Have you ever...?) y for/since",
+              "strategy": "Cruzar requisitos de vacante con perfil; falso amigo faculty",
+              "prerequisites": [
+                "a2-u5-l3"
+              ],
+              "vocab": [
+                "salary",
+                "shift",
+                "experience",
+                "apply",
+                "skill",
+                "contract",
+                "staff",
+                "interview",
+                "faculty"
+              ]
+            },
+            {
+              "id": "ingles-a2-u6-l2",
+              "lessonId": "a2-u6-l2",
+              "file": "ingles/a2/u6-l2.html",
+              "shortTitle": "A2 L18 · CV básico",
+              "title": "Inglés A2 · U6-L2: CV básico y experiencia",
+              "grammar": "Present perfect con for (duración) y since (punto inicial)",
+              "strategy": "Calcular antigüedad y logros en un CV; falso amigo idiom",
+              "prerequisites": [
+                "a2-u6-l1"
+              ],
+              "vocab": [
+                "degree",
+                "course",
+                "intern",
+                "award",
+                "fluent",
+                "manage",
+                "database",
+                "reference",
+                "idiom"
+              ]
+            },
+            {
+              "id": "ingles-a2-u6-l3",
+              "lessonId": "a2-u6-l3",
+              "file": "ingles/a2/u6-l3.html",
+              "shortTitle": "A2 L19 · Horario de clases",
+              "title": "Inglés A2 · U6-L3: Horario académico y créditos",
+              "grammar": "Consolidación de present perfect (Have you ever...?) y for/since",
+              "strategy": "Escanear bloques horarios y requisitos; falso amigo approve",
+              "prerequisites": [
+                "a2-u6-l2"
+              ],
+              "vocab": [
+                "term",
+                "exam",
+                "grade",
+                "homework",
+                "tutoring",
+                "credit",
+                "major",
+                "schedule",
+                "approve"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u7",
+          "code": "U7",
+          "title": "Nivel A2 · Unidad 7",
+          "topic": "Compras, servicios y reclamos: boletas, devoluciones y correo",
+          "grammar": [
+            "condiciones y plazos en políticas y reclamos"
+          ],
+          "requiredPatterns": [
+            "\\b(receipt|refund|discount|exchange)\\b"
+          ],
+          "strategy": "Verificar montos, descuentos, plazos de cambio y evidencia de compra",
+          "prerequisites": [
+            "a2-u6-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u7-l1",
+              "lessonId": "a2-u7-l1",
+              "file": "ingles/a2/u7-l1.html",
+              "shortTitle": "A2 L20 · Boletas y descuentos",
+              "title": "Inglés A2 · U7-L1: Boletas, impuestos y descuentos",
+              "grammar": "Lectura de cifras, porcentajes y garantías en boletas",
+              "strategy": "Verificar subtotal, descuento e impuesto; falso amigo costume",
+              "prerequisites": [
+                "a2-u6-l3"
+              ],
+              "vocab": [
+                "receipt",
+                "discount",
+                "tax",
+                "cash",
+                "subtotal",
+                "item",
+                "warranty",
+                "change",
+                "costume"
+              ]
+            },
+            {
+              "id": "ingles-a2-u7-l2",
+              "lessonId": "a2-u7-l2",
+              "file": "ingles/a2/u7-l2.html",
+              "shortTitle": "A2 L21 · Política de devolución",
+              "title": "Inglés A2 · U7-L2: Políticas de devolución y cambio",
+              "grammar": "Condiciones de cambio y reembolso en políticas de tienda",
+              "strategy": "Detectar excepciones y plazos límite; falso amigo reclaim",
+              "prerequisites": [
+                "a2-u7-l1"
+              ],
+              "vocab": [
+                "exchange",
+                "unused",
+                "packaging",
+                "damaged",
+                "voucher",
+                "policy",
+                "shipping",
+                "condition",
+                "reclaim"
+              ]
+            },
+            {
+              "id": "ingles-a2-u7-l3",
+              "lessonId": "a2-u7-l3",
+              "file": "ingles/a2/u7-l3.html",
+              "shortTitle": "A2 L22 · Correo de reclamo",
+              "title": "Inglés A2 · U7-L3: Correo de reclamo y respuesta",
+              "grammar": "Estructura de reclamo formal y solicitud de reembolso o reemplazo",
+              "strategy": "Identificar número de orden, fallo y solución ofrecida; falso amigo disgust",
+              "prerequisites": [
+                "a2-u7-l2"
+              ],
+              "vocab": [
+                "complain",
+                "missing",
+                "broken",
+                "invoice",
+                "delivery",
+                "apologize",
+                "replace",
+                "tracking",
+                "disgust"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u8",
+          "code": "U8",
+          "title": "Nivel A2 · Unidad 8",
+          "topic": "Viajes, transporte y tablas: itinerarios, hotel y aeropuerto",
+          "grammar": [
+            "lectura rápida de tablas, horarios y señalética de viaje"
+          ],
+          "requiredPatterns": [
+            "\\b(gate|delay|luggage|check-in|boarding)\\b"
+          ],
+          "strategy": "Lectura rápida de tablas y horarios cruzando columnas clave",
+          "prerequisites": [
+            "a2-u7-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-u8-l1",
+              "lessonId": "a2-u8-l1",
+              "file": "ingles/a2/u8-l1.html",
+              "shortTitle": "A2 L23 · Itinerario en tabla",
+              "title": "Inglés A2 · U8-L1: Itinerarios y conexiones en tabla",
+              "grammar": "Lectura rápida de tablas de salida, llegada y escalas",
+              "strategy": "Cruzar filas y columnas en un itinerario; falso amigo camp",
+              "prerequisites": [
+                "a2-u7-l3"
+              ],
+              "vocab": [
+                "departure",
+                "arrival",
+                "transfer",
+                "terminal",
+                "customs",
+                "carry-on",
+                "aisle",
+                "route",
+                "camp"
+              ]
+            },
+            {
+              "id": "ingles-a2-u8-l2",
+              "lessonId": "a2-u8-l2",
+              "file": "ingles/a2/u8-l2.html",
+              "shortTitle": "A2 L24 · Reserva de hotel",
+              "title": "Inglés A2 · U8-L2: Reserva de hotel y tabla de tarifas",
+              "grammar": "Horarios de check-in/check-out y servicios incluidos",
+              "strategy": "Verificar condiciones de reserva en tabla; falso amigo pension",
+              "prerequisites": [
+                "a2-u8-l1"
+              ],
+              "vocab": [
+                "check-in",
+                "check-out",
+                "breakfast",
+                "single",
+                "double",
+                "lobby",
+                "deposit",
+                "towel",
+                "pension"
+              ]
+            },
+            {
+              "id": "ingles-a2-u8-l3",
+              "lessonId": "a2-u8-l3",
+              "file": "ingles/a2/u8-l3.html",
+              "shortTitle": "A2 L25 · Señales de aeropuerto",
+              "title": "Inglés A2 · U8-L3: Tablero y señales de aeropuerto",
+              "grammar": "Avisos de embarque, seguridad y retiro de equipaje",
+              "strategy": "Leer tableros de vuelo y reglas de equipaje; falso amigo cargo",
+              "prerequisites": [
+                "a2-u8-l2"
+              ],
+              "vocab": [
+                "security",
+                "baggage",
+                "claim",
+                "lounge",
+                "shuttle",
+                "belt",
+                "priority",
+                "overweight",
+                "cargo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-repaso-2-unit",
+          "code": "R2",
+          "title": "Nivel A2 · Repaso 2 (U5–U8)",
+          "topic": "Repaso acumulativo de A2 Unidades 5 a 8",
+          "grammar": [
+            "should/shouldn't, have to, present perfect (for/since), boletas/reembolsos y tablas de viaje"
+          ],
+          "requiredPatterns": [
+            "\\b(should|shouldn't)\\b",
+            "\\b(have|has)\\s+[a-z]+(ed|en)\\b",
+            "\\b(receipt|refund|discount|exchange)\\b",
+            "\\b(gate|delay|check-in|boarding)\\b"
+          ],
+          "strategy": "Integrar tablas/horarios y correo breve con 5 preguntas mixtas",
+          "prerequisites": [
+            "a2-u8-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a2-repaso-2",
+              "lessonId": "a2-repaso-2",
+              "file": "ingles/a2/repaso-2.html",
+              "shortTitle": "A2 L26 · Repaso Acumulativo 2",
+              "title": "Inglés A2 · L26: Repaso Acumulativo 2 (U5–U8)",
+              "kind": "review",
+              "wordRange": [
+                140,
+                230
+              ],
+              "newGlosses": [
+                0,
+                2
+              ],
+              "trapGlosses": [
+                0,
+                1
+              ],
+              "grammar": "Integración A2 U5–U8 (salud, trabajo, compras y tablas de viaje)",
+              "strategy": "Tabla de horarios + correo breve reciclando U5–U8 + Leitner",
+              "prerequisites": [
+                "a2-u8-l3"
+              ],
+              "vocab": [
+                "helpful",
+                "prompt"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "1548fb2e59";
+const CACHE_VERSION = "781caa60bc";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=868d42de",
+  "data/manifest.js?v=b0abb215",
   "index.html",
   "ingles/a1-u1-l2.html",
   "ingles/a1-u1-l3.html",
@@ -56,6 +56,19 @@ const PRECACHE_SHELL = [
   "ingles/a1/u9-l1.html",
   "ingles/a1/u9-l2.html",
   "ingles/a1/u9-l3.html",
+  "ingles/a2/repaso-2.html",
+  "ingles/a2/u5-l1.html",
+  "ingles/a2/u5-l2.html",
+  "ingles/a2/u5-l3.html",
+  "ingles/a2/u6-l1.html",
+  "ingles/a2/u6-l2.html",
+  "ingles/a2/u6-l3.html",
+  "ingles/a2/u7-l1.html",
+  "ingles/a2/u7-l2.html",
+  "ingles/a2/u7-l3.html",
+  "ingles/a2/u8-l1.html",
+  "ingles/a2/u8-l2.html",
+  "ingles/a2/u8-l3.html",
   "ingles/css/base.css",
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
@@ -144,7 +157,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=d3497e3a",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=50589a80",
+  "data/search-index.json?v=2e530914",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",
