@@ -167,6 +167,27 @@
     return `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.32"/></svg>`;
   }
 
+  function getInglesCompletedSet() {
+    try {
+      const raw = localStorage.getItem("readbook_completed_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return new Set(parsed);
+      }
+    } catch {
+      // noop
+    }
+    return new Set();
+  }
+
+  function saveInglesCompletedSet(set) {
+    try {
+      localStorage.setItem("readbook_completed_v1", JSON.stringify([...set]));
+    } catch {
+      // noop
+    }
+  }
+
   function updateProgressUI() {
     const completed = getCompletedSet();
     const total = chapters.length || 1;
@@ -176,7 +197,12 @@
     els.progressSummary.textContent = `${pct}% (${count}/${total})`;
     els.progressBar.style.width = `${pct}%`;
 
-    const isDone = completed.has(currentChapterId);
+    const inglesMeta = typeof INGLES_LESSONS !== "undefined"
+      ? INGLES_LESSONS.find((l) => l.id === currentChapterId)
+      : null;
+    const isDone = inglesMeta
+      ? getInglesCompletedSet().has(inglesMeta.lessonId)
+      : completed.has(currentChapterId);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
     els.markCompleteBtn.textContent = isDone
@@ -858,8 +884,12 @@
       art.querySelectorAll('nav[aria-label="Navegación entre lecciones"]').forEach((n) => n.remove());
       els.article.innerHTML = art.innerHTML;
       if (window.ReadBook && typeof window.ReadBook.mountLesson === "function") {
-        window.ReadBook.mountLesson(meta.lessonId, () => renderSidebar());
+        window.ReadBook.mountLesson(meta.lessonId, () => {
+          renderSidebar();
+          updateProgressUI();
+        });
       }
+      updateProgressUI();
       window.scrollTo({ top: 0, behavior: "auto" });
       closeMobileSidebar();
       announce(`Lección cargada: ${meta.title}`);
@@ -879,6 +909,7 @@
       await renderInglesChapter(INGLES_LESSONS[inglesIdx], inglesIdx, myToken);
       return;
     }
+    delete document.body.dataset.lessonId;
     const idx = chapters.findIndex((c) => c.id === chapterId);
     const safeIdx = idx >= 0 ? idx : 0;
     const chapterMeta = chapters[safeIdx];
@@ -1522,6 +1553,18 @@
     initServiceWorker();
 
     els.markCompleteBtn.addEventListener("click", () => {
+      const inglesMeta = INGLES_LESSONS.find((l) => l.id === currentChapterId);
+      if (inglesMeta) {
+        const done = getInglesCompletedSet();
+        const willBeDone = !done.has(inglesMeta.lessonId);
+        if (willBeDone) done.add(inglesMeta.lessonId);
+        else done.delete(inglesMeta.lessonId);
+        saveInglesCompletedSet(done);
+        renderSidebar();
+        updateProgressUI();
+        announce(willBeDone ? "Lección de inglés marcada como completada" : "Lección de inglés desmarcada");
+        return;
+      }
       const completed = getCompletedSet();
       const willBeDone = !completed.has(currentChapterId);
       if (willBeDone) {

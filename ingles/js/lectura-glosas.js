@@ -163,138 +163,143 @@
     }
   }
 
-  /* Glosas accesibles por clic, tap y teclado con foco gestionado y trampa Tab */
+  /* Glosas accesibles por clic, tap y teclado con foco gestionado y listeners globales únicos */
+  let activeGlossBtn = null;
+
+  function closeGlossPopover(returnFocus) {
+    const popover = document.getElementById("gloss-popover");
+    if (popover) popover.classList.add("hidden");
+    if (activeGlossBtn) {
+      activeGlossBtn.setAttribute("aria-expanded", "false");
+      const prevBtn = activeGlossBtn;
+      activeGlossBtn = null;
+      if (returnFocus && prevBtn.isConnected) prevBtn.focus();
+    }
+  }
+
+  function positionGlossPopover(popover, btn) {
+    const rect = btn.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let left = rect.left;
+    if (left + popRect.width > vw - 12) left = Math.max(12, vw - popRect.width - 12);
+    let top = rect.bottom + 8;
+    if (top + popRect.height > vh - 12) top = Math.max(12, rect.top - popRect.height - 8);
+    popover.style.left = `${Math.round(left)}px`;
+    popover.style.top = `${Math.round(top)}px`;
+  }
+
+  function openGlossPopover(btn) {
+    const popover = document.getElementById("gloss-popover");
+    if (!popover) return;
+    if (activeGlossBtn === btn) {
+      closeGlossPopover(true);
+      return;
+    }
+    if (activeGlossBtn) activeGlossBtn.setAttribute("aria-expanded", "false");
+    activeGlossBtn = btn;
+    btn.setAttribute("aria-expanded", "true");
+
+    const term = btn.dataset.term || btn.textContent.trim();
+    const es = btn.dataset.es || "";
+    const colloc = btn.dataset.colloc || "";
+    const note = btn.dataset.note || "";
+    const kind = btn.dataset.kind || "new";
+    const termId = `en:${term.toLowerCase()}`;
+
+    let lookupNote = "";
+    let st = loadLeitner();
+    if (kind === "seen" && evalMod && st.boxes[termId]) {
+      st = evalMod.recordLeitnerLookup(st, termId);
+      saveLeitner(st);
+      lookupNote = `Consulta suave registrada (${st.boxes[termId].lookups}) · no baja de caja en Leitner.`;
+      renderWarmup();
+    }
+
+    const alreadySaved = Boolean(st.boxes[termId]);
+    const tagLabel = kind === "trap" ? "Falso amigo" : kind === "seen" ? "Vista previa" : "Palabra nueva";
+    const tagClass = kind === "trap" ? "gloss-pop-tag is-trap" : "gloss-pop-tag";
+
+    popover.innerHTML = `
+      <div class="gloss-pop-head">
+        <span class="gloss-pop-term">${escapeHtml(term)}</span>
+        <span class="${tagClass}">${tagLabel}</span>
+      </div>
+      <p class="gloss-pop-es">${escapeHtml(es)}</p>
+      ${colloc ? `<p class="gloss-pop-meta"><strong>Colocación:</strong> ${escapeHtml(colloc)}</p>` : ""}
+      ${note ? `<p class="gloss-pop-meta">${escapeHtml(note)}</p>` : ""}
+      ${lookupNote ? `<p class="gloss-pop-meta">${escapeHtml(lookupNote)}</p>` : ""}
+      <div class="gloss-pop-actions">
+        <button type="button" class="ctrl-btn" id="gloss-save-btn">${alreadySaved ? "✓ En Leitner" : "+ Guardar a Leitner"}</button>
+        <button type="button" class="ctrl-btn" id="gloss-close-btn" aria-label="Cerrar glosa">✕</button>
+      </div>
+    `;
+
+    popover.classList.remove("hidden");
+    positionGlossPopover(popover, btn);
+
+    const saveBtn = popover.querySelector("#gloss-save-btn");
+    const closeBtn = popover.querySelector("#gloss-close-btn");
+
+    saveBtn?.addEventListener("click", () => {
+      const next = evalMod ? evalMod.addLeitnerCard(loadLeitner(), termId, { es, colloc }) : loadLeitner();
+      saveLeitner(next);
+      renderWarmup();
+      announce(`"${term}" guardada en tu repaso Leitner.`);
+      saveBtn.textContent = "✓ En Leitner";
+    });
+    closeBtn?.addEventListener("click", () => closeGlossPopover(true));
+
+    (saveBtn || closeBtn)?.focus();
+  }
+
   function initGlosses() {
     const popover = document.getElementById("gloss-popover");
     if (!popover) return;
-    let activeBtn = null;
+    activeGlossBtn = null;
 
-    const closePopover = (returnFocus) => {
-      popover.classList.add("hidden");
-      if (activeBtn) {
-        activeBtn.setAttribute("aria-expanded", "false");
-        const prevBtn = activeBtn;
-        activeBtn = null;
-        if (returnFocus) prevBtn.focus();
-      }
-    };
-
-    const positionPopover = (btn) => {
-      const rect = btn.getBoundingClientRect();
-      const popRect = popover.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      let left = rect.left;
-      if (left + popRect.width > vw - 12) left = Math.max(12, vw - popRect.width - 12);
-      let top = rect.bottom + 8;
-      if (top + popRect.height > vh - 12) top = Math.max(12, rect.top - popRect.height - 8);
-      popover.style.left = `${Math.round(left)}px`;
-      popover.style.top = `${Math.round(top)}px`;
-    };
-
-    const openPopover = (btn) => {
-      if (activeBtn === btn) {
-        closePopover(true);
-        return;
-      }
-      if (activeBtn) activeBtn.setAttribute("aria-expanded", "false");
-      activeBtn = btn;
-      btn.setAttribute("aria-expanded", "true");
-
-      const term = btn.dataset.term || btn.textContent.trim();
-      const es = btn.dataset.es || "";
-      const colloc = btn.dataset.colloc || "";
-      const note = btn.dataset.note || "";
-      const kind = btn.dataset.kind || "new";
-      const termId = `en:${term.toLowerCase()}`;
-
-      let lookupNote = "";
-      let st = loadLeitner();
-      if (kind === "seen" && evalMod && st.boxes[termId]) {
-        st = evalMod.recordLeitnerLookup(st, termId);
-        saveLeitner(st);
-        lookupNote = `Consulta suave registrada (${st.boxes[termId].lookups}) · no baja de caja en Leitner.`;
-        renderWarmup();
-      }
-
-      const alreadySaved = Boolean(st.boxes[termId]);
-      const tagLabel = kind === "trap" ? "Falso amigo" : kind === "seen" ? "Vista previa" : "Palabra nueva";
-      const tagClass = kind === "trap" ? "gloss-pop-tag is-trap" : "gloss-pop-tag";
-
-      popover.innerHTML = `
-        <div class="gloss-pop-head">
-          <span class="gloss-pop-term">${escapeHtml(term)}</span>
-          <span class="${tagClass}">${tagLabel}</span>
-        </div>
-        <p class="gloss-pop-es">${escapeHtml(es)}</p>
-        ${colloc ? `<p class="gloss-pop-meta"><strong>Colocación:</strong> ${escapeHtml(colloc)}</p>` : ""}
-        ${note ? `<p class="gloss-pop-meta">${escapeHtml(note)}</p>` : ""}
-        ${lookupNote ? `<p class="gloss-pop-meta">${escapeHtml(lookupNote)}</p>` : ""}
-        <div class="gloss-pop-actions">
-          <button type="button" class="ctrl-btn" id="gloss-save-btn">${alreadySaved ? "✓ En Leitner" : "+ Guardar a Leitner"}</button>
-          <button type="button" class="ctrl-btn" id="gloss-close-btn" aria-label="Cerrar glosa">✕</button>
-        </div>
-      `;
-
-      popover.classList.remove("hidden");
-      positionPopover(btn);
-
-      const saveBtn = popover.querySelector("#gloss-save-btn");
-      const closeBtn = popover.querySelector("#gloss-close-btn");
-
-      saveBtn?.addEventListener("click", () => {
-        const next = evalMod ? evalMod.addLeitnerCard(loadLeitner(), termId, { es, colloc }) : loadLeitner();
-        saveLeitner(next);
-        renderWarmup();
-        announce(`"${term}" guardada en tu repaso Leitner.`);
-        saveBtn.textContent = "✓ En Leitner";
-      });
-      closeBtn?.addEventListener("click", () => closePopover(true));
-
-      (saveBtn || closeBtn)?.focus();
-    };
-
-    popover.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closePopover(true);
-        return;
-      }
-      if (e.key === "Tab") {
-        const focusables = Array.from(popover.querySelectorAll("button:not([disabled]), a[href]"));
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
+    if (!globalListenersWired) {
+      globalListenersWired = true;
+      document.addEventListener("click", (e) => {
+        const pop = document.getElementById("gloss-popover");
+        if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && e.target !== activeGlossBtn) {
+          closeGlossPopover(false);
         }
-      }
-    });
+      });
+      document.addEventListener("keydown", (e) => {
+        const pop = document.getElementById("gloss-popover");
+        if (!pop || pop.classList.contains("hidden")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeGlossPopover(true);
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = Array.from(pop.querySelectorAll("button:not([disabled]), a[href]"));
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !pop.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !pop.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
 
     document.querySelectorAll(".gloss-btn").forEach((btn) => {
+      if (btn.dataset.glossWired) return;
+      btn.dataset.glossWired = "1";
       btn.setAttribute("aria-expanded", "false");
       btn.setAttribute("aria-controls", "gloss-popover");
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        openPopover(btn);
+        openGlossPopover(btn);
       });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!popover.classList.contains("hidden") && !popover.contains(e.target) && e.target !== activeBtn) {
-        closePopover(false);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !popover.classList.contains("hidden")) {
-        e.preventDefault();
-        closePopover(true);
-      }
     });
   }
 
