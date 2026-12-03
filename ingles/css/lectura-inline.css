@@ -256,3 +256,62 @@
   font-weight: 600;
   margin-top: 6px;
 }
+
+/* Accesibilidad de foco y movimiento reducido (WCAG 2.2 AA) */
+.chapter-article .gloss-btn:focus-visible,
+.chapter-article .ctrl-btn:focus-visible,
+.gloss-pop-actions .ctrl-btn:focus-visible,
+.chapter-article .quiz-option input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chapter-article .quiz-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.chapter-article .diag-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0.75rem 0 1rem;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+
+.chapter-article .diag-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.chapter-article .diag-pill.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--callout-bg);
+}
+
+.chapter-article .diag-result-box {
+  border: 1px solid var(--accent);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: var(--callout-bg);
+  margin: 1rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-article *,
+  .gloss-popover {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

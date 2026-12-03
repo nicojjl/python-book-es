@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "courseId": "course-ingles",
+  "courseTitle": "Inglés (A1–C2)",
+  "diagnostic": {
+    "id": "ingles-diagnostico",
+    "lessonId": "diagnostico",
+    "file": "ingles/diagnostico.html",
+    "shortTitle": "🎯 Diagnóstico inicial",
+    "title": "Inglés (A1–C2) · Diagnóstico inicial adaptativo",
+    "kind": "diagnostic",
+    "description": "Prueba adaptativa rápida en hasta 4 etapas (A1 a C1) para ubicar tu punto de inicio en el curso de lectura.",
+    "keywords": [
+      "diagnostico",
+      "nivel",
+      "ubicacion",
+      "cefr",
+      "placement",
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "lectura"
+    ]
+  },
+  "levelRules": {
+    "A1": {
+      "wordRange": [80, 120],
+      "minMicrotexts": 2,
+      "newGlosses": [8, 12],
+      "trapGlosses": [1, 2],
+      "minCoverage": 98.0,
+      "questions": 5
+    },
+    "A2": {
+      "wordRange": [100, 180],
+      "minMicrotexts": 1,
+      "newGlosses": [8, 12],
+      "trapGlosses": [1, 3],
+      "minCoverage": 97.5,
+      "questions": 5
+    },
+    "B1": {
+      "wordRange": [180, 320],
+      "minMicrotexts": 1,
+      "newGlosses": [8, 12],
+      "trapGlosses": [1, 3],
+      "minCoverage": 97.0,
+      "questions": 5
+    },
+    "B2": {
+      "wordRange": [300, 550],
+      "minMicrotexts": 1,
+      "newGlosses": [8, 12],
+      "trapGlosses": [1, 3],
+      "minCoverage": 96.5,
+      "questions": 5
+    },
+    "C1": {
+      "wordRange": [500, 900],
+      "minMicrotexts": 1,
+      "newGlosses": [8, 12],
+      "trapGlosses": [1, 3],
+      "minCoverage": 96.0,
+      "questions": 5
+    },
+    "C2": {
+      "wordRange": [700, 1300],
+      "minMicrotexts": 1,
+      "newGlosses": [8, 12],
+      "trapGlosses": [1, 3],
+      "minCoverage": 95.5,
+      "questions": 5
+    }
+  },
+  "levels": [
+    {
+      "id": "a1",
+      "code": "A1",
+      "title": "Nivel A1 · Acceso",
+      "targetVocab": 700,
+      "plannedLessons": 30,
+      "units": [
+        {
+          "id": "ingles-a1-u1",
+          "code": "U1",
+          "title": "Nivel A1 · Unidad 1",
+          "topic": "Primer contacto: carteles, directorio y correo de bienvenida",
+          "grammar": [
+            "to be (I am, you are, he is, she is, it is)"
+          ],
+          "requiredPatterns": [
+            "\\bI am\\b",
+            "\\bYou are\\b",
+            "\\bHe is\\b",
+            "\\bShe is\\b"
+          ],
+          "strategy": "Cognados transparentes, escaneo de datos clave y detección de falsos amigos",
+          "prerequisites": [],
+          "lessons": [
+            {
+              "id": "ingles-a1-u1-l1",
+              "lessonId": "a1-u1-l1",
+              "file": "ingles/index.html",
+              "shortTitle": "L1 · Primer contacto",
+              "title": "Inglés A1 · U1-L1: Primer contacto",
+              "wordRange": [80, 120],
+              "grammar": "to be (I am, you are, he is, she is, it is)",
+              "strategy": "Localizar datos en carteles, tarjetas e interfaz; falsos amigos library y exit",
+              "prerequisites": [],
+              "vocab": [
+                "welcome",
+                "open",
+                "floor",
+                "badge",
+                "room",
+                "name",
+                "save",
+                "close",
+                "library",
+                "exit"
+              ]
+            },
+            {
+              "id": "ingles-a1-u1-l2",
+              "lessonId": "a1-u1-l2",
+              "file": "ingles/a1-u1-l2.html",
+              "shortTitle": "L2 · Números, saludos y directorio",
+              "title": "Inglés A1 · U1-L2: Números, saludos y directorio",
+              "wordRange": [80, 120],
+              "grammar": "to be en presentaciones y horarios básicos",
+              "strategy": "Cruzar información de un directorio y horario; falso amigo actually",
+              "prerequisites": ["a1-u1-l1"],
+              "vocab": [
+                "building",
+                "morning",
+                "help",
+                "desk",
+                "number",
+                "key",
+                "free",
+                "next",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-a1-u1-l3",
+              "lessonId": "a1-u1-l3",
+              "file": "ingles/a1-u1-l3.html",
+              "shortTitle": "L3 · Correo y cierre U1",
+              "title": "Inglés A1 · U1-L3: Correo y cierre U1",
+              "wordRange": [80, 120],
+              "grammar": "Consolidación de to be y vocabulario de acceso digital",
+              "strategy": "Leer un correo de bienvenida y pantalla de acceso; falso amigo large",
+              "prerequisites": ["a1-u1-l2"],
+              "vocab": [
+                "email",
+                "message",
+                "day",
+                "start",
+                "end",
+                "screen",
+                "user",
+                "password",
+                "large"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

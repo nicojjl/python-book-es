@@ -28,18 +28,21 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   }
 
   const inglesDir = path.join(ROOT, "ingles");
-  if (fs.existsSync(inglesDir)) {
-    for (const f of fs.readdirSync(inglesDir).sort()) {
-      if (f.endsWith(".html")) shellSet.add(`ingles/${f}`);
-    }
-    for (const [sub, ext] of [["css", ".css"], ["js", ".js"], ["data", ".json"]]) {
-      const subDir = path.join(inglesDir, sub);
-      if (fs.existsSync(subDir)) {
-        for (const f of fs.readdirSync(subDir).sort()) {
-          if (f.endsWith(ext)) shellSet.add(`ingles/${sub}/${f}`);
-        }
+  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json"]);
+  function walkIngles(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entry.name.startsWith(".") || entry.name === "tools" || entry.name === "node_modules") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walkIngles(full);
+      } else if (entry.isFile() && INGLES_EXTS.has(path.extname(entry.name).toLowerCase())) {
+        const rel = path.relative(ROOT, full).split(path.sep).join("/");
+        shellSet.add(rel);
       }
     }
+  }
+  if (fs.existsSync(inglesDir)) {
+    walkIngles(inglesDir);
   }
 
   const linkMatches = [...indexHtml.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);

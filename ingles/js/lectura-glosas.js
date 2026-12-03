@@ -517,6 +517,258 @@
     return pop;
   }
 
+
+  /* ========================================================================
+     Diagnóstico adaptativo en hasta 4 etapas (readbook_diagnostic_v1)
+     ======================================================================== */
+  const DIAG_KEY = "readbook_diagnostic_v1";
+
+  function loadDiagnostic() {
+    if (storage && typeof storage.get === "function") return storage.get(DIAG_KEY, null);
+    try {
+      const raw = localStorage.getItem(DIAG_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveDiagnostic(result) {
+    if (storage && typeof storage.set === "function") {
+      storage.set(DIAG_KEY, result);
+      return;
+    }
+    try {
+      localStorage.setItem(DIAG_KEY, JSON.stringify(result));
+    } catch {
+      // noop
+    }
+  }
+
+  function initDiagnostic() {
+    const app = document.getElementById("diagnostic-app");
+    if (!app) return;
+
+    const savedBanner = document.getElementById("diag-saved-banner");
+    const finalSection = document.getElementById("diag-final-result");
+    const resultTitle = document.getElementById("diag-result-title");
+    const resultSummary = document.getElementById("diag-result-summary");
+    const resultBreakdown = document.getElementById("diag-result-breakdown");
+    const startLink = document.getElementById("diag-start-link");
+    const retryBtn = document.getElementById("diag-retry-btn");
+    const goC1Btn = document.getElementById("diag-go-c1-btn");
+    const stopB2Btn = document.getElementById("diag-stop-b2-btn");
+    const b2ChoiceMsg = document.getElementById("diag-b2-choice-msg");
+
+    const stages = {
+      a2b1: document.getElementById("diag-stage-a2b1"),
+      a1: document.getElementById("diag-stage-a1"),
+      b2: document.getElementById("diag-stage-b2"),
+      b2choice: document.getElementById("diag-stage-b2-choice"),
+      c1: document.getElementById("diag-stage-c1"),
+    };
+
+    const sessionScores = {};
+
+    function setActiveStage(key) {
+      Object.entries(stages).forEach(([k, el]) => {
+        if (!el) return;
+        el.classList.toggle("hidden", k !== key);
+      });
+      document.querySelectorAll("#diag-progress-bar .diag-pill").forEach((pill) => {
+        const pillKey = pill.dataset.pill;
+        pill.classList.toggle("is-active", pillKey === key || (key === "b2choice" && pillKey === "b2"));
+      });
+    }
+
+    function renderSavedBanner(saved) {
+      if (!savedBanner) return;
+      if (!saved || !saved.recommendedLevel) {
+        savedBanner.classList.add("hidden");
+        return;
+      }
+      const dateStr = saved.completedAt ? new Date(saved.completedAt).toLocaleDateString("es-ES") : "";
+      savedBanner.innerHTML =
+        `<strong>Último diagnóstico guardado${dateStr ? ` (${escapeHtml(dateStr)})` : ""}:</strong> ` +
+        `Recomendación <strong>${escapeHtml(saved.recommendedLevel)} · ${escapeHtml(saved.recommendedUnit)}</strong> ` +
+        `— ${escapeHtml(saved.summary || "")}`;
+      savedBanner.classList.remove("hidden");
+    }
+
+    function finishDiagnostic({ level, unit, targetHash, targetLabel, summary }) {
+      const record = {
+        schemaVersion: 1,
+        recommendedLevel: level,
+        recommendedUnit: unit,
+        targetHash: targetHash || "#ingles-a1-u1-l1",
+        summary,
+        scores: { ...sessionScores },
+        completedAt: new Date().toISOString(),
+      };
+      saveDiagnostic(record);
+      markLessonCompleted("diagnostico");
+      renderSavedBanner(record);
+
+      Object.values(stages).forEach((el) => el && el.classList.add("hidden"));
+      if (resultTitle) resultTitle.textContent = `Recomendación: ${level} · ${unit}`;
+      if (resultSummary) resultSummary.textContent = summary;
+      if (resultBreakdown) {
+        const parts = Object.entries(sessionScores).map(([st, sc]) => `${st.toUpperCase()}: ${sc.correct}/${sc.total} (${Math.round(sc.pct)}%)`);
+        resultBreakdown.textContent = `Detalle de etapas completadas: ${parts.join(" · ")}.`;
+      }
+      if (startLink) {
+        startLink.href = record.targetHash;
+        startLink.textContent = targetLabel || "Ir a Inglés A1 · U1-L1 →";
+      }
+      if (finalSection) finalSection.classList.remove("hidden");
+      announce(`Diagnóstico completado. Recomendación: ${level} ${unit}.`);
+    }
+
+    function gradeStageForm(form) {
+      const questions = Array.from(form.querySelectorAll("fieldset.quiz-question"));
+      const errEl = form.querySelector(".diag-error");
+      const unanswered = [];
+      questions.forEach((fs, idx) => {
+        if (!fs.querySelector('input[type="radio"]:checked')) unanswered.push(idx + 1);
+      });
+      if (unanswered.length) {
+        if (errEl) errEl.textContent = `Responde todas las preguntas antes de continuar (faltan: ${unanswered.join(", ")}).`;
+        return null;
+      }
+      if (errEl) errEl.textContent = "";
+
+      let correct = 0;
+      questions.forEach((fs) => {
+        const expected = fs.dataset.answer;
+        const checked = fs.querySelector('input[type="radio"]:checked');
+        const label = checked?.closest("label.quiz-option");
+        const fb = fs.querySelector(".quiz-feedback");
+        const isOk = checked && checked.value === expected;
+        if (isOk) correct++;
+        if (fb) {
+          fb.textContent = (isOk ? "✓ " : "✗ ") + (label?.dataset.feedback || "");
+          fb.className = `quiz-feedback ${isOk ? "is-ok" : "is-err"}`;
+        }
+      });
+      return { correct, total: questions.length, pct: (100 * correct) / Math.max(1, questions.length) };
+    }
+
+    function resetDiagnostic() {
+      Object.keys(sessionScores).forEach((k) => delete sessionScores[k]);
+      app.querySelectorAll("form.diag-form").forEach((form) => {
+        form.reset();
+        form.querySelectorAll(".quiz-feedback").forEach((fb) => {
+          fb.textContent = "";
+          fb.className = "quiz-feedback";
+        });
+        const errEl = form.querySelector(".diag-error");
+        if (errEl) errEl.textContent = "";
+      });
+      if (finalSection) finalSection.classList.add("hidden");
+      setActiveStage("a2b1");
+    }
+
+    app.querySelectorAll("form.diag-form").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const stage = form.dataset.stageForm;
+        const res = gradeStageForm(form);
+        if (!res) return;
+        sessionScores[stage] = res;
+
+        if (stage === "a2b1") {
+          if (res.pct < 50) {
+            setActiveStage("a1");
+          } else if (res.pct < 75) {
+            finishDiagnostic({
+              level: "A2",
+              unit: "Unidad 1 (A2-U1)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Practicar U1 mientras se publica A2 →",
+              summary: "Tienes una base A1 funcional y comprendes ideas generales de textos cotidianos. Tu punto ideal de inicio es Nivel A2 · Unidad 1 (puedes repasar A1-U1 hoy como calentamiento).",
+            });
+          } else {
+            setActiveStage("b2");
+          }
+        } else if (stage === "a1") {
+          if (res.pct < 50) {
+            finishDiagnostic({
+              level: "A1",
+              unit: "Unidad 1 (A1-U1)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Empezar ahora en A1 · U1-L1 →",
+              summary: "Conviene construir vocabulario base desde cero con cognados, verbos esenciales y microtextos guiados en Nivel A1 · Unidad 1.",
+            });
+          } else {
+            finishDiagnostic({
+              level: "A1",
+              unit: "Unidad 4+ (A1-U4+)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Repasar rápido A1 · U1-L1 →",
+              summary: "Ya resuelves carteles, horarios y presentaciones básicas. Te corresponde iniciar en A1 · Unidad 4+ (puedes recorrer A1-U1 en modo rápido para cargar tarjetas en Leitner).",
+            });
+          }
+        } else if (stage === "b2") {
+          if (res.pct < 50) {
+            finishDiagnostic({
+              level: "B1",
+              unit: "Unidad 1 (B1-U1)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Explorar A1-U1 disponible →",
+              summary: "Comprendes textos cotidianos con soltura, pero el vocabulario argumentativo B2 aún genera fricción. Tu punto óptimo es Nivel B1 · Unidad 1.",
+            });
+          } else if (res.pct < 75) {
+            finishDiagnostic({
+              level: "B2",
+              unit: "Unidad 1 (B2-U1)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Explorar A1-U1 disponible →",
+              summary: "Manejas textos informativos intermedios-altos con buena precisión. Te recomendamos empezar en Nivel B2 · Unidad 1.",
+            });
+          } else {
+            if (b2ChoiceMsg) {
+              b2ChoiceMsg.textContent = `Obtuviste ${res.correct}/${res.total} (${Math.round(res.pct)}%) en el texto B2. Puedes continuar al microtexto analítico C1 para afinar tu ubicación o guardar B2 avanzado ahora mismo.`;
+            }
+            setActiveStage("b2choice");
+          }
+        } else if (stage === "c1") {
+          if (res.pct < 75) {
+            finishDiagnostic({
+              level: "C1",
+              unit: "Unidad 1 (C1-U1)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Explorar A1-U1 disponible →",
+              summary: "Dominas lectura B2 con solvencia y estás listo para textos académicos y matices implícitos en Nivel C1 · Unidad 1.",
+            });
+          } else {
+            finishDiagnostic({
+              level: "C2",
+              unit: "Unidad 1 (C1 avanzado / C2)",
+              targetHash: "#ingles-a1-u1-l1",
+              targetLabel: "Explorar A1-U1 disponible →",
+              summary: "Excelente comprensión de argumentos complejos y matices retóricos. Tu nivel de lectura es C1 avanzado / C2.",
+            });
+          }
+        }
+      });
+    });
+
+    goC1Btn?.addEventListener("click", () => setActiveStage("c1"));
+    stopB2Btn?.addEventListener("click", () => {
+      finishDiagnostic({
+        level: "B2",
+        unit: "Unidad 6+ (B2 avanzado)",
+        targetHash: "#ingles-a1-u1-l1",
+        targetLabel: "Explorar A1-U1 disponible →",
+        summary: "Dominas textos B2 con alta precisión. Puedes comenzar en B2 avanzado o retomar el diagnóstico cuando quieras medir C1.",
+      });
+    });
+    retryBtn?.addEventListener("click", resetDiagnostic);
+
+    renderSavedBanner(loadDiagnostic());
+    setActiveStage("a2b1");
+  }
+
   function mountLesson(lessonId, onProgressChange) {
     practiceAllMode = false;
     onProgressChangeCb = typeof onProgressChange === "function" ? onProgressChange : null;
@@ -530,6 +782,7 @@
     initQuiz();
     initRevealsAndSave();
     initBackupControls();
+    initDiagnostic();
   }
 
   window.ReadBook = window.ReadBook || {};

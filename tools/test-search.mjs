@@ -15,7 +15,21 @@ assert.ok(fs.existsSync(indexPath), "Falta data/search-index.json (ejecuta npm r
 const committed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
 const fresh = JSON.parse(JSON.stringify(buildSearchIndex({ write: false }).index));
 
-assert.equal(committed.length, 165, `Se esperaban 165 capítulos en search-index.json, encontrados ${committed.length}`);
+let expectedIngles = 0;
+const inglesManifestPath = path.join(ROOT, "ingles/data/lessons.json");
+if (fs.existsSync(inglesManifestPath)) {
+  const im = JSON.parse(fs.readFileSync(inglesManifestPath, "utf8"));
+  if (im.diagnostic && im.diagnostic.id) expectedIngles += 1;
+  for (const lvl of Array.isArray(im.levels) ? im.levels : []) {
+    for (const unit of Array.isArray(lvl.units) ? lvl.units : []) {
+      expectedIngles += (Array.isArray(unit.lessons) ? unit.lessons : []).length;
+    }
+  }
+}
+const pyEntries = committed.filter((e) => !String(e.id).startsWith("ingles-"));
+const inglesEntries = committed.filter((e) => String(e.id).startsWith("ingles-"));
+assert.equal(pyEntries.length, 165, `Se esperaban 165 capítulos de Python en search-index.json, encontrados ${pyEntries.length}`);
+assert.equal(inglesEntries.length, expectedIngles, `Se esperaban ${expectedIngles} entradas de Inglés en search-index.json, encontradas ${inglesEntries.length}`);
 assert.deepEqual(committed, fresh, "data/search-index.json está desactualizado; ejecuta npm run build:search");
 
 for (const entry of committed) {

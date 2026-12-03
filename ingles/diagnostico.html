@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés (A1–C2) · Diagnóstico inicial adaptativo</title>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/lectura-inline.css" />
+</head>
+<body data-lesson-id="diagnostico">
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div id="diagnostic-app">
+      <header class="lesson-header">
+        <p class="stage-badge">Diagnóstico adaptativo · 4 etapas (A1–C1) · 5–8 minutos</p>
+        <h1>Diagnóstico inicial de Lectura en Inglés (A1–C2)</h1>
+        <p>Esta prueba evalúa <strong>solo comprensión lectora</strong>. Comienzas con un microtexto intermedio (A2/B1) y, según tu puntaje, el sistema baja a A1 o sube hacia B2 y C1 para indicarte exactamente en qué nivel y unidad empezar.</p>
+      </header>
+
+      <div id="diag-saved-banner" class="diag-result-box hidden" role="status" aria-live="polite"></div>
+
+      <div class="diag-stage-bar" id="diag-progress-bar" aria-label="Etapas del diagnóstico">
+        <span class="diag-pill is-active" data-pill="a2b1">1. A2/B1 base</span>
+        <span class="diag-pill" data-pill="a1">2A. A1</span>
+        <span class="diag-pill" data-pill="b2">2B. B2</span>
+        <span class="diag-pill" data-pill="c1">3. C1 (opcional)</span>
+      </div>
+
+      <!-- ETAPA 1: A2/B1 (~120 palabras) -->
+      <section class="stage-card diag-stage" id="diag-stage-a2b1" data-stage="a2b1">
+        <span class="stage-badge">Etapa 1 · Microtexto A2/B1 (puente inicial)</span>
+        <h2>The Maple Street Library of Things</h2>
+        <div class="microtext-card">
+          <div class="microtext-body" lang="en">
+            <p>Last spring, the Maple Street public library opened a new section called the Library of Things. Instead of borrowing only novels or magazines, local residents can now borrow practical items for seven days at no cost. The catalog includes sewing machines, camping tents, bike repair kits, and even a small projector for backyard movies.</p>
+            <p>Coordinator Elena Ruiz explains that the idea came from a neighborhood survey. Many residents lived in small apartments and did not want to buy expensive tools they would use only once or twice a year. To keep the program fair, borrowers may reserve up to two items at a time and must return them clean. Since April, more than four hundred families have already used the service.</p>
+          </div>
+        </div>
+
+        <form class="diag-form" data-stage-form="a2b1">
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>1. ¿Cuál es el propósito principal del nuevo servicio de la biblioteca?</legend>
+            <label class="quiz-option" data-feedback="No vende objetos; los presta sin costo durante siete días."><input type="radio" name="d1_q1" value="a" /> Vender herramientas usadas a bajo precio.</label>
+            <label class="quiz-option" data-feedback="Correcto: presta objetos prácticos gratis por siete días a los vecinos."><input type="radio" name="d1_q1" value="b" /> Prestar objetos prácticos de forma gratuita por una semana.</label>
+            <label class="quiz-option" data-feedback="Las revistas y novelas ya existían antes; lo nuevo son los objetos prácticos."><input type="radio" name="d1_q1" value="c" /> Reemplazar todos los libros por revistas digitales.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>2. ¿Por qué surgió esta iniciativa según Elena Ruiz?</legend>
+            <label class="quiz-option" data-feedback="El texto no menciona falta de presupuesto de la ciudad."><input type="radio" name="d1_q2" value="a" /> Porque el municipio cerró las ferreterías del barrio.</label>
+            <label class="quiz-option" data-feedback="No fue una donación escolar, sino el resultado de una encuesta vecinal."><input type="radio" name="d1_q2" value="b" /> Porque una escuela local donó equipos antiguos.</label>
+            <label class="quiz-option" data-feedback="Correcto: muchos vivían en departamentos pequeños y no querían comprar herramientas de poco uso."><input type="radio" name="d1_q2" value="c" /> Porque una encuesta mostró que los vecinos evitaban comprar herramientas que usarían muy pocas veces.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>3. ¿Qué regla deben cumplir quienes usan el servicio?</legend>
+            <label class="quiz-option" data-feedback="Correcto: máximo dos artículos a la vez y devolverlos limpios."><input type="radio" name="d1_q3" value="a" /> Reservar como máximo dos objetos a la vez y devolverlos limpios.</label>
+            <label class="quiz-option" data-feedback="El texto indica expresamente «at no cost» (sin costo)."><input type="radio" name="d1_q3" value="b" /> Pagar una cuota mensual por cada herramienta reservada.</label>
+            <label class="quiz-option" data-feedback="El préstamo dura siete días, no un mes completo."><input type="radio" name="d1_q3" value="c" /> Devolver los objetos únicamente al final de cada mes.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>4. En el texto, la expresión «at no cost» significa:</legend>
+            <label class="quiz-option" data-feedback="«No cost» se refiere al precio cero, no a la rapidez."><input type="radio" name="d1_q4" value="a" /> Sin tiempo de espera.</label>
+            <label class="quiz-option" data-feedback="Correcto: equivale a gratis / sin costo alguno."><input type="radio" name="d1_q4" value="b" /> Gratis, sin pagar dinero.</label>
+            <label class="quiz-option" data-feedback="Sí existen límites (máximo dos artículos y siete días)."><input type="radio" name="d1_q4" value="c" /> Sin límite de cantidad.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Evaluar Etapa 1 →</button>
+        </form>
+      </section>
+
+      <!-- ETAPA 2A: A1 (~85 palabras) -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-a1" data-stage="a1">
+        <span class="stage-badge">Etapa 2A · Microtexto A1 (A1-U1 vs A1-U4+)</span>
+        <h2>North Station Notice &amp; Green Cup Café</h2>
+        <div class="microtext-card">
+          <div class="microtext-body" lang="en">
+            <p><strong>North Station Bus Information:</strong> Bus 14 goes to the Central Museum every 20 minutes. The first bus leaves at 07:00 and the last bus leaves at 21:00. Tickets are 2 dollars at Desk 3. Children under six travel free.</p>
+            <p><strong>Green Cup Café (Next to Gate B):</strong> Open Monday to Saturday, 07:30–18:00. Closed on Sunday. Hot coffee, tea, and fresh fruit. Free Wi-Fi for all customers. Please ask at the counter for the daily password.</p>
+          </div>
+        </div>
+
+        <form class="diag-form" data-stage-form="a1">
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>1. ¿Con qué frecuencia sale el autobús 14 hacia el museo?</legend>
+            <label class="quiz-option" data-feedback="Correcto: «every 20 minutes» significa cada 20 minutos."><input type="radio" name="d2a_q1" value="a" /> Cada 20 minutos.</label>
+            <label class="quiz-option" data-feedback="14 es el número de la línea de autobús, no los minutos."><input type="radio" name="d2a_q1" value="b" /> Cada 14 minutos.</label>
+            <label class="quiz-option" data-feedback="07:00 es la hora de salida del primer bus."><input type="radio" name="d2a_q1" value="c" /> Solo a las 7 de la mañana.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>2. ¿Quién puede viajar gratis en el autobús?</legend>
+            <label class="quiz-option" data-feedback="El aviso no menciona descuento para estudiantes."><input type="radio" name="d2a_q2" value="a" /> Todos los clientes del café.</label>
+            <label class="quiz-option" data-feedback="El boleto cuesta 2 dólares en Desk 3 para el resto de los pasajeros."><input type="radio" name="d2a_q2" value="b" /> Quienes compran el boleto antes de las 8:00.</label>
+            <label class="quiz-option" data-feedback="Correcto: «Children under six travel free»."><input type="radio" name="d2a_q2" value="c" /> Los niños menores de seis años.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>3. ¿Qué día está cerrado el Green Cup Café?</legend>
+            <label class="quiz-option" data-feedback="El sábado abre de 07:30 a 18:00."><input type="radio" name="d2a_q3" value="a" /> El sábado.</label>
+            <label class="quiz-option" data-feedback="Correcto: «Closed on Sunday» significa cerrado el domingo."><input type="radio" name="d2a_q3" value="b" /> El domingo.</label>
+            <label class="quiz-option" data-feedback="El lunes abre normalmente desde las 07:30."><input type="radio" name="d2a_q3" value="c" /> El lunes.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>4. ¿Qué debes hacer para obtener la clave del Wi-Fi?</legend>
+            <label class="quiz-option" data-feedback="Correcto: «Please ask at the counter for the daily password»."><input type="radio" name="d2a_q4" value="a" /> Pedirla en el mostrador.</label>
+            <label class="quiz-option" data-feedback="Desk 3 vende boletos de autobús, no da claves de Wi-Fi."><input type="radio" name="d2a_q4" value="b" /> Pagar 2 dólares en Desk 3.</label>
+            <label class="quiz-option" data-feedback="El texto no dice que haya que escribir un correo."><input type="radio" name="d2a_q4" value="c" /> Enviar un correo a la estación.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Ver mi recomendación →</button>
+        </form>
+      </section>
+
+      <!-- ETAPA 2B: B2 (~140 palabras) -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-b2" data-stage="b2">
+        <span class="stage-badge">Etapa 2B · Microtexto B2</span>
+        <h2>Rethinking Streetlights After Dark</h2>
+        <div class="microtext-card">
+          <div class="microtext-body" lang="en">
+            <p>Over the past decade, hundreds of municipalities have replaced aging sodium streetlights with bright white LEDs to cut electricity bills and improve nighttime visibility. Yet ecologists studying urban biodiversity have noticed an unintended consequence: broad-spectrum white light disrupts nocturnal pollinators far more sharply than warmer amber bulbs ever did.</p>
+            <p>Because insects evolved under dim starlight, intense blue-rich beams disorient moths and reduce the number of nocturnal visits to wildflowers, indirectly affecting daytime plant reproduction as well. Rather than switching cities off completely—a step that raises legitimate safety concerns—urban planners are now testing shielded fixtures, motion-activated dimming after midnight, and narrower amber wavelengths. Early trials in two Dutch towns cut energy consumption by nearly a third while keeping pedestrian crossings brightly lit.</p>
+          </div>
+        </div>
+
+        <form class="diag-form" data-stage-form="b2">
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>1. ¿Cuál fue el efecto no previsto de cambiar a luces LED blancas?</legend>
+            <label class="quiz-option" data-feedback="Al contrario, las LED se instalaron precisamente para reducir el consumo eléctrico."><input type="radio" name="d2b_q1" value="a" /> Aumentaron el gasto municipal de electricidad.</label>
+            <label class="quiz-option" data-feedback="El texto dice que mejoraron la visibilidad nocturna, no que la redujeran."><input type="radio" name="d2b_q1" value="b" /> Redujeron la visibilidad en los cruces peatonales.</label>
+            <label class="quiz-option" data-feedback="Correcto: la luz blanca altera con mayor fuerza a los polinizadores nocturnos."><input type="radio" name="d2b_q1" value="c" /> Alteraron gravemente a los insectos polinizadores nocturnos.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>2. ¿Por qué el problema también repercute durante el día?</legend>
+            <label class="quiz-option" data-feedback="Correcto: menos visitas nocturnas reducen indirectamente la reproducción de flores silvestres."><input type="radio" name="d2b_q2" value="a" /> Porque la menor polinización nocturna afecta indirectamente la reproducción de plantas diurnas.</label>
+            <label class="quiz-option" data-feedback="El texto no indica que las luces queden encendidas de día."><input type="radio" name="d2b_q2" value="b" /> Porque los sensores de movimiento fallan con la luz solar.</label>
+            <label class="quiz-option" data-feedback="El texto no menciona aves migratorias."><input type="radio" name="d2b_q2" value="c" /> Porque las aves diurnas evitan las calles con faroles LED.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>3. ¿Qué enfoque están probando los urbanistas en lugar de apagar las calles?</legend>
+            <label class="quiz-option" data-feedback="El texto descarta apagar por completo por motivos legítimos de seguridad."><input type="radio" name="d2b_q3" value="a" /> Apagar todas las luces después de las 22:00.</label>
+            <label class="quiz-option" data-feedback="Correcto: luminarias apantalladas, atenuación con sensor tras medianoche y tonos ámbar más estrechos."><input type="radio" name="d2b_q3" value="b" /> Luminarias apantalladas, atenuación por movimiento y espectros ámbar más acotados.</label>
+            <label class="quiz-option" data-feedback="No propone volver sin más a bombillas de sodio antiguas."><input type="radio" name="d2b_q3" value="c" /> Reinstalar exactamente los mismos faroles de sodio de hace treinta años.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>4. En el texto, «unintended consequence» se refiere a:</legend>
+            <label class="quiz-option" data-feedback="No fue un objetivo buscado por los municipios."><input type="radio" name="d2b_q4" value="a" /> Una meta planificada a largo plazo.</label>
+            <label class="quiz-option" data-feedback="Se refiere a un resultado real ya observado, no a una hipótesis descartada."><input type="radio" name="d2b_q4" value="b" /> Una hipótesis que ya fue refutada.</label>
+            <label class="quiz-option" data-feedback="Correcto: una consecuencia colateral no buscada ni prevista."><input type="radio" name="d2b_q4" value="c" /> Un efecto secundario no buscado.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Evaluar Etapa 2B →</button>
+        </form>
+      </section>
+
+      <!-- DECISIÓN OPCIONAL HACIA C1 -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-b2-choice">
+        <span class="stage-badge">Excelente resultado en B2</span>
+        <h2>¿Quieres intentar la etapa opcional C1?</h2>
+        <p id="diag-b2-choice-msg"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button type="button" class="ctrl-btn" id="diag-go-c1-btn">Continuar a Etapa 3 (C1 opcional) →</button>
+          <button type="button" class="ctrl-btn" id="diag-stop-b2-btn">Guardar resultado en B2</button>
+        </div>
+      </section>
+
+      <!-- ETAPA 3: C1 OPCIONAL (~150 palabras) -->
+      <section class="stage-card diag-stage hidden" id="diag-stage-c1" data-stage="c1">
+        <span class="stage-badge">Etapa 3 · Microtexto C1 (opcional)</span>
+        <h2>The Quiet Bias of Ranked Archives</h2>
+        <div class="microtext-card">
+          <div class="microtext-body" lang="en">
+            <p>When historians digitize municipal records, the promise is rarely mere convenience; it is the prospect of recovering voices that paper indexes once marginalized. Paradoxically, however, relevance-ranking algorithms can reintroduce a subtler form of erasure. Because statistical models reward dense clusters of recurring terms, well-documented elites—merchants, magistrates, and landowners whose names recur across ledgers—rise effortlessly to the top of search results.</p>
+            <p>By contrast, laborers or migrants who appear only once under inconsistent spellings sink below the first few pages, effectively invisible to researchers pressed for time. None of this requires deliberate distortion: the bias is an emergent property of treating frequency as a proxy for historical significance. Consequently, several archival initiatives now pair ranked search with deliberate randomization tools, surfacing under-cited folios so that convenience does not quietly dictate which past remains legible.</p>
+          </div>
+        </div>
+
+        <form class="diag-form" data-stage-form="c1">
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>1. ¿Cuál es la paradoja central que plantea el autor?</legend>
+            <label class="quiz-option" data-feedback="El autor no dice que digitalizar sea más caro ni más lento que el papel."><input type="radio" name="d3_q1" value="a" /> Digitalizar archivos resulta más lento que consultar catálogos en papel.</label>
+            <label class="quiz-option" data-feedback="Correcto: aunque busca visibilizar voces marginadas, el ordenamiento por relevancia puede volver a invisibilizarlas."><input type="radio" name="d3_q1" value="b" /> La digitalización promete recuperar voces marginadas, pero el ranking por relevancia puede relegarlas de nuevo.</label>
+            <label class="quiz-option" data-feedback="El texto niega explícitamente que haya manipulación deliberada («None of this requires deliberate distortion»)."><input type="radio" name="d3_q1" value="c" /> Los historiadores alteran deliberadamente los registros digitales para favorecer a las élites.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>2. ¿Por qué los trabajadores o migrantes suelen quedar ocultos en los resultados?</legend>
+            <label class="quiz-option" data-feedback="Correcto: aparecen pocas veces y con grafías variables, por lo que los modelos estadísticos los hunden."><input type="radio" name="d3_q2" value="a" /> Porque aparecen rara vez y con ortografías inconsistentes en los registros.</label>
+            <label class="quiz-option" data-feedback="No dice que sus expedientes fueran destruidos antes de digitalizarse."><input type="radio" name="d3_q2" value="b" /> Porque sus documentos fueron destruidos antes de existir archivos municipales.</label>
+            <label class="quiz-option" data-feedback="No se menciona ninguna restricción legal de acceso."><input type="radio" name="d3_q2" value="c" /> Porque las leyes de privacidad impiden indexar sus apellidos.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>3. Según el texto, ¿de dónde nace el sesgo algorítmico descrito?</legend>
+            <label class="quiz-option" data-feedback="El problema no son errores de escaneo óptico sino el criterio estadístico de frecuencia."><input type="radio" name="d3_q3" value="a" /> De fallos técnicos en los escáneres de documentos antiguos.</label>
+            <label class="quiz-option" data-feedback="El texto afirma que el sesgo surge sin necesidad de intención maliciosa."><input type="radio" name="d3_q3" value="b" /> De instrucciones explícitas para ocultar registros laborales.</label>
+            <label class="quiz-option" data-feedback="Correcto: emerge de usar la frecuencia de aparición como sustituto de la relevancia histórica."><input type="radio" name="d3_q3" value="c" /> De equiparar frecuencia estadística con importancia histórica.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>4. ¿Qué medida adoptan varias iniciativas archivísticas para contrarrestar ese sesgo?</legend>
+            <label class="quiz-option" data-feedback="No eliminan los buscadores digitales; los combinan con aleatorización."><input type="radio" name="d3_q4" value="a" /> Eliminar por completo las búsquedas digitales y volver al papel.</label>
+            <label class="quiz-option" data-feedback="Correcto: combinan la búsqueda ordenada con herramientas de aleatorización para sacar a la luz folios poco citados."><input type="radio" name="d3_q4" value="b" /> Combinar la búsqueda por relevancia con herramientas de aleatorización que muestran folios poco citados.</label>
+            <label class="quiz-option" data-feedback="El texto no propone ocultar registros de comerciantes o magistrados."><input type="radio" name="d3_q4" value="c" /> Bloquear los resultados que mencionen a comerciantes o magistrados.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <p class="diag-error status-bar" aria-live="polite"></p>
+          <button type="submit" class="ctrl-btn">Finalizar diagnóstico →</button>
+        </form>
+      </section>
+
+      <!-- RESULTADO FINAL -->
+      <section class="stage-card hidden" id="diag-final-result" aria-live="polite">
+        <span class="stage-badge">Resultado guardado en readbook_diagnostic_v1</span>
+        <h2 id="diag-result-title">Tu punto de inicio recomendado</h2>
+        <p id="diag-result-summary"></p>
+        <p id="diag-result-breakdown" class="status-bar"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <a href="#ingles-a1-u1-l1" class="ctrl-btn" id="diag-start-link">Comenzar en Inglés A1 · U1-L1 →</a>
+          <button type="button" class="ctrl-btn" id="diag-retry-btn">↺ Repetir diagnóstico</button>
+        </div>
+      </section>
+      </div>
+    </article>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/eval.js"></script>
+  <script src="js/lectura-glosas.js"></script>
+</body>
+</html>

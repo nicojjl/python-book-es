@@ -1,12 +1,12 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "d9601be4f5";
+const CACHE_VERSION = "123faf1921";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=a4ec1df4",
+  "app.js?v=26846420",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=353e4ba6",
+  "data/manifest.js?v=b48a035f",
   "index.html",
   "ingles/a1-u1-l2.html",
   "ingles/a1-u1-l3.html",
@@ -33,6 +33,8 @@ const PRECACHE_SHELL = [
   "ingles/css/lectura.css",
   "ingles/css/themes.css",
   "ingles/data/cognates.json",
+  "ingles/data/lessons.json",
+  "ingles/diagnostico.html",
   "ingles/index.html",
   "ingles/js/eval.js",
   "ingles/js/lectura-glosas.js",
@@ -48,7 +50,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=e376cff6",
   "js/widgets/core.js?v=5a638e83",
   "manifest.webmanifest?v=a912f64f",
-  "styles.css?v=fd836efe"
+  "styles.css?v=72bbb599"
 ];
 
 const OFFLINE_DATA_ASSETS = [
@@ -114,7 +116,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=d3497e3a",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=531efe6b",
+  "data/search-index.json?v=08a3bf23",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",

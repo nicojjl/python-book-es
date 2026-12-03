@@ -43,6 +43,54 @@ export function buildSearchIndex({ write = true } = {}) {
     text: extractPlainText(ch.html || ""),
   }));
 
+  const inglesManifestPath = path.join(ROOT, "ingles/data/lessons.json");
+  if (fs.existsSync(inglesManifestPath)) {
+    const im = JSON.parse(fs.readFileSync(inglesManifestPath, "utf8"));
+    const addInglesEntry = (entry, moduleTitle, extraMeta = []) => {
+      if (!entry || !entry.id || !entry.file) return;
+      const fp = path.join(ROOT, entry.file);
+      let bodyText = "";
+      if (fs.existsSync(fp)) {
+        const rawHtml = fs.readFileSync(fp, "utf8");
+        const artMatch = rawHtml.match(/<article[^>]*class="lesson-article"[^>]*>([\s\S]*?)<\/article>/i);
+        bodyText = extractPlainText(artMatch ? artMatch[1] : rawHtml);
+      }
+      const metaText = [
+        moduleTitle,
+        entry.shortTitle || "",
+        entry.grammar || "",
+        entry.strategy || "",
+        entry.description || "",
+        ...(Array.isArray(entry.vocab) ? entry.vocab : []),
+        ...(Array.isArray(entry.keywords) ? entry.keywords : []),
+        ...extraMeta,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      index.push({
+        id: entry.id,
+        title: entry.title || entry.shortTitle || entry.id,
+        moduleTitle: moduleTitle || "Inglés (A1–C2)",
+        text: `${metaText} ${bodyText}`.replace(/\s+/g, " ").trim(),
+      });
+    };
+
+    if (im.diagnostic) {
+      addInglesEntry(im.diagnostic, "Inglés (A1–C2)");
+    }
+    for (const lvl of Array.isArray(im.levels) ? im.levels : []) {
+      for (const unit of Array.isArray(lvl.units) ? lvl.units : []) {
+        for (const lesson of Array.isArray(unit.lessons) ? unit.lessons : []) {
+          addInglesEntry(lesson, unit.title || lvl.title || "Inglés (A1–C2)", [
+            lvl.code || "",
+            lvl.title || "",
+            unit.topic || "",
+          ]);
+        }
+      }
+    }
+  }
+
   const outPath = path.join(ROOT, "data/search-index.json");
   const json = JSON.stringify(index) + "\n";
   if (write) {

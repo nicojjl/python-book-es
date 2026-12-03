@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
  * Validador escalable del contrato pedagógico para Lectura en Inglés A1–C2.
+ * - Lee ingles/data/lessons.json como fuente única de verdad (niveles, unidades, rangos y patrones).
  * - Tokenizador Unicode (/\p{L}[\p{L}\p{N}'-]*\/gu) sin partir palabras con tilde (p. ej. Pérez).
- * - Recorre una lista ordenada de lecciones acumulando el vocabulario ya enseñado en lecciones previas.
- * - Verifica longitud, cantidad de glosas, cobertura efectiva >= 98 % en A1, objetivos gramaticales,
- *   5 preguntas con 100 % data-feedback, sesgo de longitud <= 40 % y fuentes reales en assets/fonts/.
+ * - Recorre las lecciones en orden acumulando el vocabulario ya enseñado en lecciones previas.
+ * - Verifica longitud, cantidad de glosas, cobertura efectiva, objetivos gramaticales declarados
+ *   por unidad/lección, preguntas con 100 % data-feedback, sesgo de longitud <= 40 %,
+ *   diagnóstico adaptativo de 4 etapas, fuentes reales, variables CSS y contraste WCAG AA (>= 4.5:1)
+ *   en los 4 temas (paper, light, coal, ayu).
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -12,7 +15,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const REPO_ROOT = path.resolve(ROOT, "..");
 const cognatesData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cognates.json"), "utf8"));
+const manifestPath = path.join(ROOT, "data/lessons.json");
+assert.ok(fs.existsSync(manifestPath), "Falta ingles/data/lessons.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
 const BASE_KNOWN = new Set([
   ...cognatesData.a1BaseFunctionWords,
@@ -20,24 +27,65 @@ const BASE_KNOWN = new Set([
   ...cognatesData.properNouns,
 ].map((w) => w.toLowerCase()));
 
-const LESSONS = process.argv.slice(2).length
-  ? process.argv.slice(2)
-  : ["index.html", "a1-u1-l2.html", "a1-u1-l3.html"];
+function buildLessonEntries() {
+  if (process.argv.slice(2).length) {
+    return process.argv.slice(2).map((relFile) => ({
+      file: path.isAbsolute(relFile) ? relFile : path.join(ROOT, relFile),
+      lessonId: relFile,
+      levelCode: "A1",
+      rules: manifest.levelRules?.A1 || {},
+      requiredPatterns: [],
+    }));
+  }
+  const entries = [];
+  for (const lvl of manifest.levels || []) {
+    const levelRules = manifest.levelRules?.[lvl.code] || {};
+    for (const unit of lvl.units || []) {
+      const unitPatterns = Array.isArray(unit.requiredPatterns) ? unit.requiredPatterns : [];
+      for (const lesson of unit.lessons || []) {
+        const mergedRules = {
+          wordRange: lesson.wordRange || unit.wordRange || levelRules.wordRange || [80, 120],
+          minMicrotexts: lesson.minMicrotexts ?? unit.minMicrotexts ?? levelRules.minMicrotexts ?? 1,
+          newGlosses: lesson.newGlosses || levelRules.newGlosses || [8, 12],
+          trapGlosses: lesson.trapGlosses || levelRules.trapGlosses || [1, 2],
+          minCoverage: lesson.minCoverage ?? levelRules.minCoverage ?? 98.0,
+          questions: lesson.questions ?? levelRules.questions ?? 5,
+        };
+        const patterns = Array.isArray(lesson.requiredPatterns) ? lesson.requiredPatterns : unitPatterns;
+        entries.push({
+          file: path.join(REPO_ROOT, lesson.file),
+          lessonId: lesson.lessonId || lesson.id,
+          levelCode: lvl.code,
+          unitId: unit.id,
+          rules: mergedRules,
+          requiredPatterns: patterns,
+        });
+      }
+    }
+  }
+  return entries;
+}
+
+const LESSON_ENTRIES = buildLessonEntries();
+assert.ok(LESSON_ENTRIES.length > 0, "ingles/data/lessons.json no contiene lecciones");
 
 const taughtVocab = new Set();
 let totalQuestions = 0;
 let totalLongestCorrect = 0;
 
-console.log(`=== VALIDACIÓN DE CONTRATO PEDAGÓGICO (${LESSONS.length} lecciones en orden acumulativo) ===`);
+console.log(`=== VALIDACIÓN DE CONTRATO PEDAGÓGICO (${LESSON_ENTRIES.length} lecciones desde ingles/data/lessons.json) ===`);
 
-for (const relFile of LESSONS) {
-  const fp = path.isAbsolute(relFile) ? relFile : path.join(ROOT, relFile);
-  const html = fs.readFileSync(fp, "utf8");
-  const lessonId = (html.match(/data-lesson-id="([^"]+)"/) || [])[1] || relFile;
+for (const entry of LESSON_ENTRIES) {
+  const html = fs.readFileSync(entry.file, "utf8");
+  const lessonId = (html.match(/data-lesson-id="([^"]+)"/) || [])[1] || entry.lessonId;
+  const rules = entry.rules;
 
   // 1. Microtextos y conteo Unicode de palabras
   const bodies = [...html.matchAll(/<div class="microtext-body"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
-  assert.ok(bodies.length >= 2, `${lessonId}: se esperaban >= 2 microtextos emparejados`);
+  assert.ok(
+    bodies.length >= rules.minMicrotexts,
+    `${lessonId}: se esperaban >= ${rules.minMicrotexts} microtextos (encontrados: ${bodies.length})`
+  );
 
   const englishText = bodies
     .map((b) => b.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/gi, " "))
@@ -46,9 +94,10 @@ for (const relFile of LESSONS) {
   const numTokens = englishText.match(/\b\d+\b/g) || [];
   const totalWords = wordTokens.length + numTokens.length;
 
+  const [minW, maxW] = rules.wordRange;
   assert.ok(
-    totalWords >= 80 && totalWords <= 120,
-    `${lessonId}: longitud fuera de rango A1 (80–120): tiene ${totalWords} palabras`
+    totalWords >= minW && totalWords <= maxW,
+    `${lessonId}: longitud fuera de rango ${entry.levelCode} (${minW}–${maxW}): tiene ${totalWords} palabras`
   );
 
   // 2. Glosas únicas en la lección
@@ -66,8 +115,10 @@ for (const relFile of LESSONS) {
     else if (kind === "seen") seenTerms.add(term);
     else newTerms.add(term);
   }
-  assert.ok(newTerms.size >= 8 && newTerms.size <= 12, `${lessonId}: glosas nuevas fuera de rango (8–12): ${newTerms.size}`);
-  assert.ok(trapTerms.size >= 1 && trapTerms.size <= 2, `${lessonId}: falsos amigos fuera de rango (1–2): ${trapTerms.size}`);
+  const [minNew, maxNew] = rules.newGlosses;
+  const [minTrap, maxTrap] = rules.trapGlosses;
+  assert.ok(newTerms.size >= minNew && newTerms.size <= maxNew, `${lessonId}: glosas nuevas fuera de rango (${minNew}–${maxNew}): ${newTerms.size}`);
+  assert.ok(trapTerms.size >= minTrap && trapTerms.size <= maxTrap, `${lessonId}: falsos amigos fuera de rango (${minTrap}–${maxTrap}): ${trapTerms.size}`);
 
   // Verificar que todas las palabras 'seen' fueron enseñadas en una lección anterior
   for (const s of seenTerms) {
@@ -85,18 +136,19 @@ for (const relFile of LESSONS) {
   }
   const coverage = ((totalWords - unknown.length) / Math.max(1, totalWords)) * 100;
   assert.ok(
-    coverage >= 98.0,
-    `${lessonId}: cobertura efectiva ${coverage.toFixed(1)}% < 98.0% (no cubiertas: ${unknown.join(", ")})`
+    coverage >= rules.minCoverage,
+    `${lessonId}: cobertura efectiva ${coverage.toFixed(1)}% < ${rules.minCoverage}% (no cubiertas: ${unknown.join(", ")})`
   );
 
-  // 4. Objetivos gramaticales (I am / you are / he is / she is)
-  for (const phrase of [/\bI am\b/, /\bYou are\b/i, /\bHe is\b/i, /\bShe is\b/i]) {
-    assert.match(englishText, phrase, `${lessonId}: falta estructura objetivo ${phrase}`);
+  // 4. Objetivos gramaticales declarados en el manifiesto para esa unidad/lección (no hardcodeado globalmente)
+  for (const patternStr of entry.requiredPatterns) {
+    const re = new RegExp(patternStr, "i");
+    assert.match(englishText, re, `${lessonId}: falta estructura objetivo /${patternStr}/i`);
   }
 
-  // 5. Preguntas de comprensión (5 preguntas, 100 % data-feedback)
+  // 5. Preguntas de comprensión (100 % data-feedback)
   const qBlocks = [...html.matchAll(/<fieldset class="quiz-question"[^>]*data-answer="([a-z])"[^>]*>([\s\S]*?)<\/fieldset>/g)];
-  assert.equal(qBlocks.length, 5, `${lessonId}: se esperaban 5 preguntas, encontradas: ${qBlocks.length}`);
+  assert.equal(qBlocks.length, rules.questions, `${lessonId}: se esperaban ${rules.questions} preguntas, encontradas: ${qBlocks.length}`);
   let lessonLongest = 0;
   for (let i = 0; i < qBlocks.length; i++) {
     const ans = qBlocks[i][1];
@@ -128,24 +180,37 @@ for (const relFile of LESSONS) {
   vocabTerms.forEach((t) => taughtVocab.add(t));
 
   console.log(
-    `  ✅ ${lessonId.padEnd(9)} | ${String(totalWords).padStart(3)} pal. | ${newTerms.size} nuevas + ${trapTerms.size} trampa(s) + ${seenTerms.size} vistas | cob. ${coverage.toFixed(1)}% | 5/5 quiz (más larga: ${lessonLongest}/5)`
+    `  ✅ ${lessonId.padEnd(9)} (${entry.levelCode}) | ${String(totalWords).padStart(3)} pal. | ${newTerms.size} nuevas + ${trapTerms.size} trampa(s) + ${seenTerms.size} vistas | cob. ${coverage.toFixed(1)}% | ${rules.questions}/${rules.questions} quiz (más larga: ${lessonLongest}/${rules.questions})`
   );
 }
 
 const biasPct = (100 * totalLongestCorrect) / Math.max(1, totalQuestions);
-assert.ok(biasPct <= 40.0, `Sesgo de longitud en unidad demasiado alto: ${biasPct.toFixed(1)}% (> 40%)`);
-console.log(`  ✅ Sesgo de longitud global Unidad 1: ${totalLongestCorrect}/${totalQuestions} (${biasPct.toFixed(1)}%) <= 40%`);
+assert.ok(biasPct <= 40.0, `Sesgo de longitud global demasiado alto: ${biasPct.toFixed(1)}% (> 40%)`);
+console.log(`  ✅ Sesgo de longitud global: ${totalLongestCorrect}/${totalQuestions} (${biasPct.toFixed(1)}%) <= 40%`);
 
-// 6. Fuentes reales vs THIRD_PARTY_NOTICES.md
+// 6. Diagnóstico adaptativo de 4 etapas (ingles/diagnostico.html)
+if (manifest.diagnostic && manifest.diagnostic.file) {
+  const diagPath = path.join(REPO_ROOT, manifest.diagnostic.file);
+  assert.ok(fs.existsSync(diagPath), `Falta archivo de diagnóstico: ${manifest.diagnostic.file}`);
+  const diagHtml = fs.readFileSync(diagPath, "utf8");
+  for (const stage of ["a2b1", "a1", "b2", "c1"]) {
+    assert.match(diagHtml, new RegExp(`data-stage-form="${stage}"`), `Falta etapa ${stage} en ${manifest.diagnostic.file}`);
+  }
+  const diagQs = [...diagHtml.matchAll(/<fieldset class="quiz-question"[^>]*data-answer="([a-z])"[^>]*>/g)];
+  assert.equal(diagQs.length, 16, `Se esperaban 16 preguntas (4x4 etapas) en diagnóstico, encontradas: ${diagQs.length}`);
+  console.log("  ✅ Diagnóstico adaptativo: 4 etapas (a2b1/a1/b2/c1) · 16 preguntas verificadas");
+}
+
+// 7. Fuentes reales vs THIRD_PARTY_NOTICES.md
 const notices = fs.readFileSync(path.join(ROOT, "THIRD_PARTY_NOTICES.md"), "utf8");
-const fontFiles = fs.readdirSync(path.join(ROOT, "..", "assets/fonts")).filter((f) => f.endsWith(".woff2"));
+const fontFiles = fs.readdirSync(path.join(REPO_ROOT, "assets/fonts")).filter((f) => f.endsWith(".woff2"));
 assert.equal(fontFiles.length, 14, `Se esperaban 14 archivos .woff2 en assets/fonts/, encontrados: ${fontFiles.length}`);
 assert.match(notices, /stix-two-text-latin-\*\.woff2/);
 assert.match(notices, /jetbrains-mono-latin-\*\.woff2/);
 assert.match(notices, /Browne, C\., & Culligan, B\. \(2024\)/);
 console.log("  ✅ THIRD_PARTY_NOTICES.md sincronizado con los 14 archivos reales de assets/fonts/");
 
-// 7. Verificar que toda var(--nombre) usada en ingles/css/*.css esté definida en ingles/css/*.css
+// 8. Verificar variables CSS, :focus-visible, prefers-reduced-motion y contraste WCAG AA (>= 4.5:1)
 const cssDir = path.join(ROOT, "css");
 const allCss = fs
   .readdirSync(cssDir)
@@ -157,9 +222,70 @@ const definedVars = new Set([...allCss.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m)
 const usedVars = new Set([...allCss.matchAll(/var\((--[a-z0-9-]+)/gi)].map((m) => m[1]));
 const missingVars = [...usedVars].filter((v) => !definedVars.has(v));
 assert.equal(missingVars.length, 0, `Variables CSS indefinidas en ingles/css/: ${missingVars.join(", ")}`);
-for (const theme of ["paper", "light", "coal", "ayu"]) {
-  assert.match(allCss, new RegExp(`\\[data-theme="${theme}"\\]`), `Falta tema [data-theme="${theme}"] en ingles/css/`);
-}
-console.log(`  ✅ CSS /ingles/: ${usedVars.size}/${usedVars.size} variables var(--*) definidas en los 4 temas (paper/light/coal/ayu)`);
 
+for (const cssFile of ["lectura-inline.css", "base.css"]) {
+  const txt = fs.readFileSync(path.join(cssDir, cssFile), "utf8");
+  assert.match(txt, /:focus-visible/, `Falta :focus-visible en ingles/css/${cssFile}`);
+  assert.match(txt, /prefers-reduced-motion:\s*reduce/, `Falta prefers-reduced-motion en ingles/css/${cssFile}`);
+}
+
+function parseLuminance(hex) {
+  const h = hex.replace("#", "").trim();
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const rgb = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255);
+  const lin = rgb.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatio(hexA, hexB) {
+  const l1 = parseLuminance(hexA);
+  const l2 = parseLuminance(hexB);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function extractThemeHexVars(cssText, themeName) {
+  const sel = `[data-theme="${themeName}"]`;
+  const idx = cssText.indexOf(sel);
+  assert.ok(idx !== -1, `Falta bloque ${sel}`);
+  const start = cssText.indexOf("{", idx);
+  const end = cssText.indexOf("}", start);
+  const block = cssText.slice(start + 1, end);
+  const vars = {};
+  for (const m of block.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\s*;/g)) {
+    vars[m[1]] = m[2];
+  }
+  return vars;
+}
+
+const themesCssFiles = [
+  { label: "css/temas.css", content: fs.readFileSync(path.join(REPO_ROOT, "css/temas.css"), "utf8"), dangerVar: "--viz-del", successVar: "--viz-add" },
+  { label: "ingles/css/themes.css", content: fs.readFileSync(path.join(cssDir, "themes.css"), "utf8"), dangerVar: "--danger", successVar: "--success" },
+];
+
+for (const tf of themesCssFiles) {
+  for (const theme of ["paper", "light", "coal", "ayu"]) {
+    const v = extractThemeHexVars(tf.content, theme);
+    const pairs = [
+      ["--fg vs --bg", v["--fg"], v["--bg"]],
+      ["--fg-muted vs --bg", v["--fg-muted"], v["--bg"]],
+      ["--accent vs --bg", v["--accent"], v["--bg"]],
+      ["--accent vs --code-card-bg", v["--accent"], v["--code-card-bg"]],
+      ["--accent-link vs --bg", v["--accent-link"], v["--bg"]],
+      [`${tf.dangerVar} vs --bg`, v[tf.dangerVar], v["--bg"]],
+      [`${tf.successVar} vs --bg`, v[tf.successVar], v["--bg"]],
+    ];
+    for (const [pairLabel, fg, bg] of pairs) {
+      assert.ok(fg && bg, `${tf.label} [${theme}]: falta variable en ${pairLabel}`);
+      const ratio = contrastRatio(fg, bg);
+      assert.ok(
+        ratio >= 4.5,
+        `${tf.label} [${theme}] ${pairLabel}: ${ratio.toFixed(2)}:1 < 4.5:1 (${fg} sobre ${bg})`
+      );
+    }
+  }
+}
+
+console.log(`  ✅ CSS /ingles/: ${usedVars.size}/${usedVars.size} variables definidas, :focus-visible + reduced-motion y contraste >= 4.5:1 en los 4 temas (temas.css + themes.css)`);
 console.log("\n✅ validate-reading OK.");

@@ -15,6 +15,7 @@
   const KEYS = Object.freeze({
     LEITNER: { key: "readbook_leitner_v1", group: "progress", schemaVersion: 1 },
     COMPLETED: { key: "readbook_completed_v1", group: "progress", schemaVersion: 1 },
+    DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 1 },
     THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
     FOV: { key: "readbook_fov_v1", group: "prefs", schemaVersion: 1 },
   });

@@ -397,32 +397,59 @@
 
     const courseExpanded = expandedNodes.has("course-python");
     const inglesExpanded = expandedNodes.has("course-ingles");
-    const inglesU1Expanded = expandedNodes.has("ingles-a1-u1");
-    let inglesDone = new Set();
-    try {
-      const rawDone = localStorage.getItem("readbook_completed_v1");
-      if (rawDone) {
-        const parsedDone = JSON.parse(rawDone);
-        if (Array.isArray(parsedDone)) inglesDone = new Set(parsedDone);
-      }
-    } catch {
-      // noop
-    }
-    const inglesItemsHtml = INGLES_LESSONS
-      .map((l) => {
-        const mark = inglesDone.has(l.lessonId) ? "✓" : "";
-        const isCurrent = l.id === currentChapterId;
-        return `
+    const inglesDone = getInglesCompletedSet();
+    let inglesTreeHtml = "";
+    if (inglesManifest) {
+      const diag = inglesManifest.diagnostic;
+      if (diag && diag.id) {
+        const isCurrent = diag.id === currentChapterId;
+        const mark = inglesDone.has(diag.lessonId) ? "✓" : "";
+        inglesTreeHtml += `
           <li>
-            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(l.id)}">
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(diag.id)}">
               <span class="nav-caret-spacer" aria-hidden="true"></span>
-              <a href="#${escapeHtml(l.id)}" class="nav-label" data-id="${escapeHtml(l.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(l.shortTitle)}</a>
+              <a href="#${escapeHtml(diag.id)}" class="nav-label" data-id="${escapeHtml(diag.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(diag.shortTitle)}</a>
               <span class="nav-status-icon" aria-hidden="true">${mark}</span>
             </div>
           </li>
         `;
-      })
-      .join("");
+      }
+      const levels = Array.isArray(inglesManifest.levels) ? inglesManifest.levels : [];
+      for (const lvl of levels) {
+        const units = Array.isArray(lvl.units) ? lvl.units : [];
+        for (const unit of units) {
+          const unitExpanded = expandedNodes.has(unit.id);
+          const unitLessonsHtml = (Array.isArray(unit.lessons) ? unit.lessons : [])
+            .map((l) => {
+              const mark = inglesDone.has(l.lessonId) ? "✓" : "";
+              const isCurrent = l.id === currentChapterId;
+              return `
+                <li>
+                  <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(l.id)}">
+                    <span class="nav-caret-spacer" aria-hidden="true"></span>
+                    <a href="#${escapeHtml(l.id)}" class="nav-label" data-id="${escapeHtml(l.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(l.shortTitle)}</a>
+                    <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+                  </div>
+                </li>
+              `;
+            })
+            .join("");
+          inglesTreeHtml += `
+            <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(unit.id)}">
+              <div class="nav-row is-module">
+                <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unit.id)}" aria-label="Expandir o colapsar ${escapeHtml(unit.title)}">▸</button>
+                <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unit.id)}">${escapeHtml(unit.title)}</button>
+              </div>
+              <ul id="nav-children-${escapeHtml(unit.id)}" class="nav-list nav-children">
+                ${unitLessonsHtml}
+              </ul>
+            </li>
+          `;
+        }
+      }
+    } else {
+      inglesTreeHtml = `<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">Cargando temario...</span></div></li>`;
+    }
 
     els.nav.innerHTML = `
       <ul class="nav-list">
@@ -441,15 +468,7 @@
             <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles"><span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span><span>Inglés (A1–C2)</span></button>
           </div>
           <ul id="nav-children-course-ingles" class="nav-list nav-children">
-            <li class="nav-group ${inglesU1Expanded ? "is-expanded" : ""}" data-node-id="ingles-a1-u1">
-              <div class="nav-row is-module">
-                <button type="button" class="nav-toggle-caret" aria-expanded="${inglesU1Expanded ? "true" : "false"}" aria-controls="nav-children-ingles-a1-u1" aria-label="Expandir o colapsar Nivel A1 Unidad 1">▸</button>
-                <button type="button" class="nav-module-btn" aria-expanded="${inglesU1Expanded ? "true" : "false"}" aria-controls="nav-children-ingles-a1-u1">Nivel A1 · Unidad 1</button>
-              </div>
-              <ul id="nav-children-ingles-a1-u1" class="nav-list nav-children">
-                ${inglesItemsHtml}
-              </ul>
-            </li>
+            ${inglesTreeHtml}
           </ul>
         </li>
       </ul>
@@ -809,11 +828,54 @@
   /* ========================================================================
      Renderizado de Capítulo
      ======================================================================== */
-  const INGLES_LESSONS = [
-    { id: "ingles-a1-u1-l1", lessonId: "a1-u1-l1", file: "ingles/index.html", shortTitle: "L1 · Primer contacto", title: "Inglés A1 · U1-L1: Primer contacto" },
-    { id: "ingles-a1-u1-l2", lessonId: "a1-u1-l2", file: "ingles/a1-u1-l2.html", shortTitle: "L2 · Números, saludos y directorio", title: "Inglés A1 · U1-L2: Números, saludos y directorio" },
-    { id: "ingles-a1-u1-l3", lessonId: "a1-u1-l3", file: "ingles/a1-u1-l3.html", shortTitle: "L3 · Correo y cierre U1", title: "Inglés A1 · U1-L3: Correo y cierre U1" },
-  ];
+  let inglesManifest = null;
+  let inglesManifestPromise = null;
+  let INGLES_LESSONS = [];
+
+  function flattenInglesManifest(data) {
+    const list = [];
+    if (data && data.diagnostic && data.diagnostic.id) {
+      list.push({ ...data.diagnostic, unitId: null, levelCode: null, kind: "diagnostic" });
+    }
+    const levels = Array.isArray(data?.levels) ? data.levels : [];
+    for (const lvl of levels) {
+      const units = Array.isArray(lvl.units) ? lvl.units : [];
+      for (const unit of units) {
+        const lessons = Array.isArray(unit.lessons) ? unit.lessons : [];
+        for (const l of lessons) {
+          list.push({
+            ...l,
+            unitId: unit.id,
+            unitTitle: unit.title,
+            levelId: lvl.id,
+            levelCode: lvl.code,
+            kind: l.kind || "lesson",
+          });
+        }
+      }
+    }
+    return list;
+  }
+
+  function ensureInglesManifest() {
+    if (inglesManifest) return Promise.resolve(inglesManifest);
+    if (inglesManifestPromise) return inglesManifestPromise;
+    inglesManifestPromise = fetch("ingles/data/lessons.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        inglesManifest = data;
+        INGLES_LESSONS = flattenInglesManifest(data);
+        return inglesManifest;
+      })
+      .catch((err) => {
+        inglesManifestPromise = null;
+        throw err;
+      });
+    return inglesManifestPromise;
+  }
 
   let inglesAssetsPromise = null;
   function ensureInglesAssets() {
@@ -848,7 +910,7 @@
     document.title = `${meta.title} — Libro de Python`;
 
     expandedNodes.add("course-ingles");
-    expandedNodes.add("ingles-a1-u1");
+    if (meta.unitId) expandedNodes.add(meta.unitId);
     renderSidebar();
 
     const prev = INGLES_LESSONS[idx - 1];
@@ -903,6 +965,13 @@
     const pop = document.getElementById("gloss-popover");
     if (pop) pop.classList.add("hidden");
 
+    if (typeof chapterId === "string" && chapterId.startsWith("ingles-")) {
+      try {
+        await ensureInglesManifest();
+      } catch {
+        // noop
+      }
+    }
     const inglesIdx = INGLES_LESSONS.findIndex((l) => l.id === chapterId);
     if (inglesIdx >= 0) {
       const myToken = ++activeRenderToken;
@@ -1547,6 +1616,12 @@
       }
     }
     renderSidebar();
+    ensureInglesManifest()
+      .then(() => {
+        renderSidebar();
+        updateProgressUI();
+      })
+      .catch(() => {});
     updateProgressUI();
     initSidebarControls();
     initSearch();
