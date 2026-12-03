@@ -389,3 +389,58 @@
     padding: 8px 12px;
   }
 }
+
+/* Modo lectura limpia, glosas escalonadas B1-C2 y evidencia TFNG */
+.clean-reading-mode .gloss-btn,
+.clean-reading-mode .gloss-btn[data-kind="trap"],
+.clean-reading-mode .gloss-btn[data-kind="seen"] {
+  border-bottom-color: transparent;
+  background: transparent;
+  text-decoration: none;
+  padding: 0;
+}
+
+.ctrl-btn.is-active {
+  border-color: var(--accent);
+  background: var(--callout-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.gloss-pop-hint-en {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+}
+
+.gloss-es-reveal.hidden {
+  display: none;
+}
+
+.quiz-evidence-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.quiz-evidence-select {
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  max-width: 100%;
+}
+
+.quiz-evidence-select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -934,6 +934,8 @@
 
   async function renderInglesChapter(meta, idx, myToken) {
     currentChapterId = meta.id;
+    if (meta.levelCode) document.body.dataset.level = meta.levelCode;
+    else delete document.body.dataset.level;
     els.topbarTitle.textContent = meta.title;
     document.title = `${meta.title} — Libro de Python`;
 
@@ -991,6 +993,7 @@
   }
 
   async function renderChapter(chapterId) {
+    delete document.body.dataset.level;
     const pop = document.getElementById("gloss-popover");
     if (pop) pop.classList.add("hidden");
 

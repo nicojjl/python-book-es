@@ -203,10 +203,19 @@
 
     const term = btn.dataset.term || btn.textContent.trim();
     const es = btn.dataset.es || "";
+    const hintEn = (btn.dataset.hintEn || "").trim();
     const colloc = btn.dataset.colloc || "";
     const note = btn.dataset.note || "";
     const kind = btn.dataset.kind || "new";
     const termId = `en:${term.toLowerCase()}`;
+
+    const levelAttr = (
+      document.body.dataset.level ||
+      document.querySelector(".lesson-article[data-level], #chapter-article[data-level]")?.dataset.level ||
+      ((document.body.dataset.lessonId || "").match(/^(a1|a2|b1|b2|c1|c2)/i) || [])[1] ||
+      ""
+    ).toUpperCase();
+    const isStagedUpper = /^(B1|B2|C1|C2)$/.test(levelAttr) && Boolean(hintEn);
 
     let lookupNote = "";
     let st = loadLeitner();
@@ -221,16 +230,21 @@
     const tagLabel = kind === "trap" ? "Falso amigo" : kind === "seen" ? "Vista previa" : "Palabra nueva";
     const tagClass = kind === "trap" ? "gloss-pop-tag is-trap" : "gloss-pop-tag";
 
+    const esBlockHtml = `
+      <p class="gloss-pop-es">${escapeHtml(es)}</p>
+      ${colloc ? `<p class="gloss-pop-meta"><strong>Colocación:</strong> ${escapeHtml(colloc)}</p>` : ""}
+      ${note ? `<p class="gloss-pop-meta">${escapeHtml(note)}</p>` : ""}
+    `;
+
     popover.innerHTML = `
       <div class="gloss-pop-head">
         <span class="gloss-pop-term">${escapeHtml(term)}</span>
         <span class="${tagClass}">${tagLabel}</span>
       </div>
-      <p class="gloss-pop-es">${escapeHtml(es)}</p>
-      ${colloc ? `<p class="gloss-pop-meta"><strong>Colocación:</strong> ${escapeHtml(colloc)}</p>` : ""}
-      ${note ? `<p class="gloss-pop-meta">${escapeHtml(note)}</p>` : ""}
+      ${isStagedUpper ? `<p class="gloss-pop-hint-en"><strong>Pista (EN):</strong> ${escapeHtml(hintEn)}</p><div id="gloss-es-reveal" class="gloss-es-reveal hidden">${esBlockHtml}</div>` : esBlockHtml}
       ${lookupNote ? `<p class="gloss-pop-meta">${escapeHtml(lookupNote)}</p>` : ""}
       <div class="gloss-pop-actions">
+        ${isStagedUpper ? `<button type="button" class="ctrl-btn" id="gloss-reveal-es-btn" aria-expanded="false">Ver en español</button>` : ""}
         <button type="button" class="ctrl-btn" id="gloss-save-btn">${alreadySaved ? "✓ En Leitner" : "+ Guardar a Leitner"}</button>
         <button type="button" class="ctrl-btn" id="gloss-close-btn" aria-label="Cerrar glosa">✕</button>
       </div>
@@ -239,8 +253,19 @@
     popover.classList.remove("hidden");
     positionGlossPopover(popover, btn);
 
+    const revealEsBtn = popover.querySelector("#gloss-reveal-es-btn");
+    const esRevealDiv = popover.querySelector("#gloss-es-reveal");
     const saveBtn = popover.querySelector("#gloss-save-btn");
     const closeBtn = popover.querySelector("#gloss-close-btn");
+
+    revealEsBtn?.addEventListener("click", () => {
+      if (!esRevealDiv) return;
+      const nowHidden = esRevealDiv.classList.toggle("hidden");
+      revealEsBtn.setAttribute("aria-expanded", String(!nowHidden));
+      revealEsBtn.textContent = nowHidden ? "Ver en español" : "Ocultar español";
+      positionGlossPopover(popover, btn);
+      if (!nowHidden) announce(`Traducción al español de "${term}": ${es}`);
+    });
 
     saveBtn?.addEventListener("click", () => {
       const next = evalMod ? evalMod.addLeitnerCard(loadLeitner(), termId, { es, colloc }) : loadLeitner();
@@ -251,7 +276,7 @@
     });
     closeBtn?.addEventListener("click", () => closeGlossPopover(true));
 
-    (saveBtn || closeBtn)?.focus();
+    (revealEsBtn || saveBtn || closeBtn)?.focus();
   }
 
   function initGlosses() {
@@ -300,6 +325,60 @@
         e.stopPropagation();
         openGlossPopover(btn);
       });
+    });
+  }
+
+
+  /* Toggle "Modo lectura limpia" en la sección 3 (oculta subrayados de glosas para segunda pasada) */
+  function initCleanReadingMode() {
+    const container =
+      document.querySelector(".chapter-article") ||
+      document.querySelector(".lesson-article") ||
+      document.body;
+    if (container) container.classList.remove("clean-reading-mode");
+
+    const glosses = document.querySelectorAll(".microtext-body .gloss-btn");
+    if (!glosses.length) return; // En modo examen sin glosas no se necesita
+
+    let toolbar = document.querySelector(".reading-controls");
+    if (!toolbar) {
+      const stage3 = document.getElementById("stage-3");
+      const section = stage3 ? stage3.closest("section.stage-card") : document.querySelector(".microtext-card")?.closest("section");
+      if (section) {
+        toolbar = document.createElement("div");
+        toolbar.className = "reading-controls";
+        toolbar.setAttribute("role", "toolbar");
+        toolbar.setAttribute("aria-label", "Controles de lectura");
+        const firstCard = section.querySelector(".microtext-card, .microtexts-grid");
+        if (firstCard) section.insertBefore(toolbar, firstCard);
+        else section.appendChild(toolbar);
+      }
+    }
+
+    let cleanBtn = document.getElementById("toggle-clean-reading-btn") || document.getElementById("toggle-glosses-btn");
+    if (!cleanBtn && toolbar) {
+      cleanBtn = document.createElement("button");
+      cleanBtn.type = "button";
+      cleanBtn.id = "toggle-clean-reading-btn";
+      cleanBtn.className = "ctrl-btn";
+      cleanBtn.setAttribute("aria-pressed", "false");
+      cleanBtn.textContent = "📖 Modo lectura limpia";
+      toolbar.prepend(cleanBtn);
+    } else if (cleanBtn && cleanBtn.id === "toggle-glosses-btn") {
+      // Unificar etiqueta y comportamiento del botón existente en A1-A2
+      cleanBtn.textContent = "📖 Modo lectura limpia";
+      cleanBtn.setAttribute("aria-pressed", "false");
+    }
+
+    if (!cleanBtn || cleanBtn.dataset.cleanWired) return;
+    cleanBtn.dataset.cleanWired = "1";
+    cleanBtn.addEventListener("click", () => {
+      const active = container.classList.toggle("clean-reading-mode");
+      cleanBtn.setAttribute("aria-pressed", String(active));
+      cleanBtn.classList.toggle("is-active", active);
+      cleanBtn.textContent = active ? "👁 Mostrar pistas de glosa" : "📖 Modo lectura limpia";
+      if (active) closeGlossPopover(false);
+      announce(active ? "Modo lectura limpia activado: subrayados de glosas ocultos." : "Pistas de glosa visibles nuevamente.");
     });
   }
 
@@ -400,27 +479,73 @@
     });
   }
 
-  /* Quiz de comprensión */
+  /* Quiz de comprensión (incluye soporte True / False / Not Given + evidencia en B1+) */
   function initQuiz() {
     const btn = document.getElementById("check-quiz-btn");
     const summaryEl = document.getElementById("quiz-summary");
     if (!btn) return;
+
+    // Montar selector de evidencia en preguntas con data-evidence="..."
+    const allQs = Array.from(document.querySelectorAll(".quiz-question"));
+    const paraCount = Math.max(2, document.querySelectorAll(".microtext-body p").length);
+    allQs.forEach((q, idx) => {
+      const expectedEv = (q.dataset.evidence || "").trim();
+      if (!expectedEv || q.querySelector(".quiz-evidence-select")) return;
+      const rawOpts = (q.dataset.evidenceOptions || "").split("|").map((s) => s.trim()).filter(Boolean);
+      const options = rawOpts.length
+        ? rawOpts
+        : [
+            ...Array.from({ length: Math.min(paraCount, 6) }, (_, i) => `Párrafo ${i + 1}`),
+            "No aparece en el texto",
+          ];
+      if (!options.some((o) => o.toLowerCase() === expectedEv.toLowerCase())) {
+        options.unshift(expectedEv);
+      }
+      const box = document.createElement("div");
+      box.className = "quiz-evidence-box";
+      const selId = `quiz-evidence-${idx + 1}`;
+      box.innerHTML = `
+        <label for="${selId}"><strong>Evidencia de respaldo:</strong></label>
+        <select id="${selId}" class="quiz-evidence-select" aria-label="Selecciona la cita o párrafo de respaldo">
+          <option value="">— Elige párrafo o cita —</option>
+          ${options.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("")}
+        </select>
+      `;
+      const fbEl = q.querySelector(".quiz-feedback");
+      if (fbEl) q.insertBefore(box, fbEl);
+      else q.appendChild(box);
+    });
+
     btn.addEventListener("click", () => {
       const qs = Array.from(document.querySelectorAll(".quiz-question"));
       const unanswered = qs.filter((q) => !q.querySelector("input[type='radio']:checked")).length;
-      if (unanswered > 0) {
+      const missingEvidence = qs.filter((q) => {
+        if (!q.dataset.evidence) return false;
+        const evSel = q.querySelector(".quiz-evidence-select");
+        return !evSel || !evSel.value.trim();
+      }).length;
+
+      if (unanswered > 0 || missingEvidence > 0) {
         qs.forEach((q) => {
           const sel = q.querySelector("input[type='radio']:checked");
+          const evSel = q.dataset.evidence ? q.querySelector(".quiz-evidence-select") : null;
           const fbEl = q.querySelector(".quiz-feedback");
-          if (!sel && fbEl) {
+          if (!fbEl) return;
+          if (!sel) {
             fbEl.textContent = "Selecciona una opción antes de comprobar.";
+            fbEl.className = "quiz-feedback is-err";
+          } else if (evSel && !evSel.value.trim()) {
+            fbEl.textContent = "Selecciona la cita o párrafo de respaldo antes de ver el feedback.";
             fbEl.className = "quiz-feedback is-err";
           }
         });
         if (summaryEl) {
-          summaryEl.textContent = `Responde todas las preguntas antes de comprobar (te faltan ${unanswered} de ${qs.length}).`;
+          summaryEl.textContent =
+            unanswered > 0
+              ? `Responde todas las preguntas antes de comprobar (te faltan ${unanswered} de ${qs.length}).`
+              : "Selecciona la evidencia (cita o párrafo de respaldo) antes de comprobar.";
         }
-        announce(`Faltan ${unanswered} preguntas por responder.`);
+        announce("Completa las respuestas y evidencias antes de comprobar.");
         return;
       }
 
@@ -429,12 +554,29 @@
         const ans = q.dataset.answer;
         const sel = q.querySelector("input[type='radio']:checked");
         const fbEl = q.querySelector(".quiz-feedback");
-        const ok = sel.value === ans;
+        const expectedEv = (q.dataset.evidence || "").trim();
+        const evSel = expectedEv ? q.querySelector(".quiz-evidence-select") : null;
+        const chosenEv = evSel ? evSel.value.trim() : "";
+
+        const ansOk = sel.value === ans;
+        const evOk = !expectedEv || chosenEv.toLowerCase() === expectedEv.toLowerCase();
+        const ok = ansOk && evOk;
         if (ok) score += 1;
+
         const optLabel = sel.closest(".quiz-option");
-        const fb = (optLabel && optLabel.dataset.feedback) || (ok ? "¡Correcto!" : "Revisa el texto.");
+        const baseFb = (optLabel && optLabel.dataset.feedback) || (ansOk ? "¡Correcto!" : "Revisa el texto.");
+        let finalFb = baseFb;
+        if (expectedEv) {
+          if (ansOk && evOk) {
+            finalFb = `✓ Evidencia confirmada (${expectedEv}). ${baseFb}`;
+          } else if (ansOk && !evOk) {
+            finalFb = `Respuesta correcta, pero la evidencia no coincide (respaldo esperado: ${expectedEv}). ${baseFb}`;
+          } else {
+            finalFb = `${baseFb} (Evidencia esperada: ${expectedEv}.)`;
+          }
+        }
         if (fbEl) {
-          fbEl.textContent = fb;
+          fbEl.textContent = finalFb;
           fbEl.className = ok ? "quiz-feedback is-ok" : "quiz-feedback is-err";
         }
       });
@@ -845,6 +987,7 @@
     pop.classList.add("hidden");
     vocabCatalog = buildCatalogFromDom();
     initGlosses();
+    initCleanReadingMode();
     renderWarmup();
     renderCompletedBadges();
     initQuiz();

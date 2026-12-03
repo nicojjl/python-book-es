@@ -30,6 +30,16 @@ assert.equal(ngslData.lemmas?.length, 2809, `Array lemmas de NGSL 1.2 debe tener
 assert.equal(ngslData.license, "CC BY-SA 4.0", `Licencia de NGSL 1.2 debe ser CC BY-SA 4.0`);
 const NGSL_LEMMAS = ngslData.lemmas;
 
+// Cargar y verificar NGSL-GR 1.0 (CC BY-SA 4.0, 5.050 palabras para B1+)
+const ngslGrPath = path.join(ROOT, "tools/lists/ngsl-gr-1.0.json");
+assert.ok(fs.existsSync(ngslGrPath), "Falta ingles/tools/lists/ngsl-gr-1.0.json (NGSL-GR 1.0)");
+const ngslGrData = JSON.parse(fs.readFileSync(ngslGrPath, "utf8"));
+assert.equal(ngslGrData.count, 5050, `Se esperaban 5050 lemas en NGSL-GR 1.0, encontrados: ${ngslGrData.count}`);
+assert.equal(ngslGrData.lemmas?.length, 5050, "Array lemmas de NGSL-GR 1.0 debe tener 5050 elementos");
+assert.equal(ngslGrData.license, "CC BY-SA 4.0", "Licencia de NGSL-GR 1.0 debe ser CC BY-SA 4.0");
+const NGSL_GR_LEMMAS = ngslGrData.lemmas;
+
+
 const BASE_KNOWN = new Set([
   ...cognatesData.a1BaseFunctionWords,
   ...cognatesData.transparentCognates,
@@ -66,6 +76,19 @@ export function matchesKnownStem(rawToken, isKnown) {
       return true;
     }
   }
+  // Comparativo / superlativo regular -er / -est / -ier / -iest (cheaper, fastest, easier, heavier)
+  if ((low.endsWith("er") && low.length > 4) || (low.endsWith("est") && low.length > 5)) {
+    const sufLen = low.endsWith("est") ? 3 : 2;
+    const stem = low.slice(0, -sufLen);
+    if (
+      isKnown(stem) ||
+      isKnown(stem + "e") ||
+      (stem.endsWith("i") && isKnown(stem.slice(0, -1) + "y")) ||
+      (stem.length > 2 && stem[stem.length - 1] === stem[stem.length - 2] && isKnown(stem.slice(0, -1)))
+    ) {
+      return true;
+    }
+  }
   return false;
 }
 
@@ -79,14 +102,20 @@ export function validateLessonHtml({
   baseKnown = BASE_KNOWN,
   taughtVocab = new Set(),
   ngslLemmas = NGSL_LEMMAS,
+  ngslGrLemmas = NGSL_GR_LEMMAS,
 }) {
+  const isUpperB1Plus = /^(B1|B2|C1|C2)$/i.test(levelCode);
   const effectiveRules = {
-    wordRange: rules.wordRange || (levelCode === "A2" ? [100, 250] : [80, 120]),
-    minMicrotexts: rules.minMicrotexts ?? (levelCode === "A2" ? 1 : 2),
+    wordRange: rules.wordRange || (isUpperB1Plus ? [250, 500] : levelCode === "A2" ? [100, 250] : [80, 120]),
+    segmentWordRange: rules.segmentWordRange || [400, 500],
+    segmented: Boolean(rules.segmented),
+    minMicrotexts: rules.minMicrotexts ?? (levelCode === "A1" ? 2 : 1),
     newGlosses: rules.newGlosses || [8, 12],
-    trapGlosses: rules.trapGlosses || (levelCode === "A2" ? [1, 3] : [1, 2]),
-    minCoverage: rules.minCoverage ?? 98.0,
-    ngslBandLimit: rules.ngslBandLimit ?? (levelCode === "A2" ? 1000 : 0),
+    trapGlosses: rules.trapGlosses || (levelCode === "A1" ? [1, 2] : [1, 3]),
+    minCoverage: rules.minCoverage ?? (isUpperB1Plus ? 95.0 : 98.0),
+    ngslBandLimit: rules.ngslBandLimit ?? (isUpperB1Plus ? 2809 : levelCode === "A2" ? 1000 : 0),
+    useNgslGr: rules.useNgslGr ?? isUpperB1Plus,
+    requireNotGiven: rules.requireNotGiven ?? (isUpperB1Plus && kind !== "exam"),
     questions: rules.questions ?? 5,
   };
 
@@ -104,11 +133,23 @@ export function validateLessonHtml({
   const numTokens = englishText.match(/\b\d+\b/g) || [];
   const totalWords = wordTokens.length + numTokens.length;
 
-  const [minW, maxW] = effectiveRules.wordRange;
-  assert.ok(
-    totalWords >= minW && totalWords <= maxW,
-    `${lessonId}: longitud fuera de rango ${levelCode} (${minW}–${maxW}): tiene ${totalWords} palabras`
-  );
+  if (effectiveRules.segmented) {
+    const [segMin, segMax] = effectiveRules.segmentWordRange;
+    bodies.forEach((b, idx) => {
+      const segText = b.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/gi, " ");
+      const segW = (segText.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length + (segText.match(/\b\d+\b/g) || []).length;
+      assert.ok(
+        segW >= segMin && segW <= segMax,
+        `${lessonId}: segmento ${idx + 1} fuera de rango ${levelCode} (${segMin}–${segMax}): tiene ${segW} palabras`
+      );
+    });
+  } else {
+    const [minW, maxW] = effectiveRules.wordRange;
+    assert.ok(
+      totalWords >= minW && totalWords <= maxW,
+      `${lessonId}: longitud fuera de rango ${levelCode} (${minW}–${maxW}): tiene ${totalWords} palabras`
+    );
+  }
 
   // 2. Glosas únicas en la lección
   const glossMatches = [...bodies.join("\n").matchAll(/<button[^>]*class="gloss-btn"[^>]*>/g)].map((m) => m[0]);
@@ -145,8 +186,9 @@ export function validateLessonHtml({
     effectiveRules.ngslBandLimit > 0
       ? new Set(ngslLemmas.slice(0, effectiveRules.ngslBandLimit))
       : new Set();
+  const ngslGrBand = effectiveRules.useNgslGr ? new Set(ngslGrLemmas) : new Set();
   const glosadasNow = new Set([...newTerms, ...trapTerms]);
-  const isKnown = (w) => baseKnown.has(w) || taughtVocab.has(w) || ngslBand.has(w) || glosadasNow.has(w);
+  const isKnown = (w) => baseKnown.has(w) || taughtVocab.has(w) || ngslBand.has(w) || ngslGrBand.has(w) || glosadasNow.has(w);
 
   const unknown = [];
   for (const tok of wordTokens) {
@@ -184,6 +226,10 @@ export function validateLessonHtml({
     if (lens[ans] > maxOther) {
       lessonLongest++;
     }
+  }
+  if (effectiveRules.requireNotGiven) {
+    const hasNotGiven = qBlocks.some((q) => /not given/i.test(q[2]));
+    assert.ok(hasNotGiven, `${lessonId}: en ${levelCode}+ se requiere al menos una pregunta True / False / Not Given`);
   }
 
   // 6. Coincidencia 1:1 entre .vocab-card[data-vocab-term] y newTerms ∪ trapTerms
@@ -232,8 +278,12 @@ function buildLessonEntries() {
           minMicrotexts: lesson.minMicrotexts ?? unit.minMicrotexts ?? levelRules.minMicrotexts ?? (lvl.code === "A2" ? 1 : 2),
           newGlosses: lesson.newGlosses || levelRules.newGlosses || [8, 12],
           trapGlosses: lesson.trapGlosses || levelRules.trapGlosses || (lvl.code === "A2" ? [1, 3] : [1, 2]),
-          minCoverage: lesson.minCoverage ?? levelRules.minCoverage ?? 98.0,
-          ngslBandLimit: lesson.ngslBandLimit ?? levelRules.ngslBandLimit ?? (lvl.code === "A2" ? 1000 : 0),
+          segmentWordRange: lesson.segmentWordRange || unit.segmentWordRange || levelRules.segmentWordRange || [400, 500],
+          segmented: Boolean(lesson.segmented ?? unit.segmented ?? levelRules.segmented ?? false),
+          minCoverage: lesson.minCoverage ?? levelRules.minCoverage ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) ? 95.0 : 98.0),
+          ngslBandLimit: lesson.ngslBandLimit ?? levelRules.ngslBandLimit ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) ? 2809 : lvl.code === "A2" ? 1000 : 0),
+          useNgslGr: lesson.useNgslGr ?? levelRules.useNgslGr ?? /^(B1|B2|C1|C2)$/i.test(lvl.code),
+          requireNotGiven: lesson.requireNotGiven ?? levelRules.requireNotGiven ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) && (lesson.kind || "lesson") !== "exam"),
           questions: lesson.questions ?? levelRules.questions ?? 5,
           maxUnitBiasPct: levelRules.maxUnitBiasPct ?? 40.0,
         };
@@ -350,6 +400,84 @@ function runMain() {
     console.log(`  ✅ Soporte A2 verificado: NGSL 1.2 (${NGSL_LEMMAS.length} lemas, banda inicial ${manifest.levelRules.A2.ngslBandLimit}), rango 100–250 pal., cob. >= 98 % y sesgo <= 40 %/unidad`);
   }
 
+
+  // Autotest sintético del validador B1 (250–500 pal. o segmentos 400–500 pal., NGSL 1.2 + NGSL-GR >= 95 %, Not Given)
+  {
+    const mkOpts = (isTfng) =>
+      isTfng
+        ? [
+            '<label class="quiz-option" data-feedback="Fb a."><input type="radio" name="q5" value="a" /> True</label>',
+            '<label class="quiz-option" data-feedback="Fb b."><input type="radio" name="q5" value="b" /> False</label>',
+            '<label class="quiz-option" data-feedback="Fb c."><input type="radio" name="q5" value="c" /> Not Given</label>',
+          ].join("")
+        : ["a", "b", "c"]
+            .map((v) => `<label class="quiz-option" data-feedback="Feedback ${v}."><input type="radio" name="q" value="${v}" /> Opción ${v} breve</label>`)
+            .join("");
+    const b1Qs = [
+      '<fieldset class="quiz-question" data-answer="a">' + mkOpts(false) + "</fieldset>",
+      '<fieldset class="quiz-question" data-answer="b">' + mkOpts(false) + "</fieldset>",
+      '<fieldset class="quiz-question" data-answer="c">' + mkOpts(false) + "</fieldset>",
+      '<fieldset class="quiz-question" data-answer="a">' + mkOpts(false) + "</fieldset>",
+      '<fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto">' + mkOpts(true) + "</fieldset>",
+    ].join("");
+    const b1QsNoNg = ["a", "b", "c", "a", "b"]
+      .map((a) => `<fieldset class="quiz-question" data-answer="${a}">${mkOpts(false)}</fieldset>`)
+      .join("");
+    const b1GlossWords = ["commute", "deadline", "feedback", "proposal", "strategy", "colleague", "outage", "reliable"];
+    const b1GlossHtml =
+      b1GlossWords
+        .map((w) => `<button type="button" class="gloss-btn" data-kind="new" data-term="${w}" data-hint-en="English hint for ${w}" data-es="${w}" data-colloc="${w}">${w}</button>`)
+        .join(" ") +
+      ' <button type="button" class="gloss-btn" data-kind="trap" data-term="eventually" data-hint-en="in the end, finally" data-es="finalmente (NO eventualmente)" data-colloc="eventually arrived">eventually</button>';
+    const b1VocabHtml = [...b1GlossWords, "eventually"].map((w) => `<div class="vocab-card" data-vocab-term="${w}"></div>`).join("");
+    const paraBase =
+      "Every morning, thousands of people across the region travel to work by train while engineers monitor the network from a central office. Modern public transport requires careful planning, clear communication, and regular maintenance so that every station stays safe and efficient during winter storms. Last month, a regional committee reviewed service quality, compared ticket prices, and collected opinions from local students and older citizens. Although most passengers appreciated the cleaner coaches and faster boarding process, several commuters asked for better lighting near suburban platforms and clearer signs in both languages. In response, the transport authority published a detailed schedule for the next quarter and promised to share weekly progress reports online. ";
+    const b1Text270 = `<div class="microtext-body"><p>${paraBase}</p><p>${paraBase}</p><p>${paraBase} Key terms: ${b1GlossHtml}.</p></div>`;
+    const b1Ok = validateLessonHtml({
+      html: `${b1Text270}${b1Qs}${b1VocabHtml}`,
+      lessonId: "b1-self-test",
+      levelCode: "B1",
+      rules: manifest.levelRules.B1,
+      taughtVocab,
+    });
+    assert.ok(b1Ok.totalWords >= 250 && b1Ok.totalWords <= 500 && b1Ok.coverage >= 95.0);
+    // Verificar cuento dividido en segmentos de 400–500 palabras cada uno
+    const seg420 = `${paraBase} ${paraBase} ${paraBase} ${paraBase}`;
+    const b1SegOk = validateLessonHtml({
+      html: `<div class="microtext-body"><p>${seg420}</p></div><div class="microtext-body"><p>${seg420} ${b1GlossHtml}.</p></div>${b1Qs}${b1VocabHtml}`,
+      lessonId: "b1-segmented-self-test",
+      levelCode: "B1",
+      rules: { ...manifest.levelRules.B1, segmented: true },
+      taughtVocab,
+    });
+    assert.ok(b1SegOk.coverage >= 95.0);
+    // Rechazar B1 demasiado corta (< 250 pal.)
+    assert.throws(
+      () =>
+        validateLessonHtml({
+          html: `<div class="microtext-body"><p>Short B1 text ${b1GlossHtml}.</p></div>${b1Qs}${b1VocabHtml}`,
+          lessonId: "b1-too-short",
+          levelCode: "B1",
+          rules: manifest.levelRules.B1,
+          taughtVocab,
+        }),
+      /longitud fuera de rango B1/
+    );
+    // Rechazar B1 sin pregunta Not Given
+    assert.throws(
+      () =>
+        validateLessonHtml({
+          html: `${b1Text270}${b1QsNoNg}${b1VocabHtml}`,
+          lessonId: "b1-no-not-given",
+          levelCode: "B1",
+          rules: manifest.levelRules.B1,
+          taughtVocab,
+        }),
+      /Not Given/
+    );
+    console.log(`  ✅ Soporte B1 verificado: NGSL 1.2 (${NGSL_LEMMAS.length}) + NGSL-GR 1.0 (${NGSL_GR_LEMMAS.length} lemas), rango 250–500 pal. (o segmentos 400–500), cob. >= 95 % y Not Given obligatorio`);
+  }
+
   // Diagnóstico adaptativo de 4 etapas (ingles/diagnostico.html)
   if (manifest.diagnostic && manifest.diagnostic.file) {
     const diagPath = path.join(REPO_ROOT, manifest.diagnostic.file);
@@ -371,8 +499,9 @@ function runMain() {
   assert.match(notices, /jetbrains-mono-latin-\*\.woff2/);
   assert.match(notices, /Browne, C\., & Culligan, B\. \(2024\)/);
   assert.match(notices, /NGSL_1\.2_stats\.csv/);
+  assert.match(notices, /NGSL-GR_rank\.csv/);
   assert.match(notices, /CC BY-SA 4\.0/);
-  console.log("  ✅ THIRD_PARTY_NOTICES.md sincronizado (14 fuentes OFL-1.1 + NGSL 1.2 CC BY-SA 4.0)");
+  console.log("  ✅ THIRD_PARTY_NOTICES.md sincronizado (14 fuentes OFL-1.1 + NGSL 1.2 + NGSL-GR 1.0 CC BY-SA 4.0)");
 
   // Variables CSS, :focus-visible, prefers-reduced-motion y contraste WCAG AA (>= 4.5:1)
   const cssDir = path.join(ROOT, "css");
