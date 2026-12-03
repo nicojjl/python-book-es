@@ -438,12 +438,25 @@
           fbEl.className = ok ? "quiz-feedback is-ok" : "quiz-feedback is-err";
         }
       });
+      const passThreshold = Number(btn.dataset.passThreshold || 0.8);
+      const pct = Math.round((100 * score) / Math.max(1, qs.length));
+      const passed = qs.length > 0 && score / qs.length >= passThreshold;
       if (summaryEl) {
-        summaryEl.textContent = `Resultado: ${score}/${qs.length} respuestas correctas.`;
+        summaryEl.textContent = `Resultado: ${score}/${qs.length} respuestas correctas (${pct}%).` +
+          (btn.dataset.examMode === "true"
+            ? (passed ? " ¡Aprobado (>= 80%)!" : " No alcanzado el 80% (mínimo 8/10). Puedes intentar la versión paralela.")
+            : "");
+      }
+      const passBox = document.getElementById("exam-pass-box");
+      const retryBox = document.getElementById("exam-retry-box");
+      if (passBox && retryBox) {
+        passBox.classList.toggle("hidden", !passed);
+        retryBox.classList.toggle("hidden", passed);
+        stopExamTimer();
       }
       const lessonId = document.body.dataset.lessonId;
-      if (score >= 4 && lessonId) markLessonCompleted(lessonId);
-      announce(`Comprensión comprobada: ${score} de ${qs.length}.`);
+      if (passed && lessonId) markLessonCompleted(lessonId);
+      announce(`Comprensión comprobada: ${score} de ${qs.length} (${pct}%).`);
     });
   }
 
@@ -769,6 +782,61 @@
     setActiveStage("a2b1");
   }
 
+
+  let examTimerInterval = null;
+  function stopExamTimer() {
+    if (examTimerInterval) {
+      clearInterval(examTimerInterval);
+      examTimerInterval = null;
+    }
+  }
+
+  function initExamTimer() {
+    stopExamTimer();
+    const display = document.getElementById("exam-timer-display");
+    if (!display) return;
+    const totalSec = Number(display.dataset.minutes || 20) * 60;
+    let remaining = totalSec;
+    const startBtn = document.getElementById("exam-timer-start");
+    const pauseBtn = document.getElementById("exam-timer-pause");
+    const resetBtn = document.getElementById("exam-timer-reset");
+    const statusEl = document.getElementById("exam-timer-status");
+
+    const fmt = (sec) => {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const r = String(sec % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    };
+    const render = () => {
+      display.textContent = fmt(remaining);
+    };
+    render();
+
+    startBtn?.addEventListener("click", () => {
+      if (examTimerInterval || remaining <= 0) return;
+      if (statusEl) statusEl.textContent = "En curso (orientativo)";
+      examTimerInterval = setInterval(() => {
+        remaining = Math.max(0, remaining - 1);
+        render();
+        if (remaining === 0) {
+          stopExamTimer();
+          if (statusEl) statusEl.textContent = "Tiempo orientativo cumplido (puedes terminar y comprobar).";
+          announce("Tiempo orientativo de 20 minutos cumplido.");
+        }
+      }, 1000);
+    });
+    pauseBtn?.addEventListener("click", () => {
+      stopExamTimer();
+      if (statusEl) statusEl.textContent = "En pausa";
+    });
+    resetBtn?.addEventListener("click", () => {
+      stopExamTimer();
+      remaining = totalSec;
+      render();
+      if (statusEl) statusEl.textContent = "Listo (20 min)";
+    });
+  }
+
   function mountLesson(lessonId, onProgressChange) {
     practiceAllMode = false;
     onProgressChangeCb = typeof onProgressChange === "function" ? onProgressChange : null;
@@ -783,6 +851,7 @@
     initRevealsAndSave();
     initBackupControls();
     initDiagnostic();
+    initExamTimer();
   }
 
   window.ReadBook = window.ReadBook || {};

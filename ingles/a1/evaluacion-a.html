@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lectura en Inglés A1 · L30: Evaluación Final (Versión A)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="a1-evaluacion-a">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article">
+      <h1>Nivel A1 · Lección 30: Evaluación Final (Versión A)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la evaluación">
+        <div class="lesson-meta-row">
+          <span>⏱ 20 minutos (orientativo)</span>
+          <span>📖 Modo examen real · 2 textos inéditos (~180 palabras)</span>
+          <span>🎯 Aprobación: >= 80 % (8/10) · Sin glosas</span>
+        </div>
+        <strong>Reglas del modo examen:</strong>
+        <ul>
+          <li>Sin glosas visibles de ayuda: evalúa tu comprensión lectora real de todo el Nivel A1 (U1–U9).</li>
+          <li>Si obtienes <strong>8/10 o más</strong>, apruebas A1 y puedes avanzar al Nivel A2.</li>
+          <li>Si obtienes <strong>menos de 8/10</strong>, repasa tus tarjetas Leitner e intenta la <strong>Versión Paralela B</strong> (textos y datos nuevos).</li>
+        </ul>
+      </section>
+
+      <!-- Temporizador orientativo de 20 minutos -->
+      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span class="stage-badge">Temporizador orientativo de examen</span>
+          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+            <span id="exam-timer-display" data-minutes="20">20:00</span>
+            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (20 min)</span>
+          </h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
+          <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
+          <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- Lectura (2 textos inéditos, sin glosas) -->
+      <section class="stage-card" aria-labelledby="exam-texts-title">
+        <span class="stage-badge">Parte 1 · Lectura sin glosas (2 textos inéditos)</span>
+        <h2 id="exam-texts-title" style="margin-top:4px;">Lee ambos textos con atención</h2>
+
+        <div class="microtexts-grid">
+          <div class="microtext-card">
+            <div class="microtext-label">Texto 1 · Aviso de sábado en el Tech Hub</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Saturday Open Day · Central Tech Hub</strong></p>
+              <p>Welcome! Building B is open on Saturday from 09:00 to 16:00, and it is never open on Sunday. Go straight past the reception desk and turn left at the blue sign for the stairs to Floor 2. There is a quiet digital library on Floor 2 with free Wi-Fi and ten desks, but there isn't any elevator on the left.</p>
+              <p>Elena isn't a student; she is our Spanish mentor. At the Campus Café, tea is 2 dollars and coffee is 3 dollars. Water is cheap (1 dollar), and chocolate dessert is expensive (6 dollars).</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto 2 · Plan de sábado y SMS de Ana</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>SMS · Ana Soto (08:05)</strong></p>
+              <p>Good morning, Mateo! It's raining and cold today, so I am wearing a warm black coat and clean shoes. My brother Pablo doesn't wake up early on Saturday, so he is sleeping at home.</p>
+              <p>Train 10 leaves from Platform 3 at 08:15 and arrives in 25 minutes. Before class, I need to buy 2 liters of milk, 6 eggs, and some fresh bread at the local shop. I am sending my Python file now—please open it, check Version 2, and click Save, not Delete!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas (10 preguntas, umbral 80%) -->
+      <section class="stage-card" aria-labelledby="exam-quiz-title">
+        <span class="stage-badge">Parte 2 · 10 preguntas de comprensión (aprobación >= 8/10)</span>
+        <h2 id="exam-quiz-title" style="margin-top:4px;">Responde y comprueba tu puntaje</h2>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. (Escaneo · Texto 1) ¿Hasta qué hora está abierto el Edificio B el sábado?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 09:00 es la hora de apertura."><input type="radio" name="q1" value="a" /> Hasta las 09:00.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'open on Saturday from 09:00 to 16:00'."><input type="radio" name="q1" value="b" /> Hasta las 16:00.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona las 18:00."><input type="radio" name="q1" value="c" /> Hasta las 18:00.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. (Imperativo y espacio · Texto 1) ¿Cómo se llega a las escaleras del piso 2?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Go straight past the reception desk and turn left at the blue sign'."><input type="radio" name="q2" value="a" /> Sigue derecho pasando recepción y gira a la izquierda en el letrero azul.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no indica girar a la derecha ni usar ascensor."><input type="radio" name="q2" value="b" /> Toma el ascensor de la izquierda junto a la puerta.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: las escaleras están girando a la izquierda, no a la derecha."><input type="radio" name="q2" value="c" /> Gira a la derecha antes de recepción.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. (Vocabulario / falso amigo · Texto 1) ¿Qué hay en el piso 2 con Wi-Fi gratuito?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 'library' significa biblioteca, no librería comercial."><input type="radio" name="q3" value="a" /> Una librería comercial con diez mesas.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto niega que haya ascensor a la izquierda."><input type="radio" name="q3" value="b" /> Un ascensor nuevo con diez escritorios.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'a quiet digital library on Floor 2 with free Wi-Fi and ten desks'."><input type="radio" name="q3" value="c" /> Una biblioteca digital tranquila con diez escritorios.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. (Gramática negativa · Texto 1) ¿Quién es Elena?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: dice 'Elena isn't a student'."><input type="radio" name="q4" value="a" /> Una estudiante española nueva.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Elena isn't a student; she is our Spanish mentor'."><input type="radio" name="q4" value="b" /> La mentora española del grupo.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: no trabaja vendiendo café."><input type="radio" name="q4" value="c" /> La encargada del café del campus.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. (Inferencia simple · Texto 1) Si un visitante tiene solo 5 dólares en el Campus Café, ¿qué NO puede comprar?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! El postre de chocolate cuesta 6 dólares ('expensive (6 dollars)'), más que sus 5 dólares."><input type="radio" name="q5" value="a" /> El postre de chocolate.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: té (2 $) y agua (1 $) cuestan solo 3 dólares juntos."><input type="radio" name="q5" value="b" /> Un té y un agua.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: café (3 $) y té (2 $) suman exactamente 5 dólares."><input type="radio" name="q5" value="c" /> Un café y un té.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>6. (Presente continuo · Texto 2) ¿Cómo está el clima el sábado y qué lleva puesto Ana?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto dice 'It's raining and cold today'."><input type="radio" name="q6" value="a" /> Soleado y cálido; lleva una camisa blanca.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: lleva abrigo negro, no chaqueta azul."><input type="radio" name="q6" value="b" /> Frío sin lluvia; lleva una chaqueta azul.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Llueve y hace frío; lleva abrigo negro abrigado y zapatos limpios."><input type="radio" name="q6" value="c" /> Llueve y hace frío; lleva abrigo negro abrigado y zapatos limpios.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>7. (Detalle · Texto 2) ¿Qué está haciendo Pablo a las 08:05?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! 'he is sleeping at home'."><input type="radio" name="q7" value="a" /> Está durmiendo en casa.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: quien toma el Tren 10 es Ana."><input type="radio" name="q7" value="b" /> Está esperando el Tren 10 en el andén 3.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: las compras las hará Ana antes de clase."><input type="radio" name="q7" value="c" /> Está comprando leche y huevos.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>8. (Inferencia simple · Texto 2) El Tren 10 sale a las 08:15 y tarda 25 minutos. ¿A qué hora llega?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 08:25 serían solo 10 minutos de viaje."><input type="radio" name="q8" value="a" /> A las 08:25.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 08:15 + 25 minutos = 08:40."><input type="radio" name="q8" value="b" /> A las 08:40.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: 09:00 serían 45 minutos de viaje."><input type="radio" name="q8" value="c" /> A las 09:00.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>9. (Vocabulario de compras · Texto 2) ¿Qué productos necesita comprar Ana antes de clase?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona manzanas ni arroz."><input type="radio" name="q9" value="a" /> Manzanas, arroz y azúcar.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: café y té están en el Texto 1, no en su lista."><input type="radio" name="q9" value="b" /> Café, té y agua fría.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! '2 liters of milk, 6 eggs, and some fresh bread'."><input type="radio" name="q9" value="c" /> 2 litros de leche, 6 huevos y pan fresco.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>10. (Botones UI y V/F · Texto 2) ¿Qué botón le pide Ana pulsar a Mateo después de revisar la Versión 2?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! Dice 'click Save, not Delete!'."><input type="radio" name="q10" value="a" /> Save (guardar).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: le advierte expresamente 'not Delete!'."><input type="radio" name="q10" value="b" /> Delete (borrar).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el mensaje no menciona el botón Cancel."><input type="radio" name="q10" value="c" /> Cancel (cancelar).</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <button type="button" id="check-quiz-btn" class="ctrl-btn" data-exam-mode="true" data-pass-threshold="0.8">✓ Finalizar y comprobar evaluación (A)</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+
+        <div id="exam-next-actions" style="margin-top:14px;">
+          <div id="exam-pass-box" class="diag-result-box hidden">
+            <strong>🎓 ¡Felicitaciones! Aprobaste el Nivel A1 (Lectura).</strong>
+            <p style="margin:6px 0 10px;">Alcanzaste el umbral del 80 % sin glosas. Ya lees carteles, fichas, rutinas, mensajes breves e inferencias simples en nivel A1. Tu siguiente paso es <strong>Nivel A2 · Unidad 1</strong>.</p>
+            <a href="#ingles-diagnostico" class="ctrl-btn" style="text-decoration:none;">🚀 Continuar hacia Nivel A2 · Unidad 1 (o verificar nivel) →</a>
+          </div>
+          <div id="exam-retry-box" class="diag-result-box hidden">
+            <strong>🔁 Aún no alcanzas el 80 % (mínimo 8/10).</strong>
+            <p style="margin:6px 0 10px;">Revisa tus errores arriba, practica tu mazo Leitner y realiza un reintento honesto con la <strong>Versión Paralela B</strong> (dos textos y diez preguntas totalmente distintas).</p>
+            <a href="#ingles-a1-evaluacion-b" class="ctrl-btn" style="text-decoration:none;">↺ Pasar a Evaluación Final A1 (Versión B) →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

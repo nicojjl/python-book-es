@@ -55,6 +55,7 @@ function buildLessonEntries() {
         entries.push({
           file: path.join(REPO_ROOT, lesson.file),
           lessonId: lesson.lessonId || lesson.id,
+          kind: lesson.kind || "lesson",
           levelCode: lvl.code,
           unitId: unit.id,
           rules: mergedRules,
@@ -120,6 +121,12 @@ for (const entry of LESSON_ENTRIES) {
   assert.ok(newTerms.size >= minNew && newTerms.size <= maxNew, `${lessonId}: glosas nuevas fuera de rango (${minNew}–${maxNew}): ${newTerms.size}`);
   assert.ok(trapTerms.size >= minTrap && trapTerms.size <= maxTrap, `${lessonId}: falsos amigos fuera de rango (${minTrap}–${maxTrap}): ${trapTerms.size}`);
 
+  if (entry.kind === "exam") {
+    assert.equal(glossMatches.length, 0, `${lessonId}: modo examen no debe tener glosas visibles`);
+    assert.match(html, /id="exam-timer-display"/, `${lessonId}: falta temporizador #exam-timer-display`);
+    assert.match(html, /data-pass-threshold="0\.8"/, `${lessonId}: falta umbral data-pass-threshold="0.8"`);
+  }
+
   // Verificar que todas las palabras 'seen' fueron enseñadas en una lección anterior
   for (const s of seenTerms) {
     assert.ok(taughtVocab.has(s), `${lessonId}: palabra marcada data-kind="seen" ('${s}') no fue enseñada en lecciones previas`);
@@ -138,6 +145,11 @@ for (const entry of LESSON_ENTRIES) {
     if (low.endsWith("s") && low.length > 3 && isKnown(low.slice(0, -1))) continue;
     if (low.endsWith("es") && low.length > 4 && isKnown(low.slice(0, -2))) continue;
     if (low.endsWith("ies") && low.length > 4 && isKnown(low.slice(0, -3) + "y")) continue;
+    // Gerundio regular -ing (reading, playing, running, writing) sobre raíz ya conocida
+    if (low.endsWith("ing") && low.length > 5) {
+      const stem = low.slice(0, -3);
+      if (isKnown(stem) || isKnown(stem + "e") || (stem.length > 2 && stem[stem.length - 1] === stem[stem.length - 2] && isKnown(stem.slice(0, -1)))) continue;
+    }
     unknown.push(tok);
   }
   const coverage = ((totalWords - unknown.length) / Math.max(1, totalWords)) * 100;

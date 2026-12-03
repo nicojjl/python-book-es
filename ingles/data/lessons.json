@@ -26,50 +26,104 @@
   },
   "levelRules": {
     "A1": {
-      "wordRange": [80, 120],
+      "wordRange": [
+        80,
+        120
+      ],
       "minMicrotexts": 2,
-      "newGlosses": [8, 12],
-      "trapGlosses": [1, 2],
+      "newGlosses": [
+        8,
+        12
+      ],
+      "trapGlosses": [
+        1,
+        2
+      ],
       "minCoverage": 98.0,
       "questions": 5
     },
     "A2": {
-      "wordRange": [100, 180],
+      "wordRange": [
+        100,
+        180
+      ],
       "minMicrotexts": 1,
-      "newGlosses": [8, 12],
-      "trapGlosses": [1, 3],
+      "newGlosses": [
+        8,
+        12
+      ],
+      "trapGlosses": [
+        1,
+        3
+      ],
       "minCoverage": 97.5,
       "questions": 5
     },
     "B1": {
-      "wordRange": [180, 320],
+      "wordRange": [
+        180,
+        320
+      ],
       "minMicrotexts": 1,
-      "newGlosses": [8, 12],
-      "trapGlosses": [1, 3],
+      "newGlosses": [
+        8,
+        12
+      ],
+      "trapGlosses": [
+        1,
+        3
+      ],
       "minCoverage": 97.0,
       "questions": 5
     },
     "B2": {
-      "wordRange": [300, 550],
+      "wordRange": [
+        300,
+        550
+      ],
       "minMicrotexts": 1,
-      "newGlosses": [8, 12],
-      "trapGlosses": [1, 3],
+      "newGlosses": [
+        8,
+        12
+      ],
+      "trapGlosses": [
+        1,
+        3
+      ],
       "minCoverage": 96.5,
       "questions": 5
     },
     "C1": {
-      "wordRange": [500, 900],
+      "wordRange": [
+        500,
+        900
+      ],
       "minMicrotexts": 1,
-      "newGlosses": [8, 12],
-      "trapGlosses": [1, 3],
+      "newGlosses": [
+        8,
+        12
+      ],
+      "trapGlosses": [
+        1,
+        3
+      ],
       "minCoverage": 96.0,
       "questions": 5
     },
     "C2": {
-      "wordRange": [700, 1300],
+      "wordRange": [
+        700,
+        1300
+      ],
       "minMicrotexts": 1,
-      "newGlosses": [8, 12],
-      "trapGlosses": [1, 3],
+      "newGlosses": [
+        8,
+        12
+      ],
+      "trapGlosses": [
+        1,
+        3
+      ],
       "minCoverage": 95.5,
       "questions": 5
     }
@@ -105,7 +159,10 @@
               "file": "ingles/index.html",
               "shortTitle": "L1 · Primer contacto",
               "title": "Inglés A1 · U1-L1: Primer contacto",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "to be (I am, you are, he is, she is, it is)",
               "strategy": "Localizar datos en carteles, tarjetas e interfaz; falsos amigos library y exit",
               "prerequisites": [],
@@ -128,10 +185,15 @@
               "file": "ingles/a1-u1-l2.html",
               "shortTitle": "L2 · Números, saludos y directorio",
               "title": "Inglés A1 · U1-L2: Números, saludos y directorio",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "to be en presentaciones y horarios básicos",
               "strategy": "Cruzar información de un directorio y horario; falso amigo actually",
-              "prerequisites": ["a1-u1-l1"],
+              "prerequisites": [
+                "a1-u1-l1"
+              ],
               "vocab": [
                 "building",
                 "morning",
@@ -150,10 +212,15 @@
               "file": "ingles/a1-u1-l3.html",
               "shortTitle": "L3 · Correo y cierre U1",
               "title": "Inglés A1 · U1-L3: Correo y cierre U1",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "Consolidación de to be y vocabulario de acceso digital",
               "strategy": "Leer un correo de bienvenida y pantalla de acceso; falso amigo large",
-              "prerequisites": ["a1-u1-l2"],
+              "prerequisites": [
+                "a1-u1-l2"
+              ],
               "vocab": [
                 "email",
                 "message",
@@ -186,7 +253,9 @@
             "\\b(this|that)\\b"
           ],
           "strategy": "Distinguir pregunta vs. afirmación al leer formularios y fichas",
-          "prerequisites": ["a1-u1-l3"],
+          "prerequisites": [
+            "a1-u1-l3"
+          ],
           "lessons": [
             {
               "id": "ingles-a1-u2-l1",
@@ -194,10 +263,15 @@
               "file": "ingles/a1/u2-l1.html",
               "shortTitle": "L4 · Perfil de estudiante",
               "title": "Inglés A1 · U2-L1: Perfil de estudiante",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "to be negativo (isn't / aren't), preguntas (Is she...?), posesivos (my/your/his/her), demostrativos (this/that)",
               "strategy": "Extraer país, edad y profesión en perfiles breves; falso amigo career",
-              "prerequisites": ["a1-u1-l3"],
+              "prerequisites": [
+                "a1-u1-l3"
+              ],
               "vocab": [
                 "country",
                 "city",
@@ -216,10 +290,15 @@
               "file": "ingles/a1/u2-l2.html",
               "shortTitle": "L5 · Formulario de registro",
               "title": "Inglés A1 · U2-L2: Formulario de registro",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "Preguntas con Are you...? / Is this...? frente a afirmaciones en formularios",
               "strategy": "Distinguir pregunta vs. afirmación al leer campos de registro; falso amigo direction",
-              "prerequisites": ["a1-u2-l1"],
+              "prerequisites": [
+                "a1-u2-l1"
+              ],
               "vocab": [
                 "first",
                 "last",
@@ -238,10 +317,15 @@
               "file": "ingles/a1/u2-l3.html",
               "shortTitle": "L6 · Tarjeta de identificación",
               "title": "Inglés A1 · U2-L3: Tarjeta de identificación",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "Consolidación de isn't/aren't, preguntas con to be, posesivos y this/that",
               "strategy": "Verificar identidad y vigencia en tarjetas oficiales; falso amigo assist",
-              "prerequisites": ["a1-u2-l2"],
+              "prerequisites": [
+                "a1-u2-l2"
+              ],
               "vocab": [
                 "team",
                 "member",
@@ -273,7 +357,9 @@
             "\\b(a|an|the)\\b"
           ],
           "strategy": "Seguir relaciones familiares y atributos físicos en fichas y pies de foto",
-          "prerequisites": ["a1-u2-l3"],
+          "prerequisites": [
+            "a1-u2-l3"
+          ],
           "lessons": [
             {
               "id": "ingles-a1-u3-l1",
@@ -281,10 +367,15 @@
               "file": "ingles/a1/u3-l1.html",
               "shortTitle": "L7 · Árbol familiar",
               "title": "Inglés A1 · U3-L1: Árbol familiar",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "have/has, posesivo 's (Ana's sister), plural -s y artículos a/an/the",
               "strategy": "Mapear parentescos con posesivo 's; falso amigo parents",
-              "prerequisites": ["a1-u2-l3"],
+              "prerequisites": [
+                "a1-u2-l3"
+              ],
               "vocab": [
                 "mother",
                 "father",
@@ -303,10 +394,15 @@
               "file": "ingles/a1/u3-l2.html",
               "shortTitle": "L8 · Foto de equipo y familia",
               "title": "Inglés A1 · U3-L2: Foto de equipo y familia",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "Adjetivos antes del sustantivo, colores, have/has y posesivo 's",
               "strategy": "Identificar personas por rasgos y colores en un pie de foto; falso amigo sensible",
-              "prerequisites": ["a1-u3-l1"],
+              "prerequisites": [
+                "a1-u3-l1"
+              ],
               "vocab": [
                 "tall",
                 "young",
@@ -326,10 +422,15 @@
               "file": "ingles/a1/u3-l3.html",
               "shortTitle": "L9 · Contacto de emergencia",
               "title": "Inglés A1 · U3-L3: Contacto de emergencia",
-              "wordRange": [80, 120],
+              "wordRange": [
+                80,
+                120
+              ],
               "grammar": "Consolidación de have/has, posesivo 's, plural -s y artículos a/an/the",
               "strategy": "Ubicar persona, relación y teléfono en fichas de emergencia; falso amigo familiar",
-              "prerequisites": ["a1-u3-l2"],
+              "prerequisites": [
+                "a1-u3-l2"
+              ],
               "vocab": [
                 "wife",
                 "husband",
@@ -359,7 +460,9 @@
             "[A-Za-z]+'s\\b"
           ],
           "strategy": "Lectura integrada de textos cotidianos reciclando vocabulario U1–U3",
-          "prerequisites": ["a1-u3-l3"],
+          "prerequisites": [
+            "a1-u3-l3"
+          ],
           "lessons": [
             {
               "id": "ingles-a1-repaso-1",
@@ -368,16 +471,764 @@
               "shortTitle": "L10 · Repaso Acumulativo 1",
               "title": "Inglés A1 · L10: Repaso Acumulativo 1 (U1–U3)",
               "kind": "review",
-              "wordRange": [85, 130],
-              "newGlosses": [0, 2],
-              "trapGlosses": [0, 1],
+              "wordRange": [
+                85,
+                130
+              ],
+              "newGlosses": [
+                0,
+                2
+              ],
+              "trapGlosses": [
+                0,
+                1
+              ],
               "grammar": "Integración de to be (afirmativo/negativo/pregunta), posesivos, demostrativos, have/has, 's, plural -s y a/an/the",
               "strategy": "Reciclaje de vocabulario U1–U3 en 3 textos nuevos + práctica Leitner",
-              "prerequisites": ["a1-u3-l3"],
+              "prerequisites": [
+                "a1-u3-l3"
+              ],
               "vocab": [
                 "together",
                 "ready"
               ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u4",
+          "code": "U4",
+          "title": "Nivel A1 · Unidad 4",
+          "topic": "Mi día: agenda diaria, horario y mensajes SMS",
+          "grammar": [
+            "presente simple afirmativo y negativo (don't / doesn't)",
+            "adverbios de frecuencia (always / never)"
+          ],
+          "requiredPatterns": [
+            "\\b(don't|doesn't)\\b",
+            "\\b(always|never)\\b"
+          ],
+          "strategy": "Escanear horas y fechas rápidamente antes de leer en detalle",
+          "prerequisites": [
+            "a1-repaso-1"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-u4-l1",
+              "lessonId": "a1-u4-l1",
+              "file": "ingles/a1/u4-l1.html",
+              "shortTitle": "L11 · Agenda diaria",
+              "title": "Inglés A1 · U4-L1: Agenda diaria",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Presente simple (afirmativo y don't/doesn't), always/never y horas",
+              "strategy": "Escanear horas de rutina diaria; falso amigo lecture",
+              "prerequisites": [
+                "a1-repaso-1"
+              ],
+              "vocab": [
+                "wake",
+                "up",
+                "eat",
+                "sleep",
+                "read",
+                "night",
+                "never",
+                "early",
+                "lecture"
+              ]
+            },
+            {
+              "id": "ingles-a1-u4-l2",
+              "lessonId": "a1-u4-l2",
+              "file": "ingles/a1/u4-l2.html",
+              "shortTitle": "L12 · Horario semanal",
+              "title": "Inglés A1 · U4-L2: Horario semanal",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Presente simple con días de la semana y meses; don't/doesn't y always/never",
+              "strategy": "Escanear días y meses en un horario; falso amigo eventually",
+              "prerequisites": [
+                "a1-u4-l1"
+              ],
+              "vocab": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "week",
+                "month",
+                "january",
+                "march",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-a1-u4-l3",
+              "lessonId": "a1-u4-l3",
+              "file": "ingles/a1/u4-l3.html",
+              "shortTitle": "L13 · SMS y coordinación",
+              "title": "Inglés A1 · U4-L3: SMS y coordinación",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Consolidación de presente simple (don't/doesn't) y always/never en mensajes",
+              "strategy": "Confirmar hora y lugar en SMS; falso amigo compromise",
+              "prerequisites": [
+                "a1-u4-l2"
+              ],
+              "vocab": [
+                "saturday",
+                "sunday",
+                "today",
+                "tomorrow",
+                "time",
+                "late",
+                "meet",
+                "wait",
+                "compromise"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u5",
+          "code": "U5",
+          "title": "Nivel A1 · Unidad 5",
+          "topic": "Casa y lugares: arriendo, plano e indicaciones",
+          "grammar": [
+            "there is / there are",
+            "preposiciones (in / on / under / next to)",
+            "cuantificadores (some / any)"
+          ],
+          "requiredPatterns": [
+            "\\bthere\\s+(is|are)\\b",
+            "\\b(under|next\\s+to)\\b",
+            "\\b(some|any)\\b"
+          ],
+          "strategy": "Visualizar habitaciones y posiciones espaciales en anuncios y planos",
+          "prerequisites": [
+            "a1-u4-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-u5-l1",
+              "lessonId": "a1-u5-l1",
+              "file": "ingles/a1/u5-l1.html",
+              "shortTitle": "L14 · Anuncio de arriendo",
+              "title": "Inglés A1 · U5-L1: Anuncio de arriendo",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "there is/there are, next to/in/on y some/any",
+              "strategy": "Verificar qué incluye un arriendo; falso amigo carpet",
+              "prerequisites": [
+                "a1-u4-l3"
+              ],
+              "vocab": [
+                "kitchen",
+                "bedroom",
+                "bathroom",
+                "living",
+                "rent",
+                "some",
+                "any",
+                "quiet",
+                "carpet"
+              ]
+            },
+            {
+              "id": "ingles-a1-u5-l2",
+              "lessonId": "a1-u5-l2",
+              "file": "ingles/a1/u5-l2.html",
+              "shortTitle": "L15 · Plano de apartamento",
+              "title": "Inglés A1 · U5-L2: Plano de apartamento",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "there is/there are con muebles, under/on/in/next to y some/any",
+              "strategy": "Ubicar muebles según preposiciones espaciales; falso amigo fabric",
+              "prerequisites": [
+                "a1-u5-l1"
+              ],
+              "vocab": [
+                "table",
+                "chair",
+                "bed",
+                "window",
+                "door",
+                "lamp",
+                "under",
+                "light",
+                "fabric"
+              ]
+            },
+            {
+              "id": "ingles-a1-u5-l3",
+              "lessonId": "a1-u5-l3",
+              "file": "ingles/a1/u5-l3.html",
+              "shortTitle": "L16 · Indicaciones en edificio",
+              "title": "Inglés A1 · U5-L3: Indicaciones en edificio",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Consolidación de there is/there are, in/on/under/next to y some/any",
+              "strategy": "Seguir señalética e indicaciones de piso y pasillo; falso amigo notice",
+              "prerequisites": [
+                "a1-u5-l2"
+              ],
+              "vocab": [
+                "left",
+                "right",
+                "stairs",
+                "hall",
+                "box",
+                "wall",
+                "map",
+                "sign",
+                "notice"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u6",
+          "code": "U6",
+          "title": "Nivel A1 · Unidad 6",
+          "topic": "Comida y compras: menú, lista y etiqueta nutricional",
+          "grammar": [
+            "contables e incontables",
+            "how much / how many",
+            "fórmula receptiva would like"
+          ],
+          "requiredPatterns": [
+            "\\bhow\\s+(much|many)\\b",
+            "\\bwould\\s+(you\\s+)?like\\b"
+          ],
+          "strategy": "Leer precios, cantidades e inferencia simple apoyada en pistas del texto",
+          "prerequisites": [
+            "a1-u5-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-u6-l1",
+              "lessonId": "a1-u6-l1",
+              "file": "ingles/a1/u6-l1.html",
+              "shortTitle": "L17 · Menú de cafetería",
+              "title": "Inglés A1 · U6-L1: Menú de cafetería",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "how much/how many, would like y precios",
+              "strategy": "Comparar precios y hacer inferencia simple (U6+); falso amigo dessert",
+              "prerequisites": [
+                "a1-u5-l3"
+              ],
+              "vocab": [
+                "water",
+                "coffee",
+                "tea",
+                "bread",
+                "fruit",
+                "price",
+                "cheap",
+                "expensive",
+                "dessert"
+              ]
+            },
+            {
+              "id": "ingles-a1-u6-l2",
+              "lessonId": "a1-u6-l2",
+              "file": "ingles/a1/u6-l2.html",
+              "shortTitle": "L18 · Lista de compras",
+              "title": "Inglés A1 · U6-L2: Lista de compras",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Contables e incontables, how much/how many y would like",
+              "strategy": "Cruzar inventario y lista con inferencia simple; falso amigo pie",
+              "prerequisites": [
+                "a1-u6-l1"
+              ],
+              "vocab": [
+                "milk",
+                "egg",
+                "apple",
+                "rice",
+                "buy",
+                "shop",
+                "bag",
+                "need",
+                "pie"
+              ]
+            },
+            {
+              "id": "ingles-a1-u6-l3",
+              "lessonId": "a1-u6-l3",
+              "file": "ingles/a1/u6-l3.html",
+              "shortTitle": "L19 · Etiqueta nutricional",
+              "title": "Inglés A1 · U6-L3: Etiqueta nutricional",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Consolidación de how much/how many, contables/incontables y would like",
+              "strategy": "Leer cantidades en etiquetas e inferir conservación; falso amigo preservative",
+              "prerequisites": [
+                "a1-u6-l2"
+              ],
+              "vocab": [
+                "sugar",
+                "salt",
+                "fresh",
+                "cold",
+                "hot",
+                "cup",
+                "bottle",
+                "store",
+                "preservative"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-repaso-2-unit",
+          "code": "R2",
+          "title": "Nivel A1 · Repaso 2 (U4–U6)",
+          "topic": "Repaso acumulativo de Unidades 4 a 6 (reciclando U1–U3)",
+          "grammar": [
+            "presente simple (don't/doesn't), always/never, there is/are, preposiciones, some/any, how much/many, would like"
+          ],
+          "requiredPatterns": [
+            "\\b(don't|doesn't)\\b",
+            "\\bthere\\s+(is|are)\\b",
+            "\\bhow\\s+(much|many)\\b",
+            "\\bwould\\s+(you\\s+)?like\\b"
+          ],
+          "strategy": "Escaneo de horas, ubicación espacial, cantidades e inferencia simple",
+          "prerequisites": [
+            "a1-u6-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-repaso-2",
+              "lessonId": "a1-repaso-2",
+              "file": "ingles/a1/repaso-2.html",
+              "shortTitle": "L20 · Repaso Acumulativo 2",
+              "title": "Inglés A1 · L20: Repaso Acumulativo 2 (U4–U6)",
+              "kind": "review",
+              "wordRange": [
+                85,
+                130
+              ],
+              "newGlosses": [
+                0,
+                2
+              ],
+              "trapGlosses": [
+                0,
+                1
+              ],
+              "grammar": "Integración U4–U6 (presente simple, there is/are, preposiciones, how much/many, would like) + reciclaje U1–U3",
+              "strategy": "Reciclaje de vocabulario U1–U6 con inferencia simple + práctica Leitner",
+              "prerequisites": [
+                "a1-u6-l3"
+              ],
+              "vocab": [
+                "busy",
+                "lunch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u7",
+          "code": "U7",
+          "title": "Nivel A1 · Unidad 7",
+          "topic": "Ciudad y transporte: señales, mapa esquemático y horarios",
+          "grammar": [
+            "imperativo (turn left, go straight)",
+            "preguntas con where / when / what"
+          ],
+          "requiredPatterns": [
+            "\\b(turn|go)\\s+(left|right|straight)\\b",
+            "\\b(where|when|what)\\b"
+          ],
+          "strategy": "Leer señales y símbolos combinando íconos con palabras clave + inferencia simple",
+          "prerequisites": [
+            "a1-repaso-2"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-u7-l1",
+              "lessonId": "a1-u7-l1",
+              "file": "ingles/a1/u7-l1.html",
+              "shortTitle": "L21 · Señales y estación",
+              "title": "Inglés A1 · U7-L1: Señales urbanas y estación",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Imperativo (turn left/right, go straight) y preguntas where/when/what",
+              "strategy": "Combinar íconos con palabras clave en señalética; falso amigo conductor",
+              "prerequisites": [
+                "a1-repaso-2"
+              ],
+              "vocab": [
+                "stop",
+                "street",
+                "bridge",
+                "straight",
+                "turn",
+                "go",
+                "train",
+                "ticket",
+                "conductor"
+              ]
+            },
+            {
+              "id": "ingles-a1-u7-l2",
+              "lessonId": "a1-u7-l2",
+              "file": "ingles/a1/u7-l2.html",
+              "shortTitle": "L22 · Mapa esquemático",
+              "title": "Inglés A1 · U7-L2: Mapa esquemático en texto",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Imperativo en rutas paso a paso y preguntas where/when/what",
+              "strategy": "Trazar rutas en texto con referencias urbanas; falso amigo actual",
+              "prerequisites": [
+                "a1-u7-l1"
+              ],
+              "vocab": [
+                "corner",
+                "block",
+                "square",
+                "bank",
+                "market",
+                "cross",
+                "past",
+                "behind",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-a1-u7-l3",
+              "lessonId": "a1-u7-l3",
+              "file": "ingles/a1/u7-l3.html",
+              "shortTitle": "L23 · Horario de bus y tren",
+              "title": "Inglés A1 · U7-L3: Horario de bus y tren",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Consolidación de imperativo y preguntas where/when/what en transporte",
+              "strategy": "Escanear salidas, andenes e inferir conexión; falso amigo resume",
+              "prerequisites": [
+                "a1-u7-l2"
+              ],
+              "vocab": [
+                "leave",
+                "arrive",
+                "platform",
+                "line",
+                "seat",
+                "slow",
+                "trip",
+                "way",
+                "resume"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u8",
+          "code": "U8",
+          "title": "Nivel A1 · Unidad 8",
+          "topic": "Hobbies y gustos: perfil social, encuesta y clubes",
+          "grammar": [
+            "like / love / hate + -ing",
+            "habilidad con can / can't"
+          ],
+          "requiredPatterns": [
+            "\\b(like|love|hate)s?\\s+[a-z]+ing\\b",
+            "\\b(can|can't)\\b"
+          ],
+          "strategy": "Identificar preferencias y habilidades en perfiles y carteles + inferencia simple",
+          "prerequisites": [
+            "a1-u7-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-u8-l1",
+              "lessonId": "a1-u8-l1",
+              "file": "ingles/a1/u8-l1.html",
+              "shortTitle": "L24 · Perfil social y hobbies",
+              "title": "Inglés A1 · U8-L1: Perfil social y hobbies",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "like/love/hate + -ing y can/can't",
+              "strategy": "Distinguir gustos y habilidades en perfiles; falso amigo attend",
+              "prerequisites": [
+                "a1-u7-l3"
+              ],
+              "vocab": [
+                "play",
+                "music",
+                "film",
+                "run",
+                "walk",
+                "book",
+                "love",
+                "hate",
+                "attend"
+              ]
+            },
+            {
+              "id": "ingles-a1-u8-l2",
+              "lessonId": "a1-u8-l2",
+              "file": "ingles/a1/u8-l2.html",
+              "shortTitle": "L25 · Encuesta de gustos",
+              "title": "Inglés A1 · U8-L2: Encuesta de preferencias",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "like/love/hate + -ing y can/can't en resultados de encuesta",
+              "strategy": "Contrastar mayorías y gustos en encuestas; falso amigo contest",
+              "prerequisites": [
+                "a1-u8-l1"
+              ],
+              "vocab": [
+                "sport",
+                "game",
+                "swim",
+                "cook",
+                "sing",
+                "draw",
+                "weekend",
+                "fun",
+                "contest"
+              ]
+            },
+            {
+              "id": "ingles-a1-u8-l3",
+              "lessonId": "a1-u8-l3",
+              "file": "ingles/a1/u8-l3.html",
+              "shortTitle": "L26 · Club de lectura y música",
+              "title": "Inglés A1 · U8-L3: Cartel de club de lectura y música",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Consolidación de like/love/hate + -ing y can/can't",
+              "strategy": "Elegir club según horario e intereses (inferencia); falso amigo pretend",
+              "prerequisites": [
+                "a1-u8-l2"
+              ],
+              "vocab": [
+                "club",
+                "song",
+                "guitar",
+                "story",
+                "page",
+                "join",
+                "enjoy",
+                "listen",
+                "pretend"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u9",
+          "code": "U9",
+          "title": "Nivel A1 · Unidad 9",
+          "topic": "Tiempo, ropa, mensajes breves y botones UI",
+          "grammar": [
+            "presente continuo (It's raining, She is wearing...)",
+            "adjetivo antes del sustantivo (a warm jacket)"
+          ],
+          "requiredPatterns": [
+            "\\b(am|is|are|'s)\\s+[a-z]+ing\\b"
+          ],
+          "strategy": "Combinar clima, ropa y acciones en curso; leer mensajes breves y barras UI",
+          "prerequisites": [
+            "a1-u8-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-u9-l1",
+              "lessonId": "a1-u9-l1",
+              "file": "ingles/a1/u9-l1.html",
+              "shortTitle": "L27 · Clima y estaciones",
+              "title": "Inglés A1 · U9-L1: Pronóstico del tiempo y estaciones",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Presente continuo (It's raining, She is wearing...) y adjetivo + sustantivo",
+              "strategy": "Inferir ropa adecuada a partir del pronóstico; falso amigo season",
+              "prerequisites": [
+                "a1-u8-l3"
+              ],
+              "vocab": [
+                "rain",
+                "sunny",
+                "wind",
+                "warm",
+                "summer",
+                "winter",
+                "coat",
+                "wear",
+                "season"
+              ]
+            },
+            {
+              "id": "ingles-a1-u9-l2",
+              "lessonId": "a1-u9-l2",
+              "file": "ingles/a1/u9-l2.html",
+              "shortTitle": "L28 · Ropa y etiqueta de cuidado",
+              "title": "Inglés A1 · U9-L2: Etiqueta de cuidado de ropa",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Presente continuo y adjetivo antes del sustantivo (a warm jacket)",
+              "strategy": "Leer talla y símbolos de lavado en etiquetas; falso amigo robe",
+              "prerequisites": [
+                "a1-u9-l1"
+              ],
+              "vocab": [
+                "size",
+                "wash",
+                "dry",
+                "iron",
+                "shoe",
+                "hat",
+                "clean",
+                "soft",
+                "robe"
+              ]
+            },
+            {
+              "id": "ingles-a1-u9-l3",
+              "lessonId": "a1-u9-l3",
+              "file": "ingles/a1/u9-l3.html",
+              "shortTitle": "L29 · Mensajes y botones UI",
+              "title": "Inglés A1 · U9-L3: SMS, postal, correo y barra UI",
+              "wordRange": [
+                80,
+                120
+              ],
+              "grammar": "Consolidación de presente continuo, adjetivo + sustantivo y verbos de UI",
+              "strategy": "Distinguir acciones de interfaz (Save, Open, Close, Delete, Cancel, Send); falso amigo record",
+              "prerequisites": [
+                "a1-u9-l2"
+              ],
+              "vocab": [
+                "delete",
+                "cancel",
+                "send",
+                "write",
+                "soon",
+                "bye",
+                "draft",
+                "file",
+                "record"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-evaluacion-unit",
+          "code": "E1",
+          "title": "Nivel A1 · Evaluación Final (L30)",
+          "topic": "Evaluación final de Nivel A1 (Versiones paralelas A y B)",
+          "grammar": [
+            "Integración completa A1 (U1–U9)"
+          ],
+          "requiredPatterns": [],
+          "strategy": "Modo examen real sin glosas · 2 textos inéditos · 10 preguntas · umbral 80% (>= 8/10) · 20 min",
+          "prerequisites": [
+            "a1-u9-l3"
+          ],
+          "lessons": [
+            {
+              "id": "ingles-a1-evaluacion-a",
+              "lessonId": "a1-evaluacion-a",
+              "file": "ingles/a1/evaluacion-a.html",
+              "shortTitle": "L30 · Evaluación Final A1 (Versión A)",
+              "title": "Inglés A1 · L30: Evaluación Final (Versión A)",
+              "kind": "exam",
+              "wordRange": [
+                155,
+                210
+              ],
+              "minMicrotexts": 2,
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "questions": 10,
+              "passThreshold": 0.8,
+              "durationMin": 20,
+              "parallelId": "ingles-a1-evaluacion-b",
+              "grammar": "Evaluación integral A1 (U1–U9)",
+              "strategy": "Modo examen real sin glosas · 20 minutos · aprobación >= 8/10",
+              "prerequisites": [
+                "a1-u9-l3"
+              ],
+              "vocab": []
+            },
+            {
+              "id": "ingles-a1-evaluacion-b",
+              "lessonId": "a1-evaluacion-b",
+              "file": "ingles/a1/evaluacion-b.html",
+              "shortTitle": "L30 · Evaluación Final A1 (Versión B)",
+              "title": "Inglés A1 · L30: Evaluación Final (Versión B paralela)",
+              "kind": "exam",
+              "wordRange": [
+                155,
+                210
+              ],
+              "minMicrotexts": 2,
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "questions": 10,
+              "passThreshold": 0.8,
+              "durationMin": 20,
+              "parallelId": "ingles-a1-evaluacion-a",
+              "grammar": "Evaluación integral A1 (U1–U9)",
+              "strategy": "Versión paralela de reintento honesto · 20 minutos · aprobación >= 8/10",
+              "prerequisites": [
+                "a1-u9-l3"
+              ],
+              "vocab": []
             }
           ]
         }

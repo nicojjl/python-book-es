@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lectura en Inglés A1 · L30: Evaluación Final (Versión B paralela)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="a1-evaluacion-b">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article">
+      <h1>Nivel A1 · Lección 30: Evaluación Final (Versión B paralela)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la evaluación">
+        <div class="lesson-meta-row">
+          <span>⏱ 20 minutos (orientativo)</span>
+          <span>📖 Modo examen real · 2 textos inéditos (~180 palabras)</span>
+          <span>🎯 Aprobación: >= 80 % (8/10) · Sin glosas</span>
+        </div>
+        <strong>Reglas de la versión paralela B:</strong>
+        <ul>
+          <li>Dos textos inéditos con temas y datos distintos a la Versión A para un reintento honesto sin memorización.</li>
+          <li>Sin glosas visibles de ayuda · umbral de aprobación <strong>>= 8/10 (80 %)</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- Temporizador orientativo de 20 minutos -->
+      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span class="stage-badge">Temporizador orientativo de examen</span>
+          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+            <span id="exam-timer-display" data-minutes="20">20:00</span>
+            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (20 min)</span>
+          </h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
+          <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
+          <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- Lectura (2 textos inéditos, sin glosas) -->
+      <section class="stage-card" aria-labelledby="exam-texts-title">
+        <span class="stage-badge">Parte 1 · Lectura sin glosas (2 textos inéditos)</span>
+        <h2 id="exam-texts-title" style="margin-top:4px;">Lee ambos textos con atención</h2>
+
+        <div class="microtexts-grid">
+          <div class="microtext-card">
+            <div class="microtext-label">Texto 1 · Departamento en Santiago y visita familiar</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Santiago Apartment · Family Visit</strong></p>
+              <p>Clara's apartment is near Central Square. There are two small bedrooms, one kitchen, and a quiet living room with a green carpet and four chairs. In the bedroom, there is a white lamp on the table next to the window, and her red bag is under the bed.</p>
+              <p>Clara's parents are visiting from Valparaíso this weekend. Her father Carlos is a tall engineer, and her mother Laura is a kind doctor. Emergency contact on the wall: Luis Pérez (555-0192), always active.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto 2 · Club de lectura y compras en el mercado</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Tuesday Plan · Diego Silva</strong></p>
+              <p>Diego loves reading a good book and playing guitar, but he hates running and can't swim. On Tuesday at 18:00, he attends Book Club in Room 12; the group reads ten pages per week for free.</p>
+              <p>Before the club, Diego walks to the local market. Go straight two blocks from the bank corner and cross the street; the market is behind the park. He buys one bottle of natural yogurt (zero extra sugar, no preservatives, 3 dollars) and stores it in a cold room.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas (10 preguntas, umbral 80%) -->
+      <section class="stage-card" aria-labelledby="exam-quiz-title">
+        <span class="stage-badge">Parte 2 · 10 preguntas de comprensión (aprobación >= 8/10)</span>
+        <h2 id="exam-quiz-title" style="margin-top:4px;">Responde y comprueba tu puntaje</h2>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>1. (Falso amigo · Texto 1) ¿Qué objeto de color verde hay en la sala de estar de Clara?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! 'a green carpet' significa una alfombra verde."><input type="radio" name="q1" value="a" /> Una alfombra verde.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: carpeta se dice 'folder', no 'carpet'."><input type="radio" name="q1" value="b" /> Una carpeta verde con notas.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: las lámparas son blancas y están en el dormitorio."><input type="radio" name="q1" value="c" /> Una lámpara verde.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>2. (Preposiciones espaciales · Texto 1) ¿Dónde está la bolsa roja de Clara?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: sobre la mesa junto a la ventana está la lámpara blanca."><input type="radio" name="q2" value="a" /> Sobre la mesa junto a la ventana.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: en la pared está el contacto de emergencia."><input type="radio" name="q2" value="b" /> En la pared de la cocina.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'her red bag is under the bed'."><input type="radio" name="q2" value="c" /> Debajo de la cama.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>3. (Posesivo 's y falso amigo · Texto 1) ¿Quiénes visitan a Clara este fin de semana desde Valparaíso?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 'parents' significa padres (mamá y papá), no primos."><input type="radio" name="q3" value="a" /> Sus primos y amigos del laboratorio.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Clara's parents' son su padre Carlos y su madre Laura."><input type="radio" name="q3" value="b" /> Sus padres (Carlos y Laura).</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Luis Pérez es el contacto de emergencia anotado en la pared."><input type="radio" name="q3" value="c" /> Su tutor Luis Pérez.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>4. (Detalle · Texto 1) ¿Cuál es la profesión de la madre de Clara?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! 'her mother Laura is a kind doctor'."><input type="radio" name="q4" value="a" /> Médica.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el ingeniero es su padre Carlos."><input type="radio" name="q4" value="b" /> Ingeniera.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona que Laura sea profesora."><input type="radio" name="q4" value="c" /> Profesora.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>5. (Escaneo · Texto 1) ¿Cuántos dormitorios tiene el departamento de Clara?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: una es la cocina ('one kitchen')."><input type="radio" name="q5" value="a" /> Uno.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: cuatro son las sillas de la sala."><input type="radio" name="q5" value="b" /> Cuatro.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'There are two small bedrooms'."><input type="radio" name="q5" value="c" /> Dos.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>6. (Preferencias y habilidad · Texto 2) ¿Qué NO sabe hacer Diego?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: le encanta tocar guitarra ('playing guitar')."><input type="radio" name="q6" value="a" /> Tocar guitarra.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! El texto indica expresamente 'can't swim'."><input type="radio" name="q6" value="b" /> Nadar.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: le encanta leer libros."><input type="radio" name="q6" value="c" /> Leer libros.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>7. (Verdadero/Falso · Texto 2) ¿Debe pagar Diego para asistir al Club de Lectura?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! 'reads ten pages per week for free' (es gratis)."><input type="radio" name="q7" value="a" /> Falso: es gratuito.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los 3 dólares son del yogur en el mercado, no del club."><input type="radio" name="q7" value="b" /> Verdadero: cuesta 3 dólares por semana.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto sí especifica 'for free'."><input type="radio" name="q7" value="c" /> El texto no indica el costo.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>8. (Ubicación urbana · Texto 2) ¿Dónde está el mercado local?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: el banco es el punto de partida desde la esquina."><input type="radio" name="q8" value="a" /> Dentro del banco en la esquina.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: la sala 12 corresponde al Club de Lectura."><input type="radio" name="q8" value="b" /> En la sala 12 del edificio.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'the market is behind the park'."><input type="radio" name="q8" value="c" /> Detrás del parque.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>9. (Falso amigo · Texto 2) ¿Qué significa que el yogur tiene «no preservatives»?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: no significa sin leche ni fruta."><input type="radio" name="q9" value="a" /> Que no tiene envase frío.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! 'Preservatives' significa conservantes artificiales."><input type="radio" name="q9" value="b" /> Que no tiene conservantes.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el precio sí es 3 dólares."><input type="radio" name="q9" value="c" /> Que es gratuito en el mercado.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>10. (Inferencia simple · Texto 2) Si un amigo invita a Diego el martes a las 18:00 a una carrera de natación, ¿por qué podemos inferir que Diego dirá que no?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! A esa hora tiene Club de Lectura y además no sabe nadar ('can't swim')."><input type="radio" name="q10" value="a" /> Porque no sabe nadar y a esa hora asiste al Club de Lectura.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: Diego sí puede caminar al mercado antes de las 18:00."><input type="radio" name="q10" value="b" /> Porque odia caminar por el parque.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: los padres visitantes son los de Clara, no de Diego."><input type="radio" name="q10" value="c" /> Porque sus padres llegan desde Valparaíso.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <button type="button" id="check-quiz-btn" class="ctrl-btn" data-exam-mode="true" data-pass-threshold="0.8">✓ Finalizar y comprobar evaluación (B)</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+
+        <div id="exam-next-actions" style="margin-top:14px;">
+          <div id="exam-pass-box" class="diag-result-box hidden">
+            <strong>🎓 ¡Felicitaciones! Aprobaste el Nivel A1 (Versión B).</strong>
+            <p style="margin:6px 0 10px;">Alcanzaste el umbral del 80 % sin glosas. Has completado las 30 lecciones del Nivel A1 y estás listo para <strong>Nivel A2 · Unidad 1</strong>.</p>
+            <a href="#ingles-diagnostico" class="ctrl-btn" style="text-decoration:none;">🚀 Continuar hacia Nivel A2 · Unidad 1 (o verificar nivel) →</a>
+          </div>
+          <div id="exam-retry-box" class="diag-result-box hidden">
+            <strong>🔁 Aún no alcanzas el 80 % (mínimo 8/10).</strong>
+            <p style="margin:6px 0 10px;">Repasa los temas donde fallaste en Repaso 1 y Repaso 2, practica tu mazo Leitner y vuelve a intentarlo en la Versión A.</p>
+            <a href="#ingles-a1-evaluacion-a" class="ctrl-btn" style="text-decoration:none;">↺ Volver a Evaluación Final A1 (Versión A) →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>
