@@ -2436,6 +2436,400 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b1",
+      "code": "B1",
+      "title": "Nivel B1 · Umbral",
+      "units": [
+        {
+          "id": "ingles-b1-u1",
+          "title": "Nivel B1 · Unidad 1",
+          "theme": "Experiencias y estilo de vida",
+          "grammar": "Present perfect vs. pasado simple, for / since / already / yet",
+          "strategy": "Contrastar acciones terminadas en el pasado con hábitos o experiencias vigentes hasta hoy",
+          "lessons": [
+            {
+              "id": "ingles-b1-u1-l1",
+              "lessonId": "b1-u1-l1",
+              "file": "ingles/b1/u1-l1.html",
+              "shortTitle": "L1 · Blog: vivir sin auto",
+              "title": "Nivel B1 · U1-L1 (L1): Blog personal — Vivir sin auto",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-evaluacion-a"
+              ],
+              "requiredPatterns": [
+                "\\bhave\\s+\\w+ed\\b|\\bhas\\s+\\w+ed\\b",
+                "\\bsince\\b",
+                "\\balready\\b",
+                "\\byet\\b"
+              ],
+              "description": "Blog personal sobre movilidad diaria en bicicleta contrastando present perfect y pasado simple.",
+              "keywords": [
+                "b1",
+                "u1",
+                "blog",
+                "present perfect",
+                "since",
+                "already",
+                "yet",
+                "lifestyle"
+              ]
+            },
+            {
+              "id": "ingles-b1-u1-l2",
+              "lessonId": "b1-u1-l2",
+              "file": "ingles/b1/u1-l2.html",
+              "shortTitle": "L2 · Entrevista: trabajo remoto",
+              "title": "Nivel B1 · U1-L2 (L2): Entrevista — Diseño remoto en Valdivia",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u1-l1"
+              ],
+              "requiredPatterns": [
+                "\\bfor\\b",
+                "\\bsince\\b",
+                "\\balready\\b",
+                "\\byet\\b"
+              ],
+              "description": "Entrevista escrita a una diseñadora remota usando present perfect vs. pasado simple.",
+              "keywords": [
+                "b1",
+                "u1",
+                "entrevista",
+                "remote",
+                "freelance",
+                "present perfect",
+                "for",
+                "since"
+              ]
+            },
+            {
+              "id": "ingles-b1-u1-l3",
+              "lessonId": "b1-u1-l3",
+              "file": "ingles/b1/u1-l3.html",
+              "shortTitle": "L3 · Blog: pausa digital",
+              "title": "Nivel B1 · U1-L3 (L3): Blog — Experimento de pausa digital",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u1-l2"
+              ],
+              "requiredPatterns": [
+                "\\bsince\\b",
+                "\\balready\\b",
+                "\\byet\\b"
+              ],
+              "description": "Blog personal sobre hábitos digitales, atención y descanso con glosas escalonadas.",
+              "keywords": [
+                "b1",
+                "u1",
+                "digital detox",
+                "screen",
+                "focus",
+                "habits",
+                "present perfect"
+              ]
+            },
+            {
+              "id": "ingles-b1-u1-l4",
+              "lessonId": "b1-u1-l4",
+              "file": "ingles/b1/u1-l4.html",
+              "shortTitle": "L4 · Entrevista: cocina comunitaria",
+              "title": "Nivel B1 · U1-L4 (L4): Entrevista — Cocina comunitaria",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u1-l3"
+              ],
+              "requiredPatterns": [
+                "\\bfor\\b",
+                "\\bsince\\b",
+                "\\balready\\b",
+                "\\byet\\b"
+              ],
+              "description": "Entrevista sobre voluntariado y aprovechamiento de alimentos con for/since/already/yet.",
+              "keywords": [
+                "b1",
+                "u1",
+                "volunteer",
+                "community",
+                "entrevista",
+                "present perfect"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-u2",
+          "title": "Nivel B1 · Unidad 2",
+          "theme": "Noticias y eventos",
+          "grammar": "Voz pasiva básica (is/are/was/were + participio)",
+          "strategy": "Leer titular, entradilla y las 5 preguntas periodísticas (who, what, when, where, why)",
+          "lessons": [
+            {
+              "id": "ingles-b1-u2-l1",
+              "lessonId": "b1-u2-l1",
+              "file": "ingles/b1/u2-l1.html",
+              "shortTitle": "L5 · Noticia: ferris solares",
+              "title": "Nivel B1 · U2-L1 (L5): Noticia — Ferris solares en la bahía",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u1-l4"
+              ],
+              "requiredPatterns": [
+                "\\b(was|were|is|are)\\s+\\w+ed\\b"
+              ],
+              "description": "Noticia breve con titular, entradilla 5W y voz pasiva sobre transporte marítimo solar.",
+              "keywords": [
+                "b1",
+                "u2",
+                "news",
+                "passive",
+                "ferry",
+                "solar",
+                "5w"
+              ]
+            },
+            {
+              "id": "ingles-b1-u2-l2",
+              "lessonId": "b1-u2-l2",
+              "file": "ingles/b1/u2-l2.html",
+              "shortTitle": "L6 · Noticia: bosque costero antiguo",
+              "title": "Nivel B1 · U2-L2 (L6): Noticia — Bosque costero bajo la arena",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u2-l1"
+              ],
+              "requiredPatterns": [
+                "\\b(was|were|is|are)\\s+\\w+ed\\b"
+              ],
+              "description": "Noticia científica con voz pasiva básica y lectura por titular y entradilla.",
+              "keywords": [
+                "b1",
+                "u2",
+                "science",
+                "passive",
+                "coastal",
+                "researcher",
+                "5w"
+              ]
+            },
+            {
+              "id": "ingles-b1-u2-l3",
+              "lessonId": "b1-u2-l3",
+              "file": "ingles/b1/u2-l3.html",
+              "shortTitle": "L7 · Noticia: teatro restaurado",
+              "title": "Nivel B1 · U2-L3 (L7): Noticia — Reapertura de teatro histórico",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u2-l2"
+              ],
+              "requiredPatterns": [
+                "\\b(was|were|is|are)\\s+\\w+ed\\b"
+              ],
+              "description": "Crónica cultural sobre restauración patrimonial usando voz pasiva y preguntas 5W.",
+              "keywords": [
+                "b1",
+                "u2",
+                "culture",
+                "theatre",
+                "passive",
+                "restore",
+                "heritage"
+              ]
+            },
+            {
+              "id": "ingles-b1-u2-l4",
+              "lessonId": "b1-u2-l4",
+              "file": "ingles/b1/u2-l4.html",
+              "shortTitle": "L8 · Noticia: red de sensores",
+              "title": "Nivel B1 · U2-L4 (L8): Noticia — Sensores sísmicos en escuelas",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u2-l3"
+              ],
+              "requiredPatterns": [
+                "\\b(was|were|is|are)\\s+\\w+ed\\b"
+              ],
+              "description": "Noticia cívico-tecnológica sobre red pública de sensores con voz pasiva.",
+              "keywords": [
+                "b1",
+                "u2",
+                "sensors",
+                "alert",
+                "passive",
+                "news",
+                "5w"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-u3",
+          "title": "Nivel B1 · Unidad 3",
+          "theme": "Educación y trabajo",
+          "grammar": "Oraciones de relativo (who, which, that) y used to",
+          "strategy": "Desempaquetar cláusulas de relativo para identificar quién hace qué en ofertas y políticas",
+          "lessons": [
+            {
+              "id": "ingles-b1-u3-l1",
+              "lessonId": "b1-u3-l1",
+              "file": "ingles/b1/u3-l1.html",
+              "shortTitle": "L9 · Oferta de empleo real",
+              "title": "Nivel B1 · U3-L1 (L9): Oferta de empleo — Analista de datos",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u2-l4"
+              ],
+              "requiredPatterns": [
+                "\\bwho\\b",
+                "\\bwhich\\b",
+                "\\bthat\\b",
+                "\\bused to\\b"
+              ],
+              "description": "Oferta laboral real con oraciones de relativo (who/which/that) y contraste used to.",
+              "keywords": [
+                "b1",
+                "u3",
+                "job",
+                "analyst",
+                "relative clauses",
+                "used to",
+                "career"
+              ]
+            },
+            {
+              "id": "ingles-b1-u3-l2",
+              "lessonId": "b1-u3-l2",
+              "file": "ingles/b1/u3-l2.html",
+              "shortTitle": "L10 · Carta de presentación",
+              "title": "Nivel B1 · U3-L2 (L10): Carta de presentación universitaria",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u3-l1"
+              ],
+              "requiredPatterns": [
+                "\\bwho\\b",
+                "\\bwhich\\b",
+                "\\bthat\\b",
+                "\\bused to\\b"
+              ],
+              "description": "Carta de presentación para ayudantía de investigación con relativos y used to.",
+              "keywords": [
+                "b1",
+                "u3",
+                "cover letter",
+                "applicant",
+                "relative clauses",
+                "used to"
+              ]
+            },
+            {
+              "id": "ingles-b1-u3-l3",
+              "lessonId": "b1-u3-l3",
+              "file": "ingles/b1/u3-l3.html",
+              "shortTitle": "L11 · Política de trabajo flexible",
+              "title": "Nivel B1 · U3-L3 (L11): Política interna de trabajo flexible",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u3-l2"
+              ],
+              "requiredPatterns": [
+                "\\bwho\\b",
+                "\\bwhich\\b",
+                "\\bthat\\b",
+                "\\bused to\\b"
+              ],
+              "description": "Política interna de empresa sobre trabajo híbrido y equipamiento con who/which/that.",
+              "keywords": [
+                "b1",
+                "u3",
+                "policy",
+                "remote",
+                "equipment",
+                "relative clauses",
+                "used to"
+              ]
+            },
+            {
+              "id": "ingles-b1-u3-l4",
+              "lessonId": "b1-u3-l4",
+              "file": "ingles/b1/u3-l4.html",
+              "shortTitle": "L12 · Política de integridad académica",
+              "title": "Nivel B1 · U3-L4 (L12): Política universitaria de integridad",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u3-l3"
+              ],
+              "requiredPatterns": [
+                "\\bwho\\b",
+                "\\bwhich\\b",
+                "\\bthat\\b",
+                "\\bused to\\b"
+              ],
+              "description": "Guía universitaria de citas, código abierto e integridad académica con relativos y used to.",
+              "keywords": [
+                "b1",
+                "u3",
+                "university",
+                "integrity",
+                "citation",
+                "plagiarism",
+                "relative clauses"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-repaso-1-unit",
+          "title": "Nivel B1 · Repaso 1 (U1–U3)",
+          "theme": "Repaso acumulativo B1 (U1–U3)",
+          "grammar": "Integración B1 U1–U3 (present perfect vs. pasado, voz pasiva, relativos y used to)",
+          "strategy": "Integrar lectura de noticias, blogs y políticas en modo lectura limpia con T/F/NG + evidencia",
+          "lessons": [
+            {
+              "id": "ingles-b1-repaso-1",
+              "lessonId": "b1-repaso-1",
+              "file": "ingles/b1/repaso-1.html",
+              "shortTitle": "L13 · Repaso 1 (U1–U3)",
+              "title": "Nivel B1 · Repaso Acumulativo 1 (L13 · U1–U3)",
+              "kind": "review",
+              "prerequisites": [
+                "b1-u3-l4"
+              ],
+              "wordRange": [
+                300,
+                460
+              ],
+              "newGlosses": [
+                0,
+                2
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [
+                "\\bsince\\b",
+                "\\b(was|were|is|are)\\s+\\w+ed\\b",
+                "\\bwhich\\b",
+                "\\bused to\\b"
+              ],
+              "description": "Repaso integrador B1 U1–U3 (~350 palabras) con reciclaje de glosas y pregunta T/F/NG + evidencia.",
+              "keywords": [
+                "b1",
+                "repaso",
+                "l13",
+                "u1",
+                "u2",
+                "u3",
+                "not given",
+                "evidencia"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
