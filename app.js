@@ -416,36 +416,64 @@
       }
       const levels = Array.isArray(inglesManifest.levels) ? inglesManifest.levels : [];
       for (const lvl of levels) {
+        const levelNodeId = `ingles-level-${lvl.id}`;
+        const levelExpanded = expandedNodes.has(levelNodeId);
+        const levelListId = `nav-children-${levelNodeId}`;
         const units = Array.isArray(lvl.units) ? lvl.units : [];
-        for (const unit of units) {
-          const unitExpanded = expandedNodes.has(unit.id);
-          const unitLessonsHtml = (Array.isArray(unit.lessons) ? unit.lessons : [])
-            .map((l) => {
-              const mark = inglesDone.has(l.lessonId) ? "✓" : "";
-              const isCurrent = l.id === currentChapterId;
-              return `
-                <li>
-                  <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(l.id)}">
-                    <span class="nav-caret-spacer" aria-hidden="true"></span>
-                    <a href="#${escapeHtml(l.id)}" class="nav-label" data-id="${escapeHtml(l.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(l.shortTitle)}</a>
-                    <span class="nav-status-icon" aria-hidden="true">${mark}</span>
-                  </div>
-                </li>
-              `;
-            })
-            .join("");
-          inglesTreeHtml += `
-            <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(unit.id)}">
-              <div class="nav-row is-module">
-                <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unit.id)}" aria-label="Expandir o colapsar ${escapeHtml(unit.title)}">▸</button>
-                <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unit.id)}">${escapeHtml(unit.title)}</button>
-              </div>
-              <ul id="nav-children-${escapeHtml(unit.id)}" class="nav-list nav-children">
-                ${unitLessonsHtml}
-              </ul>
-            </li>
-          `;
-        }
+        let levelTotal = 0;
+        let levelCompleted = 0;
+        const levelPrefixRe = new RegExp(`^Nivel\\s+${lvl.code}\\s*[·–-]\\s*`, "i");
+        const unitsHtml = units
+          .map((unit) => {
+            const unitExpanded = expandedNodes.has(unit.id);
+            const unitLessons = Array.isArray(unit.lessons) ? unit.lessons : [];
+            const unitDoneCount = unitLessons.filter((l) => inglesDone.has(l.lessonId)).length;
+            levelTotal += unitLessons.length;
+            levelCompleted += unitDoneCount;
+            const unitMark = unitLessons.length > 0 && unitDoneCount === unitLessons.length ? "✓" : "";
+            const unitDisplayTitle = (unit.title || "").replace(levelPrefixRe, "").trim() || unit.title;
+            const unitLessonsHtml = unitLessons
+              .map((l) => {
+                const mark = inglesDone.has(l.lessonId) ? "✓" : "";
+                const isCurrent = l.id === currentChapterId;
+                return `
+                  <li>
+                    <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(l.id)}">
+                      <span class="nav-caret-spacer" aria-hidden="true"></span>
+                      <a href="#${escapeHtml(l.id)}" class="nav-label" data-id="${escapeHtml(l.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(l.shortTitle)}</a>
+                      <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+                    </div>
+                  </li>
+                `;
+              })
+              .join("");
+            return `
+              <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(unit.id)}">
+                <div class="nav-row is-module">
+                  <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unit.id)}" aria-label="Expandir o colapsar ${escapeHtml(unit.title)}">▸</button>
+                  <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unit.id)}">${escapeHtml(unitDisplayTitle)}</button>
+                  <span class="nav-status-icon" aria-hidden="true">${unitMark}</span>
+                </div>
+                <ul id="nav-children-${escapeHtml(unit.id)}" class="nav-list nav-children">
+                  ${unitLessonsHtml}
+                </ul>
+              </li>
+            `;
+          })
+          .join("");
+        const levelMark = levelTotal > 0 && levelCompleted === levelTotal ? "✓" : "";
+        inglesTreeHtml += `
+          <li class="nav-group ${levelExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(levelNodeId)}">
+            <div class="nav-row is-module nav-track-row">
+              <button type="button" class="nav-toggle-caret" aria-expanded="${levelExpanded ? "true" : "false"}" aria-controls="${escapeHtml(levelListId)}" aria-label="Expandir o colapsar ${escapeHtml(lvl.title)}">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${levelExpanded ? "true" : "false"}" aria-controls="${escapeHtml(levelListId)}">📁 ${escapeHtml(lvl.title)}</button>
+              <span class="nav-status-icon" aria-hidden="true">${levelMark}</span>
+            </div>
+            <ul id="${escapeHtml(levelListId)}" class="nav-list nav-children">
+              ${unitsHtml}
+            </ul>
+          </li>
+        `;
       }
     } else {
       inglesTreeHtml = `<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">Cargando temario...</span></div></li>`;
@@ -910,6 +938,7 @@
     document.title = `${meta.title} — Libro de Python`;
 
     expandedNodes.add("course-ingles");
+    if (meta.levelId) expandedNodes.add(`ingles-level-${meta.levelId}`);
     if (meta.unitId) expandedNodes.add(meta.unitId);
     renderSidebar();
 
