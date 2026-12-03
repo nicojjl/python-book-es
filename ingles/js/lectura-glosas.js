@@ -444,7 +444,7 @@
       if (summaryEl) {
         summaryEl.textContent = `Resultado: ${score}/${qs.length} respuestas correctas (${pct}%).` +
           (btn.dataset.examMode === "true"
-            ? (passed ? " ¡Aprobado (>= 80%)!" : " No alcanzado el 80% (mínimo 8/10). Puedes intentar la versión paralela.")
+            ? (passed ? " ¡Aprobado (>= 80%)!" : ` No alcanzado el 80% (mínimo ${Math.ceil(qs.length * passThreshold)}/${qs.length}). Puedes intentar la versión paralela.`)
             : "");
       }
       const passBox = document.getElementById("exam-pass-box");

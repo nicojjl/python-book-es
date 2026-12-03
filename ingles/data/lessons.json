@@ -39,7 +39,7 @@
         1,
         2
       ],
-      "minCoverage": 98.0,
+      "minCoverage": 98,
       "questions": 5
     },
     "A2": {
@@ -56,10 +56,10 @@
         1,
         3
       ],
-      "minCoverage": 98.0,
+      "minCoverage": 98,
       "ngslBandLimit": 1000,
       "questions": 5,
-      "maxUnitBiasPct": 40.0
+      "maxUnitBiasPct": 40
     },
     "B1": {
       "wordRange": [
@@ -75,7 +75,7 @@
         1,
         3
       ],
-      "minCoverage": 97.0,
+      "minCoverage": 97,
       "questions": 5
     },
     "B2": {
@@ -109,7 +109,7 @@
         1,
         3
       ],
-      "minCoverage": 96.0,
+      "minCoverage": 96,
       "questions": 5
     },
     "C2": {
@@ -2056,6 +2056,374 @@
                 "helpful",
                 "prompt"
               ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u9",
+          "title": "Nivel A2 · Unidad 9",
+          "theme": "Normas y avisos",
+          "grammar": "must/mustn't, can/may, prohibiciones (do not, allowed)",
+          "strategy": "Identificar rápidamente qué es obligatorio, permitido o prohibido en reglamentos y avisos",
+          "lessons": [
+            {
+              "id": "ingles-a2-u9-l1",
+              "lessonId": "a2-u9-l1",
+              "file": "ingles/a2/u9-l1.html",
+              "shortTitle": "L27 · Reglas de convivencia",
+              "title": "Nivel A2 · U9-L1 (L27): Reglas de convivencia",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-repaso-2"
+              ],
+              "requiredPatterns": [
+                "\\bmust\\b",
+                "\\bmustn't\\b",
+                "\\ballowed\\b",
+                "\\bdo not\\b"
+              ],
+              "description": "Reglas de convivencia de edificio y residencia estudiantil con must/mustn’t, allowed y do not.",
+              "keywords": [
+                "a2",
+                "u9",
+                "normas",
+                "convivencia",
+                "must",
+                "mustnt",
+                "allowed",
+                "prohibiciones"
+              ]
+            },
+            {
+              "id": "ingles-a2-u9-l2",
+              "lessonId": "a2-u9-l2",
+              "file": "ingles/a2/u9-l2.html",
+              "shortTitle": "L28 · Avisos de seguridad",
+              "title": "Nivel A2 · U9-L2 (L28): Avisos de seguridad",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u9-l1"
+              ],
+              "requiredPatterns": [
+                "\\bmust\\b",
+                "\\bmustn't\\b",
+                "\\bmay\\b",
+                "\\bdo not\\b"
+              ],
+              "description": "Avisos de seguridad en laboratorio y taller con must/mustn’t, may y señales de peligro.",
+              "keywords": [
+                "a2",
+                "u9",
+                "seguridad",
+                "laboratorio",
+                "warning",
+                "safety",
+                "must",
+                "may"
+              ]
+            },
+            {
+              "id": "ingles-a2-u9-l3",
+              "lessonId": "a2-u9-l3",
+              "file": "ingles/a2/u9-l3.html",
+              "shortTitle": "L29 · Normas de espacio y app",
+              "title": "Nivel A2 · U9-L3 (L29): Normas de espacio y app",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u9-l2"
+              ],
+              "requiredPatterns": [
+                "\\bmay\\b",
+                "\\bcan\\b",
+                "\\bmust\\b",
+                "\\ballowed\\b"
+              ],
+              "description": "Normas breves de biblioteca y plataforma digital con can/may, must/mustn’t y allowed.",
+              "keywords": [
+                "a2",
+                "u9",
+                "normas",
+                "app",
+                "biblioteca",
+                "privacy",
+                "permission",
+                "allowed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u10",
+          "title": "Nivel A2 · Unidad 10",
+          "theme": "Tecnología cotidiana (hilo técnico A2)",
+          "grammar": "Condicionales cero y primero (If you click… / will)",
+          "strategy": "Leer un mensaje de error de izquierda a derecha: qué falló y qué hacer",
+          "lessons": [
+            {
+              "id": "ingles-a2-u10-l1",
+              "lessonId": "a2-u10-l1",
+              "file": "ingles/a2/u10-l1.html",
+              "shortTitle": "L30 · Instrucciones de apps",
+              "title": "Nivel A2 · U10-L1 (L30): Instrucciones de apps",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u9-l3"
+              ],
+              "requiredPatterns": [
+                "\\bif you\\b",
+                "\\bdownload\\b",
+                "\\bpassword\\b",
+                "\\bupdate\\b"
+              ],
+              "description": "Instrucciones de instalación y actualización de apps con condicionales cero/primero.",
+              "keywords": [
+                "a2",
+                "u10",
+                "tecnologia",
+                "download",
+                "password",
+                "update",
+                "file",
+                "if"
+              ]
+            },
+            {
+              "id": "ingles-a2-u10-l2",
+              "lessonId": "a2-u10-l2",
+              "file": "ingles/a2/u10-l2.html",
+              "shortTitle": "L31 · Pantallas de ajustes",
+              "title": "Nivel A2 · U10-L2 (L31): Pantallas de ajustes",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u10-l1"
+              ],
+              "requiredPatterns": [
+                "\\bif you\\b",
+                "\\bsettings\\b",
+                "\\bwill\\b"
+              ],
+              "description": "Pantallas de configuración, notificaciones y modo sin conexión con If + will.",
+              "keywords": [
+                "a2",
+                "u10",
+                "settings",
+                "ajustes",
+                "battery",
+                "storage",
+                "offline",
+                "sync"
+              ]
+            },
+            {
+              "id": "ingles-a2-u10-l3",
+              "lessonId": "a2-u10-l3",
+              "file": "ingles/a2/u10-l3.html",
+              "shortTitle": "L32 · Mensajes de error",
+              "title": "Nivel A2 · U10-L3 (L32): Mensajes de error simples",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u10-l2"
+              ],
+              "requiredPatterns": [
+                "\\berror\\b",
+                "\\bconnection\\b",
+                "\\bif\\b"
+              ],
+              "description": "Estrategia para leer mensajes de error de izquierda a derecha identificando qué falló y qué hacer.",
+              "keywords": [
+                "a2",
+                "u10",
+                "error",
+                "connection",
+                "timeout",
+                "retry",
+                "restart",
+                "tecnico"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-u11",
+          "title": "Nivel A2 · Unidad 11",
+          "theme": "Narrar, conectar y correos básicos",
+          "grammar": "Pasado continuo (while) y conectores (and, but, because, so, then, after that)",
+          "strategy": "Seguir causa-efecto y secuencia temporal en narraciones, noticias y correos",
+          "lessons": [
+            {
+              "id": "ingles-a2-u11-l1",
+              "lessonId": "a2-u11-l1",
+              "file": "ingles/a2/u11-l1.html",
+              "shortTitle": "L33 · Cuento breve",
+              "title": "Nivel A2 · U11-L1 (L33): Cuento breve",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u10-l3"
+              ],
+              "requiredPatterns": [
+                "\\bwhile\\b",
+                "\\bwas\\s+\\w+ing\\b",
+                "\\bbecause\\b",
+                "\\bafter that\\b"
+              ],
+              "description": "Cuento breve con pasado continuo (while) y conectores (because, so, then, after that).",
+              "keywords": [
+                "a2",
+                "u11",
+                "cuento",
+                "narrar",
+                "while",
+                "pasado continuo",
+                "conectores"
+              ]
+            },
+            {
+              "id": "ingles-a2-u11-l2",
+              "lessonId": "a2-u11-l2",
+              "file": "ingles/a2/u11-l2.html",
+              "shortTitle": "L34 · Noticia de 5 líneas",
+              "title": "Nivel A2 · U11-L2 (L34): Noticia breve de 5 líneas",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u11-l1"
+              ],
+              "requiredPatterns": [
+                "\\bwhile\\b",
+                "\\bwere\\s+\\w+ing\\b",
+                "\\bso\\b",
+                "\\bthen\\b"
+              ],
+              "description": "Noticias breves de 5 líneas con pasado continuo y conectores de secuencia y resultado.",
+              "keywords": [
+                "a2",
+                "u11",
+                "noticia",
+                "headline",
+                "while",
+                "conectores",
+                "cronica"
+              ]
+            },
+            {
+              "id": "ingles-a2-u11-l3",
+              "lessonId": "a2-u11-l3",
+              "file": "ingles/a2/u11-l3.html",
+              "shortTitle": "L35 · Correos informales y formales",
+              "title": "Nivel A2 · U11-L3 (L35): Correos informales y formales",
+              "kind": "lesson",
+              "prerequisites": [
+                "a2-u11-l2"
+              ],
+              "requiredPatterns": [
+                "\\bbecause\\b",
+                "\\bso\\b",
+                "\\bregards\\b",
+                "\\bsincerely\\b"
+              ],
+              "description": "Contraste entre correo informal a un amigo y correo formal a una universidad.",
+              "keywords": [
+                "a2",
+                "u11",
+                "correos",
+                "email",
+                "formal",
+                "informal",
+                "regards",
+                "sincerely"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a2-evaluacion-unit",
+          "title": "Nivel A2 · Evaluación Final (L36)",
+          "theme": "Evaluación integral de cierre A2 (versiones paralelas A y B)",
+          "grammar": "Integración completa de Nivel A2 (U1–U11)",
+          "strategy": "Lectura autónoma de 3 textos inéditos sin glosas, 15 preguntas, 25 minutos, pase >= 80 % (12/15)",
+          "lessons": [
+            {
+              "id": "ingles-a2-evaluacion-a",
+              "lessonId": "a2-evaluacion-a",
+              "file": "ingles/a2/evaluacion-a.html",
+              "shortTitle": "L36 · Evaluación Final A2 (A)",
+              "title": "Nivel A2 · Evaluación Final · Versión A (L36)",
+              "kind": "exam",
+              "prerequisites": [
+                "a2-u11-l3"
+              ],
+              "requiredPatterns": [
+                "\\bwhile\\b",
+                "\\bmust\\b",
+                "\\bif\\b"
+              ],
+              "description": "Examen final A2 Versión A: 3 textos inéditos (~600 palabras), 15 preguntas sin glosas, 25 min, pase >= 80 % (12/15).",
+              "keywords": [
+                "a2",
+                "evaluacion",
+                "examen",
+                "l36",
+                "version a",
+                "b1"
+              ],
+              "wordRange": [
+                520,
+                680
+              ],
+              "minMicrotexts": 3,
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "questions": 15,
+              "passThreshold": 0.8,
+              "durationMin": 25,
+              "parallelId": "ingles-a2-evaluacion-b"
+            },
+            {
+              "id": "ingles-a2-evaluacion-b",
+              "lessonId": "a2-evaluacion-b",
+              "file": "ingles/a2/evaluacion-b.html",
+              "shortTitle": "L36 · Evaluación Final A2 (B)",
+              "title": "Nivel A2 · Evaluación Final · Versión B (L36)",
+              "kind": "exam",
+              "prerequisites": [
+                "a2-u11-l3"
+              ],
+              "requiredPatterns": [
+                "\\bshould\\b",
+                "\\bmust\\b",
+                "\\bif\\b"
+              ],
+              "description": "Examen final A2 Versión B (paralela): 3 textos inéditos distintos (~600 palabras), 15 preguntas sin glosas, 25 min, pase >= 80 % (12/15).",
+              "keywords": [
+                "a2",
+                "evaluacion",
+                "examen",
+                "l36",
+                "version b",
+                "reintento"
+              ],
+              "wordRange": [
+                520,
+                680
+              ],
+              "minMicrotexts": 3,
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "questions": 15,
+              "passThreshold": 0.8,
+              "durationMin": 25,
+              "parallelId": "ingles-a2-evaluacion-a"
             }
           ]
         }
