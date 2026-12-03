@@ -167,6 +167,219 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-a1-u2",
+          "code": "U2",
+          "title": "Nivel A1 · Unidad 2",
+          "topic": "Yo y los demás: perfiles, formularios y tarjetas de identificación",
+          "grammar": [
+            "to be negativo (isn't / aren't)",
+            "to be en pregunta (Is she...? / Are you...?)",
+            "posesivos (my / your / his / her)",
+            "demostrativos (this / that)"
+          ],
+          "requiredPatterns": [
+            "\\b(isn't|aren't)\\b",
+            "\\b(Is|Are)\\s+(she|he|you|it|this|that)\\b",
+            "\\b(my|your|his|her)\\b",
+            "\\b(this|that)\\b"
+          ],
+          "strategy": "Distinguir pregunta vs. afirmación al leer formularios y fichas",
+          "prerequisites": ["a1-u1-l3"],
+          "lessons": [
+            {
+              "id": "ingles-a1-u2-l1",
+              "lessonId": "a1-u2-l1",
+              "file": "ingles/a1/u2-l1.html",
+              "shortTitle": "L4 · Perfil de estudiante",
+              "title": "Inglés A1 · U2-L1: Perfil de estudiante",
+              "wordRange": [80, 120],
+              "grammar": "to be negativo (isn't / aren't), preguntas (Is she...?), posesivos (my/your/his/her), demostrativos (this/that)",
+              "strategy": "Extraer país, edad y profesión en perfiles breves; falso amigo career",
+              "prerequisites": ["a1-u1-l3"],
+              "vocab": [
+                "country",
+                "city",
+                "age",
+                "years",
+                "work",
+                "job",
+                "teacher",
+                "engineer",
+                "career"
+              ]
+            },
+            {
+              "id": "ingles-a1-u2-l2",
+              "lessonId": "a1-u2-l2",
+              "file": "ingles/a1/u2-l2.html",
+              "shortTitle": "L5 · Formulario de registro",
+              "title": "Inglés A1 · U2-L2: Formulario de registro",
+              "wordRange": [80, 120],
+              "grammar": "Preguntas con Are you...? / Is this...? frente a afirmaciones en formularios",
+              "strategy": "Distinguir pregunta vs. afirmación al leer campos de registro; falso amigo direction",
+              "prerequisites": ["a1-u2-l1"],
+              "vocab": [
+                "first",
+                "last",
+                "full",
+                "home",
+                "address",
+                "phone",
+                "live",
+                "study",
+                "direction"
+              ]
+            },
+            {
+              "id": "ingles-a1-u2-l3",
+              "lessonId": "a1-u2-l3",
+              "file": "ingles/a1/u2-l3.html",
+              "shortTitle": "L6 · Tarjeta de identificación",
+              "title": "Inglés A1 · U2-L3: Tarjeta de identificación",
+              "wordRange": [80, 120],
+              "grammar": "Consolidación de isn't/aren't, preguntas con to be, posesivos y this/that",
+              "strategy": "Verificar identidad y vigencia en tarjetas oficiales; falso amigo assist",
+              "prerequisites": ["a1-u2-l2"],
+              "vocab": [
+                "team",
+                "member",
+                "new",
+                "same",
+                "front",
+                "back",
+                "valid",
+                "check",
+                "assist"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-u3",
+          "code": "U3",
+          "title": "Nivel A1 · Unidad 3",
+          "topic": "Familia y personas: árbol familiar, fotos y contacto de emergencia",
+          "grammar": [
+            "have / has",
+            "posesivo 's (Ana's sister)",
+            "plural regular -s",
+            "artículos a / an / the"
+          ],
+          "requiredPatterns": [
+            "\\b(have|has)\\b",
+            "[A-Za-z]+'s\\b",
+            "\\b(a|an|the)\\b"
+          ],
+          "strategy": "Seguir relaciones familiares y atributos físicos en fichas y pies de foto",
+          "prerequisites": ["a1-u2-l3"],
+          "lessons": [
+            {
+              "id": "ingles-a1-u3-l1",
+              "lessonId": "a1-u3-l1",
+              "file": "ingles/a1/u3-l1.html",
+              "shortTitle": "L7 · Árbol familiar",
+              "title": "Inglés A1 · U3-L1: Árbol familiar",
+              "wordRange": [80, 120],
+              "grammar": "have/has, posesivo 's (Ana's sister), plural -s y artículos a/an/the",
+              "strategy": "Mapear parentescos con posesivo 's; falso amigo parents",
+              "prerequisites": ["a1-u2-l3"],
+              "vocab": [
+                "mother",
+                "father",
+                "sister",
+                "brother",
+                "son",
+                "daughter",
+                "house",
+                "small",
+                "parents"
+              ]
+            },
+            {
+              "id": "ingles-a1-u3-l2",
+              "lessonId": "a1-u3-l2",
+              "file": "ingles/a1/u3-l2.html",
+              "shortTitle": "L8 · Foto de equipo y familia",
+              "title": "Inglés A1 · U3-L2: Foto de equipo y familia",
+              "wordRange": [80, 120],
+              "grammar": "Adjetivos antes del sustantivo, colores, have/has y posesivo 's",
+              "strategy": "Identificar personas por rasgos y colores en un pie de foto; falso amigo sensible",
+              "prerequisites": ["a1-u3-l1"],
+              "vocab": [
+                "tall",
+                "young",
+                "old",
+                "kind",
+                "blue",
+                "red",
+                "green",
+                "black",
+                "white",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-a1-u3-l3",
+              "lessonId": "a1-u3-l3",
+              "file": "ingles/a1/u3-l3.html",
+              "shortTitle": "L9 · Contacto de emergencia",
+              "title": "Inglés A1 · U3-L3: Contacto de emergencia",
+              "wordRange": [80, 120],
+              "grammar": "Consolidación de have/has, posesivo 's, plural -s y artículos a/an/the",
+              "strategy": "Ubicar persona, relación y teléfono en fichas de emergencia; falso amigo familiar",
+              "prerequisites": ["a1-u3-l2"],
+              "vocab": [
+                "wife",
+                "husband",
+                "friend",
+                "call",
+                "person",
+                "near",
+                "always",
+                "fast",
+                "familiar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-a1-repaso-1-unit",
+          "code": "R1",
+          "title": "Nivel A1 · Repaso 1 (U1–U3)",
+          "topic": "Repaso acumulativo de Unidades 1 a 3",
+          "grammar": [
+            "to be (afirmativo, negativo, pregunta)",
+            "posesivos, demostrativos, have/has, posesivo 's, plural -s, a/an/the"
+          ],
+          "requiredPatterns": [
+            "\\b(isn't|aren't)\\b",
+            "\\b(have|has)\\b",
+            "[A-Za-z]+'s\\b"
+          ],
+          "strategy": "Lectura integrada de textos cotidianos reciclando vocabulario U1–U3",
+          "prerequisites": ["a1-u3-l3"],
+          "lessons": [
+            {
+              "id": "ingles-a1-repaso-1",
+              "lessonId": "a1-repaso-1",
+              "file": "ingles/a1/repaso-1.html",
+              "shortTitle": "L10 · Repaso Acumulativo 1",
+              "title": "Inglés A1 · L10: Repaso Acumulativo 1 (U1–U3)",
+              "kind": "review",
+              "wordRange": [85, 130],
+              "newGlosses": [0, 2],
+              "trapGlosses": [0, 1],
+              "grammar": "Integración de to be (afirmativo/negativo/pregunta), posesivos, demostrativos, have/has, 's, plural -s y a/an/the",
+              "strategy": "Reciclaje de vocabulario U1–U3 en 3 textos nuevos + práctica Leitner",
+              "prerequisites": ["a1-u3-l3"],
+              "vocab": [
+                "together",
+                "ready"
+              ]
+            }
+          ]
         }
       ]
     }

@@ -128,10 +128,16 @@ for (const entry of LESSON_ENTRIES) {
   // 3. Cobertura léxica efectiva (base + cognados + vocabulario acumulado + glosas de esta lección)
   const glosadasNow = new Set([...newTerms, ...trapTerms]);
   const unknown = [];
+  const isKnown = (w) => BASE_KNOWN.has(w) || taughtVocab.has(w) || glosadasNow.has(w);
   for (const tok of wordTokens) {
     if (/^[A-Z]$/.test(tok)) continue;
     const low = tok.toLowerCase();
-    if (BASE_KNOWN.has(low) || taughtVocab.has(low) || glosadasNow.has(low)) continue;
+    if (isKnown(low)) continue;
+    // Posesivo 's (p. ej. Ana's, mother's) y plural regular -s / -es sobre raíz ya conocida
+    if (low.endsWith("'s") && isKnown(low.slice(0, -2))) continue;
+    if (low.endsWith("s") && low.length > 3 && isKnown(low.slice(0, -1))) continue;
+    if (low.endsWith("es") && low.length > 4 && isKnown(low.slice(0, -2))) continue;
+    if (low.endsWith("ies") && low.length > 4 && isKnown(low.slice(0, -3) + "y")) continue;
     unknown.push(tok);
   }
   const coverage = ((totalWords - unknown.length) / Math.max(1, totalWords)) * 100;
