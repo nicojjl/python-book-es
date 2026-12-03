@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lectura en Inglés A1 · U9-L3: Mensajes y botones UI</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="a1-u9-l3">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article">
+      <h1>Nivel A1 · Unidad 9 · Lección 3 (L29): SMS, postal, correo y barra UI</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span>⏱ 25 minutos</span>
+          <span>📖 Nivel A1 · 3 microtextos emparejados (~96 palabras)</span>
+          <span>🎯 Solo lectura · Prerrequisito: A1 U9-L2</span>
+        </div>
+        <strong>Al terminar esta lección podrás:</strong>
+        <ul>
+          <li>Leer una postal breve, un correo de 3 líneas y una barra real de botones UI (<code>Save</code>, <code>Open</code>, <code>Close</code>, <code>Delete</code>, <code>Cancel</code>, <code>Send</code>).</li>
+          <li>Consolidar presente continuo (<code>I am writing</code>, <code>She is sending</code>) y saludos/despedidas breves (<code>Meet you soon</code>, <code>Bye</code>).</li>
+          <li>Evitar el falso amigo <code>record</code> (<em>registrar / grabar</em>, no <em>recordar</em> = <code>remember</code>).</li>
+        </ul>
+      </section>
+
+      <p class="lesson-hook">Con esta lección cierras todo el contenido nuclear de A1: mensajes cortos (SMS, postal y correo de 3 líneas) junto a los 6 botones universales que ves cada día en cualquier aplicación en inglés.</p>
+
+      <!-- 1. Calentamiento Leitner -->
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <!-- 2. Pre-lectura -->
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Pre-lectura (2 min)</span>
+        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <label for="pre-read-input">Vas a leer una postal, un correo de 3 líneas y la barra de botones de un editor. ¿Qué diferencia peligrosa hay entre Cancel y Delete?</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: Cancel cancela la acción actual y Delete borra el archivo..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
+        <div id="pre-read-model" class="model-reveal"><strong>Barra UI esencial:</strong> <code>Save</code> (guardar), <code>Open</code> (abrir), <code>Close</code> (cerrar), <code>Delete</code> (borrar), <code>Cancel</code> (cancelar), <code>Send</code> (enviar).</div>
+      </section>
+
+      <!-- 3. Lectura -->
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Inferencia simple</span>
+        <h2 id="stage-3" style="margin-top: 4px;">Postal, correo de 3 líneas y barra de botones UI</h2>
+        <p class="status-bar" style="margin-top: 0;">
+          Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
+        </p>
+
+        <div class="microtexts-grid">
+          <div class="microtext-card">
+            <div class="microtext-label">Texto A · Postal y SMS</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Postcard from Valparaíso</strong></p>
+              <p>Hi Luis! I am <button type="button" class="gloss-btn" data-kind="new" data-term="write" data-es="escribir" data-colloc="writing a postcard">writing</button> from a sunny square. My sister is wearing a warm jacket.</p>
+              <p>Meet you <button type="button" class="gloss-btn" data-kind="new" data-term="soon" data-es="pronto" data-colloc="meet you soon">soon</button>! <button type="button" class="gloss-btn" data-kind="new" data-term="Bye" data-es="chao / adiós" data-colloc="bye for now">Bye</button> — Ana.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto B · Correo de 3 líneas</div>
+            <div class="microtext-body" lang="en">
+              <p><strong><button type="button" class="gloss-btn" data-kind="seen" data-term="Email" data-es="correo" data-colloc="short email">Email</button> <button type="button" class="gloss-btn" data-kind="new" data-term="Draft" data-es="borrador" data-colloc="email draft">Draft</button></strong></p>
+              <p>Hello Team, I am <button type="button" class="gloss-btn" data-kind="new" data-term="send" data-es="enviar" data-colloc="sending a file">sending</button> the new Python <button type="button" class="gloss-btn" data-kind="new" data-term="file" data-es="archivo" data-colloc="Python file">file</button> today.</p>
+              <p>Please <button type="button" class="gloss-btn" data-kind="seen" data-term="open" data-es="abrir" data-colloc="open the file">open</button> and <button type="button" class="gloss-btn" data-kind="seen" data-term="check" data-es="revisar" data-colloc="check the file">check</button> Version 2 before Friday. Bye, Mateo. Our Python team is working on Floor 2 today and we are ready for Friday.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto C · Barra de botones UI</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Action Bar (<button type="button" class="gloss-btn" data-kind="seen" data-term="Screen" data-es="pantalla" data-colloc="on screen">Screen</button>)</strong></p>
+              <p>[ <button type="button" class="gloss-btn" data-kind="seen" data-term="Save" data-es="guardar" data-colloc="Save file">Save</button> ] · [ Open ] · [ <button type="button" class="gloss-btn" data-kind="seen" data-term="Close" data-es="cerrar" data-colloc="Close window">Close</button> ] · [ <button type="button" class="gloss-btn" data-kind="new" data-term="Delete" data-es="borrar / eliminar" data-colloc="Delete draft">Delete</button> ] · [ <button type="button" class="gloss-btn" data-kind="new" data-term="Cancel" data-es="cancelar" data-colloc="Cancel action">Cancel</button> ] · [ Send ]</p>
+              <p>Click Save to <button type="button" class="gloss-btn" data-kind="trap" data-term="record" data-es="registrar / grabar (NO recordar)" data-colloc="record your draft" data-note="Recordar en memoria se dice &#x27;remember&#x27;.">record</button> your draft. Do not click Delete on a valid file! You can open, check, and send your message from the same screen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Comprensión -->
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
+        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. (Postal) ¿Qué está haciendo Ana en el Texto A?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: quien envía el archivo es Mateo en el Texto B."><input type="radio" name="q1" value="a" /> Enviando un archivo de Python.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;I am writing from a sunny square&#x27;."><input type="radio" name="q1" value="b" /> Escribiendo una postal desde una plaza soleada.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: eso aparece como advertencia en el Texto C."><input type="radio" name="q1" value="c" /> Borrando un borrador viejo.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>2. (Falso amigo) En el Texto C, «Click Save to record your draft» significa:</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: recordar en la mente se dice &#x27;remember&#x27;, no &#x27;record&#x27;."><input type="radio" name="q2" value="a" /> Pulsa Save para recordar tu contraseña.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: para borrar existe &#x27;Delete&#x27;."><input type="radio" name="q2" value="b" /> Pulsa Save para borrar tu borrador.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Record&#x27; significa registrar o grabar datos."><input type="radio" name="q2" value="c" /> Pulsa Save para registrar/guardar tu borrador.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>3. (Inferencia simple) Mateo terminó de revisar su correo de 3 líneas en el Texto B y quiere que el equipo lo reciba ahora. ¿Qué botón de la barra UI debe pulsar?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Send&#x27; envía el correo al equipo."><input type="radio" name="q3" value="a" /> Send.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: &#x27;Delete&#x27; eliminaría el borrador."><input type="radio" name="q3" value="b" /> Delete.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: &#x27;Cancel&#x27; cancelaría la acción sin enviarlo."><input type="radio" name="q3" value="c" /> Cancel.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. (Detalle) ¿Antes de qué día pide Mateo revisar la Versión 2?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: el correo menciona el viernes."><input type="radio" name="q4" value="a" /> Antes del lunes.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;check Version 2 before Friday&#x27;."><input type="radio" name="q4" value="b" /> Antes del viernes.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: pide revisarla antes del viernes."><input type="radio" name="q4" value="c" /> Antes del domingo.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. (Despedidas) ¿Qué significa «Meet you soon! Bye» en el Texto A?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Meet you soon&#x27; = nos vemos pronto; &#x27;Bye&#x27; = chao/adiós."><input type="radio" name="q5" value="a" /> ¡Nos vemos pronto! Chao.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: es una despedida cordial, no una instrucción técnica."><input type="radio" name="q5" value="b" /> Abre el archivo pronto.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: corresponde al cierre afectuoso de la postal."><input type="radio" name="q5" value="c" /> Envía el correo ahora.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+      </section>
+
+      <!-- 5. Vocabulario -->
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
+        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="delete" data-vocab-es="borrar / eliminar"><div class="vocab-word">delete</div><div class="vocab-es">borrar / eliminar</div><div class="vocab-colloc">do not delete</div><div class="vocab-ex">Do not click Delete on a valid file!</div></div>
+          <div class="vocab-card" data-vocab-term="cancel" data-vocab-es="cancelar"><div class="vocab-word">cancel</div><div class="vocab-es">cancelar</div><div class="vocab-colloc">Cancel button</div><div class="vocab-ex">Buttons: Delete, Cancel, Send.</div></div>
+          <div class="vocab-card" data-vocab-term="send" data-vocab-es="enviar"><div class="vocab-word">send</div><div class="vocab-es">enviar</div><div class="vocab-colloc">sending a file</div><div class="vocab-ex">I am sending the new Python file.</div></div>
+          <div class="vocab-card" data-vocab-term="write" data-vocab-es="escribir"><div class="vocab-word">write</div><div class="vocab-es">escribir</div><div class="vocab-colloc">writing from Valparaíso</div><div class="vocab-ex">I am writing from a sunny square.</div></div>
+          <div class="vocab-card" data-vocab-term="soon" data-vocab-es="pronto"><div class="vocab-word">soon</div><div class="vocab-es">pronto</div><div class="vocab-colloc">meet you soon</div><div class="vocab-ex">Meet you soon!</div></div>
+          <div class="vocab-card" data-vocab-term="bye" data-vocab-es="chao / adiós"><div class="vocab-word">bye</div><div class="vocab-es">chao / adiós</div><div class="vocab-colloc">Bye — Ana</div><div class="vocab-ex">Meet you soon! Bye.</div></div>
+          <div class="vocab-card" data-vocab-term="draft" data-vocab-es="borrador"><div class="vocab-word">draft</div><div class="vocab-es">borrador</div><div class="vocab-colloc">email draft</div><div class="vocab-ex">Record your draft.</div></div>
+          <div class="vocab-card" data-vocab-term="file" data-vocab-es="archivo"><div class="vocab-word">file</div><div class="vocab-es">archivo</div><div class="vocab-colloc">Python file</div><div class="vocab-ex">Do not delete a valid file.</div></div>
+          <div class="vocab-card" data-vocab-term="record" data-vocab-es="registrar / grabar (NO recordar)"><div class="vocab-word">record <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">registrar / grabar (NO recordar)</div><div class="vocab-colloc">record your draft</div><div class="vocab-ex">Click Save to record your draft.</div></div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
+          <span id="save-vocab-status" class="status-bar" style="margin-left: 10px;"></span>
+        </div>
+      </section>
+
+      <!-- 6. Cierre -->
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
+        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <label for="summary-input">Escribe en español (1 frase) qué muestran la postal, el correo de Mateo y la barra de botones UI:</label>
+        <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Ana escribe una postal desde una plaza soleada de Valparaíso, Mateo envía un correo de 3 líneas con el archivo Python Versión 2 para revisar antes del viernes, y la barra UI ofrece Save (registrar borrador), Open, Close, Delete, Cancel y Send.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

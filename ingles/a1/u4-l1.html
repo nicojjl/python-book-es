@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lectura en Inglés A1 · U4-L1: Agenda diaria</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="a1-u4-l1">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article">
+      <h1>Nivel A1 · Unidad 4 · Lección 1 (L11): Agenda diaria</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <div class="lesson-meta-row">
+          <span>⏱ 25 minutos</span>
+          <span>📖 Nivel A1 · 3 microtextos emparejados (~95 palabras)</span>
+          <span>🎯 Solo lectura · Prerrequisito: A1 Repaso 1</span>
+        </div>
+        <strong>Al terminar esta lección podrás:</strong>
+        <ul>
+          <li>Escanear horas y rutinas en una agenda diaria (<code>wake up</code>, <code>eat</code>, <code>sleep</code>, <code>read</code>).</li>
+          <li>Reconocer el presente simple afirmativo y negativo (<code>don't / doesn't</code>) junto con <code>always / never</code>.</li>
+          <li>Evitar el falso amigo <code>lecture</code> (<em>conferencia / clase magistral</em>, no <em>lectura</em>).</li>
+        </ul>
+      </section>
+
+      <p class="lesson-hook">Al revisar la agenda de un curso o de un compañero, mirar primero las horas (<code>07:00</code>, <code>22:30</code>) y los marcadores <code>always / never / doesn't</code> te permite entender el ritmo del día en segundos.</p>
+
+      <!-- 1. Calentamiento Leitner -->
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <!-- 2. Pre-lectura -->
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Pre-lectura (2 min)</span>
+        <h2 id="stage-2" style="margin-top: 4px;">Predice antes de leer</h2>
+        <label for="pre-read-input">Vas a leer la agenda diaria de Ana, la rutina de Pablo y un aviso de clase. ¿Qué horas o verbos de rutina esperas localizar?</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2" placeholder="Ej.: despertar, comer, trabajar, estudiar, dormir..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="pre-read-model" data-label-show="👁 Ver pistas de pre-lectura" data-label-hide="Ocultar pistas">👁 Ver pistas de pre-lectura</button>
+        <div id="pre-read-model" class="model-reveal"><strong>Estrategia de escaneo:</strong> ubica primero las horas numéricas y los verbos clave (<code>wake up</code>, <code>eat</code>, <code>work</code>, <code>read</code>, <code>sleep</code>).</div>
+      </section>
+
+      <!-- 3. Lectura -->
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
+        <h2 id="stage-3" style="margin-top: 4px;">Agenda diaria y rutina de estudio</h2>
+        <p class="status-bar" style="margin-top: 0;">
+          Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
+        </p>
+
+        <div class="microtexts-grid">
+          <div class="microtext-card">
+            <div class="microtext-label">Texto A · Agenda de Ana</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Ana's Day Agenda</strong></p>
+              <p>07:00 — I <button type="button" class="gloss-btn" data-kind="seen" data-term="always" data-es="siempre" data-colloc="always wake up">always</button> <button type="button" class="gloss-btn" data-kind="new" data-term="wake" data-es="despertar" data-colloc="wake up">wake</button> <button type="button" class="gloss-btn" data-kind="new" data-term="up" data-es="arriba (wake up = despertarse)" data-colloc="wake up">up</button> <button type="button" class="gloss-btn" data-kind="new" data-term="early" data-es="temprano" data-colloc="wake up early">early</button> and <button type="button" class="gloss-btn" data-kind="new" data-term="eat" data-es="comer" data-colloc="eat early">eat</button>.</p>
+              <p>09:00 — I <button type="button" class="gloss-btn" data-kind="seen" data-term="work" data-es="trabajar" data-colloc="work at 09:00">work</button> at the central office. I don't <button type="button" class="gloss-btn" data-kind="seen" data-term="study" data-es="estudiar" data-colloc="study Python">study</button> in the morning.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto B · Rutina de Pablo</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Pablo's Note</strong></p>
+              <p>Pablo doesn't wake up early. He <button type="button" class="gloss-btn" data-kind="new" data-term="read" data-es="leer" data-colloc="read Python">reads</button> Python texts at 19:00 and has a digital <button type="button" class="gloss-btn" data-kind="trap" data-term="lecture" data-es="conferencia / clase magistral (NO lectura)" data-colloc="digital lecture" data-note="Lectura se dice &#x27;reading&#x27;.">lecture</button> at 20:00.</p>
+              <p>He <button type="button" class="gloss-btn" data-kind="new" data-term="never" data-es="nunca" data-colloc="never works">never</button> works at <button type="button" class="gloss-btn" data-kind="new" data-term="night" data-es="noche" data-colloc="at night">night</button>.</p>
+            </div>
+          </div>
+
+          <div class="microtext-card">
+            <div class="microtext-label">Texto C · Cierre del día</div>
+            <div class="microtext-body" lang="en">
+              <p><strong>Night Note</strong></p>
+              <p>22:30 — Ana and Pablo <button type="button" class="gloss-btn" data-kind="new" data-term="sleep" data-es="dormir" data-colloc="sleep at 22:30">sleep</button> early. They don't check email at night.</p>
+              <p>The lab doesn't open before 08:00. Read your day plan at Desk 4 in Building B.</p>
+            </div>
+          </div>
+        </div>
+        <div class="model-reveal" style="margin-top: 14px;">
+          <strong>Nota gramatical:</strong> Con <code>I / you / we / they</code> la negación usa <code>don't</code> (<code>I don't study</code>); con <code>he / she / it</code> usa <code>doesn't</code> (<code>Pablo doesn't wake up early</code>).
+        </div>
+      </section>
+
+      <!-- 4. Comprensión -->
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
+        <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. (Escaneo de horas) ¿A qué hora se despierta Ana en el Texto A?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: 08:00 es la hora en que abre el laboratorio."><input type="radio" name="q1" value="a" /> A las 08:00.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! Su agenda empieza: &#x27;07:00 — I always wake up early&#x27;."><input type="radio" name="q1" value="b" /> A las 07:00.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: a las 09:00 empieza a trabajar en la oficina."><input type="radio" name="q1" value="c" /> A las 09:00.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. (Negación don't/doesn't) ¿Cuándo NO estudia Ana según el Texto A?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! Dice expresamente &#x27;I don&#x27;t study in the morning&#x27;."><input type="radio" name="q2" value="a" /> En la mañana.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: lo que no hacen de noche es revisar correo."><input type="radio" name="q2" value="b" /> En la noche.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto no dice eso sobre Ana."><input type="radio" name="q2" value="c" /> Después de las 19:00.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. (Falso amigo) En el Texto B, ¿qué hace Pablo a las 20:00?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: &#x27;lecture&#x27; no es lectura (&#x27;reading&#x27;), sino clase o conferencia."><input type="radio" name="q3" value="a" /> Hace una lectura silenciosa.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto dice &#x27;He never works at night&#x27;."><input type="radio" name="q3" value="b" /> Trabaja en la oficina central.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Digital lecture&#x27; significa clase magistral o conferencia digital."><input type="radio" name="q3" value="c" /> Asiste a una clase magistral digital.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. (Adverbios) Según el Texto B, ¿con qué frecuencia trabaja Pablo de noche?</legend>
+          <label class="quiz-option" data-feedback="Incorrecto: el adverbio usado para trabajar de noche es &#x27;never&#x27;."><input type="radio" name="q4" value="a" /> Siempre.</label>
+          <label class="quiz-option" data-feedback="¡Correcto! &#x27;He never works at night&#x27;."><input type="radio" name="q4" value="b" /> Nunca.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: a las 22:30 duermen temprano."><input type="radio" name="q4" value="c" /> A las 22:30.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. (Verdadero/Falso) ¿Revisan Ana y Pablo el correo por la noche?</legend>
+          <label class="quiz-option" data-feedback="¡Correcto! El Texto C indica &#x27;They don&#x27;t check email at night&#x27;."><input type="radio" name="q5" value="a" /> Falso: no revisan correo de noche.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: a las 22:30 duermen."><input type="radio" name="q5" value="b" /> Verdadero: revisan correo a las 22:30.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el texto no afirma eso."><input type="radio" name="q5" value="c" /> Solo revisan correo antes de las 08:00.</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+      </section>
+
+      <!-- 5. Vocabulario -->
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario (4 min) · 8 palabras nuevas + 1 falso amigo</span>
+        <h2 id="stage-5" style="margin-top: 4px;">Palabras clave y colocaciones</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="wake" data-vocab-es="despertar"><div class="vocab-word">wake</div><div class="vocab-es">despertar</div><div class="vocab-colloc">wake up early</div><div class="vocab-ex">I always wake up early.</div></div>
+          <div class="vocab-card" data-vocab-term="up" data-vocab-es="arriba (wake up = despertarse)"><div class="vocab-word">up</div><div class="vocab-es">arriba (wake up = despertarse)</div><div class="vocab-colloc">wake up</div><div class="vocab-ex">Pablo doesn&#x27;t wake up early.</div></div>
+          <div class="vocab-card" data-vocab-term="eat" data-vocab-es="comer"><div class="vocab-word">eat</div><div class="vocab-es">comer</div><div class="vocab-colloc">eat early</div><div class="vocab-ex">I wake up and eat.</div></div>
+          <div class="vocab-card" data-vocab-term="sleep" data-vocab-es="dormir"><div class="vocab-word">sleep</div><div class="vocab-es">dormir</div><div class="vocab-colloc">sleep early</div><div class="vocab-ex">Ana and Pablo sleep early.</div></div>
+          <div class="vocab-card" data-vocab-term="read" data-vocab-es="leer"><div class="vocab-word">read</div><div class="vocab-es">leer</div><div class="vocab-colloc">read texts</div><div class="vocab-ex">He reads Python texts at 19:00.</div></div>
+          <div class="vocab-card" data-vocab-term="night" data-vocab-es="noche"><div class="vocab-word">night</div><div class="vocab-es">noche</div><div class="vocab-colloc">at night</div><div class="vocab-ex">He never works at night.</div></div>
+          <div class="vocab-card" data-vocab-term="never" data-vocab-es="nunca"><div class="vocab-word">never</div><div class="vocab-es">nunca</div><div class="vocab-colloc">never works</div><div class="vocab-ex">He never works at night.</div></div>
+          <div class="vocab-card" data-vocab-term="early" data-vocab-es="temprano"><div class="vocab-word">early</div><div class="vocab-es">temprano</div><div class="vocab-colloc">wake up early</div><div class="vocab-ex">I always wake up early.</div></div>
+          <div class="vocab-card" data-vocab-term="lecture" data-vocab-es="conferencia / clase magistral (NO lectura)"><div class="vocab-word">lecture <span style="font-size:0.75rem;color:var(--danger);">(trampa)</span></div><div class="vocab-es">conferencia / clase magistral (NO lectura)</div><div class="vocab-colloc">digital lecture</div><div class="vocab-ex">He attends a digital lecture at 20:00.</div></div>
+        </div>
+        <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="save-all-vocab-btn" class="ctrl-btn">🧠 Guardar las 9 tarjetas en Leitner</button>
+          <span id="save-vocab-status" class="status-bar" style="margin-top:0;"></span>
+        </div>
+      </section>
+
+      <!-- 6. Cierre -->
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre (2 min) · Resumen en español</span>
+        <h2 id="stage-6" style="margin-top: 4px;">Resume lo leído en una frase</h2>
+        <label for="summary-input">Escribe en español (1 frase) la rutina diaria de Ana y Pablo:</label>
+        <textarea id="summary-input" class="reading-textarea" rows="2" placeholder="Escribe tu resumen en español antes de revelar el modelo..."></textarea>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="👁 Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">👁 Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" style="color:var(--danger);" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Ana siempre se despierta temprano (07:00), trabaja a las 09:00 y no estudia de mañana; Pablo lee a las 19:00, asiste a una clase a las 20:00, nunca trabaja de noche y ambos duermen a las 22:30.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>
