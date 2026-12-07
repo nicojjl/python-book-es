@@ -4258,6 +4258,406 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-b2-u4",
+          "title": "Nivel B2 · Unidad 4",
+          "theme": "Sociedad, política y derechos",
+          "grammar": "Lenguaje valorativo, metáforas y modalización para marcar una postura",
+          "strategy": "Comparar tesis contrapuestas y detectar sesgo, tono y lenguaje emocionalmente cargado.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u4-l1",
+              "lessonId": "b2-u4-l1",
+              "file": "ingles/b2/u4-l1.html",
+              "shortTitle": "L14 · Dos editoriales · Reuniones del concejo en línea",
+              "title": "Nivel B2 · L14 · Dos editoriales · Reuniones del concejo en línea",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-repaso-1"
+              ],
+              "requiredPatterns": [],
+              "minMicrotexts": 2,
+              "description": "Un editorial prioriza ampliar el acceso con grabaciones; el otro propone mejorar los resúmenes y medir el efecto que la cámara tiene en la participación.",
+              "keywords": [
+                "b2",
+                "u4",
+                "actually",
+                "chamber",
+                "shift",
+                "carer",
+                "captions",
+                "scheduled",
+                "minutes",
+                "lasting",
+                "participation"
+              ]
+            },
+            {
+              "id": "ingles-b2-u4-l2",
+              "lessonId": "b2-u4-l2",
+              "file": "ingles/b2/u4-l2.html",
+              "shortTitle": "L15 · Dos editoriales · Turnos para ocupar una plaza pública",
+              "title": "Nivel B2 · L15 · Dos editoriales · Turnos para ocupar una plaza pública",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u4-l1"
+              ],
+              "requiredPatterns": [],
+              "minMicrotexts": 2,
+              "description": "A quiere reservas acotadas para evitar conflictos; B protege el uso espontáneo y propone señalizar áreas antes de generalizar las reservas.",
+              "keywords": [
+                "b2",
+                "u4",
+                "assist",
+                "scramble",
+                "informal",
+                "reservations",
+                "short notice",
+                "exceptional",
+                "conflict",
+                "barrier",
+                "gather"
+              ]
+            },
+            {
+              "id": "ingles-b2-u4-l3",
+              "lessonId": "b2-u4-l3",
+              "file": "ingles/b2/u4-l3.html",
+              "shortTitle": "L16 · Dos editoriales · El presupuesto de transporte estudiantil",
+              "title": "Nivel B2 · L16 · Dos editoriales · El presupuesto de transporte estudiantil",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u4-l2"
+              ],
+              "requiredPatterns": [],
+              "minMicrotexts": 2,
+              "description": "A prioriza la simplicidad y evitar exclusiones; B prefiere concentrar el apoyo y facilitar el trámite.",
+              "keywords": [
+                "b2",
+                "u4",
+                "sensible",
+                "enrolled",
+                "deadline",
+                "afford",
+                "burden",
+                "means tests",
+                "eligibility",
+                "temporary",
+                "blank cheque"
+              ]
+            },
+            {
+              "id": "ingles-b2-u4-l4",
+              "lessonId": "b2-u4-l4",
+              "file": "ingles/b2/u4-l4.html",
+              "shortTitle": "L17 · Dos editoriales · ¿Qué publicar sobre las quejas?",
+              "title": "Nivel B2 · L17 · Dos editoriales · ¿Qué publicar sobre las quejas?",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u4-l3"
+              ],
+              "requiredPatterns": [],
+              "minMicrotexts": 2,
+              "description": "A prioriza un registro público anonimizado; B propone responder primero a cada residente y mejorar el registro antes de publicar.",
+              "keywords": [
+                "b2",
+                "u4",
+                "actually",
+                "complaints",
+                "follow-up",
+                "withdrew",
+                "oversight",
+                "receipt",
+                "substitute",
+                "rewarded",
+                "shop window"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-u5",
+          "title": "Nivel B2 · Unidad 5",
+          "theme": "Historia y biografías",
+          "grammar": "Pasado perfecto y oraciones de relativo no restrictivas",
+          "strategy": "Reconstruir la secuencia de acontecimientos y distinguir qué puede afirmar cada fuente.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u5-l1",
+              "lessonId": "b2-u5-l1",
+              "file": "ingles/b2/u5-l1.html",
+              "shortTitle": "L18 · Ensayo histórico · Lowell y el costo de quedarse",
+              "title": "Nivel B2 · L18 · Ensayo histórico · Lowell y el costo de quedarse",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u4-l4"
+              ],
+              "requiredPatterns": [
+                "\\bhad\\s+(?:already\\s+)?(?:been|begun|built|entered|found|published|spent|worked)\\b",
+                ",\\s+(?:who|which)\\s+[^,.]+,"
+              ],
+              "description": "Los conflictos de 1834 y 1836 muestran cómo el sistema de alojamiento y la posibilidad de actuar juntas afectaban lo que las trabajadoras podían conservar de su salario.",
+              "keywords": [
+                "b2",
+                "u5",
+                "actual",
+                "boarding houses",
+                "wages",
+                "dispute",
+                "charges",
+                "strike",
+                "memoir",
+                "participant",
+                "authority"
+              ]
+            },
+            {
+              "id": "ingles-b2-u5-l2",
+              "lessonId": "b2-u5-l2",
+              "file": "ingles/b2/u5-l2.html",
+              "shortTitle": "L19 · Biografía · Mary Anning y el camino de un fósil",
+              "title": "Nivel B2 · L19 · Biografía · Mary Anning y el camino de un fósil",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u5-l1"
+              ],
+              "requiredPatterns": [
+                "\\bhad\\s+(?:already\\s+)?(?:been|begun|built|entered|found|published|spent|worked)\\b",
+                ",\\s+(?:who|which)\\s+[^,.]+,"
+              ],
+              "description": "La biografía sigue la evidencia desde la búsqueda costera hasta su presentación, y distingue el trabajo de campo del reconocimiento en una publicación.",
+              "keywords": [
+                "b2",
+                "u5",
+                "eventually",
+                "specimen",
+                "skull",
+                "spine",
+                "uncovered",
+                "field work",
+                "recognition",
+                "dealer",
+                "movement"
+              ]
+            },
+            {
+              "id": "ingles-b2-u5-l3",
+              "lessonId": "b2-u5-l3",
+              "file": "ingles/b2/u5-l3.html",
+              "shortTitle": "L20 · Reportaje de fondo · Lo que no cabe en una foto del ferrocarril",
+              "title": "Nivel B2 · L20 · Reportaje de fondo · Lo que no cabe en una foto del ferrocarril",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u5-l2"
+              ],
+              "requiredPatterns": [
+                "\\bhad\\s+(?:already\\s+)?(?:been|begun|built|entered|found|published|spent|worked)\\b",
+                ",\\s+(?:who|which)\\s+[^,.]+,"
+              ],
+              "description": "La conexión de las líneas tiene una fecha concreta. La foto se complementa con otras fuentes para explicar el trabajo previo y sus límites documentales.",
+              "keywords": [
+                "b2",
+                "u5",
+                "realize",
+                "spike",
+                "ceremony",
+                "route",
+                "caption",
+                "workforce",
+                "construction",
+                "estimate",
+                "laying"
+              ]
+            },
+            {
+              "id": "ingles-b2-u5-l4",
+              "lessonId": "b2-u5-l4",
+              "file": "ingles/b2/u5-l4.html",
+              "shortTitle": "L21 · Biografía · Katherine Johnson y la confianza en un cálculo",
+              "title": "Nivel B2 · L21 · Biografía · Katherine Johnson y la confianza en un cálculo",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u5-l3"
+              ],
+              "requiredPatterns": [
+                "\\bhad\\s+(?:already\\s+)?(?:been|begun|built|entered|found|published|spent|worked)\\b",
+                ",\\s+(?:who|which)\\s+[^,.]+,"
+              ],
+              "description": "La comprobación de 1962 se entiende mejor junto con las contribuciones previas de Johnson y con el sistema de seguimiento del que formó parte.",
+              "keywords": [
+                "b2",
+                "u5",
+                "actually",
+                "orbit",
+                "spacecraft",
+                "independent check",
+                "trajectory",
+                "equations",
+                "credit",
+                "verification",
+                "launch",
+                "mathematician",
+                "orbital"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-u6",
+          "title": "Nivel B2 · Unidad 6",
+          "theme": "Salud, psicología y comportamiento",
+          "grammar": "Lenguaje de método, resultados, alcance y limitaciones",
+          "strategy": "Identificar muestra, metodología básica, resultados, conclusión y limitaciones.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u6-l1",
+              "lessonId": "b2-u6-l1",
+              "file": "ingles/b2/u6-l1.html",
+              "shortTitle": "L22 · Divulgación · Caminar y proponer ideas",
+              "title": "Nivel B2 · L22 · Divulgación · Caminar y proponer ideas",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u5-l4"
+              ],
+              "requiredPatterns": [],
+              "description": "La caminata favoreció la generación de ideas en las tareas estudiadas; los resultados para una respuesta única fueron distintos.",
+              "keywords": [
+                "b2",
+                "u6",
+                "actually",
+                "treadmill",
+                "narrower",
+                "score",
+                "originality",
+                "share",
+                "consistent",
+                "follow-up",
+                "outcome"
+              ]
+            },
+            {
+              "id": "ingles-b2-u6-l2",
+              "lessonId": "b2-u6-l2",
+              "file": "ingles/b2/u6-l2.html",
+              "shortTitle": "L23 · Abstract adaptado · Cambiar de tarea y sostener la atención",
+              "title": "Nivel B2 · L23 · Abstract adaptado · Cambiar de tarea y sostener la atención",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u6-l1"
+              ],
+              "requiredPatterns": [],
+              "description": "El estudio de laboratorio comparó formas de manejar los dígitos durante una tarea visual. Un cambio breve del objetivo evitó el descenso observado en otra condición.",
+              "keywords": [
+                "b2",
+                "u6",
+                "eventually",
+                "sustained",
+                "responsive",
+                "retrieve",
+                "marked",
+                "outcome",
+                "ruled out",
+                "laboratory",
+                "settle",
+                "fatigue"
+              ]
+            },
+            {
+              "id": "ingles-b2-u6-l3",
+              "lessonId": "b2-u6-l3",
+              "file": "ingles/b2/u6-l3.html",
+              "shortTitle": "L24 · Abstract adaptado · Hábitos que se fortalecen y se debilitan",
+              "title": "Nivel B2 · L24 · Abstract adaptado · Hábitos que se fortalecen y se debilitan",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u6-l2"
+              ],
+              "requiredPatterns": [],
+              "description": "El reanálisis de encuestas mensuales encontró hábitos que se fortalecieron y otros que se debilitaron; no prueba un efecto causal de cada factor.",
+              "keywords": [
+                "b2",
+                "u6",
+                "realize",
+                "one-way",
+                "automaticity",
+                "surveys",
+                "reanalysed",
+                "repeated measures",
+                "associations",
+                "countdown",
+                "isolate"
+              ]
+            },
+            {
+              "id": "ingles-b2-u6-l4",
+              "lessonId": "b2-u6-l4",
+              "file": "ingles/b2/u6-l4.html",
+              "shortTitle": "L25 · Divulgación · Recordar ahora y recordar una semana después",
+              "title": "Nivel B2 · L25 · Divulgación · Recordar ahora y recordar una semana después",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u6-l3"
+              ],
+              "requiredPatterns": [],
+              "description": "En el primer experimento, la relectura favoreció el recuerdo inmediato y practicar la recuperación favoreció el recuerdo tras más tiempo.",
+              "keywords": [
+                "b2",
+                "u6",
+                "actual",
+                "undergraduates",
+                "passages",
+                "free recall",
+                "reproduce",
+                "multiple-choice",
+                "reversed",
+                "advantage",
+                "delay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-repaso-2-unit",
+          "title": "Nivel B2 · Repaso 2 (U4–U6)",
+          "theme": "Repaso acumulativo B2 (U4–U6)",
+          "grammar": "Lenguaje de evidencia, valoración y alcance",
+          "strategy": "Sintetizar el abstract y el editorial distinguiendo qué se observó de qué política se recomienda.",
+          "lessons": [
+            {
+              "id": "ingles-b2-repaso-2",
+              "lessonId": "b2-repaso-2",
+              "file": "ingles/b2/repaso-2.html",
+              "shortTitle": "L26 · Repaso 2 (U4–U6)",
+              "title": "Nivel B2 · L26 · Repaso 2 (U4–U6)",
+              "kind": "review",
+              "prerequisites": [
+                "b2-u6-l4"
+              ],
+              "requiredPatterns": [],
+              "minMicrotexts": 2,
+              "wordRange": [
+                650,
+                750
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "La revisión encontró beneficios pequeños en energía y fatiga sin un beneficio general claro en rendimiento. El editorial usa esa evidencia para proponer una prueba escolar acotada.",
+              "keywords": [
+                "b2",
+                "repaso-2",
+                "sample",
+                "fatigue",
+                "outcome"
+              ]
+            }
+          ]
         }
       ]
     }
