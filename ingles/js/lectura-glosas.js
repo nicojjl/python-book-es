@@ -581,12 +581,13 @@
         }
       });
       const passThreshold = Number(btn.dataset.passThreshold || 0.8);
+      const passPercent = Math.round(passThreshold * 100);
       const pct = Math.round((100 * score) / Math.max(1, qs.length));
       const passed = qs.length > 0 && score / qs.length >= passThreshold;
       if (summaryEl) {
         summaryEl.textContent = `Resultado: ${score}/${qs.length} respuestas correctas (${pct}%).` +
           (btn.dataset.examMode === "true"
-            ? (passed ? " ¡Aprobado (>= 80%)!" : ` No alcanzado el 80% (mínimo ${Math.ceil(qs.length * passThreshold)}/${qs.length}). Puedes intentar la versión paralela.`)
+            ? (passed ? ` ¡Aprobado (>= ${passPercent}%)!` : ` No alcanzado el ${passPercent}% (mínimo ${Math.ceil(qs.length * passThreshold)}/${qs.length}). Puedes intentar la versión paralela.`)
             : "");
       }
       const passBox = document.getElementById("exam-pass-box");
@@ -937,7 +938,8 @@
     stopExamTimer();
     const display = document.getElementById("exam-timer-display");
     if (!display) return;
-    const totalSec = Number(display.dataset.minutes || 20) * 60;
+    const durationMin = Number(display.dataset.minutes || 20);
+    const totalSec = durationMin * 60;
     let remaining = totalSec;
     const startBtn = document.getElementById("exam-timer-start");
     const pauseBtn = document.getElementById("exam-timer-pause");
@@ -963,7 +965,7 @@
         if (remaining === 0) {
           stopExamTimer();
           if (statusEl) statusEl.textContent = "Tiempo orientativo cumplido (puedes terminar y comprobar).";
-          announce("Tiempo orientativo de 20 minutos cumplido.");
+          announce(`Tiempo orientativo de ${durationMin} minutos cumplido.`);
         }
       }, 1000);
     });
@@ -975,7 +977,7 @@
       stopExamTimer();
       remaining = totalSec;
       render();
-      if (statusEl) statusEl.textContent = "Listo (20 min)";
+      if (statusEl) statusEl.textContent = `Listo (${durationMin} min)`;
     });
   }
 

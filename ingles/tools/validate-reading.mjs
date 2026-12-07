@@ -126,8 +126,12 @@ export function validateLessonHtml({
     `${lessonId}: se esperaban >= ${effectiveRules.minMicrotexts} microtextos (encontrados: ${bodies.length})`
   );
 
+  const plainReadingText = (body) => body
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&(?:apos|#39|#x27);/gi, "'")
+    .replace(/&[a-z]+;/gi, " ");
   const englishText = bodies
-    .map((b) => b.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/gi, " "))
+    .map(plainReadingText)
     .join(" ");
   const wordTokens = englishText.match(/\p{L}[\p{L}\p{N}'-]*/gu) || [];
   const numTokens = englishText.match(/\b\d+\b/g) || [];
@@ -136,7 +140,7 @@ export function validateLessonHtml({
   if (effectiveRules.segmented) {
     const [segMin, segMax] = effectiveRules.segmentWordRange;
     bodies.forEach((b, idx) => {
-      const segText = b.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/gi, " ");
+      const segText = plainReadingText(b);
       const segW = (segText.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length + (segText.match(/\b\d+\b/g) || []).length;
       assert.ok(
         segW >= segMin && segW <= segMax,
@@ -173,8 +177,16 @@ export function validateLessonHtml({
 
   if (kind === "exam") {
     assert.equal(glossMatches.length, 0, `${lessonId}: modo examen no debe tener glosas visibles`);
-    assert.match(html, /id="exam-timer-display"/, `${lessonId}: falta temporizador #exam-timer-display`);
-    assert.match(html, /data-pass-threshold="0\.8"/, `${lessonId}: falta umbral data-pass-threshold="0.8"`);
+    const timer = html.match(/<[^>]*\bid="exam-timer-display"[^>]*>/)?.[0];
+    const submit = html.match(/<button\b[^>]*\bid="check-quiz-btn"[^>]*>/)?.[0];
+    assert.ok(timer, `${lessonId}: falta temporizador #exam-timer-display`);
+    assert.match(submit || "", /\bdata-exam-mode="true"/, `${lessonId}: falta activar el modo examen`);
+    assert.equal(Number(submit?.match(/\bdata-pass-threshold="([^"]+)"/)?.[1]), rules.passThreshold ?? 0.8,
+      `${lessonId}: el umbral del examen no coincide con el catálogo`);
+    if (rules.durationMin !== undefined) {
+      assert.equal(Number(timer.match(/\bdata-minutes="([^"]+)"/)?.[1]), rules.durationMin,
+        `${lessonId}: la duración del examen no coincide con el catálogo`);
+    }
   }
 
   for (const s of seenTerms) {
@@ -285,6 +297,8 @@ function buildLessonEntries() {
           useNgslGr: lesson.useNgslGr ?? levelRules.useNgslGr ?? /^(B1|B2|C1|C2)$/i.test(lvl.code),
           requireNotGiven: lesson.requireNotGiven ?? levelRules.requireNotGiven ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) && (lesson.kind || "lesson") !== "exam"),
           questions: lesson.questions ?? levelRules.questions ?? 5,
+          passThreshold: lesson.passThreshold,
+          durationMin: lesson.durationMin,
           maxUnitBiasPct: levelRules.maxUnitBiasPct ?? 40.0,
         };
         const patterns = Array.isArray(lesson.requiredPatterns) ? lesson.requiredPatterns : unitPatterns;

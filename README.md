@@ -41,7 +41,7 @@ Plataforma de aprendizaje en español con un **libro interactivo de Python 3** y
 
 El segundo curso desarrolla la lectura de textos cotidianos y técnicos. Incluye un diagnóstico inicial, glosas de vocabulario, preguntas de comprensión con retroalimentación y repaso espaciado con el sistema Leitner.
 
-El catálogo actual abarca **A1, A2 y las seis primeras unidades de B1 y sus dos repasos (L1–L26)**. El plan curricular se extiende hasta C2.
+El catálogo actual abarca **A1, A2 y B1 completo (L1–L40, con las versiones A y B de la evaluación final)**. El plan curricular se extiende hasta C2.
 
 [Entrar al curso de inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · [Consultar el catálogo](ingles/data/lessons.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
 
@@ -85,7 +85,7 @@ El [flujo de GitHub Actions](.github/workflows/validate.yml) ejecuta la suite co
 
 ### Prueba de humo en navegador
 
-GitHub Actions ejecuta una prueba independiente en Chromium con Playwright. Abre una lección de Python, ejecuta un ejemplo con Pyodide, comprueba que el juez rechaza una respuesta incorrecta y acepta una válida, y verifica que el ejercicio resuelto y la lección completada aparecen tras recargar.
+GitHub Actions ejecuta las pruebas de navegador en Chromium con Playwright. En Python comprueban la ejecución con Pyodide, el juez y la persistencia del progreso. En inglés recorren el nivel B1 completo y prueban el temporizador, la evidencia y el pase de 15/20 en las dos versiones de la evaluación final.
 
 Para reproducirla desde un clon local:
 

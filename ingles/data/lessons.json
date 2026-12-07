@@ -3289,6 +3289,530 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-b1-u7",
+          "title": "Nivel B1 · Unidad 7",
+          "theme": "Relaciones y comunicación",
+          "grammar": "Estilo indirecto y question tags",
+          "strategy": "Distinguir tono, destinatario y registro; reconocer qué información se atribuye a otra persona.",
+          "lessons": [
+            {
+              "id": "ingles-b1-u7-l1",
+              "lessonId": "b1-u7-l1",
+              "file": "ingles/b1/u7-l1.html",
+              "shortTitle": "L27 · Cartas al editor · Una sala después de clase",
+              "title": "Nivel B1 · L27 · Cartas al editor · Una sala después de clase",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-repaso-2"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [
+                "\\b(said|told)\\b",
+                "\\b(isn't|didn't|don't|doesn't|can't) (it|you|we)\\b"
+              ],
+              "description": "Distingue lo que dijo la directora de la prueba que propone quien escribe.",
+              "keywords": [
+                "b1",
+                "u7",
+                "announced",
+                "figures",
+                "grateful",
+                "nearby",
+                "volunteer",
+                "demand",
+                "schedule",
+                "issue"
+              ]
+            },
+            {
+              "id": "ingles-b1-u7-l2",
+              "lessonId": "b1-u7-l2",
+              "file": "ingles/b1/u7-l2.html",
+              "shortTitle": "L28 · Dos correos · Pedir la misma sala",
+              "title": "Nivel B1 · L28 · Dos correos · Pedir la misma sala",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u7-l1"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [
+                "\\b(said|told)\\b",
+                "\\b(isn't|didn't|don't|doesn't|can't) (it|you|we)\\b"
+              ],
+              "description": "Eva pide la misma sala en dos registros: el correo formal identifica al grupo y el informal se apoya en la relación con Leo.",
+              "keywords": [
+                "b1",
+                "u7",
+                "available",
+                "booking",
+                "reserved",
+                "equipment",
+                "collect",
+                "necessary",
+                "rush",
+                "classmate"
+              ]
+            },
+            {
+              "id": "ingles-b1-u7-l3",
+              "lessonId": "b1-u7-l3",
+              "file": "ingles/b1/u7-l3.html",
+              "shortTitle": "L29 · Carta al editor · Un aviso más claro",
+              "title": "Nivel B1 · L29 · Carta al editor · Un aviso más claro",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u7-l2"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [
+                "\\b(said|told)\\b",
+                "\\b(isn't|didn't|don't|doesn't|can't) (it|you|we)\\b"
+              ],
+              "description": "La carta pide un aviso más claro y distingue las indicaciones de un trabajador del relato de un vecino.",
+              "keywords": [
+                "b1",
+                "u7",
+                "entrance",
+                "step-free",
+                "directions",
+                "unanswered",
+                "neighbour",
+                "proof",
+                "delayed",
+                "reply"
+              ]
+            },
+            {
+              "id": "ingles-b1-u7-l4",
+              "lessonId": "b1-u7-l4",
+              "file": "ingles/b1/u7-l4.html",
+              "shortTitle": "L30 · Dos correos · Cambiar una fecha sin culpar",
+              "title": "Nivel B1 · L30 · Dos correos · Cambiar una fecha sin culpar",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u7-l3"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [
+                "\\b(said|told)\\b",
+                "\\b(isn't|didn't|don't|doesn't|can't) (it|you|we)\\b"
+              ],
+              "description": "Los dos correos sugieren cambiar la fecha, solicitan confirmación y mantienen la misma lectura.",
+              "keywords": [
+                "b1",
+                "u7",
+                "on behalf of",
+                "request",
+                "confirm",
+                "suggest",
+                "invitation",
+                "inconvenience",
+                "recipient",
+                "guess"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-u8",
+          "title": "Nivel B1 · Unidad 8",
+          "theme": "Cultura, ocio y cuento graduado I",
+          "grammar": "Adjetivos de valoración y lenguaje de opinión",
+          "strategy": "Distinguir una sinopsis de una valoración e inferir la actitud del autor.",
+          "lessons": [
+            {
+              "id": "ingles-b1-u8-l1",
+              "lessonId": "b1-u8-l1",
+              "file": "ingles/b1/u8-l1.html",
+              "shortTitle": "L31 · Reseña de libro · The Quiet Map",
+              "title": "Nivel B1 · L31 · Reseña de libro · The Quiet Map",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u7-l4"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "La reseña valora los detalles y el final aunque considera lento el inicio; recomienda el libro a quien disfruta los personajes y el lugar.",
+              "keywords": [
+                "b1",
+                "u8",
+                "marks",
+                "gentle",
+                "prize",
+                "mystery",
+                "disappointing",
+                "moving",
+                "satisfying",
+                "plot"
+              ]
+            },
+            {
+              "id": "ingles-b1-u8-l2",
+              "lessonId": "b1-u8-l2",
+              "file": "ingles/b1/u8-l2.html",
+              "shortTitle": "L32 · Reseña de película · Behind the Station",
+              "title": "Nivel B1 · L32 · Reseña de película · Behind the Station",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u8-l1"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "El autor valora las imágenes y las actuaciones, pero critica el uso dramático de la música.",
+              "keywords": [
+                "b1",
+                "u8",
+                "delayed",
+                "shift",
+                "benches",
+                "announcement",
+                "effective",
+                "uneven",
+                "believable",
+                "tiring"
+              ]
+            },
+            {
+              "id": "ingles-b1-u8-l3",
+              "lessonId": "b1-u8-l3",
+              "file": "ingles/b1/u8-l3.html",
+              "shortTitle": "L33 · Sinopsis y reseña · The Weekend Desk",
+              "title": "Nivel B1 · L33 · Sinopsis y reseña · The Weekend Desk",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u8-l2"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "La sinopsis describe la búsqueda de objetos y la reseña encuentra la serie agradable aunque predecible.",
+              "keywords": [
+                "b1",
+                "u8",
+                "episode",
+                "synopsis",
+                "previous",
+                "charming",
+                "predictable",
+                "believable",
+                "pleasant",
+                "judgement"
+              ]
+            },
+            {
+              "id": "ingles-b1-u8-l4",
+              "lessonId": "b1-u8-l4",
+              "file": "ingles/b1/u8-l4.html",
+              "shortTitle": "L34 · Relato graduado · La caja de las voces, parte 1",
+              "title": "Nivel B1 · L34 · Relato graduado · La caja de las voces, parte 1",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u8-l3"
+              ],
+              "wordRange": [
+                420,
+                495
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "Mara cree que el último archivo está dañado. Rosa decide acompañarla, pero el río impide el cruce.",
+              "keywords": [
+                "b1",
+                "u8",
+                "recorder",
+                "track",
+                "crossing",
+                "lively",
+                "familiar",
+                "damaged",
+                "bank",
+                "gathered"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-u9",
+          "title": "Nivel B1 · Unidad 9",
+          "theme": "Viajes, múltiples textos y cuento graduado II",
+          "grammar": "Lenguaje de recomendaciones, condiciones y avisos",
+          "strategy": "Relacionar preguntas de viaje con la fuente que permite responderlas.",
+          "lessons": [
+            {
+              "id": "ingles-b1-u9-l1",
+              "lessonId": "b1-u9-l1",
+              "file": "ingles/b1/u9-l1.html",
+              "shortTitle": "L35 · Guía · Tres maneras de visitar un pueblo costero",
+              "title": "Nivel B1 · L35 · Guía · Tres maneras de visitar un pueblo costero",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u8-l4"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "Market Street evita escalones; Hill Walk ofrece vistas a cambio de una subida más larga.",
+              "keywords": [
+                "b1",
+                "u9",
+                "suitable",
+                "station",
+                "step-free",
+                "view",
+                "busiest",
+                "steep",
+                "route",
+                "seats"
+              ]
+            },
+            {
+              "id": "ingles-b1-u9-l2",
+              "lessonId": "b1-u9-l2",
+              "file": "ingles/b1/u9-l2.html",
+              "shortTitle": "L36 · Foro · Tres viajeros, tres prioridades",
+              "title": "Nivel B1 · L36 · Foro · Tres viajeros, tres prioridades",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u9-l1"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "Jules prioriza una visita sin reserva; Lin comprueba entradas y horarios; Sam busca una ruta sin escaleras.",
+              "keywords": [
+                "b1",
+                "u9",
+                "covered",
+                "in advance",
+                "exhibition",
+                "limited",
+                "walking stick",
+                "stairs",
+                "viewing area",
+                "access"
+              ]
+            },
+            {
+              "id": "ingles-b1-u9-l3",
+              "lessonId": "b1-u9-l3",
+              "file": "ingles/b1/u9-l3.html",
+              "shortTitle": "L37 · Fuentes cruzadas · ¿Qué nos permite saber cada aviso?",
+              "title": "Nivel B1 · L37 · Fuentes cruzadas · ¿Qué nos permite saber cada aviso?",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u9-l2"
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "El aviso explica el transporte, la web del recinto fija la admisión y el foro aporta la experiencia de una visita anterior.",
+              "keywords": [
+                "b1",
+                "u9",
+                "sessions",
+                "without a booking",
+                "in order of arrival",
+                "main square",
+                "timetable",
+                "available",
+                "guarantee",
+                "outcome"
+              ]
+            },
+            {
+              "id": "ingles-b1-u9-l4",
+              "lessonId": "b1-u9-l4",
+              "file": "ingles/b1/u9-l4.html",
+              "shortTitle": "L38 · Relato graduado · La caja de las voces, parte 2",
+              "title": "Nivel B1 · L38 · Relato graduado · La caja de las voces, parte 2",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u9-l3"
+              ],
+              "wordRange": [
+                450,
+                500
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "El cuarto archivo era un punto de partida. Las dos orillas graban nuevos recuerdos por teléfono y los guardan en dos lugares.",
+              "keywords": [
+                "b1",
+                "u9",
+                "helper",
+                "warning",
+                "replies",
+                "lack",
+                "waves",
+                "expected",
+                "recording",
+                "saved"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-repaso-3-unit",
+          "title": "Nivel B1 · Repaso 3 (U7–U9)",
+          "theme": "Repaso acumulativo B1 (U7–U9)",
+          "grammar": "Estilo indirecto, question tags y lenguaje de valoración",
+          "strategy": "Contrastar una carta al editor con un aviso para visitantes.",
+          "lessons": [
+            {
+              "id": "ingles-b1-repaso-3",
+              "lessonId": "b1-repaso-3",
+              "file": "ingles/b1/repaso-3.html",
+              "shortTitle": "L39 · Repaso 3 (U7–U9)",
+              "title": "Nivel B1 · L39 · Repaso 3 (U7–U9)",
+              "kind": "review",
+              "prerequisites": [
+                "b1-u9-l4"
+              ],
+              "wordRange": [
+                260,
+                330
+              ],
+              "minMicrotexts": 2,
+              "newGlosses": [
+                1,
+                1
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [],
+              "description": "La carta pide publicar instrucciones de llegada más claras. La web da horarios, plazas sin reserva y una entrada sin escalones.",
+              "keywords": [
+                "b1",
+                "repaso-3",
+                "organiser",
+                "booking",
+                "pace",
+                "entrance",
+                "delay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-evaluacion-unit",
+          "title": "Nivel B1 · Evaluación final (L40)",
+          "theme": "Evaluación final B1 (A/B)",
+          "grammar": "Integración de B1",
+          "strategy": "Comprender tres textos sin glosas y responder 20 preguntas en 30 minutos.",
+          "lessons": [
+            {
+              "id": "ingles-b1-evaluacion-a",
+              "lessonId": "b1-evaluacion-a",
+              "file": "ingles/b1/evaluacion-a.html",
+              "shortTitle": "L40 · Evaluación final B1 (A)",
+              "title": "Nivel B1 · L40 · Evaluación final A",
+              "kind": "exam",
+              "prerequisites": [
+                "b1-repaso-3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 3,
+              "segmentWordRange": [
+                365,
+                455
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 30,
+              "parallelId": "ingles-b1-evaluacion-b",
+              "description": "Tres textos nuevos, 20 preguntas con evidencia, 30 minutos y pase de 15/20.",
+              "keywords": [
+                "b1",
+                "evaluación",
+                "examen",
+                "l40",
+                "versión a"
+              ]
+            },
+            {
+              "id": "ingles-b1-evaluacion-b",
+              "lessonId": "b1-evaluacion-b",
+              "file": "ingles/b1/evaluacion-b.html",
+              "shortTitle": "L40 · Evaluación final B1 (B)",
+              "title": "Nivel B1 · L40 · Evaluación final B",
+              "kind": "exam",
+              "prerequisites": [
+                "b1-repaso-3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 3,
+              "segmentWordRange": [
+                365,
+                455
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 30,
+              "parallelId": "ingles-b1-evaluacion-a",
+              "description": "Tres textos nuevos, 20 preguntas con evidencia, 30 minutos y pase de 15/20.",
+              "keywords": [
+                "b1",
+                "evaluación",
+                "examen",
+                "l40",
+                "versión b"
+              ]
+            }
+          ]
         }
       ]
     }
