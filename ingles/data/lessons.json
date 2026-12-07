@@ -88,8 +88,8 @@
     },
     "B2": {
       "wordRange": [
-        300,
-        550
+        500,
+        900
       ],
       "minMicrotexts": 1,
       "newGlosses": [
@@ -100,8 +100,13 @@
         1,
         3
       ],
-      "minCoverage": 96.5,
-      "questions": 5
+      "minCoverage": 95,
+      "ngslBandLimit": 0,
+      "useNgslGr": true,
+      "useNawl": true,
+      "requireNotGiven": true,
+      "questions": 5,
+      "maxUnitBiasPct": 40
     },
     "C1": {
       "wordRange": [
@@ -3810,6 +3815,446 @@
                 "examen",
                 "l40",
                 "versión b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingles-b2",
+      "code": "B2",
+      "title": "Nivel B2 · Avanzado",
+      "units": [
+        {
+          "id": "ingles-b2-u1",
+          "title": "Nivel B2 · Unidad 1",
+          "theme": "Argumentación y opinión",
+          "grammar": "Conectores nevertheless, furthermore y whereas; modales perfectos might/must have + participio",
+          "strategy": "Identificar la tesis, vincular cada argumento con su apoyo y distinguir una objeción de la respuesta que recibe.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u1-l1",
+              "lessonId": "b2-u1-l1",
+              "file": "ingles/b2/u1-l1.html",
+              "shortTitle": "L1 · Editorial · Keep the library open one evening",
+              "title": "Nivel B2 · L1 · Editorial · Keep the library open one evening",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-repaso-3"
+              ],
+              "requiredPatterns": [
+                "\\bnevertheless\\b",
+                "\\bfurthermore\\b",
+                "\\bwhereas\\b",
+                "\\b(might|must) have (?:\\w+ed|hidden)\\b"
+              ],
+              "description": "El editorial propone probar una apertura semanal para medir a quién beneficia y cuánto cuesta antes de ampliar el horario.",
+              "keywords": [
+                "b2",
+                "u1",
+                "modest",
+                "retail",
+                "attendance",
+                "publicity",
+                "objection",
+                "establish",
+                "commitment",
+                "demand",
+                "facility"
+              ]
+            },
+            {
+              "id": "ingles-b2-u1-l2",
+              "lessonId": "b2-u1-l2",
+              "file": "ingles/b2/u1-l2.html",
+              "shortTitle": "L2 · Columna · Repairing things is work",
+              "title": "Nivel B2 · L2 · Columna · Repairing things is work",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u1-l1"
+              ],
+              "requiredPatterns": [
+                "\\bnevertheless\\b",
+                "\\bfurthermore\\b",
+                "\\bwhereas\\b",
+                "\\b(might|must) have (?:\\w+ed|hidden)\\b"
+              ],
+              "description": "La columna sostiene que facilitar una reparación exige hacer visible el trabajo y dar opciones a personas con distintos recursos.",
+              "keywords": [
+                "b2",
+                "u1",
+                "overlooks",
+                "substitute",
+                "fault",
+                "replacement",
+                "worthwhile",
+                "morally",
+                "storage",
+                "returned",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-b2-u1-l3",
+              "lessonId": "b2-u1-l3",
+              "file": "ingles/b2/u1-l3.html",
+              "shortTitle": "L3 · Editorial · What a quiet street is for",
+              "title": "Nivel B2 · L3 · Editorial · What a quiet street is for",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u1-l2"
+              ],
+              "requiredPatterns": [
+                "\\bnevertheless\\b",
+                "\\bfurthermore\\b",
+                "\\bwhereas\\b",
+                "\\b(might|must) have (?:\\w+ed|hidden)\\b"
+              ],
+              "description": "Se propone limitar el tráfico en dos franjas y comprobar que el cruce mejora sin trasladar el problema a otra calle.",
+              "keywords": [
+                "b2",
+                "u1",
+                "restriction",
+                "through traffic",
+                "put off",
+                "drop-off point",
+                "observations",
+                "permanent",
+                "figures",
+                "delivery",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-b2-u1-l4",
+              "lessonId": "b2-u1-l4",
+              "file": "ingles/b2/u1-l4.html",
+              "shortTitle": "L4 · Columna · Let readers see a correction",
+              "title": "Nivel B2 · L4 · Columna · Let readers see a correction",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u1-l3"
+              ],
+              "requiredPatterns": [
+                "\\bnevertheless\\b",
+                "\\bfurthermore\\b",
+                "\\bwhereas\\b",
+                "\\b(might|must) have (?:\\w+ed|hidden)\\b"
+              ],
+              "description": "La columna defiende publicar las correcciones relevantes para que los lectores sepan qué información cambió y cuándo.",
+              "keywords": [
+                "b2",
+                "u1",
+                "headline",
+                "interrupt",
+                "inference",
+                "motives",
+                "affected",
+                "dispute",
+                "embarrass",
+                "reporting",
+                "realize"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-u2",
+          "title": "Nivel B2 · Unidad 2",
+          "theme": "Ciencia y tecnología para el público general",
+          "grammar": "Pasiva avanzada y nominalización inicial",
+          "strategy": "Leer encabezados y unidades; contrastar una afirmación en prosa con los datos de la tabla.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u2-l1",
+              "lessonId": "b2-u2-l1",
+              "file": "ingles/b2/u2-l1.html",
+              "shortTitle": "L5 · Divulgación · Sombra, aire y superficie",
+              "title": "Nivel B2 · L5 · Divulgación · Sombra, aire y superficie",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u1-l4"
+              ],
+              "requiredPatterns": [
+                "\\b(had|has|have) been \\w+ed\\b",
+                "\\b(measurement|calculation|repetition|observation)\\b"
+              ],
+              "description": "El ejemplo muestra que la sombra cambia más la temperatura del asiento que la del aire cercano, con límites de lugar y fecha.",
+              "keywords": [
+                "b2",
+                "u2",
+                "exposed",
+                "instrument",
+                "readings",
+                "surface",
+                "reduction",
+                "exaggerate",
+                "interpretation",
+                "headings",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-b2-u2-l2",
+              "lessonId": "b2-u2-l2",
+              "file": "ingles/b2/u2-l2.html",
+              "shortTitle": "L6 · Divulgación · El promedio no cuenta toda la historia",
+              "title": "Nivel B2 · L6 · Divulgación · El promedio no cuenta toda la historia",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u2-l1"
+              ],
+              "requiredPatterns": [
+                "\\b(had|has|have) been \\w+ed\\b",
+                "\\b(measurement|calculation|repetition|observation)\\b"
+              ],
+              "description": "Ponderar por número de visitas da siete minutos; promediar períodos da ocho, y ninguna cifra describe por sí sola cada espera.",
+              "keywords": [
+                "b2",
+                "u2",
+                "interpret",
+                "influence",
+                "calculation",
+                "observation",
+                "distribution",
+                "demand",
+                "permanent",
+                "accurate",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-b2-u2-l3",
+              "lessonId": "b2-u2-l3",
+              "file": "ingles/b2/u2-l3.html",
+              "shortTitle": "L7 · Divulgación · Una batería y dos formas de mirar su carga",
+              "title": "Nivel B2 · L7 · Divulgación · Una batería y dos formas de mirar su carga",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u2-l2"
+              ],
+              "requiredPatterns": [
+                "\\b(had|has|have) been \\w+ed\\b",
+                "\\b(measurement|calculation|repetition|observation)\\b"
+              ],
+              "description": "El ejemplo compara el descenso de carga durante el mismo período y explica por qué esos datos no dan una autonomía total.",
+              "keywords": [
+                "b2",
+                "u2",
+                "charge",
+                "intervals",
+                "corresponding",
+                "decline",
+                "assumptions",
+                "repetition",
+                "axis",
+                "steeper",
+                "current"
+              ]
+            },
+            {
+              "id": "ingles-b2-u2-l4",
+              "lessonId": "b2-u2-l4",
+              "file": "ingles/b2/u2-l4.html",
+              "shortTitle": "L8 · Divulgación · Un contador junto al sendero",
+              "title": "Nivel B2 · L8 · Divulgación · Un contador junto al sendero",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u2-l3"
+              ],
+              "requiredPatterns": [
+                "\\b(had|has|have) been \\w+ed\\b",
+                "\\b(measurement|calculation|repetition|observation)\\b"
+              ],
+              "description": "El contador registra movimientos y los voluntarios observan entradas; el aumento no aísla el efecto del cartel.",
+              "keywords": [
+                "b2",
+                "u2",
+                "counter",
+                "passages",
+                "sample",
+                "conditions",
+                "detects",
+                "installed",
+                "definition",
+                "entrances",
+                "record"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-u3",
+          "title": "Nivel B2 · Unidad 3",
+          "theme": "Economía y negocios",
+          "grammar": "Tercer condicional y condicionales mixtos",
+          "strategy": "Distinguir resultados observados de alternativas que no ocurrieron y consecuencias que siguen vigentes.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u3-l1",
+              "lessonId": "b2-u3-l1",
+              "file": "ingles/b2/u3-l1.html",
+              "shortTitle": "L9 · Economía · Dos precios, un costo que suele faltar",
+              "title": "Nivel B2 · L9 · Economía · Dos precios, un costo que suele faltar",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u2-l4"
+              ],
+              "requiredPatterns": [
+                "\\b(if [^,.]+? had|had we)\\b",
+                "\\bwould have\\b",
+                "\\bwould now\\b"
+              ],
+              "description": "El precio menor hizo subir los ingresos, pero bajó lo que quedó tras el costo directo por menú. Falta medir otros costos y visitas repetidas.",
+              "keywords": [
+                "b2",
+                "u3",
+                "revenue",
+                "contribution",
+                "profit",
+                "sustained",
+                "demand",
+                "ingredients",
+                "narrower",
+                "estimating",
+                "commodity"
+              ]
+            },
+            {
+              "id": "ingles-b2-u3-l2",
+              "lessonId": "b2-u3-l2",
+              "file": "ingles/b2/u3-l2.html",
+              "shortTitle": "L10 · Correo corporativo · Qué puede prometer el equipo",
+              "title": "Nivel B2 · L10 · Correo corporativo · Qué puede prometer el equipo",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u3-l1"
+              ],
+              "requiredPatterns": [
+                "\\b(if [^,.]+? had|had we)\\b",
+                "\\bwould have\\b",
+                "\\bwould now\\b"
+              ],
+              "description": "El correo prioriza treinta paquetes y condiciona el resto a la entrega. Identifica cómo una planificación anterior habría ayudado hoy.",
+              "keywords": [
+                "b2",
+                "u3",
+                "revised",
+                "quantities",
+                "supplier",
+                "uncertainty",
+                "at short notice",
+                "stock",
+                "alternative",
+                "physical count",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-b2-u3-l3",
+              "lessonId": "b2-u3-l3",
+              "file": "ingles/b2/u3-l3.html",
+              "shortTitle": "L11 · Informe ejecutivo · Un cambio en el punto de retiro",
+              "title": "Nivel B2 · L11 · Informe ejecutivo · Un cambio en el punto de retiro",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u3-l2"
+              ],
+              "requiredPatterns": [
+                "\\b(if [^,.]+? had|had we)\\b",
+                "\\bwould have\\b",
+                "\\bwould now\\b"
+              ],
+              "description": "El informe pide extender un mes la prueba, mejorar la lista de pedidos y registrar por separado la preparación y la atención.",
+              "keywords": [
+                "b2",
+                "u3",
+                "shift",
+                "assigned",
+                "unreliable",
+                "preparation",
+                "voluntary",
+                "deliberately",
+                "depended on",
+                "extension",
+                "assist"
+              ]
+            },
+            {
+              "id": "ingles-b2-u3-l4",
+              "lessonId": "b2-u3-l4",
+              "file": "ingles/b2/u3-l4.html",
+              "shortTitle": "L12 · Economía · Comprar juntos sin adivinar la demanda",
+              "title": "Nivel B2 · L12 · Economía · Comprar juntos sin adivinar la demanda",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u3-l3"
+              ],
+              "requiredPatterns": [
+                "\\b(if [^,.]+? had|had we)\\b",
+                "\\bwould have\\b",
+                "\\bwould now\\b"
+              ],
+              "description": "Las cafeterías deberían probar un pedido limitado antes de contratar en conjunto, porque el transporte y el almacenamiento afectan el ahorro.",
+              "keywords": [
+                "b2",
+                "u3",
+                "supplier",
+                "provisional",
+                "storage",
+                "advertised",
+                "discount",
+                "stock",
+                "distributing",
+                "commits",
+                "compromise"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-repaso-1-unit",
+          "title": "Nivel B2 · Repaso 1 (U1–U3)",
+          "theme": "Repaso acumulativo B2 (U1–U3)",
+          "grammar": "Conectores de argumentación, pasiva, nominalización y condicionales",
+          "strategy": "Contrastar la tesis con los datos y justificar una decisión limitada por la evidencia.",
+          "lessons": [
+            {
+              "id": "ingles-b2-repaso-1",
+              "lessonId": "b2-repaso-1",
+              "file": "ingles/b2/repaso-1.html",
+              "shortTitle": "L13 · Repaso 1 (U1–U3)",
+              "title": "Nivel B2 · L13 · Repaso 1 (U1–U3)",
+              "kind": "review",
+              "prerequisites": [
+                "b2-u3-l4"
+              ],
+              "requiredPatterns": [
+                "\\bnevertheless\\b",
+                "\\bmust have \\w+ed\\b",
+                "\\bwere recorded\\b",
+                "\\bwould now\\b"
+              ],
+              "wordRange": [
+                610,
+                710
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "description": "La prueba muestra menos paradas y más trabajo en los comercios. Conviene medir ambos efectos y la espera de otros conductores antes de financiar un punto permanente.",
+              "keywords": [
+                "b2",
+                "repaso-1",
+                "figures",
+                "observation",
+                "distribution"
+              ],
+              "trapGlosses": [
+                0,
+                0
               ]
             }
           ]

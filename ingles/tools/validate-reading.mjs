@@ -5,7 +5,7 @@
  * - Carga NGSL 1.2 (2.809 lemas, CC BY-SA 4.0) desde ingles/tools/lists/ngsl-1.2.json para calibrar A2+.
  * - Tokenizador Unicode (/\p{L}[\p{L}\p{N}'-]*\/gu) sin partir palabras con tilde (p. ej. Pérez).
  * - Recorre las lecciones en orden acumulando el vocabulario ya enseñado en lecciones previas.
- * - Verifica longitud por nivel (A1: 80–120, A2: 100–250), glosas, cobertura efectiva >= 98 %,
+ * - Verifica longitud y cobertura por nivel (B2: 500–900 palabras, NGSL-GR + NAWL, >= 95 %),
  *   patrones gramaticales declarados, preguntas con 100 % data-feedback, sesgo de longitud <= 40 %
  *   por unidad y global, modo examen L30, diagnóstico adaptativo, fuentes, CSS y contraste WCAG AA.
  */
@@ -39,12 +39,37 @@ assert.equal(ngslGrData.lemmas?.length, 5050, "Array lemmas de NGSL-GR 1.0 debe 
 assert.equal(ngslGrData.license, "CC BY-SA 4.0", "Licencia de NGSL-GR 1.0 debe ser CC BY-SA 4.0");
 const NGSL_GR_LEMMAS = ngslGrData.lemmas;
 
+const nawlData = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/lists/nawl-1.2.json"), "utf8"));
+assert.equal(nawlData.count, 957, "NAWL 1.2 debe declarar 957 lemas");
+assert.equal(nawlData.lemmas?.length, 957, "NAWL 1.2 debe contener 957 entradas");
+assert.equal(new Set(nawlData.lemmas).size, 957, "NAWL 1.2 debe contener 957 lemas únicos");
+assert.equal(nawlData.license, "CC BY-SA 4.0", "Licencia de NAWL 1.2 debe ser CC BY-SA 4.0");
+const NAWL_LEMMAS = nawlData.lemmas;
 
 const BASE_KNOWN = new Set([
   ...cognatesData.a1BaseFunctionWords,
   ...cognatesData.transparentCognates,
   ...cognatesData.properNouns,
 ].map((w) => w.toLowerCase()));
+
+const SUMMARY_CRITERIA = [
+  "¿Captura tesis/idea central?",
+  "¿Omite detalles accesorios?",
+  "¿Usa tus propias palabras?",
+];
+const isB2Plus = (level) => /^(B2|C1|C2)$/i.test(level);
+
+function defaultWordRange(level) {
+  if (/^B2$/i.test(level)) return [500, 900];
+  if (/^(B1|C1|C2)$/i.test(level)) return [250, 500];
+  return level === "A2" ? [100, 250] : [80, 120];
+}
+
+function defaultNgslBandLimit(level) {
+  if (isB2Plus(level)) return 0;
+  if (/^B1$/i.test(level)) return 2809;
+  return level === "A2" ? 1000 : 0;
+}
 
 export function matchesKnownStem(rawToken, isKnown) {
   const low = rawToken.toLowerCase();
@@ -103,18 +128,20 @@ export function validateLessonHtml({
   taughtVocab = new Set(),
   ngslLemmas = NGSL_LEMMAS,
   ngslGrLemmas = NGSL_GR_LEMMAS,
+  nawlLemmas = NAWL_LEMMAS,
 }) {
   const isUpperB1Plus = /^(B1|B2|C1|C2)$/i.test(levelCode);
   const effectiveRules = {
-    wordRange: rules.wordRange || (isUpperB1Plus ? [250, 500] : levelCode === "A2" ? [100, 250] : [80, 120]),
+    wordRange: rules.wordRange || defaultWordRange(levelCode),
     segmentWordRange: rules.segmentWordRange || [400, 500],
     segmented: Boolean(rules.segmented),
     minMicrotexts: rules.minMicrotexts ?? (levelCode === "A1" ? 2 : 1),
     newGlosses: rules.newGlosses || [8, 12],
     trapGlosses: rules.trapGlosses || (levelCode === "A1" ? [1, 2] : [1, 3]),
     minCoverage: rules.minCoverage ?? (isUpperB1Plus ? 95.0 : 98.0),
-    ngslBandLimit: rules.ngslBandLimit ?? (isUpperB1Plus ? 2809 : levelCode === "A2" ? 1000 : 0),
+    ngslBandLimit: rules.ngslBandLimit ?? defaultNgslBandLimit(levelCode),
     useNgslGr: rules.useNgslGr ?? isUpperB1Plus,
+    useNawl: rules.useNawl ?? isB2Plus(levelCode),
     requireNotGiven: rules.requireNotGiven ?? (isUpperB1Plus && kind !== "exam"),
     questions: rules.questions ?? 5,
   };
@@ -126,7 +153,9 @@ export function validateLessonHtml({
     `${lessonId}: se esperaban >= ${effectiveRules.minMicrotexts} microtextos (encontrados: ${bodies.length})`
   );
 
-  const plainReadingText = (body) => body
+  const plainReadingText = (body) => (isB2Plus(levelCode)
+    ? body.replace(/<strong>Paragraph \d+:<\/strong>/gi, " ")
+    : body)
     .replace(/<[^>]+>/g, " ")
     .replace(/&(?:apos|#39|#x27);/gi, "'")
     .replace(/&[a-z]+;/gi, " ");
@@ -188,6 +217,12 @@ export function validateLessonHtml({
         `${lessonId}: la duración del examen no coincide con el catálogo`);
     }
   }
+  if (isB2Plus(levelCode) && kind !== "exam") {
+    const closing = html.match(/<section\b[^>]*aria-labelledby="stage-6"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
+    const checklist = closing.match(/<fieldset\b[^>]*class="summary-checklist"[^>]*>([\s\S]*?)<\/fieldset>/)?.[1] || "";
+    const criteria = [...checklist.matchAll(/<label>\s*<input\b[^>]*type="checkbox"[^>]*>\s*([^<]+?)\s*<\/label>/g)].map((entry) => entry[1]);
+    assert.deepEqual(criteria, SUMMARY_CRITERIA, `${lessonId}: faltan los tres criterios del checklist de cierre B2+`);
+  }
 
   for (const s of seenTerms) {
     assert.ok(taughtVocab.has(s), `${lessonId}: palabra marcada data-kind="seen" ('${s}') no fue enseñada en lecciones previas`);
@@ -199,8 +234,9 @@ export function validateLessonHtml({
       ? new Set(ngslLemmas.slice(0, effectiveRules.ngslBandLimit))
       : new Set();
   const ngslGrBand = effectiveRules.useNgslGr ? new Set(ngslGrLemmas) : new Set();
+  const nawlBand = effectiveRules.useNawl ? new Set(nawlLemmas) : new Set();
   const glosadasNow = new Set([...newTerms, ...trapTerms]);
-  const isKnown = (w) => baseKnown.has(w) || taughtVocab.has(w) || ngslBand.has(w) || ngslGrBand.has(w) || glosadasNow.has(w);
+  const isKnown = (w) => baseKnown.has(w) || taughtVocab.has(w) || ngslBand.has(w) || ngslGrBand.has(w) || nawlBand.has(w) || glosadasNow.has(w);
 
   const unknown = [];
   for (const tok of wordTokens) {
@@ -286,15 +322,16 @@ function buildLessonEntries() {
       const unitPatterns = Array.isArray(unit.requiredPatterns) ? unit.requiredPatterns : [];
       for (const lesson of unit.lessons || []) {
         const mergedRules = {
-          wordRange: lesson.wordRange || unit.wordRange || levelRules.wordRange || (lvl.code === "A2" ? [100, 250] : [80, 120]),
+          wordRange: lesson.wordRange || unit.wordRange || levelRules.wordRange || defaultWordRange(lvl.code),
           minMicrotexts: lesson.minMicrotexts ?? unit.minMicrotexts ?? levelRules.minMicrotexts ?? (lvl.code === "A2" ? 1 : 2),
           newGlosses: lesson.newGlosses || levelRules.newGlosses || [8, 12],
           trapGlosses: lesson.trapGlosses || levelRules.trapGlosses || (lvl.code === "A2" ? [1, 3] : [1, 2]),
           segmentWordRange: lesson.segmentWordRange || unit.segmentWordRange || levelRules.segmentWordRange || [400, 500],
           segmented: Boolean(lesson.segmented ?? unit.segmented ?? levelRules.segmented ?? false),
           minCoverage: lesson.minCoverage ?? levelRules.minCoverage ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) ? 95.0 : 98.0),
-          ngslBandLimit: lesson.ngslBandLimit ?? levelRules.ngslBandLimit ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) ? 2809 : lvl.code === "A2" ? 1000 : 0),
+          ngslBandLimit: lesson.ngslBandLimit ?? levelRules.ngslBandLimit ?? defaultNgslBandLimit(lvl.code),
           useNgslGr: lesson.useNgslGr ?? levelRules.useNgslGr ?? /^(B1|B2|C1|C2)$/i.test(lvl.code),
+          useNawl: lesson.useNawl ?? levelRules.useNawl ?? isB2Plus(lvl.code),
           requireNotGiven: lesson.requireNotGiven ?? levelRules.requireNotGiven ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) && (lesson.kind || "lesson") !== "exam"),
           questions: lesson.questions ?? levelRules.questions ?? 5,
           passThreshold: lesson.passThreshold,
@@ -498,6 +535,32 @@ function runMain() {
     console.log(`  ✅ Soporte B1 verificado: NGSL 1.2 (${NGSL_LEMMAS.length}) + NGSL-GR 1.0 (${NGSL_GR_LEMMAS.length} lemas), rango 250–500 pal. (o segmentos 400–500), cob. >= 95 % y Not Given obligatorio`);
   }
 
+  // La cobertura B2 combina ambas listas y el 95 % se aplica sin redondeo.
+  {
+    const criteria = SUMMARY_CRITERIA
+      .map((label) => `<label><input type="checkbox"> ${label}</label>`).join("");
+    const closing = `<section aria-labelledby="stage-6"><fieldset class="summary-checklist">${criteria}</fieldset></section>`;
+    const makeHtml = (text, hasChecklist = true) =>
+      `<div class="microtext-body">${text}</div>${hasChecklist ? closing : ""}`;
+    const verify = (text, rules = {}, hasChecklist = true) => validateLessonHtml({
+      html: makeHtml(text, hasChecklist),
+      lessonId: "b2-self-test",
+      levelCode: "B2",
+      rules: { questions: 0, requireNotGiven: false, newGlosses: [0, 0], trapGlosses: [0, 0], ...rules },
+      baseKnown: new Set(),
+      ngslGrLemmas: ["report"],
+    });
+    const combined = "report ".repeat(474) + "abdominal ".repeat(26);
+    assert.equal(verify(combined).coverage, 100);
+    assert.throws(() => verify(combined, { useNawl: false }), /cobertura efectiva 94\.8%/);
+    assert.equal(verify("report ".repeat(475) + "unlistedtoken ".repeat(25)).coverage, 95);
+    assert.throws(() => verify("report ".repeat(499)), /longitud fuera de rango B2/);
+    assert.equal(verify("report ".repeat(900)).totalWords, 900);
+    assert.throws(() => verify("report ".repeat(901)), /longitud fuera de rango B2/);
+    assert.throws(() => verify(combined, {}, false), /checklist de cierre B2\+/);
+    console.log(`  ✅ Soporte B2 verificado: NGSL-GR + NAWL 1.2 (${NAWL_LEMMAS.length} lemas), rango 500–900, cob. >= 95 % y checklist de cierre`);
+  }
+
   // Diagnóstico adaptativo de 4 etapas (ingles/diagnostico.html)
   if (manifest.diagnostic && manifest.diagnostic.file) {
     const diagPath = path.join(REPO_ROOT, manifest.diagnostic.file);
@@ -520,8 +583,9 @@ function runMain() {
   assert.match(notices, /Browne, C\., & Culligan, B\. \(2024\)/);
   assert.match(notices, /NGSL_1\.2_stats\.csv/);
   assert.match(notices, /NGSL-GR_rank\.csv/);
+  assert.match(notices, /nawl-1\.2\.json/);
   assert.match(notices, /CC BY-SA 4\.0/);
-  console.log("  ✅ THIRD_PARTY_NOTICES.md sincronizado (14 fuentes OFL-1.1 + NGSL 1.2 + NGSL-GR 1.0 CC BY-SA 4.0)");
+  console.log("  ✅ THIRD_PARTY_NOTICES.md sincronizado (14 fuentes OFL-1.1 y listas NGSL, NGSL-GR y NAWL CC BY-SA 4.0)");
 
   // Variables CSS, :focus-visible, prefers-reduced-motion y contraste WCAG AA (>= 4.5:1)
   const cssDir = path.join(ROOT, "css");

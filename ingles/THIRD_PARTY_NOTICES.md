@@ -4,13 +4,14 @@
 - **STIX Two Text** (`../assets/fonts/stix-two-text-latin-*.woff2` y `../assets/fonts/stix-two-text-latin-ext-*.woff2`, 8 archivos) — **SIL Open Font License 1.1 (OFL-1.1)**.
 - **JetBrains Mono** (`../assets/fonts/jetbrains-mono-latin-*.woff2` y `../assets/fonts/jetbrains-mono-latin-ext-*.woff2`, 6 archivos) — **SIL Open Font License 1.1 (OFL-1.1)**.
 
-## 2. Listas de frecuencia léxica empaquetadas y previstas para calibración
+## 2. Listas de frecuencia léxica para calibración
 Las listas empaquetadas en `ingles/tools/lists/` se mantienen aisladas exclusivamente para herramientas de validación/calibración, separadas del contenido textual original del curso y respetando su licencia correspondiente:
 - **New General Service List (NGSL 1.2)** — Browne, C., Culligan, B., & Phillips, J. — **CC BY-SA 4.0** (`https://creativecommons.org/licenses/by-sa/4.0/`, fuente oficial: `https://www.newgeneralservicelist.com/`).
   - Archivos empaquetados: `ingles/tools/lists/NGSL_1.2_stats.csv` (2.809 lemas, SHA-256 `2098bab8955a120a9766c6282a51d7d578c6cb0a7d946600d2ffb73ba25a0b44`) y derivación normalizada `ingles/tools/lists/ngsl-1.2.json` bajo la misma licencia **CC BY-SA 4.0**.
 - **NGSL-Graded Reader (NGSL-GR 1.0)** — Browne, C., & Culligan, B. (2024) — **CC BY-SA 4.0** (`https://creativecommons.org/licenses/by-sa/4.0/`, fuente oficial: `https://www.newgeneralservicelist.com/ngsl-graded-reader`).
   - Archivos empaquetados: `ingles/tools/lists/NGSL-GR_rank.csv` (5050 lemas, SHA-256 `5c4f7bb84b5d74d7481d43483b811f1591bd667b86a6131f1566fdf07cade91e`) y derivación normalizada `ingles/tools/lists/ngsl-gr-1.0.json` bajo la misma licencia **CC BY-SA 4.0**.
-- **New Academic Word List (NAWL)** — Browne, C., Culligan, B., & Phillips, J. — **CC BY-SA 4.0** (prevista para calibración B2–C2).
+- **New Academic Word List (NAWL 1.2)** — Charles Browne, Brent Culligan y Joseph Phillips. Se usa para calibración B2–C2. [Proyecto original](https://www.newgeneralservicelist.com/new-academic-word-list) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  - `ingles/tools/lists/nawl-1.2.json` contiene las 957 entradas oficiales. Se extrajeron las entradas alfabéticas, se pasaron a minúsculas y se guardaron como JSON bajo la misma licencia. El SHA-256 del archivo fuente es `88a99099e10010ea40992cca4a5119102d05a0f2888ee5d43d4c8b4afd597fef`. [Archivo original](https://www.newgeneralservicelist.com/s/NAWL_12_alphabetized_description.txt)
 
 ## 3. Componentes reutilizados de `python-book-es`
 - `js/storage.js`, `js/eval.js` y `css/base.css` (temas WCAG 2.2 AA `paper`, `light`, `coal`, `ayu`).
