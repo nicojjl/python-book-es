@@ -28,8 +28,9 @@ jobs:
 
   browser:
     name: Prueba de navegador (Chromium)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+
     steps:
       - name: Clonar repositorio
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -44,10 +45,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar Playwright y Chromium
-        run: |
-          npm ci
-          npx playwright install --with-deps --only-shell chromium
+      - name: Instalar dependencias de Node.js
+        run: npm ci
 
       - name: Preparar Pyodide local
         run: npm run setup:offline
