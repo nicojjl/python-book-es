@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel B2 · L39 · Repaso 3 (U7–U9)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="b2-repaso-3" data-level="B2">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="B2">
+      <h1>Nivel B2 · L39 · Repaso 3 (U7–U9)</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Condiciones, alcance de una afirmación y persuasión</p>
+        <p><strong>Estrategia de lectura:</strong> Contrastar el alcance de un mensaje promocional con lo que especifica una nota técnica.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Compara una palabra que persuade con el nombre de un campo que permite verificar. ¿Qué debe probar un equipo antes de migrar?</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> Primero anota qué demuestra el ejemplo técnico. Después identifica qué añade el mensaje público por medio de una palabra valorativa o una generalización.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>Texto A · Nota técnica</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> Technical note. Version 3 of the fictional Street Diary project changes the way it writes a weekly file. New files have a header followed by a <button type="button" class="gloss-btn" data-kind="seen" data-term="records" data-hint-en="individual entries in a file" data-es="registros">records</button> array. The program can still open the earlier files, which contain only an array. This is backward-compatible for opening old observations. It is a <button type="button" class="gloss-btn" data-kind="seen" data-term="breaking change" data-hint-en="change that can make an existing process fail" data-es="cambio incompatible">breaking change</button> for any other tool that tries to treat the whole new file as a list. Read the release notes before upgrading a working project. A change in one step may affect a different program farther along the process.</p>
+            <p><strong>Paragraph 2:</strong> The migration guide asks groups to make a copy of an older week and try the full process on it. A preview prints the new file&#39;s destination and record count without writing. The guide recommends checking one complete record as well as the count, because two files may contain the same number of records while using different fields. In the example, an archive with forty records is exported with a header and an array that still contains forty records. A script that counts the two top-level fields would give the wrong answer.</p>
+            <p><strong>Paragraph 3:</strong> A format option can temporarily produce an old-style export. The release notes mark it as <button type="button" class="gloss-btn" data-kind="seen" data-term="deprecated" data-hint-en="accepted now but no longer recommended" data-es="obsoleto y pendiente de retiro">deprecated</button>. That word describes its status in this version, not a failure when it is used now. The maintenance team plans to remove it in a future major version and gives no exact date. A group can keep it while an external reader is updated. It should not treat it as a guarantee that next year&#39;s workflow will use the same structure without a change.</p>
+            <p><strong>Paragraph 4:</strong> The project asks teams to report their results with the two version numbers, the config and a sample containing invented material. There is no new dependency for reading the file. The report should indicate which reader opened the output and what was checked. Saying “the tool ran” is insufficient if the report depends on the output being displayed in another program. This is a reason to scan for sections such as Changed and Deprecated before looking at Added. Those headings can tell an existing user more about the risk of an upgrade than a list of new features.</p>
+          </div>
+        </article>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>Texto B · Mensaje público</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 5:</strong> Public message. “Forty observations, one clean file, no more upgrade headaches.” That was the opening line of a post encouraging groups to adopt the new version. It was based on the archive used in the migration guide. The count is correct in that example, but “no more upgrade headaches” turns a successful case into a general promise. The post does not say what tool opened the new file or whether anyone tested another workflow. It also leaves out the difference between opening old material and providing output that an older reader can use.</p>
+            <p><strong>Paragraph 6:</strong> The author says the new format puts every observation in its proper place. That description makes the choice sound like a correction of bad practice, although the earlier format may have been adequate for a small group. A header can provide useful context, especially when a file moves between teams. Nevertheless, making a feature useful for some readers does not tell us how much work it will take others to adapt. The audience for a maintenance warning is often different from the audience for a short public post.</p>
+            <p><strong>Paragraph 7:</strong> One volunteer replies that the change will destroy every old archive. The technical note contradicts that claim by saying the program still opens old files. A second replies that there can be no problem because nobody needs to download a new library. That overlooks the dependence on a reader that may expect a plain list. Neither reply distinguishes which part of the process fails under which condition. A better response would identify a concrete reader and say whether it can open a test export. That information could be added to the migration guide.</p>
+            <p><strong>Paragraph 8:</strong> To synthesize the two texts, start with the exact claim that is supported: the example retains forty records, and the main program continues to open earlier files. Add the condition the public message omits: a separate reader may have to be updated. Then include the decision that follows for a team that shares its weekly file: try one export, inspect it with every reader that matters and keep the fallback only while it is needed. A useful summary can omit the slogan and still tell its audience why the change matters. Compare how the word clean works in the post and how the name records works in the note. The former invites agreement with a judgment; the latter identifies the part of the file a reader must inspect.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 1" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
+            <legend>1. (True / False / Not Given) El programa conserva la capacidad de abrir archivos anteriores.</legend>
+            <label class="quiz-option" data-feedback="Correcto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
+            <legend>2. (True / False / Not Given) La opción de exportación anterior deja de funcionar en la versión actual.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. El ajuste obsoleto todavía se admite."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. El ajuste obsoleto todavía se admite."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El ajuste obsoleto todavía se admite."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
+            <legend>3. (True / False / Not Given) El eslogan extiende el resultado de un caso a una promesa general.</legend>
+            <label class="quiz-option" data-feedback="Correcto. «No more upgrade headaches» excede lo que se probó con cuarenta registros."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. «No more upgrade headaches» excede lo que se probó con cuarenta registros."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. «No more upgrade headaches» excede lo que se probó con cuarenta registros."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
+            <legend>4. (True / False / Not Given) El equipo anuncia una fecha exacta de retirada.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Solo indica una versión mayor futura, sin fecha."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Solo indica una versión mayor futura, sin fecha."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Solo indica una versión mayor futura, sin fecha."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
+            <legend>5. (True / False / Not Given) El texto nombra la herramienta que abrió la exportación en el caso comentado.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se explica qué debería informarse, sin identificar ese lector."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se explica qué debería informarse, sin identificar ese lector."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. Se explica qué debería informarse, sin identificar ese lector."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <p>Recupera <em>records</em>, <em>deprecated</em> y <em>breaking change</em>. Explica qué condición del formato haría que el cambio afectara a otro equipo.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Resume en español las ideas principales en una o dos frases.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="2"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> La nota conserva la lectura de archivos anteriores pero cambia el formato de salida. El eslogan generaliza un caso de cuarenta observaciones; un equipo debe comprobar sus propios lectores.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

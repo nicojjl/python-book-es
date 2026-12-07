@@ -41,7 +41,7 @@ Plataforma de aprendizaje en español con un **libro interactivo de Python 3** y
 
 El segundo curso desarrolla la lectura de textos cotidianos y técnicos. Incluye un diagnóstico inicial, glosas de vocabulario, preguntas de comprensión con retroalimentación y repaso espaciado con el sistema Leitner.
 
-El catálogo abarca **A1, A2, B1 completo (L1–L40 con evaluaciones A y B) y las primeras 26 lecciones de B2 (U1–U6 y dos repasos)**. El plan curricular se extiende hasta C2.
+El catálogo abarca **A1, A2, B1 completo (L1–L40 con evaluaciones A y B) y B2 completo (L1–L40 con evaluaciones A y B)**. El plan curricular se extiende hasta C2.
 
 [Entrar al curso de inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · [Consultar el catálogo](ingles/data/lessons.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
 

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel B2 · L27 · README · Garden Log, un registro de observaciones</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="b2-u7-l1" data-level="B2">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="B2">
+      <h1>Nivel B2 · L27 · README · Garden Log, un registro de observaciones</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Prioridad, compatibilidad y condiciones en textos técnicos</p>
+        <p><strong>Estrategia de lectura:</strong> Escanear un README, manual, guía de migración o changelog; luego leer el fragmento de código o configuración en contexto.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Escanea Install, Quick Start, compatibilidad y mantenimiento. Según el fragmento, ¿qué valor debes modificar para cambiar solo la ubicación del informe?</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> Localiza el verbo de la instrucción y el nombre exacto del ajuste. Compara el valor mostrado con la condición o el alcance que describe el párrafo.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>README · Garden Log, un registro de observaciones</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> Garden Log turns a small table of garden observations into a page that a group can share. It reads local sample data and produces a plain HTML report. It does not need an account or a live database. Start with the example file before entering a season of notes: the example makes it easy to tell whether the tool is working before you try to diagnose what is <button type="button" class="gloss-btn" data-kind="trap" data-term="actually" data-hint-en="in fact" data-es="en realidad, no actualmente">actually</button> wrong in your own data.</p>
+            <p><strong>Paragraph 2:</strong> The example runs with Python 3.12 and one <button type="button" class="gloss-btn" data-kind="new" data-term="dependency" data-hint-en="library or component needed by a program" data-es="dependencia">dependency</button>, a library for turning a template into a page. Use the project&#39;s requirements file to install the versions tested together. Installing a newer library by hand may work, but it is not the setup described here. If you are already using a different version of Python for another project, read the requirements first. The README is intended to help you identify the needed tools, not to tell you to replace everything on your computer.</p>
+            <p><strong>Paragraph 3:</strong> The Quick Start uses a sample table and writes into a folder called preview. The example <button type="button" class="gloss-btn" data-kind="new" data-term="configuration" data-hint-en="set of options that controls how a program runs" data-es="configuración">configuration</button> has two paths. The input path points to the table; the output path is where the page will be written. Those two values are therefore not <button type="button" class="gloss-btn" data-kind="new" data-term="interchangeable" data-hint-en="able to be used in place of each other" data-es="intercambiable">interchangeable</button>. In the example, the file called observations.csv is the input. If you change only the output value, the observations stay the same and the produced page appears in another folder.</p>
+            <figure><figcaption>Quick Start · garden.yml</figcaption>
+              <pre><code>input: observations.csv
+output: preview/index.html
+theme: paper</code></pre>
+            </figure>
+            <p><strong>Paragraph 4:</strong> The file has three headings: date, location and note. The program reports a missing <button type="button" class="gloss-btn" data-kind="new" data-term="heading" data-hint-en="title or name at the top of a section" data-es="encabezado">heading</button> before it makes the page. If it reports a heading you can see in your editor, check whether the line starts with a space or whether you opened a different file. Check the input value before editing the example. Running the same configuration again writes the page again; it does not add a second copy of every observation to the table.</p>
+            <p><strong>Paragraph 5:</strong> Older guides describe a separate setting called theme_name. It is <button type="button" class="gloss-btn" data-kind="new" data-term="deprecated" data-hint-en="still accepted but no longer recommended" data-es="obsoleto y pendiente de retiro">deprecated</button>, which means the present version still recognises it but new configurations should use theme. If both are present, theme is used. The main branch remains <button type="button" class="gloss-btn" data-kind="new" data-term="backward-compatible" data-hint-en="able to work with an earlier format or setup" data-es="compatible con versiones anteriores">backward-compatible</button> with the old setting for the stated transition period. Read the <button type="button" class="gloss-btn" data-kind="new" data-term="release notes" data-hint-en="list of changes included in a release" data-es="notas de versión">release notes</button> before upgrading an existing group project; they identify when the old setting is planned to disappear.</p>
+            <p><strong>Paragraph 6:</strong> Finally, the <button type="button" class="gloss-btn" data-kind="new" data-term="maintenance" data-hint-en="work that keeps a project usable" data-es="mantenimiento">maintenance</button> section tells you what to include in an issue: your program version, a short sample with invented notes and the message printed on screen. Do not send a full table of private observations if two lines are enough to show the problem. When scanning the README, decide first whether your question is about installation, what command to run or how data is read. The answer to each question belongs in a different place. The example gives you a route through those sections, but the release notes are the better place to check whether an older workflow is still supported.</p>
+            <p><strong>Paragraph 7:</strong> For a first reading, try to find one command or setting that answers your immediate question. Then follow the link to the section that explains its limits. Once you can predict what the program will read and what it will write, the sample is useful evidence about your setup.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>1. (True / False / Not Given) Cambiar solo output cambia la ubicación del informe.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La entrada sigue apuntando al mismo archivo de observaciones."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La entrada sigue apuntando al mismo archivo de observaciones."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La entrada sigue apuntando al mismo archivo de observaciones."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>2. (True / False / Not Given) El aviso deprecated significa que el ajuste viejo ya produce un error.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Todavía se reconoce en la versión descrita."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Todavía se reconoce en la versión descrita."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Todavía se reconoce en la versión descrita."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>3. (True / False / Not Given) La guía recomienda confirmar la ruta de entrada antes de editar datos.</legend>
+            <label class="quiz-option" data-feedback="Correcto. El mensaje puede corresponder a un archivo distinto del que se tiene abierto."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El mensaje puede corresponder a un archivo distinto del que se tiene abierto."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El mensaje puede corresponder a un archivo distinto del que se tiene abierto."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>4. (True / False / Not Given) El README fija el mes exacto en que desaparecerá theme_name.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Remite a las notas de versión para conocer el calendario."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Remite a las notas de versión para conocer el calendario."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. Remite a las notas de versión para conocer el calendario."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 6" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>5. (True / False / Not Given) El mantenimiento pide enviar la tabla privada completa.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Recomienda un ejemplo breve con datos inventados."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Recomienda un ejemplo breve con datos inventados."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Recomienda un ejemplo breve con datos inventados."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="actually" data-vocab-es="en realidad, no actualmente"><div class="vocab-word">actually</div><div class="vocab-es">en realidad, no actualmente</div><div class="vocab-ex" lang="en">in fact</div></div>
+          <div class="vocab-card" data-vocab-term="dependency" data-vocab-es="dependencia"><div class="vocab-word">dependency</div><div class="vocab-es">dependencia</div><div class="vocab-ex" lang="en">library or component needed by a program</div></div>
+          <div class="vocab-card" data-vocab-term="configuration" data-vocab-es="configuración"><div class="vocab-word">configuration</div><div class="vocab-es">configuración</div><div class="vocab-ex" lang="en">set of options that controls how a program runs</div></div>
+          <div class="vocab-card" data-vocab-term="interchangeable" data-vocab-es="intercambiable"><div class="vocab-word">interchangeable</div><div class="vocab-es">intercambiable</div><div class="vocab-ex" lang="en">able to be used in place of each other</div></div>
+          <div class="vocab-card" data-vocab-term="heading" data-vocab-es="encabezado"><div class="vocab-word">heading</div><div class="vocab-es">encabezado</div><div class="vocab-ex" lang="en">title or name at the top of a section</div></div>
+          <div class="vocab-card" data-vocab-term="deprecated" data-vocab-es="obsoleto y pendiente de retiro"><div class="vocab-word">deprecated</div><div class="vocab-es">obsoleto y pendiente de retiro</div><div class="vocab-ex" lang="en">still accepted but no longer recommended</div></div>
+          <div class="vocab-card" data-vocab-term="backward-compatible" data-vocab-es="compatible con versiones anteriores"><div class="vocab-word">backward-compatible</div><div class="vocab-es">compatible con versiones anteriores</div><div class="vocab-ex" lang="en">able to work with an earlier format or setup</div></div>
+          <div class="vocab-card" data-vocab-term="release notes" data-vocab-es="notas de versión"><div class="vocab-word">release notes</div><div class="vocab-es">notas de versión</div><div class="vocab-ex" lang="en">list of changes included in a release</div></div>
+          <div class="vocab-card" data-vocab-term="maintenance" data-vocab-es="mantenimiento"><div class="vocab-word">maintenance</div><div class="vocab-es">mantenimiento</div><div class="vocab-ex" lang="en">work that keeps a project usable</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Resume en español las ideas principales en una o dos frases.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="2"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> El README distingue instalación y uso. Cambiar la ruta de salida conserva la entrada; una configuración nueva usa theme y las notas de versión describen la transición.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

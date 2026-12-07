@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel B2 · L40 · Evaluación final A</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="b2-evaluacion-a" data-level="B2">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="B2">
+      <h1>Nivel B2 · L40 · Evaluación final A</h1>
+
+      <section class="lesson-meta" aria-label="Instrucciones de la evaluación">
+        <p>Lee dos textos inéditos sin glosas y responde 20 preguntas de comprensión. El temporizador orientativo es de 38 minutos. Se aprueba con 15 de 20 respuestas correctas (75 %).</p>
+        <p>En las preguntas <em>True / False / Not Given</em>, selecciona el párrafo de respaldo del texto correspondiente. Si no se puede decidir, marca <em>Not Given</em> y elige «No aparece en el texto». La respuesta y la evidencia deben coincidir para ganar el punto.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="exam-timer-title" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span class="stage-badge">Temporizador orientativo de examen</span>
+          <h2 id="exam-timer-title" style="margin:4px 0 0;font-size:1.35rem;">
+            <span id="exam-timer-display" data-minutes="38">38:00</span>
+            <span id="exam-timer-status" class="status-bar" style="margin-left:10px;font-weight:400;">Listo (38 min)</span>
+          </h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="exam-timer-start" class="ctrl-btn">▶ Iniciar</button>
+          <button type="button" id="exam-timer-pause" class="ctrl-btn">⏸ Pausar</button>
+          <button type="button" id="exam-timer-reset" class="ctrl-btn">↺ Reiniciar</button>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="exam-text-A">
+        <h2 id="exam-text-A">Texto A · A file that two groups read differently</h2>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>Texto A · A file that two groups read differently</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> A fictional civic research team uses a tool called Week Report to share observations between shifts. Its manual and release notice describe version 4. The tool still opens files from version 3, but a newly exported file groups entries by day. The old file placed every entry in a single list. The change is meant to let readers who look only at Mondays find the relevant entries quickly. It does not require a change to the original observations, which stay in the same project table. The only difference described here concerns the structure of a file written on export.</p>
+            <p><strong>Paragraph 2:</strong> The manual suggests checking which programs read the export. A web page that extracts a single day may be easy to update. A report that counts the length of the old list needs special attention, because counting the number of groups in version 4 would give the number of days, not the number of observations. The sample project contains three entries across two days. The new file therefore contains two groups but still represents three observations. A reader that displays two entries has almost certainly counted or selected the wrong part of the file. That finding should be confirmed by inspecting a record rather than by assuming that the export lost data.</p>
+            <p><strong>Paragraph 3:</strong> A compatibility setting asks the program to write the version 3 form. The release notice marks it as deprecated. The setting still works in version 4, which makes it possible to update readers at different times. It is not a good default for someone starting a new project, because the manual says it will be removed in a future major version. The release notice does not name that version or say in which month the removal will happen. A team that uses the setting should record which reader still needs it, so another person can tell when it can be removed.</p>
+            <p><strong>Paragraph 4:</strong> There is another condition that matters to testers. A preview shows the planned file name and the entry count. It does not produce a file for the next program to read. This is useful for checking paths without writing, but it cannot verify a reader. A full test should export into a new folder using copied observations and then open the result in the final program. To compare the two formats, the tester should look at one record in detail and check the total number of entries. A count can remain correct even when dates or headings are read incorrectly.</p>
+            <p><strong>Paragraph 5:</strong> Some teams heard about the change through a public post that said, “Old files work as before.” The sentence is supported if it refers to opening old files in the main tool. It leaves out the risk to a separate program that reads a new export. By itself, the sentence cannot tell a team whether to upgrade. Another summary would be equally incomplete if it said that every old project was broken. The decision depends on where the team takes the file after it is written, and on which part of the workflow has been tested.</p>
+            <p><strong>Paragraph 6:</strong> For a team that only opens older observations and reads them in Week Report, the update is likely to require little work. For a team that sends a weekly file to several other readers, the manual suggests trying a small export before changing the normal schedule. A report of that test should say which reader and version were used, what was expected and what actually appeared. For example, a count of two groups is correct if the report claims to count days and incorrect if it claims to count observations. Fixing the wording of a report can be as important as fixing the code that produced it.</p>
+            <p><strong>Paragraph 7:</strong> The project plans to keep the example from version 3 while the fallback setting is available. It wants future readers of the manual to see where the two formats differ. That decision also helps keep the discussion of the upgrade precise. Instead of arguing over whether the new version is generally better, a reader can identify the parts that stay the same, the parts that change and the conditions that determine whether a local setup is ready.</p>
+          </div>
+        </article>
+        <h3>Preguntas 1–10</h3>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>1. ¿Qué resume mejor la lectura?</legend>
+            <label class="quiz-option" data-feedback="Correcto. La compatibilidad depende de qué programa lee cada formato."><input type="radio" name="q1" value="a" /> La compatibilidad depende de qué programa lee cada formato.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «La compatibilidad depende de qué programa lee cada formato.»."><input type="radio" name="q1" value="b" /> La nueva versión borra las observaciones originales.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «La compatibilidad depende de qué programa lee cada formato.»."><input type="radio" name="q1" value="c" /> La actualización consiste principalmente en cambiar nombres de archivos.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 1" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>2. (True / False / Not Given) Los archivos de versión 3 todavía se pueden abrir.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La versión 4 conserva esa capacidad."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La versión 4 conserva esa capacidad."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La versión 4 conserva esa capacidad."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 2" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>3. (True / False / Not Given) El número de grupos coincide con el número de observaciones del ejemplo.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Hay dos grupos y tres observaciones."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Hay dos grupos y tres observaciones."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Hay dos grupos y tres observaciones."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>4. ¿Qué significa «deprecated» aquí?</legend>
+            <label class="quiz-option" data-feedback="Correcto. Se admite ahora, pero está previsto retirarlo."><input type="radio" name="q4" value="a" /> Se admite ahora, pero está previsto retirarlo.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Se admite ahora, pero está previsto retirarlo.»."><input type="radio" name="q4" value="b" /> El ajuste se recomienda como opción inicial.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Se admite ahora, pero está previsto retirarlo.»."><input type="radio" name="q4" value="c" /> El ajuste dejó de aceptarse antes de la versión 4.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>5. (True / False / Not Given) La nota fija el mes en que se eliminará el ajuste viejo.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Solo anuncia una versión mayor futura."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Solo anuncia una versión mayor futura."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. Solo anuncia una versión mayor futura."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c">
+            <legend>6. ¿Por qué se revisa un registro además del total?</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Un recuento correcto puede ocultar campos mal leídos.»."><input type="radio" name="q6" value="a" /> Mirar un registro confirma que todos los programas son nuevos.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Un recuento correcto puede ocultar campos mal leídos.»."><input type="radio" name="q6" value="b" /> La vista previa modifica algunas fechas silenciosamente.</label>
+            <label class="quiz-option" data-feedback="Correcto. Un recuento correcto puede ocultar campos mal leídos."><input type="radio" name="q6" value="c" /> Un recuento correcto puede ocultar campos mal leídos.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>7. (True / False / Not Given) La vista previa produce un archivo para probar otro lector.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Muestra nombre y recuento sin escribir el archivo."><input type="radio" name="q7" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Muestra nombre y recuento sin escribir el archivo."><input type="radio" name="q7" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Muestra nombre y recuento sin escribir el archivo."><input type="radio" name="q7" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>8. ¿A qué grupo afecta más probar las exportaciones?</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «A quien envía archivos semanales a varios lectores.»."><input type="radio" name="q8" value="a" /> A quien solo abre registros antiguos en la herramienta.</label>
+            <label class="quiz-option" data-feedback="Correcto. A quien envía archivos semanales a varios lectores."><input type="radio" name="q8" value="b" /> A quien envía archivos semanales a varios lectores.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «A quien envía archivos semanales a varios lectores.»."><input type="radio" name="q8" value="c" /> A quien se limita a leer la introducción del manual.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>9. (True / False / Not Given) El mensaje público es preciso si se refiere a abrir los archivos antiguos en la herramienta principal.</legend>
+            <label class="quiz-option" data-feedback="Correcto. El texto explica esa condición de alcance."><input type="radio" name="q9" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El texto explica esa condición de alcance."><input type="radio" name="q9" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El texto explica esa condición de alcance."><input type="radio" name="q9" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>10. ¿Qué distingue al hallazgo «dos grupos» de un error?</legend>
+            <label class="quiz-option" data-feedback="Correcto. La unidad que el informe afirma contar."><input type="radio" name="q10" value="a" /> La unidad que el informe afirma contar.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «La unidad que el informe afirma contar.»."><input type="radio" name="q10" value="b" /> La carpeta elegida para guardar la exportación.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «La unidad que el informe afirma contar.»."><input type="radio" name="q10" value="c" /> El número de programas instalados en el equipo.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="exam-text-B">
+        <h2 id="exam-text-B">Texto B · A wall of recommendations</h2>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>Texto B · A wall of recommendations</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> I was asked to help sort the cards on a public board outside the train station. Each card recommended a place in town. There were notes about shops, parks and places where a visitor could get warm while waiting for a train. The board had been there for years. A local group wanted to replace it with a set of signs that would show the most popular recommendations. I expected that the job would involve counting the cards and typing the names people had written. The difficulty, I assumed, would be recognizing their handwriting.</p>
+            <p><strong>Paragraph 2:</strong> My neighbour Elsa brought a cardboard box from the shop where she worked. It contained cards removed from the board when it had been painted. The earliest notes were written on the backs of things people had bought. A green card recommended a café because it had let a girl use a phone. Another praised the same café for opening before the first train. If I counted both as votes for the place, I would lose what made each useful. Someone with a dead phone and someone who needed breakfast would not look for exactly the same information.</p>
+            <p><strong>Paragraph 3:</strong> One of the volunteers wrote “The town&#39;s favourite stop” above a sketch of the proposed sign. He had chosen the café because it appeared on more cards than any other place. His count was correct, but the cards were not a survey. They came from people who noticed the board and had something to write on. A regular visitor might have left two cards, whereas someone who had found nowhere to wait could have gone home without saying anything. The sketch turned a fact about the cards into a statement about the whole town.</p>
+            <p><strong>Paragraph 4:</strong> Elsa asked me to follow her into the station. Behind a glass door was a quiet waiting room where the seats were arranged along both walls. A notice said it closed at four. I had passed that room many times and had never gone inside. Elsa explained that someone who worked nights might recommend it as a good place to wait in the morning. Someone on the last train might think it was useless. If a recommendation keeps only the word good, its meaning can change when the time or reason is taken away.</p>
+            <p><strong>Paragraph 5:</strong> I went back to the cards and started making groups. I put the early opening beside a note about toilets and another about a seat without steps. The volunteer wanted to keep the biggest heading, because people would be more likely to stop and read it. We agreed that a heading could draw attention without claiming more than the cards could tell us. He suggested “Places readers recommend” and left enough room to say why. We did not know when every card had been written, so we agreed to check opening hours separately before putting them on the new signs.</p>
+            <p><strong>Paragraph 6:</strong> On the morning the first sign appeared, I stood by the board to see what people did. A woman read the heading and walked away. A person with a suitcase stayed and copied the name of the waiting room. Elsa did not ask either of them whether the new sign was better. She put a blank card near the bottom and wrote “Why would you recommend this place?” I had thought our task was to finish the board so the town would no longer need to ask for opinions. It turned out that she wanted to make it easier to give a useful one.</p>
+            <p><strong>Paragraph 7:</strong> A few weeks later I found a new card. It said that the café had been closed when its writer arrived, but someone had helped him at the ticket desk. It did not call the old sign wrong. It gave the time and the reason the other advice did not work. I put it beside the note about the early opening. For the first time the board looked less like a list of winners and more like a conversation. My handwriting was barely readable on the label, but Elsa said we could always ask the next reader what it needed to say.</p>
+          </div>
+        </article>
+        <h3>Preguntas 11–20</h3>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>11. ¿Por qué resulta limitada la etiqueta «The town&#39;s favourite stop»?</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Convierte un recuento de tarjetas en una afirmación sobre todo el pueblo.»."><input type="radio" name="q11" value="a" /> La cafetería fue recomendada en menos tarjetas de lo que se dice.</label>
+            <label class="quiz-option" data-feedback="Correcto. Convierte un recuento de tarjetas en una afirmación sobre todo el pueblo."><input type="radio" name="q11" value="b" /> Convierte un recuento de tarjetas en una afirmación sobre todo el pueblo.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Convierte un recuento de tarjetas en una afirmación sobre todo el pueblo.»."><input type="radio" name="q11" value="c" /> Las tarjetas preguntaban a propósito por el peor lugar de espera.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 2" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>12. (True / False / Not Given) Las primeras tarjetas daban razones distintas para recomendar el mismo lugar.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La cafetería aparece por el teléfono y por su horario."><input type="radio" name="q12" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La cafetería aparece por el teléfono y por su horario."><input type="radio" name="q12" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La cafetería aparece por el teléfono y por su horario."><input type="radio" name="q12" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>13. (True / False / Not Given) El narrador conocía la sala de espera por dentro antes de entrar con Elsa.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Entró entonces por primera vez."><input type="radio" name="q13" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Entró entonces por primera vez."><input type="radio" name="q13" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Entró entonces por primera vez."><input type="radio" name="q13" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>14. ¿Qué significa «survey» en el tercer párrafo?</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Una consulta planificada para reunir respuestas.»."><input type="radio" name="q14" value="a" /> Un dibujo con los colores de los carteles.</label>
+            <label class="quiz-option" data-feedback="Correcto. Una consulta planificada para reunir respuestas."><input type="radio" name="q14" value="b" /> Una consulta planificada para reunir respuestas.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Una consulta planificada para reunir respuestas.»."><input type="radio" name="q14" value="c" /> Un mapa de locales alrededor de la estación.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>15. (True / False / Not Given) La nueva señal se financió con aportes del café.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. No se describe su financiación."><input type="radio" name="q15" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. No se describe su financiación."><input type="radio" name="q15" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. No se describe su financiación."><input type="radio" name="q15" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>16. ¿Qué cambio muestra la actitud final del narrador?</legend>
+            <label class="quiz-option" data-feedback="Correcto. Valora una conversación con razones en lugar de una clasificación."><input type="radio" name="q16" value="a" /> Valora una conversación con razones en lugar de una clasificación.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Valora una conversación con razones en lugar de una clasificación.»."><input type="radio" name="q16" value="b" /> Decide que toda recomendación debe llevar una votación.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Valora una conversación con razones en lugar de una clasificación.»."><input type="radio" name="q16" value="c" /> Considera que la caligrafía es más importante que el contenido.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>17. (True / False / Not Given) El equipo acordó revisar los horarios por separado.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La fecha de muchas tarjetas no se conocía."><input type="radio" name="q17" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La fecha de muchas tarjetas no se conocía."><input type="radio" name="q17" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La fecha de muchas tarjetas no se conocía."><input type="radio" name="q17" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 7" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|No aparece en el texto">
+            <legend>18. (True / False / Not Given) La última tarjeta sostiene que el cartel anterior era incorrecto para todos.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Describe una experiencia particular y las condiciones en que ocurrió."><input type="radio" name="q18" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Describe una experiencia particular y las condiciones en que ocurrió."><input type="radio" name="q18" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Describe una experiencia particular y las condiciones en que ocurrió."><input type="radio" name="q18" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a">
+            <legend>19. ¿Qué función cumple el contraste «list of winners» y «conversation»?</legend>
+            <label class="quiz-option" data-feedback="Correcto. Ilustra el paso de clasificar lugares a compartir razones y condiciones."><input type="radio" name="q19" value="a" /> Ilustra el paso de clasificar lugares a compartir razones y condiciones.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Ilustra el paso de clasificar lugares a compartir razones y condiciones.»."><input type="radio" name="q19" value="b" /> Distingue la escritura formal de las conversaciones privadas de Elsa.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Ilustra el paso de clasificar lugares a compartir razones y condiciones.»."><input type="radio" name="q19" value="c" /> Describe una discusión sobre quién ganó un concurso del barrio.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b">
+            <legend>20. ¿Qué acción de Elsa abre espacio para recomendaciones más útiles?</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Pide que las personas expliquen por qué recomiendan un lugar.»."><input type="radio" name="q20" value="a" /> Retira las tarjetas que contradicen el primer cartel.</label>
+            <label class="quiz-option" data-feedback="Correcto. Pide que las personas expliquen por qué recomiendan un lugar."><input type="radio" name="q20" value="b" /> Pide que las personas expliquen por qué recomiendan un lugar.</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La opción que mejor responde es «Pide que las personas expliquen por qué recomiendan un lugar.»."><input type="radio" name="q20" value="c" /> Publica un recuento sin espacio para comentarios.</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="exam-results">
+        <h2 id="exam-results">Resultado de la evaluación</h2>
+        <button type="button" id="check-quiz-btn" class="ctrl-btn" data-exam-mode="true" data-pass-threshold="0.75">✓ Comprobar examen (20 preguntas)</button>
+        <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        <div id="exam-pass-box" class="stage-card hidden"><strong>Nivel B2 aprobado.</strong> Has alcanzado al menos 15 de 20.</div>
+        <div id="exam-retry-box" class="stage-card hidden">
+          <p>Aún no alcanzas 15 de 20. Revisa los comentarios y prueba la versión paralela con dos textos distintos.</p>
+          <a class="ctrl-btn" href="#ingles-b2-evaluacion-b">Intentar la versión B</a>
+        </div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

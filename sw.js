@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "87d0a8f95d";
+const CACHE_VERSION = "a44921a285";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=dec6e207",
+  "data/manifest.js?v=7c228046",
   "index.html",
   "ingles/a1-u1-l2.html",
   "ingles/a1-u1-l3.html",
@@ -134,8 +134,11 @@ const PRECACHE_SHELL = [
   "ingles/b1/u9-l2.html",
   "ingles/b1/u9-l3.html",
   "ingles/b1/u9-l4.html",
+  "ingles/b2/evaluacion-a.html",
+  "ingles/b2/evaluacion-b.html",
   "ingles/b2/repaso-1.html",
   "ingles/b2/repaso-2.html",
+  "ingles/b2/repaso-3.html",
   "ingles/b2/u1-l1.html",
   "ingles/b2/u1-l2.html",
   "ingles/b2/u1-l3.html",
@@ -160,6 +163,18 @@ const PRECACHE_SHELL = [
   "ingles/b2/u6-l2.html",
   "ingles/b2/u6-l3.html",
   "ingles/b2/u6-l4.html",
+  "ingles/b2/u7-l1.html",
+  "ingles/b2/u7-l2.html",
+  "ingles/b2/u7-l3.html",
+  "ingles/b2/u7-l4.html",
+  "ingles/b2/u8-l1.html",
+  "ingles/b2/u8-l2.html",
+  "ingles/b2/u8-l3.html",
+  "ingles/b2/u8-l4.html",
+  "ingles/b2/u9-l1.html",
+  "ingles/b2/u9-l2.html",
+  "ingles/b2/u9-l3.html",
+  "ingles/b2/u9-l4.html",
   "ingles/css/base.css",
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
@@ -248,7 +263,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=d3497e3a",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=1e202ba1",
+  "data/search-index.json?v=78042387",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",

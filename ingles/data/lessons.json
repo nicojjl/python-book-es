@@ -4658,6 +4658,491 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-b2-u7",
+          "title": "Nivel B2 · Unidad 7",
+          "theme": "Documentación técnica I",
+          "grammar": "Prioridad, compatibilidad y condiciones en textos técnicos",
+          "strategy": "Escanear un README, manual, guía de migración o changelog; luego leer el fragmento de código o configuración en contexto.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u7-l1",
+              "lessonId": "b2-u7-l1",
+              "file": "ingles/b2/u7-l1.html",
+              "shortTitle": "L27 · README · Garden Log, un registro de observaciones",
+              "title": "Nivel B2 · L27 · README · Garden Log, un registro de observaciones",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-repaso-2"
+              ],
+              "requiredPatterns": [
+                "\\bdeprecated\\b",
+                "\\brelease notes\\b"
+              ],
+              "description": "El README distingue instalación y uso. Cambiar la ruta de salida conserva la entrada; una configuración nueva usa theme y las notas de versión describen la transición.",
+              "keywords": [
+                "b2",
+                "u7",
+                "actually",
+                "dependency",
+                "configuration",
+                "interchangeable",
+                "heading",
+                "deprecated",
+                "backward-compatible",
+                "release notes",
+                "maintenance"
+              ]
+            },
+            {
+              "id": "ingles-b2-u7-l2",
+              "lessonId": "b2-u7-l2",
+              "file": "ingles/b2/u7-l2.html",
+              "shortTitle": "L28 · Manual · Cómo preparar una exportación reproducible",
+              "title": "Nivel B2 · L28 · Manual · Cómo preparar una exportación reproducible",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u7-l1"
+              ],
+              "requiredPatterns": [
+                "\\bdeprecated\\b",
+                "\\brelease notes\\b"
+              ],
+              "description": "La configuración separa fuente, destino y formato. La vista previa permite comprobar el destino y el recuento sin escribir ni sustituir el archivo.",
+              "keywords": [
+                "b2",
+                "u7",
+                "actual",
+                "destination",
+                "preserves",
+                "flatten",
+                "explicitly",
+                "replacement",
+                "disagree",
+                "relative to",
+                "alongside"
+              ]
+            },
+            {
+              "id": "ingles-b2-u7-l3",
+              "lessonId": "b2-u7-l3",
+              "file": "ingles/b2/u7-l3.html",
+              "shortTitle": "L29 · Guía de migración · Del formato 1 al formato 2",
+              "title": "Nivel B2 · L29 · Guía de migración · Del formato 1 al formato 2",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u7-l2"
+              ],
+              "requiredPatterns": [
+                "\\bdeprecated\\b",
+                "\\brelease notes\\b"
+              ],
+              "description": "La versión 2 abre archivos antiguos, pero la salida tiene un campo records. El equipo debe probar al lector externo y usar la compatibilidad antigua solo durante la transición.",
+              "keywords": [
+                "b2",
+                "u7",
+                "eventually",
+                "archive",
+                "breaking change",
+                "schema",
+                "top-level",
+                "array",
+                "transition",
+                "representative",
+                "records"
+              ]
+            },
+            {
+              "id": "ingles-b2-u7-l4",
+              "lessonId": "b2-u7-l4",
+              "file": "ingles/b2/u7-l4.html",
+              "shortTitle": "L30 · Changelog · Qué cambia en Quiet Reports 2.4",
+              "title": "Nivel B2 · L30 · Changelog · Qué cambia en Quiet Reports 2.4",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u7-l3"
+              ],
+              "requiredPatterns": [
+                "\\bdeprecated\\b",
+                "\\brelease notes\\b"
+              ],
+              "description": "El nuevo destino por defecto afecta a quien no había fijado uno. La opción quick aún funciona pero las configuraciones nuevas deben elegir format: outline.",
+              "keywords": [
+                "b2",
+                "u7",
+                "realize",
+                "changelog",
+                "defaults",
+                "outline",
+                "drafts",
+                "specified",
+                "workaround",
+                "switch",
+                "relied on"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-u8",
+          "title": "Nivel B2 · Unidad 8",
+          "theme": "Literatura, ficción y lectura extensiva I",
+          "grammar": "Voz narrativa, punto de vista, ironía y lenguaje figurado",
+          "strategy": "Distinguir lo que sabe el narrador de lo que infiere y revisar cómo una imagen o una ironía cambian su interpretación.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u8-l1",
+              "lessonId": "b2-u8-l1",
+              "file": "ingles/b2/u8-l1.html",
+              "shortTitle": "L31 · Relato · La llave del cuarto de música",
+              "title": "Nivel B2 · L31 · Relato · La llave del cuarto de música",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u7-l4"
+              ],
+              "description": "Una llave y una foto cambian la interpretación del narrador. La tarjeta da una fecha, pero ambos hermanos conservan dos nombres sin convertirla en prueba de una visita.",
+              "keywords": [
+                "b2",
+                "u8",
+                "realised",
+                "locks",
+                "household",
+                "brass",
+                "cupboard",
+                "keyhole",
+                "due",
+                "shelf",
+                "drawer"
+              ]
+            },
+            {
+              "id": "ingles-b2-u8-l2",
+              "lessonId": "b2-u8-l2",
+              "file": "ingles/b2/u8-l2.html",
+              "shortTitle": "L32 · Relato · El aplauso del ensayo",
+              "title": "Nivel B2 · L32 · Relato · El aplauso del ensayo",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u8-l1"
+              ],
+              "description": "El narrador confunde la apariencia del visitante con su papel. El aplauso inesperado y la pregunta del hombre iluminan la obra de una forma que el público previsto no había ensayado.",
+              "keywords": [
+                "b2",
+                "u8",
+                "actually",
+                "suited",
+                "loose",
+                "rehearsing",
+                "speech",
+                "halfway",
+                "refusal",
+                "applauded",
+                "interrupted"
+              ]
+            },
+            {
+              "id": "ingles-b2-u8-l3",
+              "lessonId": "b2-u8-l3",
+              "file": "ingles/b2/u8-l3.html",
+              "shortTitle": "L33 · Relato · El banco que no miraba al mar",
+              "title": "Nivel B2 · L33 · Relato · El banco que no miraba al mar",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u8-l2"
+              ],
+              "wordRange": [
+                750,
+                900
+              ],
+              "description": "El narrador supone que un buen banco mira al mar. La tía busca conversar con quienes llegan por los escalones y el funcionario ayuda a encontrar una posición útil para ambos propósitos.",
+              "keywords": [
+                "b2",
+                "u8",
+                "assist",
+                "memorial",
+                "patch",
+                "compromise",
+                "bent",
+                "width",
+                "leaned",
+                "trolley",
+                "tempted"
+              ]
+            },
+            {
+              "id": "ingles-b2-u8-l4",
+              "lessonId": "b2-u8-l4",
+              "file": "ingles/b2/u8-l4.html",
+              "shortTitle": "L34 · Relato · El reloj del pasillo",
+              "title": "Nivel B2 · L34 · Relato · El reloj del pasillo",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u8-l3"
+              ],
+              "wordRange": [
+                750,
+                900
+              ],
+              "description": "La foto inicial presenta el reloj como una broma. El diálogo revela que sus agujas anuncian una hora acordada y que el valor del reloj depende de quién entiende su uso.",
+              "keywords": [
+                "b2",
+                "u8",
+                "actual",
+                "saucepan",
+                "screws",
+                "flatmate",
+                "unpacked",
+                "rang",
+                "yard",
+                "deliberately",
+                "landing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-u9",
+          "title": "Nivel B2 · Unidad 9",
+          "theme": "Medios, publicidad y lectura extensiva II",
+          "grammar": "Afirmaciones, implicaciones, omisiones y lenguaje persuasivo",
+          "strategy": "Separar la promesa explícita, lo que el texto da a entender y las pruebas que aporta.",
+          "lessons": [
+            {
+              "id": "ingles-b2-u9-l1",
+              "lessonId": "b2-u9-l1",
+              "file": "ingles/b2/u9-l1.html",
+              "shortTitle": "L35 · Medios · El titular que cambió de denominador",
+              "title": "Nivel B2 · L35 · Medios · El titular que cambió de denominador",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u8-l4"
+              ],
+              "description": "Dos eventos registraron 20 y 40 asistentes. El titular amplía ese resultado a toda la asistencia y deja fuera que solo un evento incluía una charla.",
+              "keywords": [
+                "b2",
+                "u9",
+                "sensible",
+                "denominator",
+                "scope",
+                "screenshot",
+                "qualifications",
+                "relative change",
+                "accusation",
+                "mislead",
+                "inference"
+              ]
+            },
+            {
+              "id": "ingles-b2-u9-l2",
+              "lessonId": "b2-u9-l2",
+              "file": "ingles/b2/u9-l2.html",
+              "shortTitle": "L36 · Publicidad · Gratis hasta que deja de serlo",
+              "title": "Nivel B2 · L36 · Publicidad · Gratis hasta que deja de serlo",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u9-l1"
+              ],
+              "description": "La oferta pasa a ser de pago tras catorce días si no se cancela. Las notas se pueden descargar en el plan básico y el anuncio usa pertenencia y temor a perder trabajo para persuadir.",
+              "keywords": [
+                "b2",
+                "u9",
+                "actually",
+                "subscription",
+                "premium",
+                "layout",
+                "implication",
+                "testimonial",
+                "sincere",
+                "commitment",
+                "measurable"
+              ]
+            },
+            {
+              "id": "ingles-b2-u9-l3",
+              "lessonId": "b2-u9-l3",
+              "file": "ingles/b2/u9-l3.html",
+              "shortTitle": "L37 · Hilo largo · El gráfico que siguió circulando",
+              "title": "Nivel B2 · L37 · Hilo largo · El gráfico que siguió circulando",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u9-l2"
+              ],
+              "wordRange": [
+                800,
+                900
+              ],
+              "description": "Resumen: el intercambio pasó de 50 a 80 libros retirados en cuatro sábados. Síntesis: el recuento no mide lectores y coincidió con un traslado; probar un local exige medir el uso por separado.",
+              "keywords": [
+                "b2",
+                "u9",
+                "eventually",
+                "caption",
+                "volunteers",
+                "accordingly",
+                "shopkeeper",
+                "corrected",
+                "permanent",
+                "synthesis",
+                "precise"
+              ]
+            },
+            {
+              "id": "ingles-b2-u9-l4",
+              "lessonId": "b2-u9-l4",
+              "file": "ingles/b2/u9-l4.html",
+              "shortTitle": "L38 · Análisis largo · Un anuncio y la lista de condiciones",
+              "title": "Nivel B2 · L38 · Análisis largo · Un anuncio y la lista de condiciones",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-u9-l3"
+              ],
+              "wordRange": [
+                800,
+                900
+              ],
+              "description": "Resumen: el ahorro estimado es de una hora para producir una página entre todo el equipo. Síntesis: antes de ampliar el uso conviene medir preparación y revisión, y probar la transferencia de datos con el ajuste nuevo.",
+              "keywords": [
+                "b2",
+                "u9",
+                "actually",
+                "estimate",
+                "suggestion",
+                "routine",
+                "persuasive",
+                "motive",
+                "preparation",
+                "transition",
+                "upgrade"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-repaso-3-unit",
+          "title": "Nivel B2 · Repaso 3 (U7–U9)",
+          "theme": "Repaso acumulativo B2 (U7–U9)",
+          "grammar": "Condiciones, alcance de una afirmación y persuasión",
+          "strategy": "Contrastar el alcance de un mensaje promocional con lo que especifica una nota técnica.",
+          "lessons": [
+            {
+              "id": "ingles-b2-repaso-3",
+              "lessonId": "b2-repaso-3",
+              "file": "ingles/b2/repaso-3.html",
+              "shortTitle": "L39 · Repaso 3 (U7–U9)",
+              "title": "Nivel B2 · L39 · Repaso 3 (U7–U9)",
+              "kind": "review",
+              "prerequisites": [
+                "b2-u9-l4"
+              ],
+              "wordRange": [
+                700,
+                800
+              ],
+              "minMicrotexts": 2,
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "La nota conserva la lectura de archivos anteriores pero cambia el formato de salida. El eslogan generaliza un caso de cuarenta observaciones; un equipo debe comprobar sus propios lectores.",
+              "keywords": [
+                "b2",
+                "repaso-3",
+                "records",
+                "deprecated",
+                "breaking change"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b2-evaluacion-unit",
+          "title": "Nivel B2 · Evaluación final (L40)",
+          "theme": "Evaluación final B2 (A/B)",
+          "grammar": "Integración de B2",
+          "strategy": "Leer dos textos inéditos y responder veinte preguntas de comprensión e interpretación.",
+          "lessons": [
+            {
+              "id": "ingles-b2-evaluacion-a",
+              "lessonId": "b2-evaluacion-a",
+              "file": "ingles/b2/evaluacion-a.html",
+              "shortTitle": "L40 · Evaluación final B2 (A)",
+              "title": "Nivel B2 · L40 · Evaluación final A",
+              "kind": "exam",
+              "prerequisites": [
+                "b2-repaso-3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 2,
+              "segmentWordRange": [
+                600,
+                700
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 38,
+              "parallelId": "ingles-b2-evaluacion-b",
+              "description": "Dos textos inéditos de unas 650 palabras cada uno, 20 preguntas sin glosas, 38 minutos y pase de 15/20.",
+              "keywords": [
+                "b2",
+                "evaluación",
+                "examen",
+                "l40",
+                "versión a"
+              ]
+            },
+            {
+              "id": "ingles-b2-evaluacion-b",
+              "lessonId": "b2-evaluacion-b",
+              "file": "ingles/b2/evaluacion-b.html",
+              "shortTitle": "L40 · Evaluación final B2 (B)",
+              "title": "Nivel B2 · L40 · Evaluación final B",
+              "kind": "exam",
+              "prerequisites": [
+                "b2-repaso-3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 2,
+              "segmentWordRange": [
+                600,
+                700
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 38,
+              "parallelId": "ingles-b2-evaluacion-a",
+              "description": "Dos textos inéditos de unas 650 palabras cada uno, 20 preguntas sin glosas, 38 minutos y pase de 15/20.",
+              "keywords": [
+                "b2",
+                "evaluación",
+                "examen",
+                "l40",
+                "versión b"
+              ]
+            }
+          ]
         }
       ]
     }
