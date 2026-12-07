@@ -83,12 +83,20 @@ npm run report
 
 El [flujo de GitHub Actions](.github/workflows/validate.yml) ejecuta la suite completa con `npm test` al hacer push a `main` o `fase-*`, al abrir o actualizar un pull request y al iniciarlo manualmente. La suite incluye `npm run validate` para Python y `npm run test:ingles` para las comprobaciones de lectura, evaluación y progreso del curso de inglés.
 
-### Prueba de humo en navegador (manual)
+### Prueba de humo en navegador
 
-Para comprobar en navegador real que ninguna lección arroja errores de consola y que todos los widgets `.viz-card` renderizan contenido:
+GitHub Actions ejecuta una prueba independiente en Chromium con Playwright. Abre una lección de Python, ejecuta un ejemplo con Pyodide, comprueba que el juez rechaza una respuesta incorrecta y acepta una válida, y verifica que el ejercicio resuelto y la lección completada aparecen tras recargar.
 
-1. Levanta el servidor local (`python3 -m http.server 8000`).
-2. Abre la consola de DevTools en `http://localhost:8000` o ejecuta un script con Playwright/Chromium que recorra cada `#<id>` de `window.BOOK_CHAPTERS` y verifique `console.error === 0` y `el.textContent.trim().length > 0` en cada `.viz-card[id]`.
+Para reproducirla desde un clon local:
+
+```bash
+npm ci
+npx playwright install --only-shell chromium
+npm run setup:offline
+npm run test:browser
+```
+
+En Linux, añade `--with-deps` al comando de instalación de Chromium si faltan bibliotecas del sistema. Playwright inicia y detiene el servidor HTTP local durante la prueba.
 
 ## Dependencias externas
 

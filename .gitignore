@@ -19,3 +19,6 @@ tmp/
 *.tar.gz
 *.tgz
 vendor/pyodide/
+
+# Resultados de Playwright
+/test-results/

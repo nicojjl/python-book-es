@@ -49,7 +49,8 @@
     "test:ingles:reading": "node ingles/tools/validate-reading.mjs",
     "test:ingles": "npm run test:ingles:eval && npm run test:ingles:reading",
     "start": "node tools/serve.mjs",
-    "setup:offline": "node tools/download-pyodide-local.mjs"
+    "setup:offline": "node tools/download-pyodide-local.mjs",
+    "test:browser": "playwright test"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -62,5 +63,8 @@
   "homepage": "https://nicojjl.github.io/python-book-es/",
   "bugs": {
     "url": "https://github.com/nicojjl/python-book-es/issues"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
   }
 }
