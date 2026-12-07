@@ -28,7 +28,7 @@ jobs:
 
   browser:
     name: Prueba de navegador (Chromium)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Clonar repositorio
