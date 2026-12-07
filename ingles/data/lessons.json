@@ -2844,6 +2844,451 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-b1-u4",
+          "title": "Nivel B1 · Unidad 4",
+          "theme": "Salud, deporte y hábitos",
+          "grammar": "Segundo condicional y cuantificadores several, plenty of, hardly any",
+          "strategy": "Distinguir datos, ejemplos y sugerencias en artículos e infografías",
+          "lessons": [
+            {
+              "id": "ingles-b1-u4-l1",
+              "lessonId": "b1-u4-l1",
+              "file": "ingles/b1/u4-l1.html",
+              "shortTitle": "L14 · Artículo · Caminar al mediodía",
+              "title": "Nivel B1 · L14 · Artículo · Caminar al mediodía",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-repaso-1"
+              ],
+              "requiredPatterns": [
+                "\\bif i were\\b",
+                "\\bseveral\\b",
+                "\\bplenty of\\b",
+                "\\bhardly any\\b"
+              ],
+              "description": "El grupo ofrece rutas flexibles y cuenta las caminatas sin medir efectos sobre la salud.",
+              "keywords": [
+                "b1",
+                "u4",
+                "walk",
+                "route",
+                "pace",
+                "compete",
+                "habit",
+                "record",
+                "private",
+                "option",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-b1-u4-l2",
+              "lessonId": "b1-u4-l2",
+              "file": "ingles/b1/u4-l2.html",
+              "shortTitle": "L15 · Infografía descrita · Una semana de sueño",
+              "title": "Nivel B1 · L15 · Infografía descrita · Una semana de sueño",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u4-l1"
+              ],
+              "requiredPatterns": [
+                "\\bif i were\\b",
+                "\\bseveral\\b",
+                "\\bplenty of\\b",
+                "\\bhardly any\\b"
+              ],
+              "description": "La infografía usa una semana de ejemplo para buscar patrones y elegir un cambio.",
+              "keywords": [
+                "b1",
+                "u4",
+                "infographic",
+                "bedtime",
+                "pattern",
+                "estimate",
+                "routine",
+                "margin",
+                "review",
+                "compare",
+                "record"
+              ]
+            },
+            {
+              "id": "ingles-b1-u4-l3",
+              "lessonId": "b1-u4-l3",
+              "file": "ingles/b1/u4-l3.html",
+              "shortTitle": "L16 · Artículo · Volver a un club deportivo",
+              "title": "Nivel B1 · L16 · Artículo · Volver a un club deportivo",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u4-l2"
+              ],
+              "requiredPatterns": [
+                "\\bif i were\\b",
+                "\\bseveral\\b",
+                "\\bplenty of\\b",
+                "\\bhardly any\\b"
+              ],
+              "description": "El club permite observar primero, practicar y comentar el horario al final del mes.",
+              "keywords": [
+                "b1",
+                "u4",
+                "session",
+                "break",
+                "pressure",
+                "join in",
+                "passing",
+                "rest",
+                "feedback",
+                "participation",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-b1-u4-l4",
+              "lessonId": "b1-u4-l4",
+              "file": "ingles/b1/u4-l4.html",
+              "shortTitle": "L17 · Infografía descrita · Pantallas y pausas",
+              "title": "Nivel B1 · L17 · Infografía descrita · Pantallas y pausas",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u4-l3"
+              ],
+              "requiredPatterns": [
+                "\\bif i were\\b",
+                "\\bseveral\\b",
+                "\\bplenty of\\b",
+                "\\bhardly any\\b"
+              ],
+              "description": "La infografía presenta varias pausas y una tabla para adaptar el plan de estudio.",
+              "keywords": [
+                "b1",
+                "u4",
+                "infographic",
+                "desk",
+                "pause",
+                "caption",
+                "reminder",
+                "timer",
+                "chart",
+                "adapt",
+                "assist"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-u5",
+          "title": "Nivel B1 · Unidad 5",
+          "theme": "Sociedad y medio ambiente",
+          "grammar": "Contraste con however, although y despite",
+          "strategy": "Distinguir hechos comprobables de opiniones y propuestas",
+          "lessons": [
+            {
+              "id": "ingles-b1-u5-l1",
+              "lessonId": "b1-u5-l1",
+              "file": "ingles/b1/u5-l1.html",
+              "shortTitle": "L18 · Opinión · Un patio de escuela con más sombra",
+              "title": "Nivel B1 · L18 · Opinión · Un patio de escuela con más sombra",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u4-l4"
+              ],
+              "requiredPatterns": [
+                "\\bhowever\\b",
+                "\\balthough\\b",
+                "\\bdespite\\b"
+              ],
+              "description": "El comité contó cuatro asientos a la sombra; la autora propone probar otro lugar para los bancos.",
+              "keywords": [
+                "b1",
+                "u5",
+                "shade",
+                "count",
+                "benches",
+                "equipment",
+                "proposal",
+                "narrow",
+                "claim",
+                "evidence",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-b1-u5-l2",
+              "lessonId": "b1-u5-l2",
+              "file": "ingles/b1/u5-l2.html",
+              "shortTitle": "L19 · Opinión · Reparar antes de comprar",
+              "title": "Nivel B1 · L19 · Opinión · Reparar antes de comprar",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u5-l1"
+              ],
+              "requiredPatterns": [
+                "\\bhowever\\b",
+                "\\balthough\\b",
+                "\\bdespite\\b"
+              ],
+              "description": "Sabemos cuántos objetos se arreglaron, pero no cuánto se ahorró.",
+              "keywords": [
+                "b1",
+                "u5",
+                "repair",
+                "register",
+                "volunteer",
+                "limit",
+                "cost",
+                "replacement",
+                "entry",
+                "waste",
+                "realize"
+              ]
+            },
+            {
+              "id": "ingles-b1-u5-l3",
+              "lessonId": "b1-u5-l3",
+              "file": "ingles/b1/u5-l3.html",
+              "shortTitle": "L20 · Opinión · Un punto de recarga de agua",
+              "title": "Nivel B1 · L20 · Opinión · Un punto de recarga de agua",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u5-l2"
+              ],
+              "requiredPatterns": [
+                "\\bhowever\\b",
+                "\\balthough\\b",
+                "\\bdespite\\b"
+              ],
+              "description": "La encuesta aporta datos de un grupo pequeño; el artículo propone probar la estación antes de decidir.",
+              "keywords": [
+                "b1",
+                "u5",
+                "survey",
+                "reusable",
+                "refill",
+                "cleaning",
+                "sales",
+                "trial",
+                "results",
+                "data",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-b1-u5-l4",
+              "lessonId": "b1-u5-l4",
+              "file": "ingles/b1/u5-l4.html",
+              "shortTitle": "L21 · Opinión · Compostaje en un edificio",
+              "title": "Nivel B1 · L21 · Opinión · Compostaje en un edificio",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u5-l3"
+              ],
+              "requiredPatterns": [
+                "\\bhowever\\b",
+                "\\balthough\\b",
+                "\\bdespite\\b"
+              ],
+              "description": "Nueve hogares participaron el primer mes y la autora propone evaluar el proyecto antes de ampliarlo.",
+              "keywords": [
+                "b1",
+                "u5",
+                "compost",
+                "notice",
+                "scheme",
+                "container",
+                "success",
+                "smell",
+                "findings",
+                "opinion",
+                "support"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-u6",
+          "title": "Nivel B1 · Unidad 6",
+          "theme": "Tecnología y trabajo digital",
+          "grammar": "Phrasal verbs: set up, look up, turn on y back up",
+          "strategy": "Seguir pasos, elegir formatos de archivo y localizar soluciones en una FAQ",
+          "lessons": [
+            {
+              "id": "ingles-b1-u6-l1",
+              "lessonId": "b1-u6-l1",
+              "file": "ingles/b1/u6-l1.html",
+              "shortTitle": "L22 · Tutorial · Preparar un espacio de trabajo en el navegador",
+              "title": "Nivel B1 · L22 · Tutorial · Preparar un espacio de trabajo en el navegador",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u5-l4"
+              ],
+              "requiredPatterns": [
+                "\\bset up\\b",
+                "\\blook up\\b",
+                "\\bturn on\\b",
+                "\\bback up\\b"
+              ],
+              "description": "El tutorial indica cómo iniciar sesión, preparar el espacio, exportar y comprobar el archivo.",
+              "keywords": [
+                "b1",
+                "u6",
+                "browser",
+                "log in",
+                "workspace",
+                "preview",
+                "feature",
+                "formats",
+                "folder",
+                "verify",
+                "library"
+              ]
+            },
+            {
+              "id": "ingles-b1-u6-l2",
+              "lessonId": "b1-u6-l2",
+              "file": "ingles/b1/u6-l2.html",
+              "shortTitle": "L23 · Documentación · Exportar notas a TXT, CSV y PDF",
+              "title": "Nivel B1 · L23 · Documentación · Exportar notas a TXT, CSV y PDF",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u6-l1"
+              ],
+              "requiredPatterns": [
+                "\\bset up\\b",
+                "\\blook up\\b",
+                "\\bturn on\\b",
+                "\\bback up\\b"
+              ],
+              "description": "TXT conserva texto, CSV organiza datos tabulares y PDF conserva la apariencia.",
+              "keywords": [
+                "b1",
+                "u6",
+                "csv",
+                "table",
+                "spreadsheet",
+                "destination",
+                "overwrite",
+                "version",
+                "column",
+                "preserve",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-b1-u6-l3",
+              "lessonId": "b1-u6-l3",
+              "file": "ingles/b1/u6-l3.html",
+              "shortTitle": "L24 · FAQ · Diagnosticar un problema de guardado",
+              "title": "Nivel B1 · L24 · FAQ · Diagnosticar un problema de guardado",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u6-l2"
+              ],
+              "requiredPatterns": [
+                "\\bset up\\b",
+                "\\blook up\\b",
+                "\\bturn on\\b",
+                "\\bback up\\b"
+              ],
+              "description": "La FAQ indica cambiar un factor a la vez, proteger el texto y reportar cómo se reproduce el fallo.",
+              "keywords": [
+                "b1",
+                "u6",
+                "bug",
+                "missing",
+                "troubleshoot",
+                "offline",
+                "message",
+                "workaround",
+                "fix",
+                "steps",
+                "advertise"
+              ]
+            },
+            {
+              "id": "ingles-b1-u6-l4",
+              "lessonId": "b1-u6-l4",
+              "file": "ingles/b1/u6-l4.html",
+              "shortTitle": "L25 · Tutorial · Configurar un respaldo y restaurar una copia",
+              "title": "Nivel B1 · L25 · Tutorial · Configurar un respaldo y restaurar una copia",
+              "kind": "lesson",
+              "prerequisites": [
+                "b1-u6-l3"
+              ],
+              "requiredPatterns": [
+                "\\bset up\\b",
+                "\\blook up\\b",
+                "\\bturn on\\b",
+                "\\bback up\\b"
+              ],
+              "description": "El tutorial separa el original de las copias y comprueba el contenido antes de restaurar.",
+              "keywords": [
+                "b1",
+                "u6",
+                "backup",
+                "original",
+                "size",
+                "schedule",
+                "restore",
+                "recover",
+                "temporary",
+                "check",
+                "eventually"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-b1-repaso-2-unit",
+          "title": "Nivel B1 · Repaso 2 (U4–U6)",
+          "theme": "Repaso acumulativo B1 (U4–U6)",
+          "grammar": "Segundo condicional, cuantificadores, contraste y phrasal verbs",
+          "strategy": "Relacionar lo que informa un artículo con las instrucciones de una FAQ",
+          "lessons": [
+            {
+              "id": "ingles-b1-repaso-2",
+              "lessonId": "b1-repaso-2",
+              "file": "ingles/b1/repaso-2.html",
+              "shortTitle": "L26 · Repaso 2 (U4–U6)",
+              "title": "Nivel B1 · L26 · Repaso 2 (U4–U6)",
+              "kind": "review",
+              "prerequisites": [
+                "b1-u6-l4"
+              ],
+              "minMicrotexts": 2,
+              "wordRange": [
+                250,
+                400
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requiredPatterns": [
+                "\\bif i were\\b",
+                "\\bhardly any\\b",
+                "\\bhowever\\b",
+                "\\bback up\\b"
+              ],
+              "description": "El artículo separa las caminatas registradas de las opiniones. La FAQ explica cómo consultar y respaldar los datos.",
+              "keywords": [
+                "b1",
+                "repaso-2",
+                "chart",
+                "trial",
+                "browser",
+                "log in",
+                "workaround",
+                "bug"
+              ]
+            }
+          ]
         }
       ]
     }
