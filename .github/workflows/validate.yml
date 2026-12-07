@@ -29,7 +29,9 @@ jobs:
   browser:
     name: Prueba de navegador (Chromium)
 
+    runs-on: ubuntu-24.04
     container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 10
 
     steps:
       - name: Clonar repositorio
