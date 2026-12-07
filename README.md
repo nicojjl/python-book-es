@@ -1,11 +1,11 @@
 # El Lenguaje de Programación Python (`python-book-es`)
 
-Libro web interactivo en español para aprender **Python 3** desde cero hasta nivel profesional, con tipografía estilo LaTeX, ejecución directa en el navegador (sin backend ni paso de *build*) y 376 ejercicios autocorregibles.
+Plataforma de aprendizaje en español con un **libro interactivo de Python 3** y un **curso de comprensión lectora en inglés**. El libro de Python cubre desde fundamentos hasta temas avanzados, ejecuta código en el navegador e incluye 376 ejercicios autocorregibles.
 
 - **Sitio publicado en GitHub Pages:** https://nicojjl.github.io/python-book-es/
 - **Repositorio:** https://github.com/nicojjl/python-book-es
 
-## Plan de estudios (26 módulos: 19 del núcleo + 4 rutas + cierre)
+## Plan de estudios de Python (26 módulos: 19 del núcleo + 4 rutas + cierre)
 
 ### Python — Básico
 - **Introducción:** Bienvenida y Hoja de Ruta
@@ -37,7 +37,15 @@ Libro web interactivo en español para aprender **Python 3** desde cero hasta ni
 - **Rutas opcionales (4):** Bases de datos (`mdb`), Automatización (`mauto`), Web y APIs (`mweb`) y Datos (`mdatos`).
 - **Cierre y evaluación (3):** Proyecto final (`mportafolio`), Evaluación diagnóstica (`mdiag`) y Exámenes acumulativos (`mexam`).
 
-## Funcionalidades actuales
+## Comprensión lectora en inglés
+
+El segundo curso desarrolla la lectura de textos cotidianos y técnicos. Incluye un diagnóstico inicial, glosas de vocabulario, preguntas de comprensión con retroalimentación y repaso espaciado con el sistema Leitner.
+
+El catálogo actual abarca **A1, A2 y las tres primeras unidades de B1 con su primer repaso**. El plan curricular se extiende hasta C2. En A2, las unidades 1–4 y el primer repaso figuran en el catálogo, pero sus páginas todavía no están disponibles en el repositorio.
+
+[Entrar al curso de inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · [Consultar el catálogo](ingles/data/lessons.json) · [Ver el plan pedagógico](ingles/PEDAGOGIA.md)
+
+## Funcionalidades del libro de Python
 
 - **Ejecución de Python 3 en el navegador (Pyodide v0.26.4):** Web Worker aislado con cancelación de bucles infinitos y soporte para `input()` interactivo en línea.
 - **Juez local con análisis AST (`js/judge.js` + `js/pyodide.worker.js`):** evalúa casos de prueba visibles y ocultos (incluyendo `unittest` y proyectos multi-archivo) y verifica reglas estructurales sobre el árbol sintáctico (`ast` y `tokenize`) para evitar soluciones hardcodeadas.
@@ -73,7 +81,7 @@ npm run validate
 npm run report
 ```
 
-El flujo de GitHub Actions (`.github/workflows/validate.yml`) ejecuta `npm run validate` automáticamente en cada `push` y `pull_request`.
+El [flujo de GitHub Actions](.github/workflows/validate.yml) ejecuta la suite completa con `npm test` al hacer push a `main` o `fase-*`, al abrir o actualizar un pull request y al iniciarlo manualmente. La suite incluye `npm run validate` para Python y `npm run test:ingles` para las comprobaciones de lectura, evaluación y progreso del curso de inglés.
 
 ### Prueba de humo en navegador (manual)
 
@@ -104,7 +112,7 @@ El sitio publicado no requiere paso de *build* en el servidor, pero cuando edite
 # Compila content/*.html, css/*.css, manifiesto, búsqueda, SEO, hashes ?v=... y sw.js
 npm run build
 
-# Ejecuta las 31 suites (AST, enlaces, accesibilidad, contraste, SEO, baseline, etc.)
+# Ejecuta la suite completa de Python e inglés
 npm test
 ```
 
