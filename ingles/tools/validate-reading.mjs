@@ -307,6 +307,12 @@ function runMain() {
   const LESSON_ENTRIES = buildLessonEntries();
   assert.ok(LESSON_ENTRIES.length > 0, "ingles/data/lessons.json no contiene lecciones");
 
+  const missingFiles = [...new Set(LESSON_ENTRIES.map(({ file }) => file))]
+    .filter((file) => !fs.existsSync(file))
+    .map((file) => path.relative(REPO_ROOT, file).split(path.sep).join("/"));
+  assert.equal(missingFiles.length, 0,
+    "El catálogo de inglés referencia archivos ausentes:\n" + missingFiles.map((file) => "  - " + file).join("\n"));
+
   const taughtVocab = new Set();
   let totalQuestions = 0;
   let totalLongestCorrect = 0;

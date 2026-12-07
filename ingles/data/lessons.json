@@ -1380,6 +1380,8 @@
                 "seafood",
                 "souvenir",
                 "view",
+                "boat",
+                "hill",
                 "sympathetic"
               ]
             },
@@ -1403,6 +1405,7 @@
                 "guidebook",
                 "journey",
                 "altitude",
+                "breakfast",
                 "introduce"
               ]
             },
@@ -1426,6 +1429,8 @@
                 "flight",
                 "gate",
                 "boarding",
+                "plane",
+                "announcement",
                 "argument"
               ]
             }
@@ -1471,6 +1476,8 @@
                 "snack",
                 "confirm",
                 "venue",
+                "fair",
+                "eleven",
                 "billion"
               ]
             },
@@ -1494,6 +1501,7 @@
                 "laptop",
                 "slides",
                 "promise",
+                "copy",
                 "support"
               ]
             },
@@ -1517,6 +1525,7 @@
                 "pack",
                 "depart",
                 "return",
+                "lake",
                 "advise"
               ]
             }
@@ -1562,6 +1571,8 @@
                 "charge",
                 "wireless",
                 "durable",
+                "headphones",
+                "pair",
                 "deception"
               ]
             },
@@ -1585,6 +1596,9 @@
                 "steel",
                 "narrow",
                 "slope",
+                "bike",
+                "upstairs",
+                "steep",
                 "sane"
               ]
             },
@@ -1608,6 +1622,8 @@
                 "storage",
                 "sync",
                 "eye",
+                "tablet",
+                "device",
                 "educated"
               ]
             }

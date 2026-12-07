@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "998230a30e";
+const CACHE_VERSION = "3d53f65e0d";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -58,13 +58,26 @@ const PRECACHE_SHELL = [
   "ingles/a1/u9-l3.html",
   "ingles/a2/evaluacion-a.html",
   "ingles/a2/evaluacion-b.html",
+  "ingles/a2/repaso-1.html",
   "ingles/a2/repaso-2.html",
+  "ingles/a2/u1-l1.html",
+  "ingles/a2/u1-l2.html",
+  "ingles/a2/u1-l3.html",
   "ingles/a2/u10-l1.html",
   "ingles/a2/u10-l2.html",
   "ingles/a2/u10-l3.html",
   "ingles/a2/u11-l1.html",
   "ingles/a2/u11-l2.html",
   "ingles/a2/u11-l3.html",
+  "ingles/a2/u2-l1.html",
+  "ingles/a2/u2-l2.html",
+  "ingles/a2/u2-l3.html",
+  "ingles/a2/u3-l1.html",
+  "ingles/a2/u3-l2.html",
+  "ingles/a2/u3-l3.html",
+  "ingles/a2/u4-l1.html",
+  "ingles/a2/u4-l2.html",
+  "ingles/a2/u4-l3.html",
   "ingles/a2/u5-l1.html",
   "ingles/a2/u5-l2.html",
   "ingles/a2/u5-l3.html",
