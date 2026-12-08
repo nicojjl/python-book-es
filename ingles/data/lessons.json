@@ -110,8 +110,8 @@
     },
     "C1": {
       "wordRange": [
-        500,
-        900
+        900,
+        1500
       ],
       "minMicrotexts": 1,
       "newGlosses": [
@@ -123,7 +123,12 @@
         3
       ],
       "minCoverage": 96,
-      "questions": 5
+      "questions": 5,
+      "ngslBandLimit": 0,
+      "useNgslGr": true,
+      "useNawl": true,
+      "requireNotGiven": true,
+      "maxUnitBiasPct": 40
     },
     "C2": {
       "wordRange": [
@@ -5140,6 +5145,409 @@
                 "examen",
                 "l40",
                 "versión b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingles-c1",
+      "code": "C1",
+      "title": "Nivel C1 · Dominio operativo eficaz",
+      "units": [
+        {
+          "id": "ingles-c1-u1",
+          "title": "Nivel C1 · Unidad 1",
+          "theme": "Texto académico I",
+          "grammar": "Nominalización densa y atenuación de conclusiones.",
+          "strategy": "Leer primero el abstract y el último párrafo de la discusión. Volver a la introducción, el método y los resultados para verificar el alcance de la conclusión.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u1-l1",
+              "lessonId": "c1-u1-l1",
+              "file": "ingles/c1/u1-l1.html",
+              "title": "Nivel C1 · L1 · When a Delay Becomes Visible",
+              "shortTitle": "L1 · When a Delay Becomes Visible",
+              "kind": "lesson",
+              "prerequisites": [
+                "b2-repaso-3"
+              ],
+              "requiredPatterns": [
+                "\\b(?:may suggest|appears to|tentatively indicates?)\\b"
+              ],
+              "description": "El indicador de avance redujo la incertidumbre declarada, aunque el experimento no detectó que las personas completaran la tarea más rápido.",
+              "keywords": [
+                "c1",
+                "u1",
+                "allocation",
+                "assessment",
+                "attrition",
+                "configuration",
+                "inference",
+                "intervention",
+                "protocol",
+                "subjective",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u1-l2",
+              "lessonId": "c1-u1-l2",
+              "file": "ingles/c1/u1-l2.html",
+              "title": "Nivel C1 · L2 · What a Second Reader Changes",
+              "shortTitle": "L2 · What a Second Reader Changes",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u1-l1"
+              ],
+              "requiredPatterns": [
+                "\\b(?:may suggest|appears to|tentatively indicates?)\\b"
+              ],
+              "description": "La revisión cruzada dejó al descubierto atribuciones dudosas que una corrección superficial habría conservado. El ensayo no midió el efecto sobre el público.",
+              "keywords": [
+                "c1",
+                "u1",
+                "attribution",
+                "documentation",
+                "explicit",
+                "hierarchy",
+                "reliability",
+                "revision",
+                "systematic",
+                "validity",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c1-u1-l3",
+              "lessonId": "c1-u1-l3",
+              "file": "ingles/c1/u1-l3.html",
+              "title": "Nivel C1 · L3 · Does a Shared Scale Change What Teachers Notice?",
+              "shortTitle": "L3 · Does a Shared Scale Change What Teachers Notice?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u1-l2"
+              ],
+              "requiredPatterns": [
+                "\\b(?:may suggest|appears to|tentatively indicates?)\\b"
+              ],
+              "description": "Los ejemplos anclados hicieron más explícito el uso de evidencia en las devoluciones, pero el estudio no demuestra que mejorara la escritura.",
+              "keywords": [
+                "c1",
+                "u1",
+                "classification",
+                "assessment",
+                "correspondence",
+                "empirical",
+                "implicit",
+                "facilitate",
+                "preliminary",
+                "vague",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c1-u1-l4",
+              "lessonId": "c1-u1-l4",
+              "file": "ingles/c1/u1-l4.html",
+              "title": "Nivel C1 · L4 · A Map That Makes Missing Information Count",
+              "shortTitle": "L4 · A Map That Makes Missing Information Count",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u1-l3"
+              ],
+              "requiredPatterns": [
+                "\\b(?:may suggest|appears to|tentatively indicates?)\\b"
+              ],
+              "description": "Señalar los datos sin verificar y dar una alternativa cambió decisiones en una simulación. Sigue pendiente observar viajes reales.",
+              "keywords": [
+                "c1",
+                "u1",
+                "accessibility",
+                "availability",
+                "distribution",
+                "explicit",
+                "infrastructure",
+                "modification",
+                "parameter",
+                "simulation",
+                "eventually"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-u2",
+          "title": "Nivel C1 · Unidad 2",
+          "theme": "Ensayos y argumentos complejos",
+          "grammar": "Concesión, refutación y condiciones que acotan una tesis.",
+          "strategy": "Mapear tesis, razones, evidencias, objeción y respuesta. Comprimir el argumento al 20 % de su extensión.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u2-l1",
+              "lessonId": "c1-u2-l1",
+              "file": "ingles/c1/u2-l1.html",
+              "title": "Nivel C1 · L5 · The Case for a Boundary That Can Move",
+              "shortTitle": "L5 · The Case for a Boundary That Can Move",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u1-l4"
+              ],
+              "requiredPatterns": [],
+              "description": "El ensayo defiende límites revisables cuando los usos de un espacio cambian con el tiempo. Su argumento depende de que los avisos de los usuarios produzcan una revisión visible.",
+              "keywords": [
+                "c1",
+                "u2",
+                "allocation",
+                "assumption",
+                "conflict",
+                "criterion",
+                "framework",
+                "legitimate",
+                "persistent",
+                "transition",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c1-u2-l2",
+              "lessonId": "c1-u2-l2",
+              "file": "ingles/c1/u2-l2.html",
+              "title": "Nivel C1 · L6 · Reviewing a Book Built from Corrections",
+              "shortTitle": "L6 · Reviewing a Book Built from Corrections",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u2-l1"
+              ],
+              "requiredPatterns": [],
+              "description": "La reseña valora que el libro muestre cómo se corrigen decisiones de catálogo, pero objeta que conceda menos espacio a la experiencia de los lectores.",
+              "keywords": [
+                "c1",
+                "u2",
+                "coherent",
+                "displacement",
+                "editorial",
+                "hierarchy",
+                "index",
+                "insight",
+                "retain",
+                "sequence",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u2-l3",
+              "lessonId": "c1-u2-l3",
+              "file": "ingles/c1/u2-l3.html",
+              "title": "Nivel C1 · L7 · An Argument for Useful Silence",
+              "shortTitle": "L7 · An Argument for Useful Silence",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u2-l2"
+              ],
+              "requiredPatterns": [],
+              "description": "El ensayo distingue entre omitir identidades para proteger a quienes hablan y omitir motivos, lo que dificulta evaluar una decisión.",
+              "keywords": [
+                "c1",
+                "u2",
+                "accountability",
+                "clarity",
+                "deliberate",
+                "disclosure",
+                "implication",
+                "institutional",
+                "mechanism",
+                "provisional",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u2-l4",
+              "lessonId": "c1-u2-l4",
+              "file": "ingles/c1/u2-l4.html",
+              "title": "Nivel C1 · L8 · The Work That a Beautiful Graph Cannot Do",
+              "shortTitle": "L8 · The Work That a Beautiful Graph Cannot Do",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u2-l3"
+              ],
+              "requiredPatterns": [],
+              "description": "La exposición enseña a interrogar cifras, pero la reseña considera insuficiente el contexto con que la sala final presenta una subida de viajes.",
+              "keywords": [
+                "c1",
+                "u2",
+                "aggregate",
+                "comparability",
+                "contextual",
+                "distribution",
+                "magnitude",
+                "participation",
+                "representation",
+                "transparent",
+                "actual"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-u3",
+          "title": "Nivel C1 · Unidad 3",
+          "theme": "Prensa de calidad y análisis",
+          "grammar": "Inversión negativa, oraciones hendidas y registro formal.",
+          "strategy": "Distinguir hechos observados, lenguaje evaluativo, eufemismos y postura implícita.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u3-l1",
+              "lessonId": "c1-u3-l1",
+              "file": "ingles/c1/u3-l1.html",
+              "title": "Nivel C1 · L9 · The Hours Missing from the Service Report",
+              "shortTitle": "L9 · The Hours Missing from the Service Report",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u2-l4"
+              ],
+              "requiredPatterns": [
+                "\\bNot only did\\b",
+                "\\bIt was\\b[^.]+\\bthat\\b"
+              ],
+              "description": "El informe oficial mide cuántas consultas se resuelven, mientras que la investigación muestra cómo el cambio de horario desplaza parte del costo a quienes esperan.",
+              "keywords": [
+                "c1",
+                "u3",
+                "adjustment",
+                "aggregate",
+                "consolidation",
+                "continuity",
+                "discretion",
+                "incidence",
+                "operational",
+                "threshold",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u3-l2",
+              "lessonId": "c1-u3-l2",
+              "file": "ingles/c1/u3-l2.html",
+              "title": "Nivel C1 · L10 · The River That Returned on Paper",
+              "shortTitle": "L10 · The River That Returned on Paper",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u3-l1"
+              ],
+              "requiredPatterns": [
+                "\\bNot only did\\b",
+                "\\bIt was\\b[^.]+\\bthat\\b"
+              ],
+              "description": "El análisis separa el cumplimiento administrativo, la apertura de tramos transitables y la recuperación del río.",
+              "keywords": [
+                "c1",
+                "u3",
+                "baseline",
+                "classification",
+                "criterion",
+                "designation",
+                "implementation",
+                "indicator",
+                "inspection",
+                "subsequent",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u3-l3",
+              "lessonId": "c1-u3-l3",
+              "file": "ingles/c1/u3-l3.html",
+              "title": "Nivel C1 · L11 · A Training Offer with No Time to Attend",
+              "shortTitle": "L11 · A Training Offer with No Time to Attend",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u3-l2"
+              ],
+              "requiredPatterns": [
+                "\\bNot only did\\b",
+                "\\bIt was\\b[^.]+\\bthat\\b"
+              ],
+              "description": "La empresa amplió las plazas, pero el acceso dependió de si cada equipo podía liberar tiempo sin cargar el trabajo a otros.",
+              "keywords": [
+                "c1",
+                "u3",
+                "capacity",
+                "eligibility",
+                "enrolment",
+                "flexibility",
+                "incentive",
+                "participation",
+                "procedure",
+                "qualification",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c1-u3-l4",
+              "lessonId": "c1-u3-l4",
+              "file": "ingles/c1/u3-l4.html",
+              "title": "Nivel C1 · L12 · What the Annual Average Leaves Outside",
+              "shortTitle": "L12 · What the Annual Average Leaves Outside",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u3-l3"
+              ],
+              "requiredPatterns": [
+                "\\bNot only did\\b",
+                "\\bIt was\\b[^.]+\\bthat\\b"
+              ],
+              "description": "El informe usa un promedio defendible para el total anual, pero el análisis muestra que su distribución oculta interrupciones relevantes para grupos regulares.",
+              "keywords": [
+                "c1",
+                "u3",
+                "allocation",
+                "assumption",
+                "continuity",
+                "disparity",
+                "duration",
+                "equivalent",
+                "funding",
+                "utilisation",
+                "sensible"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-repaso-1-unit",
+          "title": "Nivel C1 · Repaso 1 (U1–U3)",
+          "theme": "Repaso acumulativo C1 (U1–U3)",
+          "grammar": "Atenuación, inversión negativa y oraciones hendidas.",
+          "strategy": "Separar observación, inferencia y recomendación. Explicar qué grado de certeza expresa cada formulación.",
+          "lessons": [
+            {
+              "id": "ingles-c1-repaso-1",
+              "lessonId": "c1-repaso-1",
+              "file": "ingles/c1/repaso-1.html",
+              "title": "Nivel C1 · L13 · Repaso 1 (U1–U3)",
+              "shortTitle": "L13 · Repaso 1 (U1–U3)",
+              "kind": "review",
+              "prerequisites": [
+                "c1-u3-l4"
+              ],
+              "requiredPatterns": [],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "Las segundas visitas revelan pasos adicionales que un recuento inicial no registra. Su frecuencia no basta por sí sola para medir la calidad de la orientación.",
+              "keywords": [
+                "c1",
+                "repaso-1",
+                "inference",
+                "assessment",
+                "threshold"
               ]
             }
           ]

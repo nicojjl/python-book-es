@@ -5,7 +5,7 @@
  * - Carga NGSL 1.2 (2.809 lemas, CC BY-SA 4.0) desde ingles/tools/lists/ngsl-1.2.json para calibrar A2+.
  * - Tokenizador Unicode (/\p{L}[\p{L}\p{N}'-]*\/gu) sin partir palabras con tilde (p. ej. Pérez).
  * - Recorre las lecciones en orden acumulando el vocabulario ya enseñado en lecciones previas.
- * - Verifica longitud y cobertura por nivel (B2: 500–900 palabras, NGSL-GR + NAWL, >= 95 %),
+ * - Verifica longitud y cobertura por nivel (B2: 500–900 y C1: 900–1500 palabras, NGSL-GR + NAWL),
  *   patrones gramaticales declarados, preguntas con 100 % data-feedback, sesgo de longitud <= 40 %
  *   por unidad y global, modo examen L30, diagnóstico adaptativo, fuentes, CSS y contraste WCAG AA.
  */
@@ -61,7 +61,8 @@ const isB2Plus = (level) => /^(B2|C1|C2)$/i.test(level);
 
 function defaultWordRange(level) {
   if (/^B2$/i.test(level)) return [500, 900];
-  if (/^(B1|C1|C2)$/i.test(level)) return [250, 500];
+  if (/^C1$/i.test(level)) return [900, 1500];
+  if (/^(B1|C2)$/i.test(level)) return [250, 500];
   return level === "A2" ? [100, 250] : [80, 120];
 }
 
@@ -542,10 +543,10 @@ function runMain() {
     const closing = `<section aria-labelledby="stage-6"><fieldset class="summary-checklist">${criteria}</fieldset></section>`;
     const makeHtml = (text, hasChecklist = true) =>
       `<div class="microtext-body">${text}</div>${hasChecklist ? closing : ""}`;
-    const verify = (text, rules = {}, hasChecklist = true) => validateLessonHtml({
+    const verify = (text, rules = {}, hasChecklist = true, levelCode = "B2") => validateLessonHtml({
       html: makeHtml(text, hasChecklist),
-      lessonId: "b2-self-test",
-      levelCode: "B2",
+      lessonId: levelCode.toLowerCase() + "-self-test",
+      levelCode,
       rules: { questions: 0, requireNotGiven: false, newGlosses: [0, 0], trapGlosses: [0, 0], ...rules },
       baseKnown: new Set(),
       ngslGrLemmas: ["report"],
@@ -559,6 +560,15 @@ function runMain() {
     assert.throws(() => verify("report ".repeat(901)), /longitud fuera de rango B2/);
     assert.throws(() => verify(combined, {}, false), /checklist de cierre B2\+/);
     console.log(`  ✅ Soporte B2 verificado: NGSL-GR + NAWL 1.2 (${NAWL_LEMMAS.length} lemas), rango 500–900, cob. >= 95 % y checklist de cierre`);
+
+    const verifyC1 = (text, rules) => verify(text, rules, true, "C1");
+    const c1Combined = "report ".repeat(846) + "abdominal ".repeat(54);
+    assert.equal(verifyC1(c1Combined).coverage, 100);
+    assert.throws(() => verifyC1(c1Combined, { useNawl: false }), /cobertura efectiva 94\.0%/);
+    assert.throws(() => verifyC1("report ".repeat(899)), /longitud fuera de rango C1/);
+    assert.equal(verifyC1("report ".repeat(1500)).totalWords, 1500);
+    assert.throws(() => verifyC1("report ".repeat(1501)), /longitud fuera de rango C1/);
+    console.log("  ✅ Soporte C1 verificado: NGSL-GR + NAWL, rango 900–1500 palabras");
   }
 
   // Diagnóstico adaptativo de 4 etapas (ingles/diagnostico.html)
