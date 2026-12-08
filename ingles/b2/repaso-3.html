@@ -45,10 +45,10 @@
         <article class="microtext-card">
           <div class="microtext-header"><span>Texto A · Nota técnica</span></div>
           <div class="microtext-body" lang="en">
-            <p><strong>Paragraph 1:</strong> Technical note. Version 3 of the fictional Street Diary project changes the way it writes a weekly file. New files have a header followed by a <button type="button" class="gloss-btn" data-kind="seen" data-term="records" data-hint-en="individual entries in a file" data-es="registros">records</button> array. The program can still open the earlier files, which contain only an array. This is backward-compatible for opening old observations. It is a <button type="button" class="gloss-btn" data-kind="seen" data-term="breaking change" data-hint-en="change that can make an existing process fail" data-es="cambio incompatible">breaking change</button> for any other tool that tries to treat the whole new file as a list. Read the release notes before upgrading a working project. A change in one step may affect a different program farther along the process.</p>
-            <p><strong>Paragraph 2:</strong> The migration guide asks groups to make a copy of an older week and try the full process on it. A preview prints the new file&#39;s destination and record count without writing. The guide recommends checking one complete record as well as the count, because two files may contain the same number of records while using different fields. In the example, an archive with forty records is exported with a header and an array that still contains forty records. A script that counts the two top-level fields would give the wrong answer.</p>
-            <p><strong>Paragraph 3:</strong> A format option can temporarily produce an old-style export. The release notes mark it as <button type="button" class="gloss-btn" data-kind="seen" data-term="deprecated" data-hint-en="accepted now but no longer recommended" data-es="obsoleto y pendiente de retiro">deprecated</button>. That word describes its status in this version, not a failure when it is used now. The maintenance team plans to remove it in a future major version and gives no exact date. A group can keep it while an external reader is updated. It should not treat it as a guarantee that next year&#39;s workflow will use the same structure without a change.</p>
-            <p><strong>Paragraph 4:</strong> The project asks teams to report their results with the two version numbers, the config and a sample containing invented material. There is no new dependency for reading the file. The report should indicate which reader opened the output and what was checked. Saying “the tool ran” is insufficient if the report depends on the output being displayed in another program. This is a reason to scan for sections such as Changed and Deprecated before looking at Added. Those headings can tell an existing user more about the risk of an upgrade than a list of new features.</p>
+            <p><strong>Paragraph 1:</strong> Technical note. Version 3 of the fictional Street Diary project changes the way it writes a weekly file. New files have a header followed by a <button type="button" class="gloss-btn" data-kind="seen" data-term="records" data-hint-en="individual entries in a file" data-es="registros">records</button> <button type="button" class="gloss-btn" data-kind="seen" data-term="array" data-hint-en="sequence of item values" data-es="lista ordenada">array</button>. The program can still open the earlier files, which contain only an array. This is <button type="button" class="gloss-btn" data-kind="seen" data-term="backward-compatible" data-hint-en="able to work with an earlier format or setup" data-es="compatible con versiones anteriores">backward-compatible</button> for opening old observations. It is a <button type="button" class="gloss-btn" data-kind="seen" data-term="breaking change" data-hint-en="change that can make an existing process fail" data-es="cambio incompatible">breaking change</button> for any other tool that tries to treat the whole new file as a list. Read the <button type="button" class="gloss-btn" data-kind="seen" data-term="release notes" data-hint-en="list of changes included in a release" data-es="notas de versión">release notes</button> before upgrading a working project. A change in one step may affect a different program farther along the process.</p>
+            <p><strong>Paragraph 2:</strong> The migration guide asks groups to make a copy of an older week and try the full process on it. A preview prints the new file&#39;s <button type="button" class="gloss-btn" data-kind="seen" data-term="destination" data-hint-en="place where output will be written" data-es="destino">destination</button> and record count without writing. The guide recommends checking one complete record as well as the count, because two files may contain the same number of records while using different fields. In the example, an <button type="button" class="gloss-btn" data-kind="seen" data-term="archive" data-hint-en="file containing material kept for later" data-es="archivo histórico">archive</button> with forty records is exported with a header and an array that still contains forty records. A script that counts the two <button type="button" class="gloss-btn" data-kind="seen" data-term="top-level" data-hint-en="at the outermost level of an object" data-es="de nivel superior">top-level</button> fields would give the wrong answer.</p>
+            <p><strong>Paragraph 3:</strong> A format option can temporarily produce an old-style export. The release notes mark it as <button type="button" class="gloss-btn" data-kind="seen" data-term="deprecated" data-hint-en="accepted now but no longer recommended" data-es="obsoleto y pendiente de retiro">deprecated</button>. That word describes its status in this version, not a failure when it is used now. The maintenance team plans <button type="button" class="gloss-btn" data-kind="trap" data-term="eventually" data-hint-en="in the end, after some time" data-es="finalmente, no quizá" data-colloc="eventually remove an option">eventually</button> to remove it in a future major version and gives no exact date. A group can keep it while an external reader is updated. It should not treat it as a guarantee that next year&#39;s workflow will use the same structure without a change.</p>
+            <p><strong>Paragraph 4:</strong> The project asks teams to report their results with the two version numbers, the config and a sample containing invented material. There is no new <button type="button" class="gloss-btn" data-kind="seen" data-term="dependency" data-hint-en="library or component needed by a program" data-es="dependencia">dependency</button> for reading the file. The report should indicate which reader opened the output and what was checked. Saying “the tool ran” is insufficient if the report depends on the output being displayed in another program. This is a reason to scan for sections such as Changed and Deprecated before looking at Added. Those headings can tell an existing user more about the risk of an upgrade than a list of new features.</p>
           </div>
         </article>
         <article class="microtext-card">
@@ -64,46 +64,46 @@
 
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión</span>
-        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
-        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <h2 id="stage-4">Comprueba tu comprensión</h2>
+        <p>Responde las cuatro primeras preguntas. En la última, elige <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Indica el párrafo de respaldo o «No aparece en el texto».</p>
         <div class="quiz-box">
-          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 1" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
-            <legend>1. (True / False / Not Given) El programa conserva la capacidad de abrir archivos anteriores.</legend>
-            <label class="quiz-option" data-feedback="Correcto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q1" value="a" /> True</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q1" value="b" /> False</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q1" value="c" /> Not Given</label>
+          <fieldset class="quiz-question" data-answer="b" data-skill="main">
+            <legend>1. ¿Cuál es la idea común de los dos textos?</legend>
+            <label class="quiz-option" data-feedback="Revisa «Los formatos antiguos deben borrarse siempre tras una actualización». La nota técnica matiza la compatibilidad y el eslogan generaliza un caso."><input type="radio" name="q1" value="a" /> Los formatos antiguos deben borrarse siempre tras una actualización.</label>
+            <label class="quiz-option" data-feedback="Correcto. La nota técnica matiza la compatibilidad y el eslogan generaliza un caso."><input type="radio" name="q1" value="b" /> Las promesas abreviadas deben contrastarse con condiciones y datos.</label>
+            <label class="quiz-option" data-feedback="Revisa «Una experiencia positiva basta para garantizar la compatibilidad general». La nota técnica matiza la compatibilidad y el eslogan generaliza un caso."><input type="radio" name="q1" value="c" /> Una experiencia positiva basta para garantizar la compatibilidad general.</label>
             <div class="quiz-feedback" aria-live="polite"></div>
           </fieldset>
 
-          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
-            <legend>2. (True / False / Not Given) La opción de exportación anterior deja de funcionar en la versión actual.</legend>
-            <label class="quiz-option" data-feedback="Revisa el texto. El ajuste obsoleto todavía se admite."><input type="radio" name="q2" value="a" /> True</label>
-            <label class="quiz-option" data-feedback="Correcto. El ajuste obsoleto todavía se admite."><input type="radio" name="q2" value="b" /> False</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. El ajuste obsoleto todavía se admite."><input type="radio" name="q2" value="c" /> Not Given</label>
+          <fieldset class="quiz-question" data-answer="c" data-skill="detail">
+            <legend>2. ¿Qué cambia y qué se conserva en la versión nueva?</legend>
+            <label class="quiz-option" data-feedback="Revisa «Se puede exportar en todos los formatos, pero no leer archivos previos». La nota distingue lo que el programa lee de lo que escribe."><input type="radio" name="q2" value="a" /> Se puede exportar en todos los formatos, pero no leer archivos previos.</label>
+            <label class="quiz-option" data-feedback="Revisa «Se retira ya toda función que aparezca marcada para retirada futura». La nota distingue lo que el programa lee de lo que escribe."><input type="radio" name="q2" value="b" /> Se retira ya toda función que aparezca marcada para retirada futura.</label>
+            <label class="quiz-option" data-feedback="Correcto. La nota distingue lo que el programa lee de lo que escribe."><input type="radio" name="q2" value="c" /> Cambia el formato de salida, pero se pueden leer archivos previos.</label>
             <div class="quiz-feedback" aria-live="polite"></div>
           </fieldset>
 
-          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
-            <legend>3. (True / False / Not Given) El eslogan extiende el resultado de un caso a una promesa general.</legend>
-            <label class="quiz-option" data-feedback="Correcto. «No more upgrade headaches» excede lo que se probó con cuarenta registros."><input type="radio" name="q3" value="a" /> True</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. «No more upgrade headaches» excede lo que se probó con cuarenta registros."><input type="radio" name="q3" value="b" /> False</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. «No more upgrade headaches» excede lo que se probó con cuarenta registros."><input type="radio" name="q3" value="c" /> Not Given</label>
+          <fieldset class="quiz-question" data-answer="a" data-skill="grammar">
+            <legend>3. ¿Qué efecto produce la generalización del eslogan?</legend>
+            <label class="quiz-option" data-feedback="Correcto. La formulación adelanta una seguridad que los datos no sostienen."><input type="radio" name="q3" value="a" /> Convierte un resultado de alcance limitado en una promesa amplia.</label>
+            <label class="quiz-option" data-feedback="Revisa «Aclara el tamaño de cada grupo y precisa a quién se aplica». La formulación adelanta una seguridad que los datos no sostienen."><input type="radio" name="q3" value="b" /> Aclara el tamaño de cada grupo y precisa a quién se aplica.</label>
+            <label class="quiz-option" data-feedback="Revisa «Conserva todas las cautelas que aparecen en la descripción del caso». La formulación adelanta una seguridad que los datos no sostienen."><input type="radio" name="q3" value="c" /> Conserva todas las cautelas que aparecen en la descripción del caso.</label>
             <div class="quiz-feedback" aria-live="polite"></div>
           </fieldset>
 
-          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
-            <legend>4. (True / False / Not Given) El equipo anuncia una fecha exacta de retirada.</legend>
-            <label class="quiz-option" data-feedback="Revisa el texto. Solo indica una versión mayor futura, sin fecha."><input type="radio" name="q4" value="a" /> True</label>
-            <label class="quiz-option" data-feedback="Correcto. Solo indica una versión mayor futura, sin fecha."><input type="radio" name="q4" value="b" /> False</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. Solo indica una versión mayor futura, sin fecha."><input type="radio" name="q4" value="c" /> Not Given</label>
+          <fieldset class="quiz-question" data-answer="c" data-skill="vocabulary">
+            <legend>4. ¿Qué significa «deprecated» en la nota?</legend>
+            <label class="quiz-option" data-feedback="Revisa «Compatible sin restricciones y garantizado en futuras versiones». La advertencia diferencia desaconsejar de eliminar."><input type="radio" name="q4" value="a" /> Compatible sin restricciones y garantizado en futuras versiones.</label>
+            <label class="quiz-option" data-feedback="Revisa «Eliminado ya de todos los equipos en la versión actual». La advertencia diferencia desaconsejar de eliminar."><input type="radio" name="q4" value="b" /> Eliminado ya de todos los equipos en la versión actual.</label>
+            <label class="quiz-option" data-feedback="Correcto. La advertencia diferencia desaconsejar de eliminar."><input type="radio" name="q4" value="c" /> Aún disponible, aunque se desaconseja y podrá retirarse.</label>
             <div class="quiz-feedback" aria-live="polite"></div>
           </fieldset>
 
-          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
-            <legend>5. (True / False / Not Given) El texto nombra la herramienta que abrió la exportación en el caso comentado.</legend>
-            <label class="quiz-option" data-feedback="Revisa el texto. Se explica qué debería informarse, sin identificar ese lector."><input type="radio" name="q5" value="a" /> True</label>
-            <label class="quiz-option" data-feedback="Revisa el texto. Se explica qué debería informarse, sin identificar ese lector."><input type="radio" name="q5" value="b" /> False</label>
-            <label class="quiz-option" data-feedback="Correcto. Se explica qué debería informarse, sin identificar ese lector."><input type="radio" name="q5" value="c" /> Not Given</label>
+          <fieldset class="quiz-question" data-answer="a" data-skill="tfng" data-evidence="Párrafo 1" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|No aparece en el texto">
+            <legend>5. (True / False / Not Given) El programa conserva la capacidad de abrir archivos anteriores.</legend>
+            <label class="quiz-option" data-feedback="Correcto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q5" value="b" /> Not Given</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El texto distingue compatibilidad de entrada de compatibilidad de salida."><input type="radio" name="q5" value="c" /> False</label>
             <div class="quiz-feedback" aria-live="polite"></div>
           </fieldset>
           <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
@@ -115,6 +115,11 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <p>Recupera <em>records</em>, <em>deprecated</em> y <em>breaking change</em>. Explica qué condición del formato haría que el cambio afectara a otro equipo.</p>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="eventually" data-vocab-es="finalmente, no quizá"><div class="vocab-word">eventually</div><div class="vocab-es">finalmente, no quizá</div><div class="vocab-colloc" lang="en">eventually remove an option</div><div class="vocab-ex" lang="en">The maintenance team plans eventually to remove it in a future major version and gives no exact date.</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
       </section>
 
       <section class="stage-card" aria-labelledby="stage-6">

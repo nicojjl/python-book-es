@@ -119,12 +119,11 @@ export function matchesKnownStem(rawToken, isKnown) {
   return false;
 }
 
-// TODO (Bloque 3): restaurar al menos un falso amigo en cada lección de esta lista.
-const TEMPORARY_TRAP_EXCEPTIONS = new Set(
-  [7, 8, 9].flatMap((unit) => [1, 2, 3, 4].map((lesson) => "b1-u" + unit + "-l" + lesson))
-);
-// TODO (Bloques 3 y 4): incorporar B1–C2 después de corregir sus tarjetas.
-const STRICT_VOCAB_LEVELS = new Set(["A1", "A2"]);
+const MIXED_QUIZ_LEVELS = new Set(["B1", "B2"]);
+// TODO (Bloque 4): activar la validación estricta de vocabulario en C1 y C2.
+const STRICT_VOCAB_LEVELS = new Set(["A1", "A2", ...MIXED_QUIZ_LEVELS]);
+const TFNG = ["false", "not given", "true"];
+const NO_EVIDENCE = "No aparece en el texto";
 
 function normalizedVocabText(markup) {
   return markup.replace(/<[^>]+>/g, "")
@@ -135,7 +134,7 @@ function normalizedVocabText(markup) {
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-function vocabCardIssues(html, hints) {
+function vocabCardIssues(html, hints, requireDistinctFields) {
   const issues = [];
   for (const card of html.matchAll(/<div\b[^>]*\bclass="vocab-card"[^>]*>/g)) {
     const term = card[0].match(/\bdata-vocab-term="([^"]+)"/)?.[1].toLowerCase();
@@ -155,10 +154,15 @@ function vocabCardIssues(html, hints) {
       /<div\b[^>]*\bclass="(vocab-colloc|vocab-ex)"[^>]*>([\s\S]*?)<\/div>/g
     )].map(([, name, value]) => [name, normalizedVocabText(value)]));
     const example = fields.get("vocab-ex");
+    const collocation = fields.get("vocab-colloc");
+    const hint = hints.get(term);
     const problems = [];
     if (!fields.get("vocab-colloc")) problems.push("falta .vocab-colloc no vacío");
     if (!example) problems.push("falta .vocab-ex no vacío");
-    else if (example === hints.get(term)) problems.push(".vocab-ex repite data-hint-en");
+    else if (example === hint) problems.push(".vocab-ex repite data-hint-en");
+    if (requireDistinctFields && collocation && (collocation === example || collocation === hint)) {
+      problems.push(".vocab-colloc debe ser distinta de la pista y del ejemplo");
+    }
     if (problems.length) issues.push((term ?? "(sin término)") + ": " + problems.join(", "));
   }
   return issues;
@@ -253,7 +257,7 @@ export function validateLessonHtml({
   }
   const [minNew, maxNew] = effectiveRules.newGlosses;
   const [minTrap, maxTrap] = effectiveRules.trapGlosses;
-  if (kind === "lesson" && !(levelCode === "B1" && TEMPORARY_TRAP_EXCEPTIONS.has(lessonId))) {
+  if (kind === "lesson") {
     assert.ok(minTrap >= 1, lessonId + ": trapGlosses debe exigir al menos un falso amigo");
   }
   assert.ok(newTerms.size >= minNew && newTerms.size <= maxNew, `${lessonId}: glosas nuevas fuera de rango (${minNew}–${maxNew}): ${newTerms.size}`);
@@ -277,6 +281,11 @@ export function validateLessonHtml({
     const checklist = closing.match(/<fieldset\b[^>]*class="summary-checklist"[^>]*>([\s\S]*?)<\/fieldset>/)?.[1] || "";
     const criteria = [...checklist.matchAll(/<label>\s*<input\b[^>]*type="checkbox"[^>]*>\s*([^<]+?)\s*<\/label>/g)].map((entry) => entry[1]);
     assert.deepEqual(criteria, SUMMARY_CRITERIA, `${lessonId}: faltan los tres criterios del checklist de cierre B2+`);
+  }
+
+  if (rules.minSeenGlosses !== undefined) {
+    assert.ok(seenTerms.size >= rules.minSeenGlosses,
+      lessonId + ": se requieren al menos " + rules.minSeenGlosses + " glosas vistas");
   }
 
   for (const s of seenTerms) {
@@ -314,12 +323,38 @@ export function validateLessonHtml({
   // 5. Preguntas de comprensión (100 % data-feedback)
   const qBlocks = [...html.matchAll(/<fieldset class="quiz-question"[^>]*data-answer="([a-z])"[^>]*>([\s\S]*?)<\/fieldset>/g)];
   assert.equal(qBlocks.length, effectiveRules.questions, `${lessonId}: se esperaban ${effectiveRules.questions} preguntas, encontradas: ${qBlocks.length}`);
+  const validateMix = MIXED_QUIZ_LEVELS.has(levelCode) && (kind === "lesson" || rules.minSeenGlosses !== undefined);
+  const paragraphs = bodies.flatMap((body) => [...body.matchAll(/<strong>Paragraph (\d+)\b[^<]*<\/strong>/gi)]
+    .map(([, number]) => "Párrafo " + number));
+  const skills = [];
+  let tfngCount = 0;
   let lessonLongest = 0;
   for (let i = 0; i < qBlocks.length; i++) {
     const ans = qBlocks[i][1];
     const body = qBlocks[i][2];
     const opts = [...body.matchAll(/<label class="quiz-option"([^>]*)>[\s\S]*?value="([a-z])"[^>]*\/>([\s\S]*?)<\/label>/g)];
     assert.equal(opts.length, 3, `${lessonId} Q${i + 1}: debe tener 3 opciones`);
+    const attributes = qBlocks[i][0].slice(0, qBlocks[i][0].indexOf(">"));
+    const evidence = attributes.match(/\bdata-evidence="([^"]+)"/)?.[1];
+    const evidenceOptions = attributes.match(/\bdata-evidence-options="([^"]+)"/)?.[1]?.split("|");
+    const labels = opts.map((option) => normalizedVocabText(option[3]));
+    if (validateMix && labels.slice().sort().join("|") === TFNG.join("|")) {
+      tfngCount++;
+      assert.ok(evidence && evidenceOptions?.includes(evidence) && evidenceOptions.includes(NO_EVIDENCE),
+        lessonId + " Q" + (i + 1) + ": evidencia T/F/NG incompleta");
+      if (paragraphs.length) {
+        assert.deepEqual(evidenceOptions, [...new Set(paragraphs), NO_EVIDENCE],
+          lessonId + " Q" + (i + 1) + ": las opciones deben incluir todos los párrafos");
+      }
+      const right = opts.find((option) => option[2] === ans);
+      assert.equal(evidence === NO_EVIDENCE, normalizedVocabText(right?.[3] ?? "") === "not given",
+        lessonId + " Q" + (i + 1) + ": evidencia incompatible con la respuesta T/F/NG");
+    } else if (validateMix) {
+      assert.doesNotMatch(attributes, /\bdata-evidence(?:-options)?=/,
+        lessonId + " Q" + (i + 1) + ": MCQ no debe pedir evidencia");
+      assert.equal(new Set(labels).size, 3, lessonId + " Q" + (i + 1) + ": opciones MCQ repetidas");
+      skills.push(attributes.match(/\bdata-skill="([^"]+)"/)?.[1]);
+    }
     const lens = {};
     for (const o of opts) {
       assert.match(o[1], /data-feedback="[^"]+"/, `${lessonId} Q${i + 1} opción ${o[2]} sin data-feedback`);
@@ -332,6 +367,15 @@ export function validateLessonHtml({
   }
   assert.ok(lessonLongest <= Math.floor(qBlocks.length * 0.4),
     lessonId + ": sesgo de longitud por archivo > 40 % (" + lessonLongest + "/" + qBlocks.length + ")");
+  if (validateMix) {
+    assert.equal(qBlocks.length, 5, lessonId + ": la comprensión debe tener cinco preguntas");
+    assert.ok(tfngCount >= 1 && tfngCount <= 2 && qBlocks.length - tfngCount >= 3,
+      lessonId + ": se requiere entre 1 y 2 preguntas True / False / Not Given y al menos 3 MCQ");
+    if (skills.some(Boolean)) {
+      assert.deepEqual(skills, ["main", "detail", "grammar", "vocabulary"].slice(0, 5 - tfngCount),
+        lessonId + ": faltan habilidades de comprensión variadas en el orden de la lección");
+    }
+  }
   if (effectiveRules.requireNotGiven) {
     const hasNotGiven = qBlocks.some((q) => /not given/i.test(q[2]));
     assert.ok(hasNotGiven, `${lessonId}: en ${levelCode}+ se requiere al menos una pregunta True / False / Not Given`);
@@ -347,7 +391,7 @@ export function validateLessonHtml({
     `${lessonId}: .vocab-card (${[...vocabSet].sort().join(",")}) no coincide 1:1 con glosas (${[...expectedSet].sort().join(",")})`
   );
 
-  const vocabIssues = kind === "lesson" ? vocabCardIssues(html, hints) : [];
+  const vocabIssues = kind === "lesson" || validateMix ? vocabCardIssues(html, hints, validateMix) : [];
   if (STRICT_VOCAB_LEVELS.has(levelCode)) {
     assert.equal(vocabIssues.length, 0, lessonId + ": " + vocabIssues.join("; "));
   }
@@ -395,6 +439,7 @@ function buildLessonEntries() {
           ngslBandLimit: lesson.ngslBandLimit ?? levelRules.ngslBandLimit ?? defaultNgslBandLimit(lvl.code),
           useNgslGr: lesson.useNgslGr ?? levelRules.useNgslGr ?? /^(B1|B2|C1|C2)$/i.test(lvl.code),
           useNawl: lesson.useNawl ?? levelRules.useNawl ?? isB2Plus(lvl.code),
+          minSeenGlosses: lesson.minSeenGlosses,
           requireNotGiven: lesson.requireNotGiven ?? levelRules.requireNotGiven ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) && (lesson.kind || "lesson") !== "exam"),
           questions: lesson.questions ?? levelRules.questions ?? 5,
           passThreshold: lesson.passThreshold,
@@ -482,7 +527,7 @@ function runMain() {
   }
 
   for (const [level, { files, cards }] of vocabWarnings) {
-    console.warn("  ⚠ " + level + ": " + cards + " tarjetas por corregir en " + files + " lecciones (Bloques 3–4)");
+    console.warn("  ⚠ " + level + ": " + cards + " tarjetas por corregir en " + files + " lecciones (Bloque 4)");
   }
 
   // Sesgo por unidad (en unidades de >= 10 preguntas, p. ej. 3 lecciones x 5 preguntas)
@@ -576,7 +621,7 @@ function runMain() {
       '<fieldset class="quiz-question" data-answer="b">' + mkOpts(false) + "</fieldset>",
       '<fieldset class="quiz-question" data-answer="c">' + mkOpts(false) + "</fieldset>",
       '<fieldset class="quiz-question" data-answer="a">' + mkOpts(false) + "</fieldset>",
-      '<fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto">' + mkOpts(true) + "</fieldset>",
+      '<fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|No aparece en el texto">' + mkOpts(true) + "</fieldset>",
     ].join("");
     const b1QsNoNg = ["a", "b", "c", "a", "b"]
       .map((a) => `<fieldset class="quiz-question" data-answer="${a}">${mkOpts(false)}</fieldset>`)
@@ -587,7 +632,9 @@ function runMain() {
         .map((w) => `<button type="button" class="gloss-btn" data-kind="new" data-term="${w}" data-hint-en="English hint for ${w}" data-es="${w}" data-colloc="${w}">${w}</button>`)
         .join(" ") +
       ' <button type="button" class="gloss-btn" data-kind="trap" data-term="eventually" data-hint-en="in the end, finally" data-es="finalmente (NO eventualmente)" data-colloc="eventually arrived">eventually</button>';
-    const b1VocabHtml = [...b1GlossWords, "eventually"].map((w) => `<div class="vocab-card" data-vocab-term="${w}"></div>`).join("");
+    const b1VocabHtml = [...b1GlossWords, "eventually"].map((word) =>
+      '<div class="vocab-card" data-vocab-term="' + word + '"><div class="vocab-colloc">example with ' + word +
+      '</div><div class="vocab-ex">We read a sentence with ' + word + ' in class.</div></div>').join("");
     const paraBase =
       "Every morning, thousands of people across the region travel to work by train while engineers monitor the network from a central office. Modern public transport requires careful planning, clear communication, and regular maintenance so that every station stays safe and efficient during winter storms. Last month, a regional committee reviewed service quality, compared ticket prices, and collected opinions from local students and older citizens. Although most passengers appreciated the cleaner coaches and faster boarding process, several commuters asked for better lighting near suburban platforms and clearer signs in both languages. In response, the transport authority published a detailed schedule for the next quarter and promised to share weekly progress reports online. ";
     const b1Text270 = `<div class="microtext-body"><p>${paraBase}</p><p>${paraBase}</p><p>${paraBase} Key terms: ${b1GlossHtml}.</p></div>`;
@@ -599,6 +646,19 @@ function runMain() {
       taughtVocab,
     });
     assert.ok(b1Ok.totalWords >= 250 && b1Ok.totalWords <= 500 && b1Ok.coverage >= 95.0);
+    const checkB1Quiz = (questions) => validateLessonHtml({
+      html: b1Text270 + questions + b1VocabHtml,
+      lessonId: "b1-quiz-self-test", levelCode: "B1", rules: manifest.levelRules.B1, taughtVocab,
+    });
+    const tfngQuestion = [...b1Qs.matchAll(/<fieldset class="quiz-question"[^>]*>[\s\S]*?<\/fieldset>/g)].at(-1)[0];
+    const mixedQuestions = [...b1Qs.matchAll(/<fieldset class="quiz-question"[^>]*>[\s\S]*?<\/fieldset>/g)];
+    const mcq = mixedQuestions.slice(0, 4).map(([question]) => question);
+    assert.equal(checkB1Quiz(mcq.slice(0, 3).join("") + tfngQuestion.repeat(2)).questions, 5);
+    const trueAnswer = tfngQuestion.replace('data-answer="c"', 'data-answer="a"')
+      .replace('data-evidence="No aparece en el texto"', 'data-evidence="Párrafo 1"');
+    assert.throws(() => checkB1Quiz(mcq.slice(0, 2).join("") + tfngQuestion + trueAnswer.repeat(2)),
+      /se requiere entre 1 y 2 preguntas/);
+    assert.throws(() => checkB1Quiz(b1Qs.replace(/ data-evidence-options="[^"]+"/, "")), /evidencia T\/F\/NG incompleta/);
     // Verificar cuento dividido en segmentos de 400–500 palabras cada uno
     const seg420 = `${paraBase} ${paraBase} ${paraBase} ${paraBase}`;
     const b1SegOk = validateLessonHtml({
