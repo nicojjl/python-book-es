@@ -5951,6 +5951,361 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-c1-u7",
+          "title": "Nivel C1 · Unidad 7",
+          "theme": "Humor, ironía y sarcasmo",
+          "grammar": "Hipérbole, elogio aparente e implicatura contextual.",
+          "strategy": "Contrastar el sentido literal con la intención y justificarla con evidencias del texto.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u7-l1",
+              "lessonId": "c1-u7-l1",
+              "file": "ingles/c1/u7-l1.html",
+              "title": "Nivel C1 · L27 · At Last, a Silent Help Desk",
+              "shortTitle": "L27 · At Last, a Silent Help Desk",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-repaso-2"
+              ],
+              "description": "La columna aparenta celebrar un servicio silencioso y muestra que su silencio se consigue cerrando el paso a quienes buscan ayuda.",
+              "keywords": [
+                "c1",
+                "u7",
+                "acknowledgement",
+                "availability",
+                "consultation",
+                "courtesy",
+                "deflection",
+                "indicator",
+                "resolution",
+                "unattended",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u7-l2",
+              "lessonId": "c1-u7-l2",
+              "file": "ingles/c1/u7-l2.html",
+              "title": "Nivel C1 · L28 · A Perfectly Ordinary Emergency",
+              "shortTitle": "L28 · A Perfectly Ordinary Emergency",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u7-l1"
+              ],
+              "description": "Dos empleados repiten el vocabulario tranquilizador de su organización hasta dejar al descubierto que el protocolo confunde el nombre de un problema con la solución.",
+              "keywords": [
+                "c1",
+                "u7",
+                "authorisation",
+                "contingency",
+                "escalation",
+                "exception",
+                "intact",
+                "procedure",
+                "routine",
+                "threshold",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c1-u7-l3",
+              "lessonId": "c1-u7-l3",
+              "file": "ingles/c1/u7-l3.html",
+              "title": "Nivel C1 · L29 · The Long Life of a Temporary Notice",
+              "shortTitle": "L29 · The Long Life of a Temporary Notice",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u7-l2"
+              ],
+              "description": "El ensayo describe con admiración fingida un aviso provisional que perdura mientras desaparecen las personas que dependían del servicio.",
+              "keywords": [
+                "c1",
+                "u7",
+                "concession",
+                "estimated",
+                "extension",
+                "interruption",
+                "permanence",
+                "provisional",
+                "replacement",
+                "suspension",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u7-l4",
+              "lessonId": "c1-u7-l4",
+              "file": "ingles/c1/u7-l4.html",
+              "title": "Nivel C1 · L30 · A Museum of Unclaimed Minutes",
+              "shortTitle": "L30 · A Museum of Unclaimed Minutes",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u7-l3"
+              ],
+              "wordRange": [
+                1200,
+                1400
+              ],
+              "description": "Al convertir la espera en patrimonio, el museo ficticio celebra con ironía el tiempo perdido y revela a quién se le atribuye el costo de la demora.",
+              "keywords": [
+                "c1",
+                "u7",
+                "acquisitions",
+                "aggregate",
+                "allocation",
+                "attendance",
+                "curator",
+                "discretion",
+                "preservation",
+                "specimen",
+                "actually"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-u8",
+          "title": "Nivel C1 · Unidad 8",
+          "theme": "Registro, variedades del inglés y lectura intensiva multifuente",
+          "grammar": "Ortografía, expresiones idiomáticas y registro según audiencia y propósito.",
+          "strategy": "Comparar fuentes, verificar su autoridad y sintetizar acuerdos, contradicciones y límites.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u8-l1",
+              "lessonId": "c1-u8-l1",
+              "file": "ingles/c1/u8-l1.html",
+              "title": "Nivel C1 · L31 · When the Reading Room Moves",
+              "shortTitle": "L31 · When the Reading Room Moves",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u7-l4"
+              ],
+              "description": "Los avisos comparten el traslado temporal, pero las referencias al lugar, al horario y a las reservas se interpretan desde convenciones locales y comunidades diferentes.",
+              "keywords": [
+                "c1",
+                "u8",
+                "accessible",
+                "alternate",
+                "arrangements",
+                "circulation",
+                "enquiries",
+                "premises",
+                "reservation",
+                "signage",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u8-l2",
+              "lessonId": "c1-u8-l2",
+              "file": "ingles/c1/u8-l2.html",
+              "title": "Nivel C1 · L32 · Getting There Before the Work Starts",
+              "shortTitle": "L32 · Getting There Before the Work Starts",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u8-l1"
+              ],
+              "description": "Ambos equipos gestionan un desvío. Los avisos explican alternativas al público mientras que los mensajes de equipo dan por supuestas tareas y referencias compartidas.",
+              "keywords": [
+                "c1",
+                "u8",
+                "approach",
+                "detour",
+                "diversion",
+                "marshal",
+                "provision",
+                "reimbursement",
+                "temporary",
+                "undertaking",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u8-l3",
+              "lessonId": "c1-u8-l3",
+              "file": "ingles/c1/u8-l3.html",
+              "title": "Nivel C1 · L33 · Four Accounts of One Changed Stop",
+              "shortTitle": "L33 · Four Accounts of One Changed Stop",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u8-l2"
+              ],
+              "wordRange": [
+                1200,
+                1500
+              ],
+              "description": "Los avisos fijan rutas y horarios; los mensajes locales descubren una ambigüedad y una necesidad de asistencia. Una síntesis debe preservar el alcance de cada fuente.",
+              "keywords": [
+                "c1",
+                "u8",
+                "accountability",
+                "advisory",
+                "departure",
+                "unobstructed",
+                "undertaking",
+                "shorthand",
+                "provisional",
+                "verification",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u8-l4",
+              "lessonId": "c1-u8-l4",
+              "file": "ingles/c1/u8-l4.html",
+              "title": "Nivel C1 · L34 · Before the Forecast Runs Out",
+              "shortTitle": "L34 · Before the Forecast Runs Out",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u8-l3"
+              ],
+              "wordRange": [
+                1200,
+                1500
+              ],
+              "description": "El pronóstico acota el riesgo; ni la confirmación del salón ni los mensajes del equipo sustituyen la autorización del responsable para el lugar y la hora concretos.",
+              "keywords": [
+                "c1",
+                "u8",
+                "allocation",
+                "contingency",
+                "criteria",
+                "exposure",
+                "forecast",
+                "indeterminate",
+                "substitute",
+                "undertaking",
+                "sensible"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-repaso-3-unit",
+          "title": "Nivel C1 · Repaso 3 (U7–U8)",
+          "theme": "Repaso acumulativo C1 (U7–U8)",
+          "grammar": "Ironía, registro e interpretación multifuente.",
+          "strategy": "Usar la evidencia de distintos registros para separar crítica implícita de instrucciones verificadas.",
+          "lessons": [
+            {
+              "id": "ingles-c1-repaso-3",
+              "lessonId": "c1-repaso-3",
+              "file": "ingles/c1/repaso-3.html",
+              "title": "Nivel C1 · L35 · Repaso 3 (U7–U8)",
+              "shortTitle": "L35 · Repaso 3 (U7–U8)",
+              "kind": "review",
+              "prerequisites": [
+                "c1-u8-l4"
+              ],
+              "wordRange": [
+                1200,
+                1300
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "La columna convierte una indicación inexacta en motivo de elogio. Las demás fuentes permiten confirmar dónde está la mesa y qué puede anunciarse sobre la ruta accesible.",
+              "keywords": [
+                "c1",
+                "repaso-3",
+                "discretion",
+                "verification",
+                "undertaking"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-evaluacion-unit",
+          "title": "Nivel C1 · Evaluación final (L36)",
+          "theme": "Evaluación final C1 (A/B)",
+          "grammar": "Integración del nivel C1.",
+          "strategy": "Analizar dos lecturas nuevas y responder veinte preguntas.",
+          "lessons": [
+            {
+              "id": "ingles-c1-evaluacion-a",
+              "lessonId": "c1-evaluacion-a",
+              "file": "ingles/c1/evaluacion-a.html",
+              "title": "Nivel C1 · L36 · Evaluación final A",
+              "shortTitle": "L36 · Evaluación final C1 (A)",
+              "kind": "exam",
+              "prerequisites": [
+                "c1-repaso-3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 2,
+              "segmentWordRange": [
+                900,
+                1100
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 38,
+              "parallelId": "ingles-c1-evaluacion-b",
+              "description": "Dos lecturas inéditas, 20 preguntas, 38 minutos y pase de 15/20.",
+              "keywords": [
+                "c1",
+                "evaluación",
+                "examen",
+                "l36",
+                "versión a"
+              ]
+            },
+            {
+              "id": "ingles-c1-evaluacion-b",
+              "lessonId": "c1-evaluacion-b",
+              "file": "ingles/c1/evaluacion-b.html",
+              "title": "Nivel C1 · L36 · Evaluación final B",
+              "shortTitle": "L36 · Evaluación final C1 (B)",
+              "kind": "exam",
+              "prerequisites": [
+                "c1-repaso-3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 2,
+              "segmentWordRange": [
+                900,
+                1100
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 38,
+              "parallelId": "ingles-c1-evaluacion-a",
+              "description": "Dos lecturas inéditas, 20 preguntas, 38 minutos y pase de 15/20.",
+              "keywords": [
+                "c1",
+                "evaluación",
+                "examen",
+                "l36",
+                "versión b"
+              ]
+            }
+          ]
         }
       ]
     }
