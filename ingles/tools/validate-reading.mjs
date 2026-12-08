@@ -368,6 +368,9 @@ function runMain() {
   assert.equal(missingFiles.length, 0,
     "El catálogo de inglés referencia archivos ausentes:\n" + missingFiles.map((file) => "  - " + file).join("\n"));
 
+  const nextExamTargets = new Map(manifest.levels.map((level, index) => [
+    level.code, manifest.levels[index + 1]?.units[0]?.lessons[0]?.id ?? manifest.diagnostic.id,
+  ]));
   const taughtVocab = new Set();
   let totalQuestions = 0;
   let totalLongestCorrect = 0;
@@ -378,6 +381,12 @@ function runMain() {
   for (const entry of LESSON_ENTRIES) {
     const html = fs.readFileSync(entry.file, "utf8");
     const lessonId = (html.match(/data-lesson-id="([^"]+)"/) || [])[1] || entry.lessonId;
+    if (entry.kind === "exam") {
+      const passBox = html.match(/<div\b[^>]*\bid="exam-pass-box"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+      const links = [...passBox.matchAll(/<a\b[^>]*\bhref="#(ingles-[^"]+)"/g)].map((match) => match[1]);
+      assert.deepEqual(links, [nextExamTargets.get(entry.levelCode)],
+        lessonId + ": #exam-pass-box debe enlazar al inicio del nivel siguiente o al diagnóstico al cerrar C2");
+    }
     const res = validateLessonHtml({
       html,
       lessonId,

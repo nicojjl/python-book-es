@@ -603,7 +603,7 @@
     });
   }
 
-  /* Botones de revelar (con bloqueo suave >= 12 chars en #summary-model) y guardado masivo */
+  /* Botones de revelar y guardado masivo */
   function initRevealsAndSave() {
     document.querySelectorAll("[data-reveal-target]").forEach((btn) => {
       const target = document.getElementById(btn.dataset.revealTarget);
@@ -623,6 +623,17 @@
             }
             if (inputEl) inputEl.focus();
             announce("Escribe primero una frase breve antes de revelar el resumen modelo.");
+            return;
+          }
+          if (hintEl) hintEl.textContent = "";
+        }
+        if (target.id === "summary-model" && target.classList.contains("is-concealed")) {
+          const unchecked = btn.closest(".lesson-article, #chapter-article")?.querySelector(
+            'fieldset.summary-checklist input[type="checkbox"]:not(:checked)'
+          );
+          if (unchecked) {
+            if (hintEl) hintEl.textContent = "Marca los tres criterios de la lista antes de revelar el resumen modelo.";
+            unchecked.focus();
             return;
           }
           if (hintEl) hintEl.textContent = "";
@@ -677,7 +688,7 @@
   /* ========================================================================
      Diagnóstico adaptativo en hasta 4 etapas (readbook_diagnostic_v1)
      ======================================================================== */
-  const DIAG_KEY = "readbook_diagnostic_v1";
+  const DIAG_KEY = evalMod?.PROGRESS_KEYS?.diagnostic || "readbook_diagnostic_v1";
 
   function loadDiagnostic() {
     if (storage && typeof storage.get === "function") return storage.get(DIAG_KEY, null);
@@ -751,12 +762,15 @@
       savedBanner.classList.remove("hidden");
     }
 
-    function finishDiagnostic({ level, unit, targetHash, targetLabel, summary }) {
+    function finishDiagnostic({ level, startUnit = 1, unit, summary }) {
+      const targetHash = "#ingles-" + level.toLowerCase() + "-u" + startUnit + "-l1";
+      const action = level === "A1" && startUnit === 1 ? "Empezar" : "Comenzar";
+      const targetLabel = action + " en Inglés " + level + " · Unidad " + startUnit + " →";
       const record = {
         schemaVersion: 1,
         recommendedLevel: level,
         recommendedUnit: unit,
-        targetHash: targetHash || "#ingles-a1-u1-l1",
+        targetHash,
         summary,
         scores: { ...sessionScores },
         completedAt: new Date().toISOString(),
@@ -774,7 +788,7 @@
       }
       if (startLink) {
         startLink.href = record.targetHash;
-        startLink.textContent = targetLabel || "Ir a Inglés A1 · U1-L1 →";
+        startLink.textContent = targetLabel;
       }
       if (finalSection) finalSection.classList.remove("hidden");
       announce(`Diagnóstico completado. Recomendación: ${level} ${unit}.`);
@@ -839,9 +853,7 @@
             finishDiagnostic({
               level: "A2",
               unit: "Unidad 1 (A2-U1)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Practicar U1 mientras se publica A2 →",
-              summary: "Tienes una base A1 funcional y comprendes ideas generales de textos cotidianos. Tu punto ideal de inicio es Nivel A2 · Unidad 1 (puedes repasar A1-U1 hoy como calentamiento).",
+              summary: "Tienes una base A1 funcional y comprendes ideas generales de textos cotidianos. Tu punto ideal de inicio es Nivel A2 · Unidad 1.",
             });
           } else {
             setActiveStage("b2");
@@ -851,17 +863,14 @@
             finishDiagnostic({
               level: "A1",
               unit: "Unidad 1 (A1-U1)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Empezar ahora en A1 · U1-L1 →",
               summary: "Conviene construir vocabulario base desde cero con cognados, verbos esenciales y microtextos guiados en Nivel A1 · Unidad 1.",
             });
           } else {
             finishDiagnostic({
               level: "A1",
+              startUnit: 4,
               unit: "Unidad 4+ (A1-U4+)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Repasar rápido A1 · U1-L1 →",
-              summary: "Ya resuelves carteles, horarios y presentaciones básicas. Te corresponde iniciar en A1 · Unidad 4+ (puedes recorrer A1-U1 en modo rápido para cargar tarjetas en Leitner).",
+              summary: "Ya resuelves carteles, horarios y presentaciones básicas. Te corresponde iniciar en A1 · Unidad 4.",
             });
           }
         } else if (stage === "b2") {
@@ -869,16 +878,12 @@
             finishDiagnostic({
               level: "B1",
               unit: "Unidad 1 (B1-U1)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Explorar A1-U1 disponible →",
               summary: "Comprendes textos cotidianos con soltura, pero el vocabulario argumentativo B2 aún genera fricción. Tu punto óptimo es Nivel B1 · Unidad 1.",
             });
           } else if (res.pct < 75) {
             finishDiagnostic({
               level: "B2",
               unit: "Unidad 1 (B2-U1)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Explorar A1-U1 disponible →",
               summary: "Manejas textos informativos intermedios-altos con buena precisión. Te recomendamos empezar en Nivel B2 · Unidad 1.",
             });
           } else {
@@ -892,16 +897,12 @@
             finishDiagnostic({
               level: "C1",
               unit: "Unidad 1 (C1-U1)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Explorar A1-U1 disponible →",
               summary: "Dominas lectura B2 con solvencia y estás listo para textos académicos y matices implícitos en Nivel C1 · Unidad 1.",
             });
           } else {
             finishDiagnostic({
               level: "C2",
               unit: "Unidad 1 (C1 avanzado / C2)",
-              targetHash: "#ingles-a1-u1-l1",
-              targetLabel: "Explorar A1-U1 disponible →",
               summary: "Excelente comprensión de argumentos complejos y matices retóricos. Tu nivel de lectura es C1 avanzado / C2.",
             });
           }
@@ -913,9 +914,8 @@
     stopB2Btn?.addEventListener("click", () => {
       finishDiagnostic({
         level: "B2",
+        startUnit: 6,
         unit: "Unidad 6+ (B2 avanzado)",
-        targetHash: "#ingles-a1-u1-l1",
-        targetLabel: "Explorar A1-U1 disponible →",
         summary: "Dominas textos B2 con alta precisión. Puedes comenzar en B2 avanzado o retomar el diagnóstico cuando quieras medir C1.",
       });
     });

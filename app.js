@@ -69,6 +69,7 @@
     searchResults: document.getElementById("search-results"),
     markCompleteBtn: document.getElementById("mark-complete-btn"),
     progressSummary: document.getElementById("progress-summary"),
+    inglesProgressSummary: document.getElementById("ingles-progress-summary"),
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
     exercisesCounter: document.getElementById("exercises-counter"),
@@ -168,24 +169,12 @@
   }
 
   function getInglesCompletedSet() {
-    try {
-      const raw = localStorage.getItem("readbook_completed_v1");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return new Set(parsed);
-      }
-    } catch {
-      // noop
-    }
-    return new Set();
+    const stored = window.ReadBook?.storage?.get("readbook_completed_v1", []);
+    return new Set(Array.isArray(stored) ? stored : []);
   }
 
   function saveInglesCompletedSet(set) {
-    try {
-      localStorage.setItem("readbook_completed_v1", JSON.stringify([...set]));
-    } catch {
-      // noop
-    }
+    window.ReadBook?.storage?.set("readbook_completed_v1", [...set]);
   }
 
   function updateProgressUI() {
@@ -197,12 +186,15 @@
     els.progressSummary.textContent = `${pct}% (${count}/${total})`;
     els.progressBar.style.width = `${pct}%`;
 
-    const inglesMeta = typeof INGLES_LESSONS !== "undefined"
-      ? INGLES_LESSONS.find((l) => l.id === currentChapterId)
-      : null;
-    const isDone = inglesMeta
-      ? getInglesCompletedSet().has(inglesMeta.lessonId)
-      : completed.has(currentChapterId);
+    const isIngles = currentChapterId.startsWith("ingles-");
+    const inglesMeta = isIngles ? INGLES_LESSONS.find((lesson) => lesson.id === currentChapterId) : null;
+    const inglesCompleted = isIngles ? getInglesCompletedSet() : null;
+    els.inglesProgressSummary.hidden = !isIngles;
+    if (inglesCompleted) {
+      const inglesCount = INGLES_LESSONS.filter((lesson) => inglesCompleted.has(lesson.lessonId)).length;
+      els.inglesProgressSummary.textContent = "Inglés: " + inglesCount + "/" + INGLES_LESSONS.length;
+    }
+    const isDone = inglesMeta ? inglesCompleted.has(inglesMeta.lessonId) : completed.has(currentChapterId);
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
     els.markCompleteBtn.textContent = isDone
@@ -925,8 +917,6 @@
           sc.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
           document.body.appendChild(sc);
         });
-      await loadScript("ingles/js/storage.js");
-      await loadScript("ingles/js/eval.js");
       await loadScript("ingles/js/lectura-glosas.js");
     })();
     return inglesAssetsPromise;

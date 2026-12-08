@@ -174,6 +174,17 @@
         );
       }
 
+      const readbook = window.ReadBookEval;
+      const englishStorage = window.ReadBook?.storage;
+      if (readbook && englishStorage) {
+        const adapter = englishStorage.createEvalAdapter();
+        if (Object.values(englishStorage.KEYS).some(({ key }) => adapter.getItem(key) !== null)) {
+          const payload = JSON.parse(jsonStr);
+          payload.readbook = JSON.parse(readbook.exportProgressSnapshot(adapter));
+          jsonStr = JSON.stringify(payload, null, 2);
+        }
+      }
+
       const dateTag = new Date().toISOString().slice(0, 10);
       const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -202,7 +213,28 @@
       if (!evalMod || typeof evalMod.importProgressSnapshot !== "function") {
         return { ok: false, error: "Módulo de evaluación no disponible." };
       }
+      let data;
+      try {
+        data = JSON.parse(rawJson);
+      } catch {
+        return evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
+      }
+      const englishWrites = new Map();
+      const englishStorage = window.ReadBook?.storage;
+      if (data?.schema === "pybook_progress_export_v1" && data.version === 1 && Object.hasOwn(data, "readbook")) {
+        const readbook = window.ReadBookEval;
+        if (!readbook || !englishStorage) return { ok: false, error: "Respaldo de inglés no disponible." };
+        // Valida ambos bloques antes de aplicar los cambios de inglés.
+        const result = readbook.importProgressSnapshot(JSON.stringify(data.readbook), {
+          setItem: (key, value) => englishWrites.set(key, value),
+        });
+        if (!result.ok) return result;
+      }
       const res = evalMod.importProgressSnapshot(rawJson, buildStorageAdapterForEval());
+      if (res.ok && englishWrites.size) {
+        const adapter = englishStorage.createEvalAdapter();
+        for (const [key, value] of englishWrites) adapter.setItem(key, value);
+      }
       if (res.ok && typeof PyBook.updateProgressUI === "function") {
         PyBook.updateProgressUI();
       }

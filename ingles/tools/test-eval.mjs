@@ -120,4 +120,30 @@ test("Ciclo completo exportar → limpiar → importar con ReadBook.storage y re
   assert.deepEqual(storageMod.get(storageMod.KEYS.COMPLETED.key, []), ["a1-u1-l1"]);
 });
 
+test("El respaldo de inglés restaura el diagnóstico y conserva compatibilidad con archivos anteriores", () => {
+  const adapter = storageMod.createEvalAdapter();
+  const key = evalMod.PROGRESS_KEYS.diagnostic;
+  assert.equal(key, storageMod.KEYS.DIAGNOSTIC.key);
+  storageMod.remove(key);
+  const legacy = evalMod.exportProgressSnapshot(adapter);
+  assert.equal(Object.hasOwn(JSON.parse(legacy), "diagnostic"), false);
+
+  const diagnostic = { schemaVersion: 1, recommendedLevel: "C2", targetHash: "#ingles-c2-u1-l1" };
+  storageMod.set(key, diagnostic);
+  const snapshot = evalMod.exportProgressSnapshot(adapter);
+  assert.deepEqual(JSON.parse(snapshot).diagnostic, diagnostic);
+  storageMod.remove(key);
+  assert.equal(evalMod.importProgressSnapshot(snapshot, adapter).ok, true);
+  assert.deepEqual(storageMod.get(key), diagnostic);
+
+  assert.equal(evalMod.importProgressSnapshot(legacy, adapter).ok, true);
+  assert.deepEqual(storageMod.get(key), diagnostic);
+
+  const invalid = { ...JSON.parse(snapshot), completed: [], diagnostic: [] };
+  const completedBefore = storageMod.get(evalMod.PROGRESS_KEYS.completed);
+  assert.equal(evalMod.importProgressSnapshot(JSON.stringify(invalid), adapter).ok, false);
+  assert.deepEqual(storageMod.get(evalMod.PROGRESS_KEYS.completed), completedBefore);
+  assert.deepEqual(storageMod.get(key), diagnostic);
+});
+
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);
