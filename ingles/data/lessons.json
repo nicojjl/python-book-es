@@ -6630,6 +6630,312 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-c2-u4",
+          "title": "Nivel C2 · Unidad 4",
+          "theme": "Estilo y retórica",
+          "grammar": "Ethos, pathos, logos, anáfora, antítesis e ironía retórica.",
+          "strategy": "Relacionar cada recurso con la inferencia, emoción o acción que induce.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u4-l1",
+              "lessonId": "c2-u4-l1",
+              "file": "ingles/c2/u4-l1.html",
+              "title": "Nivel C2 · L11 · Authority, Grief and the Grammar of a Common Task",
+              "shortTitle": "L11 · Authority, Grief and the Grammar of a Common Task",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-repaso-1"
+              ],
+              "minMicrotexts": 3,
+              "minCoverage": 90,
+              "description": "La voz presidencial cambia la ceremonia en responsabilidad compartida al limitar su propia autoridad y desplazar el énfasis hacia lo que queda por hacer.",
+              "keywords": [
+                "c2",
+                "u4",
+                "anaphora",
+                "antithesis",
+                "consecrate",
+                "diction",
+                "ethos",
+                "logos",
+                "pathos",
+                "proposition",
+                "reconciliation",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u4-l2",
+              "lessonId": "c2-u4-l2",
+              "file": "ingles/c2/u4-l2.html",
+              "title": "Nivel C2 · L12 · Who Can Say Our Fourth?",
+              "shortTitle": "L12 · Who Can Say Our Fourth?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u4-l1"
+              ],
+              "minMicrotexts": 3,
+              "minCoverage": 90,
+              "description": "La oratoria usa la distancia entre la promesa pública y la esclavitud para mostrar a quién excluye la primera persona plural de la celebración.",
+              "keywords": [
+                "c2",
+                "u4",
+                "allusion",
+                "bondage",
+                "denunciation",
+                "enumeration",
+                "hypocrisy",
+                "indictment",
+                "interrogation",
+                "professions",
+                "solemnity",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c2-u4-l3",
+              "lessonId": "c2-u4-l3",
+              "file": "ingles/c2/u4-l3.html",
+              "title": "Nivel C2 · L13 · A Speech That Would Rather Be Applauded Than Understood",
+              "shortTitle": "L13 · A Speech That Would Rather Be Applauded Than Understood",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u4-l2"
+              ],
+              "description": "Una alocución puede conceder a su audiencia el papel de protagonista en el plano verbal mientras retiene las decisiones en la institución.",
+              "keywords": [
+                "c2",
+                "u4",
+                "accountability",
+                "antithesis",
+                "audience",
+                "concession",
+                "endorsement",
+                "implication",
+                "latitude",
+                "refrain",
+                "rhetorical",
+                "actual"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-u5",
+          "title": "Nivel C2 · Unidad 5",
+          "theme": "Léxico, etimología y formación de palabras",
+          "grammar": "Raíces latinas, griegas y germánicas, afijos y compuestos.",
+          "strategy": "Segmentar una forma de baja frecuencia, proponer sentidos rivales y someterlos a prueba contextual.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u5-l1",
+              "lessonId": "c2-u5-l1",
+              "file": "ingles/c2/u5-l1.html",
+              "title": "Nivel C2 · L14 · What a Latin Stem Can and Cannot Promise",
+              "shortTitle": "L14 · What a Latin Stem Can and Cannot Promise",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u4-l3"
+              ],
+              "description": "La familia morfológica limita las interpretaciones posibles sin fijar por sí sola el sentido técnico. La inferencia debe confirmar forma, contexto y uso.",
+              "keywords": [
+                "c2",
+                "u5",
+                "attestation",
+                "circumscribe",
+                "conflate",
+                "derivation",
+                "diachronic",
+                "inference",
+                "reinscription",
+                "retroactive",
+                "subordinate",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u5-l2",
+              "lessonId": "c2-u5-l2",
+              "file": "ingles/c2/u5-l2.html",
+              "title": "Nivel C2 · L15 · Measuring What a Greek Compound Leaves Unsaid",
+              "shortTitle": "L15 · Measuring What a Greek Compound Leaves Unsaid",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u5-l1"
+              ],
+              "description": "Los elementos cultos ofrecen una hipótesis de lectura. El texto debe precisar qué se mide, qué hace el instrumento y qué propiedad queda fuera.",
+              "keywords": [
+                "c2",
+                "u5",
+                "chronology",
+                "diagnostic",
+                "heterogeneous",
+                "homogeneous",
+                "morphology",
+                "neologism",
+                "polysemy",
+                "spectrometry",
+                "thermography",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c2-u5-l3",
+              "lessonId": "c2-u5-l3",
+              "file": "ingles/c2/u5-l3.html",
+              "title": "Nivel C2 · L16 · The Germanic Work Done by Small Words",
+              "shortTitle": "L16 · The Germanic Work Done by Small Words",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u5-l2"
+              ],
+              "description": "Las bases inglesas heredadas forman compuestos técnicos productivos. Hay que comprobar qué aporta la cabeza y qué relación específica construye el modificador.",
+              "keywords": [
+                "c2",
+                "u5",
+                "backfill",
+                "fallback",
+                "handhold",
+                "headword",
+                "overhang",
+                "readback",
+                "underwrite",
+                "wordless",
+                "workaround",
+                "actual"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-u6",
+          "title": "Nivel C2 · Unidad 6",
+          "theme": "Textos legales y financieros complejos",
+          "grammar": "Subordinadas múltiples, modales normativos, reservas de alcance y condiciones.",
+          "strategy": "Reconstruir el verbo principal y vincular cada condición, plazo y excepción con el efecto que modifica.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u6-l1",
+              "lessonId": "c2-u6-l1",
+              "file": "ingles/c2/u6-l1.html",
+              "title": "Nivel C2 · L17 · An Audited Result with Restricted Cash",
+              "shortTitle": "L17 · An Audited Result with Restricted Cash",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u5-l3"
+              ],
+              "description": "El excedente, el flujo y el efectivo utilizable miden cosas diferentes. La opinión sobre estados históricos no se extiende a las previsiones.",
+              "keywords": [
+                "c2",
+                "u6",
+                "accrual",
+                "covenant",
+                "impairment",
+                "liquidity",
+                "materiality",
+                "reconciliation",
+                "restricted",
+                "surplus",
+                "unmodified",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u6-l2",
+              "lessonId": "c2-u6-l2",
+              "file": "ingles/c2/u6-l2.html",
+              "title": "Nivel C2 · L18 · What the Court Actually Sent Back",
+              "shortTitle": "L18 · What the Court Actually Sent Back",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u6-l1"
+              ],
+              "description": "Anular una decisión por falta de motivación ordena volver a decidir. En el caso simulado, el remedio deja abierta la autorización de fondo.",
+              "keywords": [
+                "c2",
+                "u6",
+                "admissibility",
+                "discretion",
+                "disposition",
+                "jurisdiction",
+                "material",
+                "procedural",
+                "remand",
+                "severable",
+                "waiver",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c2-u6-l3",
+              "lessonId": "c2-u6-l3",
+              "file": "ingles/c2/u6-l3.html",
+              "title": "Nivel C2 · L19 · The Obligation Inside the Exception",
+              "shortTitle": "L19 · The Obligation Inside the Exception",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u6-l2"
+              ],
+              "description": "La dispensa parcial altera el pago en una rama concreta. Avisar, conservar registros y pagar el importe no disputado siguen regidos por cláusulas distintas.",
+              "keywords": [
+                "c2",
+                "u6",
+                "abatement",
+                "accrued",
+                "condition precedent",
+                "contingent",
+                "documentary",
+                "irrevocable",
+                "residual",
+                "suspensive",
+                "undertaking",
+                "actual"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-repaso-2-unit",
+          "title": "Nivel C2 · Repaso 2 (U4–U6)",
+          "theme": "Repaso integrador C2 (U4–U6)",
+          "grammar": "Precisión terminológica, anáfora y alcance jurídico.",
+          "strategy": "Distinguir documentación, compromiso retórico y decisión que produce efectos.",
+          "lessons": [
+            {
+              "id": "ingles-c2-repaso-2",
+              "lessonId": "c2-repaso-2",
+              "file": "ingles/c2/repaso-2.html",
+              "title": "Nivel C2 · L20 · Repaso 2 (U4–U6)",
+              "shortTitle": "L20 · Repaso 2 (U4–U6)",
+              "kind": "review",
+              "prerequisites": [
+                "c2-u6-l3"
+              ],
+              "minMicrotexts": 4,
+              "wordRange": [
+                1600,
+                1800
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "La cláusula distribuye actos y efectos verificables. La pieza institucional puede agruparlos por ritmo, mientras la réplica irónica revela qué efecto sigue pendiente.",
+              "keywords": [
+                "c2",
+                "repaso-2",
+                "abatement",
+                "acknowledgement",
+                "refrain"
+              ]
+            }
+          ]
         }
       ]
     }
