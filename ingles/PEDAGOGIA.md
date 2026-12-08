@@ -37,7 +37,8 @@ Cada nivel se organiza en unidades completas, repasos acumulativos dedicados y u
 - **A1:** 2 textos nuevos (~80 palabras c/u), 10 preguntas, 20 min, pase 80 %.
 - **A2:** 3 textos nuevos (~200 palabras c/u), 15 preguntas, 25 min, pase 80 %.
 - **B1:** 3 textos nuevos (~400 palabras c/u), 20 preguntas, 30 min, pase 75 %.
-- **B2, C1 y C2:** **2 textos nuevos** + **~20 preguntas** en **35–40 minutos**, pase 75 %.
+- **B2 y C1:** **2 textos nuevos** + **~20 preguntas** en **35–40 minutos**, pase 75 %.
+- **C2** incluye **2 textos nuevos** de **1.200–1.500 palabras** y **20 preguntas** en **40–45 minutos**, con pase al 75 %.
 
 ## 4. Regla de glosas y peso suave en Leitner
 - **Qué se glosa de forma visible:** únicamente las **8–12 palabras nuevas** de la lección + **1–2 trampas** (falsos amigos o modismos).

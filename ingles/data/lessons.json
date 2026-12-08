@@ -6936,6 +6936,358 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-c2-u7",
+          "title": "Nivel C2 · Unidad 7",
+          "theme": "Ciencia de punta y papers",
+          "grammar": "Definiciones formales, hipótesis y alcance de resultados en papers originales.",
+          "strategy": "Leer en tres pasadas: alcance y conclusión, estructura y notación, comprobación de la inferencia.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u7-l1",
+              "lessonId": "c2-u7-l1",
+              "file": "ingles/c2/u7-l1.html",
+              "title": "Nivel C2 · L21 · Auditing the Lifetime of Shared Results",
+              "shortTitle": "L21 · Auditing the Lifetime of Shared Results",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-repaso-2"
+              ],
+              "description": "Un contador exacto por generación permite retirar resultados sin consultas pendientes, siempre que el registro de un usuario preceda a la entrega de la referencia.",
+              "keywords": [
+                "c2",
+                "u7",
+                "acquisition",
+                "atomic",
+                "concurrency",
+                "invariant",
+                "liveness",
+                "metadata",
+                "reclamation",
+                "serialization",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u7-l2",
+              "lessonId": "c2-u7-l2",
+              "file": "ingles/c2/u7-l2.html",
+              "title": "Nivel C2 · L22 · When Two Paths Fail Together",
+              "shortTitle": "L22 · When Two Paths Fail Together",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u7-l1"
+              ],
+              "description": "La diversidad aparente de rutas puede esconder dependencia. El cálculo exige condicionar al componente compartido y precisar qué representa un fallo.",
+              "keywords": [
+                "c2",
+                "u7",
+                "availability",
+                "conditional",
+                "correlated",
+                "dependency",
+                "disjoint",
+                "marginal",
+                "redundancy",
+                "topology",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u7-l3",
+              "lessonId": "c2-u7-l3",
+              "file": "ingles/c2/u7-l3.html",
+              "title": "Nivel C2 · L23 · A Bound for Comparing Incomplete Rankings",
+              "shortTitle": "L23 · A Bound for Comparing Incomplete Rankings",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u7-l2"
+              ],
+              "description": "La concordancia entre dos clasificaciones parciales queda acotada por las parejas comparables. La coherencia global puede impedir alcanzar alguno de los extremos.",
+              "keywords": [
+                "c2",
+                "u7",
+                "admissible",
+                "completion",
+                "concordance",
+                "constraint",
+                "discordant",
+                "feasible",
+                "permutation",
+                "transitivity",
+                "sensible"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-u8",
+          "title": "Nivel C2 · Unidad 8",
+          "theme": "Humor, juegos de palabras y cultura",
+          "grammar": "Polisemia, alusión histórica y cultural, implicatura y modismos poco comunes.",
+          "strategy": "Probar los sentidos locales y explicar quién entiende la segunda lectura y qué información presupone.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u8-l1",
+              "lessonId": "c2-u8-l1",
+              "file": "ingles/c2/u8-l1.html",
+              "title": "Nivel C2 · L24 · The Minutes of a Very Long Minute",
+              "shortTitle": "L24 · The Minutes of a Very Long Minute",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u7-l3"
+              ],
+              "description": "Las voces confunden deliberadamente tiempo, actas y procedimiento hasta revelar que el trabajo ausente es responder al público.",
+              "keywords": [
+                "c2",
+                "u8",
+                "adjournment",
+                "allusion",
+                "equivocation",
+                "itemized",
+                "minute",
+                "motion",
+                "quorum",
+                "second",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c2-u8-l2",
+              "lessonId": "c2-u8-l2",
+              "file": "ingles/c2/u8-l2.html",
+              "title": "Nivel C2 · L25 · The Island of the Missing Penny",
+              "shortTitle": "L25 · The Island of the Missing Penny",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u8-l1"
+              ],
+              "description": "La búsqueda de un penique enfrenta el valor de una moneda, el valor de una promesa y lo que una institución puede reconocer como deuda.",
+              "keywords": [
+                "c2",
+                "u8",
+                "appraisal",
+                "bequest",
+                "denomination",
+                "disbursement",
+                "heirloom",
+                "mint",
+                "reckoning",
+                "tender",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u8-l3",
+              "lessonId": "c2-u8-l3",
+              "file": "ingles/c2/u8-l3.html",
+              "title": "Nivel C2 · L26 · A Very Fine Line at the Station",
+              "shortTitle": "L26 · A Very Fine Line at the Station",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u8-l2"
+              ],
+              "description": "Entre vías, colas y líneas impresas, la narradora descubre que la cortesía de un aviso oculta quién puede imponer o retirar un cargo.",
+              "keywords": [
+                "c2",
+                "u8",
+                "ambiguity",
+                "conductor",
+                "endorsement",
+                "fine",
+                "implication",
+                "inadvertent",
+                "platform",
+                "pun",
+                "sensible"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-u9",
+          "title": "Nivel C2 · Unidad 9",
+          "theme": "Debates, ensayos largos y puntos de vista múltiples",
+          "grammar": "Concesiones, atribución, credibilidad y límites de la evidencia.",
+          "strategy": "Contrastar tres o cuatro fuentes extensas y elaborar una síntesis neutral.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u9-l1",
+              "lessonId": "c2-u9-l1",
+              "file": "ingles/c2/u9-l1.html",
+              "title": "Nivel C2 · L27 · Can a Public Archive Keep Its Unfinished Work Open?",
+              "shortTitle": "L27 · Can a Public Archive Keep Its Unfinished Work Open?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u8-l3"
+              ],
+              "minMicrotexts": 4,
+              "wordRange": [
+                2000,
+                2500
+              ],
+              "description": "Abrir borradores permite impugnar errores temprano, pero la posibilidad de copiar datos sensibles y la capacidad de mantener versiones se deben evaluar por separado.",
+              "keywords": [
+                "c2",
+                "u9",
+                "authentication",
+                "circulation",
+                "disclosure",
+                "editorial",
+                "interim",
+                "provisional",
+                "redaction",
+                "retraction",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u9-l2",
+              "lessonId": "c2-u9-l2",
+              "file": "ingles/c2/u9-l2.html",
+              "title": "Nivel C2 · L28 · Who Should Decide When a Course Is Full?",
+              "shortTitle": "L28 · Who Should Decide When a Course Is Full?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u9-l1"
+              ],
+              "minMicrotexts": 3,
+              "wordRange": [
+                2000,
+                2500
+              ],
+              "description": "Cada sistema responde a una noción distinta de equidad. Los datos disponibles informan sobre quienes llegaron al registro y dejan fuera parte de la demanda.",
+              "keywords": [
+                "c2",
+                "u9",
+                "allocation",
+                "applicant",
+                "eligibility",
+                "lottery",
+                "overrepresentation",
+                "priority",
+                "sensitivity",
+                "verification",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u9-l3",
+              "lessonId": "c2-u9-l3",
+              "file": "ingles/c2/u9-l3.html",
+              "title": "Nivel C2 · L29 · Should the Forecast Be Published Before It Is Settled?",
+              "shortTitle": "L29 · Should the Forecast Be Published Before It Is Settled?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u9-l2"
+              ],
+              "minMicrotexts": 3,
+              "wordRange": [
+                2000,
+                2500
+              ],
+              "description": "Publicar antes puede ahorrar tiempo o amplificar ajustes evitables. Los documentos discrepan en la regla y comparten incertidumbre sobre cómo actúan los destinatarios.",
+              "keywords": [
+                "c2",
+                "u9",
+                "advisory",
+                "calibration",
+                "contingency",
+                "credibility",
+                "forecast",
+                "lead time",
+                "retrieval",
+                "uncertainty",
+                "actual"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-evaluacion-unit",
+          "title": "Nivel C2 · Evaluación final (L30)",
+          "theme": "Evaluación final C2 (A/B)",
+          "grammar": "Integración de C2.",
+          "strategy": "Leer dos textos inéditos y responder veinte preguntas de comprensión.",
+          "lessons": [
+            {
+              "id": "ingles-c2-evaluacion-a",
+              "lessonId": "c2-evaluacion-a",
+              "file": "ingles/c2/evaluacion-a.html",
+              "title": "Nivel C2 · L30 · Evaluación final A",
+              "shortTitle": "L30 · Evaluación final C2 (A)",
+              "kind": "exam",
+              "prerequisites": [
+                "c2-u9-l3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 2,
+              "segmentWordRange": [
+                1200,
+                1500
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 42,
+              "parallelId": "ingles-c2-evaluacion-b",
+              "description": "Dos lecturas inéditas, 20 preguntas, 42 minutos y pase de 15/20.",
+              "keywords": [
+                "c2",
+                "evaluación",
+                "examen",
+                "l30",
+                "versión a"
+              ]
+            },
+            {
+              "id": "ingles-c2-evaluacion-b",
+              "lessonId": "c2-evaluacion-b",
+              "file": "ingles/c2/evaluacion-b.html",
+              "title": "Nivel C2 · L30 · Evaluación final B",
+              "shortTitle": "L30 · Evaluación final C2 (B)",
+              "kind": "exam",
+              "prerequisites": [
+                "c2-u9-l3"
+              ],
+              "segmented": true,
+              "minMicrotexts": 2,
+              "segmentWordRange": [
+                1200,
+                1500
+              ],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "requireNotGiven": true,
+              "questions": 20,
+              "passThreshold": 0.75,
+              "durationMin": 42,
+              "parallelId": "ingles-c2-evaluacion-a",
+              "description": "Dos lecturas inéditas, 20 preguntas, 42 minutos y pase de 15/20.",
+              "keywords": [
+                "c2",
+                "evaluación",
+                "examen",
+                "l30",
+                "versión b"
+              ]
+            }
+          ]
         }
       ]
     }

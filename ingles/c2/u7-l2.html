@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel C2 · L22 · When Two Paths Fail Together</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="c2-u7-l2" data-level="C2">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="C2">
+      <h1>Nivel C2 · L22 · When Two Paths Fail Together</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Definiciones formales, hipótesis y alcance de resultados en papers originales.</p>
+        <p><strong>Estrategia de lectura:</strong> Leer en tres pasadas: alcance y conclusión, estructura y notación, comprobación de la inferencia.</p>
+        <p>Paper original simulado · Redes y fallos compartidos.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Pasada 1: alcance y conclusión. Pasada 2: define los sucesos y dibuja el tramo compartido. Pasada 3: deriva la fórmula y cambia la probabilidad del componente común.</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> En la primera pasada identifica el problema y el límite de la conclusión. En la segunda vincula cada símbolo o componente con su definición. En la tercera verifica la prueba, reproduce el ejemplo y altera una hipótesis.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>When Two Paths Fail Together</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> <strong>Abstract.</strong> A connection can appear to have two independent routes even when both routes pass through a shared component. In a simple probability model we calculate the effect of that component on successful delivery. We then distinguish <button type="button" class="gloss-btn" data-kind="new" data-term="availability" data-hint-en="chance or extent of being usable" data-es="disponibilidad">availability</button> of at least one route from availability of a service that depends on a decision to switch routes. Synthetic counts illustrate the ordering of the relevant quantities. We make no estimate about an <button type="button" class="gloss-btn" data-kind="trap" data-term="actual" data-hint-en="observed rather than merely assumed" data-es="real">actual</button> network. Our purpose is to identify what a reader needs to know before accepting an improvement attributed to <button type="button" class="gloss-btn" data-kind="new" data-term="redundancy" data-hint-en="provision of additional routes or resources" data-es="redundancia">redundancy</button>.</p>
+            <p><strong>Paragraph 2:</strong> <strong>Introduction.</strong> A research group operates a listening station at the edge of a campus. Two routes carry the same summaries to a receiving room. One runs through a building near the street and one leaves through the central yard. A diagram presented to visitors shows two different lines. Before defining a failure we must also choose a time window. The same connection may carry a short notice at noon and be unavailable to a collector that needs ten consecutive minutes. A statement about the ability to deliver at least once does not answer whether a route remains available for uninterrupted use. For this illustration a route is available throughout one whole window or unavailable for that window. That simplification avoids representing repairs within a window. It says nothing about a longitudinal measure such as the expected duration of the next interruption. A diagram used by the maintenance team shows that both lines enter the same exchange room before reaching the receiving equipment. These diagrams answer different questions. One is useful to a person locating a cable. The other is necessary to a person asking what can make both routes stop. The visible separation raises a hypothesis about failure, rather than establishing it.</p>
+            <p><strong>Paragraph 3:</strong> <strong>Model.</strong> Let S denote the event that the shared component is available in the window being considered. Let A and B denote availability of the distinct parts of the first and second routes. The complete routes work when S and A, or S and B, hold together. Assume that given S, the events A and B are independent. This does not assume that the complete routes are independent. Their success still requires the same event S. We say that the distinct parts are <button type="button" class="gloss-btn" data-kind="new" data-term="disjoint" data-hint-en="sharing no elements in the specified set" data-es="disjunto">disjoint</button> with respect to the component list of the model. That statement cannot exclude a common cause missing from the list, such as a loss of supply affecting rooms that appear separate.</p>
+            <p><strong>Paragraph 4:</strong> <strong>Derivation.</strong> Write s for the probability of S and a and b for the <button type="button" class="gloss-btn" data-kind="new" data-term="conditional" data-hint-en="dependent on a specified event" data-es="condicional">conditional</button> probabilities of A and B given S. Conditional on S, the probability that neither distinct part is available is the product <code class="reading-notation">(1 − a)(1 − b)</code>. At least one is available with the complementary probability. The chance that at least one complete route works is therefore <code class="reading-notation">s[1 − (1 − a)(1 − b)]</code>. This expression follows from conditional independence only inside the bracket. The factor outside represents a requirement that has to be met before either route can work. No amount of improvement inside the bracket raises this probability above s, since the bracket cannot exceed one.</p>
+            <p><strong>Paragraph 5:</strong> <strong>Worked example.</strong> Suppose s is 0.98 and both conditional probabilities equal 0.99. The bracket is 0.9999, so the availability of at least one route is 0.979902. Calculating the two <button type="button" class="gloss-btn" data-kind="new" data-term="marginal" data-hint-en="evaluated without fixing the other variable" data-es="marginal">marginal</button> route probabilities first yields 0.9702 for each. Treating those two marginals as independent would give an availability of 0.99911196. The large difference does not arise from rounding. It comes from an invalid independence assumption. A simple bound catches the error without repeating the calculation: a connection that cannot operate when the shared component is unavailable cannot operate more often than that component. The invalid calculation violates that bound.</p>
+            <p><strong>Paragraph 6:</strong> <strong>Method.</strong> To illustrate what a log might show, construct ten thousand windows and reserve two hundred of them for failure of the shared component. In those windows both routes are unusable regardless of what would have happened in their distinct sections. For the remaining windows, assign distinct failures at the illustrative rate. Because the count is finite, the expected number of windows in which both fail independently need not be an integer. One can compare the expected total with a manually constructed sample while recording which counts are outputs of the model and which are inputs to it. Our table is stated in prose to keep that distinction clear. Every figure is synthetic. The restrictions on counts are easiest to see by changing the example slightly. One shared interruption could cover several consecutive windows, and several short interruptions could cover the same total number of windows. A reader who uses the count to estimate how often work is disrupted might treat the two cases differently. Our model predicts a fraction of windows under its assumptions. It cannot supply a count of incident starts without information about how windows follow each other. The same sum can be compatible with several temporal patterns.</p>
+            <p><strong>Paragraph 7:</strong> <strong>Results.</strong> Of ten thousand windows, the model expects two hundred failures caused by the shared component and slightly fewer than one additional failure among windows where that component is available. This does not establish that every failure of a real connection can be assigned cleanly to one row. A measurement taken after somebody has already switched routes may show a working route without revealing that the earlier one failed. A different measurement may count loss only if it persists to the end of the window. The operational definition of a failure can change the counts without changing the <button type="button" class="gloss-btn" data-kind="new" data-term="topology" data-hint-en="arrangement of connections" data-es="topología">topology</button>. A useful report describes both how it observed events and what physical dependencies it assumed.</p>
+            <p><strong>Paragraph 8:</strong> <strong>Service model.</strong> Availability of a link is also different from timely delivery of a report. Suppose a report is first offered on route A, and route B is used only after a timeout. If A fails late in the window, a fully working B may not receive the report before the receiver stops waiting. Our expression does not represent that policy. It describes the possibility that a route works during a window under the assumed event definitions. To study delivery, one would add times at which a failure becomes observable, decisions to switch and time remaining for the second attempt. Merely assigning a better probability to B would not supply those facts.</p>
+            <p><strong>Paragraph 9:</strong> <strong>Discussion.</strong> The effect of improving the line through the yard depends on which part of the formula the improvement changes. If it affects only b, it cannot address losses represented by s. If the alternative line avoids the exchange room entirely, the original formula may cease to describe the system. A reader should draw a new <button type="button" class="gloss-btn" data-kind="new" data-term="dependency" data-hint-en="reliance on another component or event" data-es="dependencia">dependency</button> diagram in that case rather than substitute a value into the old one. Two improvements with the same cost can differ in kind. One changes a probability inside the existing model. Another changes which events need to occur together. The distinction explains why specifications should identify the component boundary associated with each probability.</p>
+            <p><strong>Paragraph 10:</strong> <strong>Discussion.</strong> Conditional independence is sometimes less plausible than the model suggests. Suppose heavy rain affects the distinct portions at both sites whenever it falls in the district. Routes that do not share a component can still suffer <button type="button" class="gloss-btn" data-kind="new" data-term="correlated" data-hint-en="showing related variation" data-es="correlacionado">correlated</button> failures. One option is to describe the weather as another conditioning event, if sufficiently reliable records are available. Another is to measure joint availability directly and report the limits of the observation period. Choosing a representation does not make the dependence disappear. It identifies the evidence that would make a conclusion more credible. Here the assumption is justified only by the construction of the exercise, not by a general property of separately drawn lines.</p>
+            <p><strong>Paragraph 11:</strong> <strong>Discussion.</strong> The model also hides changes over time. A repair that improves the shared room may shift the remaining failures toward periods of scheduled maintenance. For a reader deciding when to send a critical report, a single set of unconditional annual probabilities might be too coarse. A narrower comparison could examine working hours separately from periods in which both routes are deliberately turned off. The result would depend on which windows the receiver actually uses. Changing the denominator can be entirely appropriate if it follows a stated question. It is misleading if the excluded windows are precisely those during which success was expected.</p>
+            <p><strong>Paragraph 12:</strong> <strong>Reading protocol.</strong> First read to identify the claim and the object called available. Next map the events to components and circle the factor shared by both routes. In the third pass, reproduce the complement argument and inspect the upper bound. As a further test, set s to one and observe which dependence has disappeared from the model. Then set b to one and explain why the result is still limited by s. These limiting cases help distinguish a formula read as a set of symbols from a formula read as a statement about the architecture. No numerical example can do that work unless it is connected to the definitions. One last check uses the complement in the opposite direction. Ask what a witness would have needed to see before asserting that neither route worked. A trace of the shared room alone may suffice when it shows a common interruption. When the room is working, the witness needs information about both distinct portions. That observation shows how the mathematical decomposition can guide a reading of logs without being confused with the act of collecting them.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|Párrafo 10|Párrafo 11|Párrafo 12|No aparece en el texto">
+            <legend>1. (True / False / Not Given) Las rutas completas son independientes porque sus tramos propios lo son dado S.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. El requisito común S mantiene la dependencia."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. El requisito común S mantiene la dependencia."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El requisito común S mantiene la dependencia."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|Párrafo 10|Párrafo 11|Párrafo 12|No aparece en el texto">
+            <legend>2. (True / False / Not Given) La probabilidad de al menos una ruta disponible no puede superar s.</legend>
+            <label class="quiz-option" data-feedback="Correcto. El factor entre corchetes es como máximo uno."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El factor entre corchetes es como máximo uno."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El factor entre corchetes es como máximo uno."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 8" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|Párrafo 10|Párrafo 11|Párrafo 12|No aparece en el texto">
+            <legend>3. (True / False / Not Given) El cálculo inicial incorpora la espera del conmutador de rutas.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. El modelo de servicio necesitaría información temporal adicional."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. El modelo de servicio necesitaría información temporal adicional."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El modelo de servicio necesitaría información temporal adicional."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|Párrafo 10|Párrafo 11|Párrafo 12|No aparece en el texto">
+            <legend>4. (True / False / Not Given) El artículo especifica el fabricante del equipamiento.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. El ejemplo describe componentes abstractos."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El ejemplo describe componentes abstractos."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. El ejemplo describe componentes abstractos."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 10" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|Párrafo 10|Párrafo 11|Párrafo 12|No aparece en el texto">
+            <legend>5. (True / False / Not Given) Dos rutas físicamente separadas pueden sufrir fallos correlacionados.</legend>
+            <label class="quiz-option" data-feedback="Correcto. Una causa externa, como la lluvia, puede afectarlas a ambas."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Una causa externa, como la lluvia, puede afectarlas a ambas."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Una causa externa, como la lluvia, puede afectarlas a ambas."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="availability" data-vocab-es="disponibilidad"><div class="vocab-word">availability</div><div class="vocab-es">disponibilidad</div><div class="vocab-ex" lang="en">chance or extent of being usable</div></div>
+          <div class="vocab-card" data-vocab-term="conditional" data-vocab-es="condicional"><div class="vocab-word">conditional</div><div class="vocab-es">condicional</div><div class="vocab-ex" lang="en">dependent on a specified event</div></div>
+          <div class="vocab-card" data-vocab-term="correlated" data-vocab-es="correlacionado"><div class="vocab-word">correlated</div><div class="vocab-es">correlacionado</div><div class="vocab-ex" lang="en">showing related variation</div></div>
+          <div class="vocab-card" data-vocab-term="dependency" data-vocab-es="dependencia"><div class="vocab-word">dependency</div><div class="vocab-es">dependencia</div><div class="vocab-ex" lang="en">reliance on another component or event</div></div>
+          <div class="vocab-card" data-vocab-term="disjoint" data-vocab-es="disjunto"><div class="vocab-word">disjoint</div><div class="vocab-es">disjunto</div><div class="vocab-ex" lang="en">sharing no elements in the specified set</div></div>
+          <div class="vocab-card" data-vocab-term="marginal" data-vocab-es="marginal"><div class="vocab-word">marginal</div><div class="vocab-es">marginal</div><div class="vocab-ex" lang="en">evaluated without fixing the other variable</div></div>
+          <div class="vocab-card" data-vocab-term="redundancy" data-vocab-es="redundancia"><div class="vocab-word">redundancy</div><div class="vocab-es">redundancia</div><div class="vocab-ex" lang="en">provision of additional routes or resources</div></div>
+          <div class="vocab-card" data-vocab-term="topology" data-vocab-es="topología"><div class="vocab-word">topology</div><div class="vocab-es">topología</div><div class="vocab-ex" lang="en">arrangement of connections</div></div>
+          <div class="vocab-card" data-vocab-term="actual" data-vocab-es="real"><div class="vocab-word">actual</div><div class="vocab-es">real</div><div class="vocab-ex" lang="en">observed rather than merely assumed</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Explica con tus palabras el factor exterior s y el producto interior. Compara s = 1 con b = 1 y nombra una decisión de servicio que queda fuera.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="8"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal">
+          <strong>Respuesta modelo:</strong>
+          <p>Si s = 1, el componente común deja de reducir la disponibilidad del modelo. Si b = 1, la segunda ruta funciona cuando funciona S, pero no puede superar s. El plazo para detectar el fallo y cambiar de ruta requiere otro modelo.</p>
+        </div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>
