@@ -15,3 +15,7 @@ Las listas empaquetadas en `ingles/tools/lists/` se mantienen aisladas exclusiva
 
 ## 3. Componentes reutilizados de `python-book-es`
 - `js/storage.js`, `js/eval.js` y `css/base.css` (temas WCAG 2.2 AA `paper`, `light`, `coal`, `ayu`).
+
+## Lecturas C2 de dominio público
+
+Las atribuciones de autor, obra, año y edición de los capítulos y poemas se encuentran en el [aviso general de terceros](../THIRD_PARTY_NOTICES.md#4-lecturas-literarias-c2-de-dominio-público). Los mínimos de cobertura léxica se ajustan por lección al conservar el vocabulario y la puntuación históricos. El recuento de extensión en las lecciones de poesía incluye el comentario de lectura en inglés.

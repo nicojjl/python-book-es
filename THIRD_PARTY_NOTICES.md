@@ -31,3 +31,16 @@ Los archivos precargados en `DEFAULT_VFS_FILES` (`js/pyodide.js`) son fragmentos
 ## Inspiración curricular
 
 - La progresión introductoria de temas en los módulos básicos (M1–M10: variables, listas, bucles, condicionales, diccionarios, `while`, funciones, clases, archivos y pruebas) sigue la secuencia didáctica habitual de textos introductorios de Python como *Python Crash Course* (Eric Matthes, No Starch Press). Todo el código, las explicaciones, los contextos locales y los conjuntos de pruebas han sido redactados y adaptados en español para uso educativo local.
+
+## 4. Lecturas literarias C2 de dominio público
+
+Los capítulos y poemas reproducen el texto histórico en inglés. Se han retirado las cabeceras y pies de la edición digital, los números de verso usados como anotación editorial y las llamadas a ilustraciones. Las glosas y los comentarios de lectura son material didáctico original. Entre el fallecimiento de cada autor y la publicación de estas lecciones han transcurrido más de 75 años.
+
+| Lección | Autor y fechas | Obra, año y selección | Texto y cotejo |
+| --- | --- | --- | --- |
+| C2-U2-L1 | Jane Austen (1775–1817) | *Pride and Prejudice* (1813), capítulo XXXIV íntegro | [Transcripción](https://www.gutenberg.org/ebooks/1342) · [Fechas y obras](https://en.wikisource.org/wiki/Author:Jane_Austen) |
+| C2-U2-L2 y repaso 1 | Charles Dickens (1812–1870) | *Great Expectations* (1860–1861, en volumen en 1861), capítulo I íntegro en U2 y sus tres párrafos iniciales en el repaso | [Transcripción](https://www.gutenberg.org/ebooks/1400) · [Fechas y obras](https://en.wikisource.org/wiki/Author:Charles_John_Huffam_Dickens) |
+| C2-U2-L3 | Mary Wollstonecraft Shelley (1797–1851) | *Frankenstein; or, The Modern Prometheus* (1818), capítulo XII de la revisión de 1831, íntegro | [Transcripción cotejada con la edición de 1831](https://www.gutenberg.org/ebooks/42324) · [Fechas y obras](https://en.wikisource.org/wiki/Author:Mary_Wollstonecraft_Shelley) |
+| C2-U3-L1 y repaso 1 | William Blake (1757–1827) | *The Lamb*, de *Songs of Innocence* (1789); *The Tyger* y *London*, de *Songs of Experience* (1794). La transcripción titula «The Tiger» al segundo poema. El repaso vuelve a incluir *London*. | [Transcripción](https://www.gutenberg.org/ebooks/1934) · [Edición histórica, Library of Congress](https://www.loc.gov/item/48031329/) |
+| C2-U3-L2 | John Keats (1795–1821) | *Ode to a Nightingale* (1819) y *Ode on a Grecian Urn* (1820), ambas recogidas en el volumen de 1820. Se sigue la transcripción de la edición de Margaret Robertson (1909). | [Transcripción](https://www.gutenberg.org/ebooks/23684) · [Cotejo de Nightingale](https://rpo.library.utoronto.ca/content/ode-nightingale) · [Cotejo de Grecian Urn](https://rpo.library.utoronto.ca/content/ode-grecian-urn) |
+| C2-U3-L3 | Emily Dickinson (1830–1886) | *The Chariot* («Because I could not stop for Death», 1890), *Hope* («Hope is the thing with feathers», 1891) y *Dying* («I heard a fly buzz when I died», 1896). Se reproducen las primeras versiones impresas póstumas. | [Transcripción de las tres series](https://www.gutenberg.org/ebooks/12242) · [Bibliografía y cotejo](https://rpo.library.utoronto.ca/poets/dickinson-emily) |

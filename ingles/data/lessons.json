@@ -132,8 +132,8 @@
     },
     "C2": {
       "wordRange": [
-        700,
-        1300
+        1500,
+        2500
       ],
       "minMicrotexts": 1,
       "newGlosses": [
@@ -6303,6 +6303,330 @@
                 "examen",
                 "l36",
                 "versión b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingles-c2",
+      "code": "C2",
+      "title": "Nivel C2 · Maestría",
+      "units": [
+        {
+          "id": "ingles-c2-u1",
+          "title": "Nivel C2 · Unidad 1",
+          "theme": "Filosofía y teoría",
+          "grammar": "Elipsis de la definición, contraste conceptual y alcance de las reservas.",
+          "strategy": "Parafrasear párrafo por párrafo y justificar definiciones implícitas.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u1-l1",
+              "lessonId": "c2-u1-l1",
+              "file": "ingles/c2/u1-l1.html",
+              "title": "Nivel C2 · L1 · Knowing What a Record Could Have Missed",
+              "shortTitle": "L1 · Knowing What a Record Could Have Missed",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-repaso-3"
+              ],
+              "description": "El silencio de un registro solo pesa contra una afirmación en la medida en que habría sido sensible a los hechos que la harían verdadera.",
+              "keywords": [
+                "c2",
+                "u1",
+                "ascertain",
+                "counterfactual",
+                "defeater",
+                "epistemic",
+                "inference",
+                "provenance",
+                "sensitivity",
+                "testimony",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c2-u1-l2",
+              "lessonId": "c2-u1-l2",
+              "file": "ingles/c2/u1-l2.html",
+              "title": "Nivel C2 · L2 · The Moral Weight of an Unmade Offer",
+              "shortTitle": "L2 · The Moral Weight of an Unmade Offer",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u1-l1"
+              ],
+              "description": "Una oferta amplía opciones cuando preserva una negativa practicable. La intención benévola y el consentimiento verbal dejan abierta la cuestión de qué costo tiene negarse.",
+              "keywords": [
+                "c2",
+                "u1",
+                "acquiescence",
+                "asymmetry",
+                "coercion",
+                "discretion",
+                "entitlement",
+                "reciprocity",
+                "refusal",
+                "revocable",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c2-u1-l3",
+              "lessonId": "c2-u1-l3",
+              "file": "ingles/c2/u1-l3.html",
+              "title": "Nivel C2 · L3 · The Public That Appears on the List",
+              "shortTitle": "L3 · The Public That Appears on the List",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u1-l2"
+              ],
+              "description": "Clasificar puede hacer visible una necesidad y a la vez determinar qué formas de necesidad cuentan. Abrir un cauce de revisión permite discutir ambas consecuencias.",
+              "keywords": [
+                "c2",
+                "u1",
+                "aggregation",
+                "classification",
+                "constitutive",
+                "discretion",
+                "eligibility",
+                "legibility",
+                "representation",
+                "threshold",
+                "actually"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-u2",
+          "title": "Nivel C2 · Unidad 2",
+          "theme": "Literatura clásica y capítulos extensos",
+          "grammar": "Sintaxis periódica, arcaísmos, discurso referido y ritmo.",
+          "strategy": "Reconstruir la oración principal, interpretar el léxico histórico y leer el efecto de la puntuación.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u2-l1",
+              "lessonId": "c2-u2-l1",
+              "file": "ingles/c2/u2-l1.html",
+              "title": "Nivel C2 · L4 · Pride and Prejudice · The First Proposal",
+              "shortTitle": "L4 · Pride and Prejudice · The First Proposal",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u1-l3"
+              ],
+              "minCoverage": 90,
+              "description": "Elizabeth rechaza tanto la propuesta como los supuestos que oye en ella. Las oraciones amplias narran su interpretación; las réplicas cortas convierten la diferencia en confrontación.",
+              "keywords": [
+                "c2",
+                "u2",
+                "ardently",
+                "composure",
+                "disdained",
+                "exasperate",
+                "inferiority",
+                "mantel-piece",
+                "mortification",
+                "repressed",
+                "scruples",
+                "ungenerous",
+                "civil"
+              ]
+            },
+            {
+              "id": "ingles-c2-u2-l2",
+              "lessonId": "c2-u2-l2",
+              "file": "ingles/c2/u2-l2.html",
+              "title": "Nivel C2 · L5 · Great Expectations · A Voice among the Graves",
+              "shortTitle": "L5 · Great Expectations · A Voice among the Graves",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u2-l1"
+              ],
+              "minCoverage": 89,
+              "description": "La perspectiva adulta organiza el miedo infantil mediante una frase que empequeñece a Pip, antes de que los cortes e imperativos del desconocido cambien el ritmo.",
+              "keywords": [
+                "c2",
+                "u2",
+                "battery",
+                "earnestly",
+                "faltered",
+                "giddy",
+                "parish",
+                "pollards",
+                "shuddering",
+                "tombstone",
+                "weathercock",
+                "wittles",
+                "authority"
+              ]
+            },
+            {
+              "id": "ingles-c2-u2-l3",
+              "lessonId": "c2-u2-l3",
+              "file": "ingles/c2/u2-l3.html",
+              "title": "Nivel C2 · L6 · Frankenstein · Learning to Read the Cottagers",
+              "shortTitle": "L6 · Frankenstein · Learning to Read the Cottagers",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u2-l2"
+              ],
+              "minCoverage": 93,
+              "description": "La criatura pasa de repetir observaciones a inferir necesidades y reglas. La relación entre forma visible, lenguaje y acogida permanece incierta.",
+              "keywords": [
+                "c2",
+                "u2",
+                "amiable",
+                "ardour",
+                "articulate",
+                "benevolent",
+                "cottagers",
+                "endeared",
+                "genial",
+                "hovel",
+                "innumerable",
+                "deformity",
+                "sensibly"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-u3",
+          "title": "Nivel C2 · Unidad 3",
+          "theme": "Poesía y lenguaje figurado",
+          "grammar": "Métrica, encabalgamiento, imágenes y ambigüedad.",
+          "strategy": "Escandir pasajes, comparar símbolos y justificar lecturas alternativas con los versos.",
+          "lessons": [
+            {
+              "id": "ingles-c2-u3-l1",
+              "lessonId": "c2-u3-l1",
+              "file": "ingles/c2/u3-l1.html",
+              "title": "Nivel C2 · L7 · Who Made What We Hear?",
+              "shortTitle": "L7 · Who Made What We Hear?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u2-l3"
+              ],
+              "minMicrotexts": 4,
+              "minCoverage": 93,
+              "description": "Blake repite formas infantiles y públicas para producir efectos distintos: confianza, asombro e inventario de restricciones.",
+              "keywords": [
+                "c2",
+                "u3",
+                "anvil",
+                "chartered",
+                "forged",
+                "furnace",
+                "harlot",
+                "hearse",
+                "mead",
+                "sinews",
+                "symmetry",
+                "thine",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c2-u3-l2",
+              "lessonId": "c2-u3-l2",
+              "file": "ingles/c2/u3-l2.html",
+              "title": "Nivel C2 · L8 · The Sound That Goes and the Scene That Stays",
+              "shortTitle": "L8 · The Sound That Goes and the Scene That Stays",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u3-l1"
+              ],
+              "minMicrotexts": 3,
+              "minCoverage": 85,
+              "description": "El canto audible invita a una fuga temporal; la escena inmóvil conserva una posibilidad que nunca puede consumarse. Ambas odas ponen a prueba la permanencia.",
+              "keywords": [
+                "c2",
+                "u3",
+                "beaker",
+                "casements",
+                "draught",
+                "forlorn",
+                "hemlock",
+                "lustrous",
+                "requiem",
+                "sylvan",
+                "timbrels",
+                "verdurous",
+                "actually",
+                "thee",
+                "thy"
+              ]
+            },
+            {
+              "id": "ingles-c2-u3-l3",
+              "lessonId": "c2-u3-l3",
+              "file": "ingles/c2/u3-l3.html",
+              "title": "Nivel C2 · L9 · Civility, Interruption and a Crumb",
+              "shortTitle": "L9 · Civility, Interruption and a Crumb",
+              "kind": "lesson",
+              "prerequisites": [
+                "c2-u3-l2"
+              ],
+              "minMicrotexts": 4,
+              "minCoverage": 95,
+              "description": "Dickinson deja que objetos corrientes ordenen y desordenen experiencias abstractas. Cada poema transforma el valor de un sonido, un trayecto o una habitación.",
+              "keywords": [
+                "c2",
+                "u3",
+                "abstraction",
+                "bequest",
+                "civility",
+                "cornice",
+                "extremity",
+                "focalisation",
+                "heaves",
+                "immortality",
+                "interposition",
+                "surmised",
+                "actual"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c2-repaso-1-unit",
+          "title": "Nivel C2 · Repaso 1 (U1–U3)",
+          "theme": "Repaso integrador C2 (U1–U3)",
+          "grammar": "Alcance de la inferencia, ritmo e imagen.",
+          "strategy": "Construir una síntesis comparativa con evidencia de tres géneros.",
+          "lessons": [
+            {
+              "id": "ingles-c2-repaso-1",
+              "lessonId": "c2-repaso-1",
+              "file": "ingles/c2/repaso-1.html",
+              "title": "Nivel C2 · L10 · Repaso 1 (U1–U3)",
+              "shortTitle": "L10 · Repaso 1 (U1–U3)",
+              "kind": "review",
+              "prerequisites": [
+                "c2-u3-l3"
+              ],
+              "minMicrotexts": 3,
+              "wordRange": [
+                1500,
+                1700
+              ],
+              "minCoverage": 93,
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "La prosa y el poema leen marcas con fines distintos. El ensayo propone atender a la producción de la huella y al alcance de la inferencia antes de aceptar lo que parece decir.",
+              "keywords": [
+                "c2",
+                "repaso-1",
+                "inference",
+                "provenance",
+                "chartered"
               ]
             }
           ]

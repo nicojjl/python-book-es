@@ -5,7 +5,7 @@
  * - Carga NGSL 1.2 (2.809 lemas, CC BY-SA 4.0) desde ingles/tools/lists/ngsl-1.2.json para calibrar A2+.
  * - Tokenizador Unicode (/\p{L}[\p{L}\p{N}'-]*\/gu) sin partir palabras con tilde (p. ej. Pérez).
  * - Recorre las lecciones en orden acumulando el vocabulario ya enseñado en lecciones previas.
- * - Verifica longitud y cobertura por nivel (B2: 500–900 y C1: 900–1500 palabras, NGSL-GR + NAWL),
+ * - Verifica longitud y cobertura por nivel (B2: 500–900, C1: 900–1500 y C2: 1500–2500 palabras, NGSL-GR + NAWL),
  *   patrones gramaticales declarados, preguntas con 100 % data-feedback, sesgo de longitud <= 40 %
  *   por unidad y global, modo examen L30, diagnóstico adaptativo, fuentes, CSS y contraste WCAG AA.
  */
@@ -62,7 +62,8 @@ const isB2Plus = (level) => /^(B2|C1|C2)$/i.test(level);
 function defaultWordRange(level) {
   if (/^B2$/i.test(level)) return [500, 900];
   if (/^C1$/i.test(level)) return [900, 1500];
-  if (/^(B1|C2)$/i.test(level)) return [250, 500];
+  if (/^C2$/i.test(level)) return [1500, 2500];
+  if (/^B1$/i.test(level)) return [250, 500];
   return level === "A2" ? [100, 250] : [80, 120];
 }
 
@@ -574,6 +575,13 @@ function runMain() {
     assert.equal(verifyC1("report ".repeat(1500)).totalWords, 1500);
     assert.throws(() => verifyC1("report ".repeat(1501)), /longitud fuera de rango C1/);
     console.log("  ✅ Soporte C1 verificado: NGSL-GR + NAWL, rango 900–1500 palabras");
+
+    const verifyC2 = (words) => verify("report ".repeat(words), {}, true, "C2");
+    assert.throws(() => verifyC2(1499), /longitud fuera de rango C2/);
+    assert.equal(verifyC2(1500).totalWords, 1500);
+    assert.equal(verifyC2(2500).totalWords, 2500);
+    assert.throws(() => verifyC2(2501), /longitud fuera de rango C2/);
+    console.log("  ✅ Soporte C2 verificado: rango 1500–2500 palabras");
   }
 
   // Diagnóstico adaptativo de 4 etapas (ingles/diagnostico.html)
