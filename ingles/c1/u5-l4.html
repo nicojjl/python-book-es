@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel C1 · L21 · A Small Protocol for Declaring a Reading Stale</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="c1-u5-l4" data-level="C1">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="C1">
+      <h1>Nivel C1 · L21 · A Small Protocol for Declaring a Reading Stale</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Registro normativo, condiciones y excepciones.</p>
+        <p><strong>Estrategia de lectura:</strong> Separar actor, cláusula principal, condición, excepción y consecuencia.</p>
+        <p>Especificación didáctica original de estilo RFC. No es una RFC publicada.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Marca actor, verbo normativo y condición de cada requisito. Busca la excepción de caché y decide si altera el estado o solo su presentación.</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> Divide cada regla en actor, acción, condición y excepción. <code>Whereas</code> presenta antecedentes; <code>hereby</code> señala lo que se declara mediante el documento; <code>shall</code> impone una obligación en estas cláusulas. <code>Notwithstanding</code> indica qué regla cede; <code>liability</code> identifica responsabilidad jurídica.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>A Small Protocol for Declaring a Reading Stale</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> <strong>Purpose and terms.</strong> This specification describes the display status of a measurement carried from a producer to a consumer. A reading consists of an <button type="button" class="gloss-btn" data-kind="new" data-term="identifier" data-hint-en="value distinguishing an item" data-es="identificador">identifier</button>, a time of observation, a time limit, and a <button type="button" class="gloss-btn" data-kind="new" data-term="payload" data-hint-en="information carried inside a message" data-es="carga útil">payload</button>. The consumer displays the value with a status. Lower-case examples in explanatory text are informative. The capitalised words MUST, SHOULD, and MAY have the following <button type="button" class="gloss-btn" data-kind="new" data-term="normative" data-hint-en="setting requirements to be followed" data-es="normativo">normative</button> meaning within this specification. MUST states a requirement for <button type="button" class="gloss-btn" data-kind="new" data-term="conformance" data-hint-en="fulfilment of a specification" data-es="conformidad">conformance</button>. SHOULD states a recommendation that can be set aside for a justified reason after considering the consequences. MAY states permission and does not require that the option be provided. <button type="button" class="gloss-btn" data-kind="new" data-term="compliance" data-hint-en="meeting stated requirements" data-es="conformidad">Compliance</button> with a recommendation is considered separately from a mandatory requirement.</p>
+            <p><strong>Paragraph 2:</strong> <strong>Representation.</strong> A producer MUST express the observation time and the time limit as whole seconds in the units identified for the data stream. The observation time is an instant on the agreed clock. The time limit is a non-negative duration. The consumer MUST reject a record in which the time limit is missing, negative, or not a whole number. A rejection does not amount to the receipt of a fresh reading. An <button type="button" class="gloss-btn" data-kind="new" data-term="implementation" data-hint-en="working realization of a specification" data-es="implementación">implementation</button> MAY record a rejected item for review if its log distinguishes rejected items from accepted ones. A human-readable display SHOULD make the distinction visible when both kinds of item can appear in the same view.</p>
+            <p><strong>Paragraph 3:</strong> <strong>Rule for <button type="button" class="gloss-btn" data-kind="new" data-term="expiry" data-hint-en="time at which validity ends" data-es="vencimiento">expiry</button>.</strong> Let t be the consumer&#39;s current time in the same time base used for the observation. For an accepted reading, let s be its observation time and let h be its time limit. The consumer computes <code class="reading-notation">a = t − s</code>. When <code class="reading-notation">a ≥ h</code>, the consumer MUST mark that reading <button type="button" class="gloss-btn" data-kind="new" data-term="stale" data-hint-en="no longer current under a rule" data-es="vencido">stale</button>. When <code class="reading-notation">0 ≤ a &lt; h</code> and the clock comparison is valid, the reading is current. A record with a limit of zero is stale at the first instant for which a is zero or greater. The equality case is part of the rule. A reading of age exactly h does not remain current until the next whole second.</p>
+            <p><strong>Paragraph 4:</strong> <strong>Clock condition.</strong> If a &lt; 0, the consumer MUST mark the status indeterminate until it has a valid time comparison; it MUST NOT report the value as current merely because the numeric test <code class="reading-notation">a &lt; h</code> is satisfied. A consumer SHOULD describe the clock condition separately from the value. For example, an installation may lack a usable remote time after restart even while the receiver can show the last observed value. It is <button type="button" class="gloss-btn" data-kind="trap" data-term="sensible" data-hint-en="showing sound judgment" data-es="sensato">sensible</button> to avoid losing the last value in that case, but retaining the value and asserting its status are different actions. Clearing a clock warning requires a valid comparison rather than the arrival of another message alone.</p>
+            <p><strong>Paragraph 5:</strong> <strong>Optional display.</strong> A consumer MAY show its last accepted reading when an incoming item is rejected or when no newer item is available. Notwithstanding that permission, an expired reading shown from a cache MUST carry the stale mark and display its age when a valid comparison is available. If no valid comparison is available, the displayed status MUST be indeterminate and the age MUST be described as unknown. A cached value MUST NOT be relabelled current on the basis of the time at which it was retrieved from storage. The permission changes which value may be shown; it does not redefine expiry or introduce a new observation.</p>
+            <p><strong>Paragraph 6:</strong> <strong>Several readings.</strong> If the producer provides more than one accepted reading with the same identifier, the consumer MUST use the one with the greatest observation time where the time comparison is valid. A matching observation time does not by itself establish that two payloads agree. If payloads differ at the same time, the consumer MUST report a conflict and MUST NOT silently replace one value with the other in the display. The consumer SHOULD retain enough information to allow an operator to identify the conflicting inputs. This condition concerns the scope of the identifier. Two different identifiers can legitimately carry different readings made at the same instant.</p>
+            <p><strong>Paragraph 7:</strong> <strong>Conformance examples.</strong> Suppose <code class="reading-notation">s = 40</code>, <code class="reading-notation">h = 12</code>, and <code class="reading-notation">t = 51</code>. The age is eleven seconds and the reading is current if the clock condition is satisfied. When <code class="reading-notation">t = 52</code>, the reading is stale. A device that waits until t = 53 fails the expiry requirement even though it marks most old values correctly. Now suppose <code class="reading-notation">t = 39</code>. An implementation that marks the reading current because negative one is less than twelve has failed to apply the clock condition. An implementation that leaves the value visible with an indeterminate label may conform. The examples illustrate the status decision. They do not require a particular storage system, screen layout, or method of setting a clock.</p>
+            <p><strong>Paragraph 8:</strong> <strong>Reporting deviations.</strong> The producer SHOULD include a description of the clock convention with a data stream. A private exchange between two devices may already have that description in a separately agreed record. An implementation that relies on such a record can explain why repeating the description would not add information. It cannot use that reason to omit the required observation time. Likewise, local practice may give an operator a reason to hide stale values entirely. The specification permits that choice. If a value is shown, however, the conditions on its marking still apply. Each decision is evaluated against the sentence that governs the particular action.</p>
+            <p><strong>Paragraph 9:</strong> <strong>Reading the clauses.</strong> First identify the actor; a rule for the producer does not apply automatically to a consumer. Next identify whether the sentence requires, recommends, or permits an action. Then look for the conditions that must hold before the rule can be applied. The comparison of age and limit assumes a usable clock. The permission to show a cached reading assumes that the display preserves the required status. Finally, check the boundary with a small example. Testing the value at equality, on either side of it, and with an invalid clock shows why a broad description such as display the latest value is insufficient.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 1" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>1. (True / False / Not Given) MUST designa un requisito para la conformidad.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La definición lo distingue de recomendación y permiso."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La definición lo distingue de recomendación y permiso."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La definición lo distingue de recomendación y permiso."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>2. (True / False / Not Given) Una lectura de edad exactamente h sigue vigente.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La comparación usa ≥ para marcarla vencida."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. La comparación usa ≥ para marcarla vencida."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La comparación usa ≥ para marcarla vencida."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>3. (True / False / Not Given) Recuperar una lectura de caché reinicia su edad.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se mantiene la marca de observación."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Se mantiene la marca de observación."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se mantiene la marca de observación."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>4. (True / False / Not Given) Se exige un color específico para la marca de vencimiento.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. No se especifica el diseño visual."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. No se especifica el diseño visual."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. No se especifica el diseño visual."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 6" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>5. (True / False / Not Given) Dos cargas distintas con el mismo identificador y la misma hora exigen informar un conflicto.</legend>
+            <label class="quiz-option" data-feedback="Correcto. El consumidor debe informar y evitar la sustitución silenciosa."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El consumidor debe informar y evitar la sustitución silenciosa."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. El consumidor debe informar y evitar la sustitución silenciosa."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="compliance" data-vocab-es="conformidad"><div class="vocab-word">compliance</div><div class="vocab-es">conformidad</div><div class="vocab-ex" lang="en">meeting stated requirements</div></div>
+          <div class="vocab-card" data-vocab-term="conformance" data-vocab-es="conformidad"><div class="vocab-word">conformance</div><div class="vocab-es">conformidad</div><div class="vocab-ex" lang="en">fulfilment of a specification</div></div>
+          <div class="vocab-card" data-vocab-term="expiry" data-vocab-es="vencimiento"><div class="vocab-word">expiry</div><div class="vocab-es">vencimiento</div><div class="vocab-ex" lang="en">time at which validity ends</div></div>
+          <div class="vocab-card" data-vocab-term="identifier" data-vocab-es="identificador"><div class="vocab-word">identifier</div><div class="vocab-es">identificador</div><div class="vocab-ex" lang="en">value distinguishing an item</div></div>
+          <div class="vocab-card" data-vocab-term="implementation" data-vocab-es="implementación"><div class="vocab-word">implementation</div><div class="vocab-es">implementación</div><div class="vocab-ex" lang="en">working realization of a specification</div></div>
+          <div class="vocab-card" data-vocab-term="normative" data-vocab-es="normativo"><div class="vocab-word">normative</div><div class="vocab-es">normativo</div><div class="vocab-ex" lang="en">setting requirements to be followed</div></div>
+          <div class="vocab-card" data-vocab-term="payload" data-vocab-es="carga útil"><div class="vocab-word">payload</div><div class="vocab-es">carga útil</div><div class="vocab-ex" lang="en">information carried inside a message</div></div>
+          <div class="vocab-card" data-vocab-term="stale" data-vocab-es="vencido"><div class="vocab-word">stale</div><div class="vocab-es">vencido</div><div class="vocab-ex" lang="en">no longer current under a rule</div></div>
+          <div class="vocab-card" data-vocab-term="sensible" data-vocab-es="sensato"><div class="vocab-word">sensible</div><div class="vocab-es">sensato</div><div class="vocab-ex" lang="en">showing sound judgment</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Describe qué es obligatorio, qué es recomendado y qué está permitido cuando la edad alcanza h y el receptor dispone de una copia.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="4"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Al llegar a h se exige la marca de vencimiento. Mostrar la copia es opcional, pero si se muestra debe conservar su estado y su edad cuando esta sea calculable. Describir la convención del reloj es una recomendación aparte.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

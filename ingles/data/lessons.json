@@ -5551,6 +5551,406 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ingles-c1-u4",
+          "title": "Nivel C1 · Unidad 4",
+          "theme": "Ciencias duras y técnicas",
+          "grammar": "Definiciones formales, cuantificadores y condiciones de validez.",
+          "strategy": "Traducir símbolos a palabras, comprobar unidades y contrastar la fórmula con un caso límite.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u4-l1",
+              "lessonId": "c1-u4-l1",
+              "file": "ingles/c1/u4-l1.html",
+              "title": "Nivel C1 · L14 · From a Queue to a Deadline",
+              "shortTitle": "L14 · From a Queue to a Deadline",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-repaso-1"
+              ],
+              "requiredPatterns": [
+                "\\blet\\b"
+              ],
+              "description": "La espera depende de cuántos mensajes preceden al actual, de la capacidad efectiva y de otros retrasos. Un promedio por sí solo no permite garantizar un plazo individual.",
+              "keywords": [
+                "c1",
+                "u4",
+                "backlog",
+                "capacity",
+                "deadline",
+                "interval",
+                "latency",
+                "overhead",
+                "throughput",
+                "transient",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c1-u4-l2",
+              "lessonId": "c1-u4-l2",
+              "file": "ingles/c1/u4-l2.html",
+              "title": "Nivel C1 · L15 · A Clock Seen from Two Ends",
+              "shortTitle": "L15 · A Clock Seen from Two Ends",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u4-l1"
+              ],
+              "requiredPatterns": [
+                "\\blet\\b"
+              ],
+              "description": "Cuatro marcas temporales permiten estimar el desfase, pero la diferencia entre demoras de ida y vuelta limita lo que puede deducirse.",
+              "keywords": [
+                "c1",
+                "u4",
+                "asymmetry",
+                "calibration",
+                "drift",
+                "estimate",
+                "offset",
+                "propagation",
+                "resolution",
+                "timestamp",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u4-l3",
+              "lessonId": "c1-u4-l3",
+              "file": "ingles/c1/u4-l3.html",
+              "title": "Nivel C1 · L16 · Work, Span and the Cost of a Join",
+              "shortTitle": "L16 · Work, Span and the Cost of a Join",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u4-l2"
+              ],
+              "requiredPatterns": [
+                "\\blet\\b"
+              ],
+              "description": "Trabajo y camino crítico dan dos límites inferiores. La distribución real de tareas y los costos de coordinación pueden alargar la ejecución.",
+              "keywords": [
+                "c1",
+                "u4",
+                "allocation",
+                "dependency",
+                "execution",
+                "granularity",
+                "lower bound",
+                "precedence",
+                "scheduler",
+                "synchronisation",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u4-l4",
+              "lessonId": "c1-u4-l4",
+              "file": "ingles/c1/u4-l4.html",
+              "title": "Nivel C1 · L17 · A Measurement Between Three Stations",
+              "shortTitle": "L17 · A Measurement Between Three Stations",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u4-l3"
+              ],
+              "requiredPatterns": [
+                "\\blet\\b"
+              ],
+              "description": "La estimación ponderada resume mediciones con distinta incertidumbre. Los residuos permiten revisar la compatibilidad del modelo con los datos.",
+              "keywords": [
+                "c1",
+                "u4",
+                "bias",
+                "deviation",
+                "dispersion",
+                "minimisation",
+                "objective function",
+                "residual",
+                "variance",
+                "weight",
+                "sensible"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-u5",
+          "title": "Nivel C1 · Unidad 5",
+          "theme": "Documentos formales, legales y estándares tipo RFC",
+          "grammar": "Registro normativo, condiciones y excepciones.",
+          "strategy": "Separar actor, cláusula principal, condición, excepción y consecuencia.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u5-l1",
+              "lessonId": "c1-u5-l1",
+              "file": "ingles/c1/u5-l1.html",
+              "title": "Nivel C1 · L18 · Conditions for a Shared Workshop",
+              "shortTitle": "L18 · Conditions for a Shared Workshop",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u4-l4"
+              ],
+              "requiredPatterns": [
+                "\\bshall\\b",
+                "\\bnotwithstanding\\b"
+              ],
+              "description": "El documento separa las condiciones ordinarias de reserva y cancelación de las facultades excepcionales ante un riesgo inmediato.",
+              "keywords": [
+                "c1",
+                "u5",
+                "authorisation",
+                "enforceable",
+                "indemnity",
+                "liability",
+                "notice",
+                "premises",
+                "restriction",
+                "waiver",
+                "actual",
+                "whereas",
+                "shall",
+                "hereby",
+                "notwithstanding"
+              ]
+            },
+            {
+              "id": "ingles-c1-u5-l2",
+              "lessonId": "c1-u5-l2",
+              "file": "ingles/c1/u5-l2.html",
+              "title": "Nivel C1 · L19 · Who Can Read the Service Record?",
+              "shortTitle": "L19 · Who Can Read the Service Record?",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u5-l1"
+              ],
+              "requiredPatterns": [
+                "\\bshall\\b",
+                "\\bnotwithstanding\\b"
+              ],
+              "description": "La política restringe el uso del registro por finalidad y duración. La excepción permite guardar una copia restringida para una revisión abierta y obliga a borrarla dentro de los treinta días posteriores al cierre.",
+              "keywords": [
+                "c1",
+                "u5",
+                "consent",
+                "disclosure",
+                "identifiable",
+                "recipient",
+                "retention",
+                "scope",
+                "suppression",
+                "verification",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u5-l3",
+              "lessonId": "c1-u5-l3",
+              "file": "ingles/c1/u5-l3.html",
+              "title": "Nivel C1 · L20 · A Contract for One Batch of Signs",
+              "shortTitle": "L20 · A Contract for One Batch of Signs",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u5-l2"
+              ],
+              "requiredPatterns": [
+                "\\bshall\\b",
+                "\\bnotwithstanding\\b"
+              ],
+              "description": "La entrega inicia la fase de prueba. La aceptación y el pago se rigen por condiciones diferentes, con una excepción limitada para defectos ocultos.",
+              "keywords": [
+                "c1",
+                "u5",
+                "acceptance",
+                "breach",
+                "defect",
+                "instalment",
+                "liability",
+                "remedy",
+                "specification",
+                "termination",
+                "actual"
+              ]
+            },
+            {
+              "id": "ingles-c1-u5-l4",
+              "lessonId": "c1-u5-l4",
+              "file": "ingles/c1/u5-l4.html",
+              "title": "Nivel C1 · L21 · A Small Protocol for Declaring a Reading Stale",
+              "shortTitle": "L21 · A Small Protocol for Declaring a Reading Stale",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u5-l3"
+              ],
+              "requiredPatterns": [
+                "\\bMUST\\b",
+                "\\bnotwithstanding\\b"
+              ],
+              "description": "El receptor debe declarar una lectura vencida en el límite acordado. Puede mostrar una copia anterior si conserva su marca y edad.",
+              "keywords": [
+                "c1",
+                "u5",
+                "compliance",
+                "conformance",
+                "expiry",
+                "identifier",
+                "implementation",
+                "normative",
+                "payload",
+                "stale",
+                "sensible"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-u6",
+          "title": "Nivel C1 · Unidad 6",
+          "theme": "Literatura contemporánea",
+          "grammar": "Voz narrativa, cambios de registro y atribución de la certeza.",
+          "strategy": "Interpretar símbolos y subtexto. Contrastar lo que afirma quien narra con sus acciones, recuerdos y omisiones.",
+          "lessons": [
+            {
+              "id": "ingles-c1-u6-l1",
+              "lessonId": "c1-u6-l1",
+              "file": "ingles/c1/u6-l1.html",
+              "title": "Nivel C1 · L22 · The Key That Came Back",
+              "shortTitle": "L22 · The Key That Came Back",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u5-l4"
+              ],
+              "requiredPatterns": [],
+              "description": "El hermano presenta la llave como un gesto de reconciliación. Las correcciones, el recibo y la puerta pintada permiten también leerla como devolución de una responsabilidad.",
+              "keywords": [
+                "c1",
+                "u6",
+                "account",
+                "custody",
+                "deliberate",
+                "impression",
+                "margin",
+                "omission",
+                "possession",
+                "threshold",
+                "actually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u6-l2",
+              "lessonId": "c1-u6-l2",
+              "file": "ingles/c1/u6-l2.html",
+              "title": "Nivel C1 · L23 · The Applause Between the Tracks",
+              "shortTitle": "L23 · The Applause Between the Tracks",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u6-l1"
+              ],
+              "requiredPatterns": [],
+              "description": "La voz colectiva atribuye al grupo una decisión de montaje. Los cortes, el singular inesperado y la grabación sin aplausos debilitan esa versión.",
+              "keywords": [
+                "c1",
+                "u6",
+                "assembly",
+                "audible",
+                "consensus",
+                "duration",
+                "fragment",
+                "hesitation",
+                "substitute",
+                "transcript",
+                "eventually"
+              ]
+            },
+            {
+              "id": "ingles-c1-u6-l3",
+              "lessonId": "c1-u6-l3",
+              "file": "ingles/c1/u6-l3.html",
+              "title": "Nivel C1 · L24 · Blue Paint for the Inside",
+              "shortTitle": "L24 · Blue Paint for the Inside",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u6-l2"
+              ],
+              "requiredPatterns": [],
+              "description": "La madre convierte una caja de su hija en una prueba de que se queda. La lista, las medidas y el mensaje posterior permiten leer el gesto como preparación para marcharse.",
+              "keywords": [
+                "c1",
+                "u6",
+                "arrangement",
+                "commission",
+                "consignment",
+                "domestic",
+                "evidence",
+                "retention",
+                "surface",
+                "transfer",
+                "sensible"
+              ]
+            },
+            {
+              "id": "ingles-c1-u6-l4",
+              "lessonId": "c1-u6-l4",
+              "file": "ingles/c1/u6-l4.html",
+              "title": "Nivel C1 · L25 · Instructions for Returning a Window",
+              "shortTitle": "L25 · Instructions for Returning a Window",
+              "kind": "lesson",
+              "prerequisites": [
+                "c1-u6-l3"
+              ],
+              "requiredPatterns": [],
+              "description": "El manual improvisado permite al narrador ordenar el traslado, pero no decidir si el marco recuerda a una persona o preserva una versión cómoda de su ausencia.",
+              "keywords": [
+                "c1",
+                "u6",
+                "assembly",
+                "distortion",
+                "indentation",
+                "inventory",
+                "permanence",
+                "resistance",
+                "substitute",
+                "vertical",
+                "actually"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ingles-c1-repaso-2-unit",
+          "title": "Nivel C1 · Repaso 2 (U4–U6)",
+          "theme": "Repaso acumulativo C1 (U4–U6)",
+          "grammar": "Condiciones de validez, alcance de una cláusula y credibilidad narrativa.",
+          "strategy": "Integrar requisitos formales e inferencias sobre la voz narrativa.",
+          "lessons": [
+            {
+              "id": "ingles-c1-repaso-2",
+              "lessonId": "c1-repaso-2",
+              "file": "ingles/c1/repaso-2.html",
+              "title": "Nivel C1 · L26 · Repaso 2 (U4–U6)",
+              "shortTitle": "L26 · Repaso 2 (U4–U6)",
+              "kind": "review",
+              "prerequisites": [
+                "c1-u6-l4"
+              ],
+              "requiredPatterns": [],
+              "newGlosses": [
+                0,
+                0
+              ],
+              "trapGlosses": [
+                0,
+                0
+              ],
+              "description": "El registro solo certifica una observación vigente bajo ciertas condiciones. La narradora usa la permanencia del letrero para sugerir una continuidad que ni la regla ni su relato confirman.",
+              "keywords": [
+                "c1",
+                "repaso-2",
+                "expiry",
+                "custody",
+                "threshold"
+              ]
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel C1 · L15 · A Clock Seen from Two Ends</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="c1-u4-l2" data-level="C1">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="C1">
+      <h1>Nivel C1 · L15 · A Clock Seen from Two Ends</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Definiciones formales, cuantificadores y condiciones de validez.</p>
+        <p><strong>Estrategia de lectura:</strong> Traducir símbolos a palabras, comprobar unidades y contrastar la fórmula con un caso límite.</p>
+        <p>Telemática · Nota original sobre relojes remotos.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Separa offset, round-trip time y one-way delay. Comprueba el signo de la fórmula y explícita qué deja de cumplirse si el trayecto es asimétrico.</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> Lee <code>let</code> como introducción de una variable, <code>denote</code> como asignación de significado y <code>provided that</code> como condición. Verbaliza la fórmula en inglés, anota unidades y prueba un caso que incumpla el supuesto.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>A Clock Seen from Two Ends</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> A field station sends observations to a control room. The station&#39;s clock and the room&#39;s clock have been set to the same time, but each can gain or lose time relative to the other. A temperature observation that reaches the room at noon may have been made shortly before noon, or it may merely carry a clock reading that is slow. Comparing a remote reading with the moment a message arrives cannot answer that question without additional information. This note describes one method of obtaining such information and explains why the method yields an <button type="button" class="gloss-btn" data-kind="new" data-term="estimate" data-hint-en="value inferred from measurements" data-es="estimación">estimate</button> even when all four recorded numbers appear exact.</p>
+            <p><strong>Paragraph 2:</strong> Let A denote the station and B the control room. We define the <button type="button" class="gloss-btn" data-kind="new" data-term="offset" data-hint-en="difference between clock readings at the same instant" data-es="desfase">offset</button> <code class="reading-notation">θ</code> as the reading of B minus the reading of A at the same physical instant. Thus a positive <code class="reading-notation">θ</code> means that B is ahead. During a short exchange, suppose the offset is approximately constant. Station A sends a message at its local time <code class="reading-notation">t1</code>. B records receipt at <code class="reading-notation">t2</code> on its own clock, then sends a reply at local time <code class="reading-notation">t3</code>. A receives that reply at its local time <code class="reading-notation">t4</code>. Each <button type="button" class="gloss-btn" data-kind="new" data-term="timestamp" data-hint-en="recorded clock reading" data-es="marca temporal">timestamp</button> must be associated with its clock. Mixing the readings is useful only if the mathematical expression accounts for the fact that they have different origins.</p>
+            <p><strong>Paragraph 3:</strong> Let <code class="reading-notation">dAB</code> be the one-way delay from A to B, and <code class="reading-notation">dBA</code> the delay from B to A. The first difference, <code class="reading-notation">t2 − t1</code>, equals <code class="reading-notation">dAB + θ</code>: B reads later because the message travelled and because its clock may be ahead. The second difference, <code class="reading-notation">t4 − t3</code>, equals <code class="reading-notation">dBA − θ</code>. Adding the differences cancels the offset and yields the sum of the delays. That sum can also be written <code class="reading-notation">(t4 − t1) − (t3 − t2)</code>. The shorter interval inside B has been removed, so time spent preparing the reply is not attributed to <button type="button" class="gloss-btn" data-kind="new" data-term="propagation" data-hint-en="travel of a signal through a medium" data-es="propagación">propagation</button> between the sites.</p>
+            <p><strong>Paragraph 4:</strong> If the delays in both directions are equal, subtracting the second difference from the first and dividing by two gives <code class="reading-notation">θ</code>. In notation, <code class="reading-notation">θ̂ = ((t2 − t1) − (t4 − t3)) / 2</code>. The mark over the symbol indicates an estimated quantity. If the delays are unequal, the expression actually gives <code class="reading-notation">θ + (dAB − dBA) / 2</code>. It is therefore important to read the phrase under equal delay as a condition of the deduction. The formula does not separately determine both one-way delays and the offset. There are more quantities to determine than independent differences available.</p>
+            <p><strong>Paragraph 5:</strong> For example, suppose the four readings are 0, 14, 17, and 11 milliseconds on their respective clocks, measured against the time origin of each clock. The receiver at B can show 17 and the original sender at A can later show 11 because the clocks differ. The sum of the two directional delays is 8 milliseconds: the elapsed time at A is 11 and the reply took 3 at B. The estimated offset under equal delays is 10 milliseconds. If the forward delay were 6 and the reverse delay 2, an offset of 8 would explain exactly the same observations. The numbers alone do not choose between those possibilities.</p>
+            <p><strong>Paragraph 6:</strong> In a field system, <button type="button" class="gloss-btn" data-kind="new" data-term="asymmetry" data-hint-en="difference between directions" data-es="asimetría">asymmetry</button> can have several ordinary causes. Traffic can wait behind a large message in one direction while the other direction remains clear. Physical routes can differ. Time spent near the endpoints may be included in one timestamp and excluded from another, depending on where the software records it. A narrow time range from repeated exchanges may suggest stable conditions, but stability is different from equality. A direction that is consistently slower can cause a stable bias. Reports should therefore explain both what was observed and what further assumption was used to convert that observation into a clock correction.</p>
+            <p><strong>Paragraph 7:</strong> The trial instrument may record a time only to the nearest millisecond. <button type="button" class="gloss-btn" data-kind="new" data-term="resolution" data-hint-en="smallest distinguishable increment" data-es="resolución">Resolution</button> describes the smallest increment that appears in its record; it does not by itself show how close the recorded value is to a reference. A finer display can reveal small changes while leaving a constant error unchanged. <button type="button" class="gloss-btn" data-kind="new" data-term="calibration" data-hint-en="comparison with a reference" data-es="calibración">Calibration</button> against a known reference helps examine that error, provided that the reference and the point of comparison are identified. Likewise, a working estimate of offset does not prevent <button type="button" class="gloss-btn" data-kind="new" data-term="drift" data-hint-en="gradual change relative to a reference" data-es="deriva">drift</button>: even a useful correction will <button type="button" class="gloss-btn" data-kind="trap" data-term="eventually" data-hint-en="after some time" data-es="con el tiempo">eventually</button> become outdated if the two clocks advance at slightly different rates. Repeated estimates allow the operator to look for change across exchanges.</p>
+            <p><strong>Paragraph 8:</strong> An operator who compares a later observation with an earlier one should decide whether the acceptance criterion depends on order or on elapsed time. Order is often robust when two recorded events are far apart relative to the possible error. If the readings are close, the claimed order may depend on an assumption about the route. For a time limit, the uncertainty of the offset must be considered alongside any uncertainty about when a timestamp was taken. It is possible to know enough to make a coarse distinction while lacking the evidence for a precise statement. For a report that combines many observations, the operator could group events into broad time windows and mark those near each boundary for separate review. An event that remains in the same group under every supported correction can be used with greater confidence. An event whose group changes is evidence of a limit in the comparison rather than evidence that the event failed to occur. This way the report can preserve some useful relations between observations without implying that every time reading has the same status. This is why it helps to express the requirement before deciding whether the experiment meets it.</p>
+            <p><strong>Paragraph 9:</strong> The point of the exchange is not to eliminate uncertainty from remote time. It separates part of the observed delay from the time spent preparing a reply, and it shows how a plausible clock difference could be estimated. Its most important sentence may be the line that tells a reader when the estimate is valid. If a note gives the formula without that sentence, a result written to several decimal places may give the impression of a certainty that the observations cannot support. Reading the notation includes identifying that missing condition.</p>
+          </div>
+        </article>
+        <p>Conexión opcional. Si conoces un sistema de tu área técnica, identifica una variable equivalente y explica qué supuesto tendrías que volver a comprobar en ese sistema.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 2" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>1. (True / False / Not Given) Un θ positivo indica que el reloj B va adelantado respecto de A.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La definición usa la lectura de B menos la de A."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La definición usa la lectura de B menos la de A."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La definición usa la lectura de B menos la de A."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>2. (True / False / Not Given) La suma de diferencias atribuye el tiempo de preparación a la propagación.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se resta el intervalo de preparación medido en B."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Se resta el intervalo de preparación medido en B."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se resta el intervalo de preparación medido en B."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>3. (True / False / Not Given) Las cuatro marcas bastan para obtener los dos retrasos y θ por separado.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. No hay suficientes diferencias independientes."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. No hay suficientes diferencias independientes."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. No hay suficientes diferencias independientes."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>4. (True / False / Not Given) El texto identifica la marca del instrumento del ejemplo.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. No se indica una marca."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. No se indica una marca."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. No se indica una marca."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 6" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>5. (True / False / Not Given) Una asimetría estable puede producir un sesgo estable.</legend>
+            <label class="quiz-option" data-feedback="Correcto. La estabilidad de los resultados no implica igualdad de trayectos."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La estabilidad de los resultados no implica igualdad de trayectos."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La estabilidad de los resultados no implica igualdad de trayectos."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="asymmetry" data-vocab-es="asimetría"><div class="vocab-word">asymmetry</div><div class="vocab-es">asimetría</div><div class="vocab-ex" lang="en">difference between directions</div></div>
+          <div class="vocab-card" data-vocab-term="calibration" data-vocab-es="calibración"><div class="vocab-word">calibration</div><div class="vocab-es">calibración</div><div class="vocab-ex" lang="en">comparison with a reference</div></div>
+          <div class="vocab-card" data-vocab-term="drift" data-vocab-es="deriva"><div class="vocab-word">drift</div><div class="vocab-es">deriva</div><div class="vocab-ex" lang="en">gradual change relative to a reference</div></div>
+          <div class="vocab-card" data-vocab-term="estimate" data-vocab-es="estimación"><div class="vocab-word">estimate</div><div class="vocab-es">estimación</div><div class="vocab-ex" lang="en">value inferred from measurements</div></div>
+          <div class="vocab-card" data-vocab-term="offset" data-vocab-es="desfase"><div class="vocab-word">offset</div><div class="vocab-es">desfase</div><div class="vocab-ex" lang="en">difference between clock readings at the same instant</div></div>
+          <div class="vocab-card" data-vocab-term="propagation" data-vocab-es="propagación"><div class="vocab-word">propagation</div><div class="vocab-es">propagación</div><div class="vocab-ex" lang="en">travel of a signal through a medium</div></div>
+          <div class="vocab-card" data-vocab-term="resolution" data-vocab-es="resolución"><div class="vocab-word">resolution</div><div class="vocab-es">resolución</div><div class="vocab-ex" lang="en">smallest distinguishable increment</div></div>
+          <div class="vocab-card" data-vocab-term="timestamp" data-vocab-es="marca temporal"><div class="vocab-word">timestamp</div><div class="vocab-es">marca temporal</div><div class="vocab-ex" lang="en">recorded clock reading</div></div>
+          <div class="vocab-card" data-vocab-term="eventually" data-vocab-es="con el tiempo"><div class="vocab-word">eventually</div><div class="vocab-es">con el tiempo</div><div class="vocab-ex" lang="en">after some time</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Reconstruye el ejemplo con la misma suma de demoras pero intercambia ida y vuelta (2 ms y 6 ms). Razona qué θ real encaja con las marcas.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="4"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> El estimador simétrico sigue dando 10 ms. Como (2 − 6) / 2 = −2 ms, el reloj B tendría un desfase real de 12 ms.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

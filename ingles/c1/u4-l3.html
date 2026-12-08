@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel C1 · L16 · Work, Span and the Cost of a Join</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="c1-u4-l3" data-level="C1">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="C1">
+      <h1>Nivel C1 · L16 · Work, Span and the Cost of a Join</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Definiciones formales, cuantificadores y condiciones de validez.</p>
+        <p><strong>Estrategia de lectura:</strong> Traducir símbolos a palabras, comprobar unidades y contrastar la fórmula con un caso límite.</p>
+        <p>Computación · Nota original sobre tareas dependientes.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Lee primero la definición de critical path. Dibuja el grafo del ejemplo y justifica en qué sentido Tₚ ≥ max(W/P, S) es un límite.</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> Lee <code>let</code> como introducción de una variable, <code>denote</code> como asignación de significado y <code>provided that</code> como condición. Verbaliza la fórmula en inglés, anota unidades y prueba un caso que incumpla el supuesto.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>Work, Span and the Cost of a Join</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> A programme builds a report from several collections of records. It first reads a small index, then prepares two tables independently. Once both tables are available, it checks their totals and writes the report. A developer could describe the programme as a list of operations in the order in which one version performs them. For predicting the effect of adding workers, a different description is more useful: a set of tasks and the requirements that determine which tasks must finish before others can begin. In that description, the existence of idle workers can follow from the structure of the problem rather than from a failure to assign work.</p>
+            <p><strong>Paragraph 2:</strong> Represent each task by a node and each <button type="button" class="gloss-btn" data-kind="new" data-term="precedence" data-hint-en="required order between tasks" data-es="precedencia">precedence</button> constraint by an arrow from the earlier task to the later one. The graph is directed and has no cycle. If a cycle existed, each task in it would depend on work that could not begin until that same task had finished. A schedule respects an arrow when the end of its source precedes the start of its destination. The graph describes a <button type="button" class="gloss-btn" data-kind="new" data-term="dependency" data-hint-en="relation requiring earlier work to finish" data-es="dependencia">dependency</button> rather than a choice of order for independent tasks. Two nodes with no relevant path between them can run together if resources permit; their order in a written account does not create a new dependency.</p>
+            <p><strong>Paragraph 3:</strong> Let <code class="reading-notation">W</code> be the sum of the task times, often called the work, and let <code class="reading-notation">S</code> be the maximum total task time along any directed path, called the span. A path that achieves <code class="reading-notation">S</code> is a critical path. If exactly <code class="reading-notation">P</code> workers are available and each is able to complete one second of task work in one second, the <button type="button" class="gloss-btn" data-kind="new" data-term="execution" data-hint-en="carrying out a task" data-es="ejecución">execution</button> time <code class="reading-notation">Tₚ</code> cannot be below <code class="reading-notation">W/P</code>. Independently, <code class="reading-notation">Tₚ</code> cannot be below <code class="reading-notation">S</code>, because the tasks on the critical path must run in order. The two conclusions are commonly written <code class="reading-notation">Tₚ ≥ max(W/P, S)</code>. The inequality provides a <button type="button" class="gloss-btn" data-kind="new" data-term="lower bound" data-hint-en="value that cannot be undercut" data-es="cota inferior">lower bound</button> without specifying a <button type="button" class="gloss-btn" data-kind="new" data-term="scheduler" data-hint-en="system that selects work to run" data-es="planificador">scheduler</button>.</p>
+            <p><strong>Paragraph 4:</strong> Suppose the index takes two seconds. The first table takes six and the second takes four. Checking and writing have been grouped into one final task of three seconds. The total work is fifteen seconds and the longer path has length eleven. With two workers, the work bound is 7.5 seconds, so the stronger bound is eleven. In this ideal case the two tables can start together after the index has been read. The shorter one ends first, and the final task starts after the longer one completes. The schedule takes eleven seconds. Supplying a third worker does not shorten the critical path.</p>
+            <p><strong>Paragraph 5:</strong> The fact that the bound is achieved in the example should not be mistaken for a general rule. Consider three independent tasks of equal length which cannot be split, and two workers. The work bound is one and a half task lengths and the span is one task length. Two tasks can run together, but somebody must run the third afterwards. The result is two task lengths. Although there is no further precedence constraint, the <button type="button" class="gloss-btn" data-kind="new" data-term="allocation" data-hint-en="assignment of resources" data-es="asignación">allocation</button> cannot distribute three indivisible tasks evenly between two workers. A bound can be mathematically correct and still be too weak to predict the best possible schedule for a particular set of tasks.</p>
+            <p><strong>Paragraph 6:</strong> Real execution introduces costs omitted from this simple account. A completed table may need to move between machines. The final task may have to wait for a message announcing completion even when the data are already available. A worker may spend time inspecting the scheduler&#39;s list or making a shared record of progress. Those costs can be included as further tasks if they can be estimated and if the patterns of <button type="button" class="gloss-btn" data-kind="new" data-term="synchronisation" data-hint-en="coordination of progress between tasks" data-es="sincronización">synchronisation</button> are known. They can also be measured separately. In either case, it is useful to say explicitly whether the value given for <code class="reading-notation">W</code> includes such work and whether the path length accounts for it.</p>
+            <p><strong>Paragraph 7:</strong> Changing <button type="button" class="gloss-btn" data-kind="new" data-term="granularity" data-hint-en="size of the individual units of work" data-es="granularidad">granularity</button> can shorten a path at a cost. For example, one table could be divided by region and assembled from smaller results. If the independent pieces run together, the longest piece followed by assembly could take less time than the old table task. But producing more tasks may increase the amount of transfer and coordination. It can also change what information reaches the final check: an error once found within one table may surface only when the pieces are assembled. A design note should therefore distinguish a change to the mathematical graph from a change to the software and describe which assumptions connect them.</p>
+            <p><strong>Paragraph 8:</strong> Measurements of a working system can test those assumptions. A record should identify when each task becomes ready, when it <button type="button" class="gloss-btn" data-kind="trap" data-term="actually" data-hint-en="in fact" data-es="en realidad">actually</button> starts, and when its output is visible to the next task. A gap between readiness and start suggests a question about scheduling or worker availability. A gap between finishing and making an output visible suggests a question about transfer or recording. If the application reports only total completion time, both gaps look the same. A well chosen trace lets a reader assign a delay to an edge or a node instead of replacing every task time with a larger unexplained value. Comparing several trials can also reveal that the longest path in observed time changes from one trial to the next. That change may matter more for design than the average time of a particular task. It gives the team a reason to inspect the conditions under which one dependency becomes more expensive than another.</p>
+            <p><strong>Paragraph 9:</strong> The inequality is best read as a structured question about possible speed. Increasing <code class="reading-notation">P</code> reduces the value of the work bound but has no immediate effect on the path bound. Changing the dependencies or the longest tasks can improve the path bound but may introduce new work. When a proposed running time is below either lower bound, the model already identifies a problem with the claim. When the proposed time meets both bounds, it remains a proposal to test. These distinct uses of the formula help a reader avoid treating a necessary condition as a guarantee of performance.</p>
+          </div>
+        </article>
+        <p>Conexión opcional. Si conoces un sistema de tu área técnica, identifica una variable equivalente y explica qué supuesto tendrías que volver a comprobar en ese sistema.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 2" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>1. (True / False / Not Given) Una flecha impone una precedencia entre el fin de la tarea de origen y el comienzo de la siguiente.</legend>
+            <label class="quiz-option" data-feedback="Correcto. Esa es la condición que define un plan válido."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Esa es la condición que define un plan válido."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Esa es la condición que define un plan válido."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>2. (True / False / Not Given) En el ejemplo de las tablas, W vale once segundos.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Once es S; el trabajo total vale quince."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Once es S; el trabajo total vale quince."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Once es S; el trabajo total vale quince."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 5" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>3. (True / False / Not Given) Alcanzar la cota es obligatorio en un plan óptimo.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Las tres tareas indivisibles muestran que puede quedar por debajo del óptimo."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Las tres tareas indivisibles muestran que puede quedar por debajo del óptimo."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Las tres tareas indivisibles muestran que puede quedar por debajo del óptimo."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>4. (True / False / Not Given) Se indica el sistema operativo usado para registrar las tareas.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La nota no identifica uno."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La nota no identifica uno."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. La nota no identifica uno."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 8" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>5. (True / False / Not Given) El registro distingue una espera antes de comenzar y una espera al publicar el resultado.</legend>
+            <label class="quiz-option" data-feedback="Correcto. Las marcas separan esas dos fuentes de demora."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Las marcas separan esas dos fuentes de demora."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Las marcas separan esas dos fuentes de demora."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="allocation" data-vocab-es="asignación"><div class="vocab-word">allocation</div><div class="vocab-es">asignación</div><div class="vocab-ex" lang="en">assignment of resources</div></div>
+          <div class="vocab-card" data-vocab-term="dependency" data-vocab-es="dependencia"><div class="vocab-word">dependency</div><div class="vocab-es">dependencia</div><div class="vocab-ex" lang="en">relation requiring earlier work to finish</div></div>
+          <div class="vocab-card" data-vocab-term="execution" data-vocab-es="ejecución"><div class="vocab-word">execution</div><div class="vocab-es">ejecución</div><div class="vocab-ex" lang="en">carrying out a task</div></div>
+          <div class="vocab-card" data-vocab-term="granularity" data-vocab-es="granularidad"><div class="vocab-word">granularity</div><div class="vocab-es">granularidad</div><div class="vocab-ex" lang="en">size of the individual units of work</div></div>
+          <div class="vocab-card" data-vocab-term="lower bound" data-vocab-es="cota inferior"><div class="vocab-word">lower bound</div><div class="vocab-es">cota inferior</div><div class="vocab-ex" lang="en">value that cannot be undercut</div></div>
+          <div class="vocab-card" data-vocab-term="precedence" data-vocab-es="precedencia"><div class="vocab-word">precedence</div><div class="vocab-es">precedencia</div><div class="vocab-ex" lang="en">required order between tasks</div></div>
+          <div class="vocab-card" data-vocab-term="scheduler" data-vocab-es="planificador"><div class="vocab-word">scheduler</div><div class="vocab-es">planificador</div><div class="vocab-ex" lang="en">system that selects work to run</div></div>
+          <div class="vocab-card" data-vocab-term="synchronisation" data-vocab-es="sincronización"><div class="vocab-word">synchronisation</div><div class="vocab-es">sincronización</div><div class="vocab-ex" lang="en">coordination of progress between tasks</div></div>
+          <div class="vocab-card" data-vocab-term="actually" data-vocab-es="en realidad"><div class="vocab-word">actually</div><div class="vocab-es">en realidad</div><div class="vocab-ex" lang="en">in fact</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Dibuja las cuatro tareas y traduce la desigualdad al inglés. Compara el efecto de añadir otro trabajador y el de reducir la tabla más lenta en dos segundos.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="4"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> Con tres trabajadores la ruta crítica mantiene los 11 s. Si ambas tablas duran 4 s, la ruta más larga baja a 9 s antes de agregar costos de coordinación.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

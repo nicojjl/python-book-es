@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivel C1 · L14 · From a Queue to a Deadline</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/lectura.css" />
+</head>
+<body data-lesson-id="c1-u4-l1" data-level="C1">
+  <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="content-area">
+    <article class="lesson-article" data-level="C1">
+      <h1>Nivel C1 · L14 · From a Queue to a Deadline</h1>
+
+      <section class="lesson-meta" aria-label="Metadatos de la lección">
+        <p><strong>Gramática receptiva:</strong> Definiciones formales, cuantificadores y condiciones de validez.</p>
+        <p><strong>Estrategia de lectura:</strong> Traducir símbolos a palabras, comprobar unidades y contrastar la fórmula con un caso límite.</p>
+        <p>Ingeniería de redes · Informe original de diseño.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-1">
+        <span class="stage-badge">1 · Calentamiento (3 min) · Repaso Leitner</span>
+        <h2 id="stage-1" style="margin-top: 4px;">Vocabulario de lecciones anteriores</h2>
+        <div id="leitner-warmup-status" class="status-bar" style="margin-top: 0;"></div>
+        <div id="leitner-warmup-list" class="leitner-warmup-list"></div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-2">
+        <span class="stage-badge">2 · Prelectura</span>
+        <h2 id="stage-2">Antes de leer</h2>
+        <label for="pre-read-input">Localiza la definición de backlog. Después explica qué unidades tiene cada variable y en qué supuesto se apoya la división.</label>
+        <textarea id="pre-read-input" class="reading-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-3">
+        <span class="stage-badge">3 · Lectura guiada</span>
+        <h2 id="stage-3">Lee en inglés</h2>
+        <p><strong>Pista de lectura:</strong> Lee <code>let</code> como introducción de una variable, <code>denote</code> como asignación de significado y <code>provided that</code> como condición. Verbaliza la fórmula en inglés, anota unidades y prueba un caso que incumpla el supuesto.</p>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
+        <article class="microtext-card">
+          <div class="microtext-header"><span>From a Queue to a Deadline</span></div>
+          <div class="microtext-body" lang="en">
+            <p><strong>Paragraph 1:</strong> An engineering team receives reports from sixty instruments over a shared connection. Each report is small, and under ordinary conditions the receiver processes reports as soon as they arrive. After a short interruption, several instruments can send the reports they have kept. The receiver may then accept new work faster than it can finish it. A status screen can show an impressive average <button type="button" class="gloss-btn" data-kind="new" data-term="throughput" data-hint-en="amount completed per unit of time" data-es="tasa de procesamiento">throughput</button> for the hour while still failing to explain why one report reached a reader too late. To understand the problem, the team must first specify what it counts as waiting and when the count is taken.</p>
+            <p><strong>Paragraph 2:</strong> We define the <button type="button" class="gloss-btn" data-kind="new" data-term="backlog" data-hint-en="items still waiting to be served" data-es="trabajo acumulado">backlog</button> at time t as the number of accepted reports whose processing has not begun at that instant. A report already in service is excluded. If the team instead wants to count all unfinished work, it must add any report currently in service. That change appears slight, but it determines which interpretation of a measurement is valid. A backlog of zero means that a newly accepted report has no waiting report ahead of it. It does not establish that a worker is free. A definition that covers both cases would need a different name or a separate note about the worker&#39;s state.</p>
+            <p><strong>Paragraph 3:</strong> For a simplified calculation, suppose one worker serves reports in order and completes each report in exactly the same time. Define <code class="reading-notation">μ</code> as the service rate in reports per second, and let q be the number of waiting reports ahead of the new arrival. If the worker is idle, the waiting time is zero. If the worker is occupied, define r as the remaining service time of the report currently being handled, in seconds. The waiting time <code class="reading-notation">W</code> is given by <code class="reading-notation">W = r + q / μ</code>. The quotient has units of seconds because a count of reports is divided by a count of reports per second.</p>
+            <p><strong>Paragraph 4:</strong> Consider a report with eight waiting reports ahead of it. If <code class="reading-notation">μ</code> is four reports per second and the report in service has another tenth of a second to run, then <code class="reading-notation">W</code> is 2.1 seconds. Completion of the new report takes another quarter of a second under the stated assumptions. The wait and the processing time together are therefore 2.35 seconds. Neither includes the transfer from the instrument to the receiver. If the <button type="button" class="gloss-btn" data-kind="new" data-term="deadline" data-hint-en="latest acceptable time" data-es="plazo máximo">deadline</button> is measured from the time at which an instrument first recorded a condition, that earlier transfer and any time held at the instrument must be added before the result is compared with the deadline.</p>
+            <p><strong>Paragraph 5:</strong> The formula does useful work because the assumptions can be tested. Suppose that some messages require a check against an earlier record, and that the extra check can block the worker for an unpredictable <button type="button" class="gloss-btn" data-kind="new" data-term="interval" data-hint-en="period between two points" data-es="intervalo">interval</button>. The service time of each report is no longer fixed. Dividing by a rate averaged across an hour can provide an estimate for some purposes, but it does not produce a dependable upper bound. A stronger statement would require a bound on the duration of each check, a separate estimate for different classes of work, or an explicit probability model whose limits are made clear.</p>
+            <p><strong>Paragraph 6:</strong> Another complication is the difference between advertised <button type="button" class="gloss-btn" data-kind="new" data-term="capacity" data-hint-en="maximum service available in a period" data-es="capacidad">capacity</button> and the service available to the queue. A test run may report how many input records a worker can examine when no other work is present. The <button type="button" class="gloss-btn" data-kind="trap" data-term="actual" data-hint-en="observed rather than advertised" data-es="real">actual</button> connection may also carry control messages and status updates. The receiver might have to write a record of its own actions. Such <button type="button" class="gloss-btn" data-kind="new" data-term="overhead" data-hint-en="work needed in addition to the main task" data-es="sobrecarga">overhead</button> consumes time, even though it may not appear in the figure reported as useful output. The team should explain whether <code class="reading-notation">μ</code> refers to the test situation or to completed reports under comparable conditions. Two rates with the same units can represent different systems.</p>
+            <p><strong>Paragraph 7:</strong> A brief surge may be a <button type="button" class="gloss-btn" data-kind="new" data-term="transient" data-hint-en="lasting only for a short time" data-es="transitorio">transient</button> event. If normal arrivals are sufficiently below the available service rate, stored reports can be cleared while new ones continue to arrive. A growing backlog over several comparable intervals suggests a different question: whether the system can serve the work it is being offered. The presence of a queue at one moment does not distinguish these cases. A time series can help, provided that reports excluded at admission are counted elsewhere. A flat queue can coexist with unmet demand if the receiver turns away new reports at the point where the queue reaches a limit. The record should show how long that limit was in effect and where a rejected report went next. Otherwise a later attempt by the same instrument can be counted as fresh demand, making comparisons between the arrival record and the service record harder to interpret.</p>
+            <p><strong>Paragraph 8:</strong> A useful field record marks the time a report was observed, accepted, started, and completed. These marks divide total <button type="button" class="gloss-btn" data-kind="new" data-term="latency" data-hint-en="time between a request and a result" data-es="latencia">latency</button> into pieces that can be explained and acted on. For example, if acceptance is delayed while the queue remains short, raising the processing rate may do little. If a report is accepted promptly and remains in the queue, that decision would address a more likely cause. The clocks must also be comparable: differences between readings from unsynchronised devices can appear as delay, even when no such delay occurred. Where only one clock is reliable, the team can first measure the intervals visible from that clock.</p>
+            <p><strong>Paragraph 9:</strong> The reader of the design note should finally distinguish an explanatory formula from a promise. <code class="reading-notation">W = r + q / μ</code> describes one model for the wait before service starts. It does not state that a receiver meets a deadline set outside that model. A promise needs a clear start, a clear end, and a statement about the demands and failures the system can face while it is expected to hold. The calculation makes those missing conditions easier to see. That is one reason to read the definitions and units as carefully as the arithmetic that follows them.</p>
+          </div>
+        </article>
+        <p>Conexión opcional. Si conoces un sistema de tu área técnica, identifica una variable equivalente y explica qué supuesto tendrías que volver a comprobar en ese sistema.</p>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-4">
+        <span class="stage-badge">4 · Comprensión</span>
+        <h2 id="stage-4">Clasifica cinco afirmaciones y justifica tus respuestas</h2>
+        <p>Marca <em>True</em> si el texto confirma la afirmación, <em>False</em> si la contradice y <em>Not Given</em> si no permite decidir. Selecciona el párrafo de respaldo o «No aparece en el texto».</p>
+        <div class="quiz-box">
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 2" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>1. (True / False / Not Given) Un backlog de cero garantiza que ningún informe ocupa el trabajador.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La definición excluye el informe que ya está en servicio."><input type="radio" name="q1" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. La definición excluye el informe que ya está en servicio."><input type="radio" name="q1" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La definición excluye el informe que ya está en servicio."><input type="radio" name="q1" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 3" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>2. (True / False / Not Given) Si μ tiene unidades de informes por segundo, q / μ se expresa en segundos.</legend>
+            <label class="quiz-option" data-feedback="Correcto. Se divide un recuento por una tasa de servicio."><input type="radio" name="q2" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se divide un recuento por una tasa de servicio."><input type="radio" name="q2" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Se divide un recuento por una tasa de servicio."><input type="radio" name="q2" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="b" data-evidence="Párrafo 4" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>3. (True / False / Not Given) Los 2,35 segundos del ejemplo incluyen la transferencia al receptor.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. Solo incluyen espera local y procesamiento."><input type="radio" name="q3" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Correcto. Solo incluyen espera local y procesamiento."><input type="radio" name="q3" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Solo incluyen espera local y procesamiento."><input type="radio" name="q3" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="c" data-evidence="No aparece en el texto" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>4. (True / False / Not Given) Se identifica el fabricante del receptor.</legend>
+            <label class="quiz-option" data-feedback="Revisa el texto. La descripción no menciona un fabricante."><input type="radio" name="q4" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. La descripción no menciona un fabricante."><input type="radio" name="q4" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Correcto. La descripción no menciona un fabricante."><input type="radio" name="q4" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-question" data-answer="a" data-evidence="Párrafo 7" data-evidence-options="Párrafo 1|Párrafo 2|Párrafo 3|Párrafo 4|Párrafo 5|Párrafo 6|Párrafo 7|Párrafo 8|Párrafo 9|No aparece en el texto">
+            <legend>5. (True / False / Not Given) Rechazar informes puede mantener estable la cola aunque haya demanda sin atender.</legend>
+            <label class="quiz-option" data-feedback="Correcto. Es el caso descrito al final del párrafo."><input type="radio" name="q5" value="a" /> True</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Es el caso descrito al final del párrafo."><input type="radio" name="q5" value="b" /> False</label>
+            <label class="quiz-option" data-feedback="Revisa el texto. Es el caso descrito al final del párrafo."><input type="radio" name="q5" value="c" /> Not Given</label>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </fieldset>
+          <button type="button" id="check-quiz-btn" class="ctrl-btn">✓ Comprobar respuestas</button>
+          <div id="quiz-summary" class="status-bar" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-5">
+        <span class="stage-badge">5 · Vocabulario</span>
+        <h2 id="stage-5">Palabras clave</h2>
+        <div class="vocab-grid">
+          <div class="vocab-card" data-vocab-term="backlog" data-vocab-es="trabajo acumulado"><div class="vocab-word">backlog</div><div class="vocab-es">trabajo acumulado</div><div class="vocab-ex" lang="en">items still waiting to be served</div></div>
+          <div class="vocab-card" data-vocab-term="capacity" data-vocab-es="capacidad"><div class="vocab-word">capacity</div><div class="vocab-es">capacidad</div><div class="vocab-ex" lang="en">maximum service available in a period</div></div>
+          <div class="vocab-card" data-vocab-term="deadline" data-vocab-es="plazo máximo"><div class="vocab-word">deadline</div><div class="vocab-es">plazo máximo</div><div class="vocab-ex" lang="en">latest acceptable time</div></div>
+          <div class="vocab-card" data-vocab-term="interval" data-vocab-es="intervalo"><div class="vocab-word">interval</div><div class="vocab-es">intervalo</div><div class="vocab-ex" lang="en">period between two points</div></div>
+          <div class="vocab-card" data-vocab-term="latency" data-vocab-es="latencia"><div class="vocab-word">latency</div><div class="vocab-es">latencia</div><div class="vocab-ex" lang="en">time between a request and a result</div></div>
+          <div class="vocab-card" data-vocab-term="overhead" data-vocab-es="sobrecarga"><div class="vocab-word">overhead</div><div class="vocab-es">sobrecarga</div><div class="vocab-ex" lang="en">work needed in addition to the main task</div></div>
+          <div class="vocab-card" data-vocab-term="throughput" data-vocab-es="tasa de procesamiento"><div class="vocab-word">throughput</div><div class="vocab-es">tasa de procesamiento</div><div class="vocab-ex" lang="en">amount completed per unit of time</div></div>
+          <div class="vocab-card" data-vocab-term="transient" data-vocab-es="transitorio"><div class="vocab-word">transient</div><div class="vocab-es">transitorio</div><div class="vocab-ex" lang="en">lasting only for a short time</div></div>
+          <div class="vocab-card" data-vocab-term="actual" data-vocab-es="real"><div class="vocab-word">actual</div><div class="vocab-es">real</div><div class="vocab-ex" lang="en">observed rather than advertised</div></div>
+        </div>
+        <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
+        <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
+      </section>
+
+      <section class="stage-card" aria-labelledby="stage-6">
+        <span class="stage-badge">6 · Cierre</span>
+        <h2 id="stage-6">Resume lo leído</h2>
+        <label for="summary-input">Expresa W = r + q / μ en inglés. Explica en qué caso q = 0 no garantiza W = 0 y añade un retraso que el modelo no cubra.</label>
+        <textarea id="summary-input" class="reading-textarea" rows="4"></textarea>
+        <fieldset class="summary-checklist">
+          <legend>Revisa tu resumen antes de abrir el modelo</legend>
+          <p><label><input type="checkbox" /> ¿Captura tesis/idea central?</label></p>
+          <p><label><input type="checkbox" /> ¿Omite detalles accesorios?</label></p>
+          <p><label><input type="checkbox" /> ¿Usa tus propias palabras?</label></p>
+        </fieldset>
+        <button type="button" class="ctrl-btn" data-reveal-target="summary-model" data-requires-input="summary-input" data-min-chars="12" data-hint-el="summary-hint" data-label-show="Revelar resumen modelo" data-label-hide="Ocultar resumen modelo">Revelar resumen modelo</button>
+        <div id="summary-hint" class="status-bar" aria-live="polite"></div>
+        <div id="summary-model" class="model-reveal"><strong>Resumen modelo:</strong> El término r representa trabajo ya iniciado. Si r es positivo, hay espera aunque no haya informes en la cola. La transferencia desde el instrumento también puede consumir parte del plazo.</div>
+      </section>
+
+      <footer class="stage-card" aria-label="Respaldo de progreso de lectura" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;">
+        <button type="button" id="readbook-export-btn" class="ctrl-btn">💾 Exportar progreso (Inglés)</button>
+        <button type="button" id="readbook-import-btn" class="ctrl-btn">📂 Importar progreso (Inglés)</button>
+        <input type="file" id="readbook-import-file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo de lectura" />
+        <span id="readbook-backup-status" class="status-bar" style="margin-top:0;" aria-live="polite"></span>
+      </footer>
+    </article>
+  </main>
+
+  <div id="gloss-popover" class="gloss-popover hidden" role="dialog" aria-modal="false" aria-label="Glosa de vocabulario"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/eval.js"></script>
+  <script src="../js/lectura-glosas.js"></script>
+</body>
+</html>

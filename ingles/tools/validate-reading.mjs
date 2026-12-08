@@ -154,8 +154,10 @@ export function validateLessonHtml({
     `${lessonId}: se esperaban >= ${effectiveRules.minMicrotexts} microtextos (encontrados: ${bodies.length})`
   );
 
+  // Las etiquetas de párrafo y la notación técnica no forman parte de la prosa calibrada.
   const plainReadingText = (body) => (isB2Plus(levelCode)
     ? body.replace(/<strong>Paragraph \d+:<\/strong>/gi, " ")
+      .replace(/<code class="reading-notation">[^<]*<\/code>/g, " ")
     : body)
     .replace(/<[^>]+>/g, " ")
     .replace(/&(?:apos|#39|#x27);/gi, "'")
@@ -566,6 +568,9 @@ function runMain() {
     assert.equal(verifyC1(c1Combined).coverage, 100);
     assert.throws(() => verifyC1(c1Combined, { useNawl: false }), /cobertura efectiva 94\.0%/);
     assert.throws(() => verifyC1("report ".repeat(899)), /longitud fuera de rango C1/);
+    const notation = '<code class="reading-notation">θ̂ = ((t2 − t1) − (t4 − t3)) / 2</code> ';
+    assert.throws(() => verifyC1("report ".repeat(899) + notation), /longitud fuera de rango C1/);
+    assert.equal(verifyC1(c1Combined + notation).coverage, 100);
     assert.equal(verifyC1("report ".repeat(1500)).totalWords, 1500);
     assert.throws(() => verifyC1("report ".repeat(1501)), /longitud fuera de rango C1/);
     console.log("  ✅ Soporte C1 verificado: NGSL-GR + NAWL, rango 900–1500 palabras");
