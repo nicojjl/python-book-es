@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Repaso de las unidades 1–4</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -106,8 +109,8 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="grateful" data-vocab-es="agradecido"><div class="vocab-word">grateful</div><div class="vocab-es">agradecido</div></div>
-          <div class="vocab-card" data-vocab-term="smooth" data-vocab-es="liso"><div class="vocab-word">smooth</div><div class="vocab-es">liso</div></div>
+          <div class="vocab-card" data-vocab-term="grateful" data-vocab-es="agradecido"><div class="vocab-word">grateful</div><div class="vocab-es">agradecido</div><div class="vocab-colloc">we were grateful</div><div class="vocab-ex">We were grateful for the ride home.</div></div>
+          <div class="vocab-card" data-vocab-term="smooth" data-vocab-es="liso"><div class="vocab-word">smooth</div><div class="vocab-es">liso</div><div class="vocab-colloc">a smooth back</div><div class="vocab-ex">The new phone has a smooth back.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

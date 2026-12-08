@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Comparar bicicletas</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,18 +104,18 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="frame" data-vocab-es="cuadro"><div class="vocab-word">frame</div><div class="vocab-es">cuadro</div></div>
-          <div class="vocab-card" data-vocab-term="wheel" data-vocab-es="rueda"><div class="vocab-word">wheel</div><div class="vocab-es">rueda</div></div>
-          <div class="vocab-card" data-vocab-term="brake" data-vocab-es="freno"><div class="vocab-word">brake</div><div class="vocab-es">freno</div></div>
-          <div class="vocab-card" data-vocab-term="helmet" data-vocab-es="casco"><div class="vocab-word">helmet</div><div class="vocab-es">casco</div></div>
-          <div class="vocab-card" data-vocab-term="basket" data-vocab-es="canasto"><div class="vocab-word">basket</div><div class="vocab-es">canasto</div></div>
-          <div class="vocab-card" data-vocab-term="steel" data-vocab-es="acero"><div class="vocab-word">steel</div><div class="vocab-es">acero</div></div>
-          <div class="vocab-card" data-vocab-term="narrow" data-vocab-es="estrecho"><div class="vocab-word">narrow</div><div class="vocab-es">estrecho</div></div>
-          <div class="vocab-card" data-vocab-term="slope" data-vocab-es="pendiente"><div class="vocab-word">slope</div><div class="vocab-es">pendiente</div></div>
-          <div class="vocab-card" data-vocab-term="sane" data-vocab-es="sensato o cuerdo, no sano físicamente"><div class="vocab-word">sane</div><div class="vocab-es">sensato o cuerdo, no sano físicamente</div></div>
-          <div class="vocab-card" data-vocab-term="bike" data-vocab-es="bicicleta"><div class="vocab-word">bike</div><div class="vocab-es">bicicleta</div></div>
-          <div class="vocab-card" data-vocab-term="upstairs" data-vocab-es="al piso de arriba"><div class="vocab-word">upstairs</div><div class="vocab-es">al piso de arriba</div></div>
-          <div class="vocab-card" data-vocab-term="steep" data-vocab-es="empinado"><div class="vocab-word">steep</div><div class="vocab-es">empinado</div></div>
+          <div class="vocab-card" data-vocab-term="frame" data-vocab-es="cuadro"><div class="vocab-word">frame</div><div class="vocab-es">cuadro</div><div class="vocab-colloc">a steel frame</div><div class="vocab-ex">My new bike has a steel frame.</div></div>
+          <div class="vocab-card" data-vocab-term="wheel" data-vocab-es="rueda"><div class="vocab-word">wheel</div><div class="vocab-es">rueda</div><div class="vocab-colloc">a small wheel at the front</div><div class="vocab-ex">The cart has a small wheel at the front.</div></div>
+          <div class="vocab-card" data-vocab-term="brake" data-vocab-es="freno"><div class="vocab-word">brake</div><div class="vocab-es">freno</div><div class="vocab-colloc">a better brake</div><div class="vocab-ex">This bike needs a better brake for going downhill.</div></div>
+          <div class="vocab-card" data-vocab-term="helmet" data-vocab-es="casco"><div class="vocab-word">helmet</div><div class="vocab-es">casco</div><div class="vocab-colloc">comes with a helmet</div><div class="vocab-ex">The bike comes with a helmet in your size.</div></div>
+          <div class="vocab-card" data-vocab-term="basket" data-vocab-es="canasto"><div class="vocab-word">basket</div><div class="vocab-es">canasto</div><div class="vocab-colloc">a large basket</div><div class="vocab-ex">We carried the apples in a large basket.</div></div>
+          <div class="vocab-card" data-vocab-term="steel" data-vocab-es="acero"><div class="vocab-word">steel</div><div class="vocab-es">acero</div><div class="vocab-colloc">steel frame</div><div class="vocab-ex">The steel frame is heavier than the wooden one.</div></div>
+          <div class="vocab-card" data-vocab-term="narrow" data-vocab-es="estrecho"><div class="vocab-word">narrow</div><div class="vocab-es">estrecho</div><div class="vocab-colloc">a narrow space</div><div class="vocab-ex">I keep the bike in a narrow space by the door.</div></div>
+          <div class="vocab-card" data-vocab-term="slope" data-vocab-es="pendiente"><div class="vocab-word">slope</div><div class="vocab-es">pendiente</div><div class="vocab-colloc">a steep slope</div><div class="vocab-ex">There is a steep slope behind our school.</div></div>
+          <div class="vocab-card" data-vocab-term="sane" data-vocab-es="sensato o cuerdo, no sano físicamente"><div class="vocab-word">sane</div><div class="vocab-es">sensato o cuerdo, no sano físicamente</div><div class="vocab-colloc">the most sane choice</div><div class="vocab-ex">With so much ice on the road, staying home was the most sane choice.</div></div>
+          <div class="vocab-card" data-vocab-term="bike" data-vocab-es="bicicleta"><div class="vocab-word">bike</div><div class="vocab-es">bicicleta</div><div class="vocab-colloc">the first bike</div><div class="vocab-ex">The first bike costs less than the blue one.</div></div>
+          <div class="vocab-card" data-vocab-term="upstairs" data-vocab-es="al piso de arriba"><div class="vocab-word">upstairs</div><div class="vocab-es">al piso de arriba</div><div class="vocab-colloc">carry upstairs</div><div class="vocab-ex">The box is too big to carry upstairs alone.</div></div>
+          <div class="vocab-card" data-vocab-term="steep" data-vocab-es="empinado"><div class="vocab-word">steep</div><div class="vocab-es">empinado</div><div class="vocab-colloc">steep slope</div><div class="vocab-ex">We walked down the steep slope slowly.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

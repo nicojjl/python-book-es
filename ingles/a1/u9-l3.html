@@ -54,6 +54,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Inferencia simple</span>
         <h2 id="stage-3" style="margin-top: 4px;">Postal, correo de 3 líneas y barra de botones UI</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p class="status-bar" style="margin-top: 0;">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
@@ -95,7 +98,7 @@
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Postal) ¿Qué está haciendo Ana en el Texto A?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: quien envía el archivo es Mateo en el Texto B."><input type="radio" name="q1" value="a" /> Enviando un archivo de Python.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: quien envía el archivo es Mateo en el Texto B."><input type="radio" name="q1" value="a" /> Enviando por correo el nuevo archivo de Python al equipo.</label>
           <label class="quiz-option" data-feedback="¡Correcto! &#x27;I am writing from a sunny square&#x27;."><input type="radio" name="q1" value="b" /> Escribiendo una postal desde una plaza soleada.</label>
           <label class="quiz-option" data-feedback="Incorrecto: eso aparece como advertencia en el Texto C."><input type="radio" name="q1" value="c" /> Borrando un borrador viejo.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

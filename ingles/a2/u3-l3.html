@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Planes de escapada</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,16 +104,16 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="cabin" data-vocab-es="cabaña"><div class="vocab-word">cabin</div><div class="vocab-es">cabaña</div></div>
-          <div class="vocab-card" data-vocab-term="trail" data-vocab-es="sendero"><div class="vocab-word">trail</div><div class="vocab-es">sendero</div></div>
-          <div class="vocab-card" data-vocab-term="tent" data-vocab-es="carpa"><div class="vocab-word">tent</div><div class="vocab-es">carpa</div></div>
-          <div class="vocab-card" data-vocab-term="flashlight" data-vocab-es="linterna"><div class="vocab-word">flashlight</div><div class="vocab-es">linterna</div></div>
-          <div class="vocab-card" data-vocab-term="weather" data-vocab-es="tiempo atmosférico"><div class="vocab-word">weather</div><div class="vocab-es">tiempo atmosférico</div></div>
-          <div class="vocab-card" data-vocab-term="pack" data-vocab-es="empacar"><div class="vocab-word">pack</div><div class="vocab-es">empacar</div></div>
-          <div class="vocab-card" data-vocab-term="depart" data-vocab-es="partir"><div class="vocab-word">depart</div><div class="vocab-es">partir</div></div>
-          <div class="vocab-card" data-vocab-term="return" data-vocab-es="regresar"><div class="vocab-word">return</div><div class="vocab-es">regresar</div></div>
-          <div class="vocab-card" data-vocab-term="advise" data-vocab-es="aconsejar, no solo avisar"><div class="vocab-word">advise</div><div class="vocab-es">aconsejar, no solo avisar</div></div>
-          <div class="vocab-card" data-vocab-term="lake" data-vocab-es="lago"><div class="vocab-word">lake</div><div class="vocab-es">lago</div></div>
+          <div class="vocab-card" data-vocab-term="cabin" data-vocab-es="cabaña"><div class="vocab-word">cabin</div><div class="vocab-es">cabaña</div><div class="vocab-colloc">staying in a cabin</div><div class="vocab-ex">We are staying in a cabin near the river.</div></div>
+          <div class="vocab-card" data-vocab-term="trail" data-vocab-es="sendero"><div class="vocab-word">trail</div><div class="vocab-es">sendero</div><div class="vocab-colloc">close to a trail</div><div class="vocab-ex">Our hotel is close to a trail through the woods.</div></div>
+          <div class="vocab-card" data-vocab-term="tent" data-vocab-es="carpa"><div class="vocab-word">tent</div><div class="vocab-es">carpa</div><div class="vocab-colloc">pack a tent</div><div class="vocab-ex">Let's pack a tent for the trip.</div></div>
+          <div class="vocab-card" data-vocab-term="flashlight" data-vocab-es="linterna"><div class="vocab-word">flashlight</div><div class="vocab-es">linterna</div><div class="vocab-colloc">bring a flashlight</div><div class="vocab-ex">Bring a flashlight so you can see after dark.</div></div>
+          <div class="vocab-card" data-vocab-term="weather" data-vocab-es="tiempo atmosférico"><div class="vocab-word">weather</div><div class="vocab-es">tiempo atmosférico</div><div class="vocab-colloc">the weather may change</div><div class="vocab-ex">The weather may change before we get to the lake.</div></div>
+          <div class="vocab-card" data-vocab-term="pack" data-vocab-es="empacar"><div class="vocab-word">pack</div><div class="vocab-es">empacar</div><div class="vocab-colloc">going to pack a tent</div><div class="vocab-ex">I'm going to pack a tent for the beach trip.</div></div>
+          <div class="vocab-card" data-vocab-term="depart" data-vocab-es="partir"><div class="vocab-word">depart</div><div class="vocab-es">partir</div><div class="vocab-colloc">depart at six</div><div class="vocab-ex">Our bus will depart at six in the morning.</div></div>
+          <div class="vocab-card" data-vocab-term="return" data-vocab-es="regresar"><div class="vocab-word">return</div><div class="vocab-es">regresar</div><div class="vocab-colloc">return on Sunday</div><div class="vocab-ex">We return on Sunday after lunch.</div></div>
+          <div class="vocab-card" data-vocab-term="advise" data-vocab-es="aconsejar, no solo avisar"><div class="vocab-word">advise</div><div class="vocab-es">aconsejar, no solo avisar</div><div class="vocab-colloc">advise us to take warm clothes</div><div class="vocab-ex">The guides advise us to take warm clothes.</div></div>
+          <div class="vocab-card" data-vocab-term="lake" data-vocab-es="lago"><div class="vocab-word">lake</div><div class="vocab-es">lago</div><div class="vocab-colloc">walk to the lake</div><div class="vocab-ex">Can we walk to the lake after breakfast?</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

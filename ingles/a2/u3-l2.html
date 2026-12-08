@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Agenda semanal de equipo</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,16 +104,16 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="deadline" data-vocab-es="fecha límite"><div class="vocab-word">deadline</div><div class="vocab-es">fecha límite</div></div>
-          <div class="vocab-card" data-vocab-term="review" data-vocab-es="revisar"><div class="vocab-word">review</div><div class="vocab-es">revisar</div></div>
-          <div class="vocab-card" data-vocab-term="backup" data-vocab-es="copia de respaldo"><div class="vocab-word">backup</div><div class="vocab-es">copia de respaldo</div></div>
-          <div class="vocab-card" data-vocab-term="client" data-vocab-es="cliente"><div class="vocab-word">client</div><div class="vocab-es">cliente</div></div>
-          <div class="vocab-card" data-vocab-term="folder" data-vocab-es="carpeta"><div class="vocab-word">folder</div><div class="vocab-es">carpeta</div></div>
-          <div class="vocab-card" data-vocab-term="laptop" data-vocab-es="computador portátil"><div class="vocab-word">laptop</div><div class="vocab-es">computador portátil</div></div>
-          <div class="vocab-card" data-vocab-term="slides" data-vocab-es="diapositivas"><div class="vocab-word">slides</div><div class="vocab-es">diapositivas</div></div>
-          <div class="vocab-card" data-vocab-term="promise" data-vocab-es="prometer"><div class="vocab-word">promise</div><div class="vocab-es">prometer</div></div>
-          <div class="vocab-card" data-vocab-term="support" data-vocab-es="apoyar o ayudar, no soportar una molestia"><div class="vocab-word">support</div><div class="vocab-es">apoyar o ayudar, no soportar una molestia</div></div>
-          <div class="vocab-card" data-vocab-term="copy" data-vocab-es="copia"><div class="vocab-word">copy</div><div class="vocab-es">copia</div></div>
+          <div class="vocab-card" data-vocab-term="deadline" data-vocab-es="fecha límite"><div class="vocab-word">deadline</div><div class="vocab-es">fecha límite</div><div class="vocab-colloc">our first deadline</div><div class="vocab-ex">Our first deadline is next Tuesday.</div></div>
+          <div class="vocab-card" data-vocab-term="review" data-vocab-es="revisar"><div class="vocab-word">review</div><div class="vocab-es">revisar</div><div class="vocab-colloc">review the notes</div><div class="vocab-ex">I will review the notes before the test.</div></div>
+          <div class="vocab-card" data-vocab-term="backup" data-vocab-es="copia de respaldo"><div class="vocab-word">backup</div><div class="vocab-es">copia de respaldo</div><div class="vocab-colloc">make a backup</div><div class="vocab-ex">Please make a backup before you delete anything.</div></div>
+          <div class="vocab-card" data-vocab-term="client" data-vocab-es="cliente"><div class="vocab-word">client</div><div class="vocab-es">cliente</div><div class="vocab-colloc">meeting our client</div><div class="vocab-ex">We are meeting our client at the office tomorrow.</div></div>
+          <div class="vocab-card" data-vocab-term="folder" data-vocab-es="carpeta"><div class="vocab-word">folder</div><div class="vocab-es">carpeta</div><div class="vocab-colloc">the shared folder</div><div class="vocab-ex">Put the photos in the shared folder.</div></div>
+          <div class="vocab-card" data-vocab-term="laptop" data-vocab-es="computador portátil"><div class="vocab-word">laptop</div><div class="vocab-es">computador portátil</div><div class="vocab-colloc">bring my laptop</div><div class="vocab-ex">I will bring my laptop to the library.</div></div>
+          <div class="vocab-card" data-vocab-term="slides" data-vocab-es="diapositivas"><div class="vocab-word">slides</div><div class="vocab-es">diapositivas</div><div class="vocab-colloc">the new slides</div><div class="vocab-ex">The new slides have pictures of the town.</div></div>
+          <div class="vocab-card" data-vocab-term="promise" data-vocab-es="prometer"><div class="vocab-word">promise</div><div class="vocab-es">prometer</div><div class="vocab-colloc">promise to call</div><div class="vocab-ex">I promise to call when I get home.</div></div>
+          <div class="vocab-card" data-vocab-term="support" data-vocab-es="apoyar o ayudar, no soportar una molestia"><div class="vocab-word">support</div><div class="vocab-es">apoyar o ayudar, no soportar una molestia</div><div class="vocab-colloc">there to support us</div><div class="vocab-ex">Our coach will be there to support us.</div></div>
+          <div class="vocab-card" data-vocab-term="copy" data-vocab-es="copia"><div class="vocab-word">copy</div><div class="vocab-es">copia</div><div class="vocab-colloc">send a smaller copy</div><div class="vocab-ex">Can you send a smaller copy of the photo?</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

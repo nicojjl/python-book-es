@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Historia de una radio local</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,15 +104,15 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="village" data-vocab-es="pueblo"><div class="vocab-word">village</div><div class="vocab-es">pueblo</div></div>
-          <div class="vocab-card" data-vocab-term="signal" data-vocab-es="señal"><div class="vocab-word">signal</div><div class="vocab-es">señal</div></div>
-          <div class="vocab-card" data-vocab-term="repair" data-vocab-es="reparar"><div class="vocab-word">repair</div><div class="vocab-es">reparar</div></div>
-          <div class="vocab-card" data-vocab-term="borrow" data-vocab-es="pedir prestado"><div class="vocab-word">borrow</div><div class="vocab-es">pedir prestado</div></div>
-          <div class="vocab-card" data-vocab-term="neighbor" data-vocab-es="vecina"><div class="vocab-word">neighbor</div><div class="vocab-es">vecina</div></div>
-          <div class="vocab-card" data-vocab-term="crowd" data-vocab-es="multitud"><div class="vocab-word">crowd</div><div class="vocab-es">multitud</div></div>
-          <div class="vocab-card" data-vocab-term="proud" data-vocab-es="orgulloso"><div class="vocab-word">proud</div><div class="vocab-es">orgulloso</div></div>
-          <div class="vocab-card" data-vocab-term="memory" data-vocab-es="recuerdo"><div class="vocab-word">memory</div><div class="vocab-es">recuerdo</div></div>
-          <div class="vocab-card" data-vocab-term="realize" data-vocab-es="darse cuenta, no realizar una tarea"><div class="vocab-word">realize</div><div class="vocab-es">darse cuenta, no realizar una tarea</div></div>
+          <div class="vocab-card" data-vocab-term="village" data-vocab-es="pueblo"><div class="vocab-word">village</div><div class="vocab-es">pueblo</div><div class="vocab-colloc">a small village</div><div class="vocab-ex">My aunt lives in a small village.</div></div>
+          <div class="vocab-card" data-vocab-term="signal" data-vocab-es="señal"><div class="vocab-word">signal</div><div class="vocab-es">señal</div><div class="vocab-colloc">a radio signal</div><div class="vocab-ex">We could hear a radio signal at night.</div></div>
+          <div class="vocab-card" data-vocab-term="repair" data-vocab-es="reparar"><div class="vocab-word">repair</div><div class="vocab-es">reparar</div><div class="vocab-colloc">repair the old radio</div><div class="vocab-ex">Can you repair the old radio this week?</div></div>
+          <div class="vocab-card" data-vocab-term="borrow" data-vocab-es="pedir prestado"><div class="vocab-word">borrow</div><div class="vocab-es">pedir prestado</div><div class="vocab-colloc">borrow a tool</div><div class="vocab-ex">I need to borrow a tool to fix my bike.</div></div>
+          <div class="vocab-card" data-vocab-term="neighbor" data-vocab-es="vecina"><div class="vocab-word">neighbor</div><div class="vocab-es">vecina</div><div class="vocab-colloc">a neighbor offered</div><div class="vocab-ex">A neighbor offered to carry the box.</div></div>
+          <div class="vocab-card" data-vocab-term="crowd" data-vocab-es="multitud"><div class="vocab-word">crowd</div><div class="vocab-es">multitud</div><div class="vocab-colloc">a crowd waited</div><div class="vocab-ex">A crowd waited outside the cinema.</div></div>
+          <div class="vocab-card" data-vocab-term="proud" data-vocab-es="orgulloso"><div class="vocab-word">proud</div><div class="vocab-es">orgulloso</div><div class="vocab-colloc">proud of her work</div><div class="vocab-ex">Her teacher was proud of her work.</div></div>
+          <div class="vocab-card" data-vocab-term="memory" data-vocab-es="recuerdo"><div class="vocab-word">memory</div><div class="vocab-es">recuerdo</div><div class="vocab-colloc">a memory of the day</div><div class="vocab-ex">I kept the photo as a memory of the day.</div></div>
+          <div class="vocab-card" data-vocab-term="realize" data-vocab-es="darse cuenta, no realizar una tarea"><div class="vocab-word">realize</div><div class="vocab-es">darse cuenta, no realizar una tarea</div><div class="vocab-colloc">started to realize</div><div class="vocab-ex">I started to realize why the door would not close.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

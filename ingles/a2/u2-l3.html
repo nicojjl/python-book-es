@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Imprevistos en el aeropuerto</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,17 +104,17 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="delay" data-vocab-es="retraso"><div class="vocab-word">delay</div><div class="vocab-es">retraso</div></div>
-          <div class="vocab-card" data-vocab-term="passport" data-vocab-es="pasaporte"><div class="vocab-word">passport</div><div class="vocab-es">pasaporte</div></div>
-          <div class="vocab-card" data-vocab-term="counter" data-vocab-es="mostrador"><div class="vocab-word">counter</div><div class="vocab-es">mostrador</div></div>
-          <div class="vocab-card" data-vocab-term="refund" data-vocab-es="reembolso"><div class="vocab-word">refund</div><div class="vocab-es">reembolso</div></div>
-          <div class="vocab-card" data-vocab-term="blanket" data-vocab-es="manta"><div class="vocab-word">blanket</div><div class="vocab-es">manta</div></div>
-          <div class="vocab-card" data-vocab-term="flight" data-vocab-es="vuelo"><div class="vocab-word">flight</div><div class="vocab-es">vuelo</div></div>
-          <div class="vocab-card" data-vocab-term="gate" data-vocab-es="puerta de embarque"><div class="vocab-word">gate</div><div class="vocab-es">puerta de embarque</div></div>
-          <div class="vocab-card" data-vocab-term="boarding" data-vocab-es="embarque"><div class="vocab-word">boarding</div><div class="vocab-es">embarque</div></div>
-          <div class="vocab-card" data-vocab-term="argument" data-vocab-es="discusión en este contexto"><div class="vocab-word">argument</div><div class="vocab-es">discusión en este contexto</div></div>
-          <div class="vocab-card" data-vocab-term="plane" data-vocab-es="avión"><div class="vocab-word">plane</div><div class="vocab-es">avión</div></div>
-          <div class="vocab-card" data-vocab-term="announcement" data-vocab-es="anuncio"><div class="vocab-word">announcement</div><div class="vocab-es">anuncio</div></div>
+          <div class="vocab-card" data-vocab-term="delay" data-vocab-es="retraso"><div class="vocab-word">delay</div><div class="vocab-es">retraso</div><div class="vocab-colloc">a long delay</div><div class="vocab-ex">There was a long delay at the station.</div></div>
+          <div class="vocab-card" data-vocab-term="passport" data-vocab-es="pasaporte"><div class="vocab-word">passport</div><div class="vocab-es">pasaporte</div><div class="vocab-colloc">showed our passport</div><div class="vocab-ex">We showed our passport before we got on the ferry.</div></div>
+          <div class="vocab-card" data-vocab-term="counter" data-vocab-es="mostrador"><div class="vocab-word">counter</div><div class="vocab-es">mostrador</div><div class="vocab-colloc">at the counter</div><div class="vocab-ex">You can pay for your ticket at the counter.</div></div>
+          <div class="vocab-card" data-vocab-term="refund" data-vocab-es="reembolso"><div class="vocab-word">refund</div><div class="vocab-es">reembolso</div><div class="vocab-colloc">asked about a refund</div><div class="vocab-ex">I asked about a refund because the train was cancelled.</div></div>
+          <div class="vocab-card" data-vocab-term="blanket" data-vocab-es="manta"><div class="vocab-word">blanket</div><div class="vocab-es">manta</div><div class="vocab-colloc">gave my son a blanket</div><div class="vocab-ex">The driver gave my son a blanket on the cold bus.</div></div>
+          <div class="vocab-card" data-vocab-term="flight" data-vocab-es="vuelo"><div class="vocab-word">flight</div><div class="vocab-es">vuelo</div><div class="vocab-colloc">on our flight</div><div class="vocab-ex">We had dinner on our flight to Lima.</div></div>
+          <div class="vocab-card" data-vocab-term="gate" data-vocab-es="puerta de embarque"><div class="vocab-word">gate</div><div class="vocab-es">puerta de embarque</div><div class="vocab-colloc">near the gate</div><div class="vocab-ex">We bought some water near the gate.</div></div>
+          <div class="vocab-card" data-vocab-term="boarding" data-vocab-es="embarque"><div class="vocab-word">boarding</div><div class="vocab-es">embarque</div><div class="vocab-colloc">announcement about boarding</div><div class="vocab-ex">Listen for the announcement about boarding.</div></div>
+          <div class="vocab-card" data-vocab-term="argument" data-vocab-es="discusión en este contexto"><div class="vocab-word">argument</div><div class="vocab-es">discusión en este contexto</div><div class="vocab-colloc">had an argument</div><div class="vocab-ex">Two people had an argument about a seat.</div></div>
+          <div class="vocab-card" data-vocab-term="plane" data-vocab-es="avión"><div class="vocab-word">plane</div><div class="vocab-es">avión</div><div class="vocab-colloc">on the plane</div><div class="vocab-ex">I left my bag on the plane.</div></div>
+          <div class="vocab-card" data-vocab-term="announcement" data-vocab-es="anuncio"><div class="vocab-word">announcement</div><div class="vocab-es">anuncio</div><div class="vocab-colloc">made an announcement</div><div class="vocab-ex">The pilot made an announcement before we landed.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

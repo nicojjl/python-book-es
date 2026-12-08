@@ -54,6 +54,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo</span>
         <h2 id="stage-3" style="margin-top: 4px;">Señalética e indicaciones del edificio</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p class="status-bar" style="margin-top: 0;">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
@@ -95,7 +98,7 @@
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Ubicación espacial) En el Texto A, ¿qué hay a la izquierda del pasillo principal?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: el ascensor está a la derecha (&#x27;On the right&#x27;)."><input type="radio" name="q1" value="a" /> El ascensor.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el ascensor está a la derecha (&#x27;On the right&#x27;)."><input type="radio" name="q1" value="a" /> El ascensor que sube al segundo piso.</label>
           <label class="quiz-option" data-feedback="¡Correcto! &#x27;On the left, there are stairs to Floor 2&#x27;."><input type="radio" name="q1" value="b" /> Las escaleras al piso 2.</label>
           <label class="quiz-option" data-feedback="Incorrecto: la caja azul está debajo del escritorio en la Sala 20."><input type="radio" name="q1" value="c" /> La caja azul.</label>
           <div class="quiz-feedback" aria-live="polite"></div>

@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Postal desde Chiloé</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,17 +104,17 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="island" data-vocab-es="isla"><div class="vocab-word">island</div><div class="vocab-es">isla</div></div>
-          <div class="vocab-card" data-vocab-term="ferry" data-vocab-es="transbordador"><div class="vocab-word">ferry</div><div class="vocab-es">transbordador</div></div>
-          <div class="vocab-card" data-vocab-term="harbor" data-vocab-es="puerto"><div class="vocab-word">harbor</div><div class="vocab-es">puerto</div></div>
-          <div class="vocab-card" data-vocab-term="raincoat" data-vocab-es="impermeable"><div class="vocab-word">raincoat</div><div class="vocab-es">impermeable</div></div>
-          <div class="vocab-card" data-vocab-term="wooden" data-vocab-es="de madera"><div class="vocab-word">wooden</div><div class="vocab-es">de madera</div></div>
-          <div class="vocab-card" data-vocab-term="seafood" data-vocab-es="mariscos"><div class="vocab-word">seafood</div><div class="vocab-es">mariscos</div></div>
-          <div class="vocab-card" data-vocab-term="souvenir" data-vocab-es="recuerdo de viaje"><div class="vocab-word">souvenir</div><div class="vocab-es">recuerdo de viaje</div></div>
-          <div class="vocab-card" data-vocab-term="view" data-vocab-es="vista"><div class="vocab-word">view</div><div class="vocab-es">vista</div></div>
-          <div class="vocab-card" data-vocab-term="sympathetic" data-vocab-es="comprensivo, no simplemente simpático"><div class="vocab-word">sympathetic</div><div class="vocab-es">comprensivo, no simplemente simpático</div></div>
-          <div class="vocab-card" data-vocab-term="boat" data-vocab-es="barco"><div class="vocab-word">boat</div><div class="vocab-es">barco</div></div>
-          <div class="vocab-card" data-vocab-term="hill" data-vocab-es="cerro"><div class="vocab-word">hill</div><div class="vocab-es">cerro</div></div>
+          <div class="vocab-card" data-vocab-term="island" data-vocab-es="isla"><div class="vocab-word">island</div><div class="vocab-es">isla</div><div class="vocab-colloc">an island in the south</div><div class="vocab-ex">My uncle lives on an island in the south.</div></div>
+          <div class="vocab-card" data-vocab-term="ferry" data-vocab-es="transbordador"><div class="vocab-word">ferry</div><div class="vocab-es">transbordador</div><div class="vocab-colloc">took a ferry</div><div class="vocab-ex">We took a ferry across the river.</div></div>
+          <div class="vocab-card" data-vocab-term="harbor" data-vocab-es="puerto"><div class="vocab-word">harbor</div><div class="vocab-es">puerto</div><div class="vocab-colloc">a small harbor</div><div class="vocab-ex">The town has a small harbor for fishing boats.</div></div>
+          <div class="vocab-card" data-vocab-term="raincoat" data-vocab-es="impermeable"><div class="vocab-word">raincoat</div><div class="vocab-es">impermeable</div><div class="vocab-colloc">put on my raincoat</div><div class="vocab-ex">I put on my raincoat before I left home.</div></div>
+          <div class="vocab-card" data-vocab-term="wooden" data-vocab-es="de madera"><div class="vocab-word">wooden</div><div class="vocab-es">de madera</div><div class="vocab-colloc">a wooden house</div><div class="vocab-ex">They stayed in a wooden house near the lake.</div></div>
+          <div class="vocab-card" data-vocab-term="seafood" data-vocab-es="mariscos"><div class="vocab-word">seafood</div><div class="vocab-es">mariscos</div><div class="vocab-colloc">lunch with seafood</div><div class="vocab-ex">We had lunch with seafood and rice.</div></div>
+          <div class="vocab-card" data-vocab-term="souvenir" data-vocab-es="recuerdo de viaje"><div class="vocab-word">souvenir</div><div class="vocab-es">recuerdo de viaje</div><div class="vocab-colloc">a small souvenir</div><div class="vocab-ex">I bought a small souvenir for my sister.</div></div>
+          <div class="vocab-card" data-vocab-term="view" data-vocab-es="vista"><div class="vocab-word">view</div><div class="vocab-es">vista</div><div class="vocab-colloc">a view of the boats</div><div class="vocab-ex">Our room had a view of the boats.</div></div>
+          <div class="vocab-card" data-vocab-term="sympathetic" data-vocab-es="comprensivo, no simplemente simpático"><div class="vocab-word">sympathetic</div><div class="vocab-es">comprensivo, no simplemente simpático</div><div class="vocab-colloc">a sympathetic worker</div><div class="vocab-ex">A sympathetic worker helped us find a seat.</div></div>
+          <div class="vocab-card" data-vocab-term="boat" data-vocab-es="barco"><div class="vocab-word">boat</div><div class="vocab-es">barco</div><div class="vocab-colloc">from the boat</div><div class="vocab-ex">We saw birds from the boat.</div></div>
+          <div class="vocab-card" data-vocab-term="hill" data-vocab-es="cerro"><div class="vocab-word">hill</div><div class="vocab-es">cerro</div><div class="vocab-colloc">saw the hills</div><div class="vocab-ex">We saw the hills from our hotel window.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

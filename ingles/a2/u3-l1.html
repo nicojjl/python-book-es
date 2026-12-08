@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Invitación a una feria tecnológica</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,17 +104,17 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="invite" data-vocab-es="invitar"><div class="vocab-word">invite</div><div class="vocab-es">invitar</div></div>
-          <div class="vocab-card" data-vocab-term="guest" data-vocab-es="invitado"><div class="vocab-word">guest</div><div class="vocab-es">invitado</div></div>
-          <div class="vocab-card" data-vocab-term="stage" data-vocab-es="escenario"><div class="vocab-word">stage</div><div class="vocab-es">escenario</div></div>
-          <div class="vocab-card" data-vocab-term="workshop" data-vocab-es="taller"><div class="vocab-word">workshop</div><div class="vocab-es">taller</div></div>
-          <div class="vocab-card" data-vocab-term="poster" data-vocab-es="cartel"><div class="vocab-word">poster</div><div class="vocab-es">cartel</div></div>
-          <div class="vocab-card" data-vocab-term="snack" data-vocab-es="colación"><div class="vocab-word">snack</div><div class="vocab-es">colación</div></div>
-          <div class="vocab-card" data-vocab-term="confirm" data-vocab-es="confirmar"><div class="vocab-word">confirm</div><div class="vocab-es">confirmar</div></div>
-          <div class="vocab-card" data-vocab-term="venue" data-vocab-es="recinto"><div class="vocab-word">venue</div><div class="vocab-es">recinto</div></div>
-          <div class="vocab-card" data-vocab-term="billion" data-vocab-es="mil millones, no un billón en español"><div class="vocab-word">billion</div><div class="vocab-es">mil millones, no un billón en español</div></div>
-          <div class="vocab-card" data-vocab-term="fair" data-vocab-es="feria"><div class="vocab-word">fair</div><div class="vocab-es">feria</div></div>
-          <div class="vocab-card" data-vocab-term="eleven" data-vocab-es="once"><div class="vocab-word">eleven</div><div class="vocab-es">once</div></div>
+          <div class="vocab-card" data-vocab-term="invite" data-vocab-es="invitar"><div class="vocab-word">invite</div><div class="vocab-es">invitar</div><div class="vocab-colloc">invite every class</div><div class="vocab-ex">We want to invite every class to the concert.</div></div>
+          <div class="vocab-card" data-vocab-term="guest" data-vocab-es="invitado"><div class="vocab-word">guest</div><div class="vocab-es">invitado</div><div class="vocab-colloc">each guest can bring a friend</div><div class="vocab-ex">Each guest can bring a friend to the party.</div></div>
+          <div class="vocab-card" data-vocab-term="stage" data-vocab-es="escenario"><div class="vocab-word">stage</div><div class="vocab-es">escenario</div><div class="vocab-colloc">on the stage</div><div class="vocab-ex">My sister sang on the stage last night.</div></div>
+          <div class="vocab-card" data-vocab-term="workshop" data-vocab-es="taller"><div class="vocab-word">workshop</div><div class="vocab-es">taller</div><div class="vocab-colloc">a workshop at eleven</div><div class="vocab-ex">There is a workshop at eleven in the library.</div></div>
+          <div class="vocab-card" data-vocab-term="poster" data-vocab-es="cartel"><div class="vocab-word">poster</div><div class="vocab-es">cartel</div><div class="vocab-colloc">its new poster</div><div class="vocab-ex">The team showed its new poster to the class.</div></div>
+          <div class="vocab-card" data-vocab-term="snack" data-vocab-es="colación"><div class="vocab-word">snack</div><div class="vocab-es">colación</div><div class="vocab-colloc">a snack at noon</div><div class="vocab-ex">The children had a snack at noon.</div></div>
+          <div class="vocab-card" data-vocab-term="confirm" data-vocab-es="confirmar"><div class="vocab-word">confirm</div><div class="vocab-es">confirmar</div><div class="vocab-colloc">confirm by Friday</div><div class="vocab-ex">Please confirm by Friday if you can come.</div></div>
+          <div class="vocab-card" data-vocab-term="venue" data-vocab-es="recinto"><div class="vocab-word">venue</div><div class="vocab-es">recinto</div><div class="vocab-colloc">the venue is next to the park</div><div class="vocab-ex">The venue is next to the park, near the bus stop.</div></div>
+          <div class="vocab-card" data-vocab-term="billion" data-vocab-es="mil millones, no un billón en español"><div class="vocab-word">billion</div><div class="vocab-es">mil millones, no un billón en español</div><div class="vocab-colloc">one billion pieces</div><div class="vocab-ex">The factory makes one billion pieces a year.</div></div>
+          <div class="vocab-card" data-vocab-term="fair" data-vocab-es="feria"><div class="vocab-word">fair</div><div class="vocab-es">feria</div><div class="vocab-colloc">a technology fair</div><div class="vocab-ex">Our school held a technology fair in June.</div></div>
+          <div class="vocab-card" data-vocab-term="eleven" data-vocab-es="once"><div class="vocab-word">eleven</div><div class="vocab-es">once</div><div class="vocab-colloc">at eleven</div><div class="vocab-ex">The next bus leaves at eleven.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

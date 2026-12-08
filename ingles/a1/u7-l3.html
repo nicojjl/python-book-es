@@ -54,6 +54,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura (8 min) · 8 palabras nuevas + 1 falso amigo · Inferencia simple</span>
         <h2 id="stage-3" style="margin-top: 4px;">Tablero de salidas de tren y bus</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p class="status-bar" style="margin-top: 0;">
           Subrayado punteado = palabra nueva · Subrayado rojo = falso amigo · Subrayado gris = palabra vista antes.
         </p>
@@ -120,7 +123,7 @@
         <fieldset class="quiz-question" data-answer="c">
           <legend>4. (Comparación) ¿Cuánto tarda el Bus 7 frente al Tren 10?</legend>
           <label class="quiz-option" data-feedback="Incorrecto: 25 minutos es el tren; el bus tarda 50."><input type="radio" name="q4" value="a" /> El Bus 7 es más rápido (25 minutos).</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el tren tarda la mitad (25 minutos)."><input type="radio" name="q4" value="b" /> Ambos tardan exactamente 50 minutos.</label>
+          <label class="quiz-option" data-feedback="Incorrecto: el tren tarda la mitad (25 minutos)."><input type="radio" name="q4" value="b" /> El Bus 7 y el tren tardan lo mismo: 50 minutos en llegar.</label>
           <label class="quiz-option" data-feedback="¡Correcto! Tren 25 min (&#x27;Fast trip&#x27;) vs. Bus 50 min (&#x27;slow&#x27;)."><input type="radio" name="q4" value="c" /> El Bus 7 es lento (50 min) y el tren rápido (25 min).</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>

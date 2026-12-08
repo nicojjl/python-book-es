@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Biografía de una inventora</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,15 +104,15 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="born" data-vocab-es="nacida"><div class="vocab-word">born</div><div class="vocab-es">nacida</div><div class="vocab-colloc">was born</div></div>
-          <div class="vocab-card" data-vocab-term="childhood" data-vocab-es="infancia"><div class="vocab-word">childhood</div><div class="vocab-es">infancia</div><div class="vocab-colloc">during her childhood</div></div>
-          <div class="vocab-card" data-vocab-term="invent" data-vocab-es="inventar"><div class="vocab-word">invent</div><div class="vocab-es">inventar</div><div class="vocab-colloc">invent a machine</div></div>
-          <div class="vocab-card" data-vocab-term="machine" data-vocab-es="máquina"><div class="vocab-word">machine</div><div class="vocab-es">máquina</div><div class="vocab-colloc">old machine</div></div>
-          <div class="vocab-card" data-vocab-term="publish" data-vocab-es="publicar"><div class="vocab-word">publish</div><div class="vocab-es">publicar</div><div class="vocab-colloc">publish a story</div></div>
-          <div class="vocab-card" data-vocab-term="famous" data-vocab-es="famosa"><div class="vocab-word">famous</div><div class="vocab-es">famosa</div><div class="vocab-colloc">became famous</div></div>
-          <div class="vocab-card" data-vocab-term="century" data-vocab-es="siglo"><div class="vocab-word">century</div><div class="vocab-es">siglo</div><div class="vocab-colloc">a century later</div></div>
-          <div class="vocab-card" data-vocab-term="prize" data-vocab-es="premio"><div class="vocab-word">prize</div><div class="vocab-es">premio</div><div class="vocab-colloc">receive a prize</div></div>
-          <div class="vocab-card" data-vocab-term="success" data-vocab-es="éxito, no suceso"><div class="vocab-word">success</div><div class="vocab-es">éxito, no suceso</div><div class="vocab-colloc">was a success</div></div>
+          <div class="vocab-card" data-vocab-term="born" data-vocab-es="nacida"><div class="vocab-word">born</div><div class="vocab-es">nacida</div><div class="vocab-colloc">was born</div><div class="vocab-ex">My sister was born in a small town.</div></div>
+          <div class="vocab-card" data-vocab-term="childhood" data-vocab-es="infancia"><div class="vocab-word">childhood</div><div class="vocab-es">infancia</div><div class="vocab-colloc">during her childhood</div><div class="vocab-ex">During her childhood, she spent summers by the sea.</div></div>
+          <div class="vocab-card" data-vocab-term="invent" data-vocab-es="inventar"><div class="vocab-word">invent</div><div class="vocab-es">inventar</div><div class="vocab-colloc">invent a machine</div><div class="vocab-ex">They wanted to invent a machine that could wash dishes.</div></div>
+          <div class="vocab-card" data-vocab-term="machine" data-vocab-es="máquina"><div class="vocab-word">machine</div><div class="vocab-es">máquina</div><div class="vocab-colloc">old machine</div><div class="vocab-ex">Dad used an old machine to make bread.</div></div>
+          <div class="vocab-card" data-vocab-term="publish" data-vocab-es="publicar"><div class="vocab-word">publish</div><div class="vocab-es">publicar</div><div class="vocab-colloc">publish a story</div><div class="vocab-ex">The school will publish a story about our class.</div></div>
+          <div class="vocab-card" data-vocab-term="famous" data-vocab-es="famosa"><div class="vocab-word">famous</div><div class="vocab-es">famosa</div><div class="vocab-colloc">became famous</div><div class="vocab-ex">She became famous after she won the race.</div></div>
+          <div class="vocab-card" data-vocab-term="century" data-vocab-es="siglo"><div class="vocab-word">century</div><div class="vocab-es">siglo</div><div class="vocab-colloc">a century later</div><div class="vocab-ex">A century later, people still read the book.</div></div>
+          <div class="vocab-card" data-vocab-term="prize" data-vocab-es="premio"><div class="vocab-word">prize</div><div class="vocab-es">premio</div><div class="vocab-colloc">receive a prize</div><div class="vocab-ex">The winner will receive a prize at the end of the show.</div></div>
+          <div class="vocab-card" data-vocab-term="success" data-vocab-es="éxito, no suceso"><div class="vocab-word">success</div><div class="vocab-es">éxito, no suceso</div><div class="vocab-colloc">was a success</div><div class="vocab-ex">Our first show was a success.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

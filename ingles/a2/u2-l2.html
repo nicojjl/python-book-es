@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Blog de un viaje andino</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,16 +104,16 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="luggage" data-vocab-es="equipaje"><div class="vocab-word">luggage</div><div class="vocab-es">equipaje</div></div>
-          <div class="vocab-card" data-vocab-term="hostel" data-vocab-es="hostal"><div class="vocab-word">hostel</div><div class="vocab-es">hostal</div></div>
-          <div class="vocab-card" data-vocab-term="valley" data-vocab-es="valle"><div class="vocab-word">valley</div><div class="vocab-es">valle</div></div>
-          <div class="vocab-card" data-vocab-term="hike" data-vocab-es="caminata"><div class="vocab-word">hike</div><div class="vocab-es">caminata</div></div>
-          <div class="vocab-card" data-vocab-term="sunrise" data-vocab-es="amanecer"><div class="vocab-word">sunrise</div><div class="vocab-es">amanecer</div></div>
-          <div class="vocab-card" data-vocab-term="guidebook" data-vocab-es="guía de viaje impresa"><div class="vocab-word">guidebook</div><div class="vocab-es">guía de viaje impresa</div></div>
-          <div class="vocab-card" data-vocab-term="journey" data-vocab-es="viaje"><div class="vocab-word">journey</div><div class="vocab-es">viaje</div></div>
-          <div class="vocab-card" data-vocab-term="altitude" data-vocab-es="altitud"><div class="vocab-word">altitude</div><div class="vocab-es">altitud</div></div>
-          <div class="vocab-card" data-vocab-term="introduce" data-vocab-es="presentar a alguien, no meter algo"><div class="vocab-word">introduce</div><div class="vocab-es">presentar a alguien, no meter algo</div></div>
-          <div class="vocab-card" data-vocab-term="breakfast" data-vocab-es="desayuno"><div class="vocab-word">breakfast</div><div class="vocab-es">desayuno</div></div>
+          <div class="vocab-card" data-vocab-term="luggage" data-vocab-es="equipaje"><div class="vocab-word">luggage</div><div class="vocab-es">equipaje</div><div class="vocab-colloc">less luggage than usual</div><div class="vocab-ex">I packed less luggage than usual for this trip.</div></div>
+          <div class="vocab-card" data-vocab-term="hostel" data-vocab-es="hostal"><div class="vocab-word">hostel</div><div class="vocab-es">hostal</div><div class="vocab-colloc">a small hostel</div><div class="vocab-ex">We found a small hostel near the station.</div></div>
+          <div class="vocab-card" data-vocab-term="valley" data-vocab-es="valle"><div class="vocab-word">valley</div><div class="vocab-es">valle</div><div class="vocab-colloc">near a valley</div><div class="vocab-ex">Their farm is near a valley.</div></div>
+          <div class="vocab-card" data-vocab-term="hike" data-vocab-es="caminata"><div class="vocab-word">hike</div><div class="vocab-es">caminata</div><div class="vocab-colloc">a long hike</div><div class="vocab-ex">Take some water if you go on a long hike.</div></div>
+          <div class="vocab-card" data-vocab-term="sunrise" data-vocab-es="amanecer"><div class="vocab-word">sunrise</div><div class="vocab-es">amanecer</div><div class="vocab-colloc">before sunrise</div><div class="vocab-ex">We got up before sunrise to catch the bus.</div></div>
+          <div class="vocab-card" data-vocab-term="guidebook" data-vocab-es="guía de viaje impresa"><div class="vocab-word">guidebook</div><div class="vocab-es">guía de viaje impresa</div><div class="vocab-colloc">took a guidebook</div><div class="vocab-ex">She took a guidebook to the museum.</div></div>
+          <div class="vocab-card" data-vocab-term="journey" data-vocab-es="viaje"><div class="vocab-word">journey</div><div class="vocab-es">viaje</div><div class="vocab-colloc">journey to the mountains</div><div class="vocab-ex">Our journey to the mountains took four hours.</div></div>
+          <div class="vocab-card" data-vocab-term="altitude" data-vocab-es="altitud"><div class="vocab-word">altitude</div><div class="vocab-es">altitud</div><div class="vocab-colloc">the altitude was new to me</div><div class="vocab-ex">The altitude was new to me, so I walked slowly.</div></div>
+          <div class="vocab-card" data-vocab-term="introduce" data-vocab-es="presentar a alguien, no meter algo"><div class="vocab-word">introduce</div><div class="vocab-es">presentar a alguien, no meter algo</div><div class="vocab-colloc">introduce me to a local guide</div><div class="vocab-ex">Could you introduce me to a local guide?</div></div>
+          <div class="vocab-card" data-vocab-term="breakfast" data-vocab-es="desayuno"><div class="vocab-word">breakfast</div><div class="vocab-es">desayuno</div><div class="vocab-colloc">went back for breakfast</div><div class="vocab-ex">After our walk, we went back for breakfast.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

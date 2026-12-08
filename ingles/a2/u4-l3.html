@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Elegir lector electrónico o tablet</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,17 +104,17 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="glare" data-vocab-es="reflejo"><div class="vocab-word">glare</div><div class="vocab-es">reflejo</div></div>
-          <div class="vocab-card" data-vocab-term="bright" data-vocab-es="brillante"><div class="vocab-word">bright</div><div class="vocab-es">brillante</div></div>
-          <div class="vocab-card" data-vocab-term="matte" data-vocab-es="mate"><div class="vocab-word">matte</div><div class="vocab-es">mate</div></div>
-          <div class="vocab-card" data-vocab-term="pocket" data-vocab-es="bolsillo"><div class="vocab-word">pocket</div><div class="vocab-es">bolsillo</div></div>
-          <div class="vocab-card" data-vocab-term="stylus" data-vocab-es="lápiz digital"><div class="vocab-word">stylus</div><div class="vocab-es">lápiz digital</div></div>
-          <div class="vocab-card" data-vocab-term="storage" data-vocab-es="almacenamiento"><div class="vocab-word">storage</div><div class="vocab-es">almacenamiento</div></div>
-          <div class="vocab-card" data-vocab-term="sync" data-vocab-es="sincronizar"><div class="vocab-word">sync</div><div class="vocab-es">sincronizar</div></div>
-          <div class="vocab-card" data-vocab-term="eye" data-vocab-es="ojo"><div class="vocab-word">eye</div><div class="vocab-es">ojo</div></div>
-          <div class="vocab-card" data-vocab-term="educated" data-vocab-es="informado en una decisión, no de buenos modales"><div class="vocab-word">educated</div><div class="vocab-es">informado en una decisión, no de buenos modales</div></div>
-          <div class="vocab-card" data-vocab-term="tablet" data-vocab-es="tableta"><div class="vocab-word">tablet</div><div class="vocab-es">tableta</div></div>
-          <div class="vocab-card" data-vocab-term="device" data-vocab-es="dispositivo"><div class="vocab-word">device</div><div class="vocab-es">dispositivo</div></div>
+          <div class="vocab-card" data-vocab-term="glare" data-vocab-es="reflejo"><div class="vocab-word">glare</div><div class="vocab-es">reflejo</div><div class="vocab-colloc">cuts glare</div><div class="vocab-ex">The new screen cuts glare when I read by a window.</div></div>
+          <div class="vocab-card" data-vocab-term="bright" data-vocab-es="brillante"><div class="vocab-word">bright</div><div class="vocab-es">brillante</div><div class="vocab-colloc">not bright enough</div><div class="vocab-ex">This lamp is not bright enough to read by.</div></div>
+          <div class="vocab-card" data-vocab-term="matte" data-vocab-es="mate"><div class="vocab-word">matte</div><div class="vocab-es">mate</div><div class="vocab-colloc">a matte screen</div><div class="vocab-ex">My laptop has a matte screen.</div></div>
+          <div class="vocab-card" data-vocab-term="pocket" data-vocab-es="bolsillo"><div class="vocab-word">pocket</div><div class="vocab-es">bolsillo</div><div class="vocab-colloc">a coat pocket</div><div class="vocab-ex">I found a bus ticket in a coat pocket.</div></div>
+          <div class="vocab-card" data-vocab-term="stylus" data-vocab-es="lápiz digital"><div class="vocab-word">stylus</div><div class="vocab-es">lápiz digital</div><div class="vocab-colloc">a stylus for notes</div><div class="vocab-ex">I use a stylus for notes in class.</div></div>
+          <div class="vocab-card" data-vocab-term="storage" data-vocab-es="almacenamiento"><div class="vocab-word">storage</div><div class="vocab-es">almacenamiento</div><div class="vocab-colloc">has more storage</div><div class="vocab-ex">My new phone has more storage for photos.</div></div>
+          <div class="vocab-card" data-vocab-term="sync" data-vocab-es="sincronizar"><div class="vocab-word">sync</div><div class="vocab-es">sincronizar</div><div class="vocab-colloc">sync books with a phone</div><div class="vocab-ex">This app can sync books with a phone.</div></div>
+          <div class="vocab-card" data-vocab-term="eye" data-vocab-es="ojo"><div class="vocab-word">eye</div><div class="vocab-es">ojo</div><div class="vocab-colloc">my eye feels better</div><div class="vocab-ex">My eye feels better after a short rest.</div></div>
+          <div class="vocab-card" data-vocab-term="educated" data-vocab-es="informado en una decisión, no de buenos modales"><div class="vocab-word">educated</div><div class="vocab-es">informado en una decisión, no de buenos modales</div><div class="vocab-colloc">an educated decision</div><div class="vocab-ex">You can make an educated decision after you try both bikes.</div></div>
+          <div class="vocab-card" data-vocab-term="tablet" data-vocab-es="tableta"><div class="vocab-word">tablet</div><div class="vocab-es">tableta</div><div class="vocab-colloc">the tablet screen</div><div class="vocab-ex">I cleaned the tablet screen with a soft cloth.</div></div>
+          <div class="vocab-card" data-vocab-term="device" data-vocab-es="dispositivo"><div class="vocab-word">device</div><div class="vocab-es">dispositivo</div><div class="vocab-colloc">both devices</div><div class="vocab-ex">Both devices can open the same file.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

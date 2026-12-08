@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Reseñas de audífonos</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,17 +104,17 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="battery" data-vocab-es="batería"><div class="vocab-word">battery</div><div class="vocab-es">batería</div></div>
-          <div class="vocab-card" data-vocab-term="weight" data-vocab-es="peso"><div class="vocab-word">weight</div><div class="vocab-es">peso</div></div>
-          <div class="vocab-card" data-vocab-term="comfort" data-vocab-es="comodidad"><div class="vocab-word">comfort</div><div class="vocab-es">comodidad</div></div>
-          <div class="vocab-card" data-vocab-term="noise" data-vocab-es="ruido"><div class="vocab-word">noise</div><div class="vocab-es">ruido</div></div>
-          <div class="vocab-card" data-vocab-term="cable" data-vocab-es="cable"><div class="vocab-word">cable</div><div class="vocab-es">cable</div></div>
-          <div class="vocab-card" data-vocab-term="charge" data-vocab-es="cargar"><div class="vocab-word">charge</div><div class="vocab-es">cargar</div></div>
-          <div class="vocab-card" data-vocab-term="wireless" data-vocab-es="inalámbrico"><div class="vocab-word">wireless</div><div class="vocab-es">inalámbrico</div></div>
-          <div class="vocab-card" data-vocab-term="durable" data-vocab-es="resistente"><div class="vocab-word">durable</div><div class="vocab-es">resistente</div></div>
-          <div class="vocab-card" data-vocab-term="deception" data-vocab-es="engaño, no decepción"><div class="vocab-word">deception</div><div class="vocab-es">engaño, no decepción</div></div>
-          <div class="vocab-card" data-vocab-term="headphones" data-vocab-es="audífonos"><div class="vocab-word">headphones</div><div class="vocab-es">audífonos</div></div>
-          <div class="vocab-card" data-vocab-term="pair" data-vocab-es="par"><div class="vocab-word">pair</div><div class="vocab-es">par</div></div>
+          <div class="vocab-card" data-vocab-term="battery" data-vocab-es="batería"><div class="vocab-word">battery</div><div class="vocab-es">batería</div><div class="vocab-colloc">battery can last all day</div><div class="vocab-ex">This phone battery can last all day.</div></div>
+          <div class="vocab-card" data-vocab-term="weight" data-vocab-es="peso"><div class="vocab-word">weight</div><div class="vocab-es">peso</div><div class="vocab-colloc">their weight makes a difference</div><div class="vocab-ex">Their weight makes a difference when you carry them upstairs.</div></div>
+          <div class="vocab-card" data-vocab-term="comfort" data-vocab-es="comodidad"><div class="vocab-word">comfort</div><div class="vocab-es">comodidad</div><div class="vocab-colloc">for comfort</div><div class="vocab-ex">For comfort, I wear my old shoes on long walks.</div></div>
+          <div class="vocab-card" data-vocab-term="noise" data-vocab-es="ruido"><div class="vocab-word">noise</div><div class="vocab-es">ruido</div><div class="vocab-colloc">keep out more noise</div><div class="vocab-ex">The new windows keep out more noise from the street.</div></div>
+          <div class="vocab-card" data-vocab-term="cable" data-vocab-es="cable"><div class="vocab-word">cable</div><div class="vocab-es">cable</div><div class="vocab-colloc">use a cable</div><div class="vocab-ex">I use a cable to connect my laptop to the screen.</div></div>
+          <div class="vocab-card" data-vocab-term="charge" data-vocab-es="cargar"><div class="vocab-word">charge</div><div class="vocab-es">cargar</div><div class="vocab-colloc">charge them</div><div class="vocab-ex">These lights won't work until you charge them.</div></div>
+          <div class="vocab-card" data-vocab-term="wireless" data-vocab-es="inalámbrico"><div class="vocab-word">wireless</div><div class="vocab-es">inalámbrico</div><div class="vocab-colloc">wireless headphones</div><div class="vocab-ex">I wear wireless headphones when I run.</div></div>
+          <div class="vocab-card" data-vocab-term="durable" data-vocab-es="resistente"><div class="vocab-word">durable</div><div class="vocab-es">resistente</div><div class="vocab-colloc">durable enough for school</div><div class="vocab-ex">These shoes are durable enough for school.</div></div>
+          <div class="vocab-card" data-vocab-term="deception" data-vocab-es="engaño, no decepción"><div class="vocab-word">deception</div><div class="vocab-es">engaño, no decepción</div><div class="vocab-colloc">that claim was a deception</div><div class="vocab-ex">That claim was a deception because the shop knew the product was broken.</div></div>
+          <div class="vocab-card" data-vocab-term="headphones" data-vocab-es="audífonos"><div class="vocab-word">headphones</div><div class="vocab-es">audífonos</div><div class="vocab-colloc">the new wireless headphones</div><div class="vocab-ex">I tried the new wireless headphones on the train.</div></div>
+          <div class="vocab-card" data-vocab-term="pair" data-vocab-es="par"><div class="vocab-word">pair</div><div class="vocab-es">par</div><div class="vocab-colloc">the old pair</div><div class="vocab-ex">The old pair of shoes is still good for walking.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>

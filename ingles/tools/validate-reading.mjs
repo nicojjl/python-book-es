@@ -119,6 +119,51 @@ export function matchesKnownStem(rawToken, isKnown) {
   return false;
 }
 
+// TODO (Bloque 3): restaurar al menos un falso amigo en cada lección de esta lista.
+const TEMPORARY_TRAP_EXCEPTIONS = new Set(
+  [7, 8, 9].flatMap((unit) => [1, 2, 3, 4].map((lesson) => "b1-u" + unit + "-l" + lesson))
+);
+// TODO (Bloques 3 y 4): incorporar B1–C2 después de corregir sus tarjetas.
+const STRICT_VOCAB_LEVELS = new Set(["A1", "A2"]);
+
+function normalizedVocabText(markup) {
+  return markup.replace(/<[^>]+>/g, "")
+    .replace(/&(?:#39|#x27|apos);/gi, "'")
+    .replace(/&(?:#34|#x22|quot);/gi, '"')
+    .replace(/&(?:#32|#160|#xa0|nbsp);/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function vocabCardIssues(html, hints) {
+  const issues = [];
+  for (const card of html.matchAll(/<div\b[^>]*\bclass="vocab-card"[^>]*>/g)) {
+    const term = card[0].match(/\bdata-vocab-term="([^"]+)"/)?.[1].toLowerCase();
+    let depth = 1;
+    let end = html.length;
+    const start = card.index + card[0].length;
+    const tags = /<\/?div\b[^>]*>/g;
+    tags.lastIndex = start;
+    for (let tag = tags.exec(html); tag; tag = tags.exec(html)) {
+      depth += tag[0].startsWith("</") ? -1 : 1;
+      if (depth === 0) {
+        end = tag.index;
+        break;
+      }
+    }
+    const fields = new Map([...html.slice(start, end).matchAll(
+      /<div\b[^>]*\bclass="(vocab-colloc|vocab-ex)"[^>]*>([\s\S]*?)<\/div>/g
+    )].map(([, name, value]) => [name, normalizedVocabText(value)]));
+    const example = fields.get("vocab-ex");
+    const problems = [];
+    if (!fields.get("vocab-colloc")) problems.push("falta .vocab-colloc no vacío");
+    if (!example) problems.push("falta .vocab-ex no vacío");
+    else if (example === hints.get(term)) problems.push(".vocab-ex repite data-hint-en");
+    if (problems.length) issues.push((term ?? "(sin término)") + ": " + problems.join(", "));
+  }
+  return issues;
+}
+
 export function validateLessonHtml({
   html,
   lessonId,
@@ -193,11 +238,14 @@ export function validateLessonHtml({
   const newTerms = new Set();
   const trapTerms = new Set();
   const seenTerms = new Set();
+  const hints = new Map();
   for (const tag of glossMatches) {
     const termM = tag.match(/data-term="([^"]+)"/);
     const kindM = tag.match(/data-kind="([^"]+)"/);
     if (!termM) continue;
     const term = termM[1].toLowerCase();
+    const hint = normalizedVocabText(tag.match(/\bdata-hint-en="([^"]+)"/)?.[1] ?? "");
+    if (hint) hints.set(term, hint);
     const gKind = kindM ? kindM[1] : "new";
     if (gKind === "trap") trapTerms.add(term);
     else if (gKind === "seen") seenTerms.add(term);
@@ -205,6 +253,9 @@ export function validateLessonHtml({
   }
   const [minNew, maxNew] = effectiveRules.newGlosses;
   const [minTrap, maxTrap] = effectiveRules.trapGlosses;
+  if (kind === "lesson" && !(levelCode === "B1" && TEMPORARY_TRAP_EXCEPTIONS.has(lessonId))) {
+    assert.ok(minTrap >= 1, lessonId + ": trapGlosses debe exigir al menos un falso amigo");
+  }
   assert.ok(newTerms.size >= minNew && newTerms.size <= maxNew, `${lessonId}: glosas nuevas fuera de rango (${minNew}–${maxNew}): ${newTerms.size}`);
   assert.ok(trapTerms.size >= minTrap && trapTerms.size <= maxTrap, `${lessonId}: falsos amigos fuera de rango (${minTrap}–${maxTrap}): ${trapTerms.size}`);
 
@@ -279,6 +330,8 @@ export function validateLessonHtml({
       lessonLongest++;
     }
   }
+  assert.ok(lessonLongest <= Math.floor(qBlocks.length * 0.4),
+    lessonId + ": sesgo de longitud por archivo > 40 % (" + lessonLongest + "/" + qBlocks.length + ")");
   if (effectiveRules.requireNotGiven) {
     const hasNotGiven = qBlocks.some((q) => /not given/i.test(q[2]));
     assert.ok(hasNotGiven, `${lessonId}: en ${levelCode}+ se requiere al menos una pregunta True / False / Not Given`);
@@ -294,8 +347,14 @@ export function validateLessonHtml({
     `${lessonId}: .vocab-card (${[...vocabSet].sort().join(",")}) no coincide 1:1 con glosas (${[...expectedSet].sort().join(",")})`
   );
 
+  const vocabIssues = kind === "lesson" ? vocabCardIssues(html, hints) : [];
+  if (STRICT_VOCAB_LEVELS.has(levelCode)) {
+    assert.equal(vocabIssues.length, 0, lessonId + ": " + vocabIssues.join("; "));
+  }
+
   return {
     lessonId,
+    vocabIssues,
     totalWords,
     newCount: newTerms.size,
     trapCount: trapTerms.size,
@@ -375,6 +434,7 @@ function runMain() {
   let totalQuestions = 0;
   let totalLongestCorrect = 0;
   const unitStats = new Map();
+  const vocabWarnings = new Map();
 
   console.log(`=== VALIDACIÓN DE CONTRATO PEDAGÓGICO (${LESSON_ENTRIES.length} lecciones desde ingles/data/lessons.json) ===`);
 
@@ -398,6 +458,12 @@ function runMain() {
       taughtVocab,
       ngslLemmas: NGSL_LEMMAS,
     });
+    if (res.vocabIssues.length) {
+      const warning = vocabWarnings.get(entry.levelCode) ?? { files: 0, cards: 0 };
+      warning.files++;
+      warning.cards += res.vocabIssues.length;
+      vocabWarnings.set(entry.levelCode, warning);
+    }
     res.vocabTerms.forEach((t) => taughtVocab.add(t));
     totalQuestions += res.questions;
     totalLongestCorrect += res.lessonLongest;
@@ -415,6 +481,10 @@ function runMain() {
     );
   }
 
+  for (const [level, { files, cards }] of vocabWarnings) {
+    console.warn("  ⚠ " + level + ": " + cards + " tarjetas por corregir en " + files + " lecciones (Bloques 3–4)");
+  }
+
   // Sesgo por unidad (en unidades de >= 10 preguntas, p. ej. 3 lecciones x 5 preguntas)
   for (const [unitId, st] of unitStats.entries()) {
     if (st.questions >= 10) {
@@ -428,7 +498,7 @@ function runMain() {
 
   const biasPct = (100 * totalLongestCorrect) / Math.max(1, totalQuestions);
   assert.ok(biasPct <= 40.0, `Sesgo de longitud global demasiado alto: ${biasPct.toFixed(1)}% (> 40%)`);
-  console.log(`  ✅ Sesgo de longitud global y por unidad: ${totalLongestCorrect}/${totalQuestions} (${biasPct.toFixed(1)}%) <= 40%`);
+  console.log(`  ✅ Sesgo de longitud global, por unidad y por archivo: ${totalLongestCorrect}/${totalQuestions} (${biasPct.toFixed(1)}%) <= 40%`);
 
   // Autotest sintético del validador A2 (100–250 pal., NGSL banda inicial + A1 + cognados >= 98 %, 5 preguntas)
   {
@@ -444,7 +514,7 @@ function runMain() {
       .map((w) => `<button type="button" class="gloss-btn" data-kind="new" data-term="${w}" data-es="${w}" data-colloc="${w}">${w}</button>`)
       .join(" ") +
       ' <button type="button" class="gloss-btn" data-kind="trap" data-term="actual" data-es="real" data-colloc="actual">actual</button>';
-    const vocabHtml = [...glossWords, "actual"].map((w) => `<div class="vocab-card" data-vocab-term="${w}"></div>`).join("");
+    const vocabHtml = [...glossWords, "actual"].map((w) => `<div class="vocab-card" data-vocab-term="${w}"><div class="vocab-colloc">a phrase with ${w}</div><div class="vocab-ex">We read the word ${w} in class.</div></div>`).join("");
     // 115 palabras combinando A1 + banda inicial NGSL 1.2 (p. ej. yesterday, arrived, decided, company, service, problem, money, important, explain, office) + glosas
     const validA2Html = `<div class="microtext-body"><p>Yesterday morning, Ana arrived at the central station early because her train was ${glossHtml}. She decided to walk to the local office and explain the problem to the company service desk. People in the city often use public transport every day, and many students think it is important to check the time before they leave home. After work, she visited a quiet restaurant near the park, asked about the price, and paid with her card. Everything worked well and she returned home before night with enough energy to read a short story and plan her next week.</p></div>${fiveQs}${vocabHtml}`;
     const a2Ok = validateLessonHtml({
@@ -455,6 +525,24 @@ function runMain() {
       taughtVocab,
     });
     assert.ok(a2Ok.totalWords >= 100 && a2Ok.totalWords <= 250 && a2Ok.coverage >= 98.0);
+    const checkA2 = (html, overrides = {}) => validateLessonHtml({
+      html, lessonId: "a2-self-test", levelCode: "A2", taughtVocab,
+      rules: { ...manifest.levelRules.A2, ...overrides },
+    });
+    const biased = (n) => {
+      let count = 0;
+      return validA2Html.replace(/(<fieldset class="quiz-question" data-answer="([a-z])">)([\s\S]*?)<\/fieldset>/g,
+        (question, opening, answer, options) => count++ < n
+          ? opening + options.replace('value="' + answer + '" />', 'value="' + answer + '" /> explicación claramente más extensa ') + "</fieldset>"
+          : question);
+    };
+    assert.equal(checkA2(biased(2)).lessonLongest, 2);
+    assert.throws(() => checkA2(biased(3)), /sesgo de longitud por archivo/);
+    assert.throws(() => checkA2(validA2Html.replace(/<div class="vocab-colloc">[^<]+<\/div>/, "")), /falta \.vocab-colloc/);
+    assert.throws(() => checkA2(validA2Html.replace(
+      'data-term="journey"', 'data-term="journey" data-hint-en=" WE READ THE WORD JOURNEY IN CLASS. "'
+    )), /\.vocab-ex repite data-hint-en/);
+    assert.throws(() => checkA2(validA2Html, { trapGlosses: [0, 1] }), /trapGlosses debe exigir/);
     // Verificar que una lección A2 demasiado corta (< 100 pal.) sea rechazada
     assert.throws(
       () =>
@@ -558,6 +646,7 @@ function runMain() {
     const verify = (text, rules = {}, hasChecklist = true, levelCode = "B2") => validateLessonHtml({
       html: makeHtml(text, hasChecklist),
       lessonId: levelCode.toLowerCase() + "-self-test",
+      kind: "review",
       levelCode,
       rules: { questions: 0, requireNotGiven: false, newGlosses: [0, 0], trapGlosses: [0, 0], ...rules },
       baseKnown: new Set(),

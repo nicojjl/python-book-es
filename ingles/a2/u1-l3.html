@@ -37,6 +37,9 @@
       <section class="stage-card" aria-labelledby="stage-3">
         <span class="stage-badge">3 · Lectura</span>
         <h2 id="stage-3">Diario de ayer</h2>
+        <div class="reading-controls" role="toolbar" aria-label="Controles de lectura">
+          <button type="button" id="toggle-clean-reading-btn" class="ctrl-btn" aria-pressed="false">📖 Modo lectura limpia</button>
+        </div>
         <p>Selecciona una palabra subrayada para consultar su significado.</p>
         <div class="microtexts-grid">
           <div class="microtext-card">
@@ -101,15 +104,15 @@
         <span class="stage-badge">5 · Vocabulario</span>
         <h2 id="stage-5">Palabras clave</h2>
         <div class="vocab-grid">
-          <div class="vocab-card" data-vocab-term="finish" data-vocab-es="terminar"><div class="vocab-word">finish</div><div class="vocab-es">terminar</div></div>
-          <div class="vocab-card" data-vocab-term="fix" data-vocab-es="arreglar"><div class="vocab-word">fix</div><div class="vocab-es">arreglar</div></div>
-          <div class="vocab-card" data-vocab-term="mistake" data-vocab-es="error"><div class="vocab-word">mistake</div><div class="vocab-es">error</div></div>
-          <div class="vocab-card" data-vocab-term="explain" data-vocab-es="explicar"><div class="vocab-word">explain</div><div class="vocab-es">explicar</div></div>
-          <div class="vocab-card" data-vocab-term="clap" data-vocab-es="aplaudir"><div class="vocab-word">clap</div><div class="vocab-es">aplaudir</div></div>
-          <div class="vocab-card" data-vocab-term="smile" data-vocab-es="sonreír"><div class="vocab-word">smile</div><div class="vocab-es">sonreír</div></div>
-          <div class="vocab-card" data-vocab-term="tired" data-vocab-es="cansado"><div class="vocab-word">tired</div><div class="vocab-es">cansado</div></div>
-          <div class="vocab-card" data-vocab-term="yesterday" data-vocab-es="ayer"><div class="vocab-word">yesterday</div><div class="vocab-es">ayer</div></div>
-          <div class="vocab-card" data-vocab-term="embarrassed" data-vocab-es="avergonzado, no embarazado"><div class="vocab-word">embarrassed</div><div class="vocab-es">avergonzado, no embarazado</div></div>
+          <div class="vocab-card" data-vocab-term="finish" data-vocab-es="terminar"><div class="vocab-word">finish</div><div class="vocab-es">terminar</div><div class="vocab-colloc">finish the work</div><div class="vocab-ex">We can finish the work tomorrow.</div></div>
+          <div class="vocab-card" data-vocab-term="fix" data-vocab-es="arreglar"><div class="vocab-word">fix</div><div class="vocab-es">arreglar</div><div class="vocab-colloc">fix the problem</div><div class="vocab-ex">My brother showed me how to fix the problem.</div></div>
+          <div class="vocab-card" data-vocab-term="mistake" data-vocab-es="error"><div class="vocab-word">mistake</div><div class="vocab-es">error</div><div class="vocab-colloc">made a mistake</div><div class="vocab-ex">I made a mistake on the form.</div></div>
+          <div class="vocab-card" data-vocab-term="explain" data-vocab-es="explicar"><div class="vocab-word">explain</div><div class="vocab-es">explicar</div><div class="vocab-colloc">explain the change</div><div class="vocab-ex">Can you explain the change to the team?</div></div>
+          <div class="vocab-card" data-vocab-term="clap" data-vocab-es="aplaudir"><div class="vocab-word">clap</div><div class="vocab-es">aplaudir</div><div class="vocab-colloc">started to clap</div><div class="vocab-ex">The children started to clap when the song ended.</div></div>
+          <div class="vocab-card" data-vocab-term="smile" data-vocab-es="sonreír"><div class="vocab-word">smile</div><div class="vocab-es">sonreír</div><div class="vocab-colloc">started to smile</div><div class="vocab-ex">Jo started to smile when she saw her dog.</div></div>
+          <div class="vocab-card" data-vocab-term="tired" data-vocab-es="cansado"><div class="vocab-word">tired</div><div class="vocab-es">cansado</div><div class="vocab-colloc">I was tired</div><div class="vocab-ex">I was tired after the long walk.</div></div>
+          <div class="vocab-card" data-vocab-term="yesterday" data-vocab-es="ayer"><div class="vocab-word">yesterday</div><div class="vocab-es">ayer</div><div class="vocab-colloc">yesterday was the last day</div><div class="vocab-ex">Yesterday was the last day of our trip.</div></div>
+          <div class="vocab-card" data-vocab-term="embarrassed" data-vocab-es="avergonzado, no embarazado"><div class="vocab-word">embarrassed</div><div class="vocab-es">avergonzado, no embarazado</div><div class="vocab-colloc">I was embarrassed</div><div class="vocab-ex">I was embarrassed when I forgot her name.</div></div>
         </div>
         <button type="button" id="save-all-vocab-btn" class="ctrl-btn">Guardar las tarjetas en Leitner</button>
         <span id="save-vocab-status" class="status-bar" aria-live="polite"></span>
