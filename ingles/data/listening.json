@@ -539,8 +539,36 @@
         {
           "id": "listening-c1-u1",
           "kind": "unit",
-          "title": "Unidad 1 · Debates técnicos y arquitectura",
-          "lessons": []
+          "title": "Unidad 1 · Debates actuales, ironía y matices",
+          "lessons": [
+            {
+              "id": "ingles-listening-c1-u1-l1",
+              "lessonId": "listening-c1-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · IA en educación y evaluación",
+              "shortTitle": "L1 · IA y evaluación",
+              "file": "ingles/listening/c1/u1-l1.html",
+              "description": "Debate de 3 hablantes sobre herramientas de IA, detectores y evaluación de proceso (en-GB, en-US y en-CA)."
+            },
+            {
+              "id": "ingles-listening-c1-u1-l2",
+              "lessonId": "listening-c1-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Privacidad de datos vs comodidad",
+              "shortTitle": "L2 · Privacidad vs comodidad",
+              "file": "ingles/listening/c1/u1-l2.html",
+              "description": "Panel sobre privacidad, patrones oscuros y reidentificación en apps cotidianas (en-IE y en-IN)."
+            },
+            {
+              "id": "ingles-listening-c1-u1-l3",
+              "lessonId": "listening-c1-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Trabajo asíncrono frente a presencial",
+              "shortTitle": "L3 · Asíncrono vs presencial",
+              "file": "ingles/listening/c1/u1-l3.html",
+              "description": "Conversación directiva sobre mentoría, trabajo profundo y días ancla (en-AU y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-c1-u2",

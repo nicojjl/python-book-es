@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Listening C1 · Privacidad de datos vs comodidad</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/listening-player.js"></script>
+</head>
+<body data-listening-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="listening-lesson" data-listening-lesson="listening-c1-u1-l2">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · C1 · Ritmo fluido 1.0×</p>
+          <h1>Privacidad de datos frente a comodidad en apps cotidianas</h1>
+          <p><strong>Siobhan</strong> (<code>en-IE</code>, investigadora en privacidad) y <strong>Vikram</strong> (<code>en-IN</code>, arquitecto de producto) debaten dónde trazar la línea entre experiencias fluidas y recolección excesiva de datos.</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="c1-u1-l2-audio">
+          <h2 id="c1-u1-l2-audio">Actividad 1 · Panel de tecnología</h2>
+          <div data-listening-player aria-label="Panel C1 sobre privacidad de datos y comodidad en aplicaciones">
+            <div hidden>
+              <p class="turn-item" data-speaker="Vikram" data-accent="en-IN" data-pitch="0.95" data-rate="1.0">Thanks for inviting me on the panel, Siobhan. Let me start with an uncomfortable truth from product analytics: whenever an everyday transit or grocery app forces new users to wade through six permission screens before showing a single bus arrival, nearly half of them close the app and never come back. Convenience is not some sinister corporate trick—it is literally what keeps people using public-utility tools on a rainy morning.</p>
+              <p class="turn-item" data-speaker="Siobhan" data-accent="en-IE" data-pitch="1.08" data-rate="1.0">Hang on, Vikram—you are framing that as if the only two choices in software design are "six annoying pop-ups" or "quietly vacuuming up every GPS ping in the background." Nobody hates one-tap convenience; what we object to is dark patterns that make opting in effortless while burying data-sharing opt-outs seven menus deep. Yes, nothing screams "user empowerment" quite like a microscopic grey link labelled "manage legacy preferences."</p>
+              <p class="turn-item" data-speaker="Vikram" data-accent="en-IN" data-pitch="0.95" data-rate="1.0">Fair shot on the microscopic grey links—I hate deceptive consent banners as much as you do, and our design team actually banned them last year. Still, let's distinguish commercial ad brokers from routine operational telemetry. In our transit app, we strip user names, drop email addresses, and assign a rotating random token to commute routes so engineers can predict platform crowding. Calling anonymized aggregate flow "surveillance" feels like a stretch.</p>
+              <p class="turn-item" data-speaker="Siobhan" data-accent="en-IE" data-pitch="1.08" data-rate="1.0">Wait—let me stop you right on the word "anonymous." Our lab in Dublin audited three urban mobility datasets last year where names were stripped and account IDs were hashed. Yet by matching just three morning departure timestamps and two evening return stops, we uniquely re-identified eighty-four percent of commuters' home addresses within a single week. Everyday human commuting habits are practically unique digital fingerprints that follow predictable weekly schedules.</p>
+              <p class="turn-item" data-speaker="Vikram" data-accent="en-IN" data-pitch="0.95" data-rate="1.0">Wait a second—eighty-four percent of commuters re-identified from just three morning timestamps and two evening return stops? Are you telling me that happens even when the app rotates random tokens every single week?</p>
+              <p class="turn-item" data-speaker="Siobhan" data-accent="en-IE" data-pitch="1.08" data-rate="1.0">Even with weekly token rotation, because the origin and destination clusters stay virtually identical Monday through Friday. If an unscrupulous third-party broker buys or leaks that supposedly "anonymized" table, anyone with basic mapping tools can infer where a hospital nurse works, when a family apartment sits empty, or which medical clinic someone visits every Tuesday afternoon.</p>
+              <p class="turn-item" data-speaker="Vikram" data-accent="en-IN" data-pitch="0.95" data-rate="1.0">Okay, I have to concede the point there, Siobhan. I genuinely assumed hashing the user ID plus rotating weekly tokens broke any realistic re-identification risk. If spatial clustering still exposes home addresses with that level of accuracy, then storing raw coordinate histories in the cloud is a liability we should not be carrying in the first place.</p>
+              <p class="turn-item" data-speaker="Siobhan" data-accent="en-IE" data-pitch="1.08" data-rate="1.0">And the genuinely encouraging news for product teams is that you do not have to sacrifice speed, battery life, or usability to fix it. If the app computes favorite stops locally via on-device processing and only uploads coarse, city-block counts that auto-delete after thirty days, commuters get instant bus times without leaving a permanent breadcrumb trail.</p>
+              <p class="turn-item" data-speaker="Vikram" data-accent="en-IN" data-pitch="0.95" data-rate="1.0">Actually, shifting route history to on-device processing with automatic thirty-day deletion on server logs solves both problems at once—fast, frictionless onboarding for commuters and far less legal exposure for our engineering team. I am going to bring that architecture change to our security review on Friday morning.</p>
+              <p class="turn-item" data-speaker="Siobhan" data-accent="en-IE" data-pitch="1.08" data-rate="1.0">That is the kind of engineering pivot I love to hear: genuine convenience by design, where users get fast transit updates without treating privacy as an inconvenient legal afterthought.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir el panel y comprobar tus respuestas.</p></noscript>
+          </div>
+
+          <div class="listening-review listening-summary-drawer">
+            <button type="button" data-listening-review aria-expanded="false" aria-controls="c1-u1-l2-summary">¿No entendiste algo? Revisar resumen</button>
+            <div id="c1-u1-l2-summary" data-listening-summary hidden>
+              <h3>Resumen en español y subtexto</h3>
+              <ul>
+                <li><strong>Vikram</strong> defiende la comodidad inicial de las apps (los usuarios abandonan si ven 6 pantallas de permisos) y al principio cree que la telemetría con tokens rotativos es anónima e inofensiva.</li>
+                <li><strong>Siobhan</strong> critica con ironía los <em>dark patterns</em> ("user empowerment" en enlaces grises escondidos) y demuestra con un estudio de Dublín que 3 horarios de salida y 2 paradas bastan para reidentificar el 84 % de los domicilios.</li>
+                <li><strong>Vikram</strong> cambia de postura y acepta llevar a revisión de seguridad el procesamiento local en el dispositivo (<em>on-device processing</em>) y el borrado automático a 30 días.</li>
+              </ul>
+              <h3>Giros idiomáticos y matices</h3>
+              <dl>
+                <dt lang="en">vacuuming up</dt>
+                <dd>aspirar o recolectar datos masivamente sin discriminar</dd>
+                <dt lang="en">dark patterns</dt>
+                <dd>diseños engañosos que inducen al usuario a aceptar lo que no quiere</dd>
+                <dt lang="en">fair shot</dt>
+                <dd>crítica válida / golpe certero en un debate</dd>
+                <dt lang="en">breadcrumb trail</dt>
+                <dd>rastro digital continuo que permite reconstruir movimientos</dd>
+              </dl>
+              <details class="listening-transcript" data-listening-transcript>
+                <summary>Ver transcripción completa en inglés</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="c1-u1-l2-quiz">
+          <h2 id="c1-u1-l2-quiz">Actividad 2 · Subtexto, hechos y postura</h2>
+          <p>Responde las cinco preguntas sobre el panel de privacidad.</p>
+
+          <fieldset data-listening-question data-answer="sarcasm">
+            <legend>1. ¿Qué critica implícitamente Siobhan con su comentario irónico sobre «user empowerment»?</legend>
+            <label><input type="radio" name="c1u1l2-q1" value="speed" data-feedback="Aclara que nadie odia la rapidez con un toque; critica cómo se oculta el rechazo."> Que las apps cargan demasiado lento</label>
+            <label><input type="radio" name="c1u1l2-q1" value="sarcasm" data-feedback="Correcto: señala que esconden la opción de rechazar tras menús grises bajo una falsa idea de control."> Ocultar el rechazo</label>
+            <label><input type="radio" name="c1u1l2-q1" value="color" data-feedback="El color gris es solo un ejemplo de diseño engañoso, no una queja estética."> Que el diseño gris es poco elegante</label>
+            <label><input type="radio" name="c1u1l2-q1" value="free" data-feedback="No critica que la aplicación sea gratuita."> Que las apps gratuitas no funcionan</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="reid">
+            <legend>2. ¿Por qué cambia de opinión Vikram respecto a guardar rutas «anonimizadas» en la nube?</legend>
+            <label><input type="radio" name="c1u1l2-q2" value="fine" data-feedback="No menciona ninguna multa regulatoria reciente, sino el hallazgo técnico del laboratorio."> Teme una multa inmediata</label>
+            <label><input type="radio" name="c1u1l2-q2" value="reid" data-feedback="Correcto: comprende que pocos puntos horarios bastan para reidentificar el 84 % de los hogares."> Reidentificación por horarios</label>
+            <label><input type="radio" name="c1u1l2-q2" value="cost" data-feedback="No argumenta ahorro de almacenamiento en la nube, sino reducción de riesgo legal y privacidad."> La nube es demasiado cara</label>
+            <label><input type="radio" name="c1u1l2-q2" value="users" data-feedback="Los usuarios ni siquiera sabían que los tokens rotativos seguían siendo rastreables."> Los usuarios protestaron en redes</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="true">
+            <legend>3. Vikram decide proponer el procesamiento en el dispositivo con borrado automático a los treinta días en la revisión del viernes.</legend>
+            <label><input type="radio" name="c1u1l2-q3" value="true" data-feedback="Correcto: confirma que llevará ese cambio de arquitectura a la revisión de seguridad del viernes."> Verdadero</label>
+            <label><input type="radio" name="c1u1l2-q3" value="false" data-feedback="Vikram sí adopta exactamente esa propuesta en su penúltimo turno."> Falso</label>
+            <label><input type="radio" name="c1u1l2-q3" value="not-given" data-feedback="El compromiso y el día (viernes) aparecen explícitamente."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>4. Siobhan cuenta que su propia aplicación bancaria sufrió una filtración masiva de datos el invierno pasado.</legend>
+            <label><input type="radio" name="c1u1l2-q4" value="true" data-feedback="En ningún turno habla de su banco ni de una filtración personal."> Verdadero</label>
+            <label><input type="radio" name="c1u1l2-q4" value="false" data-feedback="Tampoco niega haber sufrido una filtración; el tema bancario no se menciona."> Falso</label>
+            <label><input type="radio" name="c1u1l2-q4" value="not-given" data-feedback="Correcto: menciona un estudio de movilidad en Dublín, nunca una app bancaria propia."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="on" data-correct-feedback="Correcto: «on-device processing» procesa los datos localmente en el teléfono sin subir el historial bruto." data-incorrect-feedback="Escucha los dos últimos turnos: «locally via ____-device processing».">
+            <legend>5. Completa el término técnico de privacidad que ambos respaldan al cierre: «____-device processing».</legend>
+            <label for="c1u1l2-term">Prefijo que falta (en inglés)</label>
+            <input id="c1u1l2-term" type="text" autocomplete="off" spellcheck="false" maxlength="20">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
