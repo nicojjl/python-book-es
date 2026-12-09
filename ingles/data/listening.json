@@ -278,7 +278,35 @@
           "id": "listening-b1-u1",
           "kind": "unit",
           "title": "Unidad 1 · Experiencia laboral y estudio",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-b1-u1-l1",
+              "lessonId": "listening-b1-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Primera llamada de RR. HH.",
+              "shortTitle": "L1 · Llamada de RR. HH.",
+              "file": "ingles/listening/b1/u1-l1.html",
+              "description": "Llamada filtro de RR. HH. sobre experiencia, horario híbrido y expectativas (en-GB y en-IN, con Not Given)."
+            },
+            {
+              "id": "ingles-listening-b1-u1-l2",
+              "lessonId": "listening-b1-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Primer día y herramientas internas",
+              "shortTitle": "L2 · Primer día de trabajo",
+              "file": "ingles/listening/b1/u1-l2.html",
+              "description": "Inducción del primer día: presentación del equipo y uso de Slack, Notion y Jira (en-US y en-AU, con Not Given)."
+            },
+            {
+              "id": "ingles-listening-b1-u1-l3",
+              "lessonId": "listening-b1-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Pedir días libres y coordinar reemplazo",
+              "shortTitle": "L3 · Días libres y reemplazo",
+              "file": "ingles/listening/b1/u1-l3.html",
+              "description": "Coordinación de tres días libres y traspaso de tareas entre colegas (en-CA y en-IE, con Not Given)."
+            }
+          ]
         },
         {
           "id": "listening-b1-u2",
