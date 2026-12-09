@@ -193,6 +193,40 @@
           ]
         },
         {
+          "id": "listening-a2-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Citas médicas, planes y fin de semana",
+          "lessons": [
+            {
+              "id": "ingles-listening-a2-u3-l1",
+              "lessonId": "listening-a2-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Reagendar una hora médica",
+              "shortTitle": "L1 · Reagendar hora médica",
+              "file": "ingles/listening/a2/u3-l1.html",
+              "description": "Llama a una clínica para reagendar una hora dental por resfrío (en-US y en-GB)."
+            },
+            {
+              "id": "ingles-listening-a2-u3-l2",
+              "lessonId": "listening-a2-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Organizar salida con going to",
+              "shortTitle": "L2 · Planes con going to",
+              "file": "ingles/listening/a2/u3-l2.html",
+              "description": "Organiza una salida al cine o caminata usando going to (en-AU y en-US)."
+            },
+            {
+              "id": "ingles-listening-a2-u3-l3",
+              "lessonId": "listening-a2-u3-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Contar qué hiciste el fin de semana",
+              "shortTitle": "L3 · Fin de semana pasado",
+              "file": "ingles/listening/a2/u3-l3.html",
+              "description": "Conversa en el almuerzo sobre actividades del fin de semana pasado (en-GB y en-CA)."
+            }
+          ]
+        },
+        {
           "id": "listening-a2-repaso-1",
           "kind": "review",
           "title": "Repaso A2 · Planes e indicaciones",
