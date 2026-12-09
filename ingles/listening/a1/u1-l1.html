@@ -6,28 +6,108 @@
   <title>Inglés · Listening A1 · En la estación</title>
   <link rel="stylesheet" href="../../css/themes.css" />
   <link rel="stylesheet" href="../../css/base.css" />
-  <link rel="stylesheet" href="../../css/lectura-inline.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
   <script defer src="../../js/listening-player.js"></script>
 </head>
 <body data-listening-standalone>
   <main class="reading-main">
     <article class="lesson-article">
-      <header class="lesson-header">
-        <p class="stage-badge">Listening · A1</p>
-        <h1>En la estación</h1>
-        <p>Escucha a Maya y Liam. ¿A qué hora sale el tren? ¿De qué andén sale?</p>
-      </header>
-      <section data-listening-player aria-label="Conversación en la estación">
-        <div hidden>
-          <p class="turn-item" data-speaker="Maya" data-accent="en-GB" data-pitch="1.1" data-rate="0.9">Excuse me. Is this the train to Oxford?</p>
-          <p class="turn-item" data-speaker="Liam" data-accent="en-US" data-pitch="0.9" data-rate="0.9">No. Your train leaves from platform three.</p>
-          <p class="turn-item" data-speaker="Maya" data-accent="en-GB" data-pitch="1.1" data-rate="0.9">Thank you. What time does it leave?</p>
-          <p class="turn-item" data-speaker="Liam" data-accent="en-US" data-pitch="0.9" data-rate="0.9">It leaves at ten fifteen. You still have time.</p>
-          <p class="turn-item" data-speaker="Maya" data-accent="en-GB" data-pitch="1.1" data-rate="0.9">Great. Is platform three far?</p>
-          <p class="turn-item" data-speaker="Liam" data-accent="en-US" data-pitch="0.9" data-rate="0.9">No. Walk straight ahead and turn left.</p>
-        </div>
-        <noscript><p>Activa JavaScript para reproducir esta conversación.</p></noscript>
-      </section>
+      <div class="listening-lesson" data-listening-lesson="listening-a1-u1-l1">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · A1</p>
+          <h1>En la estación</h1>
+          <p>Maya (Reino Unido) y Liam (EE. UU.) hablan en una estación de tren. Escucha para identificar el destino, la hora de salida y el andén.</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="station-audio-title">
+          <h2 id="station-audio-title">Actividad 1 · Conversación en audio</h2>
+          <div data-listening-player aria-label="Conversación en la estación">
+            <div hidden>
+              <p class="turn-item" data-speaker="Maya" data-accent="en-GB" data-pitch="1.1" data-rate="0.9">Excuse me. Is this the train to Oxford?</p>
+              <p class="turn-item" data-speaker="Liam" data-accent="en-US" data-pitch="0.9" data-rate="0.9">No. Your train leaves from platform three.</p>
+              <p class="turn-item" data-speaker="Maya" data-accent="en-GB" data-pitch="1.1" data-rate="0.9">Thank you. What time does it leave?</p>
+              <p class="turn-item" data-speaker="Liam" data-accent="en-US" data-pitch="0.9" data-rate="0.9">It leaves at ten fifteen. You still have time.</p>
+              <p class="turn-item" data-speaker="Maya" data-accent="en-GB" data-pitch="1.1" data-rate="0.9">Great. Is platform three far?</p>
+              <p class="turn-item" data-speaker="Liam" data-accent="en-US" data-pitch="0.9" data-rate="0.9">No. Walk straight ahead and turn left.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir la conversación y comprobar tus respuestas.</p></noscript>
+          </div>
+
+          <div class="listening-review">
+            <button type="button" data-listening-review aria-expanded="false" aria-controls="station-summary">¿No entendiste algo? Revisar resumen</button>
+            <div id="station-summary" data-listening-summary hidden>
+              <h3>Resumen en español</h3>
+              <ul>
+                <li>Maya pregunta si ese es el tren a Oxford. Liam le dice que el tren a Oxford sale del andén tres.</li>
+                <li>El tren sale a las diez y cuarto. Maya aún tiene tiempo.</li>
+                <li>El andén está cerca. Hay que seguir derecho y girar a la izquierda.</li>
+              </ul>
+              <h3>Frases clave escuchadas</h3>
+              <dl>
+                <dt lang="en">What time does it leave?</dt>
+                <dd>¿A qué hora sale?</dd>
+                <dt lang="en">You still have time.</dt>
+                <dd>Todavía tienes tiempo.</dd>
+                <dt lang="en">Walk straight ahead and turn left.</dt>
+                <dd>Sigue derecho y gira a la izquierda.</dd>
+              </dl>
+              <details class="listening-transcript" data-listening-transcript>
+                <summary>Ver transcripción completa en inglés</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="station-quiz-title">
+          <h2 id="station-quiz-title">Actividad 2 · Comprueba lo que entendiste</h2>
+          <p>Responde las cinco preguntas y comprueba tus respuestas. Puedes corregirlas y volver a intentarlo.</p>
+
+          <fieldset data-listening-question data-answer="oxford">
+            <legend>1. ¿A qué ciudad quiere viajar Maya?</legend>
+            <label><input type="radio" name="station-q1" value="london" data-feedback="Maya no menciona Londres. Escucha el nombre después de «the train to»."> Londres</label>
+            <label><input type="radio" name="station-q1" value="oxford" data-feedback="Maya pregunta por el tren a Oxford en el primer turno."> Oxford</label>
+            <label><input type="radio" name="station-q1" value="york" data-feedback="York no aparece en la conversación. Repite el primer turno para distinguir el nombre."> York</label>
+            <label><input type="radio" name="station-q1" value="bristol" data-feedback="El destino no es Bristol. Maya dice «Oxford» al final de la pregunta."> Bristol</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="three">
+            <legend>2. ¿De qué andén sale el tren?</legend>
+            <label><input type="radio" name="station-q2" value="one" data-feedback="Liam no dice «platform one». Repite el número después de «platform»."> Andén uno</label>
+            <label><input type="radio" name="station-q2" value="two" data-feedback="El número del andén no es «two». Liam dice «platform three»."> Andén dos</label>
+            <label><input type="radio" name="station-q2" value="three" data-feedback="Liam indica «platform three» y Maya vuelve a mencionar ese andén."> Andén tres</label>
+            <label><input type="radio" name="station-q2" value="four" data-feedback="El número que sigue a «platform» es «three», no «four»."> Andén cuatro</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>3. El andén queda lejos.</legend>
+            <label><input type="radio" name="station-q3" value="true" data-feedback="Maya pregunta si queda lejos. La respuesta de Liam empieza con «No»."> Verdadero</label>
+            <label><input type="radio" name="station-q3" value="false" data-feedback="Liam responde que no queda lejos y explica cómo llegar."> Falso</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="true">
+            <legend>4. Para llegar, Maya debe girar a la izquierda.</legend>
+            <label><input type="radio" name="station-q4" value="true" data-feedback="La última instrucción de Liam es «turn left»."> Verdadero</label>
+            <label><input type="radio" name="station-q4" value="false" data-feedback="Escucha el final del último turno. «Left» indica izquierda."> Falso</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="10:15|ten fifteen" data-correct-feedback="«Ten fifteen» son las 10:15." data-incorrect-feedback="Repite el cuarto turno y escucha qué número dice Liam después de «ten».">
+            <legend>5. Completa la hora de salida.</legend>
+            <label for="station-time">Hora en formato HH:MM o en palabras en inglés</label>
+            <input id="station-time" type="text" autocomplete="off" spellcheck="false" maxlength="30">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
     </article>
   </main>
 </body>

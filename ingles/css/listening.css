@@ -1,0 +1,109 @@
+/* Plantilla común de Listening para la SPA y las páginas independientes. */
+.listening-lesson {
+  color: var(--fg);
+}
+
+.listening-audio-card,
+.listening-exercises {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  margin-block: 1.25rem;
+  background: var(--code-card-bg);
+}
+
+[data-listening-player] .listening-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  padding: .7rem .9rem;
+  border-radius: 1.4rem;
+  background: var(--topbar-bg, var(--callout-bg));
+  border: 1px solid var(--border);
+}
+
+:is(.listening-lesson, [data-listening-player]) :is(button, select, summary, input) {
+  font: inherit;
+  color: var(--fg);
+}
+
+:is(.listening-lesson, [data-listening-player]) :is(button, select, input[type="text"]) {
+  border: 1px solid var(--control-border);
+  border-radius: .65rem;
+  padding: .35rem .65rem;
+  max-inline-size: 100%;
+  background: var(--bg);
+}
+
+:is(.listening-lesson, [data-listening-player]) :is(button, summary) {
+  cursor: pointer;
+}
+
+:is(.listening-lesson, [data-listening-player]) :is(button, select, summary, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[data-listening-player] progress {
+  inline-size: 100%;
+  block-size: .65rem;
+  accent-color: var(--accent);
+}
+
+.listening-current,
+.listening-transcript summary {
+  font-weight: 700;
+}
+
+.listening-voices {
+  color: var(--fg-muted);
+  font-size: .9em;
+}
+
+.listening-review {
+  margin-block-start: 1rem;
+  text-align: start;
+}
+
+.listening-review [data-listening-summary] {
+  margin-block-start: .75rem;
+  padding: .75rem;
+  border-inline-start: .2rem solid var(--callout-border);
+  background: var(--callout-bg);
+}
+
+[data-listening-transcript] [aria-current="true"],
+.listening-transcript [aria-current="true"] {
+  border-inline-start: .2rem solid var(--accent);
+  padding-inline-start: .5rem;
+}
+
+.listening-exercises fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  padding: .75rem;
+  margin-block: .8rem;
+}
+
+.listening-exercises legend {
+  font-weight: 700;
+}
+
+.listening-exercises fieldset label {
+  display: block;
+  margin-block: .35rem;
+}
+
+.listening-feedback {
+  margin-block: .35rem 0;
+}
+
+.listening-feedback[data-result="correct"] {
+  color: var(--success, var(--fg));
+}
+
+.listening-feedback[data-result="incorrect"] {
+  color: var(--danger, var(--fg));
+}

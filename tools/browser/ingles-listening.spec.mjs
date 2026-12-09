@@ -25,7 +25,8 @@ test("Listening alterna voces, permite pausar y cancela al salir de la SPA", asy
   await page.addInitScript(mockSpeech);
   await page.goto("/index.html#ingles-listening-a1-u1-l1");
   const player = page.locator("[data-listening-player]");
-  const transcript = player.getByText("Excuse me. Is this the train to Oxford?", { exact: true });
+  const article = page.locator("#chapter-article");
+  const transcript = article.getByText("Excuse me. Is this the train to Oxford?", { exact: true });
   await expect(player.getByRole("status")).toHaveText(/Turno 1 de 6 · Maya · Reino Unido/);
   await expect(transcript).toBeHidden();
   await page.evaluate(() => {
@@ -51,9 +52,10 @@ test("Listening alterna voces, permite pausar y cancela al salir de la SPA", asy
   expect(latest.lang).toBe("en-GB");
   expect(latest.pitch).toBe(0.9);
   expect(latest.rate).toBeCloseTo(0.675);
-  await player.getByText("Transcripción", { exact: true }).click();
+  await page.getByRole("button", { name: "¿No entendiste algo? Revisar resumen" }).click();
+  await page.getByText("Ver transcripción completa en inglés", { exact: true }).click();
   await expect(transcript).toBeVisible();
-  await expect(player.locator('li[aria-current="true"]')).toContainText("Liam");
+  await expect(article.locator('li[aria-current="true"]')).toContainText("Liam");
   await player.getByRole("button", { name: "Reiniciar" }).click();
   await expect(player.getByRole("status")).toContainText("Turno 1 de 6");
   const beforeExit = await page.evaluate(() => speechSynthesis.cancels);
@@ -92,6 +94,60 @@ test("La transcripción queda disponible sin síntesis de voz", async ({ page })
   await page.goto("/ingles/listening/a1/u1-l1.html");
   const player = page.locator("[data-listening-player]");
   await expect(player.getByRole("button", { name: /Reproducir/ })).toBeDisabled();
-  await player.getByText("Transcripción", { exact: true }).click();
-  await expect(player.getByText(/Excuse me/)).toBeVisible();
+  await page.getByRole("button", { name: "¿No entendiste algo? Revisar resumen" }).click();
+  await page.getByText("Ver transcripción completa en inglés", { exact: true }).click();
+  await expect(page.getByText(/Excuse me/)).toBeVisible();
+});
+
+test("El resumen es opcional y el quiz guarda un respaldo desde la SPA", async ({ page }) => {
+  await page.goto("/index.html#ingles-listening-a1-u1-l1");
+  const article = page.locator("#chapter-article");
+  const summary = article.getByRole("button", { name: "¿No entendiste algo? Revisar resumen" });
+  const panel = article.locator("#station-summary");
+  await expect(summary).toHaveAttribute("aria-controls", "station-summary");
+  await expect(panel).toBeHidden();
+  await summary.click();
+  await expect(summary).toHaveAttribute("aria-expanded", "true");
+  await expect(panel.getByText("Frases clave escuchadas")).toBeVisible();
+  const transcript = panel.locator("[data-listening-transcript]");
+  await expect(transcript).not.toHaveAttribute("open", "");
+  await summary.click();
+  await expect(panel).toBeHidden();
+
+  const quiz = article.locator("[data-listening-quiz]");
+  const questions = quiz.getByRole("group");
+  await expect(questions).toHaveCount(5);
+  await expect(questions.nth(0).getByRole("radio")).toHaveCount(4);
+  await expect(questions.nth(1).getByRole("radio")).toHaveCount(4);
+  await questions.nth(0).getByRole("radio", { name: "Londres" }).check();
+  await quiz.getByRole("button", { name: "Comprobar respuestas" }).click();
+  await expect(questions.nth(0)).toContainText("Maya no menciona Londres");
+  await expect(quiz.locator("[data-listening-result]")).toContainText("Preguntas sin responder: 4");
+  expect(await page.evaluate(() => localStorage.getItem("readbook_listening_completed_v1"))).toBeNull();
+
+  await questions.nth(0).getByRole("radio", { name: "Oxford" }).check();
+  await questions.nth(1).getByRole("radio", { name: "Andén tres" }).check();
+  await questions.nth(2).getByRole("radio", { name: "Falso" }).check();
+  await questions.nth(3).getByRole("radio", { name: "Verdadero" }).check();
+  await quiz.getByRole("textbox").fill("  TEN   FIFTEEN  ");
+  await quiz.getByRole("button", { name: "Comprobar respuestas" }).click();
+  await expect(quiz.locator("[data-listening-result]")).toHaveText("5/5 respuestas correctas.");
+  await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
+  await expect(page.locator("#mark-complete-btn")).toHaveAttribute("aria-pressed", "true");
+
+  const downloaded = page.waitForEvent("download");
+  await page.locator("#export-progress-btn").click();
+  const stream = await (await downloaded).createReadStream();
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const backup = Buffer.concat(chunks).toString("utf8");
+  expect(JSON.parse(backup).readbook.listeningCompleted).toEqual(["listening-a1-u1-l1"]);
+  expect(await page.evaluate((payload) => {
+    window.ReadBook.storage.clearGroups("progress");
+    window.PyBook.updateProgressUI();
+    return window.PyBook.backup.createUiController().importProgressFromJson(payload);
+  }, backup)).toEqual({ ok: true });
+  await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
+  await page.reload();
+  await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
 });

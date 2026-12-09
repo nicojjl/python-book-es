@@ -25,6 +25,7 @@ test("ReadBook.storage usa únicamente claves readbook_* sin claves de Python", 
     "readbook_diagnostic_v1",
     "readbook_fov_v1",
     "readbook_leitner_v1",
+    "readbook_listening_completed_v1",
     "readbook_theme_v1",
   ]);
   assert.ok(keys.every((k) => k.startsWith("readbook_")));
@@ -146,4 +147,25 @@ test("El respaldo de inglés restaura el diagnóstico y conserva compatibilidad 
   assert.deepEqual(storageMod.get(key), diagnostic);
 });
 
+
+test("El respaldo de inglés restaura Listening y admite respaldos anteriores", () => {
+  const adapter = storageMod.createEvalAdapter();
+  const key = evalMod.PROGRESS_KEYS.listeningCompleted;
+  assert.equal(key, storageMod.KEYS.LISTENING_COMPLETED.key);
+  storageMod.remove(key);
+  const legacy = evalMod.exportProgressSnapshot(adapter);
+  assert.equal(Object.hasOwn(JSON.parse(legacy), "listeningCompleted"), false);
+  const completed = ["listening-a1-u1-l1"];
+  storageMod.set(key, completed);
+  const snapshot = evalMod.exportProgressSnapshot(adapter);
+  assert.deepEqual(JSON.parse(snapshot).listeningCompleted, completed);
+  storageMod.clearGroups("progress");
+  assert.equal(storageMod.get(key), null);
+  assert.equal(evalMod.importProgressSnapshot(snapshot, adapter).ok, true);
+  assert.equal(evalMod.importProgressSnapshot(legacy, adapter).ok, true);
+  assert.deepEqual(storageMod.get(key), completed);
+  const invalid = { ...JSON.parse(snapshot), listeningCompleted: [42] };
+  assert.equal(evalMod.importProgressSnapshot(JSON.stringify(invalid), adapter).ok, false);
+  assert.deepEqual(storageMod.get(key), completed);
+});
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);

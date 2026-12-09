@@ -1,12 +1,12 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "09c7ce7cfa";
+const CACHE_VERSION = "d1eb51cdbf";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=462d959a",
+  "app.js?v=3478eed2",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=fe923a43",
+  "data/manifest.js?v=2212ef02",
   "index.html",
   "ingles/a1-u1-l2.html",
   "ingles/a1-u1-l3.html",
@@ -246,6 +246,7 @@ const PRECACHE_SHELL = [
   "ingles/css/base.css",
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
+  "ingles/css/listening.css",
   "ingles/css/themes.css",
   "ingles/data/cognates.json",
   "ingles/data/lessons.json",
@@ -253,14 +254,14 @@ const PRECACHE_SHELL = [
   "ingles/diagnostico.html",
   "ingles/index.html",
   "ingles/js/eval.js",
-  "ingles/js/eval.js?v=856ab345",
+  "ingles/js/eval.js?v=40c2094e",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
   "ingles/js/storage.js",
-  "ingles/js/storage.js?v=ce6616c1",
+  "ingles/js/storage.js?v=15fc0a44",
   "ingles/listening/a1/u1-l1.html",
   "js/algo-sorter-logic.js?v=862e4127",
-  "js/backup.js?v=0bc106e3",
+  "js/backup.js?v=63a3afaa",
   "js/eval.js?v=c5f48597",
   "js/highlighter.js?v=0e0af63f",
   "js/hints-logic.js?v=6bbbc890",
@@ -336,7 +337,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=2551c09f",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=a7e76a8c",
+  "data/search-index.json?v=996072f2",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",

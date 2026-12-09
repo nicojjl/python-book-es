@@ -49,7 +49,7 @@
       || candidates[0];
   }
 
-  function createPlayer(player, turns) {
+  function createPlayer(player, turns, lesson, transcriptPanel) {
     const synth = root.speechSynthesis;
     const supported = Boolean(synth && root.SpeechSynthesisUtterance);
     const listeners = new AbortController();
@@ -74,10 +74,10 @@
       <p class="listening-current" role="status" aria-atomic="true"></p>
       <p class="listening-voices"></p>
       <p class="listening-error" role="alert" hidden></p>
-      <details class="listening-transcript">
+      ${lesson ? "" : `<details class="listening-transcript">
         <summary>Transcripción</summary>
         <ol></ol>
-      </details>
+      </details>`}
     `;
     const play = player.querySelector('[data-control="play"]');
     const restart = player.querySelector('[data-control="restart"]');
@@ -87,8 +87,9 @@
     const current = player.querySelector(".listening-current");
     const voiceStatus = player.querySelector(".listening-voices");
     const error = player.querySelector(".listening-error");
-    const transcript = player.querySelector("ol");
-    const items = turns.map((turn) => {
+    const transcript = transcriptPanel?.querySelector("ol") || player.querySelector("ol");
+    transcript?.replaceChildren();
+    const items = transcript ? turns.map((turn) => {
       const item = transcript.ownerDocument.createElement("li");
       const label = transcript.ownerDocument.createElement("strong");
       label.textContent = turn.speaker;
@@ -98,7 +99,7 @@
       item.append(label, " — ", text);
       transcript.append(item);
       return item;
-    });
+    }) : [];
 
     function render() {
       play.textContent = state === "playing" ? "⏸ Pausar" : "▶ Reproducir";
@@ -211,14 +212,83 @@
     };
   }
 
+  function mountLesson(lesson, onProgress) {
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    const review = lesson.querySelector("[data-listening-review]");
+    const summary = lesson.querySelector("[data-listening-summary]");
+    if (review && summary) {
+      review.addEventListener("click", () => {
+        const expanded = summary.hidden;
+        summary.hidden = !expanded;
+        review.setAttribute("aria-expanded", String(expanded));
+        if (!expanded) summary.querySelector("[data-listening-transcript]")?.removeAttribute("open");
+      }, options);
+    }
+
+    const quiz = lesson.querySelector("[data-listening-quiz]");
+    if (quiz) {
+      const questions = [...quiz.querySelectorAll("[data-listening-question]")];
+      const result = quiz.querySelector("[data-listening-result]");
+      const completion = quiz.querySelector("[data-listening-completion]");
+      const storage = root.ReadBook?.storage;
+      const key = storage?.KEYS.LISTENING_COMPLETED.key;
+      const id = lesson.dataset.listeningLesson;
+      const normalize = (answer) => answer.trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*:\s*/g, ":");
+      const completed = () => new Set(storage?.getListeningCompleted() || []);
+
+      refreshProgress = () => {
+        if (completion) {
+          completion.textContent = completed().has(id) ? "✓ Lección completada." : "";
+        }
+      };
+      refreshProgress();
+
+      quiz.addEventListener("submit", (event) => {
+        event.preventDefault();
+        let hits = 0;
+        let blanks = 0;
+        for (const question of questions) {
+          const entry = question.querySelector("input:checked, input[type='text']");
+          const value = normalize(entry?.value || "");
+          const feedback = question.querySelector("[data-listening-feedback]");
+          const correct = value !== "" && question.dataset.answer.split("|").some((answer) => normalize(answer) === value);
+          if (correct) hits++;
+          if (!value) blanks++;
+          feedback.dataset.result = correct ? "correct" : "incorrect";
+          if (!value) feedback.textContent = "Responde esta pregunta para continuar.";
+          else {
+            const explanation = entry.dataset.feedback || (correct
+              ? question.dataset.correctFeedback : question.dataset.incorrectFeedback);
+            feedback.textContent = [correct ? "Correcto." : "Revisa tu respuesta.", explanation].filter(Boolean).join(" ");
+          }
+        }
+        if (result) result.textContent = `${hits}/${questions.length} respuestas correctas.${blanks ? ` Preguntas sin responder: ${blanks}.` : ""}`;
+        if (questions.length && hits === questions.length && id && storage && key) {
+          const ids = completed();
+          ids.add(id);
+          if (storage.set(key, [...ids])) {
+            refreshProgress();
+            onProgress?.();
+          } else if (completion) completion.textContent = "No se pudo guardar el progreso.";
+        }
+      }, options);
+    }
+    return () => {
+      listeners.abort();
+      refreshProgress = () => {};
+    };
+  }
+
   const sourceTurns = new WeakMap();
   let dispose = null;
+  let refreshProgress = () => {};
   function stop() {
     dispose?.();
     dispose = null;
   }
 
-  function mount(scope = root.document) {
+  function mount(scope = root.document, onProgress) {
     stop();
     const player = scope?.matches?.(selector) ? scope : scope?.querySelector(selector);
     if (!player) return;
@@ -234,12 +304,22 @@
       player.textContent = "Esta actividad aún no tiene turnos de audio.";
       return;
     }
-    dispose = createPlayer(player, turns);
+    const lesson = player.closest("[data-listening-lesson]");
+    const transcriptPanel = lesson?.querySelector("[data-listening-transcript]");
+    const stopAudio = createPlayer(player, turns, lesson, transcriptPanel);
+    const stopLesson = lesson && mountLesson(lesson, onProgress);
+    dispose = () => {
+      stopAudio();
+      stopLesson?.();
+    };
   }
 
   if (root.document) {
     const mountStandalone = () => {
-      if (root.document.body?.hasAttribute("data-listening-standalone")) mount();
+      if (!root.document.body?.hasAttribute("data-listening-standalone")) return;
+      const theme = root.ReadBook?.storage?.getTheme();
+      if (theme) root.document.documentElement.dataset.theme = theme;
+      mount();
     };
     if (root.document.readyState === "loading") {
       root.document.addEventListener("DOMContentLoaded", mountStandalone, { once: true });
@@ -250,5 +330,5 @@
     });
   }
 
-  return { mount, stop };
+  return { mount, stop, refreshProgress: () => refreshProgress() };
 });

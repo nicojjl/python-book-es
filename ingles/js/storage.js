@@ -15,6 +15,7 @@
   const KEYS = Object.freeze({
     LEITNER: { key: "readbook_leitner_v1", group: "progress", schemaVersion: 1 },
     COMPLETED: { key: "readbook_completed_v1", group: "progress", schemaVersion: 1 },
+    LISTENING_COMPLETED: { key: "readbook_listening_completed_v1", group: "progress", schemaVersion: 1 },
     DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 1 },
     THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
     FOV: { key: "readbook_fov_v1", group: "prefs", schemaVersion: 1 },
@@ -82,6 +83,15 @@
     }
   }
 
+  function getListeningCompleted() {
+    const stored = get(KEYS.LISTENING_COMPLETED.key);
+    if (Array.isArray(stored)) return stored;
+    const legacy = get(KEYS.COMPLETED.key, []);
+    return Array.isArray(legacy)
+      ? legacy.filter((id) => typeof id === "string" && id.startsWith("listening-"))
+      : [];
+  }
+
   function getTheme() {
     const shared = get(SHARED_THEME_KEY);
     if (THEMES.has(shared)) return shared;
@@ -132,6 +142,7 @@
     remove,
     clearGroups,
     getTheme,
+    getListeningCompleted,
     setTheme,
     createEvalAdapter,
   };

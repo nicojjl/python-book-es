@@ -169,13 +169,19 @@
     return `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.32"/></svg>`;
   }
 
-  function getInglesCompletedSet() {
-    const stored = window.ReadBook?.storage?.get("readbook_completed_v1", []);
+  function inglesCompletionKey(track) {
+    const keys = window.ReadBook?.storage?.KEYS;
+    return (track === "listening" ? keys?.LISTENING_COMPLETED : keys?.COMPLETED)?.key;
+  }
+
+  function getInglesCompletedSet(track) {
+    const storage = window.ReadBook?.storage;
+    const stored = track === "listening" ? storage?.getListeningCompleted() : storage?.get(inglesCompletionKey(track), []);
     return new Set(Array.isArray(stored) ? stored : []);
   }
 
-  function saveInglesCompletedSet(set) {
-    window.ReadBook?.storage?.set("readbook_completed_v1", [...set]);
+  function saveInglesCompletedSet(set, track) {
+    window.ReadBook?.storage?.set(inglesCompletionKey(track), [...set]);
   }
 
   function updateProgressUI() {
@@ -190,13 +196,17 @@
     const isIngles = currentChapterId.startsWith("ingles-");
     const englishLessons = [...INGLES_LESSONS, ...listeningLessons];
     const inglesMeta = isIngles ? englishLessons.find((lesson) => lesson.id === currentChapterId) : null;
-    const inglesCompleted = isIngles ? getInglesCompletedSet() : null;
+    const inglesCompleted = isIngles ? {
+      texto: getInglesCompletedSet("texto"),
+      listening: getInglesCompletedSet("listening"),
+    } : null;
     els.inglesProgressSummary.hidden = !isIngles;
+    window.ReadBookListening?.refreshProgress();
     if (inglesCompleted) {
-      const inglesCount = englishLessons.filter((lesson) => inglesCompleted.has(lesson.lessonId)).length;
+      const inglesCount = englishLessons.filter((lesson) => inglesCompleted[lesson.track].has(lesson.lessonId)).length;
       els.inglesProgressSummary.textContent = "Inglés: " + inglesCount + "/" + englishLessons.length;
     }
-    const isDone = inglesMeta ? inglesCompleted.has(inglesMeta.lessonId) : completed.has(currentChapterId);
+    const isDone = inglesMeta ? inglesCompleted[inglesMeta.track].has(inglesMeta.lessonId) : completed.has(currentChapterId);
     els.markCompleteBtn.hidden = currentChapterId === speakingInfo.id;
     els.markCompleteBtn.classList.toggle("completed", isDone);
     els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
@@ -237,7 +247,10 @@
   }
 
   PyBook.getCompletedSet = getCompletedSet;
-  PyBook.updateProgressUI = updateProgressUI;
+  PyBook.updateProgressUI = ({ refreshSidebar = false } = {}) => {
+    if (refreshSidebar) renderSidebar();
+    updateProgressUI();
+  };
 
   /* ========================================================================
      Sidebar Colapsable Multinivel
@@ -270,7 +283,7 @@
   }
 
   function renderInglesOutline(manifest, nodePrefix) {
-    const inglesDone = getInglesCompletedSet();
+    const inglesDone = getInglesCompletedSet(nodePrefix === "ingles-listening" ? "listening" : "texto");
     let inglesTreeHtml = "";
     if (manifest) {
       const diag = manifest.diagnostic;
@@ -1054,7 +1067,16 @@
 
     try {
       await ensureInglesAssets();
-      if (meta.track === "listening") await loadInglesScript("ingles/js/listening-player.js");
+      if (meta.track === "listening") {
+        if (!document.getElementById("ingles-listening-css")) {
+          const link = document.createElement("link");
+          link.id = "ingles-listening-css";
+          link.rel = "stylesheet";
+          link.href = "ingles/css/listening.css";
+          document.head.appendChild(link);
+        }
+        await loadInglesScript("ingles/js/listening-player.js");
+      }
       const resp = await fetch(meta.file);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const rawHtml = await resp.text();
@@ -1071,7 +1093,12 @@
           updateProgressUI();
         });
       }
-      if (meta.track === "listening") window.ReadBookListening?.mount(els.article);
+      if (meta.track === "listening") {
+        window.ReadBookListening?.mount(els.article, () => {
+          renderSidebar();
+          updateProgressUI();
+        });
+      }
       updateProgressUI();
       window.scrollTo({ top: 0, behavior: "auto" });
       closeMobileSidebar();
@@ -1766,11 +1793,11 @@
       if (currentChapterId === speakingInfo.id) return;
       const inglesMeta = [...INGLES_LESSONS, ...listeningLessons].find((l) => l.id === currentChapterId);
       if (inglesMeta) {
-        const done = getInglesCompletedSet();
+        const done = getInglesCompletedSet(inglesMeta.track);
         const willBeDone = !done.has(inglesMeta.lessonId);
         if (willBeDone) done.add(inglesMeta.lessonId);
         else done.delete(inglesMeta.lessonId);
-        saveInglesCompletedSet(done);
+        saveInglesCompletedSet(done, inglesMeta.track);
         renderSidebar();
         updateProgressUI();
         announce(willBeDone ? "Lección de inglés marcada como completada" : "Lección de inglés desmarcada");

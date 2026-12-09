@@ -15,6 +15,7 @@
   const EXPORT_SCHEMA = "readbook_progress_export_v1";
   const PROGRESS_KEYS = Object.freeze({
     completed: "readbook_completed_v1",
+    listeningCompleted: "readbook_listening_completed_v1",
     leitner: LEITNER_KEY,
     diagnostic: "readbook_diagnostic_v1",
   });
@@ -160,6 +161,8 @@
     };
     const diagnostic = safeParseJson(storage.getItem(PROGRESS_KEYS.diagnostic), null);
     if (diagnostic !== null) payload.diagnostic = diagnostic;
+    const listeningCompleted = safeParseJson(storage.getItem(PROGRESS_KEYS.listeningCompleted), null);
+    if (Array.isArray(listeningCompleted)) payload.listeningCompleted = listeningCompleted;
     return JSON.stringify(payload, null, 2);
   }
 
@@ -193,9 +196,14 @@
     if (hasDiagnostic && (!data.diagnostic || typeof data.diagnostic !== "object" || Array.isArray(data.diagnostic))) {
       return { ok: false, error: "Diagnóstico de inglés inválido." };
     }
+    const hasListening = Object.hasOwn(data, "listeningCompleted");
+    if (hasListening && (!Array.isArray(data.listeningCompleted) || data.listeningCompleted.some((id) => typeof id !== "string" || !id.trim()))) {
+      return { ok: false, error: "Lista de lecciones de Listening completadas inválida." };
+    }
     storage.setItem(PROGRESS_KEYS.completed, JSON.stringify(data.completed));
     storage.setItem(PROGRESS_KEYS.leitner, JSON.stringify(data.leitner));
     if (hasDiagnostic) storage.setItem(PROGRESS_KEYS.diagnostic, JSON.stringify(data.diagnostic));
+    if (hasListening) storage.setItem(PROGRESS_KEYS.listeningCompleted, JSON.stringify(data.listeningCompleted));
     return { ok: true };
   }
 

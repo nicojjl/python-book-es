@@ -236,7 +236,7 @@
         for (const [key, value] of englishWrites) adapter.setItem(key, value);
       }
       if (res.ok && typeof PyBook.updateProgressUI === "function") {
-        PyBook.updateProgressUI();
+        PyBook.updateProgressUI({ refreshSidebar: true });
       }
       return res;
     }
