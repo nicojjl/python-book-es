@@ -38,17 +38,34 @@ assert.notEqual(payload.cacheVersion, mutated.cacheVersion, "CACHE_VERSION debe 
 
 // 3. Simular eventos fetch sobre sw.js: no intercepta POST ni orígenes no relacionados
 const listeners = {};
+const scope = "https://nicojjl.github.io/python-book-es/";
+const cacheKey = (req) => new URL(typeof req === "string" ? req : req.url, scope).href;
+const shell = new Map();
+const cache = {
+  async match(req, { ignoreSearch = false } = {}) {
+    const key = cacheKey(req);
+    if (!ignoreSearch) return shell.get(key);
+    return [...shell].find(([url]) => url.split("?")[0] === key.split("?")[0])?.[1];
+  },
+  async put(req, res) {
+    shell.set(cacheKey(req), res);
+  },
+};
+let online = true;
 const swSandbox = {
   self: null,
   caches: {
-    open: async () => ({ match: async () => null, put: async () => {} }),
-    match: async () => null,
+    open: async () => cache,
+    match: cache.match,
     keys: async () => [],
     delete: async () => true,
   },
   URL,
-  Response: class FakeResponse {},
-  fetch: async () => ({ ok: true, clone: () => ({}) }),
+  Response,
+  async fetch(req) {
+    if (!online) throw new TypeError("Sin conexión");
+    return new Response(new URL(req.url).pathname);
+  },
 };
 swSandbox.self = {
   location: { origin: "https://nicojjl.github.io" },
@@ -84,14 +101,48 @@ assert.equal(responded, false, "sw.js no debe interceptar orígenes no relaciona
 
 // (c) GET mismo origen -> sí llama respondWith
 responded = false;
+let response;
 listeners.fetch({
   request: { method: "GET", url: "https://nicojjl.github.io/python-book-es/styles.css" },
-  respondWith() {
+  respondWith(result) {
     responded = true;
+    response = result;
   },
 });
 assert.equal(responded, true, "sw.js debe interceptar GET del mismo origen");
+await response;
+
+// 4. Las navegaciones conservan su URL y priorizan el precaché de la página.
+function navigate(relativeUrl) {
+  let result;
+  listeners.fetch({
+    request: { method: "GET", mode: "navigate", url: new URL(relativeUrl, scope).href },
+    respondWith(value) {
+      result = value;
+    },
+  });
+  assert.ok(result, "La navegación debe ser interceptada");
+  return result;
+}
+
+await cache.put("index.html", new Response("Libro de Python"));
+const precachedLesson = "ingles/a1/u2-l1.html";
+assert.ok(payload.precacheShell.includes(precachedLesson));
+await cache.put(precachedLesson, new Response("Lección precacheada"));
+
+const visitedPages = ["ingles/index.html", "lecciones/m1-leccion-1.html"];
+for (const page of visitedPages) {
+  const expected = new URL(page, scope).pathname;
+  assert.equal(await (await navigate(page)).text(), expected);
+  assert.equal(await (await cache.match(page)).clone().text(), expected, "Se guarda bajo la URL visitada");
+  assert.equal(await (await cache.match("index.html")).clone().text(), "Libro de Python", "La portada no se sobrescribe");
+}
+
+online = false;
+assert.equal(await (await navigate(precachedLesson + "?v=prueba")).text(), "Lección precacheada");
+assert.equal(await (await navigate(visitedPages[0])).text(), new URL(visitedPages[0], scope).pathname);
+assert.equal(await (await navigate("./")).text(), "Libro de Python");
 
 console.log(
-  `✅ test:sw OK (shell=${payload.precacheShell.length}, data=${payload.offlineDataAssets.length}, fetch filtrado verificado).`
+  `✅ test:sw OK (shell=${payload.precacheShell.length}, data=${payload.offlineDataAssets.length}, fetch y navegación offline verificados).`
 );

@@ -61,9 +61,11 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const shellList = [...shellSet].sort();
 
+  // Renueva la caché también cuando cambia la estrategia del worker.
   const versionDigest = crypto
     .createHash("sha256")
     .update(JSON.stringify({ shellList, dataList, extraHashSalt }))
+    .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineDataAssets: [] }))
     .digest("hex")
     .slice(0, 10);
 
@@ -194,10 +196,12 @@ self.addEventListener("fetch", (event) => {
         try {
           const networkRes = await fetch(req);
           const cache = await caches.open(SHELL_CACHE);
-          await safeCachePut(cache, "index.html", networkRes.clone());
+          await safeCachePut(cache, req, networkRes.clone());
           return networkRes;
         } catch {
-          const cached = (await caches.match("index.html")) || (await caches.match("./"));
+          const cached = (await caches.match(req)) ||
+            (url.search && await caches.match(req, { ignoreSearch: true })) ||
+            (await caches.match("index.html")) || (await caches.match("./"));
           return cached || new Response("Sin conexión", { status: 503, statusText: "Offline" });
         }
       })()

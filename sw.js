@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a948617c84";
+const CACHE_VERSION = "12d46369c5";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
@@ -466,10 +466,12 @@ self.addEventListener("fetch", (event) => {
         try {
           const networkRes = await fetch(req);
           const cache = await caches.open(SHELL_CACHE);
-          await safeCachePut(cache, "index.html", networkRes.clone());
+          await safeCachePut(cache, req, networkRes.clone());
           return networkRes;
         } catch {
-          const cached = (await caches.match("index.html")) || (await caches.match("./"));
+          const cached = (await caches.match(req)) ||
+            (url.search && await caches.match(req, { ignoreSearch: true })) ||
+            (await caches.match("index.html")) || (await caches.match("./"));
           return cached || new Response("Sin conexión", { status: 503, statusText: "Offline" });
         }
       })()
