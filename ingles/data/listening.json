@@ -79,14 +79,43 @@
         {
           "id": "listening-a1-repaso-1",
           "kind": "review",
-          "title": "Repaso A1 · Números, lugares y horas",
-          "lessons": []
+          "title": "Repaso A1 · Café, hora y clima",
+          "lessons": [
+            {
+              "id": "ingles-listening-a1-repaso-1",
+              "lessonId": "listening-a1-repaso-1",
+              "kind": "review",
+              "title": "Inglés · Listening A1 · Repaso 1: Café, hora y clima",
+              "shortTitle": "Repaso 1 · Café, hora y clima",
+              "file": "ingles/listening/a1/repaso-1.html",
+              "description": "Diálogo integrador sobre café, hora y clima (en-US y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-a1-evaluacion",
           "kind": "evaluation",
           "title": "Evaluación final A1",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-a1-evaluacion-a",
+              "lessonId": "listening-a1-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Listening A1 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A1 · Versión A",
+              "file": "ingles/listening/a1/evaluacion-a.html",
+              "description": "Evaluación A1 con 2 conversaciones, temporizador de 15 min, 10 preguntas y umbral del 80 % (en-US, en-GB y en-AU)."
+            },
+            {
+              "id": "ingles-listening-a1-evaluacion-b",
+              "lessonId": "listening-a1-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Listening A1 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación A1 · Versión B",
+              "file": "ingles/listening/a1/evaluacion-b.html",
+              "description": "Evaluación paralela A1 para reintento con 2 conversaciones nuevas, temporizador de 15 min y 10 preguntas."
+            }
+          ]
         }
       ]
     },
@@ -98,8 +127,36 @@
         {
           "id": "listening-a2-u1",
           "kind": "unit",
-          "title": "Unidad 1 · Viajes y reservas",
-          "lessons": []
+          "title": "Unidad 1 · Compras, cambios y garantías",
+          "lessons": [
+            {
+              "id": "ingles-listening-a2-u1-l1",
+              "lessonId": "listening-a2-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Talla y probador en una tienda",
+              "shortTitle": "L1 · Talla y probador",
+              "file": "ingles/listening/a2/u1-l1.html",
+              "description": "Busca otra talla y compara prendas en una tienda de ropa (en-GB y en-US)."
+            },
+            {
+              "id": "ingles-listening-a2-u1-l2",
+              "lessonId": "listening-a2-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Devolución con boleta",
+              "shortTitle": "L2 · Devolución con boleta",
+              "file": "ingles/listening/a2/u1-l2.html",
+              "description": "Devuelve un producto defectuoso en atención al cliente usando pasado simple (en-US y en-IE)."
+            },
+            {
+              "id": "ingles-listening-a2-u1-l3",
+              "lessonId": "listening-a2-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Comparar dos mochilas",
+              "shortTitle": "L3 · Comparar mochilas",
+              "file": "ingles/listening/a2/u1-l3.html",
+              "description": "Compara dos mochilas por precio, garantía y material (en-AU y en-CA)."
+            }
+          ]
         },
         {
           "id": "listening-a2-u2",

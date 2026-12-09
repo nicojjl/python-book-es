@@ -109,3 +109,26 @@
 .listening-feedback[data-result="incorrect"] {
   color: var(--danger, var(--fg));
 }
+
+:is(.listening-lesson, [data-listening-player]) button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.listening-timer {
+  display: inline-block;
+  margin-block-start: .5rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--callout-bg);
+  color: var(--fg-muted);
+  font-size: .95em;
+  font-variant-numeric: tabular-nums;
+}
+
+.listening-lock-note {
+  margin-block: .4rem 0;
+  color: var(--fg-muted);
+  font-size: .9em;
+}

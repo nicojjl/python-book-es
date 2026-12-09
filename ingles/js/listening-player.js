@@ -217,13 +217,42 @@
     const options = { signal: listeners.signal };
     const review = lesson.querySelector("[data-listening-review]");
     const summary = lesson.querySelector("[data-listening-summary]");
+    const lockNote = lesson.querySelector("[data-listening-lock-note]");
     if (review && summary) {
+      if (review.hasAttribute("data-lock-until-submit")) {
+        review.disabled = true;
+        review.setAttribute("aria-disabled", "true");
+      }
       review.addEventListener("click", () => {
+        if (review.disabled) return;
         const expanded = summary.hidden;
         summary.hidden = !expanded;
         review.setAttribute("aria-expanded", String(expanded));
-        if (!expanded) summary.querySelector("[data-listening-transcript]")?.removeAttribute("open");
+        if (!expanded) {
+          summary.querySelectorAll("[data-listening-transcript]").forEach((node) => node.removeAttribute("open"));
+        }
       }, options);
+    }
+
+    const timerEl = lesson.querySelector("[data-listening-timer]");
+    if (timerEl) {
+      let remaining = Math.max(0, Math.floor(Number(timerEl.dataset.listeningTimer || 900)));
+      const formatTime = (sec) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      const renderTimer = () => {
+        timerEl.textContent = remaining > 0
+          ? `Tiempo orientativo restante: ${formatTime(remaining)}`
+          : "Tiempo orientativo: 00:00 (puedes terminar y comprobar igualmente)";
+      };
+      renderTimer();
+      const intervalId = root.setInterval(() => {
+        if (remaining > 0) {
+          remaining -= 1;
+          renderTimer();
+        } else {
+          root.clearInterval(intervalId);
+        }
+      }, 1000);
+      listeners.signal.addEventListener("abort", () => root.clearInterval(intervalId), { once: true });
     }
 
     const quiz = lesson.querySelector("[data-listening-quiz]");
@@ -234,6 +263,8 @@
       const storage = root.ReadBook?.storage;
       const key = storage?.KEYS.LISTENING_COMPLETED.key;
       const id = lesson.dataset.listeningLesson;
+      const thresholdRaw = Number(lesson.dataset.passThreshold || 1);
+      const threshold = Number.isFinite(thresholdRaw) && thresholdRaw > 0 && thresholdRaw <= 1 ? thresholdRaw : 1;
       const normalize = (answer) => answer.trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*:\s*/g, ":");
       const completed = () => new Set(storage?.getListeningCompleted() || []);
 
@@ -246,6 +277,11 @@
 
       quiz.addEventListener("submit", (event) => {
         event.preventDefault();
+        if (review && review.hasAttribute("data-lock-until-submit")) {
+          review.disabled = false;
+          review.removeAttribute("aria-disabled");
+          if (lockNote) lockNote.hidden = true;
+        }
         let hits = 0;
         let blanks = 0;
         for (const question of questions) {
@@ -263,8 +299,20 @@
             feedback.textContent = [correct ? "Correcto." : "Revisa tu respuesta.", explanation].filter(Boolean).join(" ");
           }
         }
-        if (result) result.textContent = `${hits}/${questions.length} respuestas correctas.${blanks ? ` Preguntas sin responder: ${blanks}.` : ""}`;
-        if (questions.length && hits === questions.length && id && storage && key) {
+        const ratio = questions.length ? hits / questions.length : 0;
+        const passed = questions.length > 0 && ratio >= threshold;
+        if (result) {
+          if (threshold < 1) {
+            const pct = Math.round(ratio * 100);
+            const outcome = passed
+              ? "¡Evaluación aprobada! Ya puedes revisar el resumen."
+              : `Necesitas al menos ${Math.round(threshold * 100)} % para aprobar.`;
+            result.textContent = `${hits}/${questions.length} respuestas correctas (${pct} %). ${outcome}${blanks ? ` Preguntas sin responder: ${blanks}.` : ""}`;
+          } else {
+            result.textContent = `${hits}/${questions.length} respuestas correctas.${blanks ? ` Preguntas sin responder: ${blanks}.` : ""}`;
+          }
+        }
+        if (passed && id && storage && key) {
           const ids = completed();
           ids.add(id);
           if (storage.set(key, [...ids])) {
@@ -290,26 +338,36 @@
 
   function mount(scope = root.document, onProgress) {
     stop();
-    const player = scope?.matches?.(selector) ? scope : scope?.querySelector(selector);
-    if (!player) return;
-    let turns;
-    try {
-      turns = sourceTurns.get(player) || readTurns(player);
-      sourceTurns.set(player, turns);
-    } catch {
-      player.textContent = "No se pudo leer la conversación de esta actividad.";
-      return;
+    const players = scope?.matches?.(selector)
+      ? [scope]
+      : Array.from(scope?.querySelectorAll?.(selector) || []);
+    if (!players.length) return;
+    const lesson = players[0].closest("[data-listening-lesson]");
+    const stopAudios = [];
+    for (const player of players) {
+      let turns;
+      try {
+        turns = sourceTurns.get(player) || readTurns(player);
+        sourceTurns.set(player, turns);
+      } catch {
+        player.textContent = "No se pudo leer la conversación de esta actividad.";
+        continue;
+      }
+      if (!turns.length) {
+        player.textContent = "Esta actividad aún no tiene turnos de audio.";
+        continue;
+      }
+      const transcriptPanel = player.dataset.transcriptTarget
+        ? (lesson?.querySelector(player.dataset.transcriptTarget) || root.document?.querySelector(player.dataset.transcriptTarget))
+        : (players.length === 1
+          ? lesson?.querySelector("[data-listening-transcript]")
+          : player.closest("section, .listening-audio-card")?.querySelector("[data-listening-transcript]"));
+      stopAudios.push(createPlayer(player, turns, lesson, transcriptPanel));
     }
-    if (!turns.length) {
-      player.textContent = "Esta actividad aún no tiene turnos de audio.";
-      return;
-    }
-    const lesson = player.closest("[data-listening-lesson]");
-    const transcriptPanel = lesson?.querySelector("[data-listening-transcript]");
-    const stopAudio = createPlayer(player, turns, lesson, transcriptPanel);
+    if (!stopAudios.length) return;
     const stopLesson = lesson && mountLesson(lesson, onProgress);
     dispose = () => {
-      stopAudio();
+      for (const stopAudio of stopAudios) stopAudio();
       stopLesson?.();
     };
   }
