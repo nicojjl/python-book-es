@@ -5,6 +5,7 @@ test.use({ serviceWorkers: "block" });
 const group = (page, id) => page.locator(`[data-node-id="${id}"]`);
 
 test("El catálogo separa Texto, Listening y Speaking", async ({ page }) => {
+  await page.route("**/ingles/data/listening.json", (route) => route.fulfill({ json: { levels: [] } }));
   await page.goto("/index.html");
   const english = group(page, "course-ingles");
   await english.getByRole("button", { name: "Inglés", exact: true }).click();

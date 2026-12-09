@@ -255,13 +255,13 @@
     return nodePrefix === "ingles" ? unitId : `${nodePrefix}-${unitId}`;
   }
 
-  function renderInglesTrack(id, title, children, badge = "") {
+  function renderInglesTrack(id, title, children, { icon = "", badge = "" } = {}) {
     const expanded = expandedNodes.has(id);
     return `
       <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">
         <div class="nav-row is-module nav-track-row">
           <button type="button" class="nav-toggle-caret" aria-expanded="${expanded}" aria-controls="nav-children-${id}" aria-label="Expandir o colapsar ${title}">▸</button>
-          <button type="button" class="nav-module-btn" aria-expanded="${expanded}" aria-controls="nav-children-${id}">${title}</button>
+          <button type="button" class="nav-module-btn" aria-expanded="${expanded}" aria-controls="nav-children-${id}">${icon ? `<span aria-hidden="true">${icon}</span> ` : ""}${title}</button>
           ${badge ? `<span class="nav-extra-badge">${badge}</span>` : ""}
         </div>
         <ul id="nav-children-${id}" class="nav-list nav-children">${children}</ul>
@@ -524,9 +524,9 @@
             <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles"><span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span><span>Inglés</span></button>
           </div>
           <ul id="nav-children-course-ingles" class="nav-list nav-children">
-            ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml || navMessage("Cargando temario..."))}
-            ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml || navMessage(listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."))}
-            ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking", speakingHtml, "Próximamente")}
+            ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml || navMessage("Cargando temario..."), { icon: "📖" })}
+            ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml || navMessage(listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "🔊" })}
+            ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking", speakingHtml, { badge: "Próximamente" })}
           </ul>
         </li>
       </ul>
@@ -963,6 +963,32 @@
   function clearWidgetTimers() {
     clearPythonWidgetTimers();
     window.ReadBook?.stopExamTimer?.();
+    window.ReadBookListening?.stop();
+  }
+
+  const inglesScripts = new Map();
+
+  function loadInglesScript(src) {
+    if (inglesScripts.has(src)) return inglesScripts.get(src);
+    const promise = new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => {
+        script.remove();
+        reject(new Error(`No se pudo cargar ${src}`));
+      };
+      document.body.appendChild(script);
+    }).catch((err) => {
+      inglesScripts.delete(src);
+      throw err;
+    });
+    inglesScripts.set(src, promise);
+    return promise;
   }
 
   function ensureInglesAssets() {
@@ -975,19 +1001,7 @@
         link.href = "ingles/css/lectura-inline.css";
         document.head.appendChild(link);
       }
-      const loadScript = (src) =>
-        new Promise((resolve, reject) => {
-          if (document.querySelector(`script[src="${src}"]`)) return resolve();
-          const sc = document.createElement("script");
-          sc.src = src;
-          sc.onload = () => resolve();
-          sc.onerror = () => {
-            sc.remove();
-            reject(new Error(`No se pudo cargar ${src}`));
-          };
-          document.body.appendChild(sc);
-        });
-      await loadScript("ingles/js/lectura-glosas.js");
+      await loadInglesScript("ingles/js/lectura-glosas.js");
     })().catch((err) => {
       inglesAssetsPromise = null;
       throw err;
@@ -1040,6 +1054,7 @@
 
     try {
       await ensureInglesAssets();
+      if (meta.track === "listening") await loadInglesScript("ingles/js/listening-player.js");
       const resp = await fetch(meta.file);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const rawHtml = await resp.text();
@@ -1056,6 +1071,7 @@
           updateProgressUI();
         });
       }
+      if (meta.track === "listening") window.ReadBookListening?.mount(els.article);
       updateProgressUI();
       window.scrollTo({ top: 0, behavior: "auto" });
       closeMobileSidebar();

@@ -1,0 +1,97 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ serviceWorkers: "block" });
+
+function mockSpeech() {
+  const synth = new EventTarget();
+  Object.assign(synth, {
+    paused: false,
+    voices: [],
+    calls: [],
+    cancels: 0,
+    getVoices() { return this.voices; },
+    speak(utterance) { this.calls.push(utterance); },
+    cancel() { this.cancels++; },
+    pause() { this.paused = true; },
+    resume() { this.paused = false; },
+  });
+  Object.defineProperty(window, "speechSynthesis", { value: synth });
+  window.SpeechSynthesisUtterance = class {
+    constructor(text) { this.text = text; }
+  };
+}
+
+test("Listening alterna voces, permite pausar y cancela al salir de la SPA", async ({ page }) => {
+  await page.addInitScript(mockSpeech);
+  await page.goto("/index.html#ingles-listening-a1-u1-l1");
+  const player = page.locator("[data-listening-player]");
+  const transcript = player.getByText("Excuse me. Is this the train to Oxford?", { exact: true });
+  await expect(player.getByRole("status")).toHaveText(/Turno 1 de 6 · Maya · Reino Unido/);
+  await expect(transcript).toBeHidden();
+  await page.evaluate(() => {
+    speechSynthesis.voices = [{ lang: "en-GB", localService: true }];
+    speechSynthesis.dispatchEvent(new Event("voiceschanged"));
+  });
+  await expect(player.locator(".listening-voices")).toContainText("Reino Unido (en-GB): voz nativa");
+  await expect(player.locator(".listening-voices")).toContainText("EE. UU. (en-US): acento simulado");
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  await player.getByRole("button", { name: /Pausar/ }).click();
+  await expect(player.getByRole("status")).toContainText("En pausa");
+  expect(await page.evaluate(() => speechSynthesis.paused)).toBe(true);
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  await page.evaluate(() => speechSynthesis.calls[0].onend());
+  await expect(player.getByRole("status")).toHaveText(/Turno 2 de 6 · Liam · EE. UU./);
+  await player.getByLabel("Velocidad").selectOption("0.75");
+  await player.getByRole("button", { name: "Repetir turno actual" }).click();
+  const latest = await page.evaluate(() => {
+    const { text, lang, pitch, rate } = speechSynthesis.calls.at(-1);
+    return { text, lang, pitch, rate };
+  });
+  expect(latest.text).toContain("platform three");
+  expect(latest.lang).toBe("en-GB");
+  expect(latest.pitch).toBe(0.9);
+  expect(latest.rate).toBeCloseTo(0.675);
+  await player.getByText("Transcripción", { exact: true }).click();
+  await expect(transcript).toBeVisible();
+  await expect(player.locator('li[aria-current="true"]')).toContainText("Liam");
+  await player.getByRole("button", { name: "Reiniciar" }).click();
+  await expect(player.getByRole("status")).toContainText("Turno 1 de 6");
+  const beforeExit = await page.evaluate(() => speechSynthesis.cancels);
+  await page.evaluate(() => { location.hash = "#portada"; });
+  await expect(player).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => speechSynthesis.cancels)).toBe(beforeExit + 1);
+  const total = await page.evaluate(() => speechSynthesis.calls.length);
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  expect(await page.evaluate(() => speechSynthesis.calls.length)).toBe(total);
+});
+
+test("La página independiente funciona y admite turnos JSON", async ({ page }) => {
+  await page.addInitScript(mockSpeech);
+  await page.goto("/ingles/listening/a1/u1-l1.html");
+  const player = page.locator("[data-listening-player]");
+  await expect(player.getByRole("button", { name: /Reproducir/ })).toBeEnabled();
+  await page.evaluate(() => {
+    const nextPlayer = document.createElement("section");
+    nextPlayer.dataset.listeningPlayer = "";
+    nextPlayer.dataset.turns = JSON.stringify([
+      { speaker: "Ana", accent: "en-IE", pitch: 1, rate: 1, text: "Good morning." },
+    ]);
+    document.querySelector("[data-listening-player]").replaceWith(nextPlayer);
+    window.ReadBookListening.mount(nextPlayer);
+  });
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  expect(await page.evaluate(() => speechSynthesis.calls[0].text)).toBe("Good morning.");
+  await page.evaluate(() => speechSynthesis.calls[0].onend());
+  await expect(player.getByRole("status")).toContainText("Audio finalizado");
+});
+
+test("La transcripción queda disponible sin síntesis de voz", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "speechSynthesis", { value: undefined });
+  });
+  await page.goto("/ingles/listening/a1/u1-l1.html");
+  const player = page.locator("[data-listening-player]");
+  await expect(player.getByRole("button", { name: /Reproducir/ })).toBeDisabled();
+  await player.getByText("Transcripción", { exact: true }).click();
+  await expect(player.getByText(/Excuse me/)).toBeVisible();
+});

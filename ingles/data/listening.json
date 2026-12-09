@@ -1,4 +1,27 @@
 {
   "schemaVersion": 1,
-  "levels": []
+  "levels": [
+    {
+      "id": "a1",
+      "code": "A1",
+      "title": "Nivel A1",
+      "units": [
+        {
+          "id": "listening-a1-u1",
+          "title": "Situaciones cotidianas",
+          "lessons": [
+            {
+              "id": "ingles-listening-a1-u1-l1",
+              "lessonId": "listening-a1-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening A1 · En la estación",
+              "shortTitle": "L1 · En la estación",
+              "file": "ingles/listening/a1/u1-l1.html",
+              "description": "Escucha una conversación breve y reconoce una hora y un andén."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

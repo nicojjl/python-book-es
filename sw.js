@@ -1,12 +1,12 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "2421754c8b";
+const CACHE_VERSION = "09c7ce7cfa";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=aca07e0d",
+  "app.js?v=462d959a",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=5bc28208",
+  "data/manifest.js?v=fe923a43",
   "index.html",
   "ingles/a1-u1-l2.html",
   "ingles/a1-u1-l3.html",
@@ -255,8 +255,10 @@ const PRECACHE_SHELL = [
   "ingles/js/eval.js",
   "ingles/js/eval.js?v=856ab345",
   "ingles/js/lectura-glosas.js",
+  "ingles/js/listening-player.js",
   "ingles/js/storage.js",
   "ingles/js/storage.js?v=ce6616c1",
+  "ingles/listening/a1/u1-l1.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=0bc106e3",
   "js/eval.js?v=c5f48597",
@@ -334,7 +336,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=2551c09f",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=73e6a431",
+  "data/search-index.json?v=a7e76a8c",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",
