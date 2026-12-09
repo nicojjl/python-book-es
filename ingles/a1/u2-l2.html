@@ -100,6 +100,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="c">
           <legend>1. (Escaneo) En el Texto A, ¿qué dato corresponde a «Last Name»?</legend>
@@ -133,11 +134,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Verdadero/Falso) ¿Está abierta la Sala 1?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! El Texto C indica: 'We aren't open in Room 1'."><input type="radio" name="q5" value="a" /> Falso: no está abierta la Sala 1.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 'aren't open' significa que no están abiertos."><input type="radio" name="q5" value="b" /> Verdadero: está abierta la Sala 1.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona atención telefónica dominical."><input type="radio" name="q5" value="c" /> Solo abren la Sala 1 por teléfono.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La sala 1 está abierta.</legend>
+          <label class="quiz-option" data-feedback="Correcto. El texto dice «We aren't open in Room 1»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto dice «We aren't open in Room 1»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto dice «We aren't open in Room 1»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

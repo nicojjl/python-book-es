@@ -98,6 +98,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Escaneo de horas) ¿A qué hora se despierta Ana en el Texto A?</legend>
@@ -131,11 +132,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Verdadero/Falso) ¿Revisan Ana y Pablo el correo por la noche?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! El Texto C indica &#x27;They don&#x27;t check email at night&#x27;."><input type="radio" name="q5" value="a" /> Falso: no revisan correo de noche.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: a las 22:30 duermen."><input type="radio" name="q5" value="b" /> Verdadero: revisan correo a las 22:30.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto no afirma eso."><input type="radio" name="q5" value="c" /> Solo revisan correo antes de las 08:00.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Ana y Pablo revisan el correo por la noche.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La nota dice «They don't check email at night»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «They don't check email at night»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «They don't check email at night»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

@@ -374,3 +374,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Referencias de evidencia al margen de la prosa y el verso. */
+.chapter-article .microtext-body p[data-para] {
+  position: relative;
+  padding-inline-start: 2rem;
+}
+
+.chapter-article .microtext-body p[data-para]::before {
+  content: "§" attr(data-para) / "";
+  position: absolute;
+  inset-inline-start: 0;
+  font-size: 0.7em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.chapter-article.clean-reading-mode .microtext-body p[data-para] {
+  padding-inline-start: 0;
+}
+
+.chapter-article.clean-reading-mode .microtext-body p[data-para]::before {
+  display: none;
+}

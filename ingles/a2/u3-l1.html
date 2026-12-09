@@ -55,6 +55,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión</span>
         <h2 id="stage-4">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. ¿Cuándo es la feria?</legend>
@@ -88,11 +89,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. ¿Dónde queda el recinto?</legend>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: Al lado del parque."><input type="radio" name="q5" value="a" /> Dentro de la escuela.</label>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: Al lado del parque."><input type="radio" name="q5" value="b" /> En el centro del parque.</label>
-          <label class="quiz-option" data-feedback="Correcto. Al lado del parque."><input type="radio" name="q5" value="c" /> Al lado del parque.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto 1" data-evidence-options="Texto 1|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La actividad se celebra dentro de la escuela.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto sitúa el recinto al lado del parque y aclara que no está dentro de la escuela."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto sitúa el recinto al lado del parque y aclara que no está dentro de la escuela."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Correcto. El texto sitúa el recinto al lado del parque y aclara que no está dentro de la escuela."><input type="radio" name="q5" value="c" /> False</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

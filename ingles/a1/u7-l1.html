@@ -98,6 +98,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Señalética) Según el Texto A, ¿qué debes hacer para llegar al puente azul?</legend>
@@ -131,11 +132,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. (Detalle) ¿Dónde hay un mapa de la ciudad según el Texto C?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto no ubica el mapa en el puente."><input type="radio" name="q5" value="a" /> Sobre el puente azul.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el mapa está junto a la boletería."><input type="radio" name="q5" value="b" /> En el paradero de bus 4.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;There is a city map next to the ticket desk&#x27;."><input type="radio" name="q5" value="c" /> Junto a la ventanilla de boletos.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El mapa de la ciudad está junto a la ventanilla de boletos.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La indicación «next to the ticket desk» da la ubicación."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La indicación «next to the ticket desk» da la ubicación."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La indicación «next to the ticket desk» da la ubicación."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

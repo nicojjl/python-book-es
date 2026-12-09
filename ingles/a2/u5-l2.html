@@ -81,6 +81,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="c">
           <legend>1. (Detalle) ¿A qué alimento tiene alergia Luis según el Texto A?</legend>
@@ -114,11 +115,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. (Inferencia simple) ¿Cómo debería trasladarse Luis a su cita de las 15:00?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: la doctora le dijo que no conduzca si está mareado."><input type="radio" name="q5" value="a" /> Manejando su propio automóvil lo más rápido posible.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Al sentirse mareado (&#x27;dizzy&#x27;), no debe conducir."><input type="radio" name="q5" value="b" /> En taxi, bus o acompañado, sin manejar.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: debe llevar su ID y evitar riesgos."><input type="radio" name="q5" value="c" /> Caminando dos horas bajo la lluvia sin llevar su ID.</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La doctora le dice a Luis que conduzca aunque se sienta mareado.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La respuesta dice «You shouldn't drive if you feel dizzy»."><input type="radio" name="q5" value="a" /> True</label>
+          <label class="quiz-option" data-feedback="Correcto. La respuesta dice «You shouldn't drive if you feel dizzy»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La respuesta dice «You shouldn't drive if you feel dizzy»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

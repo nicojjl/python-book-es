@@ -95,6 +95,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Escaneo de días) ¿Qué días hay laboratorio de Python en el Texto A?</legend>
@@ -128,11 +129,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. (Detalle) ¿A qué hora es el Text Group los martes y jueves?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: 10:00 es el horario de Python Lab."><input type="radio" name="q5" value="a" /> A las 10:00.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Tuesday and Thursday: Text Group at 14:00&#x27;."><input type="radio" name="q5" value="b" /> A las 14:00.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 11:00 es el horario de soporte del viernes."><input type="radio" name="q5" value="c" /> A las 11:00.</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto A" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El Text Group se reúne a las 14:00 los martes y jueves.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. Ese horario aparece en el calendario de la primera semana."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. Ese horario aparece en el calendario de la primera semana."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. Ese horario aparece en el calendario de la primera semana."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

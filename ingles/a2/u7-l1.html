@@ -82,6 +82,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Cálculo en boleta) ¿Cuánto se descontó gracias al descuento estudiantil?</legend>
@@ -115,11 +116,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Inferencia simple) Si un cliente pierde la boleta #884, ¿qué problema tendrá según el Texto B?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! Exige guardar la boleta para garantía y descuento de servicio."><input type="radio" name="q5" value="a" /> No podrá usar la garantía ni el descuento en reparaciones.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no pide devolver el vuelto."><input type="radio" name="q5" value="b" /> Deberá devolver el dólar de vuelto a la tienda.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: la nota trata sobre garantía y servicio técnico."><input type="radio" name="q5" value="c" /> El sombrero de disfraz perderá su color azul.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El comercio ofrece el descuento de reparación aunque no haya boleta válida.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La nota dice «No discount applies … without a valid receipt»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «No discount applies … without a valid receipt»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «No discount applies … without a valid receipt»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

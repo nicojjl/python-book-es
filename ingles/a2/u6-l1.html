@@ -84,6 +84,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Escaneo) ¿Qué horario tiene el turno ofrecido en el Texto A?</legend>
@@ -117,11 +118,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. (Inferencia simple) ¿Por qué Camila es una buena candidata para esta vacante?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: no ha firmado contrato aún."><input type="radio" name="q5" value="a" /> Porque ya firmó un contrato el año pasado en el café.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: postula al turno de mañana y sabe Python."><input type="radio" name="q5" value="b" /> Porque busca un turno nocturno sin usar Python.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Cumple exactamente la experiencia con Python y soporte a estudiantes."><input type="radio" name="q5" value="c" /> Porque estudia Python hace dos años y ya es tutora de laboratorio.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Camila ya ha trabajado como tutora de laboratorio.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. En su candidatura explica que trabaja como tutora desde marzo."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. En su candidatura explica que trabaja como tutora desde marzo."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. En su candidatura explica que trabaja como tutora desde marzo."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

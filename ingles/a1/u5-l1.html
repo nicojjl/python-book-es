@@ -98,6 +98,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Escaneo) ¿Cuántos dormitorios tiene el departamento del Texto A?</legend>
@@ -131,11 +132,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. (Detalle) ¿Cuánto cuesta el arriendo mensual?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: 555-0133 es el teléfono de Laura."><input type="radio" name="q5" value="a" /> 133 dólares.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Month rent: 400 dollars&#x27;."><input type="radio" name="q5" value="b" /> 400 dólares.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el anuncio fija 400 dólares mensuales."><input type="radio" name="q5" value="c" /> 200 dólares.</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El arriendo mensual cuesta 400 dólares.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La información de contacto indica «Month rent: 400 dollars»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La información de contacto indica «Month rent: 400 dollars»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La información de contacto indica «Month rent: 400 dollars»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

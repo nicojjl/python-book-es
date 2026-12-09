@@ -87,6 +87,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Lectura de tablero) ¿Cuál es el estado actual del vuelo Flight 104 hacia Valdivia?</legend>
@@ -120,11 +121,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. (Inferencia simple) Un pasajero del vuelo Flight 220 ve que su vuelo está retrasado hasta las 14:20. ¿Dónde puede esperar tranquilo según el Texto B?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: la cinta 4 es para retirar maletas al llegar."><input type="radio" name="q5" value="a" /> En la cinta 4 de retiro de equipaje.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: la puerta 20 es para mercancías."><input type="radio" name="q5" value="b" /> En la puerta 20 de carga pesada.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Quiet Lounge: Floor 2&#x27;."><input type="radio" name="q5" value="c" /> En el salón tranquilo del piso 2.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El salón tranquilo está en el piso 2.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La señal dice «Quiet Lounge: Floor 2»."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La señal dice «Quiet Lounge: Floor 2»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La señal dice «Quiet Lounge: Floor 2»."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

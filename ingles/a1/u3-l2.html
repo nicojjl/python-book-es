@@ -99,6 +99,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="c">
           <legend>1. (Detalle) ¿De qué color es la chaqueta del padre de Mateo en el Texto A?</legend>
@@ -132,11 +133,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Verdadero/Falso) ¿Usan los tutores una chaqueta azul?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! Los mentores usan chaqueta azul; los tutores usan camisa negra ('Tutors have a black shirt')."><input type="radio" name="q5" value="a" /> Falso: los tutores usan camisa negra.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: la chaqueta azul corresponde a los mentores."><input type="radio" name="q5" value="b" /> Verdadero: los tutores usan chaqueta azul.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto sí especifica la prenda de los tutores."><input type="radio" name="q5" value="c" /> El texto no menciona a los tutores.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El uniforme de los tutores incluye una chaqueta azul.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La guía asigna una camisa negra a los tutores y la chaqueta azul a los mentores."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La guía asigna una camisa negra a los tutores y la chaqueta azul a los mentores."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La guía asigna una camisa negra a los tutores y la chaqueta azul a los mentores."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

@@ -80,6 +80,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Detalle) ¿Qué dos problemas tuvo la entrega de Gabriel según el Texto A?</legend>
@@ -113,11 +114,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Inferencia simple) ¿Cuánto debe pagar Gabriel por el envío de la lámpara de reemplazo?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;sending a new lamp with a cable today at no cost&#x27;."><input type="radio" name="q5" value="a" /> Nada, es sin costo.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el 15 % es un cupón de regalo para su próxima compra."><input type="radio" name="q5" value="b" /> El 15 % del precio original de la factura #512.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el reemplazo es completamente gratuito."><input type="radio" name="q5" value="c" /> El costo normal de despacho porque abrió la caja.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Gabriel debe pagar el envío de la lámpara nueva.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La respuesta promete enviar la lámpara y el cable «at no cost»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La respuesta promete enviar la lámpara y el cable «at no cost»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La respuesta promete enviar la lámpara y el cable «at no cost»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

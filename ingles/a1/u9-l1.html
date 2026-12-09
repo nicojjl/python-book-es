@@ -98,6 +98,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="c">
           <legend>1. (Presente continuo) ¿Cómo está el clima hoy en la mañana según el Texto A?</legend>
@@ -131,11 +132,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. (Detalle) ¿Cómo son los días de verano según el Texto B?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: eso corresponde al invierno y a hoy."><input type="radio" name="q5" value="a" /> Fríos y con lluvia.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 11 grados es la mañana de hoy."><input type="radio" name="q5" value="b" /> Con viento de 11 grados.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;In summer, days are hot and sunny&#x27;."><input type="radio" name="q5" value="c" /> Calurosos y soleados.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto B" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) En verano, los días son calurosos y soleados.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La guía dice «In summer, days are hot and sunny»."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La guía dice «In summer, days are hot and sunny»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La guía dice «In summer, days are hot and sunny»."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

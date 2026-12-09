@@ -55,6 +55,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión</span>
         <h2 id="stage-4">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. ¿Qué reduce la pantalla mate?</legend>
@@ -88,11 +89,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. ¿Qué elegir si haces muchas anotaciones en casa?</legend>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: La tablet."><input type="radio" name="q5" value="a" /> El lector, por su menor peso.</label>
-          <label class="quiz-option" data-feedback="Correcto. La tablet."><input type="radio" name="q5" value="b" /> La tablet.</label>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: La tablet."><input type="radio" name="q5" value="c" /> El lector, por su pantalla mate.</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto 1" data-evidence-options="Texto 1|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La guía recomienda la tablet para quien escribe notas en casa.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La recomendación final dice «Get the tablet if you often write notes at home»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La recomendación final dice «Get the tablet if you often write notes at home»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La recomendación final dice «Get the tablet if you often write notes at home»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

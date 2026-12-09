@@ -78,6 +78,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión lectora (6 min)</span>
         <h2 id="stage-4" style="margin-top: 4px;">Responde las 5 preguntas (sin traducir palabra por palabra)</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. ¿Qué equipo es obligatorio usar dentro del Área B?</legend>
@@ -111,11 +112,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. (Falso amigo) ¿Qué significa «cotton fabric» en la nota?</legend>
-          <label class="quiz-option" data-feedback="Fábrica se dice factory, no fabric."><input type="radio" name="q5" value="a" /> Una fábrica textil que produce algodón.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Fabric significa tela/tejido."><input type="radio" name="q5" value="b" /> Tela o tejido de algodón.</label>
-          <label class="quiz-option" data-feedback="No se refiere al casco."><input type="radio" name="q5" value="c" /> Un casco fabricado con material ligero.</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Para entrar con esa ropa el aviso menciona tela gruesa de algodón.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. «Thick cotton fabric» describe el tejido."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. «Thick cotton fabric» describe el tejido."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. «Thick cotton fabric» describe el tejido."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
           <div style="margin-top: 12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">

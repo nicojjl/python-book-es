@@ -87,6 +87,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="c">
           <legend>1. (Lectura de tabla) ¿Cuál es la hora límite de salida («Check-out»)?</legend>
@@ -120,11 +121,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Inferencia simple) Si un huésped baja al vestíbulo a las 10:25 buscando desayuno gratis, ¿qué encontrará?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! El desayuno se sirve solo de 07:00 a 10:00."><input type="radio" name="q5" value="a" /> El servicio de desayuno ya terminó.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: las 11:00 es el límite de check-out, no del desayuno."><input type="radio" name="q5" value="b" /> Podrá desayunar gratis hasta las 11:00.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el depósito de $20 es por la llave."><input type="radio" name="q5" value="c" /> Deberá pagar $20 adicionales por el café.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto 1" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) A las 10:25 ya terminó el desayuno gratuito.</legend>
+          <label class="quiz-option" data-feedback="Correcto. El horario de desayuno termina a las 10:00."><input type="radio" name="q5" value="a" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El horario de desayuno termina a las 10:00."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El horario de desayuno termina a las 10:00."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

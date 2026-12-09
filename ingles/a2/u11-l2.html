@@ -77,6 +77,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión lectora (6 min)</span>
         <h2 id="stage-4" style="margin-top: 4px;">Responde las 5 preguntas (sin traducir palabra por palabra)</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. ¿Por qué decidió el alcalde abrir el puente al mediodía?</legend>
@@ -110,11 +111,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. (Falso amigo) ¿Qué anunciará la oficina la próxima semana («a safety notice»)?</legend>
-          <label class="quiz-option" data-feedback="Noticia se dice news, no notice."><input type="radio" name="q5" value="a" /> Un noticiero diario por televisión.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Notice = aviso/letrero; news = noticias."><input type="radio" name="q5" value="b" /> Un aviso o cartel de seguridad.</label>
-          <label class="quiz-option" data-feedback="No se anuncia otro puente."><input type="radio" name="q5" value="c" /> Un nuevo puente para cruzar el río.</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La oficina anunciará un aviso de seguridad la próxima semana.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La noticia breve menciona «a safety notice next week»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La noticia breve menciona «a safety notice next week»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La noticia breve menciona «a safety notice next week»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
           <div style="margin-top: 12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">

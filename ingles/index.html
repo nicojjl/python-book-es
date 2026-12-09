@@ -134,6 +134,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Escaneo) ¿En qué piso está la biblioteca digital según el Texto A?</legend>
@@ -167,11 +168,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Interfaz técnica) En el Texto C, ¿qué opción del menú debes pulsar después de verificar tu nombre?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! El Texto C indica 'Verify your visitor name and Save' (Guardar)."><input type="radio" name="q5" value="a" /> El botón Save (guardar).</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 'Close' cierra el menú sin guardar los datos verificados."><input type="radio" name="q5" value="b" /> El botón Close (cerrar).</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 'Open' sirve para abrir, no para guardar el registro."><input type="radio" name="q5" value="c" /> El botón Open (abrir).</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Después de verificar el nombre, se pulsa Save.</legend>
+          <label class="quiz-option" data-feedback="Correcto. El texto dice «Verify your visitor name and Save»."><input type="radio" name="q5" value="a" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto dice «Verify your visitor name and Save»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto dice «Verify your visitor name and Save»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

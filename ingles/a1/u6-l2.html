@@ -95,6 +95,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Contables e incontables) ¿Qué producto ya tienen en una bolsa grande en casa?</legend>
@@ -128,11 +129,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. (Cálculo simple) ¿Cuánto cuestan 2 litros de leche en Green Shop según el Texto C?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: 2 dólares es el precio por cada litro (&#x27;per liter&#x27;)."><input type="radio" name="q5" value="a" /> 2 dólares en total.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 3 dólares es el precio de los 6 huevos."><input type="radio" name="q5" value="b" /> 3 dólares en total.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! 2 litros × 2 dólares por litro = 4 dólares."><input type="radio" name="q5" value="c" /> 4 dólares en total.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Dos litros de leche en Green Shop cuestan dos dólares en total.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. Cada litro cuesta dos dólares, de modo que dos litros cuestan cuatro."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. Cada litro cuesta dos dólares, de modo que dos litros cuestan cuatro."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Correcto. Cada litro cuesta dos dólares, de modo que dos litros cuestan cuatro."><input type="radio" name="q5" value="c" /> False</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

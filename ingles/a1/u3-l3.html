@@ -99,6 +99,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Detalle) ¿Qué relación tiene María Pérez con Luis Pérez en el Texto A?</legend>
@@ -132,11 +133,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Vocabulario) ¿Por qué tiene el esposo de María una tarjeta de alerta?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! 'for fast help' significa para recibir ayuda rápida."><input type="radio" name="q5" value="a" /> Para recibir ayuda rápida.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no es una tarjeta para Wi-Fi gratis."><input type="radio" name="q5" value="b" /> Para acceder al Wi-Fi del campus.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no es un pase para la biblioteca."><input type="radio" name="q5" value="c" /> Para entrar a la biblioteca central.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto B" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El esposo de María tiene una tarjeta para recibir ayuda rápida.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La nota dice «an alert card for fast help»."><input type="radio" name="q5" value="a" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «an alert card for fast help»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «an alert card for fast help»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

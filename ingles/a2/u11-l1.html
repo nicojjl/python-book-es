@@ -78,6 +78,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión lectora (6 min)</span>
         <h2 id="stage-4" style="margin-top: 4px;">Responde las 5 preguntas (sin traducir palabra por palabra)</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. ¿Qué estaba haciendo Mateo cuando se cortó la luz?</legend>
@@ -111,11 +112,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Falso amigo) ¿Qué significa «did not realize two hours had passed»?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! Realize = darse cuenta."><input type="radio" name="q5" value="a" /> No se dio cuenta de que habían pasado dos horas.</label>
-          <label class="quiz-option" data-feedback="Realizar una tarea se dice do, no realize."><input type="radio" name="q5" value="b" /> No realizó las dos horas de tarea pendientes.</label>
-          <label class="quiz-option" data-feedback="No se refiere a la vela."><input type="radio" name="q5" value="c" /> No recordó dónde había dejado su vela.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto 2" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Mateo no se dio cuenta de que habían pasado dos horas.</legend>
+          <label class="quiz-option" data-feedback="Correcto. El cuento dice «did not realize two hours had passed»."><input type="radio" name="q5" value="a" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El cuento dice «did not realize two hours had passed»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El cuento dice «did not realize two hours had passed»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
           <div style="margin-top: 12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">

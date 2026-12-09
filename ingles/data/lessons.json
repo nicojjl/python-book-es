@@ -5495,8 +5495,8 @@
                 0
               ],
               "trapGlosses": [
-                0,
-                0
+                1,
+                2
               ],
               "description": "Las segundas visitas revelan pasos adicionales que un recuento inicial no registra. Su frecuencia no basta por sí sola para medir la calidad de la orientación.",
               "keywords": [
@@ -5505,7 +5505,8 @@
                 "inference",
                 "assessment",
                 "threshold"
-              ]
+              ],
+              "minSeenGlosses": 10
             }
           ]
         },
@@ -5895,8 +5896,8 @@
                 0
               ],
               "trapGlosses": [
-                0,
-                0
+                1,
+                2
               ],
               "description": "El registro solo certifica una observación vigente bajo ciertas condiciones. La narradora usa la permanencia del letrero para sugerir una continuidad que ni la regla ni su relato confirman.",
               "keywords": [
@@ -5905,7 +5906,8 @@
                 "expiry",
                 "custody",
                 "threshold"
-              ]
+              ],
+              "minSeenGlosses": 10
             }
           ]
         },
@@ -6165,8 +6167,8 @@
                 0
               ],
               "trapGlosses": [
-                0,
-                0
+                1,
+                2
               ],
               "description": "La columna convierte una indicación inexacta en motivo de elogio. Las demás fuentes permiten confirmar dónde está la mesa y qué puede anunciarse sobre la ruta accesible.",
               "keywords": [
@@ -6175,7 +6177,8 @@
                 "discretion",
                 "verification",
                 "undertaking"
-              ]
+              ],
+              "minSeenGlosses": 10
             }
           ]
         },
@@ -6372,7 +6375,6 @@
               "prerequisites": [
                 "c2-u1-l3"
               ],
-              "minCoverage": 90,
               "description": "Elizabeth rechaza tanto la propuesta como los supuestos que oye en ella. Las oraciones amplias narran su interpretación; las réplicas cortas convierten la diferencia en confrontación.",
               "keywords": [
                 "c2",
@@ -6388,6 +6390,10 @@
                 "scruples",
                 "ungenerous",
                 "civil"
+              ],
+              "newGlosses": [
+                8,
+                39
               ]
             },
             {
@@ -6400,7 +6406,6 @@
               "prerequisites": [
                 "c2-u2-l1"
               ],
-              "minCoverage": 89,
               "description": "La perspectiva adulta organiza el miedo infantil mediante una frase que empequeñece a Pip, antes de que los cortes e imperativos del desconocido cambien el ritmo.",
               "keywords": [
                 "c2",
@@ -6416,6 +6421,10 @@
                 "weathercock",
                 "wittles",
                 "authority"
+              ],
+              "newGlosses": [
+                8,
+                43
               ]
             },
             {
@@ -6428,7 +6437,6 @@
               "prerequisites": [
                 "c2-u2-l2"
               ],
-              "minCoverage": 93,
               "description": "La criatura pasa de repetir observaciones a inferir necesidades y reglas. La relación entre forma visible, lenguaje y acogida permanece incierta.",
               "keywords": [
                 "c2",
@@ -6444,6 +6452,10 @@
                 "innumerable",
                 "deformity",
                 "sensibly"
+              ],
+              "newGlosses": [
+                8,
+                26
               ]
             }
           ]
@@ -6466,7 +6478,6 @@
                 "c2-u2-l3"
               ],
               "minMicrotexts": 4,
-              "minCoverage": 93,
               "description": "Blake repite formas infantiles y públicas para producir efectos distintos: confianza, asombro e inventario de restricciones.",
               "keywords": [
                 "c2",
@@ -6482,7 +6493,12 @@
                 "symmetry",
                 "thine",
                 "actually"
-              ]
+              ],
+              "newGlosses": [
+                8,
+                67
+              ],
+              "minVersePct": 50
             },
             {
               "id": "ingles-c2-u3-l2",
@@ -6495,7 +6511,6 @@
                 "c2-u3-l1"
               ],
               "minMicrotexts": 3,
-              "minCoverage": 85,
               "description": "El canto audible invita a una fuga temporal; la escena inmóvil conserva una posibilidad que nunca puede consumarse. Ambas odas ponen a prueba la permanencia.",
               "keywords": [
                 "c2",
@@ -6513,6 +6528,10 @@
                 "actually",
                 "thee",
                 "thy"
+              ],
+              "newGlosses": [
+                8,
+                109
               ]
             },
             {
@@ -6526,7 +6545,6 @@
                 "c2-u3-l2"
               ],
               "minMicrotexts": 4,
-              "minCoverage": 95,
               "description": "Dickinson deja que objetos corrientes ordenen y desordenen experiencias abstractas. Cada poema transforma el valor de un sonido, un trayecto o una habitación.",
               "keywords": [
                 "c2",
@@ -6542,7 +6560,12 @@
                 "interposition",
                 "surmised",
                 "actual"
-              ]
+              ],
+              "newGlosses": [
+                8,
+                35
+              ],
+              "minVersePct": 50
             }
           ]
         },
@@ -6568,14 +6591,13 @@
                 1500,
                 1700
               ],
-              "minCoverage": 93,
               "newGlosses": [
                 0,
                 0
               ],
               "trapGlosses": [
-                0,
-                0
+                1,
+                2
               ],
               "description": "La prosa y el poema leen marcas con fines distintos. El ensayo propone atender a la producción de la huella y al alcance de la inferencia antes de aceptar lo que parece decir.",
               "keywords": [
@@ -6584,7 +6606,8 @@
                 "inference",
                 "provenance",
                 "chartered"
-              ]
+              ],
+              "minSeenGlosses": 10
             }
           ]
         },
@@ -6606,7 +6629,6 @@
                 "c2-repaso-1"
               ],
               "minMicrotexts": 3,
-              "minCoverage": 90,
               "description": "La voz presidencial cambia la ceremonia en responsabilidad compartida al limitar su propia autoridad y desplazar el énfasis hacia lo que queda por hacer.",
               "keywords": [
                 "c2",
@@ -6621,6 +6643,10 @@
                 "proposition",
                 "reconciliation",
                 "actual"
+              ],
+              "newGlosses": [
+                8,
+                17
               ]
             },
             {
@@ -6634,7 +6660,6 @@
                 "c2-u4-l1"
               ],
               "minMicrotexts": 3,
-              "minCoverage": 90,
               "description": "La oratoria usa la distancia entre la promesa pública y la esclavitud para mostrar a quién excluye la primera persona plural de la celebración.",
               "keywords": [
                 "c2",
@@ -6649,6 +6674,10 @@
                 "professions",
                 "solemnity",
                 "sensible"
+              ],
+              "newGlosses": [
+                8,
+                83
               ]
             },
             {
@@ -6880,8 +6909,8 @@
                 0
               ],
               "trapGlosses": [
-                0,
-                0
+                1,
+                2
               ],
               "description": "La cláusula distribuye actos y efectos verificables. La pieza institucional puede agruparlos por ritmo, mientras la réplica irónica revela qué efecto sigue pendiente.",
               "keywords": [
@@ -6890,7 +6919,8 @@
                 "abatement",
                 "acknowledgement",
                 "refrain"
-              ]
+              ],
+              "minSeenGlosses": 10
             }
           ]
         },

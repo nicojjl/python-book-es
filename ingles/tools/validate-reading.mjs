@@ -73,9 +73,25 @@ function defaultNgslBandLimit(level) {
   return level === "A2" ? 1000 : 0;
 }
 
+const IRREGULAR_FORMS = new Map(Object.entries({
+  being: "be", been: "be", did: "do", doing: "do", done: "do", drew: "draw", drawn: "draw",
+  arose: "arise", began: "begin", begun: "begin", blew: "blow", blown: "blow", bore: "bear", borne: "bear",
+  brought: "bring", burnt: "burn", caught: "catch", came: "come", clung: "cling", dealt: "deal",
+  drove: "drive", driven: "drive", fell: "fall", fallen: "fall", feet: "foot", fought: "fight",
+  fled: "flee", flew: "fly", flown: "fly", gave: "give", given: "give", got: "get",
+  had: "have", hath: "have", heard: "hear", held: "hold", hid: "hide", kept: "keep", known: "know",
+  lay: "lie", laid: "lay", led: "lead", lost: "lose", made: "make", meant: "mean", met: "meet",
+  rang: "ring", rose: "rise", risen: "rise", sank: "sink", sunk: "sink", saw: "see", seen: "see",
+  sought: "seek", spoke: "speak", spoken: "speak", sprang: "spring", sprung: "spring",
+  stole: "steal", stolen: "steal", stood: "stand", struck: "strike", stung: "sting",
+  teeth: "tooth", threw: "throw", thrown: "throw", told: "tell", took: "take", taken: "take",
+  tore: "tear", torn: "tear", understood: "understand", went: "go", gone: "go", wove: "weave",
+  wore: "wear", worn: "wear", wrote: "write", written: "write", wrung: "wring",
+}));
+
 export function matchesKnownStem(rawToken, isKnown) {
   const low = rawToken.toLowerCase();
-  if (isKnown(low)) return true;
+  if (isKnown(low) || isKnown(IRREGULAR_FORMS.get(low))) return true;
   if (low.endsWith("'s") && isKnown(low.slice(0, -2))) return true;
   if (low.endsWith("s") && low.length > 3 && isKnown(low.slice(0, -1))) return true;
   if (low.endsWith("es") && low.length > 4 && isKnown(low.slice(0, -2))) return true;
@@ -119,9 +135,7 @@ export function matchesKnownStem(rawToken, isKnown) {
   return false;
 }
 
-const MIXED_QUIZ_LEVELS = new Set(["B1", "B2"]);
-// TODO (Bloque 4): activar la validación estricta de vocabulario en C1 y C2.
-const STRICT_VOCAB_LEVELS = new Set(["A1", "A2", ...MIXED_QUIZ_LEVELS]);
+const LOWER_LEVELS = new Set(["A1", "A2"]);
 const TFNG = ["false", "not given", "true"];
 const NO_EVIDENCE = "No aparece en el texto";
 
@@ -215,15 +229,28 @@ export function validateLessonHtml({
   const englishText = bodies
     .map(plainReadingText)
     .join(" ");
-  const wordTokens = englishText.match(/\p{L}[\p{L}\p{N}'-]*/gu) || [];
-  const numTokens = englishText.match(/\b\d+\b/g) || [];
-  const totalWords = wordTokens.length + numTokens.length;
+  // Distingue los apóstrofos internos y los guiones de las rayas editoriales.
+  const readingWords = (text) => text.replace(/[’‘]/g, "'").replace(/--+/g, " ")
+    .match(/\p{L}[\p{L}\p{N}]*(?:['-][\p{L}\p{N}]+)*/gu) ?? [];
+  const readingNumbers = (text) => text.match(/\b\d+\b/g) ?? [];
+  const countReading = (text) => readingWords(text).length + readingNumbers(text).length;
+  const wordTokens = readingWords(englishText);
+  const totalWords = wordTokens.length + readingNumbers(englishText).length;
+  let verseWords;
+  if (rules.minVersePct !== undefined) {
+    const stanzas = bodies.flatMap((body) => [...body.matchAll(/<p class="poem-stanza"[^>]*>([\s\S]*?)<\/p>/g)]
+      .map(([, stanza]) => plainReadingText(stanza)));
+    verseWords = countReading(stanzas.join(" "));
+    const versePct = 100 * verseWords / Math.max(totalWords, 1);
+    assert.ok(versePct >= rules.minVersePct, lessonId + ": la proporción de verso es " +
+      versePct.toFixed(1) + "%, mínimo " + rules.minVersePct + "%");
+  }
 
   if (effectiveRules.segmented) {
     const [segMin, segMax] = effectiveRules.segmentWordRange;
     bodies.forEach((b, idx) => {
       const segText = plainReadingText(b);
-      const segW = (segText.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length + (segText.match(/\b\d+\b/g) || []).length;
+      const segW = countReading(segText);
       assert.ok(
         segW >= segMin && segW <= segMax,
         `${lessonId}: segmento ${idx + 1} fuera de rango ${levelCode} (${segMin}–${segMax}): tiene ${segW} palabras`
@@ -306,6 +333,14 @@ export function validateLessonHtml({
   for (const tok of wordTokens) {
     if (/^[A-Z]$/.test(tok)) continue;
     if (matchesKnownStem(tok, isKnown)) continue;
+    const lower = tok.toLowerCase();
+    const contraction = lower.match(/^(.+?)(n't|'ll|'ve|'d|'re|'m)$/);
+    if (contraction) {
+      const [, host, ending] = contraction;
+      const base = ending === "n't" ? ({ ca: "can", wo: "will", sha: "shall" }[host] ?? host) : host;
+      if (isKnown(base)) continue;
+    }
+    if (lower.includes("-") && lower.split("-").every((part) => matchesKnownStem(part, isKnown))) continue;
     unknown.push(tok);
   }
   const coverage = ((totalWords - unknown.length) / Math.max(1, totalWords)) * 100;
@@ -323,9 +358,13 @@ export function validateLessonHtml({
   // 5. Preguntas de comprensión (100 % data-feedback)
   const qBlocks = [...html.matchAll(/<fieldset class="quiz-question"[^>]*data-answer="([a-z])"[^>]*>([\s\S]*?)<\/fieldset>/g)];
   assert.equal(qBlocks.length, effectiveRules.questions, `${lessonId}: se esperaban ${effectiveRules.questions} preguntas, encontradas: ${qBlocks.length}`);
-  const validateMix = MIXED_QUIZ_LEVELS.has(levelCode) && (kind === "lesson" || rules.minSeenGlosses !== undefined);
-  const paragraphs = bodies.flatMap((body) => [...body.matchAll(/<strong>Paragraph (\d+)\b[^<]*<\/strong>/gi)]
-    .map(([, number]) => "Párrafo " + number));
+  const validateMix = kind === "lesson" || rules.minSeenGlosses !== undefined;
+  const numberedParagraphs = bodies.flatMap((body) => [...body.matchAll(
+    /<strong>Paragraph (\d+)\b[^<]*<\/strong>|<p\b[^>]*\bdata-para="(\d+)"/gi
+  )].map(([, inline, marginal]) => "Párrafo " + (inline ?? marginal)));
+  const evidenceTargets = numberedParagraphs.length || !LOWER_LEVELS.has(levelCode)
+    ? [...new Set(numberedParagraphs)]
+    : bodies.map((_, index) => "Texto " + (levelCode === "A1" ? String.fromCharCode(65 + index) : index + 1));
   const skills = [];
   let tfngCount = 0;
   let lessonLongest = 0;
@@ -342,8 +381,8 @@ export function validateLessonHtml({
       tfngCount++;
       assert.ok(evidence && evidenceOptions?.includes(evidence) && evidenceOptions.includes(NO_EVIDENCE),
         lessonId + " Q" + (i + 1) + ": evidencia T/F/NG incompleta");
-      if (paragraphs.length) {
-        assert.deepEqual(evidenceOptions, [...new Set(paragraphs), NO_EVIDENCE],
+      if (evidenceTargets.length) {
+        assert.deepEqual(evidenceOptions, [...evidenceTargets, NO_EVIDENCE],
           lessonId + " Q" + (i + 1) + ": las opciones deben incluir todos los párrafos");
       }
       const right = opts.find((option) => option[2] === ans);
@@ -391,15 +430,15 @@ export function validateLessonHtml({
     `${lessonId}: .vocab-card (${[...vocabSet].sort().join(",")}) no coincide 1:1 con glosas (${[...expectedSet].sort().join(",")})`
   );
 
-  const vocabIssues = kind === "lesson" || validateMix ? vocabCardIssues(html, hints, validateMix) : [];
-  if (STRICT_VOCAB_LEVELS.has(levelCode)) {
+  if (validateMix) {
+    const vocabIssues = vocabCardIssues(html, hints, !LOWER_LEVELS.has(levelCode));
     assert.equal(vocabIssues.length, 0, lessonId + ": " + vocabIssues.join("; "));
   }
 
   return {
     lessonId,
-    vocabIssues,
     totalWords,
+    verseWords,
     newCount: newTerms.size,
     trapCount: trapTerms.size,
     seenCount: seenTerms.size,
@@ -435,11 +474,12 @@ function buildLessonEntries() {
           trapGlosses: lesson.trapGlosses || levelRules.trapGlosses || (lvl.code === "A2" ? [1, 3] : [1, 2]),
           segmentWordRange: lesson.segmentWordRange || unit.segmentWordRange || levelRules.segmentWordRange || [400, 500],
           segmented: Boolean(lesson.segmented ?? unit.segmented ?? levelRules.segmented ?? false),
-          minCoverage: lesson.minCoverage ?? levelRules.minCoverage ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) ? 95.0 : 98.0),
+          minCoverage: Math.max(levelRules.minCoverage, lesson.minCoverage ?? 0),
           ngslBandLimit: lesson.ngslBandLimit ?? levelRules.ngslBandLimit ?? defaultNgslBandLimit(lvl.code),
           useNgslGr: lesson.useNgslGr ?? levelRules.useNgslGr ?? /^(B1|B2|C1|C2)$/i.test(lvl.code),
           useNawl: lesson.useNawl ?? levelRules.useNawl ?? isB2Plus(lvl.code),
           minSeenGlosses: lesson.minSeenGlosses,
+          minVersePct: lesson.minVersePct,
           requireNotGiven: lesson.requireNotGiven ?? levelRules.requireNotGiven ?? (/^(B1|B2|C1|C2)$/i.test(lvl.code) && (lesson.kind || "lesson") !== "exam"),
           questions: lesson.questions ?? levelRules.questions ?? 5,
           passThreshold: lesson.passThreshold,
@@ -479,7 +519,6 @@ function runMain() {
   let totalQuestions = 0;
   let totalLongestCorrect = 0;
   const unitStats = new Map();
-  const vocabWarnings = new Map();
 
   console.log(`=== VALIDACIÓN DE CONTRATO PEDAGÓGICO (${LESSON_ENTRIES.length} lecciones desde ingles/data/lessons.json) ===`);
 
@@ -503,11 +542,9 @@ function runMain() {
       taughtVocab,
       ngslLemmas: NGSL_LEMMAS,
     });
-    if (res.vocabIssues.length) {
-      const warning = vocabWarnings.get(entry.levelCode) ?? { files: 0, cards: 0 };
-      warning.files++;
-      warning.cards += res.vocabIssues.length;
-      vocabWarnings.set(entry.levelCode, warning);
+    if (res.verseWords !== undefined) {
+      const percent = (100 * res.verseWords / res.totalWords).toFixed(1);
+      console.log("  ✅ " + res.lessonId + " verso primario: " + res.verseWords + "/" + res.totalWords + " (" + percent + "%)");
     }
     res.vocabTerms.forEach((t) => taughtVocab.add(t));
     totalQuestions += res.questions;
@@ -524,10 +561,6 @@ function runMain() {
     console.log(
       `  ✅ ${res.lessonId.padEnd(15)} (${entry.levelCode}) | ${String(res.totalWords).padStart(3)} pal. | ${res.newCount} nuevas + ${res.trapCount} trampa(s) + ${res.seenCount} vistas | cob. ${res.coverage.toFixed(1)}% | ${res.questions}/${res.questions} quiz (más larga: ${res.lessonLongest}/${res.questions})`
     );
-  }
-
-  for (const [level, { files, cards }] of vocabWarnings) {
-    console.warn("  ⚠ " + level + ": " + cards + " tarjetas por corregir en " + files + " lecciones (Bloque 4)");
   }
 
   // Sesgo por unidad (en unidades de >= 10 preguntas, p. ej. 3 lecciones x 5 preguntas)
@@ -551,9 +584,13 @@ function runMain() {
       ["a", "b", "c"]
         .map((v) => `<label class="quiz-option" data-feedback="Feedback ${v}."><input type="radio" name="q" value="${v}" /> Opción ${v} breve</label>`)
         .join("");
-    const fiveQs = ["a", "b", "c", "a", "b"]
+    const fiveQs = ["a", "b", "c", "a"]
       .map((a) => `<fieldset class="quiz-question" data-answer="${a}">${mkOpts(a)}</fieldset>`)
-      .join("");
+      .join("") +
+      '<fieldset class="quiz-question" data-answer="a" data-evidence="Texto 1" data-evidence-options="Texto 1|No aparece en el texto">' +
+      ["True", "False", "Not Given"].map((label, index) =>
+        '<label class="quiz-option" data-feedback="Explicación de prueba"><input type="radio" name="q5" value="' +
+        "abc"[index] + '" /> ' + label + "</label>").join("") + "</fieldset>";
     const glossWords = ["journey", "luggage", "receipt", "refund", "schedule", "borough", "commute", "delayed"];
     const glossHtml = glossWords
       .map((w) => `<button type="button" class="gloss-btn" data-kind="new" data-term="${w}" data-es="${w}" data-colloc="${w}">${w}</button>`)

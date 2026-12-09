@@ -95,6 +95,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Preposición espacial) ¿Dónde están las tarjetas blancas según el Texto A?</legend>
@@ -128,11 +129,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Detalle) Según el Texto C, ¿dónde está la llave?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;check the key on the kitchen table&#x27;."><input type="radio" name="q5" value="a" /> Sobre la mesa de la cocina.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: debajo de la cama hay tarjetas blancas."><input type="radio" name="q5" value="b" /> Debajo de la cama.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona una ventana en el baño."><input type="radio" name="q5" value="c" /> Junto a la ventana del baño.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La llave está debajo de una silla.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La nota indica que la llave está sobre la mesa de la cocina."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota indica que la llave está sobre la mesa de la cocina."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota indica que la llave está sobre la mesa de la cocina."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

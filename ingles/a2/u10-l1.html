@@ -79,6 +79,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión lectora (6 min)</span>
         <h2 id="stage-4" style="margin-top: 4px;">Responde las 5 preguntas (sin traducir palabra por palabra)</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
         <div class="quiz-box">
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. ¿Qué ocurre si haces clic en «Cancel» durante la instalación?</legend>
@@ -112,11 +113,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="b">
-          <legend>5. (Falso amigo) ¿Cómo se dice «carpeta» en informática?</legend>
-          <label class="quiz-option" data-feedback="Carpet significa alfombra."><input type="radio" name="q5" value="a" /> Carpet (porque suena igual en español).</label>
-          <label class="quiz-option" data-feedback="¡Correcto! Folder = carpeta; carpet = alfombra."><input type="radio" name="q5" value="b" /> Folder (carpet significa alfombra).</label>
-          <label class="quiz-option" data-feedback="Backup es copia de seguridad."><input type="radio" name="q5" value="c" /> Backup (para guardar archivos en orden).</label>
+        <fieldset class="quiz-question" data-answer="b" data-evidence="Texto 1" data-evidence-options="Texto 1|Texto 2|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La guía pide guardar el instalador en la carpeta Descargas.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La primera instrucción dice «save it in your Downloads folder»."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La primera instrucción dice «save it in your Downloads folder»."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La primera instrucción dice «save it in your Downloads folder»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
           <div style="margin-top: 12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">

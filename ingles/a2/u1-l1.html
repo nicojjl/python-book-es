@@ -55,6 +55,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión</span>
         <h2 id="stage-4">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. ¿Qué hacía durante su infancia?</legend>
@@ -88,11 +89,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. ¿Qué ocurrió un siglo después?</legend>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: La clase leyó sus notas."><input type="radio" name="q5" value="a" /> El diario publicó su historia.</label>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: La clase leyó sus notas."><input type="radio" name="q5" value="b" /> La inventora abrió una escuela.</label>
-          <label class="quiz-option" data-feedback="Correcto. La clase leyó sus notas."><input type="radio" name="q5" value="c" /> La clase leyó sus notas.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto 1" data-evidence-options="Texto 1|No aparece en el texto">
+          <legend>5. (True / False / Not Given) Un siglo después, la clase leyó las notas.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La lectura de las notas se menciona con «a century later»."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La lectura de las notas se menciona con «a century later»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La lectura de las notas se menciona con «a century later»."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

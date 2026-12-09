@@ -103,6 +103,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Detalle) ¿De qué ciudad es Camila Rojas según el Texto A?</legend>
@@ -136,11 +137,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Verdadero/Falso con evidencia) ¿Dónde está el grupo de Elena?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! El Texto C indica: 'We aren't in Room 10; we are on Floor 2'."><input type="radio" name="q5" value="a" /> En el piso 2, no en la sala 10.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 'We aren't in Room 10' descarta la sala 10."><input type="radio" name="q5" value="b" /> En la sala 10 del piso 1.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona ninguna sala 30."><input type="radio" name="q5" value="c" /> En la sala 30 del edificio central.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) El grupo de Elena está en la sala 10.</legend>
+          <label class="quiz-option" data-feedback="Correcto. El texto dice que está en el piso 2 y niega que esté en la sala 10."><input type="radio" name="q5" value="a" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto dice que está en el piso 2 y niega que esté en la sala 10."><input type="radio" name="q5" value="b" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. El texto dice que está en el piso 2 y niega que esté en la sala 10."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

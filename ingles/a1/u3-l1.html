@@ -103,6 +103,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. (Falso amigo) En el Texto A, ¿quiénes son «Ana's parents»?</legend>
@@ -136,11 +137,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="a">
-          <legend>5. (Vocabulario) ¿Cómo describe el Texto C la casa familiar?</legend>
-          <label class="quiz-option" data-feedback="¡Correcto! 'a small house' significa una casa pequeña."><input type="radio" name="q5" value="a" /> Como una casa pequeña en la ciudad.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: 'small' significa pequeña, no grande."><input type="radio" name="q5" value="b" /> Como una casa grande fuera de la ciudad.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: el texto no menciona ninguna clínica familiar."><input type="radio" name="q5" value="c" /> Como una clínica en Santiago.</label>
+        <fieldset class="quiz-question" data-answer="a" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La familia tiene una casa pequeña en la ciudad.</legend>
+          <label class="quiz-option" data-feedback="Correcto. La nota dice «a small house in the city»."><input type="radio" name="q5" value="a" /> True</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «a small house in the city»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La nota dice «a small house in the city»."><input type="radio" name="q5" value="c" /> Not Given</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

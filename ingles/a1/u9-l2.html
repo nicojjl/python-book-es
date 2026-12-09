@@ -95,6 +95,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión (6 min) · 5 preguntas</span>
         <h2 id="stage-4" style="margin-top: 4px;">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los textos A, B y C siguen el orden de lectura.</p>
 
         <fieldset class="quiz-question" data-answer="a">
           <legend>1. (Etiqueta de cuidado) Según el Texto A, ¿qué NO debes hacer con la chaqueta?</legend>
@@ -128,11 +129,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. (Detalle) ¿Qué debes revisar antes de comprar en el escritorio 1?</legend>
-          <label class="quiz-option" data-feedback="Incorrecto: el Texto C menciona la etiqueta."><input type="radio" name="q5" value="a" /> Los zapatos.</label>
-          <label class="quiz-option" data-feedback="Incorrecto: no pide el gorro para el cambio."><input type="radio" name="q5" value="b" /> El gorro abrigado.</label>
-          <label class="quiz-option" data-feedback="¡Correcto! &#x27;Please check the clean label before you buy at Desk 1&#x27;."><input type="radio" name="q5" value="c" /> La etiqueta.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto C" data-evidence-options="Texto A|Texto B|Texto C|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La tienda pide revisar la etiqueta antes de comprar en el escritorio 1.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La instrucción «check the clean label» aparece junto a «Desk 1»."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La instrucción «check the clean label» aparece junto a «Desk 1»."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La instrucción «check the clean label» aparece junto a «Desk 1»."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

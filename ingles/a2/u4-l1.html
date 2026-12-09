@@ -55,6 +55,7 @@
       <section class="stage-card" aria-labelledby="stage-4">
         <span class="stage-badge">4 · Comprensión</span>
         <h2 id="stage-4">Comprueba lo que leíste</h2>
+        <p>En la última pregunta, elige <em>True</em> si el texto confirma la frase, <em>False</em> si la contradice o <em>Not Given</em> si no permite decidir. Selecciona el texto de respaldo o «No aparece en el texto». Los números de los textos siguen el orden en que aparecen.</p>
 
         <fieldset class="quiz-question" data-answer="b">
           <legend>1. ¿Qué ventaja tiene el modelo nuevo en el bus?</legend>
@@ -88,11 +89,11 @@
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 
-        <fieldset class="quiz-question" data-answer="c">
-          <legend>5. ¿Qué usaría la persona en un viaje?</legend>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: El modelo nuevo."><input type="radio" name="q5" value="a" /> El modelo antiguo con cable.</label>
-          <label class="quiz-option" data-feedback="El texto indica otra respuesta: El modelo nuevo."><input type="radio" name="q5" value="b" /> Ambos modelos durante el mismo viaje.</label>
-          <label class="quiz-option" data-feedback="Correcto. El modelo nuevo."><input type="radio" name="q5" value="c" /> El modelo nuevo.</label>
+        <fieldset class="quiz-question" data-answer="c" data-evidence="Texto 1" data-evidence-options="Texto 1|No aparece en el texto">
+          <legend>5. (True / False / Not Given) La persona usaría los audífonos nuevos para viajar.</legend>
+          <label class="quiz-option" data-feedback="Revisa el texto. La última frase distingue los antiguos para casa y los nuevos para viajes."><input type="radio" name="q5" value="a" /> Not Given</label>
+          <label class="quiz-option" data-feedback="Revisa el texto. La última frase distingue los antiguos para casa y los nuevos para viajes."><input type="radio" name="q5" value="b" /> False</label>
+          <label class="quiz-option" data-feedback="Correcto. La última frase distingue los antiguos para casa y los nuevos para viajes."><input type="radio" name="q5" value="c" /> True</label>
           <div class="quiz-feedback" aria-live="polite"></div>
         </fieldset>
 

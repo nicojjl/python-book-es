@@ -444,3 +444,26 @@
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Referencias de evidencia al margen de la prosa y el verso. */
+.lesson-article .microtext-body p[data-para] {
+  position: relative;
+  padding-inline-start: 2rem;
+}
+
+.lesson-article .microtext-body p[data-para]::before {
+  content: "§" attr(data-para) / "";
+  position: absolute;
+  inset-inline-start: 0;
+  font-size: 0.7em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.lesson-article.clean-reading-mode .microtext-body p[data-para] {
+  padding-inline-start: 0;
+}
+
+.lesson-article.clean-reading-mode .microtext-body p[data-para]::before {
+  display: none;
+}
