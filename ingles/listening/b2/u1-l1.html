@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Listening B2 · Daily standup y lanzamiento</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/listening-player.js"></script>
+</head>
+<body data-listening-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="listening-lesson" data-listening-lesson="listening-b2-u1-l1">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · B2 · Velocidad natural 1.0×</p>
+          <h1>Daily standup: decidir si posponer un lanzamiento</h1>
+          <p>Maya (<code>en-US</code>), Oliver (<code>en-GB</code>) y Rohan (<code>en-IN</code>) debaten en su reunión diaria si lanzar el nuevo módulo de pagos este viernes o posponerlo. Presta atención a la <strong>postura implícita</strong> de cada hablante.</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="b2-u1-l1-audio">
+          <h2 id="b2-u1-l1-audio">Actividad 1 · Conversación en audio (3 hablantes)</h2>
+          <div data-listening-player aria-label="Daily standup de producto sobre lanzamiento">
+            <div hidden>
+              <p class="turn-item" data-speaker="Oliver" data-accent="en-GB" data-pitch="0.95" data-rate="1.0">Morning, everyone. Let's keep this standup focused because marketing already locked in Friday morning for the checkout redesign announcement, and the press release goes out to partners at nine sharp. Maya, how is the payment gateway looking after last night's patch?</p>
+              <p class="turn-item" data-speaker="Maya" data-accent="en-US" data-pitch="1.1" data-rate="1.0">Honestly, Oliver, I wish I had cleaner news for you. The main credit card flow passes now, yet whenever a customer applies a partial gift card and then switches currency mid-session, the confirmation screen freezes for twelve seconds and occasionally logs a duplicate charge in the ledger.</p>
+              <p class="turn-item" data-speaker="Oliver" data-accent="en-GB" data-pitch="0.95" data-rate="1.0">Right, though how many users actually combine partial gift cards with a currency switch in the same basket? I mean, we have been pushing this release back for two full weeks already, and our commercial partners expect to see something live before the weekend.</p>
+              <p class="turn-item" data-speaker="Maya" data-accent="en-US" data-pitch="1.1" data-rate="1.0">I hear the pressure from marketing, truly, and nobody enjoys delaying a launch we worked hard on. Still, a duplicate charge is not a cosmetic typo—it triggers angry support tickets, manual refunds, and bank disputes. Even if only three percent of orders hit that edge case, that translates into dozens of frustrated buyers before Monday morning.</p>
+              <p class="turn-item" data-speaker="Rohan" data-accent="en-IN" data-pitch="1.0" data-rate="1.0">If I may jump in with the overnight QA numbers, Maya is not exaggerating the risk at all. We reproduced the twelve-second freeze four times out of twenty attempts on staging, and we have not even finished regression testing on mobile Safari yet. Personally, I would rather err on the side of caution than spend all Saturday rolling back a broken build.</p>
+              <p class="turn-item" data-speaker="Oliver" data-accent="en-GB" data-pitch="0.95" data-rate="1.0">Fair point, Rohan, nobody wants an emergency rollback on Saturday afternoon. Still, is there any middle ground we can offer? Could we ship the redesigned account dashboard on Friday as planned and leave the old checkout active until Tuesday?</p>
+              <p class="turn-item" data-speaker="Maya" data-accent="en-US" data-pitch="1.1" data-rate="1.0">Actually, that is completely doable if we toggle the new checkout behind a feature flag. The dashboard layout is rock solid, and separating the two releases gives us Friday through Tuesday to fix the currency-switch bug properly without cutting corners.</p>
+              <p class="turn-item" data-speaker="Rohan" data-accent="en-IN" data-pitch="1.0" data-rate="1.0">I can verify the feature-flag build by four o'clock today and run a sanity check on mobile. That way marketing gets a visible product update on Friday, and customers never touch an unstable payment path.</p>
+              <p class="turn-item" data-speaker="Oliver" data-accent="en-GB" data-pitch="0.95" data-rate="1.0">All right, let's lock that in: dashboard goes live Friday morning, checkout moves to Tuesday. I will update the marketing team right after this call so they can adjust the announcement copy.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir la conversación y comprobar tus respuestas.</p></noscript>
+          </div>
+
+          <div class="listening-review listening-summary-drawer">
+            <button type="button" data-listening-review aria-expanded="false" aria-controls="b2-u1-l1-summary">¿No entendiste algo? Revisar resumen</button>
+            <div id="b2-u1-l1-summary" data-listening-summary hidden>
+              <h3>Resumen en español</h3>
+              <ul>
+                <li><strong>Oliver</strong> (PM) abre presionado por marketing para lanzar el viernes y al principio intenta minimizar el fallo preguntando cuántos usuarios usan esa combinación.</li>
+                <li><strong>Maya</strong> (Ingeniería) advierte con firmeza que un cobro duplicado genera reclamos bancarios, incluso si afecta solo al 3 % de las órdenes.</li>
+                <li><strong>Rohan</strong> (QA) respalda a Maya con datos (4 fallos de 20 intentos y pruebas móviles pendientes) y usa la expresión <em>"err on the side of caution"</em>.</li>
+                <li>Acuerdan una salida intermedia: publicar el nuevo panel el viernes y dejar el pago antiguo activo hasta el martes mediante un <em>feature flag</em>.</li>
+              </ul>
+              <h3>Expresiones idiomáticas y postura</h3>
+              <dl>
+                <dt lang="en">err on the side of caution</dt>
+                <dd>pecar de precavido / elegir la opción más segura</dd>
+                <dt lang="en">rolling back a broken build</dt>
+                <dd>revertir una versión defectuosa en producción</dd>
+                <dt lang="en">middle ground</dt>
+                <dd>punto medio / solución de compromiso</dd>
+                <dt lang="en">rock solid</dt>
+                <dd>totalmente estable y confiable</dd>
+              </dl>
+              <details class="listening-transcript" data-listening-transcript>
+                <summary>Ver transcripción completa en inglés</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="b2-u1-l1-quiz">
+          <h2 id="b2-u1-l1-quiz">Actividad 2 · Comprueba postura e idioma</h2>
+          <p>Responde las cinco preguntas sobre las posturas implícitas y el vocabulario del <em>standup</em>.</p>
+
+          <fieldset data-listening-question data-answer="reluctant">
+            <legend>1. ¿Cuál es la postura implícita de Oliver al comienzo de la reunión?</legend>
+            <label><input type="radio" name="b2u1l1-q1" value="eager-delay" data-feedback="Al contrario, Oliver recuerda que ya pospusieron dos semanas y marketing espera el anuncio."> Quiere posponer todo el proyecto</label>
+            <label><input type="radio" name="b2u1l1-q1" value="reluctant" data-feedback="Correcto: intenta minimizar el impacto del error porque siente presión por el compromiso con marketing."> Resiste retrasar por marketing</label>
+            <label><input type="radio" name="b2u1l1-q1" value="indifferent" data-feedback="Oliver está muy preocupado por el calendario de socios y marketing, no indiferente."> Se muestra indiferente frente al calendario de socios y ventas</label>
+            <label><input type="radio" name="b2u1l1-q1" value="blame" data-feedback="No culpa personalmente a QA; busca una salida viable."> Culpa a QA por la demora</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="evidence">
+            <legend>2. ¿Cómo logra Rohan inclinar la decisión sin generar conflicto con Oliver?</legend>
+            <label><input type="radio" name="b2u1l1-q2" value="threat" data-feedback="Rohan no amenaza ni se niega a trabajar; argumenta con métricas de prueba."> Amenaza con no trabajar</label>
+            <label><input type="radio" name="b2u1l1-q2" value="evidence" data-feedback="Correcto: aporta datos concretos de QA (4 de 20 fallos) y prioriza evitar un rollback."> Aporta datos objetivos de QA</label>
+            <label><input type="radio" name="b2u1l1-q2" value="cancel" data-feedback="Propone verificar la versión con feature flag hoy mismo a las 16:00."> Pide cancelar por completo el rediseño del panel principal</label>
+            <label><input type="radio" name="b2u1l1-q2" value="agree" data-feedback="Rohan respalda explícitamente a Maya, no al lanzamiento completo del viernes."> Apoya lanzar el pago el viernes</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>3. El equipo decide cancelar por completo cualquier novedad para el viernes.</legend>
+            <label><input type="radio" name="b2u1l1-q3" value="true" data-feedback="Acuerdan publicar el panel rediseñado el viernes y mover solo el checkout al martes."> Verdadero</label>
+            <label><input type="radio" name="b2u1l1-q3" value="false" data-feedback="Correcto: es Falso porque sí lanzan el nuevo panel el viernes tras un feature flag."> Falso</label>
+            <label><input type="radio" name="b2u1l1-q3" value="not-given" data-feedback="El acuerdo final sí se detalla en los últimos tres turnos, por lo que es Falso."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>4. El equipo de diseño ya entregó las ilustraciones finales para la campaña del viernes.</legend>
+            <label><input type="radio" name="b2u1l1-q4" value="true" data-feedback="En ningún turno mencionan ilustraciones ni al equipo de diseño gráfico."> Verdadero</label>
+            <label><input type="radio" name="b2u1l1-q4" value="false" data-feedback="Tampoco dicen que falten ilustraciones; el tema de diseño gráfico no se toca."> Falso</label>
+            <label><input type="radio" name="b2u1l1-q4" value="not-given" data-feedback="Correcto: mencionan la fecha reservada por marketing, pero nunca hablan de ilustraciones o diseño."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="caution" data-correct-feedback="Correcto: «err on the side of caution» significa pecar de precavido ante un riesgo." data-incorrect-feedback="Escucha el quinto turno de Rohan cuando dice «Personally, I would rather err on the side of...».">
+            <legend>5. Completa la expresión idiomática usada por Rohan: «err on the side of ____».</legend>
+            <label for="b2u1l1-idiom">Palabra que falta (en inglés)</label>
+            <input id="b2u1l1-idiom" type="text" autocomplete="off" spellcheck="false" maxlength="25">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

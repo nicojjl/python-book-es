@@ -409,7 +409,35 @@
           "id": "listening-b2-u1",
           "kind": "unit",
           "title": "Unidad 1 · Reuniones de equipo y acuerdos",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-b2-u1-l1",
+              "lessonId": "listening-b2-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Daily standup y lanzamiento",
+              "shortTitle": "L1 · Daily standup",
+              "file": "ingles/listening/b2/u1-l1.html",
+              "description": "Standup de 3 hablantes sobre posponer o dividir un lanzamiento (en-US, en-GB y en-IN)."
+            },
+            {
+              "id": "ingles-listening-b2-u1-l2",
+              "lessonId": "listening-b2-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Revisión de presupuesto",
+              "shortTitle": "L2 · Revisión de presupuesto",
+              "file": "ingles/listening/b2/u1-l2.html",
+              "description": "Negociación presupuestaria entre 3 áreas con posturas opuestas (en-AU, en-CA y en-US)."
+            },
+            {
+              "id": "ingles-listening-b2-u1-l3",
+              "lessonId": "listening-b2-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Feedback 1-a-1 y carga laboral",
+              "shortTitle": "L3 · Feedback 1-a-1",
+              "file": "ingles/listening/b2/u1-l3.html",
+              "description": "Reunión 1-a-1 de 3 hablantes sobre prioridades y sobrecarga implícita (en-GB y en-IE)."
+            }
+          ]
         },
         {
           "id": "listening-b2-u2",
