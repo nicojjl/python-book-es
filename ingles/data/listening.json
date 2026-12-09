@@ -671,7 +671,35 @@
           "id": "listening-c2-u1",
           "kind": "unit",
           "title": "Unidad 1 · Mesas redondas y crítica",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-c2-u1-l1",
+              "lessonId": "listening-c2-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Desinformación y sesgos algorítmicos",
+              "shortTitle": "L1 · Desinformación y algoritmos",
+              "file": "ingles/listening/c2/u1-l1.html",
+              "description": "Mesa redonda periodística de 3 hablantes sobre amplificación, presuposiciones y responsabilidad editorial (en-GB, en-US y en-IE)."
+            },
+            {
+              "id": "ingles-listening-c2-u1-l2",
+              "lessonId": "listening-c2-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Ética científica y reproducibilidad",
+              "shortTitle": "L2 · Ética científica",
+              "file": "ingles/listening/c2/u1-l2.html",
+              "description": "Diálogo académico sobre reproducibilidad cosmética, elipsis irónicas y curaduría de datos (en-CA, en-IN y en-GB)."
+            },
+            {
+              "id": "ingles-listening-c2-u1-l3",
+              "lessonId": "listening-c2-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Debate económico sobre vivienda urbana",
+              "shortTitle": "L3 · Vivienda urbana",
+              "file": "ingles/listening/c2/u1-l3.html",
+              "description": "Debate económico contrapuesto sobre densificación, filtrado de oferta y regulación de arriendos (en-AU y en-US)."
+            }
+          ]
         },
         {
           "id": "listening-c2-u2",
