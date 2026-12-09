@@ -17,10 +17,28 @@
               "id": "ingles-listening-a1-u1-l1",
               "lessonId": "listening-a1-u1-l1",
               "kind": "lesson",
-              "title": "Inglés · Listening A1 · En la estación",
-              "shortTitle": "L1 · En la estación",
+              "title": "Inglés · Listening A1 · Nuevo vecino en el edificio",
+              "shortTitle": "L1 · Nuevo vecino",
               "file": "ingles/listening/a1/u1-l1.html",
-              "description": "Escucha una conversación breve y reconoce una hora y un andén."
+              "description": "Conoce a un vecino nuevo en el edificio (en-US y en-GB)."
+            },
+            {
+              "id": "ingles-listening-a1-u1-l2",
+              "lessonId": "listening-a1-u1-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening A1 · Café y sándwich para llevar",
+              "shortTitle": "L2 · Café para llevar",
+              "file": "ingles/listening/a1/u1-l2.html",
+              "description": "Pide café y un sándwich para llevar en una cafetería (en-GB y en-CA)."
+            },
+            {
+              "id": "ingles-listening-a1-u1-l3",
+              "lessonId": "listening-a1-u1-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening A1 · Primer día en clase",
+              "shortTitle": "L3 · Primer día en clase",
+              "file": "ingles/listening/a1/u1-l3.html",
+              "description": "Pregunta por el nombre, país y trabajo antes de empezar la clase (en-US y en-AU)."
             }
           ]
         },
