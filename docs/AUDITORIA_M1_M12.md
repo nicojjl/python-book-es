@@ -40,7 +40,7 @@
 | `m5-leccion-1` | mod-5 | Sí | 901 | 5 | 6 | 2 | 3 | 1 | 2 | Sí | Sí | Sí | Sí |
 | `m5-leccion-2` | mod-5 | Sí | 905 | 5 | 6 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m5-leccion-3` | mod-5 | Sí | 904 | 5 | 6 | 2 | 3 | 1 | 3 | Sí | Sí | Sí | Sí |
-| `m5-leccion-4` | mod-5 | Sí | 912 | 5 | 6 | 2 | 4 | 2 | 6 | Sí | Sí | Sí | Sí |
+| `m5-leccion-4` | mod-5 | Sí | 908 | 5 | 6 | 2 | 4 | 2 | 6 | Sí | Sí | Sí | Sí |
 | `m5-resumen` | mod-5 | No | 474 | 3 | 0 | 0 | 0 | 0 | 0 | No | No | No | Sí |
 | `m6-leccion-1` | mod-6 | Sí | 956 | 6 | 8 | 2 | 4 | 1 | 3 | Sí | Sí | Sí | Sí |
 | `m6-leccion-2` | mod-6 | Sí | 928 | 7 | 6 | 2 | 4 | 4 | 4 | Sí | Sí | Sí | Sí |

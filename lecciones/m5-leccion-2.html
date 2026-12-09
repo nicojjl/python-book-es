@@ -118,7 +118,7 @@ print("Perfil final:", perfil)</textarea>
 
       <h2>3. Agrupar con <code>.setdefault()</code> y fusionar con <code>|</code></h2>
       <p>
-        Cuando agrupas elementos en listas dentro de un diccionario (por ejemplo, personas por turno o pedidos por comuna), <code>d.setdefault(clave, [])</code> inserta una lista vacía únicamente si la clave todavía no existe y devuelve esa lista lista para encadenar <code>.append()</code>. Además, desde Python 3.9 puedes combinar dos diccionarios sin mutar ninguno de los originales usando el operador de unión <code>d1 | d2</code>: si ambos comparten una clave, el resultado conserva el valor del diccionario de la derecha (<code>d2</code>). Prueba agregar, consultar y borrar claves en la demo interactiva de abajo.
+        Cuando agrupas elementos en listas dentro de un diccionario (por ejemplo, personas por turno o pedidos por comuna), <code>d.setdefault(clave, [])</code> inserta una lista vacía únicamente si la clave todavía no existe y devuelve esa misma lista para encadenar <code>.append()</code>. Además, desde Python 3.9 puedes combinar dos diccionarios sin mutar ninguno de los originales usando el operador de unión <code>d1 | d2</code>: si ambos comparten una clave, el resultado conserva el valor del diccionario de la derecha (<code>d2</code>). Prueba agregar, consultar y borrar claves en la demo interactiva de abajo.
       </p>
 
       <div class="code-playground" data-filename="setdefault_y_union.py">

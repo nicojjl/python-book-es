@@ -118,7 +118,10 @@ print("Original afectado:", original["camila"]["compras"])</textarea>
       </div>
 
       <p>
-        Para clonar de forma completamente independiente todos los niveles internos, usamos la biblioteca estándar <code>copy</code> con <code>copy.deepcopy()</code> (en el <a href="#m7-leccion-6">Módulo 7 · Lección 6</a> profundizaremos en cómo funcionan los módulos e <code>import</code>). <code>deepcopy()</code> recorre recursivamente el diccionario exterior y cada lista o diccionario interno, creando objetos nuevos independientes en cada nivel para que puedas mutar el clon sin tocar ni un solo dato del original:
+        Para copiar todos los niveles de esta estructura usamos <code>copy.deepcopy()</code> de la biblioteca estándar. La función recorre el diccionario exterior y sus listas y diccionarios internos. Así puedes modificar el clon sin alterar el original.
+      </p>
+      <p>
+        <strong>Receta temporal.</strong> En el <a href="#m7-leccion-6">Módulo 7 · Lección 6</a> veremos qué hace exactamente <code>import</code>. Por ahora, usa <code>import copy</code> tal cual para copiar estructuras anidadas con <code>copy.deepcopy()</code>.
       </p>
 
       <div class="code-playground" data-filename="deepcopy_demo.py">

@@ -414,7 +414,7 @@
       ]
     },
     "m5-leccion-2": {
-      "htmlSha256": "09cd2938ac8be3620ea07d64df501afc2e85918b242e7d5581e04b016f656112",
+      "htmlSha256": "7a1c52f9f57507a6c175bb8734eb28923d02e7540cef4b7e0a4394f15f63fff2",
       "widgets": [
         "exercise:ej-m5-p1",
         "exercise:ej-m5-p2",
@@ -442,7 +442,7 @@
       ]
     },
     "m5-leccion-4": {
-      "htmlSha256": "b83328e2f149b05a53998504f70cb661cd504c8bf1c989073e0c8795dc8b5405",
+      "htmlSha256": "c1a817436977e44c05f4c2888e42b16dd049d22c9cc9c1f554c0406503b2611e",
       "widgets": [
         "exercise:ej-m5-p10",
         "exercise:ej-m5-p11",
