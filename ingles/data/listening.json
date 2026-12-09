@@ -229,14 +229,43 @@
         {
           "id": "listening-a2-repaso-1",
           "kind": "review",
-          "title": "Repaso A2 · Planes e indicaciones",
-          "lessons": []
+          "title": "Repaso A2 · Devolución, indicaciones y planes",
+          "lessons": [
+            {
+              "id": "ingles-listening-a2-repaso-1",
+              "lessonId": "listening-a2-repaso-1",
+              "kind": "review",
+              "title": "Inglés · Listening A2 · Repaso 1: Devolución, indicaciones y planes",
+              "shortTitle": "Repaso 1 · Integrador A2",
+              "file": "ingles/listening/a2/repaso-1.html",
+              "description": "Diálogo integrador A2 sobre devolución con boleta, indicaciones en la calle y planes para el fin de semana (en-GB y en-IE)."
+            }
+          ]
         },
         {
           "id": "listening-a2-evaluacion",
           "kind": "evaluation",
           "title": "Evaluación final A2",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-a2-evaluacion-a",
+              "lessonId": "listening-a2-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Listening A2 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A2 · Versión A",
+              "file": "ingles/listening/a2/evaluacion-a.html",
+              "description": "Evaluación A2 con 3 diálogos, temporizador de 20 min, 15 preguntas y umbral del 80 % (en-US, en-GB, en-AU y en-IE)."
+            },
+            {
+              "id": "ingles-listening-a2-evaluacion-b",
+              "lessonId": "listening-a2-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Listening A2 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación A2 · Versión B",
+              "file": "ingles/listening/a2/evaluacion-b.html",
+              "description": "Evaluación paralela A2 para reintento con 3 diálogos nuevos, temporizador de 20 min y 15 preguntas."
+            }
+          ]
         }
       ]
     },
