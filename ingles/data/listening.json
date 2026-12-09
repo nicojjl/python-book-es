@@ -442,8 +442,36 @@
         {
           "id": "listening-b2-u2",
           "kind": "unit",
-          "title": "Unidad 2 · Entrevistas y divulgación",
-          "lessons": []
+          "title": "Unidad 2 · Mini-podcasts y hábitos modernos",
+          "lessons": [
+            {
+              "id": "ingles-listening-b2-u2-l1",
+              "lessonId": "listening-b2-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Desconexión digital y notificaciones",
+              "shortTitle": "L1 · Desconexión digital",
+              "file": "ingles/listening/b2/u2-l1.html",
+              "description": "Mini-podcast de 2 anfitriones sobre desconexión digital y notificaciones laborales (en-AU y en-IE)."
+            },
+            {
+              "id": "ingles-listening-b2-u2-l2",
+              "lessonId": "listening-b2-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Finanzas compartidas",
+              "shortTitle": "L2 · Finanzas compartidas",
+              "file": "ingles/listening/b2/u2-l2.html",
+              "description": "Mini-podcast de 2 anfitriones sobre cómo organizar finanzas en pareja o roommates (en-US y en-GB)."
+            },
+            {
+              "id": "ingles-listening-b2-u2-l3",
+              "lessonId": "listening-b2-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Aprender habilidades online",
+              "shortTitle": "L3 · Habilidades online",
+              "file": "ingles/listening/b2/u2-l3.html",
+              "description": "Mini-podcast de 2 anfitriones sobre ventajas y trampas de aprender online (en-CA y en-IN)."
+            }
+          ]
         },
         {
           "id": "listening-b2-repaso-1",
