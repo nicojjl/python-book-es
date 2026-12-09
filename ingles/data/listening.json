@@ -605,6 +605,31 @@
           ]
         },
         {
+          "id": "listening-c1-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Crítica cultural y ciudad",
+          "lessons": [
+            {
+              "id": "ingles-listening-c1-u3-l1",
+              "lessonId": "listening-c1-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Tertulia sobre documental",
+              "shortTitle": "L1 · Tertulia documental",
+              "file": "ingles/listening/c1/u3-l1.html",
+              "description": "Tertulia con desacuerdo estético sobre un documental (en-GB y en-US)."
+            },
+            {
+              "id": "ingles-listening-c1-u3-l2",
+              "lessonId": "listening-c1-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Urbanismo y transporte público",
+              "shortTitle": "L2 · Urbanismo y transporte",
+              "file": "ingles/listening/c1/u3-l2.html",
+              "description": "Conversación sobre urbanismo, vivienda y calidad de vida (en-AU y en-CA)."
+            }
+          ]
+        },
+        {
           "id": "listening-c1-repaso-1",
           "kind": "review",
           "title": "Repaso C1 · Ironía, énfasis e inferencia",
@@ -614,7 +639,26 @@
           "id": "listening-c1-evaluacion",
           "kind": "evaluation",
           "title": "Evaluación final C1 (con Not Given)",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-c1-evaluacion-a",
+              "lessonId": "listening-c1-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Listening C1 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A",
+              "file": "ingles/listening/c1/evaluacion-a.html",
+              "description": "2 audios densos (~750 pal. c/u), 20 preguntas con intención del hablante y Not Given, pase al 75 %."
+            },
+            {
+              "id": "ingles-listening-c1-evaluacion-b",
+              "lessonId": "listening-c1-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Listening C1 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B",
+              "file": "ingles/listening/c1/evaluacion-b.html",
+              "description": "Versión paralela de reintento: 2 audios densos (~750 pal. c/u), 20 preguntas y pase al 75 %."
+            }
+          ]
         }
       ]
     },
