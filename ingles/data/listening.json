@@ -45,8 +45,36 @@
         {
           "id": "listening-a1-u2",
           "kind": "unit",
-          "title": "Unidad 2 · Compras y horarios",
-          "lessons": []
+          "title": "Unidad 2 · Números, horas y precios",
+          "lessons": [
+            {
+              "id": "ingles-listening-a1-u2-l1",
+              "lessonId": "listening-a1-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening A1 · Precios de frutas y pan",
+              "shortTitle": "L1 · Precios en el almacén",
+              "file": "ingles/listening/a1/u2-l1.html",
+              "description": "Distingue precios con 15 vs 50 y 14 vs 40 en un almacén (en-US y en-CA)."
+            },
+            {
+              "id": "ingles-listening-a1-u2-l2",
+              "lessonId": "listening-a1-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening A1 · Hora y andén del bus",
+              "shortTitle": "L2 · Hora y andén del bus",
+              "file": "ingles/listening/a1/u2-l2.html",
+              "description": "Confirma la hora de salida y el andén diferenciando 13 vs 30 y 16 vs 60 (en-GB y en-US)."
+            },
+            {
+              "id": "ingles-listening-a1-u2-l3",
+              "lessonId": "listening-a1-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening A1 · Teléfono y correo en recepción",
+              "shortTitle": "L3 · Teléfono y correo",
+              "file": "ingles/listening/a1/u2-l3.html",
+              "description": "Capta dígitos con 17 vs 70, 18 vs 80 y un correo electrónico en recepción (en-AU y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-a1-repaso-1",
