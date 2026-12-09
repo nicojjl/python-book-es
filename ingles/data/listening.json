@@ -474,6 +474,31 @@
           ]
         },
         {
+          "id": "listening-b2-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Negociación y decisiones personales",
+          "lessons": [
+            {
+              "id": "ingles-listening-b2-u3-l1",
+              "lessonId": "listening-b2-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Negociar arriendo y reparaciones",
+              "shortTitle": "L1 · Arriendo y reparaciones",
+              "file": "ingles/listening/b2/u3-l1.html",
+              "description": "Negociación de cláusulas de arriendo y reparaciones pendientes (en-GB y en-US)."
+            },
+            {
+              "id": "ingles-listening-b2-u3-l2",
+              "lessonId": "listening-b2-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening B2 · Mudarse por estudio",
+              "shortTitle": "L2 · Mudarse por estudio",
+              "file": "ingles/listening/b2/u3-l2.html",
+              "description": "Pros y contras de mudarse a otra ciudad por estudio (en-IE y en-AU)."
+            }
+          ]
+        },
+        {
           "id": "listening-b2-repaso-1",
           "kind": "review",
           "title": "Repaso B2 · Matices y postura del hablante",
@@ -483,7 +508,26 @@
           "id": "listening-b2-evaluacion",
           "kind": "evaluation",
           "title": "Evaluación final B2 (con Not Given)",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-b2-evaluacion-a",
+              "lessonId": "listening-b2-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Listening B2 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A",
+              "file": "ingles/listening/b2/evaluacion-a.html",
+              "description": "2 conversaciones largas (~500 pal. c/u), 20 preguntas mixtas con Not Given y pase al 75 %."
+            },
+            {
+              "id": "ingles-listening-b2-evaluacion-b",
+              "lessonId": "listening-b2-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Listening B2 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B",
+              "file": "ingles/listening/b2/evaluacion-b.html",
+              "description": "Versión paralela de reintento: 2 conversaciones largas (~500 pal. c/u), 20 preguntas y pase al 75 %."
+            }
+          ]
         }
       ]
     },
