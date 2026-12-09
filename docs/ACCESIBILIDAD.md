@@ -1,4 +1,4 @@
-# Accesibilidad en *Libro de Python* (WCAG 2.2 AA)
+# Accesibilidad en *LibroInteractivo* (WCAG 2.2 AA)
 
 Este documento describe la arquitectura de accesibilidad implementada en `python-book-es`, los atajos de teclado disponibles, los patrones ARIA utilizados en los widgets interactivos y la lista de verificación manual para lectores de pantalla.
 
@@ -8,7 +8,7 @@ Este documento describe la arquitectura de accesibilidad implementada en `python
 
 - **Enlace de salto (`Skip link`):** Primer elemento enfocable de la página (`Saltar al contenido` → `#contenido`).
 - **Landmarks:**
-  - `<aside class="sidebar">` con `<nav aria-label="Índice del libro">` en listas semánticas `<ul>`/`<li>` y `aria-current="page"` en la lección activa.
+  - `<aside class="sidebar">` con `<nav aria-label="Índice de cursos">` en listas semánticas `<ul>`/`<li>` y `aria-current="page"` en la lección activa.
   - `<footer class="sidebar-footer">` para el estado del entorno y acciones de respaldo/reinicio.
   - `<main id="contenido" tabindex="-1">` como región principal de lectura.
 - **Gestión de foco y título:** Al cambiar de lección (mediante el índice, búsqueda o botones *Anterior* / *Siguiente*), `document.title` se actualiza dinámicamente, se anuncia la carga en `#a11y-announcer` (`role="status" aria-live="polite"`) y el foco se traslada al encabezado `<h1>` de la lección (o a la sección de destino).
@@ -71,7 +71,7 @@ Usa esta lista antes de publicar cambios mayores en la interfaz o en nuevos mód
 
 ### Navegación global y estructura
 - [ ] **Enlace de salto:** Al pulsar `Tab` al cargar la página, el primer foco cae en `Saltar al contenido`; al activarlo con `Enter`, el foco pasa a `#contenido` / `<h1>`.
-- [ ] **Landmarks:** En el listado de regiones (NVDA `D` / VoiceOver Rotor → Regiones), aparecen `Índice del libro` (`navigation`), `contenido principal` (`main`) y el pie del índice (`contentinfo`).
+- [ ] **Landmarks:** En el listado de regiones (NVDA `D` / VoiceOver Rotor → Regiones), aparecen `Índice de cursos` (`navigation`), `contenido principal` (`main`) y el pie del índice (`contentinfo`).
 - [ ] **Cambio de lección:** Al navegar con *Siguiente*, *Anterior* o el índice, NVDA/VoiceOver anuncia `"Lección cargada: ..."` y `document.title` refleja la nueva lección.
 - [ ] **Menú móvil:** En ancho < 768 px, abrir el índice atrapa `Tab` dentro del menú; pulsar `Escape` lo cierra y devuelve el foco al botón del menú.
 - [ ] **Menú de temas:** Con `ArrowDown` / `ArrowUp` se recorren los 4 temas (`menuitemradio`) y se anuncia cuál está marcado (`aria-checked="true"`).

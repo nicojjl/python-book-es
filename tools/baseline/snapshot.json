@@ -8,7 +8,7 @@
   },
   "chapters": {
     "portada": {
-      "htmlSha256": "38327000ec605efbe5b529640d41c9e0a64a6d62c86e63e9963585272e1715e2",
+      "htmlSha256": "e62da364db9ddb421c2f73c86b21e1460672963b04d7fd2d48c14defaddd5379",
       "widgets": []
     },
     "m0-leccion-1": {
@@ -958,7 +958,7 @@
       ]
     },
     "m13-leccion-2": {
-      "htmlSha256": "483355258c33529cb93449c2734dc03ef2d43cdaa6a19f2a0d72248dc98318b4",
+      "htmlSha256": "cda3c417dc6301283244a395036df61f8e6026f7df7e51eb01f2211e4ccbfe38",
       "widgets": [
         "exercise:ej-e13-3",
         "exercise:ej-e13-4"
@@ -1568,7 +1568,7 @@
       ]
     },
     "mportafolio-guia": {
-      "htmlSha256": "1e70cbd32c34f2539dd5620e6c5c9a654071b7b28bd2395165cfa194df8613de",
+      "htmlSha256": "cd40cc196a45cf65b997992eca035e22614a6d7614b243a0461359e7c603157d",
       "widgets": [
         "exercise:ej-mportafolio-1",
         "exercise:ej-mportafolio-2",

@@ -1,6 +1,6 @@
 # Licencia del Contenido Educativo — Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
 
-El contenido educativo de **El Lenguaje de Programación Python (`python-book-es`)** —incluyendo textos de lecciones, explicaciones, diagramas, enunciados de ejercicios, pistas y cuestionarios— se publica bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**.
+El contenido educativo de **LibroInteractivo** —incluyendo textos de lecciones, explicaciones, diagramas, enunciados de ejercicios, pistas y cuestionarios— se publica bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**.
 
 - **Texto legal completo:** https://creativecommons.org/licenses/by/4.0/legalcode.es
 - **Resumen legible:** https://creativecommons.org/licenses/by/4.0/deed.es
@@ -23,4 +23,4 @@ El contenido educativo de **El Lenguaje de Programación Python (`python-book-es
 
 ## Cómo citar / Atribución recomendada
 
-> *El Lenguaje de Programación Python (`python-book-es`)*, disponible en https://nicojjl.github.io/python-book-es/, bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> *LibroInteractivo*, disponible en https://nicojjl.github.io/python-book-es/, bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

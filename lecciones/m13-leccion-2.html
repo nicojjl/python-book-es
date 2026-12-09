@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lección 3. Propiedades y tipos de métodos — Libro de Python</title>
+  <title>Lección 3. Propiedades y tipos de métodos — LibroInteractivo</title>
   <meta name="description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores..." />
   <link rel="canonical" href="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
-  <meta property="og:site_name" content="Libro de Python" />
-  <meta property="og:title" content="Lección 3. Propiedades y tipos de métodos — Libro de Python" />
+  <meta property="og:site_name" content="LibroInteractivo" />
+  <meta property="og:title" content="Lección 3. Propiedades y tipos de métodos — LibroInteractivo" />
   <meta property="og:description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores..." />
   <meta property="og:url" content="https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html" />
   <meta property="og:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
-  <meta property="og:image:alt" content="El Lenguaje de Programación Python 3 — Libro interactivo en español" />
+  <meta property="og:image:alt" content="LibroInteractivo · Cursos para estudiar a tu ritmo" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lección 3. Propiedades y tipos de métodos — Libro de Python" />
+  <meta name="twitter:title" content="Lección 3. Propiedades y tipos de métodos — LibroInteractivo" />
   <meta name="twitter:description" content="Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores..." />
   <meta name="twitter:image" content="https://nicojjl.github.io/python-book-es/assets/og-image.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Propiedades y tipos de métodos","description":"Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"El Lenguaje de Programación Python — Libro Interactivo en Español","url":"https://nicojjl.github.io/python-book-es/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lección 3. Propiedades y tipos de métodos","description":"Módulo 13 · Lección 3: Propiedades y tipos de métodos ⏱ Tiempo estimado: 30 min 📌 Prerrequisitos: Contenedores y operadores (M13-L2) y Decoradores...","url":"https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html","inLanguage":"es","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"Course","name":"Python 3","url":"https://nicojjl.github.io/python-book-es/#m0-leccion-1"}}</script>
   <script>
     (function () {
       var target = "../index.html#m13-leccion-2";
@@ -34,7 +34,7 @@
     <p><strong>Módulo 13. POO Avanzada</strong></p>
     
     <noscript>
-      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+      <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
     
       <h1>Módulo 13 · Lección 3: Propiedades y tipos de métodos</h1>
@@ -162,7 +162,7 @@ print("¿-5 válido?:", Cuenta.es_monto_valido(-5))</textarea>
       </div>
 
       <h2>3. Convenciones de visibilidad: <code>_interno</code> frente a <code>__privado</code></h2>
-      <p>En Python no existen campos estrictamente privados al estilo C++: la filosofía del lenguaje confía en convenciones explícitas. Un solo guion bajo (<code>_saldo</code>) comunica a otros programadores «detalle interno de implementación, no lo toques directamente». Dos guiones bajos al inicio sin guiones al final (<code>__pin</code>) activan el <em>name mangling</em>: Python renombra internamente el atributo a <code>_Clase__pin</code> para evitar colisiones accidentales de nombres en jerarquías de herencia profunda.</p>
+      <p>Python comunica qué atributos son internos mediante convenciones explícitas. El lenguaje permite acceder a esos atributos, aunque la clase no los presente como parte de su interfaz pública. Un solo guion bajo (<code>_saldo</code>) comunica a otros programadores «detalle interno de implementación, no lo toques directamente». Dos guiones bajos al inicio sin guiones al final (<code>__pin</code>) activan el <em>name mangling</em>: Python renombra internamente el atributo a <code>_Clase__pin</code> para evitar colisiones accidentales de nombres en jerarquías de herencia profunda.</p>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: usar <code>Cuenta(...)</code> fijo dentro de un <code>@classmethod</code></div>

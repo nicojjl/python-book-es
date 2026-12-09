@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
 const OG_IMAGE_URL = `${BASE_URL}assets/og-image.png`;
-const OG_IMAGE_ALT = "El Lenguaje de Programación Python 3 — Libro interactivo en español";
+const OG_IMAGE_ALT = "LibroInteractivo · Cursos para estudiar a tu ritmo";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chapters, modules } = loadAllBookData(ROOT);
@@ -57,13 +57,13 @@ for (const f of fs.readdirSync(leccionesDir)) {
 const modTitleById = new Map(modules.map((m) => [m.id, m.title]));
 
 for (const ch of chapters) {
-  const modTitle = modTitleById.get(ch.moduleId) || "Libro de Python";
+  const modTitle = modTitleById.get(ch.moduleId) || "LibroInteractivo";
   const plain = stripTags(ch.html);
   const desc = (plain.slice(0, 155).trim() || `${ch.title} — ${modTitle}.`).replace(/\s+\S*$/, "") + "...";
   const canonicalUrl = `${BASE_URL}lecciones/${ch.id}.html`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LearningResource",
+    "@type": ch.id === "portada" ? "WebPage" : "LearningResource",
     name: ch.title,
     description: desc,
     url: canonicalUrl,
@@ -71,9 +71,9 @@ for (const ch of chapters) {
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
     isPartOf: {
-      "@type": "Course",
-      name: "El Lenguaje de Programación Python — Libro Interactivo en Español",
-      url: BASE_URL,
+      "@type": ch.id === "portada" ? "WebSite" : "Course",
+      name: ch.id === "portada" ? "LibroInteractivo" : "Python 3",
+      url: ch.id === "portada" ? BASE_URL : `${BASE_URL}#m0-leccion-1`,
     },
   };
 
@@ -82,20 +82,20 @@ for (const ch of chapters) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(ch.title)} — Libro de Python</title>
+  <title>${escapeHtml(ch.title)} — LibroInteractivo</title>
   <meta name="description" content="${escapeHtml(desc)}" />
   <link rel="canonical" href="${canonicalUrl}" />
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_419" />
-  <meta property="og:site_name" content="Libro de Python" />
-  <meta property="og:title" content="${escapeHtml(ch.title)} — Libro de Python" />
+  <meta property="og:site_name" content="LibroInteractivo" />
+  <meta property="og:title" content="${escapeHtml(ch.title)} — LibroInteractivo" />
   <meta property="og:description" content="${escapeHtml(desc)}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:image" content="${OG_IMAGE_URL}" />
   <meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escapeHtml(ch.title)} — Libro de Python" />
+  <meta name="twitter:title" content="${escapeHtml(ch.title)} — LibroInteractivo" />
   <meta name="twitter:description" content="${escapeHtml(desc)}" />
   <meta name="twitter:image" content="${OG_IMAGE_URL}" />
   <link rel="stylesheet" href="../styles.css" />
@@ -113,9 +113,9 @@ for (const ch of chapters) {
     <p><strong>${escapeHtml(modTitle)}</strong></p>
     ${/<h1\b/i.test(ch.html) ? "" : `<h1>${escapeHtml(ch.title)}</h1>`}
     <noscript>
-      <p><strong>Nota:</strong> Este libro necesita JavaScript para ejecutar código Python en tu navegador, pero puedes leer la lección estática aquí.</p>
+      <p><strong>Nota:</strong> Puedes leer esta página sin JavaScript. Actívalo para usar las actividades interactivas.</p>
     </noscript>
-    ${ch.html}
+    ${ch.id === "portada" ? ch.html.replaceAll('href="#m0-leccion-1"', 'href="m0-leccion-1.html"').replaceAll('href="#ingles-diagnostico"', 'href="../ingles/index.html"') : ch.html}
   </main>
 </body>
 </html>
@@ -160,7 +160,7 @@ const notFoundHtml = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Página no encontrada — Libro de Python</title>
+  <title>Página no encontrada — LibroInteractivo</title>
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
@@ -176,7 +176,7 @@ const notFoundHtml = `<!DOCTYPE html>
 <body>
   <main id="contenido" style="max-width:720px;margin:4rem auto;padding:0 1.5rem;">
     <h1>Página no encontrada (404)</h1>
-    <p>La ruta solicitada no existe en <strong>Libro de Python</strong> o cambió de dirección.</p>
+    <p>La ruta solicitada no existe en <strong>LibroInteractivo</strong> o cambió de dirección.</p>
     <p><a href="${BASE_URL}" class="code-btn run-btn" style="display:inline-block;padding:10px 16px;text-decoration:none;">Volver a la portada</a></p>
   </main>
 </body>

@@ -1,9 +1,13 @@
-# El Lenguaje de Programación Python (`python-book-es`)
+# LibroInteractivo
 
-Plataforma de aprendizaje en español con un **libro interactivo de Python 3** y un **curso de comprensión lectora en inglés**. El libro de Python cubre desde fundamentos hasta temas avanzados, ejecuta código en el navegador e incluye 376 ejercicios autocorregibles.
+Plataforma gratuita de cursos para estudiar de forma autónoma. Elige un curso, avanza a tu ritmo y comprueba lo aprendido con actividades interactivas y retroalimentación.
 
-- **Sitio publicado en GitHub Pages:** https://nicojjl.github.io/python-book-es/
-- **Repositorio:** https://github.com/nicojjl/python-book-es
+[Visitar LibroInteractivo](https://nicojjl.github.io/python-book-es/)
+
+## Cursos disponibles
+
+- [Python 3](https://nicojjl.github.io/python-book-es/#m0-leccion-1) · Desde los fundamentos hasta proyectos y rutas de especialización, con código ejecutable en el navegador y ejercicios autocorregibles.
+- [Comprensión lectora en inglés](https://nicojjl.github.io/python-book-es/#ingles-diagnostico) · Itinerario de A1 a C2 con diagnóstico, lecturas graduadas y evaluaciones.
 
 ## Plan de estudios de Python (26 módulos: 19 del núcleo + 4 rutas + cierre)
 

@@ -1,7 +1,7 @@
 {
-  "name": "El Lenguaje de Programación Python — Libro Interactivo",
-  "short_name": "Libro Python",
-  "description": "Libro web interactivo en español para aprender Python 3 paso a paso.",
+  "name": "LibroInteractivo",
+  "short_name": "LibroInteractivo",
+  "description": "Plataforma gratuita de cursos en español para estudiar de forma autónoma, practicar en el navegador y avanzar a tu ritmo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

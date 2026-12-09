@@ -1037,11 +1037,19 @@ window.BOOK_MANIFEST = {
       "headings": [
         {
           "id": "sec-portada-1",
-          "text": "Cómo aprovechar este libro"
+          "text": "Cursos disponibles"
         },
         {
           "id": "sec-portada-2",
-          "text": "Hoja de ruta del libro"
+          "text": "Cómo estudiar a tu ritmo"
+        },
+        {
+          "id": "sec-portada-3",
+          "text": "Ruta del curso de Python"
+        },
+        {
+          "id": "sec-portada-4",
+          "text": "Módulos de Python"
         }
       ]
     },
@@ -7130,13 +7138,13 @@ window.BOOK_MANIFEST = {
     "data/exercises/mod-9.js": "266dd471",
     "data/exercises/mportafolio.js": "d9c81a2e",
     "data/exercises/mweb.js": "a14a3aaf",
-    "data/intro.js": "9918e857",
+    "data/intro.js": "442e3508",
     "data/mod0.js": "15d1f325",
     "data/mod10_part1.js": "5f0d59f2",
     "data/mod10_part2.js": "d42ca796",
     "data/mod11.js": "f8636e71",
     "data/mod12.js": "7a82230c",
-    "data/mod13.js": "87202e16",
+    "data/mod13.js": "b35f18e4",
     "data/mod14.js": "294d68d7",
     "data/mod15.js": "a64c8751",
     "data/mod16.js": "fbddfc18",
@@ -7164,9 +7172,9 @@ window.BOOK_MANIFEST = {
     "data/mod_datos.js": "d38b6a63",
     "data/mod_db.js": "4aa7181b",
     "data/mod_evaluacion.js": "64707a34",
-    "data/mod_portafolio.js": "d3497e3a",
+    "data/mod_portafolio.js": "2551c09f",
     "data/mod_web.js": "b193f11d",
-    "data/search-index.json": "49170368",
+    "data/search-index.json": "73e6a431",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "f34fa9bb",
     "js/widgets/mod0.js": "5c5d2e74",

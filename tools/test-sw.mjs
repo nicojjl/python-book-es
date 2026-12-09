@@ -125,7 +125,7 @@ function navigate(relativeUrl) {
   return result;
 }
 
-await cache.put("index.html", new Response("Libro de Python"));
+await cache.put("index.html", new Response("LibroInteractivo"));
 const precachedLesson = "ingles/a1/u2-l1.html";
 assert.ok(payload.precacheShell.includes(precachedLesson));
 await cache.put(precachedLesson, new Response("Lección precacheada"));
@@ -135,13 +135,13 @@ for (const page of visitedPages) {
   const expected = new URL(page, scope).pathname;
   assert.equal(await (await navigate(page)).text(), expected);
   assert.equal(await (await cache.match(page)).clone().text(), expected, "Se guarda bajo la URL visitada");
-  assert.equal(await (await cache.match("index.html")).clone().text(), "Libro de Python", "La portada no se sobrescribe");
+  assert.equal(await (await cache.match("index.html")).clone().text(), "LibroInteractivo", "La portada no se sobrescribe");
 }
 
 online = false;
 assert.equal(await (await navigate(precachedLesson + "?v=prueba")).text(), "Lección precacheada");
 assert.equal(await (await navigate(visitedPages[0])).text(), new URL(visitedPages[0], scope).pathname);
-assert.equal(await (await navigate("./")).text(), "Libro de Python");
+assert.equal(await (await navigate("./")).text(), "LibroInteractivo");
 
 console.log(
   `✅ test:sw OK (shell=${payload.precacheShell.length}, data=${payload.offlineDataAssets.length}, fetch y navegación offline verificados).`

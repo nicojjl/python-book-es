@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
@@ -7,6 +8,13 @@ import { PYTHON_BIN } from "./python-bin.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chapters } = loadAllBookData(ROOT);
 const validIds = new Set(chapters.map((c) => c.id));
+const english = JSON.parse(fs.readFileSync(path.join(ROOT, "ingles/data/lessons.json"), "utf8"));
+const englishLessons = english.levels.flatMap((level) => level.units.flatMap((unit) => unit.lessons));
+for (const entry of [english.diagnostic, ...englishLessons]) {
+  if (typeof entry?.id === "string" && typeof entry.file === "string" && fs.existsSync(path.join(ROOT, entry.file))) {
+    validIds.add(entry.id);
+  }
+}
 const broken = [];
 
 for (const ch of chapters) {

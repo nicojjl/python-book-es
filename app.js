@@ -941,7 +941,7 @@
     if (meta.levelCode) document.body.dataset.level = meta.levelCode;
     else delete document.body.dataset.level;
     els.topbarTitle.textContent = meta.title;
-    document.title = `${meta.title} — Libro de Python`;
+    document.title = `${meta.title} — LibroInteractivo`;
 
     expandedNodes.add("course-ingles");
     if (meta.levelId) expandedNodes.add(`ingles-level-${meta.levelId}`);
@@ -1025,7 +1025,7 @@
 
     currentChapterId = chapterMeta.id;
     els.topbarTitle.textContent = chapterMeta.title;
-    document.title = `${chapterMeta.title} — Libro de Python`;
+    document.title = `${chapterMeta.title} — LibroInteractivo`;
 
     if (chapterMeta.moduleId && !expandedNodes.has(chapterMeta.moduleId)) {
       expandedNodes.add(chapterMeta.moduleId);

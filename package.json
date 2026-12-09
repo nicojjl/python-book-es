@@ -1,8 +1,8 @@
 {
-  "name": "python-book-es",
+  "name": "librointeractivo",
   "version": "1.0.0",
   "private": true,
-  "description": "Libro web interactivo de Python 3 en español con ejecución en el navegador (Pyodide) y juez AST.",
+  "description": "Plataforma gratuita de cursos en español para estudiar de forma autónoma, practicar en el navegador y avanzar a tu ritmo.",
   "scripts": {
     "validate": "node tools/validate.mjs",
     "report": "node tools/validate.mjs --report",

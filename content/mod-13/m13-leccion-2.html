@@ -124,7 +124,7 @@ print("¿-5 válido?:", Cuenta.es_monto_valido(-5))</textarea>
       </div>
 
       <h2>3. Convenciones de visibilidad: <code>_interno</code> frente a <code>__privado</code></h2>
-      <p>En Python no existen campos estrictamente privados al estilo C++: la filosofía del lenguaje confía en convenciones explícitas. Un solo guion bajo (<code>_saldo</code>) comunica a otros programadores «detalle interno de implementación, no lo toques directamente». Dos guiones bajos al inicio sin guiones al final (<code>__pin</code>) activan el <em>name mangling</em>: Python renombra internamente el atributo a <code>_Clase__pin</code> para evitar colisiones accidentales de nombres en jerarquías de herencia profunda.</p>
+      <p>Python comunica qué atributos son internos mediante convenciones explícitas. El lenguaje permite acceder a esos atributos, aunque la clase no los presente como parte de su interfaz pública. Un solo guion bajo (<code>_saldo</code>) comunica a otros programadores «detalle interno de implementación, no lo toques directamente». Dos guiones bajos al inicio sin guiones al final (<code>__pin</code>) activan el <em>name mangling</em>: Python renombra internamente el atributo a <code>_Clase__pin</code> para evitar colisiones accidentales de nombres en jerarquías de herencia profunda.</p>
 
       <div class="callout callout-trap">
         <div class="callout-title">⚠️ Trampa común: usar <code>Cuenta(...)</code> fijo dentro de un <code>@classmethod</code></div>

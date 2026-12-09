@@ -1,12 +1,12 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "3f58e8b3a5";
+const CACHE_VERSION = "f7d711143a";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=1d0350d3",
+  "app.js?v=7b42e990",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -24,7 +24,7 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=8c9e7679",
+  "data/manifest.js?v=5bc28208",
   "index.html",
   "ingles/a1-u1-l2.html",
   "ingles/a1-u1-l3.html",
@@ -266,7 +266,7 @@ const PRECACHE_SHELL = [
   "js/pyodide.js?v=f46508a9",
   "js/storage.js?v=e376cff6",
   "js/widgets/core.js?v=5a638e83",
-  "manifest.webmanifest?v=a912f64f",
+  "manifest.webmanifest?v=ea5c97a9",
   "styles.css?v=72bbb599"
 ];
 
@@ -297,13 +297,13 @@ const OFFLINE_DATA_ASSETS = [
   "data/exercises/mod-9.js?v=266dd471",
   "data/exercises/mportafolio.js?v=d9c81a2e",
   "data/exercises/mweb.js?v=a14a3aaf",
-  "data/intro.js?v=9918e857",
+  "data/intro.js?v=442e3508",
   "data/mod0.js?v=15d1f325",
   "data/mod10_part1.js?v=5f0d59f2",
   "data/mod10_part2.js?v=d42ca796",
   "data/mod11.js?v=f8636e71",
   "data/mod12.js?v=7a82230c",
-  "data/mod13.js?v=87202e16",
+  "data/mod13.js?v=b35f18e4",
   "data/mod14.js?v=294d68d7",
   "data/mod15.js?v=a64c8751",
   "data/mod16.js?v=fbddfc18",
@@ -331,9 +331,9 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_datos.js?v=d38b6a63",
   "data/mod_db.js?v=4aa7181b",
   "data/mod_evaluacion.js?v=64707a34",
-  "data/mod_portafolio.js?v=d3497e3a",
+  "data/mod_portafolio.js?v=2551c09f",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=49170368",
+  "data/search-index.json?v=73e6a431",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/widgets/mod0.js?v=5c5d2e74",
