@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Listening C1 · Deuda técnica y migraciones</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/listening-player.js"></script>
+</head>
+<body data-listening-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="listening-lesson" data-listening-lesson="listening-c1-u2-l2">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · C1 · Ritmo fluido 1.0×</p>
+          <h1>Entrevista sobre deuda técnica y migraciones de arquitectura</h1>
+          <p><strong>Rory</strong> (<code>en-IE</code>) entrevista a <strong>Tamsin</strong> (<code>en-AU</code>, arquitecta principal de software) sobre cómo migrar un monolito de nueve años sin frenar el negocio.</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="c1-u2-l2-audio">
+          <h2 id="c1-u2-l2-audio">Actividad 1 · Entrevista en profundidad</h2>
+          <div data-listening-player aria-label="Entrevista C1 sobre deuda técnica y migraciones">
+            <div hidden>
+              <p class="turn-item" data-speaker="Rory" data-accent="en-IE" data-pitch="0.95" data-rate="1.0">Welcome back to Systems Craft. Today I am speaking with Tamsin Cole, principal software architect at Meridian Pay, who just wrapped up a fourteen-month migration off a nine-year-old monolith. Tamsin, engineers love throwing around the phrase "technical debt" whenever code looks ugly. How do you separate healthy speed trade-offs from genuine architectural rot?</p>
+              <p class="turn-item" data-speaker="Tamsin" data-accent="en-AU" data-pitch="1.08" data-rate="1.0">Great distinction, Rory. Intentional debt is like taking out a short-term loan with a repayment calendar: you hardcode a rule for one launch week so you can test whether customers actually want the feature, and you schedule cleanup right after. Accidental rot, by contrast, is undocumented coupling where touching a shipping label breaks tax calculations three modules away. By the time I joined Meridian, our monolith was, to put it mildly, deeply entangled.</p>
+              <p class="turn-item" data-speaker="Rory" data-accent="en-IE" data-pitch="0.95" data-rate="1.0">When legacy systems get that tangled, plenty of engineering teams push hard for a clean-slate rewrite from scratch. Why did you refuse to declare a feature freeze and rebuild everything in a shiny new repository from day one?</p>
+              <p class="turn-item" data-speaker="Tamsin" data-accent="en-AU" data-pitch="1.08" data-rate="1.0">Because big-bang rewrites almost always fail commercially before they finish technically. If you freeze new product work for twelve months while rebuilding old logic, competitors lap you and the board loses patience halfway through. Instead, we used the strangler fig pattern: we left the monolith running and peeled off one bounded domain at a time behind an API routing layer. Each extracted service owned its own database schema and release pipeline.</p>
+              <p class="turn-item" data-speaker="Rory" data-accent="en-IE" data-pitch="0.95" data-rate="1.0">That sounds remarkably tidy in a conference slide diagram, yet real-world financial billing migrations are notoriously messy and unforgiving. Where did your incremental plan hit the most unexpected friction?</p>
+              <p class="turn-item" data-speaker="Tamsin" data-accent="en-AU" data-pitch="1.08" data-rate="1.0">Data hygiene—hands down. In hindsight, we dramatically underestimated how many orphaned invoice records and inconsistent currency codes had accumulated over nine years. Writing the new microservice took five weeks; writing and auditing the data-cleaning scripts took nearly four months. Every time we thought we were ready to cut over, another edge case from 2019 popped up in the ledger.</p>
+              <p class="turn-item" data-speaker="Rory" data-accent="en-IE" data-pitch="0.95" data-rate="1.0">Four months just on data cleaning! How did you build confidence that the new billing service matched the old monolith cent for cent before switching real customers over?</p>
+              <p class="turn-item" data-speaker="Tamsin" data-accent="en-AU" data-pitch="1.08" data-rate="1.0">We ran automated shadow traffic mirroring continuously across production clusters for three full weeks. Every live request hit the monolith as usual while a duplicate copy ran silently against the new service, and an automated diff checker compared the outputs without affecting users. That being said, running both systems in parallel doubled our compute bill for a month, so I had to defend that temporary spike to finance.</p>
+              <p class="turn-item" data-speaker="Rory" data-accent="en-IE" data-pitch="0.95" data-rate="1.0">And did shadow traffic mirroring actually catch anything serious in live data, or was it mostly expensive peace of mind for stakeholders?</p>
+              <p class="turn-item" data-speaker="Tamsin" data-accent="en-AU" data-pitch="1.08" data-rate="1.0">Oh, it paid for itself ten times over. On day four, it flagged a subtle rounding discrepancy on split-refund Japanese yen transactions that zero unit tests had caught. Fixing that before cutover spared us a regulatory headache. My main advice to software architects today is simple: migrate incrementally, budget twice as long for cleaning dirty legacy data, document every edge case you uncover, and never mistake a green unit-test suite for true production parity.</p>
+              <p class="turn-item" data-speaker="Rory" data-accent="en-IE" data-pitch="0.95" data-rate="1.0">Before we wrap up, how did you keep product managers and engineers aligned during those fourteen months so nobody felt stuck maintaining two worlds forever?</p>
+              <p class="turn-item" data-speaker="Tamsin" data-accent="en-AU" data-pitch="1.08" data-rate="1.0">Great practical question, Rory. We enforced a strict thirty-day sunset date for every legacy endpoint the moment its replacement passed shadow testing. Each Friday afternoon, we celebrated deleting dead legacy code in our live team demo—actually seeing old billing modules shrink week after week kept engineering morale high, reassured product leaders, and prevented half-finished migrations from piling up in limbo.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir la entrevista y comprobar tus respuestas.</p></noscript>
+          </div>
+
+          <div class="listening-review listening-summary-drawer">
+            <button type="button" data-listening-review aria-expanded="false" aria-controls="c1-u2-l2-summary">¿No entendiste algo? Revisar resumen</button>
+            <div id="c1-u2-l2-summary" data-listening-summary hidden>
+              <h3>Resumen en español y marcadores discursivos</h3>
+              <ul>
+                <li><strong>Tamsin</strong> distingue la deuda técnica intencional (un atajo acotado con fecha de pago) del deterioro accidental (acoplamiento sin documentar, descrito con <em>"to put it mildly"</em>).</li>
+                <li>Rechaza las reescrituras totales (<em>big-bang rewrites</em>) porque congelar funciones un año deja ventaja a la competencia; aplica el patrón <em>strangler fig</em> dominio por dominio.</li>
+                <li>Con <em>"In hindsight"</em> admite que subestimaron la limpieza de datos históricos (4 meses frente a 5 semanas de código). Con <em>"That being said"</em>, reconoce que duplicar tráfico en paralelo (<em>shadow traffic</em>) duplicó el costo de cómputo un mes, pero detectó un fallo de redondeo en yenes japoneses.</li>
+              </ul>
+              <h3>Marcadores discursivos y términos</h3>
+              <dl>
+                <dt lang="en">To put it mildly</dt>
+                <dd>por decirlo suavemente</dd>
+                <dt lang="en">In hindsight</dt>
+                <dd>en retrospectiva / mirando atrás</dd>
+                <dt lang="en">That being said</dt>
+                <dd>dicho esto / aun así</dd>
+                <dt lang="en">shadow traffic mirroring</dt>
+                <dd>duplicar tráfico real en silencio contra un servicio nuevo para comparar resultados</dd>
+              </dl>
+              <details class="listening-transcript" data-listening-transcript>
+                <summary>Ver transcripción completa en inglés</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="c1-u2-l2-quiz">
+          <h2 id="c1-u2-l2-quiz">Actividad 2 · Comprensión profunda y marcadores</h2>
+          <p>Responde las cinco preguntas sobre la entrevista.</p>
+
+          <fieldset data-listening-question data-answer="deliberate">
+            <legend>1. ¿Qué diferencia según Tamsin a la deuda técnica saludable del deterioro accidental?</legend>
+            <label><input type="radio" name="c1u2l2-q1" value="deliberate" data-feedback="Correcto: la deuda sana es un atajo consciente con plan de limpieza, no acoplamiento oculto."> Atajo acotado</label>
+            <label><input type="radio" name="c1u2l2-q1" value="tests" data-feedback="Incluso con pruebas unitarias, el código antiguo tenía acoplamientos inesperados."> No usa pruebas unitarias</label>
+            <label><input type="radio" name="c1u2l2-q1" value="juniors" data-feedback="No atribuye el deterioro a desarrolladores júnior, sino a falta de límites de dominio."> La escriben ingenieros júnior</label>
+            <label><input type="radio" name="c1u2l2-q1" value="language" data-feedback="No menciona cambiar de lenguaje de programación."> Usa lenguajes antiguos</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="business">
+            <legend>2. ¿Por qué descarta Tamsin reescribir todo el monolito desde cero en un repositorio nuevo?</legend>
+            <label><input type="radio" name="c1u2l2-q2" value="bored" data-feedback="El problema no es el aburrimiento del equipo, sino el impacto comercial de congelar mejoras."> Aburre al equipo técnico</label>
+            <label><input type="radio" name="c1u2l2-q2" value="business" data-feedback="Correcto: congelar funciones un año permite que la competencia avance y la junta pierda paciencia."> Frena el producto</label>
+            <label><input type="radio" name="c1u2l2-q2" value="git" data-feedback="No es una limitación de repositorios Git, sino de tiempo de mercado."> Git no soporta repositorios grandes</label>
+            <label><input type="radio" name="c1u2l2-q2" value="law" data-feedback="No menciona prohibiciones legales para reescribir código."> Las leyes lo prohíben</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="true">
+            <legend>3. El tráfico espejo en paralelo detectó una discrepancia de redondeo en yenes japoneses que las pruebas unitarias no habían visto.</legend>
+            <label><input type="radio" name="c1u2l2-q3" value="true" data-feedback="Correcto: en el cuarto día detectó ese error en reembolsos divididos en yenes japoneses."> Verdadero</label>
+            <label><input type="radio" name="c1u2l2-q3" value="false" data-feedback="Tamsin confirma exactamente ese hallazgo en su último turno."> Falso</label>
+            <label><input type="radio" name="c1u2l2-q3" value="not-given" data-feedback="El caso de los yenes japoneses se detalla explícitamente al cierre."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>4. Meridian Pay redujo sus costos mensuales de nube en un cuarenta por ciento tras apagar el monolito.</legend>
+            <label><input type="radio" name="c1u2l2-q4" value="true" data-feedback="Mencionan que el costo de cómputo se duplicó un mes durante el tráfico espejo, pero nunca un ahorro del 40 %."> Verdadero</label>
+            <label><input type="radio" name="c1u2l2-q4" value="false" data-feedback="Tampoco dicen que el costo subiera después de apagar el monolito; no dan cifra final."> Falso</label>
+            <label><input type="radio" name="c1u2l2-q4" value="not-given" data-feedback="Correcto: no se menciona ningún porcentaje de ahorro posterior en nube."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="strangler" data-correct-feedback="Correcto: el «strangler fig pattern» reemplaza el sistema legado dominio por dominio de forma gradual." data-incorrect-feedback="Escucha el cuarto turno de Tamsin: «Instead, we used the ____ fig pattern».">
+            <legend>5. Completa el nombre del patrón arquitectónico de migración gradual que aplicó Tamsin: «____ fig pattern».</legend>
+            <label for="c1u2l2-term">Palabra que falta (en inglés)</label>
+            <input id="c1u2l2-term" type="text" autocomplete="off" spellcheck="false" maxlength="25">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

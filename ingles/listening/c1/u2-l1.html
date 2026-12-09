@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Listening C1 · Postmortem sin culpas</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/listening-player.js"></script>
+</head>
+<body data-listening-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="listening-lesson" data-listening-lesson="listening-c1-u2-l1">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · C1 · Ritmo fluido 1.0×</p>
+          <h1>Reunión postmortem sin culpar personas tras una caída</h1>
+          <p><strong>Ananya</strong> (<code>en-IN</code>, líder SRE), <strong>Marcus</strong> (<code>en-US</code>, backend) y <strong>Gareth</strong> (<code>en-GB</code>, producto) analizan una caída de 47 minutos en la base de datos buscando fallas de sistema y no culpables.</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="c1-u2-l1-audio">
+          <h2 id="c1-u2-l1-audio">Actividad 1 · Reunión técnica (3 hablantes)</h2>
+          <div data-listening-player aria-label="Reunión postmortem C1 sobre caída de base de datos">
+            <div hidden>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.08" data-rate="1.0">Thanks for joining this postmortem on Tuesday's database incident. Before we dive into the timeline, let's ground ourselves in our core rule: this is a blameless review. We are here to examine objectively why our technical safeguards failed at two-fourteen a.m., not to point fingers or assign blame to whoever typed the command. Gareth, could you briefly frame the customer impact first?</p>
+              <p class="turn-item" data-speaker="Gareth" data-accent="en-GB" data-pitch="0.90" data-rate="1.0">Sure, Ananya. To put it mildly, our enterprise clients noticed. The primary orders table locked for forty-seven minutes right as Asia-Pacific morning traffic ramped up. Checkout requests queued behind the lock, triggering gateway timeouts across three regional storefronts. Support handled over ninety urgent tickets before recovery completed, and two account directors spent all morning calming frustrated logistics managers.</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.08" data-rate="1.0">Thank you for laying out the customer impact so clearly, Gareth. Having those numbers upfront keeps us grounded in why reliability matters. Marcus, walk us through the exact sequence from the engineering side—what schema change were you deploying, and what surprised you when the latency alerts fired?</p>
+              <p class="turn-item" data-speaker="Marcus" data-accent="en-US" data-pitch="0.95" data-rate="1.0">Honestly, I feel awful about it. I was applying a routine column-type migration to support longer postal codes. I ran the script manually against production during what is normally our quietest window, expecting it to finish in under two seconds. Instead, it acquired an exclusive table lock while a batch analytics job was already holding a long read transaction. Everything piled up behind that queue.</p>
+              <p class="turn-item" data-speaker="Gareth" data-accent="en-GB" data-pitch="0.90" data-rate="1.0">Hold on—if it was a routine migration, why did staging not catch that lock behavior on Monday afternoon?</p>
+              <p class="turn-item" data-speaker="Marcus" data-accent="en-US" data-pitch="0.95" data-rate="1.0">That is the painful part. Our staging database only holds about two percent of production row volume, and no background analytics jobs run against it. So on staging, the migration completed in ninety milliseconds. In hindsight, trusting a tiny staging snapshot to predict production locking behavior was completely naive.</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.08" data-rate="1.0">Exactly—and notice that is a systemic gap, not a personal lapse by Marcus. Any seasoned engineer on call could have seen ninety milliseconds on staging, checked the wiki, and drawn the exact same conclusion. More importantly, why did our deployment tooling even allow a migration script without an explicit lock-timeout guardrail?</p>
+              <p class="turn-item" data-speaker="Marcus" data-accent="en-US" data-pitch="0.95" data-rate="1.0">Right now, lock timeouts are only a bullet point on a manual wiki checklist. When you are tired at two a.m., relying on memory instead of an automated CI check is a disaster waiting to happen. Also, once the lock occurred, my rollback command hung for twelve minutes because active connections were still retrying relentlessly.</p>
+              <p class="turn-item" data-speaker="Gareth" data-accent="en-GB" data-pitch="0.90" data-rate="1.0">I see what you mean about systemic traps—calling this "human error" would just hide three broken tools. That being said, from the customer-facing side, our status page stayed green for twenty-two minutes after checkout began failing. Support only found out from angry buyers on chat, which made us look unprepared.</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.08" data-rate="1.0">Completely fair critique, Gareth—keeping support blind for twenty-two minutes hurts customer trust just as much as the lock itself. Let's lock in three concrete engineering and communication fixes with clear owners and deadlines. First, Marcus will add an automated migration linter to CI this week that rejects any schema change missing a strict three-second lock timeout. Second, I will provision anonymized synthetic load on staging so migrations face realistic concurrent queries. Third, Gareth and I will wire synthetic checkout probes directly to our status-page draft alerts so support gets notified within two minutes, not twenty-two.</p>
+              <p class="turn-item" data-speaker="Marcus" data-accent="en-US" data-pitch="0.95" data-rate="1.0">I genuinely appreciate how constructive and blameless this review was—walking through the tooling gaps makes it clear how we prevent a repeat. I will have the CI migration linter pull request ready for review before tomorrow's standup, and I will pair with Ananya on the staging load generator right after.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir la reunión y comprobar tus respuestas.</p></noscript>
+          </div>
+
+          <div class="listening-review listening-summary-drawer">
+            <button type="button" data-listening-review aria-expanded="false" aria-controls="c1-u2-l1-summary">¿No entendiste algo? Revisar resumen</button>
+            <div id="c1-u2-l1-summary" data-listening-summary hidden>
+              <h3>Resumen en español y marcadores discursivos</h3>
+              <ul>
+                <li><strong>Ananya</strong> encuadra el análisis sin culpar personas (<em>blameless review</em>) tras un bloqueo de 47 minutos en la tabla de órdenes durante el alza de tráfico en Asia-Pacífico.</li>
+                <li><strong>Gareth</strong> usa la atenuación irónica <em>"To put it mildly"</em> para expresar la molestia de los clientes corporativos (90+ tickets) y luego, con <em>"That being said"</em>, señala que la página de estado tardó 22 minutos en reflejar la falla.</li>
+                <li><strong>Marcus</strong> reconoce con <em>"In hindsight"</em> que confiar en un entorno de pruebas (<em>staging</em>) con solo 2 % del volumen real fue ingenuo. Acuerdan 3 mejoras: linter automático en CI con límite de bloqueo de 3 s, carga sintética en <em>staging</em> y alertas tempranas en 2 minutos.</li>
+              </ul>
+              <h3>Marcadores discursivos y vocabulario</h3>
+              <dl>
+                <dt lang="en">To put it mildly</dt>
+                <dd>por decirlo suavemente (atenúa una crítica o impacto fuerte)</dd>
+                <dt lang="en">In hindsight</dt>
+                <dd>en retrospectiva / visto con el diario del lunes</dd>
+                <dt lang="en">That being said</dt>
+                <dd>dicho esto / aun así (introduce un matiz o reparo tras conceder un punto)</dd>
+                <dt lang="en">blameless review</dt>
+                <dd>revisión enfocada en fallas del sistema y no en castigar individuos</dd>
+              </dl>
+              <details class="listening-transcript" data-listening-transcript>
+                <summary>Ver transcripción completa en inglés</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="c1-u2-l1-quiz">
+          <h2 id="c1-u2-l1-quiz">Actividad 2 · Comprensión profunda y marcadores</h2>
+          <p>Responde las cinco preguntas sobre el análisis del incidente.</p>
+
+          <fieldset data-listening-question data-answer="systemic">
+            <legend>1. ¿Por qué insiste Ananya en que el incidente no fue un simple «error humano» de Marcus?</legend>
+            <label><input type="radio" name="c1u2l1-q1" value="friend" data-feedback="No protege a Marcus por amistad; demuestra que cualquier ingeniero habría caído en la misma trampa."> Quiere proteger a un amigo</label>
+            <label><input type="radio" name="c1u2l1-q1" value="systemic" data-feedback="Correcto: staging tenía solo 2 % de datos y el CI carecía de validación automática de bloqueos."> Fallas de staging y CI</label>
+            <label><input type="radio" name="c1u2l1-q1" value="gareth" data-feedback="Gareth no ejecutó la migración ni estuvo a cargo de la base de datos."> La culpa real fue de Gareth</label>
+            <label><input type="radio" name="c1u2l1-q1" value="minor" data-feedback="La caída duró 47 minutos y generó más de 90 tickets urgentes."> El incidente casi no tuvo impacto</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="understatement">
+            <legend>2. ¿Qué matiz transmite Gareth al decir «To put it mildly, our enterprise clients noticed»?</legend>
+            <label><input type="radio" name="c1u2l1-q2" value="calm" data-feedback="Al contrario, hubo más de 90 tickets y gerentes molestos; usa atenuación irónica."> Que los clientes apenas lo notaron</label>
+            <label><input type="radio" name="c1u2l1-q2" value="understatement" data-feedback="Correcto: usa una atenuación deliberada para indicar que la molestia de los clientes fue muy seria."> Fuerte molestia corporativa</label>
+            <label><input type="radio" name="c1u2l1-q2" value="praise" data-feedback="Los clientes estaban frustrados por los tiempos agotados en el pago."> Que felicitaron al equipo técnico</label>
+            <label><input type="radio" name="c1u2l1-q2" value="ignore" data-feedback="Dos directores de cuentas pasaron toda la mañana calmando a gerentes de logística."> Que nadie reportó el incidente en todo el día</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>3. La base de pruebas (staging) replicaba el 100 % del volumen de filas de producción antes del martes.</legend>
+            <label><input type="radio" name="c1u2l1-q3" value="true" data-feedback="Marcus aclara que staging solo contenía alrededor del 2 % del volumen real de producción."> Verdadero</label>
+            <label><input type="radio" name="c1u2l1-q3" value="false" data-feedback="Correcto: es Falso porque staging tenía solo cerca del 2 % de filas y sin tareas analíticas."> Falso</label>
+            <label><input type="radio" name="c1u2l1-q3" value="not-given" data-feedback="El porcentaje exacto (2 %) se menciona en el sexto turno."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>4. Dos clientes corporativos cancelaron inmediatamente sus contratos anuales tras la caída.</legend>
+            <label><input type="radio" name="c1u2l1-q4" value="true" data-feedback="Mencionan que dos directores de cuentas calmaron a clientes, no cancelaciones de contratos."> Verdadero</label>
+            <label><input type="radio" name="c1u2l1-q4" value="false" data-feedback="Tampoco dicen que renovaran contratos; el tema de cancelaciones no se menciona."> Falso</label>
+            <label><input type="radio" name="c1u2l1-q4" value="not-given" data-feedback="Correcto: hablan de tickets y molestia, nunca de cancelación de contratos."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="hindsight" data-correct-feedback="Correcto: «In hindsight» introduce una reflexión crítica mirando hacia atrás." data-incorrect-feedback="Escucha el sexto turno de Marcus: «In ____, trusting a tiny staging snapshot...».">
+            <legend>5. Completa el marcador discursivo usado por Marcus para mirar atrás críticamente: «In ____».</legend>
+            <label for="c1u2l1-marker">Palabra que falta (en inglés)</label>
+            <input id="c1u2l1-marker" type="text" autocomplete="off" spellcheck="false" maxlength="25">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

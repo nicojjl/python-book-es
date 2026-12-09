@@ -573,8 +573,36 @@
         {
           "id": "listening-c1-u2",
           "kind": "unit",
-          "title": "Unidad 2 · Seminarios y negociación",
-          "lessons": []
+          "title": "Unidad 2 · Ingeniería, liderazgo y negociación",
+          "lessons": [
+            {
+              "id": "ingles-listening-c1-u2-l1",
+              "lessonId": "listening-c1-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Postmortem sin culpas",
+              "shortTitle": "L1 · Postmortem sin culpas",
+              "file": "ingles/listening/c1/u2-l1.html",
+              "description": "Reunión postmortem tras caída de base de datos enfocada en fallas sistémicas (en-IN, en-US y en-GB)."
+            },
+            {
+              "id": "ingles-listening-c1-u2-l2",
+              "lessonId": "listening-c1-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Deuda técnica y migraciones",
+              "shortTitle": "L2 · Deuda técnica",
+              "file": "ingles/listening/c1/u2-l2.html",
+              "description": "Entrevista a arquitecta de software sobre deuda técnica, strangler fig y tráfico espejo (en-IE y en-AU)."
+            },
+            {
+              "id": "ingles-listening-c1-u2-l3",
+              "lessonId": "listening-c1-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening C1 · Negociación de alcance y plazos",
+              "shortTitle": "L3 · Negociación de alcance",
+              "file": "ingles/listening/c1/u2-l3.html",
+              "description": "Negociación ejecutiva de alcance por fases con un cliente exigente (en-CA y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-c1-repaso-1",
