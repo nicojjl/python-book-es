@@ -312,7 +312,60 @@
           "id": "listening-b1-u2",
           "kind": "unit",
           "title": "Unidad 2 · Incidencias y soporte técnico",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-b1-u2-l1",
+              "lessonId": "listening-b1-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Soporte técnico de internet",
+              "shortTitle": "L1 · Soporte de internet",
+              "file": "ingles/listening/b1/u2-l1.html",
+              "description": "Llamada a soporte de internet por cortes intermitentes y reinicio de router (en-IN y en-US)."
+            },
+            {
+              "id": "ingles-listening-b1-u2-l2",
+              "lessonId": "listening-b1-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Paquete en dirección equivocada",
+              "shortTitle": "L2 · Reclamo de paquete",
+              "file": "ingles/listening/b1/u2-l2.html",
+              "description": "Reclamo por paquete entregado en otra casa usando foto y GPS (en-GB y en-AU)."
+            },
+            {
+              "id": "ingles-listening-b1-u2-l3",
+              "lessonId": "listening-b1-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Ruido mecánico en la bicicleta",
+              "shortTitle": "L3 · Taller de bicicletas",
+              "file": "ingles/listening/b1/u2-l3.html",
+              "description": "Explicación a una mecánica sobre un chasquido en el eje motor y la cadena (en-US y en-CA)."
+            }
+          ]
+        },
+        {
+          "id": "listening-b1-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Viajes, imprevistos y recomendaciones",
+          "lessons": [
+            {
+              "id": "ingles-listening-b1-u3-l1",
+              "lessonId": "listening-b1-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Vuelo cancelado y alojamiento",
+              "shortTitle": "L1 · Vuelo cancelado",
+              "file": "ingles/listening/b1/u3-l1.html",
+              "description": "Relato sobre cómo resolver un vuelo cancelado, reprogramación y hotel cubierto (en-IE y en-US)."
+            },
+            {
+              "id": "ingles-listening-b1-u3-l2",
+              "lessonId": "listening-b1-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening B1 · Recomendar ciudad y serie",
+              "shortTitle": "L2 · Ciudad y serie",
+              "file": "ingles/listening/b1/u3-l2.html",
+              "description": "Recomendaciones sobre Edimburgo en septiembre y la serie policial Harbour Light (en-AU y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-b1-repaso-1",
@@ -324,7 +377,26 @@
           "id": "listening-b1-evaluacion",
           "kind": "evaluation",
           "title": "Evaluación final B1 (con Not Given)",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-b1-evaluacion-a",
+              "lessonId": "listening-b1-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Listening B1 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación B1 · Versión A",
+              "file": "ingles/listening/b1/evaluacion-a.html",
+              "description": "Evaluación B1 con 3 audios (~300 pal. c/u), 4 acentos, 15 preguntas (con Not Given) y umbral del 75 %."
+            },
+            {
+              "id": "ingles-listening-b1-evaluacion-b",
+              "lessonId": "listening-b1-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Listening B1 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B1 · Versión B",
+              "file": "ingles/listening/b1/evaluacion-b.html",
+              "description": "Evaluación paralela B1 para reintento con 3 audios nuevos, 4 acentos, 15 preguntas y umbral del 75 %."
+            }
+          ]
         }
       ]
     },
