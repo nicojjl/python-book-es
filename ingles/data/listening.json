@@ -705,7 +705,35 @@
           "id": "listening-c2-u2",
           "kind": "unit",
           "title": "Unidad 2 · Coloquios especializados",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-c2-u2-l1",
+              "lessonId": "listening-c2-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Sobremesa con humor seco y sarcasmo",
+              "shortTitle": "L1 · Sobremesa y sarcasmo",
+              "file": "ingles/listening/c2/u2-l1.html",
+              "description": "Sobremesa entre amigos con humor seco británico, eufemismos y sarcasmo amable (en-GB, en-IE y en-AU)."
+            },
+            {
+              "id": "ingles-listening-c2-u2-l2",
+              "lessonId": "listening-c2-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Viaje caótico con modismos regionales",
+              "shortTitle": "L2 · Viaje caótico",
+              "file": "ingles/listening/c2/u2-l2.html",
+              "description": "Charla improvisada sobre un fin de semana accidentado lleno de modismos norteamericanos (en-US y en-CA)."
+            },
+            {
+              "id": "ingles-listening-c2-u2-l3",
+              "lessonId": "listening-c2-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Post-partido rápido y cambios de tema",
+              "shortTitle": "L3 · Post-partido y concierto",
+              "file": "ingles/listening/c2/u2-l3.html",
+              "description": "Análisis espontáneo de un partido bajo la lluvia con saltos rápidos hacia transporte y conciertos (en-AU y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-c2-repaso-1",
