@@ -161,8 +161,36 @@
         {
           "id": "listening-a2-u2",
           "kind": "unit",
-          "title": "Unidad 2 · Trabajo y citas",
-          "lessons": []
+          "title": "Unidad 2 · Indicaciones, restaurantes y hostales",
+          "lessons": [
+            {
+              "id": "ingles-listening-a2-u2-l1",
+              "lessonId": "listening-a2-u2-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Indicaciones hacia la farmacia y el metro",
+              "shortTitle": "L1 · Indicaciones en la calle",
+              "file": "ingles/listening/a2/u2-l1.html",
+              "description": "Pide indicaciones en la calle para llegar a una farmacia y al metro (en-IE y en-GB)."
+            },
+            {
+              "id": "ingles-listening-a2-u2-l2",
+              "lessonId": "listening-a2-u2-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Mesa, alergias y cuenta en restaurante",
+              "shortTitle": "L2 · Restaurante y alergias",
+              "file": "ingles/listening/a2/u2-l2.html",
+              "description": "Pide mesa, consulta por alergias y solicita la cuenta en un restaurante (en-US y en-AU)."
+            },
+            {
+              "id": "ingles-listening-a2-u2-l3",
+              "lessonId": "listening-a2-u2-l3",
+              "kind": "lesson",
+              "title": "Inglés · Listening A2 · Check-in y cambio de habitación",
+              "shortTitle": "L3 · Check-in en hostal",
+              "file": "ingles/listening/a2/u2-l3.html",
+              "description": "Haz check-in en un hostal y resuelve un cambio a una habitación más tranquila (en-CA y en-GB)."
+            }
+          ]
         },
         {
           "id": "listening-a2-repaso-1",
