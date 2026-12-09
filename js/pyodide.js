@@ -250,8 +250,8 @@
     return res;
   }
 
-  async function runDebugTrace(code) {
-    return callWorker({ action: "debug_trace", code }, 10000);
+  async function runDebugTrace(code, options = {}) {
+    return callWorker({ action: "debug_trace", code, files: options.files || null }, 10000);
   }
 
   async function runTypeCheck(code) {

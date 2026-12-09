@@ -496,8 +496,14 @@ def _analyze(source, checks_json):
     return json.dumps(results)
 `;
 
+async function loadExecutionPackages(py, code, files) {
+  const sources = [code, ...Object.values(files)].join("\n");
+  if (/\bsqlite3\b/.test(sources)) await py.loadPackage("sqlite3");
+}
+
 self.onmessage = async (e) => {
   const { id, action, code, inputs, interactive, checksJson, files, args } = e.data;
+  const virtualFiles = files && typeof files === "object" ? files : {};
   try {
     const py = await getPyodide();
     self.postMessage({ id, type: "ready" });
@@ -523,13 +529,17 @@ self.onmessage = async (e) => {
     }
 
     if (action === "debug_trace") {
-      const globals = py.toPy({ __dbg_code__: code });
+      await loadExecutionPackages(py, code, virtualFiles);
+      const globals = py.toPy({ __dbg_code__: code, __virtual_files__: virtualFiles });
       const tracePy = `
-import builtins, io, json, sys
+import builtins, importlib, io, json, os, sys, tempfile
+from pathlib import Path
 __steps__ = []
 __buf__ = io.StringIO()
 __orig_stdout__ = sys.stdout
 __orig_input__ = builtins.input
+__orig_path__ = sys.path
+__orig_cwd__ = os.getcwd()
 __truncated__ = False
 
 def __dbg_input__(prompt=""):
@@ -562,24 +572,53 @@ def __tracer__(frame, event, arg):
         })
     return __tracer__
 
-__ns__ = {"__name__": "__main__"}
-sys.stdout = __buf__
-builtins.input = __dbg_input__
-sys.settrace(__tracer__)
-try:
-    exec(compile(__dbg_code__, "<debug>", "exec"), __ns__)
-except Exception as e:
-    __steps__.append({
-        "event": "error",
-        "line": getattr(e, "lineno", 0) or 0,
-        "func": "<error>",
-        "locals": {type(e).__name__: str(e)},
-        "stdout": __buf__.getvalue()
-    })
-finally:
-    sys.settrace(None)
-    sys.stdout = __orig_stdout__
-    builtins.input = __orig_input__
+with tempfile.TemporaryDirectory(prefix="pybook_debug_") as __run_dir__:
+    __root__ = Path(__run_dir__).resolve()
+    __module_roots__ = set()
+    __saved_modules__ = {}
+    try:
+        os.chdir(__root__)
+        sys.path = [str(__root__), *__orig_path__]
+        __file_roots__ = set()
+        for __name_in_vfs__, __content__ in __virtual_files__.items():
+            __target__ = (__root__ / __name_in_vfs__).resolve()
+            if not __target__.is_relative_to(__root__):
+                raise ValueError(f"Ruta de archivo virtual inválida: {__name_in_vfs__}")
+            __target__.parent.mkdir(parents=True, exist_ok=True)
+            __target__.write_text(__content__, encoding="utf-8")
+            if __target__.suffix == ".py":
+                __file_roots__.add(__target__.relative_to(__root__).with_suffix("").parts[0])
+        __module_roots__ = __file_roots__
+        __saved_modules__ = {
+            name: module for name, module in sys.modules.items()
+            if name.partition(".")[0] in __module_roots__
+        }
+        for __module_name__ in __saved_modules__:
+            sys.modules.pop(__module_name__, None)
+        importlib.invalidate_caches()
+        sys.stdout = __buf__
+        builtins.input = __dbg_input__
+        sys.settrace(__tracer__)
+        exec(compile(__dbg_code__, "<debug>", "exec"), {"__name__": "__main__"})
+    except (Exception, SystemExit) as e:
+        __steps__.append({
+            "event": "error",
+            "line": getattr(e, "lineno", 0) or 0,
+            "func": "<error>",
+            "locals": {type(e).__name__: str(e)},
+            "stdout": __buf__.getvalue()
+        })
+    finally:
+        sys.settrace(None)
+        sys.stdout = __orig_stdout__
+        builtins.input = __orig_input__
+        sys.path = __orig_path__
+        os.chdir(__orig_cwd__)
+        for __module_name__ in list(sys.modules):
+            if __module_name__.partition(".")[0] in __module_roots__:
+                sys.modules.pop(__module_name__, None)
+        sys.modules.update(__saved_modules__)
+        importlib.invalidate_caches()
 __trace_json__ = json.dumps({"steps": __steps__, "truncated": __truncated__})
 `;
       try {
@@ -749,7 +788,7 @@ __tc_json__ = json.dumps(__issues__)
     globals.set("__judge_args__", pyArgs);
     pyArgs.destroy();
 
-    const pyFiles = py.toPy(files && typeof files === "object" ? files : {});
+    const pyFiles = py.toPy(virtualFiles);
     globals.set("__virtual_files__", pyFiles);
     pyFiles.destroy();
 
@@ -831,10 +870,7 @@ with __tempfile__.TemporaryDirectory(prefix="pybook_run_") as __run_dir__:
 `;
 
     try {
-      const allSrc = [code, ...Object.values(files && typeof files === "object" ? files : {})].join("\n");
-      if (/\bsqlite3\b/.test(allSrc)) {
-        await py.loadPackage("sqlite3");
-      }
+      await loadExecutionPackages(py, code, virtualFiles);
       await py.runPythonAsync(wrapper, { globals });
       const needPrompt = globals.get("__need_prompt__");
       const vfsProxy = globals.get("__vfs_snapshot__");

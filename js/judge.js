@@ -346,8 +346,8 @@
           debugBtn.disabled = true;
           debugBtn.textContent = "Trazando...";
           try {
-            const { mainCode: curCode } = getPayloadFiles();
-            const res = await PyBook.runDebugTrace(curCode);
+            const { mainCode: curCode, files } = getPayloadFiles();
+            const res = await PyBook.runDebugTrace(curCode, { files });
             PyBook.renderDebugPanel(debugPanel, curCode, res);
           } catch (err) {
             debugPanel.classList.remove("hidden");

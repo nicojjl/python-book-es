@@ -68,6 +68,7 @@ const dbgMatch = workerSrc.match(/if \(action === "debug_trace"\)[\s\S]*?const t
 assert.ok(dbgMatch, "debug_trace debe existir en js/pyodide.worker.js");
 const tracePy = dbgMatch[1];
 const traceOut = runPy(`
+__virtual_files__ = {}
 __dbg_code__ = """x = 2
 y = x * 3
 print("res:", y)
@@ -81,6 +82,34 @@ const lastStep = traceData.steps[traceData.steps.length - 1];
 assert.equal(lastStep.locals.y, "6", "Último paso debe mostrar y == 6");
 assert.ok(lastStep.stdout.includes("res: 6"), "Último paso debe incluir stdout acumulado");
 console.log(`  ✅ debug_trace capturó ${traceData.steps.length} pasos con locales y stdout acumulado`);
+
+const traceVfs = JSON.parse(runPy(`
+import builtins, os, sys
+from pathlib import Path
+initial_cwd, initial_path = os.getcwd(), sys.path[:]
+initial_stdout, initial_input = sys.stdout, builtins.input
+__virtual_files__ = {
+    "data/value.txt": "42",
+    "trace_helper.py": "import sqlite3\\ndef read_value(value):\\n    return sqlite3.connect(':memory:').execute('SELECT ?', (value,)).fetchone()[0]\\n",
+}
+__dbg_code__ = """
+from pathlib import Path
+from trace_helper import read_value
+value = read_value(Path("data/value.txt").read_text())
+Path("residual.txt").write_text(value)
+print(value)
+raise ValueError("fin de prueba")
+"""
+${tracePy}
+assert not Path(__run_dir__).exists()
+assert "trace_helper" not in sys.modules
+assert os.getcwd() == initial_cwd and sys.path == initial_path
+assert sys.stdout is initial_stdout and builtins.input is initial_input and sys.gettrace() is None
+print(__trace_json__)
+`));
+assert.equal(traceVfs.steps.at(-1).stdout, "42\n");
+assert.equal(traceVfs.steps.at(-1).locals.ValueError, "fin de prueba");
+console.log("  ✅ debug_trace leyó archivos virtuales y SQLite, y limpió el entorno tras un error");
 
 assert.match(highlighterSrc, /code-gutter/, "highlighter.js debe crear .code-gutter");
 assert.match(highlighterSrc, /AUTO_PAIRS/, "highlighter.js debe soportar autocierre de pares");

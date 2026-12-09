@@ -722,6 +722,15 @@
       box.appendChild(errorAlertEl);
 
       const useVfs = box.dataset.vfs === "true";
+      const getExecutionFiles = (entry) => {
+        const base = useVfs && typeof PyBook.getVfsFiles === "function" ? PyBook.getVfsFiles() : null;
+        if (!isMulti) return base;
+        const files = { ...base };
+        for (const editor of editors) {
+          if (editor !== entry) files[editor.file] = editor.ta.value;
+        }
+        return files;
+      };
       if (useVfs && typeof PyBook.renderVfsPanel === "function") {
         const vfsPanel = document.createElement("div");
         vfsPanel.className = "vfs-panel";
@@ -772,8 +781,9 @@
           debugBtn.disabled = true;
           debugBtn.textContent = "Trazando...";
           try {
-            const curCode = editors[activeIdx].ta.value;
-            const res = await PyBook.runDebugTrace(curCode);
+            const editor = editors[activeIdx];
+            const curCode = editor.ta.value;
+            const res = await PyBook.runDebugTrace(curCode, { files: getExecutionFiles(editor) });
             PyBook.renderDebugPanel(debugPanel, curCode, res);
           } catch (err) {
             debugPanel.classList.remove("hidden");
@@ -814,16 +824,7 @@
 
         try {
           const mainEd = editors.find((e) => e.isMain) || editors[0];
-          const baseVfs = useVfs && typeof PyBook.getVfsFiles === "function" ? PyBook.getVfsFiles() : null;
-          const files = isMulti
-            ? editors.reduce(
-                (acc, ed) => {
-                  if (ed !== mainEd) acc[ed.file] = ed.ta.value;
-                  return acc;
-                },
-                baseVfs ? { ...baseVfs } : {}
-              )
-            : baseVfs;
+          const files = getExecutionFiles(mainEd);
           const res = await runWithInlineInput(mainEd.ta.value, outputEl, [], files, useVfs);
           if (res && !res.ok && res.output) {
             errorAlertEl.textContent = res.output;
