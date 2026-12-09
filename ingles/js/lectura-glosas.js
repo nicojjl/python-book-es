@@ -6,7 +6,6 @@
 
   const LEITNER_KEY = (storage && storage.KEYS.LEITNER.key) || "readbook_leitner_v1";
   const COMPLETED_KEY = (storage && storage.KEYS.COMPLETED.key) || "readbook_completed_v1";
-  const THEME_KEY = (storage && storage.KEYS.THEME.key) || "readbook_theme_v1";
   const FOV_KEY = (storage && storage.KEYS.FOV.key) || "readbook_fov_v1";
 
   let practiceAllMode = false;
@@ -135,13 +134,14 @@
 
   function initThemeAndFov() {
     const themeSel = document.getElementById("theme-select");
-    const savedTheme = (storage && storage.get(THEME_KEY, "paper")) || "paper";
+    const savedTheme = storage?.getTheme?.() || storage?.get("readbook_theme_v1", "paper") || "paper";
     document.documentElement.setAttribute("data-theme", savedTheme);
     if (themeSel) {
       themeSel.value = savedTheme;
       themeSel.addEventListener("change", () => {
         document.documentElement.setAttribute("data-theme", themeSel.value);
-        if (storage) storage.set(THEME_KEY, themeSel.value);
+        if (storage?.setTheme) storage.setTheme(themeSel.value);
+        else storage?.set("readbook_theme_v1", themeSel.value);
       });
     }
 
@@ -1001,6 +1001,7 @@
 
   window.ReadBook = window.ReadBook || {};
   window.ReadBook.mountLesson = mountLesson;
+  window.ReadBook.stopExamTimer = stopExamTimer;
 
   // Solo auto-inicializar cuando se abre una página standalone de ingles/*.html
   if (document.body && document.body.dataset && document.body.dataset.lessonId) {

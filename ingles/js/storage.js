@@ -1,6 +1,6 @@
 /**
  * Módulo único de persistencia para Lectura en Inglés A1–C2 (espacio de nombres ReadBook).
- * Aislado completamente de python-book-es (usa prefijo readbook_*).
+ * El progreso usa el prefijo readbook_* y el tema se comparte con el libro de Python.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -21,6 +21,8 @@
   });
 
   const memStore = new Map();
+  const SHARED_THEME_KEY = "pybook_theme";
+  const THEMES = new Set(["paper", "light", "coal", "ayu"]);
   let storageAvailable = null;
 
   function isAvailable() {
@@ -51,7 +53,7 @@
     try {
       return JSON.parse(raw);
     } catch {
-      return fallback;
+      return key === SHARED_THEME_KEY && THEMES.has(raw) ? raw : fallback;
     }
   }
 
@@ -78,6 +80,19 @@
         // noop
       }
     }
+  }
+
+  function getTheme() {
+    const shared = get(SHARED_THEME_KEY);
+    if (THEMES.has(shared)) return shared;
+    const legacy = get(KEYS.THEME.key);
+    return THEMES.has(legacy) ? legacy : "paper";
+  }
+
+  function setTheme(theme) {
+    if (!THEMES.has(theme)) return;
+    set(SHARED_THEME_KEY, theme);
+    set(KEYS.THEME.key, theme);
   }
 
   function clearGroups(groups) {
@@ -116,6 +131,8 @@
     set,
     remove,
     clearGroups,
+    getTheme,
+    setTheme,
     createEvalAdapter,
   };
 });

@@ -9,6 +9,57 @@ const diagnosticKey = "readbook_diagnostic_v1";
 const completedKey = "readbook_completed_v1";
 const leitnerKey = "readbook_leitner_v1";
 
+test.describe("Ciclo de vida entre los dos lectores", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("Reintentar vuelve a descargar el script de inglés tras un error de red", async ({ page }) => {
+    let attempts = 0;
+    await page.route("**/ingles/js/lectura-glosas.js", route => {
+      attempts++;
+      return attempts === 1 ? route.abort() : route.continue();
+    });
+    await page.goto("/index.html#ingles-a1-u2-l1");
+    const article = page.locator("#chapter-article");
+    const error = article.getByRole("alert").filter({ hasText: "No se pudo cargar" });
+    await expect(error).toBeVisible();
+    await expect(page.locator('script[src="ingles/js/lectura-glosas.js"]')).toHaveCount(0);
+    await error.getByRole("button", { name: "Reintentar" }).click();
+    await expect(page.locator("body")).toHaveAttribute("data-lesson-id", "a1-u2-l1");
+    await expect(error).toHaveCount(0);
+    expect(attempts).toBe(2);
+  });
+
+  test("Cambiar a Python detiene el temporizador del examen anterior", async ({ page }) => {
+    await page.clock.install();
+    const article = await visit(page, "ingles-c1-evaluacion-a");
+    const display = article.locator("#exam-timer-display");
+    const removedTimer = await display.elementHandle();
+    await article.locator("#exam-timer-start").click();
+    await page.clock.runFor(1100);
+    const runningValue = await display.textContent();
+    expect(runningValue).toBe("37:59");
+    await visit(page, "portada");
+    await expect(display).toHaveCount(0);
+    const stoppedValue = await removedTimer.textContent();
+    await page.clock.runFor(3000);
+    expect(await removedTimer.textContent()).toBe(stoppedValue);
+  });
+
+  test("Python e inglés standalone comparten el tema en ambas direcciones", async ({ page }) => {
+    await page.goto("/index.html#portada");
+    await page.locator("#theme-toggle").click();
+    await page.locator('[data-theme-value="coal"]').click();
+    await page.goto("/ingles/index.html");
+    await expect(page.locator("#theme-select")).toHaveValue("coal");
+    await page.locator("#theme-select").selectOption("ayu");
+    await page.goto("/index.html#portada");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "ayu");
+    expect(await page.evaluate(() => ["pybook_theme", "readbook_theme_v1"].map(
+      key => JSON.parse(localStorage.getItem(key))
+    ))).toEqual(["ayu", "ayu"]);
+  });
+});
+
 async function visit(page, id) {
   await page.goto("/index.html#" + id);
   if (id.startsWith("ingles-")) {

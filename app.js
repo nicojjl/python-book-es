@@ -11,7 +11,7 @@
     enhanceExerciseJudges,
     clearAllJudgeStorage,
     getSolvedSet,
-    clearWidgetTimers,
+    clearWidgetTimers: clearPythonWidgetTimers,
 
   } = PyBook;
 
@@ -85,6 +85,7 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     PyBook.storage.set(STORAGE_THEME, theme);
+    window.ReadBook?.storage?.setTheme?.(theme);
     document.querySelectorAll(".theme-option").forEach((btn) => {
       btn.setAttribute("aria-checked", btn.dataset.themeValue === theme ? "true" : "false");
     });
@@ -97,7 +98,7 @@
   }
 
   function initTheme() {
-    const saved = PyBook.storage.get(STORAGE_THEME, "paper") || "paper";
+    const saved = PyBook.storage.get(STORAGE_THEME, null) || window.ReadBook?.storage?.getTheme?.() || "paper";
     applyTheme(saved);
 
     const options = Array.from(document.querySelectorAll(".theme-option"));
@@ -899,6 +900,12 @@
   }
 
   let inglesAssetsPromise = null;
+
+  function clearWidgetTimers() {
+    clearPythonWidgetTimers();
+    window.ReadBook?.stopExamTimer?.();
+  }
+
   function ensureInglesAssets() {
     if (inglesAssetsPromise) return inglesAssetsPromise;
     inglesAssetsPromise = (async () => {
@@ -915,11 +922,17 @@
           const sc = document.createElement("script");
           sc.src = src;
           sc.onload = () => resolve();
-          sc.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+          sc.onerror = () => {
+            sc.remove();
+            reject(new Error(`No se pudo cargar ${src}`));
+          };
           document.body.appendChild(sc);
         });
       await loadScript("ingles/js/lectura-glosas.js");
-    })();
+    })().catch((err) => {
+      inglesAssetsPromise = null;
+      throw err;
+    });
     return inglesAssetsPromise;
   }
 
@@ -979,11 +992,14 @@
       announce(`Lección cargada: ${meta.title}`);
     } catch (err) {
       if (myToken !== activeRenderToken) return;
-      els.article.innerHTML = `<div class="module-load-error" role="alert"><p>No se pudo cargar la lección de inglés (${escapeHtml(err.message || String(err))}).</p></div>`;
+      els.article.innerHTML = `<div class="module-load-error" role="alert"><p>No se pudo cargar la lección de inglés (${escapeHtml(err.message || String(err))}).</p><button type="button" class="module-retry-btn">Reintentar</button></div>`;
+      els.article.querySelector(".module-retry-btn")?.addEventListener("click", () => renderChapter(meta.id));
     }
   }
 
   async function renderChapter(chapterId) {
+    const myToken = ++activeRenderToken;
+    clearWidgetTimers();
     delete document.body.dataset.level;
     const pop = document.getElementById("gloss-popover");
     if (pop) pop.classList.add("hidden");
@@ -995,9 +1011,9 @@
         // noop
       }
     }
+    if (myToken !== activeRenderToken) return;
     const inglesIdx = INGLES_LESSONS.findIndex((l) => l.id === chapterId);
     if (inglesIdx >= 0) {
-      const myToken = ++activeRenderToken;
       await renderInglesChapter(INGLES_LESSONS[inglesIdx], inglesIdx, myToken);
       return;
     }
@@ -1007,7 +1023,6 @@
     const chapterMeta = chapters[safeIdx];
     if (!chapterMeta) return;
 
-    const myToken = ++activeRenderToken;
     currentChapterId = chapterMeta.id;
     els.topbarTitle.textContent = chapterMeta.title;
     document.title = `${chapterMeta.title} — Libro de Python`;

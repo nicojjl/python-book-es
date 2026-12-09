@@ -1,12 +1,12 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "2c5f8c5af4";
+const CACHE_VERSION = "9a53426012";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=9381886e",
+  "app.js?v=1d0350d3",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -255,7 +255,7 @@ const PRECACHE_SHELL = [
   "ingles/js/eval.js?v=856ab345",
   "ingles/js/lectura-glosas.js",
   "ingles/js/storage.js",
-  "ingles/js/storage.js?v=d2e62fd7",
+  "ingles/js/storage.js?v=ce6616c1",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/backup.js?v=0bc106e3",
   "js/eval.js?v=c5f48597",
