@@ -11,8 +11,12 @@ const indexHtml = fs.readFileSync("index.html", "utf8");
 const stylesCss = fs.readFileSync("styles.css", "utf8");
 const highlighterJs = fs.readFileSync("js/highlighter.js", "utf8");
 const judgeJs = fs.readFileSync("js/judge.js", "utf8");
-const widgetsJs = fs.readFileSync("js/widgets/core.js", "utf8");
-const widgetsProJs = widgetsJs;
+const widgetDir = "js/widgets";
+const widgetCoreJs = fs.readFileSync(path.join(widgetDir, "core.js"), "utf8");
+const widgetModules = new Map(fs.readdirSync(widgetDir)
+  .filter((file) => /^mod\d+\.js$/.test(file))
+  .map((file) => [file, fs.readFileSync(path.join(widgetDir, file), "utf8")]));
+const pomodoroUiJs = fs.readFileSync("js/pomodoro/ui.js", "utf8").replaceAll('\\"', '"');
 
 console.log("=== TESTS ESTÁTICOS DE ACCESIBILIDAD (WCAG 2.2 AA) ===");
 
@@ -72,10 +76,15 @@ assert.match(highlighterJs, /aria-describedby/, "highlighter.js debe enlazar ayu
 assert.match(judgeJs, /role="log"/, "judge.js debe usar role='log' en .code-output");
 assert.match(judgeJs, /role="alert"/, "judge.js debe usar role='alert' para errores");
 assert.match(judgeJs, /class="judge-summary/, "judge.js debe renderizar resumen vivo .judge-summary");
-assert.match(widgetsJs, /createElement\("fieldset"\)/, "widgets.js debe convertir .quiz-question a <fieldset>");
-assert.match(widgetsJs, /createElement\("legend"\)/, "widgets.js debe convertir .quiz-prompt a <legend>");
-assert.match(widgetsProJs, /aria-label="Velocidad de la animación"/, "widgets_pro.js debe etiquetar controles de animación");
-console.log("  ✅ Editores, juez, quizzes y widgets cumplen contratos ARIA");
+assert.match(widgetCoreJs, /createElement\("fieldset"\)/, "widgets/core.js debe convertir .quiz-question a <fieldset>");
+assert.match(widgetCoreJs, /createElement\("legend"\)/, "widgets/core.js debe convertir .quiz-prompt a <legend>");
+assert.match(widgetCoreJs, /<select[^>]*id="aa-speed"[^>]*aria-label="Velocidad de la animación"/, "widgets/core.js debe etiquetar el selector de velocidad");
+assert.match(widgetModules.get("mod0.js"), /aria-label="Subir paso [^"]+"/, "widgets/mod0.js debe etiquetar el botón para subir un paso");
+assert.match(widgetModules.get("mod0.js"), /aria-label="Bajar paso [^"]+"/, "widgets/mod0.js debe etiquetar el botón para bajar un paso");
+assert.match(widgetModules.get("mod18.js"), /id="m18-race-out"[^>]*role="status"[^>]*aria-live="polite"/, "widgets/mod18.js debe anunciar el resultado de la carrera");
+assert.match(pomodoroUiJs, /<select[^>]*id="pomo-alarm-select"[^>]*aria-label="Sonido de alarma"/, "pomodoro/ui.js debe etiquetar el selector de alarma");
+assert.match(pomodoroUiJs, /id="pomodoro-toast"[^>]*role="status"[^>]*aria-live="polite"/, "pomodoro/ui.js debe anunciar los cambios de fase");
+console.log("  ✅ Editores, juez, quizzes, widgets activos y Pomodoro cumplen contratos ARIA");
 
 // 4. styles.css
 assert.match(stylesCss, /:focus-visible\s*\{/, "styles.css debe definir :focus-visible global");
