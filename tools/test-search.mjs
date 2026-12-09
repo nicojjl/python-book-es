@@ -16,8 +16,9 @@ const committed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
 const fresh = JSON.parse(JSON.stringify(buildSearchIndex({ write: false }).index));
 
 let expectedIngles = 0;
-const inglesManifestPath = path.join(ROOT, "ingles/data/lessons.json");
-if (fs.existsSync(inglesManifestPath)) {
+for (const file of ["lessons.json", "listening.json"]) {
+  const inglesManifestPath = path.join(ROOT, "ingles/data", file);
+  if (!fs.existsSync(inglesManifestPath)) continue;
   const im = JSON.parse(fs.readFileSync(inglesManifestPath, "utf8"));
   if (im.diagnostic && im.diagnostic.id) expectedIngles += 1;
   for (const lvl of Array.isArray(im.levels) ? im.levels : []) {

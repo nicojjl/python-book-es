@@ -43,8 +43,12 @@ export function buildSearchIndex({ write = true } = {}) {
     text: extractPlainText(ch.html || ""),
   }));
 
-  const inglesManifestPath = path.join(ROOT, "ingles/data/lessons.json");
-  if (fs.existsSync(inglesManifestPath)) {
+  for (const [file, courseTitle] of [
+    ["lessons.json", "Inglés (A1–C2)"],
+    ["listening.json", "Inglés · Listening (A1–C2)"],
+  ]) {
+    const inglesManifestPath = path.join(ROOT, "ingles/data", file);
+    if (!fs.existsSync(inglesManifestPath)) continue;
     const im = JSON.parse(fs.readFileSync(inglesManifestPath, "utf8"));
     const addInglesEntry = (entry, moduleTitle, extraMeta = []) => {
       if (!entry || !entry.id || !entry.file) return;
@@ -70,18 +74,18 @@ export function buildSearchIndex({ write = true } = {}) {
       index.push({
         id: entry.id,
         title: entry.title || entry.shortTitle || entry.id,
-        moduleTitle: moduleTitle || "Inglés (A1–C2)",
+        moduleTitle: moduleTitle || courseTitle,
         text: `${metaText} ${bodyText}`.replace(/\s+/g, " ").trim(),
       });
     };
 
     if (im.diagnostic) {
-      addInglesEntry(im.diagnostic, "Inglés (A1–C2)");
+      addInglesEntry(im.diagnostic, courseTitle);
     }
     for (const lvl of Array.isArray(im.levels) ? im.levels : []) {
       for (const unit of Array.isArray(lvl.units) ? lvl.units : []) {
         for (const lesson of Array.isArray(unit.lessons) ? unit.lessons : []) {
-          addInglesEntry(lesson, unit.title || lvl.title || "Inglés (A1–C2)", [
+          addInglesEntry(lesson, unit.title || lvl.title || courseTitle, [
             lvl.code || "",
             lvl.title || "",
             unit.topic || "",
