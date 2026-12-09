@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
+  "courseId": "ingles-listening",
+  "courseTitle": "Inglés · Listening (A1–C2)",
   "levels": [
     {
       "id": "a1",
       "code": "A1",
-      "title": "Nivel A1",
+      "title": "Nivel A1 · Acceso",
       "units": [
         {
           "id": "listening-a1-u1",
-          "title": "Situaciones cotidianas",
+          "kind": "unit",
+          "title": "Unidad 1 · Situaciones cotidianas",
           "lessons": [
             {
               "id": "ingles-listening-a1-u1-l1",
@@ -20,6 +23,179 @@
               "description": "Escucha una conversación breve y reconoce una hora y un andén."
             }
           ]
+        },
+        {
+          "id": "listening-a1-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Compras y horarios",
+          "lessons": []
+        },
+        {
+          "id": "listening-a1-repaso-1",
+          "kind": "review",
+          "title": "Repaso A1 · Números, lugares y horas",
+          "lessons": []
+        },
+        {
+          "id": "listening-a1-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final A1",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "code": "A2",
+      "title": "Nivel A2 · Plataforma",
+      "units": [
+        {
+          "id": "listening-a2-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Viajes y reservas",
+          "lessons": []
+        },
+        {
+          "id": "listening-a2-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Trabajo y citas",
+          "lessons": []
+        },
+        {
+          "id": "listening-a2-repaso-1",
+          "kind": "review",
+          "title": "Repaso A2 · Planes e indicaciones",
+          "lessons": []
+        },
+        {
+          "id": "listening-a2-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final A2",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "code": "B1",
+      "title": "Nivel B1 · Umbral",
+      "units": [
+        {
+          "id": "listening-b1-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Experiencia laboral y estudio",
+          "lessons": []
+        },
+        {
+          "id": "listening-b1-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Incidencias y soporte técnico",
+          "lessons": []
+        },
+        {
+          "id": "listening-b1-repaso-1",
+          "kind": "review",
+          "title": "Repaso B1 · Opiniones y detalles implícitos",
+          "lessons": []
+        },
+        {
+          "id": "listening-b1-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final B1 (con Not Given)",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "code": "B2",
+      "title": "Nivel B2 · Avanzado",
+      "units": [
+        {
+          "id": "listening-b2-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Reuniones de equipo y acuerdos",
+          "lessons": []
+        },
+        {
+          "id": "listening-b2-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Entrevistas y divulgación",
+          "lessons": []
+        },
+        {
+          "id": "listening-b2-repaso-1",
+          "kind": "review",
+          "title": "Repaso B2 · Matices y postura del hablante",
+          "lessons": []
+        },
+        {
+          "id": "listening-b2-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final B2 (con Not Given)",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "code": "C1",
+      "title": "Nivel C1 · Dominio operativo eficaz",
+      "units": [
+        {
+          "id": "listening-c1-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Debates técnicos y arquitectura",
+          "lessons": []
+        },
+        {
+          "id": "listening-c1-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Seminarios y negociación",
+          "lessons": []
+        },
+        {
+          "id": "listening-c1-repaso-1",
+          "kind": "review",
+          "title": "Repaso C1 · Ironía, énfasis e inferencia",
+          "lessons": []
+        },
+        {
+          "id": "listening-c1-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final C1 (con Not Given)",
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "code": "C2",
+      "title": "Nivel C2 · Maestría",
+      "units": [
+        {
+          "id": "listening-c2-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Mesas redondas y crítica",
+          "lessons": []
+        },
+        {
+          "id": "listening-c2-u2",
+          "kind": "unit",
+          "title": "Unidad 2 · Coloquios especializados",
+          "lessons": []
+        },
+        {
+          "id": "listening-c2-repaso-1",
+          "kind": "review",
+          "title": "Repaso C2 · Variedades dialectales y registro",
+          "lessons": []
+        },
+        {
+          "id": "listening-c2-evaluacion",
+          "kind": "evaluation",
+          "title": "Evaluación final C2 (con Not Given)",
+          "lessons": []
         }
       ]
     }

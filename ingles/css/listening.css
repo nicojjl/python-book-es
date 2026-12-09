@@ -61,12 +61,14 @@
   font-size: .9em;
 }
 
-.listening-review {
+.listening-review,
+.listening-summary-drawer {
   margin-block-start: 1rem;
   text-align: start;
 }
 
-.listening-review [data-listening-summary] {
+.listening-review [data-listening-summary],
+.listening-summary-drawer [data-listening-summary] {
   margin-block-start: .75rem;
   padding: .75rem;
   border-inline-start: .2rem solid var(--callout-border);
