@@ -203,7 +203,7 @@ for (const [index, level] of catalog.levels.entries()) {
 test("El respaldo del sidebar restaura ambos cursos y los archivos anteriores preservan inglés", async ({ page }) => {
   const article = await visit(page, "portada");
   await expect(article.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("#ingles-progress-summary")).toBeHidden();
+  await expect(page.locator("#ingles-progress-summary")).toHaveText(`Inglés: 0/${englishCount}`);
   const diagnostic = { recommendedLevel: "B1", targetHash: "#ingles-b1-u1-l1" };
   await page.evaluate(({ diagnostic, diagnosticKey, completedKey, leitnerKey }) => {
     localStorage.setItem(diagnosticKey, JSON.stringify(diagnostic));

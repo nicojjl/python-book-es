@@ -253,8 +253,17 @@ export function buildAll({ write = true } = {}) {
     } catch {}
   }
 
+  const englishLessonIds = Object.fromEntries(
+    [["texto", "lessons.json"], ["listening", "listening.json"]].map(([track, file]) => {
+      const syllabus = JSON.parse(fs.readFileSync(path.join(ROOT, "ingles", "data", file), "utf8"));
+      const lessons = syllabus.levels.flatMap((level) => level.units.flatMap((unit) => unit.lessons));
+      return [track, [...(syllabus.diagnostic ? [syllabus.diagnostic] : []), ...lessons].map(({ lessonId }) => lessonId)];
+    })
+  );
+
   const manifestObj = {
     totalChapters: manifestChapters.length,
+    englishLessonIds,
     totalExercises: Object.keys(exercises).length,
     exerciseIds: Object.keys(exercises),
     extraExerciseFile: Object.keys(extraEx).length > 0 ? "data/exercises/extra.js" : null,

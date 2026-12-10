@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "2579f3edb3";
+const CACHE_VERSION = "1597ce3e69";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=987eb900",
+  "app.js?v=503839ca",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -29,15 +29,15 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=0828eae9",
+  "data/manifest.js?v=6a024912",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/app/html.js?v=21ae9dda",
   "js/app/nav.js?v=33d459e3",
-  "js/app/progress.js?v=edf8e76b",
+  "js/app/progress.js?v=60287fd9",
   "js/app/render.js?v=2a9be3ed",
   "js/app/search.js?v=90ca70ff",
-  "js/app/theme.js?v=74ccdce6",
+  "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
   "js/backup.js?v=7c8a4db2",
   "js/competencies.js?v=15abe586",
@@ -52,7 +52,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=1a4de248",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=53f03f79"
+  "styles.css?v=8636bf46"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [

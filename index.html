@@ -28,7 +28,7 @@
   <!-- Tipografía científica/editorial (STIX Two Text, OFL-1.1) y monoespaciada técnica (JetBrains Mono, OFL-1.1) -->
 
   <link rel="manifest" href="manifest.webmanifest?v=062ac110" />
-  <link rel="stylesheet" href="styles.css?v=53f03f79" />
+  <link rel="stylesheet" href="styles.css?v=8636bf46" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -46,36 +46,60 @@
         <a href="#portada" class="brand-link">
           <span aria-hidden="true">&#128214;</span> <span class="brand-title">LibroInteractivo</span>
         </a>
-        <div>
-          <span id="progress-summary" class="progress-summary">0% (0/0)</span>
-          <div id="ingles-progress-summary" class="progress-summary" aria-live="polite" hidden></div>
+        <div class="sidebar-course-stats">
+          <span id="progress-summary" class="progress-summary">Python: 0 / 165 (0%)</span>
+          <div class="sidebar-progress-track" aria-hidden="true"><div id="progress-bar" class="sidebar-progress-fill"></div></div>
+          <div class="sidebar-english-summary">
+            <span id="ingles-progress-summary" class="progress-summary" aria-live="polite"></span>
+            <span id="ingles-progress-percent" class="progress-summary"></span>
+          </div>
+          <div class="sidebar-progress-track" aria-hidden="true"><div id="ingles-progress-bar" class="sidebar-progress-fill"></div></div>
+          <span class="progress-summary">Speaking: <span aria-label="Próximamente">&mdash;</span></span>
         </div>
         <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Cerrar índice" title="Cerrar índice">✕</button>
       </div>
 
-      <div class="sidebar-progress-track">
-        <div id="progress-bar" class="sidebar-progress-fill"></div>
-      </div>
-
       <nav id="chapter-nav" class="chapter-nav" aria-label="Índice de cursos"></nav>
+
+      <div class="sidebar-offline">
+        <span id="runtime-status" class="sr-only"></span>
+        <span id="offline-status" class="sr-only hidden" role="status"></span>
+        <button id="offline-download-btn" class="icon-btn hidden" type="button" aria-label="Descargar para uso sin conexión" title="Descargar para uso sin conexión">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"></path>
+          </svg>
+        </button>
+        <input id="import-progress-file" type="file" accept="application/json,.json" class="sr-only" tabindex="-1" aria-label="Seleccionar archivo JSON de respaldo" />
+      </div>
 
       <footer class="sidebar-footer">
         <details class="sidebar-tools" open>
           <summary>Herramientas del curso</summary>
           <div class="sidebar-tools-content">
-            <span id="runtime-status" class="runtime-status">Cursos interactivos</span>
-            <span id="exercises-counter" class="runtime-status">Ejercicios: 0/0</span>
-            <span id="offline-status" class="runtime-status hidden"></span>
-            <button id="offline-download-btn" class="reset-link hidden" type="button">Descargar para uso sin conexión</button>
-            <a id="my-progress-link" href="#mi-progreso" class="reset-link">📊 Mi progreso</a>
-            <a id="glossary-nav-link" href="#glosario" class="reset-link">📖 Glosario</a>
-            <button id="leitner-review-btn" class="reset-link" type="button">🧠 Repaso espaciado (Leitner)</button>
-            <button id="export-progress-btn" class="reset-link" type="button">💾 Exportar respaldo JSON</button>
-            <button id="import-progress-btn" class="reset-link" type="button">📂 Importar respaldo JSON</button>
-            <input id="import-progress-file" type="file" accept="application/json,.json" class="sr-only" aria-label="Seleccionar archivo JSON de respaldo" />
-            <button id="certificate-btn" class="reset-link" type="button">🎓 Certificado de dominio</button>
-            <button id="reset-progress-btn" class="reset-link" type="button">Reiniciar progreso</button>
-            <a href="LICENSE-CONTENT.md" class="reset-link" target="_blank" rel="noopener">Licencia CC BY 4.0</a>
+            <a id="my-progress-link" href="#mi-progreso" class="tool-tile" aria-label="Mi progreso">
+              <span aria-hidden="true">&#128202;</span><span>Progreso</span>
+            </a>
+            <a id="glossary-nav-link" href="#glosario" class="tool-tile">
+              <span aria-hidden="true">&#128214;</span><span>Glosario</span>
+            </a>
+            <button id="leitner-review-btn" class="tool-tile" type="button" aria-label="Repaso espaciado (Leitner)">
+              <span aria-hidden="true">&#129504;</span><span>Repaso</span>
+            </button>
+            <button id="export-progress-btn" class="tool-tile" type="button" aria-label="Exportar respaldo JSON">
+              <span aria-hidden="true">&#8595;</span><span>Respaldo</span>
+            </button>
+            <button id="import-progress-btn" class="tool-tile" type="button" aria-label="Importar respaldo JSON">
+              <span aria-hidden="true">&#8593;</span><span>Importar</span>
+            </button>
+            <button id="certificate-btn" class="tool-tile" type="button" aria-label="Certificado de dominio">
+              <span aria-hidden="true">&#127891;</span><span>Diploma</span>
+            </button>
+            <button id="reset-progress-btn" class="tool-tile" type="button" aria-label="Reiniciar progreso">
+              <span aria-hidden="true">&#8634;</span><span>Reiniciar</span>
+            </button>
+            <a href="LICENSE-CONTENT.md" class="tool-tile" target="_blank" rel="noopener" aria-label="Licencia CC BY 4.0">
+              <span aria-hidden="true">&#169;</span><span>Licencia</span>
+            </a>
           </div>
         </details>
       </footer>
@@ -195,13 +219,16 @@
             </div>
           </div>
 
-          <button id="motion-toggle" class="icon-btn" type="button" aria-label="Animaciones" aria-pressed="true" title="Desactivar animaciones">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="7" width="11" height="10" rx="2"></rect>
-              <path d="M3 9h3m-4 3h4m-3 3h3"></path>
-              <path class="motion-slash" d="M4 3l16 18"></path>
-            </svg>
-          </button>
+          <div class="motion-picker">
+            <button id="motion-toggle" class="icon-btn" type="button" aria-label="Animaciones" aria-pressed="true" title="Desactivar animaciones">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="7" width="11" height="10" rx="2"></rect>
+                <path d="M3 9h3m-4 3h4m-3 3h3"></path>
+                <path class="motion-slash" d="M4 3l16 18"></path>
+              </svg>
+            </button>
+            <span id="motion-status" class="motion-status" role="status" hidden></span>
+          </div>
 
           <div class="pomodoro-picker">
             <button id="pomodoro-toggle" class="icon-btn pomodoro-toggle-btn" type="button" aria-label="Temporizador Pomodoro" title="Temporizador Pomodoro" aria-expanded="false" aria-controls="pomodoro-menu">
@@ -264,7 +291,7 @@
     </div>
   </div>
 
-  <script defer src="data/manifest.js?v=0828eae9"></script>
+  <script defer src="data/manifest.js?v=6a024912"></script>
   <script defer src="js/loader.js?v=908e553b"></script>
   <script defer src="js/storage.js?v=1a4de248"></script>
   <script defer src="js/highlighter.js?v=78b3bd35"></script>
@@ -277,13 +304,13 @@
   <script defer src="js/widgets/core.js?v=b62f3599"></script>
   <script defer src="js/app/html.js?v=21ae9dda"></script>
   <script defer src="js/app/toast.js?v=220d1015"></script>
-  <script defer src="js/app/theme.js?v=74ccdce6"></script>
-  <script defer src="js/app/progress.js?v=edf8e76b"></script>
+  <script defer src="js/app/theme.js?v=ce82f99a"></script>
+  <script defer src="js/app/progress.js?v=60287fd9"></script>
   <script defer src="js/app/nav.js?v=33d459e3"></script>
   <script defer src="js/app/search.js?v=90ca70ff"></script>
   <script defer src="js/glossary.js?v=70344122"></script>
   <script defer src="js/competencies.js?v=15abe586"></script>
   <script defer src="js/app/render.js?v=2a9be3ed"></script>
-  <script defer src="app.js?v=987eb900"></script>
+  <script defer src="app.js?v=503839ca"></script>
 </body>
 </html>

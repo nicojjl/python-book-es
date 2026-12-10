@@ -350,4 +350,4 @@ En un sitio estático alojado en GitHub Pages:
 
 ## D43. Movimiento opcional en la interfaz principal
 
-Los paneles y la barra lateral usan transiciones CSS breves basadas en transformaciones y opacidad. El ancho de lectura y el espacio reservado al índice se actualizan una vez por cambio. El navegador sincroniza las transiciones con la pantalla. El control junto al zoom conserva la preferencia de movimiento de la app y la preferencia de movimiento reducido del sistema prevalece.
+Los paneles y la barra lateral usan transiciones CSS breves basadas en transformaciones y opacidad. El ancho de lectura y el espacio reservado al índice se actualizan una vez por cambio. El navegador sincroniza las transiciones con la pantalla. El control junto al zoom conserva la preferencia de movimiento de la app y confirma cada cambio. La preferencia de movimiento reducido del sistema se aplica hasta que el usuario elige explícitamente en la app.

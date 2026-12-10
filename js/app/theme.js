@@ -117,27 +117,30 @@
     const button = document.getElementById("motion-toggle");
     if (!button) return;
     const system = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let userDisabled = PyBook.storage.get(STORAGE_MOTION, false) === true;
+    const status = document.getElementById("motion-status");
+    const saved = PyBook.storage.get(STORAGE_MOTION, null);
+    let preference = saved === true || saved === "off" ? "off" : saved === "on" ? "on" : null;
+    let feedbackTimer;
 
     function syncMotion() {
-      const enabled = !userDisabled && !system.matches;
+      const enabled = preference ? preference === "on" : !system.matches;
+      document.documentElement.toggleAttribute("data-motion-on", preference === "on");
       document.documentElement.toggleAttribute("data-motion-off", !enabled);
       button.setAttribute("aria-pressed", String(enabled));
       button.title = enabled ? "Desactivar animaciones" : "Activar animaciones";
-      if (system.matches) {
-        button.title = "Animaciones desactivadas por la preferencia del sistema";
-        button.setAttribute("aria-disabled", "true");
-      } else {
-        button.removeAttribute("aria-disabled");
-      }
     }
 
     system.addEventListener("change", syncMotion);
     button.addEventListener("click", () => {
-      if (system.matches) return;
-      userDisabled = !userDisabled;
-      PyBook.storage.set(STORAGE_MOTION, userDisabled);
+      preference = button.getAttribute("aria-pressed") === "true" ? "off" : "on";
+      PyBook.storage.set(STORAGE_MOTION, preference);
       syncMotion();
+      if (status) {
+        status.hidden = false;
+        status.textContent = preference === "on" ? "Animaciones activadas" : "Animaciones desactivadas";
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => { status.hidden = true; }, 2200);
+      }
     });
     syncMotion();
   }

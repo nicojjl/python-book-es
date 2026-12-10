@@ -45,7 +45,8 @@
     inglesProgressSummary: document.getElementById("ingles-progress-summary"),
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
-    exercisesCounter: document.getElementById("exercises-counter"),
+    inglesProgressPercent: document.getElementById("ingles-progress-percent"),
+    inglesProgressBar: document.getElementById("ingles-progress-bar"),
     offlineStatus: document.getElementById("offline-status"),
     offlineDownloadBtn: document.getElementById("offline-download-btn")
   };

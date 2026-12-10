@@ -41,7 +41,7 @@
       const arr = storage.getListeningCompleted();
       return new Set(Array.isArray(arr) ? arr : []);
     }
-    const arr = storage?.get ? storage.get(inglesCompletionKey(track), []) : [];
+    const arr = (storage || PyBook.storage).get(inglesCompletionKey(track), []);
     return new Set(Array.isArray(arr) ? arr : []);
   }
 
@@ -63,23 +63,23 @@
     const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || [])];
     window.ReadBookListening?.refreshProgress?.();
     if (els.inglesProgressSummary) {
-      const textoDone = getInglesCompletedSet("texto");
-      const listeningDone = getInglesCompletedSet("listening");
-      const ingTotal = englishLessons.length;
-      const ingCount = englishLessons.filter((l) =>
-        (l.track === "listening" ? listeningDone : textoDone).has(l.lessonId)
-      ).length;
-      els.inglesProgressSummary.hidden = !ctx.currentChapterId?.startsWith("ingles-");
-      els.inglesProgressSummary.textContent = ingTotal
-        ? `Inglés: ${ingCount}/${ingTotal}`
-        : "Inglés: —";
+      const lessonIds = manifest?.englishLessonIds || {
+        texto: (ctx.inglesLessons || []).map(({ lessonId }) => lessonId),
+        listening: (ctx.listeningLessons || []).map(({ lessonId }) => lessonId),
+      };
+      let ingTotal = 0;
+      let ingCount = 0;
+      for (const [track, ids] of Object.entries(lessonIds)) {
+        const done = getInglesCompletedSet(track);
+        ingTotal += ids.length;
+        ingCount += ids.filter((id) => done.has(id)).length;
+      }
+      const percentage = ingTotal ? Math.round(ingCount * 100 / ingTotal) : 0;
+      els.inglesProgressSummary.textContent = `Inglés: ${ingCount}/${ingTotal}`;
+      els.inglesProgressPercent.textContent = `${percentage}%`;
+      els.inglesProgressBar.style.width = `${percentage}%`;
     }
     els.progressBar.style.width = `${pct}%`;
-
-    const allExercisesCount = manifest?.stats?.exercisesCount || Object.keys(window.BOOK_EXERCISES || {}).length;
-    if (els.exercisesCounter) {
-      els.exercisesCounter.textContent = `Ejercicios: ${solved.size} / ${allExercisesCount}`;
-    }
 
     const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
     els.markCompleteBtn.hidden = ctx.currentChapterId === ctx.speakingInfo?.id;

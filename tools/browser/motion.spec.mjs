@@ -15,11 +15,21 @@ test("los controles responden y los paneles animan solo composición", async ({ 
   ]) {
     const control = page.locator(`#${button}`);
     const dialog = page.locator(`#${panel}`);
+    await page.evaluate((id) => {
+      window.panelMotion = [];
+      document.addEventListener("transitionend", (event) => {
+        if (event.target.id === id && event.propertyName === "opacity") {
+          window.panelMotion.push(getComputedStyle(event.target).opacity);
+        }
+      });
+    }, panel);
     await control.click();
     await expect(control).toHaveAttribute("aria-expanded", "true");
-    await expect(dialog).toHaveCSS("animation-name", "ui-panel-in");
+    await expect(dialog).toHaveCSS("transition-property", "opacity, transform, display");
+    await expect.poll(() => page.evaluate(() => window.panelMotion)).toEqual(["1"]);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+    await expect.poll(() => page.evaluate(() => window.panelMotion)).toEqual(["1", "0"]);
   }
 
   const github = page.getByRole("link", { name: "Repositorio en GitHub" });
@@ -48,28 +58,29 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("la preferencia persiste y el movimiento reducido del sistema prevalece", async ({ page }) => {
+test("la preferencia del sistema es el valor inicial y se puede cambiar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/index.html");
   const button = page.getByRole("button", { name: "Animaciones", exact: true });
   const sidebar = page.locator("#sidebar");
-  await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "false");
   await expect(sidebar).toHaveCSS("transition-property", "none");
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
-  await page.reload();
-  await expect(button).toHaveAttribute("aria-pressed", "false");
-  await page.locator("#theme-toggle").click();
-  await expect(page.locator("#theme-menu")).toHaveCSS("animation-name", "none");
-  await page.keyboard.press("Escape");
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(button).toHaveAttribute("aria-pressed", "false");
-  await expect(button).toHaveAttribute("aria-disabled", "true");
-  await expect(sidebar).toHaveCSS("transition-property", "none");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator("#motion-status")).toHaveText("Animaciones activadas");
+  await expect(sidebar).toHaveCSS("transition-property", "transform, visibility");
+  await page.reload();
   await expect(button).toHaveAttribute("aria-pressed", "true");
+
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#motion-status")).toHaveText("Animaciones desactivadas");
+  await page.locator("#theme-toggle").click();
+  await expect(page.locator("#theme-menu")).toHaveCSS("transition-property", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
 });
 
 test("el botón responde al presionar incluso con CPU ralentizada", async ({ page }) => {

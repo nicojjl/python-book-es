@@ -30,3 +30,25 @@ for (const width of [390, 1280]) {
     expect(overflow).toBe(false);
   });
 }
+
+
+test("la portada muestra el progreso conjunto y herramientas con etiquetas breves", async ({ page }) => {
+  const englishRequests = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/ingles/")) englishRequests.push(request.url());
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem("readbook_completed_v1", JSON.stringify(["a1-u1-l1", "no-publicada"]));
+    localStorage.setItem("readbook_listening_completed_v1", JSON.stringify(["listening-a1-u1-l1"]));
+  });
+  await page.goto("./index.html");
+  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 2/280");
+  await expect(page.locator("#ingles-progress-percent")).toHaveText("1%");
+  await expect(page.locator(".sidebar-course-stats")).toContainText("Speaking:");
+  const tools = page.locator(".sidebar-tools-content");
+  await expect(tools.locator(".tool-tile")).toHaveCount(8);
+  await expect(tools.getByRole("link", { name: "Glosario" })).toBeVisible();
+  await expect(tools.getByRole("button", { name: "Exportar respaldo JSON" })).toBeVisible();
+  await expect(tools.locator("#offline-download-btn")).toHaveCount(0);
+  expect(englishRequests).toEqual([]);
+});
