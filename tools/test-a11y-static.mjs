@@ -118,4 +118,11 @@ for (const sf of appModuleFiles) {
 }
 console.log("  ✅ Regla estática T5: 0 interpolaciones sin escapar en app.js y js/app/*.js");
 
+
+for (const d12Id of ["reading-size-slider", "reading-lh-slider", "reading-ls-slider", "reading-font-select", "focus-mode-toggle", "collapse-adv-toggle"]) {
+  assert.ok(indexHtml.includes(`id="${d12Id}"`), `D12: falta control #${d12Id} en index.html`);
+}
+assert.ok(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8").includes("body.focus-mode"), "D12: falta regla body.focus-mode en styles.css");
+console.log("  ✅ Controles de lectura y accesibilidad cognitiva (D12) verificados");
+
 console.log("\n✅ test:a11y OK.");

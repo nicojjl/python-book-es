@@ -4,6 +4,96 @@
   const PyBook = (window.PyBook = window.PyBook || {});
   const STORAGE_THEME = "pybook_theme";
   const STORAGE_FOV = "pybook_reading_fov_v1";
+  const STORAGE_READING = "pybook_reading_prefs_v1";
+
+  const DEFAULT_READING_PREFS = {
+    fontSize: 1.0,
+    lineHeight: 1.65,
+    letterSpacing: 0,
+    fontFamily: "editorial",
+    focusMode: false,
+    collapseAdvanced: false
+  };
+
+  const FONT_STACKS = {
+    editorial: "'STIX Two Text', Georgia, serif",
+    sans: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    dyslexia: "'Atkinson Hyperlegible', Verdana, system-ui, sans-serif"
+  };
+
+  function getReadingPrefs() {
+    const saved = PyBook.storage.get(STORAGE_READING, null);
+    return {
+      ...DEFAULT_READING_PREFS,
+      ...(saved && typeof saved === "object" ? saved : {})
+    };
+  }
+
+  function applyAdvancedCollapse(root) {
+    const prefs = getReadingPrefs();
+    if (!prefs.collapseAdvanced || !root) return;
+    root.querySelectorAll("details:not(.exercise-solution)").forEach((det) => {
+      det.open = false;
+    });
+  }
+
+  function applyReadingPrefs(rawPrefs) {
+    const prefs = { ...DEFAULT_READING_PREFS, ...(rawPrefs || {}) };
+    const size = Math.min(1.35, Math.max(0.9, Number(prefs.fontSize) || 1.0));
+    const lh = Math.min(2.0, Math.max(1.4, Number(prefs.lineHeight) || 1.65));
+    const ls = Math.min(0.06, Math.max(0, Number(prefs.letterSpacing) || 0));
+    const fontKey = FONT_STACKS[prefs.fontFamily] ? prefs.fontFamily : "editorial";
+    const focusMode = Boolean(prefs.focusMode);
+    const collapseAdvanced = Boolean(prefs.collapseAdvanced);
+
+    const docStyle = document.documentElement.style;
+    docStyle.setProperty("--reading-font-size", `${size.toFixed(2)}rem`);
+    docStyle.setProperty("--reading-line-height", `${lh.toFixed(2)}`);
+    docStyle.setProperty("--reading-letter-spacing", `${ls.toFixed(2)}em`);
+    docStyle.setProperty("--reading-font-family", FONT_STACKS[fontKey]);
+
+    if (document.body) {
+      document.body.classList.toggle("focus-mode", focusMode);
+      document.body.classList.toggle("collapse-advanced", collapseAdvanced);
+    }
+
+    const sizeSlider = document.getElementById("reading-size-slider");
+    const sizeVal = document.getElementById("reading-size-val");
+    if (sizeSlider) sizeSlider.value = String(size);
+    if (sizeVal) sizeVal.textContent = `${size.toFixed(2)}rem`;
+
+    const lhSlider = document.getElementById("reading-lh-slider");
+    const lhVal = document.getElementById("reading-lh-val");
+    if (lhSlider) lhSlider.value = String(lh);
+    if (lhVal) lhVal.textContent = lh.toFixed(2);
+
+    const lsSlider = document.getElementById("reading-ls-slider");
+    const lsVal = document.getElementById("reading-ls-val");
+    if (lsSlider) lsSlider.value = String(ls);
+    if (lsVal) lsVal.textContent = `${ls.toFixed(2)}em`;
+
+    const fontSelect = document.getElementById("reading-font-select");
+    if (fontSelect) fontSelect.value = fontKey;
+
+    const focusToggle = document.getElementById("focus-mode-toggle");
+    if (focusToggle) focusToggle.checked = focusMode;
+
+    const collapseToggle = document.getElementById("collapse-adv-toggle");
+    if (collapseToggle) collapseToggle.checked = collapseAdvanced;
+
+    PyBook.storage.set(STORAGE_READING, {
+      fontSize: size,
+      lineHeight: lh,
+      letterSpacing: ls,
+      fontFamily: fontKey,
+      focusMode,
+      collapseAdvanced
+    });
+
+    if (collapseAdvanced) {
+      applyAdvancedCollapse(document.getElementById("chapter-article"));
+    }
+  }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -114,6 +204,7 @@
     if (!els?.fovToggle || !els?.fovMenu) return;
     const saved = PyBook.storage.get(STORAGE_FOV, 1.0);
     applyReadingFov(saved === null || saved === undefined ? 1.0 : saved);
+    applyReadingPrefs(getReadingPrefs());
 
     els.fovToggle.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -150,6 +241,31 @@
       });
     });
 
+    const bindReadingControl = (id, eventName, updater) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(eventName, () => {
+        const next = getReadingPrefs();
+        updater(next, el);
+        applyReadingPrefs(next);
+      });
+    };
+
+    bindReadingControl("reading-size-slider", "input", (p, el) => { p.fontSize = Number(el.value); });
+    bindReadingControl("reading-lh-slider", "input", (p, el) => { p.lineHeight = Number(el.value); });
+    bindReadingControl("reading-ls-slider", "input", (p, el) => { p.letterSpacing = Number(el.value); });
+    bindReadingControl("reading-font-select", "change", (p, el) => { p.fontFamily = el.value; });
+    bindReadingControl("focus-mode-toggle", "change", (p, el) => { p.focusMode = el.checked; });
+    bindReadingControl("collapse-adv-toggle", "change", (p, el) => { p.collapseAdvanced = el.checked; });
+
+    const resetBtn = document.getElementById("reading-reset-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        applyReadingFov(1.0);
+        applyReadingPrefs(DEFAULT_READING_PREFS);
+      });
+    }
+
     document.addEventListener("click", () => {
       if (!els.fovMenu.classList.contains("hidden")) closeFovMenu();
     });
@@ -161,6 +277,9 @@
     initTheme,
     applyReadingFov,
     closeFovMenu,
-    initReadingFov
+    initReadingFov,
+    getReadingPrefs,
+    applyReadingPrefs,
+    applyAdvancedCollapse
   };
 })();

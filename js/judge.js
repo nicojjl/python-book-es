@@ -277,6 +277,85 @@
     return actual === String(test.expectedOutput ?? "").trim();
   }
 
+  function inferHiddenCategory(t) {
+    if (t && t.category) return String(t.category);
+    const hay = [
+      t?.label || "",
+      JSON.stringify(t?.inputs || []),
+      JSON.stringify(t?.vars || {}),
+      t?.appendCode || ""
+    ].join(" ").toLowerCase();
+    if (/\[\s*\]|\{\s*\}|""|''|vac[ií]a|vac[ií]o|sin elementos/.test(hay)) {
+      return "falla un caso límite con lista o entrada vacía";
+    }
+    if (/(?:^|[^a-z])-[0-9]+|\b0\b|negativ|cero|l[ií]mite|borde/.test(hay)) {
+      return "falla un caso límite con valores negativos, cero o de borde";
+    }
+    if (/empate|duplicad|repetid|orden/.test(hay)) {
+      return "falla un caso con empates, duplicados o distinto orden";
+    }
+    if (/tilde|may[uú]scula|min[uú]scula|espacio|largo/.test(hay)) {
+      return "falla un caso con texto especial, espacios o mayúsculas";
+    }
+    return "falla un caso oculto de validación adicional";
+  }
+
+  function detectDiffHint(expectedRaw, actualRaw, resOk) {
+    if (!resOk) {
+      return "Tu código lanzó un error al ejecutarse; revisa el mensaje y la línea indicada.";
+    }
+    const exp = String(expectedRaw ?? "").replace(/\r\n/g, "\n");
+    const act = String(actualRaw ?? "").replace(/\r\n/g, "\n");
+    const expTrim = exp.trim();
+    const actTrim = act.trim();
+    if (!actTrim) {
+      return "Tu programa no imprimió nada. Asegúrate de usar print() para mostrar el resultado.";
+    }
+    const expLines = expTrim.split("\n");
+    const actLines = actTrim.split("\n");
+    if (expLines.length === actLines.length && expLines.every((l, i) => l.trim() === actLines[i].trim()) && exp !== act) {
+      return "El texto coincide, pero hay espacios finales o líneas en blanco de más.";
+    }
+    if (expTrim.toLowerCase() === actTrim.toLowerCase() && expTrim !== actTrim) {
+      return "El texto es correcto, pero cambia alguna mayúscula o minúscula.";
+    }
+    if (expTrim.replace(/,/g, ".") === actTrim.replace(/,/g, ".") || (/\d+\.\d+/.test(expTrim) && expTrim.replace(/\.0+\b/g, "") === actTrim.replace(/\.0+\b/g, ""))) {
+      return "Revisa el formato decimal (punto vs. coma o cantidad de decimales).";
+    }
+    if (expLines.length > 1 && actLines.length === expLines.length && [...expLines].sort().join("\n") === [...actLines].sort().join("\n")) {
+      return "Están todas las líneas esperadas, pero en distinto orden.";
+    }
+    if (actLines.length > expLines.length) {
+      return `Tu programa imprimió ${actLines.length - expLines.length} línea(s) de más.`;
+    }
+    if (actLines.length < expLines.length) {
+      return `Faltan ${expLines.length - actLines.length} línea(s) en la salida.`;
+    }
+    return "Compara línea por línea la salida esperada con la obtenida.";
+  }
+
+  function renderLineDiffHtml(expectedText, actualText, escapeHtml) {
+    const expLines = String(expectedText ?? "").split("\n");
+    const actLines = String(actualText ?? "").split("\n");
+    const maxLen = Math.max(expLines.length, actLines.length);
+    const rows = [];
+    for (let i = 0; i < maxLen; i++) {
+      const eLine = i < expLines.length ? expLines[i] : null;
+      const aLine = i < actLines.length ? actLines[i] : null;
+      if (eLine !== null && aLine !== null && eLine.trim() === aLine.trim()) {
+        rows.push(`<div class="judge-diff-line is-match"><span class="judge-diff-ln">L${i + 1}</span><code>${escapeHtml(aLine || " ")}</code></div>`);
+      } else {
+        if (eLine !== null) {
+          rows.push(`<div class="judge-diff-line is-exp"><span class="judge-diff-ln">- L${i + 1} (esp.)</span><code>${escapeHtml(eLine || " ")}</code></div>`);
+        }
+        if (aLine !== null) {
+          rows.push(`<div class="judge-diff-line is-act"><span class="judge-diff-ln">+ L${i + 1} (obt.)</span><code>${escapeHtml(aLine || " ")}</code></div>`);
+        }
+      }
+    }
+    return `<div class="judge-diff" aria-label="Comparación línea por línea">${rows.join("")}</div>`;
+  }
+
   function enhanceExerciseJudges() {
     const { escapeHtml, highlightPython, setupHighlightedEditor, runPythonCode } = PyBook;
     const exercises = window.BOOK_EXERCISES || {};
@@ -697,10 +776,13 @@
                 : Array.isArray(t.expectedLines)
                   ? t.expectedLines.join("\n")
                   : t.expectedOutput ?? "(Salida esperada)";
+            const rawActual = res.ok ? res.rawOutput : res.output;
             testResults.push({
               label: t.label,
               hidden: Boolean(t.hidden),
+              hiddenCategory: t.hidden && !passed ? inferHiddenCategory(t) : "",
               passed,
+              resOk: Boolean(res.ok),
               inputs: t.hidden ? [] : t.inputs || [],
               expected: expectedText,
               actual: t.hidden
@@ -711,7 +793,8 @@
                     : res.output
                 : res.ok
                   ? res.rawOutput.trim() || "(sin salida)"
-                  : res.output
+                  : res.output,
+              diffHint: passed || t.hidden ? "" : detectDiffHint(expectedText, rawActual, Boolean(res.ok))
             });
           }
 
@@ -775,32 +858,51 @@
             allTestsOk && allAstOk
               ? `Aprobado: ${passedCount} de ${testResults.length} pruebas y revisión de código aprobadas.`
               : firstFail
-                ? `Prueba ${firstFailIdx + 1} de ${testResults.length} fallida: esperado ${firstFail.expected}, obtenido ${firstFail.actual}`
+                ? firstFail.hidden
+                  ? `Prueba ${firstFailIdx + 1} de ${testResults.length} fallida: ${firstFail.hiddenCategory}.`
+                  : `Prueba ${firstFailIdx + 1} de ${testResults.length} fallida (${firstFail.label}).`
                 : "Revisión de código no aprobada. Revisa los requisitos.";
+
+          const renderFailDetails = (r) => {
+            if (r.hidden) {
+              return `<div class="judge-item-details">Categoría: ${escapeHtml(r.hiddenCategory)}</div>`;
+            }
+            const inputLine = r.inputs.length ? `<div><strong>Entrada:</strong> <code>${escapeHtml(r.inputs.join(", "))}</code></div>` : "";
+            const diffHtml = renderLineDiffHtml(r.expected, r.actual, escapeHtml);
+            const hintLine = r.diffHint ? `<div class="judge-diff-hint">💡 <strong>Pista:</strong> ${escapeHtml(r.diffHint)}</div>` : "";
+            return `<div class="judge-item-details">${inputLine}${diffHtml}${hintLine}</div>`;
+          };
+
+          const primaryItems = [];
+          const extraFails = [];
+          testResults.forEach((r, idx) => {
+            if (r.passed || idx === firstFailIdx) {
+              primaryItems.push(`
+                  <li class="judge-item">
+                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}${r.hidden ? ' <span class="judge-hidden-tag">Caso oculto</span>' : ""}</div>
+                    ${r.passed ? "" : renderFailDetails(r)}
+                  </li>`);
+            } else {
+              extraFails.push(`
+                  <li class="judge-item">
+                    <div><span aria-hidden="true">❌</span> <span class="sr-only">Fallido:</span> ${escapeHtml(r.label)}${r.hidden ? ' <span class="judge-hidden-tag">Caso oculto</span>' : ""}</div>
+                    ${renderFailDetails(r)}
+                  </li>`);
+            }
+          });
+
+          const extraFailsHtml = extraFails.length
+            ? `<details class="judge-more-fails"><summary>Ver ${extraFails.length} fallo(s) adicional(es)</summary><ul class="judge-list">${extraFails.join("")}</ul></details>`
+            : "";
 
           reportEl.innerHTML = `
             <div class="judge-summary ${allTestsOk && allAstOk ? "is-ok" : "is-fail"}" role="status" aria-live="polite">${escapeHtml(summaryText)}</div>
             <div class="judge-section">
               <div class="judge-section-title">1. Resultados (Casos de prueba)</div>
               <ul class="judge-list">
-                ${testResults
-                  .map(
-                    (r) => `
-                  <li class="judge-item">
-                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}${r.hidden ? ' <span class="judge-hidden-tag">Caso oculto</span>' : ""}</div>
-                    ${
-                      r.passed
-                        ? ""
-                        : `<div class="judge-item-details">${
-                            r.inputs.length
-                              ? `Entrada: ${escapeHtml(r.inputs.join(", "))}\n`
-                              : ""
-                          }Esperado: ${escapeHtml(r.expected)}\nObtenido: ${escapeHtml(r.actual)}</div>`
-                    }
-                  </li>`
-                  )
-                  .join("")}
+                ${primaryItems.join("")}
               </ul>
+              ${extraFailsHtml}
             </div>
             <div class="judge-section">
               <div class="judge-section-title">2. Revisión de código (Anti-trampa)</div>

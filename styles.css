@@ -61,6 +61,10 @@
   --viz-del-bg: rgba(185, 28, 28, 0.12);
   --viz-copy: #0369a1;
   --viz-copy-bg: rgba(3, 105, 161, 0.12);
+  --reading-font-size: 1rem;
+  --reading-line-height: 1.65;
+  --reading-letter-spacing: 0em;
+  --reading-font-family: 'STIX Two Text', Georgia, serif;
 }
 
 [data-theme="light"] {
@@ -1400,6 +1404,73 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
   margin: 8px 0;
 }
 
+/* Modo lectura y accesibilidad cognitiva (D12) */
+.fov-menu {
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.reading-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.reading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reading-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+
+.reading-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.reading-reset-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+body.focus-mode #sidebar,
+body.focus-mode .pomodoro-picker,
+body.focus-mode .callout.is-secondary,
+body.focus-mode .callout[data-secondary="true"] {
+  display: none !important;
+}
+
+body.focus-mode .main-wrapper {
+  margin-left: 0 !important;
+}
+
+@media (max-width: 900px), (min-width: 1px) {
+  .topbar {
+    flex-wrap: wrap;
+    min-height: 52px;
+    height: auto;
+    gap: 6px;
+  }
+}
+
 /* ==========================================================================
    Área del Artículo (Estilo LaTeX Académico)
    ========================================================================== */
@@ -1414,6 +1485,11 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
 
 .chapter-article {
   min-width: 0;
+  font-size: var(--reading-font-size, 1rem);
+  line-height: var(--reading-line-height, 1.65);
+  letter-spacing: var(--reading-letter-spacing, 0em);
+  font-family: var(--reading-font-family, inherit);
+  overflow-wrap: anywhere;
 }
 
 [data-fov-mode="full"] .content-area {
@@ -3741,6 +3817,56 @@ legend.quiz-question-title {
 
 .judge-summary.is-fail {
   border-left-color: #ef4444;
+}
+
+.judge-diff {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+  background: var(--code-card-bg);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.judge-diff-line {
+  display: flex;
+  gap: 8px;
+  padding: 2px 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.judge-diff-line.is-exp {
+  background: color-mix(in srgb, #10b981 12%, transparent);
+}
+
+.judge-diff-line.is-act {
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+}
+
+.judge-diff-ln {
+  min-width: 72px;
+  color: var(--fg-muted);
+  user-select: none;
+}
+
+.judge-diff-hint {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--callout-bg);
+  border-left: 3px solid var(--accent);
+}
+
+.judge-more-fails {
+  margin-top: 8px;
+}
+
+.judge-more-fails > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-link);
 }
 
 /* ==========================================================================

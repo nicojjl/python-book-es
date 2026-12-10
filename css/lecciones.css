@@ -12,6 +12,11 @@
 
 .chapter-article {
   min-width: 0;
+  font-size: var(--reading-font-size, 1rem);
+  line-height: var(--reading-line-height, 1.65);
+  letter-spacing: var(--reading-letter-spacing, 0em);
+  font-family: var(--reading-font-family, inherit);
+  overflow-wrap: anywhere;
 }
 
 [data-fov-mode="full"] .content-area {

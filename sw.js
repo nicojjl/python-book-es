@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "7e9a06346a";
+const CACHE_VERSION = "c3a2661b58";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -34,22 +34,22 @@ const PRECACHE_SHELL = [
   "js/app/html.js?v=21ae9dda",
   "js/app/nav.js?v=735e83c6",
   "js/app/progress.js?v=c194dd86",
-  "js/app/render.js?v=4219a84d",
+  "js/app/render.js?v=fb002857",
   "js/app/search.js?v=f551497f",
-  "js/app/theme.js?v=6aeb71fd",
+  "js/app/theme.js?v=f66beb4a",
   "js/app/toast.js?v=220d1015",
   "js/backup.js?v=4554ccb9",
   "js/eval.js?v=c5f48597",
   "js/highlighter.js?v=78b3bd35",
   "js/hints-logic.js?v=6bbbc890",
-  "js/judge.js?v=4c015335",
+  "js/judge.js?v=d3c321a1",
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=1abaffb8",
   "js/seo-redirect.js",
   "js/storage.js?v=e376cff6",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=8c15196b"
+  "styles.css?v=dba4c00e"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [

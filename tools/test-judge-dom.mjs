@@ -119,6 +119,7 @@ let styleCalledWith = null;
 let debugPanelRendered = false;
 
 const storageMem = new Map();
+let mockPyOut = "0 0\n";
 const sandbox = {
   console,
   setTimeout,
@@ -147,7 +148,7 @@ const sandbox = {
       set: (k, v) => storageMem.set(k, v),
       remove: (k) => storageMem.delete(k),
     },
-    runPythonCode: async () => ({ ok: true, rawOutput: "0 0\n", output: "0 0\n" }),
+    runPythonCode: async () => ({ ok: true, rawOutput: mockPyOut, output: mockPyOut }),
     runWithInlineInput: async () => ({ ok: true, rawOutput: "OK\n", output: "OK\n" }),
     runAstCheck: async (_code, checks) => checks.map((c) => ({ ok: true, message: c.message || "OK" })),
     runDebugTrace: async (code) => {
@@ -169,9 +170,6 @@ sandbox.navigator = { clipboard: { writeText: async () => {} } };
 
 // Cargar hints-logic.js y judge.js en el sandbox
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/hints-logic.js"), "utf8"), sandbox, { filename: "js/hints-logic.js" });
-const htmlSandbox = { window: { PyBook: {} } };
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8"), htmlSandbox);
-sandbox.PyBook.html = htmlSandbox.window.PyBook.html;
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/judge.js"), "utf8"), sandbox, { filename: "js/judge.js" });
 
 sandbox.PyBook.enhanceExerciseJudges();
@@ -192,5 +190,16 @@ assert.ok(styleCalledWith && styleCalledWith.includes("calcular_tarifa_estaciona
 assert.ok(reportEl.innerHTML.includes("Estilo y diseño (PEP 8"), "Comprobar debe renderizar sección 3 PEP 8");
 assert.ok(reportEl.innerHTML.includes("judge-hidden-tag"), "Comprobar debe etiquetar casos ocultos");
 console.log("  ✅ Clic en '✓ Comprobar' ejecutado sin errores (tests + AST + PEP 8 + casos ocultos)");
+
+
+// Test D7: diff por línea, pista contextual, categoría en ocultos y primer fallo primero
+mockPyOut = "wrong output\n"; ex.tests[0].hidden = false;
+delete ex.tests[0].expectedLines; delete ex.tests[0].expectedNumericLines; ex.tests[0].expectedOutput = "WRONG OUTPUT";
+await checkBtn.click();
+assert.ok(reportEl.innerHTML.includes("judge-diff"), "D7: debe mostrar diff por línea");
+assert.ok(reportEl.innerHTML.includes("mayúscula o minúscula"), "D7: debe mostrar pista contextual de mayúsculas");
+assert.ok(reportEl.innerHTML.includes("judge-more-fails"), "D7: debe mostrar primero el primer fallo y colapsar los demás");
+assert.ok(reportEl.innerHTML.includes("Categoría: falla un caso"), "D7: caso oculto debe mostrar categoría");
+console.log("  ✅ D7 verificado (diff por línea, pista contextual, categoría oculta y primer fallo primero)");
 
 console.log("\n✅ test:judge-dom OK.");

@@ -49,6 +49,10 @@
   --viz-del-bg: rgba(185, 28, 28, 0.12);
   --viz-copy: #0369a1;
   --viz-copy-bg: rgba(3, 105, 161, 0.12);
+  --reading-font-size: 1rem;
+  --reading-line-height: 1.65;
+  --reading-letter-spacing: 0em;
+  --reading-font-family: 'STIX Two Text', Georgia, serif;
 }
 
 [data-theme="light"] {

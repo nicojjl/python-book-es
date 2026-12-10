@@ -395,6 +395,7 @@
           <p>Mientras tanto, puedes entrenar comprensión lectora y auditiva desde el menú lateral.</p>
         </section>`
       );
+      PyBook.theme?.applyAdvancedCollapse?.(els.article);
       PyBook.progress.updateProgressUI();
       window.scrollTo({ top: 0, behavior: "auto" });
       PyBook.nav.closeMobileSidebar();
@@ -621,6 +622,7 @@
     }
     if (typeof window.initEvalLeitnerWidget === "function") window.initEvalLeitnerWidget();
     if (typeof PyBook.initQuiz === "function") PyBook.initQuiz();
+    PyBook.theme?.applyAdvancedCollapse?.(els.article);
     PyBook.progress.updateProgressUI();
     PyBook.nav.closeMobileSidebar();
     const wasInitial = ctx.isInitialPageLoad;

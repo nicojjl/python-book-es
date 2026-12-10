@@ -66,4 +66,10 @@ for (const t of themes) {
   console.log(`  ✅ Tema ${t.name}: 9/9 pares de contraste cumplen WCAG AA`);
 }
 
+
+for (const reqVar of ["--reading-font-size", "--reading-line-height", "--reading-letter-spacing", "--reading-font-family"]) {
+  assert.ok(css.includes(reqVar), `Falta variable de lectura D12 en styles.css: ${reqVar}`);
+}
+console.log("  ✅ Variables tipográficas de lectura D12 verificadas en styles.css");
+
 console.log("\n✅ test:contrast OK.");

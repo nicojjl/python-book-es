@@ -801,3 +801,53 @@ legend.quiz-question-title {
 .judge-summary.is-fail {
   border-left-color: #ef4444;
 }
+
+.judge-diff {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+  background: var(--code-card-bg);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.judge-diff-line {
+  display: flex;
+  gap: 8px;
+  padding: 2px 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.judge-diff-line.is-exp {
+  background: color-mix(in srgb, #10b981 12%, transparent);
+}
+
+.judge-diff-line.is-act {
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+}
+
+.judge-diff-ln {
+  min-width: 72px;
+  color: var(--fg-muted);
+  user-select: none;
+}
+
+.judge-diff-hint {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--callout-bg);
+  border-left: 3px solid var(--accent);
+}
+
+.judge-more-fails {
+  margin-top: 8px;
+}
+
+.judge-more-fails > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-link);
+}

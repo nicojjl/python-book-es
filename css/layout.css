@@ -1031,3 +1031,70 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
   font-style: italic;
   margin: 8px 0;
 }
+
+/* Modo lectura y accesibilidad cognitiva (D12) */
+.fov-menu {
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.reading-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.reading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reading-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+
+.reading-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.reading-reset-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+body.focus-mode #sidebar,
+body.focus-mode .pomodoro-picker,
+body.focus-mode .callout.is-secondary,
+body.focus-mode .callout[data-secondary="true"] {
+  display: none !important;
+}
+
+body.focus-mode .main-wrapper {
+  margin-left: 0 !important;
+}
+
+@media (max-width: 900px), (min-width: 1px) {
+  .topbar {
+    flex-wrap: wrap;
+    min-height: 52px;
+    height: auto;
+    gap: 6px;
+  }
+}
