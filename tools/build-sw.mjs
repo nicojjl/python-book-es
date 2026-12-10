@@ -88,6 +88,8 @@ const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
+const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "styles.css"]);
+const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = ${JSON.stringify(payload.precacheShell, null, 2)};
 
 const OFFLINE_ENGLISH_ASSETS = ${JSON.stringify(payload.offlineEnglishAssets, null, 2)};
@@ -105,20 +107,74 @@ async function safeCachePut(cache, req, res) {
   }
 }
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(SHELL_CACHE);
-      for (const url of PRECACHE_SHELL) {
-        try {
-          const res = await fetch(url, { cache: "no-cache" });
-          await safeCachePut(cache, url, res);
-        } catch {
-          // Ignorar fallo individual para no abortar la instalación
-        }
+async function forEachAsset(urls, visit) {
+  let next = 0;
+  const download = async () => {
+    while (next < urls.length) await visit(urls[next++]);
+  };
+  await Promise.all(Array.from({ length: Math.min(6, urls.length) }, download));
+}
+
+async function precacheShell(cache, urls) {
+  const failed = [];
+  await forEachAsset(urls, async (url) => {
+    if (await cache.match(url)) return;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const response = await fetch(url, { cache: "no-cache" });
+        if (await safeCachePut(cache, url, response)) return;
+      } catch {
+        // Fallos de red y escrituras fallidas comparten el mismo presupuesto de reintentos.
       }
-    })()
-  );
+      if (attempt === 1) await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    failed.push(url);
+  });
+  return failed.sort();
+}
+
+async function readShellPending(cache) {
+  const entry = await cache.match(SHELL_PENDING);
+  return entry ? entry.json() : [];
+}
+
+async function writeShellPending(cache, failed) {
+  if (failed.length) {
+    await cache.put(SHELL_PENDING, new Response(JSON.stringify(failed), {
+      headers: { "Content-Type": "application/json" },
+    }));
+  } else {
+    await cache.delete(SHELL_PENDING);
+  }
+}
+
+async function reportShellStatus(failed, { critical = false, client } = {}) {
+  const clients = client ? [client] : await self.clients.matchAll({ includeUncontrolled: true });
+  for (const target of clients) target.postMessage({ type: "SHELL_CACHE_STATUS", failed, critical });
+}
+
+async function retryPendingShell(cache, pending) {
+  if (!pending.length) return [];
+  const failed = await precacheShell(cache, pending);
+  if (failed.length) console.warn("[SW] Recursos del shell pendientes:", failed);
+  await writeShellPending(cache, failed);
+  return failed;
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL_CACHE);
+    const failed = await precacheShell(cache, PRECACHE_SHELL);
+    if (!failed.length) return;
+    console.warn("[SW] Recursos del shell que no se pudieron guardar:", failed);
+    const critical = failed.filter((url) => CRITICAL_SHELL.has(url.split("?")[0]));
+    if (critical.length) {
+      await caches.delete(SHELL_CACHE);
+      await reportShellStatus(failed, { critical: true });
+      throw new Error("Precache crítico fallido: " + critical.join(", "));
+    }
+    await writeShellPending(cache, failed);
+  })());
 });
 
 function isEnglishUrl(url) {
@@ -148,29 +204,27 @@ self.addEventListener("activate", (event) => {
       await Promise.all(
         keys.map((k) => (k.startsWith("pybook-") && !keep.has(k) ? caches.delete(k) : Promise.resolve()))
       );
+      const shell = await caches.open(SHELL_CACHE);
+      const failed = await retryPendingShell(shell, await readShellPending(shell));
       await self.clients.claim();
+      await reportShellStatus(failed);
     })()
   );
 });
 
 async function cacheAssets(cacheName, urls, onAsset = () => {}) {
   const cache = await caches.open(cacheName);
-  let next = 0;
   let failed = 0;
-  const download = async () => {
-    while (next < urls.length) {
-      const url = urls[next++];
-      let ok = false;
-      try {
-        ok = Boolean(await cache.match(url)) || await safeCachePut(cache, url, await fetch(url));
-      } catch {
-        // Los recursos faltantes se pueden reintentar en la siguiente descarga.
-      }
-      if (!ok) failed++;
-      onAsset(ok);
+  await forEachAsset(urls, async (url) => {
+    let ok = false;
+    try {
+      ok = Boolean(await cache.match(url)) || await safeCachePut(cache, url, await fetch(url));
+    } catch {
+      // Los recursos faltantes se pueden reintentar en la siguiente descarga.
     }
-  };
-  await Promise.all(Array.from({ length: 6 }, download));
+    if (!ok) failed++;
+    onAsset(ok);
+  });
   return failed;
 }
 
@@ -184,7 +238,9 @@ function cacheEnglishBundle() {
 }
 
 async function cacheOfflineBundle() {
-  const total = OFFLINE_DATA_ASSETS.length + OFFLINE_ENGLISH_ASSETS.length;
+  const shell = await caches.open(SHELL_CACHE);
+  const pending = await readShellPending(shell);
+  const total = pending.length + OFFLINE_DATA_ASSETS.length + OFFLINE_ENGLISH_ASSETS.length;
   const clients = await self.clients.matchAll({ includeUncontrolled: true });
   let done = 0;
   let failed = 0;
@@ -192,10 +248,16 @@ async function cacheOfflineBundle() {
     for (const client of clients) client.postMessage({ type: "OFFLINE_PROGRESS", done, total, failed, finished });
   };
   notify(false);
+  if (pending.length) {
+    const stillPending = await retryPendingShell(shell, pending);
+    failed += stillPending.length;
+    done += pending.length;
+    await reportShellStatus(stillPending);
+  }
   await cacheAssets(DATA_CACHE, OFFLINE_DATA_ASSETS, (ok) => {
     done++;
     if (!ok) failed++;
-    if (done % 5 === 0 || done === OFFLINE_DATA_ASSETS.length) notify(false);
+    if (done % 5 === 0 || done === pending.length + OFFLINE_DATA_ASSETS.length) notify(false);
   });
   failed += await cacheEnglishBundle();
   done = total;
@@ -206,6 +268,12 @@ self.addEventListener("message", (event) => {
   switch (event.data?.type) {
     case "SKIP_WAITING":
       self.skipWaiting();
+      break;
+    case "GET_SHELL_CACHE_STATUS":
+      event.waitUntil((async () => {
+        const shell = await caches.open(SHELL_CACHE);
+        await reportShellStatus(await readShellPending(shell), { client: event.source });
+      })());
       break;
     case "CACHE_ENGLISH_BUNDLE":
       event.waitUntil(cacheEnglishBundle());

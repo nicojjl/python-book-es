@@ -54,12 +54,18 @@ async function openCache(name) {
       },
       async put(req, res) { entries.set(cacheKey(req), res.clone()); },
       async keys() { return [...entries.keys()].map((url) => ({ url })); },
+      async delete(req) { return entries.delete(cacheKey(req)); },
     });
   }
   return namedCaches.get(name);
 }
 const fetches = [];
 const progress = [];
+const warnings = [];
+const retries = [];
+const failedFetches = new Map();
+let concurrent = 0;
+let peakConcurrent = 0;
 let online = true;
 const swSandbox = {
   self: null,
@@ -76,10 +82,23 @@ const swSandbox = {
   },
   URL,
   Response,
+  console: { warn: (...args) => warnings.push(args) },
+  setTimeout(callback, delay) {
+    retries.push(delay);
+    queueMicrotask(callback);
+  },
   async fetch(req) {
     if (!online) throw new TypeError("Sin conexión");
     const url = cacheKey(req);
     fetches.push(url);
+    peakConcurrent = Math.max(peakConcurrent, ++concurrent);
+    await Promise.resolve();
+    concurrent--;
+    const fail = failedFetches.get(url);
+    if (fail > 0) {
+      failedFetches.set(url, fail - 1);
+      return new Response("Recurso no disponible", { status: 503 });
+    }
     return new Response(new URL(url).pathname);
   },
 };
@@ -150,7 +169,12 @@ function navigate(relativeUrl) {
   return Promise.all([result, ...background]).then(([response]) => response);
 }
 
+const transient = payload.precacheShell.find((url) => url.startsWith("assets/icon-192.png"));
+failedFetches.set(cacheKey(transient), 1);
 await lifecycle("install");
+assert.equal(peakConcurrent, 6);
+assert.deepEqual(retries, [250]);
+assert.equal(fetches.filter((url) => url === cacheKey(transient)).length, 2);
 assert.ok(fetches.length >= payload.precacheShell.length);
 assert.ok(!fetches.some((url) => url.startsWith(cacheKey("ingles/"))), "La instalación nunca descarga Inglés");
 const shell = await openCache("pybook-shell-" + payload.cacheVersion);
@@ -195,6 +219,42 @@ assert.equal(all.done, payload.offlineEnglishAssets.length + payload.offlineData
 assert.equal(all.total, all.done);
 online = false;
 assert.equal(await (await navigate(oldLesson)).text(), new URL(oldLesson, scope).pathname);
+
+// 5. Los fallos críticos impiden instalar; los opcionales persisten para reparación.
+online = true;
+const shellName = "pybook-shell-" + payload.cacheVersion;
+const pendingKey = ".sw-shell-pending";
+const critical = payload.precacheShell.filter((url) => [
+  "index.html", "app.js", "data/manifest.js", "styles.css",
+].includes(url.split("?")[0]));
+assert.equal(critical.length, 4);
+for (const url of critical) {
+  namedCaches.delete(shellName);
+  failedFetches.set(cacheKey(url), 2);
+  const before = fetches.length;
+  await assert.rejects(lifecycle("install"), /Precache crítico fallido/);
+  assert.equal(fetches.slice(before).filter((value) => value === cacheKey(url)).length, 2);
+  assert.equal(namedCaches.has(shellName), false, "Se descarta la caché de la instalación rechazada");
+  assert.equal(progress.at(-1).type, "SHELL_CACHE_STATUS");
+  assert.equal(progress.at(-1).critical, true);
+  assert.deepEqual([...progress.at(-1).failed], [url]);
+  assert.ok(warnings.at(-1)[1].includes(url));
+}
+
+failedFetches.set(cacheKey(transient), 4);
+await lifecycle("install");
+const partial = await openCache(shellName);
+assert.deepEqual(await (await partial.match(pendingKey)).json(), [transient]);
+await lifecycle("activate");
+assert.deepEqual(await (await partial.match(pendingKey)).json(), [transient]);
+assert.equal(progress.at(-1).critical, false);
+assert.deepEqual([...progress.at(-1).failed], [transient]);
+await lifecycle("message", { type: "GET_SHELL_CACHE_STATUS" });
+assert.deepEqual([...progress.at(-1).failed], [transient]);
+await lifecycle("activate");
+assert.equal(await partial.match(pendingKey), undefined);
+assert.ok(await partial.match(transient));
+assert.deepEqual([...progress.at(-1).failed], []);
 
 console.log(
   `✅ test:sw OK (shell=${payload.precacheShell.length}, ${shellBytes} bytes, inglés opcional=${payload.offlineEnglishAssets.length}, data=${payload.offlineDataAssets.length}).`

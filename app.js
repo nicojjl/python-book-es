@@ -1622,6 +1622,12 @@
   function initServiceWorker() {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator) || !navigator.serviceWorker) return;
 
+    const shellStatus = document.createElement("span");
+    shellStatus.id = "offline-shell-status";
+    shellStatus.className = "runtime-status";
+    shellStatus.setAttribute("role", "status");
+    els.offlineStatus?.after(shellStatus);
+
     const hadController = Boolean(navigator.serviceWorker.controller);
     let refreshing = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -1632,6 +1638,14 @@
 
     navigator.serviceWorker.addEventListener("message", (event) => {
       const msg = event.data || {};
+      if (msg.type === "SHELL_CACHE_STATUS" && Array.isArray(msg.failed)) {
+        shellStatus.textContent = msg.critical
+          ? "La nueva versión no se pudo preparar para uso sin conexión."
+          : msg.failed.length
+            ? `Caché sin conexión incompleta (${msg.failed.length === 1 ? "1 recurso pendiente" : `${msg.failed.length} recursos pendientes`}).`
+            : "";
+        return;
+      }
       if (msg.type === "OFFLINE_PROGRESS" && els.offlineStatus) {
         els.offlineStatus.classList.remove("hidden");
         if (msg.finished) {
@@ -1648,6 +1662,7 @@
     navigator.serviceWorker
       .register("sw.js")
       .then((reg) => {
+        navigator.serviceWorker.ready.then(({ active }) => active?.postMessage({ type: "GET_SHELL_CACHE_STATUS" }));
         if (reg.waiting) {
           showSwUpdateBanner(reg);
         }
