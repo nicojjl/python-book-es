@@ -455,6 +455,7 @@
       PyBook.theme?.applyAdvancedCollapse?.(els.article);
     PyBook.glossary?.enhanceArticle?.(els.article);
     wireProjectReviewKit(els.article);
+    PyBook.mexam?.enhanceExam?.(els.article, chapter.id);
       PyBook.progress.updateProgressUI();
       ensureLessonScrollProgress();
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -756,6 +757,7 @@
     PyBook.theme?.applyAdvancedCollapse?.(els.article);
     PyBook.glossary?.enhanceArticle?.(els.article);
     wireProjectReviewKit(els.article);
+    PyBook.mexam?.enhanceExam?.(els.article, chapter.id);
     PyBook.progress.updateProgressUI();
     ensureLessonScrollProgress();
     PyBook.nav.closeMobileSidebar();

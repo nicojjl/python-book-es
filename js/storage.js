@@ -27,6 +27,7 @@
     MISCONCEPTIONS: { key: "pybook_misconceptions_v1", group: "progress", exportable: true },
     WEEKLY_GOAL: { key: "pybook_weekly_goal_v1", group: "progress", exportable: true },
     PROJECT_CHECKS: { key: "pybook_project_checks_v1", group: "progress", exportable: true },
+    MEXAM_HISTORY: { key: "pybook_mexam_history_v1", group: "progress", exportable: true },
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };

@@ -35,6 +35,7 @@
         lookups: 0,
         es: (typeof item === "object" && item.es) || "",
         colloc: (typeof item === "object" && item.colloc) || "",
+        context: (typeof item === "object" && item.context) || "",
         addedAt: now,
         dueAt: now + BOX_INTERVAL_DAYS[1] * DAY_MS,
       };
@@ -56,6 +57,7 @@
         lookups: 0,
         es: meta.es || "",
         colloc: meta.colloc || "",
+        context: meta.context || "",
         addedAt: now,
         dueAt: now + BOX_INTERVAL_DAYS[1] * DAY_MS,
       };

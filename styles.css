@@ -4036,6 +4036,30 @@ legend.quiz-question-title {
 .comp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .comp-table th, .comp-table td { border: 1px solid var(--border); padding: 0.45rem 0.6rem; text-align: left; }
 
+/* D13: Cumulative mexam toolbar & diagnostic report */
+.mexam-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.mexam-seed-badge { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.mexam-timer-readout { font-size: 0.88rem; font-weight: 600; color: var(--accent); }
+.mexam-last-attempt { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.8rem; }
+.mexam-report {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.mexam-report h3 { margin-top: 0; }
+.mexam-report h4 { margin: 0.85rem 0 0.35rem; font-size: 0.95rem; }
+.mexam-report-list { margin: 0; padding-left: 1.25rem; }
+
 /* ==========================================================================
    Accesibilidad WCAG 2.2 AA (Foco, Contraste de Controles, Reflujo, Movimiento)
    ========================================================================== */

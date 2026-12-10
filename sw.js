@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "f6504d289d";
+const CACHE_VERSION = "ddacf88e08";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -35,7 +35,7 @@ const PRECACHE_SHELL = [
   "js/app/html.js?v=21ae9dda",
   "js/app/nav.js?v=735e83c6",
   "js/app/progress.js?v=c194dd86",
-  "js/app/render.js?v=abb3ed2f",
+  "js/app/render.js?v=a5b3c077",
   "js/app/search.js?v=f551497f",
   "js/app/theme.js?v=f66beb4a",
   "js/app/toast.js?v=220d1015",
@@ -49,10 +49,10 @@ const PRECACHE_SHELL = [
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=1abaffb8",
   "js/seo-redirect.js",
-  "js/storage.js?v=60f684db",
+  "js/storage.js?v=1a4de248",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=a5e48e21"
+  "styles.css?v=5507840d"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -286,7 +286,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/diagnostico.html",
   "ingles/index.html",
   "ingles/js/eval.js",
-  "ingles/js/eval.js?v=40c2094e",
+  "ingles/js/eval.js?v=4e18f128",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
   "ingles/js/storage.js",

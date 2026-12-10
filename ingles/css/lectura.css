@@ -483,3 +483,5 @@ a.ctrl-btn[aria-current="page"] { border-color: var(--accent); font-weight: 700;
 .trap-color { color: var(--danger); }
 .lesson-pager-end { display: flex; justify-content: flex-end; margin-top: 20px; }
 .lesson-complete-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+
+.vocab-context { margin-top: 0.35rem; font-size: 0.86rem; font-style: italic; color: var(--muted); }

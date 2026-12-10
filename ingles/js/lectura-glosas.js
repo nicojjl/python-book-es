@@ -190,6 +190,18 @@
     popover.style.top = `${Math.round(top)}px`;
   }
 
+
+  function extractSentenceContext(btn) {
+    const block = btn?.closest("p, li, td, blockquote");
+    if (!block) return "";
+    const full = (block.textContent || "").replace(/\s+/g, " ").trim();
+    if (!full) return "";
+    const term = (btn.dataset.term || btn.textContent || "").trim().toLowerCase();
+    const parts = full.split(/(?<=[.!?])\s+/);
+    const hit = parts.find((s) => term && s.toLowerCase().includes(term)) || parts[0] || full;
+    return hit.length > 180 ? hit.slice(0, 177) + "..." : hit;
+  }
+
   function openGlossPopover(btn) {
     const popover = document.getElementById("gloss-popover");
     if (!popover) return;
@@ -268,7 +280,8 @@
     });
 
     saveBtn?.addEventListener("click", () => {
-      const next = evalMod ? evalMod.addLeitnerCard(loadLeitner(), termId, { es, colloc }) : loadLeitner();
+      const context = extractSentenceContext(btn);
+      const next = evalMod ? evalMod.addLeitnerCard(loadLeitner(), termId, { es, colloc, context }) : loadLeitner();
       saveLeitner(next);
       renderWarmup();
       announce(`"${term}" guardada en tu repaso Leitner.`);
@@ -440,6 +453,7 @@
         return `
           <div class="vocab-card">
             <div class="vocab-word">${escapeHtml(word)}</div>
+            ${info.context ? `<div class="vocab-context" lang="en">«${escapeHtml(info.context)}»</div>` : ""}
             <div id="${ansId}" class="vocab-es model-reveal is-concealed" style="margin-top:6px;">
               ${escapeHtml(es)}${colloc ? ` · <span style="font-weight:400;color:var(--muted);">${escapeHtml(colloc)}</span>` : ""}
             </div>
