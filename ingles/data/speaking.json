@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "courseId": "ingles-speaking",
+  "courseTitle": "Inglés · Speaking (A1–C2)",
+  "levels": [
+    {
+      "id": "a1",
+      "code": "A1",
+      "title": "Nivel A1 · Acceso",
+      "units": [
+        {
+          "id": "speaking-a1-u1",
+          "kind": "unit",
+          "title": "Unidad 1 · Primeros saludos y presentación",
+          "lessons": [
+            {
+              "id": "ingles-speaking-a1-u1-l1",
+              "lessonId": "speaking-a1-u1-l1",
+              "kind": "lesson",
+              "title": "Inglés · Speaking A1 · Saludos y presentación",
+              "shortTitle": "L1 · Saludos y presentación",
+              "file": "ingles/speaking/a1/u1-l1.html",
+              "description": "Practica saludos básicos, presentación personal y pares mínimos iniciales (en-US y en-GB)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "code": "A2",
+      "title": "Nivel A2 · Plataforma",
+      "units": []
+    },
+    {
+      "id": "b1",
+      "code": "B1",
+      "title": "Nivel B1 · Umbral",
+      "units": []
+    },
+    {
+      "id": "b2",
+      "code": "B2",
+      "title": "Nivel B2 · Avanzado",
+      "units": []
+    },
+    {
+      "id": "c1",
+      "code": "C1",
+      "title": "Nivel C1 · Dominio operativo",
+      "units": []
+    },
+    {
+      "id": "c2",
+      "code": "C2",
+      "title": "Nivel C2 · Maestría",
+      "units": []
+    }
+  ]
+}

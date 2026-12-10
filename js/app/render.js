@@ -423,7 +423,7 @@
     document.title = `${meta.title} — LibroInteractivo`;
 
     expandedNodes.add("course-ingles");
-    const nodePrefix = track === "listening" ? "ingles-listening" : "ingles";
+    const nodePrefix = track === "listening" ? "ingles-listening" : track === "speaking" ? "ingles-speaking" : "ingles";
     expandedNodes.add(`ingles-track-${track}`);
     if (meta.levelId) expandedNodes.add(`${nodePrefix}-level-${meta.levelId}`);
     if (meta.unitId) expandedNodes.add(PyBook.nav.inglesUnitNodeId(nodePrefix, meta.unitId));
@@ -449,27 +449,6 @@
     clearWidgetTimers();
     initArticleDelegation(els.article);
 
-    if (ctx.speakingInfo && meta.id === ctx.speakingInfo.id) {
-      setSafeHtml(
-        els.article,
-        html`<section class="callout">
-          <div class="callout-title">🎙️ Inglés · Speaking (Próximamente)</div>
-          <p>El módulo de práctica oral (Speaking A1–C2) se construirá en la siguiente etapa y se integrará junto a Texto y Listening.</p>
-          <p>Mientras tanto, puedes entrenar comprensión lectora y auditiva desde el menú lateral.</p>
-        </section>`
-      );
-      PyBook.theme?.applyAdvancedCollapse?.(els.article);
-    PyBook.glossary?.enhanceArticle?.(els.article);
-    wireProjectReviewKit(els.article);
-    PyBook.mexam?.enhanceExam?.(els.article, chapter.id);
-      PyBook.progress.updateProgressUI();
-      ensureLessonScrollProgress();
-      window.scrollTo({ top: 0, behavior: "auto" });
-      PyBook.nav.closeMobileSidebar();
-      PyBook.announce(meta.title);
-      return;
-    }
-
     els.article.innerHTML =
       '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando lección de inglés...</span></div>';
 
@@ -484,6 +463,18 @@
           document.head.appendChild(link);
         }
         await loadInglesScript("ingles/js/listening-player.js");
+      } else if (track === "speaking") {
+        if (!document.getElementById("ingles-speaking-css")) {
+          const link = document.createElement("link");
+          link.id = "ingles-speaking-css";
+          link.rel = "stylesheet";
+          link.href = "ingles/css/speaking.css";
+          document.head.appendChild(link);
+        }
+        await loadInglesScript("ingles/js/tts-voices.js");
+        await loadInglesScript("ingles/js/speech-recognition.js");
+        await loadInglesScript("ingles/js/speaking-score.js");
+        await loadInglesScript("ingles/js/speaking-engine.js");
       }
       const resp = await fetch(meta.file);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -502,6 +493,11 @@
       }
       if (track === "listening") {
         window.ReadBookListening?.mount?.(els.article, () => {
+          PyBook.nav.renderSidebar();
+          PyBook.progress.updateProgressUI();
+        });
+      } else if (track === "speaking") {
+        window.ReadBookSpeaking?.mount?.(els.article, () => {
           PyBook.nav.renderSidebar();
           PyBook.progress.updateProgressUI();
         });
@@ -611,11 +607,11 @@
     }
 
     if (typeof chapterId === "string" && chapterId.startsWith("ingles-")) {
-      if (ctx.speakingInfo && chapterId === ctx.speakingInfo.id) {
-        await renderInglesChapter(ctx.speakingInfo, [ctx.speakingInfo], 0, myToken);
-        return;
-      }
-      await Promise.allSettled([PyBook.nav.ensureInglesManifest(), PyBook.nav.ensureListeningManifest()]);
+      await Promise.allSettled([
+        PyBook.nav.ensureInglesManifest(),
+        PyBook.nav.ensureListeningManifest(),
+        PyBook.nav.ensureSpeakingManifest()
+      ]);
       if (myToken !== ctx.activeRenderToken) return;
       const inglesLessons = ctx.inglesLessons || [];
       const inglesIdx = inglesLessons.findIndex((l) => l.id === chapterId);
@@ -629,6 +625,29 @@
         await renderInglesChapter(listeningLessons[listeningIdx], listeningLessons, listeningIdx, myToken);
         return;
       }
+      const speakingLessons = ctx.speakingLessons || [];
+      const speakingIdx = speakingLessons.findIndex((l) => l.id === chapterId);
+      if (speakingIdx >= 0) {
+        await renderInglesChapter(speakingLessons[speakingIdx], speakingLessons, speakingIdx, myToken);
+        return;
+      }
+      ctx.currentChapterId = chapterId;
+      els.topbarTitle.textContent = "Lección no encontrada";
+      document.title = "Lección no encontrada — LibroInteractivo";
+      els.prevLink.classList.add("hidden");
+      els.nextLink.classList.add("hidden");
+      els.markCompleteBtn.hidden = true;
+      setSafeHtml(
+        els.article,
+        html`<section class="callout" role="alert">
+          <div class="callout-title">Lección no encontrada</div>
+          <p>No existe una lección de inglés para la ruta solicitada.</p>
+          <p><a href="#portada">Volver al índice principal</a> · <a href="#ingles-diagnostico">Ir al diagnóstico de inglés</a></p>
+        </section>`
+      );
+      PyBook.nav.closeMobileSidebar();
+      PyBook.announce("Lección no encontrada");
+      return;
     }
     delete document.body.dataset.lessonId;
     const idx = chapters.findIndex((c) => c.id === chapterId);

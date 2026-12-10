@@ -2,832 +2,1790 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nicojjl.github.io/python-book-es/</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/portada.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m0-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m0-diagnostico.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-leccion-6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m1-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m2-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m2-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-leccion-6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m3-proyecto-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m4-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m4-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m5-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m5-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m6-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m6-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m6-proyecto-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-leccion-7.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m7-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-leccion-6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m8-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m9-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m9-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m9-proyecto-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m10-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m10-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m11-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m11-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m12-proyecto-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-l2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-l5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m13-proyecto-minibanco.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-l2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-l6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m14-proyecto-minibanco-v2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-l2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m15-proyecto-minibanco-v3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-l3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-l7.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-leccion-6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m16-proyecto-minibanco-v4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-l2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-l4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m17-proyecto-minibanco-v5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-l5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/m18-proyecto-minibanco-v6.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdb-proyecto-minibanco-v7.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mauto-proyecto-minibanco-v8.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mweb-proyecto-minibanco-v9.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-1.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-4.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-leccion-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-resumen.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdatos-proyecto-minibanco-v10.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mportafolio-guia.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mdiag-inicial.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mexam-fundamentos.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mexam-programador.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mexam-profesional.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mexam-algoritmico.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mexam-experto.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nicojjl.github.io/python-book-es/lecciones/mexam-competencias.html</loc>
-    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/index.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/diagnostico.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u4-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u4-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u4-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u5-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u5-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u5-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u6-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u6-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u6-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/repaso-2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u7-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u7-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u7-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u8-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u8-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u8-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u9-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u9-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/u9-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a1/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u4-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u4-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u4-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u5-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u5-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u5-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u6-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u6-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u6-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u7-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u7-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u7-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u8-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u8-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u8-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/repaso-2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u9-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u9-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u9-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u10-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u10-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u10-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u11-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u11-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/u11-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/a2/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u1-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u2-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u3-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u4-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u4-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u4-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u4-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u5-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u5-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u5-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u5-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u6-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u6-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u6-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u6-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/repaso-2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u7-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u7-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u7-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u7-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u8-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u8-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u8-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u8-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u9-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u9-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u9-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/u9-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/repaso-3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b1/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u1-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u2-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u3-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u4-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u4-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u4-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u4-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u5-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u5-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u5-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u5-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u6-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u6-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u6-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u6-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/repaso-2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u7-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u7-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u7-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u7-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u8-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u8-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u8-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u8-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u9-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u9-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u9-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/u9-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/repaso-3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/b2/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u1-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u2-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u3-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u4-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u4-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u4-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u4-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u5-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u5-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u5-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u5-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u6-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u6-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u6-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u6-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/repaso-2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u7-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u7-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u7-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u7-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u8-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u8-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u8-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/u8-l4.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/repaso-3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c1/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u4-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u4-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u4-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u5-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u5-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u5-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u6-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u6-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u6-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/repaso-2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u7-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u7-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u7-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u8-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u8-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u8-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u9-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u9-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/u9-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/c2/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a1/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/u3-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/repaso-1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/a2/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b1/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/b2/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c1/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u1-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u1-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u1-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u2-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u2-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u2-l3.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u3-l1.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/u3-l2.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/evaluacion-a.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/listening/c2/evaluacion-b.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nicojjl.github.io/python-book-es/ingles/speaking/a1/u1-l1.html</loc>
+    <priority>0.6</priority>
   </url>
 </urlset>

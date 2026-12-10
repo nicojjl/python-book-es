@@ -47,11 +47,12 @@
     "test:concept-order": "node tools/test-concept-order.mjs",
     "test:ingles:eval": "node ingles/tools/test-eval.mjs",
     "test:ingles:reading": "node ingles/tools/validate-reading.mjs",
-    "test:ingles": "npm run test:ingles:eval && npm run test:ingles:reading && npm run test:ingles:listening",
+    "test:ingles": "npm run test:ingles:eval && npm run test:ingles:reading && npm run test:ingles:listening && npm run test:ingles:speaking",
     "start": "node tools/serve.mjs",
     "setup:offline": "node tools/download-pyodide-local.mjs",
     "test:browser": "playwright test",
     "test:ingles:listening": "node ingles/tools/validate-listening.mjs",
+    "test:ingles:speaking": "node ingles/tools/validate-speaking.mjs",
     "test:anim": "node tools/test-anim.mjs",
     "test:budget": "node tools/test-budget.mjs"
   },
@@ -69,6 +70,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",
-    "acorn": "8.16.0"
+    "acorn": "^8.16.0"
   }
 }

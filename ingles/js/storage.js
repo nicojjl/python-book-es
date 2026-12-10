@@ -1,5 +1,5 @@
 /**
- * Módulo único de persistencia para Lectura en Inglés A1–C2 (espacio de nombres ReadBook).
+ * Módulo único de persistencia para Inglés A1–C2 (espacio de nombres ReadBook).
  * El progreso usa el prefijo readbook_* y el tema se comparte con el libro de Python.
  */
 (function (root, factory) {
@@ -26,6 +26,8 @@
     LEITNER: { key: "readbook_leitner_v1", group: "progress", schemaVersion: 1 },
     COMPLETED: { key: "readbook_completed_v1", group: "progress", schemaVersion: 1 },
     LISTENING_COMPLETED: { key: "readbook_listening_completed_v1", group: "progress", schemaVersion: 1 },
+    SPEAKING_COMPLETED: { key: "readbook_speaking_completed_v1", group: "progress", schemaVersion: 1 },
+    SPEAKING_STATS: { key: "readbook_speaking_stats_v1", group: "progress", schemaVersion: 1 },
     DIAGNOSTIC: { key: "readbook_diagnostic_v1", group: "progress", schemaVersion: 1 },
     THEME: { key: "readbook_theme_v1", group: "prefs", schemaVersion: 1 },
     FOV: { key: "readbook_fov_v1", group: "prefs", schemaVersion: 1 },
@@ -102,6 +104,89 @@
       : [];
   }
 
+  function getSpeakingCompleted() {
+    const stored = get(KEYS.SPEAKING_COMPLETED.key);
+    if (Array.isArray(stored)) {
+      return stored.filter((id) => typeof id === "string" && id.trim().length > 0);
+    }
+    const legacy = get(KEYS.COMPLETED.key, []);
+    return Array.isArray(legacy)
+      ? legacy.filter((id) => typeof id === "string" && id.startsWith("speaking-"))
+      : [];
+  }
+
+  function nonNegInt(value) {
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  }
+
+  function normalizeSpeakingStats(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [lessonId, entry] of Object.entries(raw)) {
+      if (typeof lessonId !== "string" || !lessonId.trim()) continue;
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+      const rawScore = Number(entry.bestScore ?? entry.score ?? 0);
+      const bestScore = Number.isFinite(rawScore) ? Math.max(0, Math.min(100, Math.round(rawScore))) : 0;
+      const attempts = nonNegInt(entry.attempts ?? (entry.lastAt ? 1 : 0));
+      const lastAt = nonNegInt(entry.lastAt ?? 0);
+      const wordStats = {};
+      if (entry.wordStats && typeof entry.wordStats === "object" && !Array.isArray(entry.wordStats)) {
+        for (const [word, counts] of Object.entries(entry.wordStats)) {
+          if (typeof word !== "string" || !word.trim()) continue;
+          if (!counts || typeof counts !== "object" || Array.isArray(counts)) continue;
+          wordStats[word] = {
+            ok: nonNegInt(counts.ok),
+            warn: nonNegInt(counts.warn),
+            bad: nonNegInt(counts.bad),
+          };
+        }
+      }
+      out[lessonId] = { bestScore, attempts, lastAt, wordStats };
+    }
+    return out;
+  }
+
+  function getSpeakingStats() {
+    return normalizeSpeakingStats(get(KEYS.SPEAKING_STATS.key, {}));
+  }
+
+  function recordSpeakingResult(lessonId, { score = 0, wordStats = {}, passThreshold = 70, now = Date.now() } = {}) {
+    if (typeof lessonId !== "string" || !lessonId.trim()) return null;
+    const cleanScore = Number.isFinite(Number(score))
+      ? Math.max(0, Math.min(100, Math.round(Number(score))))
+      : 0;
+    const allStats = getSpeakingStats();
+    const prev = allStats[lessonId] || { bestScore: 0, attempts: 0, lastAt: 0, wordStats: {} };
+    const mergedWords = { ...prev.wordStats };
+    if (wordStats && typeof wordStats === "object" && !Array.isArray(wordStats)) {
+      for (const [word, counts] of Object.entries(wordStats)) {
+        const key = String(word || "").trim().toLowerCase();
+        if (!key || !counts || typeof counts !== "object") continue;
+        const prevW = mergedWords[key] || { ok: 0, warn: 0, bad: 0 };
+        mergedWords[key] = {
+          ok: prevW.ok + nonNegInt(counts.ok),
+          warn: prevW.warn + nonNegInt(counts.warn),
+          bad: prevW.bad + nonNegInt(counts.bad),
+        };
+      }
+    }
+    allStats[lessonId] = {
+      bestScore: Math.max(prev.bestScore, cleanScore),
+      attempts: prev.attempts + 1,
+      lastAt: nonNegInt(now),
+      wordStats: mergedWords,
+    };
+    set(KEYS.SPEAKING_STATS.key, allStats);
+
+    const completed = getSpeakingCompleted();
+    if (cleanScore >= passThreshold && !completed.includes(lessonId)) {
+      completed.push(lessonId);
+      set(KEYS.SPEAKING_COMPLETED.key, completed);
+    }
+    return { stats: allStats[lessonId], completed };
+  }
+
   function getTheme() {
     const shared = get(SHARED_THEME_KEY);
     if (THEMES.has(shared)) return shared;
@@ -153,6 +238,10 @@
     clearGroups,
     getTheme,
     getListeningCompleted,
+    getSpeakingCompleted,
+    getSpeakingStats,
+    normalizeSpeakingStats,
+    recordSpeakingResult,
     setTheme,
     createEvalAdapter,
   };

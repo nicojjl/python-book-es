@@ -256,7 +256,7 @@ export function buildAll({ write = true } = {}) {
   }
 
   const englishLessonIds = Object.fromEntries(
-    [["texto", "lessons.json"], ["listening", "listening.json"]].map(([track, file]) => {
+    [["texto", "lessons.json"], ["listening", "listening.json"], ["speaking", "speaking.json"]].map(([track, file]) => {
       const syllabus = JSON.parse(fs.readFileSync(path.join(ROOT, "ingles", "data", file), "utf8"));
       const lessons = syllabus.levels.flatMap((level) => level.units.flatMap((unit) => unit.lessons));
       return [track, [...(syllabus.diagnostic ? [syllabus.diagnostic] : []), ...lessons].map(({ lessonId }) => lessonId)];

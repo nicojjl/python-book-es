@@ -1,0 +1,219 @@
+/* Plantilla común de Speaking para la SPA y las páginas independientes.
+   Usa únicamente variables definidas en ingles/css/themes.css. */
+
+.speaking-lesson {
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.speaking-lesson :is(h1, h2, h3) {
+  font-family: "STIX Two Text", Georgia, serif;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.speaking-lesson .stage-badge {
+  color: var(--accent-link, var(--accent));
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.speaking-lesson .lesson-header h1 {
+  font-size: clamp(1.75rem, 4.4vw, 2.15rem);
+  margin-block: .5rem .9rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.speaking-card {
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  margin-block: 1.25rem;
+  background: var(--code-card-bg);
+}
+
+.speaking-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: .9rem;
+  color: var(--fg-muted);
+  font-size: .9rem;
+}
+
+.speaking-type-badge {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  color: var(--accent-link, var(--accent));
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.speaking-prompt-es {
+  margin-block: .4rem .8rem;
+  font-size: 1.05rem;
+}
+
+.speaking-target-box {
+  padding: .85rem 1rem;
+  border-radius: .7rem;
+  border: 1px solid var(--border);
+  background: var(--callout-bg);
+  margin-bottom: .9rem;
+}
+
+.speaking-target-en {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.speaking-ipa {
+  margin: .35rem 0 0;
+  color: var(--fg-muted);
+  font-size: .92rem;
+}
+
+.speaking-controls,
+.speaking-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+
+.speaking-lesson button {
+  padding: .48rem .85rem;
+  border-radius: .5rem;
+  border: 1px solid var(--control-border, var(--border));
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.speaking-lesson button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.speaking-lesson button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.speaking-lesson button.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.speaking-lesson :is(button, input, summary, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.speaking-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+
+.speaking-input-row input {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  padding: .48rem .75rem;
+  border-radius: .5rem;
+  border: 1px solid var(--control-border, var(--border));
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.speaking-word-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-block: .65rem;
+}
+
+.speaking-token {
+  padding: .2rem .5rem;
+  border-radius: .4rem;
+  border: 1px solid var(--border);
+  font-size: .92rem;
+}
+
+.speaking-token[data-status="ok"] {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.speaking-token[data-status="warn"] {
+  border-color: var(--accent);
+  color: var(--accent-link, var(--accent));
+}
+
+.speaking-token[data-status="bad"] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.speaking-feedback {
+  margin-block: .5rem;
+  font-weight: 600;
+}
+
+.speaking-feedback.is-pass {
+  color: var(--success);
+}
+
+.speaking-feedback.is-fail {
+  color: var(--danger);
+}
+
+.speaking-vocab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: 0;
+  margin: .6rem 0 0;
+  list-style: none;
+}
+
+.speaking-vocab-chip {
+  padding: .25rem .6rem;
+  border-radius: .45rem;
+  border: 1px solid var(--border);
+  background: var(--inline-code-bg);
+  color: var(--inline-code-fg, var(--fg));
+  font-size: .85rem;
+}
+
+.speaking-hint {
+  margin-top: .6rem;
+  padding: .65rem .85rem;
+  border-left: 3px solid var(--callout-border, var(--accent));
+  background: var(--callout-bg);
+  color: var(--fg);
+  border-radius: .35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speaking-lesson * {
+    transition: none;
+    animation: none;
+  }
+}

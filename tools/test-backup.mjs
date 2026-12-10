@@ -241,4 +241,37 @@ uiCtrl.checkAndShowPrompt(5, 0);
 assert.ok(toastEl.classList.contains("hidden"), "El toast descartado no debe reabrirse");
 console.log("  ✅ checkAndShowPrompt persiste nextMeta al descartar el aviso proactivo");
 
-console.log("\n✅ 7/7 pruebas unitarias de respaldo proactivo, enlaces Leitner y simetría pasaron.");
+// 8. Respaldo de ReadBook Speaking (SPEAKING_COMPLETED + SPEAKING_STATS)
+const enLsMap = new Map();
+const enSandbox = {
+  window: null,
+  localStorage: {
+    getItem: (k) => (enLsMap.has(k) ? enLsMap.get(k) : null),
+    setItem: (k, v) => enLsMap.set(k, String(v)),
+    removeItem: (k) => enLsMap.delete(k),
+  },
+  console,
+};
+enSandbox.window = enSandbox;
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/storage.js"), "utf8"), enSandbox, { filename: "ingles/js/storage.js" });
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ingles/js/eval.js"), "utf8"), enSandbox, { filename: "ingles/js/eval.js" });
+
+const enStorage = enSandbox.ReadBook.storage;
+const enEval = enSandbox.ReadBookEval;
+const enAdapter = enStorage.createEvalAdapter();
+enStorage.recordSpeakingResult("speaking-a1-u1-l1", {
+  score: 88,
+  passThreshold: 70,
+  wordStats: { hello: { ok: 1, warn: 0, bad: 0 } },
+  now: 1_700_000_005_000,
+});
+const enSnap = enEval.exportProgressSnapshot(enAdapter);
+enStorage.clearGroups("progress");
+assert.deepEqual(JSON.parse(JSON.stringify(enStorage.getSpeakingCompleted())), []);
+assert.deepEqual(JSON.parse(JSON.stringify(enStorage.getSpeakingStats())), {});
+assert.equal(enEval.importProgressSnapshot(enSnap, enAdapter).ok, true);
+assert.deepEqual(JSON.parse(JSON.stringify(enStorage.getSpeakingCompleted())), ["speaking-a1-u1-l1"]);
+assert.equal(enStorage.getSpeakingStats()["speaking-a1-u1-l1"].bestScore, 88);
+console.log("  ✅ Respaldo de Inglés incluye SPEAKING_COMPLETED y SPEAKING_STATS");
+
+console.log("\n✅ 8/8 pruebas unitarias de respaldo proactivo, enlaces Leitner, Speaking y simetría pasaron.");

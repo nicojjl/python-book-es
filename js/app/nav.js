@@ -70,15 +70,32 @@
     return ctx.listeningManifestPromise;
   }
 
+  function ensureSpeakingManifest() {
+    const ctx = PyBook._ctx;
+    if (ctx.speakingManifest) return Promise.resolve(ctx.speakingManifest);
+    if (ctx.speakingManifestPromise) return ctx.speakingManifestPromise;
+    ctx.speakingManifestPromise = fetch("ingles/data/speaking.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => {
+        ctx.speakingManifest = data || { levels: [] };
+        ctx.speakingLessons = flattenInglesManifest(ctx.speakingManifest, "speaking");
+        return ctx.speakingManifest;
+      });
+    return ctx.speakingManifestPromise;
+  }
+
   function inglesUnitNodeId(nodePrefix, unitId) {
-    return nodePrefix === "ingles-listening" ? `ingles-listening-${unitId}` : unitId;
+    if (nodePrefix === "ingles-listening") return `ingles-listening-${unitId}`;
+    if (nodePrefix === "ingles-speaking") return `ingles-speaking-${unitId}`;
+    return unitId;
   }
 
   function renderInglesOutline(manifest, nodePrefix) {
     const ctx = PyBook._ctx;
     const { expandedNodes, html, raw } = ctx;
     if (!manifest) return raw("");
-    const track = nodePrefix === "ingles-listening" ? "listening" : "texto";
+    const track = nodePrefix === "ingles-listening" ? "listening" : nodePrefix === "ingles-speaking" ? "speaking" : "texto";
     const inglesDone = PyBook.progress.getInglesCompletedSet(track);
     const parts = [];
 
@@ -316,16 +333,7 @@
 
     const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
-    const speakingInfo = ctx.speakingInfo || { id: "ingles-speaking-proximamente", shortTitle: "Sobre el curso de Speaking" };
-    const speakingCurrent = ctx.currentChapterId === speakingInfo.id;
-    const speakingHtml = html`
-      <li>
-        <div class="nav-row ${speakingCurrent ? "active" : ""}" data-chapter-row="${speakingInfo.id}">
-          <span class="nav-caret-spacer" aria-hidden="true"></span>
-          <a href="#${speakingInfo.id}" class="nav-label" data-id="${speakingInfo.id}"${raw(speakingCurrent ? ' aria-current="page"' : "")}>${speakingInfo.shortTitle}</a>
-        </div>
-      </li>
-    `;
+    const speakingHtml = renderInglesOutline(ctx.speakingManifest, "ingles-speaking");
 
     PyBook.setSafeHtml(
       els.nav,
@@ -348,7 +356,7 @@
             <ul id="nav-children-course-ingles" class="nav-list nav-children">
               ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "📖" })}
               ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "🔊" })}
-              ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking", speakingHtml, { badge: "Próximamente" })}
+              ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking (A1–C2)", speakingHtml.value ? speakingHtml : navMessage(ctx.speakingManifest ? "Las lecciones de Speaking estarán disponibles próximamente." : "Cargando temario..."), { icon: "🎙️" })}
             </ul>
           </li>
         </ul>
@@ -403,8 +411,8 @@
         if (nodeId) {
           const nextExpanded = !expandedNodes.has(nodeId);
           if (nextExpanded) {
-            if (nodeId === "course-ingles" && (!PyBook._ctx.inglesManifest || !PyBook._ctx.listeningManifest)) {
-              Promise.allSettled([ensureInglesManifest(), ensureListeningManifest()]).then(() => {
+            if (nodeId === "course-ingles" && (!PyBook._ctx.inglesManifest || !PyBook._ctx.listeningManifest || !PyBook._ctx.speakingManifest)) {
+              Promise.allSettled([ensureInglesManifest(), ensureListeningManifest(), ensureSpeakingManifest()]).then(() => {
                 renderSidebar();
                 PyBook.progress.updateProgressUI();
               });
@@ -552,6 +560,7 @@
     flattenInglesManifest,
     ensureInglesManifest,
     ensureListeningManifest,
+    ensureSpeakingManifest,
     inglesUnitNodeId,
     renderSidebar,
     setMainInert,

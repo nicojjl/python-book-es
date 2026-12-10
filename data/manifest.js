@@ -284,6 +284,9 @@ window.BOOK_MANIFEST = {
       "listening-c2-u3-l2",
       "listening-c2-evaluacion-a",
       "listening-c2-evaluacion-b"
+    ],
+    "speaking": [
+      "speaking-a1-u1-l1"
     ]
   },
   "totalExercises": 376,
@@ -7608,7 +7611,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "4ff98032",
     "data/mod_web.js": "b01fa03f",
-    "data/search-index.json": "5e6c539b",
+    "data/search-index.json": "41e76d4a",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",

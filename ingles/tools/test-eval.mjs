@@ -26,6 +26,8 @@ test("ReadBook.storage usa únicamente claves readbook_* sin claves de Python", 
     "readbook_fov_v1",
     "readbook_leitner_v1",
     "readbook_listening_completed_v1",
+    "readbook_speaking_completed_v1",
+    "readbook_speaking_stats_v1",
     "readbook_theme_v1",
   ]);
   assert.ok(keys.every((k) => k.startsWith("readbook_")));
@@ -168,4 +170,72 @@ test("El respaldo de inglés restaura Listening y admite respaldos anteriores", 
   assert.equal(evalMod.importProgressSnapshot(JSON.stringify(invalid), adapter).ok, false);
   assert.deepEqual(storageMod.get(key), completed);
 });
+test("Speaking storage valida, migra y registra puntajes y wordStats", () => {
+  storageMod.clearGroups("progress");
+  storageMod.set(storageMod.KEYS.COMPLETED.key, ["a1-u1-l1", "speaking-a1-u1-l1"]);
+  assert.deepEqual(storageMod.getSpeakingCompleted(), ["speaking-a1-u1-l1"]);
+
+  storageMod.clearGroups("progress");
+  const r1 = storageMod.recordSpeakingResult("speaking-a1-u1-l1", {
+    score: 60,
+    passThreshold: 70,
+    wordStats: { hello: { ok: 1, warn: 0, bad: 0 }, name: { ok: 0, warn: 0, bad: 1 } },
+    now: 1_700_000_001_000,
+  });
+  assert.equal(r1.stats.bestScore, 60);
+  assert.equal(r1.stats.attempts, 1);
+  assert.deepEqual(r1.completed, []);
+
+  const r2 = storageMod.recordSpeakingResult("speaking-a1-u1-l1", {
+    score: 85,
+    passThreshold: 70,
+    wordStats: { hello: { ok: 1, warn: 0, bad: 0 }, name: { ok: 1, warn: 0, bad: 0 } },
+    now: 1_700_000_002_000,
+  });
+  assert.equal(r2.stats.bestScore, 85);
+  assert.equal(r2.stats.attempts, 2);
+  assert.deepEqual(r2.stats.wordStats.hello, { ok: 2, warn: 0, bad: 0 });
+  assert.deepEqual(r2.stats.wordStats.name, { ok: 1, warn: 0, bad: 1 });
+  assert.deepEqual(r2.completed, ["speaking-a1-u1-l1"]);
+});
+
+test("El respaldo de inglés restaura Speaking (completadas y stats) y rechaza payloads inválidos", () => {
+  const adapter = storageMod.createEvalAdapter();
+  const cKey = evalMod.PROGRESS_KEYS.speakingCompleted;
+  const sKey = evalMod.PROGRESS_KEYS.speakingStats;
+  assert.equal(cKey, storageMod.KEYS.SPEAKING_COMPLETED.key);
+  assert.equal(sKey, storageMod.KEYS.SPEAKING_STATS.key);
+
+  const completed = ["speaking-a1-u1-l1"];
+  const stats = {
+    "speaking-a1-u1-l1": {
+      bestScore: 92,
+      attempts: 2,
+      lastAt: 1_700_000_002_000,
+      wordStats: { hello: { ok: 2, warn: 0, bad: 0 } },
+    },
+  };
+  storageMod.set(cKey, completed);
+  storageMod.set(sKey, stats);
+
+  const snapshot = evalMod.exportProgressSnapshot(adapter);
+  const parsed = JSON.parse(snapshot);
+  assert.deepEqual(parsed.speakingCompleted, completed);
+  assert.deepEqual(parsed.speakingStats, stats);
+
+  storageMod.clearGroups("progress");
+  assert.equal(storageMod.get(cKey), null);
+  assert.equal(storageMod.get(sKey), null);
+
+  assert.equal(evalMod.importProgressSnapshot(snapshot, adapter).ok, true);
+  assert.deepEqual(storageMod.get(cKey), completed);
+  assert.deepEqual(storageMod.get(sKey), stats);
+
+  const badCompleted = { ...parsed, speakingCompleted: [123] };
+  assert.equal(evalMod.importProgressSnapshot(JSON.stringify(badCompleted), adapter).ok, false);
+  const badStats = { ...parsed, speakingStats: { "speaking-a1-u1-l1": { bestScore: 150, attempts: 1, lastAt: 1, wordStats: {} } } };
+  assert.equal(evalMod.importProgressSnapshot(JSON.stringify(badStats), adapter).ok, false);
+  assert.deepEqual(storageMod.get(sKey), stats);
+});
+
 console.log(`\n✅ ${passed}/${passed} pruebas unitarias de ReadBook pasaron.`);

@@ -32,6 +32,7 @@
   function inglesCompletionKey(track) {
     const keys = window.ReadBook?.storage?.KEYS;
     if (track === "listening") return keys?.LISTENING_COMPLETED?.key || "readbook_listening_completed_v1";
+    if (track === "speaking") return keys?.SPEAKING_COMPLETED?.key || "readbook_speaking_completed_v1";
     return keys?.COMPLETED?.key || window.ReadBookEval?.PROGRESS_KEYS?.completed || "readbook_completed_v1";
   }
 
@@ -39,6 +40,10 @@
     const storage = window.ReadBook?.storage;
     if (track === "listening" && typeof storage?.getListeningCompleted === "function") {
       const arr = storage.getListeningCompleted();
+      return new Set(Array.isArray(arr) ? arr : []);
+    }
+    if (track === "speaking" && typeof storage?.getSpeakingCompleted === "function") {
+      const arr = storage.getSpeakingCompleted();
       return new Set(Array.isArray(arr) ? arr : []);
     }
     const arr = (storage || PyBook.storage).get(inglesCompletionKey(track), []);
@@ -60,13 +65,15 @@
     const pct = total ? Math.round((count / total) * 100) : 0;
 
     els.progressSummary.textContent = `Python: ${count} / ${total} (${pct}%)`;
-    const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || [])];
+    const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || []), ...(ctx.speakingLessons || [])];
     window.ReadBookListening?.refreshProgress?.();
+    window.ReadBookSpeaking?.refreshProgress?.();
+    const lessonIds = manifest?.englishLessonIds || {
+      texto: (ctx.inglesLessons || []).map(({ lessonId }) => lessonId),
+      listening: (ctx.listeningLessons || []).map(({ lessonId }) => lessonId),
+      speaking: (ctx.speakingLessons || []).map(({ lessonId }) => lessonId),
+    };
     if (els.inglesProgressSummary) {
-      const lessonIds = manifest?.englishLessonIds || {
-        texto: (ctx.inglesLessons || []).map(({ lessonId }) => lessonId),
-        listening: (ctx.listeningLessons || []).map(({ lessonId }) => lessonId),
-      };
       let ingTotal = 0;
       let ingCount = 0;
       for (const [track, ids] of Object.entries(lessonIds)) {
@@ -79,10 +86,16 @@
       els.inglesProgressPercent.textContent = `${percentage}%`;
       els.inglesProgressBar.style.width = `${percentage}%`;
     }
+    if (els.speakingProgressSummary) {
+      const spIds = Array.isArray(lessonIds.speaking) ? lessonIds.speaking : [];
+      const spDoneSet = getInglesCompletedSet("speaking");
+      const spCount = spIds.filter((id) => spDoneSet.has(id)).length;
+      els.speakingProgressSummary.textContent = spIds.length ? `Speaking: ${spCount}/${spIds.length}` : "Speaking: —";
+    }
     els.progressBar.style.width = `${pct}%`;
 
     const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
-    els.markCompleteBtn.hidden = ctx.currentChapterId === ctx.speakingInfo?.id;
+    els.markCompleteBtn.hidden = false;
     if (inglesMeta) {
       const isDone = getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId);
       els.markCompleteBtn.classList.toggle("completed", isDone);

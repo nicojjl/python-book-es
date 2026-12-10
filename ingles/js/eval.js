@@ -1,6 +1,6 @@
 /**
  * Motor Leitner con fechas de vencimiento (dueAt), consultas suaves (lookups)
- * y respaldo/importación JSON para Lectura en Inglés A1–C2 (ReadBookEval).
+ * y respaldo/importación JSON para Inglés A1–C2 (ReadBookEval).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -16,6 +16,8 @@
   const PROGRESS_KEYS = Object.freeze({
     completed: "readbook_completed_v1",
     listeningCompleted: "readbook_listening_completed_v1",
+    speakingCompleted: "readbook_speaking_completed_v1",
+    speakingStats: "readbook_speaking_stats_v1",
     leitner: LEITNER_KEY,
     diagnostic: "readbook_diagnostic_v1",
   });
@@ -154,6 +156,25 @@
     }
   }
 
+  function isValidSpeakingStats(stats) {
+    if (!stats || typeof stats !== "object" || Array.isArray(stats)) return false;
+    for (const [lessonId, entry] of Object.entries(stats)) {
+      if (typeof lessonId !== "string" || !lessonId.trim()) return false;
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+      if (typeof entry.bestScore !== "number" || !Number.isFinite(entry.bestScore) || entry.bestScore < 0 || entry.bestScore > 100) return false;
+      if (typeof entry.attempts !== "number" || !Number.isFinite(entry.attempts) || entry.attempts < 0) return false;
+      if (typeof entry.lastAt !== "number" || !Number.isFinite(entry.lastAt) || entry.lastAt < 0) return false;
+      if (!entry.wordStats || typeof entry.wordStats !== "object" || Array.isArray(entry.wordStats)) return false;
+      for (const counts of Object.values(entry.wordStats)) {
+        if (!counts || typeof counts !== "object" || Array.isArray(counts)) return false;
+        for (const k of ["ok", "warn", "bad"]) {
+          if (typeof counts[k] !== "number" || !Number.isFinite(counts[k]) || counts[k] < 0) return false;
+        }
+      }
+    }
+    return true;
+  }
+
   function exportProgressSnapshot(storage) {
     const payload = {
       schema: EXPORT_SCHEMA,
@@ -165,6 +186,12 @@
     if (diagnostic !== null) payload.diagnostic = diagnostic;
     const listeningCompleted = safeParseJson(storage.getItem(PROGRESS_KEYS.listeningCompleted), null);
     if (Array.isArray(listeningCompleted)) payload.listeningCompleted = listeningCompleted;
+    const speakingCompleted = safeParseJson(storage.getItem(PROGRESS_KEYS.speakingCompleted), null);
+    if (Array.isArray(speakingCompleted)) payload.speakingCompleted = speakingCompleted;
+    const speakingStats = safeParseJson(storage.getItem(PROGRESS_KEYS.speakingStats), null);
+    if (speakingStats && typeof speakingStats === "object" && !Array.isArray(speakingStats)) {
+      payload.speakingStats = speakingStats;
+    }
     return JSON.stringify(payload, null, 2);
   }
 
@@ -202,10 +229,20 @@
     if (hasListening && (!Array.isArray(data.listeningCompleted) || data.listeningCompleted.some((id) => typeof id !== "string" || !id.trim()))) {
       return { ok: false, error: "Lista de lecciones de Listening completadas inválida." };
     }
+    const hasSpeakingCompleted = Object.hasOwn(data, "speakingCompleted");
+    if (hasSpeakingCompleted && (!Array.isArray(data.speakingCompleted) || data.speakingCompleted.some((id) => typeof id !== "string" || !id.trim()))) {
+      return { ok: false, error: "Lista de lecciones de Speaking completadas inválida." };
+    }
+    const hasSpeakingStats = Object.hasOwn(data, "speakingStats");
+    if (hasSpeakingStats && !isValidSpeakingStats(data.speakingStats)) {
+      return { ok: false, error: "Estadísticas de Speaking inválidas." };
+    }
     storage.setItem(PROGRESS_KEYS.completed, JSON.stringify(data.completed));
     storage.setItem(PROGRESS_KEYS.leitner, JSON.stringify(data.leitner));
     if (hasDiagnostic) storage.setItem(PROGRESS_KEYS.diagnostic, JSON.stringify(data.diagnostic));
     if (hasListening) storage.setItem(PROGRESS_KEYS.listeningCompleted, JSON.stringify(data.listeningCompleted));
+    if (hasSpeakingCompleted) storage.setItem(PROGRESS_KEYS.speakingCompleted, JSON.stringify(data.speakingCompleted));
+    if (hasSpeakingStats) storage.setItem(PROGRESS_KEYS.speakingStats, JSON.stringify(data.speakingStats));
     return { ok: true };
   }
 

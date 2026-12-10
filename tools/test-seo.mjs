@@ -63,11 +63,35 @@ console.log(`  ✅ ${chapters.length} páginas en lecciones/ verificadas (canoni
 const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
 assert.match(robots, new RegExp(`Sitemap:\\s*${BASE_URL}sitemap\\.xml`), "robots.txt debe apuntar al sitemap");
 
+const expectedInglesFiles = new Set(["ingles/index.html", "ingles/diagnostico.html"]);
+for (const catName of ["lessons.json", "listening.json", "speaking.json"]) {
+  const catPath = path.join(ROOT, "ingles/data", catName);
+  if (!fs.existsSync(catPath)) continue;
+  const cat = JSON.parse(fs.readFileSync(catPath, "utf8"));
+  if (cat.diagnostic?.file) expectedInglesFiles.add(cat.diagnostic.file);
+  for (const lvl of cat.levels || []) {
+    for (const unit of lvl.units || []) {
+      for (const lesson of unit.lessons || []) {
+        if (lesson?.file) expectedInglesFiles.add(lesson.file);
+      }
+    }
+  }
+}
+
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-assert.equal(locs.length, chapters.length + 1, "sitemap.xml debe contener portada + todas las lecciones");
+assert.equal(
+  locs.length,
+  chapters.length + 1 + expectedInglesFiles.size,
+  "sitemap.xml debe contener portada + todas las lecciones de Python e Inglés"
+);
 for (const loc of locs) {
   if (loc === BASE_URL) continue;
+  if (loc.startsWith(`${BASE_URL}ingles/`)) {
+    const rel = loc.slice(BASE_URL.length);
+    assert.ok(expectedInglesFiles.has(rel), `URL de inglés inesperada en sitemap.xml: ${loc}`);
+    continue;
+  }
   const m = loc.match(/\/lecciones\/([^/]+)\.html$/);
   assert.ok(m && chapterIds.has(m[1]), `URL inválida en sitemap.xml: ${loc}`);
 }

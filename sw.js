@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "9bf025b8a3";
+const CACHE_VERSION = "46361e2f9b";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=48283e4f",
+  "app.js?v=7dfa2532",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -29,13 +29,13 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=b6d60c85",
+  "data/manifest.js?v=6d9ae48b",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/html.js?v=0f1fdb13",
-  "js/app/nav.js?v=a83767ab",
-  "js/app/progress.js?v=60287fd9",
-  "js/app/render.js?v=2a9be3ed",
+  "js/app/nav.js?v=32f56f24",
+  "js/app/progress.js?v=4adc6b50",
+  "js/app/render.js?v=1e9742f9",
   "js/app/search.js?v=90ca70ff",
   "js/app/theme.js?v=ce82f99a",
   "js/app/toast.js?v=220d1015",
@@ -280,16 +280,22 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/css/lectura-inline.css",
   "ingles/css/lectura.css",
   "ingles/css/listening.css",
+  "ingles/css/speaking.css",
   "ingles/css/themes.css",
   "ingles/data/cognates.json",
   "ingles/data/lessons.json",
   "ingles/data/listening.json",
+  "ingles/data/speaking.json",
   "ingles/diagnostico.html",
   "ingles/index.html",
   "ingles/js/eval.js",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
+  "ingles/js/speaking-engine.js",
+  "ingles/js/speaking-score.js",
+  "ingles/js/speech-recognition.js",
   "ingles/js/storage.js",
+  "ingles/js/tts-voices.js",
   "ingles/listening/a1/evaluacion-a.html",
   "ingles/listening/a1/evaluacion-b.html",
   "ingles/listening/a1/repaso-1.html",
@@ -350,7 +356,8 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/listening/c2/u2-l2.html",
   "ingles/listening/c2/u2-l3.html",
   "ingles/listening/c2/u3-l1.html",
-  "ingles/listening/c2/u3-l2.html"
+  "ingles/listening/c2/u3-l2.html",
+  "ingles/speaking/a1/u1-l1.html"
 ];
 
 const OFFLINE_DATA_ASSETS = [
@@ -440,7 +447,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=3b0cfb46",
   "data/mod_portafolio.js?v=4ff98032",
   "data/mod_web.js?v=b01fa03f",
-  "data/search-index.json?v=5e6c539b",
+  "data/search-index.json?v=41e76d4a",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
   "data/solutions/mdb.js?v=db6491f0",

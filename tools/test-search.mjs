@@ -24,7 +24,7 @@ assert.ok(JSON.stringify(rows) === JSON.stringify(fresh.index), "data/search-ind
 const committed = prepareSearchIndex(rows);
 
 let expectedIngles = 0;
-for (const file of ["lessons.json", "listening.json"]) {
+for (const file of ["lessons.json", "listening.json", "speaking.json"]) {
   const inglesManifestPath = path.join(ROOT, "ingles/data", file);
   if (!fs.existsSync(inglesManifestPath)) continue;
   const im = JSON.parse(fs.readFileSync(inglesManifestPath, "utf8"));

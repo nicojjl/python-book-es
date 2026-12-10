@@ -133,12 +133,35 @@ Sitemap: ${BASE_URL}sitemap.xml
 `;
 fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt, "utf8");
 
+function listInglesSitemapFiles() {
+  const files = new Set(["ingles/index.html", "ingles/diagnostico.html"]);
+  for (const catalogName of ["lessons.json", "listening.json", "speaking.json"]) {
+    const fp = path.join(ROOT, "ingles/data", catalogName);
+    if (!fs.existsSync(fp)) continue;
+    const cat = JSON.parse(fs.readFileSync(fp, "utf8"));
+    if (cat.diagnostic?.file) files.add(cat.diagnostic.file);
+    for (const lvl of cat.levels || []) {
+      for (const unit of lvl.units || []) {
+        for (const lesson of unit.lessons || []) {
+          if (lesson?.file) files.add(lesson.file);
+        }
+      }
+    }
+  }
+  return [...files].filter((rel) => fs.existsSync(path.join(ROOT, rel)));
+}
+
 // sitemap.xml
+const inglesFiles = listInglesSitemapFiles();
 const urls = [
   { loc: BASE_URL, priority: "1.0" },
   ...chapters.map((c) => ({
     loc: `${BASE_URL}lecciones/${c.id}.html`,
     priority: "0.7",
+  })),
+  ...inglesFiles.map((rel) => ({
+    loc: `${BASE_URL}${rel}`,
+    priority: "0.6",
   })),
 ];
 

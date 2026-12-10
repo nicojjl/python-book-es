@@ -15,12 +15,11 @@ test("El catálogo separa Texto, Listening y Speaking", async ({ page }) => {
   await expect(listening.getByText("Las lecciones de Listening estarán disponibles próximamente.")).toBeVisible();
 
   const speaking = group(page, "ingles-track-speaking");
-  await expect(speaking.getByText("Próximamente", { exact: true })).toBeVisible();
-  await speaking.getByRole("button", { name: "Inglés · Speaking", exact: true }).click();
-  await speaking.getByRole("link").click();
-  await expect(page).toHaveURL(/#ingles-speaking-proximamente$/);
-  await expect(page.locator("#chapter-article")).toContainText("se construirá en la siguiente etapa");
-  await expect(page.locator("#mark-complete-btn")).toBeHidden();
+  await speaking.getByRole("button", { name: "Inglés · Speaking (A1–C2)", exact: true }).click();
+  await speaking.getByRole("link", { name: "L1 · Saludos y presentación" }).click();
+  await expect(page).toHaveURL(/#ingles-speaking-a1-u1-l1$/);
+  await expect(page.locator("#chapter-article")).toContainText("Saludos y presentación");
+  await expect(page.locator("#mark-complete-btn")).toBeVisible();
 
   await page.locator("#search-toggle").click();
   await page.locator("#search-input").fill("Diagnóstico inicial adaptativo");

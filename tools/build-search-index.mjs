@@ -58,6 +58,7 @@ export function buildSearchIndex({ write = true } = {}) {
   for (const [file, courseTitle] of [
     ["lessons.json", "Inglés (A1–C2)"],
     ["listening.json", "Inglés · Listening (A1–C2)"],
+    ["speaking.json", "Inglés · Speaking (A1–C2)"],
   ]) {
     const inglesManifestPath = path.join(ROOT, "ingles/data", file);
     if (!fs.existsSync(inglesManifestPath)) continue;

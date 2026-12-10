@@ -46,7 +46,8 @@
     progressBar: document.getElementById("progress-bar"),
     resetProgressBtn: document.getElementById("reset-progress-btn"),
     inglesProgressPercent: document.getElementById("ingles-progress-percent"),
-    inglesProgressBar: document.getElementById("ingles-progress-bar")
+    inglesProgressBar: document.getElementById("ingles-progress-bar"),
+    speakingProgressSummary: document.getElementById("speaking-progress-summary")
   };
 
   const ctx = (PyBook._ctx = {
@@ -64,12 +65,9 @@
     listeningManifest: null,
     listeningManifestPromise: null,
     listeningLessons: [],
-    speakingInfo: {
-      id: "ingles-speaking-proximamente",
-      title: "Inglés · Speaking",
-      shortTitle: "Sobre el curso de Speaking",
-      track: "speaking"
-    },
+    speakingManifest: null,
+    speakingManifestPromise: null,
+    speakingLessons: [],
     currentChapterId: chapters[0]?.id || "portada",
     els,
     html: PyBook.html,
@@ -159,8 +157,7 @@
 
     if (els.markCompleteBtn) {
       els.markCompleteBtn.addEventListener("click", () => {
-        if (ctx.currentChapterId === ctx.speakingInfo.id) return;
-        const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || [])];
+        const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || []), ...(ctx.speakingLessons || [])];
         const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
         if (inglesMeta) {
           const done = PyBook.progress.getInglesCompletedSet(inglesMeta.track);
