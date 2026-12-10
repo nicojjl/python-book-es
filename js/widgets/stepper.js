@@ -21,7 +21,7 @@
   }
 
   function renderData(host, animation, step) {
-    const { kind } = animation;
+    const kind = step.kind || animation.kind;
     if (kind === "trace") {
       const code = text("ol", "", "stepper-code");
       animation.code.forEach((line, index) => {
@@ -41,11 +41,22 @@
       ]) {
         const panel = text("section", "", "stepper-panel");
         panel.append(text("h4", label), view);
+        if (label === "Salida" && step.waiting) {
+          const waiting = text("p", "Esperando entrada ");
+          const cursor = text("span", "▌", "stepper-input-cursor");
+          cursor.setAttribute("aria-hidden", "true");
+          waiting.append(cursor);
+          panel.append(waiting);
+        }
         host.append(panel);
       }
       return;
     }
 
+    if (step.order) {
+      renderOrder(host, step.order);
+      return;
+    }
     if (kind === "flow" || kind === "timeline") {
       const list = text("ol", "", "stepper-" + kind);
       const endTime = kind === "timeline" ? Math.max(...step.items.map(({ end }) => end)) : 0;
@@ -99,6 +110,62 @@
     tableFrame.setAttribute("aria-label", "Tabla de este paso");
     tableFrame.append(table);
     host.append(tableFrame);
+  }
+
+  function renderOrder(host, tasks) {
+    const order = [...tasks];
+    const list = text("ol", "", "stepper-order");
+    const status = text("p", "", "stepper-status");
+    status.setAttribute("role", "status");
+    const check = text("button", "Comprobar orden", "code-btn");
+    check.type = "button";
+    const panel = text("div", "", "stepper-order-panel");
+    panel.append(list, check, status);
+    host.append(panel);
+
+    function draw(focusIndex = -1, direction = 0) {
+      list.replaceChildren();
+      order.forEach(({ label }, index) => {
+        const row = text("li", "");
+        row.append(text("span", label));
+        for (const [offset, arrow, action] of [[-1, "↑", "Subir"], [1, "↓", "Bajar"]]) {
+          const control = text("button", arrow, "code-btn");
+          control.type = "button";
+          control.setAttribute("aria-label", action + " " + label);
+          const target = index + offset;
+          control.disabled = target < 0 || target >= order.length;
+          control.addEventListener("click", () => {
+            [order[index], order[target]] = [order[target], order[index]];
+            status.textContent = "Paso movido a la posición " + (target + 1) + ".";
+            draw(target, offset);
+          });
+          row.append(control);
+        }
+        list.append(row);
+      });
+      if (focusIndex >= 0) {
+        const controls = Array.from(list.children[focusIndex].querySelectorAll("button"));
+        (controls.find((control, index) => index === Number(direction > 0) && !control.disabled)
+          || controls.find((control) => !control.disabled))?.focus();
+      }
+    }
+
+    check.addEventListener("click", () => {
+      const positions = new Map(order.map((task, index) => [task.id, index]));
+      let correct = true;
+      order.forEach((task, index) => {
+        const missing = task.requires.filter((id) => positions.get(id) > index);
+        const row = list.children[index];
+        row.querySelector(".stepper-order-result")?.remove();
+        row.dataset.result = missing.length ? "wrong" : "right";
+        correct &&= missing.length === 0;
+        row.append(text("small", missing.length
+          ? "✗ Falta un paso anterior: " + missing.map((id) => order[positions.get(id)].label).join(", ")
+          : "✓ Requisitos en orden", "stepper-order-result"));
+      });
+      status.textContent = correct ? "Orden válido. Todos los requisitos están en orden." : "Revisa los pasos marcados.";
+    });
+    draw();
   }
 
   function mountStepper(root, animation) {
@@ -208,7 +275,7 @@
         return;
       }
       function respond(choice) {
-        if (choice !== null) record(animation.id, choice === answer);
+        if (choice !== null) record(animation.progressId || animation.id, choice === answer);
         decisions.set(index, choice === null ? "Predicción omitida." : choice === answer ? "✓ Correcto." : "✗ Revisa el resultado.");
         draw();
         (next.disabled ? restart : next).focus();

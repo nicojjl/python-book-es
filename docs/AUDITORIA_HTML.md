@@ -109,52 +109,35 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`js/widgets/mod18.js:69`](../js/widgets/mod18.js#L69) | `mpEl.innerHTML` | C | Cantidad de procesos ajustada en el control |
 | [`js/widgets/mod18.js:84`](../js/widgets/mod18.js#L84) | `asyncEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/widgets/mod2.js:100`](../js/widgets/mod2.js#L100) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:16614da93c30911c6c70 --> |
-| [`js/widgets/mod2.js:179`](../js/widgets/mod2.js#L179) | `idxCells.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:a5e9fa1c1878f18ca401 --> |
-| [`js/widgets/mod2.js:191`](../js/widgets/mod2.js#L191) | `idxReadout.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod2.js:215`](../js/widgets/mod2.js#L215) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:3e221dfe48cac4fb1361 --> |
-| [`js/widgets/mod2.js:227`](../js/widgets/mod2.js#L227) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod2.js:229`](../js/widgets/mod2.js#L229) | `poppedEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:318`](../js/widgets/mod2.js#L318) | `el.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:2dc2f1a91667cd9edab5 --> |
-| [`js/widgets/mod2.js:330`](../js/widgets/mod2.js#L330) | `origBadgeEl.innerHTML` | A | Vaciado del contenedor |
-| [`js/widgets/mod2.js:332`](../js/widgets/mod2.js#L332) | `resCellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:341`](../js/widgets/mod2.js#L341) | `origBadgeEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:344`](../js/widgets/mod2.js#L344) | `outEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod2.js:347`](../js/widgets/mod2.js#L347) | `origBadgeEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:349`](../js/widgets/mod2.js#L349) | `resCellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:350`](../js/widgets/mod2.js#L350) | `outEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod2.js:353`](../js/widgets/mod2.js#L353) | `origBadgeEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:355`](../js/widgets/mod2.js#L355) | `resCellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod2.js:356`](../js/widgets/mod2.js#L356) | `outEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod2.js:375`](../js/widgets/mod2.js#L375) | `boundsBox.innerHTML` | C | Índice numérico del detector de límites |
-| [`js/widgets/mod3.js:34`](../js/widgets/mod3.js#L34) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:8631001a8bd1f392c326 --> |
-| [`js/widgets/mod3.js:97`](../js/widgets/mod3.js#L97) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod3.js:149`](../js/widgets/mod3.js#L149) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod3.js:184`](../js/widgets/mod3.js#L184) | `cellsEl.innerHTML` | C | Rango numérico elegido |
-| [`js/widgets/mod3.js:185`](../js/widgets/mod3.js#L185) | `codeEl.innerHTML` | C | Rango numérico elegido |
-| [`js/widgets/mod3.js:208`](../js/widgets/mod3.js#L208) | `codeEl.innerHTML` | C | Expresión del selector |
-| [`js/widgets/mod3.js:209`](../js/widgets/mod3.js#L209) | `cellsEl.innerHTML` | C | Expresión del selector |
-| [`js/widgets/mod3.js:238`](../js/widgets/mod3.js#L238) | `cellsEl.innerHTML` | C | Rangos numéricos de la demostración |
-| [`js/widgets/mod3.js:247`](../js/widgets/mod3.js#L247) | `codeEl.innerHTML` | C | Rangos numéricos de la demostración |
-| [`js/widgets/mod3.js:273`](../js/widgets/mod3.js#L273) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod3.js:274`](../js/widgets/mod3.js#L274) | `origEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:0bc9b3721a9618e3dac4 --> |
-| [`js/widgets/mod3.js:277`](../js/widgets/mod3.js#L277) | `newEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:7af902f8de0765ad6bad --> |
-| [`js/widgets/mod3.js:377`](../js/widgets/mod3.js#L377) | `codeEl.innerHTML` | C | Campos numéricos del constructor de rangos |
-| [`js/widgets/mod3.js:380`](../js/widgets/mod3.js#L380) | `cellsEl.innerHTML` | C | Campos numéricos del constructor de rangos |
-| [`js/widgets/mod3.js:381`](../js/widgets/mod3.js#L381) | `msgEl.innerHTML` | C | Campos numéricos del constructor de rangos |
-| [`js/widgets/mod3.js:393`](../js/widgets/mod3.js#L393) | `cellsEl.innerHTML` | C | Campos numéricos del constructor de rangos |
-| [`js/widgets/mod3.js:396`](../js/widgets/mod3.js#L396) | `cellsEl.innerHTML` | C | Campos numéricos del constructor de rangos |
-| [`js/widgets/mod3.js:432`](../js/widgets/mod3.js#L432) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod3.js:434`](../js/widgets/mod3.js#L434) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:cd06679d73e2f79fe708 --> |
-| [`js/widgets/mod3.js:449`](../js/widgets/mod3.js#L449) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod3.js:451`](../js/widgets/mod3.js#L451) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod3.js:453`](../js/widgets/mod3.js#L453) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:db324163f7aa97acd071 --> |
+| [`js/widgets/mod2.js:182`](../js/widgets/mod2.js#L182) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:3e221dfe48cac4fb1361 --> |
+| [`js/widgets/mod2.js:194`](../js/widgets/mod2.js#L194) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
+| [`js/widgets/mod2.js:196`](../js/widgets/mod2.js#L196) | `poppedEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
+| [`js/widgets/mod2.js:283`](../js/widgets/mod2.js#L283) | `boundsBox.innerHTML` | C | Índice numérico del detector de límites |
+| [`js/widgets/mod3.js:33`](../js/widgets/mod3.js#L33) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
+| [`js/widgets/mod3.js:85`](../js/widgets/mod3.js#L85) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
+| [`js/widgets/mod3.js:120`](../js/widgets/mod3.js#L120) | `cellsEl.innerHTML` | C | Rango numérico elegido |
+| [`js/widgets/mod3.js:121`](../js/widgets/mod3.js#L121) | `codeEl.innerHTML` | C | Rango numérico elegido |
+| [`js/widgets/mod3.js:144`](../js/widgets/mod3.js#L144) | `codeEl.innerHTML` | C | Expresión del selector |
+| [`js/widgets/mod3.js:145`](../js/widgets/mod3.js#L145) | `cellsEl.innerHTML` | C | Expresión del selector |
+| [`js/widgets/mod3.js:174`](../js/widgets/mod3.js#L174) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
+| [`js/widgets/mod3.js:175`](../js/widgets/mod3.js#L175) | `origEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:0bc9b3721a9618e3dac4 --> |
+| [`js/widgets/mod3.js:178`](../js/widgets/mod3.js#L178) | `newEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:7af902f8de0765ad6bad --> |
+| [`js/widgets/mod3.js:278`](../js/widgets/mod3.js#L278) | `codeEl.innerHTML` | C | Campos numéricos del constructor de rangos |
+| [`js/widgets/mod3.js:281`](../js/widgets/mod3.js#L281) | `cellsEl.innerHTML` | C | Campos numéricos del constructor de rangos |
+| [`js/widgets/mod3.js:282`](../js/widgets/mod3.js#L282) | `msgEl.innerHTML` | C | Campos numéricos del constructor de rangos |
+| [`js/widgets/mod3.js:294`](../js/widgets/mod3.js#L294) | `cellsEl.innerHTML` | C | Campos numéricos del constructor de rangos |
+| [`js/widgets/mod3.js:297`](../js/widgets/mod3.js#L297) | `cellsEl.innerHTML` | C | Campos numéricos del constructor de rangos |
+| [`js/widgets/mod3.js:333`](../js/widgets/mod3.js#L333) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
+| [`js/widgets/mod3.js:335`](../js/widgets/mod3.js#L335) | `cellsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:cd06679d73e2f79fe708 --> |
+| [`js/widgets/mod3.js:350`](../js/widgets/mod3.js#L350) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
+| [`js/widgets/mod3.js:352`](../js/widgets/mod3.js#L352) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
+| [`js/widgets/mod3.js:354`](../js/widgets/mod3.js#L354) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:db324163f7aa97acd071 --> |
 | [`js/widgets/mod4.js:74`](../js/widgets/mod4.js#L74) | `cardsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:b213769f34557ad9e7bf --> |
 | [`js/widgets/mod4.js:118`](../js/widgets/mod4.js#L118) | `resEl.innerHTML` | C | Operandos escritos y operador elegido |
-| [`js/widgets/mod4.js:146`](../js/widgets/mod4.js#L146) | `linesEl.innerHTML` | C | Edad numérica |
-| [`js/widgets/mod4.js:189`](../js/widgets/mod4.js#L189) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
-| [`js/widgets/mod4.js:191`](../js/widgets/mod4.js#L191) | `optsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:cf09c0b91321653aceba --> |
-| [`js/widgets/mod4.js:332`](../js/widgets/mod4.js#L332) | `outEl.innerHTML` | C | Operador elegido y expresión derivada |
-| [`js/widgets/mod4.js:388`](../js/widgets/mod4.js#L388) | `panelsEl.innerHTML` | C | Edad numérica y estado de las ramas |
+| [`js/widgets/mod4.js:156`](../js/widgets/mod4.js#L156) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
+| [`js/widgets/mod4.js:158`](../js/widgets/mod4.js#L158) | `optsEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:cf09c0b91321653aceba --> |
+| [`js/widgets/mod4.js:299`](../js/widgets/mod4.js#L299) | `outEl.innerHTML` | C | Operador elegido y expresión derivada |
+| [`js/widgets/mod4.js:355`](../js/widgets/mod4.js#L355) | `panelsEl.innerHTML` | C | Edad numérica y estado de las ramas |
 | [`js/widgets/mod5.js:35`](../js/widgets/mod5.js#L35) | `gridEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/widgets/mod5.js:48`](../js/widgets/mod5.js#L48) | `statusEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
 | [`js/widgets/mod5.js:52`](../js/widgets/mod5.js#L52) | `statusEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |

@@ -169,39 +169,6 @@
   function initMod2Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
 
-    // 1. Visualizador de índices (Lección 1)
-    const idxCells = document.getElementById("m2-index-cells");
-    const idxReadout = document.getElementById("m2-index-readout");
-    if (idxCells && idxReadout) {
-      const items = ["trek", "cannondale", "redline", "specialized"];
-      let selected = 0;
-      const renderIdx = () => {
-        idxCells.innerHTML = items
-          .map(
-            (val, i) => `
-          <button type="button" class="list-cell ${i === selected ? "is-selected" : ""}" data-idx="${i}" aria-pressed="${i === selected ? "true" : "false"}">
-            <div class="list-cell-idx">[${i}]</div>
-            <div class="list-cell-val">"${escapeHtml(val)}"</div>
-            <div class="list-cell-neg">[${i - items.length}]</div>
-            ${i === selected ? `<div class="list-cell-selected-tag">▲ seleccionado</div>` : ""}
-          </button>`
-          )
-          .join("");
-        const neg = selected - items.length;
-        idxReadout.innerHTML = html.python(
-          `bicicletas[${selected}] == bicicletas[${neg}] == "${items[selected]}"`
-        );
-      };
-      idxCells.addEventListener("click", (e) => {
-        const cell = e.target.closest(".list-cell");
-        if (!cell) return;
-        selected = Number(cell.dataset.idx);
-        renderIdx();
-        idxCells.querySelector(`.list-cell[data-idx="${selected}"]`)?.focus();
-      });
-      renderIdx();
-    }
-
     // 2. Demo de modificación en vivo (Lección 2)
     const mutBox = document.getElementById("m2-mutator-demo");
     if (mutBox) {
@@ -302,65 +269,6 @@
         }
       });
       renderMut('frutas = ["manzana", "uva", "mango"]');
-    }
-
-    // 3. Demo sort() vs sorted() (Lección 3)
-    const sortBox = document.getElementById("m2-sort-demo");
-    if (sortBox) {
-      const origBadgeEl = document.getElementById("m2-sort-orig-badge");
-      const origCellsEl = document.getElementById("m2-sort-orig-cells");
-      const resCellsEl = document.getElementById("m2-sort-res-cells");
-      const outEl = document.getElementById("m2-sort-output");
-      let autos = ["bmw", "audi", "toyota", "subaru"];
-
-      const renderRow = (el, arr, cls = "") => {
-        if (!el) return;
-        el.innerHTML = arr
-          .map(
-            (val, i) => `
-          <div class="list-cell ${cls}">
-            <div class="list-cell-idx">[${i}]</div>
-            <div class="list-cell-val">"${escapeHtml(val)}"</div>
-          </div>`
-          )
-          .join("");
-      };
-
-      const renderInitial = () => {
-        if (origBadgeEl) origBadgeEl.innerHTML = "";
-        renderRow(origCellsEl, autos);
-        if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">—</div>`;
-      };
-
-      sortBox.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-sort-op]");
-        if (!btn) return;
-        const op = btn.dataset.sortOp;
-        if (op === "sorted") {
-          const copy = [...autos].sort();
-          if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-copy">Intacta</span>`;
-          renderRow(origCellsEl, autos);
-          renderRow(resCellsEl, copy, "is-copy");
-          outEl.innerHTML = html.python("resultado = sorted(autos)  # devuelve copia ordenada");
-        } else if (op === "sort") {
-          autos.sort();
-          if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-mod">Mutada permanentemente</span>`;
-          renderRow(origCellsEl, autos, "is-updated");
-          if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">None (sort() ordena en sitio y devuelve None)</div>`;
-          outEl.innerHTML = html.python("resultado = autos.sort()  # resultado es None");
-        } else if (op === "sort-rev") {
-          autos.sort().reverse();
-          if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-mod">Mutada permanentemente</span>`;
-          renderRow(origCellsEl, autos, "is-updated");
-          if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">None (sort() ordena en sitio y devuelve None)</div>`;
-          outEl.innerHTML = html.python("resultado = autos.sort(reverse=True)  # resultado es None");
-        } else if (op === "reset") {
-          autos = ["bmw", "audi", "toyota", "subaru"];
-          renderInitial();
-          outEl.textContent = "Lista restaurada al orden original.";
-        }
-      });
-      renderInitial();
     }
 
     // 5. Detector de límite seguro (Lección 4)

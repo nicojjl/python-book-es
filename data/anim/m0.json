@@ -1,0 +1,30 @@
+[
+{
+  "id": "m0-ordenar-algoritmo",
+  "title": "Ordena el algoritmo: prepara un café",
+  "kind": "flow",
+  "code": [],
+  "steps": [
+    {"say":"Ordena los seis pasos y comprueba si sus requisitos se cumplen.","order":[{"id":"serve","label":"Servir el café","requires":["pour"]},{"id":"heat","label":"Calentar el agua","requires":["fill"]},{"id":"cup","label":"Preparar la taza","requires":[]},{"id":"fill","label":"Llenar el hervidor","requires":[]},{"id":"coffee","label":"Poner café en la taza","requires":["cup"]},{"id":"pour","label":"Verter el agua caliente","requires":["heat","coffee"]}]},
+    {"say":"Primero comprueba qué necesita el paso de verter.","items":[{"label":"Calentar agua","detail":"","active":false},{"label":"Poner café","detail":"","active":false},{"label":"Verter","detail":"Necesita el agua caliente y el café en la taza.","active":true},{"label":"Servir","detail":"","active":false}],"predict":{"q":"¿Qué puede ocurrir primero?","options":["Verter el agua","Llenar el hervidor"],"answer":1,"why":"Llenar no depende de ningún otro paso."}},
+    {"say":"Llenar el hervidor y preparar la taza son independientes.","items":[{"label":"Hervidor","detail":"Puedes comenzar por cualquiera de las dos tareas.","active":true},{"label":"Taza","detail":"","active":false},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"","active":false}]},
+    {"say":"Estos dos órdenes cumplen todos los requisitos.","items":[{"label":"Orden A","detail":"1. Llenar\n2. Calentar\n3. Preparar taza\n4. Poner café\n5. Verter\n6. Servir"},{"label":"Orden B","detail":"1. Preparar taza\n2. Poner café\n3. Llenar\n4. Calentar\n5. Verter\n6. Servir"}],"kind":"compare"},
+    {"say":"Servir depende de haber vertido el agua caliente.","items":[{"label":"Taza y café","detail":"","active":false},{"label":"Agua caliente","detail":"","active":false},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"Si verter aún no ocurrió, servir todavía es imposible.","active":true}]},
+    {"say":"Prueba otro orden. El comprobador acepta cualquier secuencia válida.","order":[{"id":"serve","label":"Servir el café","requires":["pour"]},{"id":"heat","label":"Calentar el agua","requires":["fill"]},{"id":"cup","label":"Preparar la taza","requires":[]},{"id":"fill","label":"Llenar el hervidor","requires":[]},{"id":"coffee","label":"Poner café en la taza","requires":["cup"]},{"id":"pour","label":"Verter el agua caliente","requires":["heat","coffee"]}]}
+  ]
+},
+{
+  "id": "m0-instruccion-imposible",
+  "title": "Una instrucción imposible",
+  "kind": "flow",
+  "code": [],
+  "steps": [
+    {"say":"La taza contiene café, pero todavía no hay agua caliente.","items":[{"label":"Preparar taza","detail":"","active":true},{"label":"Comprobar agua caliente","detail":"","active":false},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"","active":false}]},
+    {"say":"El algoritmo llega a la comprobación del agua.","items":[{"label":"Preparar taza","detail":"","active":false},{"label":"Comprobar agua caliente","detail":"✗ No hay agua caliente.","active":true},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"","active":false}],"predict":{"q":"¿Puede pasar a servir?","options":["Sí","No"],"answer":1,"why":"Primero debe poder verter agua caliente."}},
+    {"say":"La ejecución se detiene aquí.","items":[{"label":"Preparar taza","detail":"","active":false},{"label":"Comprobar agua caliente","detail":"✗ Falta agua caliente.","active":true},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"","active":false}]},
+    {"say":"Calentar el agua permite volver a comprobar.","items":[{"label":"Preparar taza","detail":"","active":false},{"label":"Comprobar agua caliente","detail":"✓ Agua caliente disponible.","active":true},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"","active":false}]},
+    {"say":"El algoritmo puede verter el agua.","items":[{"label":"Preparar taza","detail":"","active":false},{"label":"Comprobar agua caliente","detail":"","active":false},{"label":"Verter","detail":"✓ Taza y agua listas.","active":true},{"label":"Servir","detail":"","active":false}]},
+    {"say":"Solo ahora puede servir el café.","items":[{"label":"Preparar taza","detail":"","active":false},{"label":"Comprobar agua caliente","detail":"","active":false},{"label":"Verter","detail":"","active":false},{"label":"Servir","detail":"✓ Ejecución terminada.","active":true}]}
+  ]
+}
+]

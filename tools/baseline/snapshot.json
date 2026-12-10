@@ -20,7 +20,7 @@
       ]
     },
     "m0-leccion-2": {
-      "htmlSha256": "562e2fd4b12458ce4da0e73a11f1bdbe9e901c6562a6360c0e7071282848afc7",
+      "htmlSha256": "79dcbd2941e2de6c56b35735f3a7e4d0fa6bd32a29d39c12141524ba923987c0",
       "widgets": [
         "m0-algo-check",
         "m0-algo-list",
@@ -65,7 +65,7 @@
       ]
     },
     "m1-leccion-2": {
-      "htmlSha256": "1baebe5f32c58bad43fc6cdc9dd95827ece6314eb318733bdd41327d5e694da0",
+      "htmlSha256": "07354e491f5b3b4e7ed63dd9f7a7807540b0e8222a6c379c2618e04edbdd83ed",
       "widgets": [
         "exercise:ej-m1-2-3",
         "exercise:ej-m1-p1",
@@ -77,7 +77,7 @@
       ]
     },
     "m1-leccion-3": {
-      "htmlSha256": "46d959e1ea6a468d212aaa2d43fcf6c70ca4ba6818d80bc30529093492592310",
+      "htmlSha256": "752e41fa388761882bda1d0786988a632a14bbfa3500f9367fe6312de5ec27e7",
       "widgets": [
         "exercise:ej-m1-p3",
         "exercise:ej-m1-p4",
@@ -97,7 +97,7 @@
       ]
     },
     "m1-leccion-4": {
-      "htmlSha256": "104d1f9d174924aff97e019ebf13bd3e2876cf7f61d2ba452f2176b1b1b99e81",
+      "htmlSha256": "66886018c274bb9e96304ab0b01becec5c8df59e0679b362630867c972e2f0ed",
       "widgets": [
         "exercise:ej-m1-p8",
         "exercise:ej-m1-p9",
@@ -132,14 +132,11 @@
       "widgets": []
     },
     "m2-leccion-1": {
-      "htmlSha256": "468bd856daad713bee8c1012f71884d3c2868a6af5fa12a6a5de106056b18d70",
+      "htmlSha256": "15eb05e32e49f711182157867d3877d15d1633f97c0fe9fb55b30b306f5678a4",
       "widgets": [
         "exercise:ej-m2-p1",
         "exercise:ej-m2-p2",
-        "exercise:ej-m2-p3",
-        "m2-index-cells",
-        "m2-index-readout",
-        "m2-index-visualizer"
+        "exercise:ej-m2-p3"
       ]
     },
     "m2-leccion-2": {
@@ -156,16 +153,11 @@
       ]
     },
     "m2-leccion-3": {
-      "htmlSha256": "dee16a4a1b5ea13c909fb7ee70d4f5acd17ec17ac9640a1bbc72a918843cb11e",
+      "htmlSha256": "9e6655091266a1b1ccfafde74491141c1482a69ac206585918e9f363432c9d8d",
       "widgets": [
         "exercise:ej-m2-p10",
         "exercise:ej-m2-p8",
         "exercise:ej-m2-p9",
-        "m2-sort-demo",
-        "m2-sort-orig-badge",
-        "m2-sort-orig-cells",
-        "m2-sort-output",
-        "m2-sort-res-cells",
         "m2-sort-stepper",
         "m2-stepper-cells",
         "m2-stepper-dataset",
@@ -199,16 +191,10 @@
       ]
     },
     "m3-leccion-1": {
-      "htmlSha256": "9d96921938ef2f28dfaa9643c23bd2f01d60cb9100e13a68f5054cc2795556e1",
+      "htmlSha256": "952b9f613d2d30656d8e86053ef9bbc7aaaa4b51cf7b79baeb7cb3bc0b5b86c6",
       "widgets": [
         "exercise:ej-m3-1-1",
         "exercise:ej-m3-1-2",
-        "m3-for-cells",
-        "m3-for-next",
-        "m3-for-play",
-        "m3-for-reset",
-        "m3-for-status",
-        "m3-for-stepper",
         "m3-indent-code",
         "m3-indent-demo",
         "m3-indent-out",
@@ -228,7 +214,7 @@
       ]
     },
     "m3-leccion-3": {
-      "htmlSha256": "4e1f5eaca3b8540f2d65232942f5559c78929cad5ba9db6f72d5c4e776f0673c",
+      "htmlSha256": "1d83252f40d1d7aae2053548ecaa52381fdb1fea2c61f24c5f013d776070d31b",
       "widgets": [
         "exercise:ej-m3-p3",
         "exercise:ej-m3-p4",
@@ -258,7 +244,7 @@
       ]
     },
     "m3-leccion-4": {
-      "htmlSha256": "ae956b5e28b2be8402aeb6764deabb1358816eb4ff0ea9eee37e736f7852dc8d",
+      "htmlSha256": "e0848a6d11f008b8c13b25c139cea297b138928413cbaf4603a5e95ec82a8749",
       "widgets": [
         "exercise:ej-m3-p10",
         "exercise:ej-m3-p11",
@@ -267,14 +253,7 @@
         "m3-copy-code",
         "m3-copy-demo",
         "m3-copy-new",
-        "m3-copy-orig",
-        "m3-sl-e",
-        "m3-sl-e-val",
-        "m3-sl-s",
-        "m3-sl-s-val",
-        "m3-slice-cells",
-        "m3-slice-code",
-        "m3-slice-lab"
+        "m3-copy-orig"
       ]
     },
     "m3-leccion-5": {
@@ -350,21 +329,16 @@
       ]
     },
     "m4-leccion-3": {
-      "htmlSha256": "4a63d4c969a74c4b4c727a7147a542652940ad5c235d623b2495521f7c805890",
+      "htmlSha256": "530d1f7e45e9451ab2173121ac254424670b72bef15380d8bf64da4ca344969a",
       "widgets": [
         "exercise:ej-m4-p3",
         "exercise:ej-m4-p4",
         "exercise:ej-m4-p5",
         "exercise:ej-m4-p6",
         "exercise:ej-m4-p7",
-        "m4-age-slider",
-        "m4-age-val",
         "m4-br-age",
         "m4-br-age-val",
         "m4-br-panels",
-        "m4-branch-demo",
-        "m4-branch-lines",
-        "m4-branch-result",
         "m4-branch-router",
         "m4-pred-code",
         "m4-pred-count",
@@ -2079,6 +2053,7 @@
       "(min-width: 1px)",
       "(min-width: 901px)",
       "(pointer: coarse)",
+      "(prefers-reduced-motion: no-preference)",
       "(prefers-reduced-motion: reduce)",
       "(transition-behavior: allow-discrete)",
       "*",
@@ -2477,8 +2452,8 @@
       ".pager-title",
       ".pb-stepper",
       ".pb-stepper :is(button",
+      ".pb-stepper > h3",
       ".pb-stepper [aria-current=\"step\"]",
-      ".pb-stepper button + button",
       ".pomo-add-topic-btn",
       ".pomo-add-topic-btn:hover",
       ".pomo-add-topic-btn[aria-expanded=\"true\"]",
@@ -2723,8 +2698,16 @@
       ".sr-only",
       ".stepper-code code",
       ".stepper-controls",
+      ".stepper-controls select",
       ".stepper-flow span",
       ".stepper-flow-arrow",
+      ".stepper-order",
+      ".stepper-order li",
+      ".stepper-order li > span::before",
+      ".stepper-order li[data-result=\"right\"]",
+      ".stepper-order li[data-result=\"wrong\"]",
+      ".stepper-order-panel",
+      ".stepper-order-result",
       ".stepper-panel",
       ".stepper-panel h4",
       ".stepper-panel pre",
@@ -2793,6 +2776,7 @@
       ":is(.stepper-flow",
       ":is(.theme-menu",
       ":root",
+      ":root:not([data-motion-off]) .stepper-input-cursor",
       ":root:not([data-motion-on])",
       ":root:not([data-motion-on]) *",
       ":root:not([data-motion-on]) *::after",
@@ -2853,6 +2837,7 @@
       "print",
       "pybook-spin",
       "select)",
+      "stepper-input-blink",
       "summary",
       "ui-panel-in"
     ]

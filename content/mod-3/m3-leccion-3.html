@@ -43,6 +43,8 @@ for n in range(10, 0, -2):
     print("Cuenta regresiva:", n)</textarea>
       </div>
 
+      <div class="pb-stepper" data-anim="m3-for-range"></div>
+
       <p>
         Observa la línea 5: <code>range(10, 0, -2)</code> empieza en <code>10</code>, resta <code>2</code> en cada vuelta y se detiene en <code>2</code> porque el límite <code>0</code> nunca se incluye. Si hubieras querido incluir el cero en la cuenta regresiva, el segundo argumento tendría que ser <code>-1</code> (<code>range(10, -1, -2)</code>). Del mismo modo, cuando avanzas hacia arriba con paso positivo, si el inicio es mayor o igual que el fin —como <code>range(10, 5)</code>—, Python no lanza error: simplemente produce una secuencia vacía.</p>
       <p>
@@ -138,7 +140,10 @@ print("Suma de cuadrados:", sum(cuadrados))</textarea>
   <p><strong>Pregunta de recuperación:</strong> ¿Cuál es la regla principal de <em>2. Construir listas transformadas y calcular estadísticas</em> y cuándo conviene aplicarla?</p>
   <p class="checkpoint-ans">Resume en voz alta qué entrada recibe, qué condición o transformación aplica y qué resultado devuelve.</p>
 </details>
-<h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
+
+      <div class="pb-stepper" data-anim="m3-bucle-anidado"></div>
+
+      <h2>3. Errores reales de <code>range()</code> y listas vacías</h2>
       <p>
         <code>range()</code> exige exclusivamente enteros y prohíbe un paso igual a cero. Si pasas <code>0</code> como tercer argumento, Python 3.12 detiene la ejecución con <code>ValueError: range() arg 3 must not be zero</code> porque la secuencia jamás se acercaría al límite superior. Si en cambio pasas un número decimal como <code>range(0, 1, 0.5)</code>, lanza <code>TypeError: 'float' object cannot be interpreted as an integer</code>. Cuando necesites avanzar en incrementos decimales (como medio grado o diez centavos), genera enteros con <code>range()</code> y divide dentro del bucle. Por ejemplo, usa <code>n / 2</code> o <code>n / 10</code>. Así conservas un bucle exacto, predecible y libre de errores de redondeo acumulados al iterar.
       </p>

@@ -92,17 +92,10 @@ print(f"Tarifa del pasaje: ${tarifa}")</textarea>
       <p>
         Fíjate en la línea 5: no hace falta escribir <code>elif edad &gt;= 6 and edad &lt; 18:</code> porque si Python llegó hasta ahí es porque <code>edad &lt; 6</code> ya resultó <code>False</code>. Cada peldaño hereda automáticamente la negación de todos los peldaños superiores, manteniendo las condiciones breves y sin solapamientos.</p>
       <p>
-        Al diseñar cualquier cadena <code>if-elif-else</code>, haz siempre la prueba de los <strong>valores borde</strong>: verifica qué pasa justo en los umbrales exactos (<code>6</code>, <code>18</code> y <code>65</code> en <code>tarifa_micro.py</code>). Cambiar un <code>&lt;</code> por un <code>&lt;=</code> desplaza el límite en una unidad entera y provoca que una persona de 18 años pague tarifa escolar por error. Mueve el deslizador interactivo de abajo justo sobre los valores 5, 6, 17, 18, 64 y 65 para ver cómo cambia la rama activa.
+        Al diseñar cualquier cadena <code>if-elif-else</code>, haz siempre la prueba de los <strong>valores borde</strong>: verifica qué pasa justo en los umbrales exactos (<code>6</code>, <code>18</code> y <code>65</code> en <code>tarifa_micro.py</code>). Cambiar un <code>&lt;</code> por un <code>&lt;=</code> desplaza el límite en una unidad entera y provoca que una persona de 18 años pague tarifa escolar por error. Avanza por los casos de la actividad y observa cómo cambia la rama activa. Luego prueba los valores borde en el editor.
       </p>
 
-      <div class="interactive-widget" id="m4-branch-demo">
-        <div class="widget-title">Diagrama interactivo: cadena <code>if-elif-else</code> por edad</div>
-        <div class="slice-sliders">
-          <label>edad: <strong id="m4-age-val">12</strong> <input type="range" id="m4-age-slider" min="1" max="80" value="12" /></label>
-        </div>
-        <div id="m4-branch-lines"></div>
-        <div class="demo-code-line" id="m4-branch-result" style="margin-top: 8px;"></div>
-      </div>
+      <div class="pb-stepper" data-anim="m4-if-elif-else"></div>
 
       <h2>2. Ramas muertas por mal orden y múltiples <code>if</code> independientes</h2>
       <p>

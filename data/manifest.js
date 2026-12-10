@@ -1418,7 +1418,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 0,
       "widgets": [
-        "mod0"
+        "mod0",
+        "stepper"
       ],
       "headings": [
         {
@@ -1638,7 +1639,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod1"
+        "mod1",
+        "stepper"
       ],
       "headings": [
         {
@@ -1680,7 +1682,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 5,
       "widgets": [
-        "mod1"
+        "mod1",
+        "stepper"
       ],
       "headings": [
         {
@@ -1722,7 +1725,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod1"
+        "mod1",
+        "stepper"
       ],
       "headings": [
         {
@@ -1874,7 +1878,7 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod2"
+        "stepper"
       ],
       "headings": [
         {
@@ -1958,7 +1962,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod2"
+        "mod2",
+        "stepper"
       ],
       "headings": [
         {
@@ -2141,7 +2146,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 7,
       "widgets": [
-        "mod3"
+        "mod3",
+        "stepper"
       ],
       "headings": [
         {
@@ -2179,7 +2185,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod3"
+        "mod3",
+        "stepper"
       ],
       "headings": [
         {
@@ -2431,7 +2438,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 5,
       "widgets": [
-        "mod4"
+        "mod4",
+        "stepper"
       ],
       "headings": [
         {
@@ -7472,7 +7480,11 @@ window.BOOK_MANIFEST = {
   ],
   "assetHashes": {
     "css/pomodoro.css": "bf646e05",
-    "data/anim/m3.json": "84ab2249",
+    "data/anim/m0.json": "36b964e6",
+    "data/anim/m1.json": "ed40eaed",
+    "data/anim/m2.json": "8f72a002",
+    "data/anim/m3.json": "3d989e2c",
+    "data/anim/m4.json": "1de9336b",
     "data/exercises/mauto.js": "a8cdad3b",
     "data/exercises/mdatos.js": "192ee94d",
     "data/exercises/mdb.js": "bcfe4ea2",
@@ -7499,7 +7511,7 @@ window.BOOK_MANIFEST = {
     "data/exercises/mportafolio.js": "194e668f",
     "data/exercises/mweb.js": "3f23d66e",
     "data/intro.js": "1b4209c4",
-    "data/mod0.js": "94e0d112",
+    "data/mod0.js": "96182f60",
     "data/mod10_part1.js": "1e07dc2e",
     "data/mod10_part2.js": "85a382ea",
     "data/mod11.js": "7b18c0cd",
@@ -7510,13 +7522,13 @@ window.BOOK_MANIFEST = {
     "data/mod16.js": "bf4bab89",
     "data/mod17.js": "df78b21d",
     "data/mod18.js": "8eef65ba",
-    "data/mod1_part1.js": "dd810987",
-    "data/mod1_part2.js": "cd80b582",
-    "data/mod2_part1.js": "930503ea",
-    "data/mod2_part2.js": "5ef31e7d",
-    "data/mod3_part1.js": "00753355",
-    "data/mod3_part2.js": "2e524f22",
-    "data/mod4_part1.js": "f1fb2dac",
+    "data/mod1_part1.js": "e9d59553",
+    "data/mod1_part2.js": "436dd7e0",
+    "data/mod2_part1.js": "489e197e",
+    "data/mod2_part2.js": "19207c18",
+    "data/mod3_part1.js": "203de84f",
+    "data/mod3_part2.js": "c663a2bc",
+    "data/mod4_part1.js": "d31c7491",
     "data/mod4_part2.js": "c0787508",
     "data/mod5_part1.js": "30c17335",
     "data/mod5_part2.js": "2e249668",
@@ -7534,7 +7546,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "3b0cfb46",
     "data/mod_portafolio.js": "6f977c5a",
     "data/mod_web.js": "2dda629b",
-    "data/search-index.json": "83ccd85b",
+    "data/search-index.json": "5e6c539b",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
@@ -7574,14 +7586,14 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod16.js": "656bafec",
     "js/widgets/mod17.js": "020eba72",
     "js/widgets/mod18.js": "545d4d68",
-    "js/widgets/mod2.js": "1620026f",
-    "js/widgets/mod3.js": "13f3e7b7",
-    "js/widgets/mod4.js": "61d9e2bc",
+    "js/widgets/mod2.js": "b809884d",
+    "js/widgets/mod3.js": "10dc891c",
+    "js/widgets/mod4.js": "bcc3e430",
     "js/widgets/mod5.js": "340e4b69",
     "js/widgets/mod6.js": "e9cab002",
     "js/widgets/mod7.js": "3b64f6f7",
     "js/widgets/mod8.js": "f3c3d27f",
     "js/widgets/mod9.js": "2685c451",
-    "js/widgets/stepper.js": "79fcf006"
+    "js/widgets/stepper.js": "045e4c21"
   }
 };

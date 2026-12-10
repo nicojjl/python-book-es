@@ -1035,11 +1035,8 @@ legend.quiz-question-title {
   border-radius: .75rem;
   background: var(--code-card-bg);
 }
-.stepper-controls,
-.pb-stepper button + button {
-  margin-block-end: .35rem;
-}
 .stepper-controls {
+  margin-block-end: .35rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1120,4 +1117,57 @@ legend.quiz-question-title {
 .stepper-segment {
   height: .5rem;
   background: var(--accent);
+}
+
+.pb-stepper > h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  margin-block: .1rem .9rem;
+}
+.stepper-controls select {
+  font: inherit;
+  color: var(--fg);
+  background: var(--code-card-bg);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  padding-inline: .55rem;
+}
+.stepper-order-panel {
+  grid-column: 1 / -1;
+}
+.stepper-order { counter-reset: stepper-order; }
+.stepper-order li {
+  counter-increment: stepper-order;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: .35rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  padding: .35rem;
+  border-radius: .4rem;
+  margin-block-end: .3rem;
+}
+.stepper-order li > span::before {
+  content: counter(stepper-order) ". ";
+  font-weight: 700;
+}
+.stepper-order-result {
+  grid-column: 1 / -1;
+}
+.stepper-order li[data-result="right"] {
+  border-color: var(--viz-add);
+  background: var(--viz-add-bg);
+}
+.stepper-order li[data-result="wrong"] {
+  border-color: var(--viz-del);
+  background: var(--viz-del-bg);
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion-off]) .stepper-input-cursor {
+    animation: stepper-input-blink 1s steps(2, start) infinite;
+  }
+}
+@keyframes stepper-input-blink {
+  to { visibility: hidden; }
 }

@@ -47,14 +47,6 @@ print("Lista mixta:", ficha)</textarea>
         Al ejecutar <code>pedidos_cafeteria.py</code>, la línea 1 construye cuatro strings en memoria y crea un objeto <code>list</code> con cuatro referencias ordenadas hacia ellos. La función integrada <code>len(pedidos)</code> devuelve el número entero de casillas (<code>4</code>) sin recorrer la lista una por una.
       </p>
 
-      <div class="interactive-widget" id="m2-index-visualizer">
-        <div class="widget-title">Visualizador interactivo de índices (haz clic en cualquier casilla)</div>
-        <div class="list-visualizer" id="m2-index-cells"></div>
-        <div class="demo-code-line" id="m2-index-readout">
-          Haz clic en un vagón para ver su índice positivo y negativo.
-        </div>
-      </div>
-
       <h2>2. Por qué los índices empiezan en 0 y cómo encadenar métodos</h2>
       <p>
         En la vida cotidiana contamos desde 1, así que al principio sorprende que el primer elemento de una lista sea <code>estaciones[0]</code>. No es un capricho: el índice indica el <strong>desplazamiento</strong> (<em>offset</em>) desde el comienzo del bloque de memoria. El primer elemento está a cero pasos del inicio (<code>inicio + 0</code>); el segundo, a un paso (<code>inicio + 1</code>); el tercero, a dos pasos (<code>inicio + 2</code>).
@@ -150,6 +142,9 @@ print(estaciones[3])</textarea>
           El índice <code>-1</code> solo es seguro si la lista tiene al menos un elemento. En <code>[]</code>, tanto <code>[0]</code> como <code>[-1]</code> lanzan <code>IndexError: list index out of range</code>.
         </p>
       </div>
+
+
+      <div class="pb-stepper" data-anim="m2-indices"></div>
 
       <h2>5. Comprueba lo que aprendiste</h2>
       <div class="quiz-container" id="quiz-m2-l1">

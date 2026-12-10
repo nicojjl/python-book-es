@@ -87,17 +87,6 @@ print("Último valor en recorrido:", recorrido)</textarea>
         Además, elegir nombres legibles en singular y plural vuelve el bucle casi una frase en español: leer <code>for recorrido in recorridos:</code> o <code>for producto in productos:</code> te indica de inmediato qué representa cada elemento sin necesidad de comentarios extra.
       </p>
 
-      <div class="interactive-widget" id="m3-for-stepper">
-        <div class="widget-title">Animación paso a paso: puntero recorriendo la lista</div>
-        <div class="demo-controls">
-          <button type="button" class="code-btn btn-viz-add" id="m3-for-play">▶ Animar bucle</button>
-          <button type="button" class="code-btn btn-viz-copy" id="m3-for-next">⏭ Siguiente vuelta</button>
-          <button type="button" class="code-btn" id="m3-for-reset">↺ Reiniciar</button>
-        </div>
-        <div class="list-visualizer" id="m3-for-cells"></div>
-        <div class="demo-code-line" id="m3-for-status">Pulsa "▶ Animar bucle" o "⏭ Siguiente vuelta" para ver cada iteración.</div>
-      </div>
-
       <h2>2. Múltiples instrucciones dentro y fuera del bucle</h2>
       <p>
         Todas las líneas consecutivas que compartan la misma sangría de 4 espacios forman el cuerpo del bucle y se ejecutan completas para un elemento antes de pasar al siguiente. En cuanto una línea vuelve al margen izquierdo, el bucle se cierra y esa instrucción corre una sola vez al final.
@@ -139,7 +128,7 @@ print(f"Total de productos: {total}")</textarea>
         <div class="demo-code-line" id="m3-indent-out" style="margin-top: 8px; white-space: pre-wrap;"></div>
       </div>
 
-      <div class="pb-stepper" data-anim="m3-for-suma"></div>
+      <div class="pb-stepper" data-anim="m3-acumulador"></div>
 
       <h2>3. Qué ocurre si intentas recorrer algo no iterable</h2>
       <p>

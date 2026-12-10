@@ -124,39 +124,6 @@
       render();
     }
 
-    // 4. Diagrama de cadena if-elif-else (Lección 3)
-    const branchBox = document.getElementById("m4-branch-demo");
-    if (branchBox) {
-      const slider = document.getElementById("m4-age-slider");
-      const ageVal = document.getElementById("m4-age-val");
-      const linesEl = document.getElementById("m4-branch-lines");
-      const resEl = document.getElementById("m4-branch-result");
-
-      const render = () => {
-        const age = Number(slider.value);
-        ageVal.textContent = String(age);
-        const active = age < 4 ? 0 : age < 18 ? 1 : age < 65 ? 2 : 3;
-        const branches = [
-          { code: "if edad < 4:  precio = 0", msg: "Entrada gratuita ($0)" },
-          { code: "elif edad < 18:  precio = 25", msg: "Tarifa joven ($25)" },
-          { code: "elif edad < 65:  precio = 40", msg: "Tarifa adulto ($40)" },
-          { code: "else:  precio = 20", msg: "Tarifa adulto mayor ($20)" }
-        ];
-
-        linesEl.innerHTML = html`${branches
-          .map(
-            (b, i) => html`
-          <div class="demo-code-line" style="${
-            i === active ? "border-color: var(--viz-add); background: var(--viz-add-bg);" : "opacity: 0.6;"
-          }">${html.python(b.code)}</div>`
-          )}`;
-        resEl.textContent = `Con edad = ${age}: entra en la rama ${active + 1} → ${branches[active].msg}`;
-      };
-
-      slider.addEventListener("input", render);
-      render();
-    }
-
     // 5. Juego "¿Qué se imprime?" (Lección 3)
     const predBox = document.getElementById("m4-predict-game");
     if (predBox) {

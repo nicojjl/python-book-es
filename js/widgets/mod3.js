@@ -18,70 +18,6 @@
   function initMod3Widgets() {
     const { escapeHtml, highlightPython, getCompletedSet, getSolvedSet } = PyBook;
 
-    // 1. Puntero animado bucle for (Lección 1)
-    const forBox = document.getElementById("m3-for-stepper");
-    if (forBox) {
-      const cellsEl = document.getElementById("m3-for-cells");
-      const statusEl = document.getElementById("m3-for-status");
-      const playBtn = document.getElementById("m3-for-play");
-      const nextBtn = document.getElementById("m3-for-next");
-      const resetBtn = document.getElementById("m3-for-reset");
-      const magos = ["alice", "david", "carolina"];
-      let idx = -1;
-      let timer = null;
-
-      const render = () => {
-        cellsEl.innerHTML = magos
-          .map(
-            (m, i) => `
-          <div class="list-cell ${i === idx ? "is-selected" : i < idx ? "is-sorted" : ""}">
-            <div class="list-cell-idx">[${i}]</div>
-            <div class="list-cell-val">"${escapeHtml(m)}"</div>
-            ${i === idx ? `<div class="list-cell-selected-tag">▲ mago = "${escapeHtml(m)}"</div>` : ""}
-          </div>`
-          )
-          .join("");
-        if (idx === -1) {
-          statusEl.textContent = 'Pulsa "▶ Animar bucle" o "⏭ Siguiente vuelta" para ver cada iteración.';
-        } else if (idx < magos.length) {
-          statusEl.textContent = `Vuelta ${idx + 1}: mago = "${magos[idx]}" -> print(mago) imprime "${magos[idx]}"`;
-        } else {
-          statusEl.textContent = "¡Bucle terminado! Se atendieron todos los elementos de la lista.";
-        }
-      };
-
-      const stop = () => {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-        }
-      };
-
-      playBtn.addEventListener("click", () => {
-        stop();
-        if (idx >= magos.length) idx = -1;
-        timer = registerInterval(() => {
-          idx++;
-          render();
-          if (idx >= magos.length) stop();
-        }, 750);
-      });
-
-      nextBtn.addEventListener("click", () => {
-        stop();
-        if (idx < magos.length) idx++;
-        render();
-      });
-
-      resetBtn.addEventListener("click", () => {
-        stop();
-        idx = -1;
-        render();
-      });
-
-      render();
-    }
-
     // 2. Demo dentro vs fuera del bucle (Lección 1)
     const indBox = document.getElementById("m3-indent-demo");
     if (indBox) {
@@ -216,41 +152,6 @@
           )}`;
       };
       sel.addEventListener("change", render);
-      render();
-    }
-
-    // 6. Visualizador slicing listas (Lección 4)
-    const sliceBox = document.getElementById("m3-slice-lab");
-    if (sliceBox) {
-      const sR = document.getElementById("m3-sl-s");
-      const eR = document.getElementById("m3-sl-e");
-      const sV = document.getElementById("m3-sl-s-val");
-      const eV = document.getElementById("m3-sl-e-val");
-      const cellsEl = document.getElementById("m3-slice-cells");
-      const codeEl = document.getElementById("m3-slice-code");
-      const jugadores = ["charles", "martina", "michael", "florence", "eli"];
-
-      const render = () => {
-        const s = Number(sR.value);
-        const e = Number(eR.value);
-        sV.textContent = String(s);
-        eV.textContent = String(e);
-        cellsEl.innerHTML = html`${jugadores
-          .map(
-            (j, i) => html`
-          <div class="list-cell ${i >= s && i < e ? "is-copy" : ""}">
-            <div class="list-cell-idx">[${i}]</div>
-            <div class="list-cell-val">"${j}"</div>
-            <div class="list-cell-neg">[${i - jugadores.length}]</div>
-          </div>`
-          )}`;
-        codeEl.innerHTML = html.python(
-          `jugadores[${s}:${e}]  # -> ${JSON.stringify(jugadores.slice(s, e))}`
-        );
-      };
-
-      sR.addEventListener("input", render);
-      eR.addEventListener("input", render);
       render();
     }
 

@@ -1,0 +1,51 @@
+[
+{
+  "id": "m2-indices",
+  "title": "Índices positivos y negativos",
+  "kind": "table",
+  "code": [],
+  "steps": [
+    {"say":"Los índices positivos empiezan en cero.","columns":["Posición","Desde el final","Valor"],"rows":[[0,-3,"té"],[1,-2,"café"],[2,-1,"agua"]]},
+    {"say":"Los negativos empiezan en menos uno desde el final.","columns":["Posición","Desde el final","Valor"],"rows":[[0,-3,"té"],[1,-2,"café"],[2,-1,"agua"]]},
+    {"say":"El índice 2 apunta a la tercera posición.","columns":["Posición","Desde el final","Valor"],"rows":[[2,-1,"agua"]],"predict":{"q":"¿Qué devuelve bebidas[-1]?","options":["té","agua"],"answer":1,"why":"Menos uno señala el último elemento."}},
+    {"say":"bebidas[2] y bebidas[-1] devuelven agua.","columns":["Expresión","Resultado"],"rows":[["bebidas[2]","agua"],["bebidas[-1]","agua"]]},
+    {"say":"El índice 3 no apunta a ninguna posición.","columns":["Posición","Desde el final","Valor"],"rows":[[0,-3,"té"],[1,-2,"café"],[2,-1,"agua"]]},
+    {"say":"Python señala IndexError al intentar usar ese índice.","columns":["Expresión","Resultado"],"rows":[["bebidas[3]","IndexError"],["bebidas[-4]","IndexError"]]}
+  ]
+},
+{
+  "id": "m2-slices",
+  "title": "Porciones de listas: inicio, fin y paso",
+  "kind": "trace",
+  "code": [
+    "lista = [10, 20, 30, 40, 50]",
+    "print(lista[1:4])",
+    "print(lista[:3])",
+    "print(lista[::2])"
+  ],
+  "source": "slices_podio.py",
+  "steps": [
+    {"say":"La lista tiene cinco valores, desde el índice cero.","line":1,"vars":{},"out":""},
+    {"say":"Empieza en 1 y detente antes de 4.","line":2,"vars":{"lista":"[10, 20, 30, 40, 50]"},"out":"","predict":{"q":"¿Entra el valor 50 en lista[1:4]?","options":["Sí","No"],"answer":1,"why":"50 está en el índice 4, que se excluye."}},
+    {"say":"Entran las casillas 1, 2 y 3.","columns":["Índice","Valor","Selección"],"rows":[[0,10,"Fuera"],[1,20,"✓ Entra"],[2,30,"✓ Entra"],[3,40,"✓ Entra"],[4,50,"Fuera"]],"kind":"table"},
+    {"say":"Al omitir el inicio, Python comienza en cero.","line":3,"vars":{"lista":"[10, 20, 30, 40, 50]"},"out":"[20, 30, 40]\n"},
+    {"say":"El paso 2 selecciona una casilla de cada dos.","line":4,"vars":{"lista":"[10, 20, 30, 40, 50]"},"out":"[20, 30, 40]\n[10, 20, 30]\n"},
+    {"say":"El paso 2 toma los índices 0, 2 y 4.","columns":["Índice","Valor","Selección"],"rows":[[0,10,"✓ Entra"],[1,20,"Fuera"],[2,30,"✓ Entra"],[3,40,"Fuera"],[4,50,"✓ Entra"]],"kind":"table"},
+    {"say":"La salida confirma las tres selecciones.","line":4,"vars":{"lista":"[10, 20, 30, 40, 50]"},"out":"[20, 30, 40]\n[10, 20, 30]\n[10, 30, 50]\n"}
+  ]
+},
+{
+  "id": "m2-sort-vs-sorted",
+  "title": "sort frente a sorted",
+  "kind": "compare",
+  "code": [],
+  "steps": [
+    {"say":"Ambos ejemplos parten de listas independientes con los mismos valores.","items":[{"label":"sort()","detail":"a = [3, 1, 2]"},{"label":"sorted()","detail":"b = [3, 1, 2]"}]},
+    {"say":"Guardamos el resultado de ambas llamadas.","items":[{"label":"sort()","detail":"resultado_a = a.sort()"},{"label":"sorted()","detail":"resultado_b = sorted(b)"}],"predict":{"q":"¿Qué contiene resultado_a?","options":["[1, 2, 3]","None"],"answer":1,"why":"sort cambia a y devuelve None."}},
+    {"say":"sort cambia el contenido de la lista a.","items":[{"label":"sort()","detail":"a = [1, 2, 3]"},{"label":"sorted()","detail":"b = [3, 1, 2]"}]},
+    {"say":"sorted crea una lista nueva con los valores ordenados.","items":[{"label":"sort()","detail":"resultado_a = None"},{"label":"sorted()","detail":"resultado_b = [1, 2, 3]"}]},
+    {"say":"b conserva su orden porque sorted no modifica la entrada.","items":[{"label":"sort()","detail":"a cambió"},{"label":"sorted()","detail":"b sigue igual"}]},
+    {"say":"Comprueba juntas las listas originales y sus resultados.","items":[{"label":"sort()","detail":"a = [1, 2, 3]\nresultado_a = None"},{"label":"sorted()","detail":"b = [3, 1, 2]\nresultado_b = [1, 2, 3]"}]}
+  ]
+}
+]

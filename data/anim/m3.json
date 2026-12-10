@@ -1,111 +1,65 @@
 [
-  {
-    "id": "m3-for-suma",
-    "title": "Suma con for",
-    "kind": "trace",
-    "source": "boleta_feria.py",
-    "code": [
-      "total = 0",
-      "for n in [2, 4, 6]:",
-      "    total += n",
-      "print(total)"
-    ],
-    "steps": [
-      {
-        "line": 1,
-        "vars": {},
-        "out": "",
-        "say": "Python empieza por inicializar el acumulador."
-      },
-      {
-        "line": 2,
-        "vars": {
-          "total": "0"
-        },
-        "out": "",
-        "say": "El total vale cero antes de recorrer la lista."
-      },
-      {
-        "line": 3,
-        "vars": {
-          "total": "0",
-          "n": "2"
-        },
-        "out": "",
-        "say": "El primer n vale 2. Predice el nuevo total.",
-        "predict": {
-          "q": "¿Cuánto vale total después de sumar 2?",
-          "options": [
-            "2",
-            "6"
-          ],
-          "answer": 0,
-          "why": "El total anterior era 0. Al sumar 2 obtienes 2."
-        }
-      },
-      {
-        "line": 2,
-        "vars": {
-          "total": "2",
-          "n": "2"
-        },
-        "out": "",
-        "say": "La primera suma deja el total en 2."
-      },
-      {
-        "line": 3,
-        "vars": {
-          "total": "2",
-          "n": "4"
-        },
-        "out": "",
-        "say": "Ahora n vale 4 y el total anterior es 2."
-      },
-      {
-        "line": 2,
-        "vars": {
-          "total": "6",
-          "n": "4"
-        },
-        "out": "",
-        "say": "El acumulador ya vale 6."
-      },
-      {
-        "line": 3,
-        "vars": {
-          "total": "6",
-          "n": "6"
-        },
-        "out": "",
-        "say": "El último n vale 6. Se suma al total anterior."
-      },
-      {
-        "line": 2,
-        "vars": {
-          "total": "12",
-          "n": "6"
-        },
-        "out": "",
-        "say": "El total vale 12. Ya no quedan elementos."
-      },
-      {
-        "line": 4,
-        "vars": {
-          "total": "12",
-          "n": "6"
-        },
-        "out": "",
-        "say": "El bucle termina y Python llega a print."
-      },
-      {
-        "line": 4,
-        "vars": {
-          "total": "12",
-          "n": "6"
-        },
-        "out": "12\n",
-        "say": "La salida muestra 12."
-      }
-    ]
-  }
+{
+  "id": "m3-for-range",
+  "title": "Recorre range(3) con for",
+  "kind": "trace",
+  "code": [
+    "for i in range(3):",
+    "    print(i)"
+  ],
+  "source": "range_basico.py",
+  "steps": [
+    {"say":"range prepara tres valores, desde cero.","line":1,"vars":{},"out":""},
+    {"say":"La primera vuelta usa i igual a cero.","line":2,"vars":{"i":"0"},"out":"","predict":{"q":"¿Cuál será el último valor de i?","options":["2","3"],"answer":0,"why":"range(3) excluye 3."}},
+    {"say":"Tras imprimir cero, Python vuelve al for.","line":1,"vars":{"i":"0"},"out":"0\n"},
+    {"say":"La segunda vuelta usa i igual a uno.","line":2,"vars":{"i":"1"},"out":"0\n"},
+    {"say":"Python vuelve a pedir otro valor.","line":1,"vars":{"i":"1"},"out":"0\n1\n"},
+    {"say":"La tercera vuelta usa i igual a dos.","line":2,"vars":{"i":"2"},"out":"0\n1\n"},
+    {"say":"No quedan más valores. El bucle termina.","line":1,"vars":{"i":"2"},"out":"0\n1\n2\n"}
+  ]
+},
+{
+  "id": "m3-acumulador",
+  "title": "Suma con for",
+  "kind": "trace",
+  "source": "boleta_feria.py",
+  "code": [
+    "total = 0",
+    "for n in [2, 4, 6]:",
+    "    total += n",
+    "print(total)"
+  ],
+  "progressId": "m3-for-suma",
+  "steps": [
+    {"line":1,"vars":{},"out":"","say":"Python empieza por inicializar el acumulador."},
+    {"line":2,"vars":{"total":"0"},"out":"","say":"El total vale cero antes de recorrer la lista."},
+    {"line":3,"vars":{"total":"0","n":"2"},"out":"","say":"El primer n vale 2. Predice el nuevo total.","predict":{"q":"¿Cuánto vale total después de sumar 2?","options":["2","6"],"answer":0,"why":"El total anterior era 0. Al sumar 2 obtienes 2."}},
+    {"line":2,"vars":{"total":"2","n":"2"},"out":"","say":"La primera suma deja el total en 2."},
+    {"line":3,"vars":{"total":"2","n":"4"},"out":"","say":"Ahora n vale 4 y el total anterior es 2."},
+    {"line":2,"vars":{"total":"6","n":"4"},"out":"","say":"El acumulador ya vale 6."},
+    {"line":3,"vars":{"total":"6","n":"6"},"out":"","say":"El último n vale 6. Se suma al total anterior."},
+    {"line":2,"vars":{"total":"12","n":"6"},"out":"","say":"El total vale 12. Ya no quedan elementos."},
+    {"line":4,"vars":{"total":"12","n":"6"},"out":"","say":"El bucle termina y Python llega a print."},
+    {"line":4,"vars":{"total":"12","n":"6"},"out":"12\n","say":"La salida muestra 12."},
+    {"say":"También puedes contar, aumentando uno en cada vuelta.","items":[{"label":"Acumulador de suma","detail":"total = 0\nfor n in [2, 4, 6]:\n    total += n"},{"label":"Contador de elementos","detail":"cantidad = 0\nfor n in [2, 4, 6]:\n    cantidad += 1"}],"kind":"compare"},
+    {"say":"Sumar pregunta cuánto hay. Contar pregunta cuántos hay.","items":[{"label":"Acumulador de suma","detail":"2 + 4 + 6 = 12"},{"label":"Contador de elementos","detail":"1 + 1 + 1 = 3"}],"kind":"compare"}
+  ]
+},
+{
+  "id": "m3-bucle-anidado",
+  "title": "Bucles anidados: una cuadrícula de 3 × 3",
+  "kind": "table",
+  "code": [],
+  "steps": [
+    {"say":"Fila 1, columna 1. Ejecuciones del cuerpo interior: 1.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","▶ Actual","Pendiente","Pendiente"],["Fila 2","Pendiente","Pendiente","Pendiente"],["Fila 3","Pendiente","Pendiente","Pendiente"]],"predict":{"q":"¿Cuántas veces corre el cuerpo interior en una cuadrícula 3 × 3?","options":["6","9"],"answer":1,"why":"Cada una de las tres filas recorre tres columnas."}},
+    {"say":"Fila 1, columna 2. Ejecuciones del cuerpo interior: 2.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","▶ Actual","Pendiente"],["Fila 2","Pendiente","Pendiente","Pendiente"],["Fila 3","Pendiente","Pendiente","Pendiente"]]},
+    {"say":"Fila 1, columna 3. Ejecuciones del cuerpo interior: 3.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","▶ Actual"],["Fila 2","Pendiente","Pendiente","Pendiente"],["Fila 3","Pendiente","Pendiente","Pendiente"]]},
+    {"say":"Fila 2, columna 1. Ejecuciones del cuerpo interior: 4.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 2","▶ Actual","Pendiente","Pendiente"],["Fila 3","Pendiente","Pendiente","Pendiente"]]},
+    {"say":"Fila 2, columna 2. Ejecuciones del cuerpo interior: 5.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 2","✓ Visitada","▶ Actual","Pendiente"],["Fila 3","Pendiente","Pendiente","Pendiente"]]},
+    {"say":"Fila 2, columna 3. Ejecuciones del cuerpo interior: 6.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 2","✓ Visitada","✓ Visitada","▶ Actual"],["Fila 3","Pendiente","Pendiente","Pendiente"]]},
+    {"say":"Fila 3, columna 1. Ejecuciones del cuerpo interior: 7.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 2","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 3","▶ Actual","Pendiente","Pendiente"]]},
+    {"say":"Fila 3, columna 2. Ejecuciones del cuerpo interior: 8.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 2","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 3","✓ Visitada","▶ Actual","Pendiente"]]},
+    {"say":"Fila 3, columna 3. Ejecuciones del cuerpo interior: 9.","columns":["","Columna 1","Columna 2","Columna 3"],"rows":[["Fila 1","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 2","✓ Visitada","✓ Visitada","✓ Visitada"],["Fila 3","✓ Visitada","✓ Visitada","▶ Actual"]]}
+  ]
+}
 ]

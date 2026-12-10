@@ -17,13 +17,19 @@ for (const name of fs.readdirSync(dir).filter((item) => item.endsWith(".json")))
   const entries = JSON.parse(source);
   assert(Array.isArray(entries) && entries.length > 0, name + ": se esperaba una lista de animaciones");
   for (const item of entries) {
-    const { id, title, kind, code, steps } = item;
+    const { id, title, kind: defaultKind, code, steps } = item;
     assert(idPattern.test(id) && id.split("-")[0] === moduleId && !defined.has(id), name + ": ID inválido o repetido");
     defined.add(id);
-    assert(typeof title === "string" && title.trim() && kinds.has(kind), id + ": título o vista inválidos");
+    assert(typeof title === "string" && title.trim() && kinds.has(defaultKind), id + ": título o vista inválidos");
     assert(Array.isArray(code) && code.every((line) => typeof line === "string"), id + ": código inválido");
     assert(Array.isArray(steps) && steps.length >= 1 && steps.length <= 12, id + ": máximo 12 pasos");
-    for (const { line, vars, out, say, items, columns, rows, predict } of steps) {
+    for (const { kind = defaultKind, line, vars, out, say, items, columns, rows, predict, order } of steps) {
+      assert(kinds.has(kind), id + ": vista de paso no admitida");
+      if (order) {
+        const keys = new Set(order.map(({ id }) => id));
+        assert(Array.isArray(order) && keys.size === order.length && order.every(({ id, label, requires }) =>
+          typeof label === "string" && Array.isArray(requires) && requires.every((dep) => keys.has(dep) && dep !== id)), id + ": receta inválida");
+      }
       assert(typeof say === "string" && say.trim() && say.trim().split(/\s+/).length <= 15, id + ": máximo 15 palabras por paso");
       if (kind === "trace" || line !== undefined) {
         assert(Number.isInteger(line) && line >= 1 && line <= code.length, id + ": línea inexistente");
@@ -32,7 +38,7 @@ for (const name of fs.readdirSync(dir).filter((item) => item.endsWith(".json")))
         assert(vars && typeof vars === "object" && !Array.isArray(vars) && Object.keys(vars).length <= 8, id + ": máximo 8 variables");
       }
       if (kind === "trace") assert(typeof out === "string", id + ": salida acumulada inválida");
-      if (["flow", "timeline", "compare"].includes(kind)) {
+      if (!order && ["flow", "timeline", "compare"].includes(kind)) {
         assert(Array.isArray(items) && items.length && items.every(({ label, detail, active, start, end }) =>
           typeof label === "string" && typeof detail === "string" && (active === undefined || typeof active === "boolean") &&
           (kind !== "timeline" || Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end > start)), id + ": elementos de vista inválidos");

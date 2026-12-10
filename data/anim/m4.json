@@ -1,0 +1,222 @@
+[
+  {
+    "id": "m4-if-elif-else",
+    "title": "Elige una rama y comprueba la lógica",
+    "kind": "flow",
+    "code": [],
+    "steps": [
+      {
+        "say": "Python evalúa cada condición hasta elegir una rama.",
+        "items": [
+          {
+            "label": "if edad < 6",
+            "active": true,
+            "detail": "Primera condición"
+          },
+          {
+            "label": "elif edad < 18",
+            "active": false,
+            "detail": "Solo si falla la primera"
+          },
+          {
+            "label": "elif edad < 65",
+            "active": false,
+            "detail": "Solo si fallan las anteriores"
+          },
+          {
+            "label": "else",
+            "active": false,
+            "detail": "Si no coincide ninguna"
+          }
+        ]
+      },
+      {
+        "say": "Con 5 años la primera condición es verdadera.",
+        "items": [
+          {
+            "label": "if edad < 6",
+            "active": true,
+            "detail": "✓ Tarifa: $0"
+          },
+          {
+            "label": "elif edad < 18",
+            "active": false,
+            "detail": "No se evalúa"
+          },
+          {
+            "label": "elif edad < 65",
+            "active": false,
+            "detail": "No se evalúa"
+          },
+          {
+            "label": "else",
+            "active": false,
+            "detail": "No se ejecuta"
+          }
+        ]
+      },
+      {
+        "say": "Con 17 años, Python elige la tarifa escolar.",
+        "items": [
+          {
+            "label": "if edad < 6",
+            "active": false,
+            "detail": "✗ Falso"
+          },
+          {
+            "label": "elif edad < 18",
+            "active": true,
+            "detail": "✓ Tarifa: $250"
+          },
+          {
+            "label": "elif edad < 65",
+            "active": false,
+            "detail": "No se evalúa"
+          },
+          {
+            "label": "else",
+            "active": false,
+            "detail": "No se ejecuta"
+          }
+        ],
+        "predict": {
+          "q": "¿Se evalúa edad < 65 después de acertar edad < 18?",
+          "options": [
+            "Sí",
+            "No"
+          ],
+          "answer": 1,
+          "why": "La cadena se detiene en la primera condición verdadera."
+        }
+      },
+      {
+        "say": "Con 18 años se elige la tarifa general.",
+        "items": [
+          {
+            "label": "if edad < 6",
+            "active": false,
+            "detail": "✗ Falso"
+          },
+          {
+            "label": "elif edad < 18",
+            "active": false,
+            "detail": "✗ Falso"
+          },
+          {
+            "label": "elif edad < 65",
+            "active": true,
+            "detail": "✓ Tarifa: $700"
+          },
+          {
+            "label": "else",
+            "active": false,
+            "detail": "No se ejecuta"
+          }
+        ]
+      },
+      {
+        "say": "Con 65 años, las tres condiciones son falsas.",
+        "items": [
+          {
+            "label": "if edad < 6",
+            "active": false,
+            "detail": "✗ Falso"
+          },
+          {
+            "label": "elif edad < 18",
+            "active": false,
+            "detail": "✗ Falso"
+          },
+          {
+            "label": "elif edad < 65",
+            "active": false,
+            "detail": "✗ Falso"
+          },
+          {
+            "label": "else",
+            "active": true,
+            "detail": "✓ Tarifa: $350"
+          }
+        ]
+      },
+      {
+        "say": "and exige ambos valores verdaderos. or necesita al menos uno.",
+        "columns": [
+          "A",
+          "B",
+          "A and B",
+          "A or B"
+        ],
+        "rows": [
+          [
+            "False",
+            "False",
+            "False",
+            "False"
+          ],
+          [
+            "False",
+            "True",
+            "False",
+            "True"
+          ],
+          [
+            "True",
+            "False",
+            "False",
+            "True"
+          ],
+          [
+            "True",
+            "True",
+            "True",
+            "True"
+          ]
+        ],
+        "kind": "table"
+      },
+      {
+        "say": "Con False a la izquierda de and, Python omite la derecha.",
+        "columns": [
+          "Expresión",
+          "¿Evalúa B?",
+          "Resultado"
+        ],
+        "rows": [
+          [
+            "False and B",
+            "No",
+            "False"
+          ],
+          [
+            "True and B",
+            "Sí",
+            "Depende de B"
+          ]
+        ],
+        "kind": "table"
+      },
+      {
+        "say": "Con True a la izquierda de or, Python omite la derecha.",
+        "columns": [
+          "Expresión",
+          "¿Evalúa B?",
+          "Resultado"
+        ],
+        "rows": [
+          [
+            "True or B",
+            "No",
+            "True"
+          ],
+          [
+            "False or B",
+            "Sí",
+            "Depende de B"
+          ]
+        ],
+        "kind": "table"
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+{
+  "id": "m1-input-print",
+  "title": "De input a print",
+  "kind": "trace",
+  "code": [
+    "texto = input(\"Precio: \")",
+    "precio = int(texto)",
+    "total = precio + 1",
+    "print(total)"
+  ],
+  "steps": [
+    {"say":"El programa llega a input y todavía no hay un valor.","line":1,"vars":{},"out":""},
+    {"say":"Esperando entrada. La persona escribe 7 y pulsa Enter.","line":1,"vars":{},"out":"","predict":{"q":"¿Qué tipo devuelve input?","options":["int","str"],"answer":1,"why":"input siempre devuelve texto."},"waiting":true},
+    {"say":"La entrada se guarda como texto, entre comillas.","line":2,"vars":{"texto":"'7'"},"out":""},
+    {"say":"int convierte el texto en un número entero.","line":3,"vars":{"texto":"'7'","precio":7},"out":""},
+    {"say":"La suma produce 8 y lo guarda en total.","line":4,"vars":{"texto":"'7'","precio":7,"total":8},"out":""},
+    {"say":"print muestra el resultado en la consola.","line":4,"vars":{"texto":"'7'","precio":7,"total":8},"out":"8\n"}
+  ]
+},
+{
+  "id": "m1-str-vs-int",
+  "title": "El signo + con texto y enteros",
+  "kind": "compare",
+  "code": [],
+  "steps": [
+    {"say":"Ambas expresiones usan el signo más.","items":[{"label":"Texto (str)","detail":"'2' + '3'"},{"label":"Entero (int)","detail":"2 + 3"}]},
+    {"say":"Mira los tipos antes de predecir.","items":[{"label":"Texto (str)","detail":"'2' y '3' · str"},{"label":"Entero (int)","detail":"2 y 3 · int"}],"predict":{"q":"¿Qué devuelve '2' + '3'?","options":["5","'23'"],"answer":1,"why":"Entre cadenas, + concatena los caracteres."}},
+    {"say":"Las cadenas se concatenan y los enteros se suman.","items":[{"label":"Texto (str)","detail":"'23' · tipo str"},{"label":"Entero (int)","detail":"5 · tipo int"}]},
+    {"say":"Usa int para convertir cada cadena.","items":[{"label":"Texto (str)","detail":"int('2') + int('3')"},{"label":"Entero (int)","detail":"2 + 3"}]},
+    {"say":"Después de convertir, ambos lados suman enteros.","items":[{"label":"Texto (str)","detail":"2 + 3 · operandos int"},{"label":"Entero (int)","detail":"2 + 3 · operandos int"}]},
+    {"say":"Las dos expresiones devuelven el entero 5.","items":[{"label":"Texto (str)","detail":"5 · tipo int"},{"label":"Entero (int)","detail":"5 · tipo int"}]}
+  ]
+},
+{
+  "id": "m1-fstring",
+  "title": "Un f-string pieza por pieza",
+  "kind": "trace",
+  "code": [
+    "nombre = \"Ana\"",
+    "saldo = 12.5",
+    "saludo = f\"Hola, {nombre}. Saldo: {saldo:.2f}\"",
+    "print(saludo)"
+  ],
+  "source": "fstrings_y_raw.py",
+  "steps": [
+    {"say":"Python guarda el nombre antes de construir el mensaje.","line":1,"vars":{},"out":""},
+    {"say":"El saldo es un número decimal.","line":2,"vars":{"nombre":"'Ana'"},"out":""},
+    {"say":"La f activa los campos entre llaves.","line":3,"vars":{"nombre":"'Ana'","saldo":"12.5"},"out":""},
+    {"say":"El primer campo aporta Ana. El segundo pide dos decimales.","line":3,"vars":{"nombre":"'Ana'","saldo":"12.5"},"out":"","predict":{"q":"¿Cómo se muestra 12.5 con :.2f?","options":["12.5","12.50"],"answer":1,"why":".2f escribe dos decimales."}},
+    {"say":"El resultado completo se guarda como texto.","line":4,"vars":{"nombre":"'Ana'","saldo":"12.5","saludo":"'Hola, Ana. Saldo: 12.50'"},"out":""},
+    {"say":"print presenta el saludo completo.","line":4,"vars":{"nombre":"'Ana'","saldo":"12.5","saludo":"'Hola, Ana. Saldo: 12.50'"},"out":"Hola, Ana. Saldo: 12.50\n"}
+  ]
+}
+]

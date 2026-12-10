@@ -98,20 +98,7 @@ print("Retorno de sort():", retorno, "| Mutada:", ciudades)</textarea>
         Por ese diseño explícito, si necesitas conservar el orden original de llegada (por ejemplo, para reportes, boletas o auditorías), usa siempre <code>sorted()</code> y guarda su resultado en una variable nueva como <code>vista</code> o <code>ranking</code>. Reserva <code>.sort()</code> para cuando ya no te importa el orden previo y quieres ahorrar memoria ordenando la lista directamente en su lugar. Recuerda además que <code>sorted()</code> acepta cualquier colección iterable, mientras que <code>.sort()</code> es un método exclusivo de las listas.
       </p>
 
-      <div class="interactive-widget" id="m2-sort-demo">
-        <div class="widget-title">Demo interactiva: <code>sort()</code> vs. <code>sorted()</code></div>
-        <div class="demo-controls">
-          <button type="button" class="code-btn btn-viz-copy" data-sort-op="sorted">sorted(autos)</button>
-          <button type="button" class="code-btn btn-viz-mod" data-sort-op="sort">autos.sort()</button>
-          <button type="button" class="code-btn btn-viz-mod" data-sort-op="sort-rev">autos.sort(reverse=True)</button>
-          <button type="button" class="code-btn" data-sort-op="reset">↺ Reiniciar</button>
-        </div>
-        <div class="sort-row-label">Lista original <code>autos</code>: <span id="m2-sort-orig-badge"></span></div>
-        <div class="list-visualizer" id="m2-sort-orig-cells"></div>
-        <div class="sort-row-label">Resultado devuelto:</div>
-        <div class="list-visualizer" id="m2-sort-res-cells"></div>
-        <div class="demo-code-line" id="m2-sort-output">Elige una operación para comparar el efecto.</div>
-      </div>
+      <div class="pb-stepper" data-anim="m2-sort-vs-sorted"></div>
 
       <h2>3. Invertir con <code>reverse()</code>, medir con <code>len()</code> y listas mixtas</h2>
       <p>
