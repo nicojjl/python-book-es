@@ -110,26 +110,23 @@
   function buildMiniDiagramSvg(doc, enText, phonText, esText) {
     const svg = svgEl(doc, "svg", {
       class: "sp-pop-diagram-svg",
-      viewBox: "0 0 360 70",
+      viewBox: "0 0 360 76",
       role: "img",
       "aria-label": `Diagrama de traducción: ${enText} → ${phonText} → ${esText}`,
     });
+    svg.appendChild(svgEl(doc, "line", { x1: 112, y1: 38, x2: 126, y2: 38, class: "sp-diag-connector" }));
+    svg.appendChild(svgEl(doc, "line", { x1: 234, y1: 38, x2: 248, y2: 38, class: "sp-diag-connector" }));
     const nodes = [
       { x: 4, label: "Inglés", val: truncateDiagramText(enText, 13), cls: "is-en" },
       { x: 126, label: "Fonética", val: truncateDiagramText(phonText, 14), cls: "is-phon" },
       { x: 248, label: "Español", val: truncateDiagramText(esText, 14), cls: "is-es" },
     ];
-    nodes.forEach((n, idx) => {
+    nodes.forEach((n) => {
       const g = svgEl(doc, "g", { class: `sp-diag-node ${n.cls}` });
-      g.appendChild(svgEl(doc, "rect", { x: n.x, y: 6, width: 108, height: 56, rx: 8, ry: 8 }));
-      g.appendChild(svgEl(doc, "text", { x: n.x + 54, y: 24, "text-anchor": "middle", class: "sp-diag-kicker" }, n.label));
-      g.appendChild(svgEl(doc, "text", { x: n.x + 54, y: 46, "text-anchor": "middle", class: "sp-diag-val" }, n.val));
+      g.appendChild(svgEl(doc, "rect", { x: n.x, y: 6, width: 108, height: 64, rx: 10, ry: 10 }));
+      g.appendChild(svgEl(doc, "text", { x: n.x + 54, y: 27, "text-anchor": "middle", class: "sp-diag-kicker" }, n.label));
+      g.appendChild(svgEl(doc, "text", { x: n.x + 54, y: 50, "text-anchor": "middle", class: "sp-diag-val" }, n.val));
       svg.appendChild(g);
-      if (idx < 2) {
-        const ax = n.x + 110;
-        svg.appendChild(svgEl(doc, "line", { x1: ax, y1: 34, x2: ax + 12, y2: 34, class: "sp-diag-arrow" }));
-        svg.appendChild(svgEl(doc, "polygon", { points: `${ax + 12},30 ${ax + 16},34 ${ax + 12},38`, class: "sp-diag-arrow-head" }));
-      }
     });
     return svg;
   }
@@ -586,6 +583,22 @@
     const scoresByEx = new Map();
 
     const card = el(doc, "section", { className: "speaking-card", "aria-label": "Práctica oral" });
+    const cardKicker = el(doc, "div", { className: "sp-card-kicker" });
+    const kickerSvg = svgEl(doc, "svg", {
+      class: "sp-kicker-icon",
+      viewBox: "0 0 16 16",
+      width: "16",
+      height: "16",
+      "aria-hidden": "true",
+    });
+    kickerSvg.appendChild(svgEl(doc, "path", {
+      d: "M2 6v4M5 4v8M8 2v12M11 4v8M14 6v4",
+      stroke: "currentColor",
+      "stroke-width": "1.6",
+      "stroke-linecap": "round",
+      fill: "none",
+    }));
+    cardKicker.append(kickerSvg, el(doc, "span", {}, "Práctica de pronunciación · Evaluación por palabra"));
 
     const progressRow = el(doc, "div", { className: "speaking-progress-row" });
     const counterSpan = el(doc, "span", { className: "sp-ex-counter" });
@@ -693,6 +706,7 @@
     navRow.append(prevBtn, nextBtn);
 
     card.append(
+      cardKicker,
       progressRow,
       sentenceProgressWrap,
       typeBadge,
@@ -845,10 +859,14 @@
         const respelling = entry?.respelling || fallbackRespelling(wordKey, ipa);
         const esText = entry?.es || "";
 
+        const wordState = anchor.getAttribute("data-state") || "warn";
+        const stateLabel = wordState === "bad" ? "✕ No se entendió" : "≈ Mejorable";
+
         const header = el(doc, "div", { className: "sp-pop-header" });
         const titleWrap = el(doc, "div", { className: "sp-pop-title-wrap" });
         const titleEl = el(doc, "strong", { id: "sp-pop-title", className: "sp-pop-word", lang: "en" }, wordDisplay);
         titleWrap.appendChild(titleEl);
+        titleWrap.appendChild(el(doc, "span", { className: `sp-pop-badge is-${wordState}` }, stateLabel));
         if (entry?.pos) {
           titleWrap.appendChild(el(doc, "span", { className: "sp-pop-pos" }, entry.pos));
         }
@@ -865,24 +883,40 @@
         wordPopover.appendChild(phonBox);
 
         const transBox = el(doc, "div", { className: "sp-pop-translation" });
+        const bookIcon = svgEl(doc, "svg", {
+          class: "sp-pop-book-icon",
+          viewBox: "0 0 20 20",
+          width: "18",
+          height: "18",
+          "aria-hidden": "true",
+        });
+        bookIcon.appendChild(svgEl(doc, "path", {
+          d: "M3 4.5A2.5 2.5 0 0 1 5.5 2H10v15H5.5A2.5 2.5 0 0 0 3 19.5V4.5Zm14 0A2.5 2.5 0 0 0 14.5 2H10v15h4.5a2.5 2.5 0 0 1 2.5 2.5V4.5Z",
+          stroke: "currentColor",
+          "stroke-width": "1.4",
+          "stroke-linejoin": "round",
+          fill: "none",
+        }));
+        const transBody = el(doc, "div", { className: "sp-pop-translation-body" });
         if (esText) {
-          transBox.appendChild(el(doc, "p", { className: "sp-pop-es" }, `Traducción: ${esText}`));
+          transBody.appendChild(el(doc, "p", { className: "sp-pop-es" }, `Traducción: ${esText}`));
           if (entry?.example_en) {
             const exP = el(doc, "p", { className: "sp-pop-example" });
             exP.appendChild(el(doc, "span", { lang: "en" }, entry.example_en));
             if (entry.example_es) {
               exP.appendChild(doc.createTextNode(` — ${entry.example_es}`));
             }
-            transBox.appendChild(exP);
+            transBody.appendChild(exP);
           } else if (entry?.colloc) {
-            transBox.appendChild(el(doc, "p", { className: "sp-pop-example" }, `Uso frecuente: ${entry.colloc}`));
+            transBody.appendChild(el(doc, "p", { className: "sp-pop-example" }, `Uso frecuente: ${entry.colloc}`));
           }
           if (entry?.note) {
-            transBox.appendChild(el(doc, "p", { className: "sp-pop-note" }, entry.note));
+            transBody.appendChild(el(doc, "p", { className: "sp-pop-note" }, entry.note));
           }
         } else {
-          transBox.appendChild(el(doc, "p", { className: "sp-pop-missing" }, "Sin traducción en el glosario"));
+          transBody.appendChild(el(doc, "p", { className: "sp-pop-missing" }, "Sin traducción en el glosario"));
         }
+        transBox.append(bookIcon, transBody);
         wordPopover.appendChild(transBox);
 
         const diagramWrap = el(doc, "div", { className: "sp-pop-diagram" });
@@ -893,7 +927,10 @@
         const heardText = heard
           ? `Lo que entendió el navegador: «${heard}»`
           : "Lo que entendió el navegador: (no se escuchó)";
-        diagramWrap.appendChild(el(doc, "p", { className: "sp-pop-heard" }, heardText));
+        const heardP = el(doc, "p", { className: "sp-pop-heard" });
+        heardP.appendChild(el(doc, "span", { className: "sp-pop-heard-icon", "aria-hidden": "true" }, "⚠ "));
+        heardP.appendChild(doc.createTextNode(heardText));
+        diagramWrap.appendChild(heardP);
         wordPopover.appendChild(diagramWrap);
 
         const actions = el(doc, "div", { className: "sp-pop-actions" });
