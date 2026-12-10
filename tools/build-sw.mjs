@@ -64,11 +64,12 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   const shellList = [...shellSet].sort();
   const englishList = [...englishSet].sort();
 
-  // Renueva la caché también cuando cambia la estrategia del worker.
+  // Renueva la caché si cambia el Service Worker o el worker Python cargado sin ?v.
   const versionDigest = crypto
     .createHash("sha256")
     .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
     .update(indexHtml)
+    .update(fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js")))
     .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))
     .digest("hex")
     .slice(0, 10);

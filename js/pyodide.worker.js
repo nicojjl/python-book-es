@@ -1,17 +1,24 @@
 /* Web Worker para ejecutar Pyodide de forma aislada y cancelable (local-first con respaldo CDN) */
 const LOCAL_PYODIDE_BASE = "../vendor/pyodide/";
 const CDN_PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
-let pyodideIndexURL = LOCAL_PYODIDE_BASE;
+let pyodideIndexURL = CDN_PYODIDE_BASE;
 let pyodideImportError = null;
 
-try {
-  importScripts(`${LOCAL_PYODIDE_BASE}pyodide.js`);
-} catch (_localErr) {
-  pyodideIndexURL = CDN_PYODIDE_BASE;
+// El sitio publicado no incluye vendor/pyodide/: ahí se va directo al CDN.
+const isOfficialPages = self.location.hostname === "nicojjl.github.io"
+  && self.location.pathname.startsWith("/python-book-es/");
+const sources = isOfficialPages
+  ? [CDN_PYODIDE_BASE]
+  : [LOCAL_PYODIDE_BASE, CDN_PYODIDE_BASE];
+
+for (const base of sources) {
   try {
-    importScripts(`${CDN_PYODIDE_BASE}pyodide.js`);
-  } catch (cdnErr) {
-    pyodideImportError = cdnErr;
+    importScripts(`${base}pyodide.js`);
+    pyodideIndexURL = base;
+    pyodideImportError = null;
+    break;
+  } catch (err) {
+    pyodideImportError = err;
   }
 }
 
