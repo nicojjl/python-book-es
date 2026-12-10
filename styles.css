@@ -4213,7 +4213,8 @@ legend.quiz-question-title {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.pb-stepper [aria-current="step"] {
+.pb-stepper [aria-current="step"],
+.pb-stepper .stepper-shared-value {
   outline: 2px solid var(--accent-link);
   outline-offset: -2px;
   background: var(--accent-soft);

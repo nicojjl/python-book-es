@@ -85,9 +85,11 @@
     }
 
     if (kind === "compare") {
-      for (const { label, detail } of step.items) {
+      for (const { label, detail, active } of step.items) {
         const panel = text("section", "", "stepper-panel");
-        panel.append(text("h4", label), text("pre", detail));
+        const value = text("pre", detail);
+        if (active) value.classList.add("stepper-shared-value");
+        panel.append(text("h4", label), value);
         host.append(panel);
       }
       return;

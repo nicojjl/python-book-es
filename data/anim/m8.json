@@ -1,0 +1,12 @@
+[
+  {"id":"m8-instancias","title":"Dos instancias, dos saldos","kind":"compare","code":[],
+    "steps": [
+      {"say":"La clase define moneda para todas las cuentas.","items":[{"label":"ana = Cuenta(10)","detail":"Cuenta.moneda = \"CLP\""},{"label":"leo = Cuenta(10)","detail":"Cuenta.moneda = \"CLP\""}]},
+      {"say":"El constructor asigna self.saldo por separado.","items":[{"label":"ana = Cuenta(10)","detail":"ana.saldo = 10"},{"label":"leo = Cuenta(10)","detail":"leo.saldo = 10"}]},
+      {"say":"Se llama al método de Ana.","items":[{"label":"ana = Cuenta(10)","detail":"ana.depositar(5)"},{"label":"leo = Cuenta(10)","detail":"No se llama ningún método"}],"predict":{"q":"¿Qué saldo tendrá Leo después?","options":["15","10","5"],"answer":1,"why":"En esa llamada self es ana. Leo es otra instancia."}},
+      {"say":"El método ejecuta self.saldo += monto.","items":[{"label":"ana = Cuenta(10)","detail":"self → ana\nmonto = 5"},{"label":"leo = Cuenta(10)","detail":"leo queda fuera de la llamada"}]},
+      {"say":"Solo cambia el saldo de Ana.","items":[{"label":"ana = Cuenta(10)","detail":"ana.saldo = 15"},{"label":"leo = Cuenta(10)","detail":"leo.saldo = 10"}]},
+      {"say":"Las dos cuentas siguen leyendo la moneda de la clase.","items":[{"label":"ana = Cuenta(10)","detail":"ana.moneda = \"CLP\""},{"label":"leo = Cuenta(10)","detail":"leo.moneda = \"CLP\""}]}
+    ]
+  }
+]

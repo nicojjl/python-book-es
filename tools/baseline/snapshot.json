@@ -377,7 +377,7 @@
       ]
     },
     "m5-leccion-1": {
-      "htmlSha256": "593531cb9f4dc8a9611f621850640e3f0a932f304fff105bab17b4c274fbb9c7",
+      "htmlSha256": "068a35d31c3953caed12cf05d634e51e2b353aed0f19ba3dbddbbf2f496a541d",
       "widgets": [
         "exercise:ej-m5-1-1",
         "exercise:ej-m5-1-2",
@@ -388,7 +388,7 @@
       ]
     },
     "m5-leccion-2": {
-      "htmlSha256": "06e893e1e9a6f84b664d7107df23e4bae41037933518ff86d64ba450040dc3b4",
+      "htmlSha256": "d4de283ad907e64acaebe60fe9e906e536a0a31451b445e0b39fc684e4905d85",
       "widgets": [
         "exercise:ej-m5-p1",
         "exercise:ej-m5-p2",
@@ -416,7 +416,7 @@
       ]
     },
     "m5-leccion-4": {
-      "htmlSha256": "e794defe1db340c17bb717a51f365e8cf6dd829f26b0f83564d2fe1de7f02fe9",
+      "htmlSha256": "3426d21c97784a86ca7c62573240d6eced8f688cd34f4f7468b0d5d3ffe37860",
       "widgets": [
         "exercise:ej-m5-p10",
         "exercise:ej-m5-p11",
@@ -443,7 +443,7 @@
       ]
     },
     "m6-leccion-1": {
-      "htmlSha256": "9f80d5a93eb1493b6b6d0563b3b0692ca6ace3284d9fa78095a4f3d4ed6efbb4",
+      "htmlSha256": "a7dd20a5b2c5dd999085e944c8360303d3857b0b040b6c85b8e514ba5efaf43f",
       "widgets": [
         "exercise:ej-m6-p1",
         "exercise:ej-m6-p2",
@@ -456,7 +456,7 @@
       ]
     },
     "m6-leccion-2": {
-      "htmlSha256": "47bd42cdfde68f65246141431a276d9ec11153e409d811d3f6187f77d9d45062",
+      "htmlSha256": "91c95e59db9cb161c96bf7102270a8bb838b957ee4bcfdc61253fb37cfe3de5d",
       "widgets": [
         "exercise:ej-m6-p4",
         "exercise:ej-m6-p5",
@@ -514,7 +514,7 @@
       ]
     },
     "m7-leccion-1": {
-      "htmlSha256": "75da1db7c4a0bc802c0fed7459bb25c27c525cc463367a495c4cbf4d91aa1f2b",
+      "htmlSha256": "61e86c29c4461d96e8c2ff4a02b1d614e1918abd97d2027c6ad6361a56975066",
       "widgets": [
         "exercise:ej-m7-p1",
         "exercise:ej-m7-p2",
@@ -528,7 +528,7 @@
       ]
     },
     "m7-leccion-2": {
-      "htmlSha256": "9df460893fbbcb2ac7ff931a2e91e7975bef59e71f4b93885fdd1481d040b787",
+      "htmlSha256": "23d6c1aa5f8ad81c20861921c1692253a5372a89441654842f39b7ece2f72223",
       "widgets": [
         "exercise:ej-m7-p3",
         "exercise:ej-m7-p4",
@@ -552,7 +552,7 @@
       ]
     },
     "m7-leccion-3": {
-      "htmlSha256": "8021e89e29f5c49e1a6c6d9d5972802ceb0443e6d13cade38f5da5cfd5a76eb5",
+      "htmlSha256": "61771b1e0036c9fcbf07853d7dbf944ccd1d180d211c236aff5c750729ce8bf9",
       "widgets": [
         "exercise:ej-m7-p6",
         "exercise:ej-m7-p7",
@@ -629,7 +629,7 @@
       ]
     },
     "m8-leccion-2": {
-      "htmlSha256": "3b66c157233348f74a01b0674a1113c90d940385ccdc88c656c4921bc3048fde",
+      "htmlSha256": "772ad78e297ef5dbacb6e87082a766660b6d05fa4b2cb7f814d69d6747a683f6",
       "widgets": [
         "exercise:ej-m8-p4",
         "exercise:ej-m8-p5",
@@ -716,7 +716,7 @@
       ]
     },
     "m9-leccion-3": {
-      "htmlSha256": "444ff7edbfb259756e07871d8aba64c2f3231e89caa1d1dadf91ce061832efbd",
+      "htmlSha256": "6fc83dcc2ceb2b48ea86d41e980ed9c04b146dc665cd830518a50ae3fed39983",
       "widgets": [
         "exercise:ej-m9-p10",
         "exercise:ej-m9-p6",
@@ -2451,6 +2451,7 @@
       ".pager-link:hover",
       ".pager-title",
       ".pb-stepper",
+      ".pb-stepper .stepper-shared-value",
       ".pb-stepper :is(button",
       ".pb-stepper > h3",
       ".pb-stepper [aria-current=\"step\"]",

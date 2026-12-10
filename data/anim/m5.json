@@ -1,0 +1,42 @@
+[
+  {"id":"m5-dict-pares","title":"Busca y actualiza pares clave–valor","kind":"trace","code":["d = {'té': 2, 'café': 4}","stock = d['té']","d['té'] = 3","d['jugo'] = 1","print(d)"],
+    "steps": [
+      {"line":1,"say":"Cada clave identifica un valor.","vars":{},"out":""},
+      {"line":2,"say":"Busca el stock por su clave.","vars":{"d":"{'té': 2, 'café': 4}"},"out":""},
+      {"line":3,"say":"Asigna otro valor a una clave existente.","vars":{"d":"{'té': 2, 'café': 4}","stock":2},"out":"","predict":{"q":"¿Qué pasa al asignar 3 a té?","options":["Aparecen dos claves té","Cambia el valor de té","También cambia stock"],"answer":1,"why":"La clave ya existe. Su valor pasa a 3 y stock conserva el 2."}},
+      {"line":4,"say":"Una clave nueva incorpora otro par.","vars":{"d":"{'té': 3, 'café': 4}","stock":2},"out":""},
+      {"line":5,"say":"El diccionario ya tiene tres pares.","vars":{"d":"{'té': 3, 'café': 4, 'jugo': 1}","stock":2},"out":""},
+      {"line":5,"say":"La salida muestra el resultado acumulado.","vars":{"d":"{'té': 3, 'café': 4, 'jugo': 1}","stock":2},"out":"{'té': 3, 'café': 4, 'jugo': 1}\n"}
+    ]
+  },
+  {"id":"m5-clave-ausente","title":"Consulta una clave que falta","kind":"compare","code":[],
+    "steps": [
+      {"say":"Ejecuta cada expresión por separado.","items":[{"label":"d['x']","detail":"d = {'y': 7}"},{"label":"d.get('x', 0)","detail":"d = {'y': 7}"}]},
+      {"say":"Las dos expresiones buscan la misma clave.","items":[{"label":"d['x']","detail":"Busca x"},{"label":"d.get('x', 0)","detail":"Busca x"}]},
+      {"say":"El diccionario solo contiene y.","items":[{"label":"d['x']","detail":"x no está"},{"label":"d.get('x', 0)","detail":"x no está"}],"predict":{"q":"¿Qué devuelve get con 0 como valor por defecto?","options":["None","0","KeyError"],"answer":1,"why":"El segundo argumento de get es el valor por defecto."}},
+      {"say":"Los corchetes lanzan una excepción.","items":[{"label":"d['x']","detail":"KeyError: 'x'"},{"label":"d.get('x', 0)","detail":"Se activa el valor por defecto"}]},
+      {"say":"get devuelve 0 sin insertar la clave.","items":[{"label":"d['x']","detail":"No hay valor devuelto"},{"label":"d.get('x', 0)","detail":"Resultado: 0"}]},
+      {"say":"Las dos consultas dejan intacto el diccionario.","items":[{"label":"d['x']","detail":"d = {'y': 7}"},{"label":"d.get('x', 0)","detail":"d = {'y': 7}"}]}
+    ]
+  },
+  {"id":"m5-alias-copia","title":"Alias, copia superficial y copia profunda","kind":"compare","code":[],
+    "steps": [
+      {"say":"Cada casilla M identifica una lista en memoria.","items":[{"label":"b = a","detail":"a → M1\nM1 = [10]"},{"label":"c = a.copy()","detail":"Por crear"},{"label":"d = copy.deepcopy(a)","detail":"Por crear"}]},
+      {"say":"El alias conserva tanto el diccionario como su lista.","items":[{"label":"b = a","detail":"a y b: mismo diccionario\n▸ M1 = [10]","active":true},{"label":"c = a.copy()","detail":"Por crear"},{"label":"d = copy.deepcopy(a)","detail":"Por crear"}]},
+      {"say":"La copia superficial crea otro diccionario, con la misma lista.","items":[{"label":"b = a","detail":"▸ M1 = [10]","active":true},{"label":"c = a.copy()","detail":"Nuevo diccionario\n▸ M1 = [10]","active":true},{"label":"d = copy.deepcopy(a)","detail":"Por crear"}]},
+      {"say":"La copia profunda también crea otra lista.","items":[{"label":"b = a","detail":"▸ M1 = [10]","active":true},{"label":"c = a.copy()","detail":"▸ M1 = [10]","active":true},{"label":"d = copy.deepcopy(a)","detail":"Lista nueva\nM2 = [10]"}],"predict":{"q":"¿Qué cambia al ejecutar b['ventas'].append(20)?","options":["Solo la lista que ve b","Las listas que ven a, b y c","También la lista que ve d"],"answer":1,"why":"a, b y c alcanzan la misma lista M1. d contiene M2."}},
+      {"say":"El método append modifica M1 en el mismo lugar.","items":[{"label":"b = a","detail":"▸ M1 = [10, 20]","active":true},{"label":"c = a.copy()","detail":"▸ M1 = [10, 20]","active":true},{"label":"d = copy.deepcopy(a)","detail":"M2 = [10]"}]},
+      {"say":"Los identificadores se conservan mientras cambian los valores.","items":[{"label":"b = a","detail":"Diccionario original\n▸ M1 = [10, 20]","active":true},{"label":"c = a.copy()","detail":"Diccionario nuevo\n▸ M1 = [10, 20]","active":true},{"label":"d = copy.deepcopy(a)","detail":"Diccionario nuevo\nM2 = [10]"}]}
+    ]
+  },
+  {"id":"m5-anidamiento","title":"Sigue una ruta por datos anidados","kind":"flow","code":[],
+    "steps": [
+      {"say":"Empieza por el diccionario exterior.","items":[{"label":"d","detail":"Diccionario exterior","active":true},{"label":"['clientes']","detail":"Pendiente","active":false},{"label":"[0]","detail":"Pendiente","active":false},{"label":"['saldo']","detail":"Pendiente","active":false}]},
+      {"say":"La clave clientes devuelve una lista.","items":[{"label":"d","detail":"Diccionario exterior","active":false},{"label":"['clientes']","detail":"[{'saldo': 30}, {'saldo': 45}]","active":true},{"label":"[0]","detail":"Pendiente","active":false},{"label":"['saldo']","detail":"Pendiente","active":false}]},
+      {"say":"El índice cero toma el primer diccionario.","items":[{"label":"d","detail":"Diccionario exterior","active":false},{"label":"['clientes']","detail":"[{'saldo': 30}, {'saldo': 45}]","active":false},{"label":"[0]","detail":"{'saldo': 30}","active":true},{"label":"['saldo']","detail":"Pendiente","active":false}],"predict":{"q":"¿Qué recupera el índice 0?","options":["El segundo cliente","La clave saldo","El primer cliente"],"answer":2,"why":"Las listas de Python empiezan en el índice cero."}},
+      {"say":"La clave saldo se busca dentro de ese diccionario.","items":[{"label":"d","detail":"Diccionario exterior","active":false},{"label":"['clientes']","detail":"[{'saldo': 30}, {'saldo': 45}]","active":false},{"label":"[0]","detail":"{'saldo': 30}","active":false},{"label":"['saldo']","detail":"30","active":true}]},
+      {"say":"El resultado es un entero que puedes sumar.","items":[{"label":"d","detail":"Diccionario exterior","active":false},{"label":"['clientes']","detail":"[{'saldo': 30}, {'saldo': 45}]","active":false},{"label":"[0]","detail":"{'saldo': 30}","active":false},{"label":"['saldo']","detail":"30","active":true}]},
+      {"say":"Para llegar al segundo cliente cambiarías el índice a uno.","items":[{"label":"d","detail":"Diccionario exterior","active":false},{"label":"['clientes']","detail":"[{'saldo': 30}, {'saldo': 45}]","active":false},{"label":"[0]","detail":"{'saldo': 30}","active":true},{"label":"['saldo']","detail":"Pendiente","active":false}]}
+    ]
+  }
+]

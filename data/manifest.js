@@ -2583,7 +2583,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod5"
+        "mod5",
+        "stepper"
       ],
       "headings": [
         {
@@ -2621,7 +2622,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod5"
+        "mod5",
+        "stepper"
       ],
       "headings": [
         {
@@ -2697,7 +2699,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 6,
       "widgets": [
-        "mod5"
+        "mod5",
+        "stepper"
       ],
       "headings": [
         {
@@ -2765,7 +2768,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod6"
+        "mod6",
+        "stepper"
       ],
       "headings": [
         {
@@ -2807,7 +2811,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 4,
       "widgets": [
-        "mod6"
+        "mod6",
+        "stepper"
       ],
       "headings": [
         {
@@ -2969,7 +2974,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod7"
+        "mod7",
+        "stepper"
       ],
       "headings": [
         {
@@ -3011,7 +3017,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod7"
+        "mod7",
+        "stepper"
       ],
       "headings": [
         {
@@ -3053,7 +3060,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod7"
+        "mod7",
+        "stepper"
       ],
       "headings": [
         {
@@ -3339,7 +3347,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod8"
+        "mod8",
+        "stepper"
       ],
       "headings": [
         {
@@ -3657,7 +3666,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 5,
       "widgets": [
-        "mod9"
+        "mod9",
+        "stepper"
       ],
       "headings": [
         {
@@ -7485,6 +7495,11 @@ window.BOOK_MANIFEST = {
     "data/anim/m2.json": "8f72a002",
     "data/anim/m3.json": "3d989e2c",
     "data/anim/m4.json": "1de9336b",
+    "data/anim/m5.json": "f17ab020",
+    "data/anim/m6.json": "a44230e7",
+    "data/anim/m7.json": "a59546ca",
+    "data/anim/m8.json": "83b76c1b",
+    "data/anim/m9.json": "290aaf1b",
     "data/exercises/mauto.js": "a8cdad3b",
     "data/exercises/mdatos.js": "192ee94d",
     "data/exercises/mdb.js": "bcfe4ea2",
@@ -7530,16 +7545,16 @@ window.BOOK_MANIFEST = {
     "data/mod3_part2.js": "c663a2bc",
     "data/mod4_part1.js": "d31c7491",
     "data/mod4_part2.js": "c0787508",
-    "data/mod5_part1.js": "30c17335",
-    "data/mod5_part2.js": "2e249668",
-    "data/mod6_part1.js": "17c92a90",
+    "data/mod5_part1.js": "234142ac",
+    "data/mod5_part2.js": "c618e5dd",
+    "data/mod6_part1.js": "2dcde4e9",
     "data/mod6_part2.js": "5886e7dc",
-    "data/mod7_part1.js": "275a6085",
+    "data/mod7_part1.js": "27dae48d",
     "data/mod7_part2.js": "5777fbfc",
-    "data/mod8_part1.js": "eddd1612",
+    "data/mod8_part1.js": "91fd92f1",
     "data/mod8_part2.js": "61cad7c2",
     "data/mod9_part1.js": "4df9fb32",
-    "data/mod9_part2.js": "a0e1c603",
+    "data/mod9_part2.js": "41a02a9e",
     "data/mod_auto.js": "7e600be4",
     "data/mod_datos.js": "8d88288c",
     "data/mod_db.js": "5ff44ddd",
@@ -7594,6 +7609,6 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod7.js": "3b64f6f7",
     "js/widgets/mod8.js": "f3c3d27f",
     "js/widgets/mod9.js": "2685c451",
-    "js/widgets/stepper.js": "045e4c21"
+    "js/widgets/stepper.js": "88d66b09"
   }
 };

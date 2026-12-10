@@ -1,0 +1,35 @@
+[
+  {"id":"m7-llamada-pila","title":"La pila al evaluar f(g(2))","kind":"flow","code":[],
+    "steps": [
+      {"say":"Python evalúa primero el argumento de f.","items":[{"label":"Programa","detail":"f(g(2)) pendiente","active":true}]},
+      {"say":"La llamada a g crea su propio marco.","items":[{"label":"Programa","detail":"Espera el argumento de f","active":false},{"label":"g(n)","detail":"n = 2","active":true}],"predict":{"q":"¿Ya existe el marco de f?","options":["Sí, porque f aparece primero","No, falta calcular el argumento"],"answer":1,"why":"Primero se resuelve g(2); luego se invoca f."}},
+      {"say":"g calcula n + 1.","items":[{"label":"Programa","detail":"La llamada sigue pendiente","active":false},{"label":"g(n)","detail":"n = 2; devuelve 3","active":true}]},
+      {"say":"g termina y su marco sale de la pila.","items":[{"label":"Programa","detail":"Ya puede evaluar f(3)","active":true}]},
+      {"say":"f recibe su parámetro en un marco nuevo.","items":[{"label":"Programa","detail":"Espera el resultado de f","active":false},{"label":"f(x)","detail":"x = 3","active":true}]},
+      {"say":"f calcula x * 2 y devuelve seis.","items":[{"label":"Programa","detail":"Espera el resultado de f","active":false},{"label":"f(x)","detail":"x = 3; devuelve 6","active":true}]},
+      {"say":"f termina y el programa recupera el resultado.","items":[{"label":"Programa","detail":"Resultado de f(g(2)): 6","active":true}]}
+    ]
+  },
+  {"id":"m7-return-vs-print","title":"Imprimir y devolver son acciones distintas","kind":"compare","code":[],
+    "steps": [
+      {"say":"Ambas funciones calculan el doble de x.","items":[{"label":"Función mostrar","detail":"def mostrar(x):\n    print(x * 2)"},{"label":"Función calcular","detail":"def calcular(x):\n    return x * 2"}]},
+      {"say":"Se guarda el resultado de cada llamada.","items":[{"label":"Función mostrar","detail":"a = mostrar(4)"},{"label":"Función calcular","detail":"b = calcular(4)"}]},
+      {"say":"Dentro de ambas, x vale cuatro.","items":[{"label":"Función mostrar","detail":"x = 4"},{"label":"Función calcular","detail":"x = 4"}],"predict":{"q":"¿Qué quedará guardado en a?","options":["8","La cadena \"8\"","None"],"answer":2,"why":"Mostrar un valor en pantalla no lo devuelve al código que llama."}},
+      {"say":"Solo mostrar genera salida al llamarla.","items":[{"label":"Función mostrar","detail":"Pantalla: 8"},{"label":"Función calcular","detail":"Pantalla: vacía"}]},
+      {"say":"Una función que termina sin return devuelve None.","items":[{"label":"Función mostrar","detail":"a = None"},{"label":"Función calcular","detail":"b = 8"}]},
+      {"say":"Solo b contiene el número ocho para otro cálculo.","items":[{"label":"Función mostrar","detail":"a + 1 → TypeError"},{"label":"Función calcular","detail":"b + 1 → 9"}]}
+    ]
+  },
+  {"id":"m7-ambito","title":"Un nombre local y otro global","kind":"trace","code":["saldo = 10","def local():","    saldo = 3","    return saldo","def global_lectura():","    return saldo","print(local(), global_lectura(), saldo)"],
+    "steps": [
+      {"line":1,"say":"El programa define saldo en el ámbito global.","vars":{},"out":""},
+      {"line":2,"say":"Definir local no ejecuta su cuerpo.","vars":{"saldo global":10},"out":""},
+      {"line":5,"say":"La segunda función tampoco se ejecuta todavía.","vars":{"saldo global":10},"out":""},
+      {"line":7,"say":"La primera llamada crea un ámbito independiente.","vars":{"saldo global":10},"out":""},
+      {"line":3,"say":"La asignación crea un saldo local.","vars":{"saldo global":10},"out":""},
+      {"line":4,"say":"El return de local lee su propio saldo.","vars":{"saldo global":10,"saldo local":3},"out":"","predict":{"q":"¿Qué saldo lee global_lectura?","options":["3, el de local","10, el global","Ninguno, da NameError"],"answer":1,"why":"Esa función no define saldo local y lo busca fuera de su cuerpo."}},
+      {"line":6,"say":"La segunda llamada encuentra el saldo global.","vars":{"saldo global":10},"out":""},
+      {"line":7,"say":"La salida permite comparar los tres valores.","vars":{"saldo global":10},"out":"3 10 10\n"}
+    ]
+  }
+]

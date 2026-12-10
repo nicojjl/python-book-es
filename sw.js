@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "6d97a50ef0";
+const CACHE_VERSION = "8717fa20ba";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,7 +29,7 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=58e3b29d",
+  "data/manifest.js?v=3b1b0d8f",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/html.js?v=0f1fdb13",
@@ -52,7 +52,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=f4fb6ce8",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=d2f2ebc8"
+  "styles.css?v=0c4f01cc"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -360,6 +360,11 @@ const OFFLINE_DATA_ASSETS = [
   "data/anim/m2.json?v=8f72a002",
   "data/anim/m3.json?v=3d989e2c",
   "data/anim/m4.json?v=1de9336b",
+  "data/anim/m5.json?v=f17ab020",
+  "data/anim/m6.json?v=a44230e7",
+  "data/anim/m7.json?v=a59546ca",
+  "data/anim/m8.json?v=83b76c1b",
+  "data/anim/m9.json?v=290aaf1b",
   "data/exercises/mauto.js?v=a8cdad3b",
   "data/exercises/mdatos.js?v=192ee94d",
   "data/exercises/mdb.js?v=bcfe4ea2",
@@ -405,16 +410,16 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod3_part2.js?v=c663a2bc",
   "data/mod4_part1.js?v=d31c7491",
   "data/mod4_part2.js?v=c0787508",
-  "data/mod5_part1.js?v=30c17335",
-  "data/mod5_part2.js?v=2e249668",
-  "data/mod6_part1.js?v=17c92a90",
+  "data/mod5_part1.js?v=234142ac",
+  "data/mod5_part2.js?v=c618e5dd",
+  "data/mod6_part1.js?v=2dcde4e9",
   "data/mod6_part2.js?v=5886e7dc",
-  "data/mod7_part1.js?v=275a6085",
+  "data/mod7_part1.js?v=27dae48d",
   "data/mod7_part2.js?v=5777fbfc",
-  "data/mod8_part1.js?v=eddd1612",
+  "data/mod8_part1.js?v=91fd92f1",
   "data/mod8_part2.js?v=61cad7c2",
   "data/mod9_part1.js?v=4df9fb32",
-  "data/mod9_part2.js?v=a0e1c603",
+  "data/mod9_part2.js?v=41a02a9e",
   "data/mod_auto.js?v=7e600be4",
   "data/mod_datos.js?v=8d88288c",
   "data/mod_db.js?v=5ff44ddd",
@@ -469,7 +474,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=3b64f6f7",
   "js/widgets/mod8.js?v=f3c3d27f",
   "js/widgets/mod9.js?v=2685c451",
-  "js/widgets/stepper.js?v=045e4c21"
+  "js/widgets/stepper.js?v=88d66b09"
 ];
 
 async function safeCachePut(cache, req, res) {

@@ -1,0 +1,37 @@
+[
+  {"id":"m6-while-contador","title":"Cuándo vuelve y cuándo termina while","kind":"trace","code":["n = 0","while n < 2:","    print(n)","    n += 1","print('Fin')"],
+    "steps": [
+      {"line":1,"say":"Inicializa el contador.","vars":{},"out":""},
+      {"line":2,"say":"Con cero, la condición es verdadera.","vars":{"n":0},"out":""},
+      {"line":3,"say":"El cuerpo de la primera vuelta imprime cero.","vars":{"n":0},"out":""},
+      {"line":4,"say":"Actualiza el contador y vuelve a la condición.","vars":{"n":0},"out":"0\n"},
+      {"line":2,"say":"Con uno, la condición vuelve a ser verdadera.","vars":{"n":1},"out":"0\n"},
+      {"line":3,"say":"La segunda vuelta imprime uno.","vars":{"n":1},"out":"0\n"},
+      {"line":4,"say":"La siguiente comprobación usará el valor dos.","vars":{"n":1},"out":"0\n1\n","predict":{"q":"¿Se imprime el número 2?","options":["Sí, porque n vale 2","No, porque 2 < 2 es falso"],"answer":1,"why":"La condición se comprueba antes de entrar al cuerpo."}},
+      {"line":2,"say":"La condición es falsa. Python deja el bucle.","vars":{"n":2},"out":"0\n1\n"},
+      {"line":5,"say":"La salida del bucle continúa en la línea siguiente.","vars":{"n":2},"out":"0\n1\n"},
+      {"line":5,"say":"Se imprime Fin una sola vez.","vars":{"n":2},"out":"0\n1\nFin\n"}
+    ]
+  },
+  {"id":"m6-menu-validacion","title":"Menú que vuelve a pedir una opción","kind":"trace","code":["opcion = input('1. Ver saldo | 2. Salir: ')","while opcion not in ('1', '2'):","    print('Opción inválida')","    opcion = input('Intenta otra vez: ')","print('Elegiste', opcion)"],
+    "steps": [
+      {"line":1,"say":"El menú espera texto.","vars":{},"out":"1. Ver saldo | 2. Salir: ","waiting":true},
+      {"line":2,"say":"La respuesta nueve es inválida.","vars":{"opcion":"'9'"},"out":"1. Ver saldo | 2. Salir: 9\n"},
+      {"line":3,"say":"El programa avisa del error.","vars":{"opcion":"'9'"},"out":"1. Ver saldo | 2. Salir: 9\n","predict":{"q":"¿Qué hace el menú ahora?","options":["Termina","Vuelve a leer una opción","Convierte 9 en 2"],"answer":1,"why":"El cuerpo de while contiene otro input."}},
+      {"line":4,"say":"El programa espera que el usuario vuelva a escribir.","vars":{"opcion":"'9'"},"out":"1. Ver saldo | 2. Salir: 9\nOpción inválida\nIntenta otra vez: ","waiting":true},
+      {"line":2,"say":"Esta vez recibe dos y la condición resulta falsa.","vars":{"opcion":"'2'"},"out":"1. Ver saldo | 2. Salir: 9\nOpción inválida\nIntenta otra vez: 2\n"},
+      {"line":5,"say":"El flujo continúa fuera del bucle.","vars":{"opcion":"'2'"},"out":"1. Ver saldo | 2. Salir: 9\nOpción inválida\nIntenta otra vez: 2\n"},
+      {"line":5,"say":"La confirmación usa la opción válida.","vars":{"opcion":"'2'"},"out":"1. Ver saldo | 2. Salir: 9\nOpción inválida\nIntenta otra vez: 2\nElegiste 2\n"}
+    ]
+  },
+  {"id":"m6-break-continue","title":"Dos recorridos: break y continue","kind":"compare","code":[],
+    "steps": [
+      {"say":"Ambos usan los mismos valores y un print después del if.","items":[{"label":"if n == 2: break","detail":"for n in [1, 2, 3]:"},{"label":"if n == 2: continue","detail":"for n in [1, 2, 3]:"}]},
+      {"say":"Con uno, el if es falso y ambos imprimen.","items":[{"label":"if n == 2: break","detail":"n = 1\nSalida: 1"},{"label":"if n == 2: continue","detail":"n = 1\nSalida: 1"}]},
+      {"say":"Con dos, ambos entran al if.","items":[{"label":"if n == 2: break","detail":"n = 2\nEntra al if"},{"label":"if n == 2: continue","detail":"n = 2\nEntra al if"}],"predict":{"q":"¿Qué recorrido todavía alcanzará el 3?","options":["break","continue","Ambos"],"answer":1,"why":"continue salta al siguiente elemento; break sale del bucle."}},
+      {"say":"Ninguno imprime dos.","items":[{"label":"if n == 2: break","detail":"Sale del bucle"},{"label":"if n == 2: continue","detail":"Salta el print de esta vuelta"}]},
+      {"say":"Solo el segundo recorrido visita el tres.","items":[{"label":"if n == 2: break","detail":"Bucle terminado"},{"label":"if n == 2: continue","detail":"n = 3\nEl if es falso"}]},
+      {"say":"Las salidas finales muestran la diferencia.","items":[{"label":"if n == 2: break","detail":"Salida: 1"},{"label":"if n == 2: continue","detail":"Salida: 1, 3"}]}
+    ]
+  }
+]
