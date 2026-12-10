@@ -12,6 +12,27 @@
       PyBook.clearWidgetTimers();
     }
     window.ReadBook?.stopExamTimer?.();
+    window.ReadBookListening?.stop?.();
+  }
+
+  const inglesScripts = new Map();
+
+  function loadInglesScript(src) {
+    if (inglesScripts.has(src)) return inglesScripts.get(src);
+    const promise = new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const sc = document.createElement("script");
+      sc.src = src;
+      sc.onload = () => resolve();
+      sc.onerror = () => {
+        sc.remove();
+        inglesScripts.delete(src);
+        reject(new Error(`No se pudo cargar ${src}`));
+      };
+      document.body.appendChild(sc);
+    });
+    inglesScripts.set(src, promise);
+    return promise;
   }
 
   function initArticleDelegation(article) {
@@ -316,19 +337,7 @@
         link.href = "ingles/css/lectura-inline.css";
         document.head.appendChild(link);
       }
-      const loadScript = (src) =>
-        new Promise((resolve, reject) => {
-          if (document.querySelector(`script[src="${src}"]`)) return resolve();
-          const sc = document.createElement("script");
-          sc.src = src;
-          sc.onload = () => resolve();
-          sc.onerror = () => {
-            sc.remove();
-            reject(new Error(`No se pudo cargar ${src}`));
-          };
-          document.body.appendChild(sc);
-        });
-      await loadScript("ingles/js/lectura-glosas.js");
+      await loadInglesScript("ingles/js/lectura-glosas.js");
     })().catch((err) => {
       inglesAssetsPromise = null;
       throw err;
@@ -336,10 +345,13 @@
     return inglesAssetsPromise;
   }
 
-  async function renderInglesChapter(meta, idx, myToken) {
+  async function renderInglesChapter(meta, lessonsArg, idxArg, tokenArg) {
     const ctx = PyBook._ctx;
     const { els, expandedNodes, html, setSafeHtml } = ctx;
-    const inglesLessons = ctx.inglesLessons || [];
+    const lessons = Array.isArray(lessonsArg) ? lessonsArg : ctx.inglesLessons || [];
+    const idx = Array.isArray(lessonsArg) ? idxArg : lessonsArg;
+    const myToken = Array.isArray(lessonsArg) ? tokenArg : idxArg;
+    const track = meta.track || "texto";
 
     ctx.currentChapterId = meta.id;
     if (meta.levelCode) document.body.dataset.level = meta.levelCode;
@@ -348,12 +360,14 @@
     document.title = `${meta.title} — LibroInteractivo`;
 
     expandedNodes.add("course-ingles");
-    if (meta.levelId) expandedNodes.add(`ingles-level-${meta.levelId}`);
-    if (meta.unitId) expandedNodes.add(meta.unitId);
+    const nodePrefix = track === "listening" ? "ingles-listening" : "ingles";
+    expandedNodes.add(`ingles-track-${track}`);
+    if (meta.levelId) expandedNodes.add(`${nodePrefix}-level-${meta.levelId}`);
+    if (meta.unitId) expandedNodes.add(PyBook.nav.inglesUnitNodeId(nodePrefix, meta.unitId));
     PyBook.nav.renderSidebar();
 
-    const prev = inglesLessons[idx - 1];
-    const next = inglesLessons[idx + 1];
+    const prev = lessons[idx - 1];
+    const next = lessons[idx + 1];
     if (prev) {
       els.prevLink.href = `#${prev.id}`;
       els.prevTitle.textContent = prev.shortTitle;
@@ -371,11 +385,38 @@
 
     clearWidgetTimers();
     initArticleDelegation(els.article);
+
+    if (ctx.speakingInfo && meta.id === ctx.speakingInfo.id) {
+      setSafeHtml(
+        els.article,
+        html`<section class="callout">
+          <div class="callout-title">🎙️ Inglés · Speaking (Próximamente)</div>
+          <p>El módulo de práctica oral (Speaking A1–C2) está en preparación y se integrará próximamente junto a Texto y Listening.</p>
+          <p>Mientras tanto, puedes entrenar comprensión lectora y auditiva desde el menú lateral.</p>
+        </section>`
+      );
+      PyBook.progress.updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      PyBook.nav.closeMobileSidebar();
+      PyBook.announce(meta.title);
+      return;
+    }
+
     els.article.innerHTML =
       '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando lección de inglés...</span></div>';
 
     try {
       await ensureInglesAssets();
+      if (track === "listening") {
+        if (!document.getElementById("ingles-listening-css")) {
+          const link = document.createElement("link");
+          link.id = "ingles-listening-css";
+          link.rel = "stylesheet";
+          link.href = "ingles/css/listening.css";
+          document.head.appendChild(link);
+        }
+        await loadInglesScript("ingles/js/listening-player.js");
+      }
       const resp = await fetch(meta.file);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const rawHtml = await resp.text();
@@ -387,6 +428,12 @@
       els.article.innerHTML = art.innerHTML;
       if (window.ReadBook && typeof window.ReadBook.mountLesson === "function") {
         window.ReadBook.mountLesson(meta.lessonId, () => {
+          PyBook.nav.renderSidebar();
+          PyBook.progress.updateProgressUI();
+        });
+      }
+      if (track === "listening") {
+        window.ReadBookListening?.mount?.(els.article, () => {
           PyBook.nav.renderSidebar();
           PyBook.progress.updateProgressUI();
         });
@@ -425,18 +472,34 @@
     if (pop) pop.classList.add("hidden");
 
     if (typeof chapterId === "string" && chapterId.startsWith("ingles-")) {
+      if (ctx.speakingInfo && chapterId === ctx.speakingInfo.id) {
+        await renderInglesChapter(ctx.speakingInfo, [ctx.speakingInfo], 0, myToken);
+        return;
+      }
       try {
         await PyBook.nav.ensureInglesManifest();
       } catch {
         // noop
       }
-    }
-    if (myToken !== ctx.activeRenderToken) return;
-    const inglesLessons = ctx.inglesLessons || [];
-    const inglesIdx = inglesLessons.findIndex((l) => l.id === chapterId);
-    if (inglesIdx >= 0) {
-      await renderInglesChapter(inglesLessons[inglesIdx], inglesIdx, myToken);
-      return;
+      if (myToken !== ctx.activeRenderToken) return;
+      const inglesLessons = ctx.inglesLessons || [];
+      const inglesIdx = inglesLessons.findIndex((l) => l.id === chapterId);
+      if (inglesIdx >= 0) {
+        await renderInglesChapter(inglesLessons[inglesIdx], inglesLessons, inglesIdx, myToken);
+        return;
+      }
+      try {
+        await PyBook.nav.ensureListeningManifest();
+      } catch {
+        // noop
+      }
+      if (myToken !== ctx.activeRenderToken) return;
+      const listeningLessons = ctx.listeningLessons || [];
+      const listeningIdx = listeningLessons.findIndex((l) => l.id === chapterId);
+      if (listeningIdx >= 0) {
+        await renderInglesChapter(listeningLessons[listeningIdx], listeningLessons, listeningIdx, myToken);
+        return;
+      }
     }
     delete document.body.dataset.lessonId;
     const idx = chapters.findIndex((c) => c.id === chapterId);

@@ -29,15 +29,24 @@
     return PyBook.raw("");
   }
 
-  function getInglesCompletedSet() {
-    const k = window.ReadBookEval?.PROGRESS_KEYS?.completed || "readbook_completed_v1";
-    const arr = window.ReadBook?.storage?.get ? window.ReadBook.storage.get(k, []) : [];
+  function inglesCompletionKey(track) {
+    const keys = window.ReadBook?.storage?.KEYS;
+    if (track === "listening") return keys?.LISTENING_COMPLETED?.key || "readbook_listening_completed_v1";
+    return keys?.COMPLETED?.key || window.ReadBookEval?.PROGRESS_KEYS?.completed || "readbook_completed_v1";
+  }
+
+  function getInglesCompletedSet(track) {
+    const storage = window.ReadBook?.storage;
+    if (track === "listening" && typeof storage?.getListeningCompleted === "function") {
+      const arr = storage.getListeningCompleted();
+      return new Set(Array.isArray(arr) ? arr : []);
+    }
+    const arr = storage?.get ? storage.get(inglesCompletionKey(track), []) : [];
     return new Set(Array.isArray(arr) ? arr : []);
   }
 
-  function saveInglesCompletedSet(set) {
-    const k = window.ReadBookEval?.PROGRESS_KEYS?.completed || "readbook_completed_v1";
-    window.ReadBook?.storage?.set?.(k, [...set]);
+  function saveInglesCompletedSet(set, track) {
+    window.ReadBook?.storage?.set?.(inglesCompletionKey(track), [...set]);
   }
 
   function updateProgressUI() {
@@ -51,11 +60,15 @@
     const pct = total ? Math.round((count / total) * 100) : 0;
 
     els.progressSummary.textContent = `Python: ${count} / ${total} (${pct}%)`;
+    const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || [])];
+    window.ReadBookListening?.refreshProgress?.();
     if (els.inglesProgressSummary) {
-      const inglesLessons = ctx.inglesLessons || [];
-      const inglesDone = getInglesCompletedSet();
-      const ingTotal = inglesLessons.length;
-      const ingCount = inglesLessons.filter((l) => inglesDone.has(l.lessonId)).length;
+      const textoDone = getInglesCompletedSet("texto");
+      const listeningDone = getInglesCompletedSet("listening");
+      const ingTotal = englishLessons.length;
+      const ingCount = englishLessons.filter((l) =>
+        (l.track === "listening" ? listeningDone : textoDone).has(l.lessonId)
+      ).length;
       const ingPct = ingTotal ? Math.round((ingCount / ingTotal) * 100) : 0;
       els.inglesProgressSummary.textContent = ingTotal
         ? `Inglés: ${ingCount} / ${ingTotal} (${ingPct}%)`
@@ -68,9 +81,10 @@
       els.exercisesCounter.textContent = `Ejercicios: ${solved.size} / ${allExercisesCount}`;
     }
 
-    const inglesMeta = (ctx.inglesLessons || []).find((l) => l.id === ctx.currentChapterId);
+    const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
+    els.markCompleteBtn.hidden = ctx.currentChapterId === ctx.speakingInfo?.id;
     if (inglesMeta) {
-      const isDone = getInglesCompletedSet().has(inglesMeta.lessonId);
+      const isDone = getInglesCompletedSet(inglesMeta.track).has(inglesMeta.lessonId);
       els.markCompleteBtn.classList.toggle("completed", isDone);
       els.markCompleteBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
       els.markCompleteBtn.textContent = isDone ? "✓ Lección completada" : "✓ Marcar completada";

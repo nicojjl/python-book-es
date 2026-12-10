@@ -12,10 +12,10 @@
     }));
   }
 
-  function flattenInglesManifest(data) {
+  function flattenInglesManifest(data, track = "texto") {
     const list = [];
     if (data && data.diagnostic && data.diagnostic.id) {
-      list.push(data.diagnostic);
+      list.push({ ...data.diagnostic, track });
     }
     const levels = Array.isArray(data?.levels) ? data.levels : [];
     for (const lvl of levels) {
@@ -23,6 +23,7 @@
         for (const lesson of unit.lessons || []) {
           list.push({
             ...lesson,
+            track,
             levelId: lvl.id,
             levelCode: lvl.code,
             unitId: unit.id
@@ -44,7 +45,7 @@
       })
       .then((data) => {
         ctx.inglesManifest = data;
-        ctx.inglesLessons = flattenInglesManifest(data);
+        ctx.inglesLessons = flattenInglesManifest(data, "texto");
         return ctx.inglesManifest;
       })
       .catch((err) => {
@@ -52,6 +53,124 @@
         throw err;
       });
     return ctx.inglesManifestPromise;
+  }
+
+  function ensureListeningManifest() {
+    const ctx = PyBook._ctx;
+    if (ctx.listeningManifest) return Promise.resolve(ctx.listeningManifest);
+    if (ctx.listeningManifestPromise) return ctx.listeningManifestPromise;
+    ctx.listeningManifestPromise = fetch("ingles/data/listening.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => {
+        ctx.listeningManifest = data || { levels: [] };
+        ctx.listeningLessons = flattenInglesManifest(ctx.listeningManifest, "listening");
+        return ctx.listeningManifest;
+      });
+    return ctx.listeningManifestPromise;
+  }
+
+  function inglesUnitNodeId(nodePrefix, unitId) {
+    return nodePrefix === "ingles-listening" ? `ingles-listening-${unitId}` : unitId;
+  }
+
+  function renderInglesOutline(manifest, nodePrefix) {
+    const ctx = PyBook._ctx;
+    const { expandedNodes, html, raw } = ctx;
+    if (!manifest) return raw("");
+    const track = nodePrefix === "ingles-listening" ? "listening" : "texto";
+    const inglesDone = PyBook.progress.getInglesCompletedSet(track);
+    const parts = [];
+
+    const diag = manifest.diagnostic;
+    if (diag && diag.id) {
+      const isCurrent = diag.id === ctx.currentChapterId;
+      const mark = inglesDone.has(diag.lessonId) ? "✓" : "";
+      parts.push(html`
+        <li>
+          <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${diag.id}">
+            <span class="nav-caret-spacer" aria-hidden="true"></span>
+            <a href="#${diag.id}" class="nav-label" data-id="${diag.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${diag.shortTitle}</a>
+            <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+          </div>
+        </li>
+      `);
+    }
+
+    const levels = Array.isArray(manifest.levels) ? manifest.levels : [];
+    for (const lvl of levels) {
+      const levelNodeId = `${nodePrefix}-level-${lvl.id}`;
+      const lvlExpanded = expandedNodes.has(levelNodeId);
+      const unitsHtml = (lvl.units || []).map((unit) => {
+        const unitNodeId = inglesUnitNodeId(nodePrefix, unit.id);
+        const unitExpanded = expandedNodes.has(unitNodeId);
+        const unitLessons = unit.lessons || [];
+        const unitDone = unitLessons.length > 0 && unitLessons.every((l) => inglesDone.has(l.lessonId));
+        const unitMark = unitDone ? "✓" : "";
+        const unitDisplayTitle = `${lvl.code} · ${unit.title}`;
+        const lessonsHtml = unitLessons.map((l) => {
+          const mark = inglesDone.has(l.lessonId) ? "✓" : "";
+          const isCurrent = l.id === ctx.currentChapterId;
+          return html`
+            <li>
+              <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${l.id}">
+                <span class="nav-caret-spacer" aria-hidden="true"></span>
+                <a href="#${l.id}" class="nav-label" data-id="${l.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${l.shortTitle}</a>
+                <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+              </div>
+            </li>
+          `;
+        });
+        return html`
+          <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unitNodeId}">
+            <div class="nav-row is-module">
+              <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unitNodeId}" aria-label="Expandir o colapsar ${unit.title}">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unitNodeId}">${unitDisplayTitle}</button>
+              <span class="nav-status-icon" aria-hidden="true">${unitMark}</span>
+            </div>
+            <ul id="nav-children-${unitNodeId}" class="nav-list nav-children">
+              ${lessonsHtml}
+            </ul>
+          </li>
+        `;
+      });
+
+      const lvlAllLessons = (lvl.units || []).flatMap((u) => u.lessons || []);
+      const lvlDoneCount = lvlAllLessons.filter((l) => inglesDone.has(l.lessonId)).length;
+      const lvlMark = lvlAllLessons.length > 0 && lvlDoneCount === lvlAllLessons.length ? "✓" : "";
+      parts.push(html`
+        <li class="nav-group ${lvlExpanded ? "is-expanded" : ""}" data-node-id="${levelNodeId}">
+          <div class="nav-row is-module nav-track-row">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}" aria-label="Expandir o colapsar ${lvl.title}">▸</button>
+            <button type="button" class="nav-module-btn" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}">${lvl.title}</button>
+            <span class="nav-status-icon" aria-hidden="true">${lvlMark}</span>
+          </div>
+          <ul id="nav-children-${levelNodeId}" class="nav-list nav-children">
+            ${unitsHtml}
+          </ul>
+        </li>
+      `);
+    }
+
+    return raw(parts.map((p) => p.value).join(""));
+  }
+
+  function renderInglesTrack(id, title, children, { icon = "", badge = "" } = {}) {
+    const ctx = PyBook._ctx;
+    const { expandedNodes, html, raw } = ctx;
+    const expanded = expandedNodes.has(id);
+    const listId = `nav-children-${id}`;
+    return html`
+      <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">
+        <div class="nav-row is-module nav-track-row">
+          <button type="button" class="nav-toggle-caret" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="Expandir o colapsar ${title}">▸</button>
+          <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}">${icon ? raw(`<span aria-hidden="true">${icon}</span> `) : ""}${title}${badge ? html` <span class="nav-extra-badge">${badge}</span>` : ""}</button>
+        </div>
+        <ul id="${listId}" class="nav-list nav-children">
+          ${children}
+        </ul>
+      </li>
+    `;
   }
 
   function renderSidebar() {
@@ -192,82 +311,21 @@
 
     const courseExpanded = expandedNodes.has("course-python");
     const inglesExpanded = expandedNodes.has("course-ingles");
-    const inglesDone = PyBook.progress.getInglesCompletedSet();
-    let inglesTreeHtml = raw("");
+    const navMessage = (msg) =>
+      html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${msg}</span></div></li>`;
 
-    if (ctx.inglesManifest) {
-      const parts = [];
-      const diag = ctx.inglesManifest.diagnostic;
-      if (diag && diag.id) {
-        const isCurrent = diag.id === ctx.currentChapterId;
-        const mark = inglesDone.has(diag.lessonId) ? "✓" : "";
-        parts.push(html`
-          <li>
-            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${diag.id}">
-              <span class="nav-caret-spacer" aria-hidden="true"></span>
-              <a href="#${diag.id}" class="nav-label" data-id="${diag.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${diag.shortTitle}</a>
-              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
-            </div>
-          </li>
-        `);
-      }
-      const levels = Array.isArray(ctx.inglesManifest.levels) ? ctx.inglesManifest.levels : [];
-      for (const lvl of levels) {
-        const levelNodeId = `ingles-level-${lvl.id}`;
-        const lvlExpanded = expandedNodes.has(levelNodeId);
-        const unitsHtml = (lvl.units || []).map((unit) => {
-          const unitExpanded = expandedNodes.has(unit.id);
-          const unitLessons = unit.lessons || [];
-          const unitDone = unitLessons.length > 0 && unitLessons.every((l) => inglesDone.has(l.lessonId));
-          const unitMark = unitDone ? "✓" : "";
-          const unitDisplayTitle = `${lvl.code} · ${unit.title}`;
-          const lessonsHtml = unitLessons.map((l) => {
-            const mark = inglesDone.has(l.lessonId) ? "✓" : "";
-            const isCurrent = l.id === ctx.currentChapterId;
-            return html`
-              <li>
-                <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${l.id}">
-                  <span class="nav-caret-spacer" aria-hidden="true"></span>
-                  <a href="#${l.id}" class="nav-label" data-id="${l.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${l.shortTitle}</a>
-                  <span class="nav-status-icon" aria-hidden="true">${mark}</span>
-                </div>
-              </li>
-            `;
-          });
-          return html`
-            <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unit.id}">
-              <div class="nav-row is-module">
-                <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unit.id}" aria-label="Expandir o colapsar ${unit.title}">▸</button>
-                <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unit.id}">${unitDisplayTitle}</button>
-                <span class="nav-status-icon" aria-hidden="true">${unitMark}</span>
-              </div>
-              <ul id="nav-children-${unit.id}" class="nav-list nav-children">
-                ${lessonsHtml}
-              </ul>
-            </li>
-          `;
-        });
-
-        const lvlAllLessons = (lvl.units || []).flatMap((u) => u.lessons || []);
-        const lvlDoneCount = lvlAllLessons.filter((l) => inglesDone.has(l.lessonId)).length;
-        const lvlMark = lvlAllLessons.length > 0 && lvlDoneCount === lvlAllLessons.length ? "✓" : "";
-        parts.push(html`
-          <li class="nav-group ${lvlExpanded ? "is-expanded" : ""}" data-node-id="${levelNodeId}">
-            <div class="nav-row is-module nav-track-row">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}" aria-label="Expandir o colapsar ${lvl.title}">▸</button>
-              <button type="button" class="nav-module-btn" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}">${lvl.title}</button>
-              <span class="nav-status-icon" aria-hidden="true">${lvlMark}</span>
-            </div>
-            <ul id="nav-children-${levelNodeId}" class="nav-list nav-children">
-              ${unitsHtml}
-            </ul>
-          </li>
-        `);
-      }
-      inglesTreeHtml = raw(parts.map((p) => p.value).join(""));
-    } else {
-      inglesTreeHtml = raw(`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">Cargando temario...</span></div></li>`);
-    }
+    const textoHtml = renderInglesOutline(ctx.inglesManifest, "ingles");
+    const listeningHtml = renderInglesOutline(ctx.listeningManifest, "ingles-listening");
+    const speakingInfo = ctx.speakingInfo || { id: "ingles-speaking-proximamente", shortTitle: "Sobre el curso de Speaking" };
+    const speakingCurrent = ctx.currentChapterId === speakingInfo.id;
+    const speakingHtml = html`
+      <li>
+        <div class="nav-row ${speakingCurrent ? "active" : ""}" data-chapter-row="${speakingInfo.id}">
+          <span class="nav-caret-spacer" aria-hidden="true"></span>
+          <a href="#${speakingInfo.id}" class="nav-label" data-id="${speakingInfo.id}"${raw(speakingCurrent ? ' aria-current="page"' : "")}>${speakingInfo.shortTitle}</a>
+        </div>
+      </li>
+    `;
 
     PyBook.setSafeHtml(
       els.nav,
@@ -288,7 +346,9 @@
               <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${raw('<span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span>')}<span>Inglés (A1–C2)</span></button>
             </div>
             <ul id="nav-children-course-ingles" class="nav-list nav-children">
-              ${inglesTreeHtml}
+              ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "📖" })}
+              ${renderInglesTrack("ingles-track-listening", "Inglés · Listening (A1–C2)", listeningHtml.value ? listeningHtml : navMessage(ctx.listeningManifest ? "Las lecciones de Listening estarán disponibles próximamente." : "Cargando temario..."), { icon: "🔊" })}
+              ${renderInglesTrack("ingles-track-speaking", "Inglés · Speaking", speakingHtml, { badge: "Próximamente" })}
             </ul>
           </li>
         </ul>
@@ -429,6 +489,8 @@
     extractHeadings,
     flattenInglesManifest,
     ensureInglesManifest,
+    ensureListeningManifest,
+    inglesUnitNodeId,
     renderSidebar,
     setMainInert,
     closeMobileSidebar,

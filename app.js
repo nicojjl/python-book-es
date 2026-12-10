@@ -62,6 +62,15 @@
     inglesManifest: null,
     inglesManifestPromise: null,
     inglesLessons: [],
+    listeningManifest: null,
+    listeningManifestPromise: null,
+    listeningLessons: [],
+    speakingInfo: {
+      id: "ingles-speaking-proximamente",
+      title: "Inglés · Speaking",
+      shortTitle: "Sobre el curso de Speaking",
+      track: "speaking"
+    },
     currentChapterId: chapters[0]?.id || "portada",
     els,
     html: PyBook.html,
@@ -190,6 +199,13 @@
         PyBook.progress.updateProgressUI();
       })
       .catch(() => {});
+    PyBook.nav
+      .ensureListeningManifest()
+      .then(() => {
+        PyBook.nav.renderSidebar();
+        PyBook.progress.updateProgressUI();
+      })
+      .catch(() => {});
     PyBook.progress.updateProgressUI();
     PyBook.nav.initSidebarControls();
     PyBook.search.initSearch();
@@ -197,13 +213,15 @@
 
     if (els.markCompleteBtn) {
       els.markCompleteBtn.addEventListener("click", () => {
-        const inglesMeta = (ctx.inglesLessons || []).find((l) => l.id === ctx.currentChapterId);
+        if (ctx.currentChapterId === ctx.speakingInfo.id) return;
+        const englishLessons = [...(ctx.inglesLessons || []), ...(ctx.listeningLessons || [])];
+        const inglesMeta = englishLessons.find((l) => l.id === ctx.currentChapterId);
         if (inglesMeta) {
-          const done = PyBook.progress.getInglesCompletedSet();
+          const done = PyBook.progress.getInglesCompletedSet(inglesMeta.track);
           const willBeDone = !done.has(inglesMeta.lessonId);
           if (willBeDone) done.add(inglesMeta.lessonId);
           else done.delete(inglesMeta.lessonId);
-          PyBook.progress.saveInglesCompletedSet(done);
+          PyBook.progress.saveInglesCompletedSet(done, inglesMeta.track);
           PyBook.nav.renderSidebar();
           PyBook.progress.updateProgressUI();
           PyBook.announce(willBeDone ? "Lección de inglés marcada como completada" : "Lección de inglés desmarcada");
