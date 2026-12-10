@@ -11,6 +11,7 @@
     solved: "pybook_solved_v1",
     hints: "pybook_hints_v1",
     leitner: LEITNER_KEY,
+    animations: "pybook_animation_progress_v1",
   };
 
   function createLeitnerState(items) {
@@ -75,6 +76,8 @@
       hints: safeParseJson(storage.getItem(PROGRESS_KEYS.hints), {}),
       leitner: safeParseJson(storage.getItem(PROGRESS_KEYS.leitner), { version: 1, boxes: {} }),
     };
+    const animations = safeParseJson(storage.getItem(PROGRESS_KEYS.animations), null);
+    if (animations) payload.animations = animations;
     return JSON.stringify(payload, null, 2);
   }
 
@@ -106,6 +109,17 @@
       Array.isArray(data.leitner.boxes)
     ) {
       return { ok: false, error: "Estado Leitner inválido." };
+    }
+    const animations = data.animations;
+    if (Object.hasOwn(data, "animations")) {
+      if (animations?.version !== 1 || !animations.byId || typeof animations.byId !== "object" ||
+          Array.isArray(animations.byId) || Object.entries(animations.byId).some(([id, entry]) =>
+            !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id) ||
+            !Number.isSafeInteger(entry?.attempts) || entry.attempts < 0 ||
+            !Number.isSafeInteger(entry?.correct) || entry.correct < 0 || entry.correct > entry.attempts)) {
+        return { ok: false, error: "Progreso de animaciones inválido." };
+      }
+      storage.setItem(PROGRESS_KEYS.animations, JSON.stringify(animations));
     }
     storage.setItem(PROGRESS_KEYS.completed, JSON.stringify(data.completed));
     storage.setItem(PROGRESS_KEYS.solved, JSON.stringify(data.solved));

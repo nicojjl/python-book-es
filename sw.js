@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "df02475eb3";
+const CACHE_VERSION = "66bbc9ad70";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,7 +29,7 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=fb7861d9",
+  "data/manifest.js?v=9f653d91",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/html.js?v=0f1fdb13",
@@ -41,7 +41,7 @@ const PRECACHE_SHELL = [
   "js/app/toast.js?v=220d1015",
   "js/backup.js?v=7c8a4db2",
   "js/competencies.js?v=15abe586",
-  "js/eval.js?v=2fe6a829",
+  "js/eval.js?v=9c2f6ffe",
   "js/glossary.js?v=70344122",
   "js/highlighter.js?v=78b3bd35",
   "js/hints-logic.js?v=6bbbc890",
@@ -49,10 +49,10 @@ const PRECACHE_SHELL = [
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=1abaffb8",
   "js/seo-redirect.js",
-  "js/storage.js?v=1a4de248",
+  "js/storage.js?v=f4fb6ce8",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=f0161c87"
+  "styles.css?v=d32d99b0"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -355,6 +355,7 @@ const OFFLINE_ENGLISH_ASSETS = [
 
 const OFFLINE_DATA_ASSETS = [
   "css/pomodoro.css?v=bf646e05",
+  "data/anim/m3.json?v=84ab2249",
   "data/exercises/mauto.js?v=a8cdad3b",
   "data/exercises/mdatos.js?v=192ee94d",
   "data/exercises/mdb.js?v=bcfe4ea2",
@@ -396,7 +397,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod1_part2.js?v=cd80b582",
   "data/mod2_part1.js?v=930503ea",
   "data/mod2_part2.js?v=5ef31e7d",
-  "data/mod3_part1.js?v=27ce11d9",
+  "data/mod3_part1.js?v=00753355",
   "data/mod3_part2.js?v=2e524f22",
   "data/mod4_part1.js?v=f1fb2dac",
   "data/mod4_part2.js?v=c0787508",
@@ -463,7 +464,8 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod6.js?v=e9cab002",
   "js/widgets/mod7.js?v=3b64f6f7",
   "js/widgets/mod8.js?v=f3c3d27f",
-  "js/widgets/mod9.js?v=2685c451"
+  "js/widgets/mod9.js?v=2685c451",
+  "js/widgets/stepper.js?v=6067fd88"
 ];
 
 async function safeCachePut(cache, req, res) {

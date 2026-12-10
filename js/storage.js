@@ -6,6 +6,7 @@
   const SCHEMA_VERSION = 1;
 
   const KEYS = {
+    ANIMATION_PROGRESS: { key: "pybook_animation_progress_v1", group: "progress", exportable: true },
     THEME: { key: "pybook_theme", group: "theme", exportable: false },
     READING_FOV: { key: "pybook_reading_fov_v1", group: "theme", exportable: false },
     PROGRESS: { key: "pybook_progress", group: "progress", exportable: true },

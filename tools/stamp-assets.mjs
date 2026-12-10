@@ -33,6 +33,12 @@ export function getLazyAssetList(manifest) {
     set.add("data/search-index.json");
     set.add("js/search.worker.mjs");
   }
+  const animDir = path.join(ROOT, "data/anim");
+  if (fs.existsSync(animDir)) {
+    for (const file of fs.readdirSync(animDir).filter((name) => name.endsWith(".json"))) {
+      set.add(`data/anim/${file}`);
+    }
+  }
   return [...set].sort();
 }
 

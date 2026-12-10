@@ -686,7 +686,8 @@ window.BOOK_MANIFEST = {
     "mod15": "js/widgets/mod15.js",
     "mod16": "js/widgets/mod16.js",
     "mod17": "js/widgets/mod17.js",
-    "mod18": "js/widgets/mod18.js"
+    "mod18": "js/widgets/mod18.js",
+    "stepper": "js/widgets/stepper.js"
   },
   "modules": [
     {
@@ -2063,7 +2064,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod3"
+        "mod3",
+        "stepper"
       ],
       "headings": [
         {
@@ -7470,6 +7472,7 @@ window.BOOK_MANIFEST = {
   ],
   "assetHashes": {
     "css/pomodoro.css": "bf646e05",
+    "data/anim/m3.json": "84ab2249",
     "data/exercises/mauto.js": "a8cdad3b",
     "data/exercises/mdatos.js": "192ee94d",
     "data/exercises/mdb.js": "bcfe4ea2",
@@ -7511,7 +7514,7 @@ window.BOOK_MANIFEST = {
     "data/mod1_part2.js": "cd80b582",
     "data/mod2_part1.js": "930503ea",
     "data/mod2_part2.js": "5ef31e7d",
-    "data/mod3_part1.js": "27ce11d9",
+    "data/mod3_part1.js": "00753355",
     "data/mod3_part2.js": "2e524f22",
     "data/mod4_part1.js": "f1fb2dac",
     "data/mod4_part2.js": "c0787508",
@@ -7578,6 +7581,7 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod6.js": "e9cab002",
     "js/widgets/mod7.js": "3b64f6f7",
     "js/widgets/mod8.js": "f3c3d27f",
-    "js/widgets/mod9.js": "2685c451"
+    "js/widgets/mod9.js": "2685c451",
+    "js/widgets/stepper.js": "6067fd88"
   }
 };

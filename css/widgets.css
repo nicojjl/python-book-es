@@ -1025,3 +1025,99 @@ legend.quiz-question-title {
 .mexam-report h3 { margin-top: 0; }
 .mexam-report h4 { margin: 0.85rem 0 0.35rem; font-size: 0.95rem; }
 .mexam-report-list { margin: 0; padding-left: 1.25rem; }
+
+/* Actividades didácticas paso a paso */
+.pb-stepper {
+  margin-block: 1.4rem;
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--code-card-bg);
+}
+.stepper-controls,
+.pb-stepper button + button {
+  margin-block-end: .35rem;
+}
+.stepper-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+.pb-stepper :is(button, select) {
+  min-width: 44px;
+  min-height: 44px;
+}
+.stepper-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .6rem;
+}
+.stepper-panel {
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+.stepper-panel h4 {
+  margin: .15rem 0 .5rem;
+}
+.stepper-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chapter-article .stepper-code {
+  padding-inline-start: 1.5rem;
+}
+.stepper-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pb-stepper [aria-current="step"] {
+  outline: 2px solid var(--accent-link);
+  outline-offset: -2px;
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.stepper-vars {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+.stepper-vars dd {
+  margin-inline-start: .8rem;
+}
+.stepper-flow span,
+.stepper-timeline span {
+  display: block;
+}
+.stepper-table {
+  overflow-x: auto;
+}
+.stepper-status {
+  margin-block: .8rem;
+}
+
+
+.chapter-article :is(.stepper-flow, .stepper-timeline) {
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 0;
+}
+:is(.stepper-flow, .stepper-timeline) li {
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+.stepper-flow-arrow {
+  margin-block-end: .15rem;
+  color: var(--accent-link);
+}
+.stepper-track {
+  margin-block-start: .35rem;
+  background: var(--callout-bg);
+}
+.stepper-segment {
+  height: .5rem;
+  background: var(--accent);
+}

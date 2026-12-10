@@ -1,0 +1,270 @@
+(function () {
+  "use strict";
+
+  const PyBook = window.PyBook;
+  const storageKey = "pybook_animation_progress_v1";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function record(id, correct) {
+    const saved = PyBook.storage.get(storageKey, null);
+    const byId = saved?.version === 1 && saved.byId ? saved.byId : {};
+    const prior = byId[id] || { attempts: 0, correct: 0 };
+    PyBook.storage.set(storageKey, { version: 1, byId: {
+      ...byId, [id]: { attempts: prior.attempts + 1, correct: prior.correct + Number(correct) },
+    } });
+  }
+
+  function text(tag, content, className) {
+    const node = document.createElement(tag);
+    node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function renderData(host, animation, step) {
+    const { kind } = animation;
+    if (kind === "trace") {
+      const code = text("ol", "", "stepper-code");
+      animation.code.forEach((line, index) => {
+        const item = text("li", "");
+        item.append(text("code", line));
+        if (index + 1 === step.line) item.setAttribute("aria-current", "step");
+        code.append(item);
+      });
+      const variables = text("dl", "", "stepper-vars");
+      for (const [name, value] of Object.entries(step.vars || {})) {
+        variables.append(text("dt", name), text("dd", String(value)));
+      }
+      for (const [label, view] of [
+        ["Código", code],
+        ["Variables", variables.children.length ? variables : text("p", "Sin variables todavía.")],
+        ["Salida", text("pre", step.out || "Sin salida todavía.")],
+      ]) {
+        const panel = text("section", "", "stepper-panel");
+        panel.append(text("h4", label), view);
+        host.append(panel);
+      }
+      return;
+    }
+
+    if (kind === "flow" || kind === "timeline") {
+      const list = text("ol", "", "stepper-" + kind);
+      const endTime = kind === "timeline" ? Math.max(...step.items.map(({ end }) => end)) : 0;
+      step.items.forEach(({ label, detail, active, start, end }, index) => {
+        const item = text("li", "");
+        if (kind === "flow" && index > 0) {
+          const arrow = text("span", "↓", "stepper-flow-arrow");
+          arrow.setAttribute("aria-hidden", "true");
+          item.append(arrow);
+        }
+        item.append(text("strong", label), text("span", detail));
+        if (kind === "timeline") {
+          const bar = text("div", "", "stepper-track");
+          const segment = text("span", "", "stepper-segment");
+          segment.style.marginInlineStart = (start * 100 / endTime) + "%";
+          segment.style.width = ((end - start) * 100 / endTime) + "%";
+          bar.setAttribute("aria-hidden", "true");
+          bar.append(segment);
+          item.append(text("span", "De " + start + " a " + end), bar);
+        }
+        if (active) item.setAttribute("aria-current", "step");
+        list.append(item);
+      });
+      host.append(list);
+      return;
+    }
+
+    if (kind === "compare") {
+      for (const { label, detail } of step.items) {
+        const panel = text("section", "", "stepper-panel");
+        panel.append(text("h4", label), text("pre", detail));
+        host.append(panel);
+      }
+      return;
+    }
+
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const label of step.columns) {
+      const cell = text("th", label);
+      cell.scope = "col";
+      head.append(cell);
+    }
+    const body = table.createTBody();
+    for (const row of step.rows) {
+      const rowNode = body.insertRow();
+      for (const value of row) rowNode.insertCell().textContent = String(value);
+    }
+    const tableFrame = text("div", "", "stepper-table");
+    tableFrame.tabIndex = 0;
+    tableFrame.setAttribute("aria-label", "Tabla de este paso");
+    tableFrame.append(table);
+    host.append(tableFrame);
+  }
+
+  function mountStepper(root, animation) {
+    root.replaceChildren();
+    root.tabIndex = 0;
+    root.setAttribute("role", "region");
+    root.setAttribute("aria-label", animation.title);
+    const controls = text("div", "", "stepper-controls");
+    const progress = text("div", "", "stepper-controls");
+    progress.setAttribute("role", "group");
+    progress.setAttribute("aria-label", "Elegir paso");
+    const view = text("div", "", "stepper-view");
+    const question = text("div", "");
+    const announcement = text("p", "", "stepper-status");
+    announcement.setAttribute("role", "status");
+    announcement.setAttribute("aria-live", "polite");
+    announcement.setAttribute("aria-atomic", "true");
+    const feedback = text("p", "");
+    feedback.setAttribute("role", "status");
+    root.append(text("h3", animation.title), controls, progress, view, announcement, question, feedback);
+
+    let index = 0;
+    let timer;
+    const decisions = new Map();
+    const locked = (i) => Boolean(animation.steps[i].predict && !decisions.has(i));
+    const motionOff = () => reducedMotion.matches || document.documentElement.hasAttribute("data-motion-off");
+    const button = (label, action) => {
+      const node = text("button", label, "code-btn");
+      node.type = "button";
+      node.addEventListener("click", action);
+      return node;
+    };
+    const prev = button("Anterior", () => go(index - 1));
+    const next = button("Siguiente", () => go(index + 1));
+    const play = button("Reproducir", togglePlayback);
+    const restart = button("Reiniciar", () => { decisions.clear(); go(0); });
+    const speed = document.createElement("select");
+    for (const rate of [0.5, 1, 2]) speed.append(new Option(rate + "×", rate));
+    speed.value = "1";
+    const speedLabel = text("label", "Velocidad ");
+    speedLabel.append(speed);
+    speed.addEventListener("change", () => { if (timer) { pause(); togglePlayback(); } });
+    controls.append(prev, next, play, restart, speedLabel);
+    const markers = animation.steps.map((_, i) => {
+      const marker = button(String(i + 1), () => go(i));
+      marker.setAttribute("aria-label", "Paso " + (i + 1));
+      progress.append(marker);
+      return marker;
+    });
+
+    function pause() {
+      clearInterval(timer);
+      timer = undefined;
+      play.textContent = "Reproducir";
+    }
+
+    function togglePlayback() {
+      if (timer) return pause();
+      if (motionOff() || locked(index) || index === animation.steps.length - 1) return;
+      play.textContent = "Pausar";
+      timer = setInterval(() => {
+        if (!root.isConnected || motionOff()) {
+          pause();
+          syncControls();
+          return;
+        }
+        go(index + 1, true);
+      }, 1800 / Number(speed.value));
+    }
+
+    function go(target, playing = false) {
+      if (!playing) pause();
+      let bounded = Math.max(0, Math.min(target, animation.steps.length - 1));
+      for (let i = index; i < bounded; i++) {
+        if (locked(i)) { bounded = i; break; }
+      }
+      index = bounded;
+      if (locked(index) || index === animation.steps.length - 1) pause();
+      draw();
+    }
+
+    function syncControls() {
+      const last = index === animation.steps.length - 1;
+      prev.disabled = index === 0;
+      next.disabled = last || locked(index);
+      play.disabled = last || locked(index) || motionOff();
+    }
+
+    function draw() {
+      const step = animation.steps[index];
+      view.replaceChildren();
+      renderData(view, animation, step);
+      announcement.textContent = "Paso " + (index + 1) + " de " + animation.steps.length + ". " + step.say;
+      markers.forEach((marker, i) => {
+        if (i === index) marker.setAttribute("aria-current", "step");
+        else marker.removeAttribute("aria-current");
+      });
+      syncControls();
+      question.replaceChildren();
+      feedback.textContent = "";
+      if (!step.predict) return;
+      const { q, options, answer, why } = step.predict;
+      question.append(text("p", q));
+      if (decisions.has(index)) {
+        feedback.textContent = decisions.get(index) + " " + why;
+        return;
+      }
+      function respond(choice) {
+        if (choice !== null) record(animation.id, choice === answer);
+        decisions.set(index, choice === null ? "Predicción omitida." : choice === answer ? "✓ Correcto." : "✗ Revisa el resultado.");
+        draw();
+        (next.disabled ? restart : next).focus();
+      }
+      options.forEach((label, choice) => question.append(button(label, () => respond(choice))));
+      question.append(button("Saltar", () => respond(null)));
+    }
+
+    const syncMotion = () => {
+      if (motionOff()) pause();
+      syncControls();
+    };
+    const settings = new MutationObserver(syncMotion);
+    settings.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion-off"] });
+    reducedMotion.addEventListener("change", syncMotion);
+    const lifecycle = new MutationObserver(() => {
+      if (root.isConnected) return;
+      pause();
+      lifecycle.disconnect();
+      settings.disconnect();
+      reducedMotion.removeEventListener("change", syncMotion);
+    });
+    lifecycle.observe(root.closest("#chapter-article") || root.parentElement, { childList: true, subtree: true });
+    root.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches("select")) return;
+      if (event.key === "ArrowLeft") go(index - 1);
+      else if (event.key === "ArrowRight") go(index + 1);
+      else if (event.key === "Home") go(0);
+      else if (event.key === " " && event.target === root) togglePlayback();
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    draw();
+  }
+
+  PyBook.widgets.register("stepper", () => {
+    for (const root of document.querySelectorAll(".pb-stepper[data-anim]")) {
+      if (root.dataset.loaded) continue;
+      const id = root.dataset.anim;
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id)) continue;
+      const file = "data/anim/" + id.split("-")[0] + ".json";
+      const version = PyBook._ctx?.manifest?.assetHashes?.[file];
+      root.dataset.loaded = "true";
+      fetch(version ? file + "?v=" + encodeURIComponent(version) : file)
+        .then((response) => {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then((animations) => {
+          if (!root.isConnected) return;
+          const animation = animations.find((item) => item.id === id);
+          if (!animation) throw new Error("Animación ausente");
+          mountStepper(root, animation);
+        })
+        .catch(() => root.replaceChildren(text("p", "No se pudo cargar la actividad. Vuelve a abrir la lección para reintentar.")));
+    }
+  });
+})();

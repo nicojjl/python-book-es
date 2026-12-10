@@ -59,14 +59,16 @@ function extractWidgetKeys(html) {
       keys.add(modKey);
     }
   }
-  return [...keys].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+  const ordered = [...keys].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+  if (/\bdata-anim=["'][a-z0-9-]+["']/.test(html)) ordered.push("stepper");
+  return ordered;
 }
 
 function listWidgetFiles() {
   const dir = path.join(ROOT, "js/widgets");
   if (!fs.existsSync(dir)) return {};
   const out = {};
-  for (const f of fs.readdirSync(dir).filter((x) => /^mod\d+\.js$/.test(x)).sort((a, b) => Number(a.slice(3, -3)) - Number(b.slice(3, -3)))) {
+  for (const f of fs.readdirSync(dir).filter((x) => /^(mod\d+|stepper)\.js$/.test(x)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }))) {
     const key = f.replace(/\.js$/, "");
     out[key] = `js/widgets/${f}`;
   }

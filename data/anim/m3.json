@@ -1,0 +1,111 @@
+[
+  {
+    "id": "m3-for-suma",
+    "title": "Suma con for",
+    "kind": "trace",
+    "source": "boleta_feria.py",
+    "code": [
+      "total = 0",
+      "for n in [2, 4, 6]:",
+      "    total += n",
+      "print(total)"
+    ],
+    "steps": [
+      {
+        "line": 1,
+        "vars": {},
+        "out": "",
+        "say": "Python empieza por inicializar el acumulador."
+      },
+      {
+        "line": 2,
+        "vars": {
+          "total": "0"
+        },
+        "out": "",
+        "say": "El total vale cero antes de recorrer la lista."
+      },
+      {
+        "line": 3,
+        "vars": {
+          "total": "0",
+          "n": "2"
+        },
+        "out": "",
+        "say": "El primer n vale 2. Predice el nuevo total.",
+        "predict": {
+          "q": "¿Cuánto vale total después de sumar 2?",
+          "options": [
+            "2",
+            "6"
+          ],
+          "answer": 0,
+          "why": "El total anterior era 0. Al sumar 2 obtienes 2."
+        }
+      },
+      {
+        "line": 2,
+        "vars": {
+          "total": "2",
+          "n": "2"
+        },
+        "out": "",
+        "say": "La primera suma deja el total en 2."
+      },
+      {
+        "line": 3,
+        "vars": {
+          "total": "2",
+          "n": "4"
+        },
+        "out": "",
+        "say": "Ahora n vale 4 y el total anterior es 2."
+      },
+      {
+        "line": 2,
+        "vars": {
+          "total": "6",
+          "n": "4"
+        },
+        "out": "",
+        "say": "El acumulador ya vale 6."
+      },
+      {
+        "line": 3,
+        "vars": {
+          "total": "6",
+          "n": "6"
+        },
+        "out": "",
+        "say": "El último n vale 6. Se suma al total anterior."
+      },
+      {
+        "line": 2,
+        "vars": {
+          "total": "12",
+          "n": "6"
+        },
+        "out": "",
+        "say": "El total vale 12. Ya no quedan elementos."
+      },
+      {
+        "line": 4,
+        "vars": {
+          "total": "12",
+          "n": "6"
+        },
+        "out": "",
+        "say": "El bucle termina y Python llega a print."
+      },
+      {
+        "line": 4,
+        "vars": {
+          "total": "12",
+          "n": "6"
+        },
+        "out": "12\n",
+        "say": "La salida muestra 12."
+      }
+    ]
+  }
+]
