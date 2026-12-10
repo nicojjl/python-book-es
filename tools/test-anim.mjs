@@ -39,8 +39,9 @@ for (const name of fs.readdirSync(dir).filter((item) => item.endsWith(".json")))
       }
       if (kind === "trace") assert(typeof out === "string", id + ": salida acumulada inválida");
       if (!order && ["flow", "timeline", "compare"].includes(kind)) {
-        assert(Array.isArray(items) && items.length && items.every(({ label, detail, active, start, end }) =>
+        assert(Array.isArray(items) && items.length && items.every(({ label, detail, active, start, end, underline }) =>
           typeof label === "string" && typeof detail === "string" && (active === undefined || typeof active === "boolean") &&
+          (underline === undefined || kind === "flow" && typeof underline === "string" && underline.length > 0 && detail.includes(underline)) &&
           (kind !== "timeline" || Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end > start)), id + ": elementos de vista inválidos");
       }
       if (kind === "table") {

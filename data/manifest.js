@@ -5243,7 +5243,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod15"
+        "mod15",
+        "stepper"
       ],
       "headings": [
         {
@@ -5356,7 +5357,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod16"
+        "mod16",
+        "stepper"
       ],
       "headings": [
         {
@@ -5465,7 +5467,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 4,
       "widgets": [
-        "mod16"
+        "mod16",
+        "stepper"
       ],
       "headings": [
         {
@@ -5729,7 +5732,9 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 2,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-m17-leccion-1-1",
@@ -5838,7 +5843,9 @@ window.BOOK_MANIFEST = {
         "data/mod17.js"
       ],
       "exerciseCount": 4,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-m17-l4-1",
@@ -5993,7 +6000,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod18"
+        "mod18",
+        "stepper"
       ],
       "headings": [
         {
@@ -6104,7 +6112,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod18"
+        "mod18",
+        "stepper"
       ],
       "headings": [
         {
@@ -6321,7 +6330,9 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 3,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-mdb-leccion-2-1",
@@ -6418,7 +6429,9 @@ window.BOOK_MANIFEST = {
         "data/mod_db.js"
       ],
       "exerciseCount": 3,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-mdb-leccion-5-1",
@@ -6593,7 +6606,9 @@ window.BOOK_MANIFEST = {
         "data/mod_auto.js"
       ],
       "exerciseCount": 3,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-mauto-leccion-3-1",
@@ -6838,7 +6853,9 @@ window.BOOK_MANIFEST = {
         "data/mod_web.js"
       ],
       "exerciseCount": 3,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-mweb-leccion-3-1",
@@ -7048,7 +7065,9 @@ window.BOOK_MANIFEST = {
         "data/mod_datos.js"
       ],
       "exerciseCount": 3,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-mdatos-leccion-2-1",
@@ -7258,7 +7277,9 @@ window.BOOK_MANIFEST = {
         "data/mod_portafolio.js"
       ],
       "exerciseCount": 4,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-mportafolio-guia-1",
@@ -7509,6 +7530,10 @@ window.BOOK_MANIFEST = {
     "data/anim/m12.json": "55189413",
     "data/anim/m13.json": "320de21f",
     "data/anim/m14.json": "56bbf260",
+    "data/anim/m15.json": "fc4f9d8a",
+    "data/anim/m16.json": "a22a7dbd",
+    "data/anim/m17.json": "6523f290",
+    "data/anim/m18.json": "3fad0458",
     "data/anim/m2.json": "8f72a002",
     "data/anim/m3.json": "3d989e2c",
     "data/anim/m4.json": "1de9336b",
@@ -7517,6 +7542,11 @@ window.BOOK_MANIFEST = {
     "data/anim/m7.json": "a59546ca",
     "data/anim/m8.json": "83b76c1b",
     "data/anim/m9.json": "290aaf1b",
+    "data/anim/mauto.json": "d1f0e3ea",
+    "data/anim/mdatos.json": "ec1572d8",
+    "data/anim/mdb.json": "6407c0a4",
+    "data/anim/mportafolio.json": "438cf0dd",
+    "data/anim/mweb.json": "836b1913",
     "data/exercises/mauto.js": "a8cdad3b",
     "data/exercises/mdatos.js": "192ee94d",
     "data/exercises/mdb.js": "bcfe4ea2",
@@ -7550,10 +7580,10 @@ window.BOOK_MANIFEST = {
     "data/mod12.js": "3da55c46",
     "data/mod13.js": "09f3d8ca",
     "data/mod14.js": "30041a50",
-    "data/mod15.js": "f40ebd18",
-    "data/mod16.js": "bf4bab89",
-    "data/mod17.js": "df78b21d",
-    "data/mod18.js": "8eef65ba",
+    "data/mod15.js": "9e20d185",
+    "data/mod16.js": "cb6ac525",
+    "data/mod17.js": "b3e78806",
+    "data/mod18.js": "8aa6988c",
     "data/mod1_part1.js": "e9d59553",
     "data/mod1_part2.js": "436dd7e0",
     "data/mod2_part1.js": "489e197e",
@@ -7572,12 +7602,12 @@ window.BOOK_MANIFEST = {
     "data/mod8_part2.js": "61cad7c2",
     "data/mod9_part1.js": "4df9fb32",
     "data/mod9_part2.js": "41a02a9e",
-    "data/mod_auto.js": "7e600be4",
-    "data/mod_datos.js": "8d88288c",
-    "data/mod_db.js": "5ff44ddd",
+    "data/mod_auto.js": "42303a21",
+    "data/mod_datos.js": "83fe3031",
+    "data/mod_db.js": "233e2b8c",
     "data/mod_evaluacion.js": "3b0cfb46",
-    "data/mod_portafolio.js": "6f977c5a",
-    "data/mod_web.js": "2dda629b",
+    "data/mod_portafolio.js": "4ff98032",
+    "data/mod_web.js": "b01fa03f",
     "data/search-index.json": "5e6c539b",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
@@ -7626,6 +7656,6 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod7.js": "3b64f6f7",
     "js/widgets/mod8.js": "f3c3d27f",
     "js/widgets/mod9.js": "2685c451",
-    "js/widgets/stepper.js": "88d66b09"
+    "js/widgets/stepper.js": "bac77a19"
   }
 };

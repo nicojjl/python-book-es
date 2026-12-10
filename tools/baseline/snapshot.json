@@ -1089,7 +1089,7 @@
       ]
     },
     "m15-leccion-5": {
-      "htmlSha256": "1703f0be57a7d15cfe7ceea131353d85cd2c9fdda74da106f7724b53a6c683ed",
+      "htmlSha256": "e0de93f1b9ccf5c0e27c8b5dabb124980d65faed8efb47b1246004e5c36300f8",
       "widgets": [
         "exercise:ej-e15-10",
         "exercise:ej-e15-11",
@@ -1119,7 +1119,7 @@
       ]
     },
     "m16-leccion-1": {
-      "htmlSha256": "5e51f8769f43de48332ebadf29ac1154d63f86b9a4dd49f59b6c9304d8732601",
+      "htmlSha256": "e6cbb1c156cf4762deaa8459d6c92e144b79e3fd23430b00c1e8f2f91f629641",
       "widgets": [
         "exercise:ej-e16-1",
         "exercise:ej-e16-2",
@@ -1144,7 +1144,7 @@
       ]
     },
     "m16-leccion-3": {
-      "htmlSha256": "0be1f428899a5ae0e83198b6a20966ea9a354f5bc55f929ab5d17889afb71051",
+      "htmlSha256": "b0f1f58b90887ecfaadfb29db5b9aa39914b888755f76112aa9b1b1263f5ffcd",
       "widgets": [
         "exercise:ej-e16-10",
         "exercise:ej-e16-7",
@@ -1210,7 +1210,7 @@
       ]
     },
     "m17-leccion-1": {
-      "htmlSha256": "1730d3c4329695fa129d03010f543b65f205caf1f167dba26551482beea86381",
+      "htmlSha256": "be7d9932cd36b20c1687032e3480aab9fb0395d181ef77022433a9e931bcad6c",
       "widgets": [
         "exercise:ej-e17-2",
         "exercise:ej-m17-1-2"
@@ -1235,7 +1235,7 @@
       ]
     },
     "m17-l4": {
-      "htmlSha256": "1cbad7cce2220047c364e539d62df555f58ad0fd504de2416e790444f8833b9a",
+      "htmlSha256": "fc7f0428cb9e05115c9fa315b1b86ca7218c3ea047620fdedbe0945546f1ea2d",
       "widgets": [
         "exercise:ej-e17-5",
         "exercise:ej-e17-6",
@@ -1270,7 +1270,7 @@
       ]
     },
     "m18-leccion-1": {
-      "htmlSha256": "308ec8d4b7d71981ff5767c853389ea80f36cec8cfb0d596f060829fa99d1bc5",
+      "htmlSha256": "7f8512dbdd499e9313af6e3d6720bfe0b223b7258028a0bed854151f41e4e9b9",
       "widgets": [
         "exercise:ej-m18-1-1",
         "exercise:ej-m18-1-2",
@@ -1295,7 +1295,7 @@
       ]
     },
     "m18-leccion-4": {
-      "htmlSha256": "d5e6711ef82d9b93b68c4e15f2b0b415e0bd9cc10a805234fc4429ca388a21f1",
+      "htmlSha256": "a562aeb4c23d8823e8f67288fd7a2cabebb85b6c9583f67c484d346d06134699",
       "widgets": [
         "exercise:ej-e18-3",
         "exercise:ej-m18-4-2",
@@ -1345,7 +1345,7 @@
       ]
     },
     "mdb-leccion-2": {
-      "htmlSha256": "a7899326a2df640b95a896b5d8844f90e41def5fa67ae3eb7fafa207796a699e",
+      "htmlSha256": "827a29d495c27c7e5a250b9736bb1ce6c6c5b3cf0320f64221d450ee292a546c",
       "widgets": [
         "exercise:ej-mdb-2-1",
         "exercise:ej-mdb-2-2",
@@ -1368,7 +1368,7 @@
       ]
     },
     "mdb-leccion-5": {
-      "htmlSha256": "fa294e4b7311790c0abd93b65bda923810c8f73238850c518d89ccccf3dfcde3",
+      "htmlSha256": "1468d0606842398295597938531e8df994d4e1d2fccac359a03fde2dd4220827",
       "widgets": [
         "exercise:ej-mdb-5-1",
         "exercise:ej-mdb-5-2",
@@ -1404,7 +1404,7 @@
       ]
     },
     "mauto-leccion-3": {
-      "htmlSha256": "348808222136a4920fdbcfdb3b3637baca2244d3294637e4982b4faefd7b83d1",
+      "htmlSha256": "6635b309141409b9031e40a7cbc59708594821f2440f6457ac4afff57d08a91e",
       "widgets": [
         "exercise:ej-mauto-3-1",
         "exercise:ej-mauto-3-2",
@@ -1455,7 +1455,7 @@
       ]
     },
     "mweb-leccion-3": {
-      "htmlSha256": "9152e06c020b31a1eab6636cbcee4b08281b73f2bea2305ce08d63ba7526eef7",
+      "htmlSha256": "67fc12fcb3978bd9071c0ffce82f038bcd6de004b11e520abe9794bacc212373",
       "widgets": [
         "exercise:ej-mweb-3-1",
         "exercise:ej-mweb-3-2",
@@ -1498,7 +1498,7 @@
       ]
     },
     "mdatos-leccion-2": {
-      "htmlSha256": "2e30896d81ba0761a5076188e11aed81bb51695ab8cbcd1b1b9c3784fc8229e1",
+      "htmlSha256": "aa9077b50f53141da862b42e616511701b5c9011a691977c9a6c0c297a2dc4ee",
       "widgets": [
         "exercise:ej-mdatos-2-1",
         "exercise:ej-mdatos-2-2",
@@ -1542,7 +1542,7 @@
       ]
     },
     "mportafolio-guia": {
-      "htmlSha256": "7e6790b870c766231352eb79ba7039809ffb695dcee61a4ded5ba6b5d09c4c4a",
+      "htmlSha256": "c713cd96a6f05c12c6e634d9294ac7508e874c1d6d7500ca1b33850bb366fe40",
       "widgets": [
         "exercise:ej-mportafolio-1",
         "exercise:ej-mportafolio-2",
@@ -2697,6 +2697,7 @@
       ".sort-step-cell.is-sorted",
       ".sort-step-cell.is-swapping",
       ".sr-only",
+      ".stepper-alternative",
       ".stepper-code code",
       ".stepper-controls",
       ".stepper-controls select",

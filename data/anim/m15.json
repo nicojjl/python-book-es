@@ -1,0 +1,12 @@
+[
+  {"id":"m15-flujo-cambio","title":"Del cambio de código a la revisión","kind":"flow","code":[],"tableAlternative":true,
+    "steps": [
+      {"say":"El equipo cambia el cálculo de descuentos.","items":[{"label":"Cambio","detail":"calculadora.py: modifica el cálculo","active":true},{"label":"Pruebas","detail":"Pendiente","active":false},{"label":"Linter","detail":"Pendiente","active":false},{"label":"Revisión","detail":"Pendiente","active":false}]},
+      {"say":"La prueba simulada detecta una discrepancia.","items":[{"label":"Cambio","detail":"Cambio listo","active":false},{"label":"Pruebas","detail":"test_descuento: esperado 90, obtenido 100","active":true},{"label":"Linter","detail":"Pendiente","active":false},{"label":"Revisión","detail":"Pendiente","active":false}],"predict":{"q":"¿Qué conviene corregir primero?","options":["La regla que calcula el descuento","La descripción de la revisión","El nombre de la rama"],"answer":0,"why":"La diferencia entre el resultado esperado y el obtenido señala un fallo de comportamiento."}},
+      {"say":"Tras corregir la regla, las pruebas simuladas pasan.","items":[{"label":"Cambio","detail":"Descuento aplicado","active":false},{"label":"Pruebas","detail":"Pruebas: aprobadas","active":true},{"label":"Linter","detail":"Pendiente","active":false},{"label":"Revisión","detail":"Pendiente","active":false}]},
+      {"say":"El linter simulado indica archivo, línea y motivo.","items":[{"label":"Cambio","detail":"Regla corregida","active":false},{"label":"Pruebas","detail":"Pruebas: aprobadas","active":false},{"label":"Linter","detail":"calculadora.py:4 · F401: import sin usar","active":true},{"label":"Revisión","detail":"Pendiente","active":false}]},
+      {"say":"Retirar el import innecesario resuelve el diagnóstico.","items":[{"label":"Cambio","detail":"Cambio listo","active":false},{"label":"Pruebas","detail":"Pruebas: aprobadas","active":false},{"label":"Linter","detail":"Linter: aprobado","active":true},{"label":"Revisión","detail":"Pendiente","active":false}]},
+      {"say":"La revisión compara la intención con el cambio y sus pruebas.","items":[{"label":"Cambio","detail":"Cambio listo","active":false},{"label":"Pruebas","detail":"Pruebas: aprobadas","active":false},{"label":"Linter","detail":"Linter: aprobado","active":false},{"label":"Revisión","detail":"Revisor: comprueba el caso de descuento cero","active":true}]}
+    ]
+  }
+]

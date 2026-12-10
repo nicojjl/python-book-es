@@ -1092,6 +1092,10 @@ legend.quiz-question-title {
 .stepper-table {
   overflow-x: auto;
 }
+.stepper-alternative {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
 .stepper-status {
   margin-block: .8rem;
 }

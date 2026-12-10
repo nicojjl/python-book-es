@@ -1,0 +1,12 @@
+[
+  {"id":"mweb-peticion","title":"Lee la respuesta de una petición simulada","kind":"compare","code":[],
+    "steps": [
+      {"say":"Compara dos rutas locales del simulador.","items":[{"label":"200 · recurso encontrado","detail":"GET /productos/7?moneda=CLP"},{"label":"404 · recurso ausente","detail":"GET /productos/99?moneda=CLP"}]},
+      {"say":"La ruta identifica el producto y la consulta fija la moneda.","items":[{"label":"200 · recurso encontrado","detail":"id = 7; moneda = CLP"},{"label":"404 · recurso ausente","detail":"id = 99; moneda = CLP"}]},
+      {"say":"El simulador devuelve su código de estado.","items":[{"label":"200 · recurso encontrado","detail":"200 OK"},{"label":"404 · recurso ausente","detail":"404 Not Found"}],"predict":{"q":"¿Puede una respuesta 404 tener un cuerpo JSON?","options":["Sí, con información del error","No, solo 200 admite JSON"],"answer":0,"why":"El código de estado y el formato del cuerpo son datos independientes."}},
+      {"say":"Los dos cuerpos contienen JSON con funciones distintas.","items":[{"label":"200 · recurso encontrado","detail":"{\"precio\": 3500, \"moneda\": \"CLP\"}"},{"label":"404 · recurso ausente","detail":"{\"error\": \"producto no encontrado\"}"}]},
+      {"say":"El cliente comprueba el estado antes de usar los campos.","items":[{"label":"200 · recurso encontrado","detail":"Lee precio y moneda"},{"label":"404 · recurso ausente","detail":"Muestra el mensaje de error"}]},
+      {"say":"La interfaz informa el resultado sin llamar a una red real.","items":[{"label":"200 · recurso encontrado","detail":"Precio: 3.500 CLP"},{"label":"404 · recurso ausente","detail":"Producto no encontrado"}]}
+    ]
+  }
+]

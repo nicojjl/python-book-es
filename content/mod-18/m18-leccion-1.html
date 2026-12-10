@@ -93,6 +93,8 @@ for caso in [("cpu", 4), ("io", 50), ("io", 5), ("cpu", 1)]:
 <div class="callout callout-info">
   <strong>Mini banco: paso 1.</strong> Partiendo del importador de extractos del Módulo 17, en Mini Banco v6 recibiremos extractos de múltiples sucursales a la vez: la lectura de sucursales es <em>I/O-bound</em> (ideal para <code>asyncio</code>), mientras que actualizar el saldo compartido en <code>IndiceCuentas</code> exige sincronización explícita para no perder movimientos.
 </div>
+<div class="pb-stepper" data-anim="m18-secuencial-vs-concurrente"></div>
+
 <section class="quiz-container" aria-label="Comprueba lo aprendido">
 <h2>Comprueba lo aprendido</h2>
 <div class="quiz-question" data-answer="a">

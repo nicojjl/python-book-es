@@ -1,0 +1,12 @@
+[
+  {"id":"mdatos-limpieza","title":"De la fila original al total por grupo","kind":"table","code":[],
+    "steps": [
+      {"say":"Cada fila mantiene un identificador antes de transformar los datos.","columns":["Fila original","Rubro","Monto","Detalle"],"rows":[["F1","\" Té \"",10,"Original"],["F2","\"TE\"",5,"Original"],["F3","\"Café\"",7,"Original"],["F4","\"Té\"","—","Monto vacío"]]},
+      {"say":"Quitamos espacios y asociamos las variantes «te» y «té» a la etiqueta «té».","columns":["Fila original","Rubro","Monto","Detalle"],"rows":[["F1","té",10,"Válida"],["F2","té",5,"Válida"],["F3","café",7,"Válida"],["F4","té","—","Monto vacío"]]},
+      {"say":"El monto ausente se excluye del cálculo, dejando registro del motivo.","columns":["Fila original","Rubro","Monto","Detalle"],"rows":[["F1","té",10,"Válida"],["F2","té",5,"Válida"],["F3","café",7,"Válida"]],"predict":{"q":"¿Qué filas aportan al total de té?","options":["F1 y F2","F1, F2 y F4","Solo F4"],"answer":0,"why":"F1 y F2 tienen rubro té y un monto válido. F4 queda fuera por faltar el monto."}},
+      {"say":"Agrupa los montos válidos sin perder las filas de origen.","columns":["Fila original","Rubro","Monto","Detalle"],"rows":[["F1 + F2","té",15,"10 + 5"],["F3","café",7,"7"]]},
+      {"say":"El total de té es quince y puede reconstruirse desde F1 y F2.","columns":["Fila original","Rubro","Monto","Detalle"],"rows":[["F1 + F2","té",15,"10 + 5"],["F3","café",7,"7"]]},
+      {"say":"Vuelve a las filas originales para comprobar de dónde salen los sumandos.","columns":["Fila original","Rubro","Monto","Detalle"],"rows":[["F1","\" Té \"",10,"Original"],["F2","\"TE\"",5,"Original"]]}
+    ]
+  }
+]

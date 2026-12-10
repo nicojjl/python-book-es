@@ -1,0 +1,22 @@
+[
+  {"id":"mdb-sql-etapas","title":"Cómo se transforma una consulta SQL","kind":"flow","code":[],"tableAlternative":true,
+    "steps": [
+      {"say":"La consulta suma ventas confirmadas por rubro.","items":[{"label":"Consulta","detail":"SELECT rubro, SUM(monto) FROM ventas WHERE estado = 'OK' GROUP BY rubro","active":true},{"label":"WHERE: mantener","detail":"Pendiente","active":false},{"label":"GROUP BY: formar grupos","detail":"Pendiente","active":false},{"label":"SELECT: sumar","detail":"Pendiente","active":false}]},
+      {"kind":"table","say":"La tabla tiene cuatro filas de ejemplo.","columns":["Fila","Rubro","Monto","Estado"],"rows":[[1,"té",10,"OK"],[2,"té",5,"ANULADA"],[3,"café",7,"OK"],[4,"té",8,"OK"]]},
+      {"kind":"table","say":"WHERE excluye la fila anulada antes de agrupar.","columns":["Fila","Rubro","Monto","Estado"],"rows":[[1,"té",10,"OK"],[3,"café",7,"OK"],[4,"té",8,"OK"]],"predict":{"q":"¿Cuánto aportará la fila 2 al total de té?","options":["5","0","13"],"answer":1,"why":"La fila anulada se elimina antes de calcular las sumas."}},
+      {"kind":"table","say":"GROUP BY reúne las filas restantes con el mismo rubro.","columns":["Rubro","Filas","Montos"],"rows":[["té","1 y 4","10 y 8"],["café","3","7"]]},
+      {"kind":"table","say":"SUM calcula un total por grupo.","columns":["Rubro","Montos","SUM(monto)"],"rows":[["té","10 + 8",18],["café","7",7]]},
+      {"kind":"table","say":"La salida tiene dos filas, una por rubro.","columns":["Rubro","SUM(monto)"],"rows":[["café",7],["té",18]]}
+    ]
+  },
+  {"id":"mdb-transaccion","title":"Qué persiste con COMMIT o ROLLBACK","kind":"compare","code":[],
+    "steps": [
+      {"say":"La cuenta tiene cien unidades en la base simulada.","items":[{"label":"COMMIT","detail":"Saldo confirmado: 100"},{"label":"ROLLBACK","detail":"Saldo confirmado: 100"}]},
+      {"say":"BEGIN inicia una transacción en cada escenario.","items":[{"label":"COMMIT","detail":"BEGIN"},{"label":"ROLLBACK","detail":"BEGIN"}]},
+      {"say":"El UPDATE cambia el saldo visible dentro de la transacción.","items":[{"label":"COMMIT","detail":"UPDATE: 120 provisional"},{"label":"ROLLBACK","detail":"UPDATE: 120 provisional"}],"predict":{"q":"¿Qué saldo queda después de ROLLBACK?","options":["120","0","100"],"answer":2,"why":"ROLLBACK deshace el cambio provisional y conserva el último estado confirmado."}},
+      {"say":"Los escenarios cierran la transacción de formas distintas.","items":[{"label":"COMMIT","detail":"COMMIT confirma el cambio"},{"label":"ROLLBACK","detail":"ROLLBACK deshace el cambio"}]},
+      {"say":"Una lectura posterior muestra el estado confirmado.","items":[{"label":"COMMIT","detail":"Saldo guardado: 120"},{"label":"ROLLBACK","detail":"Saldo guardado: 100"}]},
+      {"say":"El mismo UPDATE tuvo persistencia distinta según el cierre.","items":[{"label":"COMMIT","detail":"Cambio conservado: +20"},{"label":"ROLLBACK","detail":"Cambio descartado"}]}
+    ]
+  }
+]

@@ -60,14 +60,19 @@
     if (kind === "flow" || kind === "timeline") {
       const list = text("ol", "", "stepper-" + kind);
       const endTime = kind === "timeline" ? Math.max(...step.items.map(({ end }) => end)) : 0;
-      step.items.forEach(({ label, detail, active, start, end }, index) => {
+      step.items.forEach(({ label, detail, active, start, end, underline }, index) => {
         const item = text("li", "");
         if (kind === "flow" && index > 0) {
           const arrow = text("span", "↓", "stepper-flow-arrow");
           arrow.setAttribute("aria-hidden", "true");
           item.append(arrow);
         }
-        item.append(text("strong", label), text("span", detail));
+        const description = text("span", detail);
+        if (underline) {
+          const offset = detail.indexOf(underline);
+          description.replaceChildren(detail.slice(0, offset), text("u", underline), detail.slice(offset + underline.length));
+        }
+        item.append(text("strong", label), description);
         if (kind === "timeline") {
           const bar = text("div", "", "stepper-track");
           const segment = text("span", "", "stepper-segment");
@@ -81,6 +86,16 @@
         list.append(item);
       });
       host.append(list);
+      if (animation.tableAlternative) {
+        const timeline = kind === "timeline";
+        const alternative = text("details", "", "stepper-alternative");
+        alternative.append(text("summary", "Ver este paso en tabla"));
+        const columns = ["Etapa", "Detalle", ...(timeline ? ["Inicio", "Fin"] : []), "Estado"];
+        const rows = step.items.map(({ label, detail, active, start, end }) =>
+          [label, detail, ...(timeline ? [start, end] : []), active ? "En foco" : ""]);
+        renderTable(alternative, columns, rows);
+        host.append(alternative);
+      }
       return;
     }
 
@@ -95,15 +110,19 @@
       return;
     }
 
+    renderTable(host, step.columns, step.rows);
+  }
+
+  function renderTable(host, columns, rows) {
     const table = document.createElement("table");
     const head = table.createTHead().insertRow();
-    for (const label of step.columns) {
+    for (const label of columns) {
       const cell = text("th", label);
       cell.scope = "col";
       head.append(cell);
     }
     const body = table.createTBody();
-    for (const row of step.rows) {
+    for (const row of rows) {
       const rowNode = body.insertRow();
       for (const value of row) rowNode.insertCell().textContent = String(value);
     }
@@ -259,8 +278,11 @@
 
     function draw() {
       const step = animation.steps[index];
+      const tableOpen = view.querySelector(".stepper-alternative")?.open;
       view.replaceChildren();
       renderData(view, animation, step);
+      const alternative = view.querySelector(".stepper-alternative");
+      if (alternative && tableOpen) alternative.open = true;
       announcement.textContent = "Paso " + (index + 1) + " de " + animation.steps.length + ". " + step.say;
       markers.forEach((marker, i) => {
         if (i === index) marker.setAttribute("aria-current", "step");

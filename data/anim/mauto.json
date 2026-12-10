@@ -1,0 +1,12 @@
+[
+  {"id":"mauto-flujo","title":"Sigue una automatización desde sus argumentos","kind":"flow","code":[],"tableAlternative":true,
+    "steps": [
+      {"say":"El programa simulado recibe las rutas de origen y destino.","items":[{"label":"Argumentos","detail":"--origen ventas.csv --destino respaldo.csv","active":true},{"label":"Archivo de entrada","detail":"Pendiente","active":false},{"label":"Acción","detail":"Pendiente","active":false},{"label":"Salida","detail":"Pendiente","active":false}]},
+      {"say":"Antes de copiar, se comprueba si existe el archivo.","items":[{"label":"Argumentos","detail":"Argumentos válidos","active":false},{"label":"Archivo de entrada","detail":"Buscar ventas.csv","active":true},{"label":"Acción","detail":"Pendiente","active":false},{"label":"Salida","detail":"Pendiente","active":false}],"predict":{"q":"¿Qué debe pasar si falta ventas.csv?","options":["Crear un respaldo vacío","Avisar y salir sin copiar","Borrar el destino"],"answer":1,"why":"Si falta la entrada, el programa debe explicar el fallo sin alterar el destino."}},
+      {"say":"En ese caso, la acción se omite.","items":[{"label":"Argumentos","detail":"Argumentos válidos","active":false},{"label":"Archivo de entrada","detail":"ventas.csv no existe","active":false},{"label":"Acción","detail":"Copia omitida","active":true},{"label":"Salida","detail":"Pendiente","active":false}]},
+      {"say":"El error va a stderr y el código de salida es distinto de cero.","items":[{"label":"Argumentos","detail":"Argumentos válidos","active":false},{"label":"Archivo de entrada","detail":"Origen ausente","active":false},{"label":"Acción","detail":"Sin cambios","active":false},{"label":"Salida","detail":"stderr: «Falta ventas.csv» · código 1","active":true}]},
+      {"say":"Con un origen válido, se puede copiar al destino.","items":[{"label":"Argumentos","detail":"Argumentos válidos","active":false},{"label":"Archivo de entrada","detail":"ventas.csv existe","active":false},{"label":"Acción","detail":"Copiar a respaldo.csv","active":true},{"label":"Salida","detail":"Pendiente","active":false}]},
+      {"say":"La salida exitosa informa que quedó listo el respaldo.","items":[{"label":"Argumentos","detail":"Argumentos válidos","active":false},{"label":"Archivo de entrada","detail":"Origen disponible","active":false},{"label":"Acción","detail":"Copia completada","active":false},{"label":"Salida","detail":"stdout: «Respaldo listo» · código 0","active":true}]}
+    ]
+  }
+]

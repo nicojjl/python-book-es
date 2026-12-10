@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "e701d5e57d";
+const CACHE_VERSION = "4b3b9b03db";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,7 +29,7 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=e46260db",
+  "data/manifest.js?v=b6d60c85",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/html.js?v=0f1fdb13",
@@ -52,7 +52,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=f4fb6ce8",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=0c4f01cc"
+  "styles.css?v=cd9f42d0"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -362,6 +362,10 @@ const OFFLINE_DATA_ASSETS = [
   "data/anim/m12.json?v=55189413",
   "data/anim/m13.json?v=320de21f",
   "data/anim/m14.json?v=56bbf260",
+  "data/anim/m15.json?v=fc4f9d8a",
+  "data/anim/m16.json?v=a22a7dbd",
+  "data/anim/m17.json?v=6523f290",
+  "data/anim/m18.json?v=3fad0458",
   "data/anim/m2.json?v=8f72a002",
   "data/anim/m3.json?v=3d989e2c",
   "data/anim/m4.json?v=1de9336b",
@@ -370,6 +374,11 @@ const OFFLINE_DATA_ASSETS = [
   "data/anim/m7.json?v=a59546ca",
   "data/anim/m8.json?v=83b76c1b",
   "data/anim/m9.json?v=290aaf1b",
+  "data/anim/mauto.json?v=d1f0e3ea",
+  "data/anim/mdatos.json?v=ec1572d8",
+  "data/anim/mdb.json?v=6407c0a4",
+  "data/anim/mportafolio.json?v=438cf0dd",
+  "data/anim/mweb.json?v=836b1913",
   "data/exercises/mauto.js?v=a8cdad3b",
   "data/exercises/mdatos.js?v=192ee94d",
   "data/exercises/mdb.js?v=bcfe4ea2",
@@ -403,10 +412,10 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod12.js?v=3da55c46",
   "data/mod13.js?v=09f3d8ca",
   "data/mod14.js?v=30041a50",
-  "data/mod15.js?v=f40ebd18",
-  "data/mod16.js?v=bf4bab89",
-  "data/mod17.js?v=df78b21d",
-  "data/mod18.js?v=8eef65ba",
+  "data/mod15.js?v=9e20d185",
+  "data/mod16.js?v=cb6ac525",
+  "data/mod17.js?v=b3e78806",
+  "data/mod18.js?v=8aa6988c",
   "data/mod1_part1.js?v=e9d59553",
   "data/mod1_part2.js?v=436dd7e0",
   "data/mod2_part1.js?v=489e197e",
@@ -425,12 +434,12 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod8_part2.js?v=61cad7c2",
   "data/mod9_part1.js?v=4df9fb32",
   "data/mod9_part2.js?v=41a02a9e",
-  "data/mod_auto.js?v=7e600be4",
-  "data/mod_datos.js?v=8d88288c",
-  "data/mod_db.js?v=5ff44ddd",
+  "data/mod_auto.js?v=42303a21",
+  "data/mod_datos.js?v=83fe3031",
+  "data/mod_db.js?v=233e2b8c",
   "data/mod_evaluacion.js?v=3b0cfb46",
-  "data/mod_portafolio.js?v=6f977c5a",
-  "data/mod_web.js?v=2dda629b",
+  "data/mod_portafolio.js?v=4ff98032",
+  "data/mod_web.js?v=b01fa03f",
   "data/search-index.json?v=5e6c539b",
   "data/solutions/mauto.js?v=fbfe1094",
   "data/solutions/mdatos.js?v=0f583876",
@@ -479,7 +488,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=3b64f6f7",
   "js/widgets/mod8.js?v=f3c3d27f",
   "js/widgets/mod9.js?v=2685c451",
-  "js/widgets/stepper.js?v=88d66b09"
+  "js/widgets/stepper.js?v=bac77a19"
 ];
 
 async function safeCachePut(cache, req, res) {

@@ -1,0 +1,32 @@
+[
+  {"id":"m16-busqueda-lineal-vs-binaria","title":"Busca 14 de dos maneras","kind":"compare","code":[],
+    "steps": [
+      {"say":"Ambas búsquedas reciben la misma lista ordenada.","items":[{"label":"Búsqueda lineal","detail":"[2, 4, 6, 8, 10, 12, 14, 16]\nComparaciones: 0"},{"label":"Búsqueda binaria","detail":"[2, 4, 6, 8, 10, 12, 14, 16]\nComparaciones: 0"}]},
+      {"say":"La lineal empieza por dos; la binaria prueba el punto medio inferior.","items":[{"label":"Búsqueda lineal","detail":"2 ≠ 14\nComparaciones: 1"},{"label":"Búsqueda binaria","detail":"8 < 14\nDescarta [2, 4, 6, 8]\nComparaciones: 1"}],"predict":{"q":"¿Dónde puede quedar 14 después de comparar con 8?","options":["En [2, 4, 6, 8]","En [10, 12, 14, 16]","En cualquiera de las dos mitades"],"answer":1,"why":"Como la lista está ordenada, todos los valores a la izquierda de 8 son menores que 14."}},
+      {"say":"La lineal avanza una posición; la binaria vuelve a dividir su intervalo.","items":[{"label":"Búsqueda lineal","detail":"4 ≠ 14\nComparaciones: 2"},{"label":"Búsqueda binaria","detail":"12 < 14\nDescarta [10, 12]\nComparaciones: 2"}]},
+      {"say":"La binaria encuentra catorce en su tercera comparación.","items":[{"label":"Búsqueda lineal","detail":"6 ≠ 14\nComparaciones: 3"},{"label":"Búsqueda binaria","detail":"14 = 14\nEncontrado en el índice 6\nComparaciones: 3"}]},
+      {"say":"La lineal todavía revisa tres candidatos antes del objetivo.","items":[{"label":"Búsqueda lineal","detail":"8, 10 y 12 ≠ 14\nComparaciones: 6"},{"label":"Búsqueda binaria","detail":"Resultado disponible\nComparaciones: 3"}]},
+      {"say":"Las dos llegan al mismo índice por recorridos distintos.","items":[{"label":"Búsqueda lineal","detail":"14 = 14\nÍndice 6; 7 comparaciones"},{"label":"Búsqueda binaria","detail":"Índice 6; 3 comparaciones"}]}
+    ]
+  },
+  {"id":"m16-ordenamiento","title":"Burbuja: comparaciones e intercambios","kind":"table","code":[],
+    "steps": [
+      {"say":"Primero compara el par 4 y 2.","columns":["Lista","Operación","Comparaciones","Intercambios"],"rows":[["[4, 2, 3, 1]","4 > 2","1","0"]]},
+      {"say":"El primer intercambio lleva el cuatro hacia la derecha.","columns":["Lista","Operación","Comparaciones","Intercambios"],"rows":[["[2, 4, 3, 1]","↔ 4 y 2 intercambiados","1","1"]]},
+      {"say":"Compara el cuatro con el tres e intercámbialos.","columns":["Lista","Operación","Comparaciones","Intercambios"],"rows":[["[2, 3, 4, 1]","↔ 4 y 3 intercambiados","2","2"]]},
+      {"say":"Intercambia el cuatro con el uno al cerrar la primera pasada.","columns":["Lista","Operación","Comparaciones","Intercambios"],"rows":[["[2, 3, 1, 4]","↔ 4 y 1 intercambiados","3","3"]],"predict":{"q":"¿Cuál valor ya está en su posición final?","options":["1","3","4"],"answer":2,"why":"El mayor de la zona pendiente se desplaza hasta el extremo derecho en la primera pasada."}},
+      {"say":"Dos y tres ya están en orden; luego tres y uno se intercambian.","columns":["Lista","Operación","Comparaciones","Intercambios"],"rows":[["[2, 1, 3, 4]","↔ 3 y 1; 2 y 3 sin cambios","5","4"]]},
+      {"say":"El último intercambio ordena el par inicial.","columns":["Lista","Operación","Comparaciones","Intercambios"],"rows":[["[1, 2, 3, 4]","↔ 2 y 1 intercambiados","6","5"]]}
+    ]
+  },
+  {"id":"m16-bigo-contador","title":"Cuenta operaciones, no segundos","kind":"table","code":[],
+    "steps": [
+      {"say":"Un recorrido lineal compara una vez cada elemento hasta hallar el objetivo.","columns":["n","Objetivo −1","Comparaciones"],"rows":[[10,"Pendiente",0]]},
+      {"say":"Con diez elementos y objetivo ausente, se realizan diez comparaciones.","columns":["n","Objetivo −1","Comparaciones"],"rows":[[10,"No está",10]]},
+      {"say":"Multiplicar el tamaño por diez multiplica el trabajo por diez.","columns":["n","Objetivo −1","Comparaciones"],"rows":[[10,"No está",10],[100,"No está",100]],"predict":{"q":"¿Cuántas comparaciones hará al recorrer mil elementos sin éxito?","options":["100","1.000","1.000.000"],"answer":1,"why":"Con el objetivo ausente, el bucle prueba los n elementos."}},
+      {"say":"Las tres entradas hacen el mismo trabajo por elemento.","columns":["n","Objetivo −1","Comparaciones"],"rows":[[10,"No está",10],[100,"No está",100],[1000,"No está",1000]]},
+      {"say":"El número de comparaciones del caso elegido es exactamente n.","columns":["n","Objetivo −1","Comparaciones"],"rows":[[10,"No está",10],[100,"No está",100],[1000,"No está",1000]]},
+      {"say":"La operación contada crece linealmente: O(n).","columns":["n","Objetivo −1","Comparaciones"],"rows":[[10,"No está",10],[100,"No está",100],[1000,"No está",1000]]}
+    ]
+  }
+]
