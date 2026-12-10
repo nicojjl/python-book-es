@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const STORAGE_MOTION = "pybook_motion_v1";
   const STORAGE_THEME = "pybook_theme";
   const STORAGE_FOV = "pybook_reading_fov_v1";
   const STORAGE_READING = "pybook_reading_prefs_v1";
@@ -110,6 +111,35 @@
     els.themeMenu.classList.add("hidden");
     els.themeToggle.setAttribute("aria-expanded", "false");
     if (returnFocus) els.themeToggle.focus();
+  }
+
+  function initMotion() {
+    const button = document.getElementById("motion-toggle");
+    if (!button) return;
+    const system = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let userDisabled = PyBook.storage.get(STORAGE_MOTION, false) === true;
+
+    function syncMotion() {
+      const enabled = !userDisabled && !system.matches;
+      document.documentElement.toggleAttribute("data-motion-off", !enabled);
+      button.setAttribute("aria-pressed", String(enabled));
+      button.title = enabled ? "Desactivar animaciones" : "Activar animaciones";
+      if (system.matches) {
+        button.title = "Animaciones desactivadas por la preferencia del sistema";
+        button.setAttribute("aria-disabled", "true");
+      } else {
+        button.removeAttribute("aria-disabled");
+      }
+    }
+
+    system.addEventListener("change", syncMotion);
+    button.addEventListener("click", () => {
+      if (system.matches) return;
+      userDisabled = !userDisabled;
+      PyBook.storage.set(STORAGE_MOTION, userDisabled);
+      syncMotion();
+    });
+    syncMotion();
   }
 
   function initTheme() {
@@ -275,6 +305,7 @@
     applyTheme,
     closeThemeMenu,
     initTheme,
+    initMotion,
     applyReadingFov,
     closeFovMenu,
     initReadingFov,

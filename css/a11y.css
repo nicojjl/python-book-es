@@ -51,7 +51,22 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+    scale: none !important;
   }
+}
+
+:root[data-motion-off] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion-off] *,
+:root[data-motion-off] *::before,
+:root[data-motion-off] *::after {
+  animation: none !important;
+  transition: none !important;
+  scale: none !important;
 }
 
 @media (forced-colors: active) {

@@ -354,7 +354,6 @@ body {
   font-size: 18px;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 a {
@@ -378,6 +377,14 @@ a:hover {
   min-height: 100vh;
 }
 
+/* Movimiento de interfaz, sincronizado por el navegador con la pantalla. */
+:root {
+  --ui-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ui-press-time: 120ms;
+  --ui-panel-time: 180ms;
+  --ui-sidebar-time: 220ms;
+}
+
 /* Sidebar */
 .sidebar {
   width: 292px;
@@ -391,11 +398,18 @@ a:hover {
   top: 0;
   height: 100vh;
   z-index: 30;
-  transition: margin-left 0.22s ease, transform 0.22s ease;
+  transition: transform var(--ui-sidebar-time) var(--ui-ease-out),
+    visibility 0s;
 }
 
-body.sidebar-collapsed .sidebar {
-  margin-left: -292px;
+@media (min-width: 901px) {
+  body.sidebar-collapsed .sidebar {
+    margin-right: -292px;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s, var(--ui-sidebar-time);
+  }
 }
 
 .sidebar-header {
@@ -943,11 +957,16 @@ body.sidebar-collapsed .sidebar {
     left: 0;
     top: 0;
     transform: translateX(-100%);
-    margin-left: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s, var(--ui-sidebar-time);
   }
 
   body.sidebar-open-mobile .sidebar {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .content-area {
@@ -978,28 +997,9 @@ body.sidebar-collapsed .sidebar {
 /* ==========================================================================
    Profundidad de la barra lateral y animaciones fluidas de izquierda a derecha
    ========================================================================== */
-@keyframes pySweepLeftToRight {
-  0% {
-    opacity: 0;
-    transform: translateX(-22px);
-    clip-path: inset(0 100% 0 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes pySlideFromLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+@keyframes ui-panel-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .sidebar {
@@ -1010,18 +1010,6 @@ body.sidebar-collapsed .sidebar {
     rgba(0, 0, 0, 0.1) 100%
   );
   box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18), inset -1px 0 0 rgba(255, 255, 255, 0.04);
-  transition:
-    margin-left 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.26s ease,
-    box-shadow 0.3s ease;
-  will-change: transform, margin-left;
-}
-
-body.sidebar-collapsed .sidebar {
-  opacity: 0;
-  transform: translateX(-24px);
-  box-shadow: none;
 }
 
 .sidebar-header {
@@ -1052,142 +1040,57 @@ body.sidebar-collapsed .sidebar {
   background: rgba(255, 255, 255, 0.35);
 }
 
-.sidebar-progress-fill {
-  transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+/* Los paneles se muestran de inmediato y se asientan en un solo movimiento. */
+:is(.theme-menu, .search-bar, .pomodoro-menu, .fov-menu, .pomo-side-panel):not(.hidden),
+.sidebar-tools[open] > .sidebar-tools-content,
+.listening-summary-drawer [data-listening-summary]:not([hidden]),
+.listening-transcript[open] > ol {
+  animation: ui-panel-in var(--ui-panel-time) var(--ui-ease-out);
+  transform-origin: top center;
 }
 
-.sidebar-overlay {
-  backdrop-filter: blur(2px);
-  transition: opacity 0.26s ease;
-}
-
-.nav-item,
-.nav-row,
-.nav-sub-link {
-  position: relative;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.16s ease;
-}
-
-.nav-item:hover,
-.nav-row:hover,
-.nav-sub-link:hover {
-  transform: translateX(4px);
-}
-
-.nav-item:active,
-.nav-row:active,
-.nav-sub-link:active {
-  transform: translateX(2px) scale(0.99);
-}
-
-.nav-item.active,
-.nav-row.active {
-  box-shadow: inset 3px 0 0 var(--sidebar-active-fg);
-}
-
-.nav-toggle-caret {
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease, background-color 0.15s ease;
-}
-
-/* Hijos del acordeón del índice salen suavemente de izquierda a derecha */
-.nav-group.is-expanded > .nav-children {
-  animation: pySlideFromLeft 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.sidebar-footer {
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.14), transparent);
-}
-
-.reset-link {
-  transition: color 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease;
-}
-
-.reset-link:hover {
-  transform: translateX(3px);
-}
-
-.reset-link:active {
-  transform: scale(0.97);
-}
-
-/* Botones de la barra superior y micro-animación de las 3 líneas */
+:where(button, summary, input[type="button"], input[type="submit"], a[role="button"]),
 .icon-btn {
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.16s ease;
+  transition: scale var(--ui-press-time) var(--ui-ease-out);
 }
 
-.icon-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+:where(button, summary, input[type="button"], input[type="submit"], a[role="button"]):active:not(:disabled, [aria-disabled="true"]) {
+  scale: .96;
 }
 
-.icon-btn:active {
-  transform: translateY(0) scale(0.92);
-  box-shadow: none;
+button.icon-btn:active:not([aria-disabled="true"]) {
+  scale: .9;
+}
+
+.icon-btn.external-link {
+  transition: none;
+}
+
+#motion-toggle[aria-pressed="true"] .motion-slash {
+  display: none;
+}
+
+#motion-toggle[aria-pressed="false"] {
+  background: var(--inline-code-bg);
 }
 
 #sidebar-toggle svg line {
   transform-box: fill-box;
   transform-origin: left center;
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+  transition: transform var(--ui-press-time) var(--ui-ease-out);
 }
 
-#sidebar-toggle:hover svg line:nth-child(1) {
-  transform: translateX(2px);
+@media (min-width: 901px) {
+  body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
+    transform: scaleX(.76);
+  }
 }
 
-#sidebar-toggle:hover svg line:nth-child(2) {
-  transform: scaleX(0.82) translateX(2px);
+@media (max-width: 900px) {
+  body.sidebar-open-mobile #sidebar-toggle svg line:nth-child(2) {
+    transform: scaleX(.76);
+  }
 }
-
-#sidebar-toggle:hover svg line:nth-child(3) {
-  transform: translateX(2px);
-}
-
-body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
-  transform: scaleX(0.76);
-}
-
-/* Menú de temas (#theme-menu), buscador (#search-bar) y Pomodoro salen de izquierda a derecha */
-.theme-menu:not(.hidden) {
-  animation: pySweepLeftToRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transform-origin: left top;
-}
-
-.theme-menu:not(.hidden) .theme-option {
-  animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.theme-menu:not(.hidden) .theme-option:nth-child(1) { animation-delay: 20ms; }
-.theme-menu:not(.hidden) .theme-option:nth-child(2) { animation-delay: 45ms; }
-.theme-menu:not(.hidden) .theme-option:nth-child(3) { animation-delay: 70ms; }
-.theme-menu:not(.hidden) .theme-option:nth-child(4) { animation-delay: 95ms; }
-
-.search-bar:not(.hidden) {
-  animation: pySweepLeftToRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transform-origin: left center;
-}
-
-.search-bar:not(.hidden) .search-inner {
-  animation: pySlideFromLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.search-results:not(.hidden) {
-  animation: pySlideFromLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.pomodoro-menu:not(.hidden) {
-  animation: pySweepLeftToRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transform-origin: left top;
-}
-
 
 /* ==========================================================================
    Selector de Ancho de Página (FOV) en la barra superior
@@ -1229,7 +1132,6 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
   box-shadow: var(--shadow);
   padding: 12px 14px;
   z-index: 40;
-  animation: pySlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .fov-menu-header {
@@ -1343,7 +1245,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle svg line:nth-child(2) {
   border-radius: 12px;
   box-shadow: var(--shadow);
   padding: 18px 20px;
-  animation: pySlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ui-panel-in var(--ui-panel-time) var(--ui-ease-out);
 }
 
 .leitner-header {
@@ -1515,7 +1417,6 @@ body.focus-mode .main-wrapper {
   max-width: calc(790px * var(--reading-fov, 1));
   margin: 0 auto;
   padding: 36px 28px 68px;
-  transition: max-width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .chapter-article {
@@ -4148,7 +4049,22 @@ legend.quiz-question-title {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+    scale: none !important;
   }
+}
+
+:root[data-motion-off] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion-off] *,
+:root[data-motion-off] *::before,
+:root[data-motion-off] *::after {
+  animation: none !important;
+  transition: none !important;
+  scale: none !important;
 }
 
 @media (forced-colors: active) {

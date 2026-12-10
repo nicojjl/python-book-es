@@ -368,6 +368,7 @@
     const els = PyBook._ctx?.els;
     if (!els) return;
     const wasOpen = document.body.classList.contains("sidebar-open-mobile");
+    if (wasOpen) els.sidebarToggle?.setAttribute("aria-expanded", "false");
     document.body.classList.remove("sidebar-open-mobile");
     els.sidebarOverlay.classList.add("hidden");
     setMainInert(false);
@@ -380,7 +381,7 @@
     const target = document.getElementById(sectionId);
     if (!target) return;
     const top = target.getBoundingClientRect().top + window.scrollY - 64;
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
     if (focusTarget) {
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
@@ -430,8 +431,21 @@
       }
     });
 
+    const mobileSidebar = window.matchMedia("(max-width: 900px)");
+    function syncSidebarToggle() {
+      const open = mobileSidebar.matches
+        ? document.body.classList.contains("sidebar-open-mobile")
+        : !document.body.classList.contains("sidebar-collapsed");
+      els.sidebarToggle.setAttribute("aria-expanded", String(open));
+    }
+    mobileSidebar.addEventListener("change", () => {
+      closeMobileSidebar();
+      syncSidebarToggle();
+    });
+    syncSidebarToggle();
+
     els.sidebarToggle.addEventListener("click", () => {
-      if (window.innerWidth <= 900) {
+      if (mobileSidebar.matches) {
         const opening = !document.body.classList.contains("sidebar-open-mobile");
         document.body.classList.toggle("sidebar-open-mobile", opening);
         els.sidebarOverlay.classList.toggle("hidden", !opening);
@@ -442,6 +456,7 @@
       } else {
         document.body.classList.toggle("sidebar-collapsed");
       }
+      syncSidebarToggle();
     });
 
     if (els.sidebar) {

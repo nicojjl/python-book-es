@@ -184,6 +184,7 @@
   }
 
   function init() {
+    PyBook.theme.initMotion();
     PyBook.theme.initTheme();
     PyBook.theme.initReadingFov();
     if (PyBook.backup && typeof PyBook.backup.createUiController === "function") {

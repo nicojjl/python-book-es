@@ -347,3 +347,7 @@ En un sitio estático alojado en GitHub Pages:
 - **Medición:** `data/exercises.js` (1,08 MB) solo era leído por `tools/` y nunca por el navegador; se movió a `tools/fixtures/exercises.js` (-1,08 MB en `data/` publicado).
 - **Evaluación de `lecciones/*.html` (~3,2 MB) y `data/mod*.js`:** se mantienen versionados porque GitHub Pages sirve la rama `main` directamente sin paso de compilación obligatorio, mientras `tools/test-budget.mjs` fija un presupuesto máximo de 1,5 MB para `PRECACHE_SHELL` y 120 KB para el núcleo JS (`app.js`, `js/app/*.js`, `js/storage.js`, `js/loader.js`).
 - **PWA y usabilidad móvil:** `manifest.webmanifest` añade `id`, `categories`, `shortcuts` (`?continue=1`), icono `maskable` con zona segura del 75 % y capturas móvil/escritorio; el editor móvil incorpora `autocapitalize=off`, `autocorrect=off`, `spellcheck=false`, barra de símbolos y objetivos táctiles >= 44x44 px.
+
+## D43. Movimiento opcional en la interfaz principal
+
+Los paneles y la barra lateral usan transiciones CSS breves basadas en transformaciones y opacidad. El ancho de lectura y el espacio reservado al índice se actualizan una vez por cambio. El navegador sincroniza las transiciones con la pantalla. El control junto al zoom conserva la preferencia de movimiento de la app y la preferencia de movimiento reducido del sistema prevalece.
