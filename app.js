@@ -586,6 +586,7 @@
           if (nextExpanded) {
             expandedNodes.add(nodeId);
             group.classList.add("is-expanded");
+            if (nodeId === "course-ingles") loadInglesOutline();
           } else {
             expandedNodes.delete(nodeId);
             group.classList.remove("is-expanded");
@@ -971,6 +972,30 @@
     return listeningManifestPromise;
   }
 
+  function loadInglesOutline() {
+    if (inglesManifest && listeningManifest) return;
+    Promise.allSettled([ensureInglesManifest(), ensureListeningManifest()]).then(() => {
+      const focused = document.activeElement;
+      const controls = els.nav.contains(focused) && focused.getAttribute("aria-controls");
+      const caret = controls && focused.classList.contains("nav-toggle-caret");
+      renderSidebar();
+      if (controls) {
+        const button = caret ? ".nav-toggle-caret" : ".nav-module-btn";
+        els.nav.querySelector(`${button}[aria-controls="${CSS.escape(controls)}"]`)?.focus({ preventScroll: true });
+      }
+      updateProgressUI();
+    });
+  }
+
+  let englishBundleRequested = false;
+  function requestEnglishBundle() {
+    if (englishBundleRequested || !navigator.serviceWorker) return;
+    englishBundleRequested = true;
+    navigator.serviceWorker.ready.then((registration) => {
+      registration.active?.postMessage({ type: "CACHE_ENGLISH_BUNDLE" });
+    });
+  }
+
   let inglesAssetsPromise = null;
 
   function clearWidgetTimers() {
@@ -1004,6 +1029,15 @@
     return promise;
   }
 
+  function ensureInglesProgressAssets() {
+    return Promise.all([
+      loadInglesScript("ingles/js/storage.js"),
+      loadInglesScript("ingles/js/eval.js"),
+    ]);
+  }
+
+  PyBook.ensureInglesProgressAssets = ensureInglesProgressAssets;
+
   function ensureInglesAssets() {
     if (inglesAssetsPromise) return inglesAssetsPromise;
     inglesAssetsPromise = (async () => {
@@ -1014,6 +1048,7 @@
         link.href = "ingles/css/lectura-inline.css";
         document.head.appendChild(link);
       }
+      await ensureInglesProgressAssets();
       await loadInglesScript("ingles/js/lectura-glosas.js");
     })().catch((err) => {
       inglesAssetsPromise = null;
@@ -1117,6 +1152,10 @@
     const pop = document.getElementById("gloss-popover");
     if (pop) pop.classList.add("hidden");
 
+    if (typeof chapterId === "string" && chapterId.startsWith("ingles-")) {
+      requestEnglishBundle();
+      loadInglesOutline();
+    }
     if (chapterId === speakingInfo.id) {
       await renderInglesChapter(speakingInfo, [], 0, myToken);
       return;
@@ -1596,8 +1635,10 @@
       if (msg.type === "OFFLINE_PROGRESS" && els.offlineStatus) {
         els.offlineStatus.classList.remove("hidden");
         if (msg.finished) {
-          els.offlineStatus.textContent = "Disponible sin conexión";
-          if (els.offlineDownloadBtn) els.offlineDownloadBtn.classList.add("hidden");
+          els.offlineStatus.textContent = msg.failed
+            ? `Descarga incompleta (${msg.failed} recursos pendientes). Puedes reintentar.`
+            : "Disponible sin conexión";
+          if (!msg.failed) els.offlineDownloadBtn?.classList.add("hidden");
         } else {
           els.offlineStatus.textContent = `Descargando para uso sin conexión... (${msg.done}/${msg.total})`;
         }
@@ -1621,22 +1662,22 @@
         });
 
         if (els.offlineStatus && reg.active) {
-          els.offlineStatus.textContent = "Disponible sin conexión";
+          els.offlineStatus.textContent = "Portada disponible sin conexión";
           els.offlineStatus.classList.remove("hidden");
         }
         if (els.offlineDownloadBtn) {
           els.offlineDownloadBtn.classList.remove("hidden");
-          els.offlineDownloadBtn.addEventListener("click", () => {
+          els.offlineDownloadBtn.addEventListener("click", async () => {
             const saveData = Boolean(navigator.connection && navigator.connection.saveData);
             if (
               saveData &&
               !window.confirm(
-                "Tienes activo el ahorro de datos. ¿Descargar igual las lecciones (~5.5 MB) para uso sin conexión?"
+                "Tienes activo el ahorro de datos. ¿Descargar igual las lecciones de Python e Inglés para uso sin conexión?"
               )
             ) {
               return;
             }
-            const target = reg.active || navigator.serviceWorker.controller;
+            const target = reg.active || navigator.serviceWorker.controller || (await navigator.serviceWorker.ready).active;
             if (target) {
               if (els.offlineStatus) {
                 els.offlineStatus.textContent = "Descargando para uso sin conexión...";
@@ -1774,16 +1815,6 @@
       }
     }
     renderSidebar();
-    ensureInglesManifest()
-      .then(() => {
-        renderSidebar();
-        updateProgressUI();
-      })
-      .catch(() => {});
-    ensureListeningManifest().then(() => {
-      renderSidebar();
-      updateProgressUI();
-    });
     updateProgressUI();
     initSidebarControls();
     initSearch();

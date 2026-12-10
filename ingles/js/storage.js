@@ -8,6 +8,16 @@
   } else {
     const ReadBook = (root.ReadBook = root.ReadBook || {});
     ReadBook.storage = factory();
+    const script = root.document?.currentScript;
+    if (script && root.navigator?.serviceWorker) {
+      const course = new URL("../", script.src);
+      if (root.location.href.startsWith(course.href)) {
+        root.navigator.serviceWorker.register(new URL("../sw.js", course))
+          .then(() => root.navigator.serviceWorker.ready)
+          .then((registration) => registration.active?.postMessage({ type: "CACHE_ENGLISH_BUNDLE" }))
+          .catch(() => {});
+      }
+    }
   }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";

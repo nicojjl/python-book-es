@@ -27,6 +27,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     }
   }
 
+  const englishSet = new Set();
   const inglesDir = path.join(ROOT, "ingles");
   const INGLES_EXTS = new Set([".html", ".css", ".js", ".json"]);
   function walkIngles(dir) {
@@ -37,7 +38,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
         walkIngles(full);
       } else if (entry.isFile() && INGLES_EXTS.has(path.extname(entry.name).toLowerCase())) {
         const rel = path.relative(ROOT, full).split(path.sep).join("/");
-        shellSet.add(rel);
+        englishSet.add(rel);
       }
     }
   }
@@ -51,7 +52,8 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   for (const ref of [...linkMatches, ...scriptMatches]) {
     if (/^(https?:)?\/\/|^data:/i.test(ref)) continue;
     if (ref.split("?")[0] === "sw.js") continue;
-    shellSet.add(ref);
+    if (ref.startsWith("ingles/")) englishSet.add(ref);
+    else shellSet.add(ref);
   }
 
   const assetHashes = manifest.assetHashes || {};
@@ -60,18 +62,20 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
     .map((rel) => `${rel}?v=${assetHashes[rel]}`);
 
   const shellList = [...shellSet].sort();
+  const englishList = [...englishSet].sort();
 
   // Renueva la caché también cuando cambia la estrategia del worker.
   const versionDigest = crypto
     .createHash("sha256")
-    .update(JSON.stringify({ shellList, dataList, extraHashSalt }))
-    .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineDataAssets: [] }))
+    .update(JSON.stringify({ shellList, englishList, dataList, extraHashSalt }))
+    .update(renderSwSource({ cacheVersion: "", precacheShell: [], offlineEnglishAssets: [], offlineDataAssets: [] }))
     .digest("hex")
     .slice(0, 10);
 
   return {
     cacheVersion: versionDigest,
     precacheShell: shellList,
+    offlineEnglishAssets: englishList,
     offlineDataAssets: dataList,
   };
 }
@@ -81,9 +85,12 @@ export function renderSwSource(payload) {
 const CACHE_VERSION = ${JSON.stringify(payload.cacheVersion)};
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
+const ENGLISH_CACHE = "pybook-ingles";
 const PYODIDE_CACHE = "pybook-pyodide-v0.26.4";
 
 const PRECACHE_SHELL = ${JSON.stringify(payload.precacheShell, null, 2)};
+
+const OFFLINE_ENGLISH_ASSETS = ${JSON.stringify(payload.offlineEnglishAssets, null, 2)};
 
 const OFFLINE_DATA_ASSETS = ${JSON.stringify(payload.offlineDataAssets, null, 2)};
 
@@ -114,11 +121,30 @@ self.addEventListener("install", (event) => {
   );
 });
 
+function isEnglishUrl(url) {
+  return url.href.startsWith(new URL("ingles/", self.registration.scope).href);
+}
+
+async function preserveEnglishCache(cacheNames) {
+  for (const name of cacheNames) {
+    if (!name.startsWith("pybook-shell-") && !name.startsWith("pybook-data-")) continue;
+    const previous = await caches.open(name);
+    for (const request of await previous.keys()) {
+      if (!isEnglishUrl(new URL(request.url))) continue;
+      const english = await caches.open(ENGLISH_CACHE);
+      if (!(await english.match(request))) {
+        await safeCachePut(english, request, await previous.match(request));
+      }
+    }
+  }
+}
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      const keep = new Set([SHELL_CACHE, DATA_CACHE, PYODIDE_CACHE]);
+      const keep = new Set([SHELL_CACHE, DATA_CACHE, ENGLISH_CACHE, PYODIDE_CACHE]);
+      await preserveEnglishCache(keys.filter((key) => !keep.has(key)));
       await Promise.all(
         keys.map((k) => (k.startsWith("pybook-") && !keep.has(k) ? caches.delete(k) : Promise.resolve()))
       );
@@ -127,50 +153,66 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-self.addEventListener("message", (event) => {
-  const data = event.data || {};
-  if (data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-    return;
+async function cacheAssets(cacheName, urls, onAsset = () => {}) {
+  const cache = await caches.open(cacheName);
+  let next = 0;
+  let failed = 0;
+  const download = async () => {
+    while (next < urls.length) {
+      const url = urls[next++];
+      let ok = false;
+      try {
+        ok = Boolean(await cache.match(url)) || await safeCachePut(cache, url, await fetch(url));
+      } catch {
+        // Los recursos faltantes se pueden reintentar en la siguiente descarga.
+      }
+      if (!ok) failed++;
+      onAsset(ok);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, download));
+  return failed;
+}
+
+let englishDownload;
+function cacheEnglishBundle() {
+  if (!englishDownload) {
+    englishDownload = cacheAssets(ENGLISH_CACHE, OFFLINE_ENGLISH_ASSETS)
+      .finally(() => { englishDownload = null; });
   }
-  if (data.type === "CACHE_OFFLINE_BUNDLE") {
-    event.waitUntil(
-      (async () => {
-        const cache = await caches.open(DATA_CACHE);
-        const total = OFFLINE_DATA_ASSETS.length;
-        let done = 0;
-        let failed = 0;
-        const notify = async (finished = false) => {
-          const clients = await self.clients.matchAll({ includeUncontrolled: true });
-          for (const client of clients) {
-            client.postMessage({
-              type: "OFFLINE_PROGRESS",
-              done,
-              total,
-              failed,
-              finished,
-            });
-          }
-        };
-        await notify(false);
-        for (const url of OFFLINE_DATA_ASSETS) {
-          try {
-            const existing = await cache.match(url);
-            if (!existing) {
-              const res = await fetch(url);
-              const ok = await safeCachePut(cache, url, res);
-              if (!ok) failed++;
-            }
-          } catch {
-            failed++;
-          }
-          done++;
-          if (done % 5 === 0 || done === total) {
-            await notify(done === total);
-          }
-        }
-      })()
-    );
+  return englishDownload;
+}
+
+async function cacheOfflineBundle() {
+  const total = OFFLINE_DATA_ASSETS.length + OFFLINE_ENGLISH_ASSETS.length;
+  const clients = await self.clients.matchAll({ includeUncontrolled: true });
+  let done = 0;
+  let failed = 0;
+  const notify = (finished) => {
+    for (const client of clients) client.postMessage({ type: "OFFLINE_PROGRESS", done, total, failed, finished });
+  };
+  notify(false);
+  await cacheAssets(DATA_CACHE, OFFLINE_DATA_ASSETS, (ok) => {
+    done++;
+    if (!ok) failed++;
+    if (done % 5 === 0 || done === OFFLINE_DATA_ASSETS.length) notify(false);
+  });
+  failed += await cacheEnglishBundle();
+  done = total;
+  notify(true);
+}
+
+self.addEventListener("message", (event) => {
+  switch (event.data?.type) {
+    case "SKIP_WAITING":
+      self.skipWaiting();
+      break;
+    case "CACHE_ENGLISH_BUNDLE":
+      event.waitUntil(cacheEnglishBundle());
+      break;
+    case "CACHE_OFFLINE_BUNDLE":
+      event.waitUntil(cacheOfflineBundle());
+      break;
   }
 });
 
@@ -189,18 +231,22 @@ self.addEventListener("fetch", (event) => {
   // No interceptar otros orígenes no relacionados
   if (!sameOrigin && !pyodideCdn) return;
 
+  const english = sameOrigin && isEnglishUrl(url);
+
   // Navegación HTML: red primero, respaldo offline en caché
   if (req.mode === "navigate" && sameOrigin) {
+    if (english) event.waitUntil(cacheEnglishBundle());
     event.respondWith(
       (async () => {
         try {
           const networkRes = await fetch(req);
-          const cache = await caches.open(SHELL_CACHE);
+          const cache = await caches.open(english ? ENGLISH_CACHE : SHELL_CACHE);
           await safeCachePut(cache, req, networkRes.clone());
           return networkRes;
         } catch {
           const cached = (await caches.match(req)) ||
             (url.search && await caches.match(req, { ignoreSearch: true })) ||
+            (english && url.pathname.endsWith("/") && await caches.match(new URL(url.pathname + "index.html", url).href)) ||
             (await caches.match("index.html")) || (await caches.match("./"));
           return cached || new Response("Sin conexión", { status: 503, statusText: "Offline" });
         }
@@ -221,6 +267,21 @@ self.addEventListener("fetch", (event) => {
         return networkRes;
       })()
     );
+    return;
+  }
+
+  if (english) {
+    event.respondWith((async () => {
+      const cache = await caches.open(ENGLISH_CACHE);
+      try {
+        const response = await fetch(req);
+        await safeCachePut(cache, req, response.clone());
+        if (response.ok) return response;
+        return (await cache.match(req)) || response;
+      } catch {
+        return (await cache.match(req)) || new Response("Sin conexión", { status: 503 });
+      }
+    })());
     return;
   }
 
@@ -276,6 +337,6 @@ const isMain =
 if (isMain) {
   const res = buildSw({ write: true });
   console.log(
-    `✅ sw.js generado (v=${res.payload.cacheVersion}, shell=${res.payload.precacheShell.length} archivos, data=${res.payload.offlineDataAssets.length} archivos).`
+    `✅ sw.js generado (v=${res.payload.cacheVersion}, shell=${res.payload.precacheShell.length} archivos, inglés opcional=${res.payload.offlineEnglishAssets.length} archivos, data=${res.payload.offlineDataAssets.length} archivos).`
   );
 }

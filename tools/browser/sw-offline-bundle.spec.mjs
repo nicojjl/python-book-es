@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ serviceWorkers: "allow" });
+
+async function openApp(page) {
+  await page.goto("/");
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await expect(page.locator("#offline-download-btn")).toBeVisible();
+}
+
+async function cached(page, url) {
+  return page.evaluate(async (url) => Boolean(await caches.match(new URL(url, location.href).href)), url);
+}
+
+test("La primera visita queda por debajo de 1,5 MB y la ruta de Inglés prepara el uso offline", async ({ page, context }) => {
+  const englishRequests = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/ingles/")) englishRequests.push(request.url());
+  });
+  await openApp(page);
+  await expect(page.locator("#chapter-article h1")).toHaveText("LibroInteractivo");
+  const initial = await page.evaluate(async () => {
+    const requests = (await Promise.all((await caches.keys()).map(async (name) =>
+      (await caches.open(name)).keys()))).flat();
+    const sizes = await Promise.all(requests.map(async (request) =>
+      (await (await caches.match(request)).arrayBuffer()).byteLength));
+    return { bytes: sizes.reduce((a, b) => a + b, 0), urls: requests.map(({ url }) => url) };
+  });
+  expect(englishRequests).toEqual([]);
+  expect(initial.urls.filter((url) => new URL(url).pathname.startsWith("/ingles/"))).toEqual([]);
+  expect(initial.bytes).toBeLessThan(1_500_000);
+  console.log(`Primera visita: ${initial.urls.length} entradas, ${initial.bytes} bytes en Cache Storage.`);
+
+  await page.evaluate(() => { location.hash = "#ingles-listening-a1-u1-l1"; });
+  await expect(page.locator("#chapter-article [data-listening-player]")).toBeVisible();
+  const heading = page.locator("#chapter-article h1");
+  await expect(heading).toBeVisible();
+  const lessonTitle = (await heading.textContent()).trim();
+  expect(lessonTitle).not.toBe("LibroInteractivo");
+  await expect.poll(() => cached(page, "/ingles/listening/a1/u1-l1.html")).toBe(true);
+  await expect.poll(() => cached(page, "/ingles/c2/evaluacion-b.html")).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator("#chapter-article h1")).toHaveText(lessonTitle);
+  await expect(page.getByRole("button", { name: /Reproducir/ })).toBeVisible();
+  await page.goto("/ingles/listening/a1/u1-l1.html");
+  await expect(page.getByRole("heading", { name: lessonTitle })).toBeVisible();
+});
+
+test("La descarga manual permite abrir una lección de Inglés nunca visitada", async ({ page, context }) => {
+  await openApp(page);
+  expect(await cached(page, "/ingles/diagnostico.html")).toBe(false);
+  await page.locator("#offline-download-btn").click();
+  await expect(page.locator("#offline-status")).toHaveText("Disponible sin conexión", { timeout: 60_000 });
+  await context.setOffline(true);
+  await page.goto("/#ingles-diagnostico");
+  await expect(page.locator("#chapter-article h1")).toContainText("Diagnóstico inicial");
+});

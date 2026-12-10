@@ -19,18 +19,19 @@ const committedSw = fs.readFileSync(swPath, "utf8");
 const payload = computeSwPayload();
 assert.equal(committedSw, renderSwSource(payload), "sw.js está desactualizado; ejecuta npm run build");
 
-// 1. Validar que todo lo listado en PRECACHE_SHELL y OFFLINE_DATA_ASSETS existe en disco y no incluye sw.js
-for (const ref of payload.precacheShell) {
+// 1. Validar que los tres grupos existan y que la instalación tenga un presupuesto.
+const shellBytes = payload.precacheShell.reduce((total, ref) => {
   const clean = ref.split("?")[0];
   assert.notEqual(clean, "sw.js", "PRECACHE_SHELL nunca debe incluir sw.js");
-  const target = clean === "./" ? "index.html" : clean;
-  assert.ok(fs.existsSync(path.join(ROOT, target)), `Archivo faltante en PRECACHE_SHELL: ${target}`);
+  assert.ok(!clean.startsWith("ingles/"), "Inglés se descarga bajo demanda");
+  return total + fs.statSync(path.join(ROOT, clean === "./" ? "index.html" : clean)).size;
+}, 0);
+assert.ok(shellBytes < 1_500_000, `El shell pesa ${shellBytes} bytes y excede 1,5 MB`);
+for (const ref of [...payload.offlineDataAssets, ...payload.offlineEnglishAssets]) {
+  assert.ok(fs.existsSync(path.join(ROOT, ref.split("?")[0])), `Recurso offline faltante: ${ref}`);
 }
-
-for (const ref of payload.offlineDataAssets) {
-  const clean = ref.split("?")[0];
-  assert.ok(fs.existsSync(path.join(ROOT, clean)), `Archivo faltante en OFFLINE_DATA_ASSETS: ${clean}`);
-}
+assert.ok(payload.offlineEnglishAssets.every((ref) => ref.startsWith("ingles/")));
+assert.ok(!payload.offlineDataAssets.some((ref) => ref.startsWith("ingles/")));
 
 // 2. Verificar que CACHE_VERSION cambia si cambia un asset
 const mutated = computeSwPayload({ extraHashSalt: "asset-changed" });
@@ -40,39 +41,56 @@ assert.notEqual(payload.cacheVersion, mutated.cacheVersion, "CACHE_VERSION debe 
 const listeners = {};
 const scope = "https://nicojjl.github.io/python-book-es/";
 const cacheKey = (req) => new URL(typeof req === "string" ? req : req.url, scope).href;
-const shell = new Map();
-const cache = {
-  async match(req, { ignoreSearch = false } = {}) {
-    const key = cacheKey(req);
-    if (!ignoreSearch) return shell.get(key);
-    return [...shell].find(([url]) => url.split("?")[0] === key.split("?")[0])?.[1];
-  },
-  async put(req, res) {
-    shell.set(cacheKey(req), res);
-  },
-};
+const namedCaches = new Map();
+async function openCache(name) {
+  if (!namedCaches.has(name)) {
+    const entries = new Map();
+    namedCaches.set(name, {
+      async match(req, { ignoreSearch = false } = {}) {
+        const key = cacheKey(req);
+        const response = !ignoreSearch ? entries.get(key)
+          : [...entries].find(([url]) => url.split("?")[0] === key.split("?")[0])?.[1];
+        return response?.clone();
+      },
+      async put(req, res) { entries.set(cacheKey(req), res.clone()); },
+      async keys() { return [...entries.keys()].map((url) => ({ url })); },
+    });
+  }
+  return namedCaches.get(name);
+}
+const fetches = [];
+const progress = [];
 let online = true;
 const swSandbox = {
   self: null,
   caches: {
-    open: async () => cache,
-    match: cache.match,
-    keys: async () => [],
-    delete: async () => true,
+    open: openCache,
+    async match(req, opts) {
+      for (const cache of namedCaches.values()) {
+        const match = await cache.match(req, opts);
+        if (match) return match;
+      }
+    },
+    keys: async () => [...namedCaches.keys()],
+    delete: async (name) => namedCaches.delete(name),
   },
   URL,
   Response,
   async fetch(req) {
     if (!online) throw new TypeError("Sin conexión");
-    return new Response(new URL(req.url).pathname);
+    const url = cacheKey(req);
+    fetches.push(url);
+    return new Response(new URL(url).pathname);
   },
 };
 swSandbox.self = {
   location: { origin: "https://nicojjl.github.io" },
-  addEventListener(type, fn) {
-    listeners[type] = fn;
+  registration: { scope },
+  addEventListener(type, fn) { listeners[type] = fn; },
+  clients: {
+    claim: async () => {},
+    matchAll: async () => [{ postMessage: (message) => progress.push(message) }],
   },
-  clients: { claim: async () => {}, matchAll: async () => [] },
   skipWaiting: () => {},
 };
 
@@ -112,37 +130,72 @@ listeners.fetch({
 assert.equal(responded, true, "sw.js debe interceptar GET del mismo origen");
 await response;
 
-// 4. Las navegaciones conservan su URL y priorizan el precaché de la página.
-function navigate(relativeUrl) {
-  let result;
-  listeners.fetch({
-    request: { method: "GET", mode: "navigate", url: new URL(relativeUrl, scope).href },
-    respondWith(value) {
-      result = value;
-    },
-  });
-  assert.ok(result, "La navegación debe ser interceptada");
-  return result;
+// 4. Instalación ligera, caché bajo demanda, migración y descarga manual.
+function lifecycle(type, data) {
+  let pending;
+  listeners[type]({ data, waitUntil(promise) { pending = promise; } });
+  assert.ok(pending, `${type} debe mantener vivo el Service Worker`);
+  return pending;
 }
 
-await cache.put("index.html", new Response("LibroInteractivo"));
-const precachedLesson = "ingles/a1/u2-l1.html";
-assert.ok(payload.precacheShell.includes(precachedLesson));
-await cache.put(precachedLesson, new Response("Lección precacheada"));
+function navigate(relativeUrl) {
+  let result;
+  const background = [];
+  listeners.fetch({
+    request: { method: "GET", mode: "navigate", url: cacheKey(relativeUrl) },
+    waitUntil(value) { background.push(value); },
+    respondWith(value) { result = value; },
+  });
+  assert.ok(result, "La navegación debe ser interceptada");
+  return Promise.all([result, ...background]).then(([response]) => response);
+}
+
+await lifecycle("install");
+assert.ok(fetches.length >= payload.precacheShell.length);
+assert.ok(!fetches.some((url) => url.startsWith(cacheKey("ingles/"))), "La instalación nunca descarga Inglés");
+const shell = await openCache("pybook-shell-" + payload.cacheVersion);
+await shell.put("index.html", new Response("LibroInteractivo"));
+await shell.put("./", new Response("LibroInteractivo"));
+
+const old = await openCache("pybook-shell-anterior");
+const oldLesson = "ingles/a1/u2-l1.html";
+await old.put(oldLesson, new Response("Lección de una instalación anterior"));
+await lifecycle("activate");
+assert.equal(namedCaches.has("pybook-shell-anterior"), false);
+const englishCache = await openCache("pybook-ingles");
+assert.equal(await (await englishCache.match(oldLesson)).text(), "Lección de una instalación anterior");
 
 const visitedPages = ["ingles/index.html", "lecciones/m1-leccion-1.html"];
 for (const page of visitedPages) {
   const expected = new URL(page, scope).pathname;
   assert.equal(await (await navigate(page)).text(), expected);
-  assert.equal(await (await cache.match(page)).clone().text(), expected, "Se guarda bajo la URL visitada");
-  assert.equal(await (await cache.match("index.html")).clone().text(), "LibroInteractivo", "La portada no se sobrescribe");
+  const cache = page.startsWith("ingles/") ? englishCache : shell;
+  assert.equal(await (await cache.match(page)).text(), expected, "Se guarda bajo la URL visitada");
+  assert.equal(await (await shell.match("index.html")).text(), "LibroInteractivo", "La portada no se sobrescribe");
 }
+for (const ref of payload.offlineEnglishAssets) assert.ok(await englishCache.match(ref), ref);
 
 online = false;
-assert.equal(await (await navigate(precachedLesson + "?v=prueba")).text(), "Lección precacheada");
+assert.equal(await (await navigate(oldLesson + "?v=prueba")).text(), "Lección de una instalación anterior");
 assert.equal(await (await navigate(visitedPages[0])).text(), new URL(visitedPages[0], scope).pathname);
+assert.equal(await (await navigate("ingles/")).text(), new URL("ingles/index.html", scope).pathname);
 assert.equal(await (await navigate("./")).text(), "LibroInteractivo");
 
+online = true;
+namedCaches.delete("pybook-ingles");
+await lifecycle("message", { type: "CACHE_ENGLISH_BUNDLE" });
+const routeBundle = await openCache("pybook-ingles");
+for (const ref of payload.offlineEnglishAssets) assert.ok(await routeBundle.match(ref), ref);
+namedCaches.delete("pybook-ingles");
+await lifecycle("message", { type: "CACHE_OFFLINE_BUNDLE" });
+const all = progress.at(-1);
+assert.equal(all.finished, true);
+assert.equal(all.failed, 0);
+assert.equal(all.done, payload.offlineEnglishAssets.length + payload.offlineDataAssets.length);
+assert.equal(all.total, all.done);
+online = false;
+assert.equal(await (await navigate(oldLesson)).text(), new URL(oldLesson, scope).pathname);
+
 console.log(
-  `✅ test:sw OK (shell=${payload.precacheShell.length}, data=${payload.offlineDataAssets.length}, fetch y navegación offline verificados).`
+  `✅ test:sw OK (shell=${payload.precacheShell.length}, ${shellBytes} bytes, inglés opcional=${payload.offlineEnglishAssets.length}, data=${payload.offlineDataAssets.length}).`
 );

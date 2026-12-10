@@ -2,9 +2,12 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const catalog = JSON.parse(readFileSync(new URL("../../ingles/data/lessons.json", import.meta.url), "utf8"));
+const listeningCatalog = JSON.parse(readFileSync(new URL("../../ingles/data/listening.json", import.meta.url), "utf8"));
+const listeningCount = listeningCatalog.levels.flatMap((level) => level.units.flatMap((unit) => unit.lessons)).length;
 const lessons = new Map(catalog.levels.flatMap((level) =>
   level.units.flatMap((unit) => unit.lessons.map((lesson) => [lesson.id, lesson])),
 ));
+const englishCount = lessons.size + 1 + listeningCount;
 const diagnosticKey = "readbook_diagnostic_v1";
 const completedKey = "readbook_completed_v1";
 const leitnerKey = "readbook_leitner_v1";
@@ -114,7 +117,7 @@ for (const [level, unit, action, stages, b2Choice] of routes) {
     await link.click();
     await expect(page.locator("body")).toHaveAttribute("data-lesson-id", lessons.get(id).lessonId);
     await expect(article.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 1/219");
+    await expect(page.locator("#ingles-progress-summary")).toHaveText(`Inglés: 1/${englishCount}`);
   });
 }
 
@@ -231,7 +234,7 @@ test("El respaldo del sidebar restaura ambos cursos y los archivos anteriores pr
   await loaded;
   await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)), diagnosticKey)).toEqual(diagnostic);
   await visit(page, "ingles-a1-u1-l1");
-  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 2/219");
+  await expect(page.locator("#ingles-progress-summary")).toHaveText(`Inglés: 2/${englishCount}`);
   await expect(page.locator("#progress-summary")).toContainText("(1/165)");
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), leitnerKey)).toEqual(snapshot.readbook.leitner);
 
@@ -248,6 +251,6 @@ test("El respaldo del sidebar restaura ambos cursos y los archivos anteriores pr
   expect(results.invalid.ok).toBe(false);
   expect(results.pythonCompleted).toBe(true);
   expect(results.old.ok).toBe(true);
-  await expect(page.locator("#ingles-progress-summary")).toHaveText("Inglés: 2/219");
+  await expect(page.locator("#ingles-progress-summary")).toHaveText(`Inglés: 2/${englishCount}`);
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), diagnosticKey)).toEqual(diagnostic);
 });

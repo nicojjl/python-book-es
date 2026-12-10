@@ -154,7 +154,17 @@
       return createEvalStorageAdapter(storage);
     }
 
-    function triggerProgressExport() {
+    async function triggerProgressExport() {
+      if (!window.ReadBookEval && PyBook.ensureInglesProgressAssets) {
+        try {
+          const hasEnglishProgress = Object.keys(window.localStorage).some((key) =>
+            key.startsWith("readbook_") && !["readbook_theme_v1", "readbook_fov_v1"].includes(key)
+          );
+          if (hasEnglishProgress) await PyBook.ensureInglesProgressAssets();
+        } catch {
+          // Conserva la posibilidad de exportar el progreso de Python.
+        }
+      }
       const evalMod = getEvalMod();
       let jsonStr = "";
       if (evalMod && typeof evalMod.exportProgressSnapshot === "function") {
@@ -668,7 +678,7 @@
         const file = importInput.files && importInput.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           const raw = String(reader.result || "");
           if (
             typeof window !== "undefined" &&
@@ -676,6 +686,16 @@
             !window.confirm("¿Reemplazar tu progreso actual con el respaldo JSON seleccionado?")
           ) {
             return;
+          }
+          if (!window.ReadBookEval && PyBook.ensureInglesProgressAssets) {
+            let containsEnglish = false;
+            try {
+              const snapshot = JSON.parse(raw);
+              containsEnglish = snapshot?.schema === "pybook_progress_export_v1" && Object.hasOwn(snapshot, "readbook");
+            } catch {
+              // El validador del respaldo informará si el JSON es inválido.
+            }
+            if (containsEnglish) await PyBook.ensureInglesProgressAssets().catch(() => {});
           }
           const res = ctrl.importProgressFromJson(raw);
           if (res.ok) {
