@@ -460,6 +460,7 @@
         updateCompletionBanner();
         if (typeof onProgressChange === "function") onProgressChange();
       }
+      return result;
     }
 
     function renderActiveTarget() {
@@ -654,7 +655,10 @@
             const finalConfidence = Array.isArray(alternatives) && alternatives[0] && typeof alternatives[0].confidence === "number"
               ? alternatives[0].confidence
               : null;
-            evaluateText({ transcript, alternatives: alternatives || [], finalConfidence });
+            const res = evaluateText({ transcript, alternatives: alternatives || [], finalConfidence });
+            if (res && res.score >= 100 && activeRecognizer && typeof activeRecognizer.stop === "function") {
+              activeRecognizer.stop();
+            }
           },
           onState: (nextState) => {
             micBtn.setAttribute("data-mic-state", nextState);

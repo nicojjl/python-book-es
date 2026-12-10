@@ -107,7 +107,7 @@
 }
 
 .sp-sentence-pill.is-done {
-  color: var(--success);
+  color: var(--viz-add, var(--success));
 }
 
 .speaking-target-en,
@@ -151,8 +151,8 @@
 
 .sp-word[data-state="ok"],
 .sp-word.is-ok {
-  border: 1.5px solid var(--success);
-  color: var(--success);
+  border: 1.5px solid var(--viz-add, var(--success));
+  color: var(--viz-add, var(--success));
 }
 
 .sp-word[data-state="ok"]::after,
@@ -179,9 +179,9 @@
 
 .sp-word[data-state="bad"],
 .sp-word.is-bad {
-  border: 1.5px dotted var(--danger);
-  color: var(--danger);
-  text-decoration: underline wavy var(--danger);
+  border: 1.5px dotted var(--viz-del, var(--danger));
+  color: var(--viz-del, var(--danger));
+  text-decoration: underline wavy var(--viz-del, var(--danger));
   text-underline-offset: .2em;
 }
 
@@ -233,7 +233,7 @@
 }
 
 .sp-legend-item.is-ok {
-  color: var(--success);
+  color: var(--viz-add, var(--success));
 }
 
 .sp-legend-item.is-warn {
@@ -241,7 +241,7 @@
 }
 
 .sp-legend-item.is-bad {
-  color: var(--danger);
+  color: var(--viz-del, var(--danger));
 }
 
 .sp-legend-item.is-pending {
@@ -295,8 +295,8 @@
 }
 
 .speaking-lesson button.sp-mic-btn[data-mic-state="listening"] {
-  background: var(--danger);
-  border-color: var(--danger);
+  background: var(--viz-del, var(--danger));
+  border-color: var(--viz-del, var(--danger));
   color: var(--bg);
 }
 
@@ -352,11 +352,11 @@
 }
 
 .speaking-feedback.is-pass {
-  color: var(--success);
+  color: var(--viz-add, var(--success));
 }
 
 .speaking-feedback.is-fail {
-  color: var(--danger);
+  color: var(--viz-del, var(--danger));
 }
 
 .speaking-vocab-list {
