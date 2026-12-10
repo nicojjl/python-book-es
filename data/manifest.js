@@ -7582,6 +7582,6 @@ window.BOOK_MANIFEST = {
     "js/widgets/mod7.js": "3b64f6f7",
     "js/widgets/mod8.js": "f3c3d27f",
     "js/widgets/mod9.js": "2685c451",
-    "js/widgets/stepper.js": "6067fd88"
+    "js/widgets/stepper.js": "79fcf006"
   }
 };

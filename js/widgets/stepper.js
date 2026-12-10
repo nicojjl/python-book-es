@@ -3,7 +3,6 @@
 
   const PyBook = window.PyBook;
   const storageKey = "pybook_animation_progress_v1";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function record(id, correct) {
     const saved = PyBook.storage.get(storageKey, null);
@@ -103,6 +102,7 @@
   }
 
   function mountStepper(root, animation) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     root.replaceChildren();
     root.tabIndex = 0;
     root.setAttribute("role", "region");

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "66bbc9ad70";
+const CACHE_VERSION = "a29d87d872";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,7 +29,7 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=9f653d91",
+  "data/manifest.js?v=d68857d6",
   "index.html",
   "js/algo-sorter-logic.js?v=6fc51e3c",
   "js/app/html.js?v=0f1fdb13",
@@ -465,7 +465,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/widgets/mod7.js?v=3b64f6f7",
   "js/widgets/mod8.js?v=f3c3d27f",
   "js/widgets/mod9.js?v=2685c451",
-  "js/widgets/stepper.js?v=6067fd88"
+  "js/widgets/stepper.js?v=79fcf006"
 ];
 
 async function safeCachePut(cache, req, res) {
