@@ -149,12 +149,47 @@ test("El resumen es opcional y el quiz guarda un respaldo desde la SPA", async (
   page.on("dialog", (dialog) => dialog.accept());
   const fileChooser = page.waitForEvent("filechooser");
   await page.locator("#import-progress-btn").click();
+  const restored = page.waitForEvent("load");
   await (await fileChooser).setFiles({
     name: "progreso.json",
     mimeType: "application/json",
     buffer: Buffer.from(backup),
   });
+  await restored;
   await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
   await page.reload();
   await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
+});
+
+test("el volumen se aplica al turno actual y las voces muestran banderas", async ({ page }) => {
+  await page.addInitScript(mockSpeech);
+  await page.goto("/index.html#ingles-listening-a1-u1-l1");
+  const player = page.locator("[data-listening-player]");
+  const volume = player.getByRole("slider", { name: "Volumen" });
+  const mute = player.getByRole("button", { name: "Silenciar audio" });
+  await expect(player.locator(".listening-current .listening-flag")).toHaveText("🇺🇸");
+  await volume.fill("45");
+  await expect(volume).toHaveAttribute("aria-valuetext", "45%");
+  await player.getByRole("button", { name: /Reproducir/ }).click();
+  const spokenVolume = () => page.evaluate(() => speechSynthesis.calls.at(-1).volume);
+  expect(await spokenVolume()).toBe(.45);
+  await mute.click();
+  await expect(mute).toHaveAttribute("aria-pressed", "true");
+  expect(await spokenVolume()).toBe(0);
+  await mute.click();
+  expect(await spokenVolume()).toBe(.45);
+  await page.evaluate(() => speechSynthesis.calls.at(-1).onend());
+  await expect(player.locator(".listening-current .listening-flag")).toHaveText("🇬🇧");
+  expect(await spokenVolume()).toBe(.45);
+});
+
+test("los seis niveles ofrecen el mismo control de volumen", async ({ page }) => {
+  for (const [level, lesson] of [
+    ["a1", "u1-l1"], ["a2", "u1-l1"], ["b1", "u1-l1"],
+    ["b2", "u1-l1"], ["c1", "u1-l1"], ["c2", "u1-l1"],
+  ]) {
+    await page.goto(`/ingles/listening/${level}/${lesson}.html`);
+    await expect(page.getByRole("slider", { name: "Volumen" }).first()).toHaveValue("100");
+    await expect(page.locator(".listening-current .listening-flag").first()).not.toBeEmpty();
+  }
 });

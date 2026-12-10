@@ -11,6 +11,10 @@
     "en-ca": "Canadá", "en-ie": "Irlanda", "en-in": "India",
   };
   const normalizeLang = (lang) => String(lang || "").replaceAll("_", "-").toLowerCase();
+  const accentFlag = (lang) => {
+    const region = normalizeLang(lang).match(/^[a-z]{2,3}-([a-z]{2})(?:-|$)/)?.[1];
+    return region ? String.fromCodePoint(...Array.from(region, (letter) => 0x1F1E6 + letter.charCodeAt(0) - 97)) : "";
+  };
   const accentLabel = (lang) => `${regions[normalizeLang(lang)] || lang} (${lang})`;
   const numberInRange = (value, min, max) => {
     const n = Number(value ?? 1);
@@ -71,6 +75,13 @@
           <option value="1.15">1.15×</option>
         </select></label>
         </div>
+        <div class="listening-volume">
+          <button type="button" data-control="mute" aria-label="Silenciar audio" aria-pressed="false">
+            <span aria-hidden="true">&#128266;</span>
+          </button>
+          <label>Volumen <input type="range" data-control="volume" title="Si el audio está sonando, el turno se reinicia con el nuevo volumen." min="0" max="100" value="100" step="5" /></label>
+          <span class="listening-volume-value" aria-hidden="true">100%</span>
+        </div>
         <div class="listening-timeline">
           <progress aria-label="Progreso por turnos"></progress>
           <span class="listening-position" aria-hidden="true"></span>
@@ -88,6 +99,10 @@
     const restart = player.querySelector('[data-control="restart"]');
     const repeat = player.querySelector('[data-control="repeat"]');
     const speed = player.querySelector('[data-control="speed"]');
+    const volume = player.querySelector('[data-control="volume"]');
+    const mute = player.querySelector('[data-control="mute"]');
+    const volumeValue = player.querySelector(".listening-volume-value");
+    let lastAudibleVolume = 100;
     const progress = player.querySelector("progress");
     progress.max = turns.length;
     const positionLabel = player.querySelector(".listening-position");
@@ -99,14 +114,32 @@
     const items = transcript ? turns.map((turn) => {
       const item = transcript.ownerDocument.createElement("li");
       const label = transcript.ownerDocument.createElement("strong");
-      label.textContent = turn.speaker;
+      label.textContent = `${turn.speaker} · ${accentLabel(turn.accent)}`;
+      const flag = makeFlag(turn.accent);
       const text = transcript.ownerDocument.createElement("span");
       text.lang = turn.accent;
       text.textContent = turn.text;
-      item.append(label, " — ", text);
+      item.append(label, flag, " — ", text);
       transcript.append(item);
       return item;
     }) : [];
+
+    function makeFlag(accent) {
+      const flag = player.ownerDocument.createElement("span");
+      flag.className = "listening-flag";
+      flag.setAttribute("aria-hidden", "true");
+      flag.textContent = accentFlag(accent);
+      return flag;
+    }
+
+    function renderVolume() {
+      const level = Number(volume.value);
+      volumeValue.textContent = `${level}%`;
+      volume.setAttribute("aria-valuetext", `${level}%`);
+      mute.setAttribute("aria-pressed", String(level === 0));
+      mute.firstElementChild.textContent = level === 0 ? "🔇" : "🔊";
+      if (level > 0) lastAudibleVolume = level;
+    }
 
     function render() {
       play.textContent = state === "playing" ? "⏸ Pausar" : "▶ Reproducir";
@@ -117,7 +150,7 @@
       const speaker = `${turn.speaker} · ${accentLabel(turn.accent)}`;
       const status = state === "ended" ? " · Audio finalizado"
         : state === "paused" ? " · En pausa" : "";
-      current.textContent = `${position} · ${speaker}${status}`;
+      current.replaceChildren(`${position} · ${speaker}`, makeFlag(turn.accent), status);
       items.forEach((item, index) => {
         if (index === turnIndex) item.setAttribute("aria-current", "true");
         else item.removeAttribute("aria-current");
@@ -163,6 +196,7 @@
       if (activeVoice) speech.voice = activeVoice;
       speech.lang = activeVoice?.lang || turn.accent;
       speech.pitch = turn.pitch;
+      speech.volume = Number(volume.value) / 100;
       speech.rate = numberInRange(turn.rate * Number(speed.value), 0.1, 10);
       speech.onend = () => {
         if (utterance !== speech) return;
@@ -188,7 +222,14 @@
       }
     }
 
-    for (const control of [play, restart, repeat, speed]) control.disabled = !supported;
+    function applyVolume() {
+      renderVolume();
+      // Algunas voces fijan el volumen al empezar a hablar.
+      if (state === "playing") speakTurn(turnIndex);
+      else if (state === "paused") cancel();
+    }
+
+    for (const control of [play, restart, repeat, speed, mute, volume]) control.disabled = !supported;
     if (supported) {
       play.addEventListener("click", () => {
         if (state === "playing") {
@@ -209,8 +250,15 @@
         if (state === "playing") speakTurn(turnIndex);
         else if (state === "paused") cancel();
       }, options);
+      volume.addEventListener("input", renderVolume, options);
+      volume.addEventListener("change", applyVolume, options);
+      mute.addEventListener("click", () => {
+        volume.value = Number(volume.value) === 0 ? String(lastAudibleVolume) : "0";
+        applyVolume();
+      }, options);
       synth.addEventListener("voiceschanged", render);
     }
+    renderVolume();
     render();
 
     return () => {
@@ -223,6 +271,19 @@
   function mountLesson(lesson, onProgress) {
     const listeners = new AbortController();
     const options = { signal: listeners.signal };
+    for (const [selector, glyph] of [
+      [".listening-audio-card > h2", "🎧"],
+      [".listening-exercises > h2", "📝"],
+    ]) {
+      for (const heading of lesson.querySelectorAll(selector)) {
+        if (heading.querySelector(".listening-heading-icon")) continue;
+        const icon = heading.ownerDocument.createElement("span");
+        icon.className = "listening-heading-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = glyph;
+        heading.prepend(icon);
+      }
+    }
     const review = lesson.querySelector("[data-listening-review]");
     const summary = lesson.querySelector("[data-listening-summary]");
     const lockNote = lesson.querySelector("[data-listening-lock-note]");

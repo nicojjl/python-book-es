@@ -436,6 +436,31 @@ legend.quiz-question-title,
   background: var(--code-card-bg);
 }
 
+fieldset.quiz-question > legend {
+  float: left;
+  inline-size: 100%;
+  margin: 0 0 .75rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+fieldset.quiz-question > legend + * {
+  clear: both;
+}
+
+fieldset.quiz-question label.quiz-option {
+  align-items: center;
+  padding: .35rem .55rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+}
+
+fieldset.quiz-question label.quiz-option:hover,
+fieldset.quiz-question label.quiz-option:has(:checked) {
+  border-color: var(--border);
+  background: var(--callout-bg);
+}
+
 .quiz-question-title {
   font-weight: 700;
   margin-bottom: 8px;

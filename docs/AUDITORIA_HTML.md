@@ -57,7 +57,6 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`js/widgets/core.js:382`](../js/widgets/core.js#L382) | `hlEl.innerHTML` | C | Texto consultado y posiciones de regex devueltas por Python |
 | [`js/widgets/core.js:536`](../js/widgets/core.js#L536) | `recEl.innerHTML` | B | Identificadores y títulos de las lecciones declaradas en los quizzes |
 | [`js/widgets/core.js:538`](../js/widgets/core.js#L538) | `recEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/widgets/mod0.js:42`](../js/widgets/mod0.js#L42) | `listEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:c554b00dfa5ce111e04a --> |
 | [`js/widgets/mod1.js:62`](../js/widgets/mod1.js#L62) | `gridEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:751de5837b46eef2c1e7 --> |
 | [`js/widgets/mod1.js:72`](../js/widgets/mod1.js#L72) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
 | [`js/widgets/mod1.js:173`](../js/widgets/mod1.js#L173) | `charsEl.innerHTML` | C | Texto libre y rangos de corte |

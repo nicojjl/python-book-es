@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Listening Flags";
+  src: url("../assets/fonts/noto-color-emoji-flags.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* Plantilla común de Listening para la SPA y las páginas independientes. */
 .listening-lesson {
   color: var(--fg);
@@ -71,6 +77,38 @@
   flex-wrap: wrap;
   gap: .4rem;
   color: var(--fg-muted);
+}
+
+[data-listening-player] .listening-volume,
+[data-listening-player] .listening-volume label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  font-size: .875rem;
+}
+
+[data-listening-player] .listening-volume input {
+  inline-size: min(26vw, 9rem);
+  min-block-size: 1.5rem;
+  accent-color: var(--accent);
+}
+
+[data-listening-player] .listening-volume-value {
+  color: var(--fg-muted);
+  min-inline-size: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.listening-heading-icon {
+  margin-inline-end: .45em;
+  font-size: .8em;
+}
+
+.listening-flag:not(:empty) {
+  font-family: "Listening Flags", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-weight: 400;
+  margin-inline-start: .35em;
 }
 
 [data-listening-player] .listening-position {

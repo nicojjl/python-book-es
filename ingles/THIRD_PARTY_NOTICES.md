@@ -3,6 +3,7 @@
 ## 1. Tipografía local autoalojada (`../assets/fonts/`)
 - **STIX Two Text** (`../assets/fonts/stix-two-text-latin-*.woff2` y `../assets/fonts/stix-two-text-latin-ext-*.woff2`, 8 archivos) — **SIL Open Font License 1.1 (OFL-1.1)**.
 - **JetBrains Mono** (`../assets/fonts/jetbrains-mono-latin-*.woff2` y `../assets/fonts/jetbrains-mono-latin-ext-*.woff2`, 6 archivos) — **SIL Open Font License 1.1 (OFL-1.1)**.
+- **Noto Color Emoji**, subconjunto de banderas, Copyright 2021 Google Inc. ([fuente original](https://fonts.google.com/specimen/Noto+Color+Emoji), [WOFF2 local](assets/fonts/noto-color-emoji-flags.woff2), [OFL-1.1](assets/fonts/noto-color-emoji-OFL.txt)).
 
 ## 2. Listas de frecuencia léxica para calibración
 Las listas empaquetadas en `ingles/tools/lists/` se mantienen aisladas exclusivamente para herramientas de validación/calibración, separadas del contenido textual original del curso y respetando su licencia correspondiente:

@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "5b5365c84c";
+const CACHE_VERSION = "df02475eb3";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -29,10 +29,10 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=6a024912",
+  "data/manifest.js?v=fb7861d9",
   "index.html",
-  "js/algo-sorter-logic.js?v=862e4127",
-  "js/app/html.js?v=21ae9dda",
+  "js/algo-sorter-logic.js?v=6fc51e3c",
+  "js/app/html.js?v=0f1fdb13",
   "js/app/nav.js?v=a83767ab",
   "js/app/progress.js?v=60287fd9",
   "js/app/render.js?v=2a9be3ed",
@@ -52,7 +52,7 @@ const PRECACHE_SHELL = [
   "js/storage.js?v=1a4de248",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=062ac110",
-  "styles.css?v=d45eb5ff"
+  "styles.css?v=f0161c87"
 ];
 
 const OFFLINE_ENGLISH_ASSETS = [
@@ -125,6 +125,7 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/a2/u9-l1.html",
   "ingles/a2/u9-l2.html",
   "ingles/a2/u9-l3.html",
+  "ingles/assets/fonts/noto-color-emoji-flags.woff2",
   "ingles/b1/evaluacion-a.html",
   "ingles/b1/evaluacion-b.html",
   "ingles/b1/repaso-1.html",
@@ -444,7 +445,7 @@ const OFFLINE_DATA_ASSETS = [
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/search.worker.mjs?v=ae5904fa",
-  "js/widgets/mod0.js?v=5c5d2e74",
+  "js/widgets/mod0.js?v=3c3653fe",
   "js/widgets/mod1.js?v=bd31e2ca",
   "js/widgets/mod10.js?v=a1815911",
   "js/widgets/mod11.js?v=52ee89d6",

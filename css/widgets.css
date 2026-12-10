@@ -489,6 +489,25 @@
   background: var(--bg);
   color: var(--fg);
 }
+.algo-step-row.is-ok {
+  border-color: var(--viz-add);
+  background: var(--viz-add-bg);
+}
+
+.algo-step-row.is-bad {
+  border-color: var(--viz-del);
+  background: var(--viz-del-bg);
+}
+
+.algo-step-result:not([hidden]) {
+  display: block;
+  margin-block-start: .25rem;
+  font-weight: 650;
+}
+
+.algo-step-row.is-ok .algo-step-result { color: var(--viz-add); }
+.algo-step-row.is-bad .algo-step-result { color: var(--viz-del); }
+
 .algo-step-num {
   font-weight: 700;
   color: var(--accent);

@@ -46,24 +46,25 @@
       };
     }
 
+    const issues = [];
     for (const id of ids) {
-      const deps = DEPENDENCIES[id] || [];
-      for (const depId of deps) {
+      for (const depId of DEPENDENCIES[id] || []) {
         if (pos.get(id) < pos.get(depId)) {
           const step = getStepById(id);
           const dep = getStepById(depId);
-          return {
-            ok: false,
+          issues.push({
             stepId: id,
             missingDepId: depId,
             message: `El paso «${step.short}» necesita que antes ocurra «${dep.short}».`
-          };
+          });
         }
       }
     }
+    if (issues.length) return { ok: false, ...issues[0], issues };
 
     return {
       ok: true,
+      issues,
       message: "✅ ¡Exacto! Tu algoritmo respeta todas las dependencias y no tiene pasos imposibles."
     };
   }

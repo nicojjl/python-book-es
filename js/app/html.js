@@ -62,6 +62,14 @@
     }
   }
 
+  // El resaltador se carga antes y devuelve fragmentos de su propia plantilla.
+  const highlighterHtml = PyBook.html;
+  for (const helper of ["python", "codeMessage", "exerciseText"]) {
+    if (typeof highlighterHtml?.[helper] === "function") {
+      html[helper] = (value) => raw(highlighterHtml[helper](value));
+    }
+  }
+
   PyBook.raw = raw;
   PyBook.html = html;
   PyBook.RawHtml = RawHtml;

@@ -29,7 +29,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
 
   const englishSet = new Set();
   const inglesDir = path.join(ROOT, "ingles");
-  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json"]);
+  const INGLES_EXTS = new Set([".html", ".css", ".js", ".json", ".woff2"]);
   function walkIngles(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.name.startsWith(".") || entry.name === "tools" || entry.name === "node_modules") continue;
