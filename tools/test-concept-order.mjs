@@ -60,7 +60,7 @@ assert.match(psetBlock, /raise ValueError/, "Las pistas de ej-pset-m9 deben menc
 console.log("  ✅ Pista de ej-pset-m9 menciona raise ValueError");
 
 // Verificar que .predict-reveal NO se oculta por defecto en CSS (solo con .is-concealed añadido por JS)
-const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+const appSrc = fs.readFileSync(path.join(ROOT, "js/app/render.js"), "utf8");
 const cssSrc = fs.readFileSync(path.join(ROOT, "css/lecciones.css"), "utf8");
 assert.match(appSrc, /function enhancePredictBoxes/, "app.js debe definir enhancePredictBoxes");
 assert.match(appSrc, /is-concealed/, "app.js debe ocultar .predict-reveal vía JS con .is-concealed");

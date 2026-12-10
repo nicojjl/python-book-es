@@ -2,9 +2,9 @@
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>LibroInteractivo — Cursos para estudiar a tu ritmo</title>
   <meta name="description" content="Plataforma gratuita de cursos en español para estudiar de forma autónoma, practicar en el navegador y avanzar a tu ritmo." />
   <meta name="theme-color" content="#b8561c" />
@@ -211,17 +211,26 @@
     </div>
   </div>
 
-  <script defer src="data/manifest.js?v=5887f03f"></script>
+  <script defer src="data/manifest.js?v=304a168e"></script>
   <script defer src="js/loader.js?v=908e553b"></script>
   <script defer src="js/storage.js?v=e376cff6"></script>
   <script defer src="js/highlighter.js?v=980fa8a1"></script>
   <script defer src="js/eval.js?v=c5f48597"></script>
+  <script defer src="ingles/js/storage.js?v=c8f3a5a4"></script>
+  <script defer src="ingles/js/eval.js?v=40c2094e"></script>
   <script defer src="js/backup.js?v=4554ccb9"></script>
   <script defer src="js/pyodide.js?v=1abaffb8"></script>
   <script defer src="js/hints-logic.js?v=6bbbc890"></script>
   <script defer src="js/judge.js?v=ca7aacf7"></script>
   <script defer src="js/algo-sorter-logic.js?v=862e4127"></script>
   <script defer src="js/widgets/core.js?v=b62f3599"></script>
-  <script defer src="app.js?v=feccf13e"></script>
+  <script defer src="js/app/html.js?v=21ae9dda"></script>
+  <script defer src="js/app/toast.js?v=220d1015"></script>
+  <script defer src="js/app/theme.js?v=6aeb71fd"></script>
+  <script defer src="js/app/progress.js?v=62c45b03"></script>
+  <script defer src="js/app/nav.js?v=0059de80"></script>
+  <script defer src="js/app/search.js?v=f551497f"></script>
+  <script defer src="js/app/render.js?v=13e737df"></script>
+  <script defer src="app.js?v=5a185394"></script>
 </body>
 </html>

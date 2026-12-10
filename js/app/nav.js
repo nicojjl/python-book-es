@@ -1,0 +1,438 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+
+  function extractHeadings(htmlStr, chapterId) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = htmlStr;
+    return Array.from(tmp.querySelectorAll("h2")).map((h2, idx) => ({
+      id: h2.id || `sec-${chapterId}-${idx + 1}`,
+      text: (h2.textContent || "").trim()
+    }));
+  }
+
+  function flattenInglesManifest(data) {
+    const list = [];
+    if (data && data.diagnostic && data.diagnostic.id) {
+      list.push(data.diagnostic);
+    }
+    const levels = Array.isArray(data?.levels) ? data.levels : [];
+    for (const lvl of levels) {
+      for (const unit of lvl.units || []) {
+        for (const lesson of unit.lessons || []) {
+          list.push({
+            ...lesson,
+            levelId: lvl.id,
+            levelCode: lvl.code,
+            unitId: unit.id
+          });
+        }
+      }
+    }
+    return list;
+  }
+
+  function ensureInglesManifest() {
+    const ctx = PyBook._ctx;
+    if (ctx.inglesManifest) return Promise.resolve(ctx.inglesManifest);
+    if (ctx.inglesManifestPromise) return ctx.inglesManifestPromise;
+    ctx.inglesManifestPromise = fetch("ingles/data/lessons.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        ctx.inglesManifest = data;
+        ctx.inglesLessons = flattenInglesManifest(data);
+        return ctx.inglesManifest;
+      })
+      .catch((err) => {
+        ctx.inglesManifestPromise = null;
+        throw err;
+      });
+    return ctx.inglesManifestPromise;
+  }
+
+  function renderSidebar() {
+    const ctx = PyBook._ctx;
+    if (!ctx) return;
+    const { els, chapters, modules, expandedNodes, html, raw } = ctx;
+    const escapeHtml = PyBook.escapeHtml;
+
+    const activeChapter = chapters.find((c) => c.id === ctx.currentChapterId) || chapters[0];
+    if (activeChapter?.moduleId) {
+      expandedNodes.add(activeChapter.moduleId);
+    }
+
+    const isIntermediateMod = (modId) => ["mod-11", "mod-12", "mod-13", "mod-14"].includes(modId);
+    const isProMod = (modId) => ["mod-15", "mod-16", "mod-17", "mod-18"].includes(modId);
+    const isSpecialtyRoute = (modId) => ["mdb", "mauto", "mweb", "mdatos"].includes(modId);
+    const isPortafolioMod = (modId) => modId === "mportafolio";
+    const isEvalMod = (modId) => ["mdiag", "mexam"].includes(modId);
+    const activeTrack = isEvalMod(activeChapter?.moduleId)
+      ? "track-evaluacion"
+      : isPortafolioMod(activeChapter?.moduleId)
+        ? "track-portafolio"
+        : isSpecialtyRoute(activeChapter?.moduleId)
+          ? "track-rutas"
+          : isProMod(activeChapter?.moduleId)
+            ? "track-profesional"
+            : isIntermediateMod(activeChapter?.moduleId)
+              ? "track-intermedio"
+              : "track-basico";
+    expandedNodes.add(activeTrack);
+
+    const tracks = [
+      {
+        id: "track-basico",
+        title: "📁 Python - Básico",
+        mods: modules.filter((m) => !isIntermediateMod(m.id) && !isProMod(m.id) && !isSpecialtyRoute(m.id) && !isPortafolioMod(m.id) && !isEvalMod(m.id))
+      },
+      {
+        id: "track-intermedio",
+        title: "📁 Python - Intermedio",
+        mods: modules.filter((m) => isIntermediateMod(m.id))
+      },
+      {
+        id: "track-profesional",
+        title: "📁 Python - Profesional y Experto",
+        mods: modules.filter((m) => isProMod(m.id))
+      },
+      {
+        id: "track-rutas",
+        title: "📁 Rutas de Especialización",
+        mods: modules.filter((m) => isSpecialtyRoute(m.id))
+      },
+      {
+        id: "track-portafolio",
+        title: "📁 Proyecto Final de Portafolio",
+        mods: modules.filter((m) => isPortafolioMod(m.id))
+      },
+      {
+        id: "track-evaluacion",
+        title: "📁 Evaluación, Diagnóstico y Repaso",
+        mods: modules.filter((m) => isEvalMod(m.id))
+      }
+    ].filter((t) => t.mods.length > 0);
+
+    const pythonLogoSvg = raw(`<img src="assets/python-logo.png?v=5e2" class="nav-course-logo" alt="" />`);
+
+    const tracksHtml = tracks.map((track) => {
+      const trackExpanded = expandedNodes.has(track.id);
+      const trackListId = `nav-children-${track.id}`;
+      const modsHtml = track.mods.map((mod) => {
+        const modExpanded = expandedNodes.has(mod.id);
+        const modListId = `nav-children-${mod.id}`;
+        const chaptersHtml = mod.chapters.map((ch) => {
+          const headings = Array.isArray(ch.headings) ? ch.headings : extractHeadings(ch.html || "", ch.id);
+          const hasChildren = headings.length > 0;
+          const chExpanded = expandedNodes.has(ch.id);
+          const chListId = `nav-children-${ch.id}`;
+          const subHtml = hasChildren
+            ? html`<ul id="${chListId}" class="nav-list nav-children">${headings.map(
+                (h) =>
+                  html`<li><a href="#${ch.id}" class="nav-sub-link" data-chapter-id="${ch.id}" data-section-id="${h.id}">${h.text}</a></li>`
+              )}</ul>`
+            : raw("");
+
+          const isCurrent = ch.id === ctx.currentChapterId;
+          return html`
+            <li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${ch.id}">
+              <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ch.id}">
+                ${
+                  hasChildren
+                    ? html`<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${chListId}" aria-label="Expandir o colapsar lección">▸</button>`
+                    : raw(`<span class="nav-caret-spacer" aria-hidden="true"></span>`)
+                }
+                <a href="#${ch.id}" class="nav-label" data-id="${ch.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${ch.title}</a>
+                <span class="nav-status-icon" data-chapter-status="${ch.id}" aria-hidden="true"></span>
+              </div>
+              ${subHtml}
+            </li>
+          `;
+        });
+
+        const extraTag = isSpecialtyRoute(mod.id)
+          ? raw(`<span class="nav-extra-badge">Ruta opcional</span>`)
+          : mod.id === "mod-18"
+            ? raw(`<span class="nav-extra-badge">Extra / Experto</span>`)
+            : isProMod(mod.id)
+              ? raw(`<span class="nav-extra-badge">Extra / Profesional</span>`)
+              : isIntermediateMod(mod.id)
+                ? raw(`<span class="nav-extra-badge">Extra / Intermedio</span>`)
+                : raw("");
+
+        return html`
+          <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
+            <div class="nav-row is-module">
+              <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${modListId}" aria-label="Expandir o colapsar módulo">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${modListId}">${mod.title} ${extraTag}</button>
+              <span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>
+            </div>
+            <ul id="${modListId}" class="nav-list nav-children">
+              ${chaptersHtml}
+            </ul>
+          </li>
+        `;
+      });
+
+      return html`
+        <li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${track.id}">
+          <div class="nav-row is-module nav-track-row">
+            <button type="button" class="nav-toggle-caret" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}" aria-label="Expandir o colapsar bloque">▸</button>
+            <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}">${track.title}</button>
+          </div>
+          <ul id="${trackListId}" class="nav-list nav-children">
+            ${modsHtml}
+          </ul>
+        </li>
+      `;
+    });
+
+    const courseExpanded = expandedNodes.has("course-python");
+    const inglesExpanded = expandedNodes.has("course-ingles");
+    const inglesDone = PyBook.progress.getInglesCompletedSet();
+    let inglesTreeHtml = raw("");
+
+    if (ctx.inglesManifest) {
+      const parts = [];
+      const diag = ctx.inglesManifest.diagnostic;
+      if (diag && diag.id) {
+        const isCurrent = diag.id === ctx.currentChapterId;
+        const mark = inglesDone.has(diag.lessonId) ? "✓" : "";
+        parts.push(html`
+          <li>
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${diag.id}">
+              <span class="nav-caret-spacer" aria-hidden="true"></span>
+              <a href="#${diag.id}" class="nav-label" data-id="${diag.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${diag.shortTitle}</a>
+              <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+            </div>
+          </li>
+        `);
+      }
+      const levels = Array.isArray(ctx.inglesManifest.levels) ? ctx.inglesManifest.levels : [];
+      for (const lvl of levels) {
+        const levelNodeId = `ingles-level-${lvl.id}`;
+        const lvlExpanded = expandedNodes.has(levelNodeId);
+        const unitsHtml = (lvl.units || []).map((unit) => {
+          const unitExpanded = expandedNodes.has(unit.id);
+          const unitLessons = unit.lessons || [];
+          const unitDone = unitLessons.length > 0 && unitLessons.every((l) => inglesDone.has(l.lessonId));
+          const unitMark = unitDone ? "✓" : "";
+          const unitDisplayTitle = `${lvl.code} · ${unit.title}`;
+          const lessonsHtml = unitLessons.map((l) => {
+            const mark = inglesDone.has(l.lessonId) ? "✓" : "";
+            const isCurrent = l.id === ctx.currentChapterId;
+            return html`
+              <li>
+                <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${l.id}">
+                  <span class="nav-caret-spacer" aria-hidden="true"></span>
+                  <a href="#${l.id}" class="nav-label" data-id="${l.id}"${raw(isCurrent ? ' aria-current="page"' : "")}>${l.shortTitle}</a>
+                  <span class="nav-status-icon" aria-hidden="true">${mark}</span>
+                </div>
+              </li>
+            `;
+          });
+          return html`
+            <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unit.id}">
+              <div class="nav-row is-module">
+                <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unit.id}" aria-label="Expandir o colapsar ${unit.title}">▸</button>
+                <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unit.id}">${unitDisplayTitle}</button>
+                <span class="nav-status-icon" aria-hidden="true">${unitMark}</span>
+              </div>
+              <ul id="nav-children-${unit.id}" class="nav-list nav-children">
+                ${lessonsHtml}
+              </ul>
+            </li>
+          `;
+        });
+
+        const lvlAllLessons = (lvl.units || []).flatMap((u) => u.lessons || []);
+        const lvlDoneCount = lvlAllLessons.filter((l) => inglesDone.has(l.lessonId)).length;
+        const lvlMark = lvlAllLessons.length > 0 && lvlDoneCount === lvlAllLessons.length ? "✓" : "";
+        parts.push(html`
+          <li class="nav-group ${lvlExpanded ? "is-expanded" : ""}" data-node-id="${levelNodeId}">
+            <div class="nav-row is-module nav-track-row">
+              <button type="button" class="nav-toggle-caret" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}" aria-label="Expandir o colapsar ${lvl.title}">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${lvlExpanded ? "true" : "false"}" aria-controls="nav-children-${levelNodeId}">${lvl.title}</button>
+              <span class="nav-status-icon" aria-hidden="true">${lvlMark}</span>
+            </div>
+            <ul id="nav-children-${levelNodeId}" class="nav-list nav-children">
+              ${unitsHtml}
+            </ul>
+          </li>
+        `);
+      }
+      inglesTreeHtml = raw(parts.map((p) => p.value).join(""));
+    } else {
+      inglesTreeHtml = raw(`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">Cargando temario...</span></div></li>`);
+    }
+
+    PyBook.setSafeHtml(
+      els.nav,
+      html`
+        <ul class="nav-list">
+          <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
+            <div class="nav-row is-module nav-track-row nav-course-root">
+              <button type="button" class="nav-toggle-caret" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python" aria-label="Expandir o colapsar curso Python">▸</button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${courseExpanded ? "true" : "false"}" aria-controls="nav-children-course-python">${pythonLogoSvg}<span>Python</span></button>
+            </div>
+            <ul id="nav-children-course-python" class="nav-list nav-children">
+              ${tracksHtml}
+            </ul>
+          </li>
+          <li class="nav-group ${inglesExpanded ? "is-expanded" : ""}" data-node-id="course-ingles">
+            <div class="nav-row is-module nav-track-row nav-course-root">
+              <button type="button" class="nav-toggle-caret" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles" aria-label="Expandir o colapsar curso Inglés">▸</button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${raw('<span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span>')}<span>Inglés (A1–C2)</span></button>
+            </div>
+            <ul id="nav-children-course-ingles" class="nav-list nav-children">
+              ${inglesTreeHtml}
+            </ul>
+          </li>
+        </ul>
+      `
+    );
+    void escapeHtml;
+  }
+
+  function setMainInert(state) {
+    const els = PyBook._ctx?.els;
+    if (els?.main && "inert" in HTMLElement.prototype) {
+      els.main.inert = Boolean(state);
+    }
+  }
+
+  function closeMobileSidebar({ returnFocus = false } = {}) {
+    const els = PyBook._ctx?.els;
+    if (!els) return;
+    const wasOpen = document.body.classList.contains("sidebar-open-mobile");
+    document.body.classList.remove("sidebar-open-mobile");
+    els.sidebarOverlay.classList.add("hidden");
+    setMainInert(false);
+    if (returnFocus && wasOpen && els.sidebarToggle) {
+      els.sidebarToggle.focus();
+    }
+  }
+
+  function scrollToSection(sectionId, { focusTarget = false } = {}) {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (focusTarget) {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function initSidebarControls() {
+    const ctx = PyBook._ctx;
+    if (!ctx) return;
+    const { els, expandedNodes } = ctx;
+
+    els.nav.addEventListener("click", (e) => {
+      const caret = e.target.closest(".nav-toggle-caret");
+      const modBtn = e.target.closest(".nav-module-btn");
+      if (caret || modBtn) {
+        e.preventDefault();
+        const group = (caret || modBtn).closest(".nav-group");
+        const nodeId = group?.dataset.nodeId;
+        if (nodeId) {
+          const nextExpanded = !expandedNodes.has(nodeId);
+          if (nextExpanded) {
+            expandedNodes.add(nodeId);
+            group.classList.add("is-expanded");
+          } else {
+            expandedNodes.delete(nodeId);
+            group.classList.remove("is-expanded");
+          }
+          group.querySelectorAll(":scope > .nav-row > .nav-toggle-caret, :scope > .nav-row > .nav-module-btn").forEach((b) => {
+            b.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+          });
+        }
+        return;
+      }
+
+      const subLink = e.target.closest(".nav-sub-link");
+      if (subLink) {
+        e.preventDefault();
+        const chId = subLink.dataset.chapterId;
+        const secId = subLink.dataset.sectionId;
+        if (chId === ctx.currentChapterId) {
+          closeMobileSidebar();
+          scrollToSection(secId, { focusTarget: true });
+        } else {
+          ctx.pendingSectionId = secId;
+          window.location.hash = `#${chId}`;
+        }
+      }
+    });
+
+    els.sidebarToggle.addEventListener("click", () => {
+      if (window.innerWidth <= 900) {
+        const opening = !document.body.classList.contains("sidebar-open-mobile");
+        document.body.classList.toggle("sidebar-open-mobile", opening);
+        els.sidebarOverlay.classList.toggle("hidden", !opening);
+        setMainInert(opening);
+        if (opening && els.sidebarClose) {
+          els.sidebarClose.focus();
+        }
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    });
+
+    if (els.sidebar) {
+      els.sidebar.addEventListener("keydown", (e) => {
+        if (!document.body.classList.contains("sidebar-open-mobile")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeMobileSidebar({ returnFocus: true });
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = Array.from(
+            els.sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          ).filter((el) => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+
+    els.sidebarClose.addEventListener("click", () => closeMobileSidebar({ returnFocus: true }));
+    els.sidebarOverlay.addEventListener("click", () => closeMobileSidebar({ returnFocus: true }));
+
+    els.resetProgressBtn.addEventListener("click", () => {
+      PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
+      if (PyBook.storage.KEYS && PyBook.storage.KEYS.BACKUP_META) {
+        PyBook.storage.remove(PyBook.storage.KEYS.BACKUP_META.key);
+      }
+      if (typeof PyBook.clearAllJudgeStorage === "function") {
+        PyBook.clearAllJudgeStorage();
+      }
+      PyBook.render.renderChapter(ctx.currentChapterId);
+    });
+  }
+
+  PyBook.nav = {
+    extractHeadings,
+    flattenInglesManifest,
+    ensureInglesManifest,
+    renderSidebar,
+    setMainInert,
+    closeMobileSidebar,
+    scrollToSection,
+    initSidebarControls
+  };
+})();

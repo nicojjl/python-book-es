@@ -17,20 +17,15 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 
 | Ubicación | Destino | Clase | Procedencia y tratamiento |
 | --- | --- | --- | --- |
-| [`app.js:224`](../app.js#L224) | `modIcon.innerHTML` | A | SVG generado desde el avance numérico <!-- revisión:ce715950513cbf999020 --> |
-| [`app.js:233`](../app.js#L233) | `chIcon.innerHTML` | A | SVG generado desde el avance numérico <!-- revisión:56ce7794768a8ccc0e4f --> |
-| [`app.js:260`](../app.js#L260) | `tmp.innerHTML` | A | HTML editorial compilado, analizado en un template inerte <!-- revisión:e569163e44730cc93b47 --> |
 | [`app.js:517`](../app.js#L517) | `els.nav.innerHTML` | B | Catálogos de Inglés, metadatos y encabezados de capítulos |
 | [`app.js:707`](../app.js#L707) | `codeEl.innerHTML` | A | Código editorial del artículo, resaltado con escape |
 | [`app.js:731`](../app.js#L731) | `header.innerHTML` | B | Nombres de archivo del material de clase |
 | [`app.js:835`](../app.js#L835) | `debugPanel.innerHTML` | C | Mensaje de error del trazador |
 | [`app.js:1087`](../app.js#L1087) | `els.article.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`app.js:1094`](../app.js#L1094) | `els.article.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`app.js:1117`](../app.js#L1117) | `els.article.innerHTML` | A | Copia del artículo editorial de Inglés obtenido del mismo sitio <!-- revisión:7d8a0317fdc642eed058 --> |
 | [`app.js:1136`](../app.js#L1136) | `els.article.innerHTML` | C | Mensaje de error del cargador de Inglés |
 | [`app.js:1224`](../app.js#L1224) | `els.article.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`app.js:1229`](../app.js#L1229) | `els.article.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`app.js:1240`](../app.js#L1240) | `els.article.innerHTML` | A | HTML editorial compilado de Python <!-- revisión:8a225de04450c2de4282 --> |
 | [`app.js:1266`](../app.js#L1266) | `warn.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`app.js:1414`](../app.js#L1414) | `els.searchResults.innerHTML` | C | Consulta y fragmentos del buscador, escapados antes de componer mark |
 | [`app.js:1559`](../app.js#L1559) | `toast.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
@@ -214,3 +209,9 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`js/widgets/mod9.js:313`](../js/widgets/mod9.js#L313) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
 | [`js/widgets/mod9.js:315`](../js/widgets/mod9.js#L315) | `codeEl.innerHTML` | A | Código fijo de la demostración, resaltado con escape |
 | [`js/widgets/mod9.js:319`](../js/widgets/mod9.js#L319) | `msgEl.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz <!-- revisión:7b739d3db83aaaef70ad --> |
+
+| `js/app/html.js:59` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:8f278768c30d9e7f5981 --> |
+| `js/app/nav.js:8` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4e2a3f9ad96b3a3d536c --> |
+| `js/app/render.js:82` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:440c7e65ccfb116619ec --> |
+| `js/app/render.js:387` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:db961108bcd2c7f92e45 --> |
+| `js/app/render.js:517` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:a516a4e4ef14ccba378e --> |

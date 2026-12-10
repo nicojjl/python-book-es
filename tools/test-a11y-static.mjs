@@ -94,10 +94,28 @@ assert.match(stylesCss, /@media\s*\(\s*forced-colors:\s*active\s*\)/, "styles.cs
 console.log("  ✅ styles.css (:focus-visible global, prefers-reduced-motion único, forced-colors)");
 
 // 5. Sintaxis JS de todos los scripts del cliente
-const clientScripts = ["app.js", "sw.js", ...fs.readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => path.join("js", f)), ...fs.readdirSync("js/widgets").filter((f) => f.endsWith(".js")).map((f) => path.join("js/widgets", f)), ...fs.readdirSync("js/pomodoro").filter((f) => f.endsWith(".js")).map((f) => path.join("js/pomodoro", f))];
+const clientScripts = ["app.js", "sw.js", ...fs.readdirSync("js").filter((f) => f.endsWith(".js")).map((f) => path.join("js", f)), ...fs.readdirSync("js/app").filter((f) => f.endsWith(".js")).map((f) => path.join("js/app", f)), ...fs.readdirSync("js/widgets").filter((f) => f.endsWith(".js")).map((f) => path.join("js/widgets", f)), ...fs.readdirSync("js/pomodoro").filter((f) => f.endsWith(".js")).map((f) => path.join("js/pomodoro", f))];
 for (const sf of clientScripts) {
   new vm.Script(fs.readFileSync(sf, "utf8"), { filename: sf });
 }
 console.log(`  ✅ ${clientScripts.length} scripts del cliente sin errores de sintaxis`);
+
+
+// 6. Regla estática T5: no interpolar variables crudas en innerHTML sin escapeHtml / PyBook.html / allowlist
+const appModuleFiles = ["app.js", ...fs.readdirSync("js/app").filter((f) => f.endsWith(".js")).map((f) => path.join("js/app", f))];
+for (const sf of appModuleFiles) {
+  const src = fs.readFileSync(sf, "utf8");
+  const matches = [...src.matchAll(/\.innerHTML\s*=\s*`([\s\S]*?)`;/g)];
+  for (const m of matches) {
+    const body = m[1];
+    const interps = [...body.matchAll(/\$\{([^}]+)\}/g)];
+    for (const interp of interps) {
+      const expr = interp[1].trim();
+      const safe = /escapeHtml|escSvg|highlightPython|PyBook\.html/.test(expr);
+      assert.ok(safe, `${sf} contiene innerHTML con interpolación sin escapar: \${${expr}}`);
+    }
+  }
+}
+console.log("  ✅ Regla estática T5: 0 interpolaciones sin escapar en app.js y js/app/*.js");
 
 console.log("\n✅ test:a11y OK.");

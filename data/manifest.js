@@ -7174,7 +7174,7 @@ window.BOOK_MANIFEST = {
     "data/mod_evaluacion.js": "64707a34",
     "data/mod_portafolio.js": "2551c09f",
     "data/mod_web.js": "b193f11d",
-    "data/search-index.json": "8ae7a25b",
+    "data/search-index.json": "edcf9158",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "f34fa9bb",
     "js/search.worker.mjs": "ae5904fa",

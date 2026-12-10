@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workerSrc = fs.readFileSync(path.join(ROOT, "js/pyodide.worker.js"), "utf8");
 const highlighterSrc = fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8");
 const judgeSrc = fs.readFileSync(path.join(ROOT, "js/judge.js"), "utf8");
-const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+const appSrc = fs.readFileSync(path.join(ROOT, "js/app/render.js"), "utf8");
 const pyodideSrc = fs.readFileSync(path.join(ROOT, "js/pyodide.js"), "utf8");
 
 console.log("=== TESTS UNITARIOS FASE 2 (EDITOR, DEPURADOR Y STYLE50) ===");

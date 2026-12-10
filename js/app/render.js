@@ -1,0 +1,594 @@
+(function () {
+  "use strict";
+
+  const PyBook = (window.PyBook = window.PyBook || {});
+
+  let inglesAssetsPromise = null;
+  let renderAbortController = null;
+  let delegationInitialized = false;
+
+  function clearWidgetTimers() {
+    if (typeof PyBook.clearWidgetTimers === "function") {
+      PyBook.clearWidgetTimers();
+    }
+    window.ReadBook?.stopExamTimer?.();
+  }
+
+  function initArticleDelegation(article) {
+    if (delegationInitialized || !article) return;
+    delegationInitialized = true;
+
+    article.addEventListener("input", (e) => {
+      const input = e.target.closest(".predict-input");
+      if (!input) return;
+      const box = input.closest(".predict-box");
+      if (!box) return;
+      const reveal = box.querySelector(".predict-reveal");
+      const btn = box.querySelector(".predict-reveal-btn");
+      if (reveal && btn && reveal.classList.contains("is-concealed")) {
+        btn.classList.toggle("is-ready", input.value.trim().length > 0);
+      }
+    });
+
+    article.addEventListener("click", (e) => {
+      const revealBtn = e.target.closest(".predict-reveal-btn");
+      if (revealBtn) {
+        const box = revealBtn.closest(".predict-box");
+        const reveal = box?.querySelector(".predict-reveal");
+        if (!reveal) return;
+        const concealed = reveal.classList.toggle("is-concealed");
+        revealBtn.setAttribute("aria-expanded", concealed ? "false" : "true");
+        revealBtn.textContent = concealed ? "👁 Revelar respuesta" : "🙈 Ocultar respuesta";
+        if (!concealed) revealBtn.classList.remove("is-ready");
+        return;
+      }
+
+      const retryBtn = e.target.closest(".module-retry-btn");
+      if (retryBtn) {
+        const retryId = retryBtn.dataset.retryChapter || PyBook._ctx?.currentChapterId;
+        if (retryId) renderChapter(retryId);
+      }
+    });
+  }
+
+  function enhancePredictBoxes() {
+    const els = PyBook._ctx?.els;
+    if (!els?.article) return;
+    initArticleDelegation(els.article);
+    const boxes = els.article.querySelectorAll(".predict-box");
+    boxes.forEach((box) => {
+      const reveal = box.querySelector(".predict-reveal");
+      if (!reveal || box.querySelector(".predict-reveal-btn")) return;
+
+      reveal.classList.add("is-concealed");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-btn predict-reveal-btn";
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "👁 Revelar respuesta";
+
+      reveal.parentNode.insertBefore(btn, reveal);
+    });
+  }
+
+  function enhanceCodeBlocks() {
+    const highlightPython = PyBook.highlightPython;
+    document.querySelectorAll(".code-block").forEach((block) => {
+      const header = block.querySelector(".code-block-header");
+      const codeEl = block.querySelector("pre code");
+      if (!codeEl) return;
+      const firstLabel = header?.querySelector("span")?.textContent.trim() || "";
+      if (firstLabel.endsWith(".py") && typeof highlightPython === "function") {
+        codeEl.innerHTML = highlightPython(codeEl.textContent);
+      }
+    });
+  }
+
+  function enhanceCodePlaygrounds(signal) {
+    const ctx = PyBook._ctx;
+    const { html, raw, setSafeHtml } = ctx;
+    const setupHighlightedEditor = PyBook.setupHighlightedEditor;
+    const runWithInlineInput = PyBook.runWithInlineInput;
+    const listenerOpts = signal ? { signal } : undefined;
+
+    document.querySelectorAll(".code-playground").forEach((box) => {
+      if (box.closest(".exercise-judge, .exercise-mount")) return;
+      const textareas = Array.from(box.querySelectorAll(".code-editor"));
+      if (!textareas.length) return;
+
+      const isMulti = textareas.length > 1;
+      const editors = textareas.map((ta, i) => ({
+        ta,
+        file: ta.dataset.file || box.dataset.filename || `archivo_${i + 1}.py`,
+        initial: ta.value,
+        isMain:
+          ta.dataset.main === "true" ||
+          (!isMulti && i === 0) ||
+          (isMulti && (ta.dataset.file === "main.py" || i === textareas.length - 1)),
+        api: null
+      }));
+      let activeIdx = editors.findIndex((e) => e.isMain);
+      if (activeIdx < 0) activeIdx = 0;
+
+      const header = document.createElement("div");
+      header.className = "code-header";
+      setSafeHtml(
+        header,
+        html`
+          ${isMulti
+            ? html`<div class="code-tabs">
+                ${editors.map(
+                  (ed, i) =>
+                    html`<button
+                      type="button"
+                      class="code-tab-btn ${i === activeIdx ? "is-active" : ""}"
+                      data-tab-idx="${i}"
+                    >
+                      ${ed.file}
+                    </button>`
+                )}
+              </div>`
+            : html`<span class="code-filename">${editors[0].file}</span>`}
+          <div class="code-actions">
+            <button type="button" class="code-btn copy-btn">Copiar</button>
+            <button type="button" class="code-btn reset-btn">Restablecer</button>
+            <button type="button" class="code-btn debug-btn" title="Ver ejecución línea por línea">🔍 Paso a paso</button>
+            <button type="button" class="code-btn run-btn">▶ Ejecutar</button>
+          </div>
+        `
+      );
+
+      const outputEl = document.createElement("pre");
+      outputEl.className = "code-output hidden";
+      outputEl.setAttribute("role", "log");
+      outputEl.setAttribute("aria-live", "polite");
+      outputEl.setAttribute("aria-atomic", "false");
+
+      const errorAlertEl = document.createElement("div");
+      errorAlertEl.className = "sr-only";
+      errorAlertEl.setAttribute("role", "alert");
+
+      const debugPanel = document.createElement("div");
+      debugPanel.className = "debug-panel hidden";
+      debugPanel.setAttribute("role", "region");
+      debugPanel.setAttribute("aria-label", "Depurador paso a paso");
+
+      box.insertBefore(header, textareas[0]);
+      box.appendChild(outputEl);
+      box.appendChild(debugPanel);
+      box.appendChild(errorAlertEl);
+
+      const useVfs = box.dataset.vfs === "true";
+      const getExecutionFiles = (entry) => {
+        const base = useVfs && typeof PyBook.getVfsFiles === "function" ? PyBook.getVfsFiles() : null;
+        if (!isMulti) return base;
+        const files = { ...base };
+        for (const editor of editors) {
+          if (editor !== entry) files[editor.file] = editor.ta.value;
+        }
+        return files;
+      };
+      if (useVfs && typeof PyBook.renderVfsPanel === "function") {
+        const vfsPanel = document.createElement("div");
+        vfsPanel.className = "vfs-panel";
+        box.appendChild(vfsPanel);
+        PyBook.renderVfsPanel(vfsPanel);
+      }
+
+      const useUnittest = box.dataset.unittest === "true";
+      const utPanel = useUnittest ? document.createElement("div") : null;
+      if (utPanel) {
+        utPanel.className = "unittest-panel hidden";
+        box.appendChild(utPanel);
+      }
+
+      editors.forEach((ed, i) => {
+        if (!ed.ta.getAttribute("aria-label") && !ed.ta.getAttribute("aria-labelledby")) {
+          ed.ta.setAttribute("aria-label", `Editor de código del archivo ${ed.file}`);
+        }
+        ed.api = typeof setupHighlightedEditor === "function" ? setupHighlightedEditor(ed.ta) : { sync() {} };
+        const wrap = ed.ta.closest(".code-editor-wrap");
+        if (wrap && i !== activeIdx) wrap.classList.add("hidden");
+      });
+
+      if (isMulti) {
+        header.querySelectorAll(".code-tab-btn").forEach((tabBtn) => {
+          tabBtn.addEventListener(
+            "click",
+            () => {
+              activeIdx = Number(tabBtn.dataset.tabIdx);
+              header.querySelectorAll(".code-tab-btn").forEach((b, i) => {
+                b.classList.toggle("is-active", i === activeIdx);
+              });
+              editors.forEach((ed, i) => {
+                const wrap = ed.ta.closest(".code-editor-wrap");
+                if (wrap) wrap.classList.toggle("hidden", i !== activeIdx);
+                if (i === activeIdx) ed.api.sync();
+              });
+            },
+            listenerOpts
+          );
+        });
+      }
+
+      const copyBtn = header.querySelector(".copy-btn");
+      const resetBtn = header.querySelector(".reset-btn");
+      const debugBtn = header.querySelector(".debug-btn");
+      const runBtn = header.querySelector(".run-btn");
+
+      if (debugBtn) {
+        debugBtn.addEventListener(
+          "click",
+          async () => {
+            if (typeof PyBook.runDebugTrace !== "function" || typeof PyBook.renderDebugPanel !== "function") return;
+            debugBtn.disabled = true;
+            debugBtn.textContent = "Trazando...";
+            try {
+              const editor = editors[activeIdx];
+              const curCode = editor.ta.value;
+              const res = await PyBook.runDebugTrace(curCode, { files: getExecutionFiles(editor) });
+              PyBook.renderDebugPanel(debugPanel, curCode, res);
+            } catch (err) {
+              debugPanel.classList.remove("hidden");
+              setSafeHtml(
+                debugPanel,
+                html`<div class="debug-empty" role="alert">Error al trazar: ${err?.message || String(err)}</div>`
+              );
+            } finally {
+              debugBtn.disabled = false;
+              debugBtn.textContent = "🔍 Paso a paso";
+            }
+          },
+          listenerOpts
+        );
+      }
+
+      copyBtn.addEventListener(
+        "click",
+        async () => {
+          try {
+            await navigator.clipboard.writeText(editors[activeIdx].ta.value);
+            copyBtn.textContent = "Copiado";
+            setTimeout(() => (copyBtn.textContent = "Copiar"), 1400);
+          } catch {
+            copyBtn.textContent = "Error";
+          }
+        },
+        listenerOpts
+      );
+
+      resetBtn.addEventListener(
+        "click",
+        () => {
+          editors.forEach((ed) => {
+            ed.ta.value = ed.initial;
+            ed.api.sync();
+          });
+          outputEl.classList.add("hidden");
+          outputEl.textContent = "";
+        },
+        listenerOpts
+      );
+
+      runBtn.addEventListener(
+        "click",
+        async () => {
+          runBtn.disabled = true;
+          runBtn.setAttribute("aria-busy", "true");
+          runBtn.textContent = "Ejecutando...";
+          errorAlertEl.textContent = "";
+          outputEl.classList.remove("hidden", "has-error");
+          outputEl.textContent = "Preparando entorno Python...";
+
+          try {
+            const mainEd = editors.find((e) => e.isMain) || editors[0];
+            const files = getExecutionFiles(mainEd);
+            const res = await runWithInlineInput(mainEd.ta.value, outputEl, [], files, useVfs);
+            if (res && !res.ok && res.output) {
+              errorAlertEl.textContent = res.output;
+            }
+            if (utPanel && typeof PyBook.renderUnittestPanel === "function") {
+              PyBook.renderUnittestPanel(utPanel, res?.rawOutput || res?.output || "");
+            }
+          } catch (err) {
+            outputEl.classList.add("has-error");
+            const msg = err.message || String(err);
+            outputEl.textContent = msg;
+            errorAlertEl.textContent = msg;
+          } finally {
+            runBtn.disabled = false;
+            runBtn.removeAttribute("aria-busy");
+            runBtn.textContent = "▶ Ejecutar";
+          }
+        },
+        listenerOpts
+      );
+    });
+  }
+
+  function ensureInglesAssets() {
+    if (inglesAssetsPromise) return inglesAssetsPromise;
+    inglesAssetsPromise = (async () => {
+      if (!document.getElementById("ingles-inline-css")) {
+        const link = document.createElement("link");
+        link.id = "ingles-inline-css";
+        link.rel = "stylesheet";
+        link.href = "ingles/css/lectura-inline.css";
+        document.head.appendChild(link);
+      }
+      const loadScript = (src) =>
+        new Promise((resolve, reject) => {
+          if (document.querySelector(`script[src="${src}"]`)) return resolve();
+          const sc = document.createElement("script");
+          sc.src = src;
+          sc.onload = () => resolve();
+          sc.onerror = () => {
+            sc.remove();
+            reject(new Error(`No se pudo cargar ${src}`));
+          };
+          document.body.appendChild(sc);
+        });
+      await loadScript("ingles/js/lectura-glosas.js");
+    })().catch((err) => {
+      inglesAssetsPromise = null;
+      throw err;
+    });
+    return inglesAssetsPromise;
+  }
+
+  async function renderInglesChapter(meta, idx, myToken) {
+    const ctx = PyBook._ctx;
+    const { els, expandedNodes, html, setSafeHtml } = ctx;
+    const inglesLessons = ctx.inglesLessons || [];
+
+    ctx.currentChapterId = meta.id;
+    if (meta.levelCode) document.body.dataset.level = meta.levelCode;
+    else delete document.body.dataset.level;
+    els.topbarTitle.textContent = meta.title;
+    document.title = `${meta.title} — LibroInteractivo`;
+
+    expandedNodes.add("course-ingles");
+    if (meta.levelId) expandedNodes.add(`ingles-level-${meta.levelId}`);
+    if (meta.unitId) expandedNodes.add(meta.unitId);
+    PyBook.nav.renderSidebar();
+
+    const prev = inglesLessons[idx - 1];
+    const next = inglesLessons[idx + 1];
+    if (prev) {
+      els.prevLink.href = `#${prev.id}`;
+      els.prevTitle.textContent = prev.shortTitle;
+      els.prevLink.classList.remove("hidden");
+    } else {
+      els.prevLink.classList.add("hidden");
+    }
+    if (next) {
+      els.nextLink.href = `#${next.id}`;
+      els.nextTitle.textContent = next.shortTitle;
+      els.nextLink.classList.remove("hidden");
+    } else {
+      els.nextLink.classList.add("hidden");
+    }
+
+    clearWidgetTimers();
+    initArticleDelegation(els.article);
+    els.article.innerHTML =
+      '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando lección de inglés...</span></div>';
+
+    try {
+      await ensureInglesAssets();
+      const resp = await fetch(meta.file);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const rawHtml = await resp.text();
+      if (myToken !== ctx.activeRenderToken) return;
+      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+      const art = doc.querySelector("article.lesson-article");
+      if (!art) throw new Error("No se encontró el contenido de la lección.");
+      art.querySelectorAll('nav[aria-label="Navegación entre lecciones"]').forEach((n) => n.remove());
+      els.article.innerHTML = art.innerHTML;
+      if (window.ReadBook && typeof window.ReadBook.mountLesson === "function") {
+        window.ReadBook.mountLesson(meta.lessonId, () => {
+          PyBook.nav.renderSidebar();
+          PyBook.progress.updateProgressUI();
+        });
+      }
+      PyBook.progress.updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      PyBook.nav.closeMobileSidebar();
+      PyBook.announce(`Lección cargada: ${meta.title}`);
+    } catch (err) {
+      if (myToken !== ctx.activeRenderToken) return;
+      setSafeHtml(
+        els.article,
+        html`<div class="module-load-error" role="alert">
+          <p>No se pudo cargar la lección de inglés (${err?.message || String(err)}).</p>
+          <button type="button" class="module-retry-btn" data-retry-chapter="${meta.id}">Reintentar</button>
+        </div>`
+      );
+    }
+  }
+
+  async function renderChapter(chapterId) {
+    const ctx = PyBook._ctx;
+    if (!ctx) return;
+    const { els, chapters, expandedNodes, html, setSafeHtml } = ctx;
+
+    if (renderAbortController) {
+      renderAbortController.abort();
+    }
+    renderAbortController = new AbortController();
+    const signal = renderAbortController.signal;
+
+    const myToken = ++ctx.activeRenderToken;
+    clearWidgetTimers();
+    delete document.body.dataset.level;
+    const pop = document.getElementById("gloss-popover");
+    if (pop) pop.classList.add("hidden");
+
+    if (typeof chapterId === "string" && chapterId.startsWith("ingles-")) {
+      try {
+        await PyBook.nav.ensureInglesManifest();
+      } catch {
+        // noop
+      }
+    }
+    if (myToken !== ctx.activeRenderToken) return;
+    const inglesLessons = ctx.inglesLessons || [];
+    const inglesIdx = inglesLessons.findIndex((l) => l.id === chapterId);
+    if (inglesIdx >= 0) {
+      await renderInglesChapter(inglesLessons[inglesIdx], inglesIdx, myToken);
+      return;
+    }
+    delete document.body.dataset.lessonId;
+    const idx = chapters.findIndex((c) => c.id === chapterId);
+    const safeIdx = idx >= 0 ? idx : 0;
+    const chapterMeta = chapters[safeIdx];
+    if (!chapterMeta) return;
+
+    ctx.currentChapterId = chapterMeta.id;
+    els.topbarTitle.textContent = chapterMeta.title;
+    document.title = `${chapterMeta.title} — LibroInteractivo`;
+
+    if (chapterMeta.moduleId && !expandedNodes.has(chapterMeta.moduleId)) {
+      expandedNodes.add(chapterMeta.moduleId);
+      const modGroup = els.nav.querySelector(`.nav-group[data-node-id="${chapterMeta.moduleId}"]`);
+      if (modGroup) modGroup.classList.add("is-expanded");
+    }
+
+    els.nav.querySelectorAll(".nav-row[data-chapter-row]").forEach((row) => {
+      const active = row.dataset.chapterRow === chapterMeta.id;
+      row.classList.toggle("active", active);
+      const link = row.querySelector("a.nav-label");
+      if (link) {
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+    });
+
+    const prev = chapters[safeIdx - 1];
+    const next = chapters[safeIdx + 1];
+
+    if (prev) {
+      els.prevLink.href = `#${prev.id}`;
+      els.prevTitle.textContent = prev.title;
+      els.prevLink.classList.remove("hidden");
+    } else {
+      els.prevLink.classList.add("hidden");
+    }
+
+    if (next) {
+      els.nextLink.href = `#${next.id}`;
+      els.nextTitle.textContent = next.title;
+      els.nextLink.classList.remove("hidden");
+    } else {
+      els.nextLink.classList.add("hidden");
+    }
+
+    let chapter = chapterMeta.html
+      ? chapterMeta
+      : typeof PyBook.getChapterData === "function"
+        ? PyBook.getChapterData(chapterMeta.id)
+        : null;
+
+    if (!chapter && typeof PyBook.ensureModule === "function") {
+      clearWidgetTimers();
+      PyBook.announce("Cargando módulo...");
+      els.article.innerHTML =
+        '<div class="module-loading" role="status" aria-live="polite"><span class="module-loading-spinner" aria-hidden="true"></span><span>Cargando módulo...</span></div>';
+      try {
+        await PyBook.ensureModule(chapterMeta.moduleId);
+      } catch (err) {
+        if (myToken !== ctx.activeRenderToken) return;
+        initArticleDelegation(els.article);
+        setSafeHtml(
+          els.article,
+          html`<div class="module-load-error" role="alert">
+            <p>No se pudo cargar este módulo. Revisa tu conexión e inténtalo de nuevo.</p>
+            <button type="button" class="module-retry-btn" data-retry-chapter="${chapterMeta.id}">Reintentar</button>
+          </div>`
+        );
+        return;
+      }
+      if (myToken !== ctx.activeRenderToken) return;
+      chapter = PyBook.getChapterData(chapterMeta.id);
+    }
+
+    if (!chapter) return;
+
+    els.article.innerHTML = chapter.html;
+    els.article.querySelectorAll("h2").forEach((h2, i) => {
+      if (!h2.id) h2.id = `sec-${chapter.id}-${i + 1}`;
+    });
+
+    clearWidgetTimers();
+    enhanceCodeBlocks();
+    enhancePredictBoxes();
+    enhanceCodePlaygrounds(signal);
+    if (typeof PyBook.enhanceExerciseJudges === "function") {
+      PyBook.enhanceExerciseJudges();
+    }
+    if (
+      chapter.id !== "portada" &&
+      els.article.querySelector(".code-playground, .exercise-mount") &&
+      typeof PyBook.ensurePyodide === "function"
+    ) {
+      PyBook.ensurePyodide().catch(() => {});
+    }
+    const widgetKeys = Array.isArray(chapterMeta.widgets) ? chapterMeta.widgets : [];
+    if (widgetKeys.length && typeof PyBook.ensureWidgets === "function") {
+      try {
+        await PyBook.ensureWidgets(widgetKeys);
+      } catch (err) {
+        if (myToken !== ctx.activeRenderToken) return;
+        initArticleDelegation(els.article);
+        const warn = document.createElement("div");
+        warn.className = "module-load-error";
+        warn.setAttribute("role", "alert");
+        setSafeHtml(
+          warn,
+          html`<p>No se pudieron cargar los widgets interactivos de esta lección.</p>
+            <button type="button" class="module-retry-btn" data-retry-chapter="${chapterMeta.id}">Reintentar</button>`
+        );
+        els.article.prepend(warn);
+      }
+    }
+    if (myToken !== ctx.activeRenderToken) return;
+    if (PyBook.widgets && typeof PyBook.widgets.mount === "function") {
+      PyBook.widgets.mount(widgetKeys);
+    }
+    if (typeof window.initEvalLeitnerWidget === "function") window.initEvalLeitnerWidget();
+    if (typeof PyBook.initQuiz === "function") PyBook.initQuiz();
+    PyBook.progress.updateProgressUI();
+    PyBook.nav.closeMobileSidebar();
+    const wasInitial = ctx.isInitialPageLoad;
+    ctx.isInitialPageLoad = false;
+
+    if (ctx.pendingSectionId) {
+      const targetSec = ctx.pendingSectionId;
+      ctx.pendingSectionId = null;
+      PyBook.nav.scrollToSection(targetSec, { focusTarget: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (!wasInitial) {
+        const h1 = els.article.querySelector("h1");
+        if (h1) {
+          h1.setAttribute("tabindex", "-1");
+          h1.focus({ preventScroll: true });
+        }
+        PyBook.announce(`Lección cargada: ${chapter.title}`);
+      }
+    }
+    if (typeof PyBook.prefetchNext === "function") {
+      PyBook.prefetchNext(chapter.id);
+    }
+  }
+
+  PyBook.render = {
+    enhancePredictBoxes,
+    enhanceCodeBlocks,
+    enhanceCodePlaygrounds,
+    ensureInglesAssets,
+    renderInglesChapter,
+    renderChapter,
+    initArticleDelegation
+  };
+})();

@@ -2,12 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { loadAllBookData } from "./load-book.mjs";
-import { englishHtmlFiles, securityMeta } from "./security-meta.mjs";
 import { fileURLToPath } from "node:url";
 
 export const BASE_URL = "https://nicojjl.github.io/python-book-es/";
 const OG_IMAGE_URL = `${BASE_URL}assets/og-image.png`;
 const OG_IMAGE_ALT = "LibroInteractivo · Cursos para estudiar a tu ritmo";
+
+const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none';" />`;
+const REFERRER_META = `<meta name="referrer" content="strict-origin-when-cross-origin" />`;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { chapters, modules } = loadAllBookData(ROOT);
@@ -78,17 +80,13 @@ for (const ch of chapters) {
     },
   };
 
-  const redirect = `
-    (function () {
-      var target = "../index.html#${ch.id}";
-      window.location.replace(target);
-    })();
-  `;
   const pageHtml = `<!DOCTYPE html>
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  ${CSP_META}
+  ${REFERRER_META}
   <title>${escapeHtml(ch.title)} — LibroInteractivo</title>
   <meta name="description" content="${escapeHtml(desc)}" />
   <link rel="canonical" href="${canonicalUrl}" />
@@ -107,7 +105,8 @@ for (const ch of chapters) {
   <meta name="twitter:image" content="${OG_IMAGE_URL}" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-  <script>${redirect}</script>
+  <meta name="pybook-redirect" content="../index.html#${ch.id}" />
+  <script defer src="../js/seo-redirect.js"></script>
 </head>
 <body>
   <main id="contenido" class="chapter-article" style="max-width:860px;margin:2rem auto;padding:0 1.25rem;">
@@ -123,7 +122,7 @@ for (const ch of chapters) {
 </html>
 `;
 
-  fs.writeFileSync(path.join(leccionesDir, `${ch.id}.html`), securityMeta(pageHtml, [redirect]), "utf8");
+  fs.writeFileSync(path.join(leccionesDir, `${ch.id}.html`), pageHtml, "utf8");
 }
 
 // robots.txt
@@ -157,24 +156,18 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
 
 // 404.html
 const knownIdsJson = JSON.stringify(chapters.map((c) => c.id));
-const notFoundRedirect = `
-    (function () {
-      var known = new Set(${knownIdsJson});
-      var pathPart = window.location.pathname.replace(/\\/$/, "").split("/").pop() || "";
-      var slug = pathPart.replace(/\\.html$/i, "");
-      if (known.has(slug)) {
-        window.location.replace(${JSON.stringify(BASE_URL)} + "#" + slug);
-      }
-    })();
-  `;
 const notFoundHtml = `<!DOCTYPE html>
 <html lang="es" data-theme="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  ${CSP_META}
+  ${REFERRER_META}
   <title>Página no encontrada — LibroInteractivo</title>
   <link rel="stylesheet" href="styles.css" />
-  <script>${notFoundRedirect}</script>
+  <meta name="pybook-base-url" content="${BASE_URL}" />
+  <meta name="pybook-known-ids" content="${escapeHtml(knownIdsJson)}" />
+  <script defer src="js/seo-redirect.js"></script>
 </head>
 <body>
   <main id="contenido" style="max-width:720px;margin:4rem auto;padding:0 1.5rem;">
@@ -185,13 +178,6 @@ const notFoundHtml = `<!DOCTYPE html>
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(ROOT, "404.html"), securityMeta(notFoundHtml, [notFoundRedirect]), "utf8");
-
-const staticPages = [path.join(ROOT, "index.html"), ...englishHtmlFiles(path.join(ROOT, "ingles"))];
-for (const file of staticPages) {
-  const html = fs.readFileSync(file, "utf8");
-  const updated = securityMeta(html);
-  if (updated !== html) fs.writeFileSync(file, updated, "utf8");
-}
+fs.writeFileSync(path.join(ROOT, "404.html"), notFoundHtml, "utf8");
 
 console.log(`✅ SEO generado: ${chapters.length} páginas en lecciones/, robots.txt, sitemap.xml y 404.html.`);

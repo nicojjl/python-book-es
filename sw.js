@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "9322638587";
+const CACHE_VERSION = "563ef2dfcb";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=feccf13e",
+  "app.js?v=5a185394",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -27,9 +27,16 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=5887f03f",
+  "data/manifest.js?v=304a168e",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
+  "js/app/html.js?v=21ae9dda",
+  "js/app/nav.js?v=0059de80",
+  "js/app/progress.js?v=62c45b03",
+  "js/app/render.js?v=13e737df",
+  "js/app/search.js?v=f551497f",
+  "js/app/theme.js?v=6aeb71fd",
+  "js/app/toast.js?v=220d1015",
   "js/backup.js?v=4554ccb9",
   "js/eval.js?v=c5f48597",
   "js/highlighter.js?v=980fa8a1",
@@ -37,6 +44,7 @@ const PRECACHE_SHELL = [
   "js/judge.js?v=ca7aacf7",
   "js/loader.js?v=908e553b",
   "js/pyodide.js?v=1abaffb8",
+  "js/seo-redirect.js",
   "js/storage.js?v=e376cff6",
   "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=ea5c97a9",
@@ -272,9 +280,11 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/diagnostico.html",
   "ingles/index.html",
   "ingles/js/eval.js",
+  "ingles/js/eval.js?v=40c2094e",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
   "ingles/js/storage.js",
+  "ingles/js/storage.js?v=c8f3a5a4",
   "ingles/listening/a1/evaluacion-a.html",
   "ingles/listening/a1/evaluacion-b.html",
   "ingles/listening/a1/repaso-1.html",
@@ -401,7 +411,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/mod_evaluacion.js?v=64707a34",
   "data/mod_portafolio.js?v=2551c09f",
   "data/mod_web.js?v=b193f11d",
-  "data/search-index.json?v=8ae7a25b",
+  "data/search-index.json?v=edcf9158",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/search.worker.mjs?v=ae5904fa",
