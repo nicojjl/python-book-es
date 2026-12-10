@@ -494,7 +494,48 @@
     els.sidebarClose.addEventListener("click", () => closeMobileSidebar({ returnFocus: true }));
     els.sidebarOverlay.addEventListener("click", () => closeMobileSidebar({ returnFocus: true }));
 
-    els.resetProgressBtn.addEventListener("click", () => {
+    const resetButton = els.resetProgressBtn;
+    const resetLabel = document.getElementById("reset-progress-label");
+    const resetStatus = document.getElementById("reset-progress-status");
+    let resetStep = 0;
+    let resetTimeout;
+
+    function cancelReset() {
+      clearTimeout(resetTimeout);
+      resetStep = 0;
+      resetButton.removeAttribute("data-confirming");
+      resetButton.setAttribute("aria-label", "Reiniciar progreso");
+      resetLabel.textContent = "Reiniciar";
+      resetStatus.textContent = "";
+    }
+
+    resetButton.addEventListener("blur", cancelReset);
+    document.addEventListener("pointerdown", (event) => {
+      if (resetStep && !resetButton.contains(event.target)) cancelReset();
+    });
+    resetButton.addEventListener("keydown", (event) => {
+      if (event.repeat && ["Enter", " "].includes(event.key)) event.preventDefault();
+      if (resetStep && event.key === "Escape") {
+        event.stopPropagation();
+        cancelReset();
+      }
+    });
+
+    resetButton.addEventListener("click", (event) => {
+      if (event.detail > 1) return;
+      resetStep += 1;
+      if (resetStep < 3) {
+        resetButton.dataset.confirming = String(resetStep);
+        resetLabel.textContent = resetStep === 1 ? "¿Seguro?" : "Sí, reiniciar";
+        resetButton.setAttribute("aria-label", resetStep === 1 ? "Confirmar reinicio" : "Sí, borrar progreso");
+        resetStatus.textContent = resetStep === 1
+          ? "¿Estás seguro? Se borrará el progreso de Python y sus borradores."
+          : "¿Seguro de nuevo? Pulsa una vez más para borrar el progreso.";
+        clearTimeout(resetTimeout);
+        resetTimeout = setTimeout(cancelReset, 15000);
+        return;
+      }
+      cancelReset();
       PyBook.storage.clearGroups(["progress", "drafts", "hints", "vfs"]);
       if (PyBook.storage.KEYS && PyBook.storage.KEYS.BACKUP_META) {
         PyBook.storage.remove(PyBook.storage.KEYS.BACKUP_META.key);

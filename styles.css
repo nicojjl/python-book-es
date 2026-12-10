@@ -25,7 +25,7 @@
   --sidebar-active-bg: rgba(224, 138, 86, 0.14);
   --sidebar-active-fg: #f0a474;
   --sidebar-border: #4a3d38;
-  --sidebar-done: #34d399;
+  --sidebar-done: #86efac;
   --border: #dcd8d0;
   --accent: #963f0e;
   --accent-link: #963f0e;
@@ -78,7 +78,7 @@
   --sidebar-active-bg: rgba(9, 105, 218, 0.1);
   --sidebar-active-fg: #0969da;
   --sidebar-border: #d0d7de;
-  --sidebar-done: #16a34a;
+  --sidebar-done: #15803d;
   --border: #d0d7de;
   --accent: #0969da;
   --accent-link: #0969da;
@@ -126,6 +126,7 @@
   --sidebar-hover: #282c31;
   --sidebar-active-bg: rgba(96, 165, 250, 0.14);
   --sidebar-active-fg: #60a5fa;
+  --sidebar-done: #86efac;
   --sidebar-border: #2e3339;
   --border: #2e3339;
   --accent: #60a5fa;
@@ -174,6 +175,7 @@
   --sidebar-hover: #1f2630;
   --sidebar-active-bg: rgba(255, 180, 84, 0.14);
   --sidebar-active-fg: #ffb454;
+  --sidebar-done: #86efac;
   --sidebar-border: #252d38;
   --border: #252d38;
   --accent: #ffb454;
@@ -457,7 +459,7 @@ a:hover {
 .sidebar-progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--sidebar-active-fg);
+  background: var(--sidebar-done);
   transition: width 0.25s ease;
 }
 
@@ -619,7 +621,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--sidebar-muted);
+  color: var(--sidebar-done);
 }
 
 .nav-status-icon.is-done,
@@ -630,10 +632,11 @@ a:hover {
 .nav-check {
   margin-left: auto;
   font-size: 0.78rem;
-  color: #34d399;
+  color: var(--sidebar-done);
 }
 
 .sidebar-footer {
+  position: relative;
   padding: 0 16px;
   border-top: 1px solid var(--sidebar-border);
   font-size: 0.78rem;
@@ -705,6 +708,30 @@ a:hover {
   background: var(--sidebar-active-bg);
   color: var(--sidebar-active-fg);
   text-decoration: none;
+}
+
+#reset-progress-btn[data-confirming] {
+  border-color: #ff9b9b;
+  background: #821f25;
+  color: #fff;
+}
+
+.reset-progress-status {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: calc(100% + .35rem);
+  z-index: 1;
+  padding: .55rem .7rem;
+  border: 1px solid #ff9b9b;
+  border-radius: .5rem;
+  margin: 0;
+  background: #821f25;
+  color: #fff;
+  pointer-events: none;
+}
+
+.reset-progress-status:empty {
+  opacity: 0;
 }
 
 .reset-link {

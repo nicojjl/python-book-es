@@ -28,7 +28,7 @@
   <!-- Tipografía científica/editorial (STIX Two Text, OFL-1.1) y monoespaciada técnica (JetBrains Mono, OFL-1.1) -->
 
   <link rel="manifest" href="manifest.webmanifest?v=062ac110" />
-  <link rel="stylesheet" href="styles.css?v=8636bf46" />
+  <link rel="stylesheet" href="styles.css?v=d45eb5ff" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -86,20 +86,21 @@
               <span aria-hidden="true">&#129504;</span><span>Repaso</span>
             </button>
             <button id="export-progress-btn" class="tool-tile" type="button" aria-label="Exportar respaldo JSON">
-              <span aria-hidden="true">&#8595;</span><span>Respaldo</span>
+              <span aria-hidden="true">&#128190;</span><span>Respaldo</span>
             </button>
             <button id="import-progress-btn" class="tool-tile" type="button" aria-label="Importar respaldo JSON">
-              <span aria-hidden="true">&#8593;</span><span>Importar</span>
+              <span aria-hidden="true">&#128194;</span><span>Importar</span>
             </button>
             <button id="certificate-btn" class="tool-tile" type="button" aria-label="Certificado de dominio">
               <span aria-hidden="true">&#127891;</span><span>Diploma</span>
             </button>
             <button id="reset-progress-btn" class="tool-tile" type="button" aria-label="Reiniciar progreso">
-              <span aria-hidden="true">&#8634;</span><span>Reiniciar</span>
+              <span aria-hidden="true">&#8634;</span><span id="reset-progress-label">Reiniciar</span>
             </button>
             <a href="LICENSE-CONTENT.md" class="tool-tile" target="_blank" rel="noopener" aria-label="Licencia CC BY 4.0">
               <span aria-hidden="true">&#169;</span><span>Licencia</span>
             </a>
+            <p id="reset-progress-status" class="reset-progress-status" role="status"></p>
           </div>
         </details>
       </footer>
@@ -306,7 +307,7 @@
   <script defer src="js/app/toast.js?v=220d1015"></script>
   <script defer src="js/app/theme.js?v=ce82f99a"></script>
   <script defer src="js/app/progress.js?v=60287fd9"></script>
-  <script defer src="js/app/nav.js?v=33d459e3"></script>
+  <script defer src="js/app/nav.js?v=a83767ab"></script>
   <script defer src="js/app/search.js?v=90ca70ff"></script>
   <script defer src="js/glossary.js?v=70344122"></script>
   <script defer src="js/competencies.js?v=15abe586"></script>

@@ -13,7 +13,7 @@
   --sidebar-active-bg: rgba(224, 138, 86, 0.14);
   --sidebar-active-fg: #f0a474;
   --sidebar-border: #4a3d38;
-  --sidebar-done: #34d399;
+  --sidebar-done: #86efac;
   --border: #dcd8d0;
   --accent: #963f0e;
   --accent-link: #963f0e;
@@ -66,7 +66,7 @@
   --sidebar-active-bg: rgba(9, 105, 218, 0.1);
   --sidebar-active-fg: #0969da;
   --sidebar-border: #d0d7de;
-  --sidebar-done: #16a34a;
+  --sidebar-done: #15803d;
   --border: #d0d7de;
   --accent: #0969da;
   --accent-link: #0969da;
@@ -114,6 +114,7 @@
   --sidebar-hover: #282c31;
   --sidebar-active-bg: rgba(96, 165, 250, 0.14);
   --sidebar-active-fg: #60a5fa;
+  --sidebar-done: #86efac;
   --sidebar-border: #2e3339;
   --border: #2e3339;
   --accent: #60a5fa;
@@ -162,6 +163,7 @@
   --sidebar-hover: #1f2630;
   --sidebar-active-bg: rgba(255, 180, 84, 0.14);
   --sidebar-active-fg: #ffb454;
+  --sidebar-done: #86efac;
   --sidebar-border: #252d38;
   --border: #252d38;
   --accent: #ffb454;
