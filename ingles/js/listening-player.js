@@ -61,15 +61,20 @@
 
     player.innerHTML = `
       <div class="listening-bar" role="group" aria-label="Controles de audio">
+        <div class="listening-controls">
         <button type="button" data-control="play">▶ Reproducir</button>
-        <button type="button" data-control="restart">Reiniciar</button>
-        <button type="button" data-control="repeat">Repetir turno actual</button>
+        <button type="button" data-control="restart"><span aria-hidden="true">↺</span> Reiniciar</button>
+        <button type="button" data-control="repeat"><span aria-hidden="true">↻</span> Repetir turno actual</button>
         <label>Velocidad <select data-control="speed">
           <option value="0.75">0.75×</option>
           <option value="1" selected>1.0×</option>
           <option value="1.15">1.15×</option>
         </select></label>
-        <progress max="${turns.length}" value="0" aria-label="Progreso por turnos"></progress>
+        </div>
+        <div class="listening-timeline">
+          <progress aria-label="Progreso por turnos"></progress>
+          <span class="listening-position" aria-hidden="true"></span>
+        </div>
       </div>
       <p class="listening-current" role="status" aria-atomic="true"></p>
       <p class="listening-voices"></p>
@@ -84,6 +89,8 @@
     const repeat = player.querySelector('[data-control="repeat"]');
     const speed = player.querySelector('[data-control="speed"]');
     const progress = player.querySelector("progress");
+    progress.max = turns.length;
+    const positionLabel = player.querySelector(".listening-position");
     const current = player.querySelector(".listening-current");
     const voiceStatus = player.querySelector(".listening-voices");
     const error = player.querySelector(".listening-error");
@@ -106,6 +113,7 @@
       progress.value = state === "idle" ? 0 : state === "ended" ? turns.length : turnIndex + 1;
       const turn = turns[turnIndex];
       const position = `Turno ${turnIndex + 1} de ${turns.length}`;
+      positionLabel.textContent = `${turnIndex + 1} / ${turns.length}`;
       const speaker = `${turn.speaker} · ${accentLabel(turn.accent)}`;
       const status = state === "ended" ? " · Audio finalizado"
         : state === "paused" ? " · En pausa" : "";

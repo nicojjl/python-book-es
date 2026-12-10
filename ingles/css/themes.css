@@ -5,7 +5,7 @@
 :root,
 [data-theme="paper"] {
   --reading-fov: 1;
-  --bg: #f3f2ee;
+  --bg: #f8f3eb;
   --fg: #262422;
   --fg-muted: #5f5b56;
   --muted: var(--fg-muted);
@@ -17,7 +17,7 @@
   --control-border: #857f76;
   --inline-code-bg: #e7e4dc;
   --inline-code-fg: #2b2623;
-  --code-card-bg: #f7f6f2;
+  --code-card-bg: #fffcf7;
   --callout-bg: #ebe9e2;
   --callout-border: #963f0e;
   --danger: #b91c1c;

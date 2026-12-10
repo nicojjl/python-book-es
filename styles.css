@@ -15,10 +15,10 @@
    ========================================================================== */
 :root,
 [data-theme="paper"] {
-  --bg: #f3f2ee;
+  --bg: #f8f3eb;
   --fg: #262422;
   --fg-muted: #5f5b56;
-  --sidebar-bg: #362c28;
+  --sidebar-bg: #281d19;
   --sidebar-fg: #ffffff;
   --sidebar-muted: #a99f98;
   --sidebar-hover: rgba(255, 255, 255, 0.06);
@@ -34,7 +34,7 @@
   --accent-soft: rgba(184, 86, 28, 0.1);
   --inline-code-bg: #e7e4dc;
   --inline-code-fg: #2b2623;
-  --code-card-bg: #f7f6f2;
+  --code-card-bg: #fffcf7;
   --code-header-bg: #eceae3;
   --code-fg: #1f1e1c;
   --output-bg: #231f1d;
@@ -399,11 +399,20 @@ body.sidebar-collapsed .sidebar {
 }
 
 .sidebar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   padding: 15px 16px 12px;
   gap: 8px;
+}
+
+.sidebar-header > div {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.sidebar-header #sidebar-close {
+  grid-row: 1;
+  grid-column: 2;
 }
 
 .brand-link {
@@ -420,12 +429,12 @@ body.sidebar-collapsed .sidebar {
 .progress-summary {
   font-size: 0.78rem;
   color: var(--sidebar-muted);
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .sidebar-progress-track {
-  height: 2px;
-  margin: 0 16px 10px;
+  height: 5px;
+  margin: 6px 16px 12px;
   background: var(--sidebar-border);
   border-radius: 999px;
   overflow: hidden;
@@ -611,9 +620,21 @@ body.sidebar-collapsed .sidebar {
 }
 
 .sidebar-footer {
-  padding: 12px 16px;
+  padding: 0 16px;
   border-top: 1px solid var(--sidebar-border);
+  font-size: 0.78rem;
+  color: var(--sidebar-muted);
+}
+
+.sidebar-tools > summary {
+  padding-block: 11px;
+  cursor: pointer;
+  color: var(--sidebar-fg);
+}
+
+.sidebar-tools-content {
   display: flex;
+  padding-bottom: 12px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -666,6 +687,20 @@ body.sidebar-collapsed .sidebar {
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.sidebar, .topbar {
+  font-family: system-ui, sans-serif;
+}
+
+.sidebar [data-node-id^="ingles-track-"]:has([aria-current="page"]) > .nav-row {
+  background-color: var(--sidebar-active-bg);
+  color: var(--sidebar-active-fg);
+  box-shadow: inset 3px 0 var(--sidebar-active-fg);
+}
+
+.sidebar .brand-link {
+  font-family: "STIX Two Text", Georgia, serif;
 }
 
 .topbar-title {

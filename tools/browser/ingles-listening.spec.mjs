@@ -142,11 +142,18 @@ test("El resumen es opcional y el quiz guarda un respaldo desde la SPA", async (
   for await (const chunk of stream) chunks.push(chunk);
   const backup = Buffer.concat(chunks).toString("utf8");
   expect(JSON.parse(backup).readbook.listeningCompleted).toEqual(["listening-a1-u1-l1"]);
-  expect(await page.evaluate((payload) => {
-    window.ReadBook.storage.clearGroups("progress");
-    window.PyBook.updateProgressUI();
-    return window.PyBook.backup.createUiController().importProgressFromJson(payload);
-  }, backup)).toEqual({ ok: true });
+  await page.evaluate(() => window.ReadBook.storage.clearGroups("progress"));
+  await page.reload();
+  await expect(quiz.locator("[data-listening-completion]")).not.toContainText("Lección completada");
+
+  page.on("dialog", (dialog) => dialog.accept());
+  const fileChooser = page.waitForEvent("filechooser");
+  await page.locator("#import-progress-btn").click();
+  await (await fileChooser).setFiles({
+    name: "progreso.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(backup),
+  });
   await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
   await page.reload();
   await expect(quiz.locator("[data-listening-completion]")).toContainText("Lección completada");
