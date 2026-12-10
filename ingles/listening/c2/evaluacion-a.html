@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Listening C2 · Evaluación final (Versión A)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/listening-player.js"></script>
+</head>
+<body data-listening-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="listening-lesson" data-listening-lesson="listening-c2-evaluacion-a" data-pass-threshold="0.75">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · C2 · Evaluación A · Umbral 75 %</p>
+          <h1>Evaluación final C2 (Versión A)</h1>
+          <p>Escucha dos conversaciones extensas (~1.050 palabras c/u) combinando cinco acentos (<code>en-GB</code>, <code>en-US</code>, <code>en-IN</code>, <code>en-IE</code>, <code>en-AU</code>) a velocidad natural <code>1.08×–1.12×</code>. Necesitas al menos 75 % (15/20) para aprobar.</p>
+          <p class="listening-timer" data-listening-timer="2100" aria-live="off">Tiempo orientativo restante: 35:00</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="listening-c2-evaluacion-a-a1">
+          <h2 id="listening-c2-evaluacion-a-a1">Audio 1 · Tableros de explicabilidad, fairwashing y crédito (en-GB + en-US + en-IN)</h2>
+          <div data-listening-player data-transcript-target="#c2-eval-a-transcript-1" aria-label="Audio 1 de evaluación C2 versión A sobre explicabilidad algorítmica">
+            <div hidden>
+              <p class="turn-item" data-speaker="Eleanor" data-accent="en-GB" data-pitch="1.06" data-rate="1.08">Good evening and welcome to the London Forum on Algorithmic Accountability. Tonight we are examining a quiet shift in how courts, banks, and municipal agencies justify automated decisions: the rise of 'explainability dashboards.' On paper, giving citizens a neat chart showing which three factors weighed most in a loan rejection sounds like a triumph of transparency. Yet critics warn these dashboards often function more like soothing bedside manner than genuine legal recourse. David, as a consumer-banking litigator, and Ananya, as a machine-learning auditor, where does explanation end and theater begin?</p>
+              <p class="turn-item" data-speaker="David" data-accent="en-US" data-pitch="0.94" data-rate="1.10">Thanks, Eleanor. Let me start with a concrete case from last winter. A small-business owner in Ohio was denied a working-capital credit line, and the bank's automated notice dutifully listed three 'key factors': seasonal cash-flow variance, recent merchant-category risk, and shorter credit-line tenure. Sounds impeccably reasonable, right? Except when we subpoenaed the underlying feature weights during discovery, we discovered that twenty-nine percent of the negative score came from an uncalibrated proxy tied to residential ZIP-code turnover—something the customer-facing dashboard conveniently collapsed under 'merchant-category risk.'</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">That example cuts straight to the mathematical flaw behind post-hoc explainers like SHAP or LIME when used as compliance shields. Post-hoc approximations do not reveal the true causal machinery of a deep ensemble; they fit a simplified local story around the prediction. Worse, if two correlated features exist—say, actual repayment history and neighborhood demographics—an auditor or vendor can nudge the explainer's background distribution so the dashboard highlights the socially palatable factor while the hidden proxy quietly drives the rejection.</p>
+              <p class="turn-item" data-speaker="Eleanor" data-accent="en-GB" data-pitch="1.06" data-rate="1.08">Hold on—that is a fairly devastating accusation. You are suggesting that two people can look at the exact same model prediction and generate two different 'explanations' depending on which background baseline the vendor selects. Isn't that just cherry-picking dressed up in linear algebra?</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.02" data-rate="1.12">In adversarial hands, yes—what researchers call 'fairwashing.' Granting that well-intentioned engineers use post-hoc plots productively during debugging, treating a marketing-friendly summary chart as a statutory 'right to explanation' confuses diagnostic intuition with legal proof. If a regulator cannot reproduce the counterfactual test independently under protocol EX-408, the explanation is effectively decorative.</p>
+              <p class="turn-item" data-speaker="David" data-accent="en-US" data-pitch="0.94" data-rate="1.10">And notice the practical asymmetry for ordinary citizens. Even when a dashboard is mathematically faithful, telling a rejected applicant 'your debt-to-income ratio had a minus-zero-point-fourteen Shapley contribution' is useless unless the notice states a clear, actionable counterfactual: 'pay down eighteen hundred dollars on revolving balances and maintain ninety days of zero overdrafts to qualify.' Without actionable recourse, transparency simply shifts the burden of decoding complexity onto the person who already lost.</p>
+              <p class="turn-item" data-speaker="Eleanor" data-accent="en-GB" data-pitch="1.06" data-rate="1.08">Yet bank compliance officers push back, arguing that publishing exact decision thresholds invites gaming—bad actors manipulating applications just enough to clear the bar without improving underlying creditworthiness. David, how do you answer the gaming objection?</p>
+              <p class="turn-item" data-speaker="David" data-accent="en-US" data-pitch="0.94" data-rate="1.10">By distinguishing genuine gaming from legitimate self-correction! If telling someone 'reduce your revolving utilization below thirty percent' leads them to pay down debt and hold cash reserves for ninety days, that is not 'gaming'—that is literally becoming a safer borrower! The only reason lenders dread clear counterfactuals is when their secret thresholds rely on immutable traits or neighborhood proxies that an applicant cannot change no matter how responsibly they behave.</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">Exactly. Moreover, when regulators mandate monotonic constraints and simpler, auditable generalized additive models for high-stakes credit and housing decisions, the accuracy gap compared to opaque black-box ensembles is almost always under zero-point-four percent—well within routine macro noise. We are sacrificing legal contestability for a rounding error on a validation leaderboard.</p>
+              <p class="turn-item" data-speaker="Eleanor" data-accent="en-GB" data-pitch="1.06" data-rate="1.08">Let me push slightly harder on that point before we move to our second panel. Ananya, you argue that simpler generalized additive models sacrifice less than zero-point-four percent accuracy compared to black-box ensembles. Yet lenders often counter that nonlinear interactions—say, between seasonal cash flow, supplier concentration, and sudden inventory shocks—genuinely matter for small businesses. Aren't you risking higher default rates on thin-file borrowers if you restrict models to additive structures?</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">That is a fair technical question, Eleanor, and the answer is not banning interactions—it is bounding them! Modern explainable boosting machines allow pairwise interaction terms that remain completely inspectable on two-dimensional heatmaps. When you cap interactions at verified pairwise terms and enforce monotonic directional constraints, a risk officer and a judge can literally read the exact curve showing how inventory volatility interacts with cash reserves, without unleashing a thousand-tree black box that nobody on earth can audit.</p>
+              <p class="turn-item" data-speaker="David" data-accent="en-US" data-pitch="0.94" data-rate="1.10">And from a courtroom standpoint, bounded pairwise models also eliminate the 'vendor black-box defense' where a bank claims it cannot produce feature logic because a third-party scoring vendor owns the weights as a trade secret. In three recent consumer-credit disputes, once courts ordered third-party vendors to disclose surrogate audit tables under protective order, two of those vendors quietly settled rather than let independent statisticians inspect their proxy correlations. Transparency is not an obstacle to sound underwriting; it is an obstacle to unexamined shortcuts.</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.02" data-rate="1.12">Precisely. When a model's logic cannot survive a protective-order audit by a neutral statistician, the problem is rarely intellectual property—it is usually unvalidated proxy drift masquerading as proprietary genius.</p>
+              <p class="turn-item" data-speaker="Eleanor" data-accent="en-GB" data-pitch="1.06" data-rate="1.08">Let us bring this back to practical regulation for a moment. Suppose a regional banking supervisor adopts protocol EX-408 and mandates counterfactual recourse notices tomorrow. How long does it actually take an average mid-sized lender to swap out an opaque black-box scoring pipeline for an auditable generalized additive model?</p>
+              <p class="turn-item" data-speaker="Ananya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">Usually twelve to sixteen weeks, Eleanor—far shorter than industry lobbyists claim! The data-cleaning and feature-validation pipelines already exist; you are simply replacing the final scoring layer, re-running fairness stress tests across age and geographic cohorts, and wiring deterministic counterfactual search onto the decision API. The real delay is almost never engineering effort—it is institutional reluctance to retire legacy vendor contracts.</p>
+              <p class="turn-item" data-speaker="David" data-accent="en-US" data-pitch="0.94" data-rate="1.10">And once a few mid-sized credit unions prove they can ship compliant counterfactual notices in one quarter without losing underwriting precision, the 'impossible compliance burden' talking point evaporates overnight.</p>
+              <p class="turn-item" data-speaker="Eleanor" data-accent="en-GB" data-pitch="1.06" data-rate="1.08">A rounding error on a leaderboard traded for contestability—that captures the core trade-off sharply. Thank you both for an illuminating first half.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir el audio 1 y rendir la evaluación.</p></noscript>
+          </div>
+        </section>
+
+        <section class="listening-audio-card" aria-labelledby="listening-c2-evaluacion-a-a2">
+          <h2 id="listening-c2-evaluacion-a-a2">Audio 2 · Adaptación costera, muros de hormigón y gobernanza de cuencas (en-IE + en-AU)</h2>
+          <div data-listening-player data-transcript-target="#c2-eval-a-transcript-2" aria-label="Audio 2 de evaluación C2 versión A sobre adaptación costera">
+            <div hidden>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.08">Welcome back to Maritime & Civic. I am Declan Byrne, and with me is Tessa Gallagher, lead coastal-adaptation planner for regional ports in Queensland. Tessa, for thirty years the default engineering reflex along eroding shorelines was straightforward: pour higher concrete seawalls and dump more rock armor whenever king tides crept inland. Yet your latest port masterplan argues that 'hardening the edge' often accelerates the very collapse it promises to stop. Walk us through that paradox.</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">Thanks, Declan. On paper, a vertical concrete seawall looks comforting—solid, photogenic for ribbon-cutting ceremonies, and reassuring to waterfront insurers. In fluid dynamics, however, a rigid vertical wall reflects wave energy downward rather than absorbing it. Over ten or fifteen storm seasons, that reflected energy scours away the sandy foreshore right in front of the wall, deepening the water at its toe so future waves strike harder, until the wall itself is undercut. You save the car park behind the wall for a decade while erasing the public beach in front of it.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.08">So concrete buys short-term political calm at the expense of long-term coastal geometry. Your alternative—'managed retreat' paired with restored tidal wetlands—sounds ecologically sound, yet politically radioactive. How do you tell a third-generation boatyard owner or municipal mayor that the seawall is not getting raised another meter?</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">First, by dropping the phrase 'retreat'—nobody in local politics wants to sign a press release announcing a retreat! We frame it around 'staged adaptation' and honest lifecycle accounting. When we showed one port council that maintaining a raised concrete wall over forty years would cost three-point-two times more than relocating two non-essential storage sheds inland and restoring a sixty-meter salt-marsh buffer, the fiscal conservatives on the council became our loudest allies.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.10">Speaking the language of forty-year lifecycle costs rather than abstract ecology flipped the coalition. Still, salt marshes do not grow overnight. During a severe cyclone in year two, can a newly planted wetland actually protect active shipping berths?</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">No—and pretending otherwise would be reckless. Critical deep-water berths and crane foundations still require engineered rock revetments or hybrid submerged reefs that trip wave energy offshore. The mistake is using heavy concrete everywhere by default instead of reserving hard armor for indispensable port infrastructure while letting parks, car parks, and bikeways act as sacrificial, floodable buffers. Once a marsh matures over five to seven years, dense root mats attenuate storm surge by up to thirty-five percent and trap sediment naturally as sea levels rise.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.08">There is a fascinating social angle here too: when municipal budgets prioritize hardening wealthy beachfront subdivisions, working-class estuaries downstream often absorb the redirected surge. Did your Queensland audit uncover that kind of 'maladaptation transfer'?</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">Repeatedly. An uncoordinated levee built to protect one luxury marina deflected tidal flow straight into an adjacent low-lying caravan park two kilometers down the estuary. That is why regional catchment-wide governance matters so much: you cannot let individual wealthy districts export floodwater to neighbors who lack lobbyists. Under our new coastal compact, any defense permit requires downstream hydrological modeling signed off by an independent panel before a single barge of rock is unloaded.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.08">That catchment-wide compact makes tremendous sense on paper, Tessa, yet insurers and municipal bond raters often move far slower than coastal planners. When you replaced forty-year concrete wall expansions with staged adaptation and salt-marsh buffers, how did municipal credit agencies and waterfront property insurers react? Did they penalize the port for 'doing less concrete,' or did they actually understand the fluid dynamics?</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">Honestly, Declan, early conversations with underwriters were tense because their legacy spreadsheets literally ticked a binary box: 'concrete seawall present: yes or no.' Once our hydrologists sat down with two major reinsurance actuaries and walked them through the wave-scour failure curves—showing how vertical walls fail catastrophically once undercut, whereas hybrid submerged reefs plus wide salt-marsh buffers degrade gracefully and recover after storms—their risk models shifted surprisingly fast. Two port insurers actually lowered long-term deductible surcharges for operators who moved non-critical electrical switchgear two meters above the twenty-seventy surge line.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.10">Moving electrical switchgear out of basement flood zones and pairing hybrid reefs with salt marshes—practical engineering that actuaries can actually price into lower deductibles. Before we close, what is the single misconception you wish coastal mayors would retire permanently?</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">The illusion that pouring concrete buys permanence. Concrete only buys a temporary pause on maintenance—and if you ignore sediment transport and downstream neighbors while pausing, the eventual bill arrives with compound interest.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.08">Before we wrap up, Tessa, give us a quick reality check on community politics around those sacrificial floodable parks and bikeways. When a council tells residents that a waterfront promenade is designed to flood gracefully during a storm surge, do people accept that trade-off, or do they treat a flooded bike path as an engineering failure?</p>
+              <p class="turn-item" data-speaker="Tessa" data-accent="en-AU" data-pitch="1.06" data-rate="1.10">Signage and honest expectation-setting make all the difference, Declan. In our pilot port, we installed simple brass tide-marker posts along the foreshore park showing historical king-tide heights and explaining that the permeable boardwalk drains back out within three hours of peak tide, protecting forty-five waterfront workshops behind it. Once residents saw the park absorbing surge water on purpose—and rebounding cleanly for weekend joggers the next morning—the narrative flipped from 'broken drainage' to 'clever sponge infrastructure.' People are far more pragmatic than politicians assume when you show them how the system works.</p>
+              <p class="turn-item" data-speaker="Declan" data-accent="en-IE" data-pitch="0.94" data-rate="1.08">Turning a flooded promenade into visible sponge infrastructure instead of hiding behind concrete promises—that is a lesson far beyond Queensland. Independent hydrological sign-off across the whole catchment—stopping neighborhoods from weaponizing concrete against one another. Tessa, thank you for a remarkably clear-eyed assessment.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir el audio 2 y rendir la evaluación.</p></noscript>
+          </div>
+
+          <div class="listening-review listening-summary-drawer">
+            <button type="button" data-listening-review data-lock-until-submit aria-expanded="false" aria-controls="c2-eval-a-summary">¿No entendiste algo? Revisar resumen</button>
+            <p class="listening-lock-note" data-listening-lock-note>Bloqueado durante la evaluación: pulsa «Comprobar respuestas» para desbloquear el resumen y las transcripciones.</p>
+            <div id="c2-eval-a-summary" data-listening-summary hidden>
+              <h3>Resumen en español y subtexto</h3>
+              <ul>
+                <li><strong>Audio 1 (Explicabilidad algorítmica):</strong> David muestra cómo un banco ocultó un proxy de código postal bajo «riesgo de rubro»; Ananya advierte sobre <em>fairwashing</em> con SHAP/LIME y pide reproducibilidad bajo el protocolo <strong>EX-408</strong>. Coinciden en exigir contrafácticos accionables y modelos auditables.</li>
+                <li><strong>Audio 2 (Adaptación costera):</strong> Tessa explica que los muros rígidos socavan la playa por reflexión de olas; reencuadró el debate en costos a 40 años (3,2 veces menor reubicando galpones y restaurando marismas) e impuso modelado aguas abajo para frenar la <em>maladaptation transfer</em>.</li>
+              </ul>
+              <details class="listening-transcript" data-listening-transcript id="c2-eval-a-transcript-1">
+                <summary>Ver transcripción completa en inglés · Audio 1</summary>
+                <ol></ol>
+              </details>
+              <details class="listening-transcript" data-listening-transcript id="c2-eval-a-transcript-2">
+                <summary>Ver transcripción completa en inglés · Audio 2</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="listening-c2-evaluacion-a-quiz">
+          <h2 id="listening-c2-evaluacion-a-quiz">Actividad · 20 preguntas de evaluación (Umbral 75 %)</h2>
+          <p>Preguntas 1–10 corresponden al Audio 1; preguntas 11–20 corresponden al Audio 2.</p>
+
+          <fieldset data-listening-question data-answer="hidden">
+            <legend>1. En el caso del empresario de Ohio relatado por David, ¿qué ocultaba la etiqueta «merchant-category risk»?</legend>
+            <label><input type="radio" name="c2ea-q1" value="hidden" data-feedback="Correcto: el 29 % de la puntuación negativa provenía de un proxy de rotación por código postal camuflado bajo esa etiqueta."> Un proxy de código postal</label>
+            <label><input type="radio" name="c2ea-q1" value="fraud" data-feedback="No fue un error de tipeo, sino una variable proxy sin calibrar."> Un error de tipeo en los formularios fiscales del cliente</label>
+            <label><input type="radio" name="c2ea-q1" value="law" data-feedback="No había quiebra; se trataba de una línea de capital de trabajo."> Que la empresa había quebrado dos años antes</label>
+            <label><input type="radio" name="c2ea-q1" value="rate" data-feedback="El litigio giraba en torno al rechazo automatizado, no a tasas de interés."> Que el banco duplicó la tasa de interés por inflación</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="manipulate">
+            <legend>2. ¿Qué denuncia Ananya al emplear el término «fairwashing» respecto a herramientas como SHAP o LIME?</legend>
+            <label><input type="radio" name="c2ea-q2" value="clean" data-feedback="No corrigen datos; producen historias locales simplificadas."> Que limpian automáticamente los datos corruptos de entrada</label>
+            <label><input type="radio" name="c2ea-q2" value="manipulate" data-feedback="Correcto: permiten elegir la distribución de referencia para destacar factores aceptables y ocultar proxies sesgados."> Ajustar base para lucir justo</label>
+            <label><input type="radio" name="c2ea-q2" value="speed" data-feedback="No aceleran el entrenamiento; son explicadores posteriores a la predicción."> Que aceleran el entrenamiento de redes neuronales profundas</label>
+            <label><input type="radio" name="c2ea-q2" value="ban" data-feedback="Critica justamente usarlos como sustituto de auditorías rigurosas."> Que deberían sustituir a todas las auditorías financieras</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="distinction">
+            <legend>3. ¿Cómo refuta David la objeción bancaria de que mostrar umbrales claros fomenta el «gaming»?</legend>
+            <label><input type="radio" name="c2ea-q3" value="secret" data-feedback="No pide código fuente abierto al público, sino contrafácticos accionables."> Pidiendo publicar el código fuente privado de todos los bancos</label>
+            <label><input type="radio" name="c2ea-q3" value="distinction" data-feedback="Correcto: si alguien reduce deuda y evita sobregiros por 90 días, no hace trampa; se vuelve realmente menos riesgoso."> Pagar deuda mejora al cliente</label>
+            <label><input type="radio" name="c2ea-q3" value="ignore" data-feedback="Al contrario, defiende que las cartas deben ser útiles para el solicitante."> Afirmando que ningún solicitante lee las cartas de rechazo</label>
+            <label><input type="radio" name="c2ea-q3" value="fee" data-feedback="No menciona multas por repostular."> Proponiendo cobrar una multa a quienes vuelvan a postular</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="tradeoff">
+            <legend>4. ¿Qué subtexto crítico encierra la frase de Ananya «a rounding error on a validation leaderboard»?</legend>
+            <label><input type="radio" name="c2ea-q4" value="bug" data-feedback="No es un fallo de redondeo numérico, sino una diferencia mínima de precisión."> Los modelos aditivos redondean mal los decimales</label>
+            <label><input type="radio" name="c2ea-q4" value="tradeoff" data-feedback="Correcto: ironiza que se sacrifica la impugnabilidad legal por menos de 0,4 % de diferencia estadística."> Ceder justicia por < 0,4 %</label>
+            <label><input type="radio" name="c2ea-q4" value="win" data-feedback="Alude a tablas comparativas académicas (leaderboards), no a diseño gráfico."> Que los tableros visuales ganan concursos de diseño</label>
+            <label><input type="radio" name="c2ea-q4" value="slow" data-feedback="Los modelos aditivos simples son más rápidos y auditables."> Que los modelos simples tardan meses en compilar</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="true">
+            <legend>5. Ananya considera que los gráficos post-hoc pueden resultar útiles para ingenieros durante la depuración interna, aunque no basten como prueba legal.</legend>
+            <label><input type="radio" name="c2ea-q5" value="true" data-feedback="Correcto: concede explícitamente que sirven en depuración interna, pero advierte no confundir intuición diagnóstica con prueba estatutaria."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q5" value="false" data-feedback="Sí concede ese uso interno productivo en su segunda intervención."> Falso</label>
+            <label><input type="radio" name="c2ea-q5" value="not-given" data-feedback="Esa concesión retórica aparece explícitamente en su respuesta a Eleanor."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>6. David afirma que los bancos temen publicar umbrales claros únicamente porque la ley estadounidense prohíbe explicar rechazos.</legend>
+            <label><input type="radio" name="c2ea-q6" value="true" data-feedback="Falso: sostiene que temen revelar umbrales cuando dependen de rasgos inmutables o proxies de barrio que el cliente no puede cambiar."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q6" value="false" data-feedback="Correcto: es Falso porque atribuye ese temor a la dependencia de proxies inmutables, no a prohibiciones legales."> Falso</label>
+            <label><input type="radio" name="c2ea-q6" value="not-given" data-feedback="La explicación del temor de los prestamistas sí está en su cuarto turno."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>7. El caso judicial del empresario de Ohio terminó con una multa de cuatro millones de dólares contra el banco.</legend>
+            <label><input type="radio" name="c2ea-q7" value="true" data-feedback="No se menciona ningún monto de multa ni el fallo final del juicio."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q7" value="false" data-feedback="Tampoco dicen que el banco ganara el juicio; el resultado pecuniario no se menciona."> Falso</label>
+            <label><input type="radio" name="c2ea-q7" value="not-given" data-feedback="Correcto: solo relatan lo hallado en la fase de descubrimiento de pruebas."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="true">
+            <legend>8. Para David, un aviso de rechazo útil debe indicar acciones concretas y medibles que permitan calificar en el futuro.</legend>
+            <label><input type="radio" name="c2ea-q8" value="true" data-feedback="Correcto: da un ejemplo concreto (pagar 1.800 dólares y mantener 90 días sin sobregiros) como recurso accionable."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q8" value="false" data-feedback="Defiende exactamente lo contrario: contrafácticos claros en lugar de pesos Shapley opacos."> Falso</label>
+            <label><input type="radio" name="c2ea-q8" value="not-given" data-feedback="Ese ejemplo aparece completo en su tercera intervención."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>9. Eleanor anunció al cierre del primer bloque que el Parlamento británico votará el protocolo EX-408 en marzo.</legend>
+            <label><input type="radio" name="c2ea-q9" value="true" data-feedback="No menciona ninguna votación parlamentaria británica ni fechas de marzo."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q9" value="false" data-feedback="Tampoco dicen que el Parlamento lo rechazara; el dato parlamentario no aparece."> Falso</label>
+            <label><input type="radio" name="c2ea-q9" value="not-given" data-feedback="Correcto: el protocolo EX-408 lo cita Ananya como estándar de reproducibilidad, sin aludir a votos parlamentarios."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="EX-408" data-correct-feedback="Correcto: el protocolo EX-408 exige reproducibilidad independiente de la prueba contrafáctica." data-incorrect-feedback="Escucha la segunda intervención de Ananya sobre fairwashing: «under protocol __-___».">
+            <legend>10. Escribe el código de protocolo citado por Ananya bajo el cual un regulador debería poder reproducir la prueba contrafáctica.</legend>
+            <label for="c2ea-code">Código de protocolo</label>
+            <input id="c2ea-code" type="text" autocomplete="off" spellcheck="false" maxlength="35">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="scour">
+            <legend>11. En el Audio 2, ¿por qué sostiene Tessa que un muro vertical de hormigón suele acelerar su propio colapso?</legend>
+            <label><input type="radio" name="c2ea-q11" value="salt" data-feedback="El problema descrito es hidrodinámico, no disolución química en dos años."> La sal marina disuelve el cemento en menos de dos años</label>
+            <label><input type="radio" name="c2ea-q11" value="scour" data-feedback="Correcto: el muro rígido rebota la energía hacia abajo, erosiona la arena del pie y profundiza el agua hasta socavar la base."> Refleja olas y socava la base</label>
+            <label><input type="radio" name="c2ea-q11" value="weight" data-feedback="Los estacionamientos se salvan temporalmente mientras desaparece la playa frontal."> Su peso hunde los estacionamientos traseros</label>
+            <label><input type="radio" name="c2ea-q11" value="wind" data-feedback="No menciona bloqueo de viento como causa del colapso."> Bloquea el viento necesario para secar las marismas</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="reframe">
+            <legend>12. ¿Con qué estrategia retórica logró Tessa convencer a los concejales conservadores de reubicar galpones en lugar de subir el muro?</legend>
+            <label><input type="radio" name="c2ea-q12" value="reframe" data-feedback="Correcto: evitó la palabra «retirada» y demostró que mantener el muro costaba 3,2 veces más que reubicar dos galpones y restaurar marismas."> Mostró costos a 40 años</label>
+            <label><input type="radio" name="c2ea-q12" value="protest" data-feedback="No menciona protestas callejeras; convenció con contabilidad de ciclo de vida."> Organizó manifestaciones ecológicas frente al municipio</label>
+            <label><input type="radio" name="c2ea-q12" value="grant" data-feedback="Solo dijo que los muros daban falsa tranquilidad a aseguradoras, sin prometer rebajas."> Prometió que las aseguradoras bajarían las primas gratis</label>
+            <label><input type="radio" name="c2ea-q12" value="vote" data-feedback="Trabaja en puertos regionales de Queensland, sin plebiscitos nacionales."> Exigió un plebiscito nacional sobre puertos en Sídney</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="hybrid">
+            <legend>13. ¿Qué papel asigna Tessa a las defensas duras (enrocados o arrecifes sumergidos) dentro de su plan híbrido?</legend>
+            <label><input type="radio" name="c2ea-q13" value="none" data-feedback="Aclara que prohibirlas en muelles críticos sería imprudente."> Las prohíbe por completo en todo el territorio portuario</label>
+            <label><input type="radio" name="c2ea-q13" value="hybrid" data-feedback="Correcto: reserva la infraestructura dura para muelles de aguas profundas y grúas, usando parques y marismas como amortiguadores."> Solo para muelles críticos</label>
+            <label><input type="radio" name="c2ea-q13" value="parks" data-feedback="Propone exactamente lo contrario: dejar estacionamientos y parques como zonas inundables."> Las instala exclusivamente alrededor de estacionamientos públicos</label>
+            <label><input type="radio" name="c2ea-q13" value="delay" data-feedback="Protege la infraestructura indispensable desde el inicio mientras madura la marisma."> Las construye después de que el ciclón destruya los galpones</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="transfer">
+            <legend>14. ¿Qué ilustra el caso de la marina de lujo y el parque de caravanas en Queensland?</legend>
+            <label><input type="radio" name="c2ea-q14" value="success" data-feedback="Ocurrió lo opuesto: desvió la marea hacia vecinos vulnerables."> Que los diques privados protegen gratis a todo el estuario</label>
+            <label><input type="radio" name="c2ea-q14" value="transfer" data-feedback="Correcto: ejemplifica la «transferencia de maladaptación», donde barrios ricos desvían inundaciones hacia comunidades sin cabilderos."> Exportar riesgo a vecinos</label>
+            <label><input type="radio" name="c2ea-q14" value="cheap" data-feedback="El parque de caravanas quedó expuesto al flujo desviado."> Que las caravanas resisten mejor los ciclones que los muelles</label>
+            <label><input type="radio" name="c2ea-q14" value="marsh" data-feedback="No critica las marismas, sino un dique privado descoordinado."> Que las marismas saladas atraen demasiados turistas</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>15. Tessa afirma que una marisma recién plantada detiene por sí sola marejadas ciclónicas severas desde el primer año.</legend>
+            <label><input type="radio" name="c2ea-q15" value="true" data-feedback="Falso: aclara que pretender eso sería imprudente y que la marisma tarda de cinco a siete años en madurar."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q15" value="false" data-feedback="Correcto: es Falso porque en los primeros años se requieren soluciones híbridas para berths críticos."> Falso</label>
+            <label><input type="radio" name="c2ea-q15" value="not-given" data-feedback="El plazo de cinco a siete años y el ciclón del año dos se mencionan explícitamente."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="true">
+            <legend>16. El nuevo pacto costero exige modelado hidrológico aguas abajo validado por un panel independiente antes de autorizar defensas.</legend>
+            <label><input type="radio" name="c2ea-q16" value="true" data-feedback="Correcto: exige ese permiso hidrológico antes de descargar una sola barcaza de roca."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q16" value="false" data-feedback="Ese requisito es la pieza central de gobernanza descrita al final."> Falso</label>
+            <label><input type="radio" name="c2ea-q16" value="not-given" data-feedback="Aparece explícitamente en la última respuesta de Tessa."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>17. El gobierno federal australiano asignó cien millones de dólares adicionales a los puertos de Queensland tras aprobarse el pacto.</legend>
+            <label><input type="radio" name="c2ea-q17" value="true" data-feedback="No mencionan ningún monto federal ni partida de cien millones."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q17" value="false" data-feedback="Tampoco dicen que el gobierno negara fondos; no hay cifras presupuestarias federales."> Falso</label>
+            <label><input type="radio" name="c2ea-q17" value="not-given" data-feedback="Correcto: solo comparan costos relativos (3,2 veces más caro el muro) sin citar presupuestos federales."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>18. Declan discrepa de Tessa y defiende que cada municipio costero debería construir sus diques sin consultar a la cuenca vecina.</legend>
+            <label><input type="radio" name="c2ea-q18" value="true" data-feedback="Falso: Declan elogia al cierre impedir que los barrios usen el hormigón como arma entre sí."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q18" value="false" data-feedback="Correcto: es Falso porque Declan respalda la gobernanza integral de cuenca."> Falso</label>
+            <label><input type="radio" name="c2ea-q18" value="not-given" data-feedback="La postura de Declan queda clara en su cierre."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>19. Tessa estudió ingeniería hidráulica en Dublín antes de mudarse a Australia hace quince años.</legend>
+            <label><input type="radio" name="c2ea-q19" value="true" data-feedback="No se menciona dónde estudió Tessa ni si vivió en Dublín."> Verdadero</label>
+            <label><input type="radio" name="c2ea-q19" value="false" data-feedback="Tampoco se afirma que estudiara en otro país específico; su biografía académica no aparece."> Falso</label>
+            <label><input type="radio" name="c2ea-q19" value="not-given" data-feedback="Correcto: solo la presentan como planificadora de adaptación costera en Queensland."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="maladaptation" data-correct-feedback="Correcto: «maladaptation transfer» designa medidas locales que agravan la vulnerabilidad de zonas adyacentes." data-incorrect-feedback="Escucha la penúltima intervención de Declan: «Did your Queensland audit uncover that kind of '____ transfer'?».">
+            <legend>20. Completa el término con que Declan describe desviar el riesgo de inundación hacia comunidades vulnerables vecinas: «____ transfer».</legend>
+            <label for="c2ea-term">Palabra que falta (en inglés)</label>
+            <input id="c2ea-term" type="text" autocomplete="off" spellcheck="false" maxlength="35">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

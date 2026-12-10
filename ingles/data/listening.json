@@ -736,6 +736,31 @@
           ]
         },
         {
+          "id": "listening-c2-u3",
+          "kind": "unit",
+          "title": "Unidad 3 · Defensas críticas y entrevistas extensas",
+          "lessons": [
+            {
+              "id": "ingles-listening-c2-u3-l1",
+              "lessonId": "listening-c2-u3-l1",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Defensa ante comité crítico",
+              "shortTitle": "L1 · Defensa técnica",
+              "file": "ingles/listening/c2/u3-l1.html",
+              "description": "Simulación de defensa de propuesta sobre microrredes ante un comité exigente (en-GB, en-US y en-IN)."
+            },
+            {
+              "id": "ingles-listening-c2-u3-l2",
+              "lessonId": "listening-c2-u3-l2",
+              "kind": "lesson",
+              "title": "Inglés · Listening C2 · Trayectorias, ética y mentoría",
+              "shortTitle": "L2 · Ética y mentoría",
+              "file": "ingles/listening/c2/u3-l2.html",
+              "description": "Entrevista extensa sobre gobernanza clínica, errores tempranos y mentoría práctica (en-IE y en-CA)."
+            }
+          ]
+        },
+        {
           "id": "listening-c2-repaso-1",
           "kind": "review",
           "title": "Repaso C2 · Variedades dialectales y registro",
@@ -745,7 +770,26 @@
           "id": "listening-c2-evaluacion",
           "kind": "evaluation",
           "title": "Evaluación final C2 (con Not Given)",
-          "lessons": []
+          "lessons": [
+            {
+              "id": "ingles-listening-c2-evaluacion-a",
+              "lessonId": "listening-c2-evaluacion-a",
+              "kind": "evaluation",
+              "title": "Inglés · Listening C2 · Evaluación final (Versión A)",
+              "shortTitle": "Evaluación A (75 %)",
+              "file": "ingles/listening/c2/evaluacion-a.html",
+              "description": "Evaluación C2 de 20 preguntas con 2 conversaciones extensas (5 acentos), Not Given y umbral del 75 %."
+            },
+            {
+              "id": "ingles-listening-c2-evaluacion-b",
+              "lessonId": "listening-c2-evaluacion-b",
+              "kind": "evaluation",
+              "title": "Inglés · Listening C2 · Evaluación final (Versión B)",
+              "shortTitle": "Evaluación B (75 %)",
+              "file": "ingles/listening/c2/evaluacion-b.html",
+              "description": "Versión paralela C2 de 20 preguntas con 2 conversaciones extensas (6 acentos), Not Given y umbral del 75 %."
+            }
+          ]
         }
       ]
     }

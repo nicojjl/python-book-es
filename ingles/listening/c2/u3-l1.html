@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés · Listening C2 · Defensa de propuesta ante comité crítico</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/listening.css" />
+  <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/listening-player.js"></script>
+</head>
+<body data-listening-standalone>
+  <main class="reading-main">
+    <article class="lesson-article">
+      <div class="listening-lesson" data-listening-lesson="listening-c2-u3-l1">
+        <header class="lesson-header">
+          <p class="stage-badge">Listening · C2 · Registro académico formal 1.06×–1.12×</p>
+          <h1>Simulación de defensa de tesis o propuesta técnica ante un comité crítico</h1>
+          <p><strong>Priya</strong> (<code>en-IN</code>, doctoranda) defiende su propuesta de microrredes ante <strong>Dr. Sterling</strong> (<code>en-GB</code>) y <strong>Prof. Morales</strong> (<code>en-US</code>), enfrentando objeciones sobre líneas base, firmware y responsabilidad legal.</p>
+        </header>
+
+        <section class="listening-audio-card" aria-labelledby="listening-c2-u3-l1-audio">
+          <h2 id="listening-c2-u3-l1-audio">Actividad 1 · Audición C2</h2>
+          <div data-listening-player aria-label="Defensa técnica C2 ante comité evaluador">
+            <div hidden>
+              <p class="turn-item" data-speaker="Dr. Sterling" data-accent="en-GB" data-pitch="0.93" data-rate="1.06">Good morning, Priya. We have read your doctoral proposal on decentralized microgrid forecasting for coastal municipalities, and let us begin by saying the engineering ambition is commendable. That being said, as you know, a defense committee earns its keep by poking holes in the load-bearing beams. Your abstract claims a twenty-two percent reduction in peak diesel backup over legacy centralized models—yet your benchmark table compares your transformer architecture against a naive seasonal-average baseline from twenty-fifteen. Why not benchmark against an industry-standard gradient-boosted model tuned with weather-radar inputs?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.08">Thank you, Dr. Sterling—and that is an entirely fair challenge. In chapter three, appendix B, we actually did run an XGBoost baseline fed with hourly meteorological radar, though I concede it should have been elevated into the main comparison table rather than tucked into an appendix. Against that stronger gradient-boosted baseline, the peak-backup reduction narrows from twenty-two percent to eleven-point-four percent. Crucially, however, our model achieves that eleven-percent margin while running locally on low-power edge controllers during fiber-optic outages, whereas the centralized cloud pipeline fails open to diesel whenever backhaul drops.</p>
+              <p class="turn-item" data-speaker="Prof. Morales" data-accent="en-US" data-pitch="0.95" data-rate="1.10">Hold on, Priya—elevating an appendix number under questioning is smooth, yet let us test that 'fails open to diesel' premise. You are assuming municipal substations lose fiber backhaul often enough to justify replacing battle-tested industrial PLCs with neural inference on edge hardware. How many outage hours did your three partner towns actually log across the twenty-four-month pilot, and how much of your hardware budget went into maintaining those edge nodes?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">I appreciate you pressing on empirical frequency rather than theoretical edge cases, Professor Morales. Across the two northern coastal towns, winter storm surges severed trunk lines for forty-seven hours total in year one and thirty-one hours in year two—precisely when hospital microgrids face peak heating demand. Granting that routine maintenance on edge nodes added nine percent to upfront hardware costs, avoiding just two multi-hour diesel-bridging events offset that hardware premium within fourteen months. Where my proposal admittedly understates risk is firmware patching: if a town lacks an in-house embedded engineer, pushing signed security updates to sixty pole-mounted controllers is non-trivial.</p>
+              <p class="turn-item" data-speaker="Dr. Sterling" data-accent="en-GB" data-pitch="0.93" data-rate="1.08">Candidly acknowledging the firmware-maintenance bottleneck wins you far more credibility with this committee than pretending edge AI is plug-and-play. Still, I want to probe your transferability claim. You trained on three temperate coastal grids with high residential heat-pump adoption. If a semi-arid inland municipality with heavy daytime irrigation pumping adopts your weights tomorrow, won't your attention heads misfire spectacularly?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">Yes—if they deployed frozen weights zero-shot, accuracy would degrade sharply, which is why section four explicitly rules out zero-shot transfer. Instead, our protocol mandates a ninety-day shadow-logging phase where the edge node observes local load curves without touching dispatch switches, followed by lightweight LoRA fine-tuning on local feeder telemetry. Until shadow predictions beat the legacy controller by at least four percent over thirty consecutive days, dispatch stays locked in human-supervised mode.</p>
+              <p class="turn-item" data-speaker="Prof. Morales" data-accent="en-US" data-pitch="0.95" data-rate="1.12">A ninety-day shadow phase with an automatic safety gate is sensible engineering, though let me play devil's advocate on ethics and accountability. Suppose your edge controller mispredicts a sudden industrial load spike, trips a feeder breaker, and knocks out power to a cold-storage clinic for forty minutes. Under your proposed municipal SLA, who carries legal liability—the city utility, the open-source model maintainer, or the hardware integrator?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.08">That accountability gap is precisely why chapter five proposes deterministic hardware guardrails underneath the neural forecaster. The AI layer never issues raw breaker-trip commands; it only submits twenty-four-hour battery state-of-charge targets to a deterministic relay controller certified under IEC-61850. If an unpredicted spike hits, the certified relay handles protection in milliseconds, and the utility retains clear operational custody—just as it does with any conventional SCADA schedule.</p>
+              <p class="turn-item" data-speaker="Dr. Sterling" data-accent="en-GB" data-pitch="0.93" data-rate="1.08">Separating predictive scheduling from deterministic protection relays solves the worst liability nightmare. Let me ask one final methodological question before we deliberate: your ablation study removes weather-radar embeddings and sees error jump by eighteen percent, yet you never ablate your occupancy proxy derived from smart-meter aggregates. Did the occupancy proxy actually pull its weight, or is it decorative complexity?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">To be completely transparent, Dr. Sterling, on residential feeders during holidays the occupancy proxy shaved nearly three percent off error, yet on mixed commercial feeders it added computational overhead for less than half a percent gain. In the final dissertation revision, I plan to make the occupancy branch optional per feeder class and fold the appendix B gradient-boosted comparison directly into chapter three.</p>
+              <p class="turn-item" data-speaker="Dr. Sterling" data-accent="en-GB" data-pitch="0.93" data-rate="1.08">One final practical point on reproducibility before you wrap up: in chapter six, you promise to release your training pipeline and anonymized feeder telemetry under an open license. How do you ensure municipal utilities can actually audit the edge-controller code without exposing sensitive substation topology or residential smart-meter patterns?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">We decouple the codebase from the raw utility feeds completely. The public repository ships the neural architecture, quantization scripts, IEC-61850 relay interface tests, and synthetic feeder benchmarks generated from aggregate public weather traces. Partner municipalities retain their raw telemetry inside air-gapped local historians, so external researchers can verify every training step and quantization tolerance without ever seeing a single household meter ID or breaker map.</p>
+              <p class="turn-item" data-speaker="Prof. Morales" data-accent="en-US" data-pitch="0.95" data-rate="1.10">Shipping synthetic feeder benchmarks alongside air-gapped local historians is a smart compromise between reproducibility and utility security. One quick check on that synthetic benchmark: did you verify that your synthetic curves preserve extreme multi-day cold-snap correlations, or do they smooth out the tail events?</p>
+              <p class="turn-item" data-speaker="Priya" data-accent="en-IN" data-pitch="1.02" data-rate="1.10">We preserved extreme tail correlations explicitly using block-bootstrapped winter storm windows from public NOAA coastal buoys, rather than sampling independent daily averages.</p>
+              <p class="turn-item" data-speaker="Prof. Morales" data-accent="en-US" data-pitch="0.95" data-rate="1.10">Trimming decorative features on commercial feeders and foregrounding the eleven-point-four percent XGBoost delta makes the thesis noticeably stronger. We have no further questions—please step outside for five minutes while the committee confers.</p>
+            </div>
+            <noscript><p>Activa JavaScript para reproducir el audio y comprobar tus respuestas.</p></noscript>
+          </div>
+
+          <div class="listening-review listening-summary-drawer">
+            <button type="button" data-listening-review aria-expanded="false" aria-controls="c2-u3-l1-summary">¿No entendiste algo? Revisar resumen</button>
+            <div id="c2-u3-l1-summary" data-listening-summary hidden>
+              <h3>Resumen en español y claves retóricas</h3>
+              <ul>
+                <li><strong>Concesión táctica y rigor:</strong> Priya admite que debió subir la comparación con XGBoost del apéndice B a la tabla principal (ventaja real de 11,4 % en vez de 22 %), pero defiende su resiliencia sin fibra óptica.</li>
+                <li><strong>Límites honestos y transferencia:</strong> reconoce el reto de actualizar firmware en 60 nodos y descarta uso <em>zero-shot</em> exigiendo 90 días en modo sombra y ajuste LoRA.</li>
+                <li><strong>Separación de capas y poda:</strong> delega la protección instantánea a relés certificados IEC-61850 y acepta volver opcional la rama de ocupación en alimentadores comerciales.</li>
+              </ul>
+              <h3>Matices pragmáticos y expresiones C2</h3>
+              <dl>
+                <dt lang="en">earns its keep by poking holes</dt>
+                <dd>expresión idiomática culta: el comité justifica su rol detectando debilidades estructurales</dd>
+                <dt lang="en">fails open to diesel</dt>
+                <dd>jerga de ingeniería: ante un fallo de red, el sistema cae por defecto en respaldo diésel</dd>
+                <dt lang="en">decorative complexity</dt>
+                <dd>crítica metodológica sutil: añadir variables que encarecen el modelo sin aportar precisión real</dd>
+                <dt lang="en">shadow-logging phase</dt>
+                <dd>fase de observación pasiva previa a habilitar decisiones reales</dd>
+              </dl>
+              <details class="listening-transcript" data-listening-transcript>
+                <summary>Ver transcripción completa en inglés</summary>
+                <ol></ol>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <form class="listening-exercises" data-listening-quiz novalidate aria-labelledby="listening-c2-u3-l1-quiz">
+          <h2 id="listening-c2-u3-l1-quiz">Actividad 2 · Defensa crítica e inferencia técnica</h2>
+          <p>Responde las cinco preguntas sobre la defensa ante el comité.</p>
+
+          <fieldset data-listening-question data-answer="honest">
+            <legend>1. ¿Qué revela la respuesta de Priya sobre el «22 % de reducción» frente al modelo XGBoost del apéndice B?</legend>
+            <label><input type="radio" name="c2u3l1-q1" value="honest" data-feedback="Correcto: reconoce que frente a un modelo gradient-boosted moderno la ventaja se reduce a la mitad, aunque gana resiliencia offline."> La ventaja real baja a 11,4 %</label>
+            <label><input type="radio" name="c2u3l1-q1" value="error" data-feedback="No hubo error de código; simplemente relegó la comparación más exigente a un apéndice."> Que el apéndice B contenía un error de código en Python</label>
+            <label><input type="radio" name="c2u3l1-q1" value="diesel" data-feedback="El 22 % era frente al promedio estacional de 2015, no frente a XGBoost."> Que XGBoost redujo un 22 % adicional el uso de diésel</label>
+            <label><input type="radio" name="c2u3l1-q1" value="cloud" data-feedback="Justamente defiende que sí corren localmente cuando cae la fibra."> Que los nodos locales no pueden correr redes neuronales</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="layering">
+            <legend>2. ¿Cómo resuelve Priya el dilema de responsabilidad legal ante un corte en una clínica?</legend>
+            <label><input type="radio" name="c2u3l1-q2" value="insurance" data-feedback="No propone pólizas privadas, sino separación arquitectónica de capas."> Contratando un seguro privado para el mantenedor open-source</label>
+            <label><input type="radio" name="c2u3l1-q2" value="layering" data-feedback="Correcto: el modelo solo propone metas de carga a un relé determinista certificado IEC-61850 que conserva la custodia operativa."> La IA solo sugiere metas al relé</label>
+            <label><input type="radio" name="c2u3l1-q2" value="ban" data-feedback="Las clínicas siguen conectadas y protegidas durante tormentas."> Desconectando las clínicas de la microrred municipal</label>
+            <label><input type="radio" name="c2u3l1-q2" value="cloud" data-feedback="Su propuesta evita depender de la nube cuando falla la fibra óptica."> Trasladando la decisión final a servidores en la nube</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="false">
+            <legend>3. Priya afirma que los pesos entrenados en municipios costeros pueden aplicarse directamente («zero-shot») en zonas semiáridas sin ajuste previo.</legend>
+            <label><input type="radio" name="c2u3l1-q3" value="true" data-feedback="Falso: admite que en despliegue zero-shot la precisión caería bruscamente y exige 90 días en modo sombra más ajuste LoRA."> Verdadero</label>
+            <label><input type="radio" name="c2u3l1-q3" value="false" data-feedback="Correcto: es Falso porque la sección 4 prohíbe explícitamente la transferencia directa sin fase de observación de 90 días."> Falso</label>
+            <label><input type="radio" name="c2u3l1-q3" value="not-given" data-feedback="La transferencia entre climas se discute en el quinto y sexto turno."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="not-given">
+            <legend>4. El comité aprobó por unanimidad otorgar a Priya la distinción suma cum laude al finalizar la deliberación.</legend>
+            <label><input type="radio" name="c2u3l1-q4" value="true" data-feedback="El audio termina cuando le piden salir cinco minutos para deliberar; no se conoce el veredicto."> Verdadero</label>
+            <label><input type="radio" name="c2u3l1-q4" value="false" data-feedback="Tampoco dicen que la reprobaran o negaran distinciones; la deliberación aún no ocurre."> Falso</label>
+            <label><input type="radio" name="c2u3l1-q4" value="not-given" data-feedback="Correcto: el comité apenas se retira a deliberar al cierre del diálogo."> No mencionado (Not Given)</label>
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <fieldset data-listening-question data-answer="shadow" data-correct-feedback="Correcto: «shadow-logging phase» (fase de registro en sombra) permite validar predicciones reales antes de ceder control operativo." data-incorrect-feedback="Escucha la respuesta a Dr. Sterling sobre zonas semiáridas: «mandates a ninety-day ____-logging phase».">
+            <legend>5. Completa el término con que Priya describe la fase inicial de noventa días en que el nodo observa sin operar interruptores: «____-logging phase».</legend>
+            <label for="c2u3l1-term">Palabra que falta (en inglés)</label>
+            <input id="c2u3l1-term" type="text" autocomplete="off" spellcheck="false" maxlength="35">
+            <p class="listening-feedback" data-listening-feedback></p>
+          </fieldset>
+
+          <button type="submit">Comprobar respuestas</button>
+          <p role="status" data-listening-result></p>
+          <p role="status" data-listening-completion></p>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
