@@ -1,0 +1,36 @@
+[
+  {"id":"m11-enumerate-zip","title":"Cómo se forman los pares","kind":"compare","code":[],
+    "steps": [
+      {"say":"Usaremos tres nombres y solamente dos notas.","items":[{"label":"Bucle con índice","detail":"Ana, Leo, Sol\n8, 9"},{"label":"enumerate(nombres)","detail":"Ana, Leo, Sol"},{"label":"zip(nombres, notas)","detail":"Ana, Leo, Sol\n8, 9"}]},
+      {"say":"Primero se visita la posición cero.","items":[{"label":"Bucle con índice","detail":"i = 0 → Ana, 8"},{"label":"enumerate(nombres)","detail":"(0, Ana)"},{"label":"zip(nombres, notas)","detail":"(Ana, 8)"}]},
+      {"say":"Después se visita la posición uno.","items":[{"label":"Bucle con índice","detail":"i = 1 → Leo, 9"},{"label":"enumerate(nombres)","detail":"(1, Leo)"},{"label":"zip(nombres, notas)","detail":"(Leo, 9)"}],"predict":{"q":"¿Qué hace zip con Sol si no hay tercera nota?","options":["Devuelve (Sol, None)","Termina sin producir otro par","Lanza IndexError"],"answer":1,"why":"zip, con la configuración habitual, se detiene al agotarse la entrada más corta."}},
+      {"say":"La tercera posición existe solo en la lista de nombres.","items":[{"label":"Bucle con índice","detail":"notas[2] → IndexError"},{"label":"enumerate(nombres)","detail":"(2, Sol)"},{"label":"zip(nombres, notas)","detail":"No hay tercer par"}]},
+      {"say":"Limita el índice a la longitud menor para reproducir zip.","items":[{"label":"Bucle con índice","detail":"range(min(len(nombres), len(notas)))"},{"label":"enumerate(nombres)","detail":"Tres pares con índices"},{"label":"zip(nombres, notas)","detail":"Dos pares con notas"}]},
+      {"say":"Elige según necesites posiciones o elementos de dos colecciones.","items":[{"label":"Bucle con índice","detail":"Control manual del rango"},{"label":"enumerate(nombres)","detail":"Índice y nombre"},{"label":"zip(nombres, notas)","detail":"Nombre y nota"}]}
+    ]
+  },
+  {"id":"m11-comprension","title":"Filtrar antes de calcular: comprensión de lista","kind":"trace","code":["nums = [1, 2, 3, 4]","resultado = []","for x in nums:","    if x % 2 == 0:","        resultado.append(x*x)","print(resultado)"],
+    "steps": [
+      {"line":1,"vars":{},"out":"","say":"Prepara la entrada: cada valor se visita una vez."},
+      {"line":2,"vars":{"nums":"[1, 2, 3, 4]"},"out":"","say":"El bucle construye una lista nueva."},
+      {"line":3,"vars":{"nums":"[1, 2, 3, 4]","resultado":"[]"},"out":"","say":"El bucle equivale a [x*x for x in nums if x % 2 == 0]."},
+      {"line":4,"vars":{"x":"1","resultado":"[]"},"out":"","say":"Uno es impar y se descarta antes de multiplicar."},
+      {"line":4,"vars":{"x":"2","resultado":"[]"},"out":"","say":"Dos cumple el filtro y pasa a la transformación.","predict":{"q":"¿Qué valor se agrega cuando x vale 2?","options":["2","4","Ninguno"],"answer":1,"why":"Primero pasa el filtro; la expresión x*x produce cuatro."}},
+      {"line":5,"vars":{"x":"2","resultado":"[]"},"out":"","say":"Dos al cuadrado aporta cuatro."},
+      {"line":4,"vars":{"x":"3","resultado":"[4]"},"out":"","say":"Tres no pasa el filtro."},
+      {"line":5,"vars":{"x":"4","resultado":"[4]"},"out":"","say":"Cuatro pasa el filtro y aporta dieciséis."},
+      {"line":6,"vars":{"x":"4","resultado":"[4, 16]"},"out":"","say":"La lista contiene los cuadrados de los números pares."},
+      {"line":6,"vars":{"x":"4","resultado":"[4, 16]"},"out":"[4, 16]\n","say":"El bucle y la comprensión producen la misma salida."}
+    ]
+  },
+  {"id":"m11-conjuntos","title":"Qué elementos quedan en cada operación","kind":"table","code":[],
+    "steps": [
+      {"say":"A contiene té y café. B contiene café y jugo.","columns":["Elemento","Región","A | B","A & B","A − B"],"rows":[["A = {té, café}","B = {café, jugo}","—","—","—"]]},
+      {"say":"Té pertenece solamente a A.","columns":["Elemento","Región","A | B","A & B","A − B"],"rows":[["té","Solo A","Sí","No","Sí"]]},
+      {"say":"Café pertenece a los dos conjuntos.","columns":["Elemento","Región","A | B","A & B","A − B"],"rows":[["té","Solo A","Sí","No","Sí"],["café","A y B","Sí","Sí","No"]],"predict":{"q":"¿Qué operación devuelve solamente café?","options":["Unión","Diferencia A − B","Intersección"],"answer":2,"why":"La intersección conserva los elementos presentes en ambos conjuntos."}},
+      {"say":"Jugo pertenece solamente a B.","columns":["Elemento","Región","A | B","A & B","A − B"],"rows":[["té","Solo A","Sí","No","Sí"],["café","A y B","Sí","Sí","No"],["jugo","Solo B","Sí","No","No"]]},
+      {"say":"La unión reúne las tres regiones y la intersección conserva la compartida.","columns":["Elemento","Región","A | B","A & B","A − B"],"rows":[["té","Solo A","Sí","No","Sí"],["café","A y B","Sí","Sí","No"],["jugo","Solo B","Sí","No","No"]]},
+      {"say":"La diferencia A menos B conserva únicamente té.","columns":["Elemento","Región","A | B","A & B","A − B"],"rows":[["té","Solo A","Sí","No","Sí"],["café","A y B","Sí","Sí","No"],["jugo","Solo B","Sí","No","No"]]}
+    ]
+  }
+]

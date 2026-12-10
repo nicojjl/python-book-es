@@ -3829,7 +3829,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod10"
+        "mod10",
+        "stepper"
       ],
       "headings": [
         {
@@ -3913,7 +3914,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod10"
+        "mod10",
+        "stepper"
       ],
       "headings": [
         {
@@ -3988,7 +3990,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 2,
       "widgets": [
-        "mod11"
+        "mod11",
+        "stepper"
       ],
       "headings": [
         {
@@ -4025,7 +4028,8 @@ window.BOOK_MANIFEST = {
       ],
       "exerciseCount": 3,
       "widgets": [
-        "mod11"
+        "mod11",
+        "stepper"
       ],
       "headings": [
         {
@@ -4180,7 +4184,9 @@ window.BOOK_MANIFEST = {
         "data/mod12.js"
       ],
       "exerciseCount": 2,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-m12-leccion-1-1",
@@ -4714,7 +4720,9 @@ window.BOOK_MANIFEST = {
         "data/mod13.js"
       ],
       "exerciseCount": 4,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-m13-proyecto-minibanco-1",
@@ -4825,7 +4833,9 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-m14-leccion-2-1",
@@ -4860,7 +4870,9 @@ window.BOOK_MANIFEST = {
         "data/mod14.js"
       ],
       "exerciseCount": 2,
-      "widgets": [],
+      "widgets": [
+        "stepper"
+      ],
       "headings": [
         {
           "id": "sec-m14-leccion-3-1",
@@ -7492,6 +7504,11 @@ window.BOOK_MANIFEST = {
     "css/pomodoro.css": "bf646e05",
     "data/anim/m0.json": "36b964e6",
     "data/anim/m1.json": "ed40eaed",
+    "data/anim/m10.json": "6c9c6d02",
+    "data/anim/m11.json": "95408d44",
+    "data/anim/m12.json": "55189413",
+    "data/anim/m13.json": "320de21f",
+    "data/anim/m14.json": "56bbf260",
     "data/anim/m2.json": "8f72a002",
     "data/anim/m3.json": "3d989e2c",
     "data/anim/m4.json": "1de9336b",
@@ -7527,12 +7544,12 @@ window.BOOK_MANIFEST = {
     "data/exercises/mweb.js": "3f23d66e",
     "data/intro.js": "1b4209c4",
     "data/mod0.js": "96182f60",
-    "data/mod10_part1.js": "1e07dc2e",
-    "data/mod10_part2.js": "85a382ea",
-    "data/mod11.js": "7b18c0cd",
-    "data/mod12.js": "5262d8c2",
-    "data/mod13.js": "57ac04c4",
-    "data/mod14.js": "61e73d35",
+    "data/mod10_part1.js": "612e201d",
+    "data/mod10_part2.js": "e4cbc61d",
+    "data/mod11.js": "890de49b",
+    "data/mod12.js": "3da55c46",
+    "data/mod13.js": "09f3d8ca",
+    "data/mod14.js": "30041a50",
     "data/mod15.js": "f40ebd18",
     "data/mod16.js": "bf4bab89",
     "data/mod17.js": "df78b21d",

@@ -1,0 +1,22 @@
+[
+  {"id":"m10-aaa","title":"Preparar, actuar y comprobar","kind":"timeline","code":["entradas = (2, 3)","resultado = sumar(*entradas)","assert resultado == 5"],
+    "steps": [
+      {"say":"Una prueba de caja negra compara el resultado con un contrato.","items":[{"label":"Preparar · línea 1","detail":"entradas = (2, 3)","active":true,"start":0,"end":1},{"label":"Actuar · línea 2","detail":"Pendiente","active":false,"start":1,"end":2},{"label":"Comprobar · línea 3","detail":"Pendiente","active":false,"start":2,"end":3}]},
+      {"say":"Preparar fija los mismos datos para cada ejecución.","items":[{"label":"Preparar · línea 1","detail":"entradas = (2, 3); esperamos 5","active":true,"start":0,"end":1},{"label":"Actuar · línea 2","detail":"Pendiente","active":false,"start":1,"end":2},{"label":"Comprobar · línea 3","detail":"Pendiente","active":false,"start":2,"end":3}]},
+      {"say":"La implementación defectuosa resta los argumentos.","items":[{"label":"Preparar · línea 1","detail":"entradas = (2, 3)","active":false,"start":0,"end":1},{"label":"Actuar · línea 2","detail":"sumar(2, 3) → −1","active":true,"start":1,"end":2},{"label":"Comprobar · línea 3","detail":"Pendiente","active":false,"start":2,"end":3}]},
+      {"say":"Ahora toca comparar el valor obtenido con el esperado.","items":[{"label":"Preparar · línea 1","detail":"entradas = (2, 3)","active":false,"start":0,"end":1},{"label":"Actuar · línea 2","detail":"Obtenido: −1","active":false,"start":1,"end":2},{"label":"Comprobar · línea 3","detail":"Esperado: 5","active":true,"start":2,"end":3}],"predict":{"q":"¿En qué línea se detecta el incumplimiento?","options":["Línea 1","Línea 2","Línea 3"],"answer":2,"why":"La llamada devuelve un valor; falla la aserción que lo compara con el esperado."}},
+      {"say":"La aserción falla porque menos uno no es cinco.","items":[{"label":"Preparar · línea 1","detail":"entradas = (2, 3)","active":false,"start":0,"end":1},{"label":"Actuar · línea 2","detail":"Obtenido: −1","active":false,"start":1,"end":2},{"label":"Comprobar · línea 3","detail":"Línea 3: AssertionError","active":true,"start":2,"end":3}]},
+      {"say":"Al arreglar la suma, la misma prueba pasa.","items":[{"label":"Preparar · línea 1","detail":"entradas = (2, 3)","active":false,"start":0,"end":1},{"label":"Actuar · línea 2","detail":"Obtenido: 5","active":false,"start":1,"end":2},{"label":"Comprobar · línea 3","detail":"Esperado: 5 · prueba aprobada","active":true,"start":2,"end":3}]}
+    ]
+  },
+  {"id":"m10-caso-limite","title":"Prueba habitual frente a lista vacía","kind":"compare","code":[],
+    "steps": [
+      {"say":"El contrato fija cero para una lista vacía.","items":[{"label":"Caso habitual","detail":"promedio([2, 4])"},{"label":"Caso límite","detail":"promedio([])"}]},
+      {"say":"La función usa la misma fórmula para ambos casos.","items":[{"label":"Caso habitual","detail":"return sum(notas) / len(notas)"},{"label":"Caso límite","detail":"return sum(notas) / len(notas)"}]},
+      {"say":"Primero calcula las sumas y cuenta los elementos.","items":[{"label":"Caso habitual","detail":"suma = 6; cantidad = 2"},{"label":"Caso límite","detail":"suma = 0; cantidad = 0"}],"predict":{"q":"¿Qué hará la fórmula con la lista vacía?","options":["Devuelve 0","Lanza ZeroDivisionError","Devuelve None"],"answer":1,"why":"La suma es cero, pero dividir entre una longitud de cero lanza una excepción."}},
+      {"say":"La división solo se puede realizar en el caso habitual.","items":[{"label":"Caso habitual","detail":"6 / 2 → 3.0"},{"label":"Caso límite","detail":"0 / 0 → ZeroDivisionError"}]},
+      {"say":"El caso límite evidencia que falta contemplar la lista vacía.","items":[{"label":"Caso habitual","detail":"Esperado: 3.0; pasa"},{"label":"Caso límite","detail":"Esperado: 0; falla"}]},
+      {"say":"Una comprobación al inicio permite respetar el contrato.","items":[{"label":"Caso habitual","detail":"Con el arreglo: 3.0"},{"label":"Caso límite","detail":"if not notas: return 0"}]}
+    ]
+  }
+]

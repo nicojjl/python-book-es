@@ -1,0 +1,22 @@
+[
+  {"id":"m12-despacho-dict","title":"Un diccionario selecciona la función","kind":"flow","code":[],
+    "steps": [
+      {"say":"Guarda referencias a funciones bajo claves de texto.","items":[{"label":"Construir el diccionario","detail":"acciones = {\"saldo\": mostrar_saldo, \"salir\": cerrar}","active":true},{"label":"Consultar la clave","detail":"Pendiente","active":false},{"label":"Comprobar resultado","detail":"Pendiente","active":false},{"label":"Llamar","detail":"Pendiente","active":false}]},
+      {"say":"La opción del usuario sirve de clave.","items":[{"label":"Construir el diccionario","detail":"Funciones almacenadas","active":false},{"label":"Consultar la clave","detail":"opcion = \"saldo\"","active":true},{"label":"Comprobar resultado","detail":"Pendiente","active":false},{"label":"Llamar","detail":"Pendiente","active":false}]},
+      {"say":"get recupera la función sin ejecutarla.","items":[{"label":"Construir el diccionario","detail":"Funciones almacenadas","active":false},{"label":"Consultar la clave","detail":"accion = acciones.get(opcion)","active":true},{"label":"Comprobar resultado","detail":"Pendiente","active":false},{"label":"Llamar","detail":"Pendiente","active":false}],"predict":{"q":"¿Cuándo se ejecuta mostrar_saldo?","options":["Al crear el diccionario","Cuando se consulta get","Al escribir accion()"],"answer":2,"why":"El diccionario almacena la función como valor; los paréntesis realizan la llamada."}},
+      {"say":"Una clave desconocida devolvería None.","items":[{"label":"Construir el diccionario","detail":"Funciones almacenadas","active":false},{"label":"Consultar la clave","detail":"get(\"ayuda\") → None","active":false},{"label":"Comprobar resultado","detail":"Mostrar opción inválida","active":true},{"label":"Llamar","detail":"Pendiente","active":false}]},
+      {"say":"La opción saldo sí tiene una función asociada.","items":[{"label":"Construir el diccionario","detail":"Funciones almacenadas","active":false},{"label":"Consultar la clave","detail":"get(\"saldo\") → mostrar_saldo","active":false},{"label":"Comprobar resultado","detail":"accion is not None","active":true},{"label":"Llamar","detail":"Pendiente","active":false}]},
+      {"say":"Los paréntesis llaman solo a la función elegida.","items":[{"label":"Construir el diccionario","detail":"Funciones almacenadas","active":false},{"label":"Consultar la clave","detail":"Clave: saldo","active":false},{"label":"Comprobar resultado","detail":"Opción válida","active":false},{"label":"Llamar","detail":"accion() → muestra el saldo","active":true}]}
+    ]
+  },
+  {"id":"m12-funcion-como-valor","title":"Guardar una función frente a llamarla","kind":"compare","code":[],
+    "steps": [
+      {"say":"f devuelve la cadena «hola».","items":[{"label":"Guardar f","detail":"def f(): return \"hola\""},{"label":"Llamar f()","detail":"def f(): return \"hola\""}]},
+      {"say":"La primera asignación guarda la función sin ejecutarla.","items":[{"label":"Guardar f","detail":"a = f"},{"label":"Llamar f()","detail":"b = f()"}]},
+      {"say":"Los paréntesis hacen que la segunda asignación reciba el resultado.","items":[{"label":"Guardar f","detail":"a → función"},{"label":"Llamar f()","detail":"b → \"hola\""}],"predict":{"q":"¿Cuál variable se puede invocar con paréntesis?","options":["Solo a","Solo b","Las dos"],"answer":0,"why":"a apunta a una función. b contiene una cadena de texto."}},
+      {"say":"Una lambda también se puede guardar y pasar como valor.","items":[{"label":"Guardar f","detail":"doble = lambda n: n * 2"},{"label":"Llamar f()","detail":"doble(3) → 6"}]},
+      {"say":"map llama a la función para cada elemento al consumir el iterador.","items":[{"label":"Guardar f","detail":"map(doble, [2, 3])"},{"label":"Llamar f()","detail":"list(...) → [4, 6]"}]},
+      {"say":"sorted usa la función key para comparar las claves calculadas.","items":[{"label":"Guardar f","detail":"key = lambda palabra: len(palabra)"},{"label":"Llamar f()","detail":"sorted([\"lago\", \"sol\"], key=key)\n→ [\"sol\", \"lago\"]"}]}
+    ]
+  }
+]

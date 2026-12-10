@@ -759,7 +759,7 @@
       ]
     },
     "m10-leccion-1": {
-      "htmlSha256": "feb83bafa7738621edd0fb5dc6f9caa91caf4cce876a44df729e67123cdf9b77",
+      "htmlSha256": "fc0d0a114e9d2c3f29b806e25aa950cf613ce4b95740b5bb99dd47975d9c0986",
       "widgets": [
         "exercise:ej-m10-1-3",
         "exercise:ej-m10-p1",
@@ -778,7 +778,7 @@
       ]
     },
     "m10-leccion-3": {
-      "htmlSha256": "c10901c35d79181261a1ef40dc747f5a4cb7c1ff579a72b7f64805b08594d8be",
+      "htmlSha256": "d2ebb6f0b59cbb484db51f62e62566ada92c0b99bc6e8f74710c4f1ced21fd90",
       "widgets": [
         "exercise:ej-m10-3-1",
         "exercise:ej-m10-3-2",
@@ -805,7 +805,7 @@
       ]
     },
     "m11-leccion-1": {
-      "htmlSha256": "90c2dcb6b81146fcc17f6d334b6b78c365e073f1e9b580450fb73816be842e75",
+      "htmlSha256": "692c5fe8f8dfc5206ce3bab0663ee48827608dbb9084aa31623b9766eec6e1fc",
       "widgets": [
         "exercise:ej-e11-1",
         "exercise:ej-e11-2",
@@ -813,7 +813,7 @@
       ]
     },
     "m11-leccion-2": {
-      "htmlSha256": "0e0e8f48c948b1f8063918b11d4204999618fa8d8a0fd2d9c0166a924fc4fcc6",
+      "htmlSha256": "27345dc9c7545d7882a3b745035e90df5855fdbfe683653aa092b2ee9c87261a",
       "widgets": [
         "exercise:ej-e11-3",
         "exercise:ej-e11-4",
@@ -853,7 +853,7 @@
       ]
     },
     "m12-leccion-1": {
-      "htmlSha256": "231e0ca40b2ff93e530bca3f6157dd0b0d4945be18e0433ec300fe7c177b21d7",
+      "htmlSha256": "76bb58ae01128c5b1a7a45790a8211eeee6ab06a769aa7ba1c5101dc242b0ee4",
       "widgets": [
         "exercise:ej-e12-1",
         "exercise:ej-e12-2"
@@ -974,7 +974,7 @@
       ]
     },
     "m13-proyecto-minibanco": {
-      "htmlSha256": "bfeda72396264e564d24a1b96d278def588850f46e49e232ac5ff01f974d6fee",
+      "htmlSha256": "f3383348f2c03779ba21ee033a18a468220b484ce0a32b001a273be5b1bad9fd",
       "widgets": [
         "exercise:ej-m13-mb-1",
         "exercise:ej-m13-mb-2",
@@ -998,14 +998,14 @@
       ]
     },
     "m14-leccion-2": {
-      "htmlSha256": "91cc238e50f8deb384f5218ff0efe4ffcf8c98a0465b28252d35b11a32fd8d4d",
+      "htmlSha256": "bb97ea2158f43d7b8999a1f5ed9e6d8d7f15bca3c421d1745569455a104a67ae",
       "widgets": [
         "exercise:ej-e14-3",
         "exercise:ej-e14-4"
       ]
     },
     "m14-leccion-3": {
-      "htmlSha256": "4f8f32eada3bec8bde4159fd9919a60205542b249d7ace5ad5d30f360ce23b8e",
+      "htmlSha256": "459744895d704e6b287984aaf4c1bb9ca61df28b04e39801a961890e2ce14a4e",
       "widgets": [
         "exercise:ej-e14-5",
         "exercise:ej-m14-4-2"
