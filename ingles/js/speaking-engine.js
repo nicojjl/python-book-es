@@ -36,6 +36,103 @@
   });
 
   const VALID_STATES = new Set(["ok", "warn", "bad", "current", "pending"]);
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  let lexiconPromise = null;
+  let lexiconCache = null;
+
+  function normalizeLexKey(word) {
+    return String(word || "")
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "")
+      .trim();
+  }
+
+  function loadLexicon(doc) {
+    if (root.ReadBookSpeakingLexicon && root.ReadBookSpeakingLexicon.words) {
+      lexiconCache = root.ReadBookSpeakingLexicon.words;
+      return Promise.resolve(lexiconCache);
+    }
+    if (lexiconCache) return Promise.resolve(lexiconCache);
+    if (lexiconPromise) return lexiconPromise;
+    if (typeof root.fetch !== "function") return Promise.resolve({});
+    const isStandalone = Boolean(doc?.body?.hasAttribute("data-speaking-standalone"));
+    const url = isStandalone ? "../../data/speaking-lexicon.json" : "ingles/data/speaking-lexicon.json";
+    lexiconPromise = root
+      .fetch(url)
+      .then((res) => (res && res.ok ? res.json() : null))
+      .then((data) => {
+        lexiconCache = data && data.words && typeof data.words === "object" ? data.words : {};
+        return lexiconCache;
+      })
+      .catch(() => ({}));
+    return lexiconPromise;
+  }
+
+  function fallbackSyllables(word) {
+    const clean = normalizeLexKey(word).replace(/[^a-z]/g, "");
+    if (!clean) return String(word || "").toUpperCase();
+    if (clean.length <= 4) return clean.toUpperCase();
+    const chunks = clean.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?=[^aeiouy]))?/gi);
+    if (!chunks || chunks.length <= 1) return clean.toUpperCase();
+    const stressIdx = chunks.length >= 3 ? chunks.length - 2 : 0;
+    return chunks.map((p, i) => (i === stressIdx ? p.toUpperCase() : p.toLowerCase())).join("-");
+  }
+
+  function fallbackRespelling(word, ipa) {
+    const key = normalizeLexKey(word);
+    const syl = fallbackSyllables(key);
+    const notes = [];
+    if (/^s[bcdfghjklmnpqrstvwxz]/i.test(key)) notes.push("sin 'e-' inicial");
+    if (/th/i.test(key)) notes.push("'th' con lengua entre dientes");
+    if (/^h/i.test(key)) notes.push("'h' suave aspirada");
+    if (/v/i.test(key)) notes.push("'v' labiodental (no 'b')");
+    const hint = notes.length ? ` (${notes.join(", ")})` : "";
+    return ipa ? `${syl} · ${ipa}${hint}` : `${syl}${hint}`;
+  }
+
+  function svgEl(doc, tag, attrs = {}, text = "") {
+    const node = doc.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+    }
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function truncateDiagramText(str, maxLen = 15) {
+    const clean = String(str || "").trim();
+    if (clean.length <= maxLen) return clean;
+    return `${clean.slice(0, maxLen - 1)}…`;
+  }
+
+  function buildMiniDiagramSvg(doc, enText, phonText, esText) {
+    const svg = svgEl(doc, "svg", {
+      class: "sp-pop-diagram-svg",
+      viewBox: "0 0 360 70",
+      role: "img",
+      "aria-label": `Diagrama de traducción: ${enText} → ${phonText} → ${esText}`,
+    });
+    const nodes = [
+      { x: 4, label: "Inglés", val: truncateDiagramText(enText, 13), cls: "is-en" },
+      { x: 126, label: "Fonética", val: truncateDiagramText(phonText, 14), cls: "is-phon" },
+      { x: 248, label: "Español", val: truncateDiagramText(esText, 14), cls: "is-es" },
+    ];
+    nodes.forEach((n, idx) => {
+      const g = svgEl(doc, "g", { class: `sp-diag-node ${n.cls}` });
+      g.appendChild(svgEl(doc, "rect", { x: n.x, y: 6, width: 108, height: 56, rx: 8, ry: 8 }));
+      g.appendChild(svgEl(doc, "text", { x: n.x + 54, y: 24, "text-anchor": "middle", class: "sp-diag-kicker" }, n.label));
+      g.appendChild(svgEl(doc, "text", { x: n.x + 54, y: 46, "text-anchor": "middle", class: "sp-diag-val" }, n.val));
+      svg.appendChild(g);
+      if (idx < 2) {
+        const ax = n.x + 110;
+        svg.appendChild(svgEl(doc, "line", { x1: ax, y1: 34, x2: ax + 12, y2: 34, class: "sp-diag-arrow" }));
+        svg.appendChild(svgEl(doc, "polygon", { points: `${ax + 12},30 ${ax + 16},34 ${ax + 12},38`, class: "sp-diag-arrow-head" }));
+      }
+    });
+    return svg;
+  }
 
   let activeAbort = null;
   let activeRecognizer = null;
@@ -116,13 +213,32 @@
     return rawWords.map((w) => ({ display: w, token: w.toLowerCase() }));
   }
 
-  function applyWordState(span, wordText, rawState, reason) {
+  function applyWordState(span, wordText, rawState, reason, heard) {
     const state = VALID_STATES.has(rawState) ? rawState : "pending";
     span.setAttribute("data-state", state);
     span.className = `sp-word is-${state}`;
     const labelSuffix = STATE_LABELS_ES[state] || "pendiente";
     const cleanWord = String(wordText || "").replace(/[.,!?;:"'()¡¿]+$/g, "") || wordText;
     span.setAttribute("aria-label", `${cleanWord}: ${labelSuffix}`);
+    span.setAttribute("data-word-key", normalizeLexKey(cleanWord));
+    span.setAttribute("data-word-display", cleanWord);
+    if (heard !== undefined) {
+      if (heard) span.setAttribute("data-heard", String(heard));
+      else span.removeAttribute("data-heard");
+    }
+
+    if (state === "warn" || state === "bad") {
+      span.setAttribute("tabindex", "0");
+      span.setAttribute("role", "button");
+      span.setAttribute("aria-haspopup", "dialog");
+      if (!span.hasAttribute("aria-expanded")) span.setAttribute("aria-expanded", "false");
+    } else {
+      span.removeAttribute("tabindex");
+      span.removeAttribute("role");
+      span.removeAttribute("aria-haspopup");
+      span.removeAttribute("aria-expanded");
+    }
+
     if (reason) span.setAttribute("title", reason);
     else span.removeAttribute("title");
   }
@@ -158,7 +274,11 @@
     let sentences = [];
     let activeTargetText = "";
     let redOnlyWords = null;
+    let singleWordDrill = null;
     let wordSpans = [];
+    let activePopoverAnchor = null;
+    let popCloseTimer = null;
+    loadLexicon(doc);
     let currentWordItems = [];
     const scoresByEx = new Map();
 
@@ -183,6 +303,10 @@
     const promptEl = el(doc, "p", { className: "speaking-prompt-es" });
 
     const targetBox = el(doc, "div", { className: "speaking-target-box" });
+    const drillBanner = el(doc, "div", { className: "sp-word-drill-banner", hidden: true });
+    const drillBannerText = el(doc, "span", { className: "sp-word-drill-text" });
+    const drillExitBtn = el(doc, "button", { type: "button", className: "sp-word-drill-exit" }, "Volver a la frase");
+    drillBanner.append(drillBannerText, drillExitBtn);
     const paragraphPreview = el(doc, "div", { className: "sp-paragraph-context", lang: "en", hidden: true });
     const wordsContainer = el(doc, "p", { className: "speaking-target-en sp-words", lang: "en" });
     const targetIpa = el(doc, "p", { className: "speaking-ipa" });
@@ -195,7 +319,7 @@
     );
     const translationBox = el(doc, "p", { className: "sp-translation", hidden: true });
     translationRow.append(translationBtn, translationBox);
-    targetBox.append(paragraphPreview, wordsContainer, targetIpa, translationRow);
+    targetBox.append(drillBanner, paragraphPreview, wordsContainer, targetIpa, translationRow);
 
     const legend = el(doc, "div", { className: "sp-legend", role: "note", "aria-label": "Leyenda de colores" });
     const legendItems = [
@@ -284,8 +408,245 @@
       vocabList,
       navRow
     );
+    const wordPopover = el(doc, "div", {
+      className: "sp-word-popover",
+      role: "dialog",
+      "aria-modal": "false",
+      "aria-labelledby": "sp-pop-title",
+      hidden: true,
+    });
+    card.appendChild(wordPopover);
     clearNode(sessionEl);
     sessionEl.appendChild(card);
+
+    function clearPopCloseTimer() {
+      if (popCloseTimer !== null) {
+        clearTimeout(popCloseTimer);
+        activeTimers.delete(popCloseTimer);
+        popCloseTimer = null;
+      }
+    }
+
+    function closeWordPopover({ restoreFocus = false } = {}) {
+      clearPopCloseTimer();
+      if (wordPopover.hidden) return;
+      const prevAnchor = activePopoverAnchor;
+      wordPopover.hidden = true;
+      clearNode(wordPopover);
+      if (prevAnchor) {
+        prevAnchor.setAttribute("aria-expanded", "false");
+      }
+      activePopoverAnchor = null;
+      if (restoreFocus && prevAnchor && typeof prevAnchor.focus === "function") {
+        prevAnchor.focus();
+      }
+    }
+
+    function scheduleCloseWordPopover() {
+      clearPopCloseTimer();
+      popCloseTimer = setTimeout(() => {
+        activeTimers.delete(popCloseTimer);
+        popCloseTimer = null;
+        closeWordPopover();
+      }, 200);
+      activeTimers.add(popCloseTimer);
+    }
+
+    function positionWordPopover(anchor) {
+      if (!anchor || wordPopover.hidden) return;
+      const rect = anchor.getBoundingClientRect();
+      const vw = root.innerWidth || doc.documentElement.clientWidth || 360;
+      const vh = root.innerHeight || doc.documentElement.clientHeight || 640;
+      const margin = 8;
+      const minTop = 56;
+      wordPopover.style.maxBlockSize = "";
+      const popRect = wordPopover.getBoundingClientRect();
+      const popW = Math.min(popRect.width || 320, vw - margin * 2);
+      const popH = popRect.height || 260;
+
+      let left = rect.left;
+      if (left + popW > vw - margin) left = vw - popW - margin;
+      if (left < margin) left = margin;
+
+      const spaceBelow = vh - margin - (rect.bottom + margin);
+      const spaceAbove = rect.top - margin - minTop;
+      let top;
+      if (popH <= spaceBelow || spaceBelow >= spaceAbove) {
+        top = Math.max(minTop, rect.bottom + margin);
+        if (spaceBelow > 120 && popH > spaceBelow) {
+          wordPopover.style.maxBlockSize = `${Math.floor(spaceBelow)}px`;
+        }
+      } else {
+        const availAbove = Math.max(120, spaceAbove);
+        if (popH > availAbove) {
+          wordPopover.style.maxBlockSize = `${Math.floor(availAbove)}px`;
+        }
+        top = Math.max(minTop, rect.top - margin - Math.min(popH, availAbove));
+      }
+
+      wordPopover.style.left = `${Math.round(left)}px`;
+      wordPopover.style.top = `${Math.round(top)}px`;
+    }
+
+    function lookupWordEntry(wordKey) {
+      const ex = exercises[currentIdx] || {};
+      const vocabMatch = (ex.vocab || []).find((v) => normalizeLexKey(v.w) === wordKey);
+      const lexEntry = lexiconCache && lexiconCache[wordKey] ? lexiconCache[wordKey] : null;
+      if (!vocabMatch && !lexEntry) return null;
+      return {
+        w: vocabMatch?.w || lexEntry?.w || wordKey,
+        es: vocabMatch?.es || lexEntry?.es || "",
+        pos: vocabMatch?.pos || lexEntry?.pos || "",
+        ipa: vocabMatch?.ipa || lexEntry?.ipa || "",
+        syllables: lexEntry?.syllables || fallbackSyllables(wordKey),
+        respelling: lexEntry?.respelling || fallbackRespelling(wordKey, vocabMatch?.ipa || lexEntry?.ipa || ""),
+        example_en: lexEntry?.example_en || (vocabMatch ? ex.target_en : "") || "",
+        example_es: lexEntry?.example_es || (vocabMatch ? (ex.translation_es || ex.es || "") : "") || "",
+        colloc: lexEntry?.colloc || "",
+        note: lexEntry?.note || "",
+      };
+    }
+
+    function startSingleWordDrill(wordDisplay) {
+      const clean = String(wordDisplay || "").replace(/[.,!?;:"'()¡¿]+$/g, "").trim();
+      if (!clean) return;
+      closeWordPopover();
+      stopMediaAndSpeech();
+      redOnlyWords = null;
+      singleWordDrill = { word: clean, target: 3, done: 0 };
+      renderActiveTarget();
+    }
+
+    function openWordPopover(anchor) {
+      if (!anchor) return;
+      const state = anchor.getAttribute("data-state");
+      if (state !== "warn" && state !== "bad") return;
+      clearPopCloseTimer();
+      if (activePopoverAnchor && activePopoverAnchor !== anchor) {
+        activePopoverAnchor.setAttribute("aria-expanded", "false");
+      }
+      activePopoverAnchor = anchor;
+      anchor.setAttribute("aria-expanded", "true");
+
+      const wordDisplay = anchor.getAttribute("data-word-display") || anchor.textContent.trim();
+      const wordKey = anchor.getAttribute("data-word-key") || normalizeLexKey(wordDisplay);
+      const heard = anchor.getAttribute("data-heard") || "";
+      const ex = exercises[currentIdx] || {};
+
+      const renderContents = () => {
+        if (activePopoverAnchor !== anchor) return;
+        clearNode(wordPopover);
+        const entry = lookupWordEntry(wordKey);
+        const syllables = entry?.syllables || fallbackSyllables(wordKey);
+        const ipa = entry?.ipa || "";
+        const respelling = entry?.respelling || fallbackRespelling(wordKey, ipa);
+        const esText = entry?.es || "";
+
+        const header = el(doc, "div", { className: "sp-pop-header" });
+        const titleWrap = el(doc, "div", { className: "sp-pop-title-wrap" });
+        const titleEl = el(doc, "strong", { id: "sp-pop-title", className: "sp-pop-word", lang: "en" }, wordDisplay);
+        titleWrap.appendChild(titleEl);
+        if (entry?.pos) {
+          titleWrap.appendChild(el(doc, "span", { className: "sp-pop-pos" }, entry.pos));
+        }
+        const closeBtn = el(doc, "button", { type: "button", className: "sp-pop-close", "aria-label": "Cerrar tarjeta" }, "✕");
+        closeBtn.addEventListener("click", () => closeWordPopover({ restoreFocus: true }), { signal });
+        header.append(titleWrap, closeBtn);
+        wordPopover.appendChild(header);
+
+        const phonBox = el(doc, "p", { className: "sp-pop-phonetics" });
+        if (ipa) {
+          phonBox.appendChild(el(doc, "span", { className: "sp-pop-ipa" }, `IPA ${ipa} · `));
+        }
+        phonBox.appendChild(doc.createTextNode(`Cómo suena: ${respelling}`));
+        wordPopover.appendChild(phonBox);
+
+        const transBox = el(doc, "div", { className: "sp-pop-translation" });
+        if (esText) {
+          transBox.appendChild(el(doc, "p", { className: "sp-pop-es" }, `Traducción: ${esText}`));
+          if (entry?.example_en) {
+            const exP = el(doc, "p", { className: "sp-pop-example" });
+            exP.appendChild(el(doc, "span", { lang: "en" }, entry.example_en));
+            if (entry.example_es) {
+              exP.appendChild(doc.createTextNode(` — ${entry.example_es}`));
+            }
+            transBox.appendChild(exP);
+          } else if (entry?.colloc) {
+            transBox.appendChild(el(doc, "p", { className: "sp-pop-example" }, `Uso frecuente: ${entry.colloc}`));
+          }
+          if (entry?.note) {
+            transBox.appendChild(el(doc, "p", { className: "sp-pop-note" }, entry.note));
+          }
+        } else {
+          transBox.appendChild(el(doc, "p", { className: "sp-pop-missing" }, "Sin traducción en el glosario"));
+        }
+        wordPopover.appendChild(transBox);
+
+        const diagramWrap = el(doc, "div", { className: "sp-pop-diagram" });
+        const phonNodeText = ipa ? `${syllables} ${ipa}` : syllables;
+        diagramWrap.appendChild(
+          buildMiniDiagramSvg(doc, wordDisplay, phonNodeText, esText || "Sin glosa")
+        );
+        const heardText = heard
+          ? `Lo que entendió el navegador: «${heard}»`
+          : "Lo que entendió el navegador: (no se escuchó)";
+        diagramWrap.appendChild(el(doc, "p", { className: "sp-pop-heard" }, heardText));
+        wordPopover.appendChild(diagramWrap);
+
+        const actions = el(doc, "div", { className: "sp-pop-actions" });
+        const listenBtn = el(
+          doc,
+          "button",
+          { type: "button", className: "sp-pop-listen-btn", "aria-expanded": "false" },
+          "🔊 Escuchar"
+        );
+        const drillBtn = el(
+          doc,
+          "button",
+          { type: "button", className: "is-primary sp-pop-drill-btn" },
+          "🔁 Practicar solo esta palabra"
+        );
+        actions.append(listenBtn, drillBtn);
+        wordPopover.appendChild(actions);
+
+        const audioPanel = el(doc, "div", { className: "sp-pop-audio-panel", hidden: true });
+        const accents = Array.isArray(ex.audio_models) && ex.audio_models.length ? ex.audio_models : ["en-US", "en-GB"];
+        for (const acc of accents) {
+          const flag = voicesMod ? voicesMod.accentFlag(acc) : "";
+          const label = voicesMod ? voicesMod.accentLabel(acc) : acc;
+          const accBtn = el(doc, "button", { type: "button", className: "sp-pop-accent-btn" }, `${flag} ${label}`.trim());
+          accBtn.addEventListener("click", () => {
+            if (voicesMod) voicesMod.speakText(wordDisplay, { accent: acc, rate: 1 });
+          }, { signal });
+          audioPanel.appendChild(accBtn);
+        }
+        const slowWordBtn = el(doc, "button", { type: "button", className: "sp-pop-accent-btn" }, "🐢 Lento (0.85×)");
+        slowWordBtn.addEventListener("click", () => {
+          if (voicesMod) voicesMod.speakText(wordDisplay, { accent: ex.accent || "en-US", rate: 0.85 });
+        }, { signal });
+        audioPanel.appendChild(slowWordBtn);
+        wordPopover.appendChild(audioPanel);
+
+        listenBtn.addEventListener("click", () => {
+          const nextHidden = !audioPanel.hidden;
+          audioPanel.hidden = nextHidden;
+          listenBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+          if (voicesMod) voicesMod.speakText(wordDisplay, { accent: ex.accent || "en-US", rate: 1 });
+          positionWordPopover(anchor);
+        }, { signal });
+
+        drillBtn.addEventListener("click", () => startSingleWordDrill(wordDisplay), { signal });
+
+        wordPopover.hidden = false;
+        positionWordPopover(anchor);
+      };
+
+      if (lexiconCache) {
+        renderContents();
+      } else {
+        loadLexicon(doc).then(() => renderContents());
+      }
+    }
 
     function updateCompletionBanner() {
       const done = storage?.getSpeakingCompleted?.() || [];
@@ -317,7 +678,7 @@
       currentWordItems = buildWordItems(targetText, scoreMod, lessonLevel);
       wordSpans = currentWordItems.map((item, idx) => {
         const span = el(doc, "span", { className: "sp-word is-pending", "data-state": "pending" }, item.display);
-        applyWordState(span, item.display, "pending", "Aún no dicha.");
+        applyWordState(span, item.display, "pending", "Aún no dicha.", "");
         wordsContainer.appendChild(span);
         if (idx < currentWordItems.length - 1) {
           wordsContainer.appendChild(doc.createTextNode(" "));
@@ -335,7 +696,7 @@
         wordSpans = live.words.map((item, idx) => {
           const text = item.target || item.word || "";
           const span = el(doc, "span", { className: "sp-word" }, text);
-          applyWordState(span, text, item.state || item.status, item.reason_es);
+          applyWordState(span, text, item.state || item.status, item.reason_es, item.heard || "");
           wordsContainer.appendChild(span);
           if (idx < live.words.length - 1) wordsContainer.appendChild(doc.createTextNode(" "));
           return span;
@@ -384,6 +745,7 @@
       if (sentenceIdx < sentences.length - 1) {
         sentenceIdx += 1;
         redOnlyWords = null;
+        singleWordDrill = null;
         renderActiveTarget();
       } else if (currentIdx < exercises.length - 1) {
         currentIdx += 1;
@@ -404,7 +766,7 @@
         wordSpans = words.map((item, idx) => {
           const text = item.target || item.word || "";
           const span = el(doc, "span", { className: "sp-word" }, text);
-          applyWordState(span, text, item.state || item.status, item.reason_es);
+          applyWordState(span, text, item.state || item.status, item.reason_es, item.heard || "");
           wordsContainer.appendChild(span);
           if (idx < words.length - 1) wordsContainer.appendChild(doc.createTextNode(" "));
           return span;
@@ -413,11 +775,17 @@
         words.forEach((item, idx) => {
           const span = wordSpans[idx];
           const wordText = currentWordItems[idx]?.display || item.target || item.word || "";
-          applyWordState(span, wordText, item.state || item.status, item.reason_es);
+          applyWordState(span, wordText, item.state || item.status, item.reason_es, item.heard || "");
         });
       }
 
       const okCount = words.filter((w) => (w.state || w.status) === "ok").length;
+      if (singleWordDrill) {
+        singleWordDrill.done = Math.min(singleWordDrill.target, okCount);
+        drillBannerText.textContent = singleWordDrill.done >= singleWordDrill.target
+          ? `¡Excelente! Repetiste «${singleWordDrill.word}» ${singleWordDrill.done}/${singleWordDrill.target} veces.`
+          : `Mini práctica: repite «${singleWordDrill.word}» 3 veces seguidas · Progreso: ${singleWordDrill.done}/${singleWordDrill.target}`;
+      }
       const totalCount = words.length;
       const badWords = words
         .filter((w) => (w.state || w.status) === "bad")
@@ -464,10 +832,18 @@
     }
 
     function renderActiveTarget() {
+      closeWordPopover();
       const baseSentence = sentences[sentenceIdx] || exercises[currentIdx]?.target_en || "";
-      activeTargetText = Array.isArray(redOnlyWords) && redOnlyWords.length > 0
-        ? redOnlyWords.join(" ")
-        : baseSentence;
+      if (singleWordDrill && singleWordDrill.word) {
+        activeTargetText = `${singleWordDrill.word} ${singleWordDrill.word} ${singleWordDrill.word}`;
+        drillBanner.hidden = false;
+        drillBannerText.textContent = `Mini práctica: repite «${singleWordDrill.word}» 3 veces seguidas · Progreso: ${singleWordDrill.done}/${singleWordDrill.target}`;
+      } else {
+        drillBanner.hidden = true;
+        activeTargetText = Array.isArray(redOnlyWords) && redOnlyWords.length > 0
+          ? redOnlyWords.join(" ")
+          : baseSentence;
+      }
 
       renderParagraphContext();
       renderInitialWords(activeTargetText);
@@ -490,6 +866,7 @@
       const ex = exercises[currentIdx];
       sentenceIdx = 0;
       redOnlyWords = null;
+      singleWordDrill = null;
       const rawTarget = String(ex.target_en || "").trim();
       const candidateSentences = splitSentences(rawTarget);
       const wordCount = rawTarget ? rawTarget.split(/\s+/).length : 0;
@@ -604,6 +981,7 @@
       () => {
         stopMediaAndSpeech();
         redOnlyWords = null;
+        singleWordDrill = null;
         renderActiveTarget();
       },
       { signal }
@@ -708,6 +1086,124 @@
       },
       { signal }
     );
+
+    drillExitBtn.addEventListener(
+      "click",
+      () => {
+        stopMediaAndSpeech();
+        singleWordDrill = null;
+        renderActiveTarget();
+      },
+      { signal }
+    );
+
+    wordsContainer.addEventListener(
+      "mouseover",
+      (e) => {
+        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        if (wordEl && wordsContainer.contains(wordEl)) {
+          openWordPopover(wordEl);
+        }
+      },
+      { signal }
+    );
+
+    wordsContainer.addEventListener(
+      "mouseout",
+      (e) => {
+        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        if (!wordEl) return;
+        const related = e.relatedTarget;
+        if (related && (wordPopover.contains(related) || wordEl.contains(related))) return;
+        scheduleCloseWordPopover();
+      },
+      { signal }
+    );
+
+    wordsContainer.addEventListener(
+      "focusin",
+      (e) => {
+        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        if (wordEl && wordsContainer.contains(wordEl)) {
+          openWordPopover(wordEl);
+        }
+      },
+      { signal }
+    );
+
+    wordsContainer.addEventListener(
+      "click",
+      (e) => {
+        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        if (wordEl && wordsContainer.contains(wordEl)) {
+          openWordPopover(wordEl);
+        }
+      },
+      { signal }
+    );
+
+    wordsContainer.addEventListener(
+      "keydown",
+      (e) => {
+        const wordEl = e.target?.closest?.('.sp-word[data-state="warn"], .sp-word[data-state="bad"]');
+        if (!wordEl) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openWordPopover(wordEl);
+        }
+      },
+      { signal }
+    );
+
+    wordPopover.addEventListener("mouseenter", clearPopCloseTimer, { signal });
+    wordPopover.addEventListener(
+      "mouseleave",
+      (e) => {
+        const related = e.relatedTarget;
+        if (related && activePopoverAnchor && activePopoverAnchor.contains(related)) return;
+        scheduleCloseWordPopover();
+      },
+      { signal }
+    );
+
+    doc.addEventListener(
+      "focusin",
+      (e) => {
+        if (wordPopover.hidden) return;
+        const target = e.target;
+        if (wordPopover.contains(target) || (activePopoverAnchor && activePopoverAnchor.contains(target))) {
+          clearPopCloseTimer();
+          return;
+        }
+        closeWordPopover();
+      },
+      { signal }
+    );
+
+    doc.addEventListener(
+      "click",
+      (e) => {
+        if (wordPopover.hidden) return;
+        const target = e.target;
+        if (wordPopover.contains(target) || (activePopoverAnchor && activePopoverAnchor.contains(target))) return;
+        closeWordPopover();
+      },
+      { signal }
+    );
+
+    doc.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && !wordPopover.hidden) {
+          e.preventDefault();
+          closeWordPopover({ restoreFocus: true });
+        }
+      },
+      { signal }
+    );
+
+    root.addEventListener("scroll", () => positionWordPopover(activePopoverAnchor), { passive: true, signal });
+    root.addEventListener("resize", () => positionWordPopover(activePopoverAnchor), { passive: true, signal });
 
     renderExercise();
     return { stop, refreshProgress };

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ serviceWorkers: "block" });
 
-test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo y puntuación con SpeechRecognition falso", async ({ page }) => {
+test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover accesible y mini práctica x3", async ({ page }) => {
   await page.addInitScript(() => {
     if (navigator.mediaDevices) {
       navigator.mediaDevices.getUserMedia = async () => ({
@@ -119,6 +119,53 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo y puntuaci
   await expect(summary.locator(".sp-listen-model-btn")).toBeVisible();
   await expect(summary.locator(".sp-summary-next-btn")).toBeVisible();
 
+  // Popover accesible en palabra roja sin traducción en glosario ("is") al enfocar con teclado
+  const pop = card.locator('.sp-word-popover[role="dialog"]');
+  await words.nth(3).focus();
+  await expect(pop).toBeVisible();
+  await expect(pop).toHaveAttribute("aria-modal", "false");
+  await expect(pop).toContainText("Sin traducción en el glosario");
+  await expect(pop).toContainText("Lo que entendió el navegador: (no se escuchó)");
+  await expect(pop.locator("svg.sp-pop-diagram-svg")).toBeVisible();
+
+  // Cierra con Esc
+  await page.keyboard.press("Escape");
+  await expect(pop).toBeHidden();
+
+  // Popover en palabra amarilla ("name") con traducción, IPA, diagrama SVG, audio por acentos y práctica x3
+  await words.nth(2).click();
+  await expect(pop).toBeVisible();
+  const popBox = await pop.boundingBox();
+  const vp = page.viewportSize();
+  expect(popBox.x).toBeGreaterThanOrEqual(0);
+  expect(popBox.y).toBeGreaterThanOrEqual(0);
+  expect(popBox.x + popBox.width).toBeLessThanOrEqual(vp.width);
+  await expect(pop).toContainText("nombre");
+  await expect(pop).toContainText("/neɪm/");
+  await expect(pop).toContainText("Cómo suena:");
+  await expect(pop).toContainText("Lo que entendió el navegador: «nane»");
+  await expect(pop.locator("svg.sp-pop-diagram-svg .sp-diag-node")).toHaveCount(3);
+
+  await pop.locator(".sp-pop-listen-btn").click();
+  await expect(pop.locator(".sp-pop-audio-panel")).toBeVisible();
+  await expect(pop.locator(".sp-pop-accent-btn")).toHaveCount(3);
+
+  // Mini ejercicio: practicar solo esta palabra (3 veces seguidas)
+  await pop.locator(".sp-pop-drill-btn").click();
+  await expect(pop).toBeHidden();
+  await expect(card.locator(".sp-word-drill-banner")).toBeVisible();
+  await expect(card.locator(".sp-word-drill-banner")).toContainText("0/3");
+  await expect(words).toHaveCount(3);
+  await card.locator('.speaking-input-row input[type="text"]').fill("name name name");
+  await card.locator(".sp-eval-btn").click();
+  await expect(card.locator(".sp-word-drill-banner")).toContainText("3/3");
+  await card.locator(".sp-word-drill-exit").click();
+  await expect(card.locator(".sp-word-drill-banner")).toBeHidden();
+  await expect(words).toHaveCount(5);
+
+  // Re-evaluar y probar "Solo palabras rojas"
+  await micBtn.click();
+  await expect(summary).toBeVisible();
   const redBtn = summary.locator(".sp-retry-red-btn");
   await expect(redBtn).toBeVisible();
   await redBtn.click();
