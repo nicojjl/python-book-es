@@ -25,7 +25,7 @@
     "test:backup": "node tools/test-backup.mjs",
     "build:sw": "node tools/build-sw.mjs",
     "test:sw": "node tools/test-sw.mjs",
-    "test:a11y": "node tools/test-a11y-static.mjs",
+    "test:a11y": "node tools/test-a11y-static.mjs && node tools/test-html-sinks.mjs",
     "test:contrast": "node tools/test-contrast.mjs",
     "test:stats": "node tools/sync-stats.mjs --check",
     "build:seo": "node tools/build-seo.mjs",
@@ -66,6 +66,7 @@
     "url": "https://github.com/nicojjl/python-book-es/issues"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1"
+    "@playwright/test": "1.56.1",
+    "acorn": "8.16.0"
   }
 }

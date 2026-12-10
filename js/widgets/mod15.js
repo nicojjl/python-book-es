@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -65,8 +66,8 @@
         const view = dbgEl.querySelector("#m15-dbg-view");
         const lines = dbgEl.querySelector("#m15-dbg-code").value.split("\n");
         const st = steps[cur];
-        view.innerHTML = `
-          <pre style="margin:0;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);font-size:0.82em;overflow-x:auto;">${lines.map((l, i) => `<div style="${st && st.line === i + 1 ? "background:var(--accent-soft);font-weight:700;" : ""}">${i + 1}: ${esc(l)}</div>`).join("")}</pre>
+        view.innerHTML = html`
+          <pre style="margin:0;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);font-size:0.82em;overflow-x:auto;">${lines.map((l, i) => html`<div style="${st && st.line === i + 1 ? "background:var(--accent-soft);font-weight:700;" : ""}">${i + 1}: ${l}</div>`)}</pre>
           <div style="padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);font-size:0.85em;">
             <div><strong>Paso:</strong> ${steps.length ? `${cur + 1}/${steps.length}` : "0/0"} ${st ? `(${esc(st.func)})` : ""}</div>
             <pre style="margin:6px 0 0;white-space:pre-wrap;">${st ? esc(JSON.stringify(st.locals, null, 2)) : "Pulsa 'Iniciar traza'."}</pre>

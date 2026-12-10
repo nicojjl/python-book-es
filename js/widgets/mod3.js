@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -93,7 +94,7 @@
         const code = inside
           ? 'for mago in ["alice", "david"]:\n    print(mago)\n    print("¡Gracias a todos!")'
           : 'for mago in ["alice", "david"]:\n    print(mago)\nprint("¡Gracias a todos!")';
-        codeEl.innerHTML = highlightPython(code);
+        codeEl.innerHTML = html.python(code);
         outEl.textContent = inside
           ? "Salida:\nalice\n¡Gracias a todos!\ndavid\n¡Gracias a todos!"
           : "Salida:\nalice\ndavid\n¡Gracias a todos!";
@@ -145,7 +146,7 @@
 
       const show = () => {
         counterEl.textContent = `${cur + 1}/${cases.length}`;
-        codeEl.innerHTML = highlightPython(cases[cur].code);
+        codeEl.innerHTML = html.python(cases[cur].code);
         fbEl.textContent = "";
       };
 
@@ -180,10 +181,8 @@
         eVal.textContent = String(e);
         const nums = [];
         for (let i = s; i < e; i++) nums.push(i);
-        cellsEl.innerHTML = nums.length
-          ? nums.map((n) => `<div class="list-cell is-copy"><div class="list-cell-val">${n}</div></div>`).join("")
-          : `<div class="demo-code-line">[] (rango vacío porque inicio >= fin)</div>`;
-        codeEl.innerHTML = highlightPython(`list(range(${s}, ${e}))  # -> ${JSON.stringify(nums)}`);
+        cellsEl.innerHTML = nums.length ? html`${nums.map((n) => html`<div class="list-cell is-copy"><div class="list-cell-val">${n}</div></div>`)}` : html`<div class="demo-code-line">[] (rango vacío porque inicio >= fin)</div>`;
+        codeEl.innerHTML = html.python(`list(range(${s}, ${e}))  # -> ${JSON.stringify(nums)}`);
       };
 
       sRange.addEventListener("input", render);
@@ -206,16 +205,15 @@
           if (expr === "v + 10") return v + 10;
           return v ** 3;
         });
-        codeEl.innerHTML = highlightPython(`resultado = [${expr} for v in range(1, 6)]`);
-        cellsEl.innerHTML = res
+        codeEl.innerHTML = html.python(`resultado = [${expr} for v in range(1, 6)]`);
+        cellsEl.innerHTML = html`${res
           .map(
-            (val, i) => `
+            (val, i) => html`
           <div class="list-cell is-added">
             <div class="list-cell-idx">v=${base[i]}</div>
             <div class="list-cell-val">${val}</div>
           </div>`
-          )
-          .join("");
+          )}`;
       };
       sel.addEventListener("change", render);
       render();
@@ -237,17 +235,16 @@
         const e = Number(eR.value);
         sV.textContent = String(s);
         eV.textContent = String(e);
-        cellsEl.innerHTML = jugadores
+        cellsEl.innerHTML = html`${jugadores
           .map(
-            (j, i) => `
+            (j, i) => html`
           <div class="list-cell ${i >= s && i < e ? "is-copy" : ""}">
             <div class="list-cell-idx">[${i}]</div>
-            <div class="list-cell-val">"${escapeHtml(j)}"</div>
+            <div class="list-cell-val">"${j}"</div>
             <div class="list-cell-neg">[${i - jugadores.length}]</div>
           </div>`
-          )
-          .join("");
-        codeEl.innerHTML = highlightPython(
+          )}`;
+        codeEl.innerHTML = html.python(
           `jugadores[${s}:${e}]  # -> ${JSON.stringify(jugadores.slice(s, e))}`
         );
       };
@@ -273,7 +270,7 @@
           mode === "alias"
             ? 'nueva = original  # Misma caja (alias)'
             : 'nueva = original[:]  # Dos cajas independientes';
-        codeEl.innerHTML = highlightPython(assignLine);
+        codeEl.innerHTML = html.python(assignLine);
         origEl.innerHTML = orig
           .map((x, i) => `<div class="list-cell"><div class="list-cell-idx">[${i}]</div><div class="list-cell-val">"${escapeHtml(x)}"</div></div>`)
           .join("");
@@ -377,11 +374,11 @@
         const e = Number.isNaN(stop) ? 0 : stop;
         const p = Number.isNaN(step) ? 0 : step;
 
-        codeEl.innerHTML = highlightPython(`list(range(${s}, ${e}, ${p}))`);
+        codeEl.innerHTML = html.python(`list(range(${s}, ${e}, ${p}))`);
 
         if (p === 0) {
           cellsEl.innerHTML = "";
-          msgEl.innerHTML = `<span style="color:var(--viz-del);font-weight:600;">❌ ValueError: range() arg 3 must not be zero</span>`;
+          msgEl.innerHTML = html`<span style="color:var(--viz-del);font-weight:600;">❌ ValueError: range() arg 3 must not be zero</span>`;
           return;
         }
 
@@ -393,18 +390,17 @@
         }
 
         if (items.length === 0) {
-          cellsEl.innerHTML = `<div class="list-cell"><div class="list-cell-val">[] (vacío)</div></div>`;
+          cellsEl.innerHTML = html`<div class="list-cell"><div class="list-cell-val">[] (vacío)</div></div>`;
           msgEl.textContent = "El rango está vacío porque start ya alcanzó o superó a stop en la dirección de step.";
         } else {
-          cellsEl.innerHTML = items
+          cellsEl.innerHTML = html`${items
             .map(
-              (val, idx) => `
+              (val, idx) => html`
             <div class="list-cell" style="border-color:var(--viz-copy);background:color-mix(in srgb, var(--viz-copy) 12%, transparent);">
               <div class="list-cell-idx">[${idx}]</div>
-              <div class="list-cell-val">${escapeHtml(String(val))}</div>
+              <div class="list-cell-val">${String(val)}</div>
             </div>`
-            )
-            .join("");
+            )}`;
           msgEl.textContent =
             items.length === 30
               ? "Mostrando los primeros 30 valores generados."
@@ -433,7 +429,7 @@
 
       const renderLock = () => {
         const literal = mode === "tuple" ? `(${vals[0]}, ${vals[1]})` : `[${vals[0]}, ${vals[1]}]`;
-        codeEl.innerHTML = highlightPython(`dims = ${literal}  # tipo: ${mode}`);
+        codeEl.innerHTML = html.python(`dims = ${literal}  # tipo: ${mode}`);
 
         cellsEl.innerHTML = vals
           .map((v, i) => {

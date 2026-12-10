@@ -18,6 +18,34 @@
       .replace(/'/g, "&#39;");
   }
 
+  const htmlFragments = new WeakMap();
+
+  function fragment(markup) {
+    const value = Object.freeze({ toString: () => markup });
+    htmlFragments.set(value, markup);
+    return value;
+  }
+
+  function renderHtmlValue(value) {
+    if (Array.isArray(value)) return value.map(renderHtmlValue).join("");
+    return htmlFragments.get(value) ?? escapeHtml(value ?? "");
+  }
+
+  function html(strings, ...values) {
+    return fragment(strings.reduce((markup, part, i) =>
+      markup + (i > 0 ? renderHtmlValue(values[i - 1]) : "") + part, ""));
+  }
+
+  // El formato del ejercicio solo admite etiquetas tipográficas completas sin atributos.
+  html.exerciseText = (value) => fragment(escapeHtml(value ?? "")
+    .replace(/&lt;(\/?(?:code|em|strong|br))\s*\/?&gt;/gi, "<$1>")
+    .replace(/&amp;((?:lt|gt|amp|quot|nbsp|apos|#\d+|#x[\da-f]+);)/gi, "&$1"));
+
+  html.codeMessage = (value) => html`${String(value ?? "").split(/`([^`]+)`/g)
+    .map((part, i) => i % 2 ? html`<code>${part}</code>` : part)}`;
+
+  html.python = (code) => fragment(highlightPython(code));
+
   function highlightPython(code) {
     const src = String(code || "");
     PYTHON_TOKEN_RE.lastIndex = 0;
@@ -108,7 +136,7 @@
     };
 
     const sync = () => {
-      codeEl.innerHTML = highlightPython(textarea.value);
+      codeEl.innerHTML = html.python(textarea.value);
       renderGutterNumbers(gutter, textarea.value);
       autoResizeTextarea(textarea);
       syncScroll();
@@ -275,6 +303,7 @@
   }
 
   PyBook.escapeHtml = escapeHtml;
+  PyBook.html = html;
   PyBook.highlightPython = highlightPython;
   PyBook.autoResizeTextarea = autoResizeTextarea;
   PyBook.setupHighlightedEditor = setupHighlightedEditor;

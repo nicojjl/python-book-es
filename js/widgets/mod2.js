@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -187,7 +188,7 @@
           )
           .join("");
         const neg = selected - items.length;
-        idxReadout.innerHTML = highlightPython(
+        idxReadout.innerHTML = html.python(
           `bicicletas[${selected}] == bicicletas[${neg}] == "${items[selected]}"`
         );
       };
@@ -223,7 +224,7 @@
               )
               .join("")
           : `<div class="demo-code-line">[] (lista vacía)</div>`;
-        codeEl.innerHTML = highlightPython(line);
+        codeEl.innerHTML = html.python(line);
         if (poppedEl) {
           poppedEl.innerHTML =
             poppedVal !== null
@@ -340,19 +341,19 @@
           if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-copy">Intacta</span>`;
           renderRow(origCellsEl, autos);
           renderRow(resCellsEl, copy, "is-copy");
-          outEl.innerHTML = highlightPython("resultado = sorted(autos)  # devuelve copia ordenada");
+          outEl.innerHTML = html.python("resultado = sorted(autos)  # devuelve copia ordenada");
         } else if (op === "sort") {
           autos.sort();
           if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-mod">Mutada permanentemente</span>`;
           renderRow(origCellsEl, autos, "is-updated");
           if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">None (sort() ordena en sitio y devuelve None)</div>`;
-          outEl.innerHTML = highlightPython("resultado = autos.sort()  # resultado es None");
+          outEl.innerHTML = html.python("resultado = autos.sort()  # resultado es None");
         } else if (op === "sort-rev") {
           autos.sort().reverse();
           if (origBadgeEl) origBadgeEl.innerHTML = `<span class="viz-badge is-mod">Mutada permanentemente</span>`;
           renderRow(origCellsEl, autos, "is-updated");
           if (resCellsEl) resCellsEl.innerHTML = `<div class="demo-code-line">None (sort() ordena en sitio y devuelve None)</div>`;
-          outEl.innerHTML = highlightPython("resultado = autos.sort(reverse=True)  # resultado es None");
+          outEl.innerHTML = html.python("resultado = autos.sort(reverse=True)  # resultado es None");
         } else if (op === "reset") {
           autos = ["bmw", "audi", "toyota", "subaru"];
           renderInitial();
@@ -371,7 +372,7 @@
         const len = items.length;
         const valid = idx >= -len && idx < len;
         const realIdx = idx < 0 ? len + idx : idx;
-        boundsBox.innerHTML = `
+        boundsBox.innerHTML = html`
           <div class="widget-title">Detector de límite seguro (<code>-len &lt;= i &lt; len</code>)</div>
           <div class="slice-sliders">
             <label>Índice <code>i</code> = <strong>${idx}</strong>
@@ -382,14 +383,13 @@
             ${items
               .map((val, pos) => {
                 const hit = valid && pos === realIdx;
-                return `
+                return html`
                 <div class="list-cell" style="${hit ? "border-color:var(--viz-add);box-shadow:0 0 0 2px var(--viz-add);" : ""}">
                   <div class="list-cell-idx">[${pos}]</div>
-                  <div class="list-cell-val">"${escapeHtml(val)}"</div>
+                  <div class="list-cell-val">"${val}"</div>
                   <div class="list-cell-neg">[${pos - len}]</div>
                 </div>`;
-              })
-              .join("")}
+              })}
           </div>
           <div class="demo-code-line" style="margin-top:8px;color:${valid ? "var(--viz-add)" : "var(--viz-del)"};font-weight:700;">
             ${

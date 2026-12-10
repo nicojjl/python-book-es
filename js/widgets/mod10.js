@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -271,7 +272,7 @@
       const setPhase = (key) => {
         const p = phases[key];
         codeEl.style.borderLeft = `3px solid ${p.color}`;
-        codeEl.innerHTML = highlightPython(p.code);
+        codeEl.innerHTML = html.python(p.code);
         statusEl.innerHTML = `<span style="color:${p.color};font-weight:600;">${escapeHtml(p.msg)}</span>`;
       };
 

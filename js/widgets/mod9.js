@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -309,9 +310,9 @@
             mode === "r"
               ? `with open("notas.txt", "r") as f:\n    print(f.read())`
               : `with open("notas.txt", "${mode}") as f:\n    f.write("Línea ${count}\\n")`;
-          codeEl.innerHTML = highlightPython(expr);
+          codeEl.innerHTML = html.python(expr);
         } else {
-          codeEl.innerHTML = highlightPython(`# Estado inicial de notas.txt`);
+          codeEl.innerHTML = html.python(`# Estado inicial de notas.txt`);
         }
         contentEl.style.borderLeft = borderCol ? `3px solid ${borderCol}` : "";
         contentEl.textContent = `notas.txt:\n${lines.join("\n")}`;

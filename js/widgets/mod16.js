@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -35,7 +36,7 @@
           ["O(n^2)", n * n]
         ];
         const max = n * n;
-        barsEl.innerHTML = rows.map(([lbl, v]) => `<div>${lbl.padEnd(10)} ${String(v).padStart(5)} <span style="display:inline-block;height:10px;width:${Math.max(4, Math.round((v / max) * 240))}px;background:var(--accent);"></span></div>`).join("");
+        barsEl.innerHTML = html`${rows.map(([lbl, v]) => html`<div>${lbl.padEnd(10)} ${String(v).padStart(5)} <span style="display:inline-block;height:10px;width:${Math.max(4, Math.round((v / max) * 240))}px;background:var(--accent);"></span></div>`)}`;
       };
       rng.addEventListener("input", draw);
       draw();

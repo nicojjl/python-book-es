@@ -169,6 +169,9 @@ sandbox.navigator = { clipboard: { writeText: async () => {} } };
 
 // Cargar hints-logic.js y judge.js en el sandbox
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/hints-logic.js"), "utf8"), sandbox, { filename: "js/hints-logic.js" });
+const htmlSandbox = { window: { PyBook: {} } };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/highlighter.js"), "utf8"), htmlSandbox);
+sandbox.PyBook.html = htmlSandbox.window.PyBook.html;
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/judge.js"), "utf8"), sandbox, { filename: "js/judge.js" });
 
 sandbox.PyBook.enhanceExerciseJudges();

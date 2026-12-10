@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -185,7 +186,7 @@
 
       const renderUnpack = (key) => {
         const p = patterns[key];
-        codeEl.innerHTML = highlightPython(p.expr);
+        codeEl.innerHTML = html.python(p.expr);
         cellsEl.innerHTML = vals
           .map((v, i) => {
             const varName = p.assign[i];

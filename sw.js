@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "a7904a43ca";
+const CACHE_VERSION = "9322638587";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=33347db3",
+  "app.js?v=feccf13e",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -27,18 +27,18 @@ const PRECACHE_SHELL = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "assets/python-logo.png",
-  "data/manifest.js?v=f6f27100",
+  "data/manifest.js?v=5887f03f",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
-  "js/backup.js?v=569eeac1",
+  "js/backup.js?v=4554ccb9",
   "js/eval.js?v=c5f48597",
-  "js/highlighter.js?v=0e0af63f",
+  "js/highlighter.js?v=980fa8a1",
   "js/hints-logic.js?v=6bbbc890",
-  "js/judge.js?v=512cbef0",
+  "js/judge.js?v=ca7aacf7",
   "js/loader.js?v=908e553b",
-  "js/pyodide.js?v=f46508a9",
+  "js/pyodide.js?v=1abaffb8",
   "js/storage.js?v=e376cff6",
-  "js/widgets/core.js?v=5a638e83",
+  "js/widgets/core.js?v=b62f3599",
   "manifest.webmanifest?v=ea5c97a9",
   "styles.css?v=72bbb599"
 ];
@@ -406,24 +406,24 @@ const OFFLINE_DATA_ASSETS = [
   "js/pomodoro/ui.js?v=f34fa9bb",
   "js/search.worker.mjs?v=ae5904fa",
   "js/widgets/mod0.js?v=5c5d2e74",
-  "js/widgets/mod1.js?v=e307c739",
-  "js/widgets/mod10.js?v=cec4838b",
-  "js/widgets/mod11.js?v=8a46d591",
+  "js/widgets/mod1.js?v=bd31e2ca",
+  "js/widgets/mod10.js?v=a1815911",
+  "js/widgets/mod11.js?v=52ee89d6",
   "js/widgets/mod12.js?v=3b1fe060",
   "js/widgets/mod13.js?v=3a816912",
   "js/widgets/mod14.js?v=b18e2efd",
-  "js/widgets/mod15.js?v=93087acc",
-  "js/widgets/mod16.js?v=95f14829",
+  "js/widgets/mod15.js?v=8c2c4d2a",
+  "js/widgets/mod16.js?v=656bafec",
   "js/widgets/mod17.js?v=020eba72",
-  "js/widgets/mod18.js?v=11276639",
-  "js/widgets/mod2.js?v=8ea7cdd3",
-  "js/widgets/mod3.js?v=6b9fdfe3",
-  "js/widgets/mod4.js?v=c510c34b",
-  "js/widgets/mod5.js?v=cbbdb95e",
-  "js/widgets/mod6.js?v=dd8e64f1",
-  "js/widgets/mod7.js?v=f845036c",
-  "js/widgets/mod8.js?v=199a028c",
-  "js/widgets/mod9.js?v=dedbd862"
+  "js/widgets/mod18.js?v=545d4d68",
+  "js/widgets/mod2.js?v=1620026f",
+  "js/widgets/mod3.js?v=13f3e7b7",
+  "js/widgets/mod4.js?v=61d9e2bc",
+  "js/widgets/mod5.js?v=340e4b69",
+  "js/widgets/mod6.js?v=e9cab002",
+  "js/widgets/mod7.js?v=3b64f6f7",
+  "js/widgets/mod8.js?v=f3c3d27f",
+  "js/widgets/mod9.js?v=2685c451"
 ];
 
 async function safeCachePut(cache, req, res) {

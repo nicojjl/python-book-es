@@ -527,6 +527,7 @@
     };
 
     const render = (opts = {}) => {
+      const { html } = PyBook;
       const st = getLeitnerState();
       const boxes = st.boxes || {};
       const entries = Object.values(boxes);
@@ -536,25 +537,24 @@
       const batch = getLeitnerBatch(10);
 
       const itemsHtml = batch.length
-        ? `<ul class="leitner-list">${batch
+        ? html`<ul class="leitner-list">${batch
             .map((id) => {
               const info = boxes[id] || { box: 1, hits: 0, misses: 0 };
               const target = resolveChapterHashForItem(id);
-              return `<li class="leitner-item">
+              return html`<li class="leitner-item">
                 <div class="leitner-item-info">
-                  <a href="${escSvg(target.hash)}" class="leitner-item-link" data-leitner-nav="1">${escSvg(target.label)}</a>
+                  <a href="#${target.hash.slice(1)}" class="leitner-item-link" data-leitner-nav="1">${target.label}</a>
                   <span class="leitner-item-meta">Caja ${info.box || 1} · Aciertos: ${info.hits || 0} · Fallos: ${info.misses || 0}</span>
                 </div>
                 <div class="leitner-item-actions">
-                  <button type="button" class="code-btn" data-leitner-ok="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar como dominado">✓ Lo dominé</button>
-                  <button type="button" class="code-btn" data-leitner-miss="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar para repasar">↺ Repasar</button>
+                  <button type="button" class="code-btn" data-leitner-ok="${id}" data-leitner-label="${target.label}" aria-label="Marcar como dominado">✓ Lo dominé</button>
+                  <button type="button" class="code-btn" data-leitner-miss="${id}" data-leitner-label="${target.label}" aria-label="Marcar para repasar">↺ Repasar</button>
                 </div>
               </li>`;
-            })
-            .join("")}</ul>`
-        : `<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
+            })}</ul>`
+        : html`<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
 
-      modal.innerHTML = `
+      modal.innerHTML = html`
         <div class="leitner-dialog">
           <div class="leitner-header">
             <h2 id="leitner-modal-title">🧠 Repaso espaciado (Leitner)</h2>

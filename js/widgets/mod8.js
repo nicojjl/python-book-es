@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -119,7 +120,7 @@
       let isErr = false;
 
       const renderCar = () => {
-        carBox.innerHTML = `
+        carBox.innerHTML = html`
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div><strong>2024 Subaru Outback</strong> · <code>cuentakilometros</code> = <strong style="color:var(--viz-pos);">${kms} km</strong></div>
           </div>
@@ -295,19 +296,19 @@
 
       const renderStd = () => {
         const m = mods[active];
-        stdBox.innerHTML = `
+        stdBox.innerHTML = html`
           <div class="demo-controls" style="flex-wrap:wrap;gap:6px;">
             ${mods
               .map(
                 (mod, i) =>
-                  `<button type="button" class="code-btn ${i === active ? "is-active" : ""}" data-mod-idx="${i}">${escapeHtml(mod.name)}</button>`
+                  html`<button type="button" class="code-btn ${i === active ? "is-active" : ""}" data-mod-idx="${i}">${mod.name}</button>`
               )
-              .join("")}
+}
           </div>
-          <p style="margin:8px 0 4px;"><strong>${escapeHtml(m.name)}:</strong> ${escapeHtml(m.desc)}</p>
-          <pre style="margin:6px 0;padding:8px;background:var(--code-card-bg);border:1px solid var(--border);border-radius:6px;overflow-x:auto;"><code>${highlightPython(m.code)}</code></pre>
+          <p style="margin:8px 0 4px;"><strong>${m.name}:</strong> ${m.desc}</p>
+          <pre style="margin:6px 0;padding:8px;background:var(--code-card-bg);border:1px solid var(--border);border-radius:6px;overflow-x:auto;"><code>${html.python(m.code)}</code></pre>
           <div class="demo-controls"><button type="button" class="code-btn" id="m8-std-run">▶ Probar en Python</button></div>
-          <pre style="margin-top:8px;padding:8px;background:var(--code-card-bg);border:1px solid var(--border);border-radius:6px;white-space:pre-wrap;">${escapeHtml(output)}</pre>
+          <pre style="margin-top:8px;padding:8px;background:var(--code-card-bg);border:1px solid var(--border);border-radius:6px;white-space:pre-wrap;">${output}</pre>
         `;
         stdBox.querySelectorAll("button[data-mod-idx]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -447,7 +448,7 @@
           mode === "bad"
             ? `class Perro:\n    trucos = []  # Compartido por todas las instancias\n\nperro1 = Perro()\nperro2 = Perro()`
             : `class Perro:\n    def __init__(self):\n        self.trucos = []  # Lista propia por instancia\n\nperro1 = Perro()\nperro2 = Perro()`;
-        codeEl.innerHTML = highlightPython(snippet);
+        codeEl.innerHTML = html.python(snippet);
 
         const c1 = mode === "bad" && t1.length ? "var(--viz-del)" : "var(--viz-add)";
         const c2 = mode === "bad" && t2.length ? "var(--viz-del)" : "var(--viz-add)";

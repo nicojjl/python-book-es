@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -31,27 +32,24 @@
       let active = -1;
 
       const render = () => {
-        gridEl.innerHTML =
-          `<div class="mem-col-title">Clave</div><div></div><div class="mem-col-title">Valor</div>` +
-          entries
-            .map(
-              (e, i) => `
-            <div class="mem-var-pill ${i === active ? "is-add" : ""}">${escapeHtml(e.k)}</div>
+        gridEl.innerHTML = html`
+          <div class="mem-col-title">Clave</div><div></div><div class="mem-col-title">Valor</div>
+          ${entries.map((e, i) => html`
+            <div class="mem-var-pill ${i === active ? "is-add" : ""}">${e.k}</div>
             <div class="mem-arrow">→</div>
-            <div class="mem-obj-pill ${i === active ? "is-add" : ""}">${escapeHtml(e.v)}</div>`
-            )
-            .join("");
+            <div class="mem-obj-pill ${i === active ? "is-add" : ""}">${e.v}</div>`)}
+        `;
       };
 
       btn.addEventListener("click", () => {
         clearWidgetTimers();
         active = 0;
         render();
-        statusEl.innerHTML = highlightPython(`alien[${entries[0].k}]  # -> ${entries[0].v}`);
+        statusEl.innerHTML = html.python(`alien[${entries[0].k}]  # -> ${entries[0].v}`);
         registerTimeout(() => {
           active = 1;
           render();
-          statusEl.innerHTML = highlightPython(`alien[${entries[1].k}]  # -> ${entries[1].v}`);
+          statusEl.innerHTML = html.python(`alien[${entries[1].k}]  # -> ${entries[1].v}`);
         }, 700);
       });
 
@@ -75,17 +73,15 @@
       const render = (line, hlKey = null, hlCls = "is-add") => {
         const keys = Object.keys(dict);
         gridEl.innerHTML = keys.length
-          ? `<div class="mem-col-title">Clave</div><div></div><div class="mem-col-title">Valor</div>` +
-            keys
-              .map(
-                (k) => `
-              <div class="mem-var-pill ${k === hlKey ? hlCls : ""}">"${escapeHtml(k)}"</div>
+          ? html`
+            <div class="mem-col-title">Clave</div><div></div><div class="mem-col-title">Valor</div>
+            ${keys.map((k) => html`
+              <div class="mem-var-pill ${k === hlKey ? hlCls : ""}">"${k}"</div>
               <div class="mem-arrow">→</div>
-              <div class="mem-obj-pill ${k === hlKey ? hlCls : ""}">${escapeHtml(JSON.stringify(dict[k]))}</div>`
-              )
-              .join("")
-          : `<div class="demo-code-line">{} (diccionario vacío)</div>`;
-        codeEl.innerHTML = highlightPython(line);
+              <div class="mem-obj-pill ${k === hlKey ? hlCls : ""}">${JSON.stringify(dict[k])}</div>`)}
+          `
+          : html`<div class="demo-code-line">{} (diccionario vacío)</div>`;
+        codeEl.innerHTML = html.python(line);
       };
 
       setBtn.addEventListener("click", () => {
@@ -134,23 +130,23 @@
 
       const show = (mode) => {
         if (mode === "items") {
-          codeEl.innerHTML = highlightPython("for k, v in lenguajes.items():");
+          codeEl.innerHTML = html.python("for k, v in lenguajes.items():");
           cellsEl.innerHTML = Object.entries(sample)
             .map(([k, v]) => `<div class="list-cell is-copy"><div class="list-cell-val">("${k}", "${v}")</div></div>`)
             .join("");
         } else if (mode === "keys") {
-          codeEl.innerHTML = highlightPython("for k in lenguajes.keys():");
+          codeEl.innerHTML = html.python("for k in lenguajes.keys():");
           cellsEl.innerHTML = Object.keys(sample)
             .map((k) => `<div class="list-cell is-added"><div class="list-cell-val">"${k}"</div></div>`)
             .join("");
         } else if (mode === "sorted") {
-          codeEl.innerHTML = highlightPython("for k in sorted(lenguajes.keys()):");
+          codeEl.innerHTML = html.python("for k in sorted(lenguajes.keys()):");
           cellsEl.innerHTML = Object.keys(sample)
             .sort()
             .map((k) => `<div class="list-cell is-updated"><div class="list-cell-val">"${k}"</div></div>`)
             .join("");
         } else {
-          codeEl.innerHTML = highlightPython("for v in lenguajes.values():");
+          codeEl.innerHTML = html.python("for v in lenguajes.values():");
           cellsEl.innerHTML = Object.values(sample)
             .map((v) => `<div class="list-cell is-copy"><div class="list-cell-val">"${v}"</div></div>`)
             .join("");
@@ -193,7 +189,7 @@
 
       const show = () => {
         countEl.textContent = `${cur + 1}/${challenges.length}`;
-        promptEl.innerHTML = highlightPython(challenges[cur].prompt);
+        promptEl.innerHTML = html.python(challenges[cur].prompt);
         inEl.value = "";
         fbEl.textContent = "";
       };

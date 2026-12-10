@@ -3,7 +3,7 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
   const {
-    escapeHtml,
+    html,
     highlightPython,
     setupHighlightedEditor,
     runPythonCode,
@@ -256,9 +256,9 @@
      Sidebar Colapsable Multinivel
      ======================================================================== */
   function extractHeadings(html, chapterId) {
-    const tmp = document.createElement("div");
+    const tmp = document.createElement("template");
     tmp.innerHTML = html;
-    return Array.from(tmp.querySelectorAll("h2")).map((h2, idx) => ({
+    return Array.from(tmp.content.querySelectorAll("h2")).map((h2, idx) => ({
       id: h2.id || `sec-${chapterId}-${idx + 1}`,
       text: (h2.textContent || "").trim()
     }));
@@ -270,12 +270,12 @@
 
   function renderInglesTrack(id, title, children, { icon = "", badge = "" } = {}) {
     const expanded = expandedNodes.has(id);
-    return `
+    return html`
       <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">
         <div class="nav-row is-module nav-track-row">
           <button type="button" class="nav-toggle-caret" aria-expanded="${expanded}" aria-controls="nav-children-${id}" aria-label="Expandir o colapsar ${title}">▸</button>
-          <button type="button" class="nav-module-btn" aria-expanded="${expanded}" aria-controls="nav-children-${id}">${icon ? `<span aria-hidden="true">${icon}</span> ` : ""}${title}</button>
-          ${badge ? `<span class="nav-extra-badge">${badge}</span>` : ""}
+          <button type="button" class="nav-module-btn" aria-expanded="${expanded}" aria-controls="nav-children-${id}">${icon ? html`<span aria-hidden="true">${icon}</span> ` : ""}${title}</button>
+          ${badge ? html`<span class="nav-extra-badge">${badge}</span>` : ""}
         </div>
         <ul id="nav-children-${id}" class="nav-list nav-children">${children}</ul>
       </li>
@@ -284,21 +284,21 @@
 
   function renderInglesOutline(manifest, nodePrefix) {
     const inglesDone = getInglesCompletedSet(nodePrefix === "ingles-listening" ? "listening" : "texto");
-    let inglesTreeHtml = "";
+    const inglesTreeHtml = [];
     if (manifest) {
       const diag = manifest.diagnostic;
       if (diag && diag.id) {
         const isCurrent = diag.id === currentChapterId;
         const mark = inglesDone.has(diag.lessonId) ? "✓" : "";
-        inglesTreeHtml += `
+        inglesTreeHtml.push(html`
           <li>
-            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(diag.id)}">
+            <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${diag.id}">
               <span class="nav-caret-spacer" aria-hidden="true"></span>
-              <a href="#${escapeHtml(diag.id)}" class="nav-label" data-id="${escapeHtml(diag.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(diag.shortTitle)}</a>
+              <a href="#${diag.id}" class="nav-label" data-id="${diag.id}" aria-current="${isCurrent ? "page" : "false"}">${diag.shortTitle}</a>
               <span class="nav-status-icon" aria-hidden="true">${mark}</span>
             </div>
           </li>
-        `;
+        `);
       }
       const levels = Array.isArray(manifest.levels) ? manifest.levels : [];
       for (const lvl of levels) {
@@ -323,47 +323,45 @@
               .map((l) => {
                 const mark = inglesDone.has(l.lessonId) ? "✓" : "";
                 const isCurrent = l.id === currentChapterId;
-                return `
+                return html`
                   <li>
-                    <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(l.id)}">
+                    <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${l.id}">
                       <span class="nav-caret-spacer" aria-hidden="true"></span>
-                      <a href="#${escapeHtml(l.id)}" class="nav-label" data-id="${escapeHtml(l.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(l.shortTitle)}</a>
+                      <a href="#${l.id}" class="nav-label" data-id="${l.id}" aria-current="${isCurrent ? "page" : "false"}">${l.shortTitle}</a>
                       <span class="nav-status-icon" aria-hidden="true">${mark}</span>
                     </div>
                   </li>
                 `;
-              })
-              .join("");
-            return `
-              <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(unitNodeId)}">
+              });
+            return html`
+              <li class="nav-group ${unitExpanded ? "is-expanded" : ""}" data-node-id="${unitNodeId}">
                 <div class="nav-row is-module">
-                  <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unitNodeId)}" aria-label="Expandir o colapsar ${escapeHtml(unit.title)}">▸</button>
-                  <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${escapeHtml(unitNodeId)}">${escapeHtml(unitDisplayTitle)}</button>
+                  <button type="button" class="nav-toggle-caret" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unitNodeId}" aria-label="Expandir o colapsar ${unit.title}">▸</button>
+                  <button type="button" class="nav-module-btn" aria-expanded="${unitExpanded ? "true" : "false"}" aria-controls="nav-children-${unitNodeId}">${unitDisplayTitle}</button>
                   <span class="nav-status-icon" aria-hidden="true">${unitMark}</span>
                 </div>
-                <ul id="nav-children-${escapeHtml(unitNodeId)}" class="nav-list nav-children">
+                <ul id="nav-children-${unitNodeId}" class="nav-list nav-children">
                   ${unitLessonsHtml}
                 </ul>
               </li>
             `;
-          })
-          .join("");
+          });
         const levelMark = levelTotal > 0 && levelCompleted === levelTotal ? "✓" : "";
-        inglesTreeHtml += `
-          <li class="nav-group ${levelExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(levelNodeId)}">
+        inglesTreeHtml.push(html`
+          <li class="nav-group ${levelExpanded ? "is-expanded" : ""}" data-node-id="${levelNodeId}">
             <div class="nav-row is-module nav-track-row">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${levelExpanded ? "true" : "false"}" aria-controls="${escapeHtml(levelListId)}" aria-label="Expandir o colapsar ${escapeHtml(lvl.title)}">▸</button>
-              <button type="button" class="nav-module-btn" aria-expanded="${levelExpanded ? "true" : "false"}" aria-controls="${escapeHtml(levelListId)}">📁 ${escapeHtml(lvl.title)}</button>
+              <button type="button" class="nav-toggle-caret" aria-expanded="${levelExpanded ? "true" : "false"}" aria-controls="${levelListId}" aria-label="Expandir o colapsar ${lvl.title}">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${levelExpanded ? "true" : "false"}" aria-controls="${levelListId}">📁 ${lvl.title}</button>
               <span class="nav-status-icon" aria-hidden="true">${levelMark}</span>
             </div>
-            <ul id="${escapeHtml(levelListId)}" class="nav-list nav-children">
+            <ul id="${levelListId}" class="nav-list nav-children">
               ${unitsHtml}
             </ul>
           </li>
-        `;
+        `);
       }
     }
-    return inglesTreeHtml;
+    return inglesTreeHtml.length ? inglesTreeHtml : "";
   }
 
   function renderSidebar() {
@@ -423,7 +421,7 @@
       }
     ].filter((t) => t.mods.length > 0);
 
-    const pythonLogoSvg = `<img src="assets/python-logo.png?v=5e2" class="nav-course-logo" alt="" />`;
+    const pythonLogoSvg = html`<img src="assets/python-logo.png?v=5e2" class="nav-course-logo" alt="" />`;
 
     const tracksHtml = tracks
       .map((track) => {
@@ -440,77 +438,73 @@
                 const chExpanded = expandedNodes.has(ch.id);
                 const chListId = `nav-children-${ch.id}`;
                 const subHtml = hasChildren
-                  ? `<ul id="${escapeHtml(chListId)}" class="nav-list nav-children">${headings
+                  ? html`<ul id="${chListId}" class="nav-list nav-children">${headings
                       .map(
                         (h) =>
-                          `<li><a href="#${escapeHtml(ch.id)}" class="nav-sub-link" data-chapter-id="${escapeHtml(ch.id)}" data-section-id="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a></li>`
-                      )
-                      .join("")}</ul>`
+                          html`<li><a href="#${ch.id}" class="nav-sub-link" data-chapter-id="${ch.id}" data-section-id="${h.id}">${h.text}</a></li>`
+                      )}</ul>`
                   : "";
 
                 const isCurrent = ch.id === currentChapterId;
-                return `
-                  <li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(ch.id)}">
-                    <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${escapeHtml(ch.id)}">
+                return html`
+                  <li class="nav-group ${chExpanded ? "is-expanded" : ""}" data-node-id="${ch.id}">
+                    <div class="nav-row ${isCurrent ? "active" : ""}" data-chapter-row="${ch.id}">
                       ${
                         hasChildren
-                          ? `<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${escapeHtml(chListId)}" aria-label="Expandir o colapsar lección">▸</button>`
-                          : `<span class="nav-caret-spacer" aria-hidden="true"></span>`
+                          ? html`<button type="button" class="nav-toggle-caret" aria-expanded="${chExpanded ? "true" : "false"}" aria-controls="${chListId}" aria-label="Expandir o colapsar lección">▸</button>`
+                          : html`<span class="nav-caret-spacer" aria-hidden="true"></span>`
                       }
-                      <a href="#${escapeHtml(ch.id)}" class="nav-label" data-id="${escapeHtml(ch.id)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(ch.title)}</a>
-                      <span class="nav-status-icon" data-chapter-status="${escapeHtml(ch.id)}" aria-hidden="true"></span>
+                      <a href="#${ch.id}" class="nav-label" data-id="${ch.id}" aria-current="${isCurrent ? "page" : "false"}">${ch.title}</a>
+                      <span class="nav-status-icon" data-chapter-status="${ch.id}" aria-hidden="true"></span>
                     </div>
                     ${subHtml}
                   </li>
                 `;
-              })
-              .join("");
+              });
 
             const extraTag = isSpecialtyRoute(mod.id)
-              ? `<span class="nav-extra-badge">Ruta opcional</span>`
+              ? html`<span class="nav-extra-badge">Ruta opcional</span>`
               : mod.id === "mod-18"
-                ? `<span class="nav-extra-badge">Extra / Experto</span>`
+                ? html`<span class="nav-extra-badge">Extra / Experto</span>`
               : isProMod(mod.id)
-                ? `<span class="nav-extra-badge">Extra / Profesional</span>`
+                ? html`<span class="nav-extra-badge">Extra / Profesional</span>`
                 : isIntermediateMod(mod.id)
-                  ? `<span class="nav-extra-badge">Extra / Intermedio</span>`
+                  ? html`<span class="nav-extra-badge">Extra / Intermedio</span>`
                   : "";
 
-            return `
-              <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(mod.id)}">
+            return html`
+              <li class="nav-group ${modExpanded ? "is-expanded" : ""}" data-node-id="${mod.id}">
                 <div class="nav-row is-module">
-                  <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${escapeHtml(modListId)}" aria-label="Expandir o colapsar módulo">▸</button>
-                  <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${escapeHtml(modListId)}">${escapeHtml(mod.title)} ${extraTag}</button>
-                  <span class="nav-status-icon" data-module-status="${escapeHtml(mod.id)}" aria-hidden="true"></span>
+                  <button type="button" class="nav-toggle-caret" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${modListId}" aria-label="Expandir o colapsar módulo">▸</button>
+                  <button type="button" class="nav-module-btn" aria-expanded="${modExpanded ? "true" : "false"}" aria-controls="${modListId}">${mod.title} ${extraTag}</button>
+                  <span class="nav-status-icon" data-module-status="${mod.id}" aria-hidden="true"></span>
                 </div>
-                <ul id="${escapeHtml(modListId)}" class="nav-list nav-children">
+                <ul id="${modListId}" class="nav-list nav-children">
                   ${chaptersHtml}
                 </ul>
               </li>
             `;
-          })
-          .join("");
+          });
 
-        return `
-          <li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${escapeHtml(track.id)}">
+        return html`
+          <li class="nav-group ${trackExpanded ? "is-expanded" : ""}" data-node-id="${track.id}">
             <div class="nav-row is-module nav-track-row">
-              <button type="button" class="nav-toggle-caret" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${escapeHtml(trackListId)}" aria-label="Expandir o colapsar bloque">▸</button>
-              <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${escapeHtml(trackListId)}">${escapeHtml(track.title)}</button>
+              <button type="button" class="nav-toggle-caret" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}" aria-label="Expandir o colapsar bloque">▸</button>
+              <button type="button" class="nav-module-btn" aria-expanded="${trackExpanded ? "true" : "false"}" aria-controls="${trackListId}">${track.title}</button>
             </div>
-            <ul id="${escapeHtml(trackListId)}" class="nav-list nav-children">
+            <ul id="${trackListId}" class="nav-list nav-children">
               ${modsHtml}
             </ul>
           </li>
         `;
-      })
-      .join("");
+      });
 
     const courseExpanded = expandedNodes.has("course-python");
     const inglesExpanded = expandedNodes.has("course-ingles");
     const textoHtml = renderInglesOutline(inglesManifest, "ingles");
     const listeningHtml = renderInglesOutline(listeningManifest, "ingles-listening");
     const speakingCurrent = currentChapterId === speakingInfo.id;
-    const speakingHtml = `
+    const speakingHtml = html`
       <li>
         <div class="nav-row ${speakingCurrent ? "active" : ""}" data-chapter-row="${speakingInfo.id}">
           <span class="nav-caret-spacer" aria-hidden="true"></span>
@@ -518,9 +512,9 @@
         </div>
       </li>
     `;
-    const navMessage = (message) => `<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${message}</span></div></li>`;
+    const navMessage = (message) => html`<li><div class="nav-row"><span class="nav-caret-spacer" aria-hidden="true"></span><span class="nav-label">${message}</span></div></li>`;
 
-    els.nav.innerHTML = `
+    els.nav.innerHTML = html`
       <ul class="nav-list">
         <li class="nav-group ${courseExpanded ? "is-expanded" : ""}" data-node-id="course-python">
           <div class="nav-row is-module nav-track-row nav-course-root">
@@ -710,7 +704,7 @@
       if (!codeEl) return;
       const firstLabel = header?.querySelector("span")?.textContent.trim() || "";
       if (firstLabel.endsWith(".py")) {
-        codeEl.innerHTML = highlightPython(codeEl.textContent);
+        codeEl.innerHTML = html.python(codeEl.textContent);
       }
     });
   }
@@ -734,16 +728,15 @@
 
       const header = document.createElement("div");
       header.className = "code-header";
-      header.innerHTML = `
+      header.innerHTML = html`
         ${
           isMulti
-            ? `<div class="code-tabs">${editors
+            ? html`<div class="code-tabs">${editors
                 .map(
                   (ed, i) =>
-                    `<button type="button" class="code-tab-btn ${i === activeIdx ? "is-active" : ""}" data-tab-idx="${i}">${escapeHtml(ed.file)}</button>`
-                )
-                .join("")}</div>`
-            : `<span class="code-filename">${escapeHtml(editors[0].file)}</span>`
+                    html`<button type="button" class="code-tab-btn ${i === activeIdx ? "is-active" : ""}" data-tab-idx="${i}">${ed.file}</button>`
+                )}</div>`
+            : html`<span class="code-filename">${editors[0].file}</span>`
         }
         <div class="code-actions">
           <button type="button" class="code-btn copy-btn">Copiar</button>
@@ -839,7 +832,7 @@
             PyBook.renderDebugPanel(debugPanel, curCode, res);
           } catch (err) {
             debugPanel.classList.remove("hidden");
-            debugPanel.innerHTML = `<div class="debug-empty" role="alert">Error al trazar: ${escapeHtml(err.message || String(err))}</div>`;
+            debugPanel.innerHTML = html`<div class="debug-empty" role="alert">Error al trazar: ${err.message || String(err)}</div>`;
           } finally {
             debugBtn.disabled = false;
             debugBtn.textContent = "🔍 Paso a paso";
@@ -1140,7 +1133,7 @@
       announce(`Lección cargada: ${meta.title}`);
     } catch (err) {
       if (myToken !== activeRenderToken) return;
-      els.article.innerHTML = `<div class="module-load-error" role="alert"><p>No se pudo cargar la lección de inglés (${escapeHtml(err.message || String(err))}).</p><button type="button" class="module-retry-btn">Reintentar</button></div>`;
+      els.article.innerHTML = html`<div class="module-load-error" role="alert"><p>No se pudo cargar la lección de inglés (${err.message || String(err)}).</p><button type="button" class="module-retry-btn">Reintentar</button></div>`;
       els.article.querySelector(".module-retry-btn")?.addEventListener("click", () => renderChapter(meta.id));
     }
   }
@@ -1340,11 +1333,11 @@
   function highlightMatch(text, normQuery) {
     const raw = String(text || "");
     const range = findNormalizedRange(raw, normQuery);
-    if (!range) return escapeHtml(raw);
+    if (!range) return html`${raw}`;
     const before = raw.slice(0, range.start);
     const hit = raw.slice(range.start, range.end);
     const after = raw.slice(range.end);
-    return `${escapeHtml(before)}<mark>${escapeHtml(hit)}</mark>${escapeHtml(after)}`;
+    return html`${before}<mark>${hit}</mark>${after}`;
   }
 
   function initSearch() {
@@ -1419,13 +1412,13 @@
       }
 
       els.searchResults.innerHTML = matches.length
-        ? matches.map(({ id, title, snippet }) => `
-            <a class="search-result-item" role="option" aria-selected="false" href="#${escapeHtml(id)}">
+        ? html`${matches.map(({ id, title, snippet }) => html`
+            <a class="search-result-item" role="option" aria-selected="false" href="#${id}">
               <div class="search-result-title">${highlightMatch(title, query)}</div>
               <div class="search-result-snippet">${highlightMatch(snippet, query)}</div>
             </a>
-          `).join("")
-        : `<div class="search-result-snippet">Sin resultados para "${escapeHtml(rawQuery)}".</div>`;
+          `)}`
+        : html`<div class="search-result-snippet">Sin resultados para "${rawQuery}".</div>`;
     }
 
     function cancelSearchQuery({ clearResults = true } = {}) {

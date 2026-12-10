@@ -191,7 +191,7 @@
   }
 
   function enhanceExerciseJudges() {
-    const { escapeHtml, highlightPython, setupHighlightedEditor, runPythonCode } = PyBook;
+    const { html, highlightPython, setupHighlightedEditor, runPythonCode } = PyBook;
     const exercises = window.BOOK_EXERCISES || {};
     const solvedSet = getSolvedSet();
 
@@ -220,28 +220,27 @@
             .join("\n\n")
         : ex.solution || "";
 
-      container.innerHTML = `
+      container.innerHTML = html`
         <div class="exercise-box">
           <div class="exercise-header-row">
             <div class="exercise-title">${
               levelBadge
-                ? `<span class="exercise-level-badge level-${Number(ex.level)}" title="Nivel ${escapeHtml(levelBadge.label)}" aria-label="Nivel ${escapeHtml(levelBadge.label)}">${levelBadge.stars} ${escapeHtml(levelBadge.label)}</span> `
+                ? html`<span class="exercise-level-badge level-${Number(ex.level)}" title="Nivel ${levelBadge.label}" aria-label="Nivel ${levelBadge.label}">${levelBadge.stars} ${levelBadge.label}</span> `
                 : ""
             }${
               isPset
-                ? `<span class="pset-badge" title="Desafío integrador estilo Problem Set con batería extendida de casos borde">🎓 Problem Set · ${allTests.length} casos${hiddenCount ? ` (${hiddenCount} ocultos)` : ""}</span> `
+                ? html`<span class="pset-badge" title="Desafío integrador estilo Problem Set con batería extendida de casos borde">🎓 Problem Set · ${allTests.length} casos${hiddenCount ? ` (${hiddenCount} ocultos)` : ""}</span> `
                 : ""
-            }${escapeHtml(ex.title)}</div>
+            }${ex.title}</div>
             <span class="exercise-solved-badge ${isSolved ? "" : "hidden"}">Resuelto ✓</span>
           </div>
-          <p>${ex.description || ex.prompt || ""}</p>
+          <p>${html.exerciseText(ex.description || ex.prompt)}</p>
           ${
             designSteps.length
-              ? `<details class="design-guide-box">
+              ? html`<details class="design-guide-box">
                   <summary>🧭 Cómo pensar este problema en ${designSteps.length} pasos (antes de programar)</summary>
                   <ol class="design-guide-list">${designSteps
-                    .map((s) => `<li>${escapeHtml(s)}</li>`)
-                    .join("")}</ol>
+                    .map((s) => html`<li>${s}</li>`)}</ol>
                 </details>`
               : ""
           }
@@ -249,13 +248,12 @@
             <div class="code-header">
               ${
                 isMulti
-                  ? `<div class="code-tabs">${fileNames
+                  ? html`<div class="code-tabs">${fileNames
                       .map(
                         (fn) =>
-                          `<button type="button" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${escapeHtml(fn)}">${escapeHtml(fn)}</button>`
-                      )
-                      .join("")}</div>`
-                  : `<span class="code-filename">${escapeHtml(mainFile)}</span>`
+                          html`<button type="button" class="code-tab-btn ${fn === mainFile ? "is-active" : ""}" data-tab-file="${fn}">${fn}</button>`
+                      )}</div>`
+                  : html`<span class="code-filename">${mainFile}</span>`
               }
               <div class="code-actions">
                 <button type="button" class="code-btn copy-btn">Copiar</button>
@@ -267,18 +265,17 @@
             </div>
             ${
               usesInput
-                ? `<div class="judge-inputs-bar">
-                    <label for="inputs-${escapeHtml(ex.id)}">Entradas de prueba (una por línea o separadas por coma):</label>
-                    <input id="inputs-${escapeHtml(ex.id)}" type="text" class="judge-inputs-field" value="${escapeHtml(defaultInputs)}" />
+                ? html`<div class="judge-inputs-bar">
+                    <label for="inputs-${ex.id}">Entradas de prueba (una por línea o separadas por coma):</label>
+                    <input id="inputs-${ex.id}" type="text" class="judge-inputs-field" value="${defaultInputs}" />
                   </div>`
                 : ""
             }
             ${fileNames
               .map(
                 (fn) =>
-                  `<textarea class="code-editor" data-file="${escapeHtml(fn)}" aria-label="Editor de código del ejercicio ${escapeHtml(ex.title)}, archivo ${escapeHtml(fn)}" spellcheck="false"></textarea>`
-              )
-              .join("")}
+                  html`<textarea class="code-editor" data-file="${fn}" aria-label="Editor de código del ejercicio ${ex.title}, archivo ${fn}" spellcheck="false"></textarea>`
+              )}
             <pre class="code-output hidden" role="log" aria-live="polite" aria-atomic="false"></pre>
             <div class="debug-panel hidden" role="region" aria-label="Depurador paso a paso"></div>
             <div class="judge-error-alert sr-only" role="alert"></div>
@@ -286,7 +283,7 @@
           </div>
           ${
             hasHints
-              ? `<div class="hints-section" aria-label="Pistas progresivas">
+              ? html`<div class="hints-section" aria-label="Pistas progresivas">
                   <div class="hints-controls">
                     <button type="button" class="code-btn hint-btn">💡 Pedir pista (0/${hints.length})</button>
                     <span class="hints-status" role="status" aria-live="polite"></span>
@@ -298,7 +295,7 @@
           ${
             solutionText
               ? hasHints
-                ? `<div class="solution-gate">
+                ? html`<div class="solution-gate">
                     <p class="solution-gate-msg" role="status" aria-live="polite"></p>
                     <button type="button" class="code-btn unlock-solution-btn hidden">🔓 Confirmar y ver solución oficial</button>
                     <details class="exercise-solution hidden">
@@ -308,18 +305,18 @@
                           <span>Solución oficial</span>
                           <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
                         </div>
-                        <pre class="solution-code"><code>${highlightPython(solutionText)}</code></pre>
+                        <pre class="solution-code"><code>${html.python(solutionText)}</code></pre>
                       </div>
                     </details>
                   </div>`
-                : `<details class="exercise-solution">
+                : html`<details class="exercise-solution">
                     <summary class="solution-toggle">Ver respuesta estándar</summary>
                     <div class="solution-body">
                       <div class="solution-header">
                         <span>Respuesta estándar</span>
                         <button type="button" class="code-btn load-solution-btn">Cargar en el editor</button>
                       </div>
-                      <pre class="solution-code"><code>${highlightPython(solutionText)}</code></pre>
+                      <pre class="solution-code"><code>${html.python(solutionText)}</code></pre>
                     </div>
                   </details>`
               : ""
@@ -351,7 +348,7 @@
             PyBook.renderDebugPanel(debugPanel, curCode, res);
           } catch (err) {
             debugPanel.classList.remove("hidden");
-            debugPanel.innerHTML = `<div class="debug-empty" role="alert">Error al trazar: ${escapeHtml(err.message || String(err))}</div>`;
+            debugPanel.innerHTML = html`<div class="debug-empty" role="alert">Error al trazar: ${err.message || String(err)}</div>`;
           } finally {
             debugBtn.disabled = false;
             debugBtn.textContent = "🔍 Paso a paso";
@@ -375,10 +372,9 @@
 
         if (hintsListEl) {
           hintsListEl.classList.toggle("hidden", used === 0);
-          hintsListEl.innerHTML = hints
+          hintsListEl.innerHTML = html`${hints
             .slice(0, used)
-            .map((h) => `<li>${h}</li>`)
-            .join("");
+            .map((h) => html`<li>${html.exerciseText(h)}</li>`)}`;
         }
         if (hintBtn) {
           hintBtn.textContent = used < hints.length
@@ -570,7 +566,7 @@
         try {
           if (errorAlertEl) errorAlertEl.textContent = "";
           reportEl.classList.remove("hidden");
-          reportEl.innerHTML = `<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
+          reportEl.innerHTML = html`<div class="judge-section-title">Evaluando código y casos de prueba...</div>`;
           const { mainCode, files } = getPayloadFiles();
           const testResults = [];
 
@@ -642,7 +638,7 @@
                 : "is-warn"
             : "";
           const styleSectionHtml = styleReport
-            ? `
+            ? html`
             <div class="judge-section judge-style-section">
               <div class="judge-section-title">
                 3. Estilo y diseño (PEP 8 · tipo style50)
@@ -650,13 +646,12 @@
               </div>
               ${
                 styleReport.issues.length === 0
-                  ? `<div class="judge-item"><span aria-hidden="true">✨</span> Código limpio, legible y alineado con PEP 8.</div>`
-                  : `<ul class="judge-list">${styleReport.issues
+                  ? html`<div class="judge-item"><span aria-hidden="true">✨</span> Código limpio, legible y alineado con PEP 8.</div>`
+                  : html`<ul class="judge-list">${styleReport.issues
                       .map(
                         (it) =>
-                          `<li class="judge-item"><span aria-hidden="true">${it.severity === "warn" ? "⚠️" : "💡"}</span> ${escapeHtml(it.message)}</li>`
-                      )
-                      .join("")}</ul>`
+                          html`<li class="judge-item"><span aria-hidden="true">${it.severity === "warn" ? "⚠️" : "💡"}</span> ${it.message}</li>`
+                      )}</ul>`
               }
             </div>`
             : "";
@@ -671,28 +666,27 @@
                 ? `Prueba ${firstFailIdx + 1} de ${testResults.length} fallida: esperado ${firstFail.expected}, obtenido ${firstFail.actual}`
                 : "Revisión de código no aprobada. Revisa los requisitos.";
 
-          reportEl.innerHTML = `
-            <div class="judge-summary ${allTestsOk && allAstOk ? "is-ok" : "is-fail"}" role="status" aria-live="polite">${escapeHtml(summaryText)}</div>
+          reportEl.innerHTML = html`
+            <div class="judge-summary ${allTestsOk && allAstOk ? "is-ok" : "is-fail"}" role="status" aria-live="polite">${summaryText}</div>
             <div class="judge-section">
               <div class="judge-section-title">1. Resultados (Casos de prueba)</div>
               <ul class="judge-list">
                 ${testResults
                   .map(
-                    (r) => `
+                    (r) => html`
                   <li class="judge-item">
-                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(r.label)}${r.hidden ? ' <span class="judge-hidden-tag">Caso oculto</span>' : ""}</div>
+                    <div><span aria-hidden="true">${r.passed ? "✅" : "❌"}</span> <span class="sr-only">${r.passed ? "Aprobado:" : "Fallido:"}</span> ${r.label}${r.hidden ? html` <span class="judge-hidden-tag">Caso oculto</span>` : ""}</div>
                     ${
                       r.passed
                         ? ""
-                        : `<div class="judge-item-details">${
+                        : html`<div class="judge-item-details">${
                             r.inputs.length
-                              ? `Entrada: ${escapeHtml(r.inputs.join(", "))}\n`
+                              ? html`Entrada: ${r.inputs.join(", ")}\n`
                               : ""
-                          }Esperado: ${escapeHtml(r.expected)}\nObtenido: ${escapeHtml(r.actual)}</div>`
+                          }Esperado: ${r.expected}\nObtenido: ${r.actual}</div>`
                     }
                   </li>`
-                  )
-                  .join("")}
+                  )}
               </ul>
             </div>
             <div class="judge-section">
@@ -700,20 +694,17 @@
               <ul class="judge-list">
                 ${astResults
                   .map(
-                    (a) => `
+                    (a) => html`
                   <li class="judge-item">
-                    <span aria-hidden="true">${a.ok ? "✅" : "❌"}</span> <span class="sr-only">${a.ok ? "Aprobado:" : "Fallido:"}</span> ${escapeHtml(a.message).replace(/`([^`]+)`/g, "<code>$1</code>")}
+                    <span aria-hidden="true">${a.ok ? "✅" : "❌"}</span> <span class="sr-only">${a.ok ? "Aprobado:" : "Fallido:"}</span> ${html.codeMessage(a.message)}
                   </li>`
-                  )
-                  .join("")}
+                  )}
               </ul>
             </div>
             ${styleSectionHtml}
           `;
         } catch (err) {
-          reportEl.innerHTML = `<div class="judge-item" role="alert"><span aria-hidden="true">❌</span> <span class="sr-only">Error:</span> Error al evaluar: ${escapeHtml(
-            err.message || String(err)
-          )}</div>`;
+          reportEl.innerHTML = html`<div class="judge-item" role="alert"><span aria-hidden="true">❌</span> <span class="sr-only">Error:</span> Error al evaluar: ${err.message || String(err)}</div>`;
         } finally {
           checkBtn.disabled = false;
           checkBtn.removeAttribute("aria-busy");

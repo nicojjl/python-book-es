@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -65,7 +66,7 @@
 
     const mpEl = document.getElementById("m18-mp-sim");
     if (mpEl) {
-      mpEl.innerHTML = `
+      mpEl.innerHTML = html`
         <span class="sim-badge">Simulación multiprocessing (CPU-bound)</span>
         <div class="demo-controls" style="margin-top:6px;"><label>Procesos N = <strong id="m18-mp-n">4</strong></label><input id="m18-mp-rng" aria-label="Número de procesos paralelos" type="range" min="1" max="8" value="4" /></div>
         <div id="m18-mp-out" style="margin-top:6px;font-family:monospace;">Tiempo estimado: 2.5s (10s / 4 procesos)</div>

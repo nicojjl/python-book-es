@@ -290,14 +290,9 @@ Este archivo documenta las decisiones prácticas tomadas ante ambigüedades o ha
 
 ## Auditoría de `innerHTML` y Política de Seguridad del Contenido (CSP)
 
-### Auditoría de `innerHTML` (187 apariciones)
-Se revisaron todas las asignaciones a `innerHTML` en `app.js` y `js/*.js`:
-- **(a) Contenido propio del repositorio (estático y seguro):** plantillas HTML de capítulos (`data/mod*.js`), encabezados de playgrounds, estructura del reporte del juez y mensajes fijos de `js/backup.js` y `app.js`.
-- **(b) Datos provenientes del usuario o de `localStorage`:**
-  - `js/pyodide.js` (`renderVfsPanel`): los nombres de archivo del VFS y su contenido pasan siempre por `escapeHtml()`.
-  - `js/pomodoro.js`: limpia contenedores con `innerHTML = ""` y construye chips/entradas mediante nodos DOM (`document.createElement` + `textContent`).
-  - `js/judge.js` y `js/widgets*.js`: todas las salidas de Python, entradas del usuario y nombres de archivos pasan por `escapeHtml()` / `esc()`.
-- **(c) Conclusión:** no se detectaron interpolaciones sin escapar de datos de usuario o `localStorage`.
+### Auditoría de escrituras HTML
+
+El [inventario de escrituras HTML](AUDITORIA_HTML.md) registra el origen de los datos y su tratamiento. Los datos dinámicos de texto y atributos entre comillas se interpolan con `PyBook.html` o se escriben mediante `textContent`. Las páginas de lección compiladas mantienen su propio límite de confianza.
 
 ### Política de Seguridad del Contenido en GitHub Pages
 

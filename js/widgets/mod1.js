@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -68,7 +69,7 @@
           <div class="mem-obj-pill ${r.objCls || ""}">${escapeHtml(r.obj)}</div>`
           )
           .join("");
-      codeEl.innerHTML = highlightPython(code);
+      codeEl.innerHTML = html.python(code);
       explainEl.textContent = explain;
     };
 
@@ -169,23 +170,20 @@
         }
       }
 
-      charsEl.innerHTML = len
-        ? [...txt]
+      charsEl.innerHTML = len ? html`${[...txt]
             .map((ch, i) => {
               const sliced = pickedIndices.has(i);
-              const glyph = ch === " " ? "␣" : escapeHtml(ch);
-              return `
+              const glyph = ch === " " ? "␣" : ch;
+              return html`
               <div class="char-cell ${sliced ? "is-sliced" : ""}">
                 <div class="list-cell-idx">[${i}]</div>
                 <div class="char-cell-glyph">${glyph}</div>
                 <div class="list-cell-neg">[${i - len}]</div>
               </div>`;
-            })
-            .join("")
-        : `<div class="demo-code-line">"" (cadena vacía)</div>`;
+            })}` : html`<div class="demo-code-line">"" (cadena vacía)</div>`;
 
       const sliceExpr = step === 1 ? `[${s}:${e}]` : step === -1 ? `[::-1]` : `[${s}:${e}:${step}]`;
-      codeEl.innerHTML = highlightPython(
+      codeEl.innerHTML = html.python(
         `texto = ${JSON.stringify(txt)}\nresultado = texto${sliceExpr}  # -> ${JSON.stringify(slicedText)}`
       );
     };
@@ -235,16 +233,15 @@
       const r = a % b;
       const exact = Number((a / b).toFixed(4));
 
-      let html = "";
-      for (let g = 0; g < q; g++) {
-        html += `<div class="div-group-box" title="Grupo completo de ${b}">${'<span class="div-unit"></span>'.repeat(b)}</div>`;
-      }
+      const unit = html`<span class="div-unit"></span>`;
+      const groups = Array.from({ length: q }, () =>
+        html`<div class="div-group-box" title="Grupo completo de ${b}">${Array(b).fill(unit)}</div>`);
       if (r > 0) {
-        html += `<div class="div-rem-box" title="Resto sobrante: ${r}">${'<span class="div-unit"></span>'.repeat(r)}</div>`;
+        groups.push(html`<div class="div-rem-box" title="Resto sobrante: ${r}">${Array(r).fill(unit)}</div>`);
       }
-      groupsEl.innerHTML = html;
+      groupsEl.innerHTML = html`${groups}`;
 
-      cardsEl.innerHTML = `
+      cardsEl.innerHTML = html`
         <div class="div-card">División normal (<code>/</code>)<strong>${a} / ${b} = ${exact}</strong></div>
         <div class="div-card">División entera (<code>//</code>)<strong>${a} // ${b} = ${q} grupos completos</strong></div>
         <div class="div-card">Módulo / resto (<code>%</code>)<strong>${a} % ${b} = ${r} sobrante</strong></div>

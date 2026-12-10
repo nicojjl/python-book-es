@@ -48,7 +48,7 @@
 
   function renderVfsPanel(panelEl) {
     if (!panelEl) return;
-    const { escapeHtml } = PyBook;
+    const { html } = PyBook;
     const draw = () => {
       if (!panelEl.isConnected) {
         window.removeEventListener("pybook:vfs-updated", draw);
@@ -61,7 +61,7 @@
         : names[0] || "";
       panelEl.dataset.activeFile = activeName;
       const preview = activeName ? files[activeName] : "";
-      panelEl.innerHTML = `
+      panelEl.innerHTML = html`
         <div class="vfs-panel-header">
           <span>📁 Sistema de archivos virtual (Pyodide)</span>
           <button type="button" class="code-btn vfs-reset-btn">Reiniciar archivos</button>
@@ -70,11 +70,10 @@
           ${names
             .map(
               (n) =>
-                `<button type="button" class="code-btn vfs-chip ${n === activeName ? "is-active" : ""}" data-vfs-name="${escapeHtml(n)}">${escapeHtml(n)}</button>`
-            )
-            .join("")}
+                html`<button type="button" class="code-btn vfs-chip ${n === activeName ? "is-active" : ""}" data-vfs-name="${n}">${n}</button>`
+            )}
         </div>
-        <pre class="vfs-preview">${escapeHtml(preview || "(archivo vacío)")}</pre>
+        <pre class="vfs-preview">${preview || "(archivo vacío)"}</pre>
       `;
       panelEl.querySelector(".vfs-reset-btn")?.addEventListener("click", () => {
         resetVfsFiles();
@@ -274,7 +273,7 @@
   }
 
   async function runWithInlineInput(code, outputEl, initialInputs = [], files = null, syncVfs = false, args = []) {
-    const { escapeHtml } = PyBook;
+    const { html } = PyBook;
     const collected = Array.isArray(initialInputs) ? [...initialInputs] : [];
 
     const existingPrompt = outputEl.parentNode?.querySelector(".inline-input-prompt");
@@ -295,8 +294,8 @@
       const val = await new Promise((resolve) => {
         const bar = document.createElement("div");
         bar.className = "judge-inputs-bar inline-input-prompt";
-        bar.innerHTML = `
-          <label>${escapeHtml(res.prompt || "Ingresa un valor:")}</label>
+        bar.innerHTML = html`
+          <label>${res.prompt || "Ingresa un valor:"}</label>
           <input type="text" class="judge-inputs-field" placeholder="Escribe aquí y pulsa Enter..." />
           <button type="button" class="code-btn btn-viz-add">Enviar</button>
         `;
@@ -325,7 +324,7 @@
 
   function renderUnittestPanel(panelEl, rawOutput) {
     if (!panelEl) return;
-    const { escapeHtml } = PyBook;
+    const { html } = PyBook;
     const text = String(rawOutput || "");
     const lines = text.split(/\r?\n/);
     const statusLine = lines.find((ln) => /^[.FE]+$/.test(ln.trim())) || "";
@@ -338,11 +337,10 @@
           .trim()
           .split("")
           .map((ch) => {
-            if (ch === ".") return `<span class="ut-dot ut-pass" title="Prueba pasada">.</span>`;
-            if (ch === "F") return `<span class="ut-dot ut-fail" title="Fallo de aserción (Failure)">F</span>`;
-            return `<span class="ut-dot ut-err" title="Error de ejecución (Error)">E</span>`;
+            if (ch === ".") return html`<span class="ut-dot ut-pass" title="Prueba pasada">.</span>`;
+            if (ch === "F") return html`<span class="ut-dot ut-fail" title="Fallo de aserción (Failure)">F</span>`;
+            return html`<span class="ut-dot ut-err" title="Error de ejecución (Error)">E</span>`;
           })
-          .join("")
       : "";
 
     let hintEs = "";
@@ -357,13 +355,13 @@
     }
 
     panelEl.classList.remove("hidden");
-    panelEl.innerHTML = `
+    panelEl.innerHTML = html`
       <div class="ut-header">
         <span>🧪 Resultados de <code>unittest</code> (${ranCount} prueba${ranCount === 1 ? "" : "s"})</span>
         <span class="ut-badge ${isOk ? "is-ok" : "is-bad"}">${isOk ? "OK ✓" : "CON FALLOS ✗"}</span>
       </div>
-      ${pillsHtml ? `<div class="ut-dots">${pillsHtml}</div>` : ""}
-      ${hintEs ? `<div class="ut-hint">${escapeHtml(hintEs)}</div>` : ""}
+      ${pillsHtml ? html`<div class="ut-dots">${pillsHtml}</div>` : ""}
+      ${hintEs ? html`<div class="ut-hint">${hintEs}</div>` : ""}
     `;
   }
 
@@ -381,11 +379,7 @@
 
   function renderDebugPanel(panelEl, code, traceRes) {
     if (!panelEl) return;
-    const { escapeHtml } = PyBook;
-    const highlightLine =
-      typeof PyBook.highlightPython === "function"
-        ? (ln) => PyBook.highlightPython(ln || " ")
-        : (ln) => escapeHtml(ln || " ");
+    const { html } = PyBook;
     const steps = Array.isArray(traceRes && traceRes.steps) ? traceRes.steps : [];
     const truncated = Boolean(traceRes && traceRes.truncated);
     const codeLines = String(code || "").split("\n");
@@ -397,7 +391,7 @@
 
     panelEl.classList.remove("hidden");
     if (!steps.length) {
-      panelEl.innerHTML = `
+      panelEl.innerHTML = html`
         <div class="debug-header">
           <span>🔍 Visualizador paso a paso</span>
           <button type="button" class="code-btn debug-close-btn" aria-label="Cerrar visualizador">✕</button>
@@ -479,40 +473,37 @@
         .map((ln, i) => {
           const lineNo = i + 1;
           const active = lineNo === cur.line;
-          return `<div class="debug-code-line ${active ? "is-active" : ""}" data-line="${lineNo}"><span class="debug-arrow" aria-hidden="true">${active ? "▶" : ""}</span><span class="debug-ln">${lineNo}</span><span class="debug-src">${highlightLine(ln)}</span></div>`;
-        })
-        .join("");
+          return html`<div class="debug-code-line ${active ? "is-active" : ""}" data-line="${lineNo}"><span class="debug-arrow" aria-hidden="true">${active ? "▶" : ""}</span><span class="debug-ln">${lineNo}</span><span class="debug-src">${html.python(ln || " ")}</span></div>`;
+        });
 
       const varsHtml = varNames.length
-        ? `<div class="debug-vars-list">${varNames
+        ? html`<div class="debug-vars-list">${varNames
             .map((k) => {
               const isNew = !(k in prevLocs);
               const isChanged = !isNew && prevLocs[k] !== curLocs[k];
               const cls = isNew ? "is-new" : isChanged ? "is-changed" : "";
               const tag = isNew
-                ? `<span class="debug-var-tag is-new">nueva</span>`
+                ? html`<span class="debug-var-tag is-new">nueva</span>`
                 : isChanged
-                ? `<span class="debug-var-tag is-changed">cambió</span>`
+                ? html`<span class="debug-var-tag is-changed">cambió</span>`
                 : "";
-              return `<div class="debug-var-card ${cls}"><span class="debug-var-name"><code>${escapeHtml(k)}</code> = ${tag}</span><span class="debug-var-val"><code>${escapeHtml(curLocs[k])}</code></span></div>`;
-            })
-            .join("")}</div>`
-        : `<div class="debug-empty">Sin variables en memoria todavía.</div>`;
+              return html`<div class="debug-var-card ${cls}"><span class="debug-var-name"><code>${k}</code> = ${tag}</span><span class="debug-var-val"><code>${curLocs[k]}</code></span></div>`;
+            })}</div>`
+        : html`<div class="debug-empty">Sin variables en memoria todavía.</div>`;
 
       const consoleHtml = curOutLines.length
         ? curOutLines
             .map((line, i) => {
               const isFresh = i >= prevOutLines.length;
-              return `<div class="debug-console-line ${isFresh ? "is-new" : ""}">${escapeHtml(line || " ")}</div>`;
+              return html`<div class="debug-console-line ${isFresh ? "is-new" : ""}">${line || " "}</div>`;
             })
-            .join("")
-        : `<div class="debug-console-placeholder">Esperando salida de print()...</div>`;
+        : html`<div class="debug-console-placeholder">Esperando salida de print()...</div>`;
 
-      panelEl.innerHTML = `
+      panelEl.innerHTML = html`
         <div class="debug-header">
           <div class="debug-title-group">
             <span class="debug-badge">🔍 Paso <strong>${idx + 1}/${steps.length}</strong>${truncated ? " (máx. 180)" : ""}</span>
-            <span class="debug-meta">Línea <strong>${cur.line || "-"}</strong> · <code>${escapeHtml(cur.func)}</code></span>
+            <span class="debug-meta">Línea <strong>${cur.line || "-"}</strong> · <code>${cur.func}</code></span>
           </div>
           <button type="button" class="code-btn debug-close-btn" aria-label="Cerrar visualizador">✕</button>
         </div>
@@ -535,7 +526,7 @@
               <button type="button" class="code-btn debug-play" ${isLast && !isPlaying ? "disabled" : ""} aria-label="${isPlaying ? "Pausar reproducción automática" : "Reproducir automáticamente"}">${isPlaying ? "⏸ Pausar" : "⏯ Auto"}</button>
               <button type="button" class="code-btn debug-first" ${idx === 0 ? "disabled" : ""} aria-label="Reiniciar visualización">↺ Reiniciar</button>
             </div>
-            <p class="debug-narration ${isErr ? "is-err" : isLast ? "is-done" : ""}" role="status" aria-live="polite">${escapeHtml(narration)}</p>
+            <p class="debug-narration ${isErr ? "is-err" : isLast ? "is-done" : ""}" role="status" aria-live="polite">${narration}</p>
           </div>
         </div>
       `;

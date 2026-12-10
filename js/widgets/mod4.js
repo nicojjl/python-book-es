@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -114,7 +115,7 @@
 
         const lDisp = typeof l === "number" ? l : JSON.stringify(String(l));
         const rDisp = typeof r === "number" ? r : JSON.stringify(String(r));
-        resEl.innerHTML = highlightPython(`${lDisp} ${op} ${rDisp}  # -> ${ok ? "True" : "False"}`);
+        resEl.innerHTML = html.python(`${lDisp} ${op} ${rDisp}  # -> ${ok ? "True" : "False"}`);
       };
 
       leftEl.addEventListener("input", render);
@@ -142,14 +143,13 @@
           { code: "else:  precio = 20", msg: "Tarifa adulto mayor ($20)" }
         ];
 
-        linesEl.innerHTML = branches
+        linesEl.innerHTML = html`${branches
           .map(
-            (b, i) => `
+            (b, i) => html`
           <div class="demo-code-line" style="${
             i === active ? "border-color: var(--viz-add); background: var(--viz-add-bg);" : "opacity: 0.6;"
-          }">${highlightPython(b.code)}</div>`
-          )
-          .join("");
+          }">${html.python(b.code)}</div>`
+          )}`;
         resEl.textContent = `Con edad = ${age}: entra en la rama ${active + 1} → ${branches[active].msg}`;
       };
 
@@ -186,7 +186,7 @@
       const render = () => {
         const it = items[cur];
         countEl.textContent = `${cur + 1}/${items.length}`;
-        codeEl.innerHTML = highlightPython(it.code);
+        codeEl.innerHTML = html.python(it.code);
         fbEl.textContent = "";
         optsEl.innerHTML =
           it.opts
@@ -327,9 +327,9 @@
 
         const color = res ? "var(--viz-add)" : "var(--viz-del)";
         const scBadge = shortCircuit
-          ? ` <span style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:600;border:1px solid var(--viz-copy);color:var(--viz-copy);">⚡ Cortocircuito: B no se evaluó</span>`
+          ? html` <span style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:0.78rem;font-weight:600;border:1px solid var(--viz-copy);color:var(--viz-copy);">⚡ Cortocircuito: B no se evaluó</span>`
           : "";
-        outEl.innerHTML = `${highlightPython(expr)} → <strong style="color:${color};">${res ? "True" : "False"}</strong>${scBadge}`;
+        outEl.innerHTML = html`${html.python(expr)} → <strong style="color:${color};">${res ? "True" : "False"}</strong>${scBadge}`;
       };
 
       btnA.addEventListener("click", () => {
@@ -364,15 +364,14 @@
         const elifHtml = elifBranches
           .map((b) => {
             if (hitElif) {
-              return `<div style="padding:4px 8px;opacity:0.45;"><code>${escapeHtml(b.code)}</code> → saltada</div>`;
+              return html`<div style="padding:4px 8px;opacity:0.45;"><code>${b.code}</code> → saltada</div>`;
             }
             if (b.match) {
               hitElif = true;
-              return `<div style="padding:4px 8px;border-left:3px solid var(--viz-add);background:color-mix(in srgb, var(--viz-add) 12%, transparent);"><code>${escapeHtml(b.code)}</code> → <strong style="color:var(--viz-add);">✅ Ejecuta (${escapeHtml(b.label)})</strong></div>`;
+              return html`<div style="padding:4px 8px;border-left:3px solid var(--viz-add);background:color-mix(in srgb, var(--viz-add) 12%, transparent);"><code>${b.code}</code> → <strong style="color:var(--viz-add);">✅ Ejecuta (${b.label})</strong></div>`;
             }
-            return `<div style="padding:4px 8px;border-left:3px solid var(--viz-del);"><code>${escapeHtml(b.code)}</code> → False</div>`;
-          })
-          .join("");
+            return html`<div style="padding:4px 8px;border-left:3px solid var(--viz-del);"><code>${b.code}</code> → False</div>`;
+          });
 
         const multiIfs = [
           { code: "if edad >= 18:", label: "Puede votar", match: edad >= 18 },
@@ -382,12 +381,11 @@
         const multiHtml = multiIfs
           .map((b) =>
             b.match
-              ? `<div style="padding:4px 8px;border-left:3px solid var(--viz-add);background:color-mix(in srgb, var(--viz-add) 12%, transparent);"><code>${escapeHtml(b.code)}</code> → <strong style="color:var(--viz-add);">✅ Ejecuta (${escapeHtml(b.label)})</strong></div>`
-              : `<div style="padding:4px 8px;border-left:3px solid var(--viz-del);"><code>${escapeHtml(b.code)}</code> → False</div>`
-          )
-          .join("");
+              ? html`<div style="padding:4px 8px;border-left:3px solid var(--viz-add);background:color-mix(in srgb, var(--viz-add) 12%, transparent);"><code>${b.code}</code> → <strong style="color:var(--viz-add);">✅ Ejecuta (${b.label})</strong></div>`
+              : html`<div style="padding:4px 8px;border-left:3px solid var(--viz-del);"><code>${b.code}</code> → False</div>`
+          );
 
-        panelsEl.innerHTML = `
+        panelsEl.innerHTML = html`
           <div class="div-card">
             <strong>Cadena <code>if-elif-else</code> (exclusiva)</strong>
             <div style="margin-top:6px;font-size:0.82rem;">${elifHtml}</div>

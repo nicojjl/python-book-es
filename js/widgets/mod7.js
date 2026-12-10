@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -51,11 +52,11 @@
 
       const render = () => {
         const arg = inEl.value.trim() || "ana";
-        gridEl.innerHTML = `
+        gridEl.innerHTML = html`
           <div class="mem-col-title">Argumento (en llamada)</div><div></div><div class="mem-col-title">Parámetro (en def)</div>
-          <div class="mem-var-pill is-add">${escapeHtml(JSON.stringify(arg))}</div>
+          <div class="mem-var-pill is-add">${JSON.stringify(arg)}</div>
           <div class="mem-arrow">→</div>
-          <div class="mem-obj-pill is-add">nombre = ${escapeHtml(JSON.stringify(arg))}</div>
+          <div class="mem-obj-pill is-add">nombre = ${JSON.stringify(arg)}</div>
         `;
       };
 
@@ -89,7 +90,7 @@
       };
 
       const show = (k) => {
-        codeEl.innerHTML = highlightPython(cases[k].code);
+        codeEl.innerHTML = html.python(cases[k].code);
         outEl.textContent = cases[k].out;
       };
 
@@ -116,7 +117,7 @@
 
       const show = () => {
         countEl.textContent = `${cur + 1}/${items.length}`;
-        codeEl.innerHTML = highlightPython(items[cur].code);
+        codeEl.innerHTML = html.python(items[cur].code);
         fbEl.textContent = "";
       };
 
@@ -143,11 +144,11 @@
 
       pBtn.addEventListener("click", () => {
         const v = inEl.value.trim() || "ada";
-        outEl.innerHTML = highlightPython(`res = mostrar("${v}")  # imprime "${v.toUpperCase()}", pero res == None`);
+        outEl.innerHTML = html.python(`res = mostrar("${v}")  # imprime "${v.toUpperCase()}", pero res == None`);
       });
       rBtn.addEventListener("click", () => {
         const v = inEl.value.trim() || "ada";
-        outEl.innerHTML = highlightPython(`res = formatear("${v}")  # res == "${v.toUpperCase()}" (reutilizable)`);
+        outEl.innerHTML = html.python(`res = formatear("${v}")  # res == "${v.toUpperCase()}" (reutilizable)`);
       });
       rBtn.click();
     }
@@ -167,11 +168,11 @@
 
       const show = (mode) => {
         if (mode === "orig") {
-          codeEl.innerHTML = highlightPython("imprimir_modelos(original)  # Misma caja: vacía original");
+          codeEl.innerHTML = html.python("imprimir_modelos(original)  # Misma caja: vacía original");
           renderArr(origEl, []);
           renderArr(innerEl, ["robot", "funda"], "is-updated");
         } else {
-          codeEl.innerHTML = highlightPython("imprimir_modelos(original[:])  # Copia: original intacta");
+          codeEl.innerHTML = html.python("imprimir_modelos(original[:])  # Copia: original intacta");
           renderArr(origEl, ["funda", "robot"], "is-copy");
           renderArr(innerEl, ["robot", "funda"], "is-added");
         }
@@ -205,8 +206,8 @@
       };
 
       const show = (k) => {
-        callEl.innerHTML = highlightPython(modes[k].call);
-        resEl.innerHTML = highlightPython(modes[k].res);
+        callEl.innerHTML = html.python(modes[k].call);
+        resEl.innerHTML = html.python(modes[k].res);
       };
 
       vaBox.addEventListener("click", (e) => {
@@ -234,7 +235,7 @@
 
       const show = () => {
         countEl.textContent = `${cur + 1}/${items.length}`;
-        codeEl.innerHTML = highlightPython(items[cur].code);
+        codeEl.innerHTML = html.python(items[cur].code);
         inEl.value = "";
         fbEl.textContent = "";
       };
@@ -328,7 +329,7 @@
           mode === "bad"
             ? `def agregar(x, lista=[]):\n    lista.append(x)\n    return lista`
             : `def agregar(x, lista=None):\n    if lista is None:\n        lista = []\n    lista.append(x)\n    return lista`;
-        codeEl.innerHTML = highlightPython(snippet);
+        codeEl.innerHTML = html.python(snippet);
 
         if (history.length === 0) {
           outEl.textContent = "Pulsa 'Llamar agregar(\"a\")' o 'Llamar agregar(\"b\")' para comparar ambos modos.";

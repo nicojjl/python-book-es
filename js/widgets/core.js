@@ -3,6 +3,7 @@
 
   const PyBook = (window.PyBook = window.PyBook || {});
 
+  const { html } = PyBook;
   const registry = new Map();
   PyBook.widgets = {
     register(key, mountFn) {
@@ -338,13 +339,13 @@
 
   function createRegexTester(container, opts = {}) {
     if (!container) return;
-    container.innerHTML = `
+    container.innerHTML = html`
       <div class="demo-controls" style="flex-wrap:wrap;gap:8px;align-items:center;">
-        <input id="rx-pat" aria-label="Patrón de expresión regular" value="${esc(opts.pattern || "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b")}" style="flex:1;min-width:220px;padding:6px 8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" />
+        <input id="rx-pat" aria-label="Patrón de expresión regular" value="${(opts.pattern || "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b")}" style="flex:1;min-width:220px;padding:6px 8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;" />
         <label style="font-size:0.85em;"><input type="checkbox" id="rx-ign" aria-label="Ignorar mayúsculas y minúsculas (re.IGNORECASE)" /> IGNORECASE</label>
         <button type="button" class="code-btn" id="rx-run">▶ Probar con Python re</button>
       </div>
-      <textarea id="rx-text" aria-label="Texto de prueba para la expresión regular" rows="3" style="width:100%;margin-top:8px;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">${esc(opts.text || "Contacto: ana@python.org o soporte@empresa.cl para dudas.")}</textarea>
+      <textarea id="rx-text" aria-label="Texto de prueba para la expresión regular" rows="3" style="width:100%;margin-top:8px;padding:8px;font-family:monospace;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:4px;">${(opts.text || "Contacto: ana@python.org o soporte@empresa.cl para dudas.")}</textarea>
       <div id="rx-explain" style="margin-top:6px;font-size:0.84em;color:var(--fg-muted);"></div>
       <div id="rx-hl" class="rx-highlight" style="margin-top:8px;"></div>
       <pre id="rx-groups" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--code-card-bg);font-size:0.84em;white-space:pre-wrap;"></pre>
@@ -371,15 +372,14 @@
       }
       try {
         const matches = JSON.parse(r.rawOutput.trim() || "[]");
-        let html = "";
+        const segments = [];
         let cursor = 0;
         for (const m of matches) {
-          html += esc(txt.slice(cursor, m.start));
-          html += `<span class="rx-match">${esc(txt.slice(m.start, m.end))}</span>`;
+          segments.push(txt.slice(cursor, m.start), html`<span class="rx-match">${txt.slice(m.start, m.end)}</span>`);
           cursor = m.end;
         }
-        html += esc(txt.slice(cursor));
-        hlEl.innerHTML = html || "(texto vacío)";
+        segments.push(txt.slice(cursor));
+        hlEl.innerHTML = html`${txt ? segments : "(texto vacío)"}`;
         grpEl.textContent = matches.length
           ? matches.map((m, i) => `#${i + 1}: "${m.match}" | grupos=${JSON.stringify(m.groups)}`).join("\n")
           : "Sin coincidencias.";
@@ -524,19 +524,18 @@
             });
             let rangeMsg = "";
             if (score <= 3) {
-              rangeMsg = 'Te conviene recorrer con calma el <a href="#m0-leccion-1">Módulo 0 desde el inicio</a> antes de pasar al Módulo 1.';
+              rangeMsg = html`Te conviene recorrer con calma el <a href="#m0-leccion-1">Módulo 0 desde el inicio</a> antes de pasar al Módulo 1.`;
             } else if (score <= 6) {
-              rangeMsg = 'Vas por buen camino; repasa los temas marcados y luego continúa con el <a href="#m1-leccion-1">Módulo 1</a>.';
+              rangeMsg = html`Vas por buen camino; repasa los temas marcados y luego continúa con el <a href="#m1-leccion-1">Módulo 1</a>.`;
             } else {
-              rangeMsg = '¡Tienes las bases listas! Puedes avanzar directamente a <a href="#m1-leccion-1">Módulo 1 · Lección 1</a>.';
+              rangeMsg = html`¡Tienes las bases listas! Puedes avanzar directamente a <a href="#m1-leccion-1">Módulo 1 · Lección 1</a>.`;
             }
             if (missedMap.size > 0) {
               const links = [...missedMap.entries()]
-                .map(([lid, title]) => `<li><a href="#${lid}">${title}</a></li>`)
-                .join("");
-              recEl.innerHTML = `<strong>Lecciones recomendadas para repasar según tus respuestas:</strong><ul>${links}</ul><p>${rangeMsg}</p>`;
+                .map(([lid, title]) => html`<li><a href="#${lid}">${title}</a></li>`);
+              recEl.innerHTML = html`<strong>Lecciones recomendadas para repasar según tus respuestas:</strong><ul>${links}</ul><p>${rangeMsg}</p>`;
             } else {
-              recEl.innerHTML = `<strong>Recomendación:</strong> ${rangeMsg}`;
+              recEl.innerHTML = html`<strong>Recomendación:</strong> ${rangeMsg}`;
             }
             recEl.classList.remove("hidden");
           }

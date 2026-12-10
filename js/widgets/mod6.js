@@ -2,6 +2,7 @@
   "use strict";
 
   const PyBook = (window.PyBook = window.PyBook || {});
+  const { html } = PyBook;
   const {
     registerTimeout,
     registerInterval,
@@ -32,7 +33,7 @@
         const q = Math.floor(a / b);
         const r = a % b;
         drawEl.textContent = `  ${a}  |__${b}__\n -${q * b}    ${q}  (cociente //)\n ----\n   ${r}  (resto %)`;
-        cardsEl.innerHTML = `
+        cardsEl.innerHTML = html`
           <div class="div-card">Cociente (<code>//</code>)<strong>${a} // ${b} = ${q}</strong></div>
           <div class="div-card">Resto (<code>%</code>)<strong>${a} % ${b} = ${r}</strong></div>
           <div class="div-card">¿Paridad / Múltiplo?<strong>${r === 0 ? `${a} es múltiplo de ${b}` : `Sobra ${r}`}</strong></div>
@@ -133,7 +134,7 @@
 
       const render = () => {
         countEl.textContent = `${cur + 1}/${items.length}`;
-        codeEl.innerHTML = highlightPython(items[cur].code);
+        codeEl.innerHTML = html.python(items[cur].code);
         fbEl.textContent = "";
         optsEl.innerHTML =
           items[cur].opts
@@ -245,7 +246,7 @@
 
       const renderBC = () => {
         const kw = mode === "break" ? "break" : "continue";
-        codeEl.innerHTML = highlightPython(`for n in range(1, 7):\n    if n == 3:\n        ${kw}\n    print(n)`);
+        codeEl.innerHTML = html.python(`for n in range(1, 7):\n    if n == 3:\n        ${kw}\n    print(n)`);
 
         const nums = [1, 2, 3, 4, 5, 6];
         cellsEl.innerHTML = nums
