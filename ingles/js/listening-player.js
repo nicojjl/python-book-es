@@ -6,16 +6,17 @@
   "use strict";
 
   const selector = "[data-listening-player]";
-  const regions = {
-    "en-us": "EE. UU.", "en-gb": "Reino Unido", "en-au": "Australia",
-    "en-ca": "Canadá", "en-ie": "Irlanda", "en-in": "India",
-  };
-  const normalizeLang = (lang) => String(lang || "").replaceAll("_", "-").toLowerCase();
-  const accentFlag = (lang) => {
-    const region = normalizeLang(lang).match(/^[a-z]{2,3}-([a-z]{2})(?:-|$)/)?.[1];
-    return region ? String.fromCodePoint(...Array.from(region, (letter) => 0x1F1E6 + letter.charCodeAt(0) - 97)) : "";
-  };
-  const accentLabel = (lang) => `${regions[normalizeLang(lang)] || lang} (${lang})`;
+  const voicesMod = root.ReadBookVoices || (typeof require === "function" ? require("./tts-voices.js") : null);
+  const {
+    normalizeLang,
+    accentFlag,
+    accentLabel,
+    chooseVoice,
+    describeVoiceAvailability,
+    bindVolumeControls,
+    cancelAll,
+    setActiveCanceller,
+  } = voicesMod;
   const numberInRange = (value, min, max) => {
     const n = Number(value ?? 1);
     return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : 1;
@@ -40,17 +41,6 @@
         rate: numberInRange(row.rate, 0.1, 10),
         text: row.text.trim(),
       }));
-  }
-
-  function chooseVoice(voices, accent) {
-    const lang = normalizeLang(accent);
-    const exact = voices.filter((voice) => normalizeLang(voice.lang) === lang);
-    const english = voices.filter((voice) => /^en(?:-|$)/.test(normalizeLang(voice.lang)));
-    const candidates = exact.length ? exact : english;
-    return candidates.find((voice) => voice.localService && voice.default)
-      || candidates.find((voice) => voice.localService)
-      || candidates.find((voice) => voice.default)
-      || candidates[0];
   }
 
   function createPlayer(player, turns, lesson, transcriptPanel) {
@@ -102,7 +92,7 @@
     const volume = player.querySelector('[data-control="volume"]');
     const mute = player.querySelector('[data-control="mute"]');
     const volumeValue = player.querySelector(".listening-volume-value");
-    let lastAudibleVolume = 100;
+
     const progress = player.querySelector("progress");
     progress.max = turns.length;
     const positionLabel = player.querySelector(".listening-position");
@@ -132,14 +122,7 @@
       return flag;
     }
 
-    function renderVolume() {
-      const level = Number(volume.value);
-      volumeValue.textContent = `${level}%`;
-      volume.setAttribute("aria-valuetext", `${level}%`);
-      mute.setAttribute("aria-pressed", String(level === 0));
-      mute.firstElementChild.textContent = level === 0 ? "🔇" : "🔊";
-      if (level > 0) lastAudibleVolume = level;
-    }
+
 
     function render() {
       play.textContent = state === "playing" ? "⏸ Pausar" : "▶ Reproducir";
@@ -163,18 +146,24 @@
       const voices = synth.getVoices();
       const accents = [...new Set(turns.map(({ accent }) => accent))];
       voiceStatus.textContent = accents.map((accent) => {
-        const voice = utterance && accent === turn.accent ? activeVoice : chooseVoice(voices, accent);
-        if (!voice) return `${accentLabel(accent)}: voz automática del navegador; acento sin confirmar`;
-        if (normalizeLang(voice.lang) === normalizeLang(accent)) return `${accentLabel(accent)}: voz nativa`;
-        return `${accentLabel(accent)}: acento simulado con voz ${accentLabel(voice.lang)}`;
+        if (utterance && accent === turn.accent && activeVoice) {
+          return normalizeLang(activeVoice.lang) === normalizeLang(accent)
+            ? `${accentLabel(accent)}: voz nativa`
+            : `${accentLabel(accent)}: acento simulado con voz ${accentLabel(activeVoice.lang)}`;
+        }
+        return describeVoiceAvailability(voices, accent).statusText;
       }).join(" · ");
+    }
+
+    function clearActiveUtterance() {
+      utterance = null;
+      activeVoice = null;
     }
 
     function cancel() {
       if (!utterance) return;
-      utterance = null;
-      activeVoice = null;
-      synth.cancel();
+      clearActiveUtterance();
+      cancelAll();
     }
 
     function fail() {
@@ -187,7 +176,9 @@
     }
 
     function speakTurn(index) {
-      cancel();
+      clearActiveUtterance();
+      cancelAll();
+      setActiveCanceller(clearActiveUtterance);
       error.hidden = true;
       turnIndex = index;
       const turn = turns[index];
@@ -223,7 +214,6 @@
     }
 
     function applyVolume() {
-      renderVolume();
       // Algunas voces fijan el volumen al empezar a hablar.
       if (state === "playing") speakTurn(turnIndex);
       else if (state === "paused") cancel();
@@ -250,15 +240,15 @@
         if (state === "playing") speakTurn(turnIndex);
         else if (state === "paused") cancel();
       }, options);
-      volume.addEventListener("input", renderVolume, options);
-      volume.addEventListener("change", applyVolume, options);
-      mute.addEventListener("click", () => {
-        volume.value = Number(volume.value) === 0 ? String(lastAudibleVolume) : "0";
-        applyVolume();
-      }, options);
+      bindVolumeControls({
+        volumeInput: volume,
+        muteBtn: mute,
+        valueEl: volumeValue,
+        signal: listeners.signal,
+        onCommit: applyVolume,
+      });
       synth.addEventListener("voiceschanged", render);
     }
-    renderVolume();
     render();
 
     return () => {

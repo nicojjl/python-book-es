@@ -134,6 +134,307 @@
     return svg;
   }
 
+  const ACCENT_NOTES_ES = Object.freeze({
+    "en-us": "R marcada al final de sílaba ('car', 'water'); 't' entre vocales suave como 'r' rápida.",
+    "en-gb": "R suave al final de sílaba ('car' ≈ 'kaa'); vocales largas más marcadas y 't' nítida.",
+    "en-ie": "R muy clara en toda posición; ritmo musical y vocales abiertas.",
+    "en-au": "Vocales largas adelantadas ('day' suena cercano a 'dai'); 'r' final suave.",
+    "en-ca": "Similar a EE. UU. con 'r' marcada; diptongos más cerrados antes de consonante sorda.",
+    "en-in": "Consonantes 't/d' retroflejas marcadas; ritmo silábico uniforme en cada palabra.",
+  });
+
+  function buildPhraseRespelling(text, lex) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return "";
+    const parts = words.map((raw) => {
+      const key = normalizeLexKey(raw);
+      const entry = lex && key ? lex[key] : null;
+      if (entry && entry.respelling) {
+        const quoted = entry.respelling.match(/'([^']+)'/);
+        if (quoted) return quoted[1];
+        return entry.syllables || key;
+      }
+      return fallbackSyllables(raw).toLowerCase();
+    });
+    return parts.join(" · ");
+  }
+
+  function createSayItPanel(doc, opts = {}) {
+    const voicesMod = root.ReadBookVoices;
+    const ACCENT_ORDER = voicesMod?.ACCENT_ORDER || ["en-US", "en-GB", "en-IE", "en-AU", "en-CA", "en-IN"];
+    const signal = opts.signal;
+    const mode = opts.mode || "phrase";
+    let currentText = String(opts.text || "").trim();
+    let currentTranslation = String(opts.translation || "").trim();
+    let currentRespelling = String(opts.respelling || "").trim();
+    let currentSyllables = String(opts.syllables || "").trim();
+    let selectedAccent = opts.defaultAccent || "en-US";
+    let selectedRate = 1;
+    let syllableMode = false;
+    let isPlaying = false;
+    let activeHandle = null;
+
+    const panel = el(doc, "section", {
+      className: `sp-say-panel${opts.compact ? " is-compact" : ""}`,
+      "aria-label": opts.title || "Escuchar cómo se dice",
+    });
+
+    const header = el(doc, "div", { className: "sp-say-header" });
+    header.appendChild(el(doc, "strong", { className: "sp-say-title" }, `🔊 ${opts.title || "Escuchar cómo se dice"}`));
+    panel.appendChild(header);
+
+    const accentsRow = el(doc, "div", { className: "sp-say-accents", role: "group", "aria-label": "Acentos disponibles" });
+    const voiceStatusEl = el(doc, "p", { className: "sp-say-voice-status" });
+    panel.append(accentsRow, voiceStatusEl);
+
+    const speedRow = el(doc, "div", { className: "sp-say-speed-row", role: "group", "aria-label": "Velocidad y modo" });
+    const speeds = [0.6, 0.8, 1];
+    const speedBtns = speeds.map((rate) => {
+      const btn = el(
+        doc,
+        "button",
+        { type: "button", className: "sp-say-speed-btn", "aria-pressed": String(rate === selectedRate) },
+        `${rate}×`
+      );
+      btn.addEventListener("click", () => {
+        selectedRate = rate;
+        speedBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(speeds[i] === selectedRate)));
+        if (isPlaying) play();
+      }, signal ? { signal } : undefined);
+      speedRow.appendChild(btn);
+      return btn;
+    });
+
+    const sylBtn = el(
+      doc,
+      "button",
+      {
+        type: "button",
+        className: "sp-say-syllable-btn",
+        "aria-pressed": "false",
+        hidden: mode !== "word",
+      },
+      "🔤 Sílaba por sílaba"
+    );
+    sylBtn.addEventListener("click", () => {
+      syllableMode = !syllableMode;
+      sylBtn.setAttribute("aria-pressed", String(syllableMode));
+      if (isPlaying) play();
+    }, signal ? { signal } : undefined);
+    speedRow.appendChild(sylBtn);
+    panel.appendChild(speedRow);
+
+    const volumeRow = el(doc, "div", { className: "sp-say-volume-row" });
+    const muteBtn = el(
+      doc,
+      "button",
+      { type: "button", className: "sp-say-mute-btn", "aria-label": "Silenciar audio", "aria-pressed": "false" }
+    );
+    muteBtn.appendChild(el(doc, "span", { "aria-hidden": "true" }, "🔊"));
+    const volLabel = el(doc, "label", {}, "Volumen ");
+    const volInput = el(doc, "input", {
+      type: "range",
+      className: "sp-say-volume",
+      min: "0",
+      max: "100",
+      value: "100",
+      step: "5",
+    });
+    volLabel.appendChild(volInput);
+    const volValue = el(doc, "span", { className: "sp-say-volume-value", "aria-hidden": "true" }, "100%");
+    volumeRow.append(muteBtn, volLabel, volValue);
+    panel.appendChild(volumeRow);
+
+    const volCtrl = voicesMod?.bindVolumeControls
+      ? voicesMod.bindVolumeControls({
+          volumeInput: volInput,
+          muteBtn,
+          valueEl: volValue,
+          signal,
+          onCommit: () => {
+            if (isPlaying) play();
+          },
+        })
+      : { getVolume: () => Number(volInput.value || 100) / 100 };
+
+    const guideBox = el(doc, "div", { className: "sp-say-guide" });
+    const guideAccentEl = el(doc, "p", { className: "sp-say-guide-accent" });
+    const guideRespellEl = el(doc, "p", { className: "sp-say-guide-respelling" });
+    const guideTransEl = el(doc, "p", { className: "sp-say-guide-translation" });
+    guideBox.append(guideAccentEl, guideRespellEl, guideTransEl);
+    panel.appendChild(guideBox);
+
+    const actionsRow = el(doc, "div", { className: "sp-say-actions" });
+    const playBtn = el(doc, "button", { type: "button", className: "sp-say-play-btn" }, "▶ Escuchar");
+    const stopBtn = el(doc, "button", { type: "button", className: "sp-say-stop-btn", hidden: true }, "⏹ Detener");
+    const compareBtn = el(
+      doc,
+      "button",
+      { type: "button", className: "is-primary sp-say-compare-btn", hidden: typeof opts.onCompare !== "function" },
+      "🎙️ Comparar"
+    );
+    actionsRow.append(playBtn, stopBtn, compareBtn);
+    const compareStatusEl = el(doc, "p", { className: "sp-say-compare-status", role: "status", "aria-live": "polite", hidden: true });
+    panel.append(actionsRow, compareStatusEl);
+
+    function getVoices() {
+      const synth = root.speechSynthesis;
+      return synth && typeof synth.getVoices === "function" ? synth.getVoices() : [];
+    }
+
+    function renderGuide() {
+      const voices = getVoices();
+      const flag = voicesMod ? voicesMod.accentFlag(selectedAccent) : "";
+      const label = voicesMod ? voicesMod.accentLabel(selectedAccent) : selectedAccent;
+      const avail = voicesMod?.describeVoiceAvailability
+        ? voicesMod.describeVoiceAvailability(voices, selectedAccent)
+        : { statusText: label };
+      const norm = voicesMod ? voicesMod.normalizeLang(selectedAccent) : selectedAccent.toLowerCase();
+      const accentNote = ACCENT_NOTES_ES[norm] || "";
+      guideAccentEl.textContent = `${flag} ${avail.statusText}`.trim();
+
+      const respell = currentRespelling || buildPhraseRespelling(currentText, lexiconCache) || fallbackRespelling(currentText);
+      guideRespellEl.textContent = accentNote
+        ? `Cómo decirlo: ${respell} · ${accentNote}`
+        : `Cómo decirlo: ${respell}`;
+      guideTransEl.textContent = currentTranslation
+        ? `Traducción: ${currentTranslation}`
+        : "Traducción: Sin traducción en el glosario";
+    }
+
+    function renderAccents() {
+      clearNode(accentsRow);
+      const voices = getVoices();
+      const offered = ACCENT_ORDER.filter((acc) => {
+        const norm = voicesMod ? voicesMod.normalizeLang(acc) : acc.toLowerCase();
+        return voices.some((v) => (voicesMod ? voicesMod.normalizeLang(v.lang) : String(v.lang || "").toLowerCase()) === norm);
+      });
+      const buttonsAccents = offered.length ? offered : [opts.defaultAccent || "en-US"];
+      if (!buttonsAccents.includes(selectedAccent)) {
+        selectedAccent = buttonsAccents[0];
+      }
+
+      for (const acc of buttonsAccents) {
+        const flag = voicesMod ? voicesMod.accentFlag(acc) : "";
+        const label = voicesMod ? voicesMod.accentLabel(acc) : acc;
+        const btn = el(
+          doc,
+          "button",
+          {
+            type: "button",
+            className: opts.compact ? "sp-say-accent-btn sp-pop-accent-btn" : "sp-say-accent-btn",
+            "data-accent": acc,
+            "aria-pressed": String(acc === selectedAccent),
+          },
+          `${flag} ${label}`.trim()
+        );
+        btn.addEventListener("click", () => {
+          selectedAccent = acc;
+          accentsRow.querySelectorAll(".sp-say-accent-btn").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-accent") === selectedAccent));
+          });
+          renderGuide();
+          play();
+        }, signal ? { signal } : undefined);
+        accentsRow.appendChild(btn);
+      }
+
+      if (!root.speechSynthesis || !root.SpeechSynthesisUtterance) {
+        voiceStatusEl.textContent = "Síntesis de voz no disponible en este navegador.";
+      } else if (voices.length === 0) {
+        voiceStatusEl.textContent = "Voz automática del navegador; acento sin confirmar";
+      } else {
+        voiceStatusEl.textContent = ACCENT_ORDER.map((acc) =>
+          voicesMod?.describeVoiceAvailability ? voicesMod.describeVoiceAvailability(voices, acc).statusText : acc
+        ).join(" · ");
+      }
+      renderGuide();
+    }
+
+    function stopPlaying() {
+      isPlaying = false;
+      stopBtn.hidden = true;
+      if (activeHandle && typeof activeHandle.cancel === "function") {
+        activeHandle.cancel();
+      }
+      activeHandle = null;
+    }
+
+    function play({ onEnd } = {}) {
+      if (!voicesMod || !currentText) return null;
+      const payload = syllableMode && currentSyllables
+        ? currentSyllables.split("-").map((s) => s.trim()).filter(Boolean)
+        : currentText;
+      isPlaying = true;
+      stopBtn.hidden = false;
+      activeHandle = voicesMod.speakText(payload, {
+        accent: selectedAccent,
+        rate: selectedRate,
+        volume: volCtrl.getVolume(),
+        onEnd: () => {
+          isPlaying = false;
+          stopBtn.hidden = true;
+          activeHandle = null;
+          if (typeof onEnd === "function") onEnd();
+        },
+        onError: () => {
+          isPlaying = false;
+          stopBtn.hidden = true;
+          activeHandle = null;
+        },
+      });
+      return activeHandle;
+    }
+
+    playBtn.addEventListener("click", () => play(), signal ? { signal } : undefined);
+    stopBtn.addEventListener("click", () => {
+      voicesMod?.cancelAll?.();
+      stopPlaying();
+    }, signal ? { signal } : undefined);
+
+    compareBtn.addEventListener("click", () => {
+      if (typeof opts.onCompare !== "function") return;
+      opts.onCompare({
+        text: currentText,
+        accent: selectedAccent,
+        rate: selectedRate,
+        volume: volCtrl.getVolume(),
+        playModel: (cb) => play({ onEnd: cb }),
+        setStatus: (msg) => {
+          compareStatusEl.hidden = !msg;
+          compareStatusEl.textContent = msg || "";
+        },
+      });
+    }, signal ? { signal } : undefined);
+
+    const synth = root.speechSynthesis;
+    if (synth && typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", renderAccents, signal ? { signal } : undefined);
+    }
+
+    renderAccents();
+
+    function update({ text, translation, respelling, syllables, mode: nextMode, defaultAccent } = {}) {
+      stopPlaying();
+      if (text !== undefined) currentText = String(text || "").trim();
+      if (translation !== undefined) currentTranslation = String(translation || "").trim();
+      if (respelling !== undefined) currentRespelling = String(respelling || "").trim();
+      if (syllables !== undefined) currentSyllables = String(syllables || "").trim();
+      if (defaultAccent) selectedAccent = defaultAccent;
+      const effectiveMode = nextMode || mode;
+      sylBtn.hidden = effectiveMode !== "word";
+      if (effectiveMode !== "word") {
+        syllableMode = false;
+        sylBtn.setAttribute("aria-pressed", "false");
+      }
+      compareStatusEl.hidden = true;
+      compareStatusEl.textContent = "";
+      renderAccents();
+    }
+
+    return { element: panel, play, stop: stopPlaying, update, render: renderAccents };
+  }
+
   let activeAbort = null;
   let activeRecognizer = null;
   let activeRefresh = null;
@@ -170,7 +471,9 @@
       else if (typeof activeRecognizer.stop === "function") activeRecognizer.stop();
       activeRecognizer = null;
     }
-    if (root.speechSynthesis) {
+    if (root.ReadBookVoices && typeof root.ReadBookVoices.cancelAll === "function") {
+      root.ReadBookVoices.cancelAll();
+    } else if (root.speechSynthesis) {
       try {
         root.speechSynthesis.cancel();
       } catch {
@@ -610,28 +913,34 @@
         wordPopover.appendChild(actions);
 
         const audioPanel = el(doc, "div", { className: "sp-pop-audio-panel", hidden: true });
-        const accents = Array.isArray(ex.audio_models) && ex.audio_models.length ? ex.audio_models : ["en-US", "en-GB"];
-        for (const acc of accents) {
-          const flag = voicesMod ? voicesMod.accentFlag(acc) : "";
-          const label = voicesMod ? voicesMod.accentLabel(acc) : acc;
-          const accBtn = el(doc, "button", { type: "button", className: "sp-pop-accent-btn" }, `${flag} ${label}`.trim());
-          accBtn.addEventListener("click", () => {
-            if (voicesMod) voicesMod.speakText(wordDisplay, { accent: acc, rate: 1 });
-          }, { signal });
-          audioPanel.appendChild(accBtn);
-        }
-        const slowWordBtn = el(doc, "button", { type: "button", className: "sp-pop-accent-btn" }, "🐢 Lento (0.85×)");
-        slowWordBtn.addEventListener("click", () => {
-          if (voicesMod) voicesMod.speakText(wordDisplay, { accent: ex.accent || "en-US", rate: 0.85 });
-        }, { signal });
-        audioPanel.appendChild(slowWordBtn);
+        const wordSayPanel = createSayItPanel(doc, {
+          title: "Escuchar cómo se dice",
+          text: wordDisplay,
+          translation: esText,
+          respelling,
+          syllables,
+          mode: "word",
+          defaultAccent: ex.accent || "en-US",
+          compact: true,
+          signal,
+          onCompare: ({ text: cmpText, accent: cmpAcc, playModel, setStatus }) => {
+            runCompareFlow({
+              targetText: cmpText,
+              accent: cmpAcc,
+              playModel,
+              setStatus,
+              updateMainCard: false,
+            });
+          },
+        });
+        audioPanel.appendChild(wordSayPanel.element);
         wordPopover.appendChild(audioPanel);
 
         listenBtn.addEventListener("click", () => {
           const nextHidden = !audioPanel.hidden;
           audioPanel.hidden = nextHidden;
           listenBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
-          if (voicesMod) voicesMod.speakText(wordDisplay, { accent: ex.accent || "en-US", rate: 1 });
+          if (!nextHidden) wordSayPanel.play();
           positionWordPopover(anchor);
         }, { signal });
 
@@ -663,6 +972,74 @@
       }
     }
     activeRefresh = updateCompletionBanner;
+
+    function runCompareFlow({ targetText, accent, playModel, setStatus, updateMainCard = true }) {
+      const caps = recMod?.capabilities
+        ? recMod.capabilities()
+        : { supported: Boolean(recMod && recMod.isSupported()), message: "" };
+      if (!caps.supported || !recMod) {
+        setStatus(caps.message || "El reconocimiento de voz no está disponible.");
+        return;
+      }
+      const startRec = () => {
+        setStatus("🎙️ Tu turno: habla ahora...");
+        if (activeRecognizer) {
+          if (typeof activeRecognizer.destroy === "function") activeRecognizer.destroy();
+          else activeRecognizer.stop();
+          activeRecognizer = null;
+        }
+        activeRecognizer = recMod.createListener({
+          lang: accent || "en-US",
+          onVolume: (level) => {
+            volumeMeter.value = Math.round(Math.max(0, Math.min(1, level)) * 100);
+          },
+          onFinal: ({ transcript, alternatives }) => {
+            const finalConfidence = Array.isArray(alternatives) && alternatives[0] && typeof alternatives[0].confidence === "number"
+              ? alternatives[0].confidence
+              : null;
+            const inputObj = { transcript, alternatives: alternatives || [], finalConfidence };
+            let res;
+            if (updateMainCard) {
+              textInput.value = transcript;
+              res = evaluateText(inputObj);
+            } else if (scoreMod) {
+              res = scoreMod.scoreUtterance(targetText, inputObj, { passThreshold: 70, level: lessonLevel });
+            }
+            const scoreVal = res ? res.score : 0;
+            setStatus(`Comparación: ${scoreVal}/100 · Lo que dijiste: «${transcript || "(silencio)"}»`);
+            if (activeRecognizer && typeof activeRecognizer.stop === "function") {
+              activeRecognizer.stop();
+            }
+          },
+          onError: ({ message }) => {
+            setStatus(message || "Error al grabar para comparar.");
+          },
+        });
+        activeRecognizer.start();
+      };
+
+      setStatus("🔊 Escuchando modelo...");
+      const handle = playModel(startRec);
+      if (!handle) startRec();
+    }
+
+    const mainSayPanel = createSayItPanel(doc, {
+      title: "Escuchar cómo se dice",
+      text: "",
+      translation: "",
+      mode: "phrase",
+      signal,
+      onCompare: ({ text: cmpText, accent: cmpAcc, playModel, setStatus }) => {
+        runCompareFlow({
+          targetText: cmpText,
+          accent: cmpAcc,
+          playModel,
+          setStatus,
+          updateMainCard: true,
+        });
+      },
+    });
+    controlsRow.appendChild(mainSayPanel.element);
 
     function speakCurrentModel(accentOverride, rate = 1) {
       if (!voicesMod) return;
@@ -859,6 +1236,19 @@
       volumeMeter.value = 0;
       micBtn.setAttribute("data-mic-state", "idle");
       micBtn.textContent = "🎙️ Grabar respuesta";
+      const currentEx = exercises[currentIdx];
+      const modeKind = singleWordDrill
+        ? "word"
+        : (sentences.length > 1 ? "text" : "phrase");
+      mainSayPanel.update({
+        text: activeTargetText,
+        translation: currentEx.translation_es || currentEx.es || currentEx.prompt_es || "",
+        mode: modeKind,
+        defaultAccent: currentEx.accent || "en-US",
+      });
+      if (!lexiconCache) {
+        loadLexicon(doc).then(() => mainSayPanel.render());
+      }
     }
 
     function renderExercise() {
@@ -888,20 +1278,7 @@
       translationBtn.setAttribute("aria-expanded", "false");
       translationBtn.textContent = "Mostrar traducción";
 
-      clearNode(controlsRow);
-      const models = Array.isArray(ex.audio_models) && ex.audio_models.length ? ex.audio_models : [ex.accent || "en-US"];
-      for (const acc of models) {
-        const flag = voicesMod ? voicesMod.accentFlag(acc) : "";
-        const label = voicesMod ? voicesMod.accentLabel(acc) : acc;
-        const playBtn = el(doc, "button", { type: "button" }, `🔊 Modelo ${flag} ${label}`.trim());
-        playBtn.addEventListener("click", () => speakCurrentModel(acc, 1), { signal });
-        controlsRow.appendChild(playBtn);
-      }
 
-      const slowRate = Number(ex.slow_rate) || 0.85;
-      const slowBtn = el(doc, "button", { type: "button" }, `🐢 Lento (${slowRate}×)`);
-      slowBtn.addEventListener("click", () => speakCurrentModel(ex.accent || "en-US", slowRate), { signal });
-      controlsRow.appendChild(slowBtn);
 
       hintBox.textContent = ex.hints_es || "";
       hintBox.hidden = true;
@@ -1204,6 +1581,7 @@
 
     root.addEventListener("scroll", () => positionWordPopover(activePopoverAnchor), { passive: true, signal });
     root.addEventListener("resize", () => positionWordPopover(activePopoverAnchor), { passive: true, signal });
+    root.addEventListener("pagehide", stop, { signal });
 
     renderExercise();
     return { stop, refreshProgress };
@@ -1221,5 +1599,6 @@
     mount,
     stop,
     refreshProgress,
+    createSayItPanel,
   };
 });

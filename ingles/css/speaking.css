@@ -599,3 +599,142 @@
     animation: none;
   }
 }
+
+/* Panel "Escuchar cómo se dice" */
+.sp-say-panel [hidden] {
+  display: none;
+}
+
+.sp-say-panel {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: .75rem .9rem;
+  border-radius: .65rem;
+  border: 1px solid var(--control-border, var(--border));
+  background: var(--code-card-bg);
+}
+
+.sp-say-panel.is-compact {
+  padding: .6rem .7rem;
+  font-size: .85rem;
+}
+
+.sp-say-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.sp-say-title {
+  font-size: .92rem;
+  color: var(--fg);
+}
+
+.sp-say-accents,
+.sp-say-speed-row,
+.sp-say-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+}
+
+.sp-say-accent-btn,
+.sp-say-speed-btn,
+.sp-say-syllable-btn,
+.sp-say-mute-btn,
+.sp-say-play-btn,
+.sp-say-stop-btn,
+.sp-say-compare-btn {
+  min-height: 36px;
+  padding: .3rem .65rem;
+  border-radius: .45rem;
+  border: 1px solid var(--control-border, var(--border));
+  background: var(--bg);
+  color: var(--fg);
+  font-size: .84rem;
+  cursor: pointer;
+}
+
+.sp-say-panel [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--callout-bg);
+  font-weight: 700;
+}
+
+.sp-say-compare-btn.is-primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.sp-say-voice-status {
+  margin: 0;
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.sp-say-volume-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  font-size: .84rem;
+  color: var(--fg);
+}
+
+.sp-say-volume-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.sp-say-volume {
+  accent-color: var(--accent);
+}
+
+.sp-say-volume-value {
+  font-variant-numeric: tabular-nums;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.sp-say-guide {
+  padding: .5rem .65rem;
+  border-radius: .5rem;
+  background: var(--bg);
+  border: 1px solid var(--control-border, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  font-size: .84rem;
+}
+
+.sp-say-guide p {
+  margin: 0;
+}
+
+.sp-say-guide-accent {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.sp-say-guide-respelling {
+  color: var(--fg);
+}
+
+.sp-say-guide-translation {
+  color: var(--muted);
+}
+
+.sp-say-compare-status {
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--fg);
+}

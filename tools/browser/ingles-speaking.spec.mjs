@@ -65,6 +65,31 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
         this._emit("end", {});
       }
     }
+    const synth = new EventTarget();
+    Object.assign(synth, {
+      paused: false,
+      voices: [
+        { name: "US Voice", lang: "en-US", localService: true, default: true },
+        { name: "GB Voice", lang: "en-GB", localService: true, default: false },
+      ],
+      calls: [],
+      cancels: 0,
+      getVoices() { return this.voices; },
+      speak(utt) {
+        this.calls.push(utt);
+        if (typeof utt.onend === "function") {
+          setTimeout(() => utt.onend(), 25);
+        }
+      },
+      cancel() { this.cancels += 1; },
+      pause() { this.paused = true; },
+      resume() { this.paused = false; },
+    });
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    window.SpeechSynthesisUtterance = class {
+      constructor(t) { this.text = t; }
+    };
+
     window.SpeechRecognition = FakeBrowserSpeechRecognition;
     window.webkitSpeechRecognition = FakeBrowserSpeechRecognition;
   });
@@ -148,7 +173,10 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
 
   await pop.locator(".sp-pop-listen-btn").click();
   await expect(pop.locator(".sp-pop-audio-panel")).toBeVisible();
-  await expect(pop.locator(".sp-pop-accent-btn")).toHaveCount(3);
+  await expect(pop.locator(".sp-pop-accent-btn")).toHaveCount(2);
+  await expect(pop.locator(".sp-say-syllable-btn")).toBeVisible();
+  await pop.locator(".sp-say-syllable-btn").click();
+  await expect(pop.locator(".sp-say-syllable-btn")).toHaveAttribute("aria-pressed", "true");
 
   // Mini ejercicio: practicar solo esta palabra (3 veces seguidas)
   await pop.locator(".sp-pop-drill-btn").click();
@@ -163,6 +191,31 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect(card.locator(".sp-word-drill-banner")).toBeHidden();
   await expect(words).toHaveCount(5);
 
+  // Panel principal "Escuchar cómo se dice": acentos disponibles, simulados, velocidad, volumen/mute y Comparar
+  const mainPanel = card.locator(".speaking-controls .sp-say-panel");
+  await expect(mainPanel).toBeVisible();
+  await expect(mainPanel.locator(".sp-say-accent-btn")).toHaveCount(2);
+  await expect(mainPanel.locator(".sp-say-voice-status")).toContainText("EE. UU. (en-US): voz nativa");
+  await expect(mainPanel.locator(".sp-say-voice-status")).toContainText("Irlanda (en-IE): acento simulado");
+  await expect(mainPanel.locator(".sp-say-guide-respelling")).toContainText("Cómo decirlo:");
+  await expect(mainPanel.locator(".sp-say-guide-translation")).toContainText("Traducción:");
+
+  await mainPanel.getByRole("button", { name: "0.6×" }).click();
+  await expect(mainPanel.getByRole("button", { name: "0.6×" })).toHaveAttribute("aria-pressed", "true");
+
+  const volSlider = mainPanel.getByRole("slider", { name: "Volumen" });
+  const muteBtn = mainPanel.getByRole("button", { name: "Silenciar audio" });
+  await volSlider.fill("40");
+  await expect(volSlider).toHaveAttribute("aria-valuetext", "40%");
+  await muteBtn.click();
+  await expect(muteBtn).toHaveAttribute("aria-pressed", "true");
+  await muteBtn.click();
+  await expect(muteBtn).toHaveAttribute("aria-pressed", "false");
+  await expect(volSlider).toHaveValue("40");
+
+  await mainPanel.locator(".sp-say-compare-btn").click();
+  await expect(mainPanel.locator(".sp-say-compare-status")).toContainText("Comparación: 70/100");
+
   // Re-evaluar y probar "Solo palabras rojas"
   await micBtn.click();
   await expect(summary).toBeVisible();
@@ -173,6 +226,9 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect(words.nth(0)).toHaveText("is");
   await expect(words.nth(0)).toHaveAttribute("data-state", "pending");
 
-  await page.goto("/index.html#portada");
+  const cancelsBeforeNav = await page.evaluate(() => speechSynthesis.cancels);
+  await page.evaluate(() => { location.hash = "#portada"; });
+  await expect(card).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => speechSynthesis.cancels)).toBeGreaterThan(cancelsBeforeNav);
   await expect(card).toHaveCount(0);
 });

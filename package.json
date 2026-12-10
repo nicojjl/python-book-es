@@ -52,7 +52,7 @@
     "setup:offline": "node tools/download-pyodide-local.mjs",
     "test:browser": "playwright test",
     "test:ingles:listening": "node ingles/tools/validate-listening.mjs",
-    "test:ingles:speaking": "node ingles/tools/validate-speaking.mjs && node ingles/tools/test-speaking-score.mjs && node tools/build-speaking-lexicon.mjs --check && node ingles/tools/test-speaking-lexicon.mjs",
+    "test:ingles:speaking": "node ingles/tools/validate-speaking.mjs && node ingles/tools/test-speaking-score.mjs && node tools/build-speaking-lexicon.mjs --check && node ingles/tools/test-speaking-lexicon.mjs && node ingles/tools/test-tts-voices.mjs",
     "test:anim": "node tools/test-anim.mjs",
     "test:budget": "node tools/test-budget.mjs",
     "test:ingles:speech": "node ingles/tools/test-speech-recognition.mjs"
