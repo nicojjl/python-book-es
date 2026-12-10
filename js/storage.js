@@ -25,6 +25,8 @@
     EVAL_HINTS: { key: "pybook_hints_v1", group: "hints", exportable: true },
     EVAL_LEITNER: { key: "pybook_leitner_v1", group: "progress", exportable: true },
     MISCONCEPTIONS: { key: "pybook_misconceptions_v1", group: "progress", exportable: true },
+    WEEKLY_GOAL: { key: "pybook_weekly_goal_v1", group: "progress", exportable: true },
+    PROJECT_CHECKS: { key: "pybook_project_checks_v1", group: "progress", exportable: true },
     SCHEMA_VERSION: { key: "pybook_schema_version", group: "misc", exportable: false },
     BACKUP_META: { key: "pybook_backup_meta_v1", group: "misc", exportable: false },
   };

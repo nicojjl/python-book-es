@@ -196,6 +196,45 @@ print("Historial vacio:", resumir_seguro([]))</textarea>
 <h2>Desafío Problem Set 10 (Ruta Datos · 10 casos)</h2>
 <div class="exercise-mount" data-exercise-id="ej-pset-mdatos"></div>
 
+      <section class="project-review-kit" data-project-id="minibanco-v10" aria-label="Revisión, pruebas propias y depuración">
+        <h2>Revisión, 2 pruebas propias y depuración (Mini Banco v10 (Datos y Decimal))</h2>
+
+        <h3>1. Rúbrica de autoevaluación</h3>
+        <ul class="project-rubric-list">
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v10-funciona" /> <strong>Funciona:</strong> cumple la especificación y los casos límite sin efectos secundarios.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v10-legible" /> <strong>Legible:</strong> nombres descriptivos, funciones cortas y estilo PEP 8 limpio.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v10-probado" /> <strong>Probado:</strong> tus 2 pruebas propias y el juez oficial pasan sin trampas.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v10-errores" /> <strong>Manejo de errores:</strong> valida entradas inválidas y usa excepciones específicas.</label></li>
+        </ul>
+
+        <h3>2. Lista de revisión (code review · 5 preguntas)</h3>
+        <ol class="project-review-questions">
+          <li>¿Usas <code>Decimal</code> (desde texto) para todos los montos monetarios en lugar de <code>float</code>?</li>
+          <li>¿Lees CSV con <code>csv.DictReader</code> manejando comillas y encabezados correctamente?</li>
+          <li>¿Descartas filas corruptas o duplicadas reportando el conteo sin abortar todo el lote?</li>
+          <li>¿Ordenas las claves antes de agrupar con <code>itertools.groupby</code>?</li>
+          <li>¿Calculas media y mediana con <code>statistics</code> y desempates deterministas?</li>
+        </ol>
+
+        <h3>3. Paso previo: escribe 2 pruebas propias</h3>
+        <p>Antes de ejecutar el juez oficial, redacta 2 aserciones que tu solución deba cumplir:</p>
+        <textarea class="project-own-tests-input" rows="3" aria-label="Escribe 2 pruebas propias para Mini Banco v10 (Datos y Decimal)" placeholder="assert Decimal('0.1') + Decimal('0.2') == Decimal('0.3')&#10;assert resumen['descartadas'] == 1"></textarea>
+        <div class="project-own-tests-actions">
+          <button type="button" class="code-btn project-own-tests-btn">✓ Guardar 2 pruebas propias</button>
+          <span class="project-own-tests-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3>4. Bug sutil para cazar con el depurador paso a paso</h3>
+        <p>Copia este fragmento en un editor con <code>🔍 Paso a paso</code> e identifica por qué falla en un caso límite:</p>
+        <pre><code>from itertools import groupby
+datos = [("B", 10), ("A", 20), ("B", 30)]
+res = {k: sum(v for _, v in g) for k, g in groupby(datos, key=lambda x: x[0])}</code></pre>
+        <details class="project-bug-hint">
+          <summary>Pista de depuración paso a paso</summary>
+          <p>Paso a paso verás que <code>groupby</code> solo agrupa elementos adyacentes: <code>'B'</code> aparece dos veces y el diccionario sobrescribe <code>10</code> con <code>30</code> (total <code>30</code> en vez de <code>40</code>). Ordena primero con <code>sorted(datos, key=lambda x: x[0])</code>.</p>
+        </details>
+      </section>
+
   </main>
 </body>
 </html>

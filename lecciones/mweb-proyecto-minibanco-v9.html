@@ -230,6 +230,46 @@ con.close()</textarea>
 <h2>Desafío Problem Set 9 (Ruta Web y APIs · 10 casos)</h2>
 <div class="exercise-mount" data-exercise-id="ej-pset-mweb"></div>
 
+      <section class="project-review-kit" data-project-id="minibanco-v9" aria-label="Revisión, pruebas propias y depuración">
+        <h2>Revisión, 2 pruebas propias y depuración (Mini Banco v9 (API y validación HTTP))</h2>
+
+        <h3>1. Rúbrica de autoevaluación</h3>
+        <ul class="project-rubric-list">
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v9-funciona" /> <strong>Funciona:</strong> cumple la especificación y los casos límite sin efectos secundarios.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v9-legible" /> <strong>Legible:</strong> nombres descriptivos, funciones cortas y estilo PEP 8 limpio.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v9-probado" /> <strong>Probado:</strong> tus 2 pruebas propias y el juez oficial pasan sin trampas.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v9-errores" /> <strong>Manejo de errores:</strong> valida entradas inválidas y usa excepciones específicas.</label></li>
+        </ul>
+
+        <h3>2. Lista de revisión (code review · 5 preguntas)</h3>
+        <ol class="project-review-questions">
+          <li>¿Validas métodos, rutas y cuerpo JSON devolviendo códigos HTTP semánticos (<code>400</code>, <code>404</code>, <code>409</code>, <code>422</code>)?</li>
+          <li>¿Evitas construir JSON concatenando strings manualmente y usas siempre <code>json.dumps</code>?</li>
+          <li>¿Verificas que un monto booleano (<code>True</code>/<code>False</code>) no pase como entero válido?</li>
+          <li>¿Nunca expones trazas internas ni secretos en las respuestas de error al cliente?</li>
+          <li>¿Una petición inválida (<code>409</code> o <code>422</code>) deja intacto el estado almacenado?</li>
+        </ol>
+
+        <h3>3. Paso previo: escribe 2 pruebas propias</h3>
+        <p>Antes de ejecutar el juez oficial, redacta 2 aserciones que tu solución deba cumplir:</p>
+        <textarea class="project-own-tests-input" rows="3" aria-label="Escribe 2 pruebas propias para Mini Banco v9 (API y validación HTTP)" placeholder="assert resp_409['status'] == 409&#10;assert resp_bool['status'] == 422"></textarea>
+        <div class="project-own-tests-actions">
+          <button type="button" class="code-btn project-own-tests-btn">✓ Guardar 2 pruebas propias</button>
+          <span class="project-own-tests-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3>4. Bug sutil para cazar con el depurador paso a paso</h3>
+        <p>Copia este fragmento en un editor con <code>🔍 Paso a paso</code> e identifica por qué falla en un caso límite:</p>
+        <pre><code>def validar_monto(valor):
+    if isinstance(valor, (int, float)) and valor > 0:
+        return True
+    return False</code></pre>
+        <details class="project-bug-hint">
+          <summary>Pista de depuración paso a paso</summary>
+          <p>En Python <code>isinstance(True, int)</code> es <code>True</code> porque <code>bool</code> hereda de <code>int</code>. Paso a paso verás que <code>validar_monto(True)</code> devuelve <code>True</code>. Descarta primero <code>isinstance(valor, bool)</code>.</p>
+        </details>
+      </section>
+
   </main>
 </body>
 </html>

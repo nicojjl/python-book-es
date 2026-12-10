@@ -223,6 +223,7 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4f711af73be0bc9fd4eb --> |
 | `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4c2a8f54cb042a8c8282 --> |
 
-| `js/app/render.js:487` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:23a12222dc58ee117adf --> |
-| `js/app/render.js:640` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:814e2f3b22d261d90668 --> |
 | `js/backup.js:611` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:5317f15fd9e130b40208 --> |
+
+| `js/app/render.js:489` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:684cd11c10288b392f31 --> |
+| `js/app/render.js:713` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:d7c77cf9937de992105d --> |

@@ -1,0 +1,389 @@
+[
+  {
+    "id": "variable",
+    "term": "variable",
+    "en": "variable",
+    "definition": "Nombre simbólico que referencia un valor almacenado en memoria.",
+    "example": "nombre = 'Ana'",
+    "lesson": "m1-leccion-2",
+    "lessonTitle": "Lección 2. Variables"
+  },
+  {
+    "id": "cadena",
+    "term": "cadena de texto",
+    "en": "string",
+    "definition": "Secuencia inmutable de caracteres Unicode delimitada por comillas.",
+    "example": "saludo = 'Hola'",
+    "lesson": "m2-leccion-1",
+    "lessonTitle": "Lección 1. ¿Qué es una lista?"
+  },
+  {
+    "id": "entero",
+    "term": "entero",
+    "en": "integer",
+    "definition": "Número sin parte decimal de precisión arbitraria en Python.",
+    "example": "edad = 21",
+    "lesson": "m2-leccion-1",
+    "lessonTitle": "Lección 1. ¿Qué es una lista?"
+  },
+  {
+    "id": "flotante",
+    "term": "flotante",
+    "en": "float",
+    "definition": "Número en coma flotante de doble precisión para representar decimales.",
+    "example": "precio = 19.95",
+    "lesson": "m2-leccion-1",
+    "lessonTitle": "Lección 1. ¿Qué es una lista?"
+  },
+  {
+    "id": "booleano",
+    "term": "booleano",
+    "en": "boolean",
+    "definition": "Tipo lógico con exactamente dos valores posibles: True o False.",
+    "example": "activo = True",
+    "lesson": "m3-leccion-1",
+    "lessonTitle": "Lección 1. Recorrer una lista con un bucle for"
+  },
+  {
+    "id": "condicional",
+    "term": "condicional",
+    "en": "conditional",
+    "definition": "Estructura if/elif/else que ejecuta ramas distintas según una condición.",
+    "example": "if x > 0:\n    print('positivo')",
+    "lesson": "m3-leccion-2",
+    "lessonTitle": "Lección 2. Evitar errores de indentación"
+  },
+  {
+    "id": "bucle-for",
+    "term": "bucle for",
+    "en": "for loop",
+    "definition": "Estructura que recorre los elementos de cualquier objeto iterable.",
+    "example": "for n in [1, 2, 3]:\n    print(n)",
+    "lesson": "m4-leccion-1",
+    "lessonTitle": "Lección 1. Un ejemplo simple"
+  },
+  {
+    "id": "bucle-while",
+    "term": "bucle while",
+    "en": "while loop",
+    "definition": "Repetición controlada por una condición booleana evaluada en cada vuelta.",
+    "example": "while n > 0:\n    n -= 1",
+    "lesson": "m6-leccion-1",
+    "lessonTitle": "Lección 1. Cómo funciona la función input()"
+  },
+  {
+    "id": "lista",
+    "term": "lista",
+    "en": "list",
+    "definition": "Colección ordenada y mutable que admite elementos de cualquier tipo.",
+    "example": "nums = [10, 20, 30]",
+    "lesson": "m3-leccion-1",
+    "lessonTitle": "Lección 1. Recorrer una lista con un bucle for"
+  },
+  {
+    "id": "tupla",
+    "term": "tupla",
+    "en": "tuple",
+    "definition": "Secuencia ordenada e inmutable útil para agrupar valores fijos.",
+    "example": "punto = (3, 4)",
+    "lesson": "m6-leccion-2",
+    "lessonTitle": "Lección 2. Introducción a los bucles while"
+  },
+  {
+    "id": "diccionario",
+    "term": "diccionario",
+    "en": "dictionary",
+    "definition": "Colección de pares clave-valor indexada por claves hashables únicas.",
+    "example": "edad = {'Ana': 25}",
+    "lesson": "m7-leccion-1",
+    "lessonTitle": "Lección 1. Definir una función"
+  },
+  {
+    "id": "conjunto",
+    "term": "conjunto",
+    "en": "set",
+    "definition": "Colección no ordenada de elementos únicos sin duplicados.",
+    "example": "unicos = {1, 2, 3}",
+    "lesson": "m7-leccion-3",
+    "lessonTitle": "Lección 3. Valores de retorno"
+  },
+  {
+    "id": "rebanado",
+    "term": "rebanado",
+    "en": "slicing",
+    "definition": "Subsecuencia extraída con la sintaxis inicio:fin:paso excluyendo el fin.",
+    "example": "letras[1:4]",
+    "lesson": "m2-leccion-3",
+    "lessonTitle": "Lección 3. Organizar una lista"
+  },
+  {
+    "id": "funcion",
+    "term": "función",
+    "en": "function",
+    "definition": "Bloque reutilizable definido con def que recibe parámetros y retorna un valor.",
+    "example": "def doble(x):\n    return x * 2",
+    "lesson": "m5-leccion-1",
+    "lessonTitle": "Lección 1. Un diccionario simple"
+  },
+  {
+    "id": "retorno",
+    "term": "valor de retorno",
+    "en": "return value",
+    "definition": "Resultado devuelto por una función al invocarla; sin return devuelve None.",
+    "example": "return total * 1.19",
+    "lesson": "m5-leccion-2",
+    "lessonTitle": "Lección 2. Trabajar con diccionarios"
+  },
+  {
+    "id": "alcance",
+    "term": "alcance",
+    "en": "scope",
+    "definition": "Región del programa donde un nombre de variable es visible y accesible.",
+    "example": "local vs. global",
+    "lesson": "m5-leccion-3",
+    "lessonTitle": "Lección 3. Recorrer un diccionario"
+  },
+  {
+    "id": "argumento-mutable",
+    "term": "argumento por defecto mutable",
+    "en": "mutable default argument",
+    "definition": "Lista o dict en def que se comparte entre llamadas si no se usa None.",
+    "example": "def f(items=None):",
+    "lesson": "m5-leccion-4",
+    "lessonTitle": "Lección 4. Anidamiento, referencias y copias"
+  },
+  {
+    "id": "aliasing",
+    "term": "aliasing",
+    "en": "aliasing",
+    "definition": "Dos variables que apuntan al mismo objeto mutable en memoria.",
+    "example": "b = a; b.append(1)",
+    "lesson": "m5-leccion-4",
+    "lessonTitle": "Lección 4. Anidamiento, referencias y copias"
+  },
+  {
+    "id": "inmutabilidad",
+    "term": "inmutabilidad",
+    "en": "immutability",
+    "definition": "Propiedad de objetos como str o tuple cuyo contenido no cambia tras crearse.",
+    "example": "s = 'hola'.upper()",
+    "lesson": "m2-leccion-2",
+    "lessonTitle": "Lección 2. Cambiar, agregar y eliminar elementos"
+  },
+  {
+    "id": "excepcion",
+    "term": "excepción",
+    "en": "exception",
+    "definition": "Evento de error en tiempo de ejecución que puede capturarse con try/except.",
+    "example": "except ValueError:",
+    "lesson": "m9-leccion-2",
+    "lessonTitle": "Lección 2. Escribir en un archivo"
+  },
+  {
+    "id": "gestor-contexto",
+    "term": "gestor de contexto",
+    "en": "context manager",
+    "definition": "Objeto usado con with que garantiza liberar recursos al salir del bloque.",
+    "example": "with open('a.txt') as f:",
+    "lesson": "m8-leccion-1",
+    "lessonTitle": "Lección 1. Crear y usar una clase"
+  },
+  {
+    "id": "clase",
+    "term": "clase",
+    "en": "class",
+    "definition": "Plantilla que define atributos y métodos compartidos por sus instancias.",
+    "example": "class Cuenta:\n    pass",
+    "lesson": "m8-leccion-1",
+    "lessonTitle": "Lección 1. Crear y usar una clase"
+  },
+  {
+    "id": "instancia",
+    "term": "instancia",
+    "en": "instance",
+    "definition": "Objeto concreto creado al llamar a una clase como constructor.",
+    "example": "c = Cuenta('Ana')",
+    "lesson": "m8-leccion-1",
+    "lessonTitle": "Lección 1. Crear y usar una clase"
+  },
+  {
+    "id": "herencia",
+    "term": "herencia",
+    "en": "inheritance",
+    "definition": "Mecanismo por el cual una subclase extiende métodos y atributos de otra.",
+    "example": "class Hija(Base):",
+    "lesson": "m8-leccion-4",
+    "lessonTitle": "Lección 4. Importar clases"
+  },
+  {
+    "id": "encapsulacion",
+    "term": "encapsulación",
+    "en": "encapsulation",
+    "definition": "Ocultar detalles internos exponiendo una interfaz controlada mediante @property.",
+    "example": "@property\ndef saldo(self): ...",
+    "lesson": "m13-leccion-2",
+    "lessonTitle": "Lección 3. Propiedades y tipos de métodos"
+  },
+  {
+    "id": "dataclass",
+    "term": "dataclass",
+    "en": "dataclass",
+    "definition": "Decorador que genera __init__, __repr__ y __eq__ automáticamente en clases de datos.",
+    "example": "@dataclass(frozen=True)\nclass Punto: x: int",
+    "lesson": "m13-leccion-4",
+    "lessonTitle": "Lección 6. Clases de datos (@dataclass) y __slots__"
+  },
+  {
+    "id": "prueba-unitaria",
+    "term": "prueba unitaria",
+    "en": "unit test",
+    "definition": "Verificación automatizada de una unidad aislada de código mediante aserciones.",
+    "example": "self.assertEqual(suma(2, 3), 5)",
+    "lesson": "m10-leccion-1",
+    "lessonTitle": "Lección 1. Probar una función"
+  },
+  {
+    "id": "comprension",
+    "term": "comprensión de listas",
+    "en": "list comprehension",
+    "definition": "Sintaxis concisa para construir listas aplicando expresiones y filtros.",
+    "example": "[x * 2 for x in nums if x > 0]",
+    "lesson": "m11-leccion-2",
+    "lessonTitle": "Lección 2. Comprensiones y conjuntos"
+  },
+  {
+    "id": "generador",
+    "term": "generador",
+    "en": "generator",
+    "definition": "Función con yield que produce valores bajo demanda sin cargarlos todos en memoria.",
+    "example": "def pares():\n    yield 2",
+    "lesson": "m12-leccion-4",
+    "lessonTitle": "Lección 4. Generadores e iteradores"
+  },
+  {
+    "id": "decorador",
+    "term": "decorador",
+    "en": "decorator",
+    "definition": "Función de orden superior aplicada con @ que envuelve o extiende otra función.",
+    "example": "@functools.wraps(fn)",
+    "lesson": "m12-leccion-3",
+    "lessonTitle": "Lección 3. Decoradores"
+  },
+  {
+    "id": "lambda",
+    "term": "función lambda",
+    "en": "lambda function",
+    "definition": "Función anónima de una sola expresión útil como clave de ordenamiento.",
+    "example": "sorted(xs, key=lambda x: x[1])",
+    "lesson": "m12-leccion-1",
+    "lessonTitle": "Lección 1. Funciones como objetos"
+  },
+  {
+    "id": "complejidad",
+    "term": "complejidad temporal",
+    "en": "time complexity",
+    "definition": "Crecimiento del número de operaciones respecto al tamaño de entrada (Big-O).",
+    "example": "O(n log n)",
+    "lesson": "m16-leccion-1",
+    "lessonTitle": "Lección 1. Complejidad (Big-O)"
+  },
+  {
+    "id": "busqueda-binaria",
+    "term": "búsqueda binaria",
+    "en": "binary search",
+    "definition": "Búsqueda O(log n) en secuencias ordenadas dividiendo el rango a la mitad.",
+    "example": "mid = (izq + der) // 2",
+    "lesson": "m16-leccion-3",
+    "lessonTitle": "Lección 4. Búsqueda y ordenamiento"
+  },
+  {
+    "id": "recursividad",
+    "term": "recursividad",
+    "en": "recursion",
+    "definition": "Función que se llama a sí misma reduciendo el problema hacia un caso base.",
+    "example": "if n <= 1: return 1",
+    "lesson": "m16-leccion-5",
+    "lessonTitle": "Lección 6. Grafos (BFS y DFS)"
+  },
+  {
+    "id": "programacion-dinamica",
+    "term": "programación dinámica",
+    "en": "dynamic programming",
+    "definition": "Técnica que guarda subproblemas resueltos (memoización o tabla) para no repetirlos.",
+    "example": "dp[i] = dp[i-1] + dp[i-2]",
+    "lesson": "m16-l7",
+    "lessonTitle": "Lección 7. Recursión, programación dinámica y patrones"
+  },
+  {
+    "id": "regex",
+    "term": "expresión regular",
+    "en": "regular expression",
+    "definition": "Patrón de texto compilado con re para buscar, validar o extraer subcadenas.",
+    "example": "re.compile(r'(?P<id>\\d+)')",
+    "lesson": "m17-leccion-2",
+    "lessonTitle": "Lección 3. Expresiones regulares I: patrones y búsqueda"
+  },
+  {
+    "id": "normalizacion-unicode",
+    "term": "normalización Unicode",
+    "en": "Unicode normalization",
+    "definition": "Conversión a forma canónica NFC o NFD para comparar textos con tildes.",
+    "example": "unicodedata.normalize('NFC', s)",
+    "lesson": "m17-leccion-1",
+    "lessonTitle": "Lección 1. Texto, Unicode y bytes"
+  },
+  {
+    "id": "corrutina",
+    "term": "corrutina",
+    "en": "coroutine",
+    "definition": "Función async def cuya ejecución puede suspenderse con await sin bloquear el hilo.",
+    "example": "async def leer():\n    await asyncio.sleep(0.1)",
+    "lesson": "m18-leccion-4",
+    "lessonTitle": "Lección 4. Programación asíncrona I: corrutinas y bucle de eventos"
+  },
+  {
+    "id": "condicion-carrera",
+    "term": "condición de carrera",
+    "en": "race condition",
+    "definition": "Fallo cuando tareas concurrentes leen y escriben estado compartido sin sincronización.",
+    "example": "async with lock:",
+    "lesson": "m18-l5",
+    "lessonTitle": "Lección 5. Programación asíncrona II: tareas, semáforos, colas y cancelación"
+  },
+  {
+    "id": "transaccion-sql",
+    "term": "transacción SQL",
+    "en": "SQL transaction",
+    "definition": "Conjunto de operaciones atómicas que se confirman juntas o se revierten ante fallo.",
+    "example": "with con:\n    con.execute(...)",
+    "lesson": "mdb-leccion-3",
+    "lessonTitle": "Lección 3. INSERT, UPDATE, DELETE, parámetros e inyección SQL"
+  },
+  {
+    "id": "inyeccion-sql",
+    "term": "inyección SQL",
+    "en": "SQL injection",
+    "definition": "Vulnerabilidad por concatenar entradas en SQL en lugar de usar parámetros ?.",
+    "example": "con.execute('... WHERE id = ?', (x,))",
+    "lesson": "mdb-leccion-2",
+    "lessonTitle": "Lección 2. SELECT, filtros, orden y agregaciones"
+  },
+  {
+    "id": "decimal",
+    "term": "Decimal",
+    "en": "Decimal",
+    "definition": "Tipo numérico exacto en base 10 imprescindible para cálculos financieros.",
+    "example": "Decimal('0.1') + Decimal('0.2')",
+    "lesson": "mdatos-leccion-2",
+    "lessonTitle": "Lección 2. Limpiar datos: faltantes, duplicados y normalización"
+  },
+  {
+    "id": "idempotencia",
+    "term": "idempotencia",
+    "en": "idempotency",
+    "definition": "Propiedad de una operación que produce el mismo resultado aunque se ejecute varias veces.",
+    "example": "exportar() == exportar()",
+    "lesson": "mportafolio-guia",
+    "lessonTitle": "Proyecto Final de Portafolio: Integración Profesional en Python"
+  }
+]

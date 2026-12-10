@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -71,3 +72,19 @@ if (res.status !== 0 || !res.stdout.includes("MINI_BANCO_CHAIN_M13_TO_V10_OK")) 
   process.exit(1);
 }
 console.log(`✅ ${res.stdout.trim()}`);
+
+// D10: Verificación de data/glossary.json
+{
+  const glossPath = path.join(ROOT, "data/glossary.json");
+  assert.ok(fs.existsSync(glossPath), "Falta data/glossary.json");
+  const terms = JSON.parse(fs.readFileSync(glossPath, "utf8"));
+  assert.ok(Array.isArray(terms) && terms.length >= 30, "data/glossary.json debe tener al menos 30 términos");
+  const seenIds = new Set();
+  for (const t of terms) {
+    assert.ok(t.id && t.term && t.en && t.definition && t.example && t.lesson, `Término incompleto en glossary.json: ${t?.id}`);
+    assert.ok(!seenIds.has(t.id), `ID duplicado en glossary.json: ${t.id}`);
+    seenIds.add(t.id);
+    assert.ok(validIds.has(t.lesson), `Lección fuente inexistente en glossary.json (${t.id}): ${t.lesson}`);
+  }
+  console.log(`✅ Glosario contextual verificado: ${terms.length} términos, 0 enlaces rotos.`);
+}

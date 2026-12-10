@@ -1000,7 +1000,7 @@
       ]
     },
     "m13-proyecto-minibanco": {
-      "htmlSha256": "6f6802fff9240daa08079f52eeb83c018f16069c3cdb256901dc932c0fd94d7e",
+      "htmlSha256": "bfeda72396264e564d24a1b96d278def588850f46e49e232ac5ff01f974d6fee",
       "widgets": [
         "exercise:ej-m13-mb-1",
         "exercise:ej-m13-mb-2",
@@ -1064,7 +1064,7 @@
       ]
     },
     "m14-proyecto-minibanco-v2": {
-      "htmlSha256": "a79237e51464003fae6c267a4a2c6b3188302c0891c7d891e1c78f007016cfcd",
+      "htmlSha256": "177b4d848f1a6b5bb13d8d34b9ab31211a7512e95d117088cd735aee5ccf2e63",
       "widgets": [
         "exercise:ej-m14-mb-1",
         "exercise:ej-m14-mb-2",
@@ -1137,7 +1137,7 @@
       ]
     },
     "m15-proyecto-minibanco-v3": {
-      "htmlSha256": "d9cfcb9a546bbefdea0d8e90ecb099508f2f8d61fb46137dd6f14259e5818d00",
+      "htmlSha256": "b4e889607fb5897855149883fe4a029ce8bd252ca20994ae85637789069caa05",
       "widgets": [
         "exercise:ej-m15-mb-1",
         "exercise:ej-m15-mb-2",
@@ -1227,7 +1227,7 @@
       ]
     },
     "m16-proyecto-minibanco-v4": {
-      "htmlSha256": "60446320a31c2f82bb9c4023887c1aba5fe9c99e01e415fe499f9db1956b68b8",
+      "htmlSha256": "2723c42ac4a0ba3eab6aa0f3bd866e9dfd394d396abdb0d01ca68ae006d19f2c",
       "widgets": [
         "exercise:ej-m16-mb-1",
         "exercise:ej-m16-mb-2",
@@ -1288,7 +1288,7 @@
       ]
     },
     "m17-proyecto-minibanco-v5": {
-      "htmlSha256": "b0daeedebccab0ade617ce6a1f178652d0feab1d65ac217edf69022a57eb1d87",
+      "htmlSha256": "81d3af08df612b410d59d2527f3f1bdc362baabce718306dc7b2ff00756d0c48",
       "widgets": [
         "exercise:ej-m17-mb-1",
         "exercise:ej-m17-mb-2",
@@ -1356,7 +1356,7 @@
       ]
     },
     "m18-proyecto-minibanco-v6": {
-      "htmlSha256": "3f20790a0ec9bfa0884a435382ca7d551a027d3ea194aac328f289053cae31c1",
+      "htmlSha256": "d60b8574da0f6673b9f4b7825f1608e09186efbb82d9fb4d596193c9d30305f9",
       "widgets": [
         "exercise:ej-m18-mb-1",
         "exercise:ej-m18-mb-2",
@@ -1406,7 +1406,7 @@
       "widgets": []
     },
     "mdb-proyecto-minibanco-v7": {
-      "htmlSha256": "feabd3318c50d9cb5cd28993c94a908653cd5cfe9380923da8ced5f96b27540c",
+      "htmlSha256": "3a730e4073eab57dda75fbc3d578dae16b1c15cf7649b84731e90f49cbadf1d6",
       "widgets": [
         "exercise:ej-mdb-mb-1",
         "exercise:ej-mdb-mb-2",
@@ -1457,7 +1457,7 @@
       "widgets": []
     },
     "mauto-proyecto-minibanco-v8": {
-      "htmlSha256": "c7cf23bcec45a3f123db3737662e30ac9f4540447a36788577e1f16eabb336d0",
+      "htmlSha256": "cb5106eb22b52b81781d67f663821f115560cfee05f230247c55e5bba2f50e12",
       "widgets": [
         "exercise:ej-mauto-mb-1",
         "exercise:ej-mauto-mb-2",
@@ -1508,7 +1508,7 @@
       "widgets": []
     },
     "mweb-proyecto-minibanco-v9": {
-      "htmlSha256": "0ccab0d1bc0a1462223ad323a7a15e67dccc7e83eb4e3ecca0bd17195532282b",
+      "htmlSha256": "2feb632b6b92043c2823f2ca6320257d755378a7f9852f2a1ba00401a359cf5d",
       "widgets": [
         "exercise:ej-mweb-mb-1",
         "exercise:ej-mweb-mb-2",
@@ -1559,7 +1559,7 @@
       "widgets": []
     },
     "mdatos-proyecto-minibanco-v10": {
-      "htmlSha256": "badce9ed2e6f398a87c8447c025aeb52668bdf1b8b4e5abe7656cbb9893cba3c",
+      "htmlSha256": "469aefc163627ece354e43e538a9df4402811d0e82bcd96ea0d8520cf87de843",
       "widgets": [
         "exercise:ej-mdatos-mb-1",
         "exercise:ej-mdatos-mb-2",
@@ -1568,7 +1568,7 @@
       ]
     },
     "mportafolio-guia": {
-      "htmlSha256": "fcbb0804fceb382f40111e14827f4036545ff674de76af430699b23829763806",
+      "htmlSha256": "7e6790b870c766231352eb79ba7039809ffb695dcee61a4ded5ba6b5d09c4c4a",
       "widgets": [
         "exercise:ej-mportafolio-1",
         "exercise:ej-mportafolio-2",
@@ -2178,6 +2178,22 @@
       ".code-tab-btn:active:not(:disabled)",
       ".code-tab-btn:hover:not(:disabled)",
       ".code-tabs",
+      ".comp-bar-fill",
+      ".comp-bar-track",
+      ".comp-card",
+      ".comp-card-level",
+      ".comp-card-meta",
+      ".comp-card-title",
+      ".comp-cards-grid",
+      ".comp-goal-card",
+      ".comp-goal-card h2",
+      ".comp-goal-row",
+      ".comp-goal-select",
+      ".comp-goal-status",
+      ".comp-table",
+      ".comp-table td",
+      ".comp-table th",
+      ".comp-table-wrap",
       ".complete-btn",
       ".complete-btn.completed",
       ".complete-btn:active:not(:disabled)",
@@ -2275,6 +2291,19 @@
       ".fov-toggle-btn:hover .fov-pill",
       ".fov-toggle-btn[aria-expanded=\"true\"] .fov-pill",
       ".fov-value-badge",
+      ".glossary-card",
+      ".glossary-card-title",
+      ".glossary-filter-input",
+      ".glossary-grid",
+      ".glossary-pop-code",
+      ".glossary-pop-def",
+      ".glossary-pop-en",
+      ".glossary-pop-header",
+      ".glossary-pop-link",
+      ".glossary-popover",
+      ".glossary-term-btn",
+      ".glossary-term-btn:focus-visible",
+      ".glossary-term-btn:hover",
       ".hidden",
       ".hint-btn",
       ".hint-btn:focus-visible",
@@ -2568,6 +2597,13 @@
       ".predict-reveal.is-concealed",
       ".progress-bar-fill",
       ".progress-summary",
+      ".project-bug-hint",
+      ".project-own-tests-actions",
+      ".project-own-tests-input",
+      ".project-own-tests-status",
+      ".project-review-kit",
+      ".project-review-kit h2",
+      ".project-rubric-list",
       ".pset-badge",
       ".quiz-container",
       ".quiz-diagnostic-rec",

@@ -135,6 +135,54 @@ for n in (16, 256, 2048):
         </div>
       </section>
 
+      
+      <section class="project-review-kit" data-project-id="minibanco-v4" aria-label="Revisión, pruebas propias y depuración">
+        <h2>Revisión, 2 pruebas propias y depuración (Mini Banco v4 (Algoritmos y complejidad))</h2>
+
+        <h3>1. Rúbrica de autoevaluación</h3>
+        <ul class="project-rubric-list">
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v4-funciona" /> <strong>Funciona:</strong> cumple la especificación y los casos límite sin efectos secundarios.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v4-legible" /> <strong>Legible:</strong> nombres descriptivos, funciones cortas y estilo PEP 8 limpio.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v4-probado" /> <strong>Probado:</strong> tus 2 pruebas propias y el juez oficial pasan sin trampas.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v4-errores" /> <strong>Manejo de errores:</strong> valida entradas inválidas y usa excepciones específicas.</label></li>
+        </ul>
+
+        <h3>2. Lista de revisión (code review · 5 preguntas)</h3>
+        <ol class="project-review-questions">
+          <li>¿Las búsquedas repetidas por ID usan diccionario o búsqueda binaria en vez de recorrido lineal?</li>
+          <li>¿El algoritmo de ordenamiento propio evita atajos prohibidos y maneja listas vacías o de 1 elemento?</li>
+          <li>¿La cola de transacciones usa índices o estructura eficiente sin <code>pop(0)</code> repetido?</li>
+          <li>¿El desempate cuando dos cuentas tienen igual saldo es determinista?</li>
+          <li>¿La complejidad temporal se mantiene acotada cuando crecen las transacciones?</li>
+        </ol>
+
+        <h3>3. Paso previo: escribe 2 pruebas propias</h3>
+        <p>Antes de ejecutar el juez oficial, redacta 2 aserciones que tu solución deba cumplir:</p>
+        <textarea class="project-own-tests-input" rows="3" aria-label="Escribe 2 pruebas propias para Mini Banco v4 (Algoritmos y complejidad)" placeholder="assert buscar_cuenta_binaria([], 42) is None&#10;assert ordenar_cuentas([c1]) == [c1]"></textarea>
+        <div class="project-own-tests-actions">
+          <button type="button" class="code-btn project-own-tests-btn">✓ Guardar 2 pruebas propias</button>
+          <span class="project-own-tests-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3>4. Bug sutil para cazar con el depurador paso a paso</h3>
+        <p>Copia este fragmento en un editor con <code>🔍 Paso a paso</code> e identifica por qué falla en un caso límite:</p>
+        <pre><code>def buscar_id(cuentas_ordenadas, objetivo):
+    izq, der = 0, len(cuentas_ordenadas)
+    while izq < der:
+        mid = (izq + der) // 2
+        if cuentas_ordenadas[mid] == objetivo:
+            return mid
+        if cuentas_ordenadas[mid] < objetivo:
+            izq = mid
+        else:
+            der = mid
+    return -1</code></pre>
+        <details class="project-bug-hint">
+          <summary>Pista de depuración paso a paso</summary>
+          <p>Con el depurador verás que cuando <code>cuentas_ordenadas[mid] &lt; objetivo</code> y <code>der == izq + 1</code>, <code>izq = mid</code> no avanza y queda en bucle infinito. Usa <code>izq = mid + 1</code>.</p>
+        </details>
+      </section>
+
       <div class="lesson-summary">
         <h3>Checklist de autoevaluación (5 ítems)</h3>
         <ul>

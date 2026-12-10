@@ -19,7 +19,7 @@ export function computeSwPayload({ extraHashSalt = "" } = {}) {
   vm.runInNewContext(fs.readFileSync(manifestPath, "utf8"), sb);
   const manifest = JSON.parse(JSON.stringify(sb.BOOK_MANIFEST));
 
-  const shellSet = new Set(["./", "index.html", "js/seo-redirect.js", "assets/python-logo.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-512-maskable.png"]);
+  const shellSet = new Set(["./", "index.html", "js/seo-redirect.js", "data/glossary.json", "assets/python-logo.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-512-maskable.png"]);
   const fontsDir = path.join(ROOT, "assets/fonts");
   if (fs.existsSync(fontsDir)) {
     for (const f of fs.readdirSync(fontsDir).sort()) {

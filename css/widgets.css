@@ -899,3 +899,86 @@ legend.quiz-question-title {
 .leitner-misc-meta {
   color: var(--muted);
 }
+
+/* D9: Project review rubric, 2 own tests & subtle bug */
+.project-review-kit {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft, var(--surface, transparent));
+}
+.project-review-kit h2 { margin-top: 0; }
+.project-rubric-list { list-style: none; padding-left: 0; display: grid; gap: 0.45rem; }
+.project-own-tests-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+.project-own-tests-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+.project-own-tests-status { font-size: 0.88rem; color: var(--muted); }
+.project-bug-hint { margin-top: 0.6rem; }
+
+/* D10: Contextual glossary popover & page */
+.glossary-term-btn {
+  background: none;
+  border: none;
+  border-bottom: 1.5px dotted var(--accent);
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.glossary-term-btn:hover, .glossary-term-btn:focus-visible { color: var(--accent); }
+.glossary-popover {
+  position: fixed;
+  z-index: 1200;
+  width: min(320px, calc(100vw - 24px));
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+.glossary-pop-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.glossary-pop-en { font-weight: 400; color: var(--muted); font-size: 0.9em; }
+.glossary-pop-def { margin: 0.45rem 0; font-size: 0.92rem; }
+.glossary-pop-code { margin: 0.45rem 0; padding: 0.45rem 0.6rem; font-size: 0.84rem; overflow-x: auto; }
+.glossary-pop-link { font-size: 0.86rem; }
+.glossary-filter-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+.glossary-card { padding: 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
+.glossary-card-title { margin: 0 0 0.4rem; font-size: 1.05rem; }
+
+/* D11: Competencies dashboard */
+.comp-goal-card { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 10px; margin: 1rem 0; }
+.comp-goal-card h2 { margin-top: 0; font-size: 1.1rem; }
+.comp-goal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.comp-goal-select { padding: 0.35rem 0.55rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+.comp-goal-status { font-size: 0.9rem; color: var(--muted); }
+.comp-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+.comp-card { padding: 0.85rem; border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 0.35rem; }
+.comp-card-level { font-size: 0.78rem; color: var(--muted); }
+.comp-card-title { margin: 0; font-size: 0.98rem; }
+.comp-card-meta { font-size: 0.86rem; }
+.comp-bar-track { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.comp-bar-fill { height: 100%; background: var(--accent); }
+.comp-table-wrap { margin-top: 1.4rem; overflow-x: auto; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.comp-table th, .comp-table td { border: 1px solid var(--border); padding: 0.45rem 0.6rem; text-align: left; }

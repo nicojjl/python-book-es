@@ -453,6 +453,8 @@
         </section>`
       );
       PyBook.theme?.applyAdvancedCollapse?.(els.article);
+    PyBook.glossary?.enhanceArticle?.(els.article);
+    wireProjectReviewKit(els.article);
       PyBook.progress.updateProgressUI();
       ensureLessonScrollProgress();
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -513,6 +515,54 @@
     }
   }
 
+
+  function wireProjectReviewKit(article) {
+    if (!article) return;
+    const kit = article.querySelector(".project-review-kit");
+    if (!kit) return;
+    const pid = kit.dataset.projectId || "default";
+    const st = PyBook.storage;
+    const key = st?.KEYS?.PROJECT_CHECKS?.key || "pybook_project_checks_v1";
+    const saved = st ? st.get(key, {}) : {};
+    const projState = (saved && typeof saved === "object" && saved[pid]) ? saved[pid] : { checks: {}, tests: "" };
+
+    const persist = () => {
+      if (!st) return;
+      const all = st.get(key, {}) || {};
+      all[pid] = projState;
+      st.set(key, all);
+    };
+
+    kit.querySelectorAll(".project-rubric-check").forEach((cb) => {
+      const rKey = cb.dataset.rubric || "";
+      cb.checked = Boolean(projState.checks && projState.checks[rKey]);
+      cb.addEventListener("change", () => {
+        projState.checks = projState.checks || {};
+        projState.checks[rKey] = cb.checked;
+        persist();
+      });
+    });
+
+    const ta = kit.querySelector(".project-own-tests-input");
+    const btn = kit.querySelector(".project-own-tests-btn");
+    const status = kit.querySelector(".project-own-tests-status");
+    if (ta && projState.tests) {
+      ta.value = projState.tests;
+    }
+    if (btn && ta) {
+      btn.addEventListener("click", () => {
+        projState.tests = ta.value;
+        persist();
+        if (status) {
+          const lines = ta.value.split(/\n/).filter((l) => l.trim().length > 0).length;
+          status.textContent = lines >= 2
+            ? `Guardado (${lines} líneas de pruebas propias). Ya puedes evaluar con el juez.`
+            : "Guardado. Procura escribir al menos 2 aserciones.";
+        }
+      });
+    }
+  }
+
   async function renderChapter(chapterId) {
     const ctx = PyBook._ctx;
     if (!ctx) return;
@@ -529,6 +579,29 @@
     delete document.body.dataset.level;
     const pop = document.getElementById("gloss-popover");
     if (pop) pop.classList.add("hidden");
+
+
+    if (chapterId === "glosario" || chapterId === "mi-progreso") {
+      ctx.currentChapterId = chapterId;
+      document.body.dataset.course = "python";
+      const isGloss = chapterId === "glosario";
+      if (els.headerBreadcrumb) {
+        els.headerBreadcrumb.textContent = isGloss ? "Glosario contextual" : "Mi progreso";
+      }
+      document.title = (isGloss ? "Glosario contextual" : "Mi progreso") + " — LibroInteractivo";
+      if (els.completeBtn) els.completeBtn.classList.add("hidden");
+      if (els.prevBtn) els.prevBtn.disabled = true;
+      if (els.nextBtn) els.nextBtn.disabled = true;
+      if (isGloss && PyBook.glossary?.renderPage) {
+        PyBook.glossary.renderPage(els.article);
+      } else if (!isGloss && PyBook.competencies?.renderPage) {
+        PyBook.competencies.renderPage(els.article);
+      }
+      PyBook.nav.closeMobileSidebar();
+      PyBook.nav.renderSidebar();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
 
     if (typeof chapterId === "string" && chapterId.startsWith("ingles-")) {
       if (ctx.speakingInfo && chapterId === ctx.speakingInfo.id) {
@@ -681,6 +754,8 @@
     if (typeof window.initEvalLeitnerWidget === "function") window.initEvalLeitnerWidget();
     if (typeof PyBook.initQuiz === "function") PyBook.initQuiz();
     PyBook.theme?.applyAdvancedCollapse?.(els.article);
+    PyBook.glossary?.enhanceArticle?.(els.article);
+    wireProjectReviewKit(els.article);
     PyBook.progress.updateProgressUI();
     ensureLessonScrollProgress();
     PyBook.nav.closeMobileSidebar();

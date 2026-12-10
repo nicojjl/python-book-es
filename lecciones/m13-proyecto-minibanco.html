@@ -202,6 +202,49 @@ for retiro in [14000, 2000]:
         </div>
       </section>
 
+      
+      <section class="project-review-kit" data-project-id="minibanco-v1" aria-label="Revisión, pruebas propias y depuración">
+        <h2>Revisión, 2 pruebas propias y depuración (Mini Banco v1 (POO avanzada))</h2>
+
+        <h3>1. Rúbrica de autoevaluación</h3>
+        <ul class="project-rubric-list">
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v1-funciona" /> <strong>Funciona:</strong> cumple la especificación y los casos límite sin efectos secundarios.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v1-legible" /> <strong>Legible:</strong> nombres descriptivos, funciones cortas y estilo PEP 8 limpio.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v1-probado" /> <strong>Probado:</strong> tus 2 pruebas propias y el juez oficial pasan sin trampas.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v1-errores" /> <strong>Manejo de errores:</strong> valida entradas inválidas y usa excepciones específicas.</label></li>
+        </ul>
+
+        <h3>2. Lista de revisión (code review · 5 preguntas)</h3>
+        <ol class="project-review-questions">
+          <li>¿<code>Dinero</code> y <code>Transaccion</code> usan <code>@dataclass(frozen=True, slots=True)</code> sin mutar atributos?</li>
+          <li>¿<code>CuentaBancaria</code> expone <code>saldo</code> con <code>@property</code> sin permitir asignación directa negativa?</li>
+          <li>¿<code>CuentaCorriente</code> reutiliza la validación de <code>CuentaBancaria</code> con <code>super()</code>?</li>
+          <li>¿<code>transferir</code> valida saldo suficiente antes de descontar para no dejar dinero a medias?</li>
+          <li>¿Los métodos dunder (<code>__len__</code>, <code>__iter__</code>, <code>__contains__</code>) evitan exponer la lista interna mutable?</li>
+        </ol>
+
+        <h3>3. Paso previo: escribe 2 pruebas propias</h3>
+        <p>Antes de ejecutar el juez oficial, redacta 2 aserciones que tu solución deba cumplir:</p>
+        <textarea class="project-own-tests-input" rows="3" aria-label="Escribe 2 pruebas propias para Mini Banco v1 (POO avanzada)" placeholder="assert banco['Ana'].saldo == 1000&#10;assert ('Ana' in banco) is True"></textarea>
+        <div class="project-own-tests-actions">
+          <button type="button" class="code-btn project-own-tests-btn">✓ Guardar 2 pruebas propias</button>
+          <span class="project-own-tests-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3>4. Bug sutil para cazar con el depurador paso a paso</h3>
+        <p>Copia este fragmento en un editor con <code>🔍 Paso a paso</code> e identifica por qué falla en un caso límite:</p>
+        <pre><code>def transferir(origen, destino, monto):
+    if monto > origen.saldo:
+        return False
+    origen.saldo = origen.saldo - monto
+    destino.saldo = destino.saldo + monto
+    return True</code></pre>
+        <details class="project-bug-hint">
+          <summary>Pista de depuración paso a paso</summary>
+          <p>Con <code>🔍 Paso a paso</code> observa el estado si <code>monto &lt;= 0</code>: la función resta un monto negativo y termina sumando saldo al origen. Valida <code>monto &lt;= 0</code> antes de operar.</p>
+        </details>
+      </section>
+
       <div class="lesson-summary">
         <h3>Checklist de autoevaluación (5 ítems)</h3>
         <ul>

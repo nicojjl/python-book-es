@@ -237,6 +237,45 @@ con.close()</textarea>
 <h2>Desafío Problem Set 7 (Ruta Bases de Datos · 10 casos)</h2>
 <div class="exercise-mount" data-exercise-id="ej-pset-mdb"></div>
 
+      <section class="project-review-kit" data-project-id="minibanco-v7" aria-label="Revisión, pruebas propias y depuración">
+        <h2>Revisión, 2 pruebas propias y depuración (Mini Banco v7 (SQLite y transacciones))</h2>
+
+        <h3>1. Rúbrica de autoevaluación</h3>
+        <ul class="project-rubric-list">
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v7-funciona" /> <strong>Funciona:</strong> cumple la especificación y los casos límite sin efectos secundarios.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v7-legible" /> <strong>Legible:</strong> nombres descriptivos, funciones cortas y estilo PEP 8 limpio.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v7-probado" /> <strong>Probado:</strong> tus 2 pruebas propias y el juez oficial pasan sin trampas.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v7-errores" /> <strong>Manejo de errores:</strong> valida entradas inválidas y usa excepciones específicas.</label></li>
+        </ul>
+
+        <h3>2. Lista de revisión (code review · 5 preguntas)</h3>
+        <ol class="project-review-questions">
+          <li>¿Todas las consultas usan parámetros con <code>?</code> y cero interpolación de strings?</li>
+          <li>¿Activas <code>PRAGMA foreign_keys = ON</code> y restricciones <code>CHECK</code> en el esquema?</li>
+          <li>¿Las transferencias corren dentro de una transacción atómica (<code>with con:</code>) que revierte ante fallo?</li>
+          <li>¿Los agregados y ordenamientos se resuelven en SQL en vez de cargar todo y ordenar en Python?</li>
+          <li>¿Cierras la conexión o usas gestor de contexto para no dejar cursores abiertos?</li>
+        </ol>
+
+        <h3>3. Paso previo: escribe 2 pruebas propias</h3>
+        <p>Antes de ejecutar el juez oficial, redacta 2 aserciones que tu solución deba cumplir:</p>
+        <textarea class="project-own-tests-input" rows="3" aria-label="Escribe 2 pruebas propias para Mini Banco v7 (SQLite y transacciones)" placeholder="assert saldo_origen_tras_fallo == saldo_inicial&#10;assert consultar_por_nombre("'; DROP TABLE cuentas;--") == []"></textarea>
+        <div class="project-own-tests-actions">
+          <button type="button" class="code-btn project-own-tests-btn">✓ Guardar 2 pruebas propias</button>
+          <span class="project-own-tests-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3>4. Bug sutil para cazar con el depurador paso a paso</h3>
+        <p>Copia este fragmento en un editor con <code>🔍 Paso a paso</code> e identifica por qué falla en un caso límite:</p>
+        <pre><code>def transferir_sql(con, orig, dest, monto):
+    con.execute("UPDATE cuentas SET saldo = saldo - ? WHERE id = ?", (monto, orig))
+    con.execute("UPDATE cuentas SET saldo = saldo + ? WHERE id = ?", (monto, dest))</code></pre>
+        <details class="project-bug-hint">
+          <summary>Pista de depuración paso a paso</summary>
+          <p>Con el depurador verás que si la segunda consulta falla (por ejemplo, cuenta destino inexistente) y no hay manejo transaccional con <code>with con:</code>, el primer débito no se revierte. Envuelve en <code>with con:</code> y valida filas afectadas (<code>rowcount</code>).</p>
+        </details>
+      </section>
+
   </main>
 </body>
 </html>

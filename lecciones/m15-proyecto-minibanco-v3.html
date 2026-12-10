@@ -181,6 +181,46 @@ print("Prueba verificada: OK")</textarea>
         </div>
       </section>
 
+      
+      <section class="project-review-kit" data-project-id="minibanco-v3" aria-label="Revisión, pruebas propias y depuración">
+        <h2>Revisión, 2 pruebas propias y depuración (Mini Banco v3 (Tipado, config y testing))</h2>
+
+        <h3>1. Rúbrica de autoevaluación</h3>
+        <ul class="project-rubric-list">
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v3-funciona" /> <strong>Funciona:</strong> cumple la especificación y los casos límite sin efectos secundarios.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v3-legible" /> <strong>Legible:</strong> nombres descriptivos, funciones cortas y estilo PEP 8 limpio.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v3-probado" /> <strong>Probado:</strong> tus 2 pruebas propias y el juez oficial pasan sin trampas.</label></li>
+          <li><label><input type="checkbox" class="project-rubric-check" data-rubric="minibanco-v3-errores" /> <strong>Manejo de errores:</strong> valida entradas inválidas y usa excepciones específicas.</label></li>
+        </ul>
+
+        <h3>2. Lista de revisión (code review · 5 preguntas)</h3>
+        <ol class="project-review-questions">
+          <li>¿Todas las firmas públicas incluyen anotaciones de tipo claras y retorno explícito?</li>
+          <li>¿La configuración de comisiones se lee desde TOML con <code>tomllib</code> sin valores fijos ocultos?</li>
+          <li>¿Las pruebas cubren al menos un caso límite (monto cero, cuenta duplicada o límite exacto)?</li>
+          <li>¿Las funciones auxiliares son puras y fáciles de probar sin depender de consola?</li>
+          <li>¿El código pasa el verificador de estilo PEP 8 sin advertencias de complejidad?</li>
+        </ol>
+
+        <h3>3. Paso previo: escribe 2 pruebas propias</h3>
+        <p>Antes de ejecutar el juez oficial, redacta 2 aserciones que tu solución deba cumplir:</p>
+        <textarea class="project-own-tests-input" rows="3" aria-label="Escribe 2 pruebas propias para Mini Banco v3 (Tipado, config y testing)" placeholder="assert calcular_comision(1000, tasa=0.02) == 20&#10;assert validar_config({'tasa': -0.1}) is False"></textarea>
+        <div class="project-own-tests-actions">
+          <button type="button" class="code-btn project-own-tests-btn">✓ Guardar 2 pruebas propias</button>
+          <span class="project-own-tests-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3>4. Bug sutil para cazar con el depurador paso a paso</h3>
+        <p>Copia este fragmento en un editor con <code>🔍 Paso a paso</code> e identifica por qué falla en un caso límite:</p>
+        <pre><code>def agregar_movimientos(nuevo, historial=[]):
+    historial.append(nuevo)
+    return historial</code></pre>
+        <details class="project-bug-hint">
+          <summary>Pista de depuración paso a paso</summary>
+          <p>Al ejecutar dos llamadas seguidas con el depurador paso a paso verás que <code>historial</code> conserva elementos de la llamada anterior por usar <code>[]</code> como valor por defecto. Usa <code>None</code> y crea <code>[]</code> dentro.</p>
+        </details>
+      </section>
+
       <div class="lesson-summary">
         <h3>Checklist de autoevaluación (5 ítems)</h3>
         <ul>

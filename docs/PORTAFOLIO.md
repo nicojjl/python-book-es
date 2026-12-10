@@ -71,3 +71,14 @@ El proyecto de portafolio cierra el recorrido del libro integrando fundamentos (
 | **6. Biblioteca estándar** | Reimplementa CSV/URL/JSON con `split` o concatenación manual. | Usa módulos estándar básicos, pero con `float` para dinero o `groupby` sin ordenar. | Elige adecuadamente `csv`, `Decimal`, `argparse`, `sqlite3` o `statistics`. | Aprovecha idioma estándar de forma precisa y determinista (`sort_keys`, `sorted`, `hmac`). |
 | **7. Documentación** | Sin `README` ni explicación de uso o instalación. | `README` mínimo sin ejemplos de ejecución ni estructura. | `README` claro con estructura del repo, comandos de prueba y contrato público. | Documentación completa con ejemplos reproducibles, límites conocidos y guía de pruebas. |
 | **8. Decisiones justificadas** | No explica por qué eligió estructuras o formatos. | Menciona decisiones sin comparar alternativas. | Justifica al menos 2 decisiones clave (p. ej. `Decimal`, transporte inyectable). | Analiza compromisos (*trade-offs*) de diseño, complejidad y seguridad con claridad. |
+
+---
+
+## 5. Revisión, 2 pruebas propias y depuración (D9)
+
+Cada hito de la cadena Mini Banco (`M13` a `v10`) y el proyecto final incorporan una sección interactiva previa al cierre con cuatro pasos:
+
+1. **Rúbrica de autoevaluación (4 criterios):** Funciona, Legible, Probado y Manejo de errores.
+2. **Lista de *code review* (5 preguntas):** revisión estructurada de invariantes, tipos y edge cases antes de entregar.
+3. **2 pruebas propias previas:** redacción de 2 `assert` propios antes de someter el código al juez oficial.
+4. **Bug sutil planificado:** fragmento con un fallo realista (aliasing, mutable default, `bool` como `int`, `groupby` sin ordenar, etc.) para diagnosticar con el depurador paso a paso (`🔍 Paso a paso`).

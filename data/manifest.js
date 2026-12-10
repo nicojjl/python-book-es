@@ -4428,6 +4428,10 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-m13-proyecto-minibanco-5",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v1 (POO avanzada))"
+        },
+        {
+          "id": "sec-m13-proyecto-minibanco-6",
           "text": "Desafío Problem Set 3 (Estilo CS50P · 10 casos)"
         }
       ]
@@ -4716,6 +4720,10 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-m14-proyecto-minibanco-v2-5",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v2 (Errores, logging y JSON))"
+        },
+        {
+          "id": "sec-m14-proyecto-minibanco-v2-6",
           "text": "Desafío Problem Set 4 (Estilo CS50P · 10 casos)"
         }
       ]
@@ -5011,6 +5019,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m15-proyecto-minibanco-v3-4",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m15-proyecto-minibanco-v3-5",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v3 (Tipado, config y testing))"
         }
       ]
     },
@@ -5380,6 +5392,10 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-m16-proyecto-minibanco-v4-6",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v4 (Algoritmos y complejidad))"
+        },
+        {
+          "id": "sec-m16-proyecto-minibanco-v4-7",
           "text": "Desafío Problem Set 5 (Estilo CS50P · 10 casos + Benchmark Big-O)"
         }
       ]
@@ -5640,6 +5656,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m17-proyecto-minibanco-v5-6",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m17-proyecto-minibanco-v5-7",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v5 (Unicode y regex))"
         }
       ]
     },
@@ -5930,6 +5950,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-m18-proyecto-minibanco-v6-5",
           "text": "Comprueba lo aprendido"
+        },
+        {
+          "id": "sec-m18-proyecto-minibanco-v6-6",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v6 (Concurrencia asyncio))"
         }
       ]
     },
@@ -6163,6 +6187,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mdb-proyecto-minibanco-v7-6",
           "text": "Desafío Problem Set 7 (Ruta Bases de Datos · 10 casos)"
+        },
+        {
+          "id": "sec-mdb-proyecto-minibanco-v7-7",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v7 (SQLite y transacciones))"
         }
       ]
     },
@@ -6404,6 +6432,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mauto-proyecto-minibanco-v8-6",
           "text": "Desafío Problem Set 8 (Ruta Automatización · 10 casos)"
+        },
+        {
+          "id": "sec-mauto-proyecto-minibanco-v8-7",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v8 (CLI argparse y archivos))"
         }
       ]
     },
@@ -6645,6 +6677,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mweb-proyecto-minibanco-v9-6",
           "text": "Desafío Problem Set 9 (Ruta Web y APIs · 10 casos)"
+        },
+        {
+          "id": "sec-mweb-proyecto-minibanco-v9-7",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v9 (API y validación HTTP))"
         }
       ]
     },
@@ -6886,6 +6922,10 @@ window.BOOK_MANIFEST = {
         {
           "id": "sec-mdatos-proyecto-minibanco-v10-6",
           "text": "Desafío Problem Set 10 (Ruta Datos · 10 casos)"
+        },
+        {
+          "id": "sec-mdatos-proyecto-minibanco-v10-7",
+          "text": "Revisión, 2 pruebas propias y depuración (Mini Banco v10 (Datos y Decimal))"
         }
       ]
     },
@@ -6920,10 +6960,14 @@ window.BOOK_MANIFEST = {
         },
         {
           "id": "sec-mportafolio-guia-5",
-          "text": "Práctica integradora del portafolio (Opción A oficial)"
+          "text": "Revisión, 2 pruebas propias y depuración (Proyecto Final de Portafolio)"
         },
         {
           "id": "sec-mportafolio-guia-6",
+          "text": "Práctica integradora del portafolio (Opción A oficial)"
+        },
+        {
+          "id": "sec-mportafolio-guia-7",
           "text": "Desafío Problem Set 6 (Testing anti-mutantes estilo CS50P)"
         }
       ]
@@ -7171,12 +7215,12 @@ window.BOOK_MANIFEST = {
     "data/mod10_part2.js": "85a382ea",
     "data/mod11.js": "7b18c0cd",
     "data/mod12.js": "5262d8c2",
-    "data/mod13.js": "070aad60",
-    "data/mod14.js": "62293fc8",
-    "data/mod15.js": "6e14b645",
-    "data/mod16.js": "b4d054ab",
-    "data/mod17.js": "ea21f78b",
-    "data/mod18.js": "23b5605d",
+    "data/mod13.js": "57ac04c4",
+    "data/mod14.js": "61e73d35",
+    "data/mod15.js": "f40ebd18",
+    "data/mod16.js": "bf4bab89",
+    "data/mod17.js": "df78b21d",
+    "data/mod18.js": "8eef65ba",
     "data/mod1_part1.js": "dd810987",
     "data/mod1_part2.js": "cd80b582",
     "data/mod2_part1.js": "930503ea",
@@ -7195,13 +7239,13 @@ window.BOOK_MANIFEST = {
     "data/mod8_part2.js": "61cad7c2",
     "data/mod9_part1.js": "4df9fb32",
     "data/mod9_part2.js": "a0e1c603",
-    "data/mod_auto.js": "e192ee40",
-    "data/mod_datos.js": "30c9133a",
-    "data/mod_db.js": "0876bbb4",
+    "data/mod_auto.js": "7e600be4",
+    "data/mod_datos.js": "8d88288c",
+    "data/mod_db.js": "5ff44ddd",
     "data/mod_evaluacion.js": "3b0cfb46",
-    "data/mod_portafolio.js": "59c64bbc",
-    "data/mod_web.js": "83d0f483",
-    "data/search-index.json": "e0eae4c4",
+    "data/mod_portafolio.js": "6f977c5a",
+    "data/mod_web.js": "2dda629b",
+    "data/search-index.json": "83ccd85b",
     "data/solutions/mauto.js": "fbfe1094",
     "data/solutions/mdatos.js": "0f583876",
     "data/solutions/mdb.js": "db6491f0",
