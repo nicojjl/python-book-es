@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../css/base.css" />
   <link rel="stylesheet" href="../../css/speaking.css" />
   <script defer src="../../js/storage.js"></script>
+  <script defer src="../../js/eval.js"></script>
   <script defer src="../../js/tts-voices.js"></script>
   <script defer src="../../js/speech-recognition.js"></script>
   <script defer src="../../js/speaking-score.js"></script>
@@ -28,6 +29,7 @@
 
         <div
           data-speaking-session
+          data-pass-threshold="70"
           data-exercises='[
             {
               "id": "sp-a1-u1-l1-e1",
@@ -96,7 +98,7 @@
               "id": "sp-a1-u1-l1-e5",
               "type": "translate-say",
               "prompt_es": "Di en inglés: «¡Nos vemos mañana!»",
-              "target_en": "See you tomorrow!",
+              "target_en": "See you tomorrow! | Catch you tomorrow!",
               "accent": "en-GB",
               "ipa": "/siː juː təˈmɒrəʊ/",
               "hints_es": "El acento principal de «tomorrow» cae en la segunda sílaba (-mo-).",
@@ -106,6 +108,60 @@
               "slow_rate": 0.85,
               "pass_threshold": 70,
               "audio_models": ["en-GB", "en-US"]
+            },
+            {
+              "id": "sp-a1-u1-l1-e6",
+              "type": "shadowing",
+              "prompt_es": "Escucha el saludo de la mañana y repítelo enseguida al ritmo del audio.",
+              "target_en": "Good morning, how are you today?",
+              "accent": "en-US",
+              "ipa": "/ɡʊd ˈmɔːrnɪŋ haʊ ɑːr juː təˈdeɪ/",
+              "hints_es": "Enlaza «how are» suavemente sin pausa.",
+              "vocab": [
+                { "w": "morning", "es": "mañana", "ipa": "/ˈmɔːrnɪŋ/", "pos": "sust." },
+                { "w": "today", "es": "hoy", "ipa": "/təˈdeɪ/", "pos": "adv." }
+              ],
+              "slow_rate": 0.8,
+              "pass_threshold": 70,
+              "audio_models": ["en-US", "en-GB"]
+            },
+            {
+              "id": "sp-a1-u1-l1-e7",
+              "type": "describe",
+              "prompt_es": "Describe brevemente qué haces cada mañana usando palabras como «coffee», «work» o «study».",
+              "target_en": "I drink coffee and study every morning.",
+              "keywords": ["coffee", "study", "morning"],
+              "accent": "en-US",
+              "ipa": "/aɪ drɪŋk ˈkɔːfi ænd ˈstʌdi ˈevri ˈmɔːrnɪŋ/",
+              "hints_es": "Incluye al menos las palabras clave principales; no necesitas repetir exactamente la frase modelo.",
+              "vocab": [
+                { "w": "coffee", "es": "café", "ipa": "/ˈkɔːfi/", "pos": "sust." },
+                { "w": "study", "es": "estudiar", "ipa": "/ˈstʌdi/", "pos": "verbo" }
+              ],
+              "slow_rate": 0.85,
+              "pass_threshold": 70,
+              "audio_models": ["en-US", "en-GB"]
+            },
+            {
+              "id": "sp-a1-u1-l1-e8",
+              "type": "roleplay",
+              "prompt_es": "Responde en este diálogo breve con un vecino nuevo.",
+              "target_en": "I am fine, thank you! Nice to meet you.",
+              "dialogue": [
+                { "role": "partner", "speaker": "Vecino", "text": "Hi! Welcome to the building. How are you?", "accent": "en-GB" },
+                { "role": "user", "speaker": "Tú", "text": "I am fine, thank you! Nice to meet you." },
+                { "role": "partner", "speaker": "Vecino", "text": "Nice to meet you too! See you around.", "accent": "en-GB" }
+              ],
+              "accent": "en-US",
+              "ipa": "/aɪ æm faɪn θæŋk juː naɪs tə miːt juː/",
+              "hints_es": "Coloca la lengua entre los dientes en «thank».",
+              "vocab": [
+                { "w": "fine", "es": "bien", "ipa": "/faɪn/", "pos": "adj." },
+                { "w": "thank", "es": "agradecer", "ipa": "/θæŋk/", "pos": "verbo" }
+              ],
+              "slow_rate": 0.85,
+              "pass_threshold": 70,
+              "audio_models": ["en-US", "en-GB"]
             }
           ]'
         >

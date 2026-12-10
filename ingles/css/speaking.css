@@ -860,3 +860,147 @@
   font-weight: 600;
   color: var(--fg);
 }
+
+/* Flujo de práctica, gamificación sobria y tipos concretos */
+.sp-gamif-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin-bottom: .55rem;
+}
+
+.sp-gamif-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+  color: var(--fg);
+  font-size: .8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.speaking-lesson button.sp-gamif-toggle,
+.speaking-lesson button.sp-gamif-review-btn {
+  min-block-size: 2rem;
+  padding: .2rem .6rem;
+  font-size: .8rem;
+  border-radius: 999px;
+}
+
+.speaking-lesson button.sp-gamif-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--callout-bg);
+  font-weight: 700;
+}
+
+.sp-session-progress {
+  inline-size: 100%;
+  block-size: .45rem;
+  margin-bottom: .65rem;
+  accent-color: var(--accent);
+}
+
+.sp-adaptive-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--accent-link, var(--accent));
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.sp-type-box {
+  margin-bottom: .65rem;
+  padding: .6rem .75rem;
+  border-radius: .6rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.sp-type-title {
+  margin: 0 0 .4rem;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.sp-type-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.sp-mp-feedback {
+  display: block;
+  margin-top: .35rem;
+  font-size: .84rem;
+  font-weight: 600;
+}
+
+.sp-mp-feedback.is-pass {
+  color: var(--viz-add, var(--success));
+}
+
+.sp-mp-feedback.is-fail {
+  color: var(--viz-del, var(--danger));
+}
+
+.sp-roleplay-turns {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  margin-bottom: .45rem;
+}
+
+.sp-rp-turn {
+  margin: 0;
+  padding: .3rem .55rem;
+  border-radius: .45rem;
+  background: var(--code-card-bg);
+  font-size: .88rem;
+}
+
+.sp-rp-turn.is-user {
+  border-left: 3px solid var(--accent);
+}
+
+.speaking-lesson button.sp-reveal-model-btn {
+  margin-top: .45rem;
+  min-block-size: 2.2rem;
+  padding: .3rem .75rem;
+  font-size: .86rem;
+}
+
+.sp-session-summary {
+  padding: 1rem 1.15rem;
+  border-radius: .85rem;
+  border: 1px solid var(--border);
+  background: var(--code-card-bg);
+}
+
+.sp-session-sum-title {
+  margin: 0 0 .5rem;
+  font-size: 1.35rem;
+}
+
+.sp-session-sum-meta,
+.sp-session-sum-words {
+  margin: .35rem 0;
+  color: var(--fg);
+  font-size: .92rem;
+}
+
+.sp-gamif-bar [hidden],
+.sp-type-box[hidden],
+.sp-session-summary[hidden],
+.sp-adaptive-badge[hidden],
+.sp-reveal-model-btn[hidden] {
+  display: none;
+}

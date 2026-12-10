@@ -232,3 +232,146 @@ test("Speaking repeat/read-aloud evalúa palabras verde/amarillo/rojo, popover a
   await expect.poll(() => page.evaluate(() => speechSynthesis.cancels)).toBeGreaterThan(cancelsBeforeNav);
   await expect(card).toHaveCount(0);
 });
+
+test("Flujo de práctica: 8 tipos, gamificación, lógica adaptativa, Leitner, fin de sesión y teclado", async ({ page }) => {
+  await page.addInitScript(() => {
+    class FakeSpeechRec {
+      constructor() {
+        this._listeners = new Map();
+      }
+      addEventListener(t, fn) {
+        if (!this._listeners.has(t)) this._listeners.set(t, new Set());
+        this._listeners.get(t).add(fn);
+      }
+      removeEventListener(t, fn) { this._listeners.get(t)?.delete(fn); }
+      _emit(t, e = {}) { for (const fn of this._listeners.get(t) || []) fn(e); }
+      start() {
+        this._emit("start", {});
+        setTimeout(() => {
+          this._emit("result", { resultIndex: 0, results: [{ isFinal: true, length: 1, 0: { transcript: "Hello my name is Sam", confidence: 0.95 } }] });
+          this._emit("end", {});
+        }, 40);
+      }
+      stop() { this._emit("end", {}); }
+      abort() { this._emit("end", {}); }
+    }
+    const synth = new EventTarget();
+    Object.assign(synth, {
+      paused: false,
+      voices: [{ name: "US Voice", lang: "en-US", localService: true, default: true }],
+      calls: [],
+      cancels: 0,
+      getVoices() { return this.voices; },
+      speak(utt) {
+        this.calls.push(utt);
+        if (typeof utt.onend === "function") setTimeout(() => utt.onend(), 20);
+      },
+      cancel() { this.cancels += 1; },
+      pause() {},
+      resume() {},
+    });
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+    window.SpeechRecognition = FakeSpeechRec;
+    window.webkitSpeechRecognition = FakeSpeechRec;
+  });
+
+  await page.goto("/ingles/speaking/a1/u1-l1.html");
+  const card = page.locator(".speaking-card");
+  await expect(card).toBeVisible();
+  await expect(card.locator(".sp-ex-counter")).toContainText("Ejercicio 1 de 8");
+  await expect(card.locator(".sp-session-progress")).toBeVisible();
+
+  // Gamificación: vidas desactivadas por defecto, activables
+  const heartsToggle = card.locator(".sp-gamif-toggle");
+  await expect(heartsToggle).toHaveAttribute("aria-pressed", "false");
+  await expect(card.locator(".sp-hearts-chip")).toBeHidden();
+  await heartsToggle.click();
+  await expect(heartsToggle).toHaveAttribute("aria-pressed", "true");
+  await expect(card.locator(".sp-hearts-chip")).toContainText("5/5");
+
+  // Atajos de teclado: M silencia, R repite modelo, Space inicia mic
+  const muteBtn = card.locator(".speaking-controls .sp-say-mute-btn");
+  await page.locator("body").press("m");
+  await expect(muteBtn).toHaveAttribute("aria-pressed", "true");
+  await page.locator("body").press("m");
+  await expect(muteBtn).toHaveAttribute("aria-pressed", "false");
+
+  const callsBeforeR = await page.evaluate(() => speechSynthesis.calls.length);
+  await page.locator("body").press("r");
+  await expect.poll(() => page.evaluate(() => speechSynthesis.calls.length)).toBeGreaterThan(callsBeforeR);
+
+  // Fallar ejercicio 1 para activar lógica adaptativa y Leitner
+  const textIn = card.locator('.speaking-input-row input[type="text"]');
+  await textIn.fill("wrong words only");
+  await card.locator(".sp-eval-btn").click();
+  await expect(card.locator(".sp-hearts-chip")).toContainText("4/5");
+  await expect(card.locator(".sp-ex-counter")).toContainText("Ejercicio 1 de 9");
+
+  // Enter avanza al ejercicio 2
+  await card.locator(".sp-ex-counter").click();
+  await page.keyboard.press("Enter");
+  await expect(card.locator(".sp-ex-counter")).toContainText("Ejercicio 2 de 9");
+
+  // Ejercicio 2 (read-aloud): pasar con Space (mic) o texto
+  await textIn.fill("Nice to meet you");
+  await card.locator(".sp-eval-btn").click();
+  await expect(card.locator(".sp-xp-chip")).toContainText("15 XP");
+  await expect(card.locator(".sp-streak-chip")).toContainText("1 d");
+
+  // Ejercicio 3 (minimal-pair)
+  await card.locator(".sp-summary-next-btn").click();
+  await expect(card.locator(".sp-minimal-pair-box")).toBeVisible();
+  await card.locator(".sp-mp-choice-btn").first().click();
+  await expect(card.locator(".sp-mp-feedback")).toContainText("Correcto");
+  await textIn.fill("I live near the park");
+  await card.locator(".sp-eval-btn").click();
+
+  // Ejercicio 4 (answer)
+  await card.locator(".sp-summary-next-btn").click();
+  await textIn.fill("I am from Chile");
+  await card.locator(".sp-eval-btn").click();
+
+  // Ejercicio 5 (translate-say con variante "|")
+  await card.locator(".sp-summary-next-btn").click();
+  await textIn.fill("Catch you tomorrow");
+  await card.locator(".sp-eval-btn").click();
+  await expect(card.locator(".speaking-feedback")).toContainText("100/100");
+
+  // Ejercicio 6 (shadowing)
+  await card.locator(".sp-summary-next-btn").click();
+  await expect(card.locator(".sp-shadowing-box")).toBeVisible();
+  await textIn.fill("Good morning how are you today");
+  await card.locator(".sp-eval-btn").click();
+
+  // Ejercicio 7 (describe por palabras clave)
+  await card.locator(".sp-summary-next-btn").click();
+  await textIn.fill("I usually have coffee and study in the morning");
+  await card.locator(".sp-eval-btn").click();
+  await expect(card.locator(".sp-summary-stats")).toContainText("Palabras clave detectadas: 3/3");
+
+  // Ejercicio 8 (roleplay)
+  await card.locator(".sp-summary-next-btn").click();
+  await expect(card.locator(".sp-roleplay-box")).toBeVisible();
+  await textIn.fill("I am fine thank you nice to meet you");
+  await card.locator(".sp-eval-btn").click();
+
+  // Ejercicio 9 (repaso adaptativo del ejercicio 1 fallado)
+  await card.locator(".sp-summary-next-btn").click();
+  await expect(card.locator(".sp-adaptive-badge")).toBeVisible();
+  await textIn.fill("Hello my name is Sam");
+  await card.locator(".sp-eval-btn").click();
+
+  // Fin de sesión
+  await expect(card.locator(".sp-summary-next-btn")).toContainText("Finalizar sesión");
+  await card.locator(".sp-summary-next-btn").click();
+  await expect(card.locator(".sp-session-summary")).toBeVisible();
+  await expect(card.locator(".sp-session-summary")).toContainText("Sesión completada");
+
+  const stored = await page.evaluate(() => ({
+    completed: JSON.parse(localStorage.getItem("readbook_speaking_completed_v1") || "[]"),
+    leitner: JSON.parse(localStorage.getItem("readbook_leitner_v1") || "{}"),
+  }));
+  expect(stored.completed).toContain("speaking-a1-u1-l1");
+  expect(Object.keys(stored.leitner.boxes || {}).some((k) => k.startsWith("sp:"))).toBe(true);
+});

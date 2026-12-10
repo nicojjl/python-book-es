@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalWords": 1981,
+  "totalWords": 1982,
   "words": {
     "'em": {
       "w": "'em",
@@ -2814,10 +2814,13 @@
     "coffee": {
       "w": "coffee",
       "es": "café",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "morning coffee",
+      "pos": "sust.",
+      "ipa": "/ˈkɔːfi/",
+      "example_en": "I drink coffee and study every morning.",
       "syllables": "COF-fee",
-      "respelling": "COF-fee (vocal larga)"
+      "respelling": "COF-fee · /ˈkɔːfi/ (vocal larga)"
     },
     "coherent": {
       "w": "coherent",
@@ -5797,11 +5800,14 @@
     },
     "fine": {
       "w": "fine",
-      "es": "multa",
-      "source": "reading-vocab",
+      "es": "bien",
+      "source": "speaking-vocab",
       "colloc": "pay a fine",
+      "pos": "adj.",
+      "ipa": "/faɪn/",
+      "example_en": "I am fine, thank you! Nice to meet you.",
       "syllables": "FINE",
-      "respelling": "FINE"
+      "respelling": "FINE · /faɪn/"
     },
     "finish": {
       "w": "finish",
@@ -9218,10 +9224,13 @@
     "morning": {
       "w": "morning",
       "es": "mañana",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "Good morning",
+      "pos": "sust.",
+      "ipa": "/ˈmɔːrnɪŋ/",
+      "example_en": "Good morning, how are you today?",
       "syllables": "MOR-nin",
-      "respelling": "MOR-nin"
+      "respelling": "MOR-nin · /ˈmɔːrnɪŋ/"
     },
     "morphology": {
       "w": "morphology",
@@ -13717,10 +13726,13 @@
     "study": {
       "w": "study",
       "es": "estudiar",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "study Python",
+      "pos": "verbo",
+      "ipa": "/ˈstʌdi/",
+      "example_en": "I drink coffee and study every morning.",
       "syllables": "STU-dy",
-      "respelling": "STU-dy (sin 'e-' inicial)"
+      "respelling": "STU-dy · /ˈstʌdi/ (sin 'e-' inicial)"
     },
     "stylus": {
       "w": "stylus",
@@ -14285,6 +14297,16 @@
       "syllables": "THA-me",
       "respelling": "THA-me ('th' con lengua entre dientes)"
     },
+    "thank": {
+      "w": "thank",
+      "es": "agradecer",
+      "pos": "verbo",
+      "ipa": "/θæŋk/",
+      "example_en": "I am fine, thank you! Nice to meet you.",
+      "source": "speaking-vocab",
+      "syllables": "THANK",
+      "respelling": "thank → zank NO; mejor: 'tank' con la lengua entre los dientes (sin vibrar)"
+    },
     "thee": {
       "w": "thee",
       "es": "a ti, te",
@@ -14487,10 +14509,13 @@
     "today": {
       "w": "today",
       "es": "hoy",
-      "source": "reading-vocab",
+      "source": "speaking-vocab",
       "colloc": "meet today",
+      "pos": "adv.",
+      "ipa": "/təˈdeɪ/",
+      "example_en": "Good morning, how are you today?",
       "syllables": "TO-day",
-      "respelling": "TO-day"
+      "respelling": "TO-day · /təˈdeɪ/"
     },
     "together": {
       "w": "together",
@@ -14539,7 +14564,7 @@
       "colloc": "meet tomorrow",
       "pos": "adv.",
       "ipa": "/təˈmɒrəʊ/",
-      "example_en": "See you tomorrow!",
+      "example_en": "See you tomorrow! | Catch you tomorrow!",
       "syllables": "to-MOR-row",
       "respelling": "tomorrow → 'tu-MÓ-rou' (acento en la sílaba central -MÓ-)"
     },
