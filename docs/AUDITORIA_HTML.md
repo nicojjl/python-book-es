@@ -31,7 +31,7 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | [`app.js:1559`](../app.js#L1559) | `toast.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/backup.js:264`](../js/backup.js#L264) | `banner.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
 | [`js/backup.js:280`](../js/backup.js#L280) | `toast.innerHTML` | A | Plantilla, datos fijos o estados discretos propios de la interfaz |
-| [`js/backup.js:557`](../js/backup.js#L557) | `modal.innerHTML` | C | Identificadores y contadores de Leitner del JSON importado |
+| [`js/backup.js:621`](../js/backup.js#L621) | `PyBook.setSafeHtml` | C | Identificadores y contadores de Leitner del JSON importado |
 | [`js/highlighter.js:139`](../js/highlighter.js#L139) | `codeEl.innerHTML` | C | Código escrito en el editor, resaltado con escape |
 | [`js/judge.js:223`](../js/judge.js#L223) | `container.innerHTML` | B | Metadatos, archivos, enunciado y guía del ejercicio |
 | [`js/judge.js:351`](../js/judge.js#L351) | `debugPanel.innerHTML` | C | Mensaje del trazador |
@@ -223,9 +223,8 @@ Alcance: `app.js` y todos los JavaScript bajo `js/`, incluidos `js/widgets/`. Se
 | `js/judge.js:389` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4f711af73be0bc9fd4eb --> |
 | `js/judge.js:898` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:4c2a8f54cb042a8c8282 --> |
 
-| `js/backup.js:611` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:5317f15fd9e130b40208 --> |
 
 
-| `js/app/render.js:490` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:f3adb57dec0d07ad2c15 --> |
-| `js/app/render.js:714` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:ed771ecb78a3314a0d01 --> |
+| `js/app/render.js:496` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:39d98d8623ba17f5b085 --> |
+| `js/app/render.js:710` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:81f1a6ce9a7775ed39d1 --> |
 | `js/mexam.js:142` | A | Contenido propio de LibroInteractivo revisado <!-- revisión:23eff8077f0634e785a9 --> |

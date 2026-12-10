@@ -66,7 +66,7 @@
     }
   }
 
-  function exportProgressSnapshot(storage) {
+  function exportProgressSnapshot(storage = globalThis.localStorage) {
     const payload = {
       schema: "pybook_progress_export_v1",
       version: 1,
@@ -78,7 +78,7 @@
     return JSON.stringify(payload, null, 2);
   }
 
-  function importProgressSnapshot(rawJson, storage) {
+  function importProgressSnapshot(rawJson, storage = globalThis.localStorage) {
     if (typeof rawJson !== "string" || !rawJson.trim()) {
       return { ok: false, error: "Archivo vacío o ilegible." };
     }

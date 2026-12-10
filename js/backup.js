@@ -199,7 +199,17 @@
       return createEvalStorageAdapter(storage);
     }
 
-    function triggerProgressExport() {
+    async function triggerProgressExport() {
+      if (!window.ReadBookEval && PyBook.ensureInglesProgressAssets) {
+        try {
+          const hasEnglishProgress = Object.keys(window.localStorage).some((key) =>
+            key.startsWith("readbook_") && !["readbook_theme_v1", "readbook_fov_v1"].includes(key)
+          );
+          if (hasEnglishProgress) await PyBook.ensureInglesProgressAssets();
+        } catch {
+          // Conserva la posibilidad de exportar el progreso de Python.
+        }
+      }
       const evalMod = getEvalMod();
       let jsonStr = "";
       if (evalMod && typeof evalMod.exportProgressSnapshot === "function") {
@@ -571,44 +581,44 @@
       const batch = getLeitnerBatch(10);
 
       const itemsHtml = batch.length
-        ? `<ul class="leitner-list">${batch
+        ? PyBook.html`<ul class="leitner-list">${batch
             .map((id) => {
               const info = boxes[id] || { box: 1, hits: 0, misses: 0 };
               const target = resolveChapterHashForItem(id);
-              return `<li class="leitner-item">
+              return PyBook.html`<li class="leitner-item">
                 <div class="leitner-item-info">
-                  <a href="${escSvg(target.hash)}" class="leitner-item-link" data-leitner-nav="1">${escSvg(target.label)}</a>
+                  <a href="${target.hash}" class="leitner-item-link" data-leitner-nav="1">${target.label}</a>
                   <span class="leitner-item-meta">Caja ${info.box || 1} · Aciertos: ${info.hits || 0} · Fallos: ${info.misses || 0}</span>
                 </div>
                 <div class="leitner-item-actions">
-                  <button type="button" class="code-btn" data-leitner-ok="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar como dominado">✓ Lo dominé</button>
-                  <button type="button" class="code-btn" data-leitner-miss="${escSvg(id)}" data-leitner-label="${escSvg(target.label)}" aria-label="Marcar para repasar">↺ Repasar</button>
+                  <button type="button" class="code-btn" data-leitner-ok="${id}" data-leitner-label="${target.label}" aria-label="Marcar como dominado">✓ Lo dominé</button>
+                  <button type="button" class="code-btn" data-leitner-miss="${id}" data-leitner-label="${target.label}" aria-label="Marcar para repasar">↺ Repasar</button>
                 </div>
               </li>`;
             })
-            .join("")}</ul>`
-        : `<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
+            }</ul>`
+        : PyBook.html`<p class="leitner-empty">Aún no tienes tarjetas registradas. Responde mini-quizzes o resuelve ejercicios para llenar tus cajas de repaso espaciado automáticamente.</p>`;
 
       const topMisc = getTopMisconceptions(5);
       const miscHtml = topMisc.length
-        ? `<section class="leitner-misconceptions" aria-label="Malentendidos más frecuentes">
+        ? PyBook.html`<section class="leitner-misconceptions" aria-label="Malentendidos más frecuentes">
             <h3 class="leitner-misc-title">🔍 Malentendidos frecuentes detectados</h3>
             <ul class="leitner-misc-list">${topMisc
               .map((m) => {
                 const target = m.lastChapter ? resolveChapterHashForItem(m.lastChapter) : null;
                 const link = target
-                  ? `<a href="${escSvg(target.hash)}" class="leitner-item-link" data-leitner-nav="1">${escSvg(target.label)}</a>`
+                  ? PyBook.html`<a href="${target.hash}" class="leitner-item-link" data-leitner-nav="1">${target.label}</a>`
                   : "";
-                return `<li class="leitner-misc-item">
-                  <span class="leitner-misc-name">${escSvg(m.label)}</span>
-                  <span class="leitner-misc-meta">${m.count} ${m.count === 1 ? "vez" : "veces"}${link ? " · Repasar en " + link : ""}</span>
+                return PyBook.html`<li class="leitner-misc-item">
+                  <span class="leitner-misc-name">${m.label}</span>
+                  <span class="leitner-misc-meta">${m.count} ${m.count === 1 ? "vez" : "veces"}${link ? PyBook.html` · Repasar en ${link}` : ""}</span>
                 </li>`;
               })
-              .join("")}</ul>
+              }</ul>
           </section>`
         : "";
 
-      modal.innerHTML = `
+      PyBook.setSafeHtml(modal, PyBook.html`
         <div class="leitner-dialog">
           <div class="leitner-header">
             <h2 id="leitner-modal-title">🧠 Repaso espaciado (Leitner)</h2>
@@ -623,7 +633,7 @@
           ${itemsHtml}
           ${miscHtml}
         </div>
-      `;
+      `);
 
       const liveEl = modal.querySelector(".leitner-live-status");
       if (liveEl && opts.statusMsg) {
@@ -733,7 +743,7 @@
         const file = importInput.files && importInput.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           const raw = String(reader.result || "");
           if (
             typeof window !== "undefined" &&
@@ -741,6 +751,16 @@
             !window.confirm("¿Reemplazar tu progreso actual con el respaldo JSON seleccionado?")
           ) {
             return;
+          }
+          if (!window.ReadBookEval && PyBook.ensureInglesProgressAssets) {
+            let containsEnglish = false;
+            try {
+              const snapshot = JSON.parse(raw);
+              containsEnglish = snapshot?.schema === "pybook_progress_export_v1" && Object.hasOwn(snapshot, "readbook");
+            } catch {
+              // El validador del respaldo informará si el JSON es inválido.
+            }
+            if (containsEnglish) await PyBook.ensureInglesProgressAssets().catch(() => {});
           }
           const res = ctrl.importProgressFromJson(raw);
           if (res.ok) {

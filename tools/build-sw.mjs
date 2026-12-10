@@ -301,10 +301,12 @@ self.addEventListener("fetch", (event) => {
   if (!sameOrigin && !pyodideCdn) return;
 
   const english = sameOrigin && isEnglishUrl(url);
+  if (english && (req.mode === "navigate" || url.pathname.endsWith(".html"))) {
+    event.waitUntil(cacheEnglishBundle());
+  }
 
   // Navegación HTML: red primero, respaldo offline en caché
   if (req.mode === "navigate" && sameOrigin) {
-    if (english) event.waitUntil(cacheEnglishBundle());
     event.respondWith(
       (async () => {
         try {

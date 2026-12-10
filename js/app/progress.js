@@ -69,9 +69,9 @@
       const ingCount = englishLessons.filter((l) =>
         (l.track === "listening" ? listeningDone : textoDone).has(l.lessonId)
       ).length;
-      const ingPct = ingTotal ? Math.round((ingCount / ingTotal) * 100) : 0;
+      els.inglesProgressSummary.hidden = !ctx.currentChapterId?.startsWith("ingles-");
       els.inglesProgressSummary.textContent = ingTotal
-        ? `Inglés: ${ingCount} / ${ingTotal} (${ingPct}%)`
+        ? `Inglés: ${ingCount}/${ingTotal}`
         : "Inglés: —";
     }
     els.progressBar.style.width = `${pct}%`;
@@ -121,6 +121,9 @@
       }
     }
   }
+
+  PyBook.getCompletedSet = getCompletedSet;
+  PyBook.updateProgressUI = updateProgressUI;
 
   PyBook.progress = {
     getCompletedSet,

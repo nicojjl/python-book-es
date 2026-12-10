@@ -235,7 +235,7 @@ test("El respaldo del sidebar restaura ambos cursos y los archivos anteriores pr
   await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)), diagnosticKey)).toEqual(diagnostic);
   await visit(page, "ingles-a1-u1-l1");
   await expect(page.locator("#ingles-progress-summary")).toHaveText(`Inglés: 2/${englishCount}`);
-  await expect(page.locator("#progress-summary")).toContainText("(1/165)");
+  await expect(page.locator("#progress-summary")).toHaveText("Python: 1 / 165 (1%)");
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), leitnerKey)).toEqual(snapshot.readbook.leitner);
 
   const { readbook, ...legacy } = snapshot;

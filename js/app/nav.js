@@ -164,7 +164,7 @@
       <li class="nav-group ${expanded ? "is-expanded" : ""}" data-node-id="${id}">
         <div class="nav-row is-module nav-track-row">
           <button type="button" class="nav-toggle-caret" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="Expandir o colapsar ${title}">▸</button>
-          <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}">${icon ? raw(`<span aria-hidden="true">${icon}</span> `) : ""}${title}${badge ? html` <span class="nav-extra-badge">${badge}</span>` : ""}</button>
+          <button type="button" class="nav-module-btn" aria-expanded="${expanded ? "true" : "false"}" aria-controls="${listId}" aria-label="${title}"${badge ? html` aria-describedby="${id}-badge"` : ""}>${icon ? raw(`<span aria-hidden="true">${icon}</span> `) : ""}${title}${badge ? html` <span id="${id}-badge" class="nav-extra-badge">${badge}</span>` : ""}</button>
         </div>
         <ul id="${listId}" class="nav-list nav-children">
           ${children}
@@ -343,7 +343,7 @@
           <li class="nav-group ${inglesExpanded ? "is-expanded" : ""}" data-node-id="course-ingles">
             <div class="nav-row is-module nav-track-row nav-course-root">
               <button type="button" class="nav-toggle-caret" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles" aria-label="Expandir o colapsar curso Inglés">▸</button>
-              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${raw('<span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span>')}<span>Inglés (A1–C2)</span></button>
+              <button type="button" class="nav-module-btn nav-course-btn" aria-expanded="${inglesExpanded ? "true" : "false"}" aria-controls="nav-children-course-ingles">${raw('<span class="nav-course-logo" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">📖</span>')}<span>Inglés</span></button>
             </div>
             <ul id="nav-children-course-ingles" class="nav-list nav-children">
               ${renderInglesTrack("ingles-track-texto", "Inglés · Texto (A1–C2)", textoHtml.value ? textoHtml : navMessage("Cargando temario..."), { icon: "📖" })}
@@ -403,6 +403,12 @@
         if (nodeId) {
           const nextExpanded = !expandedNodes.has(nodeId);
           if (nextExpanded) {
+            if (nodeId === "course-ingles" && (!PyBook._ctx.inglesManifest || !PyBook._ctx.listeningManifest)) {
+              Promise.allSettled([ensureInglesManifest(), ensureListeningManifest()]).then(() => {
+                renderSidebar();
+                PyBook.progress.updateProgressUI();
+              });
+            }
             expandedNodes.add(nodeId);
             group.classList.add("is-expanded");
           } else {

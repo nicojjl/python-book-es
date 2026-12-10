@@ -7273,6 +7273,7 @@ window.BOOK_MANIFEST = {
     "data/solutions/mweb.js": "91c1d8ae",
     "js/pomodoro/logic.js": "e36e9af0",
     "js/pomodoro/ui.js": "f34fa9bb",
+    "js/search.worker.mjs": "ae5904fa",
     "js/widgets/mod0.js": "5c5d2e74",
     "js/widgets/mod1.js": "bd31e2ca",
     "js/widgets/mod10.js": "a1815911",

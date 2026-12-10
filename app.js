@@ -193,20 +193,6 @@
     }
     initPomodoroLazy();
     PyBook.nav.renderSidebar();
-    PyBook.nav
-      .ensureInglesManifest()
-      .then(() => {
-        PyBook.nav.renderSidebar();
-        PyBook.progress.updateProgressUI();
-      })
-      .catch(() => {});
-    PyBook.nav
-      .ensureListeningManifest()
-      .then(() => {
-        PyBook.nav.renderSidebar();
-        PyBook.progress.updateProgressUI();
-      })
-      .catch(() => {});
     PyBook.progress.updateProgressUI();
     PyBook.nav.initSidebarControls();
     PyBook.search.initSearch();

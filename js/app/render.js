@@ -384,6 +384,11 @@
     });
   }
 
+  PyBook.ensureInglesProgressAssets = () => Promise.all([
+    loadInglesScript("ingles/js/storage.js"),
+    loadInglesScript("ingles/js/eval.js"),
+  ]);
+
   function ensureInglesAssets() {
     if (inglesAssetsPromise) return inglesAssetsPromise;
     inglesAssetsPromise = (async () => {
@@ -394,6 +399,7 @@
         link.href = "ingles/css/lectura-inline.css";
         document.head.appendChild(link);
       }
+      await PyBook.ensureInglesProgressAssets();
       await loadInglesScript("ingles/js/lectura-glosas.js");
     })().catch((err) => {
       inglesAssetsPromise = null;
@@ -448,7 +454,7 @@
         els.article,
         html`<section class="callout">
           <div class="callout-title">🎙️ Inglés · Speaking (Próximamente)</div>
-          <p>El módulo de práctica oral (Speaking A1–C2) está en preparación y se integrará próximamente junto a Texto y Listening.</p>
+          <p>El módulo de práctica oral (Speaking A1–C2) se construirá en la siguiente etapa y se integrará junto a Texto y Listening.</p>
           <p>Mientras tanto, puedes entrenar comprensión lectora y auditiva desde el menú lateral.</p>
         </section>`
       );
@@ -609,11 +615,7 @@
         await renderInglesChapter(ctx.speakingInfo, [ctx.speakingInfo], 0, myToken);
         return;
       }
-      try {
-        await PyBook.nav.ensureInglesManifest();
-      } catch {
-        // noop
-      }
+      await Promise.allSettled([PyBook.nav.ensureInglesManifest(), PyBook.nav.ensureListeningManifest()]);
       if (myToken !== ctx.activeRenderToken) return;
       const inglesLessons = ctx.inglesLessons || [];
       const inglesIdx = inglesLessons.findIndex((l) => l.id === chapterId);
@@ -621,12 +623,6 @@
         await renderInglesChapter(inglesLessons[inglesIdx], inglesLessons, inglesIdx, myToken);
         return;
       }
-      try {
-        await PyBook.nav.ensureListeningManifest();
-      } catch {
-        // noop
-      }
-      if (myToken !== ctx.activeRenderToken) return;
       const listeningLessons = ctx.listeningLessons || [];
       const listeningIdx = listeningLessons.findIndex((l) => l.id === chapterId);
       if (listeningIdx >= 0) {

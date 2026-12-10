@@ -1,5 +1,5 @@
 /* Service Worker generado automáticamente por tools/build-sw.mjs. No editar a mano. */
-const CACHE_VERSION = "e32b914940";
+const CACHE_VERSION = "2579f3edb3";
 const SHELL_CACHE = "pybook-shell-" + CACHE_VERSION;
 const DATA_CACHE = "pybook-data-" + CACHE_VERSION;
 const ENGLISH_CACHE = "pybook-ingles";
@@ -9,7 +9,7 @@ const CRITICAL_SHELL = new Set(["index.html", "app.js", "data/manifest.js", "sty
 const SHELL_PENDING = new URL(".sw-shell-pending", self.registration.scope).href;
 const PRECACHE_SHELL = [
   "./",
-  "app.js?v=aaaf1b24",
+  "app.js?v=987eb900",
   "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
   "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
@@ -29,19 +29,19 @@ const PRECACHE_SHELL = [
   "assets/icon-512.png",
   "assets/python-logo.png",
   "data/glossary.json",
-  "data/manifest.js?v=bc00d4c2",
+  "data/manifest.js?v=0828eae9",
   "index.html",
   "js/algo-sorter-logic.js?v=862e4127",
   "js/app/html.js?v=21ae9dda",
-  "js/app/nav.js?v=79416daf",
-  "js/app/progress.js?v=c194dd86",
-  "js/app/render.js?v=a5b3c077",
-  "js/app/search.js?v=f551497f",
+  "js/app/nav.js?v=33d459e3",
+  "js/app/progress.js?v=edf8e76b",
+  "js/app/render.js?v=2a9be3ed",
+  "js/app/search.js?v=90ca70ff",
   "js/app/theme.js?v=74ccdce6",
   "js/app/toast.js?v=220d1015",
-  "js/backup.js?v=f550458d",
+  "js/backup.js?v=7c8a4db2",
   "js/competencies.js?v=15abe586",
-  "js/eval.js?v=c5f48597",
+  "js/eval.js?v=2fe6a829",
   "js/glossary.js?v=70344122",
   "js/highlighter.js?v=78b3bd35",
   "js/hints-logic.js?v=6bbbc890",
@@ -286,11 +286,9 @@ const OFFLINE_ENGLISH_ASSETS = [
   "ingles/diagnostico.html",
   "ingles/index.html",
   "ingles/js/eval.js",
-  "ingles/js/eval.js?v=4e18f128",
   "ingles/js/lectura-glosas.js",
   "ingles/js/listening-player.js",
   "ingles/js/storage.js",
-  "ingles/js/storage.js?v=c8f3a5a4",
   "ingles/listening/a1/evaluacion-a.html",
   "ingles/listening/a1/evaluacion-b.html",
   "ingles/listening/a1/repaso-1.html",
@@ -445,6 +443,7 @@ const OFFLINE_DATA_ASSETS = [
   "data/solutions/mweb.js?v=91c1d8ae",
   "js/pomodoro/logic.js?v=e36e9af0",
   "js/pomodoro/ui.js?v=f34fa9bb",
+  "js/search.worker.mjs?v=ae5904fa",
   "js/widgets/mod0.js?v=5c5d2e74",
   "js/widgets/mod1.js?v=bd31e2ca",
   "js/widgets/mod10.js?v=a1815911",
@@ -670,10 +669,12 @@ self.addEventListener("fetch", (event) => {
   if (!sameOrigin && !pyodideCdn) return;
 
   const english = sameOrigin && isEnglishUrl(url);
+  if (english && (req.mode === "navigate" || url.pathname.endsWith(".html"))) {
+    event.waitUntil(cacheEnglishBundle());
+  }
 
   // Navegación HTML: red primero, respaldo offline en caché
   if (req.mode === "navigate" && sameOrigin) {
-    if (english) event.waitUntil(cacheEnglishBundle());
     event.respondWith(
       (async () => {
         try {
